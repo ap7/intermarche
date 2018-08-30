@@ -12,7 +12,6 @@ import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.rxkotlin.Observables
 import io.reactivex.subjects.BehaviorSubject
-import timber.log.Timber
 
 class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepository,
                         private val storeRepository: StoreRepository,
@@ -50,8 +49,6 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
      * ****************************************/
 
     private fun getStoreStatus(account: Account?): Single<StoreStatus> {
-
-        Timber.e("is account null : $account")
         val favStoreId = account?.storeId
         val driveStoreId = account?.driveStoreId
 

@@ -23,4 +23,8 @@ class InMemoryCache<T>(override val defaultTtl: TTL) : Cache<T> {
     override fun put(key: String, value: T, ttl: TTL) {
         store[key] = value to ttl.expirationEpochMillis()
     }
+
+    override fun drop(key: String) {
+        store.remove(key)
+    }
 }

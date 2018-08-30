@@ -1,43 +1,87 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
         xmlns:tools="http://schemas.android.com/tools">
 
     <data>
 
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.account.loyalty.voucher.VoucherCountLoadedViewModel"/>
+            type="com.intermarche.moninter.ui.account.loyalty.voucher.UserVouchersViewModel"/>
     </data>
 
-    <LinearLayout
-        visible="@{model.ongoingLoadedCount > 0}"
+    <android.support.constraint.ConstraintLayout
+        visible="@{model.loadedCountViewModel.preLoadedCount > 0}"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/benefit_voucher"
-        android:orientation="horizontal"
         android:padding="@dimen/value_8dp">
 
+        <com.intermarche.moninter.ui.widget.LoadingButton
+            android:id="@+id/voucher_do_load"
+            style="@style/AppTheme.Button.Borderless"
+            loading="@{model.isLoading}"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:onClick="@{() -> model.submitPreloadedVouchers()}"
+            android:text="@string/validate"
+            android:textColor="@color/white"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            />
+
+
+        <View
+            android:id="@+id/voucher_load_separator"
+            style="@style/separatorVertical.white"
+            android:layout_height="0dp"
+            android:layout_width="1dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/voucher_do_load"
+            app:layout_constraintEnd_toEndOf="@+id/voucher_load_text"
+            app:layout_constraintTop_toTopOf="parent"
+            />
+
+        <ImageView
+            android:id="@+id/voucher_download_icon"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_download"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"/>
+
         <TextView
+            android:id="@+id/voucher_load_text"
             style="@style/AppTheme.TextAppearance.White"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
             android:drawablePadding="@dimen/value_8dp"
-            android:drawableStart="@drawable/ic_download"
-            android:text="@{@plurals/voucher_do_preload(model.ongoingLoadedCount, model.ongoingLoadedCount)}"
-            tools:text="Charger 2 offres"
+            android:text="@{@plurals/voucher_do_preload(model.loadedCountViewModel.preLoadedCount, model.loadedCountViewModel.preLoadedCount)}"
+            app:layout_constraintBottom_toTopOf="@+id/voucher_load_info"
+            app:layout_constraintEnd_toStartOf="@+id/voucher_load_separator"
+            app:layout_constraintStart_toEndOf="@+id/voucher_download_icon"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_chainStyle="packed"
+            tools:text="@plurals/voucher_do_preload"
+            android:layout_marginStart="@dimen/value_8dp"
             />
 
-        <View
-            style="@style/separatorVertical.white"
-            />
-
-        <Button
-            style="@style/AppTheme.Button.Borderless"
-            android:layout_width="wrap_content"
+        <TextView
+            android:id="@+id/voucher_load_info"
+            style="@style/AppTheme.TextAppearance.White.Legend"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="@string/validate"
-            android:textColor="@color/white"/>
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/voucher_load_separator"
+            app:layout_constraintStart_toStartOf="@+id/voucher_load_text"
+            app:layout_constraintTop_toBottomOf="@+id/voucher_load_text"
+            tools:text="@string/voucher_preloaded_remaining"
+            visible="@{model.loadedCountViewModel.remainingCount > 0}"
+            android:text="@{@string/voucher_preloaded_remaining(model.loadedCountViewModel.remainingCount)}"
+            />
 
-    </LinearLayout>
+    </android.support.constraint.ConstraintLayout>
 </layout>

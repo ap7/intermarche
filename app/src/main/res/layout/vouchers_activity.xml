@@ -54,14 +54,6 @@
             app:layout_behavior="@string/appbar_scrolling_view_behavior"
             />
 
-        <!-- Loader -->
-        <ProgressBar
-            visible="@{model.isLoading}"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            />
-
         <!-- Error state -->
         <include
             layout="@layout/commons_empty_state"
@@ -71,6 +63,20 @@
             bind:model="@{model.errorState}"
             />
 
+        <!-- Loader -->
+        <FrameLayout
+            visible="@{model.isLoading}"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/semi_transparent_shadow">
+            <ProgressBar
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                />
+        </FrameLayout>
+
+        <!-- Footer : validate and load available items -->
         <include
             layout="@layout/voucher_preloaded_items"
             android:layout_width="match_parent"
@@ -78,8 +84,9 @@
             app:layout_anchor="@+id/fragment_placeholder"
             app:layout_anchorGravity="bottom"
             app:layout_behavior="@string/bottom_sheet_behavior"
-            bind:model="@{model.loadedCountViewModel}"
+            bind:model="@{model}"
             />
+
 
     </android.support.design.widget.CoordinatorLayout>
 </layout>

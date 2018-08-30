@@ -61,6 +61,7 @@ import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
+import com.intermarche.moninter.domain.loyalty.voucher.SubmitUserVouchersInteractor
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
@@ -664,7 +665,7 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideVouchersViewModelFactory(getUserVouchersInteractor: GetUserVouchersInteractor): UserVouchersViewModelFactory {
-        return UserVouchersViewModelFactory(getUserVouchersInteractor)
+    fun provideVouchersViewModelFactory(getUserVouchersInteractor: GetUserVouchersInteractor, submitUserVouchersInteractor: SubmitUserVouchersInteractor): UserVouchersViewModelFactory {
+        return UserVouchersViewModelFactory(getUserVouchersInteractor, submitUserVouchersInteractor)
     }
 }

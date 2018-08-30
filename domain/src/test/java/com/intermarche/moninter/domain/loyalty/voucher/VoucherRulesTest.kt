@@ -46,5 +46,5 @@ class VoucherRulesTest {
         assertThat(full).isTrue()
     }
 
-    private fun voucher(id: String = "id"): DownloadableVoucher = DownloadableVoucher(id, "label", null, null, now(), now(), 1.0, null, null, null)
+    private fun voucher(id: String = "id"): DownloadableVoucher = DownloadableVoucher(id, "itm_$id", "label", null, null, now(), now(), 1.0, null, null, null)
 }

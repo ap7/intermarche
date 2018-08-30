@@ -15,6 +15,8 @@ import com.intermarche.moninter.R.string
 import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVoucher
 import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVouchers
 import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
+import com.intermarche.moninter.domain.loyalty.voucher.PartialLoadException
+import com.intermarche.moninter.domain.loyalty.voucher.SubmitUserVouchersInteractor
 import com.intermarche.moninter.domain.loyalty.voucher.isFull
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
@@ -23,6 +25,7 @@ import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.subjects.PublishSubject
 import timber.log.Timber
 
 
@@ -39,7 +42,7 @@ import timber.log.Timber
  * count remaining, amounts, loaded VS available, etc...) => avoid all inconsistency because the model is a
  * unit-tested singleton.
  */
-class UserVouchersViewModel(private val userVouchersInteractor: GetUserVouchersInteractor) : ViewModel(), LifecycleObserver {
+class UserVouchersViewModel(private val userVouchersInteractor: GetUserVouchersInteractor, private val submitVouchersInteractor: SubmitUserVouchersInteractor) : ViewModel(), LifecycleObserver {
     private val compositeDisposable = CompositeDisposable()
 
     /* ****************************************
@@ -98,6 +101,38 @@ class UserVouchersViewModel(private val userVouchersInteractor: GetUserVouchersI
      */
     val isLoading = ObservableBoolean(false)
 
+    /**
+     * Called when user chose to submit his vouchers
+     */
+    fun submitPreloadedVouchers() {
+        submitVouchersInteractor.loadVouchers(loadedCountViewModel.getPreloaded())
+                .doOnSubscribe { isLoading.set(true) }
+                .doFinally { isLoading.set(false) }
+                .doOnError {
+                    when (it) {
+                        is PartialLoadException -> clearSelectionAndReload()
+                    }
+                }
+                .doOnComplete(::clearSelectionAndReload)
+                .subscribeOn(ItmSchedulers.io())
+                .subscribe({ onLoadSuccess.onNext(Unit) }, { onError.onNext(it) })
+    }
+
+    /**
+     * Subscribe to view success events
+     */
+    val onLoadSuccess = PublishSubject.create<Unit>()
+
+    /**
+     * Subscribe to view error events
+     */
+    val onError = PublishSubject.create<Throwable>()
+
+    /**
+     * Invoked when too many offers were selected
+     */
+    val onTooManyOffersSelected = PublishSubject.create<Unit>()
+
     /* ****************************************
      * Lifecycle
      * ****************************************/
@@ -132,6 +167,7 @@ class UserVouchersViewModel(private val userVouchersInteractor: GetUserVouchersI
     private fun fillAvailableVouchers(vouchers: DownloadableVouchers) {
         availableContents.clear()
 
+        val preloaded = loadedCountViewModel.getPreloaded()
         loadedCountViewModel.loaded = vouchers.loaded
         availableAndFiltersViewModel.available = if (vouchers.isFull) emptyList() else vouchers.available
 
@@ -144,7 +180,11 @@ class UserVouchersViewModel(private val userVouchersInteractor: GetUserVouchersI
                             imageRes = R.drawable.img_thumb_up)
             )
             else -> availableContents.addAll(
-                    vouchers.available.map { VoucherAvailableItemViewModel(it, true, ::onItemSelectChanged) }
+                    vouchers.available.map {
+                        VoucherAvailableItemViewModel(it, true, ::onItemSelectChanged).apply {
+                            selected = preloaded.contains(it)
+                        }
+                    }
             )
         }
         hasAvailableContents.set(true)
@@ -171,11 +211,16 @@ class UserVouchersViewModel(private val userVouchersInteractor: GetUserVouchersI
     }
 
 
-    private fun onItemSelectChanged(item: DownloadableVoucher, isSelected: Boolean) {
-        if (isSelected) {
-            loadedCountViewModel.preload(item)
+    private fun onItemSelectChanged(item: DownloadableVoucher, isSelected: Boolean): Boolean {
+        return if (isSelected) {
+            val success = loadedCountViewModel.preload(item)
+            if (!success) {
+                onTooManyOffersSelected.onNext(Unit)
+            }
+            success
         } else {
             loadedCountViewModel.unload(item)
+            true
         }
     }
 
@@ -193,9 +238,15 @@ class UserVouchersViewModel(private val userVouchersInteractor: GetUserVouchersI
         )
         hasAvailableContents.set(false)
     }
+
+    private fun clearSelectionAndReload() {
+        loadedCountViewModel.clearPreloaded()
+        fetchUserVouchers()
+    }
+
 }
 
 
-class UserVouchersViewModelFactory(private val getUserVouchersInteractor: GetUserVouchersInteractor) {
-    fun supply() = UserVouchersViewModel(getUserVouchersInteractor)
+class UserVouchersViewModelFactory(private val getUserVouchersInteractor: GetUserVouchersInteractor, private val submitUserVouchersInteractor: SubmitUserVouchersInteractor) {
+    fun supply() = UserVouchersViewModel(getUserVouchersInteractor, submitUserVouchersInteractor)
 }

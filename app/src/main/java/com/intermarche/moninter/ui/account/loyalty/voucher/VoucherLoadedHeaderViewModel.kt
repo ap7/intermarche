@@ -4,6 +4,7 @@ import android.databinding.BaseObservable
 import android.databinding.Bindable
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
+import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVoucher
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.PriceFormatter
@@ -26,5 +27,5 @@ class VoucherLoadedHeaderViewModel(override val layout: Int = R.layout.voucher_l
 
     val displayedAmount: String
         @Bindable
-        get() = PriceFormatter.format(Locale.getDefault(), totalAmount)
+        get() = PriceFormatter.format(Locale.getDefault(), currency, totalAmount, true)
 }

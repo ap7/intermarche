@@ -1030,8 +1030,8 @@ VOTRE CARTE</item>
     <string name="voucher_loaded_none">Il semblerait que ce soit vide !</string>
     <string name="voucher_loaded_none_desc">Vous n\'avez téléchargé aucune offre ce mois-ci</string>
     <plurals name="voucher_do_preload">
-        <item quantity="one">Charger %1$d offre</item>
-        <item quantity="other">Charger %1$d offres</item>
+        <item quantity="one">Télécharger %1$d offre</item>
+        <item quantity="other">Télécharger %1$d offres</item>
     </plurals>
     <plurals name="voucher_loaded_count">
         <item quantity="one">%1$d offre</item>
@@ -1040,6 +1040,11 @@ VOTRE CARTE</item>
     <string name="voucher_max_loaded_reached_title">Félicitations !</string>
     <string name="voucher_max_loaded_reached_desc">Chaque mois, profitez de 80 offres personnalisées à cagnotter sur votre carte de fidélité !\nRendez-vous le mois prochain.</string>
     <string name="voucher_loaded_offers_amount_info">Soit %1$s au minimum sur votre cagnotte fidélité.</string>
+    <string name="voucher_load_failure">Le téléchargement des offres a échoué</string>
+    <string name="voucher_partial_load">Certains avantages n\'ont pas pu être téléchargés. Veuillez réessayer ultérieurement.</string>
+    <string name="voucher_too_many_loaded_title">Vous devez choisir !</string>
+    <string name="voucher_too_many_loaded_body">Avec cette offre, vous dépasserez les 30 offres maximum par mois. Pour sélectionner celle-ci, veuillez en désélectionner une autre.</string>
+    <string name="voucher_preloaded_remaining">Vous pouvez encore en télécharger %1$d</string>
     <plurals name="voucher_loaded_offers_count">
         <item quantity="one">%1$d offre téléchargée</item>
         <item quantity="other">%1$d offres téléchargées</item>

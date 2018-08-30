@@ -51,6 +51,15 @@ class LRUPersistentCache<T>(private val gson: Gson,
     }
 
 
+    override fun drop(key: String) {
+        val lruKey = key.toLruCacheKey()
+        if(diskLruCache.remove(lruKey)) {
+            Timber.i("Key was deleted from LRU cache for type '${type.canonicalName}' and key '$lruKey' (mapped from '$key')")
+        } else {
+            Timber.i("No key was found in LRU cache for type '${type.canonicalName}' and key '$lruKey' (mapped from '$key')")
+        }
+    }
+
     /**
      * Several constraints motivate this method :
      * - LRU key must match [a-z0-9_-]{1,120} => md5 will do

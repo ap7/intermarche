@@ -11,6 +11,8 @@ private object NoCache : Cache<Any> {
     override fun get(key: String): Any? = null
 
     override fun put(key: String, value: Any, ttl: TTL) {}
+
+    override fun drop(key: String) {}
 }
 
 @Suppress("UNCHECKED_CAST")

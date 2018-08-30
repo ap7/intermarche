@@ -28,15 +28,29 @@ class VoucherCountLoadedViewModel(override val layout: Int = R.layout.voucher_co
 
     private var preLoaded = mutableSetOf<DownloadableVoucher>()
 
-    fun preload(item: DownloadableVoucher) {
-        preLoaded.add(item)
-        notifyChange()
+    fun preload(item: DownloadableVoucher): Boolean {
+        return when {
+            preLoaded.contains(item) -> true
+            ongoingLoadedCount >= maxLoadedVouchers -> false
+            else -> {
+                preLoaded.add(item)
+                notifyChange()
+                true
+            }
+        }
     }
 
     fun unload(item: DownloadableVoucher) {
         preLoaded.remove(item)
         notifyChange()
     }
+
+    fun clearPreloaded() {
+        preLoaded.clear()
+        notifyChange()
+    }
+
+    fun getPreloaded(): Set<DownloadableVoucher> = preLoaded.toSet()
 
     /* *********************************************
      * Exposed for databinding
@@ -48,17 +62,41 @@ class VoucherCountLoadedViewModel(override val layout: Int = R.layout.voucher_co
     val max = maxLoadedVouchers
     val displayedMax = max.toString()
 
+    /**
+     * Already loaded
+     */
     val loadedCount
         @Bindable
         get() = loaded.size
 
-    val ongoingLoadedCount: Int
+    /**
+     * What user just selected
+     */
+    val preLoadedCount: Int
         @Bindable
         get() = preLoaded.size
 
+    /**
+     * Total preloaded + loaded
+     */
+    val ongoingLoadedCount: Int
+        @Bindable
+        get() = preLoadedCount + loadedCount
+
+    /**
+     * How many remains to be added
+     */
+    val remainingCount: Int
+        @Bindable
+        get() = maxLoadedVouchers - ongoingLoadedCount
+
+    /**
+     * Is it full already ? Does not count what is preloaded, only loaded items.
+     */
     val full: Boolean
         @Bindable
         get() = loaded.size >= maxLoadedVouchers
+
 
     /**
      * Remaining offers

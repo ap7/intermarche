@@ -8,12 +8,17 @@ import android.support.design.widget.TabLayout.OnTabSelectedListener
 import android.support.design.widget.TabLayout.Tab
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.VouchersActivityBinding
+import com.intermarche.moninter.domain.loyalty.voucher.PartialLoadException
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.toast
 import com.intermarche.moninter.utils.unsafeLazy
+import io.reactivex.disposables.CompositeDisposable
 import kotlinx.android.synthetic.main.vouchers_activity.*
 import javax.inject.Inject
 
@@ -25,13 +30,18 @@ class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity) {
 
         private const val TAG_AVAILABLE_VOUCHERS = "TAG_AVAILABLE_VOUCHERS"
         private const val TAG_LOADED_VOUCHERS = "TAG_LOADED_VOUCHERS"
+
+        private const val TAB_AVAILABLE_POSITION = 0
+        private const val TAB_LOADED_POSITION = 1
     }
 
-    @Inject lateinit var userVouchersViewModelFactory : UserVouchersViewModelFactory
+    @Inject lateinit var userVouchersViewModelFactory: UserVouchersViewModelFactory
+    private lateinit var viewModel: UserVouchersViewModel
 
     /* *********************************************
      * Lifecycle
      * *********************************************/
+    private val compositeDisposable = CompositeDisposable()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -41,12 +51,12 @@ class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity) {
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
         if (savedInstanceState == null) {
-            gotoAvailable()
+            showAvailableFragment()
         }
 
         manageTabsChange()
 
-        val viewModel = getViewModel { userVouchersViewModelFactory.supply() }
+        viewModel = getViewModel { userVouchersViewModelFactory.supply() }
         val binding = DataBindingUtil.bind<VouchersActivityBinding>(vouchers_activity)
         binding.model = viewModel
     }
@@ -57,6 +67,44 @@ class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity) {
 
     private val loadedVouchersFragment by unsafeLazy {
         supportFragmentManager.findFragmentByTag(TAG_LOADED_VOUCHERS) ?: LoadedVouchersFragment.newInstance()
+    }
+
+    override fun onStart() {
+        super.onStart()
+        compositeDisposable += viewModel.onLoadSuccess
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe { gotoLoaded() }
+
+        compositeDisposable += viewModel.onTooManyOffersSelected
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe {
+                    showAlertDialog {
+                        setCancelable(false)
+                        setTitle(R.string.voucher_too_many_loaded_title)
+                        setMessage(R.string.voucher_too_many_loaded_body)
+                        setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
+                    }
+                }
+
+        compositeDisposable += viewModel.onError
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe { throwable ->
+                    val message = when (throwable) {
+                        is PartialLoadException -> R.string.voucher_partial_load
+                        else -> throwable.toCommonErrorStringRes(true)
+                    }
+                    showAlertDialog {
+                        setCancelable(false)
+                        setTitle(R.string.voucher_load_failure)
+                        setMessage(message)
+                        setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
+                    }
+                }
+    }
+
+    override fun onStop() {
+        super.onStop()
+        compositeDisposable.clear()
     }
 
     /* *********************************************
@@ -73,15 +121,20 @@ class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity) {
 
             override fun onTabSelected(tab: Tab) {
                 when (tab.position) {
-                    0 -> gotoAvailable()
-                    1 -> gotoLoaded()
+                    TAB_AVAILABLE_POSITION -> showAvailableFragment()
+                    TAB_LOADED_POSITION -> showLoadedFragment()
                     else -> throw IllegalStateException("Unknown tab $tab")
                 }
             }
         })
     }
 
-    private fun gotoAvailable() {
+    private fun showAvailableFragment() {
+        val availableTab = voucher_tabs.getTabAt(TAB_AVAILABLE_POSITION)!!
+        if (!availableTab.isSelected) {
+            availableTab.select()
+        }
+
         supportFragmentManager
                 .beginTransaction()
                 .replace(R.id.fragment_placeholder, availableVouchersFragment, TAG_AVAILABLE_VOUCHERS)
@@ -90,6 +143,13 @@ class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity) {
 
 
     private fun gotoLoaded() {
+        val loadedTab = voucher_tabs.getTabAt(TAB_LOADED_POSITION)!!
+        if (!loadedTab.isSelected) {
+            loadedTab.select()
+        }
+    }
+
+    private fun showLoadedFragment() {
         supportFragmentManager
                 .beginTransaction()
                 .replace(R.id.fragment_placeholder, loadedVouchersFragment, TAG_LOADED_VOUCHERS)
@@ -99,7 +159,6 @@ class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity) {
     override fun onBackPressed() {
         super.onBackPressed()
         // TODO request viewModel to know if back is possible
-        toast("TODO implement back properly")
     }
 
     override fun onSupportNavigateUp(): Boolean {

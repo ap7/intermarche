@@ -9,6 +9,7 @@ fun List<VoucherJson>.toVouchers(): List<DownloadableVoucher> = this.map { it.to
 
 fun VoucherJson.toVoucher(): DownloadableVoucher = DownloadableVoucher(
         id = this.id,
+        itmId = this.itmCode,
         imageUrl = this.imageUrl,
         uri = this.uri,
         headline = this.headline,
@@ -27,4 +28,11 @@ internal fun createVoucherOrderRequest(loyaltyId: String, email: String?, storeI
                 cryptedLoyaltyId = encrypter.encrypt(loyaltyId),
                 cryptedEmail = email?.let { encrypter.encrypt(it) },
                 cryptedStoreId = encrypter.encrypt(storeId)
+        )
+
+internal fun createVoucherSubmitRequest(loyaltyId: String, email: String, vouchers: Collection<String>, encrypter: CatalinaEncrypter) =
+        VoucherSubmitRequestJson(
+                cryptedLoyaltyId = encrypter.encrypt(loyaltyId),
+                cryptedEmail = encrypter.encrypt(email),
+                voucherIds = vouchers
         )

@@ -3,6 +3,7 @@ package com.intermarche.moninter.data.network.loyalty.voucher
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVoucher
+import com.intermarche.moninter.domain.loyalty.voucher.PartialLoadException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.utils.any
@@ -17,9 +18,6 @@ import org.mockito.Mockito.never
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.verifyZeroInteractions
 
-/**
- * Robolectric test because of Android's VM ciphering capabilities (which are platform-dependant)
- */
 class NetworkVoucherRepositoryTest {
 
     private val api: VoucherApi = mock()
@@ -166,6 +164,59 @@ class NetworkVoucherRepositoryTest {
 
     }
 
+
+    @Test
+    fun should_complete_and_remove_loaded_cache_when_post_succeeded() {
+        // Given
+        val response = VoucherSubmitResponseJson(
+                alreadyLoaded = emptyList(),
+                loaded = listOf("v1", "v2"),
+                failed = emptyList(),
+                message = "It was success ! Me is happy."
+        )
+        given(api.submitUserVouchers(any())).willReturn(Single.just(response))
+
+        // When
+        val test = repository.submitVouchers("storeId", "loyaltyCard", "email", listOf()).test()
+
+        // Then
+        test.assertNoErrors()
+                .assertComplete()
+
+        verify(userSelectedVouchersCache).drop(eq("storeId:loyaltyCard"))
+    }
+
+    @Test
+    fun should_fail_with_exact_exception_when_post_failed() {
+        val exception = RuntimeException("Test error")
+        given(api.submitUserVouchers(any())).willReturn(Single.error(exception))
+
+        // When
+        val test = repository.submitVouchers("storeId","loyaltyCard", "email", listOf()).test()
+
+        // Then
+        test.assertError(exception)
+        verify(userSelectedVouchersCache, never()).drop(any())
+    }
+
+    @Test
+    fun should_fail_with_partial_exception_when_post_succeeded_but_some_failed() {
+        val response = VoucherSubmitResponseJson(
+                alreadyLoaded = emptyList(),
+                loaded = emptyList(),
+                failed = listOf("v1", "v2"),
+                message = "Error : an error is happened => fail"
+        )
+        given(api.submitUserVouchers(any())).willReturn(Single.just(response))
+
+        // When
+        val test = repository.submitVouchers("storeId", "loyaltyCard", "email", listOf("v1", "v2", "v3")).test()
+
+        // Then
+        test.assertError(PartialLoadException::class.java)
+        verify(userSelectedVouchersCache).drop(eq("storeId:loyaltyCard"))
+    }
+
     /* *********************************************
      * Helper methods
      * *********************************************/
@@ -203,7 +254,7 @@ class NetworkVoucherRepositoryTest {
                 isCarried = false,
                 isGeo = false,
                 isVisibleUntargeted = false,
-                itmCode = 1345L,
+                itmCode = "99949871345",
                 name = name,
                 prints = 1L,
                 printsCap = 1L,

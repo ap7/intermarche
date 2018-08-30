@@ -45,6 +45,7 @@
             android:id="@+id/voucher_select_toggler"
             style="@style/AppTheme.VoucherToggler"
             visible="@{model.canBeAdded}"
+            whenNotVisible='@{"invisible"}'
             android:layout_marginTop="@dimen/value_4dp"
             android:checked="@={model.selected}"
             app:layout_constraintEnd_toEndOf="parent"

@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.loyalty.voucher
 
+import io.reactivex.Completable
 import io.reactivex.Single
 
 interface VoucherRepository {
@@ -12,9 +13,22 @@ interface VoucherRepository {
      */
     fun getAvailableVouchers(storeId: String, loyaltyCardId: String, force: Boolean = false): Single<DownloadableVouchers>
 
+    /**
+     * Submit vouchers to be loaded.
+     * @param storeId the user's loyalty store identifier
+     * @param loyaltyCardId the user's loyalty card identifier
+     * @param email the user's email address
+     * @param vouchers the list of voucher ids to be added to user's selection
+     */
+    fun submitVouchers(storeId: String, loyaltyCardId: String, email: String, vouchers: Collection<String>): Completable
 }
 
 /**
  * Convenience class to report what vouchers are available or loaded
  */
 data class DownloadableVouchers(val available: List<DownloadableVoucher>, val loaded: List<DownloadableVoucher>)
+
+/**
+ * Exception when a partial load happened.
+ */
+class PartialLoadException(val notLoaded: List<String>, val wsMessage: String?) : Exception("$wsMessage : Some vouchers could not be loaded : $notLoaded.")

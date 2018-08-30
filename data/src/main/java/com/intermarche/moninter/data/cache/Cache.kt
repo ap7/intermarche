@@ -25,6 +25,10 @@ interface Cache<T> {
      */
     fun put(key: String, value: T, ttl: TTL = defaultTtl)
 
+    /**
+     * Drop an entry from the cache.
+     */
+    fun drop(key: String)
 }
 
 /**

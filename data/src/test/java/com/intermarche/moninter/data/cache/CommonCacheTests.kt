@@ -78,5 +78,17 @@ abstract class CommonCacheTests {
         Truth.assertThat(newValue).isNull()
     }
 
+    @Test
+    fun should_delete_an_entry_when_it_was_inserted() {
+        // Given
+        cache.put("myLong", 153, TTL.expiringAfter(Duration.of(1, ChronoUnit.HOURS)))
 
+        // When
+        cache.drop("myLong")
+
+        val data = cache.get("myLong")
+
+        // Then
+        Truth.assertThat(data).isNull()
+    }
 }

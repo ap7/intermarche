@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.account.loyalty.voucher
 
+import android.databinding.BaseObservable
 import android.databinding.Bindable
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
@@ -12,19 +13,21 @@ import java.util.Locale
 
 class VoucherAvailableItemViewModel(val item: DownloadableVoucher,
                                     val canBeAdded: Boolean,
-                                    private val onItemSelectionChange: ((DownloadableVoucher, Boolean) -> Unit)? = null,
+                                    private val onItemSelectionChange: ((DownloadableVoucher, Boolean) -> Boolean)? = null,
                                     override val layout: Int = R.layout.voucher_available_item,
-                                    override val variable: Int = BR.model) : AutobindedViewModel, ObservableViewModel() {
+                                    override val variable: Int = BR.model) : AutobindedViewModel, BaseObservable() {
     val imageUrl = item.thumbnailUrl
     val name = item.label
-    val headline = item.headline
     val price = PriceFormatter.format(Locale.getDefault(), currency, item.amount, true)
 
     var selected: Boolean = false
         @Bindable get
 
         set(value) {
-            field = value
-            onItemSelectionChange?.invoke(item, value)
+            val changeAccepted = onItemSelectionChange?.invoke(item, value) ?: false
+            if (changeAccepted) {
+                field = value
+            }
+            notifyChange()
         }
 }

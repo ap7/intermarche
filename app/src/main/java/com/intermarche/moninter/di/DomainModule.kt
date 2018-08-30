@@ -16,6 +16,7 @@ import com.intermarche.moninter.domain.coupon.ComputeAvailableCouponsAmountInter
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
 import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
+import com.intermarche.moninter.domain.loyalty.voucher.SubmitUserVouchersInteractor
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherRepository
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
@@ -163,5 +164,11 @@ class DomainModule {
     @Singleton
     fun provideGetUserVouchersInteractor(voucherRepository: VoucherRepository, userProfile: UserProfile): GetUserVouchersInteractor {
         return GetUserVouchersInteractor(voucherRepository, userProfile)
+    }
+
+    @Provides
+    @Singleton
+    fun provideSubmitUserVouchersInteractor(voucherRepository: VoucherRepository, userProfile: UserProfile): SubmitUserVouchersInteractor {
+        return SubmitUserVouchersInteractor(voucherRepository, userProfile)
     }
 }

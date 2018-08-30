@@ -3,7 +3,10 @@ package com.intermarche.moninter.data.network.loyalty.voucher
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVoucher
 import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVouchers
+import com.intermarche.moninter.domain.loyalty.voucher.PartialLoadException
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherRepository
+import com.intermarche.moninter.utils.isNullOrEmpty
+import io.reactivex.Completable
 import io.reactivex.Single
 import io.reactivex.functions.BiFunction
 
@@ -17,10 +20,9 @@ class NetworkVoucherRepository(private val voucherApi: VoucherApi,
     }
 
     override fun getAvailableVouchers(storeId: String, loyaltyCardId: String, force: Boolean): Single<DownloadableVouchers> {
-        val statusCacheKey = "$storeId:$loyaltyCardId"
 
         val vouchersFromCache = if (force) null else voucherCache.get(VOUCHERS_CACHE_KEY)
-        val statusFromCache = if (force) null else voucherStatusCache.get(statusCacheKey)
+        val statusFromCache = if (force) null else voucherStatusCache.get(statusCacheKey(storeId, loyaltyCardId))
 
         // Get vouchers from API or from cache
         val getVouchers = if (vouchersFromCache != null) {
@@ -37,7 +39,7 @@ class NetworkVoucherRepository(private val voucherApi: VoucherApi,
         } else {
             voucherApi.getOrder(createVoucherOrderRequest(loyaltyCardId, null, storeId, catalinaEncrypter))
                     .map { it.toUserVoucherStatus() }
-                    .doOnSuccess { voucherStatusCache.put(statusCacheKey, it) }
+                    .doOnSuccess { voucherStatusCache.put(statusCacheKey(storeId, loyaltyCardId), it) }
         }
 
         // Combine those Singles to obtain a complete result
@@ -47,6 +49,7 @@ class NetworkVoucherRepository(private val voucherApi: VoucherApi,
                           })
     }
 
+    private fun statusCacheKey(storeId: String, loyaltyCardId: String): String = "$storeId:$loyaltyCardId"
 
     private fun combineAPIResults(allVouchers: List<DownloadableVoucher>, status: UserVouchersStatus): DownloadableVouchers {
         val vouchersById = allVouchers.associateBy { it.id }
@@ -55,6 +58,22 @@ class NetworkVoucherRepository(private val voucherApi: VoucherApi,
         val loadedVouchers = status.loaded.mapNotNull { id -> vouchersById[id] }
 
         return DownloadableVouchers(availableVouchers, loadedVouchers)
+    }
+
+
+    override fun submitVouchers(storeId: String, loyaltyCardId: String, email: String, vouchers: Collection<String>): Completable {
+        return voucherApi.submitUserVouchers(createVoucherSubmitRequest(loyaltyCardId, email, vouchers, catalinaEncrypter))
+                .doAfterSuccess {
+                    // Whatever result is (200 status with or without partial error), cache should be flushed
+                    voucherStatusCache.drop(statusCacheKey(storeId, loyaltyCardId))
+                }
+                .flatMapCompletable {
+                    if (it.failed.isNullOrEmpty()) {
+                        Completable.complete()
+                    } else {
+                        Completable.error(PartialLoadException(it.failed.orEmpty(), it.message))
+                    }
+                }
     }
 }
 

@@ -15,6 +15,8 @@ interface VoucherApi {
     @POST("api/offers/ltc_ordered_for_user")
     fun getOrder(@Body request: VoucherOrderRequestJson): Single<List<String>>
 
+    @POST("api/offers/load")
+    fun submitUserVouchers(@Body request: VoucherSubmitRequestJson): Single<VoucherSubmitResponseJson>
 }
 
 data class VoucherOrderRequestJson(
@@ -47,7 +49,7 @@ data class VoucherJson(
         @SerializedName("is_carried") val isCarried: Boolean?,
         @SerializedName("is_award") val isAward: Boolean?,
         @SerializedName("has_award") val hasAward: Boolean?,
-        @SerializedName("itm_code") val itmCode: Long?,
+        @SerializedName("itm_code") val itmCode: String,
         @SerializedName("created") val created: Long,
         @SerializedName("updated") val updated: Long?,
         @SerializedName("brand_id") val brandId: Long?,
@@ -56,3 +58,17 @@ data class VoucherJson(
         @SerializedName("prints") val prints: Long?,
         @SerializedName("prints_cap") val printsCap: Long?
 )
+
+data class VoucherSubmitResponseJson (
+        @SerializedName("already_loaded") val alreadyLoaded: List<String>?,
+        @SerializedName("loaded") val loaded: List<String>?,
+        @SerializedName("failed") val failed: List<String>?,
+        @SerializedName("message") val message: String?
+)
+
+data class VoucherSubmitRequestJson(
+        @SerializedName("fsc") val cryptedLoyaltyId: String,
+        @SerializedName("email") val cryptedEmail: String,
+        @SerializedName("opcos") val voucherIds: Collection<String>
+)
+

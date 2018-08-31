@@ -157,8 +157,16 @@ class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity) {
     }
 
     override fun onBackPressed() {
-        super.onBackPressed()
-        // TODO request viewModel to know if back is possible
+        if (viewModel.hasPreloadedVouchers()) {
+            showAlertDialog {
+                setTitle(R.string.voucher_preloaded_warning)
+                setMessage(R.string.voucher_preloaded_warning_info)
+                setPositiveButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
+                setNegativeButton(R.string.voucher_preloaded_warning_ignore) { dialog, _ -> dialog.cancel().also { finish() } }
+            }
+        } else {
+            super.onBackPressed()
+        }
     }
 
     override fun onSupportNavigateUp(): Boolean {

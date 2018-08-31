@@ -62,17 +62,19 @@ class NetworkVoucherRepository(private val voucherApi: VoucherApi,
 
 
     override fun submitVouchers(storeId: String, loyaltyCardId: String, email: String, vouchers: Collection<String>): Completable {
+        // Then we can call submission
         return voucherApi.submitUserVouchers(createVoucherSubmitRequest(loyaltyCardId, email, vouchers, catalinaEncrypter))
-                .doAfterSuccess {
-                    // Whatever result is (200 status with or without partial error), cache should be flushed
-                    voucherStatusCache.drop(statusCacheKey(storeId, loyaltyCardId))
-                }
                 .flatMapCompletable {
                     if (it.failed.isNullOrEmpty()) {
                         Completable.complete()
                     } else {
                         Completable.error(PartialLoadException(it.failed.orEmpty(), it.message))
                     }
+                }
+                .doOnSubscribe {
+                    // Whatever happens, this cache MUST be dropped before any operation happens
+                    // because even a network failure may result into a successful write on server
+                    voucherStatusCache.drop(statusCacheKey(storeId, loyaltyCardId))
                 }
     }
 }

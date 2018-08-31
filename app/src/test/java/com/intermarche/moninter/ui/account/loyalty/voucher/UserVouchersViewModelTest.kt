@@ -297,6 +297,49 @@ class UserVouchersViewModelTest {
         assertThat(availableItems[2].selected).isFalse()
     }
 
+    @Test
+    fun should_be_preloading_vouchers_when_user_selected_one() {
+        // Given
+        given(getUserVouchersInteractor.getUserVouchers())
+                .willReturn(Single.just(DownloadableVouchers(
+                        available = listOf(voucher("1"), voucher("2")),
+                        loaded = emptyList()
+                )))
+        viewModel.fetchUserVouchers()
+
+        // When
+        val availableItems = viewModel.availableContents.mapNotNull { it as? VoucherAvailableItemViewModel }
+        availableItems[0].selected = true
+
+        // Then
+        assertThat(viewModel.hasPreloadedVouchers()).isTrue()
+    }
+
+    @Test
+    fun should_not_be_preloading_vouchers_when_user_deselected_all() {
+        // Given
+        given(getUserVouchersInteractor.getUserVouchers())
+                .willReturn(Single.just(DownloadableVouchers(
+                        available = listOf(voucher("1"), voucher("2")),
+                        loaded = emptyList()
+                )))
+        viewModel.fetchUserVouchers()
+
+        // When
+        val availableItems = viewModel.availableContents.mapNotNull { it as? VoucherAvailableItemViewModel }
+        availableItems[0].selected = true
+        availableItems[1].selected = true
+        availableItems[0].selected = false
+        availableItems[1].selected = false
+
+        // Then
+        assertThat(viewModel.hasPreloadedVouchers()).isFalse()
+    }
+
+    /* ****************************************
+     * Helper methods
+     * ****************************************/
+
     private fun voucher(id: String, label: String = "LABEL", amount: Double = 0.0): DownloadableVoucher {
         return DownloadableVoucher(
                 id = id,

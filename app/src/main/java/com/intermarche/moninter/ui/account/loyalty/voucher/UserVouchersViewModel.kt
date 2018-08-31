@@ -105,7 +105,7 @@ class UserVouchersViewModel(private val userVouchersInteractor: GetUserVouchersI
      * Called when user chose to submit his vouchers
      */
     fun submitPreloadedVouchers() {
-        submitVouchersInteractor.loadVouchers(loadedCountViewModel.getPreloaded())
+        compositeDisposable += submitVouchersInteractor.loadVouchers(loadedCountViewModel.getPreloaded())
                 .doOnSubscribe { isLoading.set(true) }
                 .doFinally { isLoading.set(false) }
                 .doOnError {
@@ -132,6 +132,15 @@ class UserVouchersViewModel(private val userVouchersInteractor: GetUserVouchersI
      * Invoked when too many offers were selected
      */
     val onTooManyOffersSelected = PublishSubject.create<Unit>()
+
+    /**
+     * Tells whether or not user is currently adding vouchers to his loyalty card (vouchers are being
+     * preloaded)
+     */
+    fun hasPreloadedVouchers(): Boolean {
+        return loadedCountViewModel.hasPreloaded()
+    }
+
 
     /* ****************************************
      * Lifecycle

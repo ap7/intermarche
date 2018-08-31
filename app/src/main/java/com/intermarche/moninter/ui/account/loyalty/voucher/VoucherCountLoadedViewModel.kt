@@ -52,6 +52,8 @@ class VoucherCountLoadedViewModel(override val layout: Int = R.layout.voucher_co
 
     fun getPreloaded(): Set<DownloadableVoucher> = preLoaded.toSet()
 
+    fun hasPreloaded(): Boolean = preLoaded.isNotEmpty()
+
     /* *********************************************
      * Exposed for databinding
      * *********************************************/

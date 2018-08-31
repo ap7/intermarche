@@ -1045,6 +1045,9 @@ VOTRE CARTE</item>
     <string name="voucher_too_many_loaded_title">Vous devez choisir !</string>
     <string name="voucher_too_many_loaded_body">Avec cette offre, vous dépasserez les 30 offres maximum par mois. Pour sélectionner celle-ci, veuillez en désélectionner une autre.</string>
     <string name="voucher_preloaded_remaining">Vous pouvez encore en télécharger %1$d</string>
+    <string name="voucher_preloaded_warning">Attention !</string>
+    <string name="voucher_preloaded_warning_info">Vous n\'avez pas chargé l\'offre sélectionnée sur votre carte de fidélité</string>
+    <string name="voucher_preloaded_warning_ignore">Ne pas charger et sortir</string>
     <plurals name="voucher_loaded_offers_count">
         <item quantity="one">%1$d offre téléchargée</item>
         <item quantity="other">%1$d offres téléchargées</item>

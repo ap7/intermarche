@@ -196,7 +196,8 @@ class NetworkVoucherRepositoryTest {
 
         // Then
         test.assertError(exception)
-        verify(userSelectedVouchersCache, never()).drop(any())
+        // Even when POST fails, cache should be emptied because --maybe-- operation was successful in reality
+        verify(userSelectedVouchersCache).drop(eq("storeId:loyaltyCard"))
     }
 
     @Test

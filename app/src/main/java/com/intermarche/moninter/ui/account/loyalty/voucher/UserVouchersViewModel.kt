@@ -26,7 +26,6 @@ import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.subjects.PublishSubject
 import timber.log.Timber
 
 
@@ -116,23 +115,9 @@ class UserVouchersViewModel(private val userVouchersInteractor: GetUserVouchersI
                 }
                 .doOnComplete(::clearSelectionAndReload)
                 .subscribeOn(ItmSchedulers.io())
-                .subscribe({ onLoadSuccess.onNext(Unit) }, { onError.onNext(it) })
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({ listener?.onloadSuccess() }, { listener?.onLoadError(it) })
     }
-
-    /**
-     * Subscribe to view success events
-     */
-    val onLoadSuccess = PublishSubject.create<Unit>()
-
-    /**
-     * Subscribe to view error events
-     */
-    val onError = PublishSubject.create<Throwable>()
-
-    /**
-     * Invoked when too many offers were selected
-     */
-    val onTooManyOffersSelected = PublishSubject.create<Unit>()
 
     /**
      * Tells whether or not user is currently adding vouchers to his loyalty card (vouchers are being
@@ -151,11 +136,9 @@ class UserVouchersViewModel(private val userVouchersInteractor: GetUserVouchersI
 
     interface UserVouchersListener {
         fun onShowDetails(voucher: DownloadableVoucher, voucherView: View)
-
-        //TODO onloadSuccress
-        //TODO onError
-        //TODO OnTooManyOffersSelected
-        //Transforms the publishSubject in listeners
+        fun onloadSuccess()
+        fun onLoadError(throwable: Throwable)
+        fun onTooManyOffersSelected()
     }
 
 
@@ -169,6 +152,7 @@ class UserVouchersViewModel(private val userVouchersInteractor: GetUserVouchersI
                 .doOnSubscribe { isLoading.set(true) }
                 .doFinally { isLoading.set(false) }
                 .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
                 .subscribe(::showVouchers, ::onError)
     }
 
@@ -242,7 +226,7 @@ class UserVouchersViewModel(private val userVouchersInteractor: GetUserVouchersI
         return if (isSelected) {
             val success = loadedCountViewModel.preload(item)
             if (!success) {
-                onTooManyOffersSelected.onNext(Unit)
+                listener?.onTooManyOffersSelected()
             }
             success
         } else {

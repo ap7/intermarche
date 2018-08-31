@@ -11,8 +11,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.VouchersActivityBinding
 import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVoucher
 import com.intermarche.moninter.domain.loyalty.voucher.PartialLoadException
-import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.loyalty.voucher.UserVouchersViewModel.UserVouchersListener
 import com.intermarche.moninter.ui.showAlertDialog
@@ -26,7 +24,7 @@ import io.reactivex.disposables.CompositeDisposable
 import kotlinx.android.synthetic.main.vouchers_activity.*
 import javax.inject.Inject
 
-class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity) {
+class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity), UserVouchersListener {
 
     companion object {
 
@@ -75,36 +73,7 @@ class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity) {
 
     override fun onStart() {
         super.onStart()
-        compositeDisposable += viewModel.onLoadSuccess
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe { gotoLoaded() }
-
-        compositeDisposable += viewModel.onTooManyOffersSelected
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe {
-                    showAlertDialog {
-                        setCancelable(false)
-                        setTitle(R.string.voucher_too_many_loaded_title)
-                        setMessage(R.string.voucher_too_many_loaded_body)
-                        setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
-                    }
-                }
-
-        compositeDisposable += viewModel.onError
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe { throwable ->
-                    val message = when (throwable) {
-                        is PartialLoadException -> R.string.voucher_partial_load
-                        else -> throwable.toCommonErrorStringRes(true)
-                    }
-                    showAlertDialog {
-                        setCancelable(false)
-                        setTitle(R.string.voucher_load_failure)
-                        setMessage(message)
-                        setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
-                    }
-                }
-        viewModel.listener = listener
+        viewModel.listener = this
     }
 
     override fun onStop() {
@@ -183,14 +152,36 @@ class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity) {
     /* ************************************
      * Details
      * ************************************/
-    val listener = object : UserVouchersListener {
 
-        override fun onShowDetails(voucher: DownloadableVoucher, voucherView: View) {
-            val activityOptions = VoucherDetailsActivity.makeTransitionAnimations(this@DownloadableVouchersActivity, voucherView, toolbar!!)
-            this@DownloadableVouchersActivity.window.applyDefaultTransitions()
-            startActivity(VoucherDetailsActivity.createIntent(this@DownloadableVouchersActivity, voucher), activityOptions.toBundle())
+    override fun onShowDetails(voucher: DownloadableVoucher, voucherView: View) {
+        val activityOptions = VoucherDetailsActivity.makeTransitionAnimations(this@DownloadableVouchersActivity, voucherView, toolbar!!)
+        this@DownloadableVouchersActivity.window.applyDefaultTransitions()
+        startActivity(VoucherDetailsActivity.createIntent(this@DownloadableVouchersActivity, voucher), activityOptions.toBundle())
+    }
+
+    override fun onloadSuccess() {
+        gotoLoaded()
+    }
+
+    override fun onLoadError(throwable: Throwable) {
+        val message = when (throwable) {
+            is PartialLoadException -> R.string.voucher_partial_load
+            else -> throwable.toCommonErrorStringRes(true)
+        }
+        showAlertDialog {
+            setCancelable(false)
+            setTitle(R.string.voucher_load_failure)
+            setMessage(message)
+            setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
         }
     }
 
-
+    override fun onTooManyOffersSelected() {
+        showAlertDialog {
+            setCancelable(false)
+            setTitle(R.string.voucher_too_many_loaded_title)
+            setMessage(R.string.voucher_too_many_loaded_body)
+            setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
+        }
+    }
 }

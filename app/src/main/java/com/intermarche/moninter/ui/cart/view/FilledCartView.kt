@@ -126,7 +126,7 @@ internal fun processList(shoppingCart: UiCart,
         // Benefits
         shoppingCart.benefits?.let { result.add(it) }
         // Substitution
-        result.add(shoppingCart.uiSubstitution)
+        shoppingCart.uiSubstitution?.let { result.add(it) }
 
         // Products per universe
         universes.forEach { universe ->

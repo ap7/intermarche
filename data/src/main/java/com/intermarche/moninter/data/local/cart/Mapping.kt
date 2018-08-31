@@ -66,7 +66,6 @@ internal fun ShoppingCartItemDao.ProductWithQuantity.toCartItem(): ShoppingCart.
                                     acceptsSubstitution = acceptsSubstitution)
 }
 
-// ShoppingCart.Item
 internal fun ShoppingCart.Item.toShoppingCartItemEntity(): ShoppingCartItemEntity {
     return ShoppingCartItemEntity(product.ean13, quantityIncrementCount, acceptsSubstitution)
 }
@@ -98,12 +97,6 @@ internal fun ShoppingCartEventRepository.Event.toEventEntity(): ShoppingCartEven
     }
 }
 
-/*
-internal fun ShoppingCartEventEntity.toEvent(): ShoppingCartEventRepository.Event {
-    return ShoppingCartEventRepository.Event(productId, productPrivateData, quantityDiff, needsValorization, date)
-}
-*/
-
 internal fun ShoppingCartEventEntity.toEvent(): ShoppingCartEventRepository.Event {
     return if (quantityDiff == CART_SUBSTITUTION_DIFF_VALUE) {
         ShoppingCartEventRepository.Event.SubstitutionEvent(productId = productId,
@@ -120,49 +113,3 @@ internal fun ShoppingCartEventEntity.toEvent(): ShoppingCartEventRepository.Even
                                                     date = date)
     }
 }
-
-/*
-// ShoppingCartEventRepository.Event
-internal fun ShoppingCartEventRepository.Event.CartEvent.toEventEntity(): ShoppingCartEventEntity {
-    return ShoppingCartEventEntity(productId = productId,
-                                   productPrivateData = productPrivateData,
-                                   quantityDiff = quantityDiff,
-                                   date = date,
-                                   needsValorization = needsValorization)
-}
-
-
-// ShoppingCartEventRepository.Event
-internal fun ShoppingCartEventRepository.Event.SubstitutionEvent.toEventEntity(): ShoppingCartEventEntity {
-    return ShoppingCartEventEntity(productId = productId,
-                                   productPrivateData = productPrivateData,
-                                   acceptsSubstitution = acceptsSubstitution,
-                                   date = date,
-                                   needsValorization = needsValorization)
-}
-
-// ShoppingCartEventRepository.Event
-internal fun ShoppingCartEventRepository.Event.toEventEntity(): ShoppingCartEventEntity {
-    return ShoppingCartEventEntity(productId, productPrivateData, quantityDiff, date, needsValorization)
-    return when(this) {
-        is ShoppingCartEventRepository.Event.CartEvent -> ShoppingCartEventEntity(productId = productId,
-                                                                                  productPrivateData = productPrivateData,
-                                                                                  quantityDiff = quantityDiff,
-                                                                                  date = date,
-                                                                                  needsValorization = needsValorization)
-        is ShoppingCartEventRepository.Event.SubstitutionEvent -> ShoppingCartEventEntity(productId = productId,
-                                                                                          productPrivateData = productPrivateData,
-                                                                                          acceptsSubstitution = acceptsSubstitution,
-                                                                                          date = date,
-                                                                                          needsValorization = needsValorization)
-        is ShoppingCartEventRepository.Event.CartSubstitutionEvent -> ShoppingCartEventEntity(productId = productId,
-                                                                                              productPrivateData = productPrivateData,
-                                                                                              quantityDiff = quantityDiff,
-                                                                                              date = date,
-                                                                                              needsValorization = needsValorization)
-
-    }
-}
-
-
-*/

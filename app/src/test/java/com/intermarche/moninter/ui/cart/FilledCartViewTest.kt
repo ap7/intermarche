@@ -52,7 +52,7 @@ class FilledCartViewTest {
                           itemCount = "12",
                           items = cartItems,
                           benefits = null,
-                          uiSubstitution = null)
+                          uiSubstitution = UiSubstitution(true, 2))
         val universes = listOf(UiUniverse(100, "nom1"),
                                UiUniverse(101, "nom2"),
                                UiUniverse(102, "nom3"))
@@ -97,7 +97,7 @@ class FilledCartViewTest {
                           itemCount = "12",
                           items = cartItems,
                           benefits = null,
-                          uiSubstitution = null)
+                          uiSubstitution = UiSubstitution(true, 2))
         val universes = listOf(
                 // =========!!! Universe 100 is missing !!! ==========
                 UiUniverse(101, "nom2"),
@@ -129,7 +129,7 @@ class FilledCartViewTest {
                           itemCount = "12",
                           items = emptyList(),
                           benefits = benefits,
-                          uiSubstitution = null)
+                          uiSubstitution = UiSubstitution(true, 2))
         // When
         val processedItems = processList(cart, emptyList(), context)
         // Then
@@ -144,7 +144,7 @@ class FilledCartViewTest {
                           itemCount = "12",
                           items = emptyList(),
                           benefits = null,
-                          uiSubstitution = null)
+                          uiSubstitution = UiSubstitution(true, 2))
         // When
         val processedItems = processList(cart, emptyList(), context)
         // Then

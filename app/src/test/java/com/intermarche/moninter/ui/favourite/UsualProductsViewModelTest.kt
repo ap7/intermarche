@@ -21,6 +21,8 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.favourite.UsualProductsViewModel.UsualProductsListener
+import com.intermarche.moninter.ui.shared.viewmodel.ProductHeaderViewModel
+import com.intermarche.moninter.ui.shared.viewmodel.TutorialViewModel
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model.FilledCart
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
@@ -108,8 +110,8 @@ class UsualProductsViewModelTest {
 
         //then
         assertThat(viewModel.productsViewModel).hasSize(2)
-        assertThat(viewModel.productsViewModel[0]).isInstanceOf(UsualProductHeaderViewModel::class.java)
-        assertThat((viewModel.productsViewModel[0] as UsualProductHeaderViewModel).title).isEqualTo("promotions (1)")
+        assertThat(viewModel.productsViewModel[0]).isInstanceOf(ProductHeaderViewModel::class.java)
+        assertThat((viewModel.productsViewModel[0] as ProductHeaderViewModel).title).isEqualTo("promotions (1)")
     }
 
     @Test
@@ -303,7 +305,7 @@ class UsualProductsViewModelTest {
         viewModel.initContent()
 
         // Then
-        assertThat(viewModel.productsViewModel[0]).isInstanceOf(UsualProductTutorialViewModel::class.java)
+        assertThat(viewModel.productsViewModel[0]).isInstanceOf(TutorialViewModel::class.java)
     }
 
     @Test
@@ -312,10 +314,10 @@ class UsualProductsViewModelTest {
         given(productLocalPreferences.userHasClosedUsualProductsTutorial).willReturn(false)
         viewModel.initContent()
         val tutorial = viewModel.productsViewModel[0]
-        assertThat(tutorial).isInstanceOf(UsualProductTutorialViewModel::class.java)
+        assertThat(tutorial).isInstanceOf(TutorialViewModel::class.java)
 
         // When
-        (tutorial as UsualProductTutorialViewModel).onDismiss()
+        (tutorial as TutorialViewModel).onDismiss()
 
         // Then
         assertThat(viewModel.productsViewModel).doesNotContain(tutorial)

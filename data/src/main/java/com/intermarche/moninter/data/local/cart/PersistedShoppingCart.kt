@@ -46,7 +46,7 @@ class PersistedShoppingCart(private val shoppingCart: ShoppingCart,
         }
     }
 
-    override fun onProductsUpdated(oldToNewItems: Collection<Pair<Item, Item>>, date: LocalDateTime) {
+    override fun onProductsUpdated(oldToNewItems: Collection<Pair<Item, Item>>) {
         executor.execute {
             oldToNewItems.also { it ->
                 val newItems = it.map { it.second }

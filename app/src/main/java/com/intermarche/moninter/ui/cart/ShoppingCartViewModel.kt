@@ -64,8 +64,8 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
                                             androidResources,
                                             userHasLoyaltyCard = isUserSignedIn &&
                                                     userProfile.hasLoyaltyCard(),
-                                            acceptsSubstitution = isUserSignedIn &&
-                                                    shoppingCart.products.substitutables.any { it.acceptsSubstitution }),
+                                            acceptsSubstitution = shoppingCart.products.substitutables.any { it.acceptsSubstitution },
+                                            isUserSignedIn = isUserSignedIn),
                       universes.map { it.toUiUniverse() },
                       eCommerceStatus)
     }

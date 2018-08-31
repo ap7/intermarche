@@ -8,6 +8,8 @@ import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository.Event
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer.ShoppingCartEvent
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.utils.ZONE_ID_PARIS
+import org.threeten.bp.Clock
 import org.threeten.bp.LocalDateTime
 import timber.log.Timber
 
@@ -15,7 +17,9 @@ class SyncedShoppingCart(private val shoppingCart: ShoppingCart,
                          networkInfoStream: NetworkInfoStream,
                          private val syncer: ShoppingCartSyncer,
                          private val userProfile: UserProfile,
-                         private val lifecycleSyncer: AppLifecycleSyncer) : ShoppingCart by shoppingCart, OnShoppingCartChangeListener {
+                         private val lifecycleSyncer: AppLifecycleSyncer,
+                         private val clock: Clock = Clock.system(ZONE_ID_PARIS)) : ShoppingCart by shoppingCart,
+        OnShoppingCartChangeListener {
 
     private var needsValorization: Boolean = false
 
@@ -63,7 +67,9 @@ class SyncedShoppingCart(private val shoppingCart: ShoppingCart,
 
     override fun onProductUpdated(product: Product, previousQuantity: Int, newQuantity: Int) {
         val item = get(product.ean13)
-        syncEvent(product, newQuantity - previousQuantity, item?.acceptsSubstitution ?: product.isSubstitutable)
+        syncEvent(product,
+                  newQuantity - previousQuantity,
+                  item?.acceptsSubstitution ?: product.isSubstitutable)
     }
 
     override fun onClear() {
@@ -81,8 +87,8 @@ class SyncedShoppingCart(private val shoppingCart: ShoppingCart,
         //Do nothing since this is called right after sync
     }
 
-    override fun onProductsUpdated(oldToNewItems: Collection<Pair<Item, Item>>, date: LocalDateTime) {
-        syncEvents(oldToNewItems, date)
+    override fun onProductsUpdated(oldToNewItems: Collection<Pair<Item, Item>>) {
+        syncEvents(oldToNewItems)
     }
 
     override fun onSubstitutionStatusUpdate(items: Collection<Item>) {
@@ -98,19 +104,20 @@ class SyncedShoppingCart(private val shoppingCart: ShoppingCart,
                                     productPrivateData = product.privateData,
                                     quantityDiff = quantity,
                                     acceptsSubstitution = acceptsSubstitution,
-                                    needsValorization = needsValorization)
+                                    needsValorization = needsValorization,
+                                    date = LocalDateTime.now(clock))
         needsValorization = false
         syncer.newShoppingCartEvent(ShoppingCartEvent(event))
     }
 
-    private fun syncEvents(oldToNewItems: Collection<Pair<Item, Item>>, date: LocalDateTime) {
+    private fun syncEvents(oldToNewItems: Collection<Pair<Item, Item>>) {
         val items = oldToNewItems.map { (old, new) ->
             ShoppingCartEvent(Event.CartEvent(productId = new.product.ean13,
                                               productPrivateData = new.product.privateData,
                                               quantityDiff = new.quantityIncrementCount - old.quantityIncrementCount,
                                               needsValorization = needsValorization,
                                               acceptsSubstitution = new.acceptsSubstitution,
-                                              date = date))
+                                              date = LocalDateTime.now(clock)))
 
         }
         needsValorization = false
@@ -120,9 +127,10 @@ class SyncedShoppingCart(private val shoppingCart: ShoppingCart,
     private fun syncSubstitutionEvents(items: Collection<Item>) {
         syncer.newShoppingCartEvents(items.map {
             ShoppingCartEvent(Event.SubstitutionEvent(productId = it.product.ean13,
-                                                      needsValorization = true,
+                                                      needsValorization = needsValorization,
                                                       productPrivateData = it.product.privateData,
-                                                      acceptsSubstitution = it.acceptsSubstitution))
+                                                      acceptsSubstitution = it.acceptsSubstitution,
+                                                      date = LocalDateTime.now(clock)))
         })
     }
 }

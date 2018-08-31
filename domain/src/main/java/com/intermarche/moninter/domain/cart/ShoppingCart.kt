@@ -64,7 +64,7 @@ interface ShoppingCart : Iterable<Item> {
         fun onProductUpdated(product: Product, previousQuantity: Int, newQuantity: Int)
         fun onClear()
         fun onReset(items: Collection<Item>)
-        fun onProductsUpdated(oldToNewItems: Collection<Pair<Item, Item>>, date: LocalDateTime = LocalDateTime.now())
+        fun onProductsUpdated(oldToNewItems: Collection<Pair<Item, Item>>)
         fun onSubstitutionStatusUpdate(items: Collection<Item>)
     }
 

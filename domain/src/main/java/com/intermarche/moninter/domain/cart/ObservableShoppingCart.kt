@@ -5,7 +5,6 @@ import com.intermarche.moninter.domain.cart.ShoppingCart.OnShoppingCartChangeLis
 import com.intermarche.moninter.domain.product.Product
 import io.reactivex.Observable
 import io.reactivex.ObservableEmitter
-import org.threeten.bp.LocalDateTime
 
 class ObservableShoppingCart(private val shoppingCart: ShoppingCart) : ShoppingCart by shoppingCart {
 
@@ -24,11 +23,19 @@ class ObservableShoppingCart(private val shoppingCart: ShoppingCart) : ShoppingC
     fun observe(): Observable<ShoppingCartModel> {
         return Observable.create<ShoppingCartModel> { emitter ->
             val listener = object : OnShoppingCartChangeListener {
-                override fun onProductAdded(product: Product, quantity: Int) = emitNewState(emitter)
-                override fun onProductUpdated(product: Product, previousQuantity: Int, newQuantity: Int) = emitNewState(emitter)
+                override fun onProductAdded(product: Product,
+                                            quantity: Int) = emitNewState(emitter)
+
+                override fun onProductUpdated(product: Product,
+                                              previousQuantity: Int,
+                                              newQuantity: Int) = emitNewState(emitter)
+
                 override fun onClear() = emitNewState(emitter)
+
                 override fun onReset(items: Collection<Item>) = emitNewState(emitter)
-                override fun onProductsUpdated(oldToNewItems: Collection<Pair<Item, Item>>, date: LocalDateTime) = emitNewState(emitter)
+
+                override fun onProductsUpdated(oldToNewItems: Collection<Pair<Item, Item>>) = emitNewState(emitter)
+
                 override fun onSubstitutionStatusUpdate(items: Collection<Item>) = emitNewState(emitter)
             }
             emitNewState(emitter)

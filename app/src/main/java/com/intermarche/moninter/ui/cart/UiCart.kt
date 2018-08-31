@@ -29,7 +29,7 @@ data class UiCart(val price: String,
                   val itemCount: String,
                   val items: Collection<UiCartItem>,
                   val benefits: UiBenefits?,
-                  val uiSubstitution: UiSubstitution)
+                  val uiSubstitution: UiSubstitution?)
 
 data class UiCartItem(val cartItem: Item,
                       val id: String,
@@ -71,14 +71,15 @@ fun ShoppingCartModel.toUiCart(locale: Locale,
                                currency: Currency,
                                resources: AndroidResources,
                                userHasLoyaltyCard: Boolean,
-                               acceptsSubstitution: Boolean) = UiCart(PriceFormatter.format(locale, currency, price),
-                                                                      resources.getPluralString(R.plurals.shopping_cart_item_count, itemCount, itemCount),
-                                                                      products.map { it.toUiCartItem(locale, currency, resources) },
-                                                                      toUiBenefits(locale, currency, userHasLoyaltyCard),
-                                                                      UiSubstitution(acceptsSubstitution,
-                                                                                     products.substitutables.count { it.acceptsSubstitution })
+                               acceptsSubstitution: Boolean,
+                               isUserSignedIn: Boolean) = UiCart(price = PriceFormatter.format(locale, currency, price),
+                                                                 itemCount = resources.getPluralString(R.plurals.shopping_cart_item_count, itemCount, itemCount),
+                                                                 items = products.map { it.toUiCartItem(locale, currency, resources) },
+                                                                 benefits = toUiBenefits(locale, currency, userHasLoyaltyCard),
+                                                                 uiSubstitution = if (isUserSignedIn) UiSubstitution(acceptsSubstitution,
+                                                                                                                     products.substitutables.count { it.acceptsSubstitution }
+                                                                 ) else null)
 
-)
 
 fun ShoppingCartModel.toUiBenefits(locale: Locale,
                                    currency: Currency,

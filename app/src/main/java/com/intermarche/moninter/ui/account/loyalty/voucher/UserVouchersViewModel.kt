@@ -10,6 +10,7 @@ import android.databinding.ObservableBoolean
 import android.databinding.ObservableField
 import android.support.v7.widget.GridLayoutManager
 import android.support.v7.widget.GridLayoutManager.SpanSizeLookup
+import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVoucher
@@ -149,7 +150,7 @@ class UserVouchersViewModel(private val userVouchersInteractor: GetUserVouchersI
 
 
     interface UserVouchersListener {
-        fun onShowDetails(voucher: DownloadableVoucher)
+        fun onShowDetails(voucher: DownloadableVoucher, voucherView: View)
 
         //TODO onloadSuccress
         //TODO onError
@@ -250,8 +251,8 @@ class UserVouchersViewModel(private val userVouchersInteractor: GetUserVouchersI
         }
     }
 
-    private fun onItemClickListener(voucher: DownloadableVoucher) {
-        listener?.onShowDetails(voucher)
+    private fun onItemClickListener(voucher: DownloadableVoucher, voucherItemView: View) {
+        listener?.onShowDetails(voucher, voucherItemView)
     }
 
     private fun onError(throwable: Throwable) {

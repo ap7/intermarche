@@ -8,14 +8,13 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVoucher
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
-import com.intermarche.moninter.utils.ObservableViewModel
 import com.intermarche.moninter.utils.PriceFormatter
 import java.util.Locale
 
 class VoucherAvailableItemViewModel(val item: DownloadableVoucher,
                                     val canBeAdded: Boolean,
                                     private val onItemSelectionChange: ((DownloadableVoucher, Boolean) -> Boolean)? = null,
-                                    private val onItemClick: ((DownloadableVoucher) -> Unit)? = null,
+                                    private val onItemClick: ((DownloadableVoucher, View) -> Unit)? = null,
                                     override val layout: Int = R.layout.voucher_available_item,
                                     override val variable: Int = BR.model) : AutobindedViewModel, BaseObservable() {
     val imageUrl = item.thumbnailUrl
@@ -34,7 +33,9 @@ class VoucherAvailableItemViewModel(val item: DownloadableVoucher,
 
     fun onVoucherDetailOpen(view: View) {
 
-        onItemClick?.invoke(item)
+        onItemClick?.invoke(item, view)
     }
+
+    fun transitionName(baseName: String)= "${baseName}_${item.id}"
 
 }

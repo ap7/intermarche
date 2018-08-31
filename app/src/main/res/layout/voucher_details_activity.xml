@@ -20,24 +20,19 @@
 
         <android.support.design.widget.AppBarLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-
-            >
+            android:layout_height="wrap_content">
 
             <android.support.v7.widget.Toolbar
                 android:id="@id/toolbar"
                 android:layout_width="match_parent"
                 android:layout_height="?android:attr/actionBarSize"
-                android:transitionName="@string/shared_elt_toolbar"
-
-                />
+                android:transitionName="@string/shared_elt_toolbar"/>
         </android.support.design.widget.AppBarLayout>
 
         <android.support.v4.widget.NestedScrollView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            app:layout_behavior="@string/appbar_scrolling_view_behavior"
-            >
+            app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
             <LinearLayout android:layout_width="match_parent"
                           android:layout_height="wrap_content"
@@ -51,6 +46,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/value_168dp"
                     android:contentDescription="@{model.label}"
+                    android:transitionName="@string/shared_elt_loyalty_voucher_img"
                     tools:src="@drawable/ic_product_no_visual"/>
 
                 <TextView
@@ -63,6 +59,7 @@
                     android:layout_marginRight="@dimen/value_16dp"
                     android:layout_marginTop="@dimen/value_8dp"
                     android:text="@{model.label}"
+                    android:transitionName="@string/shared_elt_loyalty_voucher_label"
                     tools:text="Label"/>
 
                 <TextView
@@ -90,6 +87,7 @@
                     android:layout_marginLeft="@dimen/value_16dp"
                     android:layout_marginRight="@dimen/value_16dp"
                     android:layout_marginTop="@dimen/value_8dp"
+                    android:transitionName="@string/shared_elt_loyalty_voucher_price"
                     android:text="@{model.amount}"
                     tools:text="0,80€"/>
 
@@ -100,8 +98,7 @@
                     android:layout_marginBottom="@dimen/value_8dp"
                     android:layout_marginLeft="@dimen/value_16dp"
                     android:layout_marginRight="@dimen/value_16dp"
-                    android:text="@string/voucher_in_card_advantages"
-                    />
+                    android:text="@string/voucher_in_card_advantages"/>
 
                 <View
                     android:layout_width="match_parent"
@@ -109,10 +106,7 @@
                     android:background="@color/grey_border"/>
 
             </LinearLayout>
-
         </android.support.v4.widget.NestedScrollView>
-
-
     </android.support.design.widget.CoordinatorLayout>
 
 </layout>

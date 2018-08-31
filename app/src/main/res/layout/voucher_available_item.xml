@@ -22,14 +22,14 @@
         <ImageView
             android:id="@+id/voucher_item_image"
             imageUrl="@{model.imageUrl}"
+            android:transitionName="@{model.transitionName(@string/shared_elt_loyalty_voucher_img)}"
             android:layout_width="0dp"
             android:layout_height="100dp"
             android:importantForAccessibility="no"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            tools:src="@drawable/ic_product_no_visual"
-            />
+            tools:src="@drawable/ic_product_no_visual" />
 
         <TextView
             android:id="@+id/voucher_item_label"
@@ -39,6 +39,7 @@
             android:lines="2"
             android:maxLines="2"
             android:text="@{model.name}"
+            android:transitionName="@{model.transitionName(@string/shared_elt_loyalty_voucher_label)}"
             app:layout_constraintTop_toBottomOf="@+id/voucher_item_image"
             tools:text="Père Dodu crousty Croc'fromage"/>
 
@@ -50,8 +51,7 @@
             android:layout_marginTop="@dimen/value_4dp"
             android:checked="@={model.selected}"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/voucher_item_label"
-            />
+            app:layout_constraintTop_toBottomOf="@+id/voucher_item_label" />
 
         <TextView
             android:id="@+id/voucher_price"
@@ -59,12 +59,12 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:text="@{model.price}"
+            android:transitionName="@{model.transitionName(@string/shared_elt_loyalty_voucher_price)}"
             app:layout_constraintEnd_toStartOf="@+id/voucher_select_toggler"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="@+id/voucher_select_toggler"
             app:layout_constraintVertical_chainStyle="packed"
-            tools:text="1,20€"
-            />
+            tools:text="1,20€"/>
 
         <TextView
             style="@style/TextAppearance.AppCompat.Caption"
@@ -74,8 +74,7 @@
             app:layout_constraintBottom_toBottomOf="@+id/voucher_select_toggler"
             app:layout_constraintEnd_toStartOf="@+id/voucher_select_toggler"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/voucher_price"
-            />
+            app:layout_constraintTop_toBottomOf="@+id/voucher_price"/>
 
     </android.support.constraint.ConstraintLayout>
 

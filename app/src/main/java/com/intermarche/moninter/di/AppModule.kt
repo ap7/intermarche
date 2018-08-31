@@ -93,6 +93,7 @@ import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.tools.log.RemoteLogger
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.voucher.UserVouchersViewModelFactory
+import com.intermarche.moninter.ui.account.loyalty.voucher.VoucherDetailsViewModelFactory
 import com.intermarche.moninter.ui.account.management.AccountBetaQuestionsViewModelFactory
 import com.intermarche.moninter.ui.account.management.AccountOrdersViewModelFactory
 import com.intermarche.moninter.ui.account.management.AccountViewModel
@@ -667,5 +668,11 @@ class AppModule(private val application: Application) {
     @Singleton
     fun provideVouchersViewModelFactory(getUserVouchersInteractor: GetUserVouchersInteractor, submitUserVouchersInteractor: SubmitUserVouchersInteractor): UserVouchersViewModelFactory {
         return UserVouchersViewModelFactory(getUserVouchersInteractor, submitUserVouchersInteractor)
+    }
+
+    @Provides
+    @Singleton
+    fun provideVoucherDetailsViewModelFactory(): VoucherDetailsViewModelFactory {
+        return VoucherDetailsViewModelFactory()
     }
 }

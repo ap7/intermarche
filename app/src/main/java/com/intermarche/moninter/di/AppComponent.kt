@@ -9,6 +9,8 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyDeleteActivity
 import com.intermarche.moninter.ui.account.loyalty.voucher.AvailableVouchersFragment
 import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
 import com.intermarche.moninter.ui.account.loyalty.voucher.LoadedVouchersFragment
+import com.intermarche.moninter.ui.account.loyalty.voucher.VoucherDetailsActivity
+import com.intermarche.moninter.ui.account.loyalty.voucher.VoucherDetailsViewModel
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountAuthenticationActivity
 import com.intermarche.moninter.ui.account.management.AccountBetaActivity
@@ -110,6 +112,7 @@ interface AppComponent {
     fun inject(fragment: AvailableVouchersFragment)
     fun inject(fragment: LoadedVouchersFragment)
     fun inject(activity: DownloadableVouchersActivity)
+    fun inject(activity: VoucherDetailsActivity)
 
     fun inject(appInitializer: MonInterApplication.AppInitializer)
 }

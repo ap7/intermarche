@@ -30,5 +30,9 @@
     <string name="shared_elt_toolbar" translatable="false">shared_elt_toolbar</string>
     <string name="shared_elt_collector" translatable="false">shared_elt_collector</string>
 
+    <string name="shared_elt_loyalty_voucher_img" translatable="false">shared_elt_loyalty_voucher_img</string>
+    <string name="shared_elt_loyalty_voucher_label" translatable="false">shared_elt_loyalty_voucher_label</string>
+    <string name="shared_elt_loyalty_voucher_price" translatable="false">shared_elt_loyalty_voucher_price</string>
+
     <item name="glide_tag" type="id"/>
 </resources>

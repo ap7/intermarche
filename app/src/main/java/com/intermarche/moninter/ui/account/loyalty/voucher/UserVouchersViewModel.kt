@@ -10,6 +10,7 @@ import android.databinding.ObservableBoolean
 import android.databinding.ObservableField
 import android.support.v7.widget.GridLayoutManager
 import android.support.v7.widget.GridLayoutManager.SpanSizeLookup
+import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVoucher
@@ -143,6 +144,22 @@ class UserVouchersViewModel(private val userVouchersInteractor: GetUserVouchersI
 
 
     /* ****************************************
+     * Listener
+     * ****************************************/
+    var listener: UserVouchersListener? = null
+
+
+    interface UserVouchersListener {
+        fun onShowDetails(voucher: DownloadableVoucher, voucherView: View)
+
+        //TODO onloadSuccress
+        //TODO onError
+        //TODO OnTooManyOffersSelected
+        //Transforms the publishSubject in listeners
+    }
+
+
+    /* ****************************************
      * Lifecycle
      * ****************************************/
 
@@ -190,7 +207,8 @@ class UserVouchersViewModel(private val userVouchersInteractor: GetUserVouchersI
             )
             else -> availableContents.addAll(
                     vouchers.available.map {
-                        VoucherAvailableItemViewModel(it, true, ::onItemSelectChanged).apply {
+                        VoucherAvailableItemViewModel(it, true, ::onItemSelectChanged, ::onItemClickListener).apply {
+
                             selected = preloaded.contains(it)
                         }
                     }
@@ -214,7 +232,7 @@ class UserVouchersViewModel(private val userVouchersInteractor: GetUserVouchersI
             loadedContents.add(loadedHeader)
 
             loadedContents.addAll(
-                    vouchers.loaded.map { VoucherAvailableItemViewModel(it, false) }
+                    vouchers.loaded.map { VoucherAvailableItemViewModel(it, false, onItemClick = ::onItemClickListener) }
             )
         }
     }
@@ -231,6 +249,10 @@ class UserVouchersViewModel(private val userVouchersInteractor: GetUserVouchersI
             loadedCountViewModel.unload(item)
             true
         }
+    }
+
+    private fun onItemClickListener(voucher: DownloadableVoucher, voucherItemView: View) {
+        listener?.onShowDetails(voucher, voucherItemView)
     }
 
     private fun onError(throwable: Throwable) {

@@ -6,13 +6,17 @@ import android.databinding.DataBindingUtil
 import android.os.Bundle
 import android.support.design.widget.TabLayout.OnTabSelectedListener
 import android.support.design.widget.TabLayout.Tab
+import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.VouchersActivityBinding
+import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVoucher
 import com.intermarche.moninter.domain.loyalty.voucher.PartialLoadException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.account.loyalty.voucher.UserVouchersViewModel.UserVouchersListener
 import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
@@ -100,11 +104,13 @@ class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity) {
                         setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
                     }
                 }
+        viewModel.listener = listener
     }
 
     override fun onStop() {
         super.onStop()
         compositeDisposable.clear()
+        viewModel.listener = null
     }
 
     /* *********************************************
@@ -173,5 +179,18 @@ class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity) {
         onBackPressed()
         return true
     }
+
+    /* ************************************
+     * Details
+     * ************************************/
+    val listener = object : UserVouchersListener {
+
+        override fun onShowDetails(voucher: DownloadableVoucher, voucherView: View) {
+            val activityOptions = VoucherDetailsActivity.makeTransitionAnimations(this@DownloadableVouchersActivity, voucherView, toolbar!!)
+            this@DownloadableVouchersActivity.window.applyDefaultTransitions()
+            startActivity(VoucherDetailsActivity.createIntent(this@DownloadableVouchersActivity, voucher), activityOptions.toBundle())
+        }
+    }
+
 
 }

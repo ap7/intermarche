@@ -30,6 +30,13 @@
             android:layout_height="0dp"
             android:layout_weight="1"
             />
+
+        <!-- Footer : validate and load available items -->
+        <include
+            layout="@layout/voucher_preloaded_items"
+            bind:model="@{model}"
+            />
+
     </LinearLayout>
 
 </layout>

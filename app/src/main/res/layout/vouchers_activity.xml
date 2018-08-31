@@ -51,7 +51,7 @@
             android:id="@+id/fragment_placeholder"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            app:layout_behavior="@string/appbar_scrolling_view_behavior"
+            app:layout_behavior="com.intermarche.moninter.ui.utils.behavior.ScrollingWithFooterBehavior"
             />
 
         <!-- Error state -->
@@ -75,18 +75,6 @@
                 android:layout_gravity="center"
                 />
         </FrameLayout>
-
-        <!-- Footer : validate and load available items -->
-        <include
-            layout="@layout/voucher_preloaded_items"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:layout_anchor="@+id/fragment_placeholder"
-            app:layout_anchorGravity="bottom"
-            app:layout_behavior="@string/bottom_sheet_behavior"
-            bind:model="@{model}"
-            />
-
 
     </android.support.design.widget.CoordinatorLayout>
 </layout>

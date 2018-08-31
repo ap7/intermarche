@@ -300,7 +300,7 @@ class UserVouchersViewModelTest {
         availableItems[1].selected = true // Should succeed
 
         // Then 2
-        verify(listener, once()).onTooManyOffersSelected()
+        verify(listener, never()).onTooManyOffersSelected()
         assertThat(availableItems[0].selected).isTrue()
         assertThat(availableItems[1].selected).isTrue()
         assertThat(availableItems[2].selected).isFalse()

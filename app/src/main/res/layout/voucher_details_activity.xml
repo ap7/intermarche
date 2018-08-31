@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.account.loyalty.voucher.VoucherDetailsViewModel"/>
+    </data>
+
+
+    <android.support.design.widget.CoordinatorLayout
+        android:id="@+id/voucher_details_activity"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+
+        <android.support.design.widget.AppBarLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+
+            >
+
+            <android.support.v7.widget.Toolbar
+                android:id="@id/toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="?android:attr/actionBarSize"
+                android:transitionName="@string/shared_elt_toolbar"
+
+                />
+        </android.support.design.widget.AppBarLayout>
+
+        <android.support.v4.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior"
+            >
+
+            <LinearLayout android:layout_width="match_parent"
+                          android:layout_height="wrap_content"
+                          android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/voucher_details_image"
+                    imageUrl="@{model.imageUrl}"
+                    onError="@{@drawable/ic_product_detail_no_visual}"
+                    placeholder="@{@drawable/ic_product_detail_no_visual}"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/value_168dp"
+                    android:contentDescription="@{model.label}"
+                    tools:src="@drawable/ic_product_no_visual"/>
+
+                <TextView
+                    android:id="@+id/voucher_details_label"
+                    style="@style/AppTheme.TextAppearance.Title.H3"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/value_8dp"
+                    android:layout_marginLeft="@dimen/value_16dp"
+                    android:layout_marginRight="@dimen/value_16dp"
+                    android:layout_marginTop="@dimen/value_8dp"
+                    android:text="@{model.label}"
+                    tools:text="Label"/>
+
+                <TextView
+                    android:id="@+id/voucher_details_description"
+                    style="@style/AppTheme.TextAppearance.Black"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/value_16dp"
+                    android:layout_marginLeft="@dimen/value_16dp"
+                    android:layout_marginRight="@dimen/value_16dp"
+                    android:layout_marginTop="@dimen/value_8dp"
+                    android:text="@{model.description}"
+                    tools:text="LTC ITM UAT NOV à valoir sur l'achat d'un paquet de pains au chocolat Pasquier x8 360g 996000000404"/>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@android:color/darker_gray"/>
+
+                <TextView
+                    android:id="@+id/voucher_details_amount"
+                    style="@style/AppTheme.TextAppearance.price"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="@dimen/value_16dp"
+                    android:layout_marginRight="@dimen/value_16dp"
+                    android:layout_marginTop="@dimen/value_8dp"
+                    android:text="@{model.amount}"
+                    tools:text="0,80€"/>
+
+                <TextView
+                    style="@style/TextAppearance.AppCompat.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/value_8dp"
+                    android:layout_marginLeft="@dimen/value_16dp"
+                    android:layout_marginRight="@dimen/value_16dp"
+                    android:text="@string/voucher_in_card_advantages"
+                    />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/grey_border"/>
+
+            </LinearLayout>
+
+        </android.support.v4.widget.NestedScrollView>
+
+
+    </android.support.design.widget.CoordinatorLayout>
+
+</layout>

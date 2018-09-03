@@ -39,3 +39,6 @@
 -keep interface org.parceler.Parcel
 -keep @org.parceler.Parcel class * { *; }
 -keep class **$$Parcelable { *; }
+
+######### Local behavior class
+-keep class com.intermarche.moninter.ui.utils.behavior.* { *; }

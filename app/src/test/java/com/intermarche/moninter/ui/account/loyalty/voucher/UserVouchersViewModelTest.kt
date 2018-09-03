@@ -10,16 +10,21 @@ import com.intermarche.moninter.domain.loyalty.voucher.SubmitUserVouchersInterac
 import com.intermarche.moninter.domain.loyalty.voucher.maxLoadedVouchers
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.ui.account.loyalty.voucher.UserVouchersViewModel.UserVouchersListener
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.inOrder
+import com.intermarche.moninter.utils.mock
+import com.intermarche.moninter.utils.once
 import io.reactivex.Completable
 import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
+import org.mockito.Mockito.never
+import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
 import org.threeten.bp.ZonedDateTime
 
@@ -184,8 +189,9 @@ class UserVouchersViewModelTest {
                         available = (6..15).map { voucher(id = it.toString()) },
                         loaded = (1..5).map { voucher(id = it.toString()) }
                 )))
+        val listener = mock<UserVouchersListener>()
+        viewModel.listener = listener
         viewModel.fetchUserVouchers()
-        val successes = viewModel.onLoadSuccess.test()
 
         // When
         val firstItem = viewModel.availableContents.first { it is VoucherAvailableItemViewModel } as VoucherAvailableItemViewModel
@@ -198,7 +204,7 @@ class UserVouchersViewModelTest {
             verify(submitUserVouchersInteractor).loadVouchers(any())
             verify(getUserVouchersInteractor).getUserVouchers()
         }
-        successes.assertValueCount(1)
+        verify(listener, once()).onloadSuccess()
         assertThat(viewModel.loadedCountViewModel.preLoadedCount).isEqualTo(0)
         assertThat(viewModel.loadedCountViewModel.ongoingLoadedCount).isEqualTo(5)
     }
@@ -240,8 +246,9 @@ class UserVouchersViewModelTest {
                         available = available,
                         loaded = loaded
                 )))
+        val listener = mock<UserVouchersListener>()
+        viewModel.listener = listener
         viewModel.fetchUserVouchers()
-        val tooManyEvents = viewModel.onTooManyOffersSelected.test()
 
         // When 1
         val availableItems = viewModel.availableContents.filter { it is VoucherAvailableItemViewModel }.map { it as VoucherAvailableItemViewModel }
@@ -251,13 +258,13 @@ class UserVouchersViewModelTest {
         availableItems[1].selected = true
 
         // Then 1
-        tooManyEvents.assertValueCount(0)
+        verify(listener, never()).onTooManyOffersSelected()
 
         // When 2
         availableItems[2].selected = true // Should fail
 
         // Then 2
-        tooManyEvents.assertValueCount(1)
+        verify(listener, once()).onTooManyOffersSelected()
         assertThat(availableItems[0].selected).isTrue()
         assertThat(availableItems[1].selected).isTrue()
         assertThat(availableItems[2].selected).isFalse()
@@ -274,8 +281,9 @@ class UserVouchersViewModelTest {
                         available = available,
                         loaded = loaded
                 )))
+        val listener = mock<UserVouchersListener>()
+        viewModel.listener = listener
         viewModel.fetchUserVouchers()
-        val tooManyEvents = viewModel.onTooManyOffersSelected.test()
 
         // When 1
         val availableItems = viewModel.availableContents.filter { it is VoucherAvailableItemViewModel }.map { it as VoucherAvailableItemViewModel }
@@ -285,13 +293,14 @@ class UserVouchersViewModelTest {
         availableItems[1].selected = true
 
         // Then 1
-        tooManyEvents.assertValueCount(0)
+        verify(listener, never()).onTooManyOffersSelected()
+
 
         // When 2
         availableItems[1].selected = true // Should succeed
 
         // Then 2
-        tooManyEvents.assertValueCount(0)
+        verify(listener, never()).onTooManyOffersSelected()
         assertThat(availableItems[0].selected).isTrue()
         assertThat(availableItems[1].selected).isTrue()
         assertThat(availableItems[2].selected).isFalse()

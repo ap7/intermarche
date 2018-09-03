@@ -28,6 +28,20 @@
             />
 
         <TextView
+            android:id="@+id/preloaded_offers_count"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            style="@style/AppTheme.TextAppearance.VoucherBenefit.Preloaded"
+            tools:text="@string/voucher_preloaded_count"
+            app:layout_constraintStart_toEndOf="@+id/loaded_offers_count"
+            android:layout_marginStart="@dimen/value_4dp"
+            app:layout_constraintBottom_toBottomOf="@+id/loaded_offers_count"
+            app:layout_constraintTop_toTopOf="parent"
+            visible="@{model.preLoadedCount > 0}"
+            android:text="@{@string/voucher_preloaded_count(model.preLoadedCount)}"
+            />
+
+        <TextView
             android:id="@+id/loaded_offers_max"
             visible="@{!model.full}"
             android:layout_width="wrap_content"

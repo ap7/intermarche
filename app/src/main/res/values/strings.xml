@@ -1048,6 +1048,7 @@ VOTRE CARTE</item>
     <string name="voucher_preloaded_warning">Attention !</string>
     <string name="voucher_preloaded_warning_info">Vous n\'avez pas chargé l\'offre sélectionnée sur votre carte de fidélité</string>
     <string name="voucher_preloaded_warning_ignore">Ne pas charger et sortir</string>
+    <string name="voucher_preloaded_count">(+%1$d)</string>
     <plurals name="voucher_loaded_offers_count">
         <item quantity="one">%1$d offre téléchargée</item>
         <item quantity="other">%1$d offres téléchargées</item>

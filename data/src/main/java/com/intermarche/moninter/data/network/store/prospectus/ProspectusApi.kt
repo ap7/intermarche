@@ -7,5 +7,11 @@ import retrofit2.http.Path
 interface ProspectusApi {
 
     @GET("services/1ecfe476d4d17baf30175f1d0647b3e3ec824672/catalog_shop/{storeId}")
-    fun getProspectuses(@Path("storeId") version: Int): Single<ProspectusResponseJson>
+    fun getProspectuses(@Path("storeId") version: Int): Single<HomeProspectusResponseJson>
+
+    @GET("services/1ecfe476d4d17baf30175f1d0647b3e3ec824690/catalog/{prospectusId}")
+    fun getProspectus(@Path("prospectusId") prospectusId: Int): Single<ProspectusResponseJson>
+
+//    @GET("services/1ecfe476d4d17baf30175f1d0647b3e3ec824690/catalog/{idProspectus}")
+//    fun getCatalog(@Path("prospectusId") prospectusId: Int): Single<HomeProspectusResponseJson>
 }

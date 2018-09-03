@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.order.nearestPickupTimeOrder
 import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
+import com.intermarche.moninter.domain.store.prospectus.Prospectus
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.store.shop.GetHomeShopsUseCase
 import com.intermarche.moninter.domain.store.shop.HomeShops
@@ -68,7 +69,7 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
             .replayWhen(prospectusesRetry)
             .switchMap { (storeStatus, force) ->
                 when (storeStatus) {
-                    is StorePresent -> prospectusRepository.getProspectuses(storeStatus.toStoreOrException().id, force)
+                    is StorePresent -> prospectusRepository.getHomeProspectuses(storeStatus.toStoreOrException().id, force)
                             .subscribeOn(ItmSchedulers.io())
                             .map { list -> list.map { prospectus -> prospectus.toUiProspectus(androidResources) }.toState() }
                             .toObservable()
@@ -77,6 +78,8 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
                     else -> Observable.just(State.Error(StoreStatusException(storeStatus)))
                 }
             }
+
+    fun observeProspectus(prospectusId: Int): Single<Prospectus> = prospectusRepository.getProspectus(prospectusId)
 
     fun observePendingOrders(): Observable<Optional<UiPendingOrder>> {
         return pendingOrdersRetry.flatMap {

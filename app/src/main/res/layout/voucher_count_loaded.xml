@@ -61,9 +61,9 @@
             app:layout_constraintStart_toStartOf="@+id/loaded_offers_count"
             app:layout_constraintEnd_toEndOf="@+id/loaded_offers_max"
             style="@style/AppTheme.Progress.Horizontal.Voucher"
-            android:max="@{model.max}"
-            android:progress="@{model.loadedCount}"
-            android:secondaryProgress="@{model.ongoingLoadedCount}"
+            fixMax="@{model.max}"
+            fixProgress="@{model.loadedCount}"
+            fixSecondaryProgress="@{model.ongoingLoadedCount}"
             />
 
         <TextView

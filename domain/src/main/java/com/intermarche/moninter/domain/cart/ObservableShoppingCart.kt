@@ -15,8 +15,7 @@ class ObservableShoppingCart(private val shoppingCart: ShoppingCart) : ShoppingC
                                   getItems(),
                                   totalLoyaltyCardBenefit,
                                   totalDiscount,
-                                  hasContentChanged,
-                                  acceptsSubstitution
+                                  hasContentChanged
                 ))
     }
 
@@ -55,5 +54,4 @@ data class ShoppingCartModel(val price: Double,
                              val products: Collection<Item>,
                              val totalLoyaltyCardBenefit: Double?,
                              val totalDiscount: Double?,
-                             val hasProductsChanged: Boolean,
-                             val acceptsSubstitution: Boolean)
+                             val hasProductsChanged: Boolean)

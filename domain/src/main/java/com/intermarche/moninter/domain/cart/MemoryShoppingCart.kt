@@ -40,9 +40,6 @@ class MemoryShoppingCart(items: Collection<Item>) : ShoppingCart {
     override var hasContentChanged: Boolean = false
         private set
 
-    override val acceptsSubstitution: Boolean
-        get() = isSubstitutable
-
     init {
         setItems(items)
     }
@@ -57,7 +54,7 @@ class MemoryShoppingCart(items: Collection<Item>) : ShoppingCart {
         val (oldItem, newItem) = lock.write {
             val oldItem = removeProduct(product.ean13)
             val newItem = addOrUpdateProduct(product, units, oldItem?.acceptsSubstitution
-                    ?: product.isSubstitutable) //TODO test substitution
+                    ?: product.isSubstitutable)
             oldItem to newItem
         }
 
@@ -81,7 +78,7 @@ class MemoryShoppingCart(items: Collection<Item>) : ShoppingCart {
         }
     }
 
-    //TODO Useful when activating substitution
+    //TODO test substitution
     override fun updateSubstitutionStatus(productsIdToSubstitutionStatus: List<Pair<String, Boolean>>) {
         lock.write {
             productsIdToSubstitutionStatus.fold(mutableListOf<Item>()) { acc, (productId, acceptsSubstitution) ->
@@ -94,21 +91,6 @@ class MemoryShoppingCart(items: Collection<Item>) : ShoppingCart {
                     }
                 }
             }.also { updatedItems ->
-                listeners.forEach { it.onSubstitutionStatusUpdate(updatedItems) }
-            }
-        }
-    }
-
-    override fun updateCartSubstitutionStatus(acceptsSubstitution: Boolean) {
-        lock.write {
-            getItems().substitutables.apply {
-                val updatedItems = mutableListOf<Item>()
-                forEach { item ->
-                    item.copy(acceptsSubstitution = acceptsSubstitution).also {
-                        items[item.product.ean13] = it
-                        updatedItems.add(it)
-                    }
-                }
                 listeners.forEach { it.onSubstitutionStatusUpdate(updatedItems) }
             }
         }

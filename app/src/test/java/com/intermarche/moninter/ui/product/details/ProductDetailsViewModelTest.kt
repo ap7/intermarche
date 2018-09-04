@@ -245,7 +245,6 @@ class ProductDetailsViewModelTest {
                              itemCount: Int = 5,
                              items: List<Item> = emptyList(),
                              totalBenefit: Double? = null,
-                             hasProductChanged: Boolean = false,
-                             acceptsSubstitution: Boolean = false) =
-            ShoppingCartModel(price, itemCount, items, totalBenefit, totalBenefit, hasProductChanged, acceptsSubstitution)
+                             hasProductChanged: Boolean = false) =
+            ShoppingCartModel(price, itemCount, items, totalBenefit, totalBenefit, hasProductChanged)
 }

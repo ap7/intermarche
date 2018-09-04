@@ -51,7 +51,7 @@ class SyncedShoppingCartTest {
                                                         items = mockedItems,
                                                         totalLoyaltyCardBenefit = 2.02,
                                                         totalDiscount = 1.01,
-                                                        isSubstitutable = true)
+                                                        acceptsSubstitution = true)
         networkBehavior = BehaviorSubject.createDefault(NetworkInfo(isConnected = true))
         given(networkInfoStream.observeNetworkInfo()).willAnswer { networkBehavior }
         given(syncer.observeSynchronizedItems()).willAnswer { BehaviorSubject.createDefault(synchronizedItems) }
@@ -375,17 +375,17 @@ class SyncedShoppingCartTest {
         val date = LocalDateTime.now(clock)
         val expected = listOf(ShoppingCartSyncer.ShoppingCartEvent(ShoppingCartEventRepository.Event.SubstitutionEvent(productId = product1.ean13,
                                                                                                                        productPrivateData = product1.privateData,
-                                                                                                                       needsValorization = false,
+                                                                                                                       needsValorization = true,
                                                                                                                        date = date,
                                                                                                                        acceptsSubstitution = true)),
                               ShoppingCartSyncer.ShoppingCartEvent(ShoppingCartEventRepository.Event.SubstitutionEvent(productId = product2.ean13,
                                                                                                                        productPrivateData = product2.privateData,
-                                                                                                                       needsValorization = false,
+                                                                                                                       needsValorization = true,
                                                                                                                        date = date,
                                                                                                                        acceptsSubstitution = false)),
                               ShoppingCartSyncer.ShoppingCartEvent(ShoppingCartEventRepository.Event.SubstitutionEvent(productId = product3.ean13,
                                                                                                                        productPrivateData = product3.privateData,
-                                                                                                                       needsValorization = false,
+                                                                                                                       needsValorization = true,
                                                                                                                        date = date,
                                                                                                                        acceptsSubstitution = true)))
         syncedShoppingCart = SyncedShoppingCart(shoppingCart = shoppingCart,

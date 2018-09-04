@@ -75,7 +75,7 @@ internal fun ShoppingCart.Item.toShoppingCartItemEntity(): ShoppingCartItemEntit
  * for Substitution events
  */
 const val CART_SUBSTITUTION_DIFF_VALUE: Int = -99
-
+//TODO test
 internal fun ShoppingCartEventRepository.Event.toEventEntity(): ShoppingCartEventEntity {
     return when (this) {
         is ShoppingCartEventRepository.Event.CartEvent -> {

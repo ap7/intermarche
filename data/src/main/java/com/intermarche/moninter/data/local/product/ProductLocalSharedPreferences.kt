@@ -16,6 +16,7 @@ class ProductLocalSharedPreferences(application: Application) : ProductLocalPref
 
     private val preferences: SharedPreferences = application.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
+    //TODO test
     override var userHasClosedSubstitutionTutorial: Boolean
         get() = preferences.getBoolean(SUBSTITUTION_TUTO, false)
         set(value) = preferences.edit()

@@ -21,8 +21,6 @@ import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.junit.MockitoJUnitRunner
 import org.threeten.bp.LocalDateTime
-import java.util.concurrent.TimeUnit.SECONDS
-import java.util.concurrent.TimeoutException
 
 @RunWith(MockitoJUnitRunner::class)
 class NetworkCheckoutRepositoryTest {
@@ -43,7 +41,8 @@ class NetworkCheckoutRepositoryTest {
         val synchronizedItems = FilledSynchronizedItems(lastSynchronizedDateTime = LocalDateTime.now(),
                                                         items = emptyList(),
                                                         totalLoyaltyCardBenefit = 1.01,
-                                                        totalDiscount = 2.02)
+                                                        totalDiscount = 2.02,
+                                                        acceptsSubstitution = null)
         given(cartSyncer.observeSynchronizedItems()).willAnswer {
             BehaviorSubject.createDefault(synchronizedItems)
         }
@@ -65,7 +64,8 @@ class NetworkCheckoutRepositoryTest {
         val synchronizedItems = FilledSynchronizedItems(lastSynchronizedDateTime = LocalDateTime.now(),
                                                         items = emptyList(),
                                                         totalLoyaltyCardBenefit = 1.01,
-                                                        totalDiscount = 2.02)
+                                                        totalDiscount = 2.02,
+                                                        acceptsSubstitution = null)
         given(cartSyncer.observeSynchronizedItems()).willAnswer {
             BehaviorSubject.createDefault(synchronizedItems)
         }
@@ -90,7 +90,8 @@ class NetworkCheckoutRepositoryTest {
         val synchronizedItems = FilledSynchronizedItems(lastSynchronizedDateTime = LocalDateTime.now(),
                                                         items = emptyList(),
                                                         totalLoyaltyCardBenefit = 1.01,
-                                                        totalDiscount = 2.02)
+                                                        totalDiscount = 2.02,
+                                                        acceptsSubstitution = null)
         given(cartSyncer.observeSynchronizedItems()).willAnswer {
             BehaviorSubject.createDefault(synchronizedItems)
         }
@@ -114,7 +115,8 @@ class NetworkCheckoutRepositoryTest {
         val synchronizedItems = FilledSynchronizedItems(lastSynchronizedDateTime = LocalDateTime.now(),
                                                         items = emptyList(),
                                                         totalLoyaltyCardBenefit = 1.01,
-                                                        totalDiscount = 2.02)
+                                                        totalDiscount = 2.02,
+                                                        acceptsSubstitution = null)
         given(cartSyncer.observeSynchronizedItems()).willAnswer {
             BehaviorSubject.createDefault(synchronizedItems)
         }
@@ -135,7 +137,8 @@ class NetworkCheckoutRepositoryTest {
         val synchronizedItems = FilledSynchronizedItems(lastSynchronizedDateTime = LocalDateTime.now(),
                                                         items = emptyList(),
                                                         totalLoyaltyCardBenefit = 1.01,
-                                                        totalDiscount = 2.02)
+                                                        totalDiscount = 2.02,
+                                                        acceptsSubstitution = null)
         given(cartSyncer.observeSynchronizedItems()).willAnswer {
             BehaviorSubject.createDefault(synchronizedItems)
         }
@@ -157,7 +160,8 @@ class NetworkCheckoutRepositoryTest {
         val synchronizedItems = FilledSynchronizedItems(lastSynchronizedDateTime = LocalDateTime.now(),
                                                         items = emptyList(),
                                                         totalLoyaltyCardBenefit = 1.01,
-                                                        totalDiscount = 2.02)
+                                                        totalDiscount = 2.02,
+                                                        acceptsSubstitution = null)
         given(cartSyncer.observeSynchronizedItems()).willAnswer {
             BehaviorSubject.createDefault(synchronizedItems)
         }
@@ -175,7 +179,11 @@ class NetworkCheckoutRepositoryTest {
     @Test
     fun should_handle_exceptions_in_placing_order_with_payment_call() {
         //given
-        val synchronizedItems = FilledSynchronizedItems(LocalDateTime.now(), listOf(), 2.0, 1.0)
+        val synchronizedItems = FilledSynchronizedItems(lastSynchronizedDateTime = LocalDateTime.now(),
+                                                        items = listOf(),
+                                                        totalLoyaltyCardBenefit = 2.0,
+                                                        totalDiscount = 1.0,
+                                                        acceptsSubstitution = null)
         given(cartSyncer.observeSynchronizedItems()).willAnswer {
             BehaviorSubject.createDefault(synchronizedItems)
         }

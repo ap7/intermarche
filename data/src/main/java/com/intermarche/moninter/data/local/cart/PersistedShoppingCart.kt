@@ -20,7 +20,7 @@ class PersistedShoppingCart(private val shoppingCart: ShoppingCart,
             addListener(this)
         }
     }
-
+    //TODO test substitution
     override fun onProductAdded(product: Product, quantity: Int) {
         executor.execute {
             val item = get(product.ean13)!!
@@ -31,6 +31,7 @@ class PersistedShoppingCart(private val shoppingCart: ShoppingCart,
         }
     }
 
+    //TODO test substitution
     override fun onProductUpdated(product: Product, previousQuantity: Int, newQuantity: Int) {
         executor.execute {
             if (newQuantity == 0) {
@@ -46,6 +47,7 @@ class PersistedShoppingCart(private val shoppingCart: ShoppingCart,
         }
     }
 
+    //TODO test substitution
     override fun onProductsUpdated(oldToNewItems: Collection<Pair<Item, Item>>) {
         executor.execute {
             oldToNewItems.also { it ->
@@ -80,6 +82,7 @@ class PersistedShoppingCart(private val shoppingCart: ShoppingCart,
         }
     }
 
+    //TODO test substitution
     override fun onSubstitutionStatusUpdate(items: Collection<Item>) {
         executor.execute {
             shoppingCartItemDao.insert(items.map { it.toShoppingCartItemEntity() })

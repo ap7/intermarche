@@ -48,12 +48,13 @@ internal fun Product.toJson() = LastSynchronizedShoppingCartJson.ItemJson.Produc
 internal fun LocalDateTime.toJson(zoneId: ZoneId = defaultZone): String = format(DateTimeFormatter.ISO_OFFSET_DATE_TIME,
                                                                                  zoneId)
 
+//TODO test substitution
 // SynchronizedItems
 internal fun ShoppingCartSynchronizeResponseJson.ShoppingCartJson.toSynchronizedItems() = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(
         lastSynchronizedDateTime = ZonedDateTime.parse(lastSynchronizedDate).toLocalDateTime(),
         items = products.map { ShoppingCart.Item.create(it.product.toProduct(), it.quantity, it.acceptsSubstitution) },
         totalLoyaltyCardBenefit = if (valorization?.totalLoyaltyCardBenefitStatus == VALORIZATION_STATUS_SUCCESS) valorization.totalLoyaltyCardBenefit else null,
         totalDiscount = if (valorization?.totalDiscountStatus == VALORIZATION_STATUS_SUCCESS) valorization.totalDiscount else null,
-        isSubstitutable = acceptsSubstitution ?: true)
+        acceptsSubstitution = acceptsSubstitution)
 
 private const val VALORIZATION_STATUS_SUCCESS = "SUCCESS"

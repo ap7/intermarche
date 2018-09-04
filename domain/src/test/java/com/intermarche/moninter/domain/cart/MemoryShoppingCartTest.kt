@@ -1,13 +1,7 @@
-package com.intermarche.moninter.domain
+package com.intermarche.moninter.domain.cart
 
 import com.google.common.truth.Expect
 import com.google.common.truth.Truth
-import com.intermarche.moninter.domain.cart.MemoryShoppingCart
-import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.cart.ShoppingCartModel
-import com.intermarche.moninter.domain.cart.add
-import com.intermarche.moninter.domain.cart.asObservable
-import com.intermarche.moninter.domain.cart.isEqualTo
 import com.intermarche.moninter.domain.product.Data
 import com.intermarche.moninter.utils.fullMock
 import io.reactivex.observers.TestObserver
@@ -341,19 +335,13 @@ class MemoryShoppingCartTest {
         val product2 = data.puProduct.copy(ean13 = "product2", isAvailableInStore = false)
         val product3 = data.puProduct.copy(ean13 = "product3", isAvailableInStore = true)
 
-        val item1 = ShoppingCart.Item.create(product1,
-                                             2,
-                                             true)
-        val item2 = ShoppingCart.Item.create(product2,
-                                             2,
-                                             true)
-        val item3 = ShoppingCart.Item.create(product3,
-                                             1,
-                                             true)
+        val item1 = ShoppingCart.Item.create(product1, 2, true)
+        val item2 = ShoppingCart.Item.create(product2, 2, true)
+        val item3 = ShoppingCart.Item.create(product3, 1, true)
 
         val expected = listOf(item1, item3)
         //when
-        shoppingCart.setItems(listOf(item1, item3, item2))
+        shoppingCart.setItems(listOf(item1, item2, item3))
         //then
         Truth.assertThat(shoppingCart.getItems()).containsExactlyElementsIn(expected)
     }
@@ -365,71 +353,130 @@ class MemoryShoppingCartTest {
         val product2 = data.puProduct.copy(ean13 = "product2")
         val product3 = data.puProduct.copy(ean13 = "product3")
 
-        val item1 = ShoppingCart.Item.create(product1,
-                                             2,
-                                             true)
-        val item2 = ShoppingCart.Item.create(product2,
-                                             2,
-                                             true)
-        val item3 = ShoppingCart.Item.create(product3,
-                                             1,
-                                             true)
+        val item1 = ShoppingCart.Item.create(product1, 2, true)
+        val item2 = ShoppingCart.Item.create(product2, 2, true)
+        val item3 = ShoppingCart.Item.create(product3, 1, true)
 
         //when
-        shoppingCart.setItems(listOf(item1, item3, item2))
+        shoppingCart.setItems(listOf(item1, item2, item3))
         //then
-        Truth.assertThat(shoppingCart.acceptsSubstitution).isTrue()
+        Truth.assertThat(shoppingCart.getItems().isSubstituteAll).isTrue()
     }
 
     @Test
     fun should_substitution_status_be_false_if_one_substitutable_product_refuses_substitution() {
         //given
-        val product1 = data.puProduct.copy(ean13 = "product1",
-                                           isSubstitutable = true)
-        val product2 = data.puProduct.copy(ean13 = "product2",
-                                           isSubstitutable = true)
-        val product3 = data.puProduct.copy(ean13 = "product3",
-                                           isSubstitutable = true)
+        val product1 = data.puProduct.copy(ean13 = "product1", isSubstitutable = true)
+        val product2 = data.puProduct.copy(ean13 = "product2", isSubstitutable = true)
+        val product3 = data.puProduct.copy(ean13 = "product3", isSubstitutable = true)
 
-        val item1 = ShoppingCart.Item.create(product1,
-                                             2,
-                                             true)
-        val item2 = ShoppingCart.Item.create(product2,
-                                             2,
-                                             false)
-        val item3 = ShoppingCart.Item.create(product3,
-                                             1,
-                                             true)
+        val item1 = ShoppingCart.Item.create(product1, 2, true)
+        val item2 = ShoppingCart.Item.create(product2, 2, false)
+        val item3 = ShoppingCart.Item.create(product3, 1, true)
 
         //when
-        shoppingCart.setItems(listOf(item1, item3, item2))
+        shoppingCart.setItems(listOf(item1, item2, item3))
         //then
-        Truth.assertThat(shoppingCart.acceptsSubstitution).isFalse()
+        Truth.assertThat(shoppingCart.getItems().isSubstituteAll).isFalse()
     }
 
     @Test
     fun should_not_consider_non_substitutable_products_in_substitution() {
         //given
-        val product1 = data.puProduct.copy(ean13 = "product1",
-                                           isSubstitutable = false)
-        val product2 = data.puProduct.copy(ean13 = "product2",
-                                           isSubstitutable = true)
-        val product3 = data.puProduct.copy(ean13 = "product3",
-                                           isSubstitutable = true)
+        val product1 = data.puProduct.copy(ean13 = "product1", isSubstitutable = false)
+        val product2 = data.puProduct.copy(ean13 = "product2", isSubstitutable = true)
+        val product3 = data.puProduct.copy(ean13 = "product3", isSubstitutable = true)
 
-        val item1 = ShoppingCart.Item.create(product1,
-                                             2,
-                                             false)
-        val item2 = ShoppingCart.Item.create(product2,
-                                             2,
-                                             true)
-        val item3 = ShoppingCart.Item.create(product3,
-                                             1,
-                                             true)
+        val item1 = ShoppingCart.Item.create(product1, 2, false)
+        val item2 = ShoppingCart.Item.create(product2, 2, true)
+        val item3 = ShoppingCart.Item.create(product3, 1, true)
 
         //when
-        shoppingCart.setItems(listOf(item1, item3, item2))
+        shoppingCart.setItems(listOf(item1, item2, item3))
         //then
-        Truth.assertThat(shoppingCart.acceptsSubstitution).isTrue()
+        Truth.assertThat(shoppingCart.getItems().isSubstituteAll).isTrue()
+    }
+
+    @Test
+    fun should_substitution_status_be_false_if_no_substitutable_products() {
+        //given
+        val product1 = data.puProduct.copy(ean13 = "product1", isSubstitutable = false)
+        val product2 = data.puProduct.copy(ean13 = "product2", isSubstitutable = false)
+        val product3 = data.puProduct.copy(ean13 = "product3", isSubstitutable = false)
+
+        val item1 = ShoppingCart.Item.create(product1, 2, false)
+        val item2 = ShoppingCart.Item.create(product2, 2, true)
+        val item3 = ShoppingCart.Item.create(product3, 1, true)
+
+        //when
+        shoppingCart.setItems(listOf(item1, item2, item3))
+        //then
+        Truth.assertThat(shoppingCart.getItems().isSubstituteAll).isFalse()
+    }
+
+    @Test
+    fun should_extract_substitutable_items_and_exclude_non_substitutable() {
+        //given
+        val product1 = data.puProduct.copy(ean13 = "product1", isSubstitutable = false)
+        val product2 = data.puProduct.copy(ean13 = "product2", isSubstitutable = true)
+        val product3 = data.puProduct.copy(ean13 = "product3", isSubstitutable = true)
+        val product4 = data.puProduct.copy(ean13 = "product4", isSubstitutable = false)
+
+        val item1 = ShoppingCart.Item.create(product1, 2, true)
+        val item2 = ShoppingCart.Item.create(product2, 2, true)
+        val item3 = ShoppingCart.Item.create(product3, 1, true)
+        val item4 = ShoppingCart.Item.create(product4, 1, true)
+
+        val expected = listOf(item2, item3)
+
+        //when
+        shoppingCart.setItems(listOf(item1, item2, item3, item4))
+        //then
+        Truth.assertThat(shoppingCart.getItems().substitutables).containsExactlyElementsIn(expected)
+    }
+
+    @Test
+    fun should_adding_a_substitutable_product_set_it_to_accept_substitution_by_default() {
+        //when
+        shoppingCart.add(puProduct.copy(ean13 = "ean13 1", isSubstitutable = true))
+
+        //then
+        val cartItem = shoppingCart.get(ean13 = "ean13 1")
+        Truth.assertThat(cartItem).isNotNull()
+        Truth.assertThat(cartItem!!.acceptsSubstitution).isTrue()
+    }
+
+    @Test
+    fun should_adding_a_non_substitutable_product_set_it_to_refuse_substitution() {
+        //when
+        shoppingCart.add(puProduct.copy(ean13 = "ean13 1", isSubstitutable = false))
+
+        //then
+        val cartItem = shoppingCart.get(ean13 = "ean13 1")
+        Truth.assertThat(cartItem).isNotNull()
+        Truth.assertThat(cartItem!!.acceptsSubstitution).isFalse()
+    }
+
+    @Test
+    fun should_updating_a_substitutable_product_not_affect_its_substitution_state() {
+        //given
+        val substitutableProduct = puProduct.copy(ean13 = "ean13 1", isSubstitutable = true)
+        shoppingCart.add(substitutableProduct)
+
+        //when
+        val cartItem = shoppingCart.addOrUpdate(substitutableProduct, 2)
+        //then
+        Truth.assertThat(cartItem.acceptsSubstitution).isTrue()
+    }
+
+    @Test
+    fun should_updating_a_non_substitutable_product_not_affect_its_substitution_state() {
+        //given
+        val nonSubstitutableProduct = puProduct.copy(ean13 = "ean13 1", isSubstitutable = false)
+        shoppingCart.add(nonSubstitutableProduct)
+        //when
+        val cartItem = shoppingCart.addOrUpdate(nonSubstitutableProduct, 2)
+        //then
+        Truth.assertThat(cartItem.acceptsSubstitution).isFalse()
     }
 }

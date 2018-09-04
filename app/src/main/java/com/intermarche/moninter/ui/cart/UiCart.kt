@@ -28,7 +28,7 @@ import com.intermarche.moninter.core.currency as defaultCurrency
 data class UiCart(val price: String,
                   val itemCount: String,
                   val items: Collection<UiCartItem>,
-                  val benefits: UiBenefits?,
+                  val benefits: UiCartBenefits?,
                   val uiSubstitution: UiSubstitution?)
 
 data class UiCartItem(val cartItem: Item,
@@ -52,9 +52,9 @@ data class UiCollector(val label: String,
                        val pointNbr: String
 )
 
-data class UiBenefits(val totalLoyaltyCardBenefit: String?,
-                      val totalDiscount: String?,
-                      val userHasLoyaltyCard: Boolean) : MixedDelegate.Item {
+data class UiCartBenefits(val totalLoyaltyCardBenefit: String?,
+                          val totalDiscount: String?,
+                          val userHasLoyaltyCard: Boolean) : MixedDelegate.Item {
     override val viewType = R.id.type_shopping_cart_benefits
 }
 
@@ -71,22 +71,25 @@ fun ShoppingCartModel.toUiCart(locale: Locale,
                                currency: Currency,
                                resources: AndroidResources,
                                userHasLoyaltyCard: Boolean,
-                               acceptsSubstitution: Boolean,
-                               isUserSignedIn: Boolean) = UiCart(price = PriceFormatter.format(locale, currency, price),
-                                                                 itemCount = resources.getPluralString(R.plurals.shopping_cart_item_count, itemCount, itemCount),
-                                                                 items = products.map { it.toUiCartItem(locale, currency, resources) },
-                                                                 benefits = toUiBenefits(locale, currency, userHasLoyaltyCard),
-                                                                 uiSubstitution = if (isUserSignedIn) UiSubstitution(acceptsSubstitution,
-                                                                                                                     products.substitutables.count { it.acceptsSubstitution }
-                                                                 ) else null)
+                               isUserSignedIn: Boolean): UiCart {
+    val hasASubstitutableItem = products.substitutables.any { it.acceptsSubstitution }
+    val uiSubstitution = if (isUserSignedIn) UiSubstitution(hasASubstitutableItem,
+                                                            products.substitutables.count { it.acceptsSubstitution }
+    ) else null
+    return UiCart(price = PriceFormatter.format(locale, currency, price),
+                  itemCount = resources.getPluralString(R.plurals.shopping_cart_item_count, itemCount, itemCount),
+                  items = products.map { it.toUiCartItem(locale, currency, resources) },
+                  benefits = toUiCartBenefits(locale, currency, userHasLoyaltyCard),
+                  uiSubstitution = uiSubstitution)
+}
 
 
-fun ShoppingCartModel.toUiBenefits(locale: Locale,
-                                   currency: Currency,
-                                   userHasLoyalTyCard: Boolean) = if (totalDiscount == null && totalLoyaltyCardBenefit == null) null
-else UiBenefits(totalLoyaltyCardBenefit = totalLoyaltyCardBenefit?.let { PriceFormatter.format(locale, currency, it, round = true) },
-                totalDiscount = totalDiscount?.let { PriceFormatter.format(locale, currency, it, round = true) },
-                userHasLoyaltyCard = userHasLoyalTyCard)
+fun ShoppingCartModel.toUiCartBenefits(locale: Locale,
+                                       currency: Currency,
+                                       userHasLoyalTyCard: Boolean) = if (totalDiscount == null && totalLoyaltyCardBenefit == null) null
+else UiCartBenefits(totalLoyaltyCardBenefit = totalLoyaltyCardBenefit?.let { PriceFormatter.format(locale, currency, it, round = true) },
+                    totalDiscount = totalDiscount?.let { PriceFormatter.format(locale, currency, it, round = true) },
+                    userHasLoyaltyCard = userHasLoyalTyCard)
 
 fun Item.toUiCartItem(locale: Locale,
                       currency: Currency,

@@ -5,7 +5,6 @@ import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.computePrice
 import kotlinx.android.parcel.Parcelize
-import org.threeten.bp.LocalDateTime
 
 interface ShoppingCart : Iterable<Item> {
     val totalPrice: Double
@@ -15,8 +14,6 @@ interface ShoppingCart : Iterable<Item> {
 
     val totalLoyaltyCardBenefit: Double?
     val totalDiscount: Double?
-
-    val acceptsSubstitution: Boolean
 
     fun clear()
 
@@ -33,8 +30,6 @@ interface ShoppingCart : Iterable<Item> {
     fun delete(products: List<Product>, needsValorization: Boolean = false)
 
     fun updateSubstitutionStatus(productsIdToSubstitutionStatus: List<Pair<String, Boolean>>)
-
-    fun updateCartSubstitutionStatus(acceptsSubstitution: Boolean)
 
     operator fun get(ean13: String): Item?
 
@@ -100,10 +95,8 @@ fun Collection<Item>.isEqualTo(other: Collection<Item>): Boolean {
     return isEqual
 }
 
-//TODO test
 val Collection<ShoppingCart.Item>.substitutables: List<ShoppingCart.Item>
     get() = filter { it.product.isSubstitutable }
 
-//TODO test
-val ShoppingCart.isSubstitutable: Boolean
-    get() = !getItems().substitutables.any { !it.acceptsSubstitution }
+val Collection<ShoppingCart.Item>.isSubstituteAll: Boolean
+    get() = substitutables.let { list -> if (list.isEmpty()) false else !list.any { !it.acceptsSubstitution } }

@@ -127,7 +127,7 @@ class SyncedShoppingCart(private val shoppingCart: ShoppingCart,
     private fun syncSubstitutionEvents(items: Collection<Item>) {
         syncer.newShoppingCartEvents(items.map {
             ShoppingCartEvent(Event.SubstitutionEvent(productId = it.product.ean13,
-                                                      needsValorization = needsValorization,
+                                                      needsValorization = true,
                                                       productPrivateData = it.product.privateData,
                                                       acceptsSubstitution = it.acceptsSubstitution,
                                                       date = LocalDateTime.now(clock)))

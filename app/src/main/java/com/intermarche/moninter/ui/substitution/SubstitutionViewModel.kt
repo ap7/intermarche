@@ -1,9 +1,6 @@
 package com.intermarche.moninter.ui.substitution
 
-import android.arch.lifecycle.Lifecycle
 import android.arch.lifecycle.LifecycleObserver
-import android.arch.lifecycle.MutableLiveData
-import android.arch.lifecycle.OnLifecycleEvent
 import android.arch.lifecycle.ViewModel
 import android.content.Context
 import android.databinding.ObservableArrayList
@@ -23,6 +20,7 @@ import com.intermarche.moninter.core.toVolumeLabel
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartModel
 import com.intermarche.moninter.domain.cart.asObservable
+import com.intermarche.moninter.domain.cart.isSubstituteAll
 import com.intermarche.moninter.domain.cart.substitutables
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.benefit
@@ -45,6 +43,7 @@ import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.deleteIf
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.Observables
+import io.reactivex.subjects.PublishSubject
 import timber.log.Timber
 import java.util.Currency
 import java.util.Locale
@@ -59,8 +58,6 @@ class SubstitutionViewModel(
 
 
     private val compositeDisposable = CompositeDisposable()
-
-    private val shoppingCartDisposable = CompositeDisposable()
     //================================================
     // Exposed data
     //================================================
@@ -68,7 +65,7 @@ class SubstitutionViewModel(
     val emptyStateViewModel = ObservableField<EmptyStateViewModel>()
 
     private val isSubstituteAll = ObservableBoolean()
-    private val isSubstituteAllLiveData: MutableLiveData<Boolean> = MutableLiveData()
+    private val isSubstituteAllLiveSubject = PublishSubject.create<Boolean>()
     private val updatedSubstitutions: HashMap<String, Boolean> = hashMapOf()
 
     init {
@@ -77,9 +74,9 @@ class SubstitutionViewModel(
 
     private fun observeShoppingCart() {
         clearContent()
-        shoppingCartDisposable.clear()
-        shoppingCartDisposable += Observables.combineLatest(shoppingCart.asObservable(),
-                                                            productCategoryRepository.observeUniverses())
+        compositeDisposable.clear()
+        compositeDisposable += Observables.combineLatest(shoppingCart.asObservable(),
+                                                         productCategoryRepository.observeUniverses())
                 .map { (products, universes) ->
                     products to universes.map { it.toUiUniverse() }
                 }
@@ -92,7 +89,7 @@ class SubstitutionViewModel(
 
     private fun updateContent(pair: Pair<ShoppingCartModel, List<UiUniverse>>) {
         clearContent()
-        isSubstituteAll.set(shoppingCart.acceptsSubstitution)
+        isSubstituteAll.set(pair.first.products.isSubstituteAll)
         substitutableItems = pair.first.products.substitutables
         substitutableItems.substitutables.forEach { updatedSubstitutions[it.product.ean13] = it.acceptsSubstitution }
 
@@ -111,7 +108,7 @@ class SubstitutionViewModel(
                                                  messageRes = R.string.substitution_tutorial_message,
                                                  onDismissListener = ::dismissTutorial))
             }
-            resultList.add(SubstitutionHeaderViewModel(substituteAll = isSubstituteAll,
+            resultList.add(SubstitutionHeaderViewModel(isSubstituteAll = isSubstituteAll,
                                                        substitutableCount = cartItems.substitutables.size,
                                                        resources = resources,
                                                        onSubstituteAllClicked = ::updateSubstitutionAll)
@@ -144,7 +141,7 @@ class SubstitutionViewModel(
 
     private fun updateSubstitutionAll(acceptsSubstitution: Boolean) {
         substitutableItems.forEach { updatedSubstitutions[it.product.ean13] = acceptsSubstitution }
-        isSubstituteAllLiveData.postValue(acceptsSubstitution)
+        isSubstituteAllLiveSubject.onNext(acceptsSubstitution)
         isSubstituteAll.set(acceptsSubstitution)
     }
 
@@ -156,7 +153,7 @@ class SubstitutionViewModel(
     private fun List<ShoppingCart.Item>.toProductViewModel(): List<ProductViewModel> {
         return this.map {
             ProductViewModel(cartItem = it,
-                             substitutionStateFeed = isSubstituteAllLiveData,
+                             substituteAllFeed = isSubstituteAllLiveSubject,
                              locale = locale,
                              currency = currency,
                              resources = resources,
@@ -173,8 +170,6 @@ class SubstitutionViewModel(
                                                                                      onClick = { observeShoppingCart() }))))
     }
 
-    fun getShoppingCartItem(ean13: String): ShoppingCart.Item? = shoppingCart[ean13]
-
     private fun dismissTutorial() {
         productLocalPreferences.userHasClosedSubstitutionTutorial = true
         productsViewModel.deleteIf { it is TutorialViewModel }
@@ -185,30 +180,26 @@ class SubstitutionViewModel(
         productsViewModel.clear()
     }
 
-    @OnLifecycleEvent(Lifecycle.Event.ON_PAUSE)
-    fun clearShoppingCartObserver() {
-        shoppingCartDisposable.clear()
-    }
-
     fun supplyItemDecoration(context: Context): List<DividerItemDecoration> {
         return listOf(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
     }
+
     //================================================
     // Lifecycle
     //================================================
 
     override fun onCleared() {
-        shoppingCartDisposable.clear()
         compositeDisposable.clear()
+        isSubstituteAllLiveSubject.onComplete()
         super.onCleared()
     }
 
 }
 
-class SubstitutionHeaderViewModel(val substituteAll: ObservableBoolean,
+class SubstitutionHeaderViewModel(val isSubstituteAll: ObservableBoolean,
                                   substitutableCount: Int,
                                   resources: AndroidResources,
-                                  val onSubstituteAllClicked: (Boolean) -> Unit,
+                                  private val onSubstituteAllClicked: (Boolean) -> Unit,
                                   override val layout: Int = R.layout.substitution_header_item,
                                   override val variable: Int = BR.model) : AutobindedViewModel {
     val title: String = resources.getString(R.string.substitution_all_title, substitutableCount)
@@ -218,7 +209,7 @@ class SubstitutionHeaderViewModel(val substituteAll: ObservableBoolean,
 
 class ProductViewModel(private val cartItem: ShoppingCart.Item,
                        val onCartItemClick: (ShoppingCart.Item, Boolean) -> Unit,
-                       val substitutionStateFeed: MutableLiveData<Boolean>,
+                       val substituteAllFeed: PublishSubject<Boolean>,
                        locale: Locale,
                        currency: Currency,
                        resources: AndroidResources,
@@ -226,7 +217,7 @@ class ProductViewModel(private val cartItem: ShoppingCart.Item,
                        override val variable: Int = BR.model) : AutobindedViewModel {
 
     init {
-        substitutionStateFeed.observeForever { isSubstituteAll -> isSubstituteAll?.let { isChecked.set(it) } }
+        substituteAllFeed.subscribe { isChecked.set(it) }
     }
 
     private val product = cartItem.product
@@ -260,7 +251,6 @@ class ProductViewModel(private val cartItem: ShoppingCart.Item,
             onCartItemClick(cartItem, it)
         }
     }
-
 }
 
 class SubstitutionViewModelFactory(private val resources: AndroidResources,

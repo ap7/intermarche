@@ -21,6 +21,6 @@ interface ShoppingCartSyncer {
                 val items: List<ShoppingCart.Item>,
                 val totalLoyaltyCardBenefit: Double?,
                 val totalDiscount: Double?,
-                val isSubstitutable: Boolean) : SynchronizedItems()
+                val acceptsSubstitution: Boolean?) : SynchronizedItems()
     }
 }

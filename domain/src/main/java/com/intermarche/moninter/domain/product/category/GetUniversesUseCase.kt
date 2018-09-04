@@ -13,28 +13,41 @@ class GetUniversesUseCase(private val categoryRepository: ProductCategoryReposit
                           private val shopRepository: ShopRepository,
                           private val storesManager: UserStoresManager) {
 
-    fun execute(): Observable<Pair<HomeShop?, List<ProductCategory>>> = storesManager.observeStoreStatus()
-            .map { storeStatus ->
-                val store = storeStatus.toStoreOrException()
-                if (store.eCommerceIsAvailable()) store.id else throw NotECommerceStoreException
-            }
-            .flatMapSingle { storeId ->
-                shopRepository.getHomeShops(storeId)
-                        .map { shops -> storeId to Optional(shops.promotionShop) }
-            }
-            .flatMap { (storeId, promotionShop) ->
-                categoryRepository.observeUniverses()
-                        .flatMap { categories ->
-                            if (categories.isEmpty()) {
-                                // No root categories, we try to download catalog
-                                // If it fails, we display an empty list
-                                categoryRepository.refresh(storeId)
-                                        .andThen(Observable.empty<List<ProductCategory>>())
-                                        .onErrorReturn { emptyList() }
-                            } else {
-                                Observable.just(categories)
+    fun execute(forceLoad: Boolean = false): Observable<Triple<HomeShop?, List<ProductCategory>, Boolean>> {
+        var needForceLoaded = forceLoad
+        var failedToRefresh = false
+        return storesManager.observeStoreStatus()
+                .map { storeStatus ->
+                    val store = storeStatus.toStoreOrException()
+                    if (store.eCommerceIsAvailable()) store.id else throw NotECommerceStoreException
+                }
+                .flatMapSingle { storeId ->
+                    shopRepository.getHomeShops(storeId, needForceLoaded)
+                            .map { shops ->
+                                if (shops.failedToRefresh) failedToRefresh = shops.failedToRefresh
+                                storeId to Optional(shops.promotionShop)
                             }
-                        }
-                        .map { Pair(promotionShop.value, it) }
-            }
+                }
+                .flatMap { (storeId, promotionShop) ->
+                    categoryRepository.observeUniverses()
+                            .flatMap { categories ->
+                                if (categories.isEmpty() || needForceLoaded) {
+                                    needForceLoaded = false //after loading the refresh send an event in observeUniverses, changing the needForceLoaded to false, avoid a loop
+                                    // No root categories, we try to download catalog
+                                    // If it fails, we display an empty list
+                                    categoryRepository.refresh(storeId, true)
+                                            .andThen(if (!categories.isEmpty()) Observable.just(categories) else Observable.empty<List<ProductCategory>>())
+                                            .onErrorReturn {
+                                                if (!categories.isEmpty()) {
+                                                    failedToRefresh = true
+                                                    categories
+                                                } else emptyList()
+                                            }
+                                } else {
+                                    Observable.just(categories)
+                                }
+                            }
+                            .map { Triple(promotionShop.value, it, failedToRefresh) }
+                }
+    }
 }

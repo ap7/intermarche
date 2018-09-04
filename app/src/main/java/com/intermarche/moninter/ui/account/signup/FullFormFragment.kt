@@ -35,6 +35,7 @@ import com.intermarche.moninter.utils.SnackbarType
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.findView
+import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.showLegalBirthDatePicker
 import com.intermarche.moninter.utils.text
@@ -71,6 +72,8 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
     private val optinEmail by unsafeLazy { findView<FormRadioGroupLayout>(R.id.full_form_optin_email).radioGroup }
     private val optinMail by unsafeLazy { findView<FormRadioGroupLayout>(R.id.full_form_optin_mail).radioGroup }
     private val optinShareDetails by unsafeLazy { findView<FormRadioGroupLayout>(R.id.full_form_optin_share_details).radioGroup }
+
+    private val optinPush by bindView<View>(R.id.notification_push_block)
 
     private val termsOfServiceView by bindView<TextView>(R.id.full_form_part_terms_of_service)
 
@@ -244,6 +247,8 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
             setText(actionLabel)
             setOnClickListener { updateAccount() }
         }
+
+        optinPush.go()
     }
 
     private fun updateAccount() {

@@ -64,6 +64,7 @@ import com.intermarche.moninter.domain.store.shop.Shop
 import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
+import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.jakewharton.disklrucache.DiskLruCache
 import dagger.Module
@@ -88,7 +89,7 @@ class DataModule {
     @Singleton
     fun provideDiskLruCache(application: Application): DiskLruCache {
         return DiskLruCache.open(
-                File("${application.cacheDir.path}/repositories"),
+                File("${application.cacheDir.path}/repositories/${LocalEnvironmentSwitch.selectedEnvironment()}"),
                 BuildConfig.VERSION_CODE,
                 2,
                 1 * 1024 * 1024 // 1Mo maximum (for all persisted data)

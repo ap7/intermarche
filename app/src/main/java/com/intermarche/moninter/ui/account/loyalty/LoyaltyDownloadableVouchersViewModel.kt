@@ -103,14 +103,16 @@ class LoyaltyDownloadableVouchersViewModel(private val userVouchersInteractor: G
                 context.getString(R.string.loyalty_voucher_count_offers_content_desc, count, max)
             }
 
-    fun formatTitleSentence(context: Context, count: Int, max: Int, amount: String) : CharSequence =
-            if(count == max) {
-                context.getString(R.string.loyalty_voucher_congrats)
-            } else {
-                context.getString(R.string.loyalty_voucher_amount, amount)
-            }
+    fun formatTitleSentence(context: Context, count: Int, max: Int, amount: String?): CharSequence =
+            amount?.let {
+                if (count == max) {
+                    context.getString(R.string.loyalty_voucher_congrats)
+                } else {
+                    context.getString(R.string.loyalty_voucher_amount, it)
+                }
+            } ?: ""
 
-    fun formatInfoSentence(context: Context, count: Int, max: Int, amount: String) : CharSequence =
+    fun formatInfoSentence(context: Context, count: Int, max: Int, amount: String?): CharSequence =
             if(count == max) {
                 context.getString(R.string.loyalty_voucher_all_offers_loaded)
             } else {

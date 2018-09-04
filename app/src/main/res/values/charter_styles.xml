@@ -124,6 +124,12 @@
         <item name="android:fontFamily">@font/opensans_bold</item>
     </style>
 
+    <style name="AppTheme.Button.Borderless.NoPadding">
+        <item name="android:paddingStart">0dp</item>
+        <item name="android:paddingEnd">0dp</item>
+    </style>
+
+
     <style name="Internal.AppTheme.Button.Small" parent="AppTheme.Button">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>

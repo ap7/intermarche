@@ -11,6 +11,8 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.BalanceReset
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status
 import com.intermarche.moninter.domain.loyalty.currentAdvantagePercent
+import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVouchers
+import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
@@ -50,6 +52,7 @@ class LoyaltyViewModelTest {
     @Mock lateinit var userProfile: UserProfile
     @Mock lateinit var accountService: AccountService
     @Mock lateinit var storeRepository: StoreRepository
+    @Mock lateinit var getUserVouchersInteractor: GetUserVouchersInteractor
     lateinit var viewModel: LoyaltyViewModel
 
     @Before
@@ -60,8 +63,9 @@ class LoyaltyViewModelTest {
         val account = mock<Account>()
         given(userProfile.getAccount()).willReturn(account)
         given(storeRepository.getStoreDetails(any(), any())).willReturn(Single.error(RuntimeException("Test error : mock it yourself !")))
+        given(getUserVouchersInteractor.getUserVouchers(any())).willReturn(Single.just(DownloadableVouchers(emptyList(), emptyList())))
 
-        viewModel = LoyaltyViewModel(loyaltyRepository, userProfile, accountService, storeRepository)
+        viewModel = LoyaltyViewModel(loyaltyRepository, userProfile, accountService, storeRepository, getUserVouchersInteractor)
     }
 
     @Test
@@ -420,6 +424,22 @@ class LoyaltyViewModelTest {
         assertThat(emptyState).isNotNull()
         assertThat(emptyState.titleRes).isEqualTo(R.string.loyalty_pending_title)
         verify(accountService).getAccount(eq(authProfile.accountId)) // To make sure that data did not change meanwhile
+    }
+
+    @Test
+    fun should_load_vouchers_when_loyalty_is_available() {
+        // Given
+        val loyaltyState = createLoyaltyState(reset = BalanceReset(1250, LocalDate.of(2018, 1, 5), LocalDate.of(2018, 1, 7)))
+        given(userProfile.getAuthProfile()).willReturn(authProfile)
+        given(userProfile.getAccount()).willReturn(onlineAccount)
+        given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(), eq(false))).willReturn(Single.just(loyaltyState))
+        given(getUserVouchersInteractor.getUserVouchers()).willReturn(Single.just(DownloadableVouchers(emptyList(), emptyList())))
+
+        // When
+        viewModel.refreshData(false)
+
+        // Then
+        verify(getUserVouchersInteractor).getUserVouchers()
     }
 
     /* *********************************************

@@ -39,4 +39,12 @@
         <attr name="isEmptyAllowed" format="boolean"/>
     </declare-styleable>
 
+    <declare-styleable name="CircularProgressBar">
+        <attr name="bgColor" format="color"/>
+        <attr name="progressColor" format="color"/>
+        <attr name="progressBgColor" format="color"/>
+        <attr name="bgLineWidth" format="dimension"/>
+        <attr name="lineWidth" format="dimension"/>
+    </declare-styleable>
+
 </resources>

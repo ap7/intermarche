@@ -17,6 +17,7 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.BalanceReset
 import com.intermarche.moninter.domain.loyalty.currentAdvantagePercent
+import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -38,15 +39,17 @@ import java.util.Locale
 class LoyaltyViewModelFactory(private val loyaltyRepository: LoyaltyRepository,
                               private val userProfile: UserProfile,
                               private val accountService: AccountService,
-                              private val storeRepository: StoreRepository) {
-    fun supply() = LoyaltyViewModel(loyaltyRepository, userProfile, accountService, storeRepository)
+                              private val storeRepository: StoreRepository,
+                              private val getUserVouchersInteractor: GetUserVouchersInteractor) {
+    fun supply() = LoyaltyViewModel(loyaltyRepository, userProfile, accountService, storeRepository, getUserVouchersInteractor)
 }
 
 
 class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
                        private val userProfile: UserProfile,
                        private val accountService: AccountService,
-                       private val storeRepository: StoreRepository) : ViewModel(), LifecycleObserver {
+                       private val storeRepository: StoreRepository,
+                       getUserVouchersInteractor: GetUserVouchersInteractor) : ViewModel(), LifecycleObserver {
 
     /* *********************************************
      * Exposed
@@ -70,7 +73,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
 
     val storeSummary = ObservableField<LoyaltyStoreSummaryViewModel>()
 
-    val downloadableVouchers = ObservableField<LoyaltyDownloadableVouchersViewModel>()
+    val downloadableVouchers = LoyaltyDownloadableVouchersViewModel(getUserVouchersInteractor)
 
     private var fullScreenWasShown = false
 
@@ -93,7 +96,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
         fun onGotoStoreSummary(store: Store)
         fun onShowFullScreenCard()
         fun onDataChanged(hasData: Boolean)
-        fun onGotoVouchers(storeId: String, loyaltyCardId: String)
+        fun onGotoVouchers()
     }
 
     /* *********************************************
@@ -154,6 +157,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
     override fun onCleared() {
         super.onCleared()
         compositeDisposable.clear()
+        downloadableVouchers.tearDown()
     }
 
     /* *********************************************
@@ -161,9 +165,9 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
      * *********************************************/
 
     private fun manageLoyalty(account: Account, loyaltyCard: LoyaltyCard, force: Boolean) {
-        if (!force && hasData.get() && cardNumber.get() == loyaltyCard.cardNumber) return
+        loadVouchers(force)
 
-        loadVouchers(loyaltyCard)
+        if (!force && hasData.get() && cardNumber.get() == loyaltyCard.cardNumber) return
 
         compositeDisposable += loyaltyRepository.getLoyaltyInfos(
                 loyaltyNumber = loyaltyCard.cardNumber,
@@ -240,13 +244,13 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
     /* *********************************************
      * Vouchers
      * *********************************************/
-    private fun loadVouchers(loyaltyCard: LoyaltyCard) {
-        // TODO implement correctly
-        loyaltyCard.storeId?.let { storeId ->
-            downloadableVouchers.set(
-                    LoyaltyDownloadableVouchersViewModel { listener?.onGotoVouchers(storeId, loyaltyCard.cardNumber) }
-            )
-        } ?: downloadableVouchers.set(null)
+    private fun loadVouchers(force: Boolean) {
+        downloadableVouchers.listener = object : LoyaltyDownloadableVouchersViewModel.Listener {
+            override fun onShowMore() {
+                listener?.onGotoVouchers()
+            }
+        }
+        downloadableVouchers.load(force)
     }
 
 

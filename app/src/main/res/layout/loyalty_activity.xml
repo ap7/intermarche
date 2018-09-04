@@ -56,16 +56,16 @@
                         tools:visibility="visible"/>
 
                     <include
+                        layout="@layout/loyalty_downloadable_vouchers"
+                        bind:model="@{model.downloadableVouchers}"/>
+
+                    <include
                         layout="@layout/loyalty_card_miniature"
                         bind:model="@{model}"/>
 
                     <include
                         layout="@layout/loyalty_store_summary"
                         bind:model="@{model.storeSummary}"/>
-
-                    <include
-                        layout="@layout/loyalty_downloadable_vouchers"
-                        bind:model="@{model.downloadableVouchers}"/>
 
                 </LinearLayout>
             </android.support.v4.widget.NestedScrollView>

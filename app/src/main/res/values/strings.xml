@@ -1049,6 +1049,17 @@ VOTRE CARTE</item>
     <string name="voucher_preloaded_warning_info">Vous n\'avez pas chargé l\'offre sélectionnée sur votre carte de fidélité</string>
     <string name="voucher_preloaded_warning_ignore">Ne pas charger et sortir</string>
     <string name="voucher_preloaded_count">(+%1$d)</string>
+    <string name="loyalty_vouchers_title">Mes offres personnalisées</string>
+    <string name="loyalty_vouchers_first_use_info">Chaque mois, vous pourriez obtenir des offres personnalisées sur + de 100 produits avec la carte de fidélité. Tentant, non ?</string>
+    <string name="loyalty_vouchers_see_offers_cta">Télécharger des offres</string>
+    <string name="loyalty_vouchers_first_use_banner">Jusqu\'à\n<b><font size="32">100 offres</font></b>\npersonnalisées en avantage carte</string>
+    <string name="loyalty_voucher_amount">soit %1$s</string>
+    <string name="loyalty_vouchers_access_offers_cta">Accéder aux offres</string>
+    <string name="loyalty_voucher_offers">Offres</string>
+    <string name="loyalty_voucher_congrats">Bien joué !</string>
+    <string name="loyalty_voucher_all_offers_loaded">Vous avez téléchargé la totalité des offres ce mois-ci.</string>
+    <string name="loyalty_voucher_count_offers_content_desc">%1$d offres chargées sur un total de %2$d</string>
+    <string name="loyalty_voucher_full_offers_content_desc">Le maximum de %1$d offres à charger a été atteint.</string>
     <plurals name="voucher_loaded_offers_count">
         <item quantity="one">%1$d offre téléchargée</item>
         <item quantity="other">%1$d offres téléchargées</item>

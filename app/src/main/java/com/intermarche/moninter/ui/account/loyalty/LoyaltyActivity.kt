@@ -145,7 +145,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
 
     override fun onDataChanged(hasData: Boolean) = invalidateOptionsMenu()
 
-    override fun onGotoVouchers(storeId: String, loyaltyCardId: String) = goTo(DownloadableVouchersActivity.createIntent(this))
+    override fun onGotoVouchers() = goTo(DownloadableVouchersActivity.createIntent(this))
 
     //================================================
     // BaseActivity

@@ -1,12 +1,15 @@
 package com.intermarche.moninter.utils.android
 
+import android.content.Context
 import android.os.Build
+import android.support.annotation.StyleRes
 import android.text.Html
 import android.text.Spannable
 import android.text.SpannableString
 import android.text.Spanned
 import android.text.style.ForegroundColorSpan
 import android.text.style.StrikethroughSpan
+import android.text.style.TextAppearanceSpan
 import com.imangazaliev.slugify.Slugify
 
 fun CharSequence.toSpannable(): Spannable = SpannableString(this)
@@ -20,7 +23,7 @@ fun String.toHtmlSpanned(): Spanned = if (Build.VERSION.SDK_INT >= Build.VERSION
     @Suppress("DEPRECATION")
     Html.fromHtml(this)
 } ?: SpannableString("")
-
+fun String.withAppearance(context: Context, @StyleRes appearance: Int) = toSpannable().withSpan(TextAppearanceSpan(context, appearance))
 
 fun String.toSlugify():String{
    val slugify: Slugify = Slugify()

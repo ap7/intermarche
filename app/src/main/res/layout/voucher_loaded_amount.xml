@@ -14,11 +14,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/background_grey"
-        android:paddingBottom="@dimen/value_8dp"
-        android:paddingEnd="@dimen/value_16dp"
-        android:paddingStart="@dimen/value_16dp"
-        android:paddingTop="@dimen/value_8dp"
-        >
+        android:padding="@dimen/value_16dp">
 
         <TextView
             android:id="@+id/voucher_loaded_total_amount"

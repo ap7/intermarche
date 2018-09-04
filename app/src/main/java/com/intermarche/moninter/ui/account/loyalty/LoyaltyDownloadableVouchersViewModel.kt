@@ -1,6 +1,137 @@
 package com.intermarche.moninter.ui.account.loyalty
 
-class LoyaltyDownloadableVouchersViewModel (private val onShowMore: () -> Unit) {
+import android.content.Context
+import android.databinding.ObservableBoolean
+import android.databinding.ObservableField
+import android.databinding.ObservableInt
+import android.text.SpannableString
+import android.text.SpannableStringBuilder
+import android.text.style.ImageSpan
+import com.intermarche.moninter.R
+import com.intermarche.moninter.core.currency
+import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVouchers
+import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
+import com.intermarche.moninter.domain.loyalty.voucher.maxLoadedVouchers
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.utils.android.withAppearance
+import com.intermarche.moninter.utils.android.withSpan
+import io.reactivex.disposables.CompositeDisposable
+import timber.log.Timber
+import java.util.Locale
 
-    fun onClick() = onShowMore()
+class LoyaltyDownloadableVouchersViewModel(private val userVouchersInteractor: GetUserVouchersInteractor) {
+
+    /* ****************************************
+     * Listener
+     * ****************************************/
+    interface Listener {
+        fun onShowMore()
+    }
+
+    var listener: Listener? = null
+
+    /* ****************************************
+     * Lifecycle
+     * ****************************************/
+    private val compositeDisposable = CompositeDisposable()
+
+    /**
+     * Invoked when parent viewModel calls it.
+     */
+    fun load(force: Boolean) {
+        compositeDisposable += userVouchersInteractor.getUserVouchers(force)
+                .doOnSuccess { isLoading.set(true) }
+                .doFinally { isLoading.set(false) }
+                .doOnError(Timber::e)
+                .subscribeOn(ItmSchedulers.io())
+                .subscribe(::onSuccess,
+                           ::onError)
+    }
+
+    /**
+     * Invoked when viewModel is not used anymore
+     */
+    fun tearDown() = compositeDisposable.clear()
+
+    /* ****************************************
+     * Exposed
+     * ****************************************/
+    val error = ObservableInt(0)
+    val hasData = ObservableBoolean(false)
+    val isLoading = ObservableBoolean(false)
+    val loadedAmount = ObservableField<String>()
+    val countOffers = ObservableInt(0)
+    val maxOffers = maxLoadedVouchers
+    val isFirstUseMode = ObservableBoolean(false)
+
+    /**
+     * User clicked on it to see details
+     */
+    fun onShowMore() = listener?.onShowMore()
+
+    /**
+     * First load failed, then retry.
+     */
+    fun onRetry() = load(false)
+
+
+    /* *********************************************
+     * Formatting
+     * *********************************************/
+    fun formatCountOffers(context: Context, count: Int, max: Int): CharSequence =
+            SpannableStringBuilder().apply {
+                if (count == max) {
+                    append(SpannableString(" ").withSpan(ImageSpan(context, R.drawable.img_thumb_up_voucher)))
+                    append("\n")
+                    append(count.toString().withAppearance(context, R.style.AppTheme_TextAppearance_VoucherProgress_Count))
+                    append("/$max".withAppearance(context, R.style.AppTheme_TextAppearance_VoucherProgress_Max))
+                } else {
+                    append(count.toString().withAppearance(context, R.style.AppTheme_TextAppearance_VoucherProgress_Count_Big))
+                    append("/$max".withAppearance(context, R.style.AppTheme_TextAppearance_VoucherProgress_Max))
+                    append("\n")
+                    append(context.getString(R.string.loyalty_voucher_offers).withAppearance(context, R.style.AppTheme_TextAppearance_VoucherProgress))
+                }
+            }
+
+    fun formatCountOffersContentDesc(context: Context, count: Int, max: Int): CharSequence =
+            if (count == max) {
+                context.getString(R.string.loyalty_voucher_full_offers_content_desc, max)
+            } else {
+                context.getString(R.string.loyalty_voucher_count_offers_content_desc, count, max)
+            }
+
+    fun formatTitleSentence(context: Context, count: Int, max: Int, amount: String) : CharSequence =
+            if(count == max) {
+                context.getString(R.string.loyalty_voucher_congrats)
+            } else {
+                context.getString(R.string.loyalty_voucher_amount, amount)
+            }
+
+    fun formatInfoSentence(context: Context, count: Int, max: Int, amount: String) : CharSequence =
+            if(count == max) {
+                context.getString(R.string.loyalty_voucher_all_offers_loaded)
+            } else {
+                context.getString(R.string.voucher_in_card_advantages)
+            }
+
+    /* ****************************************
+     * Business
+     * ****************************************/
+    private fun onSuccess(downloadableVouchers: DownloadableVouchers) {
+        error.set(0)
+        val amount = downloadableVouchers.loaded.sumByDouble { it.amount }
+        loadedAmount.set(PriceFormatter.format(Locale.getDefault(), currency, amount, true))
+        countOffers.set(downloadableVouchers.loaded.size)
+        isFirstUseMode.set(downloadableVouchers.loaded.isEmpty())
+        hasData.set(true)
+    }
+
+    private fun onError(throwable: Throwable) {
+        hasData.set(false)
+        error.set(throwable.toCommonErrorStringRes())
+    }
+
 }

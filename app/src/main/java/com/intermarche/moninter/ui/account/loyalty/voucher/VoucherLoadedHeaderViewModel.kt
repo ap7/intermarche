@@ -8,6 +8,9 @@ import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVoucher
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.utils.ZONE_ID_PARIS
+import org.threeten.bp.ZonedDateTime
+import org.threeten.bp.format.TextStyle.FULL
 import java.util.Locale
 
 class VoucherLoadedHeaderViewModel(override val layout: Int = R.layout.voucher_loaded_amount, override val variable: Int = BR.model) : AutobindedViewModel, BaseObservable() {
@@ -28,4 +31,8 @@ class VoucherLoadedHeaderViewModel(override val layout: Int = R.layout.voucher_l
     val displayedAmount: String
         @Bindable
         get() = PriceFormatter.format(Locale.getDefault(), currency, totalAmount, true)
+
+    val ongoingMonth: String
+        @Bindable
+        get() = ZonedDateTime.now(ZONE_ID_PARIS).month.getDisplayName(FULL, Locale.getDefault())
 }

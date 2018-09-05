@@ -116,7 +116,7 @@ class LoyaltyDownloadableVouchersViewModel(private val userVouchersInteractor: G
             if(count == max) {
                 context.getString(R.string.loyalty_voucher_all_offers_loaded)
             } else {
-                context.getString(R.string.voucher_in_card_advantages)
+                context.getString(R.string.loyalty_voucher_in_card_advantages)
             }
 
     /* ****************************************

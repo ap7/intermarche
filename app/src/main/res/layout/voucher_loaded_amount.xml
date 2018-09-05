@@ -52,8 +52,8 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintVertical_chainStyle="packed"
             app:layout_constraintBottom_toBottomOf="parent"
-            tools:text="Soit 4,15€ au minimum sur votre cagnotte fidélité"
-            android:text="@{@string/voucher_loaded_offers_amount_info(model.displayedAmount)}"
+            tools:text="@string/voucher_loaded_offers_amount_info"
+            android:text="@{@string/voucher_loaded_offers_amount_info(model.displayedAmount, model.ongoingMonth)}"
             style="@style/AppTheme.TextAppearance.Title.H4.Regular"
             />
 

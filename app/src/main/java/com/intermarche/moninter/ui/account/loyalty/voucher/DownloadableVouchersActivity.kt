@@ -181,7 +181,7 @@ class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity), U
             setCancelable(false)
             setTitle(R.string.voucher_too_many_loaded_title)
             setMessage(R.string.voucher_too_many_loaded_body)
-            setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
+            setPositiveButton(R.string.close_dialog) { dialog, _ -> dialog.dismiss() }
         }
     }
 }

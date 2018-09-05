@@ -6,6 +6,7 @@
     <string name="add">Ajouter</string>
     <string name="cancel">Annuler</string>
     <string name="common_continue">Continuer</string>
+    <string name="close_dialog">Fermer</string>
     <string name="confirm">Confirmer</string>
     <string name="delete">Supprimer</string>
     <string name="free">Offerts</string>
@@ -1054,7 +1055,7 @@ VOTRE CARTE</item>
     </plurals>
     <string name="voucher_max_loaded_reached_title">Félicitations !</string>
     <string name="voucher_max_loaded_reached_desc">Chaque mois, profitez de 80 offres personnalisées à cagnotter sur votre carte de fidélité !\nRendez-vous le mois prochain.</string>
-    <string name="voucher_loaded_offers_amount_info">Soit %1$s au minimum sur votre cagnotte fidélité.</string>
+    <string name="voucher_loaded_offers_amount_info">Soit au minimum %1$s d\'avantages sur votre carte fidélité en %2$s</string>
     <string name="voucher_load_failure">Le téléchargement des offres a échoué</string>
     <string name="voucher_partial_load">Certains avantages n\'ont pas pu être téléchargés. Veuillez réessayer ultérieurement.</string>
     <string name="voucher_too_many_loaded_title">Vous devez choisir !</string>
@@ -1068,13 +1069,14 @@ VOTRE CARTE</item>
     <string name="loyalty_vouchers_first_use_info">Chaque mois, vous pourriez obtenir des offres personnalisées sur + de 100 produits avec la carte de fidélité. Tentant, non ?</string>
     <string name="loyalty_vouchers_see_offers_cta">Télécharger des offres</string>
     <string name="loyalty_vouchers_first_use_banner">Jusqu\'à\n<b><font size="32">100 offres</font></b>\npersonnalisées en avantage carte</string>
-    <string name="loyalty_voucher_amount">soit %1$s</string>
+    <string name="loyalty_voucher_amount">Soit %1$s</string>
     <string name="loyalty_vouchers_access_offers_cta">Accéder aux offres</string>
     <string name="loyalty_voucher_offers">Offres</string>
-    <string name="loyalty_voucher_congrats">Bien joué !</string>
-    <string name="loyalty_voucher_all_offers_loaded">Vous avez téléchargé la totalité des offres ce mois-ci.</string>
+    <string name="loyalty_voucher_congrats">Vous êtes au top !</string>
+    <string name="loyalty_voucher_all_offers_loaded">Vous avez téléchargé le maximum d\'offres sur votre carte de fidélité. Rendez-vous le mois prochain.</string>
     <string name="loyalty_voucher_count_offers_content_desc">%1$d offres chargées sur un total de %2$d</string>
     <string name="loyalty_voucher_full_offers_content_desc">Le maximum de %1$d offres à charger a été atteint.</string>
+    <string name="loyalty_voucher_in_card_advantages">minimum en avantage carte</string>
     <plurals name="voucher_loaded_offers_count">
         <item quantity="one">%1$d offre téléchargée</item>
         <item quantity="other">%1$d offres téléchargées</item>

@@ -41,7 +41,6 @@ import com.intermarche.moninter.data.network.store.prospectus.NetworkProspectusR
 import com.intermarche.moninter.data.network.store.prospectus.ProspectusApi
 import com.intermarche.moninter.data.network.versioning.AppVersioningApi
 import com.intermarche.moninter.data.network.versioning.NetworkAppVersioningRepository
-import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
@@ -244,9 +243,8 @@ class DataModule {
     fun provideLoyaltyRepository(loyaltyApi: LoyaltyApi,
                                  gson: Gson,
                                  accountService: AccountService,
-                                 onlinePreferences: OnlinePreferences,
                                  cache: Cache<LoyaltyState>): LoyaltyRepository {
-        return NetworkLoyaltyRepository(loyaltyApi, gson, accountService, onlinePreferences, cache)
+        return NetworkLoyaltyRepository(loyaltyApi, gson, accountService, cache)
     }
 
     @Provides

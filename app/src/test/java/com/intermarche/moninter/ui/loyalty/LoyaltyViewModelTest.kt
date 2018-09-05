@@ -163,7 +163,7 @@ class LoyaltyViewModelTest {
     fun should_show_fidInProgress_empty_state_when_fidelity_is_pending() {
         // Given
         given(userProfile.getAccount()).willReturn(onlineAccount.copy(isLoyaltyPending = true))
-        given(accountService.getAccount(any())).willReturn(Single.just(onlineAccount.copy(isLoyaltyPending = true)))
+        given(accountService.fetchAccount(any())).willReturn(Single.just(onlineAccount.copy(isLoyaltyPending = true)))
         given(userProfile.getAuthProfile()).willReturn(authProfile)
 
         // When
@@ -414,7 +414,7 @@ class LoyaltyViewModelTest {
         val account = onlineAccount.copy(loyaltyCard = null, isLoyaltyPending = true)
         given(userProfile.getAuthProfile()).willReturn(authProfile)
         given(userProfile.getAccount()).willReturn(account)
-        given(accountService.getAccount(eq(authProfile.accountId))).willReturn(Single.just(account))
+        given(accountService.fetchAccount(eq(authProfile.accountId))).willReturn(Single.just(account))
 
         // When
         viewModel.refreshData(force = false)
@@ -423,7 +423,7 @@ class LoyaltyViewModelTest {
         val emptyState = viewModel.emptyState.get()
         assertThat(emptyState).isNotNull()
         assertThat(emptyState.titleRes).isEqualTo(R.string.loyalty_pending_title)
-        verify(accountService).getAccount(eq(authProfile.accountId)) // To make sure that data did not change meanwhile
+        verify(accountService).fetchAccount(eq(authProfile.accountId)) // To make sure that data did not change meanwhile
     }
 
     @Test

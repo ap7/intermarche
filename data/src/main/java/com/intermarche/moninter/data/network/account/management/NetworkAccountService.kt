@@ -25,8 +25,10 @@ class NetworkAccountService(private val accountApi: AccountApi,
                             private val countries: List<Country>,
                             private val gson: Gson) : AccountService {
 
-    override fun getAccount(accountId: String): Single<Account> {
-        return accountApi.getAccount(accountId).map { it.toAccount(genders, countries) }
+    override fun fetchAccount(accountId: String): Single<Account> {
+        return accountApi.getAccount(accountId)
+                .map { it.toAccount(genders, countries) }
+                .doOnSuccess { onlinePreferences.saveAccount(it) }
     }
 
     override fun createAccount(account: AccountRequest): Completable {

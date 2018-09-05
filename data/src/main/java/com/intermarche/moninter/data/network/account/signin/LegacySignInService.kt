@@ -22,8 +22,7 @@ class DirectAccessSignInService(private val signInApi: SignInApi,
         return signInApi.signIn(email = email!!, password = password!!, grantType = "password", clientId = "red-mobile")
                 .map { token -> token.accessToken to gson.fromJson(token.accessToken.decodeJwt(), AuthTokenJson::class.java).accountId }
                 .doOnSuccess { (accessToken, accountId) -> onlinePreferences.saveAuthProfile(AuthProfile(accessToken, accountId)) }
-                .flatMap { (_, accountId) -> accountService.getAccount(accountId) }
-                .doOnSuccess { account -> onlinePreferences.saveAccount(account) }
+                .flatMap { (_, accountId) -> accountService.fetchAccount(accountId) }
                 .doOnError { onlinePreferences.removeAuthProfile() }
                 .toCompletable()
     }

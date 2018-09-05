@@ -127,13 +127,14 @@ class UserVouchersViewModel(private val userVouchersInteractor: GetUserVouchersI
         return loadedCountViewModel.hasPreloaded()
     }
 
+    @Suppress("MoveLambdaOutsideParentheses")
     fun refreshData(force: Boolean) {
         compositeDisposable += userVouchersInteractor.getUserVouchers(force)
                 .doOnSubscribe { isLoading.set(true) }
                 .doFinally { isLoading.set(false) }
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe(::showVouchers, ::onError)
+                .subscribe(::showVouchers, { onError(it, force) })
     }
 
     /* ****************************************
@@ -240,14 +241,14 @@ class UserVouchersViewModel(private val userVouchersInteractor: GetUserVouchersI
         listener?.onShowDetails(voucher, voucherItemView)
     }
 
-    private fun onError(throwable: Throwable) {
+    private fun onError(throwable: Throwable, wasForcing: Boolean) {
         Timber.e(throwable)
         errorState.set(
                 EmptyStateViewModel(
                         titleRes = throwable.toCommonErrorStringRes(),
                         actions = listOf(ActionViewModel(
                                 actionRes = R.string.retry,
-                                onClick = ::fetchUserVouchers,
+                                onClick = { refreshData(wasForcing) },
                                 isPrimary = false
                         ))
                 )

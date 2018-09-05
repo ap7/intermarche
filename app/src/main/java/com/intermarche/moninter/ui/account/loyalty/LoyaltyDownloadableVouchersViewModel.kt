@@ -43,7 +43,7 @@ class LoyaltyDownloadableVouchersViewModel(private val userVouchersInteractor: G
      */
     fun load(force: Boolean) {
         compositeDisposable += userVouchersInteractor.getUserVouchers(force)
-                .doOnSuccess { isLoading.set(true) }
+                .doOnSubscribe { isLoading.set(true) }
                 .doFinally { isLoading.set(false) }
                 .doOnError(Timber::e)
                 .subscribeOn(ItmSchedulers.io())

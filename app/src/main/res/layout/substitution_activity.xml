@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.substitution.SubstitutionViewModel"/>
+    </data>
+
+    <LinearLayout
+        android:id="@+id/substitution_activity"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        tools:context="com.intermarche.moninter.ui.substitution.SubstitutionActivity">
+
+        <include layout="@layout/toolbar"/>
+
+        <android.support.v7.widget.RecyclerView
+            android:id="@+id/usual_products_lists"
+            autobind="@{model.productsViewModel}"
+            itemDecoration="@{model.supplyItemDecoration(context)}"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:transitionGroup="false"
+            tools:listitem="@layout/substitution_list_item"/>
+
+    </LinearLayout>
+</layout>

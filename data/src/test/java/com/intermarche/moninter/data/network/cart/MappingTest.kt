@@ -17,7 +17,7 @@ class MappingTest {
     private val expectedItem = LastSynchronizedShoppingCartJson.ItemJson(
             LastSynchronizedShoppingCartJson.ItemJson.ProductJson("3571492480009", "private data"),
             12,
-            product.isSubstitutable
+            true
     )
     private val dateTime = LocalDateTime.of(2017,
                                             3,
@@ -38,7 +38,8 @@ class MappingTest {
         val items = FilledSynchronizedItems(lastSynchronizedDateTime = dateTime,
                                             items = listOf(cartItem),
                                             totalLoyaltyCardBenefit = 1.01,
-                                            totalDiscount = 2.02)
+                                            totalDiscount = 2.02,
+                                            acceptsSubstitution = true)
         val expected = LastSynchronizedShoppingCartJson(expectedDateTime, listOf(expectedItem))
         // Then
         Truth.assertThat(items.toJson(ZoneId.of("+01:00"))).isEqualTo(expected)
@@ -58,8 +59,8 @@ class MappingTest {
                 valorization = ShoppingCartJson.ValorizationJson(totalDiscount = 2.02,
                                                                  totalDiscountStatus = "SUCCESS",
                                                                  totalLoyaltyCardBenefit = 1.01,
-                                                                 totalLoyaltyCardBenefitStatus = "SUCCESS")
-        )
+                                                                 totalLoyaltyCardBenefitStatus = "SUCCESS"),
+                acceptsSubstitution = true)
         val expected = FilledSynchronizedItems(lastSynchronizedDateTime = ZonedDateTime.of(2017,
                                                                                            8,
                                                                                            31,
@@ -70,7 +71,8 @@ class MappingTest {
                                                                                            ZoneId.of("+01:00")).toLocalDateTime(),
                                                items = emptyList(),
                                                totalLoyaltyCardBenefit = 1.01,
-                                               totalDiscount = 2.02)
+                                               totalDiscount = 2.02,
+                                               acceptsSubstitution = true)
         // When
         val synchronizedItems = response.toSynchronizedItems()
         // Then
@@ -86,8 +88,8 @@ class MappingTest {
                 valorization = ShoppingCartJson.ValorizationJson(totalDiscount = 2.02,
                                                                  totalDiscountStatus = "FAIL",
                                                                  totalLoyaltyCardBenefit = 1.01,
-                                                                 totalLoyaltyCardBenefitStatus = "FAIL")
-        )
+                                                                 totalLoyaltyCardBenefitStatus = "FAIL"),
+                acceptsSubstitution = true)
         val expected = FilledSynchronizedItems(lastSynchronizedDateTime = ZonedDateTime.of(2017,
                                                                                            8,
                                                                                            31,
@@ -98,7 +100,8 @@ class MappingTest {
                                                                                            ZoneId.of("+01:00")).toLocalDateTime(),
                                                items = emptyList(),
                                                totalLoyaltyCardBenefit = null,
-                                               totalDiscount = null)
+                                               totalDiscount = null,
+                                               acceptsSubstitution = true)
         // When
         val synchronizedItems = response.toSynchronizedItems()
         // Then

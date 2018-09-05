@@ -13,7 +13,6 @@ import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository
-import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.cart.add
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -29,7 +28,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.junit.MockitoJUnitRunner
-import org.threeten.bp.LocalDateTime
 
 @RunWith(MockitoJUnitRunner::class)
 class ItmUserSessionTest {
@@ -40,7 +38,6 @@ class ItmUserSessionTest {
     private lateinit var shoppingCart: ShoppingCart
     private lateinit var userSession: ItmUserSession
     private lateinit var eventRepository: ShoppingCartEventRepository
-    private lateinit var synchronizedItems: ShoppingCartSyncer.SynchronizedItems
 
     @Rule
     @JvmField
@@ -63,11 +60,6 @@ class ItmUserSessionTest {
                                      onlinePreferences,
                                      authStateManager,
                                      shoppingCart)
-
-        synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(lastSynchronizedDateTime = LocalDateTime.now(),
-                                                                                         items = emptyList(),
-                                                                                         totalLoyaltyCardBenefit = 1.01,
-                                                                                         totalDiscount = 2.02)
     }
 
     @Test

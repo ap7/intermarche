@@ -35,6 +35,7 @@ import com.intermarche.moninter.ui.shared.views.FooterCartView
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.handleStoreStatus
+import com.intermarche.moninter.ui.substitution.SubstitutionActivity
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
@@ -73,7 +74,8 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                                             { showQuantityPicker(it) },
                                             ::onDeleteProduct,
                                             ::showLoyaltyDialog,
-                                            ::replaceProduct),
+                                            ::replaceProduct,
+                                            ::onSubstitutionClicked),
                              EmptyCartView(it,
                                            { goTo(FavouriteActivity.createIntent(this)) }),
                              NoEcommerceCartView(it,
@@ -146,10 +148,6 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     override fun onResume() {
         super.onResume()
-        disposables += viewModel.requestAccountSync()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({}, { Timber.w(it, "Account sync failed") })
 
         disposables += viewModel.observeStore()
                 .observeOn(ItmSchedulers.mainThread())
@@ -167,8 +165,6 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
                     if (shoppingCart.items.isEmpty()) tagManager.sendEmptyCartViewTag()
                 }
-
-
     }
 
     private fun refreshData() {
@@ -330,7 +326,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     /* ******************* */
 
     private fun validateUserStatus() {
-        if (viewModel.isUserSignedIn()) {
+        if (viewModel.isUserSignedIn) {
             disposables += viewModel.observeAccount()
                     .subscribe { account ->
                         if (account.isMinimal) showAccountCompletionDialog() else validateCart()
@@ -354,6 +350,10 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                         },
                         { throwable -> handleError(throwable) }
                 )
+    }
+
+    private fun onSubstitutionClicked() {
+        goTo(SubstitutionActivity.createIntent(this))
     }
 
     private fun startAccountCompletionFlow() {

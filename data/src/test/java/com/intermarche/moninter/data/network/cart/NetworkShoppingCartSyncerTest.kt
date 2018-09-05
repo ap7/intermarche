@@ -15,7 +15,6 @@ import io.reactivex.Completable
 import io.reactivex.Single
 import io.reactivex.schedulers.Schedulers
 import org.junit.Before
-import org.junit.Ignore
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
@@ -36,7 +35,8 @@ class NetworkShoppingCartSyncerTest {
                                       ShoppingCartJson.ValorizationJson(totalDiscount = 2.02,
                                                                         totalDiscountStatus = "SUCCESS",
                                                                         totalLoyaltyCardBenefit = 1.01,
-                                                                        totalLoyaltyCardBenefitStatus = "SUCCESS")))
+                                                                        totalLoyaltyCardBenefitStatus = "SUCCESS"),
+                                      acceptsSubstitution = null))
     }
     private val errorSignal = Single.create<ShoppingCartJson> { it.onError(Exception()) }
 
@@ -96,7 +96,8 @@ class NetworkShoppingCartSyncerTest {
         val synchronizedItems = FilledSynchronizedItems(lastSynchronizedDateTime = LocalDateTime.now(),
                                                         items = listOf(),
                                                         totalLoyaltyCardBenefit = 1.01,
-                                                        totalDiscount = 2.02)
+                                                        totalDiscount = 2.02,
+                                                        acceptsSubstitution = null)
 
         given(api.synchronize(any()))
                 .willAnswer { errorSignal }
@@ -139,7 +140,8 @@ class NetworkShoppingCartSyncerTest {
         val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(lastSynchronizedDateTime = LocalDateTime.now(),
                                                                                              items = listOf(),
                                                                                              totalLoyaltyCardBenefit = 1.01,
-                                                                                             totalDiscount = 2.02)
+                                                                                             totalDiscount = 2.02,
+                                                                                             acceptsSubstitution = null)
 
         given(api.synchronize(any())).willAnswer {
             Single.create<ShoppingCartJson> {
@@ -148,7 +150,8 @@ class NetworkShoppingCartSyncerTest {
                                               ShoppingCartJson.ValorizationJson(totalDiscount = 2.02,
                                                                                 totalDiscountStatus = "SUCCESS",
                                                                                 totalLoyaltyCardBenefit = 1.01,
-                                                                                totalLoyaltyCardBenefitStatus = "SUCCESS")))
+                                                                                totalLoyaltyCardBenefitStatus = "SUCCESS"),
+                                              acceptsSubstitution = null))
             }
         }
         syncer.observeSynchronizedItems().test()
@@ -224,7 +227,8 @@ class NetworkShoppingCartSyncerTest {
         val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(lastSynchronizedDateTime = LocalDateTime.now(),
                                                                                              items = emptyList(),
                                                                                              totalLoyaltyCardBenefit = 1.01,
-                                                                                             totalDiscount = 2.02)
+                                                                                             totalDiscount = 2.02,
+                                                                                             acceptsSubstitution = null)
         given(api.synchronize(any())).willAnswer {
             Single.create<ShoppingCartJson> {
                 it.onSuccess(ShoppingCartJson(synchronizedItems.lastSynchronizedDateTime.toJson(),
@@ -232,7 +236,8 @@ class NetworkShoppingCartSyncerTest {
                                               ShoppingCartJson.ValorizationJson(totalDiscount = 2.02,
                                                                                 totalDiscountStatus = "SUCCESS",
                                                                                 totalLoyaltyCardBenefit = 1.01,
-                                                                                totalLoyaltyCardBenefitStatus = "SUCCESS")))
+                                                                                totalLoyaltyCardBenefitStatus = "SUCCESS"),
+                                              acceptsSubstitution = null))
             }
         }
 
@@ -318,7 +323,7 @@ class NetworkShoppingCartSyncerTest {
         syncer.processLifecycleEvent(AppLifecycleSyncer.Event.SignIn())
         //then
         observer.assertValueCount(1)
-                .assertValue{ it is AppLifecycleSyncer.Event.SignIn && it.isDone }
+                .assertValue { it is AppLifecycleSyncer.Event.SignIn && it.isDone }
     }
 
     @Test
@@ -332,6 +337,7 @@ class NetworkShoppingCartSyncerTest {
                     Single.create<ShoppingCartJson> {
                         it.onSuccess(ShoppingCartJson(date,
                                                       emptyList(),
+                                                      null,
                                                       null))
                     }
                 }
@@ -361,6 +367,7 @@ class NetworkShoppingCartSyncerTest {
                     Single.create<ShoppingCartJson> {
                         it.onSuccess(ShoppingCartJson(date,
                                                       emptyList(),
+                                                      null,
                                                       null))
                     }
                 }
@@ -371,6 +378,7 @@ class NetworkShoppingCartSyncerTest {
                     Single.create<ShoppingCartJson> {
                         it.onSuccess(ShoppingCartJson(date,
                                                       emptyList(),
+                                                      null,
                                                       null))
                     }
                 }
@@ -396,6 +404,7 @@ class NetworkShoppingCartSyncerTest {
                     Single.create<ShoppingCartJson> {
                         it.onSuccess(ShoppingCartJson(date,
                                                       emptyList(),
+                                                      null,
                                                       null))
                     }
                 }
@@ -425,6 +434,7 @@ class NetworkShoppingCartSyncerTest {
                     Single.create<ShoppingCartJson> {
                         it.onSuccess(ShoppingCartJson(date,
                                                       emptyList(),
+                                                      null,
                                                       null))
                     }
                 }
@@ -434,6 +444,7 @@ class NetworkShoppingCartSyncerTest {
             Single.create<ShoppingCartJson> {
                 it.onSuccess(ShoppingCartJson(date,
                                               emptyList(),
+                                              null,
                                               null))
             }
         }
@@ -482,6 +493,7 @@ class NetworkShoppingCartSyncerTest {
                     Single.create<ShoppingCartJson> {
                         it.onSuccess(ShoppingCartJson(date,
                                                       emptyList(),
+                                                      null,
                                                       null))
                     }
                 }
@@ -501,7 +513,17 @@ class NetworkShoppingCartSyncerTest {
 
 
     companion object {
-        val event1 = Event("id1", "privateData1", 1, true)
-        val event2 = Event("id2", "privateData2", 2, false)
+        val event1 = Event.CartEvent("id1",
+                                     "privateData1",
+                                     1,
+                                     true,
+                                     true,
+                                     LocalDateTime.now())
+        val event2 = Event.CartEvent("id2",
+                                     "privateData2",
+                                     2,
+                                     false,
+                                     true,
+                                     LocalDateTime.now())
     }
 }

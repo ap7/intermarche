@@ -5,7 +5,8 @@ import com.google.gson.annotations.SerializedName
 data class ShoppingCartSynchronizeRequestJson(
         @SerializedName("lastSynchronizedPanier") val shoppingCart: LastSynchronizedShoppingCartJson?,
         @SerializedName("events") val events: List<EventJson>,
-        @SerializedName("valorisation") val valorize: Boolean)
+        @SerializedName("valorisation") val valorize: Boolean,
+        @SerializedName("accepteSubstitution") val isSubstitutable: Boolean? = null)
 
 data class LastSynchronizedShoppingCartJson(
         @SerializedName("lastSynchronizedDate") val lastSynchronizedDate: String?,
@@ -26,7 +27,8 @@ data class EventJson(
         @SerializedName("productId") val productId: String,
         @SerializedName("privateData") val privateData: String?,
         @SerializedName("modificationDate") val modificationDate: String,
-        @SerializedName("quantity") val quantityDiff: Int)
+        @SerializedName("quantity") val quantityDiff: Int?,
+        @SerializedName("accepteSubstitution") val acceptsSubstitution: Boolean?)
 
 
 

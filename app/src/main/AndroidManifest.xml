@@ -217,11 +217,6 @@
 
         <activity android:name=".ui.product.details.ProductDetailsActivity"/>
 
-        <activity android:name=".ui.store.shop.view.ShopActivity"
-                  android:label=""
-                  android:parentActivityName=".ui.home.view.HomeActivity"
-                  android:theme="@style/AppTheme.NavigableActivity"/>
-
         <activity android:name=".ui.RouterActivity"/>
 
         <activity android:name=".ui.search.view.SearchActivity"
@@ -236,13 +231,22 @@
             </intent-filter>
         </activity>
 
+        <activity android:name=".ui.store.delivery.TimeSlotsActivity"
+                  android:label="@string/time_slots_title"/>
+
+        <activity android:name=".ui.store.shop.view.ShopActivity"
+                  android:label=""
+                  android:parentActivityName=".ui.home.view.HomeActivity"
+                  android:theme="@style/AppTheme.NavigableActivity"/>
+
         <activity android:name=".ui.store.StoreDetailActivity"/>
 
         <activity android:name=".ui.store.StoreLocatorActivity"/>
 
-
-        <activity android:name=".ui.store.delivery.TimeSlotsActivity"
-                  android:label="@string/time_slots_title"/>
+        <activity
+            android:name=".ui.substitution.SubstitutionActivity"
+            android:theme="@style/AppTheme.Substitution">
+        </activity>
 
         <activity android:name=".ui.welcome.WelcomeActivity"/>
 

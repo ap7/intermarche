@@ -19,7 +19,8 @@ class Data {
                     valorization = ShoppingCartSynchronizeResponseJson.ShoppingCartJson.ValorizationJson(totalDiscount = 2.02,
                                                                                                          totalDiscountStatus = "SUCCESS",
                                                                                                          totalLoyaltyCardBenefit = 1.01,
-                                                                                                         totalLoyaltyCardBenefitStatus = "SUCCESS")
+                                                                                                         totalLoyaltyCardBenefitStatus = "SUCCESS"),
+                    acceptsSubstitution = null
             )
         }
 
@@ -105,20 +106,32 @@ class Data {
         }
 
         val event1 by lazy {
-            EventJson(
-                    "3410280026190", "{\"nfProductId\": 2302}", "2017-08-31T14:58:30", 1)
+            EventJson(productId = "3410280026190",
+                      privateData = "{\"nfProductId\": 2302}",
+                      modificationDate = "2017-08-31T14:58:30",
+                      quantityDiff = 1,
+                      acceptsSubstitution = null)
         }
         val event2 by lazy {
-            EventJson(
-                    "3410280026190", "{\"nfProductId\": 2302}", "2017-08-31T14:58:31", -1)
+            EventJson(productId = "3410280026190",
+                      privateData = "{\"nfProductId\": 2302}",
+                      modificationDate = "2017-08-31T14:58:31",
+                      quantityDiff = -1,
+                      acceptsSubstitution = null)
         }
         val event3 by lazy {
-            EventJson(
-                    "3410280026190", "{\"nfProductId\": 2302}", "2017-08-31T14:58:32", 1)
+            EventJson(productId = "3410280026190",
+                      privateData = "{\"nfProductId\": 2302}",
+                      modificationDate = "2017-08-31T14:58:32",
+                      quantityDiff = 1,
+                      acceptsSubstitution = null)
         }
         val event4 by lazy {
-            EventJson(
-                    "3256540010864", "{\"nfProductId\": 3462}", "2017-08-31T14:59:30", 1)
+            EventJson(productId = "3256540010864",
+                      privateData = "{\"nfProductId\": 3462}",
+                      modificationDate = "2017-08-31T14:59:30",
+                      quantityDiff = 1,
+                      acceptsSubstitution = null)
         }
 
         val productType1 by lazy { ProductJson.ProductTypeJson("PUP", "Pièce avec poids") }

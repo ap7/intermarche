@@ -15,12 +15,14 @@
     <string name="next">Suivant</string>
     <string name="ok">OK</string>
     <string name="no">Non</string>
-    <string name="yes">Oui</string>
     <string name="reminder">Rappel</string>
     <string name="replace">Remplacer</string>
     <string name="retry">Réessayer</string>
+    <string name="save">Enregistrer</string>
     <string name="search">Rechercher</string>
     <string name="validate">Valider</string>
+    <string name="yes">Oui</string>
+
     <string name="error_ws">Une erreur est survenue</string>
 
     <string name="account_deletion_warning">Attention\u00a0!</string>
@@ -721,6 +723,9 @@
     <string name="shopping_cart_empty_action_label">Mes produits habituels</string>
     <string name="shopping_cart_list_header_available">%1$s (%2$d)</string>
     <string name="shopping_cart_list_header_unavailable">Produits indisponibles (%d)</string>
+    <string name="shopping_cart_list_accepts_substitution">J\'autorise le remplacement (%d)</string>
+    <string name="shopping_cart_list_refuses_substitution">Je n\'autorise pas le remplacement</string>
+    <string name="shopping_cart_list_update_substitution">@string/modify</string>
     <string name="shopping_cart_list_unavailable_message">Ce produit n\'est plus disponible</string>
     <string name="shopping_cart_list_unavailable_delete">@string/delete</string>
     <string name="shopping_cart_list_unavailable_replace">@string/replace</string>
@@ -755,6 +760,16 @@
     <string name="shopping_cart_loyalty_dialog_message">"Bénéficiez sans plus attendre des avantages exclusifs fidélité en associant votre carte à votre compte. Ou créez-la en quelques secondes seulement."</string>
     <string name="shopping_cart_loyalty_dialog_go">"Créer ou associer ma carte"</string>
     <string name="shopping_cart_loyalty_dialog_cancel">@string/cancel</string>
+
+
+    <string name="substitution_all_title">Produits remplaçables (%d)</string>
+    <string name="substitution_cancel_action">@string/cancel</string>
+    <string name="substitution_not_substitutable">Le produit ne peut pas être remplacé</string>
+    <string name="substitution_header_action_label">Tout</string>
+    <string name="substitution_save_action">@string/save</string>
+    <string name="substitution_title">Substitution</string>
+    <string name="substitution_tutorial_message">Par défaut, vous autorisez le remplacement de tous vos produits par des produits équivalents s\'ils ne sont pas disponibles au moment de la préparation de la commande.</string>
+    <string name="substitution_tutorial_title">La substitution c\'est quoi\u00a0?</string>
 
     <!-- Account -->
     <string name="account_login_title">Déjà enregistré\u00a0?</string>
@@ -845,8 +860,8 @@
     <string name="account_credentials_success_message_title">Les modifications effectuées ont bien été prises en compte pour tous les programmes et services d\'Intermarché.</string>
     <string name="account_credentials_success_body">Un email vous a été envoyé à l\'adresse %s. Veuillez cliquer sur le lien contenu dans cet email pour finaliser la modification. Ce lien n\'est valable que pour une durée de 7 jours. Passé ce délai, l\'ancien email sera conservé.</string>
     <string name="account_credentials_success_footer">En cas de non réception de cet email, vous pourrez à tout moment vous reconnecter avec votre ancienne adresse.</string>
-    <string name="account_credentials_success_submit">Continuer</string>
-    <string name="account_credentials_password_save">Enregistrer</string>
+    <string name="account_credentials_success_submit">@string/common_continue</string>
+    <string name="account_credentials_password_save">@string/save</string>
     <string name="account_credentials_password_title">Changer mon mot de passe</string>
     <string name="account_credentials_password_success">Super, la modification de votre mot de passe a bien été prise en compte.</string>
     <string name="account_credentials_password_fail">Nous sommes désolés, nous n\'avons pas pu mettre à jour votre mot de passe.</string>
@@ -911,7 +926,7 @@ VOTRE CARTE</item>
 
     <string name="usual_products_tutorial_title">Les habitudes, ça a du bon</string>
     <string name="usual_products_tutorial_contents">Ici retrouvez la liste des produits que vous achetez le plus souvent et gagnez du temps sur vos prochaines courses.</string>
-    <string name="usual_product_dismiss">Ne plus afficher ce message à l\'avenir</string>
+    <string name="tutorial_dismiss">Ne plus afficher ce message à l\'avenir</string>
 
     <string name="feedback_callback_message">Merci ! Votre avis a été pris en compte.</string>
     <string name="account_profile_store_select_dialog_title">Choisissez votre Intermarché</string>

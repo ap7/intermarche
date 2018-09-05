@@ -8,12 +8,10 @@ import com.atinternet.tracker.ATInternet
 import com.atinternet.tracker.Debugger
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R.id
-import com.intermarche.moninter.system.createIntent
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.AT_DEBUGGER
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.feedback.FeedbackActivity
 import com.intermarche.moninter.ui.shared.gestures.TwoFingerLongPressDetector
-import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.unsafeLazy
 
 
@@ -65,6 +63,14 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
             toolbar = it
             setSupportActionBar(it)
         }
+    }
+
+    fun displayUpAsBack(isEnabled: Boolean) {
+        supportActionBar?.setDisplayHomeAsUpEnabled(isEnabled)
+    }
+
+    fun showTitle(isEnabled: Boolean) {
+        supportActionBar?.setDisplayShowTitleEnabled(isEnabled)
     }
 }
 

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.substitution.SubstitutionHeaderViewModel"/>
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/light_grey"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="@dimen/value_8dp">
+
+        <android.support.v7.widget.AppCompatCheckBox
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="@{model.substituteAll}"
+            android:onClickListener="@{(checked) -> model.onSubstitutionClick(checked)}"
+            android:text="@string/substitution_header_action_label"/>
+
+        <TextView
+            android:id="@+id/substitution_header_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/value_16dp"
+            android:layout_weight="1"
+            android:text="@{model.title}"
+            tools:text="Produits remplaçables (2)"/>
+
+
+    </LinearLayout>
+</layout>

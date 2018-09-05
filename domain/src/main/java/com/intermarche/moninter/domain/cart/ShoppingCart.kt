@@ -5,7 +5,6 @@ import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.computePrice
 import kotlinx.android.parcel.Parcelize
-import org.threeten.bp.LocalDateTime
 
 interface ShoppingCart : Iterable<Item> {
     val totalPrice: Double
@@ -15,8 +14,6 @@ interface ShoppingCart : Iterable<Item> {
 
     val totalLoyaltyCardBenefit: Double?
     val totalDiscount: Double?
-
-    val acceptsSubstitution: Boolean
 
     fun clear()
 
@@ -32,8 +29,7 @@ interface ShoppingCart : Iterable<Item> {
 
     fun delete(products: List<Product>, needsValorization: Boolean = false)
 
-    //TODO Useful when activation substitution
-//    fun updateSubstitutionStatus(products: List<Product>, acceptsSubstitution: Boolean)
+    fun updateSubstitutionStatus(productsIdToSubstitutionStatus: List<Pair<String, Boolean>>)
 
     operator fun get(ean13: String): Item?
 
@@ -63,10 +59,8 @@ interface ShoppingCart : Iterable<Item> {
         fun onProductUpdated(product: Product, previousQuantity: Int, newQuantity: Int)
         fun onClear()
         fun onReset(items: Collection<Item>)
-        fun onProductsUpdated(oldToNewItems: Collection<Pair<Item, Item>>, date: LocalDateTime = LocalDateTime.now())
-        //TODO Useful later to update substitution state
-        /*fun onProductSubstitutionStatusUpdate(product: Product, acceptsSubstitution: Boolean)*/
-        /*fun onCartSubstitutionStatusUpdate(items: Collection<Item>, acceptsSubstitution: Boolean)*/
+        fun onProductsUpdated(oldToNewItems: Collection<Pair<Item, Item>>)
+        fun onSubstitutionStatusUpdate(items: Collection<Item>)
     }
 
 }
@@ -100,3 +94,9 @@ fun Collection<Item>.isEqualTo(other: Collection<Item>): Boolean {
     } while (isEqual)
     return isEqual
 }
+
+val Collection<ShoppingCart.Item>.substitutables: List<ShoppingCart.Item>
+    get() = filter { it.product.isSubstitutable }
+
+val Collection<ShoppingCart.Item>.isSubstituteAll: Boolean
+    get() = substitutables.let { list -> if (list.isEmpty()) false else !list.any { !it.acceptsSubstitution } }

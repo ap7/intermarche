@@ -129,6 +129,7 @@ import com.intermarche.moninter.ui.store.delivery.TimeSlotsViewModel
 import com.intermarche.moninter.ui.store.restricted.PrivateStorePasswordViewModelFactory
 import com.intermarche.moninter.ui.store.shop.ShopViewModel
 import com.intermarche.moninter.ui.store.status.ChooseBetweenStoresDialogViewModelFactory
+import com.intermarche.moninter.ui.substitution.SubstitutionViewModelFactory
 import com.intermarche.moninter.utils.buildGson
 import com.intermarche.moninter.utils.connectivityManager
 import dagger.Module
@@ -596,6 +597,17 @@ class AppModule(private val application: Application) {
                                              productCategoryRepository = productCategoryRepository,
                                              usualProductsRepository = usualProductsRepository,
                                              productLocalPreferences = productLocalPreferences)
+    }
+
+    @Provides
+    fun provideSubstitutionViewModelFactory(resources: AndroidResources,
+                                            shoppingCart: ShoppingCart,
+                                            productCategoryRepository: ProductCategoryRepository,
+                                            productLocalPreferences: ProductLocalPreferences): SubstitutionViewModelFactory {
+        return SubstitutionViewModelFactory(resources = resources,
+                                            shoppingCart = shoppingCart,
+                                            productCategoryRepository = productCategoryRepository,
+                                            productLocalPreferences = productLocalPreferences)
     }
 
     @Provides

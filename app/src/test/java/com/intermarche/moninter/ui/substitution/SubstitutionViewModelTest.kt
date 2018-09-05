@@ -1,0 +1,604 @@
+package com.intermarche.moninter.ui.substitution
+
+import android.support.v7.widget.AppCompatCheckBox
+import com.google.common.truth.Truth.assertThat
+import com.intermarche.moninter.app.TestApplication
+import com.intermarche.moninter.domain.cart.MemoryShoppingCart
+import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.product.ProductLocalPreferences
+import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.product.Data
+import com.intermarche.moninter.ui.shared.viewmodel.TutorialViewModel
+import com.intermarche.moninter.utils.eq
+import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.mock
+import com.intermarche.moninter.utils.once
+import io.reactivex.Observable
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.mockito.Mock
+import org.mockito.Mockito.verify
+import org.mockito.MockitoAnnotations
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import java.util.Locale
+
+@RunWith(RobolectricTestRunner::class)
+@Config(application = TestApplication::class)
+class SubstitutionViewModelTest {
+
+    @Mock private lateinit var productCategoryRepository: ProductCategoryRepository
+    @Mock private lateinit var productLocalPreferences: ProductLocalPreferences
+
+    private val locale = Locale.FRANCE
+
+    private val resources = AndroidResources(RuntimeEnvironment.application)
+    private val context = RuntimeEnvironment.application
+    lateinit var shoppingCart: ShoppingCart
+    private val product = Data().domain.product
+
+    private lateinit var viewModel: SubstitutionViewModel
+
+
+    @Before
+    fun before() {
+        ItmSchedulers.initForTests()
+        MockitoAnnotations.initMocks(this)
+        given(productCategoryRepository.observeUniverses()).willReturn(Observable.just(emptyList()))
+        given(productLocalPreferences.userHasClosedSubstitutionTutorial).willReturn(true)
+
+        shoppingCart = MemoryShoppingCart(emptyList())
+    }
+
+    @Test
+    fun should_initialization_create_product_viewmodels() {
+        //given
+        val product1 = product.copy(ean13 = "1", isSubstitutable = true, pricePerUnit = 2.20, imageUrl = "url1")
+        val product2 = product.copy(ean13 = "2", isSubstitutable = true, pricePerUnit = 3.66)
+        val product3 = product.copy(ean13 = "3", isSubstitutable = false, pricePerUnit = 2.48)
+
+        val item1 = ShoppingCart.Item.create(product = product1,
+                                             units = 1,
+                                             acceptsSubstitution = true)
+
+        val item2 = ShoppingCart.Item.create(product = product2,
+                                             units = 1,
+                                             acceptsSubstitution = false)
+
+        val item3 = ShoppingCart.Item.create(product = product3,
+                                             units = 1,
+                                             acceptsSubstitution = false)
+
+        val shoppingCart = MemoryShoppingCart(listOf(item1, item2, item3))
+
+        //when
+        val viewModel = SubstitutionViewModel(
+                resources = resources,
+                productLocalPreferences = productLocalPreferences,
+                shoppingCart = shoppingCart,
+                productCategoryRepository = productCategoryRepository,
+                locale = locale)
+        //then
+        assertThat(viewModel.productsViewModel).hasSize(5)
+        assertThat(viewModel.productsViewModel[2]).isInstanceOf(ProductViewModel::class.java)
+        assertThat((viewModel.productsViewModel[2] as ProductViewModel).isSubstitutable).isTrue()
+        assertThat((viewModel.productsViewModel[2] as ProductViewModel).description.toString()).isEqualTo("labeyrie - Saumon fumé BIO")
+        assertThat((viewModel.productsViewModel[2] as ProductViewModel).price.toString()).isEqualTo("7,43 €")
+        assertThat((viewModel.productsViewModel[2] as ProductViewModel).priceOrigin).isNull()
+        assertThat((viewModel.productsViewModel[2] as ProductViewModel).pricePerUnit).isEqualTo("2,20 €/Kilo")
+        assertThat((viewModel.productsViewModel[2] as ProductViewModel).benefit).isNull()
+        assertThat((viewModel.productsViewModel[2] as ProductViewModel).hasBenefit).isFalse()
+        assertThat((viewModel.productsViewModel[2] as ProductViewModel).imageUrl).isEqualTo("url1")
+        assertThat((viewModel.productsViewModel[2] as ProductViewModel).volume).isNull()
+        assertThat((viewModel.productsViewModel[2] as ProductViewModel).hasVolume).isFalse()
+        assertThat((viewModel.productsViewModel[2] as ProductViewModel).conditioning).isEqualTo("La barquette de 4 tranches ")
+        assertThat((viewModel.productsViewModel[2] as ProductViewModel).collectorViewModel).isNull()
+        assertThat((viewModel.productsViewModel[2] as ProductViewModel).hasCollector).isFalse()
+        assertThat((viewModel.productsViewModel[2] as ProductViewModel).isChecked.get()).isTrue()
+        assertThat(viewModel.emptyStateViewModel.get()).isNull()
+    }
+
+    @Test
+    fun should_have_tutorial_view() {
+        //given
+        given(productLocalPreferences.userHasClosedSubstitutionTutorial).willReturn(false)
+
+        //when
+        val viewModel = SubstitutionViewModel(
+                resources = resources,
+                productLocalPreferences = productLocalPreferences,
+                shoppingCart = shoppingCart,
+                productCategoryRepository = productCategoryRepository,
+                locale = locale)
+
+        //then
+        assertThat(viewModel.productsViewModel[0]).isInstanceOf(TutorialViewModel::class.java)
+    }
+
+    @Test
+    fun should_not_have_tutorial_when_already_dismissed() {
+        //given
+        shoppingCart = MemoryShoppingCart(emptyList())
+        given(productLocalPreferences.userHasClosedSubstitutionTutorial).willReturn(true)
+
+        //when
+        val viewModel = SubstitutionViewModel(
+                resources = resources,
+                productLocalPreferences = productLocalPreferences,
+                shoppingCart = shoppingCart,
+                productCategoryRepository = productCategoryRepository,
+                locale = locale)
+        //then
+        assertThat(viewModel.productsViewModel[0]).isNotInstanceOf(TutorialViewModel::class.java)
+    }
+
+    @Test
+    fun should_remove_tutorial_when_user_dismiss_it() {
+        //given
+        given(productLocalPreferences.userHasClosedSubstitutionTutorial).willReturn(false)
+        val viewModel = SubstitutionViewModel(
+                resources = resources,
+                productLocalPreferences = productLocalPreferences,
+                shoppingCart = shoppingCart,
+                productCategoryRepository = productCategoryRepository,
+                locale = locale)
+        val tutorial = viewModel.productsViewModel[0]
+        assertThat(tutorial).isInstanceOf(TutorialViewModel::class.java)
+
+        //when
+        (tutorial as TutorialViewModel).onDismiss()
+
+        //then
+        assertThat(viewModel.productsViewModel).doesNotContain(tutorial)
+        verify(productLocalPreferences).userHasClosedSubstitutionTutorial = eq(true)
+    }
+
+    @Test
+    fun should_always_have_substitution_header() {
+        //given
+        given(productLocalPreferences.userHasClosedSubstitutionTutorial).willReturn(true)
+
+        //when
+        val viewModel = SubstitutionViewModel(
+                resources = resources,
+                productLocalPreferences = productLocalPreferences,
+                shoppingCart = shoppingCart,
+                productCategoryRepository = productCategoryRepository,
+                locale = locale)
+
+        //then
+        assertThat(viewModel.productsViewModel[0]).isInstanceOf(SubstitutionHeaderViewModel::class.java)
+    }
+
+    @Test
+    fun should_substitute_all_in_header_be_true_when_all_items_accepts_substitution() {
+        //given
+        val product1 = product.copy(ean13 = "1", isSubstitutable = true)
+        val product2 = product.copy(ean13 = "2", isSubstitutable = true)
+
+        val item1 = ShoppingCart.Item.create(product = product1, units = 1, acceptsSubstitution = true)
+        val item2 = ShoppingCart.Item.create(product = product2, units = 1, acceptsSubstitution = true)
+
+        val shoppingCart = MemoryShoppingCart(listOf(item1, item2))
+
+        //when
+        val viewModel = SubstitutionViewModel(
+                resources = resources,
+                productLocalPreferences = productLocalPreferences,
+                shoppingCart = shoppingCart,
+                productCategoryRepository = productCategoryRepository,
+                locale = locale)
+        //then
+        assertThat((viewModel.productsViewModel[0] as SubstitutionHeaderViewModel).isSubstituteAll.get()).isTrue()
+    }
+
+    @Test
+    fun should_substitute_all_in_header_be_true_and_exclude_non_substitutable_products_form_calculation() {
+        //given
+        val product1 = product.copy(ean13 = "1", isSubstitutable = false)
+        val product2 = product.copy(ean13 = "2", isSubstitutable = false)
+        val product3 = product.copy(ean13 = "3", isSubstitutable = false)
+        val product4 = product.copy(ean13 = "4", isSubstitutable = true)
+
+        val item1 = ShoppingCart.Item.create(product = product1, units = 1, acceptsSubstitution = false)
+        val item2 = ShoppingCart.Item.create(product = product2, units = 1, acceptsSubstitution = false)
+        val item3 = ShoppingCart.Item.create(product = product3, units = 1, acceptsSubstitution = false)
+        val item4 = ShoppingCart.Item.create(product = product4, units = 1, acceptsSubstitution = true)
+
+        val shoppingCart = MemoryShoppingCart(listOf(item1, item2, item3, item4))
+
+        //when
+        val viewModel = SubstitutionViewModel(
+                resources = resources,
+                productLocalPreferences = productLocalPreferences,
+                shoppingCart = shoppingCart,
+                productCategoryRepository = productCategoryRepository,
+                locale = locale)
+        //then
+        assertThat((viewModel.productsViewModel[0] as SubstitutionHeaderViewModel).isSubstituteAll.get()).isTrue()
+    }
+
+    @Test
+    fun should_substitute_all_in_header_be_false_when_at_least_one_item_refuses_substitution() {
+        //given
+        val product1 = product.copy(ean13 = "1", isSubstitutable = true)
+        val product2 = product.copy(ean13 = "2", isSubstitutable = true)
+        val product3 = product.copy(ean13 = "3", isSubstitutable = true)
+
+        val item1 = ShoppingCart.Item.create(product = product1, units = 1, acceptsSubstitution = true)
+        val item2 = ShoppingCart.Item.create(product = product2, units = 1, acceptsSubstitution = true)
+        val item3 = ShoppingCart.Item.create(product = product3, units = 1, acceptsSubstitution = false)
+
+        val shoppingCart = MemoryShoppingCart(listOf(item1, item2, item3))
+
+        //when
+        val viewModel = SubstitutionViewModel(
+                resources = resources,
+                productLocalPreferences = productLocalPreferences,
+                shoppingCart = shoppingCart,
+                productCategoryRepository = productCategoryRepository,
+                locale = locale)
+        //then
+        assertThat((viewModel.productsViewModel[0] as SubstitutionHeaderViewModel).isSubstituteAll.get()).isFalse()
+    }
+
+    @Test
+    fun should_substitute_all_in_header_be_false_when_all_items_non_substitutable() {
+        //given
+        val product1 = product.copy(ean13 = "1", isSubstitutable = false)
+        val product2 = product.copy(ean13 = "2", isSubstitutable = false)
+        val product3 = product.copy(ean13 = "3", isSubstitutable = false)
+
+        val item1 = ShoppingCart.Item.create(product = product1, units = 1, acceptsSubstitution = true)
+        val item2 = ShoppingCart.Item.create(product = product2, units = 1, acceptsSubstitution = true)
+        val item3 = ShoppingCart.Item.create(product = product3, units = 1, acceptsSubstitution = false)
+
+        val shoppingCart = MemoryShoppingCart(listOf(item1, item2, item3))
+
+        //when
+        val viewModel = SubstitutionViewModel(
+                resources = resources,
+                productLocalPreferences = productLocalPreferences,
+                shoppingCart = shoppingCart,
+                productCategoryRepository = productCategoryRepository,
+                locale = locale)
+        //then
+        assertThat((viewModel.productsViewModel[0] as SubstitutionHeaderViewModel).isSubstituteAll.get()).isFalse()
+    }
+
+    @Test
+    fun should_header_title_display_substitutable_products_count_and_exclude_non_substitutable_ones() {
+        //given
+        val product1 = product.copy(ean13 = "1", isSubstitutable = false)
+        val product2 = product.copy(ean13 = "2", isSubstitutable = false)
+        val product3 = product.copy(ean13 = "3", isSubstitutable = false)
+        val product4 = product.copy(ean13 = "4", isSubstitutable = true)
+
+        val item1 = ShoppingCart.Item.create(product = product1, units = 1, acceptsSubstitution = false)
+        val item2 = ShoppingCart.Item.create(product = product2, units = 1, acceptsSubstitution = false)
+        val item3 = ShoppingCart.Item.create(product = product3, units = 1, acceptsSubstitution = false)
+        val item4 = ShoppingCart.Item.create(product = product4, units = 1, acceptsSubstitution = true)
+
+        val shoppingCart = MemoryShoppingCart(listOf(item1, item2, item3, item4))
+
+        //when
+        val viewModel = SubstitutionViewModel(
+                resources = resources,
+                productLocalPreferences = productLocalPreferences,
+                shoppingCart = shoppingCart,
+                productCategoryRepository = productCategoryRepository,
+                locale = locale)
+        //then
+        assertThat((viewModel.productsViewModel[0] as SubstitutionHeaderViewModel).title).isEqualTo("Produits remplaçables (1)")
+    }
+
+    @Test
+    fun should_substitutable_all_click_update_all_items_to_true() {
+        //given
+        val product1 = product.copy(ean13 = "1", isSubstitutable = true)
+        val product2 = product.copy(ean13 = "2", isSubstitutable = true)
+        val product3 = product.copy(ean13 = "3", isSubstitutable = true)
+        val product4 = product.copy(ean13 = "4", isSubstitutable = true)
+
+        val item1 = ShoppingCart.Item.create(product = product1, units = 1, acceptsSubstitution = false)
+        val item2 = ShoppingCart.Item.create(product = product2, units = 1, acceptsSubstitution = false)
+        val item3 = ShoppingCart.Item.create(product = product3, units = 1, acceptsSubstitution = false)
+        val item4 = ShoppingCart.Item.create(product = product4, units = 1, acceptsSubstitution = false)
+
+        val shoppingCart = MemoryShoppingCart(listOf(item1, item2, item3, item4))
+        val viewModel = SubstitutionViewModel(
+                resources = resources,
+                productLocalPreferences = productLocalPreferences,
+                shoppingCart = shoppingCart,
+                productCategoryRepository = productCategoryRepository,
+                locale = locale)
+        val substitutionHeader = viewModel.productsViewModel[0] as SubstitutionHeaderViewModel
+        assertThat((viewModel.productsViewModel[2] as ProductViewModel).isChecked.get()).isFalse()
+        assertThat((viewModel.productsViewModel[3] as ProductViewModel).isChecked.get()).isFalse()
+        assertThat((viewModel.productsViewModel[4] as ProductViewModel).isChecked.get()).isFalse()
+        assertThat((viewModel.productsViewModel[5] as ProductViewModel).isChecked.get()).isFalse()
+
+        val checkBox = AppCompatCheckBox(context).apply { isChecked = true }
+        //when
+        substitutionHeader.onSubstitutionClick(checkBox)
+        //then
+        assertThat((viewModel.productsViewModel[2] as ProductViewModel).isChecked.get()).isTrue()
+        assertThat((viewModel.productsViewModel[3] as ProductViewModel).isChecked.get()).isTrue()
+        assertThat((viewModel.productsViewModel[4] as ProductViewModel).isChecked.get()).isTrue()
+        assertThat((viewModel.productsViewModel[5] as ProductViewModel).isChecked.get()).isTrue()
+    }
+
+    @Test
+    fun should_substitutable_all_click_update_all_items_to_false() {
+        //given
+        val product1 = product.copy(ean13 = "1", isSubstitutable = true)
+        val product2 = product.copy(ean13 = "2", isSubstitutable = true)
+        val product3 = product.copy(ean13 = "3", isSubstitutable = true)
+        val product4 = product.copy(ean13 = "4", isSubstitutable = true)
+
+        val item1 = ShoppingCart.Item.create(product = product1, units = 1, acceptsSubstitution = true)
+        val item2 = ShoppingCart.Item.create(product = product2, units = 1, acceptsSubstitution = true)
+        val item3 = ShoppingCart.Item.create(product = product3, units = 1, acceptsSubstitution = true)
+        val item4 = ShoppingCart.Item.create(product = product4, units = 1, acceptsSubstitution = true)
+
+        val shoppingCart = MemoryShoppingCart(listOf(item1, item2, item3, item4))
+        val viewModel = SubstitutionViewModel(
+                resources = resources,
+                productLocalPreferences = productLocalPreferences,
+                shoppingCart = shoppingCart,
+                productCategoryRepository = productCategoryRepository,
+                locale = locale)
+        val substitutionHeader = viewModel.productsViewModel[0] as SubstitutionHeaderViewModel
+        assertThat((viewModel.productsViewModel[2] as ProductViewModel).isChecked.get()).isTrue()
+        assertThat((viewModel.productsViewModel[3] as ProductViewModel).isChecked.get()).isTrue()
+        assertThat((viewModel.productsViewModel[4] as ProductViewModel).isChecked.get()).isTrue()
+        assertThat((viewModel.productsViewModel[5] as ProductViewModel).isChecked.get()).isTrue()
+
+        val checkBox = AppCompatCheckBox(context).apply { isChecked = false }
+        //when
+        substitutionHeader.onSubstitutionClick(checkBox)
+        //then
+        assertThat((viewModel.productsViewModel[2] as ProductViewModel).isChecked.get()).isFalse()
+        assertThat((viewModel.productsViewModel[3] as ProductViewModel).isChecked.get()).isFalse()
+        assertThat((viewModel.productsViewModel[4] as ProductViewModel).isChecked.get()).isFalse()
+        assertThat((viewModel.productsViewModel[5] as ProductViewModel).isChecked.get()).isFalse()
+    }
+
+    @Test
+    fun should_substitution_state_be_true_when_item_is_true() {
+        //given
+        val product1 = product.copy(isSubstitutable = true)
+
+        val item1 = ShoppingCart.Item.create(product = product1, units = 1, acceptsSubstitution = true)
+
+        val shoppingCart = MemoryShoppingCart(listOf(item1))
+
+        //when
+        val viewModel = SubstitutionViewModel(
+                resources = resources,
+                productLocalPreferences = productLocalPreferences,
+                shoppingCart = shoppingCart,
+                productCategoryRepository = productCategoryRepository,
+                locale = locale)
+        //then
+        assertThat((viewModel.productsViewModel[2] as ProductViewModel).isChecked.get()).isTrue()
+    }
+
+    @Test
+    fun should_substitution_state_be_false_when_item_is_false() {
+        //given
+        val product1 = product.copy(isSubstitutable = true)
+
+        val item1 = ShoppingCart.Item.create(product = product1, units = 1, acceptsSubstitution = false)
+
+        val shoppingCart = MemoryShoppingCart(listOf(item1))
+
+        //when
+        val viewModel = SubstitutionViewModel(
+                resources = resources,
+                productLocalPreferences = productLocalPreferences,
+                shoppingCart = shoppingCart,
+                productCategoryRepository = productCategoryRepository,
+                locale = locale)
+
+        //then
+        assertThat((viewModel.productsViewModel[2] as ProductViewModel).isChecked.get()).isFalse()
+    }
+
+    @Test
+    fun should_clicking_on_product_update_its_checked_state_to_true() {
+        //given
+        val product1 = product.copy(isSubstitutable = true)
+
+        val item1 = ShoppingCart.Item.create(product = product1, units = 1, acceptsSubstitution = false)
+
+        val shoppingCart = MemoryShoppingCart(listOf(item1))
+        val viewModel = SubstitutionViewModel(
+                resources = resources,
+                productLocalPreferences = productLocalPreferences,
+                shoppingCart = shoppingCart,
+                productCategoryRepository = productCategoryRepository,
+                locale = locale)
+        val productViewModel = viewModel.productsViewModel[2] as ProductViewModel
+        assertThat(productViewModel.isChecked.get()).isFalse()
+
+        //when
+        productViewModel.onProductClick()
+
+        //then
+        assertThat(productViewModel.isChecked.get()).isTrue()
+    }
+
+    @Test
+    fun should_clicking_on_product_update_its_checked_state_to_false() {
+        //given
+        val product1 = product.copy(isSubstitutable = true)
+
+        val item1 = ShoppingCart.Item.create(product = product1, units = 1, acceptsSubstitution = true)
+
+        val shoppingCart = MemoryShoppingCart(listOf(item1))
+        val viewModel = SubstitutionViewModel(
+                resources = resources,
+                productLocalPreferences = productLocalPreferences,
+                shoppingCart = shoppingCart,
+                productCategoryRepository = productCategoryRepository,
+                locale = locale)
+        val productViewModel = viewModel.productsViewModel[2] as ProductViewModel
+        assertThat(productViewModel.isChecked.get()).isTrue()
+
+        //when
+        productViewModel.onProductClick()
+
+        //then
+        assertThat(productViewModel.isChecked.get()).isFalse()
+    }
+
+    @Test
+    fun should_clicking_on_a_non_substitutable_product_do_nothing() {
+        //given
+        val product1 = product.copy(isSubstitutable = false)
+
+        val item1 = ShoppingCart.Item.create(product = product1, units = 1, acceptsSubstitution = false)
+
+        val shoppingCart = MemoryShoppingCart(listOf(item1))
+        val viewModel = SubstitutionViewModel(
+                resources = resources,
+                productLocalPreferences = productLocalPreferences,
+                shoppingCart = shoppingCart,
+                productCategoryRepository = productCategoryRepository,
+                locale = locale)
+        val productViewModel = viewModel.productsViewModel[2] as ProductViewModel
+        assertThat(productViewModel.isChecked.get()).isFalse()
+
+        //when
+        productViewModel.onProductClick()
+
+        //then
+        assertThat(productViewModel.isChecked.get()).isFalse()
+    }
+
+    @Test
+    fun should_not_display_checkbox_for_a_non_substitutable_product() {
+        //given
+        val product1 = product.copy(isSubstitutable = false)
+
+        val item1 = ShoppingCart.Item.create(product = product1, units = 1, acceptsSubstitution = false)
+
+        val shoppingCart = MemoryShoppingCart(listOf(item1))
+
+        //when
+        val viewModel = SubstitutionViewModel(
+                resources = resources,
+                productLocalPreferences = productLocalPreferences,
+                shoppingCart = shoppingCart,
+                productCategoryRepository = productCategoryRepository,
+                locale = locale)
+
+        //then
+        assertThat((viewModel.productsViewModel[2] as ProductViewModel).isSubstitutable).isFalse()
+    }
+
+    @Test
+    fun should_updating_last_item_to_true_update_substitute_all_to_true() {
+        //given
+        val product1 = product.copy(ean13 = "1", isSubstitutable = true)
+        val product2 = product.copy(ean13 = "2", isSubstitutable = true)
+        val product3 = product.copy(ean13 = "3", isSubstitutable = true)
+        val product4 = product.copy(ean13 = "4", isSubstitutable = true)
+
+        val item1 = ShoppingCart.Item.create(product = product1, units = 1, acceptsSubstitution = true)
+        val item2 = ShoppingCart.Item.create(product = product2, units = 1, acceptsSubstitution = true)
+        val item3 = ShoppingCart.Item.create(product = product3, units = 1, acceptsSubstitution = true)
+        val item4 = ShoppingCart.Item.create(product = product4, units = 1, acceptsSubstitution = false)
+
+        val shoppingCart = MemoryShoppingCart(listOf(item1, item2, item3, item4))
+        val viewModel = SubstitutionViewModel(
+                resources = resources,
+                productLocalPreferences = productLocalPreferences,
+                shoppingCart = shoppingCart,
+                productCategoryRepository = productCategoryRepository,
+                locale = locale)
+        val substitutionHeader = viewModel.productsViewModel[0] as SubstitutionHeaderViewModel
+        val productViewModel4 = viewModel.productsViewModel[5] as ProductViewModel
+        assertThat(substitutionHeader.isSubstituteAll.get()).isFalse()
+        assertThat(productViewModel4.isChecked.get()).isFalse()
+
+        //when
+        productViewModel4.onProductClick()
+
+        //then
+        assertThat(substitutionHeader.isSubstituteAll.get()).isTrue()
+    }
+
+    @Test
+    fun should_updating_an_item_to_false_from_all_accepting_state_update_substitute_all_to_false() {
+        //given
+        val product1 = product.copy(ean13 = "1", isSubstitutable = true)
+        val product2 = product.copy(ean13 = "2", isSubstitutable = true)
+        val product3 = product.copy(ean13 = "3", isSubstitutable = true)
+        val product4 = product.copy(ean13 = "4", isSubstitutable = true)
+
+        val item1 = ShoppingCart.Item.create(product = product1, units = 1, acceptsSubstitution = true)
+        val item2 = ShoppingCart.Item.create(product = product2, units = 1, acceptsSubstitution = true)
+        val item3 = ShoppingCart.Item.create(product = product3, units = 1, acceptsSubstitution = true)
+        val item4 = ShoppingCart.Item.create(product = product4, units = 1, acceptsSubstitution = true)
+
+        val shoppingCart = MemoryShoppingCart(listOf(item1, item2, item3, item4))
+        val viewModel = SubstitutionViewModel(
+                resources = resources,
+                productLocalPreferences = productLocalPreferences,
+                shoppingCart = shoppingCart,
+                productCategoryRepository = productCategoryRepository,
+                locale = locale)
+        val substitutionHeader = viewModel.productsViewModel[0] as SubstitutionHeaderViewModel
+        val productViewModel4 = viewModel.productsViewModel[5] as ProductViewModel
+        assertThat(substitutionHeader.isSubstituteAll.get()).isTrue()
+        assertThat(productViewModel4.isChecked.get()).isTrue()
+
+        //when
+        productViewModel4.onProductClick()
+
+        //then
+        assertThat(substitutionHeader.isSubstituteAll.get()).isFalse()
+    }
+
+    @Test
+    fun should_saving_substitution_update_all_substitutable_states() {
+        //given
+        val product1 = product.copy(ean13 = "1", isSubstitutable = true)
+        val product2 = product.copy(ean13 = "2", isSubstitutable = true)
+        val product3 = product.copy(ean13 = "3", isSubstitutable = true)
+        val product4 = product.copy(ean13 = "4", isSubstitutable = true)
+
+        val item1 = ShoppingCart.Item.create(product = product1, units = 1, acceptsSubstitution = true)
+        val item2 = ShoppingCart.Item.create(product = product2, units = 1, acceptsSubstitution = true)
+        val item3 = ShoppingCart.Item.create(product = product3, units = 1, acceptsSubstitution = true)
+        val item4 = ShoppingCart.Item.create(product = product4, units = 1, acceptsSubstitution = true)
+
+        val shoppingCart = mock<MemoryShoppingCart>()
+        given(shoppingCart.getItems()).willReturn((listOf(item1, item2, item3, item4)))
+
+        val viewModel = SubstitutionViewModel(
+                resources = resources,
+                productLocalPreferences = productLocalPreferences,
+                shoppingCart = shoppingCart,
+                productCategoryRepository = productCategoryRepository,
+                locale = locale)
+        (viewModel.productsViewModel[4] as ProductViewModel).onProductClick()
+        (viewModel.productsViewModel[3] as ProductViewModel).onProductClick()
+
+        val expected = listOf(product1.ean13 to true, product2.ean13 to false, product3.ean13 to false, product4.ean13 to true)
+
+        //when
+        viewModel.saveSubstitutionStatus()
+        //then
+
+        verify(shoppingCart, once()).updateSubstitutionStatus(expected)
+    }
+
+}

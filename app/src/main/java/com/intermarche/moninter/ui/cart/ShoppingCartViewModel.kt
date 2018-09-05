@@ -22,7 +22,6 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
 import com.intermarche.moninter.utils.PriceFormatter
-import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.rxkotlin.Observables
@@ -44,7 +43,7 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
     }
 
     fun syncCart() {
-        if (isUserSignedIn()) appLifecycleSyncer.processLifecycleEvent(ShoppingCartOpening())
+        if (isUserSignedIn) appLifecycleSyncer.processLifecycleEvent(ShoppingCartOpening())
     }
 
     fun observeShoppingCart(): Observable<Triple<UiCart, List<UiUniverse>, Boolean>> {
@@ -62,7 +61,9 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
         return Triple(shoppingCart.toUiCart(locale,
                                             currency,
                                             androidResources,
-                                            userHasLoyaltyCard = userProfile.containsAccount() && userProfile.hasLoyaltyCard()),
+                                            userHasLoyaltyCard = isUserSignedIn &&
+                                                    userProfile.hasLoyaltyCard(),
+                                            isUserSignedIn = isUserSignedIn),
                       universes.map { it.toUiUniverse() },
                       eCommerceStatus)
     }
@@ -85,7 +86,9 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
                 .map { validateCart(it) }
     }
 
-    fun isUserSignedIn() = userSession.isSignedIn()
+    val isUserSignedIn: Boolean
+        get() = userSession.isSignedIn()
+
     fun signOut() = userSession.signOut()
 
     private fun validateCart(deliveryMethods: DeliveryMethods): DeliveryMethods {
@@ -113,8 +116,6 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
     fun observeAccount(): Observable<Account> {
         return Observable.create<Account> { emitter -> emitter.onNext(userProfile.getAccount()!!) }
     }
-
-    fun requestAccountSync(): Completable = syncAccountInteractor.doSync()
 
     fun observeStore() = userStoresManager.observeStoreStatus()
 

@@ -11,6 +11,7 @@ import com.intermarche.moninter.core.toVolumeLabel
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.ShoppingCartModel
+import com.intermarche.moninter.domain.cart.substitutables
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.isAvailable
@@ -27,7 +28,8 @@ import com.intermarche.moninter.core.currency as defaultCurrency
 data class UiCart(val price: String,
                   val itemCount: String,
                   val items: Collection<UiCartItem>,
-                  val benefits: UiBenefits?)
+                  val benefits: UiCartBenefits?,
+                  val uiSubstitution: UiSubstitution?)
 
 data class UiCartItem(val cartItem: Item,
                       val id: String,
@@ -50,10 +52,14 @@ data class UiCollector(val label: String,
                        val pointNbr: String
 )
 
-data class UiBenefits(val totalLoyaltyCardBenefit: String?,
-                      val totalDiscount: String?,
-                      val userHasLoyaltyCard: Boolean) : MixedDelegate.Item {
+data class UiCartBenefits(val totalLoyaltyCardBenefit: String?,
+                          val totalDiscount: String?,
+                          val userHasLoyaltyCard: Boolean) : MixedDelegate.Item {
     override val viewType = R.id.type_shopping_cart_benefits
+}
+
+data class UiSubstitution(val isAccepted: Boolean, val substitutableCount: Int) : MixedDelegate.Item {
+    override val viewType = R.id.type_shopping_cart_substitution
 }
 
 
@@ -64,17 +70,26 @@ data class UiBenefits(val totalLoyaltyCardBenefit: String?,
 fun ShoppingCartModel.toUiCart(locale: Locale,
                                currency: Currency,
                                resources: AndroidResources,
-                               userHasLoyaltyCard: Boolean) = UiCart(PriceFormatter.format(locale, currency, price),
-                                                                     resources.getPluralString(R.plurals.shopping_cart_item_count, itemCount, itemCount),
-                                                                     products.map { it.toUiCartItem(locale, currency, resources) },
-                                                                     toUiBenefits(locale, currency, userHasLoyaltyCard))
+                               userHasLoyaltyCard: Boolean,
+                               isUserSignedIn: Boolean): UiCart {
+    val hasASubstitutableItem = products.substitutables.any { it.acceptsSubstitution }
+    val uiSubstitution = if (isUserSignedIn) UiSubstitution(hasASubstitutableItem,
+                                                            products.substitutables.count { it.acceptsSubstitution }
+    ) else null
+    return UiCart(price = PriceFormatter.format(locale, currency, price),
+                  itemCount = resources.getPluralString(R.plurals.shopping_cart_item_count, itemCount, itemCount),
+                  items = products.map { it.toUiCartItem(locale, currency, resources) },
+                  benefits = toUiCartBenefits(locale, currency, userHasLoyaltyCard),
+                  uiSubstitution = uiSubstitution)
+}
 
-fun ShoppingCartModel.toUiBenefits(locale: Locale,
-                                   currency: Currency,
-                                   userHasLoyalTyCard: Boolean) = if (totalDiscount == null && totalLoyaltyCardBenefit == null) null
-else UiBenefits(totalLoyaltyCardBenefit = totalLoyaltyCardBenefit?.let { PriceFormatter.format(locale, currency, it, round = true) },
-                totalDiscount = totalDiscount?.let { PriceFormatter.format(locale, currency, it, round = true) },
-                userHasLoyaltyCard = userHasLoyalTyCard)
+
+fun ShoppingCartModel.toUiCartBenefits(locale: Locale,
+                                       currency: Currency,
+                                       userHasLoyalTyCard: Boolean) = if (totalDiscount == null && totalLoyaltyCardBenefit == null) null
+else UiCartBenefits(totalLoyaltyCardBenefit = totalLoyaltyCardBenefit?.let { PriceFormatter.format(locale, currency, it, round = true) },
+                    totalDiscount = totalDiscount?.let { PriceFormatter.format(locale, currency, it, round = true) },
+                    userHasLoyaltyCard = userHasLoyalTyCard)
 
 fun Item.toUiCartItem(locale: Locale,
                       currency: Currency,

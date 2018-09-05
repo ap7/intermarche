@@ -7,12 +7,14 @@ import android.support.v7.widget.LinearLayoutManager
 import android.support.v7.widget.RecyclerView
 import android.support.v7.widget.helper.ItemTouchHelper
 import android.view.View
+import android.widget.Button
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.ui.cart.UiBenefits
+import com.intermarche.moninter.ui.cart.UiCartBenefits
 import com.intermarche.moninter.ui.cart.UiCart
 import com.intermarche.moninter.ui.cart.UiCartItem
+import com.intermarche.moninter.ui.cart.UiSubstitution
 import com.intermarche.moninter.ui.cart.UiUniverse
 import com.intermarche.moninter.ui.shared.widget.ArrayAdapter
 import com.intermarche.moninter.ui.shared.widget.Binder
@@ -32,7 +34,8 @@ class FilledCartView(private val view: RecyclerView,
                      modifyItemQuantity: (ShoppingCart.Item) -> Unit,
                      deleteItem: (ShoppingCart.Item) -> Unit,
                      showLoyaltyDialog: () -> Unit,
-                     replaceItem: (ShoppingCart.Item) -> Unit) {
+                     replaceItem: (ShoppingCart.Item) -> Unit,
+                     onSubstitutionClicked: () -> Unit) {
 
     private val cartAdapter by unsafeLazy {
         val itemViewCallbacks = object : CartItemView.Callbacks {
@@ -47,9 +50,12 @@ class FilledCartView(private val view: RecyclerView,
                 Binder<Item, Header>(R.id.type_shopping_cart_header,
                                      R.layout.shopping_cart_list_header,
                                      ::HeaderView),
-                Binder<Item, UiBenefits>(R.id.type_shopping_cart_benefits,
-                                         R.layout.shopping_cart_list_benefits,
-                                         { view -> BenefitsView(view, showLoyaltyDialog) })
+                Binder<Item, UiCartBenefits>(R.id.type_shopping_cart_benefits,
+                                             R.layout.shopping_cart_list_benefits,
+                                             { view -> BenefitsView(view, showLoyaltyDialog) }),
+                Binder<Item, UiSubstitution>(R.id.type_shopping_cart_substitution,
+                                             R.layout.shopping_cart_list_substitution,
+                                             { view -> SubstitutionView(view, onSubstitutionClicked) })
         )).also { view.adapter = it }
     }
 
@@ -119,6 +125,8 @@ internal fun processList(shoppingCart: UiCart,
 
         // Benefits
         shoppingCart.benefits?.let { result.add(it) }
+        // Substitution
+        shoppingCart.uiSubstitution?.let { result.add(it) }
 
         // Products per universe
         universes.forEach { universe ->
@@ -154,8 +162,9 @@ private class DiffUtilCallback(private val oldItems: List<Item>,
 
         return when {
             oldItem is Header && newItem is Header -> oldItem.id == newItem.id
+            oldItem is UiSubstitution && newItem is UiSubstitution -> true
             oldItem is UiCartItem && newItem is UiCartItem -> oldItem.id == newItem.id
-            oldItem is UiBenefits && newItem is UiBenefits -> true
+            oldItem is UiCartBenefits && newItem is UiCartBenefits -> true
             else -> false
         }
     }
@@ -170,13 +179,35 @@ private class DiffUtilCallback(private val oldItems: List<Item>,
     override fun getNewListSize() = newItems.size
 }
 
+/* ********************* */
+/*      Substitution     */
+/* ********************* */
+
+class SubstitutionView(override val view: View,
+                       private val onUpdateRequested: () -> Unit) : ViewHolderDelegate<UiSubstitution> {
+
+    private val labelView = view.findViewById<TextView>(R.id.shopping_cart_list_substitution_label)
+    private val updateButton = view.findViewById<Button>(R.id.shopping_cart_list_substitution_update_button)
+
+    override fun bindItem(item: UiSubstitution) {
+        if (item.isAccepted) {
+            labelView.text = view.context.getString(R.string.shopping_cart_list_accepts_substitution, item.substitutableCount)
+        } else {
+            labelView.text = view.context.getString(R.string.shopping_cart_list_refuses_substitution)
+        }
+        updateButton.setOnClickListener {
+            onUpdateRequested()
+        }
+    }
+
+}
 
 /* ***************** */
 /*      Benefits     */
 /* ***************** */
 
 class BenefitsView(override val view: View,
-                   showLoyaltyDialog: () -> Unit) : ViewHolderDelegate<UiBenefits> {
+                   showLoyaltyDialog: () -> Unit) : ViewHolderDelegate<UiCartBenefits> {
 
     private val loyaltyCardView = view.findViewById<View>(R.id.cart_benefit_loyalty_card) // .apply { setOnClickListener { showLoyaltyDialog() } }  TODO later
     private val priceLoyaltyCardView = loyaltyCardView.findViewById<TextView>(R.id.cart_benefit_loyalty_card_price)
@@ -184,7 +215,7 @@ class BenefitsView(override val view: View,
     private val priceDiscountView = discountView.findViewById<TextView>(R.id.cart_benefit_discount_price)
     private val spacerView = view.findViewById<View>(R.id.cart_benefit_spacer)
 
-    override fun bindItem(item: UiBenefits) {
+    override fun bindItem(item: UiCartBenefits) {
         item.totalLoyaltyCardBenefit?.let {
             priceLoyaltyCardView.text = it
             loyaltyCardView.show()

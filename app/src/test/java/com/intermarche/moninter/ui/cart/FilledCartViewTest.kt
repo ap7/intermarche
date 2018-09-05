@@ -51,7 +51,8 @@ class FilledCartViewTest {
         val cart = UiCart(price = "1.0",
                           itemCount = "12",
                           items = cartItems,
-                          benefits = null)
+                          benefits = null,
+                          uiSubstitution = null)
         val universes = listOf(UiUniverse(100, "nom1"),
                                UiUniverse(101, "nom2"),
                                UiUniverse(102, "nom3"))
@@ -95,7 +96,8 @@ class FilledCartViewTest {
         val cart = UiCart(price = "1.0",
                           itemCount = "12",
                           items = cartItems,
-                          benefits = null)
+                          benefits = null,
+                          uiSubstitution = null)
         val universes = listOf(
                 // =========!!! Universe 100 is missing !!! ==========
                 UiUniverse(101, "nom2"),
@@ -121,12 +123,13 @@ class FilledCartViewTest {
     @Test
     fun should_process_benefits() {
         // Given
-        val benefits = UiBenefits("1", "2", true)
+        val benefits = UiCartBenefits("1", "2", true)
         val expectedItems = listOf(benefits)
         val cart = UiCart(price = "1.0",
                           itemCount = "12",
                           items = emptyList(),
-                          benefits = benefits)
+                          benefits = benefits,
+                          uiSubstitution = null)
         // When
         val processedItems = processList(cart, emptyList(), context)
         // Then
@@ -140,7 +143,40 @@ class FilledCartViewTest {
         val cart = UiCart(price = "1.0",
                           itemCount = "12",
                           items = emptyList(),
-                          benefits = null)
+                          benefits = null,
+                          uiSubstitution = null)
+        // When
+        val processedItems = processList(cart, emptyList(), context)
+        // Then
+        Truth.assertThat(processedItems).isEqualTo(expectedItems)
+    }
+
+
+    @Test
+    fun should_process_substitution() {
+        // Given
+        val substitution = UiSubstitution(true, 2)
+        val expectedItems = listOf(substitution)
+        val cart = UiCart(price = "1.0",
+                          itemCount = "12",
+                          items = emptyList(),
+                          benefits = null,
+                          uiSubstitution = UiSubstitution(true, 2))
+        // When
+        val processedItems = processList(cart, emptyList(), context)
+        // Then
+        Truth.assertThat(processedItems).isEqualTo(expectedItems)
+    }
+
+    @Test
+    fun should_not_process_substitution() {
+        // Given
+        val expectedItems = emptyList<MixedDelegate.Item>()
+        val cart = UiCart(price = "1.0",
+                          itemCount = "12",
+                          items = emptyList(),
+                          benefits = null,
+                          uiSubstitution = null)
         // When
         val processedItems = processList(cart, emptyList(), context)
         // Then

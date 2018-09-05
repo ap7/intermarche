@@ -38,6 +38,8 @@ import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
+import com.intermarche.moninter.ui.shared.viewmodel.ProductHeaderViewModel
+import com.intermarche.moninter.ui.shared.viewmodel.TutorialViewModel
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
@@ -187,20 +189,22 @@ class UsualProductsViewModel(
             val productsWithoutUniverses = second
             val resultList = mutableListOf<AutobindedViewModel>()
             if (!productLocalPreferences.userHasClosedUsualProductsTutorial) {
-                resultList.add(UsualProductTutorialViewModel(::dismissTutorial))
+                resultList.add(TutorialViewModel(titleRes = R.string.usual_products_tutorial_title,
+                                                 messageRes = R.string.usual_products_tutorial_contents,
+                                                 onDismissListener = ::dismissTutorial))
             }
             universes.fold(resultList) { acc, universe ->
                 //list all available products grouped by universe
                 acc.apply {
                     productsGrouped[universe.id]?.let {
-                        add(UsualProductHeaderViewModel(resources.getString(R.string.universe_products_list_header, universe.name, it.size)))
+                        add(ProductHeaderViewModel(resources.getString(R.string.universe_products_list_header, universe.name, it.size)))
                         addAll(it.toUsualProductViewModel())
                     }
                 }
             }.apply {
                 with(productsWithoutUniverses.size) {
                     if (this > 0) {
-                        add(UsualProductHeaderViewModel(resources.getString(R.string.universe_products_list_header_other_categories, this)))
+                        add(ProductHeaderViewModel(resources.getString(R.string.universe_products_list_header_other_categories, this)))
                         addAll(productsWithoutUniverses.toUsualProductViewModel())
                     }
                 }
@@ -274,7 +278,7 @@ class UsualProductsViewModel(
 
     private fun dismissTutorial() {
         productLocalPreferences.userHasClosedUsualProductsTutorial = true
-        productsViewModel.deleteIf { it is UsualProductTutorialViewModel }
+        productsViewModel.deleteIf { it is TutorialViewModel }
     }
 
     private fun clearContent() {
@@ -299,18 +303,10 @@ class UsualProductsViewModel(
 
 }
 
-class UsualProductHeaderViewModel(val title: String,
-                                  override val layout: Int = R.layout.universe_list_header,
-                                  override val variable: Int = BR.model) : AutobindedViewModel
-
-class UsualProductTutorialViewModel(private val onDismissListener: () -> Unit, override val layout: Int = R.layout.usual_product_tutorial, override val variable: Int = BR.model) : AutobindedViewModel {
-    fun onDismiss() = onDismissListener()
-}
-
 class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
                             val listener: UsualProductsViewModel.UsualProductsListener?,
                             val isExpanded: ObservableBoolean,
-                            override val layout: Int = R.layout.usual_product_list_item,
+                            override val layout: Int = R.layout.binded_product_list_item,
                             override val variable: Int = BR.model) : AutobindedViewModel {
 
     //================================================

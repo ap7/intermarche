@@ -127,6 +127,14 @@ class UserVouchersViewModel(private val userVouchersInteractor: GetUserVouchersI
         return loadedCountViewModel.hasPreloaded()
     }
 
+    fun refreshData(force: Boolean) {
+        compositeDisposable += userVouchersInteractor.getUserVouchers(force)
+                .doOnSubscribe { isLoading.set(true) }
+                .doFinally { isLoading.set(false) }
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe(::showVouchers, ::onError)
+    }
 
     /* ****************************************
      * Listener
@@ -147,14 +155,7 @@ class UserVouchersViewModel(private val userVouchersInteractor: GetUserVouchersI
      * ****************************************/
 
     @OnLifecycleEvent(Event.ON_CREATE)
-    fun fetchUserVouchers() {
-        compositeDisposable += userVouchersInteractor.getUserVouchers()
-                .doOnSubscribe { isLoading.set(true) }
-                .doFinally { isLoading.set(false) }
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe(::showVouchers, ::onError)
-    }
+    fun fetchUserVouchers() = refreshData(false)
 
     @OnLifecycleEvent(Event.ON_DESTROY)
     override fun onCleared() {

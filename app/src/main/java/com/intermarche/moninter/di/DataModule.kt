@@ -257,8 +257,8 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideVoucherStatusCache(gson: Gson, diskLruCache: DiskLruCache): Cache<UserVouchersStatus> {
-        return LRUPersistentCache(gson, UserVouchersStatus::class.java, diskLruCache, TTL.expiringTomorrow())
+    fun provideVoucherStatusCache(): Cache<UserVouchersStatus> {
+        return InMemoryCache(TTL.expiringTomorrow())
     }
 
     @Provides

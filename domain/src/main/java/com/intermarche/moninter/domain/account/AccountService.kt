@@ -7,7 +7,7 @@ interface AccountService {
     fun validateFields(account: AccountRequest): Completable
     fun createAccount(account: AccountRequest): Completable
     fun updateAccount(accountId: String, accountRequest: AccountRequest): Completable
-    fun getAccount(accountId: String): Single<Account>
+    fun fetchAccount(accountId: String): Single<Account>
     fun delete(accountId: String): Completable
 }
 

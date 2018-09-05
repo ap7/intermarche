@@ -83,7 +83,7 @@ class NetworkSyncAccountServiceTest {
     @Test
     fun should_sign_in_complete() {
         //given
-        given(accountService.getAccount(EXPECTED_TOKEN_ID)).willReturn(Single.create { emitter -> emitter.onSuccess(account) })
+        given(accountService.fetchAccount(EXPECTED_TOKEN_ID)).willReturn(Single.create { emitter -> emitter.onSuccess(account) })
         given(storeApi.storeDetails(any())).willReturn(Single.create { emitter -> emitter.onSuccess(storeJson) })
         //then
         itmConnectService.syncUserInfo().test()
@@ -93,18 +93,18 @@ class NetworkSyncAccountServiceTest {
     @Test
     fun should_get_account_when_load_user_info() {
         //given
-        given(accountService.getAccount(any())).willReturn(Single.create { emitter -> emitter.onSuccess(any()) })
+        given(accountService.fetchAccount(any())).willReturn(Single.create { emitter -> emitter.onSuccess(any()) })
         //when
         itmConnectService.syncUserInfo().test()
         //then
-        Mockito.verify(accountService, once()).getAccount(any())
+        Mockito.verify(accountService, once()).fetchAccount(any())
     }
 
 
     @Test
     fun should_save_account_when_get_account_success() {
         //given
-        given(accountService.getAccount(any())).willReturn(Single.create { emitter -> emitter.onSuccess(any()) })
+        given(accountService.fetchAccount(any())).willReturn(Single.create { emitter -> emitter.onSuccess(any()) })
         //when
         itmConnectService.syncUserInfo().test()
         //then
@@ -114,7 +114,7 @@ class NetworkSyncAccountServiceTest {
     @Test
     fun should_save_auth_profile_when_get_account_success() {
         //given
-        given(accountService.getAccount(any())).willReturn(Single.create { emitter -> emitter.onSuccess(any()) })
+        given(accountService.fetchAccount(any())).willReturn(Single.create { emitter -> emitter.onSuccess(any()) })
         //when
         itmConnectService.syncUserInfo().test()
         //then
@@ -126,7 +126,7 @@ class NetworkSyncAccountServiceTest {
     @Test
     fun should_sign_in_fail() {
         val throwable = Throwable("")
-        given(accountService.getAccount(EXPECTED_TOKEN_ID)).willReturn(Single.error(throwable))
+        given(accountService.fetchAccount(EXPECTED_TOKEN_ID)).willReturn(Single.error(throwable))
 
         itmConnectService.syncUserInfo().test()
                 .assertNotComplete()
@@ -137,7 +137,7 @@ class NetworkSyncAccountServiceTest {
     @Test
     fun should_remove_auth_profile_when_sign_in_fail() {
         val throwable = Throwable("")
-        given(accountService.getAccount(EXPECTED_TOKEN_ID)).willReturn(Single.error(throwable))
+        given(accountService.fetchAccount(EXPECTED_TOKEN_ID)).willReturn(Single.error(throwable))
 
         itmConnectService.syncUserInfo().test()
                 .assertNotComplete()
@@ -148,7 +148,7 @@ class NetworkSyncAccountServiceTest {
     @Test
     fun should_remove_auth_state_when_sign_in_fail() {
         val throwable = Throwable("")
-        given(accountService.getAccount(EXPECTED_TOKEN_ID)).willReturn(Single.error(throwable))
+        given(accountService.fetchAccount(EXPECTED_TOKEN_ID)).willReturn(Single.error(throwable))
 
         itmConnectService.syncUserInfo().test()
                 .assertNotComplete()
@@ -161,7 +161,7 @@ class NetworkSyncAccountServiceTest {
     @Test
     fun should_remove_account_when_sign_in_fail() {
         val throwable = Throwable("")
-        given(accountService.getAccount(EXPECTED_TOKEN_ID)).willReturn(Single.error(throwable))
+        given(accountService.fetchAccount(EXPECTED_TOKEN_ID)).willReturn(Single.error(throwable))
 
         itmConnectService.syncUserInfo().test()
                 .assertNotComplete()
@@ -174,7 +174,7 @@ class NetworkSyncAccountServiceTest {
     @Test
     fun should_not_squash_user_data_when_sync_failed_and_parameter_specified() {
         val throwable = Throwable("")
-        given(accountService.getAccount(EXPECTED_TOKEN_ID)).willReturn(Single.error(throwable))
+        given(accountService.fetchAccount(EXPECTED_TOKEN_ID)).willReturn(Single.error(throwable))
 
         itmConnectService.syncUserInfo(squashDataOnFailure = false)
                 .test()
@@ -227,7 +227,7 @@ class NetworkSyncAccountServiceTest {
         state.onNext(newState)
 
         // Then
-        verify(accountService).getAccount(eq(authProfile.accountId))
+        verify(accountService).fetchAccount(eq(authProfile.accountId))
     }
 
     @Test
@@ -263,7 +263,7 @@ class NetworkSyncAccountServiceTest {
         given(onlinePreferences.getAccount()).willReturn(account)
         given(onlinePreferences.containsAuthProfile()).willReturn(true)
         given(onlinePreferences.getAuthProfile()).willReturn(authProfile.copy(accountId = "fake id so local account is never the one inside the token"))
-        given(accountService.getAccount(any())).willReturn(
+        given(accountService.fetchAccount(any())).willReturn(
                 Single.just(account),
                 Single.just(account),
                 Single.error(RuntimeException("test error")), // Will throw an error at 3rd call
@@ -284,7 +284,7 @@ class NetworkSyncAccountServiceTest {
         state.onNext(currentState)
 
         // Then
-        verify(accountService, times(5)).getAccount(any())
+        verify(accountService, times(5)).fetchAccount(any())
     }
 }
 

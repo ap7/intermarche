@@ -3,7 +3,6 @@ package com.intermarche.moninter.data.network.loyalty
 import com.google.gson.Gson
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.ServiceUnavailableException
-import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
@@ -19,7 +18,6 @@ import java.net.HttpURLConnection.HTTP_UNAVAILABLE
 class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
                                private val gson: Gson,
                                private val accountService: AccountService,
-                               private val onlinePreferences: OnlinePreferences,
                                private val cache: Cache<LoyaltyState>) : LoyaltyRepository {
 
     override fun getLoyaltyInfos(loyaltyNumber: String, firstName: String, lastName: String, dateTime: ZonedDateTime, forceLoad: Boolean): Single<LoyaltyState> {
@@ -29,9 +27,6 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
     override fun deleteLoyaltyCard(accountId: String): Completable {
         return accountService
                 .updateAccount(accountId, AccountRequestBuilder.createAccount { loyaltyCardNumber = "" })
-                .andThen(accountService.getAccount(accountId))
-                .doOnSuccess(onlinePreferences::saveAccount)
-                .toCompletable()
     }
 
     override fun verifyLoyaltyCard(quadruplet: Quadruplet, dateTime: ZonedDateTime): Completable {

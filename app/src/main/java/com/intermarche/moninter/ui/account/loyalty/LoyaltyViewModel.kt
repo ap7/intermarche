@@ -128,7 +128,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
         }
 
         val getAccount = if (localAccount.isLoyaltyPending) {
-            accountService.getAccount(accountId)
+            accountService.fetchAccount(accountId)
                     .doOnSubscribe { isLoading.set(true) }
                     .subscribeOn(ItmSchedulers.io())
         } else {

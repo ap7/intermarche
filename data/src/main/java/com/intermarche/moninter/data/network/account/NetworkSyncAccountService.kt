@@ -46,7 +46,7 @@ class NetworkSyncAccountService(private val accountService: AccountService,
             Timber.w("No token on local device. Could not load user info.")
             return Completable.error(IllegalStateException("No token was found for account reload"))
         }
-        return accountService.getAccount(accountId)
+        return accountService.fetchAccount(accountId)
                 .doOnSuccess { account ->
                     // Save local data
                     onlinePreferences.saveAccount(account)

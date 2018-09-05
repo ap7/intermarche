@@ -7,6 +7,7 @@ import com.intermarche.moninter.data.network.HttpApiFactory
 import com.intermarche.moninter.data.network.IntermarcheOnlinePreferences
 import com.intermarche.moninter.data.network.UnexpectedException
 import com.intermarche.moninter.data.network.account.management.AccountApi
+import com.intermarche.moninter.data.network.account.management.AccountJson
 import com.intermarche.moninter.data.network.account.management.NetworkAccountService
 import com.intermarche.moninter.data.network.account.management.NetworkAccountService.FieldValidationException
 import com.intermarche.moninter.data.network.account.management.willInvalidateToken
@@ -16,8 +17,13 @@ import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.UpdateAccountException
+import com.intermarche.moninter.utils.argThat
+import com.intermarche.moninter.utils.eq
+import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.never
 import com.intermarche.moninter.utils.once
+import io.reactivex.Single
 import io.reactivex.observers.TestObserver
 import okhttp3.mockwebserver.MockResponse
 import org.junit.After
@@ -228,5 +234,32 @@ class NetworkAccountServiceTest {
         // Then
         testObserver
                 .assertError { it is UpdateAccountException && it.apiErrorMessage == "L'identifiant ou le mot de passe est inconnu." }
+    }
+
+    @Test
+    fun should_write_account_into_prefs_when_fetch_succeeded() {
+        // Given
+        val api = mock<AccountApi>()
+        val accountJson = AccountJson("email", "password", "old", 1, "first", "last", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, false, 0, 0, null, null)
+        given(api.getAccount(eq("accountId"))).willReturn(Single.just(accountJson))
+        val onlinePreferences = mock<OnlinePreferences>()
+        val service = NetworkAccountService(
+                accountApi = api,
+                authStateManager = mock(),
+                onlinePreferences = onlinePreferences,
+                genders = emptyList(),
+                countries = emptyList(),
+                gson = mock()
+        )
+
+        // When
+        val test = service.fetchAccount("accountId").test()
+
+        // Then
+        test.assertNoErrors()
+                .assertValueCount(1)
+                .assertValueAt(0) { it.email == "email" }
+        verify(onlinePreferences).saveAccount(argThat { it.email == "email" })
+
     }
 }

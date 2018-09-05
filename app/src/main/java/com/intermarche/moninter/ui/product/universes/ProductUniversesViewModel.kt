@@ -18,7 +18,7 @@ class ProductUniversesViewModel(private val getUniverses: GetUniversesUseCase,
     val universesReload = BehaviorSubject.create<Boolean>()
 
     fun observeCategories(): Observable<Pair<List<MixedDelegate.Item>, Boolean>> {
-        return universesReload.flatMap { forceLoad ->
+        return universesReload.switchMap { forceLoad ->
             getUniverses.execute(forceLoad = forceLoad)
                     .subscribeOn(ItmSchedulers.io())
                     .map { (shop, categories, failedToRefresh) ->

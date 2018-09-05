@@ -45,14 +45,14 @@ class ProductCategoryRefreshStrategyTest {
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(
                 StorePresent(store), StorePresent(store), StorePresent(store), StorePresent(store)
         ))
-        given(repository.refresh(any()))
+        given(repository.refresh(any(), any()))
                 .willReturn(Completable.complete(), Completable.error(Exception()), Completable.complete())
 
         // When
         ProductCategoryRefreshStrategy(repository, storesManager).refreshProductCategories()
 
         // Then
-        then(repository).should(times(4)).refresh(any())
+        then(repository).should(times(4)).refresh(any(), any())
     }
 
     @Test
@@ -61,7 +61,7 @@ class ProductCategoryRefreshStrategyTest {
         val calls = AtomicInteger(0)
         val storeStatus = BehaviorSubject.createDefault<StoreStatus>(StorePresent(store))
         given(storesManager.observeStoreStatus()).willReturn(storeStatus)
-        given(repository.refresh(any()))
+        given(repository.refresh(any(), any()))
                 .willReturn(
                         Completable.create { emitter ->
                             calls.incrementAndGet()
@@ -73,7 +73,7 @@ class ProductCategoryRefreshStrategyTest {
         ProductCategoryRefreshStrategy(repository, storesManager).refreshProductCategories()
 
         // Then
-        then(repository).should(once()).refresh(any())
+        then(repository).should(once()).refresh(any(), any())
         assertThat(calls.get()).isEqualTo(1)
     }
 
@@ -83,7 +83,7 @@ class ProductCategoryRefreshStrategyTest {
         val calls = AtomicInteger(0)
         val storeStatus = BehaviorSubject.createDefault<StoreStatus>(StorePresent(store))
         given(storesManager.observeStoreStatus()).willReturn(storeStatus)
-        given(repository.refresh(any()))
+        given(repository.refresh(any(), any()))
                 .willReturn(
                         Completable.create { emitter ->
                             calls.incrementAndGet()
@@ -104,7 +104,7 @@ class ProductCategoryRefreshStrategyTest {
         val calls = AtomicInteger(0)
         val storeStatus = BehaviorSubject.createDefault<StoreStatus>(StorePresent(store))
         given(storesManager.observeStoreStatus()).willReturn(storeStatus)
-        given(repository.refresh(any()))
+        given(repository.refresh(any(), any()))
                 .willReturn(
                         Completable.create { emitter ->
                             if (calls.incrementAndGet() > 1) {

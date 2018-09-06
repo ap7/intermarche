@@ -1,5 +1,8 @@
 package com.intermarche.moninter.ui.account.management
 
+import android.arch.lifecycle.Lifecycle
+import android.arch.lifecycle.LifecycleObserver
+import android.arch.lifecycle.OnLifecycleEvent
 import android.arch.lifecycle.ViewModel
 import android.content.Context
 import android.databinding.ObservableArrayList
@@ -38,7 +41,7 @@ class AccountOrdersViewModelFactory(val resources: AndroidResources, val context
     fun supply() = AccountOrdersViewModel(resources, context, userProfile, ordersPlacedRepository)
 }
 
-class AccountOrdersViewModel(val resources: AndroidResources, context: Context, val userProfile: UserProfile, private val ordersPlacedRepository: OrdersPlacedRepository) : ViewModel() {
+class AccountOrdersViewModel(val resources: AndroidResources, context: Context, val userProfile: UserProfile, private val ordersPlacedRepository: OrdersPlacedRepository) : ViewModel(), LifecycleObserver {
 
     //================================================
     // Listener
@@ -62,57 +65,67 @@ class AccountOrdersViewModel(val resources: AndroidResources, context: Context, 
 
     var listener: Listener? = null
 
-    init {
-        loadOrders()
-    }
-
-    fun loadOrders() {
-        compositeDisposable += ordersPlacedRepository.placedOrders(userProfile.getAuthProfile()!!.accountId,
-                                                                   withOnGoing = true,
-                                                                   withFulfilled = true,
-                                                                   withProductDetails = true,
-                                                                   withStoreDetails = true,
-                                                                   withBillingAddress = false,
-                                                                   resultCount = 20)
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .doOnSubscribe { isLoading.set(true) }
-                .doFinally { isLoading.set(false) }
-                .subscribe({ orders ->
-                               ordersViewModel.clear()
-                               if (orders.isEmpty()) {
-                                   listener?.onDisplayEmptyState()
-                                   emptyStateViewModel.set(EmptyStateViewModel(R.string.account_orders_no_history_main_text,
-                                                                               R.drawable.img_order,
-                                                                               R.string.account_orders_no_history_secondary_text))
-                               } else {
-                                   listener?.onDisplayOrders()
-                                   val (onGoingOrders, finishedOrders) = orders.partition { it.isActive }
-                                   ordersViewModel.apply {
-                                       if (onGoingOrders.isNotEmpty()) add(ListHeaderViewModel(R.string.account_orders_ongoing))
-                                       addAll(onGoingOrders.map { AccountOrderViewModel(it, resources, listener) })
-                                       if (finishedOrders.isNotEmpty()) add(ListHeaderViewModel(R.string.account_orders_history))
-                                       addAll(finishedOrders.map { AccountOrderViewModel(it, resources, listener) })
-                                   }
-                                   emptyStateViewModel.set(null)
-                               }
-                           },
-                           {
-                               Timber.e(it)
-                               emptyStateViewModel.set(EmptyStateViewModel(it.toCommonErrorStringRes(),
-                                                                           actions = listOf(
-                                                                                   ActionViewModel(actionRes = R.string.retry, onClick = { loadOrders() })
-                                                                           )))
-                           })
-    }
-
     //================================================
     // Lifecycle
     //================================================
 
+    fun refreshData() {
+        compositeDisposable.clear()
+        compositeDisposable +=
+                ordersPlacedRepository.placedOrders(userProfile.getAuthProfile()!!.accountId,
+                                                    withOnGoing = true,
+                                                    withFulfilled = true,
+                                                    withProductDetails = true,
+                                                    withStoreDetails = true,
+                                                    withBillingAddress = false,
+                                                    resultCount = 20)
+                        .subscribeOn(ItmSchedulers.io())
+                        .doOnSubscribe { isLoading.set(true) }
+                        .doFinally { isLoading.set(false) }
+                        .subscribe(::onOrdersLoaded,
+                                   ::onError)
+
+    }
+
+    fun onOrdersLoaded(orders: List<OrderPlaced>) {
+        ordersViewModel.clear()
+        if (orders.isEmpty()) {
+            listener?.onDisplayEmptyState()
+            emptyStateViewModel.set(EmptyStateViewModel(R.string.account_orders_no_history_main_text,
+                                                        R.drawable.img_order,
+                                                        R.string.account_orders_no_history_secondary_text))
+        } else {
+            listener?.onDisplayOrders()
+            val (onGoingOrders, finishedOrders) = orders.partition { it.isActive }
+            ordersViewModel.apply {
+                if (onGoingOrders.isNotEmpty()) add(ListHeaderViewModel(R.string.account_orders_ongoing))
+                addAll(onGoingOrders.map { order -> AccountOrderViewModel(order, resources, listener) })
+                if (finishedOrders.isNotEmpty()) add(ListHeaderViewModel(R.string.account_orders_history))
+                addAll(finishedOrders.map { AccountOrderViewModel(it, resources, listener) })
+            }
+            emptyStateViewModel.set(null)
+
+        }
+        isLoading.set(false)
+    }
+
+    fun onError(throwable: Throwable) {
+        ordersViewModel.clear()
+        Timber.e(throwable)
+        emptyStateViewModel.set(EmptyStateViewModel(throwable.toCommonErrorStringRes(),
+                                                    actions = listOf(
+                                                            ActionViewModel(actionRes = R.string.retry, onClick = { refreshData() })
+                                                    )))
+        isLoading.set(false)
+    }
+
+    @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)
+    fun refresh() = refreshData()
+
+
     override fun onCleared() {
         super.onCleared()
-        compositeDisposable.dispose()
+        compositeDisposable.clear()
     }
 }
 

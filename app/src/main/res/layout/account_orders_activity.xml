@@ -39,14 +39,23 @@
             app:layout_anchor="@id/toolbar"
             app:layout_anchorGravity="bottom"/>
 
-        <android.support.v7.widget.RecyclerView
-            android:id="@+id/account_orders_lists"
-            autobind="@{model.ordersViewModel}"
-            itemDecoration="@{model.itemDecoration}"
-            visible="@{!model.isLoading}"
-            android:layout_width="match_parent"
+        <android.support.v4.widget.SwipeRefreshLayout
+            android:id="@+id/swipe_refresh_orders"
+            onRefreshListener="@{() -> model.refreshData()}"
+            refreshing="@{model.isLoading}"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            app:layout_behavior="@string/appbar_scrolling_view_behavior"/>
+            app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+            <android.support.v7.widget.RecyclerView
+                android:id="@+id/account_orders_lists"
+                autobind="@{model.ordersViewModel}"
+                itemDecoration="@{model.itemDecoration}"
+                visible="@{!model.isLoading}"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_behavior="@string/appbar_scrolling_view_behavior"/>
+        </android.support.v4.widget.SwipeRefreshLayout>
 
     </android.support.design.widget.CoordinatorLayout>
 </layout>

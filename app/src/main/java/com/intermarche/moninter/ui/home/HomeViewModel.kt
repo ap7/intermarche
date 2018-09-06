@@ -104,7 +104,6 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
         }
     }
 
-
     fun observeShops(): Observable<State<HomeShops>> {
         return shopsRetry.flatMap { force ->
             getHomeShopsUseCase.execute(force)

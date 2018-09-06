@@ -1053,8 +1053,8 @@ VOTRE CARTE</item>
         <item quantity="one">%1$d offre</item>
         <item quantity="other">%1$d offres</item>
     </plurals>
-    <string name="voucher_max_loaded_reached_title">Félicitations !</string>
-    <string name="voucher_max_loaded_reached_desc">Chaque mois, profitez de 80 offres personnalisées à cagnotter sur votre carte de fidélité !\nRendez-vous le mois prochain.</string>
+    <string name="voucher_max_loaded_reached_title">Vous êtes au top !</string>
+    <string name="voucher_max_loaded_reached_desc">Vous avez téléchargé le maximum d\'offres sur votre carte de fidélité.\nRendez-vous le mois prochain.</string>
     <string name="voucher_loaded_offers_amount_info">Soit au minimum %1$s d\'avantages sur votre carte fidélité en %2$s</string>
     <string name="voucher_load_failure">Le téléchargement des offres a échoué</string>
     <string name="voucher_partial_load">Certains avantages n\'ont pas pu être téléchargés. Veuillez réessayer ultérieurement.</string>

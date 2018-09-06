@@ -18,6 +18,7 @@ import com.intermarche.moninter.utils.then
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
+import io.reactivex.subjects.BehaviorSubject
 import io.reactivex.subjects.PublishSubject
 import org.junit.Before
 import org.junit.Test
@@ -158,18 +159,6 @@ class GetUniversesUseCaseTest {
         then(shopRepository).should(once()).getHomeShops(any(), eq(true))
     }
 
-
-    @Test
-    fun should_refresh_X_times_and_not_more_when_refreshing_X_times() {
-        //Given
-        //TODO call onRefresh to triger the observeUniverses to see if previous observers are triggers.
-        val refresh = 5
-
-
-        //When
-
-        //Then
-    }
 
     @Test
     fun should_observe_categories_throw_error_when_store_is_not_ecommerce() {

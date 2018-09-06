@@ -88,12 +88,4 @@ class NetworkProductCategoryRepositoryTest {
     }
 
 
-    @Test
-    fun should__when_() {
-        //Given
-
-        //When
-
-        //Then
-    }
 }

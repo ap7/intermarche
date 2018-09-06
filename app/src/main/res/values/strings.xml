@@ -1036,8 +1036,8 @@ VOTRE CARTE</item>
     <string name="product_replace_success">Votre produit a été remplacé. Nous vous invitons à vérifier votre panier.</string>
     <string name="universe_unclassified">Autres</string>
     <string name="vouchers_activity">Mes offres personnalisées</string>
-    <string name="voucher_available_offers">Offres disponibles</string>
-    <string name="voucher_loaded_offers">Offres chargées</string>
+    <string name="voucher_tab_available_offers">Disponibles</string>
+    <string name="voucher_tab_loaded_offers">Téléchargées</string>
     <string name="voucher_none_available_title">Aucune offre disponible pour le moment</string>
     <string name="voucher_count_available_offers">%1$d offres disponibles</string>
     <string name="voucher_in_card_advantages">en avantage carte</string>
@@ -1072,8 +1072,8 @@ VOTRE CARTE</item>
     <string name="loyalty_voucher_amount">Soit %1$s</string>
     <string name="loyalty_vouchers_access_offers_cta">Accéder aux offres</string>
     <string name="loyalty_voucher_offers">Offres</string>
-    <string name="loyalty_voucher_congrats">Vous êtes au top !</string>
-    <string name="loyalty_voucher_all_offers_loaded">Vous avez téléchargé le maximum d\'offres sur votre carte de fidélité. Rendez-vous le mois prochain.</string>
+    <string name="loyalty_voucher_congrats">Bien joué !</string>
+    <string name="loyalty_voucher_all_offers_loaded">Vous avez téléchargé la totalité des offres ce mois-ci.</string>
     <string name="loyalty_voucher_count_offers_content_desc">%1$d offres chargées sur un total de %2$d</string>
     <string name="loyalty_voucher_full_offers_content_desc">Le maximum de %1$d offres à charger a été atteint.</string>
     <string name="loyalty_voucher_in_card_advantages">minimum en avantage carte</string>

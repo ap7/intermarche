@@ -444,5 +444,9 @@
         <item name="android:layout_width">@dimen/value_40dp</item>
     </style>
 
+    <style name="AppTheme.TextAppearance.Legend.Black">
+        <item name="android:textColor">@color/text_black</item>
+    </style>
+
 
 </resources>

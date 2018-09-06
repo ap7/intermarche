@@ -39,7 +39,6 @@ import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
 import io.reactivex.subjects.PublishSubject
 import org.threeten.bp.ZonedDateTime
-import timber.log.Timber
 
 class HomeViewModel(private val shoppingCart: ShoppingCart,
                     private val userProfile: UserProfile,

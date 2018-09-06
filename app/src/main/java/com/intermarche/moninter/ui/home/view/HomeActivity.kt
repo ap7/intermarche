@@ -24,8 +24,9 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.home.UiPendingOrder
-import com.intermarche.moninter.ui.home.UiProspectus
+import com.intermarche.moninter.ui.home.UiHomeProspectus
 import com.intermarche.moninter.ui.order.OrderDetailActivity
+import com.intermarche.moninter.ui.prospectus.view.ProspectusActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.store.StoreDetailActivity
@@ -240,38 +241,21 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     // Private methods
     //================================================
 
-    private fun showProspectus(uiProspectus: UiProspectus) {
+    private fun showProspectus(uiHomeProspectus: UiHomeProspectus) {
 
-        viewModel.observeProspectus(uiProspectus.catalogId)
+        viewModel.observeProspectus(uiHomeProspectus.catalogId)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ prospectus ->
-                               val imageViewer = buildProspectusViewer(uiProspectus, prospectus)
-                               imageViewer.show()
+                               goTo(ProspectusActivity.createIntent(this, uiHomeProspectus.name, prospectus))
+//                               val imageViewer = buildProspectusViewer(uiHomeProspectus, prospectus)
+//                               imageViewer.show()
                            },
                            { t -> Timber.e(t) }
                 )
-        tagManager.sendShowProspectus(uiProspectus.name)
+        tagManager.sendShowProspectus(uiHomeProspectus.name)
     }
 
-    private fun buildProspectusViewer(uiProspectus: UiProspectus, prospectus: Prospectus): ImageViewer {
-        val overlay = ProspectusOverlayView(this, uiProspectus.name)
-        val imageViewer = Builder(this, prospectus.pages.map { it.pageImageUrl })
-                .setStartPosition(0)
-                .setBackgroundColor(getColorCompat(color.product_placeholder))
-                .setContainerPadding(this, dimen.zero, dimen.value_112dp, dimen.zero, dimen.zero)
-                .setOverlayView(overlay)
-                .hideStatusBar(false)
-                .setImageChangeListener { position -> overlay.updatePosition("${position + 1}/${prospectus.pages.size}") }
-                .build()
-
-        overlay.onCloseListener = object : OnCloseButtonListener {
-            override fun onClick() {
-                imageViewer.onDismiss()
-            }
-        }
-        return imageViewer
-    }
 
     private fun onRefreshAll() {
         viewModel.apply {

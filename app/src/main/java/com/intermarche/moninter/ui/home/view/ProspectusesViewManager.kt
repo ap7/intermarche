@@ -5,7 +5,7 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.home.UiProspectus
+import com.intermarche.moninter.ui.home.UiHomeProspectus
 import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.utils.addView
 import com.intermarche.moninter.utils.bindView
@@ -15,7 +15,7 @@ import com.intermarche.moninter.utils.removeOnClickListener
 import com.intermarche.moninter.utils.show
 
 class ProspectusesViewManager(private val view: View,
-                              private val onProspectusSelected: (UiProspectus) -> Unit,
+                              private val onProspectusSelected: (UiHomeProspectus) -> Unit,
                               private val onRetrySelected: () -> Unit) {
 
     private val listViewContainer by view.bindView<View>(R.id.home_prospectuses_list_container)
@@ -28,7 +28,7 @@ class ProspectusesViewManager(private val view: View,
     private val loadingView by view.bindView<View>(R.id.home_prospectuses_loading)
     private val allViews by lazy { listOf(emptyImageView, emptyTextView, listViewContainer, errorImageView, errorTextView, errorRetryView, loadingView) }
 
-    fun bindProspectuses(prospectusList: List<UiProspectus>) {
+    fun bindProspectuses(prospectusList: List<UiHomeProspectus>) {
         reset()
         if (prospectusList.isEmpty()) {
             emptyImageView.show()
@@ -71,8 +71,8 @@ class ProspectusesViewManager(private val view: View,
     }
 }
 
-private class ProspectusViewManager(view: View, uiProspectus: UiProspectus,
-                                    onProspectusSelected: (UiProspectus) -> Unit) {
+private class ProspectusViewManager(view: View, uiHomeProspectus: UiHomeProspectus,
+                                    onProspectusSelected: (UiHomeProspectus) -> Unit) {
 
     private val thumbnailView by view.bindView<ImageView>(R.id.home_prospectuses_item_thumbnail)
     private val validityView by view.bindView<TextView>(R.id.home_prospectuses_item_validity)
@@ -80,11 +80,11 @@ private class ProspectusViewManager(view: View, uiProspectus: UiProspectus,
 
     init {
         thumbnailView.apply {
-            loadUrl(uiProspectus.thumbnailUrl).let { cancel -> onDetached { cancel() } }
+            loadUrl(uiHomeProspectus.thumbnailUrl).let { cancel -> onDetached { cancel() } }
         }
-        validityView.text = uiProspectus.validity
-        nameView.text = uiProspectus.name
-        view.setOnClickListener { onProspectusSelected(uiProspectus) }
+        validityView.text = uiHomeProspectus.validity
+        nameView.text = uiHomeProspectus.name
+        view.setOnClickListener { onProspectusSelected(uiHomeProspectus) }
     }
 }
 

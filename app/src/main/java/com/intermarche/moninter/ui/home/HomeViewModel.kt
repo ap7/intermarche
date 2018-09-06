@@ -65,13 +65,13 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
 
     fun observeStore(): Observable<StoreStatus> = storesManager.observeStoreStatus()
 
-    fun observeProspectuses(): Observable<State<List<UiProspectus>>> = storesManager.observeStoreStatus()
+    fun observeProspectuses(): Observable<State<List<UiHomeProspectus>>> = storesManager.observeStoreStatus()
             .replayWhen(prospectusesRetry)
             .switchMap { (storeStatus, force) ->
                 when (storeStatus) {
                     is StorePresent -> prospectusRepository.getHomeProspectuses(storeStatus.toStoreOrException().id, force)
                             .subscribeOn(ItmSchedulers.io())
-                            .map { list -> list.map { prospectus -> prospectus.toUiProspectus(androidResources) }.toState() }
+                            .map { list -> list.map { prospectus -> prospectus.toUiHomeProspectus(androidResources) }.toState() }
                             .toObservable()
                             .startWith(loading())
                             .onErrorResumeNext { t: Throwable -> Observable.just(t.toState()) }

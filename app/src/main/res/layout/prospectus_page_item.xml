@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.prospectus.ProspectusPageViewModel"/>
+    </data>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="300dp"
+        android:padding="@dimen/value_8dp">
+
+        <ImageView
+            android:id="@+id/prospectus_item_image"
+            imageUrl="@{model.imageUrl}"
+            android:onClick="@{model::onProspectusPageClick}"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            tools:src="@drawable/img_prospectus_empty"
+            />
+
+    </FrameLayout>
+</layout>

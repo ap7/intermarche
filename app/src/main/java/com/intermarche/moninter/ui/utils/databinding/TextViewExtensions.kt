@@ -47,6 +47,5 @@ fun textColorRes(view: TextView, @ColorRes colorRes: Int) {
     view.setTextColor(ContextCompat.getColor(view.context, colorRes))
 }
 
-
 @BindingMethods(BindingMethod(type = TextView::class, attribute = "maxLines", method = "setMaxLines"))
 class TextViewExtensionsExtensions

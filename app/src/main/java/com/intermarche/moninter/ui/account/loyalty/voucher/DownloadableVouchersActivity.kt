@@ -159,7 +159,7 @@ class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity), U
         startActivity(VoucherDetailsActivity.createIntent(this@DownloadableVouchersActivity, voucher), activityOptions.toBundle())
     }
 
-    override fun onloadSuccess() {
+    override fun onLoadSuccess() {
         gotoLoaded()
     }
 

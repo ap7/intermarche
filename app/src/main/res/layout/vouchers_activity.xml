@@ -74,8 +74,10 @@
         <!-- Loader -->
         <FrameLayout
             visible="@{model.isLoading}"
+            android:touchscreenBlocksFocus="true"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            blockTouchEvents="@{true}"
             android:background="@color/semi_transparent_shadow">
 
             <ProgressBar

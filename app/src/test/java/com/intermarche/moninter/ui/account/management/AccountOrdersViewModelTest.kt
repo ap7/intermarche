@@ -53,7 +53,7 @@ class AccountOrdersViewModelTest {
         given(ordersPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any()))
                 .willAnswer { Single.just(listOf(order.copy(status = Status.DELIVERED))) }
         viewModel = AccountOrdersViewModel(resources, context, userProfile, ordersPlacedRepository)
-
+        viewModel.refresh()
         assertThat(viewModel.ordersViewModel).hasSize(2)
 
         assertThat(viewModel.ordersViewModel[0]).isInstanceOf(ListHeaderViewModel::class.java)
@@ -65,7 +65,7 @@ class AccountOrdersViewModelTest {
         given(ordersPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any()))
                 .willAnswer { Single.just(listOf(order.copy(status = Status.READY))) }
         viewModel = AccountOrdersViewModel(resources, context, userProfile, ordersPlacedRepository)
-
+        viewModel.refresh()
         assertThat(viewModel.ordersViewModel).hasSize(2)
         assertThat(viewModel.ordersViewModel[0]).isInstanceOf(ListHeaderViewModel::class.java)
         assertThat((viewModel.ordersViewModel[0] as ListHeaderViewModel).title).isEqualTo(R.string.account_orders_ongoing)
@@ -81,7 +81,7 @@ class AccountOrdersViewModelTest {
         given(ordersPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any()))
                 .willAnswer { Single.just(orders) }
         viewModel = AccountOrdersViewModel(resources, context, userProfile, ordersPlacedRepository)
-
+        viewModel.refresh()
         assertThat(viewModel.ordersViewModel).hasSize(5)
         assertThat(viewModel.ordersViewModel[0]).isInstanceOf(ListHeaderViewModel::class.java)
         assertThat((viewModel.ordersViewModel[0] as ListHeaderViewModel).title).isEqualTo(R.string.account_orders_ongoing)
@@ -102,7 +102,7 @@ class AccountOrdersViewModelTest {
         given(ordersPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any()))
                 .willAnswer { Single.just<List<OrderPlaced>>(emptyList()) }
         viewModel = AccountOrdersViewModel(resources, context, userProfile, ordersPlacedRepository)
-
+        viewModel.refresh()
         assertThat(viewModel.ordersViewModel).hasSize(0)
         assertThat(viewModel.emptyStateViewModel.get()).isNotNull()
     }

@@ -276,7 +276,7 @@
 
     <string name="home_no_loyalty_desc">Profitez tout de suite des avantages fidélité en créant ou renseignant une carte.</string>
 
-    <string name="home_refresh_data_failed">Problème de rafraîchissement</string>
+    <string name="refresh_data_failed">Impossible de mettre à jour les données</string>
 
     <!-- Loyalty -->
     <string name="loyalty_advantages_subtitle">Tout savoir pour mieux en profiter.</string>

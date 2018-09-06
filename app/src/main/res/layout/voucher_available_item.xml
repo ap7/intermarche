@@ -67,7 +67,7 @@
             tools:text="1,20€"/>
 
         <TextView
-            style="@style/TextAppearance.AppCompat.Caption"
+            style="@style/AppTheme.TextAppearance.Legend.Black"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:text="@string/voucher_in_card_advantages"

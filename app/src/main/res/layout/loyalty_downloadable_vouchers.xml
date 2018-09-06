@@ -108,6 +108,7 @@
                 android:importantForAccessibility="no"
                 />
 
+            <!-- Text inside the circle -->
             <TextView
                 android:layout_width="0dp"
                 android:layout_height="0dp"

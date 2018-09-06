@@ -116,7 +116,7 @@ class UserVouchersViewModel(private val userVouchersInteractor: GetUserVouchersI
                 .doOnComplete(::clearSelectionAndReload)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ listener?.onloadSuccess() }, { listener?.onLoadError(it) })
+                .subscribe({ listener?.onLoadSuccess() }, { listener?.onLoadError(it) })
     }
 
     /**
@@ -145,7 +145,7 @@ class UserVouchersViewModel(private val userVouchersInteractor: GetUserVouchersI
 
     interface UserVouchersListener {
         fun onShowDetails(voucher: DownloadableVoucher, voucherView: View)
-        fun onloadSuccess()
+        fun onLoadSuccess()
         fun onLoadError(throwable: Throwable)
         fun onTooManyOffersSelected()
     }

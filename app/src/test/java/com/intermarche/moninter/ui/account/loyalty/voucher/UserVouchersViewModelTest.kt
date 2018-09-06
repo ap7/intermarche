@@ -204,7 +204,7 @@ class UserVouchersViewModelTest {
             verify(submitUserVouchersInteractor).loadVouchers(any())
             verify(getUserVouchersInteractor).getUserVouchers()
         }
-        verify(listener, once()).onloadSuccess()
+        verify(listener, once()).onLoadSuccess()
         assertThat(viewModel.loadedCountViewModel.preLoadedCount).isEqualTo(0)
         assertThat(viewModel.loadedCountViewModel.ongoingLoadedCount).isEqualTo(5)
     }

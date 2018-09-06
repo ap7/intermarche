@@ -11,8 +11,8 @@ import timber.log.Timber
 class DataProductCategoryRepository(private val networkRepository: NetworkProductCategoryRepository,
                                     private val localRepository: LocalProductCategoryRepository) : ProductCategoryRepository {
 
-    override fun refresh(storeId: String): Completable {
-        return networkRepository.getCategories(localRepository.getLastHash(), storeId)
+    override fun refresh(storeId: String, forceLoad: Boolean): Completable {
+        return networkRepository.getCategories(localRepository.getLastHash(), storeId, forceLoad = forceLoad)
                 .flatMapCompletable { (hash, categories) ->
                     Completable.create { emitter ->
                         try {

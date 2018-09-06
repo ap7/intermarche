@@ -14,7 +14,7 @@ class NetworkProductCategoryRepository(private val productCategoryApi: ProductCa
                 return Single.just(it)
             }
         }
-
+        val lastHash = if (forceLoad) null else lastHash
         return productCategoryApi
                 .categories(lastHash, storeId)
                 .map { response ->

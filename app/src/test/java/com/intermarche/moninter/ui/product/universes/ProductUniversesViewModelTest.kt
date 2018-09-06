@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.product.universes
 
+import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.add
@@ -8,6 +9,9 @@ import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Observable
@@ -15,9 +19,15 @@ import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
 import org.junit.Before
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.mockito.MockitoAnnotations
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 import com.intermarche.moninter.ui.product.Data as productData
 import com.intermarche.moninter.ui.store.Data as storeData
 
+@RunWith(RobolectricTestRunner::class)
+@Config(application = TestApplication::class)
 class ProductUniversesViewModelTest {
 
     private lateinit var useCase: GetUniversesUseCase
@@ -29,6 +39,8 @@ class ProductUniversesViewModelTest {
 
     @Before
     fun before() {
+        ItmSchedulers.initForTests()
+        MockitoAnnotations.initMocks(this)
         productData = productData()
         storeData = storeData()
         useCase = mock()
@@ -54,12 +66,13 @@ class ProductUniversesViewModelTest {
     @Test
     fun should_observe_universes() {
         // Given
-        val observable = PublishSubject.create<Pair<HomeShop?, List<ProductCategory>>>()
-        given(useCase.execute()).willReturn(observable)
+        val observable = PublishSubject.create<Triple<HomeShop?, List<ProductCategory>,Boolean>>()
+        given(useCase.execute(any())).willReturn(observable)
         given(storesManager.getStoreOrError()).willReturn(Single.just(storeData.domain.store.copy(eCommerceServices = listOf(mock()))))
         val observer = viewModel.observeCategories().test()
         // When
-        observable.onNext(Pair(null, listOf(category)))
+       observable.onNext(Triple(null, listOf(category),false))
+
         // Then
         observer.assertNoErrors()
                 .assertNotComplete()

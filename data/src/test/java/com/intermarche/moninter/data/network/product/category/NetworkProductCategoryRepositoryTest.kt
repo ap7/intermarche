@@ -3,14 +3,18 @@ package com.intermarche.moninter.data.network.product.category
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.NotModifiedException
 import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
+import com.intermarche.moninter.utils.once
+import com.intermarche.moninter.utils.then
 import io.reactivex.Single
 import okhttp3.Headers
 import okhttp3.Protocol
 import okhttp3.Request
 import org.junit.Before
 import org.junit.Test
+import org.mockito.ArgumentMatchers.isNull
 import retrofit2.Response
 
 class NetworkProductCategoryRepositoryTest {
@@ -36,6 +40,22 @@ class NetworkProductCategoryRepositoryTest {
                 .test()
                 .assertNoErrors()
                 .assertComplete()
+    }
+
+    @Test
+    fun should_nullify_lastHash_when_is_forceLoad() {
+        //Given
+        val response = Response.success<ProductCategoryResponseJson>(ProductCategoryResponseJson(listOf()),
+                                                                     Headers.Builder().add("etag", "").build())
+        given(api.categories(any(), any())).willReturn(Single.create<Response<ProductCategoryResponseJson>> { emitter -> emitter.onSuccess(response) })
+        //When
+        val test = repository.getCategories("abcd", "", forceLoad = true).test()
+
+        //Then
+        test.assertNoErrors()
+                .assertComplete()
+
+        then(api).should(once()).categories(isNull(), any())
     }
 
     @Test
@@ -66,4 +86,6 @@ class NetworkProductCategoryRepositoryTest {
                 .test()
                 .assertError { it is NotModifiedException }
     }
+
+
 }

@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.product.universes.view
 import android.app.Activity
 import android.os.Bundle
 import android.support.design.widget.Snackbar
+import android.support.v4.widget.SwipeRefreshLayout
 import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.NotECommerceStoreException
@@ -46,6 +47,9 @@ class ProductUniversesActivity : NavigableActivity(R.layout.product_universes_ac
         }
     }
 
+    private val swipeRefresh by bindView<SwipeRefreshLayout>(R.id.swipe_refresh_universes)
+
+
     private val disposables = CompositeDisposable()
 
 
@@ -60,6 +64,8 @@ class ProductUniversesActivity : NavigableActivity(R.layout.product_universes_ac
                                                   onCategoryClick = { uiCategory -> goTo(ProductShelvesActivity.createIntent(this, uiCategory.category)) },
                                                   onPromotionsClick = { uiShop -> goTo(ShopActivity.createIntent(this@ProductUniversesActivity, uiShop.shop.shopId, uiShop.shop.imageUrl!!)) },
                                                   onChangeStore = { goTo(StoreLocatorActivity.createIntent(this)) })
+
+        swipeRefresh.setOnRefreshListener(::refreshData)
     }
 
     override fun onResume() {
@@ -70,7 +76,10 @@ class ProductUniversesActivity : NavigableActivity(R.layout.product_universes_ac
                 .doOnSubscribe { viewManager.setLoading(true) }
                 .doFinally { viewManager.setLoading(false) }
                 .subscribe(
-                        { categories -> viewManager.setData(categories) },
+                        { (categories, failedToRefresh) ->
+                            if (failedToRefresh) displayFailedToRefresh()
+                            viewManager.setData(categories)
+                        },
                         { error ->
                             when (error) {
                                 is NotECommerceStoreException -> viewManager.setNotECommerce()
@@ -96,8 +105,18 @@ class ProductUniversesActivity : NavigableActivity(R.layout.product_universes_ac
                            { error -> Timber.w(error) })
     }
 
+
+    fun displayFailedToRefresh() {
+        displaySnackbar(messageResId = R.string.refresh_data_failed)
+    }
+
     override fun onPause() {
         disposables.clear()
         super.onPause()
+    }
+
+    private fun refreshData() {
+        viewModel.reloadUniverses()
+        swipeRefresh.isRefreshing = false
     }
 }

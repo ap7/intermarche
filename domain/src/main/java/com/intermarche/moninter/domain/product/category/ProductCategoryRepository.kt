@@ -6,5 +6,5 @@ import io.reactivex.Observable
 interface ProductCategoryRepository {
     fun observeUniverses(): Observable<List<ProductCategory>>
     fun observeCategories(parent: ProductCategory): Observable<List<ProductCategory>>
-    fun refresh(storeId: String): Completable
+    fun refresh(storeId: String, forceLoad: Boolean = false): Completable
 }

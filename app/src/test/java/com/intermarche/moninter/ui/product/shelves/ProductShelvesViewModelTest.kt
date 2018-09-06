@@ -70,7 +70,7 @@ class ProductShelvesViewModelTest {
         observer.assertNoErrors()
                 .assertNotComplete()
                 .assertValueCount(1)
-        then(repository).should(never()).refresh(any())
+        then(repository).should(never()).refresh(any(), any())
     }
 
     @Test

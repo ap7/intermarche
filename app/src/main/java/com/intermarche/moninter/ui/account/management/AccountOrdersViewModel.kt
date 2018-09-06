@@ -10,8 +10,6 @@ import android.databinding.ObservableBoolean
 import android.databinding.ObservableField
 import android.support.v7.widget.DividerItemDecoration
 import android.view.View
-import com.atinternet.tracker.Order
-import com.atinternet.tracker.Orders
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.toImageRes
@@ -32,11 +30,7 @@ import com.intermarche.moninter.ui.shared.viewmodel.ListHeaderViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.PriceFormatter
-import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.rxkotlin.toObservable
-import io.reactivex.subjects.BehaviorSubject
-import io.reactivex.subjects.PublishSubject
 import org.threeten.bp.format.DateTimeFormatter
 import timber.log.Timber
 import java.util.Currency
@@ -75,7 +69,8 @@ class AccountOrdersViewModel(val resources: AndroidResources, context: Context, 
     // Lifecycle
     //================================================
 
-    fun loadOrders() {
+    fun refreshData() {
+        compositeDisposable.clear()
         compositeDisposable +=
                 ordersPlacedRepository.placedOrders(userProfile.getAuthProfile()!!.accountId,
                                                     withOnGoing = true,
@@ -119,7 +114,7 @@ class AccountOrdersViewModel(val resources: AndroidResources, context: Context, 
         Timber.e(throwable)
         emptyStateViewModel.set(EmptyStateViewModel(throwable.toCommonErrorStringRes(),
                                                     actions = listOf(
-                                                            ActionViewModel(actionRes = R.string.retry, onClick = { loadOrders() })
+                                                            ActionViewModel(actionRes = R.string.retry, onClick = { refreshData() })
                                                     )))
         isLoading.set(false)
     }
@@ -127,14 +122,10 @@ class AccountOrdersViewModel(val resources: AndroidResources, context: Context, 
     @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)
     fun refresh() = refreshData()
 
-    fun refreshData() {
-        loadOrders()
-
-    }
 
     override fun onCleared() {
         super.onCleared()
-        compositeDisposable.dispose()
+        compositeDisposable.clear()
     }
 }
 

@@ -50,8 +50,7 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity) {
             title = prospectusName
 
         }
-        viewModel = ProspectusViewModel(context = this,
-                                        title = prospectusName,
+        viewModel = ProspectusViewModel(title = prospectusName,
                                         prospectus = prospectus,
                                         onItemClick =  { prospectusPage -> showProspectusViewer(prospectusPage.position) },
                                         onSinglePageChoosen = { position -> showProspectusViewer(position) })
@@ -104,7 +103,7 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity) {
         singlePageProspectusViewer.onDismiss()
         prospectus_list.show()
         prospectus_list.scrollToPosition(position)
-        viewModel.onGridPageChoosen()
+        viewModel.onGridPageChoosen(this)
     }
 
     private fun getSinglePageProspectusViewer(startPosition: Int, overlay: ProspectusOverlayView): ImageViewer {

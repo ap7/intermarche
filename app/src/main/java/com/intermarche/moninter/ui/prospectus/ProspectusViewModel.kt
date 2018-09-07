@@ -13,8 +13,7 @@ import com.intermarche.moninter.domain.store.prospectus.Prospectus.ProspectusPag
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.getColorCompat
 
-class ProspectusViewModel(val context: Context,
-                          val title: String,
+class ProspectusViewModel(val title: String,
                           val prospectus: Prospectus,
                           private val onItemClick: ((ProspectusPage) -> Unit)? = null,
                           private val onSinglePageChoosen: ((Int) -> Unit)? = null) {
@@ -43,8 +42,8 @@ class ProspectusViewModel(val context: Context,
     // Gridlayout Page viewer
     //================================================
 
-    val headerGridTint = ObservableField(context.getColorCompat(R.color.black))
-    val headerSinglePageTint = ObservableField(context.getColorCompat(R.color.black))
+    val headerGridTint = ObservableField<Int>(0)
+    val headerSinglePageTint = ObservableField<Int>(0)
 
     fun getLayoutManager(context: Context) = GridLayoutManager(context, 2)
 
@@ -54,11 +53,11 @@ class ProspectusViewModel(val context: Context,
 
     fun onSinglePageChoosen(view: View) {
         onSinglePageChoosen?.invoke(firstPageShown)
-        headerGridTint.set(context.getColorCompat(R.color.black))
-        headerSinglePageTint.set(context.getColorCompat(R.color.intermarche_red))
+        headerGridTint.set(view.context.getColorCompat(R.color.black))
+        headerSinglePageTint.set(view.context.getColorCompat(R.color.intermarche_red))
     }
 
-    fun onGridPageChoosen() {
+    fun onGridPageChoosen(context: Context) {
         headerGridTint.set(context.getColorCompat(R.color.intermarche_red))
         headerSinglePageTint.set(context.getColorCompat(R.color.black))
     }

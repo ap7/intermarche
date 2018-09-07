@@ -4,7 +4,6 @@ import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.network.account.signin.LegacySignInService
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserSession
-import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import io.reactivex.Completable
 

@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto">
+        xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools">
 
     <data>
 
         <variable
             name="model"
             type="com.intermarche.moninter.ui.account.management.address.AccountAddressesViewModel"/>
+
         <variable
             name="decorations"
             type="java.util.List"/>
@@ -25,24 +26,34 @@
             <include layout="@layout/toolbar"/>
         </android.support.design.widget.AppBarLayout>
 
-        <!-- Addresses -->
-
-        <android.support.v7.widget.RecyclerView
-            autobind="@{model.addressItems}"
-            itemDecoration="@{decorations}"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            app:layout_behavior="@string/appbar_scrolling_view_behavior"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/toolbar"
-            />
-
         <me.zhanghai.android.materialprogressbar.MaterialProgressBar
             style="@style/AppTheme.Progress.Horizontal"
             visible="@{model.isLoading}"
             android:indeterminate="true"
             app:layout_anchor="@id/toolbar"
             app:layout_anchorGravity="bottom"/>
+
+        <!-- Addresses -->
+
+        <android.support.v4.widget.SwipeRefreshLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior"
+            app:onRefreshListener="@{() -> model.refresh()}"
+            app:refreshing="@{model.isLoading}">
+
+
+            <android.support.v7.widget.RecyclerView
+                autobind="@{model.addressItems}"
+                itemDecoration="@{decorations}"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:layout_behavior="@string/appbar_scrolling_view_behavior"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/toolbar"
+                tools:listitem="@layout/account_address_shipping"
+                />
+        </android.support.v4.widget.SwipeRefreshLayout>
 
     </android.support.design.widget.CoordinatorLayout>
 

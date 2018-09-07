@@ -1,7 +1,6 @@
-package com.intermarche.moninter
+package com.intermarche.moninter.data
 
 import com.google.common.truth.Expect
-import com.intermarche.moninter.data.ItmUserSession
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.network.account.signin.LegacySignInService
 import com.intermarche.moninter.data.network.cart.MemoryShoppingCartEventRepository

@@ -63,6 +63,7 @@ import com.intermarche.moninter.tools.analytics.TagReference.PAYMENT_VIEW
 import com.intermarche.moninter.tools.analytics.TagReference.PICKUP_MINIMUM_ORDER_MESSAGE_VIEW
 import com.intermarche.moninter.tools.analytics.TagReference.SHIPPING_ADDRESS_SELECTION_VIEW
 import com.intermarche.moninter.tools.analytics.TagReference.SHIPPING_MINIMUM_ORDER_MESSAGE_VIEW
+import com.intermarche.moninter.tools.analytics.TagReference.SIGNUP_SUCCESS_FROM_ACCOUNT_COMPLETION
 import com.intermarche.moninter.tools.analytics.TagReference.STORE_DETAIL_VIEW
 import com.intermarche.moninter.tools.analytics.atinternet.AtActionType.ACTION_VIEW
 import com.intermarche.moninter.tools.analytics.atinternet.AtActionType.NAVIGATION
@@ -166,7 +167,6 @@ class AtTagFactory {
             ACCOUNT_LOG_OUT_TOUCH to
                     AtEventTag(id = "Ref#17",
                                level2 = 3,
-
                                name = "me_deconnecter",
                                action = TOUCH,
                                chapter1 = "accueil_mon_compte"),
@@ -174,7 +174,6 @@ class AtTagFactory {
             ACCOUNT_INFO_VIEW to
                     AtEventTag(id = "Ref#18",
                                level2 = 3,
-
                                name = "mes_infos",
                                action = ACTION_VIEW,
                                chapter1 = "infos",
@@ -183,7 +182,6 @@ class AtTagFactory {
             ACCOUNT_PROFILE_VIEW to
                     AtEventTag(id = "Ref#19",
                                level2 = 3,
-
                                name = "details_profil",
                                action = ACTION_VIEW,
                                chapter1 = "infos",
@@ -193,7 +191,6 @@ class AtTagFactory {
             ACCOUNT_ADDRESSES_VIEW to
                     AtEventTag(id = "Ref#20",
                                level2 = 3,
-
                                name = "accueil_mes_adresses",
                                action = ACTION_VIEW,
                                chapter1 = "infos",
@@ -203,7 +200,6 @@ class AtTagFactory {
             ACCOUNT_CREDENTIALS_VIEW to
                     AtEventTag(id = "Ref#21",
                                level2 = 3,
-
                                name = "mes_identifiants",
                                action = ACTION_VIEW,
                                chapter1 = "infos",
@@ -212,7 +208,6 @@ class AtTagFactory {
             ACCOUNT_ORDERS_VIEW to
                     AtEventTag(id = "Ref#22",
                                level2 = 3,
-
                                name = "liste_des_commandes",
                                action = ACTION_VIEW,
                                chapter1 = "commandes",
@@ -297,19 +292,22 @@ class AtTagFactory {
             STORE_DETAIL_VIEW to
                     AtEventTag(id = "Ref#67",
                                level2 = 11,
-
                                name = "fiche_magasin",
                                action = ACTION_VIEW,
                                chapter1 = "fiche_magasin",
                                customVarApps = defaultCustomVarApps,
                                customVarScreens = listOf(SELECTED_STORE_ID, SELECTED_STORE_NAME, SELECTED_STORE_ZIP_CODE, SELECTED_STORE_PICKUP_MODES)),
 
+            SIGNUP_SUCCESS_FROM_ACCOUNT_COMPLETION to AtEventTag(id = "Ref#133",
+                                                                 level2 = 5,
+                                                                 name = "confirmation_demande_creation_de_compte",
+                                                                 action = ACTION_VIEW),
+
             CART_EMPTY_VIEW to
                     AtEventTag(id = "Ref#108",
                                level2 = 13,
                                name = "panier_vide",
                                action = ACTION_VIEW,
-
                                customVarApps = defaultCustomVarApps),
 
             DRIVE_MINIMUM_ORDER_MESSAGE_VIEW to
@@ -366,7 +364,6 @@ class AtTagFactory {
                                level2 = 6,
                                name = "paiement",
                                action = ACTION_VIEW,
-
                                customVarApps = defaultCustomVarApps),
 
             ORDER_RECAP to
@@ -374,7 +371,6 @@ class AtTagFactory {
                                level2 = 6,
                                name = "recapitulatif",
                                action = ACTION_VIEW,
-
                                customVarApps = defaultCustomVarApps,
                                customVarScreens = listOf(PDV_ID, PDV_NAME, PDV_CP, ITM_DELIVERY_DATE, ITM_DELIVERY_SLOT)),
 

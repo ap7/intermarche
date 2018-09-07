@@ -85,6 +85,7 @@ enum class TagReference {
      * *********************************************/
     ORDER_RECAP,
     PLACE_ORDER,
+    ENTER_CHECKOUT,
 
     DRIVE_MINIMUM_ORDER_MESSAGE_VIEW,
     DRIVE_24_MINIMUM_ORDER_MESSAGE_VIEW,

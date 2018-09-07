@@ -1,5 +1,8 @@
 package com.intermarche.moninter.tools.analytics.atinternet
 
+import com.intermarche.moninter.tools.analytics.TagParam.CART_AMOUNT
+import com.intermarche.moninter.tools.analytics.TagParam.CART_DISTINCT_PRODUCTS_COUNT
+import com.intermarche.moninter.tools.analytics.TagParam.CART_TOTAL_QUANTITY_PRODUCTS
 import com.intermarche.moninter.tools.analytics.TagParam.CONNECTED
 import com.intermarche.moninter.tools.analytics.TagParam.CUSTOMER_TYPE_CRM
 import com.intermarche.moninter.tools.analytics.TagParam.HAS_LOYALTY
@@ -7,6 +10,7 @@ import com.intermarche.moninter.tools.analytics.TagParam.ITM_BON_ACHAT_UTILISE
 import com.intermarche.moninter.tools.analytics.TagParam.ITM_DELIVERY_DATE
 import com.intermarche.moninter.tools.analytics.TagParam.ITM_DELIVERY_SLOT
 import com.intermarche.moninter.tools.analytics.TagParam.ITM_FOLLOWING_ORDER
+import com.intermarche.moninter.tools.analytics.TagParam.ITM_PRODUCT_SUBSTITUTION
 import com.intermarche.moninter.tools.analytics.TagParam.ITM_SOLDE_FIDELITE_UTILISE
 import com.intermarche.moninter.tools.analytics.TagParam.PDV_CP
 import com.intermarche.moninter.tools.analytics.TagParam.PDV_ID
@@ -51,11 +55,12 @@ import com.intermarche.moninter.tools.analytics.TagReference.CLOSE_APP
 import com.intermarche.moninter.tools.analytics.TagReference.DRIVE_24_MINIMUM_ORDER_MESSAGE_VIEW
 import com.intermarche.moninter.tools.analytics.TagReference.DRIVE_MINIMUM_ORDER_MESSAGE_VIEW
 import com.intermarche.moninter.tools.analytics.TagReference.EDIT_BILLING_ADDRESS_VIEW
+import com.intermarche.moninter.tools.analytics.TagReference.ENTER_CHECKOUT
 import com.intermarche.moninter.tools.analytics.TagReference.ORDER_RECAP
 import com.intermarche.moninter.tools.analytics.TagReference.ORDER_RECAP_V2
-import com.intermarche.moninter.tools.analytics.TagReference.PICKUP_MINIMUM_ORDER_MESSAGE_VIEW
 import com.intermarche.moninter.tools.analytics.TagReference.PART_ACCOUNT_CREATION_VIEW
 import com.intermarche.moninter.tools.analytics.TagReference.PAYMENT_VIEW
+import com.intermarche.moninter.tools.analytics.TagReference.PICKUP_MINIMUM_ORDER_MESSAGE_VIEW
 import com.intermarche.moninter.tools.analytics.TagReference.SHIPPING_ADDRESS_SELECTION_VIEW
 import com.intermarche.moninter.tools.analytics.TagReference.SHIPPING_MINIMUM_ORDER_MESSAGE_VIEW
 import com.intermarche.moninter.tools.analytics.TagReference.STORE_DETAIL_VIEW
@@ -67,7 +72,7 @@ import com.intermarche.moninter.tools.analytics.atinternet.AtTag.AtEventTag
 
 class AtTagFactory {
 
-    private val defaultCustomVarApps = listOf(CONNECTED, PDV_ID, CUSTOMER_TYPE_CRM, PDV_CP)
+    private val defaultCustomVarApps = listOf(CONNECTED, PDV_ID, CUSTOMER_TYPE_CRM, PDV_CP, HAS_LOYALTY)
 
     val tagsMap: Map<TagReference, AtTag> = mapOf(
             APP_LAUNCH to
@@ -75,8 +80,6 @@ class AtTagFactory {
                                level2 = 1,
                                name = "lancement",
                                action = ACTION_VIEW,
-                               userId = "USER_ID",
-                               userCategId = -1,
                                customVarApps = defaultCustomVarApps),
 
             CLOSE_APP to
@@ -84,8 +87,6 @@ class AtTagFactory {
                                level2 = 1,
                                name = "fermeture",
                                action = ACTION_VIEW,
-                               userId = "USER_ID",
-                               userCategId = -1,
                                customVarApps = defaultCustomVarApps),
 
             APP_GOES_BACKGROUND to
@@ -93,8 +94,6 @@ class AtTagFactory {
                                level2 = 1,
                                name = "arriere_plan",
                                action = ACTION_VIEW,
-                               userId = "USER_ID",
-                               userCategId = -1,
                                customVarApps = defaultCustomVarApps),
 
             APP_GOES_FOREGROUND to
@@ -102,8 +101,6 @@ class AtTagFactory {
                                level2 = 1,
                                name = "premier_plan",
                                action = ACTION_VIEW,
-                               userId = "USER_ID",
-                               userCategId = -1,
                                customVarApps = defaultCustomVarApps),
 
             BOTTOM_BAR_STORE_NAVIGATION to
@@ -139,127 +136,113 @@ class AtTagFactory {
             ACCOUNT_AUTHENTICATION_VIEW to
                     AtEventTag(id = "Ref#13",
                                level2 = 3,
-                               chapter1 = "accueil_mon_compte",
                                name = "accueil_mon_compte_non_connecte",
                                action = ACTION_VIEW,
-                               userId = "USER_ID",
-                               userCategId = -1,
+                               chapter1 = "accueil_mon_compte",
                                customVarApps = defaultCustomVarApps),
 
             ACCOUNT_AUTHENTICATION_CONNECT_TOUCH to
                     AtEventTag(id = "Ref#14",
                                level2 = 3,
-                               chapter1 = "accueil_mon_compte",
                                name = "me_connecter",
-                               action = TOUCH),
+                               action = TOUCH,
+                               chapter1 = "accueil_mon_compte"),
 
             AUTHENTICATION_VIEW to
                     AtEventTag(id = "Ref#15",
                                level2 = 3,
                                name = "identification",
                                action = ACTION_VIEW,
-                               userId = "USER_ID",
-                               userCategId = -1,
                                customVarApps = defaultCustomVarApps),
 
             ACCOUNT_HOME_VIEW to
                     AtEventTag(id = "Ref#16",
                                level2 = 3,
-                               chapter1 = "accueil_mon_compte",
                                name = "accueil_mon_compte_connecte",
                                action = ACTION_VIEW,
-                               userId = "USER_ID",
-                               userCategId = -1,
+                               chapter1 = "accueil_mon_compte",
                                customVarApps = defaultCustomVarApps),
 
             ACCOUNT_LOG_OUT_TOUCH to
                     AtEventTag(id = "Ref#17",
                                level2 = 3,
-                               chapter1 = "accueil_mon_compte",
+
                                name = "me_deconnecter",
-                               action = TOUCH),
+                               action = TOUCH,
+                               chapter1 = "accueil_mon_compte"),
 
             ACCOUNT_INFO_VIEW to
                     AtEventTag(id = "Ref#18",
                                level2 = 3,
-                               chapter1 = "infos",
+
                                name = "mes_infos",
                                action = ACTION_VIEW,
-                               userId = "USER_ID",
-                               userCategId = -1,
+                               chapter1 = "infos",
                                customVarApps = defaultCustomVarApps),
 
             ACCOUNT_PROFILE_VIEW to
                     AtEventTag(id = "Ref#19",
                                level2 = 3,
-                               chapter1 = "infos",
-                               chapter2 = "mon_profil",
+
                                name = "details_profil",
                                action = ACTION_VIEW,
-                               userId = "USER_ID",
-                               userCategId = -1,
+                               chapter1 = "infos",
+                               chapter2 = "mon_profil",
                                customVarApps = defaultCustomVarApps),
 
             ACCOUNT_ADDRESSES_VIEW to
                     AtEventTag(id = "Ref#20",
                                level2 = 3,
-                               chapter1 = "infos",
-                               chapter2 = "mes_adresses",
+
                                name = "accueil_mes_adresses",
                                action = ACTION_VIEW,
-                               userId = "USER_ID",
-                               userCategId = -1,
+                               chapter1 = "infos",
+                               chapter2 = "mes_adresses",
                                customVarApps = defaultCustomVarApps),
 
             ACCOUNT_CREDENTIALS_VIEW to
                     AtEventTag(id = "Ref#21",
                                level2 = 3,
-                               chapter1 = "infos",
+
                                name = "mes_identifiants",
                                action = ACTION_VIEW,
-                               userId = "USER_ID",
-                               userCategId = -1,
+                               chapter1 = "infos",
                                customVarApps = defaultCustomVarApps),
 
             ACCOUNT_ORDERS_VIEW to
                     AtEventTag(id = "Ref#22",
                                level2 = 3,
-                               chapter1 = "commandes",
+
                                name = "liste_des_commandes",
                                action = ACTION_VIEW,
-                               userId = "USER_ID",
-                               userCategId = -1,
+                               chapter1 = "commandes",
                                customVarApps = defaultCustomVarApps),
 
             ACCOUNT_ORDERS_EMPTY_VIEW to
                     AtEventTag(id = "Ref#23",
                                level2 = 3,
-                               chapter1 = "commandes",
+
                                name = "liste_des_commandes_vide",
                                action = ACTION_VIEW,
-                               userId = "USER_ID",
-                               userCategId = -1,
+                               chapter1 = "commandes",
                                customVarApps = defaultCustomVarApps),
 
             ACCOUNT_ORDER_DETAIL_VIEW to
                     AtEventTag(id = "Ref#24",
                                level2 = 3,
-                               chapter1 = "commandes",
+
                                name = "recapitulatif_commande",
                                action = ACTION_VIEW,
-                               userId = "USER_ID",
-                               userCategId = -1,
+                               chapter1 = "commandes",
                                customVarApps = defaultCustomVarApps),
 
             ACCOUNT_HELP_CONTACT_VIEW to
                     AtEventTag(id = "Ref#27",
                                level2 = 3,
-                               chapter1 = "infos",
-                               chapter2 = "aide_et_contact",
                                name = "accueil_aide_et_contact",
                                action = ACTION_VIEW,
-                               userId = "USER_ID",
-                               userCategId = -1,
+                               chapter1 = "infos",
+                               chapter2 = "aide_et_contact",
                                customVarApps = defaultCustomVarApps),
 
             ACCOUNT_SIGN_UP_CREDENTIALS_FIRST_VIEW to
@@ -314,11 +297,10 @@ class AtTagFactory {
             STORE_DETAIL_VIEW to
                     AtEventTag(id = "Ref#67",
                                level2 = 11,
-                               chapter1 = "fiche_magasin",
+
                                name = "fiche_magasin",
                                action = ACTION_VIEW,
-                               userId = "USER_ID",
-                               userCategId = -1,
+                               chapter1 = "fiche_magasin",
                                customVarApps = defaultCustomVarApps,
                                customVarScreens = listOf(SELECTED_STORE_ID, SELECTED_STORE_NAME, SELECTED_STORE_ZIP_CODE, SELECTED_STORE_PICKUP_MODES)),
 
@@ -327,19 +309,16 @@ class AtTagFactory {
                                level2 = 13,
                                name = "panier_vide",
                                action = ACTION_VIEW,
-                               userId = "USER_ID",
-                               userCategId = -1,
+
                                customVarApps = defaultCustomVarApps),
 
             DRIVE_MINIMUM_ORDER_MESSAGE_VIEW to
                     AtEventTag(id = "Ref#118",
                                level2 = 6,
                                name = "message_minimum_commande",
-                               chapter1 = "retrait_et_creneau",
+                               action = ACTION_VIEW, chapter1 = "retrait_et_creneau",
                                chapter2 = "drive",
-                               action = ACTION_VIEW,
-                               userId = "USER_ID",
-                               userCategId = -1,
+
                                customVarApps = defaultCustomVarApps,
                                customVarScreens = listOf(PICKUP_MODE_MINIMUM_MESSAGE)),
 
@@ -347,11 +326,9 @@ class AtTagFactory {
                     AtEventTag(id = "Ref#118",
                                level2 = 6,
                                name = "message_minimum_commande",
-                               chapter1 = "retrait_et_creneau",
+                               action = ACTION_VIEW, chapter1 = "retrait_et_creneau",
                                chapter2 = "drive24",
-                               action = ACTION_VIEW,
-                               userId = "USER_ID",
-                               userCategId = -1,
+
                                customVarApps = defaultCustomVarApps,
                                customVarScreens = listOf(PICKUP_MODE_MINIMUM_MESSAGE)),
 
@@ -359,11 +336,9 @@ class AtTagFactory {
                     AtEventTag(id = "Ref#118",
                                level2 = 6,
                                name = "message_minimum_commande",
-                               chapter1 = "retrait_et_creneau",
+                               action = ACTION_VIEW, chapter1 = "retrait_et_creneau",
                                chapter2 = "livraison",
-                               action = ACTION_VIEW,
-                               userId = "USER_ID",
-                               userCategId = -1,
+
                                customVarApps = defaultCustomVarApps,
                                customVarScreens = listOf(PICKUP_MODE_MINIMUM_MESSAGE)),
 
@@ -371,11 +346,9 @@ class AtTagFactory {
                     AtEventTag(id = "Ref#118",
                                level2 = 6,
                                name = "message_minimum_commande",
-                               chapter1 = "retrait_et_creneau",
+                               action = ACTION_VIEW, chapter1 = "retrait_et_creneau",
                                chapter2 = "drive_pieton",
-                               action = ACTION_VIEW,
-                               userId = "USER_ID",
-                               userCategId = -1,
+
                                customVarApps = defaultCustomVarApps,
                                customVarScreens = listOf(PICKUP_MODE_MINIMUM_MESSAGE)),
 
@@ -383,11 +356,9 @@ class AtTagFactory {
                     AtEventTag(id = "Ref#122",
                                level2 = 6,
                                name = "selection_adresse",
-                               chapter1 = "retrait_et_creneau",
+                               action = ACTION_VIEW, chapter1 = "retrait_et_creneau",
                                chapter2 = "livraison",
-                               action = ACTION_VIEW,
-                               userId = "USER_ID",
-                               userCategId = -1,
+
                                customVarApps = defaultCustomVarApps),
 
             PAYMENT_VIEW to
@@ -395,8 +366,7 @@ class AtTagFactory {
                                level2 = 6,
                                name = "paiement",
                                action = ACTION_VIEW,
-                               userId = "USER_ID",
-                               userCategId = -1,
+
                                customVarApps = defaultCustomVarApps),
 
             ORDER_RECAP to
@@ -404,10 +374,9 @@ class AtTagFactory {
                                level2 = 6,
                                name = "recapitulatif",
                                action = ACTION_VIEW,
-                               userId = "USER_ID",
-                               userCategId = -1,
+
                                customVarApps = defaultCustomVarApps,
-                               customVarScreens = listOf(PDV_ID, PDV_NAME, PDV_CP, HAS_LOYALTY, ITM_DELIVERY_DATE, ITM_DELIVERY_SLOT)),
+                               customVarScreens = listOf(PDV_ID, PDV_NAME, PDV_CP, ITM_DELIVERY_DATE, ITM_DELIVERY_SLOT)),
 
             ORDER_RECAP_V2 to
                     AtEventTag(id = "Ref#226",
@@ -415,8 +384,6 @@ class AtTagFactory {
                                chapter1 = "confirmation_achat",
                                name = "confirmation_achat",
                                action = ACTION_VIEW,
-                               userId = "USER_ID",
-                               userCategId = -1,
                                customVarApps = listOf(CONNECTED, PDV_ID, CUSTOMER_TYPE_CRM, PDV_CP, HAS_LOYALTY),
                                customVarScreens = listOf(PDV_ID, PDV_CP, ITM_DELIVERY_DATE, ITM_DELIVERY_SLOT, PICKUP_MODE, ITM_FOLLOWING_ORDER, ITM_SOLDE_FIDELITE_UTILISE, ITM_BON_ACHAT_UTILISE)),
 
@@ -426,8 +393,16 @@ class AtTagFactory {
                                level2 = 6,
                                name = "modification_adresse_facturation",
                                action = ACTION_VIEW,
-                               userId = "USER_ID",
-                               userCategId = -1,
-                               customVarApps = defaultCustomVarApps)
+                               customVarApps = defaultCustomVarApps),
+
+            ENTER_CHECKOUT to
+                    AtEventTag(id = "Ref#214",
+                               level2 = 6,
+                               name = "debut_tunnel_achat",
+                               action = ACTION_VIEW,
+                               customVarApps = defaultCustomVarApps,
+                               customVarScreens = listOf(
+                                       PDV_ID, PDV_CP, CART_AMOUNT, CART_TOTAL_QUANTITY_PRODUCTS, CART_DISTINCT_PRODUCTS_COUNT, ITM_PRODUCT_SUBSTITUTION
+                               ))
     )
 }

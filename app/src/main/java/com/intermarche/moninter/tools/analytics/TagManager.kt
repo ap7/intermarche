@@ -1,6 +1,7 @@
 package com.intermarche.moninter.tools.analytics
 
 import com.intermarche.moninter.core.fullStoreName
+import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.domain.product.search.Query.Filter.Type.BRAND
@@ -14,13 +15,21 @@ import com.intermarche.moninter.domain.store.Store.AccessMode.PICKUP
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
+import com.intermarche.moninter.tools.analytics.TagParam.CART_AMOUNT
+import com.intermarche.moninter.tools.analytics.TagParam.CART_DISTINCT_PRODUCTS_COUNT
+import com.intermarche.moninter.tools.analytics.TagParam.CART_TOTAL_QUANTITY_PRODUCTS
+import com.intermarche.moninter.tools.analytics.TagParam.ITM_PRODUCT_SUBSTITUTION
 import com.intermarche.moninter.tools.analytics.TagParam.PICKUP_MODE_MINIMUM_MESSAGE
+import com.intermarche.moninter.tools.analytics.TagReference.ENTER_CHECKOUT
 import com.intermarche.moninter.tools.analytics.TagReference.LOYALTY_TERMS_CONFIRMED
 import com.intermarche.moninter.tools.analytics.TagReference.PAYMENT_VIEW
 import com.intermarche.moninter.tools.analytics.TagReference.SHIPPING_ADDRESS_SELECTION_VIEW
+import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
 import com.intermarche.moninter.ui.checkout.TimeSlotInfo
+import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.concat
 import org.threeten.bp.format.DateTimeFormatter
+import java.util.Locale
 
 
 class TagManager(private val tagSender: TagSender, private val tagContext: TagContext, internal val dateFormatter: DateTimeFormatter) {
@@ -231,3 +240,17 @@ fun TagManager.sendPaymentView() = send(PAYMENT_VIEW)
 fun TagManager.sendEditBillingAddressView() = send(TagReference.EDIT_BILLING_ADDRESS_VIEW)
 
 fun TagManager.sendLoyaltyTermsConfirmed() = send(LOYALTY_TERMS_CONFIRMED)
+
+fun TagManager.sendEnterCheckout(cartSummary: ShoppingCartSummary, cartItems: List<Item>) {
+
+
+    val totalQuantityProducts = cartItems.sumBy { it.quantityIncrementCount }
+    val countDistinctItems = cartSummary.itemCount
+    val hasSubstitutableItem = cartItems.any { it.acceptsSubstitution }
+    val price = cartSummary.price
+
+    send(ENTER_CHECKOUT, mapOf(CART_AMOUNT to PriceFormatter.format(Locale.FRANCE, price),
+                               CART_TOTAL_QUANTITY_PRODUCTS to totalQuantityProducts.toString(),
+                               CART_DISTINCT_PRODUCTS_COUNT to countDistinctItems.toString(),
+                               ITM_PRODUCT_SUBSTITUTION to if (hasSubstitutableItem) "1" else "0"))
+}

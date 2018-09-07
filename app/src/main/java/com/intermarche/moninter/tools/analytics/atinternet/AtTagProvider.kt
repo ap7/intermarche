@@ -45,7 +45,7 @@ class AtTagProvider : TagProvider {
                     buildGestureTag(tag).sendExit()
                 }
             }
-        // TODO manage Order here
+            // TODO manage Order here
             is AtAggregate -> tag.attributes.forEach { doSend(tag, params) }
         }
     }
@@ -62,8 +62,8 @@ class AtTagProvider : TagProvider {
                 .setChapter2(atTag.chapter2)
                 .setChapter3(atTag.chapter3)
 
-        atTag.customVarApps.let { initAppCustomVars(screen, it, params) }
-        atTag.customVarScreens.let { initScreenCustomVars(screen, it, params) }
+        initAppCustomVars(screen, atTag.customVarApps, params)
+        initScreenCustomVars(screen, atTag.customVarScreens, params)
         return screen
     }
 
@@ -85,12 +85,8 @@ class AtTagProvider : TagProvider {
     private fun initScreenCustomVars(screen: Screen, customVarApps: List<TagParam>, params: Map<TagParam, String>) = initCustomVars(screen, customVarApps, params, CustomVarType.Screen)
 
     private fun initCustomVars(screen: Screen, customVarApps: List<TagParam>, params: Map<TagParam, String>, customVarType: CustomVarType) {
-        customVarApps.map { params[it] }
-                .forEachIndexed { index, customVarAppValue -> customVarAppValue.let { screen.CustomVars().add(index + 1, it, customVarType) } }
+        customVarApps.map { params[it] ?: "" }
+                .forEachIndexed { index, customVarAppValue -> screen.CustomVars().add(index + 1, customVarAppValue, customVarType) }
     }
 
-//    private fun initUserDynamicVars(atTag: AtEventTag) {
-//        // Todo voir si on récupère le rcid ou si on laisse tel quel
-//        tracker.IdentifiedVisitor().set(tracker.userIdSync, tagContext.customerTypeCrm)
-//    }
 }

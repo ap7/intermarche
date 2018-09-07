@@ -13,8 +13,6 @@ sealed class AtTag {
                           val chapter1: String? = null,
                           val chapter2: String? = null,
                           val chapter3: String? = null,
-                          val userId: String? = null,
-                          val userCategId: Int? = -1,
                           val customVarApps: List<TagParam> = listOf(),
                           val customVarScreens: List<TagParam> = listOf()) : AtTag()
 

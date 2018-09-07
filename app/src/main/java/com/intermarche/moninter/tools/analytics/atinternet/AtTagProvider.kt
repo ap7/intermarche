@@ -12,6 +12,8 @@ import com.intermarche.moninter.tools.analytics.atinternet.AtActionType.ACTION_V
 import com.intermarche.moninter.tools.analytics.atinternet.AtActionType.EXIT
 import com.intermarche.moninter.tools.analytics.atinternet.AtActionType.NAVIGATION
 import com.intermarche.moninter.tools.analytics.atinternet.AtActionType.TOUCH
+import com.intermarche.moninter.tools.analytics.atinternet.AtTag.AtAggregate
+import com.intermarche.moninter.tools.analytics.atinternet.AtTag.AtEventTag
 
 class AtTagProvider : TagProvider {
 
@@ -24,19 +26,27 @@ class AtTagProvider : TagProvider {
 
     override fun sendTag(tagReference: TagReference, params: Map<TagParam, String>) {
         val tag = tagFactory.tagsMap[tagReference]
-        when (tag?.action) {
-            ACTION_VIEW -> {
-                buildScreenTag(tag, params).sendView()
+        doSend(tag, params)
+    }
+
+    private fun doSend(tag: AtTag?, params: Map<TagParam, String>) {
+        when (tag) {
+            is AtEventTag -> when (tag.action) {
+                ACTION_VIEW -> {
+                    buildScreenTag(tag, params).sendView()
+                }
+                NAVIGATION -> {
+                    buildGestureTag(tag).sendNavigation()
+                }
+                TOUCH -> {
+                    buildGestureTag(tag).sendTouch()
+                }
+                EXIT -> {
+                    buildGestureTag(tag).sendExit()
+                }
             }
-            NAVIGATION -> {
-                buildGestureTag(tag).sendNavigation()
-            }
-            TOUCH -> {
-                buildGestureTag(tag).sendTouch()
-            }
-            EXIT -> {
-                buildGestureTag(tag).sendExit()
-            }
+        // TODO manage Order here
+            is AtAggregate -> tag.attributes.forEach { doSend(tag, params) }
         }
     }
 
@@ -44,7 +54,7 @@ class AtTagProvider : TagProvider {
     // Tag building methods
     //================================================
 
-    private fun buildScreenTag(atTag: AtTag, params: Map<TagParam, String>): Screen {
+    private fun buildScreenTag(atTag: AtEventTag, params: Map<TagParam, String>): Screen {
         val screen = tracker.Screens()
                 .add(atTag.name)
                 .setLevel2(atTag.level2)
@@ -57,7 +67,7 @@ class AtTagProvider : TagProvider {
         return screen
     }
 
-    private fun buildGestureTag(atTag: AtTag): Gesture {
+    private fun buildGestureTag(atTag: AtEventTag): Gesture {
         return tracker.Gestures()
                 .add(atTag.name)
                 .setLevel2(atTag.level2)
@@ -70,18 +80,16 @@ class AtTagProvider : TagProvider {
     // Dynamic vars building
     //================================================
 
-    private fun initAppCustomVars(screen: Screen, customVarApps: List<TagParam>, params: Map<TagParam, String>)
-            = initCustomVars(screen, customVarApps, params, CustomVarType.App)
+    private fun initAppCustomVars(screen: Screen, customVarApps: List<TagParam>, params: Map<TagParam, String>) = initCustomVars(screen, customVarApps, params, CustomVarType.App)
 
-    private fun initScreenCustomVars(screen: Screen, customVarApps: List<TagParam>, params: Map<TagParam, String>)
-            = initCustomVars(screen, customVarApps, params, CustomVarType.Screen)
+    private fun initScreenCustomVars(screen: Screen, customVarApps: List<TagParam>, params: Map<TagParam, String>) = initCustomVars(screen, customVarApps, params, CustomVarType.Screen)
 
     private fun initCustomVars(screen: Screen, customVarApps: List<TagParam>, params: Map<TagParam, String>, customVarType: CustomVarType) {
         customVarApps.map { params[it] }
                 .forEachIndexed { index, customVarAppValue -> customVarAppValue.let { screen.CustomVars().add(index + 1, it, customVarType) } }
     }
 
-//    private fun initUserDynamicVars(atTag: AtTag) {
+//    private fun initUserDynamicVars(atTag: AtEventTag) {
 //        // Todo voir si on récupère le rcid ou si on laisse tel quel
 //        tracker.IdentifiedVisitor().set(tracker.userIdSync, tagContext.customerTypeCrm)
 //    }

@@ -95,6 +95,8 @@ enum class TagReference {
 
     PAYMENT_VIEW,
 
+    ORDER_RECAP_V2,
+
 
     /* *********************************************
      * Other

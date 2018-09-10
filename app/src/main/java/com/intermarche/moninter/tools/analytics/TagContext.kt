@@ -14,22 +14,20 @@ class TagContext(private val storesManager: UserStoresManager,
         observePdv()
     }
 
-    fun capture(): Map<TagParam, String> = mapOf(TagParam.CONNECTED to isConnected.toString(),
-                                                 TagParam.CUSTOMER_TYPE_CRM to customerTypeCrm.toString(),
-                                                 TagParam.PDV_ID to (pdvId ?: ""),
-                                                 TagParam.PDV_CP to (pdvZipCode ?: ""))
-
     //================================================
     // Exposed data
     //================================================
 
-    private val isConnected: Int
+    val isConnected: Int
         get() = if (userSession.isSignedIn()) 1 else 0
-    private val customerTypeCrm: Int
+    val customerTypeCrm: Int
         get() = if (onlinePreferences.getAccount()?.isPro == true) 1 else 0
-    private var pdvId: String? = null
-    private var pdvZipCode: String? = null
-
+    var pdvId: String? = null
+        private set
+    var pdvZipCode: String? = null
+        private set
+    val hasLoyalty: Boolean
+        get() = onlinePreferences.getAccount()?.loyaltyCard != null
 
     //================================================
     // Private method

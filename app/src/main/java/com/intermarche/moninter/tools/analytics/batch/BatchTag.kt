@@ -1,6 +1,5 @@
 package com.intermarche.moninter.tools.analytics.batch
 
-import com.intermarche.moninter.tools.analytics.TagParam
 import kotlin.reflect.KClass
 
 sealed class BatchTag {

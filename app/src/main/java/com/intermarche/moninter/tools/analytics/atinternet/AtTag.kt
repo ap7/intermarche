@@ -3,7 +3,6 @@ package com.intermarche.moninter.tools.analytics.atinternet
 import com.atinternet.tracker.Cart
 import com.atinternet.tracker.Order
 import com.atinternet.tracker.Product
-import com.intermarche.moninter.tools.analytics.TagParam
 
 sealed class AtTag {
     data class AtEventTag(val id: String,

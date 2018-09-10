@@ -85,8 +85,8 @@ import com.intermarche.moninter.tools.analytics.TagContext
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.analytics.TagSender
 import com.intermarche.moninter.tools.analytics.TagTasks
-import com.intermarche.moninter.tools.analytics.atinternet.AtTagProvider
-import com.intermarche.moninter.tools.analytics.batch.BatchTagProvider
+import com.intermarche.moninter.tools.analytics.atinternet.AtTagSender
+import com.intermarche.moninter.tools.analytics.batch.BatchTagSender
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
@@ -529,7 +529,7 @@ class AppModule(private val application: Application) {
 
     @Singleton
     @Provides
-    fun provideAtTagProvider() = AtTagProvider()
+    fun provideAtTagProvider() = AtTagSender()
 
     @Singleton
     @Provides
@@ -539,11 +539,11 @@ class AppModule(private val application: Application) {
     @Singleton
     @Provides
     fun provideBatchTagProvider(@Named(TAG_DATE_FORMATTER) tagDateFormatter: DateTimeFormatter,
-                                locationSource: LocationSource) = BatchTagProvider(tagDateFormatter, locationSource)
+                                locationSource: LocationSource) = BatchTagSender(tagDateFormatter, locationSource)
 
     @Singleton
     @Provides
-    fun provideTagSender(atTagProvider: AtTagProvider, batchTagProvider: BatchTagProvider) = TagSender(atTagProvider, batchTagProvider)
+    fun provideTagSender(atTagSender: AtTagSender, batchTagSender: BatchTagSender) = TagSender()
 
     @Singleton
     @Provides

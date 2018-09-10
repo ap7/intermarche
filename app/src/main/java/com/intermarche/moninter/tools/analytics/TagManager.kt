@@ -15,11 +15,6 @@ import com.intermarche.moninter.domain.store.Store.AccessMode.PICKUP
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
-import com.intermarche.moninter.tools.analytics.TagParam.CART_AMOUNT
-import com.intermarche.moninter.tools.analytics.TagParam.CART_DISTINCT_PRODUCTS_COUNT
-import com.intermarche.moninter.tools.analytics.TagParam.CART_TOTAL_QUANTITY_PRODUCTS
-import com.intermarche.moninter.tools.analytics.TagParam.ITM_PRODUCT_SUBSTITUTION
-import com.intermarche.moninter.tools.analytics.TagParam.PICKUP_MODE_MINIMUM_MESSAGE
 import com.intermarche.moninter.tools.analytics.TagReference.ENTER_CHECKOUT
 import com.intermarche.moninter.tools.analytics.TagReference.LOYALTY_TERMS_CONFIRMED
 import com.intermarche.moninter.tools.analytics.TagReference.PAYMENT_VIEW
@@ -27,15 +22,14 @@ import com.intermarche.moninter.tools.analytics.TagReference.SHIPPING_ADDRESS_SE
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
 import com.intermarche.moninter.ui.checkout.TimeSlotInfo
 import com.intermarche.moninter.utils.PriceFormatter
-import com.intermarche.moninter.utils.concat
 import org.threeten.bp.format.DateTimeFormatter
 import java.util.Locale
 
 
 class TagManager(private val tagSender: TagSender, private val tagContext: TagContext, internal val dateFormatter: DateTimeFormatter) {
 
-    fun send(reference: TagReference, params: Map<TagParam, String>? = null) {
-        tagSender.sendTag(reference, tagContext.capture().run { if (params != null) concat(params) else this })
+    fun send() {
+        tagSender.sendTag()
     }
 
 }

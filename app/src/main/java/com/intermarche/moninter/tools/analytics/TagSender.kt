@@ -4,20 +4,18 @@ import java.util.concurrent.LinkedBlockingQueue
 import kotlin.concurrent.thread
 
 
-class TagSender(vararg providers: TagProvider) {
+class TagSender {
 
-    private val tagsQueue = LinkedBlockingQueue<Pair<TagReference, Map<TagParam, String>>>()
+    private val tagsQueue = LinkedBlockingQueue<() -> Unit>()
 
     init {
         thread {
             while (true) {
                 val tag = tagsQueue.take()
-                for (provider in providers) {
-                    provider.sendTag(tag.first, tag.second)
-                }
+                tag()
             }
         }
     }
 
-    fun sendTag(tagReference: TagReference, tagParams: Map<TagParam, String>) = tagsQueue.add(Pair(tagReference, tagParams))
+    fun sendTag(tag: () -> Unit) = tagsQueue.add(tag)
 }

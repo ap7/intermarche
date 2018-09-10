@@ -147,4 +147,36 @@ class AccountAddressesViewModelTest {
         assertThat(viewModel.addressItems[3]).isInstanceOf(EmptyStateViewModel::class.java)
         assertThat((viewModel.addressItems[3] as EmptyStateViewModel).titleRes).isEqualTo(R.string.error_unexpected)
     }
+
+    @Test
+    fun should_refresh_trigger_data_fetching(){
+        // Given
+        val address1 = address
+        val address2 = address.copy(id = 98765)
+        val address3 = address.copy(id = 88888)
+        val userAddresses = UserAddresses(listOf(address1), listOf(address2, address3))
+        given(addressesRepository.getUserAddresses()).willReturn(Single.just(userAddresses))
+        given(onlinePreferences.getAccount()).willReturn(Data.onlineAccount)
+
+        // When
+        viewModel.refresh()
+
+        // Then
+        assertThat(viewModel.addressItems).hasSize(5)
+
+        assertThat(viewModel.addressItems[0]).isInstanceOf(ListHeaderViewModel::class.java)
+        assertThat((viewModel.addressItems[0] as ListHeaderViewModel).title).isEqualTo(R.string.account_addresses_billing_address)
+
+        assertThat(viewModel.addressItems[1]).isInstanceOf(BillingUserAddressViewModel::class.java)
+        assertThat((viewModel.addressItems[1] as BillingUserAddressViewModel).rawAddress).isEqualTo(Data.onlineAccount.address)
+
+        assertThat(viewModel.addressItems[2]).isInstanceOf(ActionListHeaderViewModel::class.java)
+        assertThat((viewModel.addressItems[2] as ActionListHeaderViewModel).title).isEqualTo(R.string.account_addresses_delivery_addresses)
+
+        assertThat(viewModel.addressItems[3]).isInstanceOf(ShippingUserAddressViewModel::class.java)
+        assertThat((viewModel.addressItems[3] as ShippingUserAddressViewModel).address.rawAddress).isEqualTo(address2)
+
+        assertThat(viewModel.addressItems[4]).isInstanceOf(ShippingUserAddressViewModel::class.java)
+        assertThat((viewModel.addressItems[4] as ShippingUserAddressViewModel).address.rawAddress).isEqualTo(address3)
+    }
 }

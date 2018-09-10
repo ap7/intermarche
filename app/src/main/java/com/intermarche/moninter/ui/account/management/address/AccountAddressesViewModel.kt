@@ -1,5 +1,8 @@
 package com.intermarche.moninter.ui.account.management.address
 
+import android.arch.lifecycle.Lifecycle
+import android.arch.lifecycle.LifecycleObserver
+import android.arch.lifecycle.OnLifecycleEvent
 import android.arch.lifecycle.ViewModel
 import android.databinding.ObservableArrayList
 import android.databinding.ObservableBoolean
@@ -24,14 +27,16 @@ import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import io.reactivex.disposables.CompositeDisposable
 
-class AccountAddressesViewModelFactory(private val addressesRepository: UserAddressesRepository, private val onlinePreferences: OnlinePreferences) {
+class AccountAddressesViewModelFactory(private val addressesRepository: UserAddressesRepository,
+                                       private val onlinePreferences: OnlinePreferences) {
     fun supply() = AccountAddressesViewModel(addressesRepository, onlinePreferences)
 }
 
 /**
  * Show user addresses (billing and shipping)
  */
-class AccountAddressesViewModel(private val addressesRepository: UserAddressesRepository, private val onlinePreferences: OnlinePreferences) : ViewModel() {
+class AccountAddressesViewModel(private val addressesRepository: UserAddressesRepository,
+                                private val onlinePreferences: OnlinePreferences) : ViewModel(), LifecycleObserver {
 
     /* *********************************************
      * Exposed
@@ -40,19 +45,12 @@ class AccountAddressesViewModel(private val addressesRepository: UserAddressesRe
     val addressItems = ObservableArrayList<AutobindedViewModel>()
     val isLoading = ObservableBoolean(false)
 
+    fun refresh() = fetchData()
+
     /* *********************************************
      * Presentation Business
      * *********************************************/
     private val compositeDisposable = CompositeDisposable()
-
-    internal fun fetchData() {
-        compositeDisposable += addressesRepository.getUserAddresses()
-                .toObservable()
-                .subscribeOn(ItmSchedulers.io())
-                .map { it.shippingAddresses }
-                .mapState()
-                .subscribe(::onState)
-    }
 
     private fun onState(state: State<List<UserAddress>>) {
         isLoading.set(state.loading)
@@ -118,8 +116,15 @@ class AccountAddressesViewModel(private val addressesRepository: UserAddressesRe
     /* *********************************************
      * Lifecycle
      * *********************************************/
-    init {
-        fetchData()
+    @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)
+    internal fun fetchData() {
+        compositeDisposable.clear()
+        compositeDisposable += addressesRepository.getUserAddresses()
+                .toObservable()
+                .subscribeOn(ItmSchedulers.io())
+                .map { it.shippingAddresses }
+                .mapState()
+                .subscribe(::onState)
     }
 
     override fun onCleared() {

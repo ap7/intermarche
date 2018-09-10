@@ -1,5 +1,7 @@
 package com.intermarche.moninter.tools.analytics.atinternet
 
+import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.tools.analytics.TagContext
 import com.intermarche.moninter.utils.PriceFormatter
 import org.threeten.bp.LocalDate
@@ -151,7 +153,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
     /**
      * Ref#19
      */
-    fun accountProfileDetails() = screen(
+    fun accountProfile() = screen(
             name = "details_profil",
             level2 = 3,
             chapter1 = "infos",
@@ -257,15 +259,22 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
     /**
      * Ref#67
      */
-    fun storeDetailView(storeId: String, storeName: String, storeZipCode: String, storePickupModes: String) = screen(
+    fun storeDetailView(storeId: String, storeName: String, storeZipCode: String?, storePickupModes: List<AccessMode>) = screen(
             name = "identite_de_professionnel_2",
             level2 = 11,
             chapter1 = "fiche_magasin",
             screenVars = listOf(
                     storeId,
                     storeName,
-                    storeZipCode,
-                    storePickupModes
+                    storeZipCode ?: "",
+                    storePickupModes.joinToString(",") {
+                        when (it) {
+                            Store.AccessMode.PICKUP -> "drive_pieton"
+                            Store.AccessMode.DRIVE -> "drive"
+                            Store.AccessMode.DRIVE24 -> "drive_24"
+                            Store.AccessMode.SHIPPING -> "livraison"
+                        }
+                    }
             )
     )
 

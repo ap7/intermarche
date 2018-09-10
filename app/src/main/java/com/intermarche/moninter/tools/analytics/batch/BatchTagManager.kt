@@ -1,16 +1,17 @@
 package com.intermarche.moninter.tools.analytics.batch
 
-import com.intermarche.moninter.tools.analytics.batch.BatchTag.BatchEvent
+import com.intermarche.moninter.tools.analytics.TagContext
+import timber.log.Timber
 import java.util.Date
 
-class BatchTagManager(private val sender: BatchTagSender) {
+class BatchTagManager(private val sender: BatchTagSender, private val tagContext: TagContext) {
 
     /* *********************************************
      * Common events (used on multiple tags)
      * *********************************************/
     private val accountChangedEvent = sender.logEvent(id = "saved_account_change")
 
-    private fun otherPageView(pageName: String) = BatchEvent(id = "visited_page", rawLabel = pageName)
+    private fun otherPageView(pageName: String) = sender.logEvent(id = "visited_page", tagLabel = pageName)
 
     fun appLaunch() {
         sender.tagGeolocation()
@@ -20,7 +21,7 @@ class BatchTagManager(private val sender: BatchTagSender) {
     /* *********************************************
      * Shopping
      * *********************************************/
-    fun addToCartFromUniverse(universe: String, shelf: String, family: String, product: String, brand: String) = {
+    fun addToCartFromUniverse(universe: String, shelf: String, family: String, product: String, brand: String?) {
         sender.logEvent(
                 id = "add_to_cart_univers",
                 tagLabel = universe
@@ -39,7 +40,7 @@ class BatchTagManager(private val sender: BatchTagSender) {
         )
         sender.logEvent(
                 id = "add_to_cart_brand",
-                tagLabel = product
+                tagLabel = brand
         )
         sender.logEvent(
                 id = "add_to_cart_source",
@@ -47,7 +48,7 @@ class BatchTagManager(private val sender: BatchTagSender) {
         )
     }
 
-    fun addToCartFromSearch(product: String, brand: String) {
+    fun addToCartFromSearch(product: String, brand: String?) {
         sender.logEvent(
                 id = "add_to_cart_product",
                 tagLabel = product
@@ -62,7 +63,7 @@ class BatchTagManager(private val sender: BatchTagSender) {
         )
     }
 
-    fun addToCartFromShop(productName: String, productBrand: String) {
+    fun addToCartFromShop(productName: String, productBrand: String?) {
         sender.logEvent(
                 id = "add_to_cart_product",
                 tagLabel = productName
@@ -201,14 +202,17 @@ class BatchTagManager(private val sender: BatchTagSender) {
      * *********************************************/
     fun storeDetailView() = otherPageView("store_detail")
 
-    fun currentActiveStore(pdvId: String) {
+    fun currentActiveStore() {
+        val storeId = tagContext.pdvId
+                ?: return Unit.also { Timber.w("No store will be logged to Batch as it is empty.") }
+
         sender.saveAttribute(attributeId = "my_active_store",
-                             value = pdvId,
+                             value = storeId,
                              valueType = String::class
         )
 
         sender.saveTag(attributeId = "my_stores",
-                       value = pdvId
+                       value = storeId
         )
     }
 

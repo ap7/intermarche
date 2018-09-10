@@ -4,7 +4,7 @@ import java.util.concurrent.LinkedBlockingQueue
 import kotlin.concurrent.thread
 
 
-class TagSender {
+class TagLooper {
 
     private val tagsQueue = LinkedBlockingQueue<() -> Unit>()
 

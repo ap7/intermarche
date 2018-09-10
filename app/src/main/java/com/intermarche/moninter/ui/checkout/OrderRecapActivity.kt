@@ -75,7 +75,7 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
                                location = orderSummary.store.fullAddress)
         }
         viewModel.form.pickedSlot?.let {
-            tagManager.logOrderRecap(it, orderSummary.store, viewModel.hasLoyaltyCard())
+            tagManager.logOrderRecap(it)
         }
     }
 

@@ -1,5 +1,6 @@
 package com.intermarche.moninter.tools.analytics
 
+import com.intermarche.moninter.core.fullStoreName
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.store.user.StorePresent
@@ -28,12 +29,17 @@ class TagContext(private val storesManager: UserStoresManager,
         private set
     val hasLoyalty: Boolean
         get() = onlinePreferences.getAccount()?.loyaltyCard != null
+    var pdvName: String? = null
+        private set
+
 
     //================================================
     // Private method
     //================================================
 
-    private fun observePdv() {
+    private
+
+    fun observePdv() {
         storesManager.observeStoreStatus()
                 .subscribeOn(ItmSchedulers.io())
                 .subscribe { status ->
@@ -41,6 +47,7 @@ class TagContext(private val storesManager: UserStoresManager,
                         is StorePresent -> {
                             pdvId = status.store.id
                             pdvZipCode = status.store.address.postCode
+                            pdvName = status.store.fullStoreName
                         }
                     }
                 }

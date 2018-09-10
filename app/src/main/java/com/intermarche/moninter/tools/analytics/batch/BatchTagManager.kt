@@ -1,16 +1,16 @@
 package com.intermarche.moninter.tools.analytics.batch
 
 import com.intermarche.moninter.tools.analytics.batch.BatchTag.BatchEvent
+import java.util.Date
 
 class BatchTagManager(private val sender: BatchTagSender) {
 
     /* *********************************************
      * Common events (used on multiple tags)
      * *********************************************/
-    private val accountChangedEvent = BatchEvent(id = "saved_account_change")
+    private val accountChangedEvent = sender.logEvent(id = "saved_account_change")
 
     private fun otherPageView(pageName: String) = BatchEvent(id = "visited_page", rawLabel = pageName)
-
 
     fun appLaunch() {
         sender.tagGeolocation()
@@ -62,144 +62,159 @@ class BatchTagManager(private val sender: BatchTagSender) {
         )
     }
 
+    fun addToCartFromShop(productName: String, productBrand: String) {
+        sender.logEvent(
+                id = "add_to_cart_product",
+                tagLabel = productName
+        )
+        sender.logEvent(
+                id = "add_to_cart_brand",
+                tagLabel = productBrand
+        )
+        sender.logEvent(
+                id = "add_to_cart_source",
+                tagLabel = "boutique"
+        )
+    }
 
-    ADD_TO_CART_FROM_SHOP to
-    BatchAggregate(
-    BatchEvent(
-    id = "add_to_cart_product",
-    labelParam = PRODUCT_NAME
-    ),
-    BatchEvent(
-    id = "add_to_cart_brand",
-    labelParam = PRODUCT_BRAND
-    ),
-    BatchEvent(
-    id = "add_to_cart_source",
-    rawLabel = "boutique"
-    )
-    ),
-    SHOP_VISITED to
-    BatchEvent(
-    id = "visited_store_name",
-    labelParam = TagParam.SHOP_NAME
-    ),
-    SHOW_PROSPECTUS to
-    BatchEvent(id = "selected_flyer",
-    labelParam = PROSPECTUS_NAME
-    ),
-    LOYALTY_TERMS_CONFIRMED to
-    BatchEvent(id = "loyalty_terms_confirmed"
-    ),
-    UNIVERSE_VISITED to
-    BatchEvent(
-    id = "visited_univers",
-    labelParam = TagParam.UNIVERSE_NAME
-    ),
+    /**
+     *     id = "visited_store_name",
+     * labelParam = TagParam.SHOP_NAME
+     */
+    fun shopVisited(shopName: String) {
+        sender.logEvent(id = "visited_store_name",
+                        tagLabel = shopName
+        )
+    }
+
+    fun showProspectus(prospectusName: String) {
+        sender.logEvent(id = "selected_flyer",
+                        tagLabel = prospectusName)
+    }
+
+    fun loyaltyTermsConfirmed() {
+        sender.logEvent(id = "loyalty_terms_confirmed")
+    }
+
+    fun universeVisited(universeName: String) {
+        sender.logEvent(id = "visited_univers",
+                        tagLabel = universeName)
+    }
+
+    fun shelfVisited(shelfName: String) {
+        sender.logEvent(id = "visited_rayon",
+                        tagLabel = shelfName)
+    }
 
 
-    SHELF_VISITED to
-    BatchEvent(
-    id = "visited_rayon",
-    labelParam = SHELF_NAME
-    ),
+    fun familyVisited(familyName: String) {
+        sender.logEvent(id = "visited_family",
+                        tagLabel = familyName)
+    }
 
-    FAMILY_VISITED to
-    BatchEvent(
-    id = "visited_family",
-    labelParam = FAMILY_NAME
-    ),
-    QUICK_VIEW_VISITED to
-    BatchAggregate(
-    BatchEvent(
-    id = "visited_product",
-    labelParam = TagParam.PRODUCT_NAME
-    ),
-    BatchEvent(
-    id = "visited_product_brand",
-    labelParam = TagParam.PRODUCT_BRAND
-    )
-    ),
-    USED_QUANTITY_PICKER to
-    BatchEvent(id = "used_quantity_picker"),
 
-    ADD_TO_CART_FROM_FAVOURITES to
-    BatchEvent(
-    id = "added_favorite_product",
-    labelParam = PRODUCT_NAME
-    ),
+    fun quickViewVisited(productName: String, productBrand: String) {
+        sender.logEvent(id = "visited_product",
+                        tagLabel = productName)
+        sender.logEvent(id = "visited_product_brand",
+                        tagLabel = productBrand)
 
-    FILTER_BRAND to BatchEvent(id = "filtered_marque", labelParam = FILTER_BRAND_NAME),
-    FILTER_CATEGORY to BatchEvent(id = "filtered_sous_famille", labelParam = FILTER_CATEGORY_NAME),
-    FILTER_CRITERIA to BatchEvent(id = "filtered_critere", labelParam = FILTER_CRITERIA_NAME),
-    FILTER_PROMO to BatchEvent(id = "filtered_promos", labelParam = FILTER_PROMO_NAME),
-    SEARCH_PRODUCT to BatchEvent(id = "searched_product"),
-    FILTER_PRODUCTS to BatchEvent(id = "filtered_products"),
+    }
+
+    fun usedQuantityPicker() {
+        sender.logEvent(id = "used_quantity_picker")
+    }
+
+    fun addToCartFromFavourites(productName: String) {
+        sender.logEvent(id = "added_favorite_product",
+                        tagLabel = productName)
+    }
+
+    fun filterBrand(filterBrandName: String) {
+        sender.logEvent(id = "filtered_marque",
+                        tagLabel = filterBrandName)
+    }
+
+    fun filterCategory(filterCategoryName: String) {
+        sender.logEvent(id = "filtered_sous_famille",
+                        tagLabel = filterCategoryName)
+    }
+
+    fun filterCriteria(filterCriteriaName: String) {
+        sender.logEvent(id = "filtered_critere",
+                        tagLabel = filterCriteriaName)
+    }
+
+    fun filterPromo(filterPromoName: String) {
+        sender.logEvent(id = "filtered_promos",
+                        tagLabel = filterPromoName)
+    }
+
+    fun searchProduct() {
+        sender.logEvent(id = "searched_product")
+    }
+
+
+    fun filterProducts() {
+        sender.logEvent(id = "filtered_products")
+    }
+
 
     /* *********************************************
      * Checkout
      * *********************************************/
 
-    ORDER_RECAP to
-    BatchAggregate(
-    BatchAttribute(
-    attributeId = "delivery_slot_order",
-    tagParam = NEXT_DELIVERY_SLOT_PERIOD,
-    valueType = String::
-    class
-    ),
-    BatchAttribute(
-    attributeId = "next_delivery_date",
-    tagParam = NEXT_DELIVERY_DATE,
-    valueType = Date::
-    class
-    ),
-    otherPageView("order_summary")
-    ),
+    fun orderRecap(nextDeliverySlotPeriod: String, nextDeliveryDate: String) {
+        sender.saveAttribute(attributeId = "delivery_slot_order",
+                             value = nextDeliverySlotPeriod,
+                             valueType = String::class)
+
+        sender.saveAttribute(attributeId = "next_delivery_date",
+                             value = nextDeliveryDate,
+                             valueType = Date::class)
+        otherPageView("order_summary")
+
+    }
 
     /* *********************************************
      * Account
      * *********************************************/
+    fun saveBillingAddress() = accountChangedEvent
 
-    SAVE_BILLING_ADDRESS to accountChangedEvent,
+    fun saveShippingAddress() = accountChangedEvent
+    fun saveUserEmail() = accountChangedEvent
+    fun saveUserProfile() = accountChangedEvent
+    fun saveUserPassword() = accountChangedEvent
 
+    fun signupSuccessFromAccountCompletion() = otherPageView("account_confirmation")
 
-    SAVE_SHIPPING_ADDRESS to accountChangedEvent,
-    SAVE_USER_EMAIL to accountChangedEvent,
-    SAVE_USER_PROFILE to accountChangedEvent,
-    SAVE_USER_PASSWORD to accountChangedEvent,
-    SIGNUP_SUCCESS_FROM_ACCOUNT_COMPLETION to otherPageView("account_confirmation"),
+    fun signupSuccessFromCheckout() = otherPageView("account_confirmation")
 
-    SIGNUP_SUCCESS_FROM_CHECKOUT to otherPageView("account_confirmation"),
-    FAVOURITE_QUICK_VIEW_VISITED to
-    BatchEvent(
-    id = "visited_favorite_product",
-    labelParam = PRODUCT_NAME
-    ),
+    fun favouriteQuickViewVisited(productName: String) {
+        sender.logEvent(id = "visited_favorite_product",
+                        tagLabel = productName)
+    }
+
 
     /* *********************************************
      * Store
      * *********************************************/
+    fun storeDetailView() = otherPageView("store_detail")
 
-    STORE_DETAIL_VIEW to otherPageView("store_detail"),
+    fun currentActiveStore(pdvId: String) {
+        sender.saveAttribute(attributeId = "my_active_store",
+                             value = pdvId,
+                             valueType = String::class
+        )
 
+        sender.saveTag(attributeId = "my_stores",
+                       value = pdvId
+        )
+    }
 
-    CURRENT_ACTIVE_STORE to
-    BatchAggregate(
-    BatchAttribute(
-    attributeId = "my_active_store",
-    tagParam = PDV_ID,
-    valueType = String::
-    class
-    ),
-    BatchAttributeSet(
-    attributeId = "my_stores",
-    tagParam = PDV_ID
-    )
-    ),
+    fun userChoseAStore() {
+        sender.logEvent(id = "store_drive_changed")
+    }
 
-    USER_CHOSE_A_STORE to BatchEvent("store_drive_changed")
-
-    )
-}
 
 }

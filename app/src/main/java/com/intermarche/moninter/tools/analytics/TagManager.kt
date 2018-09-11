@@ -206,7 +206,13 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
 
     fun sendShippingAddressSelectionView() = withAT { shippingAddressSelection() }
 
-    fun sendPaymentView() = withAT { paymentView() }
+    fun sendPaymentView(timeSlotInfo: TimeSlotInfo, isFollowingOrder: Boolean?) = withAT { paymentView(
+            deliveryDate = timeSlotInfo.timeSlot.start.toLocalDate(),
+            startTimeSlot = timeSlotInfo.timeSlot.start.toLocalTime(),
+            endTimeSlot = timeSlotInfo.timeSlot.end.toLocalTime(),
+            pickupMode = timeSlotInfo.method,
+            isFollowingOrder = isFollowingOrder ?: false
+    ) }
 
     fun sendEditBillingAddressView() = withAT { editBillingAddress() }
 

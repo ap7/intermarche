@@ -52,6 +52,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
 
     private fun formatTimeSlot(start: LocalTime, end: LocalTime): String = "${timeFormatter.format(start)}/${timeFormatter.format(end)}"
 
+    private fun LocalDate.toAtDate() = dateFormatter.format(this)
 
     /* ****************************************
      * AT tag plan
@@ -359,11 +360,26 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
 
 
     /**
-     * Ref#124
+     * old. Ref#124
+     *
+     * Ref#223
      */
-    fun paymentView() = screen(
-            name = "paiement",
-            level2 = 6
+    fun paymentView(deliveryDate: LocalDate,
+                    startTimeSlot: LocalTime,
+                    endTimeSlot: LocalTime,
+                    pickupMode: AccessMode,
+                    isFollowingOrder: Boolean) = screen(
+            name = "ma_commande",
+            level2 = 6,
+            chapter1 = "paiement",
+            screenVars = listOf(
+                    tagContext.pdvId ?: "",         // PDV_ID
+                    tagContext.pdvZipCode ?: "",    // PDV_CP
+                    deliveryDate.toAtDate(),        // ITM_DELIVERY_DATE
+                    formatTimeSlot(startTimeSlot, endTimeSlot), // ITM_DELIVERY_SLOT
+                    pickupMode.toATPickupMode(),    // PICKUP_MODE
+                    isFollowingOrder.toAtBoolean()  // ITM_FOLLOWING_ORDER
+            )
     )
 
     /**
@@ -375,7 +391,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
             screenVars = listOf(tagContext.pdvId ?: "",
                                 tagContext.pdvName ?: "",
                                 tagContext.pdvZipCode ?: "",
-                                dateFormatter.format(deliveryDate),
+                                deliveryDate.toAtDate(),
                                 formatTimeSlot(timeSlotStart, timeSlotEnd))
     )
 
@@ -395,7 +411,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
             chapter1 = "confirmation_achat",
             screenVars = listOf(tagContext.pdvId ?: "",
                                 tagContext.pdvZipCode ?: "",
-                                dateFormatter.format(deliveryDate),
+                                deliveryDate.toAtDate(),
                                 timeSlot,
                                 pickupMode,
                                 followingOrder.toAtBoolean(),
@@ -469,11 +485,12 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
             screenVars = listOf(
                     tagContext.pdvId ?: "",             // PDV_ID
                     tagContext.pdvZipCode ?: "",        // PDV_CP
-                    dateFormatter.format(deliveryDate), // ITM_DELIVERY_DATE
+                    deliveryDate.toAtDate(), // ITM_DELIVERY_DATE
                     formatTimeSlot(timeSlotStart, timeSlotEnd), // ITM_DELIVERY_SLOT
                     pickupMode.toATPickupMode()
             )
     )
+
 }
 
 /* *********************************************

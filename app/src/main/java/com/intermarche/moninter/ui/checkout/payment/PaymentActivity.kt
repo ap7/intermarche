@@ -83,7 +83,9 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
             viewModel = paymentViewModel
         }
 
-        tagManager.sendPaymentView()
+        viewModel.form.pickedSlot?.let {
+            tagManager.sendPaymentView(it, viewModel.form.orderPhoneOptin)
+        }
     }
 
     override fun onResume() {

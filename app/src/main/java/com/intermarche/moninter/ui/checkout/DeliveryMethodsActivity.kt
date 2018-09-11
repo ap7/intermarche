@@ -7,7 +7,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.tools.analytics.TagManager
-import com.intermarche.moninter.tools.analytics.sendEnterCheckout
 import com.intermarche.moninter.ui.checkout.drive24.DeliverySlotsDrive24Fragment
 import com.intermarche.moninter.ui.store.delivery.UiTimeSlotItem
 import com.intermarche.moninter.utils.goTo
@@ -59,7 +58,8 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
                                                  isInSingleMode = viewModel.isSingleMode,
                                                  cartSummary = viewModel.shoppingCartSummary,
                                                  benefitExpirationDate = viewModel.loyaltyBenefitExpirationDate,
-                                                 cumbersome = viewModel.cumbersomeProducts)
+                                                 cumbersome = viewModel.cumbersomeProducts,
+                                                 tagManager = tagManager)
 
         tagManager.sendEnterCheckout(cartSummary, checkoutResponse.cartItems)
     }

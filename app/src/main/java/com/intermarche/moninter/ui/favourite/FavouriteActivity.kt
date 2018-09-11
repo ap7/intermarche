@@ -13,9 +13,6 @@ import com.intermarche.moninter.databinding.FavouriteActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.tools.analytics.TagManager
-import com.intermarche.moninter.tools.analytics.sendAddToCartFromFavourites
-import com.intermarche.moninter.tools.analytics.sendFavouritesBottomBarNavigationTag
-import com.intermarche.moninter.tools.analytics.sendQuickViewOpenedFromFavourites
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity

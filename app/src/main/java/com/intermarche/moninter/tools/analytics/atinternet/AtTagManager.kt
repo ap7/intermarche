@@ -32,7 +32,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
                        level2: Int,
                        screenVars: List<String> = emptyList(),
                        appVars: List<String> = defaultCustomVarApps,
-                       eCommerceProduct: ATECommerceProduct?=null,
+                       eCommerceProduct: ATECommerceProduct? = null,
                        chapter1: String? = null,
                        chapter2: String? = null,
                        chapter3: String? = null) =
@@ -422,6 +422,16 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
 
     )
 
+
+    /**
+     * Ref#216
+     */
+    fun showTimeSlots(pickupMode: String) = screen(
+            name = "selection_creneau",
+            level2 = 6,
+            chapter1 = "mon_creneau",
+            chapter2 = pickupMode
+    )
 
 }
 

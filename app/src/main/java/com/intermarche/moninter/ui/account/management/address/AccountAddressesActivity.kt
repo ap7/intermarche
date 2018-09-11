@@ -11,7 +11,6 @@ import com.intermarche.moninter.databinding.AccountAddressesActivityBinding
 import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.tools.analytics.TagManager
-import com.intermarche.moninter.tools.analytics.sendAccountAddressesViewTag
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
 import com.intermarche.moninter.ui.account.management.address.AccountAddressesViewModel.Listener

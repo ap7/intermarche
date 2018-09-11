@@ -11,7 +11,6 @@ import android.view.ViewGroup
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.tools.analytics.TagManager
-import com.intermarche.moninter.tools.analytics.sendFamilyVisited
 import com.intermarche.moninter.ui.product.UiCategory
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.unsafeLazy

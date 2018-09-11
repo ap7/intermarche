@@ -8,8 +8,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountOrdersActivityBinding
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.tools.analytics.TagManager
-import com.intermarche.moninter.tools.analytics.sendAccountOrdersEmptyViewTag
-import com.intermarche.moninter.tools.analytics.sendAccountOrdersViewTag
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.order.OrderDetailActivity
 import com.intermarche.moninter.utils.getViewModel

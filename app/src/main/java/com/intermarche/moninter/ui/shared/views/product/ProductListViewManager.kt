@@ -14,8 +14,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.tools.analytics.TagManager
-import com.intermarche.moninter.tools.analytics.sendQuickViewOpened
-import com.intermarche.moninter.tools.analytics.sendUsedQuantityPicker
 import com.intermarche.moninter.ui.shared.views.product.filter.toColor
 import com.intermarche.moninter.ui.widget.FilterChip
 import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter

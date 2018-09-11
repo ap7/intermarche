@@ -20,7 +20,6 @@ import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.createDialerIntent
 import com.intermarche.moninter.tools.analytics.TagManager
-import com.intermarche.moninter.tools.analytics.sendStoreDetailViewTag
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsActivity
@@ -31,7 +30,6 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
-import org.json.JSONObject
 import java.util.Locale
 import javax.inject.Inject
 

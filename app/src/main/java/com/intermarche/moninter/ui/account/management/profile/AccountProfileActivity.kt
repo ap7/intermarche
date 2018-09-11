@@ -9,8 +9,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.UpdateProfileInteractor.WarningOnLostLoyaltyException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.analytics.TagManager
-import com.intermarche.moninter.tools.analytics.sendAccountProfileViewTag
-import com.intermarche.moninter.tools.analytics.sendSavedUserProfile
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.showAlertDialog

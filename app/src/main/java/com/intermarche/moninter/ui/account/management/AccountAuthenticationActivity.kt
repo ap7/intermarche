@@ -8,8 +8,6 @@ import android.view.MenuItem
 import android.widget.Button
 import com.intermarche.moninter.R
 import com.intermarche.moninter.tools.analytics.TagManager
-import com.intermarche.moninter.tools.analytics.sendAccountAuthenticationTouchTag
-import com.intermarche.moninter.tools.analytics.sendAccountAuthenticationViewTag
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.splash.view.SignInDialog

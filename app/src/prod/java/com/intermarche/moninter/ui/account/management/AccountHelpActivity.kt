@@ -6,7 +6,6 @@ import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.system.createDialerIntent
 import com.intermarche.moninter.tools.analytics.TagManager
-import com.intermarche.moninter.tools.analytics.sendAccountHelpAndContactViewTag
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor

@@ -14,7 +14,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.DeliveryShippingAddressesActivityBinding
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.tools.analytics.TagManager
-import com.intermarche.moninter.tools.analytics.sendShippingAddressSelectionView
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressActivity
 import com.intermarche.moninter.utils.getViewModel

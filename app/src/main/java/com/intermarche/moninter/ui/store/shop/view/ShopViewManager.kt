@@ -10,7 +10,6 @@ import android.view.ViewGroup
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.shop.Shop
 import com.intermarche.moninter.tools.analytics.TagManager
-import com.intermarche.moninter.tools.analytics.sendShopVisited
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.unsafeLazy
 

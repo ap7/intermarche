@@ -10,11 +10,6 @@ import android.widget.FrameLayout
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.tools.analytics.TagManager
-import com.intermarche.moninter.tools.analytics.sendAccountBottomBarNavigationTag
-import com.intermarche.moninter.tools.analytics.sendFavouritesBottomBarNavigationTag
-import com.intermarche.moninter.tools.analytics.sendLoyaltyBottomBarNavigationTag
-import com.intermarche.moninter.tools.analytics.sendShelvesBottomBarNavigationTag
-import com.intermarche.moninter.tools.analytics.sendStoreBottomBarNavigationTag
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.findById
 import com.intermarche.moninter.utils.getColorCompat

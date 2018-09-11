@@ -5,7 +5,6 @@ import android.content.Intent
 import android.os.Bundle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.tools.analytics.TagManager
-import com.intermarche.moninter.tools.analytics.sendSignupSuccessFromAccountCompletion
 import com.intermarche.moninter.ui.home.view.HomeActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector

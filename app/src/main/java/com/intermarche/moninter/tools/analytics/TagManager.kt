@@ -21,206 +21,209 @@ import com.intermarche.moninter.ui.checkout.TimeSlotInfo
 
 class TagManager(private val tagLooper: TagLooper, private val batchTagManager: BatchTagManager, private val atTagManager: AtTagManager) {
 
-    fun withBatch(closure: BatchTagManager.() -> Unit) {
+    private fun withBatch(closure: BatchTagManager.() -> Unit) {
         tagLooper.sendTag { batchTagManager.closure() }
     }
 
-    fun withAT(closure: AtTagManager.() -> Unit) {
+    private fun withAT(closure: AtTagManager.() -> Unit) {
         tagLooper.sendTag { atTagManager.closure() }
     }
 
-}
 
-//================================================
-// Tags sending extensions
-//================================================
+    //================================================
+    // Tags sending
+    //================================================
 
-fun TagManager.sendAppLaunchTag() {
-    withAT {
-        appLaunch()
-    }
-    withBatch {
-        appLaunch()
-    }
-}
-
-fun TagManager.sendAppGoesBackgroundTag() = withAT { appGoesBackground() }
-
-fun TagManager.sendAppGoesForegroundTag() = withAT { appGoesForeground() }
-
-fun TagManager.sendAccountAuthenticationViewTag() = withAT { accountAuthentication() }
-
-fun TagManager.sendAuthenticationViewTag() = withAT { authentication() }
-
-fun TagManager.sendAccountHomeViewTag() = withAT { accountHome() }
-
-fun TagManager.sendAccountAuthenticationTouchTag() = withAT { accountAuthenticationConnectTouch() }
-
-fun TagManager.sendAccountLogOutTouchTag() = withAT { accountLogOutTouch() }
-
-fun TagManager.sendAccountInfoViewTag() = withAT { accountInfo() }
-
-fun TagManager.sendAccountProfileViewTag() = withAT { accountProfile() }
-
-fun TagManager.sendAccountAddressesViewTag() = withAT { accountAddresses() }
-
-fun TagManager.sendAccountCredentialsViewTag() = withAT { accountCredentials() }
-
-fun TagManager.sendAccountOrdersViewTag() = withAT { accountOrders() }
-
-fun TagManager.sendAccountOrdersEmptyViewTag() = withAT { accountOrdersEmpty() }
-
-fun TagManager.sendAccountOrderDetailViewTag() = withAT { accountOrdersDetail() }
-
-fun TagManager.sendAccountHelpAndContactViewTag() = withAT { accountHelpContact() }
-
-fun TagManager.sendPartAccountCreationPartViewTag() = withAT { partAccountCreation() }
-
-fun TagManager.sendStep1ProAccountCreationViewTag() = withAT { accountSignupProStep1() }
-fun TagManager.sendStep2ProAccountCreationViewTag() = withAT { accountSignupProStep2() }
-fun TagManager.sendEmptyCartViewTag() = withAT { cartEmptyView() }
-
-fun TagManager.sendStoreDetailViewTag(id: String,
-                                      name: String,
-                                      zipCode: String?,
-                                      pickupModes: List<Store.AccessMode>) {
-    withAT { storeDetailView(id, name, zipCode, pickupModes) }
-    withBatch { storeDetailView() }
-}
-
-fun TagManager.sendStoreBottomBarNavigationTag() = withAT { bottomBarStoreNavigation() }
-fun TagManager.sendShelvesBottomBarNavigationTag() = withAT { bottomBarShelvesNavigation() }
-fun TagManager.sendFavouritesBottomBarNavigationTag() = withAT { bottomBarFavouritesNavigation() }
-fun TagManager.sendLoyaltyBottomBarNavigationTag() = withAT { bottomBarLoyaltyNavigation() }
-fun TagManager.sendAccountBottomBarNavigationTag() = withAT { bottomBarAccountNavigation() }
-fun TagManager.sendFirstSignUpCredentialsViewTag() = withAT { accountSignupCredentialsFirst() }
-fun TagManager.sendSignUpCredentialsViewTag() = withAT { accountSignupCredentials() }
-fun TagManager.sendExistingSignUpCredentialsViewTag() = withAT { accountSignupCredentialsExisting() }
-fun TagManager.sendFirstValidSignUpCredentialsViewTag() = withAT { accountSignupCredentialsValidFirst() }
-fun TagManager.sendValidSignUpCredentialsViewTag() = withAT { accountSignupCredentialsValid() }
-
-fun TagManager.sendUserActiveStore() = withBatch { currentActiveStore() }
-fun TagManager.sendUserChoseAStore() = withBatch { userChoseAStore() }
-
-fun TagManager.logOrderRecap(timeslotInfo: TimeSlotInfo) {
-    withAT {
-        orderRecap(timeslotInfo.timeSlot.start.toLocalDate(),
-                   timeslotInfo.timeSlot.start.toLocalTime(),
-                   timeslotInfo.timeSlot.end.toLocalTime())
-    }
-
-    withBatch {
-        orderRecap(timeslotInfo.timeSlot.start.toLocalDate(),
-                   timeslotInfo.timeSlot.start.toLocalTime())
-    }
-}
-
-
-fun TagManager.sendShopVisited(shopName: String) = withBatch { shopVisited(shopName) }
-
-fun TagManager.sendUniverseVisited(universeName: String) = withBatch { universeVisited(universeName) }
-
-fun TagManager.sendShelfVisited(shelfName: String) = withBatch { shelfVisited(shelfName) }
-
-fun TagManager.sendFamilyVisited(familyName: String) = withBatch { familyVisited(familyName) }
-
-fun TagManager.sendQuickViewOpened(product: Product) {
-    withBatch {
-        quickViewVisited(product.label, product.brand ?: "")
-    }
-
-    withAT {
-        showQuickViewFromSearch(product.ean13, product.label)
-    }
-}
-
-fun TagManager.sendAddToCartFromUniverses(product: Product,
-                                          universeName: String,
-                                          shelfName: String,
-                                          familyName: String) = withBatch {
-    addToCartFromUniverse(universeName, shelfName, familyName, product.label, product.brand)
-}
-
-fun TagManager.sendAddToCartFromSearch(product: Product) = withBatch {
-    addToCartFromSearch(product.label, product.brand)
-}
-
-fun TagManager.sendAddToCartFromShop(product: Product) = withBatch {
-    addToCartFromShop(product.label, product.brand)
-}
-
-fun TagManager.sendUsedQuantityPicker() = withBatch {
-    usedQuantityPicker()
-}
-
-fun TagManager.sendPlaceOrder(pickedDeliveryMethod: DeliveryMethod?) {
-    // TODO check why this tag was never used
-}
-
-fun TagManager.sendSavedBillingAddress() = withBatch { saveBillingAddress() }
-
-fun TagManager.sendSavedShippingAddress() = withBatch { saveShippingAddress() }
-
-fun TagManager.sendSavedUserProfile() = withBatch { saveUserProfile() }
-
-fun TagManager.sendSaveNewPassword() = withBatch { saveUserPassword() }
-
-fun TagManager.sendSaveNewEmail() = withBatch { saveUserEmail() }
-
-fun TagManager.sendShowProspectus(name: String) = withBatch { showProspectus(name) }
-
-fun TagManager.sendSignupSuccessFromAccountCompletion() {
-    withBatch { signupSuccessFromAccountCompletion() }
-    withAT { signupSuccessFromAccountCompletion() }
-}
-
-fun TagManager.sendSignupSuccessFromCheckout() = withBatch { signupSuccessFromCheckout() }
-
-fun TagManager.sendAddToCartFromFavourites(product: Product) = withBatch { addToCartFromFavourites(product.label) }
-
-fun TagManager.sendQuickViewOpenedFromFavourites(product: Product) = withBatch { favouriteQuickViewVisited(product.label) }
-
-fun TagManager.sendFilterTypesUsage(usedTypes: Set<Filter>) = withBatch {
-    usedTypes.forEach {
-        when (it.type) {
-            BRAND -> filterBrand(it.name)
-            CRITERIA -> filterCriteria(it.name)
-            PROMO -> filterPromo(it.name)
-            CATEGORY -> filterCategory(it.name)
+    fun sendAppLaunchTag() {
+        withAT {
+            appLaunch()
+        }
+        withBatch {
+            appLaunch()
         }
     }
-}
 
-fun TagManager.sendFilterButtonPressed() = withBatch { filterProducts() }
+    fun sendAppGoesBackgroundTag() = withAT { appGoesBackground() }
 
-fun TagManager.sendProductSearch() = withBatch { searchProduct() }
+    fun sendAppGoesForegroundTag() = withAT { appGoesForeground() }
 
-fun TagManager.sendMinimumOrderDeliveryMethodMessageView(deliveryMethod: DeliveryMethod?, message: String) =
+    fun sendAccountAuthenticationViewTag() = withAT { accountAuthentication() }
+
+    fun sendAuthenticationViewTag() = withAT { authentication() }
+
+    fun sendAccountHomeViewTag() = withAT { accountHome() }
+
+    fun sendAccountAuthenticationTouchTag() = withAT { accountAuthenticationConnectTouch() }
+
+    fun sendAccountLogOutTouchTag() = withAT { accountLogOutTouch() }
+
+    fun sendAccountInfoViewTag() = withAT { accountInfo() }
+
+    fun sendAccountProfileViewTag() = withAT { accountProfile() }
+
+    fun sendAccountAddressesViewTag() = withAT { accountAddresses() }
+
+    fun sendAccountCredentialsViewTag() = withAT { accountCredentials() }
+
+    fun sendAccountOrdersViewTag() = withAT { accountOrders() }
+
+    fun sendAccountOrdersEmptyViewTag() = withAT { accountOrdersEmpty() }
+
+    fun sendAccountOrderDetailViewTag() = withAT { accountOrdersDetail() }
+
+    fun sendAccountHelpAndContactViewTag() = withAT { accountHelpContact() }
+
+    fun sendPartAccountCreationPartViewTag() = withAT { partAccountCreation() }
+
+    fun sendStep1ProAccountCreationViewTag() = withAT { accountSignupProStep1() }
+    fun sendStep2ProAccountCreationViewTag() = withAT { accountSignupProStep2() }
+    fun sendEmptyCartViewTag() = withAT { cartEmptyView() }
+
+    fun sendStoreDetailViewTag(id: String,
+                               name: String,
+                               zipCode: String?,
+                               pickupModes: List<Store.AccessMode>) {
+        withAT { storeDetailView(id, name, zipCode, pickupModes) }
+        withBatch { storeDetailView() }
+    }
+
+    fun sendStoreBottomBarNavigationTag() = withAT { bottomBarStoreNavigation() }
+    fun sendShelvesBottomBarNavigationTag() = withAT { bottomBarShelvesNavigation() }
+    fun sendFavouritesBottomBarNavigationTag() = withAT { bottomBarFavouritesNavigation() }
+    fun sendLoyaltyBottomBarNavigationTag() = withAT { bottomBarLoyaltyNavigation() }
+    fun sendAccountBottomBarNavigationTag() = withAT { bottomBarAccountNavigation() }
+    fun sendFirstSignUpCredentialsViewTag() = withAT { accountSignupCredentialsFirst() }
+    fun sendSignUpCredentialsViewTag() = withAT { accountSignupCredentials() }
+    fun sendExistingSignUpCredentialsViewTag() = withAT { accountSignupCredentialsExisting() }
+    fun sendFirstValidSignUpCredentialsViewTag() = withAT { accountSignupCredentialsValidFirst() }
+    fun sendValidSignUpCredentialsViewTag() = withAT { accountSignupCredentialsValid() }
+
+    fun sendUserActiveStore() = withBatch { currentActiveStore() }
+    fun sendUserChoseAStore() = withBatch { userChoseAStore() }
+
+    fun logOrderRecap(timeslotInfo: TimeSlotInfo) {
         withAT {
-            when (deliveryMethod?.accessMode) {
-                SHIPPING -> shippingMinimumOrderMessage(message)
-                DRIVE -> driveMinimumOrderMessage(message)
-                DRIVE24 -> drive24MinimumOrderMessage(message)
-                PICKUP -> pickupMinimumOrderMessage(message)
+            orderRecap(timeslotInfo.timeSlot.start.toLocalDate(),
+                       timeslotInfo.timeSlot.start.toLocalTime(),
+                       timeslotInfo.timeSlot.end.toLocalTime())
+        }
+
+        withBatch {
+            orderRecap(timeslotInfo.timeSlot.start.toLocalDate(),
+                       timeslotInfo.timeSlot.start.toLocalTime())
+        }
+    }
+
+
+    fun sendShopVisited(shopName: String) = withBatch { shopVisited(shopName) }
+
+    fun sendUniverseVisited(universeName: String) = withBatch { universeVisited(universeName) }
+
+    fun sendShelfVisited(shelfName: String) = withBatch { shelfVisited(shelfName) }
+
+    fun sendFamilyVisited(familyName: String) = withBatch { familyVisited(familyName) }
+
+    fun sendQuickViewOpened(product: Product) {
+        withBatch {
+            quickViewVisited(product.label, product.brand ?: "")
+        }
+
+        withAT {
+            showQuickViewFromSearch(product.ean13, product.label)
+        }
+    }
+
+    fun sendAddToCartFromUniverses(product: Product,
+                                   universeName: String,
+                                   shelfName: String,
+                                   familyName: String) = withBatch {
+        addToCartFromUniverse(universeName, shelfName, familyName, product.label, product.brand)
+    }
+
+    fun sendAddToCartFromSearch(product: Product) = withBatch {
+        addToCartFromSearch(product.label, product.brand)
+    }
+
+    fun sendAddToCartFromShop(product: Product) = withBatch {
+        addToCartFromShop(product.label, product.brand)
+    }
+
+    fun sendUsedQuantityPicker() = withBatch {
+        usedQuantityPicker()
+    }
+
+    fun sendPlaceOrder(pickedDeliveryMethod: DeliveryMethod?) {
+        // TODO check why this tag was never used
+    }
+
+    fun sendSavedBillingAddress() = withBatch { saveBillingAddress() }
+
+    fun sendSavedShippingAddress() = withBatch { saveShippingAddress() }
+
+    fun sendSavedUserProfile() = withBatch { saveUserProfile() }
+
+    fun sendSaveNewPassword() = withBatch { saveUserPassword() }
+
+    fun sendSaveNewEmail() = withBatch { saveUserEmail() }
+
+    fun sendShowProspectus(name: String) = withBatch { showProspectus(name) }
+
+    fun sendSignupSuccessFromAccountCompletion() {
+        withBatch { signupSuccessFromAccountCompletion() }
+        withAT { signupSuccessFromAccountCompletion() }
+    }
+
+    fun sendSignupSuccessFromCheckout() = withBatch { signupSuccessFromCheckout() }
+
+    fun sendAddToCartFromFavourites(product: Product) = withBatch { addToCartFromFavourites(product.label) }
+
+    fun sendQuickViewOpenedFromFavourites(product: Product) = withBatch { favouriteQuickViewVisited(product.label) }
+
+    fun sendFilterTypesUsage(usedTypes: Set<Filter>) = withBatch {
+        usedTypes.forEach {
+            when (it.type) {
+                BRAND -> filterBrand(it.name)
+                CRITERIA -> filterCriteria(it.name)
+                PROMO -> filterPromo(it.name)
+                CATEGORY -> filterCategory(it.name)
             }
         }
+    }
 
-fun TagManager.sendShippingAddressSelectionView() = withAT { shippingAddressSelection() }
+    fun sendFilterButtonPressed() = withBatch { filterProducts() }
 
-fun TagManager.sendPaymentView() = withAT { paymentView() }
+    fun sendProductSearch() = withBatch { searchProduct() }
 
-fun TagManager.sendEditBillingAddressView() = withAT { editBillingAddress() }
+    fun sendMinimumOrderDeliveryMethodMessageView(deliveryMethod: DeliveryMethod?, message: String) =
+            withAT {
+                when (deliveryMethod?.accessMode) {
+                    SHIPPING -> shippingMinimumOrderMessage(message)
+                    DRIVE -> driveMinimumOrderMessage(message)
+                    DRIVE24 -> drive24MinimumOrderMessage(message)
+                    PICKUP -> pickupMinimumOrderMessage(message)
+                }
+            }
 
-fun TagManager.sendLoyaltyTermsConfirmed() = withBatch { loyaltyTermsConfirmed() }
+    fun sendShippingAddressSelectionView() = withAT { shippingAddressSelection() }
 
-fun TagManager.sendEnterCheckout(cartSummary: ShoppingCartSummary, cartItems: List<Item>) = withAT {
-    val totalQuantityProducts = cartItems.sumBy { it.quantityIncrementCount }
-    val countDistinctItems = cartSummary.itemCount
-    val hasSubstitutableItem = cartItems.any { it.acceptsSubstitution }
-    val price = cartSummary.price
-    enterCheckout(price, totalQuantityProducts, countDistinctItems, hasSubstitutableItem)
-}
+    fun sendPaymentView() = withAT { paymentView() }
 
-fun TagManager.sendTerminate() {
-    withAT { closeApp() }
+    fun sendEditBillingAddressView() = withAT { editBillingAddress() }
+
+    fun sendLoyaltyTermsConfirmed() = withBatch { loyaltyTermsConfirmed() }
+
+    fun sendEnterCheckout(cartSummary: ShoppingCartSummary, cartItems: List<Item>) = withAT {
+        val totalQuantityProducts = cartItems.sumBy { it.quantityIncrementCount }
+        val countDistinctItems = cartSummary.itemCount
+        val hasSubstitutableItem = cartItems.any { it.acceptsSubstitution }
+        val price = cartSummary.price
+        enterCheckout(price, totalQuantityProducts, countDistinctItems, hasSubstitutableItem)
+    }
+
+    fun sendShowTimeSlotsFromCheckout(deliveryMethod: String) = withAT { showTimeSlots(deliveryMethod) }
+
+    fun sendTerminate() {
+        withAT { closeApp() }
+    }
+
 }

@@ -10,7 +10,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.core.fullAddress
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.analytics.TagManager
-import com.intermarche.moninter.tools.analytics.logOrderRecap
 import com.intermarche.moninter.ui.home.view.HomeActivity
 import com.intermarche.moninter.utils.addEventToCalendar
 import com.intermarche.moninter.utils.bindView

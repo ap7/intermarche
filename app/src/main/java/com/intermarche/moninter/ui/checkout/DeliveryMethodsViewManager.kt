@@ -6,11 +6,13 @@ import android.support.v4.app.Fragment
 import android.support.v4.app.FragmentManager
 import android.support.v4.app.FragmentPagerAdapter
 import android.support.v4.view.ViewPager
+import android.support.v4.view.ViewPager.OnPageChangeListener
 import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.ui.checkout.drive24.DeliverySlotsDrive24Fragment
 import com.intermarche.moninter.ui.store.delivery.toTitle
 import com.intermarche.moninter.utils.bindView
@@ -23,7 +25,8 @@ class DeliveryMethodsViewManager(view: View,
                                  isInSingleMode: Boolean,
                                  cartSummary: ShoppingCartSummary,
                                  benefitExpirationDate: ZonedDateTime?,
-                                 cumbersome: List<ShoppingCart.Item>) {
+                                 cumbersome: List<ShoppingCart.Item>,
+                                 tagManager: TagManager) {
 
     private val viewpager by view.bindView<ViewPager>(R.id.delivery_methods_viewpager)
     private val tabLayout by view.bindView<TabLayout>(R.id.delivery_methods_tablayout)
@@ -40,6 +43,16 @@ class DeliveryMethodsViewManager(view: View,
         //Never more than 3 delivery methods
         viewpager.offscreenPageLimit = 3
         tabLayout.setupWithViewPager(viewpager)
+        viewpager.addOnPageChangeListener(object : OnPageChangeListener {
+            override fun onPageScrollStateChanged(state: Int) {}
+
+            override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) {}
+
+            override fun onPageSelected(position: Int) {
+                tagManager.sendShowTimeSlotsFromCheckout(sortedDeliveryMethods[position].toTitle(view.context))
+            }
+        })
+        if (sortedDeliveryMethods.isNotEmpty()) tagManager.sendShowTimeSlotsFromCheckout(sortedDeliveryMethods[0].toTitle(view.context))
     }
 
     val activeTabIndex: Int

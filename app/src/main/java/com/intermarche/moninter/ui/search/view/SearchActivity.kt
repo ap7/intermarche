@@ -18,10 +18,6 @@ import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.analytics.TagManager
-import com.intermarche.moninter.tools.analytics.sendAddToCartFromSearch
-import com.intermarche.moninter.tools.analytics.sendFilterButtonPressed
-import com.intermarche.moninter.tools.analytics.sendFilterTypesUsage
-import com.intermarche.moninter.tools.analytics.sendProductSearch
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.asError

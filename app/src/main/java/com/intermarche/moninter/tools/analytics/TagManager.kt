@@ -228,4 +228,7 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
 
     fun sendAddressNotServedOnCheckoutSlots() = withAT { addressNotServedOnTimeSlots() }
 
+    fun sendCheckoutDeliveryAndSlot(timeslotInfo: TimeSlotInfo) = withAT {
+        checkoutModeAndSlots(timeslotInfo.timeSlot.start.toLocalDate(), timeslotInfo.timeSlot.start.toLocalTime(), timeslotInfo.timeSlot.end.toLocalTime(), timeslotInfo.method)
+    }
 }

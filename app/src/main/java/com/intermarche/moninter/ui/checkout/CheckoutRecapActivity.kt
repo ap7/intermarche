@@ -9,6 +9,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.ui.checkout.payment.PaymentActivity
 import com.intermarche.moninter.ui.checkout.shipping.CheckoutRecapShippingFragment
 import com.intermarche.moninter.ui.showAlertDialog
@@ -34,6 +35,7 @@ class CheckoutRecapActivity : CheckoutFlowActivity(R.layout.checkout_recap_activ
     private val disposable = CompositeDisposable()
 
     @Inject override lateinit var viewModel: CheckoutViewModel
+    @Inject lateinit var tagManager: TagManager
 
     /* ******************* */
     /*      Lifecycle      */
@@ -52,6 +54,10 @@ class CheckoutRecapActivity : CheckoutFlowActivity(R.layout.checkout_recap_activ
             supportFragmentManager.beginTransaction()
                     .add(R.id.checkout_recap_container, fragment)
                     .commit()
+        }
+
+        viewModel.form.pickedSlot?.let {
+            tagManager.sendCheckoutDeliveryAndSlot(it)
         }
     }
 

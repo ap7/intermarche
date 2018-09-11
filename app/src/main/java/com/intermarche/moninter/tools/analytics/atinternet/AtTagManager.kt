@@ -435,12 +435,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
             name = "selection_creneau",
             level2 = 6,
             chapter1 = "mon_creneau",
-            chapter2 = when(pickupMode.accessMode) {
-                DRIVE -> "DRIVE"
-                DRIVE24 -> "DRIVE 24"
-                SHIPPING -> "LIVRAISON"
-                PICKUP -> "DRIVE PIETON"
-            }
+            chapter2 = pickupMode.toATPickupMode()
     )
 
     /**
@@ -463,6 +458,35 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
             chapter2 = "livraison"
     )
 
+
+    /**
+     * Ref#221
+     */
+    fun checkoutModeAndSlots(deliveryDate: LocalDate, timeSlotStart: LocalTime, timeSlotEnd: LocalTime, pickupMode: AccessMode) = screen(
+            name = "details_retrait_et_creneau",
+            level2 = 6,
+            chapter1 = "retrait_et_creneau",
+            screenVars = listOf(
+                    tagContext.pdvId ?: "",             // PDV_ID
+                    tagContext.pdvZipCode ?: "",        // PDV_CP
+                    dateFormatter.format(deliveryDate), // ITM_DELIVERY_DATE
+                    formatTimeSlot(timeSlotStart, timeSlotEnd), // ITM_DELIVERY_SLOT
+                    pickupMode.toATPickupMode()
+            )
+    )
+}
+
+/* *********************************************
+ * Helpers / Converters
+ * *********************************************/
+
+private fun DeliveryMethod.toATPickupMode(): String = accessMode.toATPickupMode()
+
+private fun AccessMode.toATPickupMode() = when (this) {
+    DRIVE -> "DRIVE"
+    DRIVE24 -> "DRIVE 24"
+    SHIPPING -> "LIVRAISON"
+    PICKUP -> "DRIVE PIETON"
 }
 
 private fun Boolean.toAtBoolean(): String = if (this) "1" else "0"

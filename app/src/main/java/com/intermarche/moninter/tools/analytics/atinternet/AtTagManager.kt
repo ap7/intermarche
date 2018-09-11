@@ -405,6 +405,15 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
                                 formatTimeSlot(timeSlotStart, timeSlotEnd))
     )
 
+    /**
+     * Ref#225
+     */
+    fun placeOrderWithPayment() = screen(
+            name = "paiement_en_ligne",
+            level2 = 6,
+            chapter1 = "paiement"
+    )
+
 
     /**
      * Ref#226,Ref#227,Ref#228

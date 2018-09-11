@@ -116,17 +116,17 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
         }
     }
 
-fun sendOrderRecapv2(timeslotInfo: TimeSlotInfo, orderId: String, orderPlacement: OrderPlacement,shippingFees:Double, shoppingCart: ShoppingCart) {
-    withAT{
-        orderRecapV2(deliveryDate = timeslotInfo.timeSlot.start.toLocalDate(),
-                     timeSlotStart = timeslotInfo.timeSlot.start.toLocalTime(),
-                     timeSlotEnd = timeslotInfo.timeSlot.end.toLocalTime(),
-                     orderId = orderId,
-                     orderPlacement = orderPlacement,
-                     shippingFees = shippingFees,
-                     cart = shoppingCart)
+    fun sendOrderRecapv2(timeslotInfo: TimeSlotInfo, orderId: String, orderPlacement: OrderPlacement, shippingFees: Double, shoppingCart: ShoppingCart) {
+        withAT {
+            orderRecapV2(deliveryDate = timeslotInfo.timeSlot.start.toLocalDate(),
+                         timeSlotStart = timeslotInfo.timeSlot.start.toLocalTime(),
+                         timeSlotEnd = timeslotInfo.timeSlot.end.toLocalTime(),
+                         orderId = orderId,
+                         orderPlacement = orderPlacement,
+                         shippingFees = shippingFees,
+                         cart = shoppingCart)
+        }
     }
-}
 
 
     fun sendShopVisited(shopName: String) = withBatch { shopVisited(shopName) }
@@ -170,7 +170,11 @@ fun sendOrderRecapv2(timeslotInfo: TimeSlotInfo, orderId: String, orderPlacement
         // TODO check why this tag was never used
     }
 
-fun sendSavedBillingAddress() = withBatch { saveBillingAddress() }
+    fun sendPlaceOrderWithPayment() {
+        withAT { placeOrderWithPayment() }
+    }
+
+    fun sendSavedBillingAddress() = withBatch { saveBillingAddress() }
 
     fun sendSavedShippingAddress() = withBatch { saveShippingAddress() }
 
@@ -220,13 +224,15 @@ fun sendSavedBillingAddress() = withBatch { saveBillingAddress() }
 
     fun sendShippingAddressSelectionView() = withAT { shippingAddressSelection() }
 
-    fun sendPaymentView(timeSlotInfo: TimeSlotInfo, isFollowingOrder: Boolean?) = withAT { paymentView(
-            deliveryDate = timeSlotInfo.timeSlot.start.toLocalDate(),
-            startTimeSlot = timeSlotInfo.timeSlot.start.toLocalTime(),
-            endTimeSlot = timeSlotInfo.timeSlot.end.toLocalTime(),
-            pickupMode = timeSlotInfo.method,
-            isFollowingOrder = isFollowingOrder ?: false
-    ) }
+    fun sendPaymentView(timeSlotInfo: TimeSlotInfo, isFollowingOrder: Boolean?) = withAT {
+        paymentView(
+                deliveryDate = timeSlotInfo.timeSlot.start.toLocalDate(),
+                startTimeSlot = timeSlotInfo.timeSlot.start.toLocalTime(),
+                endTimeSlot = timeSlotInfo.timeSlot.end.toLocalTime(),
+                pickupMode = timeSlotInfo.method,
+                isFollowingOrder = isFollowingOrder ?: false
+        )
+    }
 
     fun sendEditBillingAddressView() = withAT { editBillingAddress() }
 
@@ -251,4 +257,5 @@ fun sendSavedBillingAddress() = withBatch { saveBillingAddress() }
     fun sendCheckoutDeliveryAndSlot(timeslotInfo: TimeSlotInfo) = withAT {
         checkoutModeAndSlots(timeslotInfo.timeSlot.start.toLocalDate(), timeslotInfo.timeSlot.start.toLocalTime(), timeslotInfo.timeSlot.end.toLocalTime(), timeslotInfo.method)
     }
+
 }

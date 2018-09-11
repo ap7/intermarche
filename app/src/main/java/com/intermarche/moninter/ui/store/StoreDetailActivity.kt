@@ -55,7 +55,7 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity), Privat
     private val compositeDisposable = CompositeDisposable()
 
     @Inject lateinit var storeDetailViewModelFactory: StoreDetailViewModelFactory
-    lateinit var storeDetailViewModel: StoreDetailViewModel
+    private lateinit var storeDetailViewModel: StoreDetailViewModel
 
     @Inject lateinit var tagManager: TagManager
 
@@ -123,6 +123,8 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity), Privat
     }
 
     override fun onGoToStore(address: Address, lastKnownLocation: LatLon?) {
+        tagManager.sendItineraryToStore(store.id)
+
         val uri = if (lastKnownLocation != null) {
             String.format(Locale.ENGLISH, "http://maps.google.com/maps?saddr=%f,%f&daddr=%f,%f (%s)",
                           lastKnownLocation.latitude, lastKnownLocation.longitude, address.latLon.latitude, address.latLon.longitude, address.address)

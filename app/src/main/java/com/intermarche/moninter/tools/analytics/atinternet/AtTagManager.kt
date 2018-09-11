@@ -297,6 +297,16 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
     )
 
     /**
+     * Ref#69
+     */
+    fun itineraryToStore(storeId: String) = sender.sendExit(
+            name = storeId,
+            level2 = 11,
+            chapter1 = "fiche_magasin",
+            chapter2 = "aller_au_magasin"
+    )
+
+    /**
      * Ref#89
      */
     fun showQuickViewFromFamily(product: Product, universe: String, shelf: String, family: String) = screen(

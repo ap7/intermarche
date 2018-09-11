@@ -263,4 +263,7 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
         checkoutModeAndSlots(timeslotInfo.timeSlot.start.toLocalDate(), timeslotInfo.timeSlot.start.toLocalTime(), timeslotInfo.timeSlot.end.toLocalTime(), timeslotInfo.method)
     }
 
+    fun sendItineraryToStore(storeId:String) = withAT {
+        itineraryToStore(storeId)
+    }
 }

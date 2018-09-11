@@ -77,7 +77,7 @@ class AtTagSender {
                 .sendExit()
     }
 
-    fun buildScreen(name: String, level2: Int, screenVars: List<String>, appVars: List<String>, chapter1: String? = null, chapter2: String? = null, chapter3: String? = null): com.atinternet.tracker.Screen {
+    private fun buildScreen(name: String, level2: Int, screenVars: List<String>, appVars: List<String>, chapter1: String? = null, chapter2: String? = null, chapter3: String? = null): com.atinternet.tracker.Screen {
         val screen = tracker.Screens()
                 .add(name)
                 .setLevel2(level2)
@@ -97,12 +97,12 @@ class AtTagSender {
     }
 
 
-    fun buildOrder(orderId: String,
-                   totalPrice: Double,
-                   paymentMethod: Int,
-                   shippingFees: Double,
-                   deliveryMethod: String,
-                   orderVarApps: List<String>) {
+    private fun buildOrder(orderId: String,
+                           totalPrice: Double,
+                           paymentMethod: Int,
+                           shippingFees: Double,
+                           deliveryMethod: String,
+                           orderVarApps: List<String>) {
 
         val order: Order = tracker.Orders().add(orderId, totalPrice)
 
@@ -119,7 +119,7 @@ class AtTagSender {
 
     }
 
-    fun buildCart(items: Collection<Item>): Cart {
+    private fun buildCart(items: Collection<Item>): Cart {
 
         val atCart = tracker.Cart().set("1")//CartId
 

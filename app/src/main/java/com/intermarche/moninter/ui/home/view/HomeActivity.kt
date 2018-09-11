@@ -6,12 +6,9 @@ import android.os.Bundle
 import android.support.v4.widget.SwipeRefreshLayout
 import android.view.View
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.color
-import com.intermarche.moninter.R.dimen
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NOT_CONNECTED
-import com.intermarche.moninter.domain.store.prospectus.Prospectus
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
@@ -23,9 +20,10 @@ import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.home.HomeViewModel
+import com.intermarche.moninter.ui.home.UiHomeProspectus
 import com.intermarche.moninter.ui.home.UiPendingOrder
-import com.intermarche.moninter.ui.home.UiProspectus
 import com.intermarche.moninter.ui.order.OrderDetailActivity
+import com.intermarche.moninter.ui.prospectus.view.ProspectusActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.store.StoreDetailActivity
@@ -38,14 +36,11 @@ import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.empty
-import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.show
-import com.stfalcon.frescoimageviewer.ImageViewer
-import com.stfalcon.frescoimageviewer.ImageViewer.Builder
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.functions.BiFunction
@@ -240,38 +235,19 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     // Private methods
     //================================================
 
-    private fun showProspectus(uiProspectus: UiProspectus) {
+    private fun showProspectus(uiHomeProspectus: UiHomeProspectus) {
 
-        viewModel.observeProspectus(uiProspectus.catalogId)
+        disposables += viewModel.observeProspectus(uiHomeProspectus.catalogId)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ prospectus ->
-                               val imageViewer = buildProspectusViewer(uiProspectus, prospectus)
-                               imageViewer.show()
+                               goTo(ProspectusActivity.createIntent(this, uiHomeProspectus.name, prospectus))
                            },
                            { t -> Timber.e(t) }
                 )
-        tagManager.sendShowProspectus(uiProspectus.name)
+        tagManager.sendShowProspectus(uiHomeProspectus.name)
     }
 
-    private fun buildProspectusViewer(uiProspectus: UiProspectus, prospectus: Prospectus): ImageViewer {
-        val overlay = ProspectusOverlayView(this, uiProspectus.name)
-        val imageViewer = Builder(this, prospectus.pages.map { it.pageImageUrl })
-                .setStartPosition(0)
-                .setBackgroundColor(getColorCompat(color.product_placeholder))
-                .setContainerPadding(this, dimen.zero, dimen.value_112dp, dimen.zero, dimen.zero)
-                .setOverlayView(overlay)
-                .hideStatusBar(false)
-                .setImageChangeListener { position -> overlay.updatePosition("${position + 1}/${prospectus.pages.size}") }
-                .build()
-
-        overlay.onCloseListener = object : OnCloseButtonListener {
-            override fun onClick() {
-                imageViewer.onDismiss()
-            }
-        }
-        return imageViewer
-    }
 
     private fun onRefreshAll() {
         viewModel.apply {

@@ -1,5 +1,10 @@
 package com.intermarche.moninter.domain.store.prospectus
 
-data class Prospectus(val pages: List<ProspectusPage>) {
-    data class ProspectusPage(val pageImageUrl: String)
+import android.os.Parcelable
+import kotlinx.android.parcel.Parcelize
+
+@Parcelize
+data class Prospectus(val pages: List<ProspectusPage>) : Parcelable {
+    @Parcelize
+    data class ProspectusPage(val pageImageUrl: String, val position: Int) : Parcelable
 }

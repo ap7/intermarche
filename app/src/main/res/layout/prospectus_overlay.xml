@@ -1,31 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <android.support.constraint.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
     <android.support.v7.widget.Toolbar
         android:id="@id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/toolbar_shopping_cart_summary_height">
+        android:layout_height="@dimen/toolbar_shopping_cart_summary_height"
+        android:background="@color/transparent">
 
         <ImageView
             android:id="@+id/prospectus_back"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
-            android:src="@drawable/ic_arrow_back"
-            android:paddingRight="@dimen/value_8dp"/>
-
-        <TextView
-            style="@style/AppTheme.TextAppearance.Title.H3"
-            android:id="@+id/title"
-            android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            android:gravity="center_vertical"
-            android:maxLines="2"
-            tools:text="Prospectus de fou"/>
-
+            android:paddingRight="@dimen/value_8dp"
+            android:src="@drawable/ic_arrow_back"/>
     </android.support.v7.widget.Toolbar>
 
     <include layout="@layout/prospectus_header"/>

@@ -15,7 +15,7 @@ import org.threeten.bp.ZonedDateTime
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class)
-class UiProspectusTest {
+class UiHomeProspectusTest {
 
     lateinit var androidResources: AndroidResources
 
@@ -34,13 +34,13 @@ class UiProspectusTest {
                                         catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/0118GRJanvier2?v=v01",
                                         catalogId = 17)
 
-        val expected = UiProspectus(name = "Les 4 semaines les moins chères de France",
-                                    thumbnailUrl = "https://www.intermarche.com/home/prospectus.html/proximite/uploads/catalog/3255/images/3/0.jpg",
-                                    validity = "Du 16/01 au 21/01",
-                                    catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/0118GRJanvier2?v=v01",
-                                    catalogId = 17
+        val expected = UiHomeProspectus(name = "Les 4 semaines les moins chères de France",
+                                        thumbnailUrl = "https://www.intermarche.com/home/prospectus.html/proximite/uploads/catalog/3255/images/3/0.jpg",
+                                        validity = "Du 16/01 au 21/01",
+                                        catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/0118GRJanvier2?v=v01",
+                                        catalogId = 17
         )
         // Then
-        Truth.assertThat(prospectus.toUiProspectus(androidResources, ZoneId.of("+01:00"))).isEqualTo(expected)
+        Truth.assertThat(prospectus.toUiHomeProspectus(androidResources, ZoneId.of("+01:00"))).isEqualTo(expected)
     }
 }

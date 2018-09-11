@@ -8,27 +8,29 @@ import android.widget.ImageView
 import android.widget.RelativeLayout
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.utils.getColorCompat
+import com.intermarche.moninter.utils.tint
 
 
-interface OnCloseButtonListener{
-    fun onClick()
+interface OnClickListener {
+    fun onClose()
+    fun onGridChoosen()
 }
 
-class ProspectusOverlayView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0) : RelativeLayout(context, attrs)  {
+class ProspectusOverlayView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0) : RelativeLayout(context, attrs) {
 
-    var onCloseListener: OnCloseButtonListener? = null
+    var onClickListener: com.intermarche.moninter.ui.home.view.OnClickListener? = null
 
-    constructor(context: Context, title: String) : this(context) {
-        initToolbar(title)
-    }
 
     init {
         View.inflate(context, R.layout.prospectus_overlay, this)
+        initHeader()
     }
 
-    private fun initToolbar(title: String) {
-        findViewById<TextView>(R.id.title).text = title
-        findViewById<ImageView>(R.id.prospectus_back).setOnClickListener { onCloseListener?.onClick() }
+    private fun initHeader() {
+        findViewById<ImageView>(R.id.prospectus_back).setOnClickListener { onClickListener?.onClose() }
+        findViewById<ImageView>(R.id.prospectus_grid).setOnClickListener { onClickListener?.onGridChoosen() }
+        findViewById<ImageView>(R.id.prospectus_single_page).drawable.tint(context.getColorCompat(R.color.red_promo))
     }
 
     fun updatePosition(position: String) {

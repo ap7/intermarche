@@ -311,6 +311,9 @@
                   android:label="@string/vouchers_activity"
                   android:parentActivityName=".ui.account.loyalty.voucher.DownloadableVouchersActivity"/>
 
+        <activity android:name=".ui.prospectus.view.ProspectusActivity"
+            android:parentActivityName=".ui.home.view.HomeActivity"/>
+
 
         <meta-data
             android:name="com.google.android.geo.API_KEY"

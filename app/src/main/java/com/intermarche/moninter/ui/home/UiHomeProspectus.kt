@@ -9,14 +9,14 @@ import org.threeten.bp.ZoneId
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 
-data class UiProspectus(val name: String,
-                        val thumbnailUrl: String,
-                        val validity: String,
-                        val catalogUrl: String,
-                        val catalogId: Int)
+data class UiHomeProspectus(val name: String,
+                            val thumbnailUrl: String,
+                            val validity: String,
+                            val catalogUrl: String,
+                            val catalogId: Int)
 
-fun HomeProspectus.toUiProspectus(androidResources: AndroidResources,
-                                  zoneId: ZoneId = defaultZone) = UiProspectus(
+fun HomeProspectus.toUiHomeProspectus(androidResources: AndroidResources,
+                                      zoneId: ZoneId = defaultZone) = UiHomeProspectus(
         name = name,
         thumbnailUrl = thumbnailUrl,
         validity = androidResources.getString(R.string.home_prospectus_list_item_validity,

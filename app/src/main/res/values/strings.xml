@@ -1077,6 +1077,8 @@ VOTRE CARTE</item>
     <string name="loyalty_voucher_count_offers_content_desc">%1$d offres chargées sur un total de %2$d</string>
     <string name="loyalty_voucher_full_offers_content_desc">Le maximum de %1$d offres à charger a été atteint.</string>
     <string name="loyalty_voucher_in_card_advantages">minimum en avantage carte</string>
+    <string name="prospectus_switch_to_single_page_content_desc">Voir les prospectus en images plein écran</string>
+    <string name="prospectus_switch_to_grid_page_content_desc">Voir les prospectus sous forme de grille d\'images</string>
     <plurals name="voucher_loaded_offers_count">
         <item quantity="one">%1$d offre téléchargée</item>
         <item quantity="other">%1$d offres téléchargées</item>

@@ -1,51 +1,75 @@
 <?xml version="1.0" encoding="utf-8"?>
-<android.support.constraint.ConstraintLayout
+<layout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:background="@color/prospectus_header_background"
-    android:paddingLeft="@dimen/value_16dp"
-    android:paddingRight="@dimen/value_16dp"
-    app:layout_constraintTop_toBottomOf="@id/toolbar"
-    tools:showIn="@layout/prospectus_overlay">
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <TextView
-        android:id="@+id/prospectus_position"
-        style="@style/AppTheme.TextAppearance.Title.H3.Regular"
-        android:layout_width="wrap_content"
-        android:layout_height="0dp"
-        android:gravity="center"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        tools:text="1/12"/>
+    <data>
 
-    <ImageView
-        android:id="@+id/prospectus_pages"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:padding="@dimen/value_12dp"
-        android:src="@drawable/ic_prospectus_pages"
-        app:layout_constraintRight_toRightOf="parent"/>
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.prospectus.ProspectusViewModel"/>
+    </data>
 
-    <!-- TODO quand on aura le listing produits -->
-    <!--<ImageView-->
+    <android.support.constraint.ConstraintLayout
+        android:id="@+id/prospectus_header"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/prospectus_header_background"
+        android:paddingLeft="@dimen/value_16dp"
+        android:paddingRight="@dimen/value_16dp"
+        app:layout_constraintTop_toBottomOf="@id/toolbar"
+        tools:showIn="@layout/prospectus_activity">
+
+        <TextView
+            android:id="@+id/prospectus_position"
+            style="@style/AppTheme.TextAppearance.Title.H3.Regular"
+            android:layout_width="wrap_content"
+            android:layout_height="0dp"
+            android:gravity="center"
+            android:text="@{model.pagePositionDisplay}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="1/12"/>
+
+        <ImageButton
+            android:id="@+id/prospectus_single_page"
+            style="@style/AppTheme.ImageButton.NoBg"
+            android:layout_width="wrap_content"
+            android:layout_height="0dp"
+            android:onClick="@{model::onSinglePageChoosen}"
+            android:contentDescription="@string/prospectus_switch_to_single_page_content_desc"
+            android:padding="@dimen/value_12dp"
+            android:src="@drawable/ic_prospectus_pages"
+            android:tint="@{model.headerSinglePageTint}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintRight_toLeftOf="@+id/prospectus_grid"
+            app:layout_constraintTop_toTopOf="parent"/>
+
+        <ImageButton
+            android:id="@+id/prospectus_grid"
+            style="@style/AppTheme.ImageButton.NoBg"
+            android:contentDescription="@string/prospectus_switch_to_grid_page_content_desc"
+            android:layout_width="wrap_content"
+            android:layout_height="0dp"
+            android:padding="@dimen/value_12dp"
+            android:src="@drawable/ic_prospectus_grid"
+            android:tint="@{model.headerGridTint}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toTopOf="parent"/>
+
+        <!-- TODO quand on aura le listing produits -->
+        <!--<ImageButton-->
+        <!-- style="@style/AppTheme.ImageButton.NoBg" -->
         <!--android:id="@+id/prospectus_sort_list"-->
         <!--android:layout_width="wrap_content"-->
         <!--android:layout_height="wrap_content"-->
         <!--android:padding="@dimen/value_12dp"-->
         <!--android:src="@drawable/ic_prospectus_sort_list"-->
-        <!--app:layout_constraintRight_toLeftOf="@+id/prospectus_sort_pages"-->
+        <!--app:layout_constraintRight_toLeftOf="@+id/prospectus_grid"-->
         <!--/>-->
 
-    <!--<ImageView-->
-        <!--android:id="@+id/prospectus_sort_pages"-->
-        <!--android:layout_width="wrap_content"-->
-        <!--android:layout_height="wrap_content"-->
-        <!--android:padding="@dimen/value_12dp"-->
-        <!--android:src="@drawable/ic_prospectus_sort_pages"-->
-        <!--app:layout_constraintRight_toRightOf="parent"-->
-        <!--/>-->
-</android.support.constraint.ConstraintLayout>
+    </android.support.constraint.ConstraintLayout>
+</layout>

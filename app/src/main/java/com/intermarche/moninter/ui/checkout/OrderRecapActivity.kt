@@ -75,6 +75,8 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
         }
         viewModel.form.pickedSlot?.let {
             tagManager.logOrderRecap(it)
+            viewModel.logTagOrderV2(tagManager, orderSummary.orderNumber, orderSummary.orderPlacement, it)
+
         }
     }
 

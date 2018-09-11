@@ -1,5 +1,7 @@
 package com.intermarche.moninter.tools.analytics.atinternet
 
+import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
@@ -7,6 +9,14 @@ import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
 import com.intermarche.moninter.domain.store.Store.AccessMode.PICKUP
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard.AMEX
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard.CB
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard.MASTERCARD
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard.VISA
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.DELIVERY
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.TERMINAL
 import com.intermarche.moninter.tools.analytics.TagContext
 import com.intermarche.moninter.utils.PriceFormatter
 import org.threeten.bp.LocalDate
@@ -397,27 +407,46 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
 
 
     /**
-     * Ref#226
+     * Ref#226,Ref#227,Ref#228
      */
     fun orderRecapV2(deliveryDate: LocalDate,
-                     timeSlot: String,
-                     pickupMode: String,
-                     followingOrder: Boolean,
-                     loyaltyWasUsed: Boolean,
-                     voucherWasUsed: Boolean
-    ) = screen(
-            name = "confirmation_achat",
-            level2 = 6,
-            chapter1 = "confirmation_achat",
-            screenVars = listOf(tagContext.pdvId ?: "",
-                                tagContext.pdvZipCode ?: "",
-                                deliveryDate.toAtDate(),
-                                timeSlot,
-                                pickupMode,
-                                followingOrder.toAtBoolean(),
-                                loyaltyWasUsed.toAtBoolean(),
-                                voucherWasUsed.toAtBoolean())
-    )
+                     timeSlotStart: LocalTime,
+                     timeSlotEnd: LocalTime,
+                     orderId: String,
+                     orderPlacement: OrderPlacement,
+                     shippingFees: Double,
+                     cart: ShoppingCart
+
+    ) {
+        val timeSlot = formatTimeSlot(timeSlotStart,timeSlotEnd)
+        val atPickupMode = getAtDeliveryMethod(orderPlacement.deliveryMethod)
+        sender.sendOrder(
+                name = "confirmation_achat",
+                level2 = 6,
+                chapter1 = "confirmation_achat",
+                appVars = defaultCustomVarApps,
+                screenVars = listOf(tagContext.pdvId ?: "",
+                                    tagContext.pdvZipCode ?: "",
+                                    dateFormatter.format(deliveryDate),
+                                    timeSlot,
+                                    atPickupMode,
+                                    (orderPlacement.smsInfos?.optin?:false).toAtBoolean(),
+                                    if(orderPlacement.usingLoyalty > 0.0 ) "1" else "0",
+                                    orderPlacement.discountCode.isNullOrEmpty().toAtBoolean()),
+                orderId = orderId,
+                totalPrice = cart.totalPrice,
+                paymentMethod = getAtPaiementMethod(orderPlacement.paymentType, orderPlacement.paymentCard),
+                shippingFees = shippingFees,
+                deliveryMethod = atPickupMode,
+                orderVarApps = listOf(tagContext.hasLoyalty.toAtBoolean(),
+                                      tagContext.pdvId ?: "",
+                                      tagContext.pdvZipCode ?: "",
+                                      timeSlot),
+                cartItems = cart.getItems()
+        )
+
+
+    }
 
     /**
      * Ref#148
@@ -507,3 +536,31 @@ private fun AccessMode.toATPickupMode() = when (this) {
 }
 
 private fun Boolean.toAtBoolean(): String = if (this) "1" else "0"
+
+
+private fun getAtDeliveryMethod(accessModeString: String): String {
+    return when (accessModeString) {
+        PICKUP.value -> "drive_pieton"
+        DRIVE.value -> "drive"
+        DRIVE24.value -> "drive_24"
+        SHIPPING.value -> "livraison"
+        else -> "drive"
+    }
+}
+
+private fun getAtPaiementMethod(type: Type, card: PaymentCard?): Int {
+    return when (type) {
+        TERMINAL -> 11
+        Type.PICKUP -> 11
+        DELIVERY -> 11
+        else -> {
+            when (card) {
+                CB -> 1
+                VISA -> 2
+                MASTERCARD -> 3
+                AMEX -> 10
+                else -> 11
+            }
+        }
+    }
+}

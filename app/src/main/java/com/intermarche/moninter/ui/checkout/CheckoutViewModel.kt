@@ -32,6 +32,7 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.PriceFormatter
 import io.reactivex.Completable
@@ -194,7 +195,8 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                            storeLabel = store.tradeNameLabel,
                            storeAddressLabel = store.fullAddress,
                            paymentOptionLabel = form.paymentMethod!!.label,
-                           store = store)
+                           store = store,
+                           orderPlacement = form.toOrderPlacement(store.id))
         }.toMaybe()
     } ?: Maybe.empty<UiOrderSummary>()
 
@@ -287,6 +289,15 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
     fun tearDown() {
         compositeDisposable.clear()
     }
+
+    fun logTagOrderV2(tagManager: TagManager, orderId:String, orderPlacement: OrderPlacement,timeSlotInfo: TimeSlotInfo) {
+
+        tagManager.sendOrderRecapv2(timeSlotInfo,
+                                    orderId = orderId,
+                                    orderPlacement = orderPlacement,
+                                    shippingFees = fees.sumByDouble {if (it.amount.isFree) .0 else it.amount.value},
+                                    shoppingCart = shoppingCart)
+    }
 }
 
 //TODO : Test
@@ -309,4 +320,5 @@ data class UiOrderSummary(val orderNumber: String,
                           val storeLabel: String,
                           val storeAddressLabel: String,
                           val paymentOptionLabel: String,
-                          val store: Store)
+                          val store: Store,
+                          val orderPlacement: OrderPlacement)

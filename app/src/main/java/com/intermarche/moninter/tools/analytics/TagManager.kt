@@ -1,6 +1,8 @@
 package com.intermarche.moninter.tools.analytics
 
+import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.domain.product.search.Query.Filter.Type.BRAND
@@ -114,6 +116,18 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
         }
     }
 
+fun sendOrderRecapv2(timeslotInfo: TimeSlotInfo, orderId: String, orderPlacement: OrderPlacement,shippingFees:Double, shoppingCart: ShoppingCart) {
+    withAT{
+        orderRecapV2(deliveryDate = timeslotInfo.timeSlot.start.toLocalDate(),
+                     timeSlotStart = timeslotInfo.timeSlot.start.toLocalTime(),
+                     timeSlotEnd = timeslotInfo.timeSlot.end.toLocalTime(),
+                     orderId = orderId,
+                     orderPlacement = orderPlacement,
+                     shippingFees = shippingFees,
+                     cart = shoppingCart)
+    }
+}
+
 
     fun sendShopVisited(shopName: String) = withBatch { shopVisited(shopName) }
 
@@ -156,7 +170,7 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
         // TODO check why this tag was never used
     }
 
-    fun sendSavedBillingAddress() = withBatch { saveBillingAddress() }
+fun sendSavedBillingAddress() = withBatch { saveBillingAddress() }
 
     fun sendSavedShippingAddress() = withBatch { saveShippingAddress() }
 

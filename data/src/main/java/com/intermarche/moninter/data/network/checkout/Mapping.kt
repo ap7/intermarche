@@ -2,9 +2,10 @@ package com.intermarche.moninter.data.network.checkout
 
 import com.intermarche.moninter.data.network.cart.LastSynchronizedShoppingCartJson
 import com.intermarche.moninter.data.network.store.delivery.OrderResponseJson
+import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
 import com.intermarche.moninter.domain.checkout.OrderPlacement
-import com.intermarche.moninter.domain.checkout.OrderRecap
+import com.intermarche.moninter.domain.checkout.OrderRecapWithCartItemSnap
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type
@@ -33,9 +34,11 @@ internal fun DeliveryMethod.PaymentOption.Type.toJson(): String = when (this) {
     Type.DELIVERY -> "LIVRAISON"
 }
 
-internal fun OrderResponseJson.toOrderRecap() = OrderRecap(orderNumber = orderNumber!!)
+internal fun OrderResponseJson.toOrderRecap(cartItemsSnap: List<Item>): OrderRecapWithCartItemSnap {
+    return OrderRecapWithCartItemSnap(orderId = orderNumber!!, cartItemsSnap = cartItemsSnap)
+}
 
-internal fun OrderResponseJson.toOrderPaymentRedirection() = OrderPaymentRedirection(url = url!!)
+internal fun OrderResponseJson.toOrderPaymentRedirection(cartItemsSnap: List<Item>) = OrderPaymentRedirection(url = url!!, cartItemsSnap = cartItemsSnap)
 
 internal fun PaymentCard.toJson(): String = when (this) {
     DeliveryMethod.PaymentOption.PaymentCard.CB -> "CB"

@@ -1,6 +1,5 @@
 package com.intermarche.moninter.tools.analytics
 
-import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.product.Product
@@ -116,17 +115,18 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
         }
     }
 
-    fun sendOrderRecapv2(timeslotInfo: TimeSlotInfo, orderId: String, orderPlacement: OrderPlacement, shippingFees: Double, shoppingCart: ShoppingCart) {
-        withAT {
-            orderRecapV2(deliveryDate = timeslotInfo.timeSlot.start.toLocalDate(),
-                         timeSlotStart = timeslotInfo.timeSlot.start.toLocalTime(),
-                         timeSlotEnd = timeslotInfo.timeSlot.end.toLocalTime(),
-                         orderId = orderId,
-                         orderPlacement = orderPlacement,
-                         shippingFees = shippingFees,
-                         cart = shoppingCart)
-        }
+fun sendOrderRecapv2(timeslotInfo: TimeSlotInfo, orderId: String, orderPlacement: OrderPlacement,shippingFees:Double, cartItems: List<Item>, totalPrice: Double) {
+    withAT{
+        orderRecapV2(deliveryDate = timeslotInfo.timeSlot.start.toLocalDate(),
+                     timeSlotStart = timeslotInfo.timeSlot.start.toLocalTime(),
+                     timeSlotEnd = timeslotInfo.timeSlot.end.toLocalTime(),
+                     orderId = orderId,
+                     orderPlacement = orderPlacement,
+                     shippingFees = shippingFees,
+                     cartItems = cartItems,
+                     totalPrice = totalPrice)
     }
+}
 
 
     fun sendShopVisited(shopName: String) = withBatch { shopVisited(shopName) }
@@ -180,7 +180,6 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
     fun sendPlaceOrderWithPayment() {
         withAT { placeOrderWithPayment() }
     }
-
     fun sendSavedBillingAddress() = withBatch { saveBillingAddress() }
 
     fun sendSavedShippingAddress() = withBatch { saveShippingAddress() }
@@ -229,15 +228,13 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
 
     fun sendShippingAddressSelectionView() = withAT { shippingAddressSelection() }
 
-    fun sendPaymentView(timeSlotInfo: TimeSlotInfo, isFollowingOrder: Boolean?) = withAT {
-        paymentView(
-                deliveryDate = timeSlotInfo.timeSlot.start.toLocalDate(),
-                startTimeSlot = timeSlotInfo.timeSlot.start.toLocalTime(),
-                endTimeSlot = timeSlotInfo.timeSlot.end.toLocalTime(),
-                pickupMode = timeSlotInfo.method,
-                isFollowingOrder = isFollowingOrder ?: false
-        )
-    }
+    fun sendPaymentView(timeSlotInfo: TimeSlotInfo, isFollowingOrder: Boolean?) = withAT { paymentView(
+            deliveryDate = timeSlotInfo.timeSlot.start.toLocalDate(),
+            startTimeSlot = timeSlotInfo.timeSlot.start.toLocalTime(),
+            endTimeSlot = timeSlotInfo.timeSlot.end.toLocalTime(),
+            pickupMode = timeSlotInfo.method,
+            isFollowingOrder = isFollowingOrder ?: false
+    ) }
 
     fun sendEditBillingAddressView() = withAT { editBillingAddress() }
 

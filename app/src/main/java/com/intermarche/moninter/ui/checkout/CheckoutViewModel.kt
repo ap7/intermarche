@@ -13,7 +13,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
 import com.intermarche.moninter.domain.checkout.OrderPlacement
-import com.intermarche.moninter.domain.checkout.OrderRecap
+import com.intermarche.moninter.domain.checkout.OrderRecapWithCartItemSnap
 import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.coupon.StoreCoupons
 import com.intermarche.moninter.domain.discount.BenefitCode
@@ -32,7 +32,6 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.PriceFormatter
 import io.reactivex.Completable
@@ -82,7 +81,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
 
     var fees: List<Fee> = listOf()
 
-    var orderRecap: OrderRecap? = null
+    var orderRecapWithCartItemSnap: OrderRecapWithCartItemSnap? = null // The cart and total price is a snap we get locally and not from the WS.
 
     var orderPaymentRedirection: OrderPaymentRedirection? = null
 
@@ -120,7 +119,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
         return storesManager.getStoreOrError()
                 .flatMap {
                     checkoutRepository.placeOrder(form.toOrderPlacement(it.id))
-                }.map { orderRecap = it }
+                }.map { orderRecapWithCartItemSnap = it }
                 .toCompletable()
     }
 
@@ -184,9 +183,9 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
         return UiPaymentSummary(paymentOptions = form.pickedDeliveryMethod!!.paymentsList.map { it.toUiPaymentOption(androidResources) })
     }
 
-    fun orderSummary(locale: Locale = Locale.getDefault()): Maybe<UiOrderSummary> = orderRecap?.let { recap ->
+    fun orderSummary(locale: Locale = Locale.getDefault()): Maybe<UiOrderSummary> = orderRecapWithCartItemSnap?.let { recap ->
         storesManager.getStoreOrError().map { store ->
-            UiOrderSummary(orderNumber = androidResources.getString(R.string.order_recap_number, recap.orderNumber),
+            UiOrderSummary(orderNumber = androidResources.getString(R.string.order_recap_number, recap.orderId),
                            totalPayableLabel = PriceFormatter.format(locale, currency, totalPayable),
                            cartItemCountLabel = shoppingCartSummary.toItemCountLabel(androidResources),
                            slotLabel = form.pickedSlot!!.toLabel(locale),
@@ -196,6 +195,10 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                            storeAddressLabel = store.fullAddress,
                            paymentOptionLabel = form.paymentMethod!!.label,
                            store = store,
+                    // TAG NEEDS
+                           totalFees = fees.sumByDouble { if (it.amount.isFree) .0 else it.amount.value },
+                           totalPayable = totalPayable,
+                           orderRecapWithCartItemSnap = recap,
                            orderPlacement = form.toOrderPlacement(store.id))
         }.toMaybe()
     } ?: Maybe.empty<UiOrderSummary>()
@@ -289,14 +292,6 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
         compositeDisposable.clear()
     }
 
-    fun logTagOrderV2(tagManager: TagManager, orderId:String, orderPlacement: OrderPlacement,timeSlotInfo: TimeSlotInfo) {
-
-        tagManager.sendOrderRecapv2(timeSlotInfo,
-                                    orderId = orderId,
-                                    orderPlacement = orderPlacement,
-                                    shippingFees = fees.sumByDouble {if (it.amount.isFree) .0 else it.amount.value},
-                                    shoppingCart = shoppingCart)
-    }
 }
 
 //TODO : Test
@@ -320,4 +315,8 @@ data class UiOrderSummary(val orderNumber: String,
                           val storeAddressLabel: String,
                           val paymentOptionLabel: String,
                           val store: Store,
+        //Tag Infos
+                          val totalFees: Double,
+                          val totalPayable: Double,
+                          val orderRecapWithCartItemSnap: OrderRecapWithCartItemSnap,
                           val orderPlacement: OrderPlacement)

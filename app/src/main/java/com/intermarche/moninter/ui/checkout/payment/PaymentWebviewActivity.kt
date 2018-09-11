@@ -10,7 +10,8 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.checkout.OrderRecap
+import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.checkout.OrderRecapWithCartItemSnap
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
 import com.intermarche.moninter.ui.checkout.payment.PaymentStatus.ERROR
@@ -20,19 +21,22 @@ import com.intermarche.moninter.ui.checkout.payment.PaymentStatus.SUCCESS
 import com.intermarche.moninter.ui.checkout.payment.PaymentStatus.TIMEOUT
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.formatPrice
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.toJavaArrayList
 import javax.inject.Inject
 
 
 class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_activity) {
 
     companion object {
-        fun createIntent(source: Activity, url: String, useCashback: Boolean = false) = source.intentFor<PaymentWebViewActivity>().apply {
+        fun createIntent(source: Activity, url: String, useCashback: Boolean = false, cartItemsSnap: List<Item>) = source.intentFor<PaymentWebViewActivity>().apply {
             putExtra(URL_PARAM, url)
             putExtra(USE_CASHBACK_PARAM, useCashback)
+
+            putExtra(CART_ITEMS_SNAP, cartItemsSnap.toJavaArrayList())
         }
+
         const val PAYMENT_STATUS_PARAMETER = "PAYMENT_STATUS_PARAMETER"
     }
 
@@ -45,13 +49,14 @@ class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_act
         injector.checkoutComponent().inject(this)
 
         val url = intent.getStringExtra(URL_PARAM)
+        val cartItemsSnap: ArrayList<Item> = intent.getParcelableArrayListExtra<Item>(CART_ITEMS_SNAP)
 
         webView.settings.javaScriptEnabled = true
         webView.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                 when {
                     request.url.isPaymentUrl() -> {
-                        viewModel.orderRecap = OrderRecap(request.url.getQueryParameter(ORDER_ID_QUERY_PARAM))
+                        viewModel.orderRecapWithCartItemSnap = OrderRecapWithCartItemSnap(request.url.getQueryParameter(ORDER_ID_QUERY_PARAM), cartItemsSnap.toList())
                         setResult(Activity.RESULT_OK, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, SUCCESS) })
                         finish()
                     }
@@ -117,3 +122,4 @@ private const val ORDER_ID_QUERY_PARAM = "NumeroCommande"
 
 private const val URL_PARAM = "URL"
 private const val USE_CASHBACK_PARAM = "USE_CASHBACK"
+private const val CART_ITEMS_SNAP = "CART_ITEMS_SNAP"

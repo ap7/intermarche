@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.checkout
 
+import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard
 
@@ -19,6 +20,8 @@ data class OrderPlacement(val storeId: String,
     data class SmsInfos(val optin: Boolean, val phoneNumber: String?)
 }
 
+data class OrderRecapWithCartItemSnap(val orderId: String, val cartItemsSnap: List<Item>)
+
 data class OrderRecap(val orderNumber: String)
 
-data class OrderPaymentRedirection(val url: String)
+data class OrderPaymentRedirection(val url: String, val cartItemsSnap: List<Item>)

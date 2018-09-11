@@ -1,6 +1,6 @@
 package com.intermarche.moninter.tools.analytics.atinternet
 
-import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.store.Store
@@ -456,8 +456,8 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
                      orderId: String,
                      orderPlacement: OrderPlacement,
                      shippingFees: Double,
-                     cart: ShoppingCart
-
+                     cartItems: List<Item>,
+                     totalPrice: Double
     ) {
         val timeSlot = formatTimeSlot(timeSlotStart, timeSlotEnd)
         val atPickupMode = getAtDeliveryMethod(orderPlacement.deliveryMethod)
@@ -475,7 +475,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
                                     if (orderPlacement.usingLoyalty > 0.0) "1" else "0",
                                     orderPlacement.discountCode.isNullOrEmpty().toAtBoolean()),
                 orderId = orderId,
-                totalPrice = cart.totalPrice,
+                totalPrice = totalPrice,
                 paymentMethod = getAtPaiementMethod(orderPlacement.paymentType, orderPlacement.paymentCard),
                 shippingFees = shippingFees,
                 deliveryMethod = atPickupMode,
@@ -483,7 +483,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
                                       tagContext.pdvId ?: "",
                                       tagContext.pdvZipCode ?: "",
                                       timeSlot),
-                cartItems = cart.getItems()
+                cartItems = cartItems
         )
 
 

@@ -172,7 +172,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
                 .doFinally { footerView?.stopLoading() }
                 .subscribe(
                         {
-                            goTo(PaymentWebViewActivity.createIntent(this, viewModel.orderPaymentRedirection!!.url, viewModel.useCashback), ONLINE_PAYMENT_REQUEST_CODE)
+                            goTo(PaymentWebViewActivity.createIntent(this, viewModel.orderPaymentRedirection!!.url, viewModel.useCashback, viewModel.orderPaymentRedirection!!.cartItemsSnap), ONLINE_PAYMENT_REQUEST_CODE)
                         },
                         { throwable ->
                             val message = throwable.toCommonErrorStringRes()

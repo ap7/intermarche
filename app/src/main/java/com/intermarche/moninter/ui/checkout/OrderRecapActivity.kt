@@ -75,7 +75,13 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
         }
         viewModel.form.pickedSlot?.let {
             tagManager.logOrderRecap(it)
-            viewModel.logTagOrderV2(tagManager, orderSummary.orderNumber, orderSummary.orderPlacement, it)
+
+            tagManager.sendOrderRecapv2(it,
+                                        orderId = orderSummary.orderRecapWithCartItemSnap.orderId,
+                                        orderPlacement = orderSummary.orderPlacement,
+                                        shippingFees = orderSummary.totalFees,
+                                        cartItems = orderSummary.orderRecapWithCartItemSnap.cartItemsSnap,
+                                        totalPrice = orderSummary.totalPayable)
 
         }
     }

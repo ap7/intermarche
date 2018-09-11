@@ -17,7 +17,7 @@ class AtTagSender {
     // Tag building methods
     //================================================
 
- fun sendScreen(name: String, level2: Int, screenVars: List<String>, appVars: List<String>, eCommerceProduct: ATECommerceProduct? = null, chapter1: String? = null, chapter2: String? = null, chapter3: String? = null) {
+    fun sendScreen(name: String, level2: Int, screenVars: List<String>, appVars: List<String>, eCommerceProduct: ATECommerceProduct? = null, chapter1: String? = null, chapter2: String? = null, chapter3: String? = null) {
         val screen = tracker.Screens()
                 .add(name)
                 .setLevel2(level2)
@@ -57,7 +57,7 @@ class AtTagSender {
 
         val screen = buildScreen(name = name, level2 = level2, screenVars = screenVars, appVars = appVars, chapter1 = chapter1, chapter2 = chapter2, chapter3 = chapter3)
         screen.setCart(buildCart(cartItems))
-        buildOrder(orderId = orderId, totalPrice = totalPrice, paymentMethod = paymentMethod, shippingFees = shippingFees,deliveryMethod = deliveryMethod, orderVarApps = orderVarApps)
+        buildOrder(orderId = orderId, totalPrice = totalPrice, paymentMethod = paymentMethod, shippingFees = shippingFees, deliveryMethod = deliveryMethod, orderVarApps = orderVarApps)
         tracker.dispatch()
     }
 
@@ -120,7 +120,7 @@ class AtTagSender {
     }
 
     private fun buildCart(items: Collection<Item>): Cart {
-
+        tracker.Cart().unset()
         val atCart = tracker.Cart().set("1")//CartId
 
         items.forEach { item ->

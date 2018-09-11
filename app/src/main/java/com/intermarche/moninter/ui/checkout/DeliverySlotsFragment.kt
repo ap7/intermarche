@@ -11,11 +11,12 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsView
 import com.intermarche.moninter.ui.store.delivery.UiTimeSlotItem
+import com.intermarche.moninter.utils.PagerAware
 import com.intermarche.moninter.utils.injector
 import org.threeten.bp.ZonedDateTime
 import javax.inject.Inject
 
-open class DeliverySlotsFragment : CheckoutFlowFragment() {
+open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
 
     interface Callbacks {
         fun onTimeSlotPicked(item: UiTimeSlotItem)
@@ -65,6 +66,10 @@ open class DeliverySlotsFragment : CheckoutFlowFragment() {
         return inflater.inflate(R.layout.delivery_slots_fragment, container, false)
     }
 
+    override fun onPageSelected() {
+        val deliveryMethod: DeliveryMethod = arguments.getParcelable(DELIVERY_METHOD_ARG)
+        tagManager.sendShowTimeSlotsFromCheckout(deliveryMethod)
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)

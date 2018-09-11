@@ -7,7 +7,6 @@ import android.support.design.widget.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.anim
 import com.intermarche.moninter.tools.analytics.TagManager
-import com.intermarche.moninter.tools.analytics.sendSignupSuccessFromCheckout
 import com.intermarche.moninter.ui.account.signup.SignUpSuccessBaseActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.splash.view.SignInDialog

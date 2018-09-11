@@ -2,6 +2,11 @@ package com.intermarche.moninter.tools.analytics.atinternet
 
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
+import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
+import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
+import com.intermarche.moninter.domain.store.Store.AccessMode.PICKUP
+import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.tools.analytics.TagContext
 import com.intermarche.moninter.utils.PriceFormatter
 import org.threeten.bp.LocalDate
@@ -426,11 +431,26 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
     /**
      * Ref#216
      */
-    fun showTimeSlots(pickupMode: String) = screen(
+    fun showTimeSlots(pickupMode: DeliveryMethod) = screen(
             name = "selection_creneau",
             level2 = 6,
             chapter1 = "mon_creneau",
-            chapter2 = pickupMode
+            chapter2 = when(pickupMode.accessMode) {
+                DRIVE -> "DRIVE"
+                DRIVE24 -> "DRIVE 24"
+                SHIPPING -> "LIVRAISON"
+                PICKUP -> "DRIVE PIETON"
+            }
+    )
+
+    /**
+     * Ref#217
+     */
+    fun noDeliveryAddressOnTimeslots() = screen(
+            name = "pas_de_creneau_car_pas_dadresse_de_livraison",
+            level2 = 6,
+            chapter1 = "mon_creneau",
+            chapter2 = "livraison"
     )
 
 }

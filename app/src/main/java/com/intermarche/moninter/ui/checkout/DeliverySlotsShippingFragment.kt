@@ -16,12 +16,13 @@ import com.intermarche.moninter.ui.account.management.address.AccountEditShippin
 import com.intermarche.moninter.ui.checkout.shipping.CheckoutShippingAddressViewModel
 import com.intermarche.moninter.ui.checkout.shipping.CheckoutShippingAddressViewModel.Listener
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity
+import com.intermarche.moninter.utils.PagerAware
 import com.intermarche.moninter.utils.injector
 import io.reactivex.disposables.CompositeDisposable
 import org.threeten.bp.ZonedDateTime
 import javax.inject.Inject
 
-class DeliverySlotsShippingFragment : DeliverySlotsFragment(), Listener {
+class DeliverySlotsShippingFragment : DeliverySlotsFragment(), Listener, PagerAware {
 
     companion object {
         fun newInstance(deliveryMethod: DeliveryMethod,
@@ -62,6 +63,13 @@ class DeliverySlotsShippingFragment : DeliverySlotsFragment(), Listener {
         super.onStop()
         compositeDisposable.clear()
         viewModel.removeListener(this)
+    }
+
+    override fun onPageSelected() {
+        super.onPageSelected()
+        if (viewModel.emptyState.get()?.titleRes == R.string.delivery_shipping_address_no_address_state) {
+            tagManager.sendNoDeliveryAddressOnCheckoutSlots()
+        }
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

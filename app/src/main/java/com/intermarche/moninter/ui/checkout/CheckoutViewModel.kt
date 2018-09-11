@@ -264,8 +264,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
             useCoupons = useCoupons)
 
     //TODO: Test
-    private fun computeReductions() = cashbackAmount + (currentBenefitCode?.reductionAmount()
-            ?: .0)
+    private fun computeReductions() = cashbackAmount + (currentBenefitCode?.reductionAmount() ?: .0)
 
 
     // TODO : Test

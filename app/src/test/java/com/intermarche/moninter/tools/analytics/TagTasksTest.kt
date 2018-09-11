@@ -46,7 +46,7 @@ class TagTasksTest {
         tagTasks.init()
 
         // Then
-        verify(tagManager).send(eq(TagReference.CURRENT_ACTIVE_STORE), any())
+        verify(tagManager).sendUserActiveStore()
     }
 
     @Test
@@ -61,7 +61,7 @@ class TagTasksTest {
         status.onNext(StorePresent(store))
 
         // Then
-        verify(tagManager, once()).send(eq(TagReference.CURRENT_ACTIVE_STORE), any())
+        verify(tagManager, once()).sendUserActiveStore()
     }
 
     @Test
@@ -79,7 +79,7 @@ class TagTasksTest {
         status.onNext(StorePresent(store.copy(id = "anotherStore")))
 
         // Then
-        verify(tagManager, twice()).send(eq(TagReference.CURRENT_ACTIVE_STORE), any())
+        verify(tagManager, twice()).sendUserActiveStore()
     }
 
 }

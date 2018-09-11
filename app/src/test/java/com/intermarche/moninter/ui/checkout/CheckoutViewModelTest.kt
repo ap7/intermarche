@@ -36,6 +36,7 @@ import com.intermarche.moninter.ui.checkout.shipping.Data.address
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.check
 import com.intermarche.moninter.utils.deepMock
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.fullMock
@@ -448,16 +449,7 @@ class CheckoutViewModelTest {
                         postCode = null
                 )
         )
-        val expected = UiOrderSummary("N°123",
-                                      "45,00 €",
-                                      "14 articles",
-                                      "Jeudi 18/01 à 11:00",
-                                      "Drive",
-                                      R.drawable.ic_drive,
-                                      "Intermarché Bastille",
-                                      "33 rue du chemin pourpre, Paris",
-                                      "Paiement à la borne",
-                                      myStore)
+
         /*
          * Store
          */
@@ -489,13 +481,24 @@ class CheckoutViewModelTest {
         viewModel.form.paymentMethod = UiPaymentOption(label = "Paiement à la borne",
                                                        value = deliveryMethodsData.payment.copy(type = PaymentOption.Type.TERMINAL))
 
+        viewModel.form.pickedDeliveryMethod = deliveryMethodsData.drive24Option
+
         viewModel.orderRecap = OrderRecap("123")
 
         //then
         viewModel.orderSummary(Locale.FRANCE).test()
                 .assertNoErrors()
                 .assertValueCount(1)
-                .assertValueAt(0) { it == expected }
+                .check(0) {
+                    assertThat(it.orderNumber).isEqualTo("N°123")
+                    assertThat(it.totalPayableLabel).isEqualTo("45,00 €")
+                    assertThat(it.cartItemCountLabel).isEqualTo("14 articles")
+                    assertThat(it.slotLabel).isEqualTo("Jeudi 18/01 à 11:00")
+                    assertThat(it.accessModeLabel).isEqualTo("Drive")
+                    assertThat(it.accesModeImageRes).isEqualTo(R.drawable.ic_drive)
+                    assertThat(it.storeLabel).isEqualTo("Intermarché Bastille")
+                    assertThat(it.paymentOptionLabel).isEqualTo("Paiement à la borne")
+                }
     }
 
     @Test

@@ -1,6 +1,8 @@
 package com.intermarche.moninter.tools.analytics.batch
 
 import com.intermarche.moninter.tools.analytics.TagContext
+import org.threeten.bp.LocalDate
+import org.threeten.bp.LocalTime
 import timber.log.Timber
 import java.util.Date
 
@@ -165,14 +167,21 @@ class BatchTagManager(private val sender: BatchTagSender, private val tagContext
      * Checkout
      * *********************************************/
 
-    fun orderRecap(nextDeliverySlotPeriod: String, nextDeliveryDate: String) {
+    fun orderRecap(nextDeliveryDate: LocalDate, nextDeliveryTime: LocalTime) {
+        val slot = when (nextDeliveryTime.hour) {
+            in 0..7 -> "nuit" // 0:00 -> 7:59
+            in 8..9 -> "debut_matinee" // 8:00 -> 9:59
+            in 10..11 -> "fin_matinee" // 10:00 -> 11:59
+            in 12..15 -> "debut_apres_midi" // 12:00 -> 15:59
+            in 16..19 -> "fin_apres_midi" // 16:00 -> 19:59
+            else -> "soiree" // 20:00 -> 0:00
+        }
+
         sender.saveAttribute(attributeId = "delivery_slot_order",
-                             value = nextDeliverySlotPeriod,
-                             valueType = String::class)
+                             value = slot)
 
         sender.saveAttribute(attributeId = "next_delivery_date",
-                             value = nextDeliveryDate,
-                             valueType = Date::class)
+                             value = nextDeliveryDate)
         otherPageView("order_summary")
 
     }
@@ -206,14 +215,9 @@ class BatchTagManager(private val sender: BatchTagSender, private val tagContext
         val storeId = tagContext.pdvId
                 ?: return Unit.also { Timber.w("No store will be logged to Batch as it is empty.") }
 
-        sender.saveAttribute(attributeId = "my_active_store",
-                             value = storeId,
-                             valueType = String::class
-        )
+        sender.saveAttribute(attributeId = "my_active_store", value = storeId)
 
-        sender.saveTag(attributeId = "my_stores",
-                       value = storeId
-        )
+        sender.saveTag(attributeId = "my_stores", value = storeId)
     }
 
     fun userChoseAStore() {

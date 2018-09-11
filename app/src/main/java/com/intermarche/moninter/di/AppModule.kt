@@ -551,7 +551,7 @@ class AppModule(private val application: Application) {
     @Provides
     @Singleton
     fun provideBatchTagSender(@Named(TAG_DATE_FORMATTER) dateFormatter: DateTimeFormatter, locationSource: LocationSource): BatchTagSender {
-        return BatchTagSender(dateFormatter, locationSource)
+        return BatchTagSender(locationSource)
     }
 
     @Provides

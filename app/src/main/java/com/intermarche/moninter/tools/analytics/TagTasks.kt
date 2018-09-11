@@ -27,6 +27,7 @@ class TagTasks(private val storesManager: UserStoresManager, private val tagMana
     }
 
     fun tearDown() {
+        tagManager.sendTerminate()
         compositeDisposable.clear()
     }
 

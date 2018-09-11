@@ -5,17 +5,16 @@ import com.batch.android.json.JSONObject
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.ui.store.LocationSource
 import com.intermarche.moninter.utils.android.toSlugify
+import com.intermarche.moninter.utils.toDate
+import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
-import org.threeten.bp.format.DateTimeFormatter
 import timber.log.Timber
 import java.util.Date
-import kotlin.reflect.KClass
 
-class BatchTagSender(private val tagDateFormatter: DateTimeFormatter, private val locationSource: LocationSource) {
+class BatchTagSender(private val locationSource: LocationSource) {
 
     fun saveAttribute(attributeId: String,
-                      value: String,
-                      valueType: KClass<*>) {
+                      value: Any) {
 
         if (BuildConfig.DEBUG) {
             Timber.d("Saving Batch attribute [$attributeId]=[$value]")
@@ -23,14 +22,15 @@ class BatchTagSender(private val tagDateFormatter: DateTimeFormatter, private va
 
         try {
             Batch.User.editor().apply {
-                when (valueType) {
-                    Boolean::class -> setAttribute(attributeId, value.toBoolean())
-                    String::class -> setAttribute(attributeId, value)
-                    Int::class -> setAttribute(attributeId, value.toLong())
-                    Double::class -> setAttribute(attributeId, value.toDouble())
-                    Date::class -> setAttribute(attributeId, value.toDate())
+                when (value) {
+                    is Boolean -> setAttribute(attributeId, value)
+                    is String -> setAttribute(attributeId, value)
+                    is Int -> setAttribute(attributeId, value.toLong())
+                    is Long -> setAttribute(attributeId, value)
+                    is Date -> setAttribute(attributeId, value)
+                    is LocalDate -> setAttribute(attributeId, value.toDate())
+                    is ZonedDateTime -> setAttribute(attributeId, value.toDate())
                 }
-
             }.save()
         } catch (e: Exception) {
             Timber.e(e, "Error while parsing tagParam value for Batch")
@@ -82,10 +82,4 @@ class BatchTagSender(private val tagDateFormatter: DateTimeFormatter, private va
                 )
     }
 
-    /**
-     * Because [Date.from] does not exist at API level 21 :/
-     */
-    private fun String.toDate(): Date = Date(ZonedDateTime.parse(this, tagDateFormatter).toInstant().toEpochMilli())
-
 }
-

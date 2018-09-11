@@ -32,10 +32,11 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
                        level2: Int,
                        screenVars: List<String> = emptyList(),
                        appVars: List<String> = defaultCustomVarApps,
+                       eCommerceProduct: ATECommerceProduct?=null,
                        chapter1: String? = null,
                        chapter2: String? = null,
                        chapter3: String? = null) =
-            sender.sendScreen(name, level2, screenVars, appVars, chapter1, chapter2, chapter3)
+            sender.sendScreen(name, level2, screenVars, appVars, eCommerceProduct, chapter1, chapter2, chapter3)
 
     private fun nav(name: String,
                     level2: Int,
@@ -276,6 +277,15 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
                         }
                     }
             )
+    )
+
+    /**
+     * Ref#90
+     */
+    fun showQuickViewFromSearch(productRef: String, productName: String) = screen(
+            name = "quick_view_produit",
+            level2 = 10,
+            eCommerceProduct = ATECommerceProduct(level1 = "[Recherche]", level2 = "$productRef[$productName]")
     )
 
     /**

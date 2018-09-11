@@ -102,12 +102,18 @@ fun TagManager.sendValidSignUpCredentialsViewTag() = withAT { accountSignupCrede
 fun TagManager.sendUserActiveStore() = withBatch { currentActiveStore() }
 fun TagManager.sendUserChoseAStore() = withBatch { userChoseAStore() }
 
-fun TagManager.logOrderRecap(timeslotInfo: TimeSlotInfo) =
-        withAT {
-            orderRecap(timeslotInfo.timeSlot.start.toLocalDate(),
-                       timeslotInfo.timeSlot.start.toLocalTime(),
-                       timeslotInfo.timeSlot.end.toLocalTime())
-        }
+fun TagManager.logOrderRecap(timeslotInfo: TimeSlotInfo) {
+    withAT {
+        orderRecap(timeslotInfo.timeSlot.start.toLocalDate(),
+                   timeslotInfo.timeSlot.start.toLocalTime(),
+                   timeslotInfo.timeSlot.end.toLocalTime())
+    }
+
+    withBatch {
+        orderRecap(timeslotInfo.timeSlot.start.toLocalDate(),
+                   timeslotInfo.timeSlot.start.toLocalTime())
+    }
+}
 
 
 fun TagManager.sendShopVisited(shopName: String) = withBatch { shopVisited(shopName) }
@@ -118,8 +124,14 @@ fun TagManager.sendShelfVisited(shelfName: String) = withBatch { shelfVisited(sh
 
 fun TagManager.sendFamilyVisited(familyName: String) = withBatch { familyVisited(familyName) }
 
-fun TagManager.sendQuickViewOpened(product: Product) = withBatch {
-    quickViewVisited(product.label, product.brand ?: "")
+fun TagManager.sendQuickViewOpened(product: Product) {
+    withBatch {
+        quickViewVisited(product.label, product.brand ?: "")
+    }
+
+    withAT {
+        showQuickViewFromSearch(product.ean13, product.label)
+    }
 }
 
 fun TagManager.sendAddToCartFromUniverses(product: Product,
@@ -157,7 +169,10 @@ fun TagManager.sendSaveNewEmail() = withBatch { saveUserEmail() }
 
 fun TagManager.sendShowProspectus(name: String) = withBatch { showProspectus(name) }
 
-fun TagManager.sendSignupSuccessFromAccountCompletion() = withBatch { signupSuccessFromAccountCompletion() }
+fun TagManager.sendSignupSuccessFromAccountCompletion() {
+    withBatch { signupSuccessFromAccountCompletion() }
+    withAT { signupSuccessFromAccountCompletion() }
+}
 
 fun TagManager.sendSignupSuccessFromCheckout() = withBatch { signupSuccessFromCheckout() }
 
@@ -204,4 +219,8 @@ fun TagManager.sendEnterCheckout(cartSummary: ShoppingCartSummary, cartItems: Li
     val hasSubstitutableItem = cartItems.any { it.acceptsSubstitution }
     val price = cartSummary.price
     enterCheckout(price, totalQuantityProducts, countDistinctItems, hasSubstitutableItem)
+}
+
+fun TagManager.sendTerminate() {
+    withAT { closeApp() }
 }

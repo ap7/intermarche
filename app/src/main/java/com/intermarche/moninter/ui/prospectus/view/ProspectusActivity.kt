@@ -4,8 +4,6 @@ import android.app.Activity
 import android.content.Intent
 import android.databinding.DataBindingUtil
 import android.os.Bundle
-import android.support.v7.widget.GridLayoutManager
-import android.support.v7.widget.RecyclerView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.color
 import com.intermarche.moninter.R.dimen
@@ -52,14 +50,12 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity) {
         }
         viewModel = ProspectusViewModel(title = prospectusName,
                                         prospectus = prospectus,
-                                        onItemClick =  { prospectusPage -> showProspectusViewer(prospectusPage.position) },
-                                        onSinglePageChoosen = { position -> showProspectusViewer(position) })
+                                        onItemClick = { prospectusPage -> showProspectusViewer(prospectusPage.position) },
+                                        onSinglePageChosen = { position -> showProspectusViewer(position) })
         val binding = DataBindingUtil.bind<ProspectusActivityBinding>(prospectus_activity)
         binding.model = viewModel
         val headerBinding = DataBindingUtil.bind<ProspectusHeaderBinding>(prospectus_header)
         headerBinding.model = viewModel
-
-        initProspectusGridView()
 
         showProspectusViewer()
     }
@@ -88,16 +84,6 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity) {
         prospectus_list.go()
     }
 
-    private fun initProspectusGridView() {
-        prospectus_list.addOnScrollListener(object: RecyclerView.OnScrollListener() {
-            override fun onScrolled(recyclerView: RecyclerView?, dx: Int, dy: Int) {
-                (prospectus_list.layoutManager as GridLayoutManager).let {
-                    viewModel.updatePagePosition(it.findFirstVisibleItemPosition(),
-                                                 it.findLastVisibleItemPosition())
-                }
-            }
-        })
-    }
 
     private fun showProspectusGrid(position: Int = 0) {
         singlePageProspectusViewer.onDismiss()

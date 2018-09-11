@@ -16,6 +16,7 @@
         <ImageView
             android:id="@+id/prospectus_item_image"
             imageUrl="@{model.imageUrl}"
+            placeholder="@{@drawable/bg_prospectus_placeholder}"
             android:onClick="@{model::onProspectusPageClick}"
             android:layout_width="match_parent"
             android:layout_height="match_parent"

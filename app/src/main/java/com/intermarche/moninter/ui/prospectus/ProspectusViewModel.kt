@@ -2,9 +2,10 @@ package com.intermarche.moninter.ui.prospectus
 
 import android.content.Context
 import android.databinding.BaseObservable
-import android.databinding.ObservableArrayList
 import android.databinding.ObservableField
+import android.databinding.ObservableInt
 import android.support.v7.widget.GridLayoutManager
+import android.support.v7.widget.RecyclerView
 import android.view.View
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
@@ -16,7 +17,7 @@ import com.intermarche.moninter.utils.getColorCompat
 class ProspectusViewModel(val title: String,
                           val prospectus: Prospectus,
                           private val onItemClick: ((ProspectusPage) -> Unit)? = null,
-                          private val onSinglePageChoosen: ((Int) -> Unit)? = null) {
+                          private val onSinglePageChosen: ((Int) -> Unit)? = null) {
 
 
     //================================================
@@ -28,6 +29,12 @@ class ProspectusViewModel(val title: String,
         private set
     private var lastPageShown: Int = 1
 
+    fun onScroll(recyclerView: RecyclerView) {
+        (recyclerView.layoutManager as? GridLayoutManager)?.let {
+            updatePagePosition(it.findFirstVisibleItemPosition(), it.findLastVisibleItemPosition())
+        }
+    }
+
     fun updatePagePosition(firstPageShown: Int, lastPageShown: Int = firstPageShown) {
         this.firstPageShown = firstPageShown
         this.lastPageShown = lastPageShown
@@ -35,24 +42,23 @@ class ProspectusViewModel(val title: String,
         else pagePositionDisplay.set("${firstPageShown + 1}/${prospectus.pages.count()}")
     }
 
-    var pagesUrl = prospectus.pages.map { it.pageImageUrl }
+    val pagesUrl = prospectus.pages.map { it.pageImageUrl }
 
 
     //================================================
     // Gridlayout Page viewer
     //================================================
 
-    val headerGridTint = ObservableField<Int>(0)
-    val headerSinglePageTint = ObservableField<Int>(0)
+    val headerGridTint = ObservableInt(0)
+    val headerSinglePageTint = ObservableInt(0)
 
     fun getLayoutManager(context: Context) = GridLayoutManager(context, 2)
 
-    val prospectusPagesViewModel = ObservableArrayList<AutobindedViewModel>().apply {
-        addAll(prospectus.pages.map { ProspectusPageViewModel(it, onItemClick = onItemClick) })
-    }
+    val prospectusPagesViewModel: List<AutobindedViewModel> =
+            prospectus.pages.map { ProspectusPageViewModel(it, onItemClick = onItemClick) }
 
     fun onSinglePageChoosen(view: View) {
-        onSinglePageChoosen?.invoke(firstPageShown)
+        onSinglePageChosen?.invoke(firstPageShown)
         headerGridTint.set(view.context.getColorCompat(R.color.black))
         headerSinglePageTint.set(view.context.getColorCompat(R.color.intermarche_red))
     }

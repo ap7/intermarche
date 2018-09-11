@@ -5,8 +5,9 @@
 
     <data>
 
-        <variable name="model"
-                  type="com.intermarche.moninter.ui.prospectus.ProspectusViewModel"/>
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.prospectus.ProspectusViewModel"/>
     </data>
 
     <android.support.constraint.ConstraintLayout
@@ -26,37 +27,42 @@
             android:layout_width="wrap_content"
             android:layout_height="0dp"
             android:gravity="center"
+            android:text="@{model.pagePositionDisplay}"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            android:text="@{model.pagePositionDisplay}"
             tools:text="1/12"/>
 
-        <ImageView
+        <ImageButton
             android:id="@+id/prospectus_single_page"
+            style="@style/AppTheme.ImageButton.NoBg"
             android:layout_width="wrap_content"
             android:layout_height="0dp"
+            android:onClick="@{model::onSinglePageChoosen}"
+            android:contentDescription="@string/prospectus_switch_to_single_page_content_desc"
             android:padding="@dimen/value_12dp"
             android:src="@drawable/ic_prospectus_pages"
+            android:tint="@{model.headerSinglePageTint}"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintRight_toLeftOf="@+id/prospectus_grid"
-            app:layout_constraintTop_toTopOf="parent"
-            android:onClick="@{model::onSinglePageChoosen}"
-            android:tint="@{model.headerSinglePageTint}"/>
+            app:layout_constraintTop_toTopOf="parent"/>
 
-        <ImageView
+        <ImageButton
             android:id="@+id/prospectus_grid"
+            style="@style/AppTheme.ImageButton.NoBg"
+            android:contentDescription="@string/prospectus_switch_to_grid_page_content_desc"
             android:layout_width="wrap_content"
             android:layout_height="0dp"
             android:padding="@dimen/value_12dp"
             android:src="@drawable/ic_prospectus_grid"
+            android:tint="@{model.headerGridTint}"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintRight_toRightOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            android:tint="@{model.headerGridTint}"/>
+            app:layout_constraintTop_toTopOf="parent"/>
 
         <!-- TODO quand on aura le listing produits -->
-        <!--<ImageView-->
+        <!--<ImageButton-->
+        <!-- style="@style/AppTheme.ImageButton.NoBg" -->
         <!--android:id="@+id/prospectus_sort_list"-->
         <!--android:layout_width="wrap_content"-->
         <!--android:layout_height="wrap_content"-->

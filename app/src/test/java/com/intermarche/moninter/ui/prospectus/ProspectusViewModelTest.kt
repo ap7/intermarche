@@ -2,12 +2,9 @@ package com.intermarche.moninter.ui.prospectus
 
 import android.content.Context
 import com.google.common.truth.Truth
-import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.store.prospectus.Prospectus.ProspectusPage
 import com.intermarche.moninter.ui.prospectus.Data.Domain
-import com.intermarche.moninter.utils.getColorCompat
-import com.intermarche.moninter.utils.given
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -22,7 +19,7 @@ import org.robolectric.annotation.Config
 class ProspectusViewModelTest {
 
     @Mock private lateinit var onItemClick: ((ProspectusPage) -> Unit)
-    @Mock private lateinit var onSinglePageChoosen: ((Int) -> Unit)
+    @Mock private lateinit var onSinglePageChosen: ((Int) -> Unit)
 
     private lateinit var context: Context
     private lateinit var viewModel: ProspectusViewModel
@@ -36,7 +33,7 @@ class ProspectusViewModelTest {
         viewModel = ProspectusViewModel(title = "Prospectus de ouf",
                                         prospectus = domain.prospectus,
                                         onItemClick = onItemClick,
-                                        onSinglePageChoosen = onSinglePageChoosen)
+                                        onSinglePageChosen = onSinglePageChosen)
     }
 
     @Test

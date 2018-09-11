@@ -27,7 +27,8 @@
             app:layoutManager="@{model.getLayoutManager(context)}"
             app:layout_constraintTop_toBottomOf="@+id/prospectus_header"
             app:layout_constraintBottom_toBottomOf="parent"
-            tools:listitem="@layout/prospectus_page_item"/>
+            tools:listitem="@layout/prospectus_page_item"
+            onScroll="@{(recycler, dx, dy) -> model.onScroll(recycler)}"/>
 
 
     </android.support.constraint.ConstraintLayout>

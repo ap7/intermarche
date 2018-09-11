@@ -9,6 +9,7 @@ import android.support.v7.widget.LinearLayoutManager
 import android.support.v7.widget.RecyclerView
 import android.support.v7.widget.RecyclerView.ItemDecoration
 import android.support.v7.widget.RecyclerView.LayoutManager
+import android.support.v7.widget.RecyclerView.OnScrollListener
 import android.support.v7.widget.RecyclerView.VERTICAL
 import android.support.v7.widget.RecyclerView.ViewHolder
 import android.view.LayoutInflater
@@ -50,6 +51,22 @@ fun autobind(recycler: RecyclerView, autobindedViewModels: List<AutobindedViewMo
 fun setItemDecoration(recycler: RecyclerView, itemsDecoration: Collection<ItemDecoration>) {
     itemsDecoration.onEach { recycler.addItemDecoration(it) }
 }
+
+@BindingAdapter("onScroll")
+fun onScroll(recycler: RecyclerView, listener: OnScrolled) {
+    recycler.addOnScrollListener(object : OnScrollListener() {
+        override fun onScrolled(recyclerView: RecyclerView?, dx: Int, dy: Int) {
+            super.onScrolled(recyclerView, dx, dy)
+            listener.onScrolled(recyclerView, dx, dy)
+        }
+    })
+}
+
+// Functional Interface
+interface OnScrolled {
+    fun onScrolled(recyclerView: RecyclerView?, dx: Int, dy: Int)
+}
+
 
 class GenericViewModelAdapter(context: Context) : RecyclerView.Adapter<GenericViewHolder>() {
 

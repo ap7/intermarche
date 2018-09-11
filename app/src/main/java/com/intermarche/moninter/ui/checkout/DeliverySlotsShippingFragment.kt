@@ -67,8 +67,9 @@ class DeliverySlotsShippingFragment : DeliverySlotsFragment(), Listener, PagerAw
 
     override fun onPageSelected() {
         super.onPageSelected()
-        if (viewModel.emptyState.get()?.titleRes == R.string.delivery_shipping_address_no_address_state) {
-            tagManager.sendNoDeliveryAddressOnCheckoutSlots()
+        when (viewModel.emptyState.get()?.titleRes) {
+            R.string.delivery_shipping_address_no_address_state -> tagManager.sendNoDeliveryAddressOnCheckoutSlots()
+            R.string.delivery_shipping_address_zipcode_not_served -> tagManager.sendAddressNotServedOnCheckoutSlots()
         }
     }
 

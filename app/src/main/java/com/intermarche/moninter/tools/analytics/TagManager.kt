@@ -222,12 +222,10 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
 
     fun sendShowTimeSlotsFromCheckout(deliveryMethod: DeliveryMethod) = withAT { showTimeSlots(deliveryMethod) }
 
-    fun sendTerminate() {
-        withAT { closeApp() }
-    }
+    fun sendTerminate() = withAT { closeApp() }
 
-    fun sendNoDeliveryAddressOnCheckoutSlots() {
-        withAT { noDeliveryAddressOnTimeslots() }
-    }
+    fun sendNoDeliveryAddressOnCheckoutSlots() = withAT { noDeliveryAddressOnTimeslots() }
+
+    fun sendAddressNotServedOnCheckoutSlots() = withAT { addressNotServedOnTimeSlots() }
 
 }

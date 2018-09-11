@@ -453,6 +453,16 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
             chapter2 = "livraison"
     )
 
+    /**
+     * Ref#218
+     */
+    fun addressNotServedOnTimeSlots() = screen(
+            name = "pas_de_creneau_car_pas_dadresse_desservie",
+            level2 = 6,
+            chapter1 = "mon_creneau",
+            chapter2 = "livraison"
+    )
+
 }
 
 private fun Boolean.toAtBoolean(): String = if (this) "1" else "0"

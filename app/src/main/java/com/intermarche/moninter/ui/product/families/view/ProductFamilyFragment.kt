@@ -99,8 +99,7 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
                                                         view.findViewById(R.id.product_list_emptyview),
                                                         view.findViewById(R.id.product_list_header),
                                                         view.findViewById(R.id.product_list_progressbar),
-                                                        this,
-                                                        tagManager).apply { onLoading() }
+                                                        this).apply { onLoading() }
     }
 
     override fun onResume() {
@@ -149,10 +148,20 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
 
     override fun onShoppingCartQuantityClick(model: ProductCellLayout.Model) {
         delegate!!.showQuantityPicker(model.product)
+        tagManager.sendUsedQuantityPicker()
         tagManager.sendAddToCartFromUniverses(product = model.product,
                                               familyName = family.name,
                                               shelfName = shelf.name,
                                               universeName = universe.name
+        )
+    }
+
+    override fun onQuickViewOpened(product: Product) {
+        tagManager.sendQuickViewOpenedFromFamily(
+                product = product,
+                universe = universe.name,
+                shelf = shelf.name,
+                family = family.name
         )
     }
 

@@ -2,6 +2,7 @@ package com.intermarche.moninter.tools.analytics.atinternet
 
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.checkout.OrderPlacement
+import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
@@ -296,6 +297,27 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
     )
 
     /**
+     * Ref#89
+     */
+    fun showQuickViewFromFamily(product: Product, universe: String, shelf: String, family: String) = screen(
+            name = "quick_view_produit",
+            level2 = 12,
+            screenVars = listOf(
+                    universe,// CATALOG_UNIVERSE
+                    shelf,// CATALOG_AISLE
+                    family,// CATALOG_FAMILY
+                    product.label, // PRODUCT_NAME
+                    product.ean13, // PRODUCT_REF
+                    product.brand ?: "", // PRODUCT_BRAND
+                    PriceFormatter.format(Locale.FRANCE, product.pricePerUnit) // PRODUCT_UNIT_PRICE
+            ),
+            eCommerceProduct = ATECommerceProduct(level1 = "${product.universeId}[$universe]",
+                                                  level2 = "${product.shelveId}[$shelf]",
+                                                  level3 = "${product.familyId}[$family]",
+                                                  level4 = "${product.ean13}[${product.label}]")
+    )
+
+    /**
      * Ref#90
      */
     fun showQuickViewFromSearch(productRef: String, productName: String) = screen(
@@ -427,7 +449,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
                      cart: ShoppingCart
 
     ) {
-        val timeSlot = formatTimeSlot(timeSlotStart,timeSlotEnd)
+        val timeSlot = formatTimeSlot(timeSlotStart, timeSlotEnd)
         val atPickupMode = getAtDeliveryMethod(orderPlacement.deliveryMethod)
         sender.sendOrder(
                 name = "confirmation_achat",
@@ -439,8 +461,8 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
                                     dateFormatter.format(deliveryDate),
                                     timeSlot,
                                     atPickupMode,
-                                    (orderPlacement.smsInfos?.optin?:false).toAtBoolean(),
-                                    if(orderPlacement.usingLoyalty > 0.0 ) "1" else "0",
+                                    (orderPlacement.smsInfos?.optin ?: false).toAtBoolean(),
+                                    if (orderPlacement.usingLoyalty > 0.0) "1" else "0",
                                     orderPlacement.discountCode.isNullOrEmpty().toAtBoolean()),
                 orderId = orderId,
                 totalPrice = cart.totalPrice,

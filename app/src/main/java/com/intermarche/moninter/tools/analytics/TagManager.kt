@@ -137,14 +137,21 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
 
     fun sendFamilyVisited(familyName: String) = withBatch { familyVisited(familyName) }
 
-    fun sendQuickViewOpened(product: Product) {
+    fun sendQuickViewOpenedFromSearch(product: Product) {
         withBatch {
-            quickViewVisited(product.label, product.brand ?: "")
+            quickViewVisited(product.label, product.brand)
         }
 
         withAT {
             showQuickViewFromSearch(product.ean13, product.label)
         }
+    }
+
+    fun sendQuickViewOpenedFromFavourites(product: Product) = withBatch { favouriteQuickViewVisited(product.label) }
+
+    fun sendQuickViewOpenedFromFamily(product: Product, universe: String, shelf: String, family: String) {
+        withBatch { quickViewVisited(product.label, product.brand) }
+        withAT { showQuickViewFromFamily(product, universe, shelf, family) }
     }
 
     fun sendAddToCartFromUniverses(product: Product,
@@ -194,8 +201,6 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
     fun sendSignupSuccessFromCheckout() = withBatch { signupSuccessFromCheckout() }
 
     fun sendAddToCartFromFavourites(product: Product) = withBatch { addToCartFromFavourites(product.label) }
-
-    fun sendQuickViewOpenedFromFavourites(product: Product) = withBatch { favouriteQuickViewVisited(product.label) }
 
     fun sendFilterTypesUsage(usedTypes: Set<Filter>) = withBatch {
         usedTypes.forEach {

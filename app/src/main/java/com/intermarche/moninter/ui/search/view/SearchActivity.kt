@@ -99,8 +99,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                                search_emptyview,
                                product_list_header,
                                search_progressbar,
-                               this,
-                               tagManager)
+                               this)
     }
     private var dialog: AlertDialog? = null
 
@@ -295,7 +294,12 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
     override fun onShoppingCartQuantityClick(model: ProductCellLayout.Model) {
         showQuantityPicker(model.product)
+        tagManager.sendUsedQuantityPicker()
         tagManager.sendAddToCartFromSearch(model.product)
+    }
+
+    override fun onQuickViewOpened(product: Product) {
+        tagManager.sendQuickViewOpenedFromSearch(product)
     }
 
     override fun onSortClick() {

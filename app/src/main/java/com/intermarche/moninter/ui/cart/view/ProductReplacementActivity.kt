@@ -91,8 +91,7 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
                                                         findViewById(id.product_list_emptyview),
                                                         findViewById(id.product_list_header),
                                                         findViewById(id.product_list_progressbar),
-                                                        this,
-                                                        tagManager).apply { onLoading() }
+                                                        this).apply { onLoading() }
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
@@ -137,11 +136,14 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
 
     override fun onShoppingCartQuantityClick(model: ProductCellLayout.Model) {
         QuantityPickerDialog.show(this, model.product, model.quantity)
+        tagManager.sendUsedQuantityPicker()
     }
 
+    override fun onQuickViewOpened(product: Product) {}
+
     /* *********************************************
-     * Quantity picker callbacks
-     * *********************************************/
+         * Quantity picker callbacks
+         * *********************************************/
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
         if (newQuantity == oldQuantity) return
 

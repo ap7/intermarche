@@ -116,7 +116,7 @@ class BatchTagManager(private val sender: BatchTagSender, private val tagContext
     }
 
 
-    fun quickViewVisited(productName: String, productBrand: String) {
+    fun quickViewVisited(productName: String, productBrand: String?) {
         sender.logEvent(id = "visited_product",
                         tagLabel = productName)
         sender.logEvent(id = "visited_product_brand",

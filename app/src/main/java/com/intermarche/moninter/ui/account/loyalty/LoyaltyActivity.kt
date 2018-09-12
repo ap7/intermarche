@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.account.loyalty
 
 import android.app.Activity
+import android.content.Context
 import android.content.Intent
 import android.databinding.DataBindingUtil
 import android.os.Bundle
@@ -33,7 +34,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
 
     companion object {
         private const val DELETE_REQUEST_CODE = 1
-        fun createIntent(source: Activity) = source.intentFor<LoyaltyActivity>().apply {
+        fun createIntent(source: Context) = source.intentFor<LoyaltyActivity>().apply {
         }
     }
 

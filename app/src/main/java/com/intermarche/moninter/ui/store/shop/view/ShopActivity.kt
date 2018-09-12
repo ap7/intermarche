@@ -53,9 +53,9 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
         private const val ARG_SHOP_ID = "x-shop_id"
         private const val ARG_SHOP_IMAGE_URL = "x-image_url"
 
-        fun createIntent(source: Activity, shopId: String, imageUrl: String) = source.intentFor<ShopActivity>().apply {
+        fun createIntent(source: Activity, shopId: String, imageUrl: String?) = source.intentFor<ShopActivity>().apply {
             putExtra(ARG_SHOP_ID, shopId)
-            putExtra(ARG_SHOP_IMAGE_URL, imageUrl)
+            imageUrl?.let { putExtra(ARG_SHOP_IMAGE_URL, it) }
         }
     }
 
@@ -86,7 +86,7 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
 
     private val disposables = CompositeDisposable()
     private lateinit var shopId: String
-    private lateinit var shopImageUrl: String
+    private var shopImageUrl: String? = null
 
     /* ***************** */
     /*     Life cycle    */
@@ -97,7 +97,7 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
         injector.appComponent().inject(this)
         shopId = intent.extras.getString(ARG_SHOP_ID)
         shopImageUrl = intent.extras.getString(ARG_SHOP_IMAGE_URL)
-        if (isPromotionsById(shopId)) shopImageView.setImageResource(R.drawable.bg_shop_promotion) else shopImageView.loadUrl(shopImageUrl)
+        if (isPromotionsById(shopId)) shopImageView.setImageResource(R.drawable.bg_shop_promotion) else shopImageUrl?.let { shopImageView.loadUrl(it) }
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
     }
 

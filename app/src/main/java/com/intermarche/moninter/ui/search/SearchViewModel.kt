@@ -47,36 +47,38 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
     val searchResults: Observable<State<ProductListResult>> = searchResultsSubject
     private var lastResults = ProductList.EMPTY_PRODUCT_LIST
 
-    private val queryParams = BehaviorSubject.createDefault<QueryParams>(QueryParams.INVALID).also {
-        it.filter { it.isValid }
-                .map { query ->
-                    Query(text = query.searchText,
-                          pageIndex = query.page,
-                          sortCriteria = query.sort.criteria,
-                          sortOrder = query.sort.order,
-                          filters = query.filters)
-                }
-                .switchMap { query ->
-                    storesManager.getStoreOrError().flatMap {
-                        productSearchRepository.searchProduct(it.id, query)
-                    }.toObservable()
-                            .subscribeOn(ItmSchedulers.io())
-                            .map { lastResults.addPage(it, exceptionReporter) }
-                            .doOnNext { productList -> lastResults = productList }
-                            .switchMap { productList ->
-                                productList.products
-                                        .combineWithShoppingCart(shoppingCart, locale, resources)
-                                        .map { products ->
-                                            ProductListResult(products = products,
-                                                              filters = productList.filters.toUiModel(Mode.SEARCH).applySelections(query.filters),
-                                                              totalProductCount = productList.totalCount,
-                                                              lastPageIndex = productList.lastPageIndex)
-                                        }
-                            }
-                            .mapStateWithRetry(retry)
-                }
-                .subscribe(searchResultsSubject)
-    }
+    private val queryParams = BehaviorSubject.createDefault<QueryParams>(QueryParams.INVALID)
+            .also { inputQuery ->
+                inputQuery.filter { it.isValid }
+                        .map { query ->
+                            Query(text = query.searchText,
+                                  pageIndex = query.page,
+                                  sortCriteria = query.sort.criteria,
+                                  sortOrder = query.sort.order,
+                                  filters = query.filters)
+                        }
+                        .switchMap { query ->
+                            storesManager.getStoreOrError().flatMap {
+                                productSearchRepository.searchProduct(it.id, query)
+                            }.toObservable()
+                                    .subscribeOn(ItmSchedulers.io())
+                                    .map { lastResults.addPage(it, exceptionReporter) }
+                                    .doOnNext { productList -> lastResults = productList }
+                                    .switchMap { productList ->
+                                        productList.products
+                                                .combineWithShoppingCart(shoppingCart, locale, resources)
+                                                .map { products ->
+                                                    ProductListResult(products = products,
+                                                                      filters = productList.filters.toUiModel(Mode.SEARCH)
+                                                                              .applySelections(query.filters),
+                                                                      totalProductCount = productList.totalCount,
+                                                                      lastPageIndex = productList.lastPageIndex)
+                                                }
+                                    }
+                                    .mapStateWithRetry(retry)
+                        }
+                        .subscribe(searchResultsSubject)
+            }
 
     private val retry = PublishRelay.create<Unit>()
 
@@ -84,8 +86,25 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
 
     fun retrySearch(): Unit = retry.accept(Unit)
 
-    fun setSearchQuery(query: String): Unit = queryParams.onNext(queryParams.value.copy(page = 1,
-                                                                                        searchText = query))
+    fun setSearchQuery(query: String,
+                       filters: List<Query.Filter>? = null) {
+        queryParams.apply {
+            onNext(value.copy(page = 1,
+                              searchText = query,
+                              filters = filters?.let { it } ?: value.filters))
+        }
+    }
+
+    //TODO test
+    fun observeFiltersForQuery(query: String, filters: List<Int>): Single<List<Query.Filter>> {
+
+        return storesManager.getStoreOrError()
+                .flatMap {
+                    productSearchRepository.searchProduct(it.id, Query(query))
+                }
+                .subscribeOn(ItmSchedulers.io())
+                .map { it.filters.filter { filter -> filters.contains(filter.id) } }
+    }
 
     fun setSort(sort: Sort): Unit = queryParams.onNext(queryParams.value.copy(sort = sort,
                                                                               page = 1))
@@ -98,8 +117,9 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
 
     fun nextPage(): Unit = queryParams.onNext(queryParams.value.copy(page = lastResults.lastPageIndex + 1))
 
-    fun setFilters(filters: List<UiFilterGroup>): Unit = queryParams.onNext(queryParams.value.copy(filters = filters.toSelectedFilters(),
-                                                                                                   page = 1))
+    fun setFilters(filters: List<UiFilterGroup>): Unit =
+            queryParams.onNext(queryParams.value.copy(filters = filters.toSelectedFilters(),
+                                                      page = 1))
 
     fun removeFilter(filter: Query.Filter) {
         queryParams.onNext(queryParams.value.copy(filters = queryParams.value.filters.removeFilter(filter), page = 1))

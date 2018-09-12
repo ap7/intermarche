@@ -322,7 +322,6 @@ class AppModule(private val application: Application) {
     @Provides
     fun provideHomeViewModel(shoppingCart: ShoppingCart,
                              userProfile: UserProfile,
-                             accountService: AccountService,
                              storesManager: UserStoresManager,
                              prospectusRepository: ProspectusRepository,
                              ordersPlacedRepository: OrdersPlacedRepository,
@@ -334,7 +333,6 @@ class AppModule(private val application: Application) {
                              androidResources: AndroidResources): HomeViewModel {
         return HomeViewModel(shoppingCart = shoppingCart,
                              userProfile = userProfile,
-                             accountService = accountService,
                              storesManager = storesManager,
                              prospectusRepository = prospectusRepository,
                              orderPlacedRepository = ordersPlacedRepository,

@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.home.view
 
 import android.app.Activity
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.support.design.widget.Snackbar
@@ -52,7 +53,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     companion object {
         private const val REQUEST_CODE_LOCATOR = 3
 
-        fun createIntent(source: Activity) = source.intentFor<HomeActivity>()
+        fun createIntent(source: Context) = source.intentFor<HomeActivity>()
     }
 
     @Inject

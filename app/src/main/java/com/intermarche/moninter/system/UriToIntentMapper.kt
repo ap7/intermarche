@@ -1,0 +1,118 @@
+package com.intermarche.moninter.system
+
+import android.app.Activity
+import android.content.Intent
+import android.net.Uri
+import com.intermarche.moninter.BuildConfig
+import com.intermarche.moninter.domain.store.user.StorePresent
+import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ui.CallbackActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
+import com.intermarche.moninter.ui.account.management.AccountActivity
+import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
+import com.intermarche.moninter.ui.favourite.FavouriteActivity
+import com.intermarche.moninter.ui.feedback.FeedbackActivity
+import com.intermarche.moninter.ui.home.view.HomeActivity
+import com.intermarche.moninter.ui.search.view.SearchActivity
+import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
+import com.intermarche.moninter.ui.store.StoreDetailActivity
+import com.intermarche.moninter.ui.store.StoreLocatorActivity
+import com.intermarche.moninter.ui.store.StoreLocatorViewModel
+import com.intermarche.moninter.ui.store.shop.view.ShopActivity
+import com.intermarche.moninter.utils.intentFor
+import io.reactivex.Single
+import io.reactivex.SingleEmitter
+
+
+class UriToIntentMapper(private val activity: Activity,
+                        private val userStoresManager: UserStoresManager) {
+
+    companion object {
+
+        private const val HTTP_SCHEME = "http"
+        private const val HTTPS_SCHEME = "https"
+    }
+
+    fun dispatchIntent(intent: Intent) {
+        val uri = intent.data?.let { it } ?: throw IllegalArgumentException("Uri cannot be null")
+
+        val scheme = uri.scheme.toLowerCase()
+        val host = uri.host.toLowerCase()
+
+        if (scheme == BuildConfig.APP_SCHEME && uri.isHierarchical) {
+            observeDestinationIntent(uri)
+                    .subscribeOn(ItmSchedulers.computation())
+                    .subscribe(::reachActivity, ::handleError)
+        } else if ((HTTPS_SCHEME == scheme || HTTP_SCHEME == scheme)
+                && (BuildConfig.APP_HOST == host)) {
+            reachActivity(mapWebLinkIntent(uri))
+        }
+    }
+
+    private fun reachActivity(intent: Intent) {
+        activity.startActivity(intent.apply {
+            addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        })
+    }
+
+    private fun handleError(exception: Throwable) {
+        throw exception
+    }
+
+    private fun observeDestinationIntent(uri: Uri): Single<Intent> {
+        return Single.create { emitter ->
+            when {
+                uri.encodedPath.startsWith(HOME_PATH, ignoreCase = true) -> emitter.onSuccess(HomeActivity.createIntent(activity))
+                uri.encodedPath.startsWith(STORE_LOCATOR_PATH, ignoreCase = true) -> emitter.onSuccess(StoreLocatorActivity.createIntent(activity))
+                uri.encodedPath.startsWith(FEEDBACK_PATH, ignoreCase = true) -> emitter.onSuccess(FeedbackActivity.createIntent(activity))
+                uri.encodedPath.startsWith(FAVOURITE_PATH, ignoreCase = true) -> emitter.onSuccess(FavouriteActivity.createIntent(activity))
+                uri.encodedPath.startsWith(CART_PATH, ignoreCase = true) -> emitter.onSuccess(ShoppingCartActivity.createIntent(activity))
+                uri.encodedPath.startsWith(LOYALTY_PATH, ignoreCase = true) -> emitter.onSuccess(LoyaltyActivity.createIntent(activity))
+                uri.encodedPath.startsWith(ACCOUNT_PATH, ignoreCase = true) -> emitter.onSuccess(AccountActivity.createIntent(activity))
+                uri.encodedPath.startsWith(STORE_DETAIL_PATH, ignoreCase = true) -> storeDetailIntent(emitter)
+                uri.encodedPath.matches(SEARCH_PATH_PATTERN.toRegex()) -> emitter.onSuccess(searchIntent(uri))
+                uri.encodedPath.matches(SHOPS_PATH_PATTERN.toRegex()) -> emitter.onSuccess(ShopActivity.createIntent(activity, uri.lastPathSegment, null))
+                uri.encodedPath.matches(PROSPECTUS_PATH_PATTERN.toRegex()) -> emitter.onSuccess(prospectusIntent(uri))
+                else -> emitter.onSuccess(activity.intentFor<SplashScreenActivity>())
+            }
+        }
+    }
+
+    //TODO when prospectus are ready
+    private fun prospectusIntent(uri: Uri): Intent {
+        return Intent()
+    }
+
+    private fun searchIntent(uri: Uri): Intent {
+        var keyword = uri.lastPathSegment
+        val filters = mutableListOf<Int>()
+
+        if (uri.pathSegments.size > 2) {
+            keyword = uri.pathSegments[1]
+            uri.pathSegments[2].split("-").map { filters.add(it.toInt()) }
+        }
+
+        return SearchActivity.createIntent(activity, SearchActivity.DeepLinkOptions(keyword, filters))
+    }
+
+    private fun storeDetailIntent(emitter: SingleEmitter<Intent>) {
+        userStoresManager.observeStoreStatus()
+                .subscribeOn(ItmSchedulers.io())
+                .subscribe { storeStatus ->
+                    when (storeStatus) {
+                        is StorePresent -> emitter.onSuccess(StoreDetailActivity.createIntent(activity, storeStatus.store,
+                                                                                              StoreLocatorViewModel.StoreType.DRIVE))
+                        else -> emitter.onSuccess(StoreLocatorActivity.createIntent(activity))
+                    }
+                }
+    }
+
+    private fun mapWebLinkIntent(uri: Uri): Intent {
+        return when (uri.path) {
+            FEEDBACK_CALLBACK_PATH -> CallbackActivity.createIntent(activity)
+            else -> activity.intentFor<SplashScreenActivity>()
+        }
+    }
+}

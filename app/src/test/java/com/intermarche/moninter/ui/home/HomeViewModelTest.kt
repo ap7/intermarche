@@ -4,7 +4,6 @@ import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account.LoyaltyCard
-import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
@@ -73,7 +72,6 @@ class HomeViewModelTest {
     @Mock private lateinit var loyaltyRepository: LoyaltyRepository
     @Mock private lateinit var getHomeShopsUseCase: GetHomeShopsUseCase
     @Mock private lateinit var storesManager: UserStoresManager
-    @Mock private lateinit var accountService: AccountService
 
     @Before
     fun before() {
@@ -85,7 +83,6 @@ class HomeViewModelTest {
         shoppingCart = MemoryShoppingCart(listOf())
         viewModel = HomeViewModel(shoppingCart,
                                   userProfile,
-                                  accountService,
                                   storesManager,
                                   prospectusRepository,
                                   orderPlacedRepository,
@@ -423,6 +420,6 @@ class HomeViewModelTest {
 
         // Then
         testObserver.assertNoErrors()
-                    .assertValueCount(2)
+                .assertValueCount(2)
     }
 }

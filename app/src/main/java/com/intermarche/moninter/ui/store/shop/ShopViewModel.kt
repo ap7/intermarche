@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.store.shop
 
 import com.intermarche.moninter.core.update
-import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.store.shop.GetShopUseCase
@@ -15,7 +14,6 @@ import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Observable
 import io.reactivex.Scheduler
-import java.util.Locale
 
 class ShopViewModel(private val getShopUseCase: GetShopUseCase,
                     private val shoppingCart: ShoppingCart,
@@ -24,7 +22,7 @@ class ShopViewModel(private val getShopUseCase: GetShopUseCase,
     private val retry = PublishRelay.create<Unit>()
 
     fun observeShop(shopId: String,
-                    imageUrl: String,
+                    imageUrl: String?,
                     scheduler: Scheduler = ItmSchedulers.io()): Observable<State<Shop>> {
         return getShopUseCase.execute(shopId, imageUrl)
                 .toObservable()

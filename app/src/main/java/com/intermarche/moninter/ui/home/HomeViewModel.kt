@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.home
 
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
-import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
@@ -42,7 +41,6 @@ import org.threeten.bp.ZonedDateTime
 
 class HomeViewModel(private val shoppingCart: ShoppingCart,
                     private val userProfile: UserProfile,
-                    private val accountService: AccountService,
                     private val storesManager: UserStoresManager,
                     private val prospectusRepository: ProspectusRepository,
                     private val orderPlacedRepository: OrdersPlacedRepository,

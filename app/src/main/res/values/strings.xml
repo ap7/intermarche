@@ -84,8 +84,11 @@
     <string name="account_prefs_cellphone_hint">N° de mobile</string>
 
     <string name="account_title">Mon compte</string>
+    <string name="account_deeplink_title">Mon compte</string>
     <string name="account_welcome_msg">Bonjour et bienvenue</string>
 
+
+    <string name="app_entry_deeplink_title">Intermarché</string>
     <!-- Preferences -->
     <string name="preferences_title">Mes préférences</string>
     <string name="preferences_subtitle">Pour être contacté où vous voulez, quand vous voulez. Et pour personnaliser votre application.</string>
@@ -242,6 +245,7 @@
     <string name="error_not_authorized">Oups! Il semblerait que vous soyez déconnecté, essayez de vous reconnecter</string>
 
     <string name="favourite_title">Mes produits habituels</string>
+    <string name="favourite_deeplink_title">Mes produits habituels</string>
 
     <!-- Home -->
     <string name="home_hello_title">Bonjour %s</string>
@@ -275,6 +279,7 @@
     <string name="home_loyalty_percentage_format">%d%%</string>
 
     <string name="home_no_loyalty_desc">Profitez tout de suite des avantages fidélité en créant ou renseignant une carte.</string>
+    <string name="home_deeplink_title">Accueil</string>
 
     <string name="refresh_data_failed">Impossible de mettre à jour les données</string>
 
@@ -286,8 +291,7 @@
     <string name="loyalty_bonus_description">Mon bonus +%1$d%% de %2$s</string>
     <string name="loyalty_bonus_title_ok">%s de bonus</string>
     <string name="loyalty_bonus_title_nok">%s de bonus à saisir</string>
-    <string name="loyalty_visits_description_success">vous bénéficiez de +%d%% tous les jours en avantage carte sur les fruits, les légumes et les produits Bio de nos marques</string>
-    <string name="loyalty_visits_title">Ce mois-ci, encore %1$d visites</string>
+    <string name="loyalty_deeplink_title">Ma fidélité</string>
     <string name="loyalty_delete_warning">Attention</string>
     <string name="loyalty_delete_1">Vous êtes sur le point de dissocier votre carte de fidélité de votre compte Intermarché. Elle ne sera donc plus utilisable en ligne.</string>
     <string name="loyalty_delete_2">Vous pourrez néanmoins continuer à profiter des avantages en magasin et à recevoir les offres et informations Fidélité.</string>
@@ -343,6 +347,8 @@
     <string name="loyalty_tos_title">Conditions générales d\'utilisation</string>
     <string name="loyalty_tos_error">Nous sommes désolés, nous n\'avons pas pu afficher l\'information.</string>
     <string name="loyalty_tos_error_retry">@string/retry</string>
+    <string name="loyalty_visits_description_success">vous bénéficiez de +%d%% tous les jours en avantage carte sur les fruits, les légumes et les produits Bio de nos marques</string>
+    <string name="loyalty_visits_title">Ce mois-ci, encore %1$d visites</string>
 
     <string name="menu_action_sopping_cart">Panier</string>
 
@@ -656,6 +662,7 @@
     <string name="store_locator_cell_closed_msg">Fermé</string>
     <string name="store_locator_cell_detail">%1$s • %2$s</string>
     <string name="store_locator_cell_open_till_msg">Ouvert jusqu\'à %s</string>
+    <string name="store_locator_deeplink_title">Magasins</string>
     <string name="store_locator_drive">@string/store_access_mode_drive</string>
     <string name="store_locator_drive_24">@string/store_access_mode_drive24</string>
     <string name="store_locator_pickup">@string/store_access_mode_pickup</string>
@@ -716,12 +723,18 @@
     <string name="shopping_cart_authentication_cart_changed_title">@string/information</string>
     <string name="shopping_cart_authentication_store_changed_msg">Voilà, vous êtes maintenant identifié. Vous avez changé de magasin et votre panier a été recalculé.</string>
     <string name="shopping_cart_authentication_store_changed_title">@string/information</string>
+    <string name="shopping_cart_cancel_deletion_action">@string/cancel</string>
+    <string name="shopping_cart_cancel_deletion_message">Le produit a été supprimé de votre Panier</string>
     <string name="shopping_cart_cumbersome_products_deleted">Vos produits volumineux ont été retirés. Nous vous invitons à vérifier votre panier.</string>
-    <string name="shopping_cart_title">Panier</string>
-    <string name="shopping_cart_menu_empty">Vider le Panier</string>
+    <string name="shopping_cart_deeplink_title">Panier</string>
+    <string name="shopping_cart_dialog_empty_title">@string/shopping_cart_menu_empty</string>
+    <string name="shopping_cart_dialog_empty_message">Êtes-vous certain de vouloir supprimer tous les produits de votre Panier\u00a0?</string>
+    <string name="shopping_cart_dialog_empty_action_delete">@string/delete</string>
+    <string name="shopping_cart_dialog_empty_action_cancel">@string/cancel</string>
     <string name="shopping_cart_empty_title">Votre panier est vide</string>
     <string name="shopping_cart_empty_message">Et si vous commenciez par faire un tour du côté de vos produits habituels\u00a0?</string>
     <string name="shopping_cart_empty_action_label">Mes produits habituels</string>
+    <string name="shopping_cart_footer_validate_action">@string/validate</string>
     <string name="shopping_cart_list_header_available">%1$s (%2$d)</string>
     <string name="shopping_cart_list_header_unavailable">Produits indisponibles (%d)</string>
     <string name="shopping_cart_list_accepts_substitution">J\'autorise le remplacement (%d)</string>
@@ -730,22 +743,18 @@
     <string name="shopping_cart_list_unavailable_message">Ce produit n\'est plus disponible</string>
     <string name="shopping_cart_list_unavailable_delete">@string/delete</string>
     <string name="shopping_cart_list_unavailable_replace">@string/replace</string>
-    <string name="shopping_cart_dialog_empty_title">@string/shopping_cart_menu_empty</string>
-    <string name="shopping_cart_dialog_empty_message">Êtes-vous certain de vouloir supprimer tous les produits de votre Panier\u00a0?</string>
-    <string name="shopping_cart_dialog_empty_action_delete">@string/delete</string>
-    <string name="shopping_cart_dialog_empty_action_cancel">@string/cancel</string>
-    <string name="shopping_cart_cancel_deletion_message">Le produit a été supprimé de votre Panier</string>
-    <string name="shopping_cart_cancel_deletion_action">@string/cancel</string>
-    <string name="shopping_cart_footer_validate_action">@string/validate</string>
+    <string name="shopping_cart_no_options_warning_dialog_msg">Pas d\'options de livraison disponibles</string>
+    <string name="shopping_cart_menu_empty">Vider le Panier</string>
+    <string name="shopping_cart_summary_empty">Panier</string>
+    <string name="shopping_cart_title">Panier</string>
     <string name="shopping_cart_validation_warning_dialog_title">Attention</string>
     <string name="shopping_cart_validation_warning_dialog_msg">Le minimum de commande pour ce point de vente est de %s</string>
-    <string name="shopping_cart_no_options_warning_dialog_msg">Pas d\'options de livraison disponibles</string>
+
     <plurals name="shopping_cart_item_count">
         <item quantity="zero">%d article</item>
         <item quantity="one">%d article</item>
         <item quantity="other">%d articles</item>
     </plurals>
-    <string name="shopping_cart_summary_empty">Panier</string>
 
     <string name="shopping_cart_add_bundle_dialog_message">Pour profiter de %1$s de réduction, achetez ce produit par lot de %2$s.</string>
     <string name="shopping_cart_add_bundle_dialog_button_yes">@string/yes</string>

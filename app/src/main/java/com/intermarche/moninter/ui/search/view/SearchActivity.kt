@@ -1,8 +1,10 @@
 package com.intermarche.moninter.ui.search.view
 
 import android.app.Activity
+import android.content.Intent
 import android.databinding.DataBindingUtil
 import android.os.Bundle
+import android.os.Parcelable
 import android.support.design.widget.Snackbar
 import android.support.v7.app.AlertDialog
 import android.support.v7.widget.SearchView
@@ -54,19 +56,34 @@ import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.subjects.BehaviorSubject
+import kotlinx.android.parcel.Parcelize
 import kotlinx.android.synthetic.main.search_activity.*
 import kotlinx.android.synthetic.main.search_sort.*
 import timber.log.Timber
 import javax.inject.Inject
 
 
-class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES, useNavigableCoordinatorLayout = false), ProductListViewManager.Callbacks, OnDialogInteractionListener, Listener {
+class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
+                                         useNavigableCoordinatorLayout = false),
+        ProductListViewManager.Callbacks, OnDialogInteractionListener, Listener {
+
     companion object {
         fun createIntent(source: Activity) = source.intentFor<SearchActivity>()
+
+        fun createIntent(source: Activity, options: DeepLinkOptions): Intent {
+            return createIntent(source).apply {
+                putExtra(PARAM_SEARCH_DEEP_LINK_OPTIONS, options)
+            }
+        }
+
+        private const val PARAM_SEARCH_DEEP_LINK_OPTIONS = "PARAM_SEARCH_DEEP_LINK_OPTIONS"
 
         const val ARG_IS_SEARCH_MODE = "ARG_IS_SEARCH_MODE"
         const val ARG_CURRENT_TERMS = "ARG_CURRENT_TERMS"
     }
+
+    @Parcelize
+    data class DeepLinkOptions(val keyword: String, val filters: List<Int>) : Parcelable
 
     @Inject override lateinit var tagManager: TagManager
     @Inject lateinit var viewModel: SearchViewModel
@@ -141,10 +158,32 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
         searchButton.setOnClickListener { setSearchMode() }
 
-        if (savedInstanceState?.getBoolean(ARG_IS_SEARCH_MODE, true) != false) {
-            setSearchMode()
+        setUpDisplayMode(savedInstanceState)
+    }
+
+    private fun setUpDisplayMode(savedInstanceState: Bundle?) {
+
+        if (savedInstanceState != null &&
+                !savedInstanceState.getBoolean(ARG_IS_SEARCH_MODE, true)) {
+            isSearchMode = false
+            searchTerms = savedInstanceState.getString(ARG_CURRENT_TERMS)
+            setResultsMode(searchTerms)
         } else {
-            setResultsMode(savedInstanceState.getString(ARG_CURRENT_TERMS))
+            val options = intent.extras?.getParcelable<DeepLinkOptions>(PARAM_SEARCH_DEEP_LINK_OPTIONS)
+            options?.let { setDeepLinkedMode(it) } ?: setSearchMode()
+        }
+
+    }
+
+    private fun setDeepLinkedMode(options: DeepLinkOptions) {
+        if (options.filters.isEmpty()) {
+            setResultsMode(options.keyword)
+        } else {
+            disposables += viewModel.observeFiltersForQuery(options.keyword, options.filters)
+                    .observeOn(ItmSchedulers.mainThread())
+                    .subscribe { filters ->
+                        setResultsMode(options.keyword, filters)
+                    }
         }
     }
 
@@ -250,22 +289,32 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         completionLayout.show(true)
     }
 
-    private fun setResultsMode(currentTerms: String, forceReload: Boolean = true) {
+    /* *********************************************
+     * Results mode
+     * *********************************************/
+
+    private fun setResultsMode(currentTerms: String,
+                               filters: List<Query.Filter>? = null,
+                               forceReload: Boolean = true) {
+        if (forceReload || currentTerms != searchTerms) {
+            productListViewManager.clearData()
+            viewModel.setSearchQuery(currentTerms, filters)
+        }
+        isSearchMode = false
+        searchTerms = currentTerms
+
+        updateResultsModeUi(currentTerms)
+    }
+
+    private fun updateResultsModeUi(currentTerms: String) {
         completionLayout.go()
         currentFocus?.windowToken?.let { inputMethodManager.hideSoftInputFromWindow(it, 0) }
         searchView.clearFocus()
-        if (forceReload || currentTerms != searchTerms) {
-            productListViewManager.clearData()
-            viewModel.setSearchQuery(currentTerms)
-        }
         searchTermsView.text = "\"$currentTerms\""
         searchView.go()
         searchTermsView.show()
         shoppingCartView.show()
         searchButton.show()
-        isSearchMode = false
-
-        searchTerms = currentTerms
     }
 
     /* ***************** */

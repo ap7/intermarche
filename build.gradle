@@ -3,7 +3,7 @@
 buildscript {
     apply from: 'gradle/itm-nexus.gradle' // Load user (or CI) config for nexus
 
-    ext.kotlin_version = '1.2.51'
+    ext.kotlin_version = '1.2.70'
     ext.dynatrace_version = "7.1.9.2321"
 
     repositories {
@@ -78,7 +78,7 @@ ext {
     plexus_utils_version = "1.5.15"
     retrofit_version = "2.3.0"
     robolectric_version = "3.5.1"
-    room_version = "1.0.0"
+    room_version = "1.1.1"
     rxandroid_version = "2.0.1"
     rxjava_version = "2.1.0"
     rxrelay_version = "2.0.0"

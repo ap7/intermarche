@@ -442,6 +442,7 @@ class CheckoutViewModelTest {
     @Test
     fun should_create_order_summary_ui_model() {
         //given
+        //Store
         val myStore = store.copy(
                 tradeNameLabel = "Intermarché Bastille",
                 address = store.address.copy(
@@ -450,22 +451,13 @@ class CheckoutViewModelTest {
                         postCode = null
                 )
         )
-
-        /*
-         * Store
-         */
         given(storesManager.getStoreOrError()).willReturn(Single.just(myStore))
 
-        /**
-         * Cart
-         */
+        //Cart
         val shoppingCartSummary = ShoppingCartSummary(45.0, 14)
-
         val viewModel = checkoutViewModel(shoppingCartSummary = shoppingCartSummary)
-        /**
-         * Slot
-         */
 
+        //Slot
         viewModel.form.pickedSlot = TimeSlotInfo(method = DRIVE,
                                                  timeSlot = deliveryMethodsData.slot11.copy(
                                                          start = ZonedDateTime.of(LocalDateTime.of(2018,
@@ -476,14 +468,10 @@ class CheckoutViewModelTest {
                                                                                   ZONE_ID_PARIS)),
                                                  fees = listOf())
 
-        /**
-         * Payment
-         */
+        //Payment
         viewModel.form.paymentMethod = UiPaymentOption(label = "Paiement à la borne",
                                                        value = deliveryMethodsData.payment.copy(type = PaymentOption.Type.TERMINAL))
-
         viewModel.form.pickedDeliveryMethod = deliveryMethodsData.drive24Option
-
         viewModel.orderRecapWithCartItemSnap = OrderRecapWithCartItemSnap("123", shoppingCart.getItems().toList())//TODO CARTITEM
 
         //then
@@ -499,8 +487,16 @@ class CheckoutViewModelTest {
                     assertThat(it.accesModeImageRes).isEqualTo(R.drawable.ic_drive)
                     assertThat(it.storeLabel).isEqualTo("Intermarché Bastille")
                     assertThat(it.paymentOptionLabel).isEqualTo("Paiement à la borne")
+                            //TagInfos
+                    assertThat(it.cartItemCount).isEqualTo(14)
+                    assertThat(it.totalFees).isEqualTo(0.0)
+                    assertThat(it.totalPayable).isEqualTo(45.00)
+                    assertThat(it.orderRecapWithCartItemSnap).isEqualTo(viewModel.orderRecapWithCartItemSnap)
+                   //Test toOrderPlacement (Extension method)
                 }
     }
+
+
 
     @Test
     fun should_create_payment_summary_ui_model() {

@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.checkout
 
+import android.support.annotation.VisibleForTesting
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.fullAddress

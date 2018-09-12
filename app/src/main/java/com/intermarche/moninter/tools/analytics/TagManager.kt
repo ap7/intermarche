@@ -102,31 +102,32 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
     fun sendUserActiveStore() = withBatch { currentActiveStore() }
     fun sendUserChoseAStore() = withBatch { userChoseAStore() }
 
-    fun logOrderRecap(timeslotInfo: TimeSlotInfo) {
+    fun logOrderRecap(timeSlotInfo: TimeSlotInfo, cartTotalQuantity: Int, totalPrice: Double, orderId: String) {
         withAT {
-            orderRecap(timeslotInfo.timeSlot.start.toLocalDate(),
-                       timeslotInfo.timeSlot.start.toLocalTime(),
-                       timeslotInfo.timeSlot.end.toLocalTime())
+            orderRecap(timeSlotInfo = timeSlotInfo,
+                       orderId = orderId,
+                       cartTotalQuantity = cartTotalQuantity,
+                       totalPrice = totalPrice
+
+            )
         }
 
         withBatch {
-            orderRecap(timeslotInfo.timeSlot.start.toLocalDate(),
-                       timeslotInfo.timeSlot.start.toLocalTime())
+            orderRecap(timeSlotInfo.timeSlot.start.toLocalDate(),
+                       timeSlotInfo.timeSlot.start.toLocalTime())
         }
     }
 
-fun sendOrderRecapv2(timeslotInfo: TimeSlotInfo, orderId: String, orderPlacement: OrderPlacement,shippingFees:Double, cartItems: List<Item>, totalPrice: Double) {
-    withAT{
-        orderRecapV2(deliveryDate = timeslotInfo.timeSlot.start.toLocalDate(),
-                     timeSlotStart = timeslotInfo.timeSlot.start.toLocalTime(),
-                     timeSlotEnd = timeslotInfo.timeSlot.end.toLocalTime(),
-                     orderId = orderId,
-                     orderPlacement = orderPlacement,
-                     shippingFees = shippingFees,
-                     cartItems = cartItems,
-                     totalPrice = totalPrice)
+    fun sendOrderConfirmation(timeSlotInfo: TimeSlotInfo, orderId: String, orderPlacement: OrderPlacement, shippingFees: Double, cartItems: List<Item>, totalPrice: Double) {
+        withAT {
+            orderConfirmation(timeSlotInfo = timeSlotInfo,
+                              orderId = orderId,
+                              orderPlacement = orderPlacement,
+                              shippingFees = shippingFees,
+                              cartItems = cartItems,
+                              totalPrice = totalPrice)
+        }
     }
-}
 
 
     fun sendShopVisited(shopName: String) = withBatch { shopVisited(shopName) }
@@ -180,6 +181,7 @@ fun sendOrderRecapv2(timeslotInfo: TimeSlotInfo, orderId: String, orderPlacement
     fun sendPlaceOrderWithPayment() {
         withAT { placeOrderWithPayment() }
     }
+
     fun sendSavedBillingAddress() = withBatch { saveBillingAddress() }
 
     fun sendSavedShippingAddress() = withBatch { saveShippingAddress() }
@@ -228,13 +230,15 @@ fun sendOrderRecapv2(timeslotInfo: TimeSlotInfo, orderId: String, orderPlacement
 
     fun sendShippingAddressSelectionView() = withAT { shippingAddressSelection() }
 
-    fun sendPaymentView(timeSlotInfo: TimeSlotInfo, isFollowingOrder: Boolean?) = withAT { paymentView(
-            deliveryDate = timeSlotInfo.timeSlot.start.toLocalDate(),
-            startTimeSlot = timeSlotInfo.timeSlot.start.toLocalTime(),
-            endTimeSlot = timeSlotInfo.timeSlot.end.toLocalTime(),
-            pickupMode = timeSlotInfo.method,
-            isFollowingOrder = isFollowingOrder ?: false
-    ) }
+    fun sendPaymentView(timeSlotInfo: TimeSlotInfo, isFollowingOrder: Boolean?) = withAT {
+        paymentView(
+                deliveryDate = timeSlotInfo.timeSlot.start.toLocalDate(),
+                startTimeSlot = timeSlotInfo.timeSlot.start.toLocalTime(),
+                endTimeSlot = timeSlotInfo.timeSlot.end.toLocalTime(),
+                pickupMode = timeSlotInfo.method,
+                isFollowingOrder = isFollowingOrder ?: false
+        )
+    }
 
     fun sendEditBillingAddressView() = withAT { editBillingAddress() }
 
@@ -245,7 +249,7 @@ fun sendOrderRecapv2(timeslotInfo: TimeSlotInfo, orderId: String, orderPlacement
         val countDistinctItems = cartSummary.itemCount
         val hasSubstitutableItem = cartItems.any { it.acceptsSubstitution }
         val price = cartSummary.price
-        enterCheckout(price, totalQuantityProducts, countDistinctItems, hasSubstitutableItem)
+        enterCheckout(price, totalQuantityProducts, countDistinctItems, hasSubstitutableItem, cartItems)
     }
 
     fun sendShowTimeSlotsFromCheckout(deliveryMethod: DeliveryMethod) = withAT { showTimeSlots(deliveryMethod) }
@@ -260,7 +264,7 @@ fun sendOrderRecapv2(timeslotInfo: TimeSlotInfo, orderId: String, orderPlacement
         checkoutModeAndSlots(timeslotInfo.timeSlot.start.toLocalDate(), timeslotInfo.timeSlot.start.toLocalTime(), timeslotInfo.timeSlot.end.toLocalTime(), timeslotInfo.method)
     }
 
-    fun sendItineraryToStore(storeId:String) = withAT {
+    fun sendItineraryToStore(storeId: String) = withAT {
         itineraryToStore(storeId)
     }
 }

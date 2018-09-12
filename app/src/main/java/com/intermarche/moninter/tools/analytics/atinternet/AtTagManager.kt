@@ -19,6 +19,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOpti
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.DELIVERY
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.TERMINAL
 import com.intermarche.moninter.tools.analytics.TagContext
+import com.intermarche.moninter.ui.checkout.TimeSlotInfo
 import com.intermarche.moninter.utils.PriceFormatter
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime
@@ -424,18 +425,6 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
             )
     )
 
-    /**
-     * Ref#125
-     */
-    fun orderRecap(deliveryDate: LocalDate, timeSlotStart: LocalTime, timeSlotEnd: LocalTime) = screen(
-            name = "recapitulatif",
-            level2 = 6,
-            screenVars = listOf(tagContext.pdvId ?: "",
-                                tagContext.pdvName ?: "",
-                                tagContext.pdvZipCode ?: "",
-                                deliveryDate.toAtDate(),
-                                formatTimeSlot(timeSlotStart, timeSlotEnd))
-    )
 
     /**
      * Ref#225
@@ -446,21 +435,36 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
             chapter1 = "paiement"
     )
 
+    /**
+     * Ref#229 replacing #125
+     */
+    fun orderRecap(timeSlotInfo: TimeSlotInfo, orderId: String, totalPrice: Double, cartTotalQuantity: Int) = screen(
+            name = "recapitulatif_achat",
+            chapter1 = "confirmation_achat",
+            level2 = 6,
+            screenVars = listOf(tagContext.pdvId ?: "",
+                                tagContext.pdvName ?: "",
+                                tagContext.pdvZipCode ?: "",
+                                timeSlotInfo.timeSlot.start.toLocalDate().toAtDate(),
+                                formatTimeSlot(timeSlotInfo.timeSlot.start.toLocalTime(), timeSlotInfo.timeSlot.end.toLocalTime()),
+                                timeSlotInfo.method.toATPickupMode(),
+                                totalPrice.toString(),
+                                cartTotalQuantity.toString(),
+                                orderId)
+    )
 
     /**
      * Ref#226,Ref#227,Ref#228
      */
-    fun orderRecapV2(deliveryDate: LocalDate,
-                     timeSlotStart: LocalTime,
-                     timeSlotEnd: LocalTime,
-                     orderId: String,
-                     orderPlacement: OrderPlacement,
-                     shippingFees: Double,
-                     cartItems: List<Item>,
-                     totalPrice: Double
+    fun orderConfirmation(timeSlotInfo: TimeSlotInfo,
+                          orderId: String,
+                          orderPlacement: OrderPlacement,
+                          shippingFees: Double,
+                          cartItems: List<Item>,
+                          totalPrice: Double
     ) {
-        val timeSlot = formatTimeSlot(timeSlotStart, timeSlotEnd)
-        val atPickupMode = getAtDeliveryMethod(orderPlacement.deliveryMethod)
+        val timeSlot = formatTimeSlot(timeSlotInfo.timeSlot.start.toLocalTime(), timeSlotInfo.timeSlot.end.toLocalTime())
+        val atPickupMode = timeSlotInfo.method.toATPickupMode()
         sender.sendOrder(
                 name = "confirmation_achat",
                 level2 = 6,
@@ -468,7 +472,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
                 appVars = defaultCustomVarApps,
                 screenVars = listOf(tagContext.pdvId ?: "",
                                     tagContext.pdvZipCode ?: "",
-                                    dateFormatter.format(deliveryDate),
+                                    timeSlotInfo.timeSlot.start.toLocalDate().toAtDate(),
                                     timeSlot,
                                     atPickupMode,
                                     (orderPlacement.smsInfos?.optin ?: false).toAtBoolean(),
@@ -498,20 +502,24 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
     )
 
     /**
-     * Ref#214
+     * Ref#214_#215
      */
-    fun enterCheckout(cartAmount: Double, totalQuantityCount: Int, distinctProducts: Int, wasSubstitution: Boolean) = screen(
+    fun enterCheckout(cartAmount: Double, totalQuantityCount: Int, distinctProducts: Int, wasSubstitution: Boolean, cartItems: List<Item>) = sender.sendCart(
             level2 = 6,
+            eCommerceProduct = null,
+            chapter1 = null,
+            chapter2 = null,
+            chapter3 = null,
             name = "debut_tunnel_achat",
+            appVars = defaultCustomVarApps,
             screenVars = listOf(
                     tagContext.pdvId ?: "",
                     tagContext.pdvZipCode ?: "",
                     PriceFormatter.format(Locale.FRANCE, cartAmount),
                     totalQuantityCount.toString(),
                     distinctProducts.toString(),
-                    wasSubstitution.toAtBoolean())
-
-    )
+                    wasSubstitution.toAtBoolean()),
+            cartItems = cartItems)
 
 
     /**

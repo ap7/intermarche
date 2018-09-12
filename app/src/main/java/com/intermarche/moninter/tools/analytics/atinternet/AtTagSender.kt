@@ -8,6 +8,7 @@ import com.atinternet.tracker.Gesture
 import com.atinternet.tracker.Order
 import com.atinternet.tracker.SetConfigCallback
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.product.price
 
 class AtTagSender {
 
@@ -18,6 +19,48 @@ class AtTagSender {
     //================================================
 
     fun sendScreen(name: String, level2: Int, screenVars: List<String>, appVars: List<String>, eCommerceProduct: ATECommerceProduct? = null, chapter1: String? = null, chapter2: String? = null, chapter3: String? = null) {
+        val screen = buildScreen(name = name, level2 = level2, screenVars = screenVars, appVars = appVars, eCommerceProduct = eCommerceProduct, chapter1 = chapter1, chapter2 = chapter2, chapter3 = chapter3)
+        screen.sendView()
+    }
+
+    fun sendOrder(name: String, level2: Int, screenVars: List<String>, appVars: List<String>, chapter1: String? = null, chapter2: String? = null, chapter3: String? = null,
+                  orderId: String,
+                  totalPrice: Double,
+                  paymentMethod: Int,
+                  shippingFees: Double,
+                  deliveryMethod: String,
+                  orderVarApps: List<String>,
+                  cartItems: Collection<Item>) {
+
+        val screen = buildScreen(name = name, level2 = level2, screenVars = screenVars, appVars = appVars, chapter1 = chapter1, chapter2 = chapter2, chapter3 = chapter3)
+        screen.setCart(buildCart(cartItems))
+        buildOrder(orderId = orderId, totalPrice = totalPrice, paymentMethod = paymentMethod, shippingFees = shippingFees, deliveryMethod = deliveryMethod, orderVarApps = orderVarApps)
+        tracker.dispatch()
+    }
+
+    fun sendCart(name: String, level2: Int, screenVars: List<String>, appVars: List<String>, eCommerceProduct: ATECommerceProduct?, chapter1: String?, chapter2: String?, chapter3: String?, cartItems: Collection<Item>) {
+        val screen = buildScreen(name = name, level2 = level2, screenVars = screenVars, appVars = appVars, eCommerceProduct = eCommerceProduct, chapter1 = chapter1, chapter2 = chapter2, chapter3 = chapter3)
+        screen.setCart(buildCart(cartItems))
+        screen.sendView()
+    }
+
+
+    fun sendTouch(name: String, level2: Int, chapter1: String? = null, chapter2: String? = null, chapter3: String? = null) {
+        buildGesture(name, level2, chapter1, chapter2, chapter3)
+                .sendTouch()
+    }
+
+    fun sendNavigation(name: String, level2: Int, chapter1: String? = null, chapter2: String? = null, chapter3: String? = null) {
+        buildGesture(name, level2, chapter1, chapter2, chapter3)
+                .sendNavigation()
+    }
+
+    fun sendExit(name: String, level2: Int, chapter1: String? = null, chapter2: String? = null, chapter3: String? = null) {
+        buildGesture(name, level2, chapter1, chapter2, chapter3)
+                .sendExit()
+    }
+
+    private fun buildScreen(name: String, level2: Int, screenVars: List<String>, appVars: List<String>, eCommerceProduct: ATECommerceProduct? = null, chapter1: String? = null, chapter2: String? = null, chapter3: String? = null): com.atinternet.tracker.Screen {
         val screen = tracker.Screens()
                 .add(name)
                 .setLevel2(level2)
@@ -41,56 +84,6 @@ class AtTagSender {
                 this.level5 = it.level5
                 this.level6 = it.level6
             }
-        }
-
-        screen.sendView()
-    }
-
-    fun sendOrder(name: String, level2: Int, screenVars: List<String>, appVars: List<String>, chapter1: String? = null, chapter2: String? = null, chapter3: String? = null,
-                  orderId: String,
-                  totalPrice: Double,
-                  paymentMethod: Int,
-                  shippingFees: Double,
-                  deliveryMethod: String,
-                  orderVarApps: List<String>,
-                  cartItems: Collection<Item>) {
-
-        val screen = buildScreen(name = name, level2 = level2, screenVars = screenVars, appVars = appVars, chapter1 = chapter1, chapter2 = chapter2, chapter3 = chapter3)
-        screen.setCart(buildCart(cartItems))
-        buildOrder(orderId = orderId, totalPrice = totalPrice, paymentMethod = paymentMethod, shippingFees = shippingFees, deliveryMethod = deliveryMethod, orderVarApps = orderVarApps)
-        tracker.dispatch()
-    }
-
-
-    fun sendTouch(name: String, level2: Int, chapter1: String? = null, chapter2: String? = null, chapter3: String? = null) {
-        buildGesture(name, level2, chapter1, chapter2, chapter3)
-                .sendTouch()
-    }
-
-    fun sendNavigation(name: String, level2: Int, chapter1: String? = null, chapter2: String? = null, chapter3: String? = null) {
-        buildGesture(name, level2, chapter1, chapter2, chapter3)
-                .sendNavigation()
-    }
-
-    fun sendExit(name: String, level2: Int, chapter1: String? = null, chapter2: String? = null, chapter3: String? = null) {
-        buildGesture(name, level2, chapter1, chapter2, chapter3)
-                .sendExit()
-    }
-
-    private fun buildScreen(name: String, level2: Int, screenVars: List<String>, appVars: List<String>, chapter1: String? = null, chapter2: String? = null, chapter3: String? = null): com.atinternet.tracker.Screen {
-        val screen = tracker.Screens()
-                .add(name)
-                .setLevel2(level2)
-                .setChapter1(chapter1)
-                .setChapter2(chapter2)
-                .setChapter3(chapter3)
-
-        appVars.forEachIndexed { index, elt ->
-            screen.CustomVars().add(index + 1, elt, App)
-        }
-
-        screenVars.forEachIndexed { index, elt ->
-            screen.CustomVars().add(index + 1, elt, Screen)
         }
 
         return screen
@@ -129,7 +122,7 @@ class AtTagSender {
                     .setCategory2("${item.product.shelveId}[]")//TODO add shelveName into brackets
                     .setCategory3("${item.product.familyId}[]")//TODO add familyName into brackets
                     .setQuantity(item.quantityIncrementCount)
-                    .setUnitPriceTaxIncluded(item.product.pricePerUnit)
+                    .setUnitPriceTaxIncluded(item.product.price)
 
             atCart.Products().add(atProduct)
 

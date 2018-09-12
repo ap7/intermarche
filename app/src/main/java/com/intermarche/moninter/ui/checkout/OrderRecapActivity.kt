@@ -74,14 +74,17 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
                                location = orderSummary.store.fullAddress)
         }
         viewModel.form.pickedSlot?.let {
-            tagManager.logOrderRecap(it)
+            tagManager.logOrderRecap(timeSlotInfo = it,
+                                     orderId = orderSummary.orderRecapWithCartItemSnap.orderId,
+                                     totalPrice = orderSummary.totalPayable,
+                                     cartTotalQuantity = orderSummary.cartItemCount)
 
-            tagManager.sendOrderRecapv2(it,
-                                        orderId = orderSummary.orderRecapWithCartItemSnap.orderId,
-                                        orderPlacement = orderSummary.orderPlacement,
-                                        shippingFees = orderSummary.totalFees,
-                                        cartItems = orderSummary.orderRecapWithCartItemSnap.cartItemsSnap,
-                                        totalPrice = orderSummary.totalPayable)
+            tagManager.sendOrderConfirmation(it,
+                                             orderId = orderSummary.orderRecapWithCartItemSnap.orderId,
+                                             orderPlacement = orderSummary.orderPlacement,
+                                             shippingFees = orderSummary.totalFees,
+                                             cartItems = orderSummary.orderRecapWithCartItemSnap.cartItemsSnap,
+                                             totalPrice = orderSummary.totalPayable)
 
         }
     }

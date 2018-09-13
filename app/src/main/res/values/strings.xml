@@ -536,7 +536,7 @@
 
     <string name="signup_create_account_cta">Créer un compte</string>
     <string name="signup_terms_of_service">En créant mon compte, je confirme avoir plus de 18 ans et j\'accepte &lt;a
-        href="https://www.intermarche.com/home/conditions-generales.html">les conditions générales d\'utilisation&lt;/a> du service.</string>
+        href="https://www.intermarche.com/home/mentions-legales.html">les conditions générales d\'utilisation&lt;/a> du service.</string>
 
     <string name="signup_account_creation_header">Créez votre compte en moins de 2 minutes\u00a0! Choisissez d’abord vos informations de connexion.</string>
     <string name="signup_action_later">Plus tard</string>

@@ -3,11 +3,10 @@ package com.intermarche.moninter.ui.product.shelves.view
 import android.app.Activity
 import android.os.Bundle
 import android.view.View
-import com.intermarche.moninter.R
+import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.product.families.view.ProductFamiliesActivity
 import com.intermarche.moninter.ui.product.shelves.ProductShelvesViewModel

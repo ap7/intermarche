@@ -5,11 +5,10 @@ import android.os.Bundle
 import android.support.design.widget.Snackbar
 import android.support.v7.app.AlertDialog
 import android.view.Menu
-import com.intermarche.moninter.R
+import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.ui.checkout.payment.PaymentActivity
 import com.intermarche.moninter.ui.checkout.shipping.CheckoutRecapShippingFragment
 import com.intermarche.moninter.ui.showAlertDialog
@@ -57,7 +56,7 @@ class CheckoutRecapActivity : CheckoutFlowActivity(R.layout.checkout_recap_activ
         }
 
         viewModel.form.pickedSlot?.let {
-            tagManager.sendCheckoutDeliveryAndSlot(it)
+            tagManager.sendCheckoutDeliveryAndSlot(it.method, it.timeSlot)
         }
     }
 

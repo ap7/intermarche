@@ -14,7 +14,6 @@ import android.support.annotation.StringRes
 import android.support.v4.content.ContextCompat
 import android.util.Base64
 import android.view.View
-import com.intermarche.moninter.R
 import com.intermarche.moninter.core.fullStoreName
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
@@ -27,6 +26,7 @@ import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.isPhysical
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.ItmSchedulers.io
 import com.intermarche.moninter.ext.rx.ItmSchedulers.mainThread

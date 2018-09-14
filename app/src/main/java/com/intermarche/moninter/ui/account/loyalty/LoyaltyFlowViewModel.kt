@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.account.loyalty
 
 import com.google.android.gms.vision.barcode.Barcode
+import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
@@ -11,7 +12,6 @@ import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.CREATION
 import com.intermarche.moninter.ui.account.signup.FullFormModel

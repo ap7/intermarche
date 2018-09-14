@@ -6,11 +6,10 @@ import android.support.v7.app.AlertDialog
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
-import com.intermarche.moninter.R
+import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.ui.home.view.HomeActivity
 import com.intermarche.moninter.ui.shared.views.StoreInfoViewManager
 import com.intermarche.moninter.ui.shared.views.form.Field.EmailField

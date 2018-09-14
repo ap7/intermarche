@@ -1,10 +1,9 @@
-package com.intermarche.moninter.tools.analytics.batch
+package com.intermarche.moninter.data.analytics.batch
 
-import com.intermarche.moninter.tools.analytics.TagContext
+import com.intermarche.moninter.data.analytics.TagContext
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime
 import timber.log.Timber
-import java.util.Date
 
 class BatchTagManager(private val sender: BatchTagSender, private val tagContext: TagContext) {
 

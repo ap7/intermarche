@@ -3,8 +3,7 @@ package com.intermarche.moninter.ui.account.signup
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
-import com.intermarche.moninter.R
-import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.ui.home.view.HomeActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector

@@ -7,11 +7,10 @@ import android.os.Bundle
 import android.support.v7.app.AlertDialog
 import android.view.Menu
 import android.view.MenuItem
-import com.intermarche.moninter.R
+import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.LoyaltyActivityBinding
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.store.Store
-import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.Listener

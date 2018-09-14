@@ -1,5 +1,7 @@
-package com.intermarche.moninter.tools.analytics
+package com.intermarche.moninter.data.analytics
 
+import com.intermarche.moninter.data.analytics.atinternet.AtTagManager
+import com.intermarche.moninter.data.analytics.batch.BatchTagManager
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.product.Product
@@ -14,10 +16,6 @@ import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
 import com.intermarche.moninter.domain.store.Store.AccessMode.PICKUP
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
-import com.intermarche.moninter.tools.analytics.atinternet.AtTagManager
-import com.intermarche.moninter.tools.analytics.batch.BatchTagManager
-import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
-import com.intermarche.moninter.ui.checkout.TimeSlotInfo
 
 
 class TagManager(private val tagLooper: TagLooper, private val batchTagManager: BatchTagManager, private val atTagManager: AtTagManager) {
@@ -102,9 +100,10 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
     fun sendUserActiveStore() = withBatch { currentActiveStore() }
     fun sendUserChoseAStore() = withBatch { userChoseAStore() }
 
-    fun logOrderRecap(timeSlotInfo: TimeSlotInfo, cartTotalQuantity: Int, totalPrice: Double, orderId: String) {
+    fun logOrderRecap(method: Store.AccessMode, timeSlot: DeliveryMethod.TimeSlot, cartTotalQuantity: Int, totalPrice: Double, orderId: String) {
         withAT {
-            orderRecap(timeSlotInfo = timeSlotInfo,
+            orderRecap(timeSlot = timeSlot,
+                       method = method,
                        orderId = orderId,
                        cartTotalQuantity = cartTotalQuantity,
                        totalPrice = totalPrice
@@ -113,14 +112,15 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
         }
 
         withBatch {
-            orderRecap(timeSlotInfo.timeSlot.start.toLocalDate(),
-                       timeSlotInfo.timeSlot.start.toLocalTime())
+            orderRecap(timeSlot.start.toLocalDate(),
+                       timeSlot.start.toLocalTime())
         }
     }
 
-    fun sendOrderConfirmation(timeSlotInfo: TimeSlotInfo, orderId: String, orderPlacement: OrderPlacement, shippingFees: Double, cartItems: List<Item>, totalPrice: Double) {
+    fun sendOrderConfirmation(method: Store.AccessMode, timeSlot: DeliveryMethod.TimeSlot, orderId: String, orderPlacement: OrderPlacement, shippingFees: Double, cartItems: List<Item>, totalPrice: Double) {
         withAT {
-            orderConfirmation(timeSlotInfo = timeSlotInfo,
+            orderConfirmation(timeSlot = timeSlot,
+                              method = method,
                               orderId = orderId,
                               orderPlacement = orderPlacement,
                               shippingFees = shippingFees,
@@ -230,12 +230,12 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
 
     fun sendShippingAddressSelectionView() = withAT { shippingAddressSelection() }
 
-    fun sendPaymentView(timeSlotInfo: TimeSlotInfo, isFollowingOrder: Boolean?) = withAT {
+    fun sendPaymentView(method: Store.AccessMode, timeSlot: DeliveryMethod.TimeSlot, isFollowingOrder: Boolean?) = withAT {
         paymentView(
-                deliveryDate = timeSlotInfo.timeSlot.start.toLocalDate(),
-                startTimeSlot = timeSlotInfo.timeSlot.start.toLocalTime(),
-                endTimeSlot = timeSlotInfo.timeSlot.end.toLocalTime(),
-                pickupMode = timeSlotInfo.method,
+                deliveryDate = timeSlot.start.toLocalDate(),
+                startTimeSlot = timeSlot.start.toLocalTime(),
+                endTimeSlot = timeSlot.end.toLocalTime(),
+                pickupMode = method,
                 isFollowingOrder = isFollowingOrder ?: false
         )
     }
@@ -244,12 +244,10 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
 
     fun sendLoyaltyTermsConfirmed() = withBatch { loyaltyTermsConfirmed() }
 
-    fun sendEnterCheckout(cartSummary: ShoppingCartSummary, cartItems: List<Item>) = withAT {
+    fun sendEnterCheckout(price: Double, itemCount: Int, cartItems: List<Item>) = withAT {
         val totalQuantityProducts = cartItems.sumBy { it.quantityIncrementCount }
-        val countDistinctItems = cartSummary.itemCount
         val hasSubstitutableItem = cartItems.any { it.acceptsSubstitution }
-        val price = cartSummary.price
-        enterCheckout(price, totalQuantityProducts, countDistinctItems, hasSubstitutableItem, cartItems)
+        enterCheckout(price, totalQuantityProducts, itemCount, hasSubstitutableItem, cartItems)
     }
 
     fun sendShowTimeSlotsFromCheckout(deliveryMethod: DeliveryMethod) = withAT { showTimeSlots(deliveryMethod) }
@@ -260,8 +258,8 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
 
     fun sendAddressNotServedOnCheckoutSlots() = withAT { addressNotServedOnTimeSlots() }
 
-    fun sendCheckoutDeliveryAndSlot(timeslotInfo: TimeSlotInfo) = withAT {
-        checkoutModeAndSlots(timeslotInfo.timeSlot.start.toLocalDate(), timeslotInfo.timeSlot.start.toLocalTime(), timeslotInfo.timeSlot.end.toLocalTime(), timeslotInfo.method)
+    fun sendCheckoutDeliveryAndSlot(method: Store.AccessMode, timeSlot: DeliveryMethod.TimeSlot) = withAT {
+        checkoutModeAndSlots(timeSlot.start.toLocalDate(), timeSlot.start.toLocalTime(), timeSlot.end.toLocalTime(), method)
     }
 
     fun sendItineraryToStore(storeId: String) = withAT {

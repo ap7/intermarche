@@ -1,4 +1,4 @@
-package com.intermarche.moninter.tools.analytics.atinternet
+package com.intermarche.moninter.data.analytics.atinternet
 
 import com.atinternet.tracker.ATInternet
 import com.atinternet.tracker.Cart

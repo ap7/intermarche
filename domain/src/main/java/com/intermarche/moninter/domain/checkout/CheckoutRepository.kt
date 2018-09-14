@@ -5,6 +5,6 @@ import io.reactivex.Single
 
 interface CheckoutRepository {
     fun getDeliveryMethods(storeId: String): Single<DeliveryMethods>
-    fun placeOrder(order: OrderPlacement): Single<OrderRecapWithCartItemSnap>
+    fun placeOrder(order: OrderPlacement): Single<OrderRecap>
     fun placeOrderWithPayment(order: OrderPlacement): Single<OrderPaymentRedirection>
 }

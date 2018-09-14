@@ -8,10 +8,8 @@ import android.net.Uri
 import android.os.Bundle
 import android.support.design.widget.Snackbar
 import com.CritizrSDK.CritizrSDK
-import com.intermarche.moninter.BuildConfig
-import com.intermarche.moninter.R
-import com.intermarche.moninter.R.id
 import com.intermarche.moninter.core.fullStoreName
+import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.StoreDetailActivityBinding
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.PrivateStoreException
@@ -19,7 +17,6 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.createDialerIntent
-import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsActivity

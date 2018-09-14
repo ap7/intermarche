@@ -6,11 +6,11 @@ import com.crashlytics.android.answers.Answers
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
 import com.google.gson.Gson
-import com.intermarche.moninter.R
 import com.intermarche.moninter.app.AndroidNetworkInfoSource
 import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
 import com.intermarche.moninter.data.IntermarcheUserProfile
 import com.intermarche.moninter.data.ItmUserSession
+import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.data.local.AndroidSharedPreferencesStorage
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
@@ -78,17 +78,11 @@ import com.intermarche.moninter.domain.store.shop.GetProductsByCategoryUseCase
 import com.intermarche.moninter.domain.store.shop.GetShopUseCase
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.ApplicationInfos
-import com.intermarche.moninter.tools.analytics.TagContext
-import com.intermarche.moninter.tools.analytics.TagLooper
-import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.analytics.TagTasks
-import com.intermarche.moninter.tools.analytics.atinternet.AtTagManager
-import com.intermarche.moninter.tools.analytics.atinternet.AtTagSender
-import com.intermarche.moninter.tools.analytics.batch.BatchTagManager
-import com.intermarche.moninter.tools.analytics.batch.BatchTagSender
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
@@ -125,7 +119,6 @@ import com.intermarche.moninter.ui.splash.SplashViewModel
 import com.intermarche.moninter.ui.store.AndroidLocationProvider
 import com.intermarche.moninter.ui.store.AndroidLocationSource
 import com.intermarche.moninter.ui.store.LocationProvider
-import com.intermarche.moninter.ui.store.LocationSource
 import com.intermarche.moninter.ui.store.StoreDetailViewModelFactory
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsViewModel
 import com.intermarche.moninter.ui.store.restricted.PrivateStorePasswordViewModelFactory
@@ -138,10 +131,8 @@ import dagger.Module
 import dagger.Provides
 import net.openid.appauth.AppAuthConfiguration
 import net.openid.appauth.AuthorizationService
-import org.threeten.bp.format.DateTimeFormatter
 import java.util.Locale
 import java.util.concurrent.Executors
-import javax.inject.Named
 import javax.inject.Singleton
 
 const val TAG_DATE_FORMATTER = "TAG_DATE_FORMATTER"
@@ -523,45 +514,6 @@ class AppModule(private val application: Application) {
                                             saveLoyaltyStore: SaveUserLoyaltyStoreInteractor): StoreDetailViewModelFactory {
         return StoreDetailViewModelFactory(locationSource, storesManager, userProfile, syncAccountInteractor, saveDriveStore, saveLoyaltyStore)
     }
-
-    @Singleton
-    @Provides
-    fun provideTagContext(storesManager: UserStoresManager, onlinePreferences: OnlinePreferences, userSession: UserSession) =
-            TagContext(storesManager, onlinePreferences, userSession)
-
-    @Singleton
-    @Provides
-    @Named(TAG_DATE_FORMATTER)
-    fun provideTagDateFormatter() = DateTimeFormatter.ISO_OFFSET_DATE_TIME
-
-    @Singleton
-    @Provides
-    fun provideTagLooper() = TagLooper()
-
-    @Provides
-    @Singleton
-    fun provideAtTagSender(): AtTagSender {
-        return AtTagSender()
-    }
-
-    @Provides
-    @Singleton
-    fun provideATTagManager(atTagSender: AtTagSender, tagContext: TagContext) = AtTagManager(atTagSender, tagContext)
-
-    @Provides
-    @Singleton
-    fun provideBatchTagSender(@Named(TAG_DATE_FORMATTER) dateFormatter: DateTimeFormatter, locationSource: LocationSource): BatchTagSender {
-        return BatchTagSender(locationSource)
-    }
-
-    @Provides
-    @Singleton
-    fun provideBatchTagManager(tagSender: BatchTagSender, tagContext: TagContext) = BatchTagManager(tagSender, tagContext)
-
-
-    @Singleton
-    @Provides
-    fun provideTagManager(tagLooper: TagLooper, atTagManager: AtTagManager, batchTagManager: BatchTagManager) = TagManager(tagLooper, batchTagManager, atTagManager)
 
     @Provides
     fun provideAccountOrdersViewModelFactory(resources: AndroidResources, context: Context,

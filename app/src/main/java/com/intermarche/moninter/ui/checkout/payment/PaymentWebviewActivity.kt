@@ -8,10 +8,8 @@ import android.support.v7.app.AlertDialog
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import com.intermarche.moninter.BuildConfig
-import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
-import com.intermarche.moninter.domain.checkout.OrderRecapWithCartItemSnap
+import com.intermarche.moninter.domain.checkout.OrderRecap
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
 import com.intermarche.moninter.ui.checkout.payment.PaymentStatus.ERROR
@@ -56,7 +54,7 @@ class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_act
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                 when {
                     request.url.isPaymentUrl() -> {
-                        viewModel.orderRecapWithCartItemSnap = OrderRecapWithCartItemSnap(request.url.getQueryParameter(ORDER_ID_QUERY_PARAM), cartItemsSnap.toList())
+                        viewModel.orderRecap = OrderRecap(request.url.getQueryParameter(ORDER_ID_QUERY_PARAM), cartItemsSnap.toList())
                         setResult(Activity.RESULT_OK, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, SUCCESS) })
                         finish()
                     }

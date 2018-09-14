@@ -3,10 +3,9 @@ package com.intermarche.moninter.ui.account.management
 import android.app.Activity
 import android.databinding.DataBindingUtil
 import android.os.Bundle
-import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.feedback.FeedbackType
+import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.AccountBetaQuestionsActivityBinding
-import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.domain.feedback.FeedbackType
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.feedback.FeedbackActivity
 import com.intermarche.moninter.utils.goTo

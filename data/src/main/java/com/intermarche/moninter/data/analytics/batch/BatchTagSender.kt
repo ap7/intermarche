@@ -1,10 +1,10 @@
-package com.intermarche.moninter.tools.analytics.batch
+package com.intermarche.moninter.data.analytics.batch
 
 import com.batch.android.Batch
 import com.batch.android.json.JSONObject
-import com.intermarche.moninter.BuildConfig
-import com.intermarche.moninter.ui.store.LocationSource
-import com.intermarche.moninter.utils.android.toSlugify
+import com.imangazaliev.slugify.Slugify
+import com.intermarche.moninter.data.BuildConfig
+import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.utils.toDate
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
@@ -12,6 +12,16 @@ import timber.log.Timber
 import java.util.Date
 
 class BatchTagSender(private val locationSource: LocationSource) {
+
+    private val slugifier by lazy {
+        Slugify().apply {
+            withLowerCase(true)
+            withUnderscoreSeparator(true)
+            withCustomReplacement("'", "")
+        }
+    }
+
+    fun String.toSlugify(): String = slugifier.slugify(this)
 
     fun saveAttribute(attributeId: String,
                       value: Any) {

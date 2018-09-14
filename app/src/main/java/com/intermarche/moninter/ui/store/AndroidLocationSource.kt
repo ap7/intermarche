@@ -3,19 +3,13 @@ package com.intermarche.moninter.ui.store
 import android.Manifest.permission
 import android.content.Context
 import android.location.Location
-import android.provider.Settings
+import android.provider.Settings.Secure
 import android.provider.Settings.SettingNotFoundException
 import com.intermarche.moninter.domain.store.LatLon
+import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.utils.isPermissionGranted
 import io.reactivex.Maybe
 import timber.log.Timber
-
-
-interface LocationSource {
-    fun observeCurrentLocation(): Maybe<LatLon>
-    fun observeRawLocation(): Maybe<Location>
-    fun isLocationEnabled(): Boolean
-}
 
 class AndroidLocationSource(private val context: Context,
                             private val locationProvider: LocationProvider) : LocationSource {
@@ -23,12 +17,12 @@ class AndroidLocationSource(private val context: Context,
     override fun isLocationEnabled(): Boolean {
         val locationMode: Int
         try {
-            locationMode = Settings.Secure.getInt(context.contentResolver, Settings.Secure.LOCATION_MODE)
+            locationMode = Secure.getInt(context.contentResolver, Secure.LOCATION_MODE)
         } catch (e: SettingNotFoundException) {
             Timber.e(e)
             return false
         }
-        return locationMode != Settings.Secure.LOCATION_MODE_OFF
+        return locationMode != Secure.LOCATION_MODE_OFF
     }
 
     override fun observeCurrentLocation(): Maybe<LatLon> {

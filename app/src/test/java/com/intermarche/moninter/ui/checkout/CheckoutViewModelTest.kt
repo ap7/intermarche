@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.checkout
 
 import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertThat
-import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
@@ -13,7 +12,6 @@ import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.checkout.OrderRecap
-import com.intermarche.moninter.domain.checkout.OrderRecapWithCartItemSnap
 import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.product.BenefitType.AMOUNT
 import com.intermarche.moninter.domain.product.ImmediateReduction
@@ -24,8 +22,8 @@ import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.delivery.Fee
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -472,7 +470,7 @@ class CheckoutViewModelTest {
         viewModel.form.paymentMethod = UiPaymentOption(label = "Paiement à la borne",
                                                        value = deliveryMethodsData.payment.copy(type = PaymentOption.Type.TERMINAL))
         viewModel.form.pickedDeliveryMethod = deliveryMethodsData.drive24Option
-        viewModel.orderRecapWithCartItemSnap = OrderRecapWithCartItemSnap("123", shoppingCart.getItems().toList())//TODO CARTITEM
+        viewModel.orderRecap = OrderRecap("123", shoppingCart.getItems().toList())//TODO CARTITEM
 
         //then
         viewModel.orderSummary(Locale.FRANCE).test()
@@ -491,7 +489,7 @@ class CheckoutViewModelTest {
                     assertThat(it.cartItemCount).isEqualTo(14)
                     assertThat(it.totalFees).isEqualTo(0.0)
                     assertThat(it.totalPayable).isEqualTo(45.00)
-                    assertThat(it.orderRecapWithCartItemSnap).isEqualTo(viewModel.orderRecapWithCartItemSnap)
+                    assertThat(it.orderRecap).isEqualTo(viewModel.orderRecap)
                    //Test toOrderPlacement (Extension method)
                 }
     }
@@ -522,7 +520,7 @@ class CheckoutViewModelTest {
     @Test
     fun should_observe_placing_order() {
         //given
-        val orderRecap = OrderRecapWithCartItemSnap("1234", shoppingCart.getItems().toMutableList())
+        val orderRecap = OrderRecap("1234", shoppingCart.getItems().toMutableList())
         val pickedSlot = TimeSlotInfo(method = DRIVE,
                                       timeSlot = deliveryMethodsData.slot11.copy(id = 1234),
                                       fees = emptyList())
@@ -548,10 +546,10 @@ class CheckoutViewModelTest {
                                            paymentType = PaymentOption.Type.TERMINAL)
 
         given(checkoutRepository.placeOrder(orderExpected)).will {
-            Single.create<OrderRecapWithCartItemSnap> { emitter -> emitter.onSuccess(orderRecap) }
+            Single.create<OrderRecap> { emitter -> emitter.onSuccess(orderRecap) }
         }
         //when
-        val observer = TestObserver<OrderRecapWithCartItemSnap>()
+        val observer = TestObserver<OrderRecap>()
         viewModel.observePlacingOrder().subscribe(observer)
         //then
         observer.assertComplete()
@@ -561,7 +559,7 @@ class CheckoutViewModelTest {
     @Test
     fun should_placing_order_update_order_recap() {
         //given
-        val orderRecap = OrderRecapWithCartItemSnap("1234", shoppingCart.getItems().toMutableList())
+        val orderRecap = OrderRecap("1234", shoppingCart.getItems().toMutableList())
         val pickedSlot = deepMock<TimeSlotInfo>()
         val paymentOption = deepMock<UiPaymentOption>()
         val deliveryMethod = mock<DeliveryMethod>()
@@ -587,12 +585,12 @@ class CheckoutViewModelTest {
                                            paymentType = PaymentOption.Type.TERMINAL)
 
         given(checkoutRepository.placeOrder(orderExpected)).will {
-            Single.create<OrderRecapWithCartItemSnap> { emitter -> emitter.onSuccess(orderRecap) }
+            Single.create<OrderRecap> { emitter -> emitter.onSuccess(orderRecap) }
         }
         //when
         viewModel.observePlacingOrder().test()
         //then
-        Truth.assertThat(viewModel.orderRecapWithCartItemSnap).isEqualTo(orderRecap)
+        Truth.assertThat(viewModel.orderRecap).isEqualTo(orderRecap)
     }
 
     @Test

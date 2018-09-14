@@ -7,13 +7,13 @@ import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
 import com.intermarche.moninter.domain.checkout.OrderPlacement
-import com.intermarche.moninter.domain.checkout.OrderRecapWithCartItemSnap
+import com.intermarche.moninter.domain.checkout.OrderRecap
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import io.reactivex.Single
 import java.util.concurrent.TimeUnit.SECONDS
 
 class NetworkCheckoutRepository(private val checkoutApi: CheckoutApi, private val cartSyncer: NetworkShoppingCartSyncer) : CheckoutRepository {
-    override fun placeOrder(order: OrderPlacement): Single<OrderRecapWithCartItemSnap> {
+    override fun placeOrder(order: OrderPlacement): Single<OrderRecap> {
         return cartSyncer.observeSynchronizedItems()
                 .firstOrError()
                 .flatMap { cartSnapshot ->

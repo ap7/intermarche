@@ -1,5 +1,6 @@
-package com.intermarche.moninter.tools.analytics.atinternet
+package com.intermarche.moninter.data.analytics.atinternet
 
+import com.intermarche.moninter.data.analytics.TagContext
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.product.Product
@@ -18,12 +19,10 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOpti
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.DELIVERY
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.TERMINAL
-import com.intermarche.moninter.tools.analytics.TagContext
-import com.intermarche.moninter.ui.checkout.TimeSlotInfo
-import com.intermarche.moninter.utils.PriceFormatter
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime
 import org.threeten.bp.format.DateTimeFormatter
+import java.text.NumberFormat
 import java.util.Locale
 
 
@@ -320,7 +319,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
                     product.label, // PRODUCT_NAME
                     product.ean13, // PRODUCT_REF
                     product.brand ?: "", // PRODUCT_BRAND
-                    PriceFormatter.format(Locale.FRANCE, product.pricePerUnit) // PRODUCT_UNIT_PRICE
+                    product.pricePerUnit.toAtPrice() // PRODUCT_UNIT_PRICE
             ),
             eCommerceProduct = ATECommerceProduct(level1 = "${product.universeId}[$universe]",
                                                   level2 = "${product.shelveId}[$shelf]",
@@ -438,16 +437,16 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
     /**
      * Ref#229 replacing #125
      */
-    fun orderRecap(timeSlotInfo: TimeSlotInfo, orderId: String, totalPrice: Double, cartTotalQuantity: Int) = screen(
+    fun orderRecap(method: Store.AccessMode, timeSlot: DeliveryMethod.TimeSlot, orderId: String, totalPrice: Double, cartTotalQuantity: Int) = screen(
             name = "recapitulatif_achat",
             chapter1 = "confirmation_achat",
             level2 = 6,
             screenVars = listOf(tagContext.pdvId ?: "",
                                 tagContext.pdvName ?: "",
                                 tagContext.pdvZipCode ?: "",
-                                timeSlotInfo.timeSlot.start.toLocalDate().toAtDate(),
-                                formatTimeSlot(timeSlotInfo.timeSlot.start.toLocalTime(), timeSlotInfo.timeSlot.end.toLocalTime()),
-                                timeSlotInfo.method.toATPickupMode(),
+                                timeSlot.start.toLocalDate().toAtDate(),
+                                formatTimeSlot(timeSlot.start.toLocalTime(), timeSlot.end.toLocalTime()),
+                                method.toATPickupMode(),
                                 totalPrice.toString(),
                                 cartTotalQuantity.toString(),
                                 orderId)
@@ -456,15 +455,15 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
     /**
      * Ref#226,Ref#227,Ref#228
      */
-    fun orderConfirmation(timeSlotInfo: TimeSlotInfo,
+    fun orderConfirmation(method: Store.AccessMode, timeSlot: DeliveryMethod.TimeSlot,
                           orderId: String,
                           orderPlacement: OrderPlacement,
                           shippingFees: Double,
                           cartItems: List<Item>,
                           totalPrice: Double
     ) {
-        val timeSlot = formatTimeSlot(timeSlotInfo.timeSlot.start.toLocalTime(), timeSlotInfo.timeSlot.end.toLocalTime())
-        val atPickupMode = timeSlotInfo.method.toATPickupMode()
+        val formattedSlot = formatTimeSlot(timeSlot.start.toLocalTime(), timeSlot.end.toLocalTime())
+        val atPickupMode = method.toATPickupMode()
         sender.sendOrder(
                 name = "confirmation_achat",
                 level2 = 6,
@@ -472,8 +471,8 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
                 appVars = defaultCustomVarApps,
                 screenVars = listOf(tagContext.pdvId ?: "",
                                     tagContext.pdvZipCode ?: "",
-                                    timeSlotInfo.timeSlot.start.toLocalDate().toAtDate(),
-                                    timeSlot,
+                                    timeSlot.start.toLocalDate().toAtDate(),
+                                    formattedSlot,
                                     atPickupMode,
                                     (orderPlacement.smsInfos?.optin ?: false).toAtBoolean(),
                                     if (orderPlacement.usingLoyalty > 0.0) "1" else "0",
@@ -486,7 +485,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
                 orderVarApps = listOf(tagContext.hasLoyalty.toAtBoolean(),
                                       tagContext.pdvId ?: "",
                                       tagContext.pdvZipCode ?: "",
-                                      timeSlot),
+                                      formattedSlot),
                 cartItems = cartItems
         )
 
@@ -515,7 +514,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
             screenVars = listOf(
                     tagContext.pdvId ?: "",
                     tagContext.pdvZipCode ?: "",
-                    PriceFormatter.format(Locale.FRANCE, cartAmount),
+                    cartAmount.toAtPrice(),
                     totalQuantityCount.toString(),
                     distinctProducts.toString(),
                     wasSubstitution.toAtBoolean()),
@@ -613,3 +612,7 @@ private fun getAtPaiementMethod(type: Type, card: PaymentCard?): Int {
         }
     }
 }
+
+private val priceFormat = NumberFormat.getCurrencyInstance(Locale.FRANCE)
+
+private fun Double.toAtPrice(): String = synchronized(priceFormat) { priceFormat.format(this) }

@@ -1,7 +1,5 @@
 package com.intermarche.moninter.ui.checkout
 
-import android.support.annotation.VisibleForTesting
-import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.fullAddress
 import com.intermarche.moninter.core.toImageRes
@@ -14,7 +12,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
 import com.intermarche.moninter.domain.checkout.OrderPlacement
-import com.intermarche.moninter.domain.checkout.OrderRecapWithCartItemSnap
+import com.intermarche.moninter.domain.checkout.OrderRecap
 import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.coupon.StoreCoupons
 import com.intermarche.moninter.domain.discount.BenefitCode
@@ -82,7 +80,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
 
     var fees: List<Fee> = listOf()
 
-    var orderRecapWithCartItemSnap: OrderRecapWithCartItemSnap? = null // The cart and total price is a snap we get locally and not from the WS.
+    var orderRecap: OrderRecap? = null // The cart and total price is a snap we get locally and not from the WS.
 
     var orderPaymentRedirection: OrderPaymentRedirection? = null
 
@@ -120,7 +118,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
         return storesManager.getStoreOrError()
                 .flatMap {
                     checkoutRepository.placeOrder(form.toOrderPlacement(it.id))
-                }.map { orderRecapWithCartItemSnap = it }
+                }.map { orderRecap = it }
                 .toCompletable()
     }
 
@@ -184,7 +182,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
         return UiPaymentSummary(paymentOptions = form.pickedDeliveryMethod!!.paymentsList.map { it.toUiPaymentOption(androidResources) })
     }
 
-    fun orderSummary(locale: Locale = Locale.getDefault()): Maybe<UiOrderSummary> = orderRecapWithCartItemSnap?.let { recap ->
+    fun orderSummary(locale: Locale = Locale.getDefault()): Maybe<UiOrderSummary> = orderRecap?.let { recap ->
         storesManager.getStoreOrError().map { store ->
             UiOrderSummary(orderNumber = androidResources.getString(R.string.order_recap_number, recap.orderId),
                            totalPayableLabel = PriceFormatter.format(locale, currency, totalPayable),
@@ -200,7 +198,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                            cartItemCount = shoppingCartSummary.itemCount,
                            totalFees = fees.sumByDouble { if (it.amount.isFree) .0 else it.amount.value },
                            totalPayable = totalPayable,
-                           orderRecapWithCartItemSnap = recap,
+                           orderRecap = recap,
                            orderPlacement = form.toOrderPlacement(store.id))
         }.toMaybe()
     } ?: Maybe.empty<UiOrderSummary>()
@@ -321,5 +319,5 @@ data class UiOrderSummary(val orderNumber: String,
                           val cartItemCount: Int,
                           val totalFees: Double,
                           val totalPayable: Double,
-                          val orderRecapWithCartItemSnap: OrderRecapWithCartItemSnap,
+                          val orderRecap: OrderRecap,
                           val orderPlacement: OrderPlacement)

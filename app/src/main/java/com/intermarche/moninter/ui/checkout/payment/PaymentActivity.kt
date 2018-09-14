@@ -8,12 +8,11 @@ import android.os.Bundle
 import android.support.design.widget.Snackbar
 import android.support.v7.app.AlertDialog
 import android.view.Menu
-import com.intermarche.moninter.R
+import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.PaymentActivityBinding
 import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.ui.AlertDialogHelper
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
@@ -83,8 +82,8 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
             viewModel = paymentViewModel
         }
 
-        viewModel.form.pickedSlot?.let {
-            tagManager.sendPaymentView(it, viewModel.form.orderPhoneOptin)
+        viewModel.form.pickedSlot?.let { (method, timeSlot) ->
+            tagManager.sendPaymentView(method, timeSlot, viewModel.form.orderPhoneOptin)
         }
     }
 

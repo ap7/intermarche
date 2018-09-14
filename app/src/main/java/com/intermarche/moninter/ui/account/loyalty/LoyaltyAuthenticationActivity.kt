@@ -6,6 +6,7 @@ import android.support.design.widget.Snackbar
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
+import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity

@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.support.design.widget.Snackbar
+import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.ui.account.signup.SignUpSuccessBaseActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity

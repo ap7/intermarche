@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.checkout
 
 import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertThat
+import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account

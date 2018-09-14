@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
+import com.intermarche.moninter.R
 import com.intermarche.moninter.core.fullAddress
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers

@@ -8,6 +8,7 @@ import android.support.v4.view.ViewPager
 import android.support.v4.view.ViewPager.OnPageChangeListener
 import android.view.View
 import android.view.ViewGroup
+import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ui.product.UiCategory

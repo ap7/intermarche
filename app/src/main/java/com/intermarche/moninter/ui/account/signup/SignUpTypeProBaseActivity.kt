@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.account.signup
 import android.os.Bundle
 import android.support.v7.app.AlertDialog
 import android.widget.ScrollView
+import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.ext.rx.ItmSchedulers

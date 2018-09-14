@@ -6,6 +6,7 @@ import android.support.design.widget.Snackbar
 import android.support.design.widget.TextInputEditText
 import android.view.inputmethod.EditorInfo
 import android.widget.TextView.OnEditorActionListener
+import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.account.UpdateAccountException
 import com.intermarche.moninter.ext.rx.ItmSchedulers

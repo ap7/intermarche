@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.account.management.preferences
 import android.app.Activity
 import android.os.Bundle
 import android.view.View
+import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.utils.forceLoad

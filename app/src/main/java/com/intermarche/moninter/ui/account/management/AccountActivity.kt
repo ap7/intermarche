@@ -17,6 +17,8 @@ import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import android.widget.TextView
+import com.intermarche.moninter.BuildConfig
+import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.account.fullName
 import com.intermarche.moninter.ext.rx.ItmSchedulers

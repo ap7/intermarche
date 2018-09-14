@@ -10,6 +10,8 @@ import com.dynatrace.android.agent.Dynatrace
 import com.dynatrace.android.agent.comm.CommunicationProblemListener
 import com.dynatrace.android.agent.conf.DynatraceConfigurationBuilder
 import com.facebook.drawee.backends.pipeline.Fresco
+import com.intermarche.moninter.BuildConfig
+import com.intermarche.moninter.R
 import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.di.DaggerComponentInjector

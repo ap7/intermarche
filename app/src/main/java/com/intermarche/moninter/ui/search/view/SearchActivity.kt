@@ -10,6 +10,7 @@ import android.support.v7.widget.SearchView.OnQueryTextListener
 import android.view.ViewGroup
 import android.widget.ImageButton
 import android.widget.TextView
+import com.intermarche.moninter.R
 import com.intermarche.moninter.core.product.toSelectedFilters
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.SearchActivityBinding
@@ -53,6 +54,8 @@ import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.subjects.BehaviorSubject
+import kotlinx.android.synthetic.main.search_activity.*
+import kotlinx.android.synthetic.main.search_sort.*
 import timber.log.Timber
 import javax.inject.Inject
 

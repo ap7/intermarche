@@ -14,6 +14,7 @@ import android.support.annotation.StringRes
 import android.support.v4.content.ContextCompat
 import android.util.Base64
 import android.view.View
+import com.intermarche.moninter.R
 import com.intermarche.moninter.core.fullStoreName
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.SyncAccountInteractor

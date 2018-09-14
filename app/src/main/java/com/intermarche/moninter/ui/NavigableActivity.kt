@@ -8,6 +8,7 @@ import android.support.design.widget.TabLayout.Tab
 import android.support.v4.widget.DrawerLayout
 import android.widget.FrameLayout
 import android.widget.TextView
+import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.findById

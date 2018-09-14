@@ -6,10 +6,8 @@ import android.content.Intent
 import android.os.Bundle
 import android.support.design.widget.Snackbar
 import android.view.View
-import com.intermarche.moninter.R
+import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.account.UserAddress
-import com.intermarche.moninter.tools.analytics.TagManager
-import com.intermarche.moninter.tools.analytics.sendSavedShippingAddress
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes

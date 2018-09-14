@@ -18,7 +18,7 @@ class NetworkCheckoutRepository(private val checkoutApi: CheckoutApi, private va
                 .firstOrError()
                 .flatMap { cartSnapshot ->
                     checkoutApi.placeOrder(order.toJson(cartSnapshot.toJson()!!)).map { orderResponse ->
-                        orderResponse.toOrderRecap()
+                        orderResponse.toOrderRecap(cartSnapshot.items)
                     }
                 }
                 .doOnSuccess { cartSyncer.processLifecycleEvent(AppLifecycleSyncer.Event.OrderPlaced()) }
@@ -29,7 +29,7 @@ class NetworkCheckoutRepository(private val checkoutApi: CheckoutApi, private va
                 .firstOrError()
                 .flatMap { cartSnapshot ->
                     checkoutApi.placeOrder(order.toJson(cartSnapshot.toJson()!!)).map { orderResponse ->
-                        orderResponse.toOrderPaymentRedirection()
+                        orderResponse.toOrderPaymentRedirection(cartSnapshot.items)
                     }
                 }
     }

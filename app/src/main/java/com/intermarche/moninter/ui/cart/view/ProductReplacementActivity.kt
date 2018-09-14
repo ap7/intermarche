@@ -5,18 +5,14 @@ import android.content.Intent
 import android.os.Bundle
 import android.support.v7.app.AlertDialog
 import android.support.v7.widget.RecyclerView
-import com.intermarche.moninter.R
-import com.intermarche.moninter.R.id
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.product.toSelectedFilters
+import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.tools.analytics.TagManager
-import com.intermarche.moninter.tools.analytics.sendFilterButtonPressed
-import com.intermarche.moninter.tools.analytics.sendFilterTypesUsage
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.asError
@@ -37,7 +33,6 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.subjects.BehaviorSubject
-import kotlinx.android.synthetic.main.product_replacement_activity.*
 import javax.inject.Inject
 
 class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_activity), ProductListViewManager.Callbacks, QuantityPickerDialog.OnDialogInteractionListener {
@@ -90,11 +85,10 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
         replacedProduct = intent.getParcelableExtra(ARG_REPLACED_PRODUCT)
 
         productListViewManager = ProductListViewManager(recyclerView,
-                                                        findViewById(id.product_list_emptyview),
-                                                        findViewById(id.product_list_header),
-                                                        findViewById(id.product_list_progressbar),
-                                                        this,
-                                                        tagManager).apply { onLoading() }
+                                                        findViewById(R.id.product_list_emptyview),
+                                                        findViewById(R.id.product_list_header),
+                                                        findViewById(R.id.product_list_progressbar),
+                                                        this).apply { onLoading() }
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
@@ -139,11 +133,14 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
 
     override fun onShoppingCartQuantityClick(model: ProductCellLayout.Model) {
         QuantityPickerDialog.show(this, model.product, model.quantity)
+        tagManager.sendUsedQuantityPicker()
     }
 
+    override fun onQuickViewOpened(product: Product) {}
+
     /* *********************************************
-     * Quantity picker callbacks
-     * *********************************************/
+         * Quantity picker callbacks
+         * *********************************************/
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
         if (newQuantity == oldQuantity) return
 

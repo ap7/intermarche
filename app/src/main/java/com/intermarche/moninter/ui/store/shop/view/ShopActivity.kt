@@ -6,13 +6,11 @@ import android.support.design.widget.Snackbar
 import android.support.v4.view.ViewPager
 import android.view.View
 import android.widget.ImageView
-import com.intermarche.moninter.R
+import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.store.shop.isPromotionsById
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.tools.analytics.TagManager
-import com.intermarche.moninter.tools.analytics.sendFilterButtonPressed
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.asError
@@ -51,8 +49,8 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
         ShopCategoryFragment.Delegate {
 
     companion object {
-        private val ARG_SHOP_ID = "x-shop_id"
-        private val ARG_SHOP_IMAGE_URL = "x-image_url"
+        private const val ARG_SHOP_ID = "x-shop_id"
+        private const val ARG_SHOP_IMAGE_URL = "x-image_url"
 
         fun createIntent(source: Activity, shopId: String, imageUrl: String) = source.intentFor<ShopActivity>().apply {
             putExtra(ARG_SHOP_ID, shopId)

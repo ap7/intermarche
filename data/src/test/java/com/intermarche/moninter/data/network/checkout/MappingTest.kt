@@ -3,6 +3,7 @@ package com.intermarche.moninter.data.network.checkout
 import com.google.common.truth.Truth
 import com.intermarche.moninter.data.network.cart.LastSynchronizedShoppingCartJson
 import com.intermarche.moninter.data.network.store.delivery.OrderResponseJson
+import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.checkout.OrderRecap
@@ -11,6 +12,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.utils.mock
 import org.junit.Before
 import org.junit.Test
+import com.intermarche.moninter.data.network.product.Data as ProductData
 
 class MappingTest {
 
@@ -111,11 +113,17 @@ class MappingTest {
 
     @Test
     fun should_map_order_reponse_to_order_recap() {
-        Truth.assertThat(OrderResponseJson("orderNumber", url = null).toOrderRecap()).isEqualTo(OrderRecap("orderNumber"))
+        val product = ProductData().domain.puProduct
+        val cartItem = ShoppingCart.Item.create(product, 12, product.isSubstitutable)
+        val items = listOf(cartItem)
+        Truth.assertThat(OrderResponseJson("orderNumber", url = null).toOrderRecap(items)).isEqualTo(OrderRecap("orderNumber", items))
     }
 
     @Test
     fun should_map_order_reponse_to_order_payment_redirection() {
-        Truth.assertThat(OrderResponseJson(null, url = "uneurl").toOrderPaymentRedirection()).isEqualTo(OrderPaymentRedirection("uneurl"))
+        val product = ProductData().domain.puProduct
+        val cartItem = ShoppingCart.Item.create(product, 12, product.isSubstitutable)
+        val items = listOf(cartItem)
+        Truth.assertThat(OrderResponseJson(null, url = "uneurl").toOrderPaymentRedirection(items)).isEqualTo(OrderPaymentRedirection("uneurl", items))
     }
 }

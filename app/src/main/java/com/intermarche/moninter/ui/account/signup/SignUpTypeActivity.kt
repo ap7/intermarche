@@ -6,10 +6,7 @@ import android.support.design.widget.TabLayout
 import android.support.design.widget.TabLayout.OnTabSelectedListener
 import android.support.design.widget.TabLayout.Tab
 import android.support.v4.view.ViewPager
-import com.intermarche.moninter.R
-import com.intermarche.moninter.tools.analytics.TagManager
-import com.intermarche.moninter.tools.analytics.sendPartAccountCreationPartViewTag
-import com.intermarche.moninter.tools.analytics.sendStep1ProAccountCreationViewTag
+import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor

@@ -6,14 +6,10 @@ import android.support.design.widget.Snackbar
 import android.support.design.widget.TextInputEditText
 import android.view.inputmethod.EditorInfo
 import android.widget.TextView.OnEditorActionListener
-import com.intermarche.moninter.R
+import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.account.UpdateAccountException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.tools.analytics.TagManager
-import com.intermarche.moninter.tools.analytics.sendAccountCredentialsViewTag
-import com.intermarche.moninter.tools.analytics.sendSaveNewEmail
-import com.intermarche.moninter.tools.analytics.sendSaveNewPassword
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.shared.views.form.Field
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout

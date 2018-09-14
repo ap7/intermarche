@@ -8,10 +8,8 @@ import android.net.Uri
 import android.os.Bundle
 import android.support.design.widget.Snackbar
 import com.CritizrSDK.CritizrSDK
-import com.intermarche.moninter.BuildConfig
-import com.intermarche.moninter.R
-import com.intermarche.moninter.R.id
 import com.intermarche.moninter.core.fullStoreName
+import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.StoreDetailActivityBinding
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.PrivateStoreException
@@ -19,8 +17,6 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.createDialerIntent
-import com.intermarche.moninter.tools.analytics.TagManager
-import com.intermarche.moninter.tools.analytics.sendStoreDetailViewTag
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsActivity
@@ -31,7 +27,6 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
-import org.json.JSONObject
 import java.util.Locale
 import javax.inject.Inject
 
@@ -57,7 +52,7 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity), Privat
     private val compositeDisposable = CompositeDisposable()
 
     @Inject lateinit var storeDetailViewModelFactory: StoreDetailViewModelFactory
-    lateinit var storeDetailViewModel: StoreDetailViewModel
+    private lateinit var storeDetailViewModel: StoreDetailViewModel
 
     @Inject lateinit var tagManager: TagManager
 
@@ -125,6 +120,8 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity), Privat
     }
 
     override fun onGoToStore(address: Address, lastKnownLocation: LatLon?) {
+        tagManager.sendItineraryToStore(store.id)
+
         val uri = if (lastKnownLocation != null) {
             String.format(Locale.ENGLISH, "http://maps.google.com/maps?saddr=%f,%f&daddr=%f,%f (%s)",
                           lastKnownLocation.latitude, lastKnownLocation.longitude, address.latLon.latitude, address.latLon.longitude, address.address)
@@ -164,7 +161,7 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity), Privat
      * *********************************************/
 
     private fun manageMap() {
-        val mapFragment = supportFragmentManager.findFragmentById(id.store_map) as TouchableMapFragment
+        val mapFragment = supportFragmentManager.findFragmentById(R.id.store_map) as TouchableMapFragment
         storeMapManager = StoreMapManager(mapFragment).apply {
             onMapReady = { map ->
                 map.apply {

@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.checkout
 
 import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertThat
-import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
@@ -23,8 +22,8 @@ import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.delivery.Fee
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -36,6 +35,7 @@ import com.intermarche.moninter.ui.checkout.shipping.Data.address
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.check
 import com.intermarche.moninter.utils.deepMock
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.fullMock
@@ -440,6 +440,7 @@ class CheckoutViewModelTest {
     @Test
     fun should_create_order_summary_ui_model() {
         //given
+        //Store
         val myStore = store.copy(
                 tradeNameLabel = "Intermarché Bastille",
                 address = store.address.copy(
@@ -448,31 +449,13 @@ class CheckoutViewModelTest {
                         postCode = null
                 )
         )
-        val expected = UiOrderSummary("N°123",
-                                      "45,00 €",
-                                      "14 articles",
-                                      "Jeudi 18/01 à 11:00",
-                                      "Drive",
-                                      R.drawable.ic_drive,
-                                      "Intermarché Bastille",
-                                      "33 rue du chemin pourpre, Paris",
-                                      "Paiement à la borne",
-                                      myStore)
-        /*
-         * Store
-         */
         given(storesManager.getStoreOrError()).willReturn(Single.just(myStore))
 
-        /**
-         * Cart
-         */
+        //Cart
         val shoppingCartSummary = ShoppingCartSummary(45.0, 14)
-
         val viewModel = checkoutViewModel(shoppingCartSummary = shoppingCartSummary)
-        /**
-         * Slot
-         */
 
+        //Slot
         viewModel.form.pickedSlot = TimeSlotInfo(method = DRIVE,
                                                  timeSlot = deliveryMethodsData.slot11.copy(
                                                          start = ZonedDateTime.of(LocalDateTime.of(2018,
@@ -483,20 +466,35 @@ class CheckoutViewModelTest {
                                                                                   ZONE_ID_PARIS)),
                                                  fees = listOf())
 
-        /**
-         * Payment
-         */
+        //Payment
         viewModel.form.paymentMethod = UiPaymentOption(label = "Paiement à la borne",
                                                        value = deliveryMethodsData.payment.copy(type = PaymentOption.Type.TERMINAL))
-
-        viewModel.orderRecap = OrderRecap("123")
+        viewModel.form.pickedDeliveryMethod = deliveryMethodsData.drive24Option
+        viewModel.orderRecap = OrderRecap("123", shoppingCart.getItems().toList())//TODO CARTITEM
 
         //then
         viewModel.orderSummary(Locale.FRANCE).test()
                 .assertNoErrors()
                 .assertValueCount(1)
-                .assertValueAt(0) { it == expected }
+                .check(0) {
+                    assertThat(it.orderNumber).isEqualTo("N°123")
+                    assertThat(it.totalPayableLabel).isEqualTo("45,00 €")
+                    assertThat(it.cartItemCountLabel).isEqualTo("14 articles")
+                    assertThat(it.slotLabel).isEqualTo("Jeudi 18/01 à 11:00")
+                    assertThat(it.accessModeLabel).isEqualTo("Drive")
+                    assertThat(it.accesModeImageRes).isEqualTo(R.drawable.ic_drive)
+                    assertThat(it.storeLabel).isEqualTo("Intermarché Bastille")
+                    assertThat(it.paymentOptionLabel).isEqualTo("Paiement à la borne")
+                            //TagInfos
+                    assertThat(it.cartItemCount).isEqualTo(14)
+                    assertThat(it.totalFees).isEqualTo(0.0)
+                    assertThat(it.totalPayable).isEqualTo(45.00)
+                    assertThat(it.orderRecap).isEqualTo(viewModel.orderRecap)
+                   //Test toOrderPlacement (Extension method)
+                }
     }
+
+
 
     @Test
     fun should_create_payment_summary_ui_model() {
@@ -522,7 +520,7 @@ class CheckoutViewModelTest {
     @Test
     fun should_observe_placing_order() {
         //given
-        val orderRecap = OrderRecap("1234")
+        val orderRecap = OrderRecap("1234", shoppingCart.getItems().toMutableList())
         val pickedSlot = TimeSlotInfo(method = DRIVE,
                                       timeSlot = deliveryMethodsData.slot11.copy(id = 1234),
                                       fees = emptyList())
@@ -561,7 +559,7 @@ class CheckoutViewModelTest {
     @Test
     fun should_placing_order_update_order_recap() {
         //given
-        val orderRecap = OrderRecap("1234")
+        val orderRecap = OrderRecap("1234", shoppingCart.getItems().toMutableList())
         val pickedSlot = deepMock<TimeSlotInfo>()
         val paymentOption = deepMock<UiPaymentOption>()
         val deliveryMethod = mock<DeliveryMethod>()
@@ -618,7 +616,7 @@ class CheckoutViewModelTest {
     @Test
     fun should_observe_placing_order_with_payment() {
         //given
-        val orderPaymentRedirection = OrderPaymentRedirection("url")
+        val orderPaymentRedirection = OrderPaymentRedirection("url", shoppingCart.getItems().toMutableList())
         val pickedSlot = deepMock<TimeSlotInfo>()
         val paymentOption = deepMock<UiPaymentOption>()
         val deliveryMethod = mock<DeliveryMethod>()

@@ -7,10 +7,8 @@ import android.support.v4.app.FragmentPagerAdapter
 import android.support.v4.view.ViewPager
 import android.view.View
 import android.view.ViewGroup
-import com.intermarche.moninter.R
+import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.store.shop.Shop
-import com.intermarche.moninter.tools.analytics.TagManager
-import com.intermarche.moninter.tools.analytics.sendStoreVisited
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.unsafeLazy
 
@@ -25,7 +23,7 @@ class ShopViewManager(view: View,
         get() = adapter?.currentFragment
 
     fun setShop(shop: Shop) {
-        tagManager.sendStoreVisited(shop.title)
+        tagManager.sendShopVisited(shop.title)
         PagerAdapter(supportFragmentManager, shop).let {
             adapter = it
             viewPager.adapter = it

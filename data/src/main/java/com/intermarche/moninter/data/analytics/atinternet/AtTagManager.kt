@@ -1,0 +1,618 @@
+package com.intermarche.moninter.data.analytics.atinternet
+
+import com.intermarche.moninter.data.analytics.TagContext
+import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.checkout.OrderPlacement
+import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.Store.AccessMode
+import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
+import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
+import com.intermarche.moninter.domain.store.Store.AccessMode.PICKUP
+import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard.AMEX
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard.CB
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard.MASTERCARD
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard.VISA
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.DELIVERY
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.TERMINAL
+import org.threeten.bp.LocalDate
+import org.threeten.bp.LocalTime
+import org.threeten.bp.format.DateTimeFormatter
+import java.text.NumberFormat
+import java.util.Locale
+
+
+class AtTagManager(private val sender: AtTagSender, private val tagContext: TagContext) {
+
+    /* ****************************************
+     * Helper methods
+     * ****************************************/
+
+    private val dateFormatter = DateTimeFormatter.ofPattern("yyyyMMdd")
+    private val timeFormatter = DateTimeFormatter.ofPattern("HH'h'mm")
+
+    private val defaultCustomVarApps
+        get() = listOf(
+                tagContext.isConnected.toString(),      // 1 : CONNECTED
+                tagContext.pdvId ?: "",                 // 2 : PDV_ID
+                tagContext.customerTypeCrm.toString(),  // 3 : CUSTOMER_TYPE_CRM
+                tagContext.pdvZipCode ?: "",            // 4 : PDV_CP
+                if (tagContext.hasLoyalty) "1" else "0" // 5 : HAS_LOYALTY
+        )
+
+    private fun screen(name: String,
+                       level2: Int,
+                       screenVars: List<String> = emptyList(),
+                       appVars: List<String> = defaultCustomVarApps,
+                       eCommerceProduct: ATECommerceProduct? = null,
+                       chapter1: String? = null,
+                       chapter2: String? = null,
+                       chapter3: String? = null) =
+            sender.sendScreen(name, level2, screenVars, appVars, eCommerceProduct, chapter1, chapter2, chapter3)
+
+    private fun nav(name: String,
+                    level2: Int,
+                    chapter1: String? = null,
+                    chapter2: String? = null,
+                    chapter3: String? = null) =
+            sender.sendNavigation(name, level2, chapter1, chapter2, chapter3)
+
+    private fun formatTimeSlot(start: LocalTime, end: LocalTime): String = "${timeFormatter.format(start)}/${timeFormatter.format(end)}"
+
+    private fun LocalDate.toAtDate() = dateFormatter.format(this)
+
+    /* ****************************************
+     * AT tag plan
+     * ****************************************/
+
+    /**
+     * Ref#1
+     */
+    fun appLaunch() = screen("lancement", 1)
+
+
+    /**
+     * Ref#2
+     */
+    fun closeApp() = screen("fermeture", 1)
+
+    /**
+     * Ref#3
+     */
+    fun appGoesBackground() = screen("arriere_plan", 1)
+
+    /**
+     * Ref#4
+     */
+    fun appGoesForeground() = screen("premier_plan", 1)
+
+    /**
+     * Ref#7
+     */
+    fun bottomBarStoreNavigation() = nav("bouton_magasin", 7)
+
+    /**
+     * Ref#8
+     */
+    fun bottomBarShelvesNavigation() = nav("bouton_rayons", 7)
+
+    /**
+     * Ref#9
+     */
+    fun bottomBarFavouritesNavigation() = nav("bouton_mes_produits", 7)
+
+    /**
+     * Ref#10
+     */
+    fun bottomBarLoyaltyNavigation() = nav("bouton_fidelite", 7)
+
+    /**
+     * Ref#11
+     */
+    fun bottomBarAccountNavigation() = nav("bouton_compte", 7)
+
+
+    /**
+     * Ref#13
+     */
+    fun accountAuthentication() = screen(
+            name = "accueil_mon_compte_non_connecte",
+            level2 = 3,
+            chapter1 = "accueil_mon_compte"
+    )
+
+    /**
+     * Ref#14
+     */
+    fun accountAuthenticationConnectTouch() = sender.sendTouch(
+            name = "me_connecter",
+            level2 = 3,
+            chapter1 = "accueil_mon_compte"
+    )
+
+    /**
+     * Ref#15
+     */
+    fun authentication() = screen("identification", 3)
+
+    /**
+     * Ref#16
+     */
+    fun accountHome() = screen(
+            name = "accueil_mon_compte_connecte",
+            level2 = 3,
+            chapter1 = "accueil_mon_compte"
+    )
+
+
+    /**
+     * Ref#17
+     */
+    fun accountLogOutTouch() =
+            sender.sendTouch(
+                    name = "me_deconnecter",
+                    level2 = 3,
+                    chapter1 = "accueil_mon_compte"
+            )
+
+    /**
+     * Ref#18
+     */
+    fun accountInfo() = screen(
+            name = "mes_infos",
+            level2 = 3,
+            chapter1 = "infos"
+    )
+
+    /**
+     * Ref#19
+     */
+    fun accountProfile() = screen(
+            name = "details_profil",
+            level2 = 3,
+            chapter1 = "infos",
+            chapter2 = "mon_profil"
+    )
+
+    /**
+     * Ref#20
+     */
+    fun accountAddresses() = screen(
+            name = "accueil_mes_adresses",
+            level2 = 3,
+            chapter1 = "infos",
+            chapter2 = "mes_adresses"
+    )
+
+    /**
+     * Ref#21
+     */
+    fun accountCredentials() = screen(
+            name = "mes_identifiants",
+            level2 = 3,
+            chapter1 = "infos"
+    )
+
+    /**
+     * Ref#22
+     */
+    fun accountOrders() = screen(
+            name = "liste_des_commandes",
+            level2 = 3,
+            chapter1 = "commandes"
+    )
+
+    /**
+     * Ref#23
+     */
+    fun accountOrdersEmpty() = screen(
+            name = "liste_des_commandes_vide",
+            level2 = 3,
+            chapter1 = "commandes"
+    )
+
+    /**
+     * Ref#24
+     */
+    fun accountOrdersDetail() = screen(
+            name = "recapitulatif_commande",
+            level2 = 3,
+            chapter1 = "commandes"
+    )
+
+    /**
+     * Ref#27
+     */
+    fun accountHelpContact() = screen(
+            name = "accueil_aide_et_contact",
+            level2 = 3,
+            chapter1 = "infos",
+            chapter2 = "aide_et_contact"
+    )
+
+    /**
+     * Ref#29
+     */
+    fun accountSignupCredentialsFirst() = screen("magasin_et_identifiant_bienvenue", 5)
+
+    /**
+     * Ref#30 (same as #33)
+     */
+    fun accountSignupCredentialsExisting() = screen("popin_adresse_deja_utilisee", 5)
+
+    /**
+     * Ref#31
+     */
+    fun accountSignupCredentialsValidFirst() = screen("magasin_et_identifiant_bienvenue_ok_virtuelle", 5)
+
+    /**
+     * Ref#32
+     */
+    fun accountSignupCredentials() = screen("magasin_et_identifiant", 5)
+
+    /**
+     * Ref#34
+     */
+    fun accountSignupCredentialsValid() = screen("magasin_et_identifiant_ok_virtuelle", 5)
+
+    /**
+     * Ref#35
+     */
+    fun partAccountCreation() = screen("identite_de_particulier", 5)
+
+    /**
+     * Ref#36
+     */
+    fun accountSignupProStep1() = screen("identite_de_professionnel_1", 5)
+
+    /**
+     * Ref#37
+     */
+    fun accountSignupProStep2() = screen("identite_de_professionnel_2", 5)
+
+    /**
+     * Ref#67
+     */
+    fun storeDetailView(storeId: String, storeName: String, storeZipCode: String?, storePickupModes: List<AccessMode>) = screen(
+            name = "identite_de_professionnel_2",
+            level2 = 11,
+            chapter1 = "fiche_magasin",
+            screenVars = listOf(
+                    storeId,
+                    storeName,
+                    storeZipCode ?: "",
+                    storePickupModes.joinToString(",") {
+                        when (it) {
+                            Store.AccessMode.PICKUP -> "drive_pieton"
+                            Store.AccessMode.DRIVE -> "drive"
+                            Store.AccessMode.DRIVE24 -> "drive_24"
+                            Store.AccessMode.SHIPPING -> "livraison"
+                        }
+                    }
+            )
+    )
+
+    /**
+     * Ref#69
+     */
+    fun itineraryToStore(storeId: String) = sender.sendExit(
+            name = storeId,
+            level2 = 11,
+            chapter1 = "fiche_magasin",
+            chapter2 = "aller_au_magasin"
+    )
+
+    /**
+     * Ref#89
+     */
+    fun showQuickViewFromFamily(product: Product, universe: String, shelf: String, family: String) = screen(
+            name = "quick_view_produit",
+            level2 = 12,
+            screenVars = listOf(
+                    universe,// CATALOG_UNIVERSE
+                    shelf,// CATALOG_AISLE
+                    family,// CATALOG_FAMILY
+                    product.label, // PRODUCT_NAME
+                    product.ean13, // PRODUCT_REF
+                    product.brand ?: "", // PRODUCT_BRAND
+                    product.pricePerUnit.toAtPrice() // PRODUCT_UNIT_PRICE
+            ),
+            eCommerceProduct = ATECommerceProduct(level1 = "${product.universeId}[$universe]",
+                                                  level2 = "${product.shelveId}[$shelf]",
+                                                  level3 = "${product.familyId}[$family]",
+                                                  level4 = "${product.ean13}[${product.label}]")
+    )
+
+    /**
+     * Ref#90
+     */
+    fun showQuickViewFromSearch(productRef: String, productName: String) = screen(
+            name = "quick_view_produit",
+            level2 = 10,
+            eCommerceProduct = ATECommerceProduct(level1 = "[Recherche]", level2 = "$productRef[$productName]")
+    )
+
+    /**
+     * Ref#133
+     */
+    fun signupSuccessFromAccountCompletion() = screen("confirmation_demande_creation_de_compte", 5)
+
+    /**
+     * Ref#108
+     */
+    fun cartEmptyView() = screen("panier_vide", 13)
+
+    /**
+     * Ref#118
+     */
+    fun driveMinimumOrderMessage(pickupModeMinimumMessage: String) = screen(
+            name = "message_minimum_commande",
+            level2 = 6,
+            chapter1 = "retrait_et_creneau",
+            chapter2 = "drive",
+            screenVars = listOf(pickupModeMinimumMessage)
+    )
+
+    /**
+     * Ref#118
+     */
+    fun drive24MinimumOrderMessage(pickupModeMinimumMessage: String) = screen(
+            name = "message_minimum_commande",
+            level2 = 6,
+            chapter1 = "retrait_et_creneau",
+            chapter2 = "drive24",
+            screenVars = listOf(pickupModeMinimumMessage)
+    )
+
+    /**
+     * Ref#118
+     */
+    fun shippingMinimumOrderMessage(pickupModeMinimumMessage: String) = screen(
+            name = "message_minimum_commande",
+            level2 = 6,
+            chapter1 = "retrait_et_creneau",
+            chapter2 = "livraison",
+            screenVars = listOf(pickupModeMinimumMessage)
+    )
+
+    /**
+     * Ref#118
+     */
+    fun pickupMinimumOrderMessage(pickupModeMinimumMessage: String) = screen(
+            name = "message_minimum_commande",
+            level2 = 6,
+            chapter1 = "retrait_et_creneau",
+            chapter2 = "drive_pieton",
+            screenVars = listOf(pickupModeMinimumMessage)
+    )
+
+    /**
+     * Ref#122
+     */
+    fun shippingAddressSelection() = screen(
+            name = "selection_adresse",
+            level2 = 6,
+            chapter1 = "retrait_et_creneau",
+            chapter2 = "livraison"
+    )
+
+
+    /**
+     * old. Ref#124
+     *
+     * Ref#223
+     */
+    fun paymentView(deliveryDate: LocalDate,
+                    startTimeSlot: LocalTime,
+                    endTimeSlot: LocalTime,
+                    pickupMode: AccessMode,
+                    isFollowingOrder: Boolean) = screen(
+            name = "ma_commande",
+            level2 = 6,
+            chapter1 = "paiement",
+            screenVars = listOf(
+                    tagContext.pdvId ?: "",         // PDV_ID
+                    tagContext.pdvZipCode ?: "",    // PDV_CP
+                    deliveryDate.toAtDate(),        // ITM_DELIVERY_DATE
+                    formatTimeSlot(startTimeSlot, endTimeSlot), // ITM_DELIVERY_SLOT
+                    pickupMode.toATPickupMode(),    // PICKUP_MODE
+                    isFollowingOrder.toAtBoolean()  // ITM_FOLLOWING_ORDER
+            )
+    )
+
+
+    /**
+     * Ref#225
+     */
+    fun placeOrderWithPayment() = screen(
+            name = "paiement_en_ligne",
+            level2 = 6,
+            chapter1 = "paiement"
+    )
+
+    /**
+     * Ref#229 replacing #125
+     */
+    fun orderRecap(method: Store.AccessMode, timeSlot: DeliveryMethod.TimeSlot, orderId: String, totalPrice: Double, cartTotalQuantity: Int) = screen(
+            name = "recapitulatif_achat",
+            chapter1 = "confirmation_achat",
+            level2 = 6,
+            screenVars = listOf(tagContext.pdvId ?: "",
+                                tagContext.pdvName ?: "",
+                                tagContext.pdvZipCode ?: "",
+                                timeSlot.start.toLocalDate().toAtDate(),
+                                formatTimeSlot(timeSlot.start.toLocalTime(), timeSlot.end.toLocalTime()),
+                                method.toATPickupMode(),
+                                totalPrice.toString(),
+                                cartTotalQuantity.toString(),
+                                orderId)
+    )
+
+    /**
+     * Ref#226,Ref#227,Ref#228
+     */
+    fun orderConfirmation(method: Store.AccessMode, timeSlot: DeliveryMethod.TimeSlot,
+                          orderId: String,
+                          orderPlacement: OrderPlacement,
+                          shippingFees: Double,
+                          cartItems: List<Item>,
+                          totalPrice: Double
+    ) {
+        val formattedSlot = formatTimeSlot(timeSlot.start.toLocalTime(), timeSlot.end.toLocalTime())
+        val atPickupMode = method.toATPickupMode()
+        sender.sendOrder(
+                name = "confirmation_achat",
+                level2 = 6,
+                chapter1 = "confirmation_achat",
+                appVars = defaultCustomVarApps,
+                screenVars = listOf(tagContext.pdvId ?: "",
+                                    tagContext.pdvZipCode ?: "",
+                                    timeSlot.start.toLocalDate().toAtDate(),
+                                    formattedSlot,
+                                    atPickupMode,
+                                    (orderPlacement.smsInfos?.optin ?: false).toAtBoolean(),
+                                    if (orderPlacement.usingLoyalty > 0.0) "1" else "0",
+                                    orderPlacement.discountCode.isNullOrEmpty().toAtBoolean()),
+                orderId = orderId,
+                totalPrice = totalPrice,
+                paymentMethod = getAtPaiementMethod(orderPlacement.paymentType, orderPlacement.paymentCard),
+                shippingFees = shippingFees,
+                deliveryMethod = atPickupMode,
+                orderVarApps = listOf(tagContext.hasLoyalty.toAtBoolean(),
+                                      tagContext.pdvId ?: "",
+                                      tagContext.pdvZipCode ?: "",
+                                      formattedSlot),
+                cartItems = cartItems
+        )
+
+
+    }
+
+    /**
+     * Ref#148
+     */
+    fun editBillingAddress() = screen(
+            level2 = 6,
+            name = "modification_adresse_facturation"
+    )
+
+    /**
+     * Ref#214_#215
+     */
+    fun enterCheckout(cartAmount: Double, totalQuantityCount: Int, distinctProducts: Int, wasSubstitution: Boolean, cartItems: List<Item>) = sender.sendCart(
+            level2 = 6,
+            eCommerceProduct = null,
+            chapter1 = null,
+            chapter2 = null,
+            chapter3 = null,
+            name = "debut_tunnel_achat",
+            appVars = defaultCustomVarApps,
+            screenVars = listOf(
+                    tagContext.pdvId ?: "",
+                    tagContext.pdvZipCode ?: "",
+                    cartAmount.toAtPrice(),
+                    totalQuantityCount.toString(),
+                    distinctProducts.toString(),
+                    wasSubstitution.toAtBoolean()),
+            cartItems = cartItems)
+
+
+    /**
+     * Ref#216
+     */
+    fun showTimeSlots(pickupMode: DeliveryMethod) = screen(
+            name = "selection_creneau",
+            level2 = 6,
+            chapter1 = "mon_creneau",
+            chapter2 = pickupMode.toATPickupMode()
+    )
+
+    /**
+     * Ref#217
+     */
+    fun noDeliveryAddressOnTimeslots() = screen(
+            name = "pas_de_creneau_car_pas_dadresse_de_livraison",
+            level2 = 6,
+            chapter1 = "mon_creneau",
+            chapter2 = "livraison"
+    )
+
+    /**
+     * Ref#218
+     */
+    fun addressNotServedOnTimeSlots() = screen(
+            name = "pas_de_creneau_car_pas_dadresse_desservie",
+            level2 = 6,
+            chapter1 = "mon_creneau",
+            chapter2 = "livraison"
+    )
+
+
+    /**
+     * Ref#221
+     */
+    fun checkoutModeAndSlots(deliveryDate: LocalDate, timeSlotStart: LocalTime, timeSlotEnd: LocalTime, pickupMode: AccessMode) = screen(
+            name = "details_retrait_et_creneau",
+            level2 = 6,
+            chapter1 = "retrait_et_creneau",
+            screenVars = listOf(
+                    tagContext.pdvId ?: "",             // PDV_ID
+                    tagContext.pdvZipCode ?: "",        // PDV_CP
+                    deliveryDate.toAtDate(), // ITM_DELIVERY_DATE
+                    formatTimeSlot(timeSlotStart, timeSlotEnd), // ITM_DELIVERY_SLOT
+                    pickupMode.toATPickupMode()
+            )
+    )
+
+}
+
+/* *********************************************
+ * Helpers / Converters
+ * *********************************************/
+
+private fun DeliveryMethod.toATPickupMode(): String = accessMode.toATPickupMode()
+
+private fun AccessMode.toATPickupMode() = when (this) {
+    DRIVE -> "DRIVE"
+    DRIVE24 -> "DRIVE 24"
+    SHIPPING -> "LIVRAISON"
+    PICKUP -> "DRIVE PIETON"
+}
+
+private fun Boolean.toAtBoolean(): String = if (this) "1" else "0"
+
+
+private fun getAtDeliveryMethod(accessModeString: String): String {
+    return when (accessModeString) {
+        PICKUP.value -> "drive_pieton"
+        DRIVE.value -> "drive"
+        DRIVE24.value -> "drive_24"
+        SHIPPING.value -> "livraison"
+        else -> "drive"
+    }
+}
+
+private fun getAtPaiementMethod(type: Type, card: PaymentCard?): Int {
+    return when (type) {
+        TERMINAL -> 11
+        Type.PICKUP -> 11
+        DELIVERY -> 11
+        else -> {
+            when (card) {
+                CB -> 1
+                VISA -> 2
+                MASTERCARD -> 3
+                AMEX -> 10
+                else -> 11
+            }
+        }
+    }
+}
+
+private val priceFormat = NumberFormat.getCurrencyInstance(Locale.FRANCE)
+
+private fun Double.toAtPrice(): String = synchronized(priceFormat) { priceFormat.format(this) }

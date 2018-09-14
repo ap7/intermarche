@@ -5,7 +5,7 @@ import android.os.Bundle
 import android.support.design.widget.Snackbar
 import android.support.v7.app.AlertDialog
 import android.view.Menu
-import com.intermarche.moninter.R
+import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
@@ -34,6 +34,7 @@ class CheckoutRecapActivity : CheckoutFlowActivity(R.layout.checkout_recap_activ
     private val disposable = CompositeDisposable()
 
     @Inject override lateinit var viewModel: CheckoutViewModel
+    @Inject lateinit var tagManager: TagManager
 
     /* ******************* */
     /*      Lifecycle      */
@@ -52,6 +53,10 @@ class CheckoutRecapActivity : CheckoutFlowActivity(R.layout.checkout_recap_activ
             supportFragmentManager.beginTransaction()
                     .add(R.id.checkout_recap_container, fragment)
                     .commit()
+        }
+
+        viewModel.form.pickedSlot?.let {
+            tagManager.sendCheckoutDeliveryAndSlot(it.method, it.timeSlot)
         }
     }
 

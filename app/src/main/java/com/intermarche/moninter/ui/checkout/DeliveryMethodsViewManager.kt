@@ -6,16 +6,20 @@ import android.support.v4.app.Fragment
 import android.support.v4.app.FragmentManager
 import android.support.v4.app.FragmentPagerAdapter
 import android.support.v4.view.ViewPager
+import android.support.v4.view.ViewPager.OnPageChangeListener
 import android.view.View
-import com.intermarche.moninter.R
+import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.ui.checkout.drive24.DeliverySlotsDrive24Fragment
 import com.intermarche.moninter.ui.store.delivery.toTitle
+import com.intermarche.moninter.utils.PagerAware
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.go
 import org.threeten.bp.ZonedDateTime
+import java.util.WeakHashMap
 
 class DeliveryMethodsViewManager(view: View,
                                  supportFragmentManager: FragmentManager,
@@ -23,23 +27,28 @@ class DeliveryMethodsViewManager(view: View,
                                  isInSingleMode: Boolean,
                                  cartSummary: ShoppingCartSummary,
                                  benefitExpirationDate: ZonedDateTime?,
-                                 cumbersome: List<ShoppingCart.Item>) {
+                                 cumbersome: List<ShoppingCart.Item>,
+                                 tagManager: TagManager) {
 
     private val viewpager by view.bindView<ViewPager>(R.id.delivery_methods_viewpager)
     private val tabLayout by view.bindView<TabLayout>(R.id.delivery_methods_tablayout)
 
     init {
         if (isInSingleMode) tabLayout.go()
-        viewpager.adapter = DeliveryMethodsFragmentPagerAdapter(view.context,
-                                                                supportFragmentManager,
-                                                                sortedDeliveryMethods,
-                                                                isInSingleMode,
-                                                                cartSummary,
-                                                                cumbersome,
-                                                                benefitExpirationDate)
+        val adapter = DeliveryMethodsFragmentPagerAdapter(view.context,
+                                                          supportFragmentManager,
+                                                          sortedDeliveryMethods,
+                                                          isInSingleMode,
+                                                          cartSummary,
+                                                          cumbersome,
+                                                          benefitExpirationDate)
+        viewpager.addOnPageChangeListener(adapter)
+        viewpager.adapter = adapter
+
         //Never more than 3 delivery methods
         viewpager.offscreenPageLimit = 3
         tabLayout.setupWithViewPager(viewpager)
+        if (sortedDeliveryMethods.isNotEmpty()) tagManager.sendShowTimeSlotsFromCheckout(sortedDeliveryMethods[0])
     }
 
     val activeTabIndex: Int
@@ -49,8 +58,10 @@ class DeliveryMethodsViewManager(view: View,
                                               private val deliverMethodsList: List<DeliveryMethod>,
                                               private val isInSingleMode: Boolean,
                                               private val cartSummary: ShoppingCartSummary,
-                                              private val cumbersome: List<ShoppingCart.Item>,
-                                              private val benefitExpirationDate: ZonedDateTime?) : FragmentPagerAdapter(fm) {
+                                              private val cumbersome: List<Item>,
+                                              private val benefitExpirationDate: ZonedDateTime?) : FragmentPagerAdapter(fm), OnPageChangeListener {
+
+        private val weakRefs = WeakHashMap<Int, PagerAware>()
 
         override fun getItem(position: Int): Fragment = deliverMethodsList[position].let {
             when (it.accessMode) {
@@ -67,11 +78,23 @@ class DeliveryMethodsViewManager(view: View,
                                                           isInSingleMode = isInSingleMode,
                                                           cartSummary = cartSummary,
                                                           benefitExpirationDate = benefitExpirationDate)
+            }.also { fragment ->
+                weakRefs[position] = fragment
             }
+
         }
 
         override fun getCount() = deliverMethodsList.size
 
         override fun getPageTitle(position: Int) = deliverMethodsList[position].toTitle(context)
+
+        override fun onPageScrollStateChanged(state: Int) {}
+
+        override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) {}
+
+        override fun onPageSelected(position: Int) {
+            weakRefs[position]?.onPageSelected()
+        }
+
     }
 }

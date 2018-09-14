@@ -6,11 +6,9 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
-import com.intermarche.moninter.R
 import com.intermarche.moninter.core.fullAddress
+import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.tools.analytics.TagManager
-import com.intermarche.moninter.tools.analytics.logOrderRecap
 import com.intermarche.moninter.ui.home.view.HomeActivity
 import com.intermarche.moninter.utils.addEventToCalendar
 import com.intermarche.moninter.utils.bindView
@@ -74,8 +72,21 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
                                endDate = viewModel.form.pickedSlot!!.endTime,
                                location = orderSummary.store.fullAddress)
         }
-        viewModel.form.pickedSlot?.let {
-            tagManager.logOrderRecap(it, orderSummary.store, viewModel.hasLoyaltyCard())
+        viewModel.form.pickedSlot?.let { (method, timeSlot) ->
+            tagManager.logOrderRecap(timeSlot = timeSlot,
+                                     method = method,
+                                     orderId = orderSummary.orderRecap.orderId,
+                                     totalPrice = orderSummary.totalPayable,
+                                     cartTotalQuantity = orderSummary.cartItemCount)
+
+            tagManager.sendOrderConfirmation(timeSlot = timeSlot,
+                                             method = method,
+                                             orderId = orderSummary.orderRecap.orderId,
+                                             orderPlacement = orderSummary.orderPlacement,
+                                             shippingFees = orderSummary.totalFees,
+                                             cartItems = orderSummary.orderRecap.cartItemsSnap,
+                                             totalPrice = orderSummary.totalPayable)
+
         }
     }
 

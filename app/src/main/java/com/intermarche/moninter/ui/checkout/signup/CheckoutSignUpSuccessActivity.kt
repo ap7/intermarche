@@ -4,10 +4,7 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.support.design.widget.Snackbar
-import com.intermarche.moninter.R
-import com.intermarche.moninter.R.anim
-import com.intermarche.moninter.tools.analytics.TagManager
-import com.intermarche.moninter.tools.analytics.sendSignupSuccessFromCheckout
+import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.ui.account.signup.SignUpSuccessBaseActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.splash.view.SignInDialog
@@ -53,7 +50,7 @@ class CheckoutSignUpSuccessActivity : SignUpSuccessBaseActivity(signUpMessageRes
         goTo(ShoppingCartActivity.createIntent(this).apply {
             addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
         })
-        overridePendingTransition(0, anim.slide_to_right)
+        overridePendingTransition(0, R.anim.slide_to_right)
     }
 
     private fun finishAfterSuccessfulSignIn() {

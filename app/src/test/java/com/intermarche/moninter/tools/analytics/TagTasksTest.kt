@@ -1,5 +1,6 @@
 package com.intermarche.moninter.tools.analytics
 
+import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.StoreStatusUnknown
@@ -9,8 +10,6 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.ui.account.Data.store
-import com.intermarche.moninter.utils.any
-import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.once
 import com.intermarche.moninter.utils.twice
@@ -46,7 +45,7 @@ class TagTasksTest {
         tagTasks.init()
 
         // Then
-        verify(tagManager).send(eq(TagReference.CURRENT_ACTIVE_STORE), any())
+        verify(tagManager).sendUserActiveStore()
     }
 
     @Test
@@ -61,7 +60,7 @@ class TagTasksTest {
         status.onNext(StorePresent(store))
 
         // Then
-        verify(tagManager, once()).send(eq(TagReference.CURRENT_ACTIVE_STORE), any())
+        verify(tagManager, once()).sendUserActiveStore()
     }
 
     @Test
@@ -79,7 +78,7 @@ class TagTasksTest {
         status.onNext(StorePresent(store.copy(id = "anotherStore")))
 
         // Then
-        verify(tagManager, twice()).send(eq(TagReference.CURRENT_ACTIVE_STORE), any())
+        verify(tagManager, twice()).sendUserActiveStore()
     }
 
 }

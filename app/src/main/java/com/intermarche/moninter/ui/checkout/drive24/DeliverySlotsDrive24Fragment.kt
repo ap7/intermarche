@@ -11,9 +11,10 @@ import com.intermarche.moninter.ui.checkout.DeliverySlotsFragment
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
 import com.intermarche.moninter.ui.checkout.drive24.cumbersome.CumbersomeViewManager
 import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.utils.PagerAware
 import org.threeten.bp.ZonedDateTime
 
-class DeliverySlotsDrive24Fragment : DeliverySlotsFragment() {
+class DeliverySlotsDrive24Fragment : DeliverySlotsFragment(), PagerAware {
 
     interface Callbacks : DeliverySlotsFragment.Callbacks {
         fun onCumbersomeDeletionClicked()

@@ -7,17 +7,14 @@ import android.support.v7.app.AlertDialog
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import com.intermarche.moninter.R
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.product.toSelectedFilters
+import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.tools.analytics.TagManager
-import com.intermarche.moninter.tools.analytics.sendAddToCartFromUniverses
-import com.intermarche.moninter.tools.analytics.sendFilterTypesUsage
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
@@ -101,8 +98,7 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
                                                         view.findViewById(R.id.product_list_emptyview),
                                                         view.findViewById(R.id.product_list_header),
                                                         view.findViewById(R.id.product_list_progressbar),
-                                                        this,
-                                                        tagManager).apply { onLoading() }
+                                                        this).apply { onLoading() }
     }
 
     override fun onResume() {
@@ -151,10 +147,20 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
 
     override fun onShoppingCartQuantityClick(model: ProductCellLayout.Model) {
         delegate!!.showQuantityPicker(model.product)
+        tagManager.sendUsedQuantityPicker()
         tagManager.sendAddToCartFromUniverses(product = model.product,
                                               familyName = family.name,
                                               shelfName = shelf.name,
                                               universeName = universe.name
+        )
+    }
+
+    override fun onQuickViewOpened(product: Product) {
+        tagManager.sendQuickViewOpenedFromFamily(
+                product = product,
+                universe = universe.name,
+                shelf = shelf.name,
+                family = family.name
         )
     }
 

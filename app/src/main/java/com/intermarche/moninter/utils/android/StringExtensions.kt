@@ -10,7 +10,6 @@ import android.text.Spanned
 import android.text.style.ForegroundColorSpan
 import android.text.style.StrikethroughSpan
 import android.text.style.TextAppearanceSpan
-import com.imangazaliev.slugify.Slugify
 
 fun CharSequence.toSpannable(): Spannable = SpannableString(this)
 fun Spannable.withColor(color: Int) = this.apply { setSpan(ForegroundColorSpan(color)) }
@@ -24,11 +23,3 @@ fun String.toHtmlSpanned(): Spanned = if (Build.VERSION.SDK_INT >= Build.VERSION
     Html.fromHtml(this)
 } ?: SpannableString("")
 fun String.withAppearance(context: Context, @StyleRes appearance: Int) = toSpannable().withSpan(TextAppearanceSpan(context, appearance))
-
-fun String.toSlugify():String{
-   val slugify: Slugify = Slugify()
-    slugify.withLowerCase(true)
-    slugify.withUnderscoreSeparator(true)
-    slugify.withCustomReplacement("'","")
-    return slugify.slugify(this)
-}

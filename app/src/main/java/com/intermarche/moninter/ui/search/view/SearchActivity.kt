@@ -10,18 +10,13 @@ import android.support.v7.widget.SearchView.OnQueryTextListener
 import android.view.ViewGroup
 import android.widget.ImageButton
 import android.widget.TextView
-import com.intermarche.moninter.R
 import com.intermarche.moninter.core.product.toSelectedFilters
+import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.SearchActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.tools.analytics.TagManager
-import com.intermarche.moninter.tools.analytics.sendAddToCartFromSearch
-import com.intermarche.moninter.tools.analytics.sendFilterButtonPressed
-import com.intermarche.moninter.tools.analytics.sendFilterTypesUsage
-import com.intermarche.moninter.tools.analytics.sendProductSearch
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.asError
@@ -44,7 +39,6 @@ import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.shared.views.product.sort.SortOrderDrawerManager
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
-import com.intermarche.moninter.utils.addView
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
@@ -59,7 +53,6 @@ import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.subjects.BehaviorSubject
-import kotlinx.android.synthetic.main.search_activity.*
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -103,8 +96,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                                search_emptyview,
                                product_list_header,
                                search_progressbar,
-                               this,
-                               tagManager)
+                               this)
     }
     private var dialog: AlertDialog? = null
 
@@ -137,7 +129,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
             }
         })
 
-        navigationDrawerContentView.addView(R.layout.search_sort)
+        navigationDrawerContentView.addView(search_sort)
         sortOrderDrawerManager = SortOrderDrawerManager(drawerLayout, navigationDrawerContentView).apply {
             onSortChangedListener = {
                 viewModel.setSort(it)
@@ -299,7 +291,12 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
     override fun onShoppingCartQuantityClick(model: ProductCellLayout.Model) {
         showQuantityPicker(model.product)
+        tagManager.sendUsedQuantityPicker()
         tagManager.sendAddToCartFromSearch(model.product)
+    }
+
+    override fun onQuickViewOpened(product: Product) {
+        tagManager.sendQuickViewOpenedFromSearch(product)
     }
 
     override fun onSortClick() {

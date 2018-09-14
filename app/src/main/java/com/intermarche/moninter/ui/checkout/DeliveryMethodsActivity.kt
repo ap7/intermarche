@@ -3,8 +3,7 @@ package com.intermarche.moninter.ui.checkout
 import android.content.Context
 import android.os.Bundle
 import android.support.v4.app.DialogFragment
-import android.util.Log
-import com.intermarche.moninter.R
+import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.ui.checkout.drive24.DeliverySlotsDrive24Fragment
@@ -36,6 +35,7 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     }
 
     @Inject override lateinit var viewModel: CheckoutViewModel
+    @Inject lateinit var tagManager: TagManager
 
     private lateinit var viewManager: DeliveryMethodsViewManager
     private var benefitExpirationDialog: DialogFragment? = null
@@ -57,7 +57,10 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
                                                  isInSingleMode = viewModel.isSingleMode,
                                                  cartSummary = viewModel.shoppingCartSummary,
                                                  benefitExpirationDate = viewModel.loyaltyBenefitExpirationDate,
-                                                 cumbersome = viewModel.cumbersomeProducts)
+                                                 cumbersome = viewModel.cumbersomeProducts,
+                                                 tagManager = tagManager)
+
+        tagManager.sendEnterCheckout(cartSummary.price, cartSummary.itemCount, checkoutResponse.cartItems)
     }
 
     override fun onPause() {

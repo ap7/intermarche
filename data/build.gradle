@@ -54,6 +54,7 @@ android {
 dependencies {
     implementation project(':domain')
     implementation project(':commons')
+    api fileTree(dir: 'libs', include: '*.aar')
     api "android.arch.persistence.room:runtime:$room_version"
     implementation "android.arch.persistence.room:rxjava2:$room_version"
     kapt "android.arch.persistence.room:compiler:$room_version"
@@ -75,6 +76,8 @@ dependencies {
     api 'com.jakewharton:disklrucache:2.0.2'
 
     implementation "net.openid:appauth:$appauth_version"
+    api "com.batch.android:batch-sdk:$batch_version"
+    implementation "com.github.imangazalievm:slugify:1.0.0"
 
     testImplementation "com.google.truth:truth:$truth_version"
     testImplementation "com.squareup.okhttp3:mockwebserver:$okhttp_version"

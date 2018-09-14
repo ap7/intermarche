@@ -5,6 +5,13 @@ import android.arch.persistence.room.Room
 import com.google.gson.Gson
 import com.intermarche.moninter.data.BuildConfig
 import com.intermarche.moninter.data.DataProductCategoryRepository
+import com.intermarche.moninter.data.analytics.TagContext
+import com.intermarche.moninter.data.analytics.TagLooper
+import com.intermarche.moninter.data.analytics.TagManager
+import com.intermarche.moninter.data.analytics.atinternet.AtTagManager
+import com.intermarche.moninter.data.analytics.atinternet.AtTagSender
+import com.intermarche.moninter.data.analytics.batch.BatchTagManager
+import com.intermarche.moninter.data.analytics.batch.BatchTagSender
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.cache.InMemoryCache
 import com.intermarche.moninter.data.cache.LRUPersistentCache
@@ -41,6 +48,8 @@ import com.intermarche.moninter.data.network.store.prospectus.NetworkProspectusR
 import com.intermarche.moninter.data.network.store.prospectus.ProspectusApi
 import com.intermarche.moninter.data.network.versioning.AppVersioningApi
 import com.intermarche.moninter.data.network.versioning.NetworkAppVersioningRepository
+import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
@@ -62,6 +71,8 @@ import com.intermarche.moninter.domain.store.shop.HomeShops
 import com.intermarche.moninter.domain.store.shop.Shop
 import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
+import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
@@ -261,7 +272,7 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideCatalinaEncrypter(urlEnvConfig: UrlEnvConfig) : CatalinaEncrypter {
+    fun provideCatalinaEncrypter(urlEnvConfig: UrlEnvConfig): CatalinaEncrypter {
         return CatalinaEncrypter(urlEnvConfig.catalinaKey)
     }
 
@@ -273,4 +284,42 @@ class DataModule {
                                  catalinaEncrypter: CatalinaEncrypter): VoucherRepository {
         return NetworkVoucherRepository(voucherApi, voucherCache, voucherStatusCache, catalinaEncrypter)
     }
+
+
+    /* ****************************************
+     * Analytics
+     * ****************************************/
+    @Singleton
+    @Provides
+    fun provideTagContext(storesManager: UserStoresManager, onlinePreferences: OnlinePreferences, userSession: UserSession) =
+            TagContext(storesManager, onlinePreferences, userSession)
+
+    @Singleton
+    @Provides
+    fun provideTagLooper() = TagLooper()
+
+    @Provides
+    @Singleton
+    fun provideAtTagSender(): AtTagSender {
+        return AtTagSender()
+    }
+
+    @Provides
+    @Singleton
+    fun provideATTagManager(atTagSender: AtTagSender, tagContext: TagContext) = AtTagManager(atTagSender, tagContext)
+
+    @Provides
+    @Singleton
+    fun provideBatchTagSender(locationSource: LocationSource): BatchTagSender {
+        return BatchTagSender(locationSource)
+    }
+
+    @Provides
+    @Singleton
+    fun provideBatchTagManager(tagSender: BatchTagSender, tagContext: TagContext) = BatchTagManager(tagSender, tagContext)
+
+    @Singleton
+    @Provides
+    fun provideTagManager(tagLooper: TagLooper, atTagManager: AtTagManager, batchTagManager: BatchTagManager) = TagManager(tagLooper, batchTagManager, atTagManager)
+
 }

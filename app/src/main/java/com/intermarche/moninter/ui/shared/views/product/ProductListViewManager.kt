@@ -13,9 +13,6 @@ import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
-import com.intermarche.moninter.tools.analytics.TagManager
-import com.intermarche.moninter.tools.analytics.sendQuickViewOpened
-import com.intermarche.moninter.tools.analytics.sendUsedQuantityPicker
 import com.intermarche.moninter.ui.shared.views.product.filter.toColor
 import com.intermarche.moninter.ui.widget.FilterChip
 import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter
@@ -33,7 +30,6 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
                              headerView: View,
                              private val progressBar: ProgressBar,
                              private val callbacks: Callbacks,
-                             private val tagManager: TagManager,
                              filterEnabled: Boolean = true,
                              sortOrderEnabled: Boolean = true,
                              private val headerEnabled: Boolean = true) : ProductListAdapter.OnItemClickListener, RefreshCallbacks {
@@ -112,7 +108,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
 
     override fun onQuickViewOpen(position: Int, product: Product) {
         recyclerView.postDelayed({ recyclerView.scrollToPosition(position) }, 10)
-        tagManager.sendQuickViewOpened(product)
+        callbacks.onQuickViewOpened(product)
     }
 
     override fun onQuickViewClose(position: Int) {
@@ -125,7 +121,6 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
 
     override fun onShoppingCartQuantityClick(model: ProductCellLayout.Model) {
         callbacks.onShoppingCartQuantityClick(model)
-        tagManager.sendUsedQuantityPicker()
     }
 
     override fun onLoadNext(nextPosition: Int) {
@@ -153,6 +148,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
         fun onNextPageRequested()
         fun onRetryRequested()
         fun onShowDetails(product: Product, view: ProductCellLayout)
+        fun onQuickViewOpened(product: Product)
     }
 
 

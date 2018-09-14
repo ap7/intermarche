@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.checkout
 
-import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.fullAddress
 import com.intermarche.moninter.core.toImageRes
@@ -81,7 +80,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
 
     var fees: List<Fee> = listOf()
 
-    var orderRecap: OrderRecap? = null
+    var orderRecap: OrderRecap? = null // The cart and total price is a snap we get locally and not from the WS.
 
     var orderPaymentRedirection: OrderPaymentRedirection? = null
 
@@ -185,7 +184,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
 
     fun orderSummary(locale: Locale = Locale.getDefault()): Maybe<UiOrderSummary> = orderRecap?.let { recap ->
         storesManager.getStoreOrError().map { store ->
-            UiOrderSummary(orderNumber = androidResources.getString(R.string.order_recap_number, recap.orderNumber),
+            UiOrderSummary(orderNumber = androidResources.getString(R.string.order_recap_number, recap.orderId),
                            totalPayableLabel = PriceFormatter.format(locale, currency, totalPayable),
                            cartItemCountLabel = shoppingCartSummary.toItemCountLabel(androidResources),
                            slotLabel = form.pickedSlot!!.toLabel(locale),
@@ -194,7 +193,13 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                            storeLabel = store.tradeNameLabel,
                            storeAddressLabel = store.fullAddress,
                            paymentOptionLabel = form.paymentMethod!!.label,
-                           store = store)
+                           store = store,
+                    // TAG NEEDS
+                           cartItemCount = shoppingCartSummary.itemCount,
+                           totalFees = fees.sumByDouble { if (it.amount.isFree) .0 else it.amount.value },
+                           totalPayable = totalPayable,
+                           orderRecap = recap,
+                           orderPlacement = form.toOrderPlacement(store.id))
         }.toMaybe()
     } ?: Maybe.empty<UiOrderSummary>()
 
@@ -262,8 +267,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
             useCoupons = useCoupons)
 
     //TODO: Test
-    private fun computeReductions() = cashbackAmount + (currentBenefitCode?.reductionAmount()
-            ?: .0)
+    private fun computeReductions() = cashbackAmount + (currentBenefitCode?.reductionAmount() ?: .0)
 
 
     // TODO : Test
@@ -287,6 +291,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
     fun tearDown() {
         compositeDisposable.clear()
     }
+
 }
 
 //TODO : Test
@@ -309,4 +314,10 @@ data class UiOrderSummary(val orderNumber: String,
                           val storeLabel: String,
                           val storeAddressLabel: String,
                           val paymentOptionLabel: String,
-                          val store: Store)
+                          val store: Store,
+        //Tag Infos
+                          val cartItemCount: Int,
+                          val totalFees: Double,
+                          val totalPayable: Double,
+                          val orderRecap: OrderRecap,
+                          val orderPlacement: OrderPlacement)

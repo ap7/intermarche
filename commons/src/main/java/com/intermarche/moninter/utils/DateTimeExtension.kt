@@ -7,10 +7,15 @@ import org.threeten.bp.LocalTime
 import org.threeten.bp.ZoneId
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
+import java.util.Date
 
 fun LocalDate.toEpochMilli(): Long {
     return this.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
 }
+
+fun LocalDate.toDate() : Date = this.atStartOfDay(ZONE_ID_PARIS).toDate()
+
+fun ZonedDateTime.toDate() : Date = Date(this.toEpochMilli())
 
 val ZONE_ID_PARIS: ZoneId = ZoneId.of("Europe/Paris")
 val defaultZone: ZoneId

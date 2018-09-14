@@ -135,9 +135,6 @@ import java.util.Locale
 import java.util.concurrent.Executors
 import javax.inject.Singleton
 
-const val TAG_DATE_FORMATTER = "TAG_DATE_FORMATTER"
-
-
 @Module
 class AppModule(private val application: Application) {
 

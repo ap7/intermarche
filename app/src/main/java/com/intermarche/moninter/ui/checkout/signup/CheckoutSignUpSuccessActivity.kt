@@ -50,7 +50,7 @@ class CheckoutSignUpSuccessActivity : SignUpSuccessBaseActivity(signUpMessageRes
         goTo(ShoppingCartActivity.createIntent(this).apply {
             addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
         })
-        overridePendingTransition(0, anim.slide_to_right)
+        overridePendingTransition(0, R.anim.slide_to_right)
     }
 
     private fun finishAfterSuccessfulSignIn() {

@@ -105,7 +105,7 @@ class ProductUniversesActivity : NavigableActivity(R.layout.product_universes_ac
     }
 
 
-    fun displayFailedToRefresh() {
+    private fun displayFailedToRefresh() {
         displaySnackbar(messageResId = R.string.refresh_data_failed)
     }
 

@@ -85,9 +85,9 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
         replacedProduct = intent.getParcelableExtra(ARG_REPLACED_PRODUCT)
 
         productListViewManager = ProductListViewManager(recyclerView,
-                                                        findViewById(id.product_list_emptyview),
-                                                        findViewById(id.product_list_header),
-                                                        findViewById(id.product_list_progressbar),
+                                                        findViewById(R.id.product_list_emptyview),
+                                                        findViewById(R.id.product_list_header),
+                                                        findViewById(R.id.product_list_progressbar),
                                                         this).apply { onLoading() }
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)

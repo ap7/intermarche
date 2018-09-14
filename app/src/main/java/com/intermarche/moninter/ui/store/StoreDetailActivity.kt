@@ -161,7 +161,7 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity), Privat
      * *********************************************/
 
     private fun manageMap() {
-        val mapFragment = supportFragmentManager.findFragmentById(id.store_map) as TouchableMapFragment
+        val mapFragment = supportFragmentManager.findFragmentById(R.id.store_map) as TouchableMapFragment
         storeMapManager = StoreMapManager(mapFragment).apply {
             onMapReady = { map ->
                 map.apply {

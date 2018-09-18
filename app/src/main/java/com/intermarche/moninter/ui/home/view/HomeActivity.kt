@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.home.view
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import android.support.design.widget.Snackbar
 import android.support.v4.widget.SwipeRefreshLayout
 import android.view.View
 import com.intermarche.moninter.data.analytics.TagManager
@@ -234,15 +235,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     //================================================
 
     private fun showProspectus(uiHomeProspectus: UiHomeProspectus) {
-
-        disposables += viewModel.observeProspectus(uiHomeProspectus.catalogId)
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ prospectus ->
-                               goTo(ProspectusActivity.createIntent(this, uiHomeProspectus.name, prospectus))
-                           },
-                           { t -> Timber.e(t) }
-                )
+        goTo(ProspectusActivity.createIntent(this, uiHomeProspectus.name, uiHomeProspectus.catalogId))
         tagManager.sendShowProspectus(uiHomeProspectus.name)
     }
 

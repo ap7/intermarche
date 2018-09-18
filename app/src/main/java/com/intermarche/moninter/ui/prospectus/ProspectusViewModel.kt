@@ -1,81 +1,210 @@
 package com.intermarche.moninter.ui.prospectus
 
+import android.arch.lifecycle.Lifecycle
+import android.arch.lifecycle.LifecycleObserver
+import android.arch.lifecycle.OnLifecycleEvent
+import android.arch.lifecycle.ViewModel
 import android.content.Context
-import android.databinding.BaseObservable
+import android.databinding.ObservableArrayList
+import android.databinding.ObservableBoolean
 import android.databinding.ObservableField
-import android.databinding.ObservableInt
 import android.support.v7.widget.GridLayoutManager
-import android.support.v7.widget.RecyclerView
-import android.view.View
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.prospectus.Prospectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus.ProspectusPage
+import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.ui.prospectus.ProspectusViewModel.Mode.GRID
+import com.intermarche.moninter.ui.prospectus.ProspectusViewModel.Mode.SINGLE
+import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
+import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
-import com.intermarche.moninter.utils.getColorCompat
+import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import io.reactivex.disposables.CompositeDisposable
+
 
 class ProspectusViewModel(val title: String,
-                          val prospectus: Prospectus,
-                          private val onItemClick: ((ProspectusPage) -> Unit)? = null,
-                          private val onSinglePageChosen: ((Int) -> Unit)? = null) {
+                          val id: Int,
+                          private val prospectusRepository: ProspectusRepository) : ViewModel(), LifecycleObserver {
 
 
-    //================================================
-    // Single Page Viewer
-    //================================================
+    /* *********************************************
+     * Exposed pagination
+     * *********************************************/
 
-    var pagePositionDisplay = ObservableField("1/${prospectus.pages.count()}")
-    var firstPageShown: Int = 1
-        private set
-    private var lastPageShown: Int = 1
-
-    fun onScroll(recyclerView: RecyclerView) {
-        (recyclerView.layoutManager as? GridLayoutManager)?.let {
-            updatePagePosition(it.findFirstVisibleItemPosition(), it.findLastVisibleItemPosition())
+    /**
+     * Proxy value for [firstPageShown] in single page viewer
+     */
+    var uniquePageShown: Int
+        set(value) {
+            lastPageShown = value
+            firstPageShown = value
         }
+        get() = firstPageShown
+
+    /**
+     * First page currently visible on screen
+     */
+    var firstPageShown: Int = 0
+        set(value) {
+            field = value
+            updatePagePositionDisplay()
+        }
+
+    /**
+     * Last page visible on screen
+     */
+    var lastPageShown: Int = 0
+        set(value) {
+            field = value
+            updatePagePositionDisplay()
+        }
+
+    /* *********************************************
+     * Listener
+     * *********************************************/
+
+    /**
+     * Activity/Fragment listener
+     */
+    interface Listener {
+        fun onSinglePageChosen()
+        fun onGridPageChosen()
     }
 
-    fun updatePagePosition(firstPageShown: Int, lastPageShown: Int = firstPageShown) {
-        this.firstPageShown = firstPageShown
-        this.lastPageShown = lastPageShown
-        if (firstPageShown != lastPageShown) pagePositionDisplay.set("${firstPageShown + 1}-${lastPageShown + 1}/${prospectus.pages.count()}")
-        else pagePositionDisplay.set("${firstPageShown + 1}/${prospectus.pages.count()}")
+    var listener: Listener? = null
+
+    //================================================
+    // LifeCycle
+    //================================================
+    private val disposables = CompositeDisposable()
+
+    @OnLifecycleEvent(Lifecycle.Event.ON_CREATE)
+    fun refreshData() {
+        isLoading.set(true)
+        disposables += prospectusRepository.getProspectus(id)
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .doFinally { isLoading.set(false) }
+                .subscribe(::showProspectus, ::onError)
     }
 
-    val pagesUrl = prospectus.pages.map { it.pageImageUrl }
+    @OnLifecycleEvent(Lifecycle.Event.ON_DESTROY)
+    fun onDestroy() {
+        disposables.clear()
+    }
 
+    /* *********************************************
+     * Internal
+     * *********************************************/
+
+    /**
+     * Count number of prospectus
+     */
+    private var count = 0
+        set(value) {
+            field = value
+            updatePagePositionDisplay()
+        }
+
+    private fun showProspectus(prospectus: Prospectus) {
+        emptyState.set(null)
+
+        prospectusPages.clear()
+        prospectusPages.addAll(prospectus.pages.map { it.pageImageUrl })
+
+        prospectusThumbnails.clear()
+        prospectusThumbnails.addAll(prospectus.pages.map { ProspectusThumbnailViewModel(it, onItemClick = ::showSingleProspectusPage) })
+
+        count = prospectus.pages.count()
+
+        listener?.onSinglePageChosen()
+
+    }
+
+    private fun showSingleProspectusPage(prospectusPage: ProspectusPage) {
+        onSinglePageChosen(prospectusPage.position)
+    }
+
+    private fun onError(throwable: Throwable) {
+        emptyState.set(EmptyStateViewModel(titleRes = throwable.toCommonErrorStringRes(false),
+                                           actions = listOf(ActionViewModel(actionRes = R.string.retry, onClick = ::refreshData, isPrimary = false))))
+    }
 
     //================================================
-    // Gridlayout Page viewer
+    // Commons
     //================================================
+    val emptyState = ObservableField<EmptyStateViewModel>()
+    val isLoading = ObservableBoolean(false)
+    val pagePositionDisplay = ObservableField("1/$count")
 
-    val headerGridTint = ObservableInt(0)
-    val headerSinglePageTint = ObservableInt(0)
+    private fun updatePagePositionDisplay() {
+        if (firstPageShown != lastPageShown) pagePositionDisplay.set("${firstPageShown + 1}-${lastPageShown + 1}/$count")
+        else pagePositionDisplay.set("${firstPageShown + 1}/$count")
+    }
 
+    //================================================
+    // Viewer mode
+    //================================================
+    val mode = ObservableField<Mode>(SINGLE)
+
+    enum class Mode {
+        SINGLE, GRID
+    }
+
+    @JvmOverloads
+    fun onSinglePageChosen(position: Int = firstPageShown) {
+        firstPageShown = position
+        listener?.onSinglePageChosen()
+        mode.set(SINGLE)
+    }
+
+    @JvmOverloads
+    fun onGridPageChosen(position: Int = firstPageShown) {
+        firstPageShown = position
+        listener?.onGridPageChosen()
+        mode.set(GRID)
+    }
+
+    /* *********************************************
+     * Single
+     * *********************************************/
+    val prospectusPages = ObservableArrayList<String>()
+
+    /* *********************************************
+     * Grid
+     * *********************************************/
     fun getLayoutManager(context: Context) = GridLayoutManager(context, 2)
 
-    val prospectusPagesViewModel: List<AutobindedViewModel> =
-            prospectus.pages.map { ProspectusPageViewModel(it, onItemClick = onItemClick) }
+    val prospectusThumbnails = ObservableArrayList<AutobindedViewModel>()
 
-    fun onSinglePageChoosen(view: View) {
-        onSinglePageChosen?.invoke(firstPageShown)
-        headerGridTint.set(view.context.getColorCompat(R.color.black))
-        headerSinglePageTint.set(view.context.getColorCompat(R.color.intermarche_red))
-    }
-
-    fun onGridPageChoosen(context: Context) {
-        headerGridTint.set(context.getColorCompat(R.color.intermarche_red))
-        headerSinglePageTint.set(context.getColorCompat(R.color.black))
-    }
 }
 
-class ProspectusPageViewModel(val item: ProspectusPage,
-                              private val onItemClick: ((ProspectusPage) -> Unit)? = null,
-                              override val layout: Int = R.layout.prospectus_page_item,
-                              override val variable: Int = BR.model) : AutobindedViewModel, BaseObservable() {
+
+/**
+ * Thumbnail viewModel
+ */
+class ProspectusThumbnailViewModel(private val item: ProspectusPage,
+                                   private val onItemClick: ((ProspectusPage) -> Unit),
+                                   override val layout: Int = R.layout.prospectus_thumbnail_item,
+                                   override val variable: Int = BR.model) : AutobindedViewModel {
     val imageUrl = item.pageImageUrl
 
-    fun onProspectusPageClick(view: View) {
-        onItemClick?.invoke(item)
+    fun onProspectusPageClick() {
+        onItemClick(item)
     }
 }
+
+/* *********************************************
+ * Factory part
+ * *********************************************/
+
+class ProspectusViewModelFactory(private val prospectusRepository: ProspectusRepository) {
+    fun supply(prospectusTitle: String, prospectusId: Int) = ProspectusViewModel(id = prospectusId,
+                                                                                 title = prospectusTitle,
+                                                                                 prospectusRepository = prospectusRepository)
+}
+
+

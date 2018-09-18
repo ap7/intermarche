@@ -5,7 +5,7 @@
 
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.prospectus.ProspectusPageViewModel"/>
+            type="com.intermarche.moninter.ui.prospectus.ProspectusThumbnailViewModel"/>
     </data>
 
     <FrameLayout
@@ -17,7 +17,7 @@
             android:id="@+id/prospectus_item_image"
             imageUrl="@{model.imageUrl}"
             placeholder="@{@drawable/bg_prospectus_placeholder}"
-            android:onClick="@{model::onProspectusPageClick}"
+            android:onClick="@{() -> model.onProspectusPageClick()}"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:importantForAccessibility="no"

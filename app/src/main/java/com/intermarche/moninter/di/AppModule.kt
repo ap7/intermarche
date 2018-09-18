@@ -114,6 +114,7 @@ import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
 import com.intermarche.moninter.ui.product.families.ProductListViewModel
 import com.intermarche.moninter.ui.product.shelves.ProductShelvesViewModel
 import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel
+import com.intermarche.moninter.ui.prospectus.ProspectusViewModelFactory
 import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModelFactory
 import com.intermarche.moninter.ui.search.SearchViewModel
 import com.intermarche.moninter.ui.splash.SplashViewModel
@@ -650,5 +651,11 @@ class AppModule(private val application: Application) {
     @Singleton
     fun provideVoucherDetailsViewModelFactory(): VoucherDetailsViewModelFactory {
         return VoucherDetailsViewModelFactory()
+    }
+
+    @Provides
+    @Singleton
+    fun provideProspectusViewModelFactory(prospectusRepository: ProspectusRepository): ProspectusViewModelFactory {
+        return ProspectusViewModelFactory(prospectusRepository)
     }
 }

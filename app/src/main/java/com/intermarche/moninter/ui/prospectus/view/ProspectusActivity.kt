@@ -5,34 +5,27 @@ import android.content.Intent
 import android.databinding.DataBindingUtil
 import android.os.Bundle
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.color
-import com.intermarche.moninter.R.dimen
 import com.intermarche.moninter.databinding.ProspectusActivityBinding
-import com.intermarche.moninter.databinding.ProspectusHeaderBinding
-import com.intermarche.moninter.domain.store.prospectus.Prospectus
 import com.intermarche.moninter.ui.BaseActivity
-import com.intermarche.moninter.ui.home.view.OnClickListener
-import com.intermarche.moninter.ui.home.view.ProspectusOverlayView
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModel
-import com.intermarche.moninter.utils.getColorCompat
-import com.intermarche.moninter.utils.go
+import com.intermarche.moninter.ui.prospectus.ProspectusViewModel.Listener
+import com.intermarche.moninter.ui.prospectus.ProspectusViewModelFactory
+import com.intermarche.moninter.utils.getViewModel
+import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.show
-import com.stfalcon.frescoimageviewer.ImageViewer
-import com.stfalcon.frescoimageviewer.ImageViewer.Builder
+import com.intermarche.moninter.utils.unsafeLazy
 import kotlinx.android.synthetic.main.prospectus_activity.*
-import kotlinx.android.synthetic.main.prospectus_header.*
+import javax.inject.Inject
 
-class ProspectusActivity : BaseActivity(R.layout.prospectus_activity) {
+class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener {
+
 
     //================================================
     // Fields
     //================================================
+    @Inject lateinit var viewModelFactory: ProspectusViewModelFactory
+    private lateinit var viewModel: ProspectusViewModel
 
-    private lateinit var prospectus: Prospectus
-
-    lateinit var viewModel: ProspectusViewModel
-    private lateinit var singlePageProspectusViewer: ImageViewer
 
     //================================================
     // Lifecycle
@@ -40,88 +33,81 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity) {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        prospectus = intent.extras[PROSPECTUS_EXTRA] as Prospectus
-        val prospectusName = intent.extras[PROSPECTUS_NAME_EXTRA] as String
+        injector.appComponent().inject(this)
+        val prospectusId = intent.getIntExtra(PROSPECTUS_ID_EXTRA, -1)
+        val prospectusName = intent.getStringExtra(PROSPECTUS_NAME_EXTRA)
 
         supportActionBar?.apply {
             setDisplayHomeAsUpEnabled(true)
             title = prospectusName
 
         }
-        viewModel = ProspectusViewModel(title = prospectusName,
-                                        prospectus = prospectus,
-                                        onItemClick = { prospectusPage -> showProspectusViewer(prospectusPage.position) },
-                                        onSinglePageChosen = { position -> showProspectusViewer(position) })
+        viewModel = getViewModel { viewModelFactory.supply(prospectusName, prospectusId) }
+
+
         val binding = DataBindingUtil.bind<ProspectusActivityBinding>(prospectus_activity)
         binding.model = viewModel
-        val headerBinding = DataBindingUtil.bind<ProspectusHeaderBinding>(prospectus_header)
-        headerBinding.model = viewModel
 
-        showProspectusViewer()
-    }
-
-
-    //================================================
-    // Private methods
-    //================================================
-
-    private fun showProspectusViewer(startPosition: Int = 0) {
-        val overlay = ProspectusOverlayView(this)
-        singlePageProspectusViewer = getSinglePageProspectusViewer(startPosition, overlay)
-
-        overlay.onClickListener = object : OnClickListener {
-
-            override fun onClose() {
-                finish()
-            }
-
-            override fun onGridChoosen() {
-                showProspectusGrid(viewModel.firstPageShown)
-            }
+        if (savedInstanceState == null) {
+            onSinglePageChosen()
         }
 
-        singlePageProspectusViewer.show()
-        prospectus_list.go()
     }
 
-
-    private fun showProspectusGrid(position: Int = 0) {
-        singlePageProspectusViewer.onDismiss()
-        prospectus_list.show()
-        prospectus_list.scrollToPosition(position)
-        viewModel.onGridPageChoosen(this)
+    override fun onResume() {
+        super.onResume()
+        viewModel.listener = this
     }
 
-    private fun getSinglePageProspectusViewer(startPosition: Int, overlay: ProspectusOverlayView): ImageViewer {
-        return Builder(this, viewModel.pagesUrl)
-                .setStartPosition(startPosition)
-                .setBackgroundColor(getColorCompat(color.transparent))
-                .setContainerPadding(this, dimen.zero, dimen.value_112dp, dimen.zero, dimen.zero)
-                .allowSwipeToDismiss(false)
-                .hideStatusBar(false)
-                .setOverlayView(overlay)
-                .setImageChangeListener { position ->
-                    viewModel.updatePagePosition(position)
-                    overlay.updatePosition(viewModel.pagePositionDisplay.get())
-                }
-                .build()
+    override fun onPause() {
+        super.onPause()
+        viewModel.listener = null
     }
 
+    //================================================
+    // Listener
+    //================================================
+
+    override fun onSinglePageChosen() {
+        supportFragmentManager.beginTransaction()
+                .replace(R.id.fragment_placeholder, prospectusPagesFragment, TAG_PROSPECTUS_PAGES)
+                .commit()
+    }
+
+    override fun onGridPageChosen() {
+        supportFragmentManager.beginTransaction()
+                .replace(R.id.fragment_placeholder, prospectusGridFragment, TAG_PROSPECTUS_GRID)
+                .commit()
+    }
 
     //================================================
     // Companion Object
     //================================================
 
     companion object {
-        fun createIntent(source: Activity, title: String, prospectus: Prospectus): Intent {
+
+        fun createIntent(source: Activity, title: String, id: Int): Intent {
             return source.intentFor<ProspectusActivity>().apply {
                 putExtra(PROSPECTUS_NAME_EXTRA, title)
-                putExtra(PROSPECTUS_EXTRA, prospectus)
+                putExtra(PROSPECTUS_ID_EXTRA, id)
             }
         }
 
+        private const val TAG_PROSPECTUS_GRID = "TAG_PROSPECTUS_GRID"
+        private const val TAG_PROSPECTUS_PAGES = "TAG_PROSPECTUS_PAGES"
+
+    }
+
+    private val prospectusPagesFragment by unsafeLazy {
+        supportFragmentManager.findFragmentByTag(TAG_PROSPECTUS_PAGES)
+                ?: ProspectusPagesFragment.newInstance(intent.getStringExtra(PROSPECTUS_NAME_EXTRA), intent.getIntExtra(PROSPECTUS_ID_EXTRA, -1))
+    }
+
+    private val prospectusGridFragment by unsafeLazy {
+        supportFragmentManager.findFragmentByTag(TAG_PROSPECTUS_GRID)
+                ?: ProspectusGridFragment.newInstance(intent.getStringExtra(PROSPECTUS_NAME_EXTRA), intent.getIntExtra(PROSPECTUS_ID_EXTRA, -1))
     }
 }
 
 private const val PROSPECTUS_NAME_EXTRA = "PROSPECTUS_NAME"
-private const val PROSPECTUS_EXTRA = "PROSPECTUS"
+private const val PROSPECTUS_ID_EXTRA = "PROSPECTUS_ID"

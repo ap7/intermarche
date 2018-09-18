@@ -66,6 +66,7 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
+import com.intermarche.moninter.domain.store.prospectus.Prospectus
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.store.shop.HomeShops
 import com.intermarche.moninter.domain.store.shop.Shop
@@ -148,14 +149,20 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideProspectusCache(gson: Gson, diskLruCache: DiskLruCache): Cache<Array<HomeProspectus>> {
+    fun provideHomeProspectusCache(gson: Gson, diskLruCache: DiskLruCache): Cache<Array<HomeProspectus>> {
         return LRUPersistentCache(gson, Array<HomeProspectus>::class.java, diskLruCache, TTL.expiringTomorrow())
     }
 
     @Provides
     @Singleton
-    fun provideNetworkProspectusRepository(api: ProspectusApi, cache: Cache<Array<HomeProspectus>>): ProspectusRepository {
-        return NetworkProspectusRepository(api, cache)
+    fun provideProspectusCache(gson: Gson, diskLruCache: DiskLruCache): Cache<Prospectus> {
+        return LRUPersistentCache(gson, Prospectus::class.java, diskLruCache, TTL.expiringTomorrow())
+    }
+
+    @Provides
+    @Singleton
+    fun provideNetworkProspectusRepository(api: ProspectusApi, cacheHomeProspectus: Cache<Array<HomeProspectus>>, cacheProspectus: Cache<Prospectus>): ProspectusRepository {
+        return NetworkProspectusRepository(api, cacheHomeProspectus, cacheProspectus)
     }
 
     @Provides

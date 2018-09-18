@@ -9,11 +9,7 @@ class Data {
 
     class Domain {
         val prospectus by lazy {
-            Prospectus(listOf(ProspectusPage(pageImageUrl = "page0.jpg", position = 0),
-                              ProspectusPage(pageImageUrl = "page1.jpg", position = 1),
-                              ProspectusPage(pageImageUrl = "page2.jpg", position = 2),
-                              ProspectusPage(pageImageUrl = "page3.jpg", position = 3),
-                              ProspectusPage(pageImageUrl = "page4.jpg", position = 4)))
+            Prospectus((1..100).map { ProspectusPage(pageImageUrl = "page$it.jpg", position = it) })
         }
     }
 }

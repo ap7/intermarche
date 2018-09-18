@@ -8,18 +8,21 @@
         <variable
             name="model"
             type="com.intermarche.moninter.ui.prospectus.ProspectusViewModel"/>
+
+        <import type="com.intermarche.moninter.ui.prospectus.ProspectusViewModel.Mode"/>
     </data>
 
     <android.support.constraint.ConstraintLayout
         android:id="@+id/prospectus_header"
         xmlns:tools="http://schemas.android.com/tools"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
+        android:layout_height="?android:attr/actionBarSize"
         android:background="@color/prospectus_header_background"
         android:paddingLeft="@dimen/value_16dp"
         android:paddingRight="@dimen/value_16dp"
         app:layout_constraintTop_toBottomOf="@id/toolbar"
-        tools:showIn="@layout/prospectus_activity">
+        tools:showIn="@layout/prospectus_activity"
+        >
 
         <TextView
             android:id="@+id/prospectus_position"
@@ -31,18 +34,20 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            tools:text="1/12"/>
+            tools:text="1/12"
+            visible="@{!model.isLoading}"
+            />
 
         <ImageButton
             android:id="@+id/prospectus_single_page"
             style="@style/AppTheme.ImageButton.NoBg"
             android:layout_width="wrap_content"
             android:layout_height="0dp"
-            android:onClick="@{model::onSinglePageChoosen}"
+            android:onClick="@{() -> model.onSinglePageChosen()}"
             android:contentDescription="@string/prospectus_switch_to_single_page_content_desc"
             android:padding="@dimen/value_12dp"
             android:src="@drawable/ic_prospectus_pages"
-            android:tint="@{model.headerSinglePageTint}"
+            android:tint="@{model.mode == Mode.SINGLE ? @color/intermarche_red : @color/primary_dark}"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintRight_toLeftOf="@+id/prospectus_grid"
             app:layout_constraintTop_toTopOf="parent"/>
@@ -55,7 +60,8 @@
             android:layout_height="0dp"
             android:padding="@dimen/value_12dp"
             android:src="@drawable/ic_prospectus_grid"
-            android:tint="@{model.headerGridTint}"
+            android:onClick="@{() -> model.onGridPageChosen()}"
+            android:tint="@{model.mode == Mode.GRID ? @color/intermarche_red : @color/primary_dark}"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintRight_toRightOf="parent"
             app:layout_constraintTop_toTopOf="parent"/>

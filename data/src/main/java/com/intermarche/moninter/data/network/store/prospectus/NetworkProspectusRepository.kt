@@ -7,13 +7,15 @@ import com.intermarche.moninter.domain.store.prospectus.Prospectus
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import io.reactivex.Single
 
-class NetworkProspectusRepository(private val prospectusApi: ProspectusApi, private val cache: Cache<Array<HomeProspectus>>) : ProspectusRepository {
+class NetworkProspectusRepository(private val prospectusApi: ProspectusApi,
+                                  private val cacheHomeProspectus: Cache<Array<HomeProspectus>>,
+                                  private val cacheProspectus: Cache<Prospectus>) : ProspectusRepository {
 
 
     override fun getHomeProspectuses(storeId: String, forceLoad: Boolean): Single<List<HomeProspectus>> {
 
         if (!forceLoad) {
-            cache.get(storeId)?.let {
+            cacheHomeProspectus.get(storeId)?.let {
                 return Single.just(it.toList())
             }
         }
@@ -23,12 +25,22 @@ class NetworkProspectusRepository(private val prospectusApi: ProspectusApi, priv
                     if (response.code == 200) Single.create<List<HomeProspectus>> { emitter -> emitter.onSuccess(response.homeProspectuses.map { it.toHomeProspectus() }) }
                     else Single.error(BusinessException())
                 }
-                .doOnSuccess { cache.put(storeId, it.toTypedArray()) }
-                .onErrorReturn { cache.get(storeId)?.let { it.toList() } ?: emptyList() }
+                .doOnSuccess { cacheHomeProspectus.put(storeId, it.toTypedArray()) }
+                .onErrorReturn { cacheHomeProspectus.get(storeId)?.let { it.toList() } ?: emptyList() }
     }
 
     override fun getProspectus(prospectusId: Int, forceLoad: Boolean): Single<Prospectus> {
+        if(!forceLoad){
+            cacheProspectus.get(prospectusId.toString())?.let{
+                return Single.just(it)
+            }
+        }
+
         return prospectusApi.getProspectus(prospectusId)
                 .map { it.toProspectus() }
+                .doOnSuccess {  cacheProspectus.put(prospectusId.toString(), it) }
+                .onErrorResumeNext{ cacheProspectus.get(prospectusId.toString())?.let {Single.just(it) }?: Single.error(it) }
     }
+
+
 }

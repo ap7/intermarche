@@ -3,8 +3,11 @@ package com.intermarche.moninter.ui.utils.databinding
 import android.content.Context
 import android.databinding.BindingAdapter
 import android.databinding.DataBindingUtil
+import android.databinding.InverseBindingAdapter
+import android.databinding.InverseBindingListener
 import android.databinding.ViewDataBinding
 import android.support.annotation.LayoutRes
+import android.support.v7.widget.GridLayoutManager
 import android.support.v7.widget.LinearLayoutManager
 import android.support.v7.widget.RecyclerView
 import android.support.v7.widget.RecyclerView.ItemDecoration
@@ -15,6 +18,8 @@ import android.support.v7.widget.RecyclerView.ViewHolder
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import com.intermarche.moninter.BR
+import com.intermarche.moninter.R
+import timber.log.Timber
 
 /**
  * Extensions for RecyclerView DataBinding
@@ -34,8 +39,15 @@ fun setViewAndModels(recycler: RecyclerView, @LayoutRes contentViewLayout: Int, 
     }
 }
 
-@BindingAdapter("autobind", "layoutManager", requireAll = false)
-fun autobind(recycler: RecyclerView, autobindedViewModels: List<AutobindedViewModel>?, layoutManager: LayoutManager?) {
+@BindingAdapter("autobind", "layoutManager", "firstPosition", "lastPosition", "firstPositionChangedEvent", "lastPositionChangedEvent", requireAll = false)
+fun autobind(recycler: RecyclerView,
+             autobindedViewModels: List<AutobindedViewModel>?,
+             layoutManager: LayoutManager?,
+             firstPosition: Int?,
+             lastPosition: Int?,
+             firstPositionChangedEvent: InverseBindingListener?,
+             lastPositionChangedEvent: InverseBindingListener?) {
+
     if (recycler.layoutManager == null) {
         recycler.layoutManager = layoutManager ?: LinearLayoutManager(recycler.context, VERTICAL, false)
     }
@@ -45,6 +57,14 @@ fun autobind(recycler: RecyclerView, autobindedViewModels: List<AutobindedViewMo
     (recycler.adapter!! as AutobindedViewModelAdapter).apply {
         replaceData(autobindedViewModels.orEmpty())
     }
+
+    onScroll(
+            recycler = recycler,
+            firstPosition = firstPosition,
+            lastPosition = lastPosition,
+            firstPositionChangedEvent = firstPositionChangedEvent,
+            lastPositionChangedEvent = lastPositionChangedEvent
+    )
 }
 
 @BindingAdapter("itemDecoration")
@@ -52,19 +72,43 @@ fun setItemDecoration(recycler: RecyclerView, itemsDecoration: Collection<ItemDe
     itemsDecoration.onEach { recycler.addItemDecoration(it) }
 }
 
-@BindingAdapter("onScroll")
-fun onScroll(recycler: RecyclerView, listener: OnScrolled) {
-    recycler.addOnScrollListener(object : OnScrollListener() {
-        override fun onScrolled(recyclerView: RecyclerView?, dx: Int, dy: Int) {
-            super.onScrolled(recyclerView, dx, dy)
-            listener.onScrolled(recyclerView, dx, dy)
-        }
-    })
+private fun onScroll(recycler: RecyclerView, firstPosition: Int?, lastPosition: Int?, firstPositionChangedEvent: InverseBindingListener?, lastPositionChangedEvent: InverseBindingListener?) {
+    if (recycler.getTag(R.id.binding_init_was_done) as? Boolean != true && (firstPositionChangedEvent != null || lastPositionChangedEvent != null)) {
+        recycler.addOnScrollListener(object : OnScrollListener() {
+            override fun onScrolled(recyclerView: RecyclerView?, dx: Int, dy: Int) {
+                super.onScrolled(recyclerView, dx, dy)
+                firstPositionChangedEvent?.onChange()
+                lastPositionChangedEvent?.onChange()
+            }
+        })
+        recycler.setTag(R.id.binding_init_was_done, true)
+    }
+
+    when {
+        firstPosition != null -> recycler.scrollToPosition(firstPosition)
+        lastPosition != null -> recycler.scrollToPosition(lastPosition)
+    }
+
 }
 
-// Functional Interface
-interface OnScrolled {
-    fun onScrolled(recyclerView: RecyclerView?, dx: Int, dy: Int)
+@InverseBindingAdapter(attribute = "firstPosition", event = "firstPositionChangedEvent")
+fun captureFirstPosition(view: RecyclerView): Int {
+    val layoutManager = view.layoutManager
+    return when (layoutManager) {
+        is GridLayoutManager -> layoutManager.findFirstVisibleItemPosition()
+        is LinearLayoutManager -> layoutManager.findFirstVisibleItemPosition()
+        else -> 0.also { Timber.e("Could not find item position for unknown manager type ${layoutManager.javaClass}") }
+    }
+}
+
+@InverseBindingAdapter(attribute = "lastPosition", event = "lastPositionChangedEvent")
+fun captureLastPosition(view: RecyclerView): Int {
+    val layoutManager = view.layoutManager
+    return when (layoutManager) {
+        is GridLayoutManager -> layoutManager.findLastVisibleItemPosition()
+        is LinearLayoutManager -> layoutManager.findLastVisibleItemPosition()
+        else -> 0.also { Timber.e("Could not find item position for unknown manager type ${layoutManager.javaClass}") }
+    }
 }
 
 

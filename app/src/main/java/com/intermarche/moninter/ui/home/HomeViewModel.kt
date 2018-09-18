@@ -79,7 +79,6 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
                 }
             }
 
-    fun observeProspectus(prospectusId: Int): Single<Prospectus> = prospectusRepository.getProspectus(prospectusId)
 
     fun observePendingOrders(): Observable<Optional<UiPendingOrder>> {
         return pendingOrdersRetry.flatMap {

@@ -35,4 +35,6 @@
     <string name="shared_elt_loyalty_voucher_price" translatable="false">shared_elt_loyalty_voucher_price</string>
 
     <item name="glide_tag" type="id"/>
+
+    <item name="binding_init_was_done" type="id"/>
 </resources>

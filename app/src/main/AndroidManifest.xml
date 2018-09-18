@@ -245,8 +245,7 @@
 
         <activity
             android:name=".ui.substitution.SubstitutionActivity"
-            android:theme="@style/AppTheme.Substitution">
-        </activity>
+            android:theme="@style/AppTheme.Substitution"/>
 
         <activity android:name=".ui.welcome.WelcomeActivity"/>
 
@@ -289,7 +288,7 @@
                   android:parentActivityName=".ui.account.loyalty.voucher.DownloadableVouchersActivity"/>
 
         <activity android:name=".ui.prospectus.view.ProspectusActivity"
-            android:parentActivityName=".ui.home.view.HomeActivity"/>
+                  android:parentActivityName=".ui.home.view.HomeActivity"/>
 
 
         <activity android:name=".system.LinkDispatcherActivity"

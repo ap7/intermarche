@@ -4,12 +4,15 @@ import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import com.intermarche.moninter.BuildConfig
+import com.intermarche.moninter.domain.store.shop.HomeShops
+import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.CallbackActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
+import com.intermarche.moninter.ui.account.signup.StoreNotSelectedException
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.feedback.FeedbackActivity
@@ -26,13 +29,16 @@ import io.reactivex.SingleEmitter
 
 
 class UriToIntentMapper(private val activity: Activity,
-                        private val userStoresManager: UserStoresManager) {
+                        private val userStoresManager: UserStoresManager,
+                        private val shopRepository: ShopRepository) {
 
     companion object {
 
         private const val HTTP_SCHEME = "http"
         private const val HTTPS_SCHEME = "https"
     }
+
+    private val splashScreenIntent = activity.intentFor<SplashScreenActivity>()
 
     fun dispatchIntent(intent: Intent) {
         val uri = intent.data?.let { it } ?: throw IllegalArgumentException("Uri cannot be null")
@@ -43,7 +49,7 @@ class UriToIntentMapper(private val activity: Activity,
         if (scheme == BuildConfig.APP_SCHEME && uri.isHierarchical) {
             observeDestinationIntent(uri)
                     .subscribeOn(ItmSchedulers.computation())
-                    .subscribe(::reachActivity, ::handleError)
+                    .subscribe(::reachActivity)
         } else if ((HTTPS_SCHEME == scheme || HTTP_SCHEME == scheme)
                 && (BuildConfig.APP_HOST == host)) {
             reachActivity(mapWebLinkIntent(uri))
@@ -55,10 +61,6 @@ class UriToIntentMapper(private val activity: Activity,
             addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         })
-    }
-
-    private fun handleError(exception: Throwable) {
-        throw exception
     }
 
     private fun observeDestinationIntent(uri: Uri): Single<Intent> {
@@ -73,12 +75,34 @@ class UriToIntentMapper(private val activity: Activity,
                 uri.encodedPath.startsWith(ACCOUNT_PATH, ignoreCase = true) -> emitter.onSuccess(AccountActivity.createIntent(activity))
                 uri.encodedPath.startsWith(STORE_DETAIL_PATH, ignoreCase = true) -> storeDetailIntent(emitter)
                 uri.encodedPath.matches(SEARCH_PATH_PATTERN.toRegex()) -> emitter.onSuccess(searchIntent(uri))
-                uri.encodedPath.matches(SHOPS_PATH_PATTERN.toRegex()) -> emitter.onSuccess(ShopActivity.createIntent(activity, uri.lastPathSegment, null))
+                uri.encodedPath.matches(SHOPS_PATH_PATTERN.toRegex()) -> shopIntent(uri, emitter)
                 uri.encodedPath.matches(PROSPECTUS_PATH_PATTERN.toRegex()) -> emitter.onSuccess(prospectusIntent(uri))
-                else -> emitter.onSuccess(activity.intentFor<SplashScreenActivity>())
+                else -> emitter.onSuccess(splashScreenIntent)
             }
         }
     }
+
+    private fun shopIntent(uri: Uri, emitter: SingleEmitter<Intent>) {
+        userStoresManager.observeStoreStatus()
+                .flatMapSingle { storeStatus ->
+                    when (storeStatus) {
+                        is StorePresent -> shopRepository.getHomeShops(storeStatus.store.id)
+                        else -> throw StoreNotSelectedException()
+                    }
+                }.subscribeOn(ItmSchedulers.io())
+                .subscribe({
+                               emitter.onSuccess(ShopActivity.createIntent(activity,
+                                                                           uri.lastPathSegment,
+                                                                           it.getShopImageUrl(uri.lastPathSegment)))
+                           },
+                           { if (it is StoreNotSelectedException) emitter.onSuccess(splashScreenIntent) })
+
+
+    }
+
+    private fun HomeShops.getShopImageUrl(storeId: String) =
+            promotionShop?.takeIf { it.shopId == storeId }?.imageUrl
+                    ?: regularShops.firstOrNull { it.shopId == storeId }?.imageUrl
 
     //TODO when prospectus are ready
     private fun prospectusIntent(uri: Uri): Intent {
@@ -104,7 +128,7 @@ class UriToIntentMapper(private val activity: Activity,
                     when (storeStatus) {
                         is StorePresent -> emitter.onSuccess(StoreDetailActivity.createIntent(activity, storeStatus.store,
                                                                                               StoreLocatorViewModel.StoreType.DRIVE))
-                        else -> emitter.onSuccess(StoreLocatorActivity.createIntent(activity))
+                        else -> emitter.onSuccess(splashScreenIntent)
                     }
                 }
     }
@@ -112,7 +136,7 @@ class UriToIntentMapper(private val activity: Activity,
     private fun mapWebLinkIntent(uri: Uri): Intent {
         return when (uri.path) {
             FEEDBACK_CALLBACK_PATH -> CallbackActivity.createIntent(activity)
-            else -> activity.intentFor<SplashScreenActivity>()
+            else -> splashScreenIntent
         }
     }
 }

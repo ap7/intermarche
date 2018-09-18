@@ -255,21 +255,7 @@
                   android:parentActivityName=".ui.checkout.payment.PaymentActivity"/>
 
         <activity android:name=".ui.CallbackActivity"
-                  android:theme="@style/AppTheme.Callback">
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW"/>
-
-                <category android:name="android.intent.category.DEFAULT"/>
-                <category android:name="android.intent.category.BROWSABLE"/>
-
-                <data android:host="intermarche.com"
-                      android:path="/feedback"
-                      android:scheme="http"/>
-                <data android:host="intermarche.com"
-                      android:path="/feedback"
-                      android:scheme="https"/>
-            </intent-filter>
-        </activity>
+                  android:theme="@style/AppTheme.Callback"/>
 
         <activity android:name=".ui.account.loyalty.FullScreenLoyaltyCardActivity"
                   android:screenOrientation="sensorLandscape"
@@ -290,16 +276,7 @@
 
         <activity android:name=".ui.feedback.FeedbackActivity"
                   android:label="@string/feedback_title"
-                  android:theme="@style/AppTheme">
-            <intent-filter android:label="@string/feedback_deeplink_title">
-                <action android:name="android.intent.action.VIEW"/>
-
-                <category android:name="android.intent.category.DEFAULT"/>
-                <category android:name="android.intent.category.BROWSABLE"/>
-
-                <data android:scheme="monintermarche"/>
-            </intent-filter>
-        </activity>
+                  android:theme="@style/AppTheme"/>
 
         <activity android:name=".ui.account.loyalty.voucher.DownloadableVouchersActivity"
                   android:label="@string/vouchers_activity"
@@ -313,6 +290,39 @@
 
         <activity android:name=".ui.prospectus.view.ProspectusActivity"
             android:parentActivityName=".ui.home.view.HomeActivity"/>
+
+
+        <activity android:name=".system.LinkDispatcherActivity"
+                  android:launchMode="singleInstance"
+                  android:noHistory="true"
+                  android:theme="@android:style/Theme.NoDisplay">
+
+            <intent-filter android:label="@string/app_entry_deeplink_title">
+                <action android:name="android.intent.action.VIEW"/>
+
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+
+                <data android:path="/feedback"
+                      android:scheme="http"/>
+                <data
+                    android:path="/feedback"
+                    android:scheme="https"/>
+
+                <data android:host="${hostName}"/>
+                <data android:scheme="${appScheme}"/>
+                <data android:path="/accueil"/>
+                <data android:path="/magasins"/>
+                <data android:path="/feedback"/>
+                <data android:path="/mesproduits"/>
+                <data android:path="/panier"/>
+                <data android:path="/fidelite"/>
+                <data android:path="/moncompte"/>
+                <data android:path="/monmagasin"/>
+                <data android:pathPattern="/recherche/.*"/>
+                <data android:pathPattern="/boutique/.*"/>
+            </intent-filter>
+        </activity>
 
 
         <meta-data

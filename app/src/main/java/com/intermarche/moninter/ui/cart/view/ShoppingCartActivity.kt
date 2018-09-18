@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.cart.view
 
 import android.app.Activity
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.support.design.widget.Snackbar
@@ -57,7 +58,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         private const val CHECKOUT_REQUEST_CODE = 160
         private const val REPLACE_REQUEST_CODE = 170
         private const val COMPLETE_FORM_REQUEST_CODE = 15
-        fun createIntent(source: Activity) = source.intentFor<ShoppingCartActivity>()
+        fun createIntent(source: Context) = source.intentFor<ShoppingCartActivity>()
     }
 
     @Inject lateinit var viewModel: ShoppingCartViewModel

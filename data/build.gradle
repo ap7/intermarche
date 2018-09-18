@@ -11,7 +11,6 @@ kapt {
 
 android {
     compileSdkVersion 26
-    buildToolsVersion "27.0.3"
 
 
     defaultConfig {
@@ -21,8 +20,6 @@ android {
         versionName "1.0"
 
         testInstrumentationRunner 'android.support.test.runner.AndroidJUnitRunner'
-
-        manifestPlaceholders = ['appAuthRedirectScheme': 'com.intermarche.moninter']
 
         javaCompileOptions {
             annotationProcessorOptions {

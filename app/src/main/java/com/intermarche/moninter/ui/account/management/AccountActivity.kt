@@ -49,7 +49,7 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
     companion object {
         private const val ACCOUNT_DELETION_REQUEST_CODE = 1002
 
-        fun createIntent(source: Activity) = source.intentFor<AccountActivity>()
+        fun createIntent(source: Context) = source.intentFor<AccountActivity>()
     }
 
     //================================================

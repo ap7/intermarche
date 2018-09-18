@@ -37,10 +37,14 @@ android {
         versionName generateVersion()
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
+        def app_scheme = "monintermarche"
+        def app_host = "intermarche.com"
 
         buildConfigField "String", "PLATFORM_ID", "\"red_app_android\""
         buildConfigField "String", "PLATFORM_TAB_ID", "\"red_app_tablet_android\""
         buildConfigField "boolean", "DYNATRACE_ENABLED", "${dynatraceEnabled()}"
+        buildConfigField "String", "APP_SCHEME", "\"${app_scheme}\""
+        buildConfigField "String", "APP_HOST", "\"${app_host}\""
 
         buildConfigField "String", "PAYMENT_SUCCESS_PATH", "\"/paiement/actionmobile/ok\""
         buildConfigField "String", "PAYMENT_FAIL_PATH", "\"/paiement/actionmobile/ko\""
@@ -59,7 +63,9 @@ android {
 
         ext.betaDistributionGroupAliases = "RED"
 
-        manifestPlaceholders = ['appAuthRedirectScheme': 'com.intermarche.moninter']
+        manifestPlaceholders = [appAuthRedirectScheme: "com.intermarche.moninter",
+                                appScheme            : "${app_scheme}",
+                                hostName             : "${app_host}"]
 
         multiDexEnabled true
     }
@@ -322,3 +328,6 @@ if (dynatraceEnabled()) {
         }
     }
 }
+/*privaye String getAppScheme() {
+    return "monintermarche"
+}*/

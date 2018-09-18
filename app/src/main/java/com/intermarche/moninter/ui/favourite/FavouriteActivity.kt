@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.favourite
 
 import android.app.Activity
+import android.content.Context
 import android.content.Intent
 import android.databinding.DataBindingUtil
 import android.os.Bundle
@@ -40,7 +41,7 @@ class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FA
 
     companion object {
 
-        fun createIntent(source: Activity) = source.intentFor<FavouriteActivity>()
+        fun createIntent(source: Context) = source.intentFor<FavouriteActivity>()
                 .apply { addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT) }
     }
 

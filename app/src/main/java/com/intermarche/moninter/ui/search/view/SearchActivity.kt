@@ -40,6 +40,7 @@ import com.intermarche.moninter.ui.shared.views.product.filter.FilterDrawerManag
 import com.intermarche.moninter.ui.shared.views.product.filter.SearchFilterViewManager
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.shared.views.product.sort.SortOrderDrawerManager
+import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.addView
@@ -181,9 +182,10 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         } else {
             disposables += viewModel.observeFiltersForQuery(options.keyword, options.filters)
                     .observeOn(ItmSchedulers.mainThread())
-                    .subscribe { filters ->
-                        setResultsMode(options.keyword, filters)
-                    }
+                    .subscribe({ filters ->
+                                   setResultsMode(options.keyword, filters)
+                               },
+                               { startActivity(intentFor<SplashScreenActivity>()) })
         }
     }
 

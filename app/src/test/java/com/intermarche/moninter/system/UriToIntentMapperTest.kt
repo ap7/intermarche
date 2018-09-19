@@ -3,6 +3,8 @@ package com.intermarche.moninter.system
 import android.content.Intent
 import android.net.Uri
 import com.intermarche.moninter.app.TestApplication
+import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
+import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.shop.HomeShops
 import com.intermarche.moninter.domain.store.shop.ShopRepository
@@ -17,6 +19,7 @@ import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.home.view.HomeActivity
+import com.intermarche.moninter.ui.prospectus.view.ProspectusActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.store.Data
@@ -26,6 +29,7 @@ import com.intermarche.moninter.ui.store.StoreLocatorViewModel
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.mock
 import io.reactivex.Observable
 import io.reactivex.Single
 import org.junit.Before
@@ -45,6 +49,7 @@ internal class UriToIntentMapperTest {
     @Mock private lateinit var linkDispatcherActivity: LinkDispatcherActivity
     @Mock private lateinit var userStoreManager: UserStoresManager
     @Mock private lateinit var shopRepository: ShopRepository
+    @Mock private lateinit var prospectusRepository: ProspectusRepository
 
     private val store = Data().domain.store
 
@@ -62,6 +67,7 @@ internal class UriToIntentMapperTest {
     private val filteredSearchLink = "monintermarche://intermarche.com/recherche/pomme/2465-5935"
     private val searchLink = "monintermarche://intermarche.com/recherche/pomme"
     private val shopLink = "monintermarche://intermarche.com/boutique/222"
+    private val prospectusLink = "monintermarche://intermarche.com/prospectus/3605"
 
     private val feedbackCallbackWebLink = "https://intermarche.com/feedback"
 
@@ -69,7 +75,7 @@ internal class UriToIntentMapperTest {
     fun before() {
         ItmSchedulers.initForTests()
         MockitoAnnotations.initMocks(this)
-        intentMapper = UriToIntentMapper(linkDispatcherActivity, userStoreManager, shopRepository)
+        intentMapper = UriToIntentMapper(linkDispatcherActivity, userStoreManager, shopRepository, prospectusRepository)
     }
 
     @Test
@@ -290,4 +296,59 @@ internal class UriToIntentMapperTest {
         })
     }
 
+    @Test
+    fun should_map_intent_to_prospectus() {
+        //given
+        val prospectus = HomeProspectus(name = "Les 4 semaines les moins chères de France",
+                                        thumbnailUrl = "https://www.intermarche.com/home/prospectus.html/proximite/uploads/catalog/3255/images/3/0.jpg",
+                                        validityStartDate = mock(),
+                                        validityEndDate = mock(),
+                                        catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/0118GRJanvier2?v=v01",
+                                        catalogId = 3605)
+        given(userStoreManager.observeStoreStatus()).willReturn(Observable.just(storeStatusPresent))
+        given(prospectusRepository.getHomeProspectuses(storeStatusPresent.store.id)).willReturn(Single.just(listOf(prospectus)))
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(prospectusLink))
+        //when
+        intentMapper.dispatchIntent(intent)
+        //then
+        verify(linkDispatcherActivity).startActivity(argThat {
+            it.component.className == ProspectusActivity::class.java.canonicalName
+                    && it.extras.get("PROSPECTUS_ID") == 3605
+                    && it.extras.get("PROSPECTUS_NAME") == "Les 4 semaines les moins chères de France"
+        })
+    }
+
+    @Test
+    fun should_dispatch_to_splash_screen_when_prospectus_not_found() {
+        //given
+        val prospectus = HomeProspectus(name = "Les 4 semaines les moins chères de France",
+                                        thumbnailUrl = "https://www.intermarche.com/home/prospectus.html/proximite/uploads/catalog/3255/images/3/0.jpg",
+                                        validityStartDate = mock(),
+                                        validityEndDate = mock(),
+                                        catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/0118GRJanvier2?v=v01",
+                                        catalogId = 36)
+        given(userStoreManager.observeStoreStatus()).willReturn(Observable.just(storeStatusPresent))
+        given(prospectusRepository.getHomeProspectuses(storeStatusPresent.store.id)).willReturn(Single.just(listOf(prospectus)))
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(prospectusLink))
+        //when
+        intentMapper.dispatchIntent(intent)
+        //then
+        verify(linkDispatcherActivity).startActivity(argThat {
+            it.component.className == SplashScreenActivity::class.java.canonicalName
+        })
+    }
+
+    @Test
+    fun should_dispatch_prospectus_link_to_splash_screen_when_no_store() {
+        //given
+        given(userStoreManager.observeStoreStatus()).willReturn(Observable.just(UserShouldChoose))
+
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(prospectusLink))
+        //when
+        intentMapper.dispatchIntent(intent)
+        //then
+        verify(linkDispatcherActivity).startActivity(argThat {
+            it.component.className == SplashScreenActivity::class.java.canonicalName
+        })
+    }
 }

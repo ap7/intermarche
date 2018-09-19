@@ -320,6 +320,7 @@
                 <data android:path="/monmagasin"/>
                 <data android:pathPattern="/recherche/.*"/>
                 <data android:pathPattern="/boutique/.*"/>
+                <data android:pathPattern="/prospectus/.*"/>
             </intent-filter>
         </activity>
 

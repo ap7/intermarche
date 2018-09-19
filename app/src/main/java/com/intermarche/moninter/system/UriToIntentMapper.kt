@@ -4,6 +4,8 @@ import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import com.intermarche.moninter.BuildConfig
+import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
+import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.store.shop.HomeShops
 import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.user.StorePresent
@@ -17,6 +19,7 @@ import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.feedback.FeedbackActivity
 import com.intermarche.moninter.ui.home.view.HomeActivity
+import com.intermarche.moninter.ui.prospectus.view.ProspectusActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.store.StoreDetailActivity
@@ -26,11 +29,13 @@ import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.Single
 import io.reactivex.SingleEmitter
+import timber.log.Timber
 
 
 class UriToIntentMapper(private val activity: Activity,
                         private val userStoresManager: UserStoresManager,
-                        private val shopRepository: ShopRepository) {
+                        private val shopRepository: ShopRepository,
+                        private val prospectusRepository: ProspectusRepository) {
 
     companion object {
 
@@ -49,11 +54,16 @@ class UriToIntentMapper(private val activity: Activity,
         if (scheme == BuildConfig.APP_SCHEME && uri.isHierarchical) {
             observeDestinationIntent(uri)
                     .subscribeOn(ItmSchedulers.computation())
-                    .subscribe(::reachActivity)
+                    .subscribe(::reachActivity, ::handleError)
         } else if ((HTTPS_SCHEME == scheme || HTTP_SCHEME == scheme)
                 && (BuildConfig.APP_HOST == host)) {
             reachActivity(mapWebLinkIntent(uri))
         }
+    }
+
+    private fun handleError(throwable: Throwable) {
+        Timber.e(throwable)
+        reachActivity(splashScreenIntent)
     }
 
     private fun reachActivity(intent: Intent) {
@@ -76,7 +86,7 @@ class UriToIntentMapper(private val activity: Activity,
                 uri.encodedPath.startsWith(STORE_DETAIL_PATH, ignoreCase = true) -> storeDetailIntent(emitter)
                 uri.encodedPath.matches(SEARCH_PATH_PATTERN.toRegex()) -> emitter.onSuccess(searchIntent(uri))
                 uri.encodedPath.matches(SHOPS_PATH_PATTERN.toRegex()) -> shopIntent(uri, emitter)
-                uri.encodedPath.matches(PROSPECTUS_PATH_PATTERN.toRegex()) -> emitter.onSuccess(prospectusIntent(uri))
+                uri.encodedPath.matches(PROSPECTUS_PATH_PATTERN.toRegex()) -> prospectusIntent(uri, emitter)
                 else -> emitter.onSuccess(splashScreenIntent)
             }
         }
@@ -96,17 +106,25 @@ class UriToIntentMapper(private val activity: Activity,
                                                                            it.getShopImageUrl(uri.lastPathSegment)))
                            },
                            { if (it is StoreNotSelectedException) emitter.onSuccess(splashScreenIntent) })
-
-
     }
 
-    private fun HomeShops.getShopImageUrl(storeId: String) =
-            promotionShop?.takeIf { it.shopId == storeId }?.imageUrl
-                    ?: regularShops.firstOrNull { it.shopId == storeId }?.imageUrl
+    private fun prospectusIntent(uri: Uri, emitter: SingleEmitter<Intent>) {
+        userStoresManager.observeStoreStatus()
+                .flatMapSingle { storeStatus ->
+                    when (storeStatus) {
+                        is StorePresent -> prospectusRepository.getHomeProspectuses(storeStatus.store.id)
+                        else -> throw StoreNotSelectedException()
+                    }
+                }.subscribe(
+                        {
+                            val id = uri.lastPathSegment.toInt()
+                            it.findProspectus(id)?.let { prospectus ->
+                                emitter.onSuccess(ProspectusActivity.createIntent(activity, prospectus.name, id))
+                            } ?: emitter.onSuccess(splashScreenIntent)
+                        },
+                        { if (it is StoreNotSelectedException) emitter.onSuccess(splashScreenIntent) }
+                )
 
-    //TODO when prospectus are ready
-    private fun prospectusIntent(uri: Uri): Intent {
-        return Intent()
     }
 
     private fun searchIntent(uri: Uri): Intent {
@@ -139,4 +157,11 @@ class UriToIntentMapper(private val activity: Activity,
             else -> splashScreenIntent
         }
     }
+
+    private fun HomeShops.getShopImageUrl(storeId: String) =
+            promotionShop?.takeIf { it.shopId == storeId }?.imageUrl
+                    ?: regularShops.firstOrNull { it.shopId == storeId }?.imageUrl
+
+    private fun Collection<HomeProspectus>.findProspectus(id: Int) =
+            firstOrNull { prospectus -> prospectus.catalogId == id }
 }

@@ -49,7 +49,7 @@ class LoyaltyViewManager(private val loyaltyView: View,
             when (visitsInProgress) {
                 0, 1, 2 -> {
                     loyaltyDescView.apply {
-                        val desc = SpannableString(context.getString(R.string.home_loyalty_desc_remaining_visits, remainingVisits(visitsInProgress)))
+                        val desc = SpannableString(context.resources.getQuantityString(R.plurals.home_loyalty_desc_remaining_visits, remainingVisits(visitsInProgress), remainingVisits(visitsInProgress)))
                         desc.setSpan(ForegroundColorSpan(context.getColorCompat(R.color.home_loyalty)), 9, 18, Spanned.SPAN_INCLUSIVE_INCLUSIVE)
                         desc.setSpan(StyleSpan(Typeface.BOLD), 9, 18, Spanned.SPAN_INCLUSIVE_INCLUSIVE)
                         text = desc
@@ -79,7 +79,7 @@ class LoyaltyViewManager(private val loyaltyView: View,
         } else {
             when (visitsInProgress) {
                 0, 1, 2 -> {
-                    loyaltyTitleView.text = context.getString(R.string.home_loyalty_title, remainingVisits(visitsInProgress))
+                    loyaltyTitleView.text = context.resources.getQuantityString(R.plurals.home_loyalty_desc_remaining_visits, remainingVisits(visitsInProgress), remainingVisits(visitsInProgress))
                     loyaltyDescView.apply {
                         text = context.getString(R.string.home_loyalty_desc)
                     }
@@ -136,4 +136,4 @@ class LoyaltyViewManager(private val loyaltyView: View,
     private fun remainingVisits(visitsInProgress: Int) = VISIT_COUNT_BEFORE_BONUS - visitsInProgress
 }
 
-private const val VISIT_COUNT_BEFORE_BONUS = 4
+private const val VISIT_COUNT_BEFORE_BONUS = 3

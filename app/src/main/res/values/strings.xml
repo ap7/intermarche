@@ -268,7 +268,11 @@
     <string name="home_loyalty_title">Plus que %d visites</string>
 
     <string name="home_loyalty_desc">pour bénéficier de 10\%*</string>
-    <string name="home_loyalty_desc_remaining_visits">plus que %d visites pour bénéficier de 10%%*</string>
+
+    <plurals name="home_loyalty_desc_remaining_visits">
+        <item quantity="one">plus que %d visite pour bénéficier de 10%%*</item>
+        <item quantity="other">plus que %d visites pour bénéficier de 10%%*</item>
+    </plurals>
 
     <string name="home_loyalty_desc_remaining_one_visit">à partir de la prochaine visite, bénéficiez des 10\%*</string>
     <string name="home_loyalty_desc_remaining_one_visit_bravo">Bravo ! à partir de laprochaine visite, bénéficier des 10\%*</string>

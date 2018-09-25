@@ -9,7 +9,7 @@ import com.bumptech.glide.RequestManager
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners
 import com.bumptech.glide.request.RequestOptions
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ext.glide.GrayscaleTransformation
+import com.intermarche.moninter.tools.glide.GrayscaleTransformation
 
 typealias LoadingCancellation = () -> Unit
 
@@ -22,7 +22,9 @@ fun ImageView.loadResource(res: Int?, vararg options: ImageOption): LoadingCance
 }
 
 private fun RequestBuilder<Drawable>.configure(context: Context, vararg options: ImageOption) =
-        options.fold<ImageOption, RequestOptions?>(null, { acc, option -> (acc ?: RequestOptions()).apply { option.apply(this, context) } })
+        options.fold<ImageOption, RequestOptions?>(null, { acc, option ->
+            (acc ?: RequestOptions()).apply { option.apply(this, context) }
+        })
                 ?.let { apply(it) }
 
 private fun ImageView.load(load: (RequestManager) -> RequestBuilder<Drawable>, configure: ((RequestBuilder<Drawable>) -> Unit)? = null): LoadingCancellation {

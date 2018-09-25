@@ -24,7 +24,7 @@ class UrlEnvConfig private constructor(
 
     companion object {
         val QA = wsConfig(baseUrl = "https://qa-api-red.mousquetaires.com",
-                          appVersionApiBaseUrl = "https://api-mobile-versions.int.red.mousquetaires.com/mobileversions/develop/",
+                          appVersionApiBaseUrl = "https://qa-api-red.mousquetaires.com/mobileversions/develop/",
                           appProspectusApiBaseUrl = "https://intermarche.webalogues.fr/",
                           itmConnectDiscoveryUrl = "https://uat-itmconnect.mousquetaires.com/auth/realms/red-mobile/.well-known/openid-configuration",
                           loyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html",
@@ -35,7 +35,7 @@ class UrlEnvConfig private constructor(
         )
 
         val INTEG = wsConfig(baseUrl = "https://int-api-red.mousquetaires.com",
-                             appVersionApiBaseUrl = "https://api-mobile-versions.int.red.mousquetaires.com/mobileversions/develop/",
+                             appVersionApiBaseUrl = "https://qa-api-red.mousquetaires.com/mobileversions/develop/",
                              appProspectusApiBaseUrl = "https://intermarche.webalogues.fr/",
                              itmConnectDiscoveryUrl = "https://int2-itmconnect.mousquetaires.com/auth/realms/red-mobile/.well-known/openid-configuration",
                              loyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html",

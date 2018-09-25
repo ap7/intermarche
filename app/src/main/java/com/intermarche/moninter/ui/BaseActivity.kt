@@ -1,24 +1,40 @@
 package com.intermarche.moninter.ui
 
+import android.app.Dialog
+import android.content.Context
 import android.content.pm.ActivityInfo
 import android.os.Bundle
+import android.support.v4.app.DialogFragment
+import android.support.v7.app.AlertDialog
 import android.support.v7.widget.Toolbar
 import android.view.MotionEvent
 import com.atinternet.tracker.ATInternet
 import com.atinternet.tracker.Debugger
 import com.intermarche.moninter.BuildConfig
+import com.intermarche.moninter.R
 import com.intermarche.moninter.R.id
+import com.intermarche.moninter.domain.versioning.AppVersionInfos
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.system.AppVersionManager
+import com.intermarche.moninter.system.createIntent
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.AT_DEBUGGER
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.feedback.FeedbackActivity
 import com.intermarche.moninter.ui.shared.gestures.TwoFingerLongPressDetector
+import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.utils.unsafeLazy
+import timber.log.Timber
+import javax.inject.Inject
 
 
 abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity() {
 
+    @Inject lateinit var appVersionManager: AppVersionManager
+
     var toolbar: Toolbar? = null
     private val gestureDetector by unsafeLazy { TwoFingerLongPressDetector(this) { startActivity(FeedbackActivity.createIntent(this)) } }
+
+    private var dialog: AlertDialog? = null
 
     open fun shouldLockOrientation(): Boolean = true
 
@@ -43,6 +59,11 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
     override fun onPause() {
         super.onPause()
         if (LocalFeatureFlipping.isFeatureActivated(AT_DEBUGGER)) Debugger.remove()
+    }
+
+    override fun onDestroy() {
+        dialog?.dismiss()
+        super.onDestroy()
     }
 
     override fun setContentView(layoutResID: Int) {
@@ -71,6 +92,113 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
 
     fun showTitle(isEnabled: Boolean) {
         supportActionBar?.setDisplayShowTitleEnabled(isEnabled)
+    }
+
+    protected fun checkApplicationStatus(appAvailableAction: () -> Unit, failureAction: () -> Unit = appAvailableAction) {
+        appVersionManager.observeAppVersionInfo()
+                .subscribeOn(ItmSchedulers.io())
+                .subscribe(
+                        { appVersionInfo ->
+                            when (appVersionInfo.status) {
+                                AppVersionInfos.Status.BLOCKED -> displayBlockedDialog(appVersionInfo.message!!)
+                                AppVersionInfos.Status.OPTIONAL_UPDATE -> displayOptionalUpdateDialog(appVersionInfo.message!!,
+                                                                                                      appVersionInfo.lastAppUrl,
+                                                                                                      appAvailableAction)
+                                AppVersionInfos.Status.MANDATORY_UPDATE -> displayMandatoryUpdateDialog(appVersionInfo.message!!,
+                                                                                                        appVersionInfo.lastAppUrl)
+                                else -> appAvailableAction.invoke()
+                            }
+                        },
+                        { error ->
+                            Timber.w(error)
+                            failureAction.invoke()
+                        }
+                )
+    }
+
+    private fun displayOptionalUpdateDialog(message: AppVersionInfos.Message, updateUrl: String, action: () -> Unit) = showAlertDialog {
+        setTitle(message.title)
+        setMessage(message.text)
+        setPositiveButton(R.string.splash_dialog_update_ok) { dialog, _ ->
+            dialog.dismiss()
+            startActivityForResult(createIntent(updateUrl), SplashScreenActivity.OPTIONAL_UPDATE_REQUEST_CODE)
+        }
+        setNegativeButton(R.string.splash_dialog_update_later) { dialog, _ ->
+            dialog.dismiss()
+            action.invoke()
+        }
+        setCancelable(false)
+    }.also { dialog = it }
+
+    private fun displayMandatoryUpdateDialog(message: AppVersionInfos.Message, updateUrl: String) =
+            MandatoryUpdateDialog.newInstance(message, updateUrl).show(supportFragmentManager, "MandatoryUpdateDialog")
+
+    private fun displayBlockedDialog(message: AppVersionInfos.Message) = showAlertDialog {
+        setTitle(message.title)
+        setMessage(message.text)
+        setPositiveButton(R.string.ok) { dialog, _ ->
+            dialog.dismiss()
+            finish()
+        }
+        setCancelable(false)
+    }.also { dialog = it }
+}
+
+
+class MandatoryUpdateDialog : DialogFragment() {
+
+    private var delegate: Delegate? = null
+    lateinit var message: AppVersionInfos.Message
+    lateinit var updateUrl: String
+
+    companion object {
+        private const val ARG_MESSAGE = "arg-message"
+        private const val ARG_UPDATE_URL = "arg-update-url"
+
+        fun newInstance(message: AppVersionInfos.Message, updateUrl: String) = MandatoryUpdateDialog().apply {
+            arguments = Bundle().apply {
+                putParcelable(ARG_MESSAGE, message)
+                putString(ARG_UPDATE_URL, updateUrl)
+            }
+            isCancelable = false
+        }
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        message = arguments.getParcelable<AppVersionInfos.Message>(ARG_MESSAGE)
+        updateUrl = arguments.getString(ARG_UPDATE_URL)
+    }
+
+    override fun onAttach(context: Context?) {
+        super.onAttach(context)
+        delegate = activity as Delegate
+    }
+
+    override fun onDetach() {
+        delegate = null
+        super.onDetach()
+    }
+
+    override fun onCreateDialog(savedInstanceState: Bundle?) = activity.createAlertDialog {
+        setTitle(message.title)
+        setMessage(message.text)
+        setPositiveButton(R.string.splash_dialog_update_ok) { _, _ -> /* Nothing to do : see workaround in onResume() */ }
+        setNegativeButton(R.string.splash_dialog_update_later) { _, _ -> delegate?.onCancel() }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Workaround to prevent fragment to be closed when "OK" button is fired
+        (dialog as? AlertDialog)?.let { dialog ->
+            dialog.getButton(Dialog.BUTTON_POSITIVE).setOnClickListener { delegate?.onUpdate(updateUrl) }
+        }
+    }
+
+    interface Delegate {
+        fun onUpdate(url: String)
+        fun onCancel()
     }
 }
 

@@ -2,6 +2,7 @@ package com.intermarche.moninter.di
 
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.system.LinkDispatcherActivity
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.RouterActivity
 import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
@@ -67,6 +68,7 @@ interface AppComponent {
     fun signInComponentBuilder(): SignInComponent.Builder
     fun checkoutComponentBuilder(): CheckoutComponent.Builder
 
+    fun inject(baseActivity: BaseActivity)
     fun inject(activity: SplashScreenActivity)
     fun inject(activity: RouterActivity)
     fun inject(activity: StoreDetailActivity)
@@ -122,7 +124,6 @@ interface AppComponent {
     fun inject(prospectusActivity: ProspectusActivity)
     fun inject(prospectusGridFragment: ProspectusGridFragment)
     fun inject(prospectusPagesFragment: ProspectusPagesFragment)
-
 
     fun inject(appInitializer: MonInterApplication.AppInitializer)
 }

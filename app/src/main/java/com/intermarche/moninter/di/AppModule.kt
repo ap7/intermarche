@@ -82,7 +82,8 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.system.ApplicationInfos
+import com.intermarche.moninter.system.AppVersionManager
+import com.intermarche.moninter.system.ApplicationInfo
 import com.intermarche.moninter.tools.analytics.TagTasks
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
@@ -191,7 +192,7 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideApplicationInfos(context: Context): ApplicationInfos = ApplicationInfos(context)
+    fun provideApplicationInfos(context: Context): ApplicationInfo = ApplicationInfo(context)
 
     @Provides
     @Singleton
@@ -457,18 +458,21 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideSplashViewModel(repository: AppVersioningRepository,
-                               applicationInfos: ApplicationInfos,
+    fun provideSplashViewModel(appVersionManager: AppVersionManager,
                                localStoreRepository: UserLocalStoreRepository,
-                               userSession: UserSession,
-                               remoteLogger: RemoteLogger): SplashViewModel {
-        return SplashViewModel(
-                repository = repository,
-                userLocalStoreRepository = localStoreRepository,
-                applicationInfos = applicationInfos,
-                userSession = userSession,
-                remoteLogger = remoteLogger
-        )
+                               userSession: UserSession): SplashViewModel {
+        return SplashViewModel(userLocalStoreRepository = localStoreRepository,
+                               userSession = userSession,
+                               appVersionManager = appVersionManager)
+    }
+
+    @Provides
+    fun provideAppVersionManager(repository: AppVersioningRepository,
+                                 applicationInfo: ApplicationInfo,
+                                 remoteLogger: RemoteLogger): AppVersionManager {
+        return AppVersionManager(repository = repository,
+                                 applicationInfo = applicationInfo,
+                                 remoteLogger = remoteLogger)
     }
 
     @Provides

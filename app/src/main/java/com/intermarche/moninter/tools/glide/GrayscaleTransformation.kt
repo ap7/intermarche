@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ext.glide
+package com.intermarche.moninter.tools.glide
 
 import android.content.Context
 import android.graphics.Bitmap

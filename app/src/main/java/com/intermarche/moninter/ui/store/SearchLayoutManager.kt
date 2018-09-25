@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.store
 
 import android.R.layout
+import android.database.Cursor
 import android.database.MatrixCursor
 import android.provider.BaseColumns
 import android.support.v4.widget.CursorAdapter
@@ -13,7 +14,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.utils.findById
 import com.intermarche.moninter.utils.inputMethodManager
 import com.intermarche.moninter.utils.unsafeLazy
-import kotlin.LazyThreadSafetyMode.NONE
 
 class SearchLayoutManager(private val rootView: View) {
 
@@ -48,7 +48,17 @@ class SearchLayoutManager(private val rootView: View) {
 
         searchView.setOnQueryTextFocusChangeListener { v, hasFocus -> onFocusChangeListener?.onFocusChange(v, hasFocus) }
         searchView.setOnQueryTextListener(object : OnQueryTextListener {
-            override fun onQueryTextSubmit(text: String) = onQueryListener?.onQuerySubmit(PlaceQuery(null, text)) ?: true
+            override fun onQueryTextSubmit(text: String): Boolean {
+                if (suggestionsAdapter.count <= 0) return false
+                val query = (suggestionsAdapter.getItem(0) as Cursor).let {
+                    PlaceQuery(id = it.getString(it.getColumnIndex("id")),
+                               text = it.getString(it.getColumnIndex("text")))
+                }
+
+                setQuery(query.text)
+                return onQueryListener?.onQuerySubmit(query) ?: true
+            }
+
             override fun onQueryTextChange(text: String) = onQueryListener?.onTextChange(text) ?: true
         })
     }

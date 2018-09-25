@@ -29,14 +29,15 @@ import timber.log.Timber
 class OptionalSpinner @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null, @AttrRes defStyleAttr: Int = 0, defStyleRes: Int = 0)
     : LinearLayout(context, attrs), FormInputValidator {
 
-    val errorView: TextView by bindView(R.id.error)
-    val spinner: Spinner by bindView(R.id.spinner)
-    val hintView: TextView by bindView(R.id.hint)
+    private val errorView: TextView by bindView(R.id.error)
+    private val spinner: Spinner by bindView(R.id.spinner)
+    private val hintView: TextView by bindView(R.id.hint)
 
     var hint: String? = null
         set(value) {
             field = value + if (isRequired) "*" else ""
             hintView.text = field
+            contentDescription = context.getString(if (isRequired) R.string.optional_spinner_required_content_desc else R.string.optional_spinner_content_desc, value)
         }
     var isEmptyAllowed = true
     private var isRequired: Boolean = true

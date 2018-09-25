@@ -1092,7 +1092,6 @@ VOTRE CARTE</item>
         <item quantity="one">%1$d offre téléchargée</item>
         <item quantity="other">%1$d offres téléchargées</item>
     </plurals>
-
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="optional_spinner_content_desc">Choix de l\'attribut %1$s</string>
+    <string name="optional_spinner_required_content_desc">Choix de l\'attribut %1$s (requis)</string>
 </resources>

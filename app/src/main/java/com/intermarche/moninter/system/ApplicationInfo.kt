@@ -5,7 +5,7 @@ import android.content.pm.PackageManager
 import com.intermarche.moninter.BuildConfig
 import timber.log.Timber
 
-class ApplicationInfos(context: Context) {
+class ApplicationInfo(context: Context) {
 
     var versionName: String = ""
         private set

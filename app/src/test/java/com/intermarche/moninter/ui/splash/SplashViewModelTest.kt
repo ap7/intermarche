@@ -5,9 +5,9 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.versioning.AppVersionInfos
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
+import com.intermarche.moninter.system.AppVersionManager
 import com.intermarche.moninter.tools.log.RemoteLogger
 import com.intermarche.moninter.utils.any
-import com.intermarche.moninter.utils.fullMock
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.never
@@ -25,55 +25,27 @@ import org.mockito.junit.MockitoJUnitRunner
 class SplashViewModelTest {
 
     lateinit var viewModel: SplashViewModel
-    @Mock lateinit var repository: AppVersioningRepository
+    @Mock lateinit var appVersionManager: AppVersionManager
     @Mock lateinit var userSession: UserSession
-    @Mock lateinit var remoteLogger: RemoteLogger
     @Mock lateinit var userLocalStoreRepository: UserLocalStoreRepository
 
     @Before
     fun before() {
-        viewModel = SplashViewModel(repository, userLocalStoreRepository, fullMock(), userSession, remoteLogger)
+        viewModel = SplashViewModel(appVersionManager, userLocalStoreRepository, userSession)
     }
 
     @Test
     fun should_observe() {
         // Given
         val mock = mock<AppVersionInfos>()
-        given(repository.getVersionInfos(any())).willReturn(Single.fromObservable(Observable.just(mock)))
+        given(appVersionManager.observeAppVersionInfo()).willReturn(Single.fromObservable(Observable.just(mock)))
 
         // Then
-        viewModel.observeAppVersionInfos()
+        viewModel.observeAppVersionInfo()
                 .test()
                 .assertComplete()
                 .assertNoErrors()
                 .assertValue(mock)
-    }
-
-    @Test
-    fun should_log_not_found_status() {
-        // Given
-        val expected = AppVersionInfos(AppVersionInfos.Status.NOT_FOUND, "version", "url", null)
-        given(repository.getVersionInfos(any())).willReturn(Single.create<AppVersionInfos> { emitter -> emitter.onSuccess(expected) })
-        // Then
-        viewModel.observeAppVersionInfos()
-                .test()
-                .assertComplete()
-                .assertNoErrors()
-                .assertValue(expected)
-        then(remoteLogger).should(once()).log(any())
-    }
-
-    @Test
-    fun should_not_log_exception() {
-        // Given
-        given(repository.getVersionInfos(any())).willReturn(Single.error(Exception()))
-        // Then
-        viewModel.observeAppVersionInfos()
-                .test()
-                .assertNotComplete()
-                .assertError(Exception::class.java)
-                .assertNoValues()
-        then(remoteLogger).should(never()).log(any())
     }
 
     @Test

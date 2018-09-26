@@ -38,7 +38,6 @@ class UriToIntentMapper(private val activity: Activity,
                         private val prospectusRepository: ProspectusRepository) {
 
     companion object {
-
         private const val HTTP_SCHEME = "http"
         private const val HTTPS_SCHEME = "https"
     }

@@ -30,14 +30,8 @@ object LocalEnvironmentSwitch : EnvironmentSwitch {
 
     private fun saveEnvironmentInSharedPref(environment: Environment) = sharedPreferences.edit().putBoolean(environment.env.name, environment.isActivated).apply()
 
-    private fun defaultEnvironment() : EnvironmentEnum{
-        return when(BuildConfig.BUILD_TYPE) {
-            "debug" -> INT
-            "latest" -> QA
-            "delivery" -> PREPROD
-            else -> PROD
-        }
-    }
+    private fun defaultEnvironment() : EnvironmentEnum =
+            safeValueOf<EnvironmentEnum>(BuildConfig.DEFAULT_ENVIRONMENT) ?: PROD
 }
 
 private const val ENVIRONMENT_KEY = "ENVIRONMENT"

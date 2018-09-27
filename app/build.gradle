@@ -128,6 +128,7 @@ android {
             signingConfig signingConfigs.debug
             matchingFallbacks = ['debug']
 
+            buildConfigField "String", "DEFAULT_ENVIRONMENT", "\"${getDefaultEnvironmentOr("INTEG")}\""
             buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "false"
             buildConfigField "String", "BATCH_API_KEY", "\"${batch_dev_api_key}\""
             buildConfigField "Boolean", "OKHTTP_LOGS_DEFAULT", "true"
@@ -140,6 +141,7 @@ android {
             versionNameSuffix = "-latest"
             resValue 'string', 'app_name', "Latest-" + generateVersionName()
 
+            buildConfigField "String", "DEFAULT_ENVIRONMENT", "\"${getDefaultEnvironmentOr("QA")}\""
             buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "true"
             buildConfigField "String", "BATCH_API_KEY", "\"${batch_dev_api_key}\""
             buildConfigField "Boolean", "OKHTTP_LOGS_DEFAULT", "false"
@@ -298,6 +300,10 @@ private int generateVersionCode() {
     return versionCode
 }
 
+
+private String getDefaultEnvironmentOr(String defaultEnvironment) {
+    return findProperty("itm.environment.default") ?: defaultEnvironment
+}
 
 private boolean dynatraceEnabled() {
     /* *************************************************** */

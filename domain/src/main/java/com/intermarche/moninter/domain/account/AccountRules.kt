@@ -14,8 +14,7 @@ fun String.isMobilePhone(country: Account.Country?): Boolean {
 private val mobilePhonePattern = Pattern.compile("^0[67][0-9]{8}\$")
 
 // Country
-val Collection<Account.Country>.france: Account.Country
-    get() = find { it.code == Account.Country.FRANCE_CODE }!!
+val france = Account.Country("FRA", "France")
 
 val Account.isMinimal: Boolean
     get() = address == null

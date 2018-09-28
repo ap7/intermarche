@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.search.view
 
 import android.app.Activity
 import android.content.Intent
-import android.databinding.DataBindingUtil
 import android.os.Bundle
 import android.os.Parcelable
 import android.support.design.widget.Snackbar
@@ -20,6 +19,7 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.asError
@@ -90,7 +90,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     @Inject lateinit var viewModel: SearchViewModel
     @Inject lateinit var autocompleteViewModelFactory: ProductSearchAutocompleteViewModelFactory
     private lateinit var autocompleteViewModel: ProductSearchAutocompleteViewModel
-    private lateinit var bindings: SearchActivityBinding
+    private val bindings by bind<SearchActivityBinding>(R.id.search_activity)
 
     private val disposables = CompositeDisposable()
 
@@ -134,7 +134,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
         autocompleteViewModel = getViewModel { autocompleteViewModelFactory.supply() }
-        bindings = DataBindingUtil.bind(search_activity)
+
         bindings.autocomplete = autocompleteViewModel
 
         searchView.setOnQueryTextListener(object : OnQueryTextListener {

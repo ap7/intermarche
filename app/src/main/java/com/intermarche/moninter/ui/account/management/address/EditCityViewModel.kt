@@ -50,7 +50,7 @@ class EditCityViewModel(private val userAddressesRepository: UserAddressesReposi
     }
 
     fun retry() {
-        compositeDiposable += safelyGetCityNamesForZipcode(zipCode.get()).subscribe()
+        zipCode.get()?.let { compositeDiposable += safelyGetCityNamesForZipcode(it).subscribe() }
     }
 
     private fun safelyGetCityNamesForZipcode(zipcode: String) = userAddressesRepository
@@ -79,7 +79,7 @@ class EditCityViewModel(private val userAddressesRepository: UserAddressesReposi
 
     init {
         compositeDiposable += zipCode.observe()
-                .doOnEach {
+                .doOnEach { _ ->
                     city.get()?.let { lastValidCity = it }
                     city.set(null)
                     cityError.set(0)
@@ -99,7 +99,7 @@ class EditCityViewModel(private val userAddressesRepository: UserAddressesReposi
                         isLoading.set(true)
                     }
                     .flatMapSingle {
-                        userAddressesRepository.isAvailableForCurrentStore(it, zipCode.get())
+                        userAddressesRepository.isAvailableForCurrentStore(it, zipCode.get()!!)
                                 .subscribeOn(ItmSchedulers.io())
                                 .doOnError { cityError.set(it.toCommonErrorStringRes()) }
                                 .doOnSuccess { valid -> if (!valid) cityError.set(R.string.delivery_shipping_address_zipcode_not_served) }

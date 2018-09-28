@@ -5,13 +5,13 @@ import android.app.Activity
 import android.app.ActivityOptions
 import android.content.Context
 import android.content.Intent
-import android.databinding.DataBindingUtil
 import android.os.Bundle
 import android.support.v7.widget.Toolbar
 import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.VoucherDetailsActivityBinding
 import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVoucher
+import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.utils.getViewModel
@@ -19,13 +19,13 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.into
 import kotlinx.android.synthetic.main.voucher_available_item.view.*
-import kotlinx.android.synthetic.main.voucher_details_activity.*
 import javax.inject.Inject
 
 class VoucherDetailsActivity : BaseActivity(R.layout.voucher_details_activity) {
     @Inject lateinit var voucherDetailsViewModelFactory: VoucherDetailsViewModelFactory
     private lateinit var voucherViewModel: VoucherDetailsViewModel
 
+    private val binding by bind<VoucherDetailsActivityBinding>(R.id.voucher_details_activity)
 
     companion object {
 
@@ -57,9 +57,8 @@ class VoucherDetailsActivity : BaseActivity(R.layout.voucher_details_activity) {
 
         val voucher = intent.getParcelableExtra<DownloadableVoucher>(EXTRA_VOUCHER)
         voucherViewModel = getViewModel { voucherDetailsViewModelFactory.supply(voucher = voucher) }
-        val binding = DataBindingUtil.bind<VoucherDetailsActivityBinding>(voucher_details_activity)
-        binding.model = voucherViewModel
 
+        binding.model = voucherViewModel
     }
 
     override fun onSupportNavigateUp(): Boolean {

@@ -36,7 +36,7 @@ class SignUpModule {
                                countries: List<Country>,
                                genders: List<Gender>,
                                optinValues: List<OptinValue>): SignUpViewModel {
-        val form = FullFormModel(defaultCountry = countries.france, countries = countries, genders = genders, optinValues = optinValues)
+        val form = FullFormModel(defaultCountry = france, countries = countries, genders = genders, optinValues = optinValues)
         return SignUpViewModel(accountService, storesManager, form, true)
     }
 
@@ -53,7 +53,7 @@ class SignUpModule {
                                 genders: List<Gender>,
                                 optinValues: List<OptinValue>,
                                 tagManager: TagManager): LoyaltyFlowViewModel {
-        val form = FullFormModel(defaultCountry = countries.france, countries = countries, genders = genders, optinValues = optinValues)
+        val form = FullFormModel(defaultCountry = france, countries = countries, genders = genders, optinValues = optinValues)
         return LoyaltyFlowViewModel(accountService, verifyLoyaltyCardUseCase, userProfile, termsOfServiceApi, urlEnvConfig, form, barCodeEmitter, storesManager, true, tagManager)
     }
 
@@ -80,7 +80,7 @@ class SignUpModule {
                                             countries: List<Country>,
                                             genders: List<Gender>,
                                             optinValues: List<OptinValue>): AccountCompletionViewModel {
-        val form = FullFormModel(defaultCountry = countries.france, countries = countries, genders = genders, optinValues = optinValues)
+        val form = FullFormModel(defaultCountry = france, countries = countries, genders = genders, optinValues = optinValues)
         return AccountCompletionViewModel(accountService, userProfile, form)
     }
 }

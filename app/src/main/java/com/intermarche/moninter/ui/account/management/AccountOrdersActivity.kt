@@ -2,12 +2,12 @@ package com.intermarche.moninter.ui.account.management
 
 import android.app.Activity
 import android.content.Intent
-import android.databinding.DataBindingUtil
 import android.os.Bundle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.AccountOrdersActivityBinding
 import com.intermarche.moninter.domain.order.OrderPlaced
+import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.order.OrderDetailActivity
 import com.intermarche.moninter.utils.getViewModel
@@ -32,6 +32,7 @@ class AccountOrdersActivity : NavigableActivity(R.layout.account_orders_activity
     @Inject lateinit var accountOrdersViewModelFactory: AccountOrdersViewModelFactory
 
     private lateinit var accountOrderViewModel: AccountOrdersViewModel
+    private val bindings by bind<AccountOrdersActivityBinding>(R.id.account_orders)
 
     //================================================
     // Lifecycle
@@ -44,20 +45,19 @@ class AccountOrdersActivity : NavigableActivity(R.layout.account_orders_activity
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         accountOrderViewModel = getViewModel { accountOrdersViewModelFactory.supply() }
-        DataBindingUtil.bind<AccountOrdersActivityBinding>(findViewById(R.id.account_orders)).apply {
-            model = accountOrderViewModel
-            model?.listener = object : AccountOrdersViewModel.Listener {
-                override fun onClick(order: OrderPlaced) {
-                    goTo(OrderDetailActivity.createIntent(this@AccountOrdersActivity, order), DETAIL_REQUEST_CODE)
-                }
 
-                override fun onDisplayEmptyState() {
-                    tagManager.sendAccountOrdersEmptyViewTag()
-                }
+        bindings.model = accountOrderViewModel
+        bindings.model?.listener = object : AccountOrdersViewModel.Listener {
+            override fun onClick(order: OrderPlaced) {
+                goTo(OrderDetailActivity.createIntent(this@AccountOrdersActivity, order), DETAIL_REQUEST_CODE)
+            }
 
-                override fun onDisplayOrders() {
-                    tagManager.sendAccountOrdersViewTag()
-                }
+            override fun onDisplayEmptyState() {
+                tagManager.sendAccountOrdersEmptyViewTag()
+            }
+
+            override fun onDisplayOrders() {
+                tagManager.sendAccountOrdersViewTag()
             }
         }
     }

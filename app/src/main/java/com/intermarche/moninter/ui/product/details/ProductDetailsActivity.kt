@@ -4,7 +4,6 @@ import android.app.Activity
 import android.app.ActivityOptions
 import android.content.Context
 import android.content.Intent
-import android.databinding.DataBindingUtil
 import android.os.Bundle
 import android.support.v7.widget.Toolbar
 import android.view.View.VISIBLE
@@ -12,6 +11,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.databinding.ProductDetailsActivityBinding
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.product.details.ProductDetailsViewModel.Listener
@@ -60,7 +60,7 @@ class ProductDetailsActivity : BaseActivity(R.layout.product_details_activity), 
     }
 
     @Inject lateinit var productDetailsViewModelFactory: ProductDetailsViewModelFactory
-    private lateinit var binding: ProductDetailsActivityBinding
+    private val bindings by bind<ProductDetailsActivityBinding>(R.id.product_details_activity)
     private lateinit var viewModel: ProductDetailsViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -74,9 +74,7 @@ class ProductDetailsActivity : BaseActivity(R.layout.product_details_activity), 
 
         viewModel = getViewModel { productDetailsViewModelFactory.supply(product) }
 
-        binding = DataBindingUtil.bind(findViewById(R.id.product_details_activity))
-
-        binding.model = viewModel
+        bindings.model = viewModel
     }
 
     override fun onResume() {

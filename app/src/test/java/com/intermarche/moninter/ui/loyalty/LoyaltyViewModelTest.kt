@@ -115,7 +115,7 @@ class LoyaltyViewModelTest {
         viewModel.refresh()
 
         /* THEN */
-        val reset = viewModel.reset.get()
+        val reset = viewModel.reset.get()!!
         assertThat(reset).isNotNull()
         assertThat(reset.balance).isEqualTo("12,50 €")
         assertThat(reset.updateDate).isEqualTo("05/01/2018")
@@ -153,7 +153,7 @@ class LoyaltyViewModelTest {
         viewModel.refresh()
 
         // Then
-        val emptyState = viewModel.emptyState.get()
+        val emptyState = viewModel.emptyState.get()!!
         assertThat(emptyState).isNotNull()
         assertThat(emptyState.titleRes).isEqualTo(R.string.loyalty_pro_not_available)
         assertThat(emptyState.infoRes).isEqualTo(R.string.loyalty_pro_not_available_explanation)
@@ -170,7 +170,7 @@ class LoyaltyViewModelTest {
         viewModel.refresh()
 
         // Then
-        val emptyState = viewModel.emptyState.get()
+        val emptyState = viewModel.emptyState.get()!!
         assertThat(emptyState).isNotNull()
         assertThat(emptyState.titleRes).isEqualTo(R.string.loyalty_pending_title)
         assertThat(emptyState.infoRes).isEqualTo(R.string.loyalty_pending_msg)
@@ -189,7 +189,7 @@ class LoyaltyViewModelTest {
         viewModel.refresh()
 
         // Then
-        val emptyState = viewModel.emptyState.get()
+        val emptyState = viewModel.emptyState.get()!!
         assertThat(emptyState).isNotNull()
         assertThat(emptyState.titleRes).isEqualTo(R.string.loyalty_setup_title)
         assertThat(emptyState.infoRes).isEqualTo(R.string.loyalty_setup_text)
@@ -225,7 +225,7 @@ class LoyaltyViewModelTest {
         viewModel.refresh()
 
         // Then
-        val storeSummary = viewModel.storeSummary.get()
+        val storeSummary = viewModel.storeSummary.get()!!
         assertThat(storeSummary).isNotNull()
 
         storeSummary.onShowMoreDetails()
@@ -420,7 +420,7 @@ class LoyaltyViewModelTest {
         viewModel.refreshData(force = false)
 
         // Then
-        val emptyState = viewModel.emptyState.get()
+        val emptyState = viewModel.emptyState.get()!!
         assertThat(emptyState).isNotNull()
         assertThat(emptyState.titleRes).isEqualTo(R.string.loyalty_pending_title)
         verify(accountService).fetchAccount(eq(authProfile.accountId)) // To make sure that data did not change meanwhile

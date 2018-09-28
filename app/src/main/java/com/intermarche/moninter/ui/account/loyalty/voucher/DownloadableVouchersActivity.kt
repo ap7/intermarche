@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.account.loyalty.voucher
 
 import android.content.Context
 import android.content.Intent
-import android.databinding.DataBindingUtil
 import android.os.Bundle
 import android.support.design.widget.TabLayout.OnTabSelectedListener
 import android.support.design.widget.TabLayout.Tab
@@ -11,6 +10,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.VouchersActivityBinding
 import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVoucher
 import com.intermarche.moninter.domain.loyalty.voucher.PartialLoadException
+import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.loyalty.voucher.UserVouchersViewModel.UserVouchersListener
 import com.intermarche.moninter.ui.showAlertDialog
@@ -59,7 +59,7 @@ class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity), U
         manageTabsChange()
 
         viewModel = getViewModel { userVouchersViewModelFactory.supply() }
-        val binding = DataBindingUtil.bind<VouchersActivityBinding>(vouchers_activity)
+        val binding by bind<VouchersActivityBinding>(R.id.vouchers_activity)
         binding.model = viewModel
     }
 

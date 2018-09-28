@@ -1,12 +1,12 @@
 package com.intermarche.moninter.ui.substitution
 
 import android.app.Activity
-import android.databinding.DataBindingUtil
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.SubstitutionActivityBinding
+import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
@@ -22,6 +22,7 @@ class SubstitutionActivity : BaseActivity(R.layout.substitution_activity) {
     @Inject lateinit var vmFactory: SubstitutionViewModelFactory
 
     lateinit var viewModel: SubstitutionViewModel
+    private val bindings by bind<SubstitutionActivityBinding>(R.id.substitution_activity)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -30,7 +31,6 @@ class SubstitutionActivity : BaseActivity(R.layout.substitution_activity) {
 
         viewModel = getViewModel { vmFactory.supply() }
 
-        val bindings = DataBindingUtil.bind<SubstitutionActivityBinding>(findViewById(R.id.substitution_activity))
         bindings.model = viewModel
 
         showTitle(false)

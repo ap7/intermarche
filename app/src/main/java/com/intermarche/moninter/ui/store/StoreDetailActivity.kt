@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.store
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
-import android.databinding.DataBindingUtil
 import android.net.Uri
 import android.os.Bundle
 import android.support.design.widget.Snackbar
@@ -19,6 +18,7 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.createDialerIntent
+import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsActivity
@@ -56,6 +56,8 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity), Privat
     @Inject lateinit var storeDetailViewModelFactory: StoreDetailViewModelFactory
     private lateinit var storeDetailViewModel: StoreDetailViewModel
 
+    private val bindings by bind<StoreDetailActivityBinding>(R.id.store_details)
+
     @Inject lateinit var tagManager: TagManager
 
     private lateinit var storeMapManager: StoreMapManager
@@ -80,9 +82,7 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity), Privat
         }
         storeDetailViewModel.listener = this
 
-        DataBindingUtil.bind<StoreDetailActivityBinding>(findViewById(R.id.store_details)).apply {
-            model = storeDetailViewModel
-        }
+        bindings.model = storeDetailViewModel
 
         manageMap()
     }
@@ -95,9 +95,9 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity), Privat
                                           pickupModes = store.eCommerceServices.map { it.accessMode }.distinct())
         compositeDisposable += storeMapManager.map.toMaybe()
                 .subscribe {
-                    store.let {
-                        storeMapManager.showMap(it.address.latLon)
-                        storeMapManager.addMarker(it.address.latLon)
+                    store.let { store ->
+                        storeMapManager.showMap(store.address.latLon)
+                        storeMapManager.addMarker(store.address.latLon)
                     }
                 }
     }

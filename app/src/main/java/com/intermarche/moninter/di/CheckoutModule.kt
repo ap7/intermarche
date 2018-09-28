@@ -2,7 +2,6 @@ package com.intermarche.moninter.di
 
 import android.content.Context
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.account.france
@@ -34,7 +33,6 @@ class CheckoutModule {
                                  shoppingCartSummary: ShoppingCartSummary,
                                  shoppingCart: ShoppingCart,
                                  storesManager: UserStoresManager,
-                                 countries: List<Account.Country>,
                                  androidResources: AndroidResources): CheckoutViewModel {
 
         return CheckoutViewModel(checkoutMethods = deliveryMethods,
@@ -47,12 +45,12 @@ class CheckoutModule {
                                  userProfile = userProfile,
                                  storesManager = storesManager,
                                  androidResources = androidResources,
-                                 country = countries.france)
+                                 country = france)
     }
 
     @Provides
     @CheckoutScope
-    fun provideShippingAddressViewModel(userAddressesRepository: UserAddressesRepository) : CheckoutShippingAddressViewModel {
+    fun provideShippingAddressViewModel(userAddressesRepository: UserAddressesRepository): CheckoutShippingAddressViewModel {
         return CheckoutShippingAddressViewModel(userAddressesRepository)
     }
 

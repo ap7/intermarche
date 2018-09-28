@@ -67,7 +67,7 @@ class PaymentViewModelTest {
         accountSubject.onNext(some(onlineAccount))
 
         // Then
-        assertThat(viewModel.billingAddress.get().rawAddress).isEqualTo(onlineAccount.address)
+        assertThat(viewModel.billingAddress.get()!!.rawAddress).isEqualTo(onlineAccount.address)
     }
 
     @Test

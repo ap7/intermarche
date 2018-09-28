@@ -11,8 +11,11 @@ import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.account.UserAddressInfo
 import com.intermarche.moninter.domain.account.UserAddressesRepository
+import com.intermarche.moninter.domain.account.france
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.databinding.NonNullObservableField
+import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.shared.views.form.Field.AddressField
 import com.intermarche.moninter.ui.shared.views.form.Field.BuildingField
 import com.intermarche.moninter.ui.shared.views.form.Field.ControlledLengthField
@@ -48,20 +51,20 @@ class AccountEditShippingAddressViewModel(private val countries: List<Country>,
 
     val advice = ObservableField<String>(initialAddress?.addressInfo?.adviceForDeliveryMan)
     val building = ObservableField<String>(initialAddress?.addressInfo?.building)
-    val country = ObservableField<Country>(initialAddress?.addressInfo?.country
-                                                   ?: countries.firstOrNull { it.code == Country.FRANCE_CODE })
+    val country = NonNullObservableField<Country>(initialAddress?.addressInfo?.country
+                                                          ?: france)
     val digicode = ObservableField<String>(initialAddress?.addressInfo?.digiCode)
     val floor = ObservableField<Floor>(initialAddress?.addressInfo?.floor)
     val hasElevator = ObservableBoolean(initialAddress?.addressInfo?.hasElevator ?: false)
     val isFavorite = ObservableBoolean(initialAddress?.isMainAddress ?: false)
-    val isFlat = ObservableField<Boolean>(initialAddress?.addressInfo?.isFlat ?: true)
-    val label = ObservableField<String>(initialAddress?.label)
+    val isFlat = NonNullObservableField(initialAddress?.addressInfo?.isFlat ?: true)
+    val label = ObservableString(initialAddress?.label ?: "")
     val mainAddress = ObservableField<String>(initialAddress?.addressInfo?.mainAddress)
     val postBox = ObservableField<String>(initialAddress?.addressInfo?.postBox)
 
     val cityViewModel = EditCityViewModel(userAddressesRepository, restrictToStore).apply {
-        zipCode.set(initialAddress?.addressInfo?.zipCode)
-        city.set(initialAddress?.addressInfo?.cityName)
+        zipCode.set(initialAddress?.addressInfo?.zipCode ?: "")
+        city.set(initialAddress?.addressInfo?.cityName ?: "")
     }
 
     val isSubmitting = ObservableBoolean(false)
@@ -108,14 +111,14 @@ class AccountEditShippingAddressViewModel(private val countries: List<Country>,
                         building = building.get().nullIfEmpty(),
                         mainAddress = mainAddress.get(),
                         postBox = postBox.get().nullIfEmpty(),
-                        cityName = cityViewModel.city.get(),
+                        cityName = cityViewModel.city.get()!!,
                         country = country.get(),
                         isGroundFloor = !isFlat.get() || floor.get() == Floor.GROUND,
                         isFlat = isFlat.get(),
                         adviceForDeliveryMan = advice.get().nullIfEmpty(),
                         hasElevator = hasElevator.get(),
                         digiCode = digicode.get().nullIfEmpty(),
-                        zipCode = cityViewModel.zipCode.get()
+                        zipCode = cityViewModel.zipCode.get()!!
                 ))
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())

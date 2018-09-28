@@ -33,7 +33,7 @@ data class Account(val isPro: Boolean,
     data class Country(val code: String, val label: String) : Parcelable {
 
         companion object {
-            val FRANCE_CODE = "FRA"
+            const val FRANCE_CODE = "FRA"
         }
 
         override fun toString() = label

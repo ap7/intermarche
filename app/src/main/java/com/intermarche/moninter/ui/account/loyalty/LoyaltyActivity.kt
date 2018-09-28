@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.account.loyalty
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
-import android.databinding.DataBindingUtil
 import android.os.Bundle
 import android.support.v7.app.AlertDialog
 import android.view.Menu
@@ -13,6 +12,7 @@ import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.LoyaltyActivityBinding
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.Listener
@@ -34,8 +34,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
 
     companion object {
         private const val DELETE_REQUEST_CODE = 1
-        fun createIntent(source: Context) = source.intentFor<LoyaltyActivity>().apply {
-        }
+        fun createIntent(source: Context) = source.intentFor<LoyaltyActivity>()
     }
 
     //================================================
@@ -47,9 +46,8 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
     @Inject lateinit var userSession: UserSession
     @Inject lateinit var urlEnvConfig: UrlEnvConfig
 
-    lateinit var viewModel: LoyaltyViewModel
-    lateinit var bindings: LoyaltyActivityBinding
-
+    private lateinit var viewModel: LoyaltyViewModel
+    private val bindings by bind<LoyaltyActivityBinding>(R.id.loyalty_layout)
 
     //================================================
     // Lifecycle
@@ -71,9 +69,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
 
         if (forkWhenNotAuthenticated()) return
 
-        bindings = DataBindingUtil.bind(findViewById(R.id.loyalty_layout))
         bindings.model = viewModel
-
 
         if (viewModel.shouldShowFullScreenCardOnCreate(isLandscape)) showFullScreen()
     }

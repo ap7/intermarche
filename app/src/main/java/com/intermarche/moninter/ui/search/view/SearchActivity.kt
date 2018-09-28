@@ -6,18 +6,16 @@ import android.os.Bundle
 import android.os.Parcelable
 import android.support.design.widget.Snackbar
 import android.support.v7.app.AlertDialog
-import android.support.v7.widget.SearchView
 import android.support.v7.widget.SearchView.OnQueryTextListener
-import android.view.ViewGroup
-import android.widget.ImageButton
-import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.core.product.toSelectedFilters
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.SearchActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.Query.Filter
+import com.intermarche.moninter.domain.store.NotECommerceStoreException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
@@ -32,34 +30,25 @@ import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModelFact
 import com.intermarche.moninter.ui.search.SearchViewModel
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
-import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.FilterDrawerManager
-import com.intermarche.moninter.ui.shared.views.product.filter.SearchFilterViewManager
-import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.shared.views.product.sort.SortOrderDrawerManager
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.addView
-import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
-import com.intermarche.moninter.utils.go
-import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.inputMethodManager
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.show
-import com.intermarche.moninter.utils.showKeyboard
+import com.intermarche.moninter.utils.rootView
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import io.reactivex.subjects.BehaviorSubject
 import kotlinx.android.parcel.Parcelize
-import kotlinx.android.synthetic.main.search_activity.*
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -94,35 +83,12 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
     private val disposables = CompositeDisposable()
 
-    private val filterData = BehaviorSubject.create<State<Pair<List<UiFilterGroup>, Int>>>()
-
-    private lateinit var sortOrderDrawerManager: SortOrderDrawerManager
-    private val searchView by bindView<SearchView>(R.id.search_toolbar_searchview)
-    private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
-    private val searchButton by bindView<ImageButton>(R.id.search_toggle_button)
-    private val searchTermsView by bindView<TextView>(R.id.search_terms)
-    private val completionLayout by bindView<ViewGroup>(R.id.search_completion_layout)
-
-    private val filterDrawerManager by unsafeLazy {
-        FilterDrawerManager(drawerLayout,
-                            navigationDrawerContentView,
-                            onFiltersSelectionUpdate = { viewModel.setFilters(it) },
-                            onFilterClosed = ::onFilterClosed)
-    }
-
     private val snackbars = arrayListOf<Snackbar>()
 
-    private val productListViewManager by unsafeLazy {
-        ProductListViewManager(search_recyclerview,
-                               search_emptyview,
-                               product_list_header,
-                               search_progressbar,
-                               this)
+    private val searchViewManager by unsafeLazy {
+        SearchViewManager(rootView, this)
     }
     private var dialog: AlertDialog? = null
-
-    private var isSearchMode = true
-    private var searchTerms = ""
 
     /* ***************** */
     /*     Life cycle    */
@@ -137,7 +103,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
         bindings.autocomplete = autocompleteViewModel
 
-        searchView.setOnQueryTextListener(object : OnQueryTextListener {
+        searchViewManager.setOnQueryTextListener(object : OnQueryTextListener {
             override fun onQueryTextSubmit(text: String): Boolean {
                 tagManager.sendProductSearch()
                 setResultsMode(text)
@@ -151,13 +117,16 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         })
 
         navigationDrawerContentView.addView(R.layout.search_sort)
-        sortOrderDrawerManager = SortOrderDrawerManager(drawerLayout, navigationDrawerContentView).apply {
+        searchViewManager.setSortOrderDrawer(SortOrderDrawerManager(drawerLayout, navigationDrawerContentView).apply {
             onSortChangedListener = {
                 viewModel.setSort(it)
             }
-        }
+        })
 
-        searchButton.setOnClickListener { setSearchMode() }
+        searchViewManager.setFilterDrawer(FilterDrawerManager(drawerLayout,
+                                                              navigationDrawerContentView,
+                                                              onFiltersSelectionUpdate = { viewModel.setFilters(it) },
+                                                              onFilterClosed = ::onFilterClosed))
 
         setUpDisplayMode(savedInstanceState)
     }
@@ -166,17 +135,28 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
         if (savedInstanceState != null &&
                 !savedInstanceState.getBoolean(ARG_IS_SEARCH_MODE, true)) {
-            isSearchMode = false
-            searchTerms = savedInstanceState.getString(ARG_CURRENT_TERMS)
-            setResultsMode(searchTerms)
+            searchViewManager.isSearchMode = false
+            searchViewManager.searchTerms = savedInstanceState.getString(ARG_CURRENT_TERMS)
+            setResultsMode(searchViewManager.searchTerms)
         } else {
             val options = intent.extras?.getParcelable<DeepLinkOptions>(PARAM_SEARCH_DEEP_LINK_OPTIONS)
-            options?.let { setDeepLinkedMode(it) } ?: setSearchMode()
+            options?.let { setDeepLinkedMode(it) } ?: searchViewManager.setSearchMode()
         }
 
     }
 
     private fun setDeepLinkedMode(options: DeepLinkOptions) {
+        disposables += viewModel.observeEcommerceAvailability()
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe { available -> setupContentFromEcommerceState(options, available) }
+
+    }
+
+    private fun setupContentFromEcommerceState(options: DeepLinkOptions, isEcommerce: Boolean) {
+        if (!isEcommerce) {
+            searchViewManager.setNotEcommerce()
+            return
+        }
         if (options.filters.isEmpty()) {
             setResultsMode(options.keyword)
         } else {
@@ -206,30 +186,40 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe { state ->
                     snackbars.forEach { it.dismiss() }
-                    filterData.onNext(state.map { products -> Pair(products.filters, products.totalProductCount) })
+                    searchViewManager.publishFilter(state.map { products -> Pair(products.filters, products.totalProductCount) })
 
                     when {
                         state.success -> state.asSuccess().data.let { productList ->
                             val selectedFilters = productList.filters.toSelectedFilters()
                             tagFilters(selectedFilters)
-                            productListViewManager.setData(totalItemCount = productList.totalProductCount,
-                                                           filterCount = productList.filters.size,
-                                                           selectedFilters = selectedFilters,
-                                                           items = productList.products)
+                            searchViewManager.setData(totalItemCount = productList.totalProductCount,
+                                                      filterCount = productList.filters.size,
+                                                      selectedFilters = selectedFilters,
+                                                      items = productList.products)
                         }
-                        state.error -> state.asError().throwable.let { error -> productListViewManager.onError(getString(error.toCommonErrorStringRes())) }
-                        state.loading -> productListViewManager.onLoading()
+                        state.error -> handleError(state.asError())
+                        state.loading -> searchViewManager.onLoading()
                     }
                 }
 
         disposables += viewModel.observeShoppingCart()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ shoppingCartInfos -> shoppingCartView.update(shoppingCartInfos) },
-                           { error -> Timber.w(error) })
+                .subscribe(searchViewManager::updateCartView, Timber::w)
 
         autocompleteViewModel.listener = this
     }
+
+    private fun handleError(error: State.Error<ProductListResult>) {
+        when (error.throwable) {
+            is NotECommerceStoreException -> {
+                searchViewManager.setNotEcommerce()
+            }
+            else -> searchViewManager.onError(getString(error.throwable.toCommonErrorStringRes()))
+        }
+
+    }
+
 
     private fun tagFilters(selectedFilters: List<Filter>) {
         val usedFilters = selectedFilters.toSet()
@@ -240,27 +230,27 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         disposables.clear()
         dialog?.dismiss()
         dialog = null
-        searchView.hideKeyboard()
+        searchViewManager.hideKeyboard()
         autocompleteViewModel.listener = null
         super.onPause()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        productListViewManager.onSaveInstanceState(outState)
-        outState.putBoolean(ARG_IS_SEARCH_MODE, isSearchMode)
-        outState.putString(ARG_CURRENT_TERMS, searchTerms)
+        searchViewManager.onSaveInstanceState(outState)
+        outState.putBoolean(ARG_IS_SEARCH_MODE, searchViewManager.isSearchMode)
+        outState.putString(ARG_CURRENT_TERMS, searchViewManager.searchTerms)
     }
 
     override fun onRestoreInstanceState(savedInstanceState: Bundle) {
         super.onRestoreInstanceState(savedInstanceState)
-        productListViewManager.onRestoreInstanceState(savedInstanceState)
+        searchViewManager.onRestoreInstanceState(savedInstanceState)
     }
 
     override fun onBackPressed() {
-        if (sortOrderDrawerManager.isDrawerOpen()) sortOrderDrawerManager.closeDrawer()
-        else if (filterDrawerManager.isOpen()) filterDrawerManager.close()
-        else if (isSearchMode && searchTerms.isNotBlank()) setResultsMode(searchTerms, forceReload = false)
+        if (searchViewManager.isSortDrawerOpen()) searchViewManager.closeSortDrawer()
+        else if (searchViewManager.isFilterDrawerOpen()) searchViewManager.closeFilterDrawer()
+        else if (searchViewManager.shouldDisplayResultMode) setResultsMode(searchViewManager.searchTerms, forceReload = false)
         else super.onBackPressed()
     }
 
@@ -273,22 +263,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
      * Autocomplete listeners
      * *********************************************/
     override fun onSuggestionChosen(suggestion: String) {
-        searchView.setQuery(suggestion, true)
-    }
-
-    /* *********************************************
-     * Search mode
-     * *********************************************/
-
-    private fun setSearchMode() {
-        searchView.show()
-        searchView.requestFocus()
-        searchView.post { searchView.showKeyboard() }
-        searchTermsView.go()
-        shoppingCartView.go()
-        searchButton.go()
-        isSearchMode = true
-        completionLayout.show(true)
+        searchViewManager.setQuery(suggestion)
     }
 
     /* *********************************************
@@ -298,25 +273,14 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     private fun setResultsMode(currentTerms: String,
                                filters: List<Query.Filter>? = null,
                                forceReload: Boolean = true) {
-        if (forceReload || currentTerms != searchTerms) {
-            productListViewManager.clearData()
+
+        if (searchViewManager.shouldRunSearch(currentTerms, forceReload)) {
+            searchViewManager.clearContent()
             viewModel.setSearchQuery(currentTerms, filters)
         }
-        isSearchMode = false
-        searchTerms = currentTerms
 
-        updateResultsModeUi(currentTerms)
-    }
-
-    private fun updateResultsModeUi(currentTerms: String) {
-        completionLayout.go()
         currentFocus?.windowToken?.let { inputMethodManager.hideSoftInputFromWindow(it, 0) }
-        searchView.clearFocus()
-        searchTermsView.text = "\"$currentTerms\""
-        searchView.go()
-        searchTermsView.show()
-        shoppingCartView.show()
-        searchButton.show()
+        searchViewManager.updateResultMode(currentTerms)
     }
 
     /* ***************** */
@@ -354,11 +318,11 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     }
 
     override fun onSortClick() {
-        sortOrderDrawerManager.openDrawer()
+        searchViewManager.openSortDrawer()
     }
 
     override fun onFilterClick() {
-        filterDrawerManager.bind(filterData.map { state -> state.map { SearchFilterViewManager.Model(it.first, it.second) } })
+        searchViewManager.onFilterClick()
     }
 
     override fun onNextPageRequested() {

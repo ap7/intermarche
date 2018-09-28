@@ -266,9 +266,9 @@ class UsualProductsViewModel(
 
     private fun displayNoECommerceState() {
         productsViewModel.clear()
-        emptyStateViewModel.set(EmptyStateViewModel(titleRes = R.string.universes_not_an_ecommerce_store,
+        emptyStateViewModel.set(EmptyStateViewModel(titleRes = R.string.not_an_ecommerce_store,
                                                     imageRes = R.drawable.img_usual_products,
-                                                    infoRes = R.string.universes_not_an_ecommerce_explain,
+                                                    infoRes = R.string.not_an_ecommerce_explain,
                                                     actions = listOf(
                                                             ActionViewModel(actionRes = R.string.home_change_store,
                                                                             onClick = { listener?.onSelectStoreClick() },

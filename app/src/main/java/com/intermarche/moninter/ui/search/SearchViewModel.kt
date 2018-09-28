@@ -20,6 +20,7 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.mapStateWithRetry
+import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.shared.views.product.combineWithShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode
@@ -124,6 +125,8 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
     fun removeFilter(filter: Query.Filter) {
         queryParams.onNext(queryParams.value.copy(filters = queryParams.value.filters.removeFilter(filter), page = 1))
     }
+
+    fun observeEcommerceAvailability() = observeSearchAvailability(storesManager)
 }
 
 data class QueryParams(val page: Int = 1,

@@ -61,8 +61,13 @@ class ProductUniversesActivity : NavigableActivity(R.layout.product_universes_ac
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         viewManager = ProductUniversesViewManager(view = rootView,
-                                                  onCategoryClick = { uiCategory -> goTo(ProductShelvesActivity.createIntent(this, uiCategory.category)) },
-                                                  onPromotionsClick = { uiShop -> goTo(ShopActivity.createIntent(this@ProductUniversesActivity, uiShop.shop.shopId, uiShop.shop.imageUrl!!)) },
+                                                  onCategoryClick = { uiCategory ->
+                                                      goTo(ProductShelvesActivity.createIntent(this, uiCategory.category))
+                                                  },
+                                                  onPromotionsClick = { uiShop ->
+                                                      goTo(ShopActivity.createIntent(this@ProductUniversesActivity
+                                                                                     , uiShop.shop.shopId, uiShop.shop.imageUrl!!))
+                                                  },
                                                   onChangeStore = { goTo(StoreLocatorActivity.createIntent(this)) })
 
         swipeRefresh.setOnRefreshListener(::refreshData)

@@ -14,7 +14,7 @@
         android:drawablePadding="@dimen/value_24dp"
         android:drawableTop="@drawable/img_cart"
         android:gravity="fill_horizontal"
-        android:text="@string/universes_not_an_ecommerce_store"
+        android:text="@string/not_an_ecommerce_store"
         android:textAlignment="center"/>
 
     <TextView
@@ -23,14 +23,14 @@
         android:layout_height="wrap_content"
         android:layout_marginBottom="@dimen/value_48dp"
         android:gravity="fill_horizontal"
-        android:text="@string/universes_not_an_ecommerce_explain"
+        android:text="@string/not_an_ecommerce_explain"
         android:textAlignment="center"
         />
 
     <Button
-        android:id="@+id/universe_change_store"
+        android:id="@+id/change_store_action"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:text="@string/home_change_store"/>
+        android:text="@string/not_an_ecommerce_action"/>
 </LinearLayout>

@@ -119,6 +119,14 @@
                 android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
                 android:visibility="gone"/>
 
+            <!-- Not ECommerce view -->
+            <ViewStub
+                android:id="@+id/search_not_ecommerce_stub"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout="@layout/not_ecommerce_layout"
+                tools:visibility="visible"/>
+
             <!-- Suggestions layer -->
             <android.support.v7.widget.RecyclerView
                 android:id="@+id/search_completion_layout"

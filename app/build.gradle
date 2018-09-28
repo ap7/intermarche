@@ -26,7 +26,6 @@ kapt {
 
 android {
     compileSdkVersion 26
-    buildToolsVersion "27.0.3"
 
     defaultConfig {
         applicationId "com.intermarche.moninter"
@@ -210,7 +209,6 @@ dependencies {
         transitive = true
     }
     implementation "com.github.bumptech.glide:glide:$glide_version"
-    implementation 'com.android.support:support-v4:26.1.0'
     kapt "com.github.bumptech.glide:compiler:$glide_version"
     implementation "com.google.android.gms:play-services-location:$play_services_version"
     implementation "com.google.android.gms:play-services-maps:$play_services_version"
@@ -334,6 +332,3 @@ if (dynatraceEnabled()) {
         }
     }
 }
-/*privaye String getAppScheme() {
-    return "monintermarche"
-}*/

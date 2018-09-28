@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.checkout.payment
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
-import android.databinding.DataBindingUtil
 import android.os.Bundle
 import android.support.design.widget.Snackbar
 import android.support.v7.app.AlertDialog
@@ -14,6 +13,7 @@ import com.intermarche.moninter.databinding.PaymentActivityBinding
 import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.AlertDialogHelper
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
@@ -54,6 +54,8 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
     @Inject lateinit var paymentViewModelFactory: PaymentViewModelFactory
 
     private lateinit var paymentViewModel: PaymentViewModel
+    private val bindings by bind<PaymentActivityBinding>(R.id.payment_activity)
+
     lateinit var viewManager: PaymentViewManager
     private val disposables = CompositeDisposable()
     private var dialog: AlertDialog? = null
@@ -79,9 +81,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
                                          })
         paymentViewModel = getViewModel { paymentViewModelFactory.supply(viewModel) }
 
-        DataBindingUtil.bind<PaymentActivityBinding>(findViewById(R.id.payment_activity)).apply {
-            viewModel = paymentViewModel
-        }
+        bindings.viewModel = paymentViewModel
 
         viewModel.form.pickedSlot?.let { (method, timeSlot) ->
             tagManager.sendPaymentView(method, timeSlot, viewModel.form.orderPhoneOptin)

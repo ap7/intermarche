@@ -20,10 +20,8 @@ class AccountRulesTest {
 
     @Test
     fun should_france_in_coutries_be_found() {
-        // Given
-        val countries = listOf(Account.Country("Any", "Any"), FRANCE, Account.Country("Another", "Another"))
         // Then
-        Truth.assertThat(countries.france).isEqualTo(FRANCE)
+        Truth.assertThat(france).isEqualTo(FRANCE)
     }
 
     @Test

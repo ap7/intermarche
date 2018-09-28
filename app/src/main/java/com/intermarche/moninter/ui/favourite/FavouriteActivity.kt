@@ -1,9 +1,7 @@
 package com.intermarche.moninter.ui.favourite
 
-import android.app.Activity
 import android.content.Context
 import android.content.Intent
-import android.databinding.DataBindingUtil
 import android.os.Bundle
 import android.support.design.widget.CoordinatorLayout
 import android.support.design.widget.Snackbar
@@ -14,6 +12,7 @@ import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.FavouriteActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.store.user.StoreStatus
+import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
@@ -49,6 +48,8 @@ class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FA
     @Inject override lateinit var tagManager: TagManager
 
     lateinit var viewModel: UsualProductsViewModel
+    private val bindings by bind<FavouriteActivityBinding>(R.id.usual_products)
+
     private var dialog: AlertDialog? = null
 
     private val coordinator by bindView<CoordinatorLayout>(R.id.usual_products)
@@ -62,7 +63,6 @@ class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FA
         injector.appComponent().inject(this)
         viewModel = getViewModel { vmFactory.supply() }
 
-        val bindings = DataBindingUtil.bind<FavouriteActivityBinding>(coordinator)
         bindings.model = viewModel
 
         initSearchBar()

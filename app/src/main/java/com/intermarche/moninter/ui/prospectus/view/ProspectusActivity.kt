@@ -2,10 +2,10 @@ package com.intermarche.moninter.ui.prospectus.view
 
 import android.app.Activity
 import android.content.Intent
-import android.databinding.DataBindingUtil
 import android.os.Bundle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.ProspectusActivityBinding
+import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModel
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModel.Listener
@@ -14,7 +14,6 @@ import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.unsafeLazy
-import kotlinx.android.synthetic.main.prospectus_activity.*
 import javax.inject.Inject
 
 class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener {
@@ -25,6 +24,7 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener 
     //================================================
     @Inject lateinit var viewModelFactory: ProspectusViewModelFactory
     private lateinit var viewModel: ProspectusViewModel
+    private val bindings by bind<ProspectusActivityBinding>(R.id.prospectus_activity)
 
 
     //================================================
@@ -44,9 +44,7 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener 
         }
         viewModel = getViewModel { viewModelFactory.supply(prospectusName, prospectusId) }
 
-
-        val binding = DataBindingUtil.bind<ProspectusActivityBinding>(prospectus_activity)
-        binding.model = viewModel
+        bindings.model = viewModel
 
         if (savedInstanceState == null) {
             onSinglePageChosen()

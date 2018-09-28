@@ -36,7 +36,7 @@ class AccountEditShippingAddressRestrictZipcodeFragment : Fragment(), Listener {
         fun onZipcodeValidated(zipcodeView: View, cityView: View)
     }
 
-    var callbacks: Callbacks?=null
+    var callbacks: Callbacks? = null
 
     /* *********************************************
      * Lifecycle
@@ -49,8 +49,11 @@ class AccountEditShippingAddressRestrictZipcodeFragment : Fragment(), Listener {
 
     lateinit var viewModel: AccountEditShippingAddressViewModel
 
-    override fun onCreateView(inflater: LayoutInflater?, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        DataBindingUtil.inflate<AccountAddressEditZipcodeFragmentBinding>(inflater, R.layout.account_address_edit_zipcode_fragment, container, false).let {
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+        DataBindingUtil.inflate<AccountAddressEditZipcodeFragmentBinding>(inflater,
+                                                                          R.layout.account_address_edit_zipcode_fragment,
+                                                                          container,
+                                                                          false).let {
             binding = it
             return it.root
         }

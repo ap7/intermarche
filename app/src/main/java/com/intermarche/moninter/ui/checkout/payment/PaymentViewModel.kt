@@ -62,7 +62,7 @@ class PaymentViewModel(
     var listener: Listener? = null
 
     //TODO : Check if we have proper feedback to user on why validation failed for the cases cashback.isValid() == false and paymentDetails.get().isValid == false
-    fun validate(): Boolean = formValidator.validateForm() && cashback.isValid() && paymentDetails.get().isValid
+    fun validate(): Boolean = formValidator.validateForm() && cashback.isValid() && paymentDetails.get()!!.isValid
 
     fun showTermsOfSale() {
         //TODO à modifier quand on pourra enregistrer dans le storeId en prod

@@ -122,12 +122,13 @@ class UsualProductsViewModelTest {
         //when
         viewModel.initContent()
         //then
+        val emptyState = viewModel.emptyStateViewModel.get()!!
         assertThat(viewModel.productsViewModel).hasSize(0)
-        assertThat(viewModel.emptyStateViewModel.get().titleRes).isEqualTo(R.string.usual_products_empty_state_title)
-        assertThat(viewModel.emptyStateViewModel.get().imageRes).isEqualTo(R.drawable.img_usual_products)
-        assertThat(viewModel.emptyStateViewModel.get().infoRes).isEqualTo(R.string.usual_products_empty_state_msg)
-        assertThat(viewModel.emptyStateViewModel.get().actions.size).isEqualTo(1)
-        assertThat(viewModel.emptyStateViewModel.get().actions[0].actionRes).isEqualTo(R.string.usual_products_empty_state_action)
+        assertThat(emptyState.titleRes).isEqualTo(R.string.usual_products_empty_state_title)
+        assertThat(emptyState.imageRes).isEqualTo(R.drawable.img_usual_products)
+        assertThat(emptyState.infoRes).isEqualTo(R.string.usual_products_empty_state_msg)
+        assertThat(emptyState.actions.size).isEqualTo(1)
+        assertThat(emptyState.actions[0].actionRes).isEqualTo(R.string.usual_products_empty_state_action)
     }
 
     @Test
@@ -138,13 +139,14 @@ class UsualProductsViewModelTest {
         viewModel.initContent()
         //then
         assertThat(viewModel.productsViewModel).hasSize(0)
-        assertThat(viewModel.emptyStateViewModel.get().titleRes).isEqualTo(R.string.usual_products_not_signed_state_title)
-        assertThat(viewModel.emptyStateViewModel.get().imageRes).isEqualTo(R.drawable.img_usual_products)
-        assertThat(viewModel.emptyStateViewModel.get().infoRes).isEqualTo(R.string.usual_products_not_signed_state_msg)
-        assertThat(viewModel.emptyStateViewModel.get().actions.size).isEqualTo(2)
-        assertThat(viewModel.emptyStateViewModel.get().actions[0].actionRes).isEqualTo(R.string.usual_products_not_signed_state_sign_in)
-        assertThat(viewModel.emptyStateViewModel.get().actions[1].actionRes).isEqualTo(R.string.usual_products_not_signed_state_sign_up)
-        assertThat(viewModel.emptyStateViewModel.get().actions[1].actionDescriptionRes).isEqualTo(R.string.usual_products_not_signed_state_sign_up_desc)
+        val emptyState = viewModel.emptyStateViewModel.get()!!
+        assertThat(emptyState.titleRes).isEqualTo(R.string.usual_products_not_signed_state_title)
+        assertThat(emptyState.imageRes).isEqualTo(R.drawable.img_usual_products)
+        assertThat(emptyState.infoRes).isEqualTo(R.string.usual_products_not_signed_state_msg)
+        assertThat(emptyState.actions.size).isEqualTo(2)
+        assertThat(emptyState.actions[0].actionRes).isEqualTo(R.string.usual_products_not_signed_state_sign_in)
+        assertThat(emptyState.actions[1].actionRes).isEqualTo(R.string.usual_products_not_signed_state_sign_up)
+        assertThat(emptyState.actions[1].actionDescriptionRes).isEqualTo(R.string.usual_products_not_signed_state_sign_up_desc)
     }
 
     @Test
@@ -156,10 +158,11 @@ class UsualProductsViewModelTest {
         viewModel.initContent()
         //then
         assertThat(viewModel.productsViewModel).hasSize(0)
-        assertThat(viewModel.emptyStateViewModel.get().titleRes).isEqualTo(R.string.error_unexpected)
-        assertThat(viewModel.emptyStateViewModel.get().imageRes).isEqualTo(R.drawable.img_warning_connect)
-        assertThat(viewModel.emptyStateViewModel.get().actions.size).isEqualTo(1)
-        assertThat(viewModel.emptyStateViewModel.get().actions[0].actionRes).isEqualTo(R.string.retry)
+        val emptyState = viewModel.emptyStateViewModel.get()!!
+        assertThat(emptyState.titleRes).isEqualTo(R.string.error_unexpected)
+        assertThat(emptyState.imageRes).isEqualTo(R.drawable.img_warning_connect)
+        assertThat(emptyState.actions.size).isEqualTo(1)
+        assertThat(emptyState.actions[0].actionRes).isEqualTo(R.string.retry)
     }
 
 
@@ -338,7 +341,7 @@ class UsualProductsViewModelTest {
 
         // Then
         verifyZeroInteractions(usualProductsRepository)
-        val emptyStateViewModel = viewModel.emptyStateViewModel.get()
+        val emptyStateViewModel = viewModel.emptyStateViewModel.get()!!
         assertThat(emptyStateViewModel).isNotNull()
         assertThat(emptyStateViewModel.titleRes).isEqualTo(R.string.universes_not_an_ecommerce_store)
         assertThat(emptyStateViewModel.infoRes).isEqualTo(R.string.universes_not_an_ecommerce_explain)

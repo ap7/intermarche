@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.checkout.shipping
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
-import android.databinding.DataBindingUtil
 import android.os.Bundle
 import android.support.v7.widget.DividerItemDecoration
 import android.support.v7.widget.LinearLayoutManager
@@ -14,6 +13,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.DeliveryShippingAddressesActivityBinding
 import com.intermarche.moninter.domain.account.UserAddress
+import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressActivity
 import com.intermarche.moninter.utils.getViewModel
@@ -38,11 +38,11 @@ class SelectShippingAddressActivity : BaseActivity(R.layout.delivery_shipping_ad
         }
     }
 
-    lateinit var bindings: DeliveryShippingAddressesActivityBinding
     @Inject lateinit var viewModelFactory: SelectShippingAddressViewModelFactory
     @Inject lateinit var tagManager: TagManager
 
     lateinit var viewModel: SelectShippingAddressViewModel
+    private val bindings by bind<DeliveryShippingAddressesActivityBinding>(R.id.delivery_shipping_addresses)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -53,8 +53,6 @@ class SelectShippingAddressActivity : BaseActivity(R.layout.delivery_shipping_ad
         val recyclerView: RecyclerView = findViewById(R.id.delivery_shipping_addresses_recycler)
         recyclerView.layoutManager = LinearLayoutManager(this, RecyclerView.VERTICAL, false)
         recyclerView.addItemDecoration(DividerItemDecoration(this, DividerItemDecoration.VERTICAL))
-
-        bindings = DataBindingUtil.bind(findViewById(R.id.delivery_shipping_addresses))
 
         viewModel = getViewModel { viewModelFactory.supply() }
         if (savedInstanceState == null) {

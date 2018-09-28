@@ -30,7 +30,6 @@ class StoreServicesViewModelTest {
 
         // When
         val isShown = viewModel.isShown
-        val services = viewModel.services
 
         // Then
         assertThat(isShown).isFalse()

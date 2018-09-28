@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.store.restricted
 
 import android.arch.lifecycle.ViewModel
 import android.databinding.ObservableBoolean
-import android.databinding.ObservableField
 import android.databinding.ObservableInt
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.LocalPreferences
@@ -11,6 +10,7 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import io.reactivex.Completable
 import io.reactivex.disposables.CompositeDisposable
@@ -32,7 +32,7 @@ class PrivateStorePasswordViewModel(private val saveDriveStore: SaveUserDriveSto
     /* *********************************************
      * Exposed
      * *********************************************/
-    val password = ObservableField<String>()
+    val password = ObservableString("")
     val continueButtonWording = ObservableInt(R.string.common_continue)
     val error = ObservableInt(0)
     val isLoading = ObservableBoolean(false)

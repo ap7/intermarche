@@ -103,7 +103,7 @@ class SignUpTypePartMinimumFragment : Fragment() {
 
         val optinValues = viewModel.form.optinValues.map { Pair(it.label, it) }
 
-        optinSms.validator = SmsOptinField(viewModel.form.optinValues.find { it.value }!!.toString(), { viewModel.form.countries.france }, { viewModel.form.phone })::validate
+        optinSms.validator = SmsOptinField(viewModel.form.optinValues.find { it.value }!!.toString(), { france }, { viewModel.form.phone })::validate
         optinSms.radioGroup.apply {
             adapter = optInOptionsAdapter(optinValues)
             addOnOptionChangeListener { _, value -> viewModel.form.optinSms = value as OptinValue? }
@@ -117,7 +117,7 @@ class SignUpTypePartMinimumFragment : Fragment() {
         }
 
         phoneInput.apply {
-            validator = { value, required -> PhoneField(ANY, { viewModel.form.countries.france }).validate(value, required) }
+            validator = { value, required -> PhoneField(ANY, { france }).validate(value, required) }
             text = viewModel.form.phone
             textChangeListener = {
                 viewModel.form.phone = it

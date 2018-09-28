@@ -12,6 +12,8 @@ import com.intermarche.moninter.domain.account.Floor
 import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteractor
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.databinding.NonNullObservableField
+import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.shared.views.form.Field.AddressField
 import com.intermarche.moninter.ui.shared.views.form.Field.BuildingField
 import com.intermarche.moninter.ui.shared.views.form.Field.CityField
@@ -39,12 +41,12 @@ class AccountEditBillingAddressViewModel(countries: List<Country>,
      * *********************************************/
 
     val building = ObservableField<String>(initialAddress.building)
-    val city = ObservableField<String>(initialAddress.city)
-    val country = ObservableField<Country>(initialAddress.country)
+    val city = ObservableString(initialAddress.city)
+    val country = NonNullObservableField(initialAddress.country)
     val floor = ObservableField<Floor>(initialAddress.floor)
-    val mainAddress = ObservableField<String>(initialAddress.address)
+    val mainAddress = ObservableString(initialAddress.address)
     val postBox = ObservableField<String>(initialAddress.sublocality)
-    val zipCode = ObservableField<String>(initialAddress.zipCode)
+    val zipCode = ObservableString(initialAddress.zipCode)
 
     val isSubmitting = ObservableBoolean(false)
 

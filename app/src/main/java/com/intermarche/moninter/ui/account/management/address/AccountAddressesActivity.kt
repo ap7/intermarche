@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.account.management.address
 
 import android.app.Activity
 import android.content.Intent
-import android.databinding.DataBindingUtil
 import android.os.Bundle
 import android.support.design.widget.Snackbar
 import android.support.v7.widget.DividerItemDecoration
@@ -11,6 +10,7 @@ import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.AccountAddressesActivityBinding
 import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.account.UserAddress
+import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
 import com.intermarche.moninter.ui.account.management.address.AccountAddressesViewModel.Listener
@@ -34,7 +34,8 @@ class AccountAddressesActivity : NavigableActivity(R.layout.account_addresses_ac
     @Inject lateinit var vmFactory: AccountAddressesViewModelFactory
     @Inject override lateinit var tagManager: TagManager
 
-    lateinit var viewModel: AccountAddressesViewModel
+    private lateinit var viewModel: AccountAddressesViewModel
+    private val bindings by bind<AccountAddressesActivityBinding>(R.id.account_addresses)
 
     //================================================
     // Lifecycle
@@ -47,7 +48,6 @@ class AccountAddressesActivity : NavigableActivity(R.layout.account_addresses_ac
 
         viewModel = getViewModel { vmFactory.supply() }
 
-        val bindings = DataBindingUtil.bind<AccountAddressesActivityBinding>(findViewById(R.id.account_addresses))
         bindings.model = viewModel
         bindings.decorations = listOf(DividerItemDecoration(this, DividerItemDecoration.VERTICAL))
 

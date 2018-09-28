@@ -2,12 +2,12 @@ package com.intermarche.moninter.ui.account.management.smsoptin
 
 import android.arch.lifecycle.ViewModel
 import android.databinding.ObservableBoolean
-import android.databinding.ObservableField
 import android.databinding.ObservableInt
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.SubmitSmsOptinAndPhoneInteractor
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.shared.views.form.Field.PhoneField
 import com.intermarche.moninter.ui.shared.views.form.Field.PhoneType.MOBILE
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
@@ -20,7 +20,7 @@ class RequestCellPhoneViewModelFactory(private val submitSmsInteractor: SubmitSm
 
 class RequestCellPhoneViewModel(private val submitSmsInteractor: SubmitSmsOptinAndPhoneInteractor, val validator: FormValidator = FormValidator()) : ViewModel() {
 
-    val cellphone = ObservableField<String>()
+    val cellphone = ObservableString("")
 
     val isLoading = ObservableBoolean(false)
 

@@ -11,7 +11,6 @@ import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.discount.InvalidBenefitCodeException
 import com.intermarche.moninter.domain.discount.PaymentBenefit
 import com.intermarche.moninter.domain.discount.Type
-import com.intermarche.moninter.domain.product.round
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
@@ -119,7 +118,7 @@ class DiscountViewModel(private val userProfile: UserProfile,
                 .subscribeOn(ItmSchedulers.io())
                 .flatMapSingle {
                     discountCodeRepository.validateDiscountCode(accountId = it.accountId,
-                                                                discountCode = benefitCodeValue.get(),
+                                                                discountCode = benefitCodeValue.get()!!,
                                                                 deliveryType = deliveryType)
                 }
                 .subscribe(::onBenefitCodeValidated, ::onError)

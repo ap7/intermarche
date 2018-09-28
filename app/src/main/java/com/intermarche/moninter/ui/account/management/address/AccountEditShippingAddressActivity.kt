@@ -20,7 +20,8 @@ import javax.inject.Inject
 /**
  * Edit an address.
  */
-class AccountEditShippingAddressActivity : BaseActivity(R.layout.account_address_edit_activity), AccountEditShippingAddressMainFragment.Callbacks, AccountEditShippingAddressRestrictZipcodeFragment.Callbacks {
+class AccountEditShippingAddressActivity : BaseActivity(R.layout.account_address_edit_activity),
+        AccountEditShippingAddressMainFragment.Callbacks, AccountEditShippingAddressRestrictZipcodeFragment.Callbacks {
 
     companion object {
         const val INITIAL_ADDRESS_EXTRA = "INITIAL_ADDRESS_EXTRA"

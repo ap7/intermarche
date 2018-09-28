@@ -29,7 +29,7 @@ class LoadedVouchersFragment : Fragment() {
     }
 
 
-    override fun onCreateView(inflater: LayoutInflater?, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         bindings = DataBindingUtil.inflate(inflater, R.layout.vouchers_loaded_fragment, container, false)
         return bindings.root
     }

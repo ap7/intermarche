@@ -49,8 +49,11 @@ class AccountEditShippingAddressMainFragment : Fragment(), Listener {
     lateinit var bindings: AccountAddressEditMainFragmentBinding
     @Inject lateinit var vmFactory: AccountEditShippingAddressViewModelFactory
 
-    override fun onCreateView(inflater: LayoutInflater?, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        DataBindingUtil.inflate<AccountAddressEditMainFragmentBinding>(inflater, R.layout.account_address_edit_main_fragment, container, false).let {
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+        DataBindingUtil.inflate<AccountAddressEditMainFragmentBinding>(inflater,
+                                                                       R.layout.account_address_edit_main_fragment,
+                                                                       container,
+                                                                       false).let {
             bindings = it
             return it.root
         }

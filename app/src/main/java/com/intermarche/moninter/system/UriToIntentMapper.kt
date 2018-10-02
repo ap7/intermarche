@@ -1,5 +1,6 @@
 package com.intermarche.moninter.system
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Intent
 import android.net.Uri
@@ -45,6 +46,7 @@ class UriToIntentMapper(private val activity: Activity,
 
     private val splashScreenIntent = activity.intentFor<SplashScreenActivity>()
 
+    @SuppressLint("CheckResult")
     fun dispatchIntent(intent: Intent) {
         val uri = intent.data?.let { it } ?: throw IllegalArgumentException("Uri cannot be null")
 
@@ -92,6 +94,7 @@ class UriToIntentMapper(private val activity: Activity,
         }
     }
 
+    @SuppressLint("CheckResult")
     private fun shopIntent(uri: Uri, emitter: SingleEmitter<Intent>) {
         userStoresManager.observeStoreStatus()
                 .flatMapSingle { storeStatus -> getHomeShops(storeStatus) }
@@ -112,10 +115,11 @@ class UriToIntentMapper(private val activity: Activity,
     private fun getHomeShops(storeStatus: StoreStatus): Single<HomeShops> {
         return when (storeStatus) {
             is StorePresent -> shopRepository.getHomeShops(storeStatus.store.id)
-            else -> throw StoreNotSelectedException()
+            else -> Single.error(StoreNotSelectedException())
         }
     }
 
+    @SuppressLint("CheckResult")
     private fun prospectusIntent(uri: Uri, emitter: SingleEmitter<Intent>) {
         userStoresManager.observeStoreStatus()
                 .flatMapSingle { storeStatus ->
@@ -149,6 +153,7 @@ class UriToIntentMapper(private val activity: Activity,
         return SearchActivity.createIntent(activity, SearchActivity.DeepLinkOptions(keyword, filters))
     }
 
+    @SuppressLint("CheckResult")
     private fun storeDetailIntent(emitter: SingleEmitter<Intent>) {
         userStoresManager.observeStoreStatus()
                 .subscribeOn(ItmSchedulers.io())

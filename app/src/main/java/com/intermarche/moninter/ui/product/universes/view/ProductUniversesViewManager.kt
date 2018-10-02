@@ -17,7 +17,6 @@ import com.intermarche.moninter.ui.shared.widget.MixedDelegate.Item
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
 import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.inflateStub
 import com.intermarche.moninter.utils.removeOnClickListener
@@ -48,7 +47,7 @@ class ProductUniversesViewManager(view: View,
     private val emptyView by unsafeLazy { view.findViewById<View>(R.id.universe_empty_view) }
     private val noStoreView by unsafeLazy {
         view.inflateStub<ViewGroup>(R.id.universe_not_ecommerce_stub).apply {
-            findViewById<Button>(R.id.universe_change_store).setOnClickListener { this@ProductUniversesViewManager.onChangeStore() }
+            findViewById<Button>(R.id.change_store_action).setOnClickListener { this@ProductUniversesViewManager.onChangeStore() }
         }
     }
 

@@ -1,0 +1,175 @@
+package com.intermarche.moninter.ui.search.view
+
+import android.os.Bundle
+import android.support.v7.widget.RecyclerView
+import android.support.v7.widget.SearchView
+import android.view.View
+import android.view.ViewGroup
+import android.widget.Button
+import android.widget.ImageButton
+import android.widget.ProgressBar
+import android.widget.TextView
+import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.product.search.Query
+import com.intermarche.moninter.ui.State
+import com.intermarche.moninter.ui.map
+import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
+import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
+import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
+import com.intermarche.moninter.ui.shared.views.product.filter.FilterDrawerManager
+import com.intermarche.moninter.ui.shared.views.product.filter.SearchFilterViewManager
+import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
+import com.intermarche.moninter.ui.shared.views.product.sort.SortOrderDrawerManager
+import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.go
+import com.intermarche.moninter.utils.hide
+import com.intermarche.moninter.utils.hideKeyboard
+import com.intermarche.moninter.utils.inflateStub
+import com.intermarche.moninter.utils.show
+import com.intermarche.moninter.utils.showKeyboard
+import com.intermarche.moninter.utils.unsafeLazy
+import io.reactivex.subjects.BehaviorSubject
+
+class SearchViewManager(rootView: View,
+                        callbacks: ProductListViewManager.Callbacks) {
+
+    private val searchView by rootView.bindView<SearchView>(R.id.search_toolbar_searchview)
+    private val shoppingCartView by rootView.bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
+    private val searchTermsView by rootView.bindView<TextView>(R.id.search_terms)
+    private val completionLayout by rootView.bindView<ViewGroup>(R.id.search_completion_layout)
+    private val searchButton by rootView.bindView<ImageButton>(R.id.search_toggle_button)
+
+    private val recyclerView by rootView.bindView<RecyclerView>(R.id.search_recyclerview)
+    private val emptyView by rootView.bindView<View>(R.id.search_emptyview)
+    private val headerView by rootView.bindView<View>(R.id.product_list_header)
+    private val progressBar by rootView.bindView<ProgressBar>(R.id.search_progressbar)
+
+    var isSearchMode = true
+    var searchTerms = ""
+
+    private val productListViewManager by unsafeLazy {
+        ProductListViewManager(recyclerView,
+                               emptyView,
+                               headerView,
+                               progressBar,
+                               callbacks)
+    }
+
+    private lateinit var sortOrderDrawerManager: SortOrderDrawerManager
+
+    private lateinit var filterDrawerManager: FilterDrawerManager
+
+    private val filterData = BehaviorSubject.create<State<Pair<List<UiFilterGroup>, Int>>>()
+
+    private val noStoreView by unsafeLazy {
+        rootView.inflateStub<ViewGroup>(R.id.search_not_ecommerce_stub).apply {
+            findViewById<Button>(R.id.change_store_action).go()
+        }
+    }
+
+    init {
+        searchButton.setOnClickListener { setSearchMode() }
+    }
+
+    fun shouldRunSearch(currentTerms: String, forceReload: Boolean) = forceReload || currentTerms != searchTerms
+
+    fun setOnQueryTextListener(onQueryTextListener: SearchView.OnQueryTextListener) {
+        searchView.setOnQueryTextListener(onQueryTextListener)
+    }
+
+    /* *********************************************
+     * Search mode
+     * *********************************************/
+
+    fun setSearchMode() {
+        isSearchMode = true
+        searchView.show()
+        searchView.requestFocus()
+        searchView.post { searchView.showKeyboard() }
+        searchTermsView.go()
+        shoppingCartView.go()
+        searchButton.go()
+        completionLayout.show(true)
+    }
+
+    fun updateResultMode(currentTerms: String) {
+        isSearchMode = false
+        searchTerms = currentTerms
+        completionLayout.go()
+        searchView.clearFocus()
+        searchTermsView.text = "\"$currentTerms\""
+        searchView.go()
+        searchTermsView.show()
+        shoppingCartView.show()
+        searchButton.show()
+    }
+
+    fun clearContent() {
+        productListViewManager.clearData()
+    }
+
+    fun setQuery(suggestion: String) {
+        searchView.setQuery(suggestion, true)
+    }
+
+    fun onSaveInstanceState(outState: Bundle) {
+        productListViewManager.onSaveInstanceState(outState)
+    }
+
+    fun setData(totalItemCount: Int,
+                filterCount: Int,
+                selectedFilters: List<Query.Filter>,
+                items: List<ProductCellLayout.Model>) {
+        productListViewManager.setData(totalItemCount = totalItemCount,
+                                       filterCount = filterCount,
+                                       selectedFilters = selectedFilters,
+                                       items = items)
+    }
+
+    fun onLoading() = productListViewManager.onLoading()
+
+    fun updateCartView(shoppingCartInfo: ToolbarShoppingCartSummary.Model) = shoppingCartView.update(shoppingCartInfo)
+
+    fun setNotEcommerce() {
+//        productListViewManager.setNotECommerce()
+        noStoreView.show()
+        isSearchMode = false
+        searchView.go()
+        searchButton.go()
+        searchTermsView.go()
+        shoppingCartView.go()
+        completionLayout.hide(false)
+    }
+
+    fun onError(message: String) = productListViewManager.onError(message)
+
+    fun onRestoreInstanceState(savedInstanceState: Bundle) = productListViewManager.onRestoreInstanceState(savedInstanceState)
+
+    fun setSortOrderDrawer(sortOrderDrawerManager: SortOrderDrawerManager) {
+        this.sortOrderDrawerManager = sortOrderDrawerManager
+    }
+
+    fun setFilterDrawer(filterDrawerManager: FilterDrawerManager) {
+        this.filterDrawerManager = filterDrawerManager
+    }
+
+    fun hideKeyboard() = searchView.hideKeyboard()
+
+    fun isSortDrawerOpen() = sortOrderDrawerManager.isDrawerOpen()
+
+    fun closeSortDrawer() = sortOrderDrawerManager.closeDrawer()
+
+    fun openSortDrawer() = sortOrderDrawerManager.openDrawer()
+
+    fun isFilterDrawerOpen() = filterDrawerManager.isOpen()
+
+    fun closeFilterDrawer() = filterDrawerManager.close()
+
+    fun onFilterClick() = filterDrawerManager.bind(filterData.map { state -> state.map { SearchFilterViewManager.Model(it.first, it.second) } })
+
+    fun publishFilter(state: State<Pair<List<UiFilterGroup>, Int>>) = filterData.onNext(state)
+
+    val shouldDisplayResultMode: Boolean
+        get() = isSearchMode && searchTerms.isNotBlank()
+
+}

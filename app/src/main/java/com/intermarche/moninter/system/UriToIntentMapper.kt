@@ -1,5 +1,6 @@
 package com.intermarche.moninter.system
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Intent
 import android.net.Uri
@@ -9,6 +10,7 @@ import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.store.shop.HomeShops
 import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.user.StorePresent
+import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.CallbackActivity
@@ -44,6 +46,7 @@ class UriToIntentMapper(private val activity: Activity,
 
     private val splashScreenIntent = activity.intentFor<SplashScreenActivity>()
 
+    @SuppressLint("CheckResult")
     fun dispatchIntent(intent: Intent) {
         val uri = intent.data?.let { it } ?: throw IllegalArgumentException("Uri cannot be null")
 
@@ -91,22 +94,32 @@ class UriToIntentMapper(private val activity: Activity,
         }
     }
 
+    @SuppressLint("CheckResult")
     private fun shopIntent(uri: Uri, emitter: SingleEmitter<Intent>) {
         userStoresManager.observeStoreStatus()
-                .flatMapSingle { storeStatus ->
-                    when (storeStatus) {
-                        is StorePresent -> shopRepository.getHomeShops(storeStatus.store.id)
-                        else -> throw StoreNotSelectedException()
-                    }
-                }.subscribeOn(ItmSchedulers.io())
-                .subscribe({
-                               emitter.onSuccess(ShopActivity.createIntent(activity,
-                                                                           uri.lastPathSegment,
-                                                                           it.getShopImageUrl(uri.lastPathSegment)))
-                           },
-                           { if (it is StoreNotSelectedException) emitter.onSuccess(splashScreenIntent) })
+                .flatMapSingle { storeStatus -> getHomeShops(storeStatus) }
+                .subscribeOn(ItmSchedulers.io())
+                .subscribe({ handleShops(it, uri, emitter) },
+                           { it.handleStoreNotFoundException(emitter) })
     }
 
+    private fun handleShops(it: HomeShops, uri: Uri, emitter: SingleEmitter<Intent>) {
+        it.getShopImageUrl(uri.lastPathSegment)?.let { imageUrl ->
+            emitter.onSuccess(ShopActivity.createIntent(activity,
+                                                        uri.lastPathSegment,
+                                                        imageUrl))
+
+        } ?: emitter.onSuccess(splashScreenIntent)
+    }
+
+    private fun getHomeShops(storeStatus: StoreStatus): Single<HomeShops> {
+        return when (storeStatus) {
+            is StorePresent -> shopRepository.getHomeShops(storeStatus.store.id)
+            else -> Single.error(StoreNotSelectedException())
+        }
+    }
+
+    @SuppressLint("CheckResult")
     private fun prospectusIntent(uri: Uri, emitter: SingleEmitter<Intent>) {
         userStoresManager.observeStoreStatus()
                 .flatMapSingle { storeStatus ->
@@ -115,15 +128,17 @@ class UriToIntentMapper(private val activity: Activity,
                         else -> throw StoreNotSelectedException()
                     }
                 }.subscribe(
-                        {
-                            val id = uri.lastPathSegment.toInt()
-                            it.findProspectus(id)?.let { prospectus ->
-                                emitter.onSuccess(ProspectusActivity.createIntent(activity, prospectus.name, id))
-                            } ?: emitter.onSuccess(splashScreenIntent)
-                        },
-                        { if (it is StoreNotSelectedException) emitter.onSuccess(splashScreenIntent) }
+                        { handleProspectusLis(uri, it, emitter) },
+                        { it.handleStoreNotFoundException(emitter) }
                 )
 
+    }
+
+    private fun handleProspectusLis(uri: Uri, it: List<HomeProspectus>, emitter: SingleEmitter<Intent>) {
+        val id = uri.lastPathSegment.toInt()
+        it.findProspectus(id)?.let { prospectus ->
+            emitter.onSuccess(ProspectusActivity.createIntent(activity, prospectus.name, id))
+        } ?: emitter.onSuccess(splashScreenIntent)
     }
 
     private fun searchIntent(uri: Uri): Intent {
@@ -138,6 +153,7 @@ class UriToIntentMapper(private val activity: Activity,
         return SearchActivity.createIntent(activity, SearchActivity.DeepLinkOptions(keyword, filters))
     }
 
+    @SuppressLint("CheckResult")
     private fun storeDetailIntent(emitter: SingleEmitter<Intent>) {
         userStoresManager.observeStoreStatus()
                 .subscribeOn(ItmSchedulers.io())
@@ -163,4 +179,8 @@ class UriToIntentMapper(private val activity: Activity,
 
     private fun Collection<HomeProspectus>.findProspectus(id: Int) =
             firstOrNull { prospectus -> prospectus.catalogId == id }
+
+    private fun Throwable.handleStoreNotFoundException(emitter: SingleEmitter<Intent>) {
+        if (this is StoreNotSelectedException) emitter.onSuccess(splashScreenIntent)
+    }
 }

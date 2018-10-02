@@ -343,8 +343,8 @@ class UsualProductsViewModelTest {
         verifyZeroInteractions(usualProductsRepository)
         val emptyStateViewModel = viewModel.emptyStateViewModel.get()!!
         assertThat(emptyStateViewModel).isNotNull()
-        assertThat(emptyStateViewModel.titleRes).isEqualTo(R.string.universes_not_an_ecommerce_store)
-        assertThat(emptyStateViewModel.infoRes).isEqualTo(R.string.universes_not_an_ecommerce_explain)
+        assertThat(emptyStateViewModel.titleRes).isEqualTo(R.string.not_an_ecommerce_store)
+        assertThat(emptyStateViewModel.infoRes).isEqualTo(R.string.not_an_ecommerce_explain)
         assertThat(emptyStateViewModel.actions).hasSize(1)
 
         emptyStateViewModel.actions[0].onClick()

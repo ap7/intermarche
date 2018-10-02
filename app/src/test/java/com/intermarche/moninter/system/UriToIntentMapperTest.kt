@@ -215,7 +215,7 @@ internal class UriToIntentMapperTest {
     }
 
     @Test
-    fun should_still_dispatch_link_to_shop_even_if_shop_dont_exist_in_store() {
+    fun should_dispatch_shop_link_to_splash_if_shop_doesnt_exist_in_store() {
         //given
         val homeShops = HomeShops(listOf(HomeShop("PROMOTIONS",
                                                   "Promotions",
@@ -234,9 +234,7 @@ internal class UriToIntentMapperTest {
         intentMapper.dispatchIntent(intent)
         //then
         verify(linkDispatcherActivity).startActivity(argThat {
-            it.component.className == ShopActivity::class.java.canonicalName
-                    && it.extras.get("x-shop_id") == "222"
-                    && !it.extras.containsKey("x-image_url")
+            it.component.className == SplashScreenActivity::class.java.canonicalName
         })
     }
 

@@ -16,17 +16,22 @@ class UrlEnvConfig private constructor(
         val itmConnectDiscoveryUrl: String,
         val loyaltyAdvantagesUrl: String,
         val termsOfServiceUrl: String,
-        val couponApiBaseUrl: String) {
+        val couponApiBaseUrl: String,
+        val catalinaBaseUrl: String,
+        val catalinaKey: String
+) {
 
 
     companion object {
         private val EMPTY = wsConfig(baseUrl = "",
-                             appVersionApiBaseUrl = "",
-                             appProspectusApiBaseUrl = "",
-                             itmConnectDiscoveryUrl = "",
-                             loyaltyAdvantagesUrl = "",
-                             termsOfServiceUrl = "",
-                             loyaltyBasePath = "")
+                                     appVersionApiBaseUrl = "",
+                                     appProspectusApiBaseUrl = "",
+                                     itmConnectDiscoveryUrl = "",
+                                     loyaltyAdvantagesUrl = "",
+                                     termsOfServiceUrl = "",
+                                     loyaltyBasePath = "",
+                                     catalinaKey = "",
+                                     catalinaUrl = "")
 
         val QA = EMPTY
 
@@ -42,7 +47,9 @@ class UrlEnvConfig private constructor(
                             itmConnectDiscoveryUrl = "https://itmconnect.mousquetaires.com/auth/realms/red-mobile/.well-known/openid-configuration",
                             loyaltyAdvantagesUrl = "https://www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html",
                             termsOfServiceUrl = "https://www.intermarche.com/home.getCguData.do/",
-                            loyaltyBasePath = "/cartefidelite/ReferentielMetaService/card/v1/")
+                            loyaltyBasePath = "/cartefidelite/ReferentielMetaService/card/v1/",
+                            catalinaUrl = "https://www.bons.intermarche.com",
+                            catalinaKey = "1320686422602744")
 
 
         private fun wsConfig(baseUrl: String,
@@ -51,21 +58,25 @@ class UrlEnvConfig private constructor(
                              itmConnectDiscoveryUrl: String,
                              loyaltyBasePath: String,
                              loyaltyAdvantagesUrl: String,
-                             termsOfServiceUrl: String) = UrlEnvConfig(signInApiBaseUrl = baseUrl,
-                                                                       accountApiBaseUrl = baseUrl,
-                                                                       geolocationApiBaseUrl = baseUrl,
-                                                                       loyaltyApiBaseUrl = baseUrl + loyaltyBasePath,
-                                                                       storeApiBaseUrl = baseUrl,
-                                                                       productApiBaseUrl = baseUrl,
-                                                                       productCategoryApiBaseUrl = baseUrl,
-                                                                       checkoutApiBaseUrl = baseUrl,
-                                                                       shoppingCartApiBaseUrl = baseUrl,
-                                                                       ordersPlacedApiBaseUrl = baseUrl,
-                                                                       appVersionApiBaseUrl = appVersionApiBaseUrl,
-                                                                       appProspectusApiBaseUrl = appProspectusApiBaseUrl,
-                                                                       itmConnectDiscoveryUrl = itmConnectDiscoveryUrl,
-                                                                       loyaltyAdvantagesUrl = loyaltyAdvantagesUrl,
-                                                                       termsOfServiceUrl = termsOfServiceUrl,
-                                                                       couponApiBaseUrl = baseUrl)
+                             termsOfServiceUrl: String,
+                             catalinaUrl: String,
+                             catalinaKey: String) = UrlEnvConfig(signInApiBaseUrl = baseUrl,
+                                                                 accountApiBaseUrl = baseUrl,
+                                                                 geolocationApiBaseUrl = baseUrl,
+                                                                 loyaltyApiBaseUrl = baseUrl + loyaltyBasePath,
+                                                                 storeApiBaseUrl = baseUrl,
+                                                                 productApiBaseUrl = baseUrl,
+                                                                 productCategoryApiBaseUrl = baseUrl,
+                                                                 checkoutApiBaseUrl = baseUrl,
+                                                                 shoppingCartApiBaseUrl = baseUrl,
+                                                                 ordersPlacedApiBaseUrl = baseUrl,
+                                                                 appVersionApiBaseUrl = appVersionApiBaseUrl,
+                                                                 appProspectusApiBaseUrl = appProspectusApiBaseUrl,
+                                                                 itmConnectDiscoveryUrl = itmConnectDiscoveryUrl,
+                                                                 loyaltyAdvantagesUrl = loyaltyAdvantagesUrl,
+                                                                 termsOfServiceUrl = termsOfServiceUrl,
+                                                                 couponApiBaseUrl = baseUrl,
+                                                                 catalinaBaseUrl = catalinaUrl,
+                                                                 catalinaKey = catalinaKey)
     }
 }

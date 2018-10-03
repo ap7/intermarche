@@ -29,7 +29,8 @@ internal fun StoreJson.toStore(): Store {
                  eCommerceServices = this.eCommerce?.deliveryModes?.toEcommerceServices().orEmpty(),
                  openingDays = openingDays,
                  distance = distance,
-                 isPrivate = eCommerce?.isPrivate ?: false)
+                 isPrivate = eCommerce?.isPrivate ?: false,
+                 isEcommerceOnly = isPhysical?.not() ?: false)
 
 }
 

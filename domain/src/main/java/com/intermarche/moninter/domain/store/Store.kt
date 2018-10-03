@@ -16,7 +16,8 @@ data class Store(
         val eCommerceServices: List<ECommerceService>,
         val openingDays: List<OpeningDay>,
         val distance: Int?,
-        val isPrivate: Boolean = false) : Parcelable {
+        val isPrivate: Boolean = false,
+        val isEcommerceOnly: Boolean = false) : Parcelable {
 
     enum class AccessMode(val value: String) {
         DRIVE("drive"),

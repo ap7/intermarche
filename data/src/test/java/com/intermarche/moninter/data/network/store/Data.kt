@@ -66,7 +66,8 @@ class Data {
                                           ),
                                           exceptionalDates = emptyList()
                                   ),
-                                  geoIdentity = GeoIdentityJson("Nord", "1", "002", "FR")
+                                  geoIdentity = GeoIdentityJson("Nord", "1", "002", "FR"),
+                                  isPhysical = true
 
         )
 
@@ -84,7 +85,8 @@ class Data {
                                                                      OpeningJson("0010000", "09:00", "20:00")),
                                                              exceptionalDates = emptyList()
                                                      ),
-                                                     geoIdentity = GeoIdentityJson("Nord", "1", "002", "FR")
+                                                     geoIdentity = GeoIdentityJson("Nord", "1", "002", "FR"),
+                                                     isPhysical = true
         )
 
         val sameDayMultipleSlotEntriesStoreJson = StoreJson(pos = "50302",
@@ -102,7 +104,8 @@ class Data {
                                                                     ),
                                                                     exceptionalDates = emptyList()
                                                             ),
-                                                            geoIdentity = GeoIdentityJson("Nord", "1", "002", "FR")
+                                                            geoIdentity = GeoIdentityJson("Nord", "1", "002", "FR"),
+                                                            isPhysical = true
         )
 
         val responseOrder by lazy { OrderResponseJson("1234", "url") }

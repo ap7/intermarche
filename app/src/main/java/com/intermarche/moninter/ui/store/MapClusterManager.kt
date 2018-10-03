@@ -73,8 +73,8 @@ class MapClusterManager(private val context: Context,
         cluster()
     }
 
-    fun addMarker(latLng: LatLng) {
-        map.addMarker(MarkerOptions().icon(ICON_STORE_USER, context)
+    fun addMarker(latLng: LatLng, isEcommerceOnly: Boolean) {
+        map.addMarker(MarkerOptions().icon(if (isEcommerceOnly) ICON_ECOMMERCE_ONLY else ICON_STORE, context)
                               .position(latLng))
     }
 }

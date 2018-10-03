@@ -4,9 +4,7 @@ import android.app.Activity
 import android.os.Bundle
 import android.support.design.widget.Snackbar
 import android.view.MenuItem
-import android.view.View
 import android.widget.Button
-import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.Store
@@ -16,17 +14,19 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType
 import com.intermarche.moninter.ui.shared.views.StoreInfoViewManager
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
-import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService
+import com.intermarche.moninter.ui.store.displayAccessModeViews
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.rootView
 import com.intermarche.moninter.utils.tint
 import io.reactivex.disposables.CompositeDisposable
+import java.util.LinkedList
 import javax.inject.Inject
 
 class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity) {
@@ -39,12 +39,8 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
 
     private lateinit var storeInfoViewManager: StoreInfoViewManager
     private val storeChange by bindView<TextView>(R.id.loyalty_store_selectedstore_change)
-    private val drive by bindView<ImageView>(R.id.loyalty_store_cell_drive)
-    private val drivePedestrian by bindView<ImageView>(R.id.loyalty_store_cell_drive_pedestrian)
-    private val delivery by bindView<ImageView>(R.id.loyalty_store_cell_delivery)
-    private val drive24 by bindView<ImageView>(R.id.loyalty_store_cell_drive_24)
-    private val gas by bindView<ImageView>(R.id.loyalty_store_cell_gas)
     private val nextButton by bindView<Button>(R.id.loyalty_store_next_button)
+    private lateinit var accessModeViews: LinkedList<TextView>
     private lateinit var disposable: CompositeDisposable
 
 
@@ -68,17 +64,13 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
     }
 
     private fun storeObtained(store: Store) {
+        accessModeViews = LinkedList(mutableListOf(findViewById<TextView>(R.id.loyalty_store_store_cell_mode1).apply { hide() },
+                                                   findViewById<TextView>(R.id.loyalty_store_store_cell_mode2).apply { hide() },
+                                                   findViewById<TextView>(R.id.loyalty_store_store_cell_mode3).apply { hide() }))
         viewModel.form.loyaltyStoreId = store.id
         storeInfoViewManager.bindStore(store)
-        toggleServices(StoreService.from(store))
-    }
 
-    private fun toggleServices(servicesArray: Int) {
-        if (StoreService.DRIVE.isAvailable(servicesArray)) drive.visibility = View.VISIBLE else drive.visibility = View.GONE
-        if (StoreService.DRIVE_PEDESTRIAN.isAvailable(servicesArray)) drivePedestrian.visibility = View.VISIBLE else drivePedestrian.visibility = View.GONE
-        if (StoreService.DELIVERY.isAvailable(servicesArray)) delivery.visibility = View.VISIBLE else delivery.visibility = View.GONE
-        if (StoreService.DRIVE24.isAvailable(servicesArray)) drive24.visibility = View.VISIBLE else drive24.visibility = View.GONE
-        if (StoreService.FUEL.isAvailable(servicesArray)) gas.visibility = View.VISIBLE else gas.visibility = View.GONE
+        store.eCommerceServices.displayAccessModeViews(accessModeViews)
     }
 
     override fun onBackPressed() {

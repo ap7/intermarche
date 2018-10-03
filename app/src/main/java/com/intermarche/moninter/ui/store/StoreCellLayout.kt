@@ -3,33 +3,36 @@ package com.intermarche.moninter.ui.store
 import android.content.Context
 import android.support.constraint.ConstraintLayout
 import android.util.AttributeSet
-import android.view.View
 import android.widget.Button
-import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.computeOpenTillMessage
+import com.intermarche.moninter.core.toImageRes
+import com.intermarche.moninter.core.toLabel
 import com.intermarche.moninter.domain.store.Store
-import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService
+import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.drawableTop
 import com.intermarche.moninter.utils.getColorCompat
+import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.setDrawableTop
+import com.intermarche.moninter.utils.show
 import java.lang.System.currentTimeMillis
+import java.util.LinkedList
 
 class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : ConstraintLayout(context, attrs) {
     private val storeNameTextView by bindView<TextView>(R.id.store_locator_store_cell_name)
     private val storeDetail by bindView<TextView>(R.id.store_locator_store_cell_detail)
     private val storeChoose by bindView<Button>(R.id.store_locator_store_cell_choose)
-    private val drive by bindView<ImageView>(R.id.store_locator_store_cell_drive)
-    private val drivePedestrian by bindView<ImageView>(R.id.store_locator_store_cell_drive_pedestrian)
-    private val delivery by bindView<ImageView>(R.id.store_locator_store_cell_delivery)
-    private val drive24 by bindView<ImageView>(R.id.store_locator_store_cell_drive_24)
-    private val gas by bindView<ImageView>(R.id.store_locator_store_cell_gas)
+    private lateinit var accessModeViews: LinkedList<TextView>
 
     var onStoreClickListener: OnStoreClickListener? = null
 
     fun bind(model: Model) {
+        accessModeViews = LinkedList(mutableListOf(findViewById<TextView>(R.id.store_locator_store_cell_mode1).apply { hide() },
+                                                   findViewById<TextView>(R.id.store_locator_store_cell_mode2).apply { hide() },
+                                                   findViewById<TextView>(R.id.store_locator_store_cell_mode3).apply { hide() }))
+
         storeNameTextView.text = model.storeLabel
 
         storeDetail.text = model.store.computeOpenTillMessage(context, currentTimeMillis()).let {
@@ -50,15 +53,7 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : Constrain
                 storeChoose.drawableTop = null
             }
         } else storeSelected()
-        toggleServices(StoreService.from(model.store))
-    }
-
-    private fun toggleServices(servicesArray: Int) {
-        if (StoreService.DRIVE.isAvailable(servicesArray)) drive.visibility = View.VISIBLE else drive.visibility = View.GONE
-        if (StoreService.DRIVE_PEDESTRIAN.isAvailable(servicesArray)) drivePedestrian.visibility = View.VISIBLE else drivePedestrian.visibility = View.GONE
-        if (StoreService.DELIVERY.isAvailable(servicesArray)) delivery.visibility = View.VISIBLE else delivery.visibility = View.GONE
-        if (StoreService.DRIVE24.isAvailable(servicesArray)) drive24.visibility = View.VISIBLE else drive24.visibility = View.GONE
-        if (StoreService.FUEL.isAvailable(servicesArray)) gas.visibility = View.VISIBLE else gas.visibility = View.GONE
+        model.store.eCommerceServices.displayAccessModeViews(accessModeViews)
     }
 
     private fun storeSelected() {
@@ -101,3 +96,16 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : Constrain
         fun onStoreClick(store: Model)
     }
 }
+
+
+internal fun TextView.formatStoreAccessModeIcon(accessMode: Store.AccessMode) {
+    show()
+    text = accessMode.toLabel(AndroidResources(context))
+    setDrawableTop(accessMode.toImageRes())
+}
+
+
+internal fun List<Store.ECommerceService>.displayAccessModeViews(accessModeViews: LinkedList<TextView>) {
+    forEach { accessModeViews.poll()?.formatStoreAccessModeIcon(it.accessMode) }
+}
+

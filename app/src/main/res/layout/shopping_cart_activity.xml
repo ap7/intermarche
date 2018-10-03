@@ -61,7 +61,7 @@
              app:layout_constraintBottom_toBottomOf="parent"
              app:layout_constraintEnd_toEndOf="parent"
              app:layout_constraintStart_toStartOf="parent"
-             app:layout_constraintTop_toBottomOf="@id/filled_view"
+             app:layout_constraintTop_toBottomOf="@id/swipe_refresh_cart"
              tools:visibility="visible"/>
 
 

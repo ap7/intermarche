@@ -122,8 +122,7 @@
                 <FrameLayout
                     android:id="@+id/product_details_info_container"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:visibility="gone">
+                    android:layout_height="wrap_content">
                     <!-- Wrapper to enable toggle on/off -->
                     <include
                         layout="@layout/product_details_info"

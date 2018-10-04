@@ -97,7 +97,7 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity), Privat
                 .subscribe {
                     store.let { store ->
                         storeMapManager.showMap(store.address.latLon)
-                        storeMapManager.addMarker(store.address.latLon)
+                        storeMapManager.addMarker(store.address.latLon, store.isEcommerceOnly)
                     }
                 }
     }

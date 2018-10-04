@@ -76,7 +76,7 @@ class StoreMapManager(private val mapFragment: TouchableMapFragment) {
         _map?.moveCamera(CameraUpdateFactory.newLatLngZoom(latLon.toLatLng(), 15f))
     }
 
-    fun addMarker(latLon: LatLon) = clusterManager?.addMarker(latLon.toLatLng())
+    fun addMarker(latLon: LatLon, isEcommerceOnly: Boolean) = clusterManager?.addMarker(latLon.toLatLng(), isEcommerceOnly)
 
     fun setMarkers(stores: Collection<StoreCellLayout.Model>) {
         clusterManager?.setItems(stores.map { StoreClusterItem(it) })

@@ -11,7 +11,8 @@ data class StoreJson(
         @SerializedName("addresses") val addresses: List<AddressJson>,
         @SerializedName("geoIdentity") val geoIdentity: GeoIdentityJson?,
         @SerializedName("ecommerce") val eCommerce: ECommerceJson?,
-        @SerializedName("calendar") val calendar: CalendarJson?) {
+        @SerializedName("calendar") val calendar: CalendarJson?,
+        @SerializedName("carrelage") val isPhysical: Boolean?) {
 
     data class AddressJson(@SerializedName("address") val address: String,
                            @SerializedName("additionalAddress") val additionalAddress: String?,

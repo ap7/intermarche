@@ -11,7 +11,7 @@ import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService.DELIVERY
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService.DRIVE
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService.DRIVE24
-import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService.DRIVE_PEDESTRIAN
+import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService.PICKUP
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService.FUEL
 
 class FilterDrawerManager(private val filterDrawer: DrawerLayout) {
@@ -48,7 +48,7 @@ class FilterDrawerManager(private val filterDrawer: DrawerLayout) {
             when (buttonView) {
                 driveCheckBox -> activeFilters.apply { if (isChecked) add(DRIVE) else remove(DRIVE) }
                 drive24CheckBox -> activeFilters.apply { if (isChecked) add(DRIVE24) else remove(DRIVE24) }
-                drivePedestrianCheckBox -> activeFilters.apply { if (isChecked) add(DRIVE_PEDESTRIAN) else remove(DRIVE_PEDESTRIAN) }
+                drivePedestrianCheckBox -> activeFilters.apply { if (isChecked) add(PICKUP) else remove(PICKUP) }
                 deliveryCheckBox -> activeFilters.apply { if (isChecked) add(DELIVERY) else remove(DELIVERY) }
                 fuelCheckBox -> activeFilters.apply { if (isChecked) add(FUEL) else remove(FUEL) }
             }
@@ -94,7 +94,7 @@ class FilterDrawerManager(private val filterDrawer: DrawerLayout) {
         driveMenuItem.isEnabled = StoreService.DRIVE.isAvailable(activatedFilters)
         driveCheckBox.isEnabled = driveMenuItem.isEnabled
 
-        drivePedestrianMenuItem.isEnabled = StoreService.DRIVE_PEDESTRIAN.isAvailable(activatedFilters)
+        drivePedestrianMenuItem.isEnabled = StoreService.PICKUP.isAvailable(activatedFilters)
         drivePedestrianCheckBox.isEnabled = drivePedestrianMenuItem.isEnabled
 
         drive24MenuItem.isEnabled = StoreService.DRIVE24.isAvailable(activatedFilters)

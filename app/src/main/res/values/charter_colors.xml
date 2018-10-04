@@ -21,6 +21,7 @@
     <color name="text_strong_shade">@color/black</color>
     <color name="text_normal_shade">#4B4B4B</color>
     <color name="text_light_shade">#9f9f9f</color>
+    <color name="text_grey_shade">#7E8390</color>
 
     <color name="text_disabled">#999999</color>
 

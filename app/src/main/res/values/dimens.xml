@@ -11,7 +11,6 @@
     <dimen name="snackbar_elevation">8dp</dimen>
     <dimen name="snackbar_min_height">@dimen/value_56dp</dimen>
 
-    <dimen name="store_locator_cell_service_ic_dimen">18dp</dimen>
     <dimen name="store_locator_cell_min_height">100dp</dimen>
     <dimen name="product_cell_min_height">123dp</dimen>
     <dimen name="product_cell_image_normal_width">95dp</dimen>

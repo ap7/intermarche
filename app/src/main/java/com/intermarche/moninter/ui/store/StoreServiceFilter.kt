@@ -28,7 +28,7 @@ class StoreServiceFilter {
         NONE(0, null),
         DRIVE(1, "D"),
         DRIVE24(2, "D24"),
-        DRIVE_PEDESTRIAN(4, "DP"),
+        PICKUP(4, "DP"),
         DELIVERY(8, "LAD"),
         FUEL(16, "ess24");
 
@@ -42,7 +42,7 @@ class StoreServiceFilter {
 
                         Store.AccessMode.DRIVE -> mask or StoreService.DRIVE.value
                         Store.AccessMode.DRIVE24 -> mask or StoreService.DRIVE24.value
-                        Store.AccessMode.PICKUP -> mask or StoreService.DRIVE_PEDESTRIAN.value
+                        Store.AccessMode.PICKUP -> mask or StoreService.PICKUP.value
                         Store.AccessMode.SHIPPING -> mask or StoreService.DELIVERY.value
                     }
                 }

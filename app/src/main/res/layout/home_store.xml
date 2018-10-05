@@ -34,7 +34,7 @@
         android:layout_marginBottom="@dimen/value_4dp"
         android:layout_marginStart="@dimen/value_16dp"
         android:ellipsize="end"
-        android:maxLines="1"
+        android:maxLines="2"
         app:layout_constraintEnd_toStartOf="@id/home_store_more"
         app:layout_constraintStart_toEndOf="@+id/home_store_image"
         tools:text="Express Intermarché Paris"/>

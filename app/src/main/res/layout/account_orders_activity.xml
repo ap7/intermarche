@@ -24,13 +24,6 @@
             <include layout="@layout/toolbar"/>
         </android.support.design.widget.AppBarLayout>
 
-        <include
-            layout="@layout/commons_empty_state"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_gravity="top"
-            app:layout_behavior="@string/appbar_scrolling_view_behavior"
-            bind:model="@{model.emptyStateViewModel}"/>
 
         <me.zhanghai.android.materialprogressbar.MaterialProgressBar
             style="@style/AppTheme.Progress.Horizontal"
@@ -51,11 +44,19 @@
                 android:id="@+id/account_orders_lists"
                 autobind="@{model.ordersViewModel}"
                 itemDecoration="@{model.itemDecoration}"
-                visible="@{!model.isLoading}"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:layout_behavior="@string/appbar_scrolling_view_behavior"/>
         </android.support.v4.widget.SwipeRefreshLayout>
+
+
+        <include
+            layout="@layout/commons_empty_state"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior"
+            bind:model="@{model.emptyStateViewModel}"/>
 
     </android.support.design.widget.CoordinatorLayout>
 </layout>

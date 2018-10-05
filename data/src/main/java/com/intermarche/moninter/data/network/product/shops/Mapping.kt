@@ -1,6 +1,8 @@
 package com.intermarche.moninter.data.network.product.shops
 
+import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.data.network.product.toProduct
+import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.shop.HomeShops
@@ -17,13 +19,20 @@ fun ShopJson.toShop(imageUrl: String?) = Shop(shopId = shopId,
                                               title = title,
                                               imageUrl = imageUrl,
                                               categories = categories.map { it.toCategory() },
-                                              defaultCategoryProducts = defaultCategoryProducts.map { it.toProduct() })
+                                              defaultCategoryProducts = defaultCategoryProducts.toShopProducts())
 
 
 fun ShopJson.CategoryLightJson.toCategory() = Shop.Category(id = id, title = title)
 
-fun ShopJson.CategoryJson.toProductList(newTotalCountProduct: Int, currentPage: Int) = ProductList(totalCount = metadata?.totalProductCount?: newTotalCountProduct,
-                                                                                                   lastPageIndex = metadata?.currentPage?: currentPage,
-                                                                                                   totalPageCount = metadata?.totalPages?: 1,
-                                                                                                   products = products.map { it.toProduct() },
+fun ShopJson.CategoryJson.toProductList(newTotalCountProduct: Int, currentPage: Int) = ProductList(totalCount = metadata?.totalProductCount
+        ?: newTotalCountProduct,
+                                                                                                   lastPageIndex = metadata?.currentPage
+                                                                                                           ?: currentPage,
+                                                                                                   totalPageCount = metadata?.totalPages
+                                                                                                           ?: 1,
+                                                                                                   products = products.toShopProducts(),
                                                                                                    filters = emptyList())
+
+private fun List<ProductJson>.toShopProducts() = asSequence()
+        .map { it.toProduct() }
+        .filter { it.isAvailable }.toList()

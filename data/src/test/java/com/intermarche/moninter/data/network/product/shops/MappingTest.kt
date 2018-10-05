@@ -31,6 +31,18 @@ class MappingTest {
     }
 
     @Test
+    fun should_filter_out_unavailable_products_from_shop() {
+        //given
+        val product = data.json.product
+        val unavailableProduct = data.json.product.copy(stock = 0)
+        val shopResponse = data.json.shopResponse.copy(defaultCategoryProducts = listOf(product, unavailableProduct))
+        val shopImageUrl = data.json.benefits.imageUrls!![0]
+        val expected = data.domain.shop
+        //then
+        Truth.assertThat(shopResponse.toShop(shopImageUrl)).isEqualTo(expected)
+    }
+
+    @Test
     fun should_map_category() {
         val categoryResponse = data.json.categoryBeauty
         val expected = data.domain.categoryBeauty

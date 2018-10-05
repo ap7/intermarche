@@ -125,7 +125,7 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe(
-                        { shoppingCartInfos -> shoppingCartView.update(shoppingCartInfos) },
+                        { shoppingCartInfo -> shoppingCartView.update(shoppingCartInfo) },
                         { error -> Timber.w(error) })
 
         disposables += viewModel.observeSearchAvailability()

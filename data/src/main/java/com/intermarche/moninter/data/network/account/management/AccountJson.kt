@@ -39,6 +39,8 @@ class AccountJson(@SerializedName("email") val email: String?,
                           @SerializedName("siren") val siren: String?)
 }
 
-data class AccountErrorWrapperJson(@SerializedName("code") val code: String?,
-                                   @SerializedName("message") val message: String?)
+data class AccountErrorJson(@SerializedName("code") val code: String?,
+                            @SerializedName("message") val message: String?)
+
+data class AccountErrorWrapperJson(@SerializedName("err") val errors: List<AccountErrorJson>?)
 

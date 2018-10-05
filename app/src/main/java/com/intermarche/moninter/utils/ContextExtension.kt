@@ -124,7 +124,27 @@ fun Activity.displaySnackbar(messageResId: Int,
                              snackbarType: SnackbarType = SnackbarType.NORMAL,
                              view: View = rootView,
                              action: (Snackbar) -> Unit): Snackbar {
-    return Snackbar.make(view, getString(messageResId).withFont(this, FontProvider.FontType.OPENSANS), duration)
+    return displaySnackbar(getString(messageResId), actionResId, duration, snackbarType, view, action)
+}
+
+fun Activity.displaySnackbar(message: String,
+                             duration: Int = Snackbar.LENGTH_SHORT,
+                             snackbarType: SnackbarType = SnackbarType.NORMAL,
+                             view: View = rootView): Snackbar {
+    return Snackbar.make(view, message.withFont(this, FontProvider.FontType.OPENSANS), duration)
+            .apply {
+                setActionTextColor(getColorCompat(snackbarType.actionColorResId))
+                show()
+            }
+}
+
+fun Activity.displaySnackbar(message: String,
+                             actionResId: Int,
+                             duration: Int = Snackbar.LENGTH_SHORT,
+                             snackbarType: SnackbarType = SnackbarType.NORMAL,
+                             view: View = rootView,
+                             action: (Snackbar) -> Unit): Snackbar {
+    return Snackbar.make(view, message.withFont(this, FontProvider.FontType.OPENSANS), duration)
             .apply {
                 setAction(actionResId) { action(this) }
                 setActionTextColor(getColorCompat(snackbarType.actionColorResId))

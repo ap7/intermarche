@@ -237,6 +237,22 @@ class NetworkAccountServiceTest {
     }
 
     @Test
+    fun should_wrap_an_other_error_when_updateAccount_and_response_has_an_API_message() {
+        // Given
+        val accountRequest = AccountRequestBuilder.createAccount { storeId = "aNewStore" }
+        mockServer.setDispatcher {
+            MockResponse().setResponseCode(400).setBody("{ \"err\": [{ \"code\": \"erreur.email.unique\", \"message\": \"Il existe déjà un compte avec cet email.\", \"champs\": [] }]}")
+        }
+
+        // When
+        val testObserver = accountService.updateAccount("accountId", accountRequest).test()
+
+        // Then
+        testObserver
+                .assertError { it is UpdateAccountException && it.apiErrorMessage == "Il existe déjà un compte avec cet email." }
+    }
+
+    @Test
     fun should_write_account_into_prefs_when_fetch_succeeded() {
         // Given
         val api = mock<AccountApi>()

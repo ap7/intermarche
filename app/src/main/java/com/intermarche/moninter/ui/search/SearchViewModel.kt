@@ -88,11 +88,11 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
     fun retrySearch(): Unit = retry.accept(Unit)
 
     fun setSearchQuery(query: String,
-                       filters: List<Query.Filter>? = null) {
+                       filters: List<Query.Filter>) {
         queryParams.apply {
             onNext(value.copy(page = 1,
                               searchText = query,
-                              filters = filters?.let { it } ?: value.filters))
+                              filters = filters.let { it }))
         }
     }
 

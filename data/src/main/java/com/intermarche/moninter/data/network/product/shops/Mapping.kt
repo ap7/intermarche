@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network.product.shops
 
 import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.data.network.product.toProduct
+import com.intermarche.moninter.domain.product.hasBenefit
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.store.shop.HomeShop
@@ -35,4 +36,4 @@ fun ShopJson.CategoryJson.toProductList(newTotalCountProduct: Int, currentPage: 
 
 private fun List<ProductJson>.toShopProducts() = asSequence()
         .map { it.toProduct() }
-        .filter { it.isAvailable }.toList()
+        .filterNot { !it.isAvailable && it.hasBenefit}.toList()

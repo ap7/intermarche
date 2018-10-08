@@ -31,13 +31,33 @@ class MappingTest {
     }
 
     @Test
-    fun should_filter_out_unavailable_products_from_shop() {
+    fun should_filter_out_unavailable_products_from_shop_if_they_have_promo() {
         //given
         val product = data.json.product
-        val unavailableProduct = data.json.product.copy(stock = 0)
-        val shopResponse = data.json.shopResponse.copy(defaultCategoryProducts = listOf(product, unavailableProduct))
+        val unavailableProductWithPromo = data.json.product.copy(stock = 0)
+        val expectedProducts = listOf(data.domain.product)
+
+        val shopResponse = data.json.shopResponse.copy(defaultCategoryProducts = listOf(product, unavailableProductWithPromo))
         val shopImageUrl = data.json.benefits.imageUrls!![0]
-        val expected = data.domain.shop
+        val expected = data.domain.shop.copy(defaultCategoryProducts = expectedProducts)
+        //then
+        Truth.assertThat(shopResponse.toShop(shopImageUrl)).isEqualTo(expected)
+    }
+
+    @Test
+    fun should_not_filter_out_unavailable_products_from_shop_if_they_dont_have_promo() {
+        //given
+        val productResponse = data.json.product
+        val unavailableProductWithoutPromoResponse = data.json.product.copy(stock = 0, benefits = emptyList(), price = 3.0)
+
+        val expectedProduct = data.domain.product
+        val expectedUnavailableProductWithoutPromo = expectedProduct.copy(stock = 0, benefits = emptyList(), initialPrice = 3.0)
+        val expectedProducts = listOf(expectedProduct, expectedUnavailableProductWithoutPromo)
+
+        val shopResponse = data.json.shopResponse.copy(defaultCategoryProducts = listOf(productResponse,
+                                                                                        unavailableProductWithoutPromoResponse))
+        val shopImageUrl = data.json.benefits.imageUrls!![0]
+        val expected = data.domain.shop.copy(defaultCategoryProducts = expectedProducts)
         //then
         Truth.assertThat(shopResponse.toShop(shopImageUrl)).isEqualTo(expected)
     }

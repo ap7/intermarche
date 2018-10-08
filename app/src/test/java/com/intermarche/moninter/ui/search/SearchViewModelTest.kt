@@ -21,6 +21,7 @@ import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
+import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.shared.views.product.filter.clone
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
@@ -99,9 +100,9 @@ class SearchViewModelTest {
             }
         }
         val observer = searchViewModel.searchResults.test()
-        searchViewModel.setSearchQuery("query")
+        searchViewModel.setSearchQuery("query", emptyList())
         // When
-        searchViewModel.setSearchQuery("query")
+        searchViewModel.setSearchQuery("query", emptyList())
         // Then
         observer.assertNotComplete()
                 .assertNoErrors()
@@ -147,7 +148,7 @@ class SearchViewModelTest {
                 }
         )
         val observer = searchViewModel.searchResults.test()
-        searchViewModel.setSearchQuery("query")
+        searchViewModel.setSearchQuery("query", emptyList())
         // When
         searchViewModel.setSort(Sort.PRICE_ASCENDING)
         searchViewModel.setSort(Sort.PRICE_PER_KILO_DESCENDING)
@@ -184,7 +185,7 @@ class SearchViewModelTest {
             }
         }
         val observer = searchViewModel.searchResults.test()
-        searchViewModel.setSearchQuery("query")
+        searchViewModel.setSearchQuery("query", emptyList())
         // When
         searchViewModel.setFilters(uiSelectedFilters)
         // Then
@@ -225,7 +226,7 @@ class SearchViewModelTest {
         }
 
         val observer = searchViewModel.searchResults.test()
-        searchViewModel.setSearchQuery("query")
+        searchViewModel.setSearchQuery("query", emptyList())
 
         observer.assertNotComplete()
                 .assertNoErrors()
@@ -247,7 +248,7 @@ class SearchViewModelTest {
         }
         val observer = searchViewModel.searchResults.test()
         // When
-        searchViewModel.setSearchQuery("Any Query")
+        searchViewModel.setSearchQuery("Any Query", emptyList())
         // Then
         observer.assertNotComplete()
                 .assertNoErrors()
@@ -265,7 +266,7 @@ class SearchViewModelTest {
         }
         val observer = searchViewModel.searchResults.test()
         // When
-        searchViewModel.setSearchQuery("Any Query")
+        searchViewModel.setSearchQuery("Any Query", emptyList())
         searchViewModel.retrySearch()
         // Then
         observer.assertNotComplete()
@@ -332,7 +333,7 @@ class SearchViewModelTest {
             Single.create<List<Product>> { emitter -> emitter.onSuccess(listOf()) }
         }
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(storeData.domain.store)))
-        searchViewModel.setSearchQuery("Any Query")
+        searchViewModel.setSearchQuery("Any Query", emptyList())
         // When
         val observer = searchViewModel.observeShoppingCart().test()
         // Then
@@ -356,7 +357,7 @@ class SearchViewModelTest {
 
         val observer = searchViewModel.searchResults.test()
         // When
-        searchViewModel.setSearchQuery("Anything")
+        searchViewModel.setSearchQuery("Anything", emptyList())
         searchViewModel.nextPage()
         searchViewModel.nextPage()
         // Then
@@ -385,7 +386,7 @@ class SearchViewModelTest {
         )
         val observer = searchViewModel.searchResults.test()
         // When
-        searchViewModel.setSearchQuery("query")
+        searchViewModel.setSearchQuery("query", emptyList())
         // Then
         observer.assertNotComplete()
                 .assertNoErrors()
@@ -419,9 +420,9 @@ class SearchViewModelTest {
         )
         val observer = searchViewModel.searchResults.test()
         // When
-        searchViewModel.setSearchQuery("query")
+        searchViewModel.setSearchQuery("query", emptyList())
         searchViewModel.nextPage()
-        searchViewModel.setSearchQuery("other")
+        searchViewModel.setSearchQuery("other", emptyList())
         // Then
         observer.assertNotComplete()
                 .assertNoErrors()
@@ -462,7 +463,7 @@ class SearchViewModelTest {
             }
         }
         val observer = searchViewModel.searchResults.test()
-        searchViewModel.setSearchQuery("query")
+        searchViewModel.setSearchQuery("query", emptyList())
         searchViewModel.setFilters(uiFiltersWithTwoFiltersSelected)
         // When
         searchViewModel.removeFilter(filterData.ui.filter41.filter)
@@ -476,6 +477,31 @@ class SearchViewModelTest {
                 .assertValueAt(3) { it.asSuccess().data.filters == uiFiltersWithTwoFiltersSelected }
                 .assertValueAt(4) { it.loading }
                 .assertValueAt(5) { it.asSuccess().data.filters == uiFiltersWithOneFiltersSelected }
+    }
+
+    @Test
+    fun should_searchWithFilter_when_searchQuery_has_filter() {
+        //Given
+        val query: Query = Query(text = "query", filters = listOf(filterData.domain.filter11))
+        given(productSearchRepository.searchProduct(any(), eq(query))).will {
+            Single.create<ProductList> { emitter ->
+                emitter.onSuccess(ProductList(totalCount = 0,
+                                              lastPageIndex = 1,
+                                              totalPageCount = 1,
+                                              products = listOf(),
+                                              filters = listOf(filterData.domain.filter11)))
+            }
+        }
+        //When
+        val observer = searchViewModel.searchResults.test()
+        searchViewModel.setSearchQuery("query", listOf(filterData.domain.filter11))
+        //Then
+        observer.assertNotComplete()
+                .assertNoErrors()
+                .assertValueCount(2)
+
+        verify(productSearchRepository).searchProduct(any(), argThat { it.pageIndex == 1 && it.text == "query" && it.filters == listOf(filterData.domain.filter11) })
+
     }
 
     private fun mockedRandomProductFixedEan(int: Int): Product {

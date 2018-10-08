@@ -271,7 +271,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
      * *********************************************/
 
     private fun setResultsMode(currentTerms: String,
-                               filters: List<Query.Filter>? = null,
+                               filters: List<Query.Filter> = emptyList(),
                                forceReload: Boolean = true) {
 
         if (searchViewManager.shouldRunSearch(currentTerms, forceReload)) {

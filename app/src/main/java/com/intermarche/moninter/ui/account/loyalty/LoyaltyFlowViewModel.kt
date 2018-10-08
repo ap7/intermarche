@@ -21,13 +21,12 @@ import io.reactivex.Observable
 import io.reactivex.Scheduler
 import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
-import org.threeten.bp.LocalDate
 import org.threeten.bp.format.DateTimeFormatter
 
 class LoyaltyFlowViewModel(private val accountService: AccountService,
                            private val verifyLoyaltyCardUseCase: VerifyLoyaltyCardUseCase,
                            private val userProfile: UserProfile,
-                           val termsOfServiceApi: TermsOfServiceApi,
+                           private val termsOfServiceApi: TermsOfServiceApi,
                            val urlEnvConfig: UrlEnvConfig,
                            val form: FullFormModel,
                            val barcodeEmitter: PublishSubject<Barcode>,
@@ -41,8 +40,6 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
     }
 
     var flowType: FlowType = FlowType.CREATION
-
-    val legalSubscriptionBirthDate: LocalDate = LocalDate.now().minusYears(18)
 
     init {
         userProfile.getAccount()?.let { account ->
@@ -138,10 +135,6 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
     private fun getOrCreateLoyaltyStore(): Single<Store> {
         return userProfile.getLoyaltyStore()?.let { Single.just(it) }
                 ?: storesManager.getStoreOrError().doOnSuccess { userProfile.saveLoyaltyStore(it) }
-    }
-
-    fun getLoyaltyCardNumber(): String? {
-        return userProfile.getAccount()!!.loyaltyCard?.cardNumber
     }
 
     fun getUserEmail(): String {

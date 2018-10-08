@@ -92,7 +92,7 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
         queryParams.apply {
             onNext(value.copy(page = 1,
                               searchText = query,
-                              filters = filters.let { it }))
+                              filters = filters))
         }
     }
 

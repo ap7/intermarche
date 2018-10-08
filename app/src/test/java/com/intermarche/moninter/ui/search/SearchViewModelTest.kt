@@ -479,6 +479,31 @@ class SearchViewModelTest {
                 .assertValueAt(5) { it.asSuccess().data.filters == uiFiltersWithOneFiltersSelected }
     }
 
+    @Test
+    fun should_searchWithFilter_when_searchQuery_has_filter() {
+        //Given
+        val query: Query = Query(text = "query", filters = listOf(filterData.domain.filter11))
+        given(productSearchRepository.searchProduct(any(), eq(query))).will {
+            Single.create<ProductList> { emitter ->
+                emitter.onSuccess(ProductList(totalCount = 0,
+                                              lastPageIndex = 1,
+                                              totalPageCount = 1,
+                                              products = listOf(),
+                                              filters = listOf(filterData.domain.filter11)))
+            }
+        }
+        //When
+        val observer = searchViewModel.searchResults.test()
+        searchViewModel.setSearchQuery("query", listOf(filterData.domain.filter11))
+        //Then
+        observer.assertNotComplete()
+                .assertNoErrors()
+                .assertValueCount(2)
+
+        verify(productSearchRepository).searchProduct(any(), argThat { it.pageIndex == 1 && it.text == "query" && it.filters == listOf(filterData.domain.filter11) })
+
+    }
+
     private fun mockedRandomProductFixedEan(int: Int): Product {
         val random = Random()
         return productData.domain.product.copy(ean13 = "${int}",

@@ -141,13 +141,18 @@ class AccountCredentialsActivity : NavigableActivity(R.layout.account_credential
                         .doFinally { modifyEmailButton.revertAnimation() }
                         .subscribe(
                                 { goTo(AccountCredentialsSuccessActivity.createIntent(this, viewModel.newEmail!!)) },
-                                {
-                                    displaySnackbar(messageResId = R.string.account_credentials_error_message,
-                                                    actionResId = R.string.account_credentials_error_retry,
-                                                    duration = Snackbar.LENGTH_LONG,
-                                                    snackbarType = SnackbarType.ERROR,
-                                                    action = { submitEmailChange() }
-                                    )
+                                { throwable ->
+                                    if (throwable is UpdateAccountException) {
+                                        displaySnackbar(message = throwable.apiErrorMessage,
+                                                        duration = Snackbar.LENGTH_LONG,
+                                                        snackbarType = SnackbarType.ERROR)
+                                    } else {
+                                        displaySnackbar(messageResId = R.string.account_credentials_error_message,
+                                                        actionResId = R.string.account_credentials_error_retry,
+                                                        duration = Snackbar.LENGTH_LONG,
+                                                        snackbarType = SnackbarType.ERROR,
+                                                        action = { submitEmailChange() })
+                                    }
                                 }
                         )
             }

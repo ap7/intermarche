@@ -14,8 +14,10 @@ import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.AccountRequest
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.UpdateAccountException
+import com.intermarche.moninter.utils.isNullOrEmpty
 import io.reactivex.Completable
 import io.reactivex.Single
+import org.json.JSONException
 import timber.log.Timber
 
 class NetworkAccountService(private val accountApi: AccountApi,
@@ -48,13 +50,17 @@ class NetworkAccountService(private val accountApi: AccountApi,
 
     private fun wrapUpdateError(throwable: Throwable): Completable {
         if (throwable is ApiException) {
-            throwable.errorBody?.let {
+            throwable.errorBody?.let {errorBody ->
                 try {
-                    gson.fromJson(it, AccountErrorWrapperJson::class.java).message?.let { apiMessage ->
+                    gson.fromJson(errorBody, AccountErrorJson::class.java).message?.let { apiMessage ->
                         return Completable.error(UpdateAccountException(apiMessage, throwable))
                     }
-                } catch (t: Exception) {
-                    Timber.w(t)
+                    // Have to do that because the structure of error is different depending error....... -_-"""
+                    gson.fromJson(errorBody, AccountErrorWrapperJson::class.java)?.errors?.let {
+                        if (!it.isNullOrEmpty() && !it[0].message.isNullOrEmpty()) return Completable.error(UpdateAccountException(it[0].message!!, throwable))
+                    }
+                } catch (e: Exception) {
+                    Timber.w(e)
                 }
             }
         }

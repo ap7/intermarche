@@ -129,7 +129,6 @@ class LoyaltyFlowViewModelTest {
         assertThat(formModel.email, equalTo(onlineAccount.email))
         assertThat(formModel.phone, equalTo(onlineAccount.cellPhone))
 
-        assertThat(viewModel.getLoyaltyCardNumber(), equalTo(onlineAccount.loyaltyCard!!.cardNumber))
         assertThat(viewModel.getUserEmail(), equalTo(onlineAccount.email))
         assertThat(viewModel.userHasCardNumber(), equalTo(true))
         assertThat(viewModel.isLoyaltyPending(), equalTo(false))

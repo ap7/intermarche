@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.account.loyalty
 
 import android.app.Activity
-import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
@@ -22,10 +21,7 @@ class LoyaltySuccessActivity : LoyaltyFlowActivity(R.layout.loyalty_success_acti
     private val button by bindView<Button>(R.id.loyalty_success_button)
 
     companion object {
-        fun createIntent(source: Activity): Intent {
-            return source.intentFor<LoyaltySuccessActivity>().apply {
-            }
-        }
+        fun createIntent(source: Activity) = source.intentFor<LoyaltySuccessActivity>()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -34,26 +30,34 @@ class LoyaltySuccessActivity : LoyaltyFlowActivity(R.layout.loyalty_success_acti
         supportActionBar?.setDisplayHomeAsUpEnabled(false)
         val titleText: String
         val msgText: String
-        val loyaltyCardNumber = viewModel.getLoyaltyCardNumber()
         val email = viewModel.getUserEmail()
         when (viewModel.flowType) {
 
             FlowType.CREATION -> {
                 titleText = getString(R.string.loyalty_success_creation_title)
-                msgText = getString(R.string.loyalty_success_creation_msg, loyaltyCardNumber, email)
+                msgText = getString(R.string.loyalty_success_creation_msg, email)
             }
             FlowType.LINKING -> {
                 titleText = getString(R.string.loyalty_success_linking_title)
-                msgText = getString(R.string.loyalty_success_linking_msg, loyaltyCardNumber)
+                msgText = getString(R.string.loyalty_success_linking_msg)
             }
         }
         title.text = titleText
         msg.text = msgText
 
         button.setOnClickListener {
-            injector.releaseSignUpComponent()
-            goTo(LoyaltyActivity.createIntent(this))
-            finish()
+            leaveFlow()
         }
+    }
+
+    private fun leaveFlow() {
+        injector.releaseSignUpComponent()
+        goTo(LoyaltyActivity.createIntent(this))
+        finish()
+    }
+
+    override fun onBackPressed() {
+        leaveFlow()
+        super.onBackPressed()
     }
 }

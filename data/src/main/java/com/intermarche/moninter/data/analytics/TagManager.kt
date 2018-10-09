@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.analytics
 
 import com.intermarche.moninter.data.analytics.atinternet.AtTagManager
 import com.intermarche.moninter.data.analytics.batch.BatchTagManager
+import com.intermarche.moninter.data.analytics.dynatrace.DynatraceTagManager
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.product.Product
@@ -18,7 +19,7 @@ import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 
 
-class TagManager(private val tagLooper: TagLooper, private val batchTagManager: BatchTagManager, private val atTagManager: AtTagManager) {
+class TagManager(private val tagLooper: TagLooper, private val batchTagManager: BatchTagManager, private val atTagManager: AtTagManager, private val dynatraceTagManager: DynatraceTagManager) {
 
     private fun withBatch(closure: BatchTagManager.() -> Unit) {
         tagLooper.sendTag { batchTagManager.closure() }
@@ -26,6 +27,10 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
 
     private fun withAT(closure: AtTagManager.() -> Unit) {
         tagLooper.sendTag { atTagManager.closure() }
+    }
+
+    private fun withDynatrace(closure: DynatraceTagManager.() -> Unit) {
+        tagLooper.sendTag { dynatraceTagManager.closure() }
     }
 
 
@@ -40,6 +45,7 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
         withBatch {
             appLaunch()
         }
+
     }
 
     fun sendAppGoesBackgroundTag() = withAT { appGoesBackground() }
@@ -174,6 +180,11 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
         usedQuantityPicker()
     }
 
+    fun sendClickOnValidateCart() = withDynatrace {
+        launchCheckout()
+        launchCheckoutTimeSlot()
+    }
+
     fun sendPlaceOrder(pickedDeliveryMethod: DeliveryMethod?) {
         // TODO check why this tag was never used
     }
@@ -244,10 +255,15 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
 
     fun sendLoyaltyTermsConfirmed() = withBatch { loyaltyTermsConfirmed() }
 
-    fun sendEnterCheckout(price: Double, itemCount: Int, cartItems: List<Item>) = withAT {
-        val totalQuantityProducts = cartItems.sumBy { it.quantityIncrementCount }
-        val hasSubstitutableItem = cartItems.any { it.acceptsSubstitution }
-        enterCheckout(price, totalQuantityProducts, itemCount, hasSubstitutableItem, cartItems)
+    fun sendEnterCheckout(price: Double, itemCount: Int, cartItems: List<Item>) {
+        withAT {
+            val totalQuantityProducts = cartItems.sumBy { it.quantityIncrementCount }
+            val hasSubstitutableItem = cartItems.any { it.acceptsSubstitution }
+            enterCheckout(price, totalQuantityProducts, itemCount, hasSubstitutableItem, cartItems)
+        }
+        withDynatrace {
+            finishCheckout() //TODO change position of this tag, this is just for an example
+        }
     }
 
     fun sendShowTimeSlotsFromCheckout(deliveryMethod: DeliveryMethod) = withAT { showTimeSlots(deliveryMethod) }
@@ -264,5 +280,21 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
 
     fun sendItineraryToStore(storeId: String) = withAT {
         itineraryToStore(storeId)
+    }
+
+    fun sendErrorLaunchCheckout(throwable: Throwable) = withDynatrace {
+        cancelCheckout(throwable)
+    }
+
+    fun sendTimeSlotChosen() {
+        withDynatrace {
+            finishCheckoutTimeSlot()
+        }
+    }
+
+    fun sendCancelTimeSlot() {
+        withDynatrace {
+            cancelCheckoutTimeSlot()
+        }
     }
 }

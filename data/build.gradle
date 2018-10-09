@@ -76,6 +76,8 @@ dependencies {
     api "com.batch.android:batch-sdk:$batch_version"
     implementation "com.github.imangazalievm:slugify:1.0.0"
 
+    implementation "com.dynatrace.agent:agent-android:$dynatrace_version@aar"
+
     testImplementation "com.google.truth:truth:$truth_version"
     testImplementation "com.squareup.okhttp3:mockwebserver:$okhttp_version"
     testImplementation "org.skyscreamer:jsonassert:$json_assert_version"

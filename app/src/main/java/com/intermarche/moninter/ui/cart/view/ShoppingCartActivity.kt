@@ -337,6 +337,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     }
 
     private fun validateCart() {
+        tagManager.sendClickOnValidateCart()
         disposables += viewModel.observeDeliverySlots()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
@@ -348,7 +349,10 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                                                                       deliveryMethods = it,
                                                                       cartSummary = viewModel.getCartSummary()), CHECKOUT_REQUEST_CODE)
                         },
-                        { throwable -> handleError(throwable) }
+                        { throwable ->
+                            tagManager.sendErrorLaunchCheckout(throwable)
+                            handleError(throwable)
+                        }
                 )
     }
 

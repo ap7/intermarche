@@ -180,7 +180,10 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
         usedQuantityPicker()
     }
 
-    fun sendEntryInCheckout() = withDynatrace { launchCheckout() }
+    fun sendClickOnValidateCart() = withDynatrace {
+        launchCheckout()
+        launchCheckoutTimeSlot()
+    }
 
     fun sendPlaceOrder(pickedDeliveryMethod: DeliveryMethod?) {
         // TODO check why this tag was never used
@@ -281,5 +284,17 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
 
     fun sendErrorLaunchCheckout(throwable: Throwable) = withDynatrace {
         cancelCheckout(throwable)
+    }
+
+    fun sendTimeSlotChosen() {
+        withDynatrace {
+            finishCheckoutTimeSlot()
+        }
+    }
+
+    fun sendCancelTimeSlot() {
+        withDynatrace {
+            cancelCheckoutTimeSlot()
+        }
     }
 }

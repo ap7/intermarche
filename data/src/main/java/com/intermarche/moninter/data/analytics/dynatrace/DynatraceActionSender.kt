@@ -21,27 +21,47 @@ class DynatraceActionSender {
      * Leave a dynatrace Action
      */
     fun leaveAction(actionName: String) {
-        val action: DTXAction? = currentActionList[actionName]
-        action?.leaveAction()
-        currentActionList.remove(actionName)
+        currentActionList[actionName]?.let { action ->
+            action.leaveAction()
+            currentActionList.remove(actionName)
+        }
+
 
     }
 
     /**
      * Cancel the action withError
      */
-    fun leaveActionWithError(actionName: String, errorTrace: String, e: Throwable) {
-        val action: DTXAction? = currentActionList[actionName]
-        action?.reportError(errorTrace, e)
-        action?.leaveAction()
-        currentActionList.remove(actionName)
+    fun cancelActionWithError(actionName: String, errorTrace: String, e: Throwable) {
+        currentActionList[actionName]?.let { action ->
+            action.reportError(errorTrace, e)
+            action.leaveAction()
+            currentActionList.remove(actionName)
+        }
+
     }
 
+
+    /**
+     * abort Action
+     */
+    fun abortAction(actionName: String) {
+        currentActionList[actionName]?.let { action ->
+            action.reportError("ABANDON", 2)
+            action.leaveAction()
+            currentActionList.remove(actionName)
+        }
+
+    }
+
+    /**
+     * leave all actions that are still not left and delete from currentListAction
+     */
     fun flushCurrentActions() {
         for ((_, dtxAction) in currentActionList) {
             dtxAction.leaveAction()
         }
-        currentActionList = LinkedHashMap()
+        currentActionList.clear()
     }
 
 }

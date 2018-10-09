@@ -337,7 +337,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     }
 
     private fun validateCart() {
-        tagManager.sendEntryInCheckout()
+        tagManager.sendClickOnValidateCart()
         disposables += viewModel.observeDeliverySlots()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())

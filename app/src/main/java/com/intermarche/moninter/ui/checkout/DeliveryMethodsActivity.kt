@@ -70,15 +70,19 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     }
 
     override fun onSupportNavigateUp(): Boolean {
-        viewModel.tearDown()
-        injector.releaseCheckoutComponent()
+        clear()
         return finish().let { true }
     }
 
     override fun onBackPressed() {
+        clear()
+        super.onBackPressed()
+    }
+
+    fun clear() {
         viewModel.tearDown()
         injector.releaseCheckoutComponent()
-        super.onBackPressed()
+        tagManager.sendCancelTimeSlot()
     }
 
     /* ***************** */
@@ -108,7 +112,7 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     private fun updateTimeSlotAndGoNextStep(slot: TimeSlot) {
         val deliveryMethod = viewModel.sortedDeliveryMethodList[viewManager.activeTabIndex]
         viewModel.updateSlot(deliveryMethod, slot)
-
+        tagManager.sendTimeSlotChosen()
         goTo(CheckoutRecapActivity.createIntent(this@DeliveryMethodsActivity), INSTRUCTIONS_REQUEST_CODE)
     }
 

@@ -12,6 +12,8 @@ import com.intermarche.moninter.data.analytics.atinternet.AtTagManager
 import com.intermarche.moninter.data.analytics.atinternet.AtTagSender
 import com.intermarche.moninter.data.analytics.batch.BatchTagManager
 import com.intermarche.moninter.data.analytics.batch.BatchTagSender
+import com.intermarche.moninter.data.analytics.dynatrace.DynatraceActionSender
+import com.intermarche.moninter.data.analytics.dynatrace.DynatraceTagManager
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.cache.InMemoryCache
 import com.intermarche.moninter.data.cache.LRUPersistentCache
@@ -325,8 +327,20 @@ class DataModule {
     @Singleton
     fun provideBatchTagManager(tagSender: BatchTagSender, tagContext: TagContext) = BatchTagManager(tagSender, tagContext)
 
+
+    @Provides
+    @Singleton
+    fun provideDynatraceActionSender(): DynatraceActionSender {
+        return DynatraceActionSender()
+    }
+
+    @Provides
+    @Singleton
+    fun provideDynatraceTagManager(actionSender: DynatraceActionSender) = DynatraceTagManager(actionSender)
+
+
     @Singleton
     @Provides
-    fun provideTagManager(tagLooper: TagLooper, atTagManager: AtTagManager, batchTagManager: BatchTagManager) = TagManager(tagLooper, batchTagManager, atTagManager)
+    fun provideTagManager(tagLooper: TagLooper, atTagManager: AtTagManager, batchTagManager: BatchTagManager, dynatraceTagManager: DynatraceTagManager) = TagManager(tagLooper, batchTagManager, atTagManager, dynatraceTagManager)
 
 }

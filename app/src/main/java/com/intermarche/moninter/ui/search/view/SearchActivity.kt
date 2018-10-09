@@ -10,6 +10,7 @@ import android.support.v7.widget.SearchView.OnQueryTextListener
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.core.product.toSelectedFilters
+import com.intermarche.moninter.data.analytics.TagError
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.SearchActivityBinding
 import com.intermarche.moninter.domain.product.Product
@@ -129,6 +130,8 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                                                               onFilterClosed = ::onFilterClosed))
 
         setUpDisplayMode(savedInstanceState)
+
+        tagManager.sendStartDisplayProductsBySearch()
     }
 
     private fun setUpDisplayMode(savedInstanceState: Bundle?) {
@@ -196,6 +199,8 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                                                       filterCount = productList.filters.size,
                                                       selectedFilters = selectedFilters,
                                                       items = productList.products)
+                            tagManager.sendFinishDisplayProductsBySearch()
+
                         }
                         state.error -> handleError(state.asError())
                         state.loading -> searchViewManager.onLoading()
@@ -214,10 +219,13 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         when (error.throwable) {
             is NotECommerceStoreException -> {
                 searchViewManager.setNotEcommerce()
+                tagManager.sendErrorDisplayProductsBySearch(TagError.ERROR_NO_ECOMMERCE)
             }
-            else -> searchViewManager.onError(getString(error.throwable.toCommonErrorStringRes()))
+            else -> {
+                searchViewManager.onError(getString(error.throwable.toCommonErrorStringRes()))
+                tagManager.sendErrorDisplayProductsBySearch(TagError.ERROR_WS)
+            }
         }
-
     }
 
 
@@ -233,6 +241,11 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         searchViewManager.hideKeyboard()
         autocompleteViewModel.listener = null
         super.onPause()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        tagManager.sendCancelDisplayProductsBySearch()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {

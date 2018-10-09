@@ -4,6 +4,7 @@ import android.app.Activity
 import android.os.Bundle
 import android.view.View
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.analytics.TagError
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
@@ -101,12 +102,17 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ categories ->
-                               if (categories.isNotEmpty()) viewManager.setFamilies(categories)
+                               if (categories.isNotEmpty()) {
+                                   viewManager.setFamilies(categories)
+                                   tagManager.sendFinishDisplayProductsByCategory()
+                               }
                                else {
+                                   tagManager.sendErrorDisplayProductsByCategory(TagError.ERROR_NO_CATEGORY)
                                    //TODO empty state
                                }
                            },
                            { t ->
+                               tagManager.sendErrorDisplayProductsByCategory(TagError.ERROR_WS)
                                Timber.e(t)
                            })
 

@@ -376,4 +376,53 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
             launchOrderRecap()
         }
     }
+
+    fun sendStartDisplayProductsBySearch() {
+        withDynatrace {
+            cancelDisplayProductsByCategory(null)
+            launchDisplayProductsBySearch()
+        }
+    }
+
+    fun sendCancelDisplayProductsBySearch(t: Throwable? = null) {
+        withDynatrace {
+            cancelDisplayProductsBySearch(t)
+        }
+    }
+
+    fun sendFinishDisplayProductsBySearch() {
+        withDynatrace {
+            finishDisplayProductsBySearch()
+        }
+    }
+
+    fun sendErrorDisplayProductsBySearch(tagError: TagError) {
+        withDynatrace {
+            reportErrorDisplayProductsBySearch(tagError)
+        }
+    }
+
+    fun sendStartDisplayProductsByCategory() {
+        withDynatrace {
+            launchDisplayProductsByCategory()
+        }
+    }
+
+    fun sendCancelDisplayProductsByCategory(t: Throwable? = null) {
+        withDynatrace {
+            cancelDisplayProductsByCategory(t)
+        }
+    }
+
+    fun sendFinishDisplayProductsByCategory() {
+        withDynatrace {
+            finishDisplayProductsByCategory()
+        }
+    }
+
+    fun sendErrorDisplayProductsByCategory(tagError: TagError) {
+        withDynatrace {
+            reportErrorDisplayProductsByCategory(tagError)
+        }
+    }
 }

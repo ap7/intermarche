@@ -50,7 +50,6 @@ class DynatraceActionSender {
             action.leaveAction()
             currentActionList.remove(actionName)
         }
-
     }
 
 
@@ -63,8 +62,14 @@ class DynatraceActionSender {
             action.leaveAction()
             currentActionList.remove(actionName)
         }
-
     }
+
+
+    /**
+     * report error for action without leaving action
+     */
+    fun reportError(actionName: String, errorName: String) = currentActionList[actionName]?.reportError(errorName, 2)
+
 
     /**
      * leave all actions that are still not left and delete from currentListAction

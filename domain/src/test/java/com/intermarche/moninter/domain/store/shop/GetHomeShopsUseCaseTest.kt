@@ -70,6 +70,26 @@ class GetHomeShopsUseCaseTest {
                 .assertValue { homeShops -> homeShops.promotionShop == null }
     }
 
+    @Test
+    fun should_notReturn_regular_shops_when_image_is_null(){
+        // given
+        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(eCommerceStore)))
+        val currentHomeShops = HomeShops(
+                listOf(HomeShop("PROMOTIONS", "Promotions", "C'est bon les pommes", "http://image.jpg"),
+                         HomeShop("01", "Mangez des pommes", "C'est bon les pommes", null)))
+        given(shopRepository.getHomeShops("storeId")).willReturn(Single.just(currentHomeShops))
+        useCase = GetHomeShopsUseCase(shopRepository, storesManager)
+
+        // when
+        val testObserver = useCase.execute().test()
+
+        // then
+        testObserver.assertNoErrors()
+                .assertComplete()
+                .assertValue { homeShops -> homeShops.regularShops.isEmpty() }
+                .assertValue { homeShops -> homeShops.promotionShop != null }
+    }
+
     private val homeShops =
             HomeShops(listOf(HomeShop("PROMOTIONS", "Promotions", "C'est bon les pommes", "http://image.jpg"),
                              HomeShop("01", "Mangez des pommes", "C'est bon les pommes", "http://image.jpg")))

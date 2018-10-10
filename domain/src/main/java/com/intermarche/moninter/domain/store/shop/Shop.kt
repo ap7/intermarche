@@ -6,7 +6,9 @@ import kotlinx.android.parcel.Parcelize
 
 data class HomeShops(private val shops: List<HomeShop>, var failedToRefresh: Boolean = false) {
     val promotionShop: HomeShop? = shops.firstOrNull { it.shopId == PROMOTION_SHOP_ID }
-    val regularShops: List<HomeShop> = shops.filter { it.shopId != PROMOTION_SHOP_ID }
+    val regularShops: List<HomeShop> = shops.filter {
+        it.shopId != PROMOTION_SHOP_ID && it.imageUrl != null
+    }
 }
 
 data class HomeShop(val shopId: String,

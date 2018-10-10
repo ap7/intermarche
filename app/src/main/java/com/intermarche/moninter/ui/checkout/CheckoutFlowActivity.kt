@@ -71,7 +71,7 @@ abstract class CheckoutFlowActivity(layoutId: Int) : BaseActivity(layoutId) {
         viewModel.tearDown()
         injector.releaseCheckoutComponent()
         setResult(resultCode)
-        tagManager.sendLeaveCheckout()
+        tagManager.sendAbortCheckout()
         finish()
     }
 

@@ -314,7 +314,7 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
         itineraryToStore(storeId)
     }
 
-    fun sendErrorLaunchCheckout(errorType: TagErrors, throwable: Throwable) = withDynatrace {
+    fun sendErrorLaunchCheckout(errorType: TagError, throwable: Throwable) = withDynatrace {
         withDynatrace {
             cancelCheckout(errorType.name, throwable)
             cancelCheckoutTimeSlot(errorType.name, throwable)
@@ -342,7 +342,7 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
         }
     }
 
-    fun sendLeaveCheckout() {
+    fun sendAbortCheckout() {
         withDynatrace {
             cancelCheckoutRecap()
             cancelCheckoutPayment()

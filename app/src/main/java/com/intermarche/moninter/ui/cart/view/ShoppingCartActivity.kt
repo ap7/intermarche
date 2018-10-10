@@ -10,9 +10,9 @@ import android.support.v7.app.AlertDialog
 import android.view.Menu
 import android.view.MenuItem
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagErrors.ERROR_CHECKOUT_MIN_CART
-import com.intermarche.moninter.data.analytics.TagErrors.ERROR_TIME_SLOTS_REQUEST
-import com.intermarche.moninter.data.analytics.TagErrors.ERROR_UNKOWN
+import com.intermarche.moninter.data.analytics.TagError.ERROR_CHECKOUT_MIN_CART
+import com.intermarche.moninter.data.analytics.TagError.ERROR_TIME_SLOTS_REQUEST
+import com.intermarche.moninter.data.analytics.TagError.ERROR_UNKOWN
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.data.network.UnauthorizedException

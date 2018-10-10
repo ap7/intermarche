@@ -10,6 +10,9 @@ import android.support.v7.app.AlertDialog
 import android.view.Menu
 import android.view.MenuItem
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.analytics.TagError.ERROR_CHECKOUT_MIN_CART
+import com.intermarche.moninter.data.analytics.TagError.ERROR_TIME_SLOTS_REQUEST
+import com.intermarche.moninter.data.analytics.TagError.ERROR_UNKOWN
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.data.network.UnauthorizedException
@@ -350,7 +353,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                                                                       cartSummary = viewModel.getCartSummary()), CHECKOUT_REQUEST_CODE)
                         },
                         { throwable ->
-                            tagManager.sendErrorLaunchCheckout(throwable)
+
                             handleError(throwable)
                         }
                 )
@@ -373,9 +376,18 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         when (throwable) {
             is BusinessException -> {
                 val message: String = when (throwable) {
-                    is MinimumOrderAmountNotReachedException -> getString(R.string.shopping_cart_validation_warning_dialog_msg, throwable.message)
-                    is ShoppingCartViewModel.NoDeliveryOptionsException -> getString(R.string.shopping_cart_no_options_warning_dialog_msg)
-                    else -> getString(R.string.error_operation_failed)
+                    is MinimumOrderAmountNotReachedException -> {
+                        tagManager.sendErrorLaunchCheckout(ERROR_CHECKOUT_MIN_CART, throwable)
+                        getString(R.string.shopping_cart_validation_warning_dialog_msg, throwable.message)
+                    }
+                    is ShoppingCartViewModel.NoDeliveryOptionsException -> {
+                        tagManager.sendErrorLaunchCheckout(ERROR_TIME_SLOTS_REQUEST, throwable)
+                        getString(R.string.shopping_cart_no_options_warning_dialog_msg)
+                    }
+                    else -> {
+                        tagManager.sendErrorLaunchCheckout(ERROR_UNKOWN, throwable)
+                        getString(R.string.error_operation_failed)
+                    }
                 }
                 showBusinessExceptionDialog(message)
             }

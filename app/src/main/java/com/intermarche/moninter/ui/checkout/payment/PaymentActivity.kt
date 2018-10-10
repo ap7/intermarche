@@ -8,9 +8,14 @@ import android.support.design.widget.Snackbar
 import android.support.v7.app.AlertDialog
 import android.view.Menu
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.PaymentActivityBinding
 import com.intermarche.moninter.domain.account.BillingAddress
+import com.intermarche.moninter.domain.checkout.CBPaymentStatus
+import com.intermarche.moninter.domain.checkout.CBPaymentStatus.ERROR
+import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL
+import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL_SECURITY
+import com.intermarche.moninter.domain.checkout.CBPaymentStatus.SUCCESS
+import com.intermarche.moninter.domain.checkout.CBPaymentStatus.TIMEOUT
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.databinding.bind
@@ -19,11 +24,6 @@ import com.intermarche.moninter.ui.account.management.address.AccountEditBilling
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
 import com.intermarche.moninter.ui.checkout.OrderRecapActivity
-import com.intermarche.moninter.ui.checkout.payment.PaymentStatus.ERROR
-import com.intermarche.moninter.ui.checkout.payment.PaymentStatus.FAIL
-import com.intermarche.moninter.ui.checkout.payment.PaymentStatus.FAIL_SECURITY
-import com.intermarche.moninter.ui.checkout.payment.PaymentStatus.SUCCESS
-import com.intermarche.moninter.ui.checkout.payment.PaymentStatus.TIMEOUT
 import com.intermarche.moninter.ui.checkout.payment.PaymentViewModel.Listener
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
@@ -49,7 +49,6 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
     /*       Fields       */
     /* ****************** */
 
-    @Inject lateinit var tagManager: TagManager
     @Inject override lateinit var viewModel: CheckoutViewModel
     @Inject lateinit var paymentViewModelFactory: PaymentViewModelFactory
 
@@ -109,13 +108,13 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
             }
             ONLINE_PAYMENT_REQUEST_CODE -> {
                 data?.let {
-                    val status = it.extras[PaymentWebViewActivity.PAYMENT_STATUS_PARAMETER] as PaymentStatus
+                    val status = it.extras[PaymentWebViewActivity.PAYMENT_STATUS_PARAMETER] as CBPaymentStatus
                     when (status) {
                         SUCCESS -> goTo(OrderRecapActivity.createIntent(this))
-                        PaymentStatus.FAIL_SECURITY,
-                        PaymentStatus.FAIL,
-                        PaymentStatus.TIMEOUT,
-                        PaymentStatus.ERROR -> displayPaymentErrorDialog(status)
+                        FAIL_SECURITY,
+                        FAIL,
+                        TIMEOUT,
+                        ERROR -> displayPaymentErrorDialog(status)
                         else -> {
                             displaySnackbar(R.string.error_operation_failed, Snackbar.LENGTH_LONG)
                         }
@@ -125,7 +124,15 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
         }
     }
 
-    override fun onSupportNavigateUp() = finish().let { true }
+    override fun onSupportNavigateUp(): Boolean {
+        tagManager.sendCancelPaiement()
+        return finish().let { true }
+    }
+
+    override fun onBackPressed() {
+        tagManager.sendCancelPaiement()
+        super.onBackPressed()
+    }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.checkout_menu, menu)
@@ -190,7 +197,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
         return validationResult.value && paymentCardResult.value
     }
 
-    private fun displayPaymentErrorDialog(status: PaymentStatus) {
+    private fun displayPaymentErrorDialog(status: CBPaymentStatus) {
         dialog = AlertDialogHelper(this)
                 .setTitle(getPaymentDialogTitle(status))
                 .setMessage(getPaymentDialogMessage(status))
@@ -198,7 +205,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
                 .show()
     }
 
-    private fun getPaymentDialogTitle(status: PaymentStatus): Int {
+    private fun getPaymentDialogTitle(status: CBPaymentStatus): Int {
         return when (status) {
             FAIL_SECURITY -> R.string.payment_error_dialog_title_ko_security
             FAIL -> R.string.payment_error_dialog_title_ko
@@ -208,7 +215,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
         }
     }
 
-    private fun getPaymentDialogMessage(status: PaymentStatus): Int {
+    private fun getPaymentDialogMessage(status: CBPaymentStatus): Int {
         return when (status) {
             FAIL_SECURITY -> R.string.payment_error_dialog_desc_ko_security
             FAIL -> R.string.payment_error_dialog_desc_ko

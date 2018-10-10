@@ -10,7 +10,7 @@
         android:id="@id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="@dimen/toolbar_shopping_cart_summary_height"
-        android:layout_marginStart="@dimen/value_16dp"
+        android:paddingStart="@dimen/value_16dp"
         app:navigationIcon="@drawable/ic_logo_intermarche">
 
         <LinearLayout

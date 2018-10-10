@@ -5,11 +5,12 @@ import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.MandatoryUpdateDialog
 import com.intermarche.moninter.utils.injector
 import timber.log.Timber
 import javax.inject.Inject
 
-class LinkDispatcherActivity : BaseActivity() {
+class LinkDispatcherActivity : BaseActivity(), MandatoryUpdateDialog.Delegate {
 
     @Inject lateinit var userStoresManager: UserStoresManager
     @Inject lateinit var shopRepository: ShopRepository
@@ -34,5 +35,18 @@ class LinkDispatcherActivity : BaseActivity() {
         } finally {
             finish()
         }
+    }
+
+
+    /* *************************** */
+    /*  Mandatory Update Delegate  */
+    /* *************************** */
+
+    override fun onUpdate(url: String) {
+        startActivity(createIntent(url))
+    }
+
+    override fun onCancel() {
+        finish()
     }
 }

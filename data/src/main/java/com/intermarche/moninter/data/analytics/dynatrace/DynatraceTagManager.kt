@@ -1,11 +1,14 @@
 package com.intermarche.moninter.data.analytics.dynatrace
 
+import com.intermarche.moninter.data.analytics.TagError
 import com.intermarche.moninter.data.analytics.dynatrace.DynatraceActionName.CHECKOUT
 import com.intermarche.moninter.data.analytics.dynatrace.DynatraceActionName.CHECKOUT_PAYMENT
 import com.intermarche.moninter.data.analytics.dynatrace.DynatraceActionName.CHECKOUT_PAYMENT_CB
 import com.intermarche.moninter.data.analytics.dynatrace.DynatraceActionName.CHECKOUT_RECAP
 import com.intermarche.moninter.data.analytics.dynatrace.DynatraceActionName.CHECKOUT_TIME_SLOT
 import com.intermarche.moninter.data.analytics.dynatrace.DynatraceActionName.ORDER_RECAP
+import com.intermarche.moninter.data.analytics.dynatrace.DynatraceActionName.DISPLAY_PRODUCTS_BY_CATEGORY
+import com.intermarche.moninter.data.analytics.dynatrace.DynatraceActionName.DISPLAY_PRODUCTS_BY_SEARCH
 
 class DynatraceTagManager(private val sender: DynatraceActionSender) {
 
@@ -35,6 +38,19 @@ class DynatraceTagManager(private val sender: DynatraceActionSender) {
     fun launchOrderRecap() = sender.enterAction(ORDER_RECAP.actionName)
     fun finishOrderRecap() = sender.leaveAction(ORDER_RECAP.actionName)
 
+    fun launchDisplayProductsBySearch() = sender.enterAction(DISPLAY_PRODUCTS_BY_SEARCH.actionName)
+    fun finishDisplayProductsBySearch() = sender.leaveAction(DISPLAY_PRODUCTS_BY_SEARCH.actionName)
+    fun cancelDisplayProductsBySearch(throwable: Throwable?) = throwable?.let { sender.cancelActionWithError(DISPLAY_PRODUCTS_BY_SEARCH.actionName, it.toString(), it) }
+            ?: sender.abortAction(DISPLAY_PRODUCTS_BY_SEARCH.actionName)
+
+    fun reportErrorDisplayProductsBySearch(tagError: TagError) = sender.reportError(DISPLAY_PRODUCTS_BY_SEARCH.actionName, tagError.name)
+
+    fun launchDisplayProductsByCategory() = sender.enterAction(DISPLAY_PRODUCTS_BY_CATEGORY.actionName)
+    fun finishDisplayProductsByCategory() = sender.leaveAction(DISPLAY_PRODUCTS_BY_CATEGORY.actionName)
+    fun cancelDisplayProductsByCategory(throwable: Throwable?) = throwable?.let { sender.cancelActionWithError(DISPLAY_PRODUCTS_BY_CATEGORY.actionName, it.toString(), it) }
+            ?: sender.abortAction(DISPLAY_PRODUCTS_BY_CATEGORY.actionName)
+
+    fun reportErrorDisplayProductsByCategory(tagError: TagError) = sender.reportError(DISPLAY_PRODUCTS_BY_CATEGORY.actionName, tagError.name)
 }
 
 enum class DynatraceActionName(val actionName: String) {
@@ -43,7 +59,9 @@ enum class DynatraceActionName(val actionName: String) {
     CHECKOUT_RECAP("CHECKOUT_RECAP"),
     CHECKOUT_PAYMENT("CHECKOUT_PAYMENT"),
     CHECKOUT_PAYMENT_CB("CHECKOUT_PAYMENT_CB"),
-    ORDER_RECAP("ORDER_RECAP")
+    ORDER_RECAP("ORDER_RECAP"),
+    DISPLAY_PRODUCTS_BY_SEARCH("PRODUCT_SEARCH"),
+    DISPLAY_PRODUCTS_BY_CATEGORY("PRODUCT_TREE")
 
 }
 

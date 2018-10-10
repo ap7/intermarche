@@ -108,6 +108,8 @@ class ProductUniversesActivity : NavigableActivity(R.layout.product_universes_ac
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ isAvailable -> searchView.apply { if (isAvailable) show() else go() } },
                            { error -> Timber.w(error) })
+
+        tagManager.sendStartDisplayProductsByCategory()
     }
 
 

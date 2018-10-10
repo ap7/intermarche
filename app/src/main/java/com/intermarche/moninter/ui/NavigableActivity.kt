@@ -52,7 +52,10 @@ abstract class NavigableActivity(private val layoutId: Int,
 
     override fun onTabSelected(tab: Tab) {
         sendNavigationTag(tab.position)
-        if (type.index != tab.position) goToTab(tab)
+        if (type.index != tab.position) {
+            if (type.index == Type.SHELVES.index) tagManager.sendCancelDisplayProductsByCategory()
+            goToTab(tab)
+        }
     }
 
     override fun onTabReselected(tab: Tab) {

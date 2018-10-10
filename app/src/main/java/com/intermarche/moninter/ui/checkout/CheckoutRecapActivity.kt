@@ -6,7 +6,6 @@ import android.support.design.widget.Snackbar
 import android.support.v7.app.AlertDialog
 import android.view.Menu
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
@@ -35,7 +34,6 @@ class CheckoutRecapActivity : CheckoutFlowActivity(R.layout.checkout_recap_activ
     private val disposable = CompositeDisposable()
 
     @Inject override lateinit var viewModel: CheckoutViewModel
-    @Inject lateinit var tagManager: TagManager
 
     /* ******************* */
     /*      Lifecycle      */
@@ -66,7 +64,15 @@ class CheckoutRecapActivity : CheckoutFlowActivity(R.layout.checkout_recap_activ
         super.onPause()
     }
 
-    override fun onSupportNavigateUp() = finish().let { true }
+    override fun onSupportNavigateUp(): Boolean {
+        tagManager.sendCancelValidationCheckout()
+        return finish().let { true }
+    }
+
+    override fun onBackPressed() {
+        tagManager.sendCancelValidationCheckout()
+        super.onBackPressed()
+    }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.checkout_menu, menu)
@@ -106,6 +112,7 @@ class CheckoutRecapActivity : CheckoutFlowActivity(R.layout.checkout_recap_activ
     }
 
     private fun goToPayment() {
+        tagManager.sendGoToPayment()
         goTo(PaymentActivity.createIntent(this), PAYMENT_REQUEST_CODE)
     }
 

@@ -20,7 +20,6 @@ import javax.inject.Inject
 
 class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
     @Inject override lateinit var viewModel: CheckoutViewModel
-    @Inject lateinit var tagManager: TagManager
 
     companion object {
         fun createIntent(source: Context) = source.intentFor<OrderRecapActivity>()
@@ -44,6 +43,7 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
     override fun injectAndInit(savedInstanceState: Bundle?) {
         injector.checkoutComponent().inject(this)
         supportActionBar?.setDisplayShowTitleEnabled(false)
+        tagManager.openOrderSummary()
         viewModel.orderSummary()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
@@ -94,6 +94,7 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
     private fun gotToHomeActivity() {
         viewModel.tearDown()
         injector.releaseCheckoutComponent()
+        tagManager.closeOrderSummary()
         goTo(HomeActivity.createIntent(this).apply { addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP) })
     }
 }

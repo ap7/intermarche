@@ -41,6 +41,18 @@ class DynatraceActionSender {
 
     }
 
+    /**
+     * Cancel the action withError
+     */
+    fun cancelActionWithError(actionName: String, errorTrace: String, errorCode: Int = 0) {
+        currentActionList[actionName]?.let { action ->
+            action.reportError(errorTrace, errorCode)
+            action.leaveAction()
+            currentActionList.remove(actionName)
+        }
+
+    }
+
 
     /**
      * abort Action

@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.MenuItem
 import android.view.ViewGroup
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.di.DaggerComponentInjector
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
@@ -12,12 +13,15 @@ import com.intermarche.moninter.ui.shared.views.FooterCartView
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import timber.log.Timber
+import javax.inject.Inject
 
 abstract class CheckoutFlowActivity(layoutId: Int) : BaseActivity(layoutId) {
 
     abstract var viewModel: CheckoutViewModel
 
     protected var footerView: FooterCartView? = null
+
+    @Inject lateinit var tagManager: TagManager
 
     companion object {
         const val LEAVE_FLOW_RESULT_CODE = 700
@@ -67,6 +71,7 @@ abstract class CheckoutFlowActivity(layoutId: Int) : BaseActivity(layoutId) {
         viewModel.tearDown()
         injector.releaseCheckoutComponent()
         setResult(resultCode)
+        tagManager.sendLeaveCheckout()
         finish()
     }
 

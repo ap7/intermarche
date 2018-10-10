@@ -2,8 +2,15 @@ package com.intermarche.moninter.data.analytics
 
 import com.intermarche.moninter.data.analytics.atinternet.AtTagManager
 import com.intermarche.moninter.data.analytics.batch.BatchTagManager
+import com.intermarche.moninter.data.analytics.dynatrace.DynatraceErrorName
 import com.intermarche.moninter.data.analytics.dynatrace.DynatraceTagManager
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.checkout.CBPaymentStatus
+import com.intermarche.moninter.domain.checkout.CBPaymentStatus.CANCEL
+import com.intermarche.moninter.domain.checkout.CBPaymentStatus.ERROR
+import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL
+import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL_SECURITY
+import com.intermarche.moninter.domain.checkout.CBPaymentStatus.TIMEOUT
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query.Filter
@@ -187,11 +194,39 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
 
     fun sendPlaceOrder(pickedDeliveryMethod: DeliveryMethod?) {
         // TODO check why this tag was never used
+        withDynatrace {
+            finishCheckoutPayment()
+        }
     }
 
     fun sendPlaceOrderWithPayment() {
         withAT { placeOrderWithPayment() }
+        withDynatrace {
+            finishCheckoutPayment()
+            launchCheckoutPaymentCB()
+        }
     }
+
+    fun sendOrderWithPaymentConfirmed() {
+        withDynatrace {
+            finishCheckoutPaymentCB()
+
+        }
+    }
+
+    fun sendPaymentCBFail(errorType: CBPaymentStatus) {
+        withDynatrace {
+            when (errorType) {
+                CANCEL -> errorCheckoutPaymentCB(DynatraceErrorName.PAYMENT_CANCELLED)
+                FAIL -> errorCheckoutPaymentCB(DynatraceErrorName.KO_ERROR)
+                FAIL_SECURITY -> errorCheckoutPaymentCB(DynatraceErrorName.KO_SECURITY_ERROR)
+                TIMEOUT -> errorCheckoutPaymentCB(DynatraceErrorName.TIMEOUT_ERROR)
+                ERROR -> errorCheckoutPaymentCB(DynatraceErrorName.UNKNOWN_ERROR)
+                else -> errorCheckoutPaymentCB(DynatraceErrorName.UNKNOWN_ERROR)
+            }
+        }
+    }
+
 
     fun sendSavedBillingAddress() = withBatch { saveBillingAddress() }
 
@@ -261,9 +296,6 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
             val hasSubstitutableItem = cartItems.any { it.acceptsSubstitution }
             enterCheckout(price, totalQuantityProducts, itemCount, hasSubstitutableItem, cartItems)
         }
-        withDynatrace {
-            finishCheckout() //TODO change position of this tag, this is just for an example
-        }
     }
 
     fun sendShowTimeSlotsFromCheckout(deliveryMethod: DeliveryMethod) = withAT { showTimeSlots(deliveryMethod) }
@@ -282,19 +314,66 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
         itineraryToStore(storeId)
     }
 
-    fun sendErrorLaunchCheckout(throwable: Throwable) = withDynatrace {
-        cancelCheckout(throwable)
+    fun sendErrorLaunchCheckout(errorType: TagErrors, throwable: Throwable) = withDynatrace {
+        withDynatrace {
+            cancelCheckout(errorType.name, throwable)
+            cancelCheckoutTimeSlot(errorType.name, throwable)
+        }
+
     }
 
     fun sendTimeSlotChosen() {
         withDynatrace {
             finishCheckoutTimeSlot()
+            launchCheckoutRecap()
         }
     }
 
     fun sendCancelTimeSlot() {
         withDynatrace {
             cancelCheckoutTimeSlot()
+            abortCheckout()
+        }
+    }
+
+    fun sendCancelValidationCheckout() {
+        withDynatrace {
+            cancelCheckoutRecap()
+        }
+    }
+
+    fun sendLeaveCheckout() {
+        withDynatrace {
+            cancelCheckoutRecap()
+            cancelCheckoutPayment()
+            abortCheckout()
+        }
+    }
+
+    fun sendGoToPayment() {
+        withDynatrace {
+            finishCheckoutRecap()
+            launchCheckoutPayment()
+        }
+    }
+
+    fun sendCancelPaiement() {
+        withDynatrace {
+            cancelCheckoutPayment()
+        }
+    }
+
+
+    fun closeOrderSummary() {
+        withDynatrace {
+            finishOrderRecap()
+            finishCheckout()
+        }
+    }
+
+    fun openOrderSummary() {
+        withDynatrace {
+            launchOrderRecap()
         }
     }
 }

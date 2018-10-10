@@ -11,14 +11,15 @@ import android.webkit.WebViewClient
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.checkout.CBPaymentStatus.CANCEL
+import com.intermarche.moninter.domain.checkout.CBPaymentStatus.ERROR
+import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL
+import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL_SECURITY
+import com.intermarche.moninter.domain.checkout.CBPaymentStatus.SUCCESS
+import com.intermarche.moninter.domain.checkout.CBPaymentStatus.TIMEOUT
 import com.intermarche.moninter.domain.checkout.OrderRecap
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
-import com.intermarche.moninter.ui.checkout.payment.PaymentStatus.ERROR
-import com.intermarche.moninter.ui.checkout.payment.PaymentStatus.FAIL
-import com.intermarche.moninter.ui.checkout.payment.PaymentStatus.FAIL_SECURITY
-import com.intermarche.moninter.ui.checkout.payment.PaymentStatus.SUCCESS
-import com.intermarche.moninter.ui.checkout.payment.PaymentStatus.TIMEOUT
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.injector
@@ -57,26 +58,32 @@ class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_act
                 when {
                     request.url.isPaymentUrl() -> {
                         viewModel.orderRecap = OrderRecap(request.url.getQueryParameter(ORDER_ID_QUERY_PARAM), cartItemsSnap.toList())
+                        tagManager.sendOrderWithPaymentConfirmed()
                         setResult(Activity.RESULT_OK, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, SUCCESS) })
                         finish()
                     }
                     request.url.isCancelUrl() -> {
+                        tagManager.sendPaymentCBFail(CANCEL)
                         setResult(Activity.RESULT_CANCELED)
                         finish()
                     }
                     request.url.isPaymentFailUrl() -> {
+                        tagManager.sendPaymentCBFail(FAIL)
                         setResult(Activity.RESULT_OK, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, FAIL) })
                         finish()
                     }
                     request.url.isPaymentFailSecurityUrl() -> {
+                        tagManager.sendPaymentCBFail(FAIL_SECURITY)
                         setResult(Activity.RESULT_OK, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, FAIL_SECURITY) })
                         finish()
                     }
                     request.url.isPaymentTimeoutUrl() -> {
+                        tagManager.sendPaymentCBFail(TIMEOUT)
                         setResult(Activity.RESULT_OK, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, TIMEOUT) })
                         finish()
                     }
                     request.url.isPaymentErrorUrl() -> {
+                        tagManager.sendPaymentCBFail(ERROR)
                         setResult(Activity.RESULT_OK, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, ERROR) })
                         finish()
                     }
@@ -107,15 +114,6 @@ class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_act
     private fun Uri.isPaymentFailSecurityUrl() = this.toString().contains(BuildConfig.PAYMENT_FAIL_SECURITY_PATH, true)
     private fun Uri.isPaymentTimeoutUrl() = this.toString().contains(BuildConfig.PAYMENT_TIMEOUT_PATH, true)
     private fun Uri.isPaymentErrorUrl() = this.toString().contains(BuildConfig.PAYMENT_ERROR_PATH, true)
-}
-
-enum class PaymentStatus {
-    SUCCESS,
-    CANCEL,
-    FAIL,
-    FAIL_SECURITY,
-    TIMEOUT,
-    ERROR
 }
 
 private const val ORDER_ID_QUERY_PARAM = "NumeroCommande"

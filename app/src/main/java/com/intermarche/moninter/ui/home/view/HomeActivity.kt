@@ -81,7 +81,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
     private val shopsViewManager by lazy {
         ShopsViewManager(findViewById<View>(R.id.home_shops),
-                         { shop -> goTo(ShopActivity.createIntent(this@HomeActivity, shop.shopId, shop.imageUrl?:"")) },
+                         { shop -> goTo(ShopActivity.createIntent(this@HomeActivity, shop.shopId, shop.imageUrl)) },
                          { viewModel.retryShopsLoad() },
                          { displaySnackbar(messageResId = R.string.refresh_data_failed) }
         )

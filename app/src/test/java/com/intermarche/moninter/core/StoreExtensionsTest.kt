@@ -15,13 +15,12 @@ import com.intermarche.moninter.domain.store.Store.OpeningDay
 import com.intermarche.moninter.domain.store.Store.TimeSlot
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.store.Data
-import com.intermarche.moninter.ui.store.getLatestOpeningHour
-import com.intermarche.moninter.ui.store.getOpeningHoursMsg
+import com.intermarche.moninter.ui.store.getLatestTimeSlot
+import com.intermarche.moninter.ui.store.getOpeningHoursText
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.deepMock
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
-import com.intermarche.moninter.utils.toEpochMilli
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -36,16 +35,12 @@ import org.threeten.bp.LocalDateTime
 import org.threeten.bp.LocalTime
 import org.threeten.bp.Month
 import org.threeten.bp.ZonedDateTime
-import java.text.SimpleDateFormat
-import java.util.Calendar
-import java.util.Locale
 
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class)
 class StoreExtensionsTest {
 
-    private val dateFormatter = SimpleDateFormat("EEEE HH:mm dd/MM/yyyy", Locale.ENGLISH)
     private val context: Context
         get() = RuntimeEnvironment.application
 
@@ -200,11 +195,11 @@ class StoreExtensionsTest {
     @Test
     fun should_display_closed_msg() {
         //given
-        val now = Calendar.getInstance().apply { time = dateFormatter.parse("Tuesday 20:27 22/08/2017") }
+        val now = ZonedDateTime.of(2017, 8, 22, 20, 27, 0, 0, ZONE_ID_PARIS)
         val store = mock<Store>()
         given(store.openingDays).willReturn(listOf(OpeningDay(TUESDAY, listOf(TimeSlot(_9_00, _20_00)))))
         //when
-        val message = store.openingDays.getOpeningHoursMsg(context, now.timeInMillis)
+        val message = store.openingDays.getOpeningHoursText(context, now)
         //then
         Truth.assertThat(message).isEqualTo(context.getString(R.string.store_locator_cell_closed_msg))
     }
@@ -212,10 +207,10 @@ class StoreExtensionsTest {
     @Test
     fun should_display_closed_msg_when_no_closing_time_found() {
         //given
-        val now = Calendar.getInstance().apply { time = dateFormatter.parse("Tuesday 20:27 22/08/2017") }
+        val now = ZonedDateTime.of(2017, 8, 22, 20, 27, 0, 0, ZONE_ID_PARIS)
         val store = mock<Store>()
         //when
-        val message = store.openingDays.getOpeningHoursMsg(context, now.timeInMillis)
+        val message = store.openingDays.getOpeningHoursText(context, now)
         //then
         Truth.assertThat(message).isEqualTo(context.getString(R.string.store_locator_cell_closed_msg))
     }
@@ -227,7 +222,7 @@ class StoreExtensionsTest {
         val store = mock<Store>()
         given(store.openingDays).willReturn(listOf(OpeningDay(TUESDAY, mutableListOf(TimeSlot(LocalTime.of(9, 0), LocalTime.of(20, 0))))))
         //when
-        val message = store.openingDays.getOpeningHoursMsg(context, now.toEpochMilli())
+        val message = store.openingDays.getOpeningHoursText(context, now)
         //then
         Truth.assertThat(message).isEqualTo(context.getString(R.string.store_locator_cell_open_till_msg, _20_00))
     }
@@ -256,7 +251,7 @@ class StoreExtensionsTest {
                           eCommerceServices = emptyList())
 
         val now = ZonedDateTime.of(LocalDateTime.of(2017, Month.DECEMBER, 21, 8, 0), ZONE_ID_PARIS)
-        Truth.assertThat(store.openingDays.getLatestOpeningHour(now.dayOfWeek)).isNull()
+        Truth.assertThat(store.openingDays.getLatestTimeSlot(now.dayOfWeek)).isNull()
     }
 
     @Test
@@ -284,7 +279,7 @@ class StoreExtensionsTest {
                           eCommerceServices = emptyList())
 
         val now = ZonedDateTime.of(LocalDateTime.of(2017, Month.DECEMBER, 21, 10, 0), ZONE_ID_PARIS)
-        Truth.assertThat(store.openingDays.getLatestOpeningHour(now.dayOfWeek)).isNull()
+        Truth.assertThat(store.openingDays.getLatestTimeSlot(now.dayOfWeek)).isNull()
     }
 
     @Test

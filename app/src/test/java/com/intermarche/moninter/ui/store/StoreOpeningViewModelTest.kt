@@ -11,10 +11,12 @@ import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import org.junit.Test
+import org.threeten.bp.Clock
 import org.threeten.bp.DayOfWeek
 import org.threeten.bp.DayOfWeek.TUESDAY
 import org.threeten.bp.DayOfWeek.WEDNESDAY
 import org.threeten.bp.LocalTime
+import org.threeten.bp.ZoneId
 import org.threeten.bp.ZonedDateTime
 
 class StoreOpeningViewModelTest {
@@ -36,14 +38,18 @@ class StoreOpeningViewModelTest {
     @Test
     fun should_get_open_message_from_context_when_opening_exist_and_is_opened() {
         // Given
-        val openingHour = LocalTime.now(ZONE_ID_PARIS).minusHours(1)
-        val closingHour = LocalTime.now(ZONE_ID_PARIS).plusHours(1)
-        val storeOpening = listOf(OpeningDay(DayOfWeek.from(ZonedDateTime.now()), listOf(TimeSlot(openingHour, closingHour))))
+        val dateTime = ZonedDateTime.of(2017, 3, 1, 14, 30, 0, 0, ZONE_ID_PARIS)
+
+        val openingHour = dateTime.toLocalTime().minusHours(1)
+        val closingHour = dateTime.toLocalTime().plusHours(1)
+        val storeOpening = listOf(OpeningDay(DayOfWeek.from(dateTime), listOf(TimeSlot(openingHour, closingHour))))
 
         given(context.getString(eq(R.string.store_locator_cell_open_till_msg), any())).willReturn("Open now sentence")
 
+        val clock = Clock.fixed(dateTime.toInstant(), ZoneId.of("Europe/Paris"))
+
         // When
-        val viewModel = StoreOpeningViewModel(storeOpening)
+        val viewModel = StoreOpeningViewModel(storeOpening, clock)
 
 
         // Then
@@ -54,20 +60,67 @@ class StoreOpeningViewModelTest {
     @Test
     fun should_get_closed_message_from_context_when_opening_exist_and_is_closed() {
         // Given
-        val openingHour = LocalTime.now(ZONE_ID_PARIS).minusHours(2)
-        val closingHour = LocalTime.now(ZONE_ID_PARIS).minusHours(1)
-        val storeOpening = listOf(OpeningDay(DayOfWeek.from(ZonedDateTime.now()), listOf(TimeSlot(openingHour, closingHour))))
+        val dateTime = ZonedDateTime.of(2017, 3, 1, 14, 30, 0, 0, ZONE_ID_PARIS)
+
+        val openingHour = dateTime.toLocalTime().minusHours(2)
+        val closingHour = dateTime.toLocalTime().minusHours(1)
+        val storeOpening = listOf(OpeningDay(DayOfWeek.from(dateTime), listOf(TimeSlot(openingHour, closingHour))))
 
         given(context.getString(eq(R.string.store_locator_cell_closed_msg))).willReturn("Closed now sentence")
 
+        val clock = Clock.fixed(dateTime.toInstant(), ZoneId.of("Europe/Paris"))
         // When
-        val viewModel = StoreOpeningViewModel(storeOpening)
+        val viewModel = StoreOpeningViewModel(storeOpening, clock)
 
 
         // Then
         assertThat(viewModel.isShown).isTrue()
         assertThat(viewModel.getCurrentOpenings(context)).isEqualTo("Closed now sentence")
     }
+
+    @Test
+    fun should_store_be_open_when_closing_time_after_midnight() {
+        // Given
+        val dateTime = ZonedDateTime.of(2017, 3, 1, 23, 30, 0, 0, ZONE_ID_PARIS)
+
+        val openingHour = dateTime.toLocalTime().minusHours(1)
+        val closingHour = dateTime.toLocalTime().plusHours(1)
+        val storeOpening = listOf(OpeningDay(DayOfWeek.from(dateTime), listOf(TimeSlot(openingHour, closingHour))))
+
+        given(context.getString(eq(R.string.store_locator_cell_open_till_msg), any())).willReturn("Open now sentence")
+
+        val clock = Clock.fixed(dateTime.toInstant(), ZoneId.of("Europe/Paris"))
+
+        // When
+        val viewModel = StoreOpeningViewModel(storeOpening, clock)
+
+        // Then
+        assertThat(viewModel.isShown).isTrue()
+        assertThat(viewModel.getCurrentOpenings(context)).isEqualTo("Open now sentence")
+    }
+
+
+    @Test
+    fun should_store_be_closed_when_closing_time_after_midnight() {
+        // Given
+        val dateTime = ZonedDateTime.of(2017, 3, 1, 23, 30, 0, 0, ZONE_ID_PARIS)
+
+        val openingHour = dateTime.toLocalTime().minusHours(1)
+        val closingHour = dateTime.toLocalTime().plusHours(1)
+        val storeOpening = listOf(OpeningDay(DayOfWeek.from(dateTime), listOf(TimeSlot(openingHour, closingHour))))
+
+        given(context.getString(eq(R.string.store_locator_cell_open_till_msg), any())).willReturn("Open now sentence")
+
+        val clock = Clock.fixed(dateTime.toInstant(), ZoneId.of("Europe/Paris"))
+
+        // When
+        val viewModel = StoreOpeningViewModel(storeOpening, clock)
+
+        // Then
+        assertThat(viewModel.isShown).isTrue()
+        assertThat(viewModel.getCurrentOpenings(context)).isEqualTo("Open now sentence")
+    }
+
 
 
     @Test

@@ -40,6 +40,7 @@ import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnit
 import org.mockito.junit.MockitoJUnitRunner
 import org.mockito.junit.MockitoRule
+import org.threeten.bp.LocalDate
 
 @RunWith(MockitoJUnitRunner::class)
 class LoyaltyFlowViewModelTest {
@@ -71,7 +72,7 @@ class LoyaltyFlowViewModelTest {
         ItmSchedulers.initForTests()
         userProfile = IntermarcheUserProfile(localPreferences, onlinePreferences)
         verifyLoyaltyCardUseCase = mock()
-        form = FullFormModel(null, listOf(), listOf(), listOf())
+        form = FullFormModel(null, listOf(), listOf())
         given(userProfile.getAccount()).willReturn(account)
         viewModel = LoyaltyFlowViewModel(mockedAccountService,
                                          verifyLoyaltyCardUseCase,
@@ -108,7 +109,7 @@ class LoyaltyFlowViewModelTest {
         // Given
         given(onlinePreferences.getAccount()).willReturn(onlineAccount)
         given(onlinePreferences.getLoyaltyStore()).willReturn(store)
-        val formModel = FullFormModel(null, listOf(), listOf(), listOf())
+        val formModel = FullFormModel(null, listOf(), listOf())
         val loyaltyStore = viewModel.observeLoyaltyStore().test()
 
         // When
@@ -233,7 +234,7 @@ class LoyaltyFlowViewModelTest {
 private fun FullFormModel.configure(loyaltyCardNumber: String? = "1234567890123456789",
                                     firstName: String? = "first name",
                                     lastName: String? = "last name",
-                                    birthDate: String? = "11/11/1970") = let {
+                                    birthDate: LocalDate? = LocalDate.of(11, 11,1970)) = let {
     this.loyaltyCardNumber = loyaltyCardNumber
     this.firstName = firstName
     this.lastName = lastName

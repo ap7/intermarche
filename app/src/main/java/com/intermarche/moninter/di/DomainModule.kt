@@ -3,6 +3,8 @@ package com.intermarche.moninter.di
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.account.GetOptInsUseCase
+import com.intermarche.moninter.domain.account.NewsletterService
 import com.intermarche.moninter.domain.account.SubmitSmsOptinAndPhoneInteractor
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.account.SyncAccountService
@@ -115,9 +117,19 @@ class DomainModule {
     }
 
     @Provides
+    @Singleton
+    fun provideGetOptInsUseCase(accountService: AccountService,
+                                newsletterService: NewsletterService,
+                                onlinePreferences: OnlinePreferences): GetOptInsUseCase {
+        return GetOptInsUseCase(accountService, newsletterService, onlinePreferences)
+    }
+
+    @Provides
+    @Singleton
     fun provideUpdateOptInsUseCase(accountService: AccountService,
+                                   newsletterService: NewsletterService,
                                    onlinePreferences: OnlinePreferences): UpdateOptInsUseCase {
-        return UpdateOptInsUseCase(accountService, onlinePreferences)
+        return UpdateOptInsUseCase(accountService, newsletterService, onlinePreferences)
     }
 
     @Provides

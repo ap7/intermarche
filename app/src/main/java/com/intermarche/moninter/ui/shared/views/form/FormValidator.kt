@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.shared.views.form
 
 import android.view.View
 import android.view.ViewGroup
+import com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
 import com.intermarche.moninter.ui.shared.views.OptionalSpinner
 import com.intermarche.moninter.utils.forEachChild
 
@@ -11,12 +12,13 @@ class FormValidator {
 
     fun validateForm(): Boolean {
         var fieldInError: View? = null
-        fields.forEach { field ->
-            if (!validateField(field) && fieldInError == null) {
-                if (field.hasFocus()) field.view.clearFocus()
-                fieldInError = field.view
-            }
-        }
+        fields.filter { it.view.isEnabled }
+                .forEach { field ->
+                    if (!validateField(field) && fieldInError == null) {
+                        if (field.hasFocus()) field.view.clearFocus()
+                        fieldInError = field.view
+                    }
+                }
         fieldInError?.requestFocus()
         return fieldInError == null
     }
@@ -49,12 +51,10 @@ class FormValidator {
                         }
                     }
                 }
-                is FormRadioGroupLayout -> {
+                is BooleanRadioGroup -> {
                     acc.add(childView)
-                    childView.radioGroup.addOnOptionChangeListener { _, value ->
-                        if (validateField(childView)) {
-                            childView.error = null
-                        }
+                    childView.addOnOptionChangeListener { _ ->
+                        validateField(childView)
                     }
                 }
                 is OptionalSpinner -> {

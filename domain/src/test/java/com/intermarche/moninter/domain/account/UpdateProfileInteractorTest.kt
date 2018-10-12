@@ -15,6 +15,7 @@ import org.mockito.Mock
 import org.mockito.Mockito.never
 import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
+import org.threeten.bp.LocalDate
 
 @RunWith(MockitoJUnitRunner::class)
 class UpdateProfileInteractorTest {
@@ -41,7 +42,7 @@ class UpdateProfileInteractorTest {
                                        firstName = "firstName",
                                        phone = "PHONE",
                                        cellPhone = "CELLPHONE",
-                                       birthDate = "2018-01-01",
+                                       birthDate = LocalDate.of(2018, 1, 1),
                                        companyName = "myCompany",
                                        siren = "mySiren").test()
 
@@ -51,7 +52,7 @@ class UpdateProfileInteractorTest {
 
         verify(accountService).updateAccount(eq(Data.authProfile.accountId), argThat {
             it.firstName == "firstName" && it.lastName == "lastName" && it.phone == "PHONE" && it.cellPhone == "CELLPHONE"
-                    && it.birthDate == "2018-01-01"
+                    && it.birthDate == "01/01/2018"
                     && it.corporation.let { it != null && it.companyName == "myCompany" && it.siren == "mySiren" }
         })
     }
@@ -69,7 +70,7 @@ class UpdateProfileInteractorTest {
                                        firstName = "firstName",
                                        phone = "PHONE",
                                        cellPhone = "CELLPHONE",
-                                       birthDate = "2018-01-01",
+                                       birthDate = LocalDate.of(2018, 1, 1),
                                        companyName = null,
                                        siren = null).test()
 
@@ -79,7 +80,7 @@ class UpdateProfileInteractorTest {
 
         verify(accountService).updateAccount(eq(Data.authProfile.accountId), argThat {
             it.firstName == "firstName" && it.lastName == "lastName" && it.phone == "PHONE" && it.cellPhone == "CELLPHONE"
-                    && it.birthDate == "2018-01-01"
+                    && it.birthDate == "01/01/2018"
                     && it.corporation == null
         })
     }
@@ -95,7 +96,7 @@ class UpdateProfileInteractorTest {
                                        firstName = "anotherFirstName", // Different from account data
                                        phone = "PHONE",
                                        cellPhone = "CELLPHONE",
-                                       birthDate = "2018-01-01",
+                                       birthDate = LocalDate.of(2018, 1, 1),
                                        companyName = null,
                                        siren = null).test()
 
@@ -117,7 +118,7 @@ class UpdateProfileInteractorTest {
                                        firstName = "anotherFirstName", // Different from account data
                                        phone = "PHONE",
                                        cellPhone = "CELLPHONE",
-                                       birthDate = "2018-01-01",
+                                       birthDate = LocalDate.of(2018, 1, 1),
                                        companyName = null,
                                        siren = null,
                                        removeLoyaltyOnConflict = true).test()
@@ -125,7 +126,7 @@ class UpdateProfileInteractorTest {
         // Then
         verify(accountService).updateAccount(eq(Data.authProfile.accountId), argThat {
             it.firstName == "anotherFirstName" && it.lastName == "lastName" && it.phone == "PHONE" && it.cellPhone == "CELLPHONE"
-                    && it.birthDate == "2018-01-01"
+                    && it.birthDate == "01/01/2018"
                     && it.corporation == null
                     && it.loyaltyCardNumber == ""
         })

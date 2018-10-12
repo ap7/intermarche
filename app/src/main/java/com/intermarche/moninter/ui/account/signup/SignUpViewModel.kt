@@ -1,20 +1,51 @@
 package com.intermarche.moninter.ui.account.signup
 
+import android.databinding.ObservableBoolean
 import com.intermarche.moninter.data.network.account.management.NetworkAccountService.FieldValidationException
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.isMobilePhone
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.plusAssign
 import io.reactivex.Completable
 import io.reactivex.Maybe
+import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.internal.operators.completable.CompletableError
 
 
 class SignUpViewModel(private val accountService: AccountService,
                       private val storesManager: UserStoresManager,
-                      val form: FullFormModel,
-                      var shouldResetSignUpFlow: Boolean) {
+                      override val form: FullFormModel,
+                      var shouldResetSignUpFlow: Boolean) : FullFormViewModel {
+
+    interface Listener {
+        fun onAccountCreated()
+        fun onError(error: Throwable)
+    }
+
+    private val compositeDisposable = CompositeDisposable()
+
+    var listener: Listener? = null
+
+    override val shouldShowTOS = true
+
+    override val isLoading = ObservableBoolean()
+
+    override fun validateForm() {
+        if (!form.validator.validateForm()) {
+            return
+        }
+
+        compositeDisposable += createAccount()
+                .doOnSubscribe { isLoading.set(true) }
+                .doFinally { isLoading.set(false) }
+                .subscribeOn(ItmSchedulers.io())
+                .subscribe({ listener?.onAccountCreated() }, { listener?.onError(it) })
+    }
+
+    override val isCreation: Boolean = true
 
     fun observePreferredStore(): Maybe<Store> = storesManager.getStoreOrError()
             .toMaybe()
@@ -28,7 +59,8 @@ class SignUpViewModel(private val accountService: AccountService,
         return accountService.validateFields(account).onErrorResumeNext(this::handleError)
     }
 
-    fun createAccount(isMinimum: Boolean = false): Completable {
+    // TODO migrate to private when activity minds its business
+    internal fun createAccount(isMinimum: Boolean = false): Completable {
         val account = AccountRequestBuilder.createAccount {
             storeId = form.storeId
             driveStoreId = form.storeId //TODO when pdv pref becomes main pdv
@@ -61,10 +93,10 @@ class SignUpViewModel(private val accountService: AccountService,
             }
 
             optins {
-                mail = form.optinMail?.value ?: false
-                sms = form.optinSms?.value ?: false
-                email = form.optinEmail?.value ?: false
-                shareDetails = form.optinShareDetails?.value ?: false
+                mail = form.optinMail ?: false
+                sms = form.optinSms ?: false
+                email = form.optinEmail ?: false
+                shareDetails = form.optinShareDetails ?: false
             }
         }
         return accountService.createAccount(account).onErrorResumeNext(this::handleError)

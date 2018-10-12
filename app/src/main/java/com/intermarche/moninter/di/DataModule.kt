@@ -27,6 +27,9 @@ import com.intermarche.moninter.data.local.sqlite.Transaction
 import com.intermarche.moninter.data.local.sqlite.provideSQLiteMigrations
 import com.intermarche.moninter.data.local.sqlite.toRoomMigration
 import com.intermarche.moninter.data.local.store.user.SharedPrefUserLocalStoreRepository
+import com.intermarche.moninter.data.network.account.newsletter.LocalNewsletterOptionsStorage
+import com.intermarche.moninter.data.network.account.newsletter.NetworkNewsletterService
+import com.intermarche.moninter.data.network.account.newsletter.NewsletterApi
 import com.intermarche.moninter.data.network.discount.DiscountCodeApi
 import com.intermarche.moninter.data.network.discount.NetworkDiscountCodeRepository
 import com.intermarche.moninter.data.network.loyalty.LoyaltyApi
@@ -53,6 +56,7 @@ import com.intermarche.moninter.data.network.versioning.NetworkAppVersioningRepo
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.account.NewsletterService
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
@@ -294,6 +298,18 @@ class DataModule {
         return NetworkVoucherRepository(voucherApi, voucherCache, voucherStatusCache, catalinaEncrypter)
     }
 
+
+    @Provides
+    @Singleton
+    fun provideNewsletterLocalStorage(application: Application): LocalNewsletterOptionsStorage {
+        return LocalNewsletterOptionsStorage(application)
+    }
+
+    @Provides
+    @Singleton
+    fun provideNewsletterService(onlinePreferences: OnlinePreferences, newsletterApi: NewsletterApi, localStorage: LocalNewsletterOptionsStorage): NewsletterService {
+        return NetworkNewsletterService(onlinePreferences, newsletterApi, localStorage)
+    }
 
     /* ****************************************
      * Analytics

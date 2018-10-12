@@ -366,7 +366,7 @@ class LoyaltyViewModelTest {
     }
 
     /* ****************************************
-     * Other rules (loyalty store, refresh, ...)
+     * Other rules (loyalty store, initialize, ...)
      * ****************************************/
 
     @Test

@@ -513,13 +513,4 @@
         <item>1</item>
     </integer-array>
 
-    <string-array name="optins_label">
-        <item>Oui</item>
-        <item>Non</item>
-    </string-array>
-
-    <integer-array name="optins_code">
-        <item>1</item>
-        <item>2</item>
-    </integer-array>
 </resources>

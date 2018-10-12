@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.account
 
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.Country
-import com.intermarche.moninter.domain.account.Account.Country.Companion
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.auth.AuthProfile
@@ -24,16 +23,16 @@ object Data {
             gender = Gender(1, "Male"),
             firstName = "firstName",
             lastName = "lastName",
-            birthDate = "1970-01-01",
+            birthDate = LocalDate.of(1970, 1, 1),
             phone = "0100000000",
             cellPhone = "0600000000",
             address = null,
             optins = null,
             corporation = null,
             storeId = "storeId",
+            driveStoreId = "driveStoreId",
             isLoyaltyPending = false,
-            loyaltyCard = null,
-            driveStoreId = "driveStoreId"
+            loyaltyCard = null
     )
 
 
@@ -58,19 +57,19 @@ object Data {
             isPro = false,
             email = "email",
             password = "password",
-            address = BillingAddress("Address", "zipcode", "city", country, null, null, null),
-            birthDate = "birthdate",
-            cellPhone = "0600000000",
-            corporation = Account.Corporation("companyName", "siren"),
+            gender = gender,
             firstName = "firstName",
             lastName = "lastName",
-            gender = gender,
-            isLoyaltyPending = false,
-            loyaltyCard = Account.LoyaltyCard("cardNumber", "storeId"),
-            optins = Account.Optins(true, true, true, true),
+            birthDate = LocalDate.of(1970, 1, 1),
             phone = "0100000000",
+            cellPhone = "0600000000",
+            address = BillingAddress("Address", "zipcode", "city", country, null, null, null),
+            optins = Account.Optins(true, true, true, true),
+            corporation = Account.Corporation("companyName", "siren"),
             storeId = "storeId",
-            driveStoreId = "driveStoreId"
+            driveStoreId = "driveStoreId",
+            isLoyaltyPending = false,
+            loyaltyCard = Account.LoyaltyCard("cardNumber", "storeId")
     )
 
     val authProfile = AuthProfile("accessToken", "accountId")

@@ -3,10 +3,12 @@ package com.intermarche.moninter.ui.utils.databinding
 import android.databinding.BindingAdapter
 import android.support.design.widget.TextInputLayout
 import android.view.ViewGroup
+import com.intermarche.moninter.ui.shared.views.DateInputView
 import com.intermarche.moninter.ui.shared.views.OptionalSpinner
 import com.intermarche.moninter.ui.shared.views.form.Field
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
+import org.threeten.bp.LocalDate
 
 @BindingAdapter("validateWith")
 fun validateWith(view: ViewGroup, validator: FormValidator?) {
@@ -24,6 +26,11 @@ fun <T : Field<String>> setValidator(view: FormTextInputLayout, validator: T, va
 @BindingAdapter("fieldValidator")
 fun setValidator(view: OptionalSpinner, validator: Field<*>?) {
     view.validator = validator as Field<in Any>
+}
+
+@BindingAdapter("fieldValidator")
+fun setValidator(view: DateInputView, validator: Field<*>?) {
+    view.validator = validator as Field<LocalDate>
 }
 
 @BindingAdapter("errorRes")

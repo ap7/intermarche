@@ -2,9 +2,9 @@ package com.intermarche.moninter.ui
 
 import com.google.common.truth.Truth
 import com.intermarche.moninter.R
+import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.ui.shared.views.form.Field.SmsOptinField
-import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.utils.Either
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -17,25 +17,25 @@ class SmsOptinFieldTest {
 
     @Test
     fun should_sms_optin_for_unchecked_be_valid() {
-        Truth.assertThat(SmsOptinField("Oui", { FRANCE }, { "0101010101" }).validate("Non", true))
+        Truth.assertThat(SmsOptinField({ FRANCE }, { "0101010101" }).validate(false, true))
                 .isEqualTo(Either(true, 0))
     }
 
     @Test
     fun should_sms_optin_for_international_be_invalid() {
-        Truth.assertThat(SmsOptinField("Oui", { ANY_COUNTRY }, { "0606060606" }).validate("Oui", true))
+        Truth.assertThat(SmsOptinField({ ANY_COUNTRY }, { "0606060606" }).validate(true, true))
                 .isEqualTo(Either(false, R.string.signup_error_optin_sms))
     }
 
     @Test
     fun should_sms_optin_for_french_mobile_be_valid() {
-        Truth.assertThat(SmsOptinField("Oui", { FRANCE }, { "0606060606" }).validate("Oui", true))
+        Truth.assertThat(SmsOptinField({ FRANCE }, { "0606060606" }).validate(true, true))
                 .isEqualTo(Either(true, 0))
     }
 
     @Test
     fun should_sms_optin_for_french_not_mobile_be_invalid() {
-        Truth.assertThat(SmsOptinField("Oui", { FRANCE }, { "0101010101" }).validate("Oui", true))
+        Truth.assertThat(SmsOptinField({ FRANCE }, { "0101010101" }).validate(true, true))
                 .isEqualTo(Either(false, R.string.signup_error_optin_sms))
     }
 }

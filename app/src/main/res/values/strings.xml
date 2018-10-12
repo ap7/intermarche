@@ -1101,4 +1101,10 @@ VOTRE CARTE</item>
     </plurals>
     <string name="optional_spinner_content_desc">Choix de l\'attribut %1$s</string>
     <string name="optional_spinner_required_content_desc">Choix de l\'attribut %1$s (requis)</string>
+    <string name="full_form_optin_newsletter_options">Choisissez vos options pour votre newsletter</string>
+    <string name="full_form_optin_email_drive_news">- Actualités et offres Drive :</string>
+    <string name="full_form_optin_email_promo">- Promos Intermarché :</string>
+    <string name="full_form_optin_email_voucher">- Bons de réduction :</string>
+    <string name="account_preferences_warning_system_notifications_disabled">Les notifications sont désactivées dans vos préférénces système. Cliquez sur ce message pour accéder aux préférences.</string>
+    <string name="common_error_invalid_date">La date saisie n\'est pas valide !</string>
 </resources>

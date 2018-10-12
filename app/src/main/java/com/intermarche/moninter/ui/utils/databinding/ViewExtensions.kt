@@ -6,6 +6,7 @@ import android.support.annotation.ColorRes
 import android.support.v4.content.res.ResourcesCompat
 import android.view.MotionEvent
 import android.view.View
+import com.intermarche.moninter.utils.deepEnable
 import timber.log.Timber
 
 /**
@@ -44,7 +45,7 @@ fun blockTouchEvents(view: View, block: Boolean) {
     }
 }
 
-private object BlockAllTouchListener : View.OnTouchListener {
-    @SuppressLint("ClickableViewAccessibility")
-    override fun onTouch(v: View?, event: MotionEvent?): Boolean = true
+@BindingAdapter("enabled")
+fun enable(view: View, enable: Boolean) {
+    view.deepEnable(enable)
 }

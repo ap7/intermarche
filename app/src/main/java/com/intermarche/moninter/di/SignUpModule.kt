@@ -20,7 +20,6 @@ import com.intermarche.moninter.ui.account.management.AccountCredentialsViewMode
 import com.intermarche.moninter.ui.account.management.address.AccountAddressesViewModelFactory
 import com.intermarche.moninter.ui.account.management.profile.AccountProfileViewModelFactory
 import com.intermarche.moninter.ui.account.signup.FullFormModel
-import com.intermarche.moninter.ui.account.signup.OptinValue
 import com.intermarche.moninter.ui.account.signup.SignUpViewModel
 import dagger.Module
 import dagger.Provides
@@ -34,9 +33,8 @@ class SignUpModule {
     fun provideSignUpViewModel(accountService: AccountService,
                                storesManager: UserStoresManager,
                                countries: List<Country>,
-                               genders: List<Gender>,
-                               optinValues: List<OptinValue>): SignUpViewModel {
-        val form = FullFormModel(defaultCountry = france, countries = countries, genders = genders, optinValues = optinValues)
+                               genders: List<Gender>): SignUpViewModel {
+        val form = FullFormModel(defaultCountry = france, countries = countries, genders = genders)
         return SignUpViewModel(accountService, storesManager, form, true)
     }
 
@@ -51,9 +49,8 @@ class SignUpModule {
                                 countries: List<Country>,
                                 storesManager: UserStoresManager,
                                 genders: List<Gender>,
-                                optinValues: List<OptinValue>,
                                 tagManager: TagManager): LoyaltyFlowViewModel {
-        val form = FullFormModel(defaultCountry = france, countries = countries, genders = genders, optinValues = optinValues)
+        val form = FullFormModel(defaultCountry = france, countries = countries, genders = genders)
         return LoyaltyFlowViewModel(accountService, verifyLoyaltyCardUseCase, userProfile, termsOfServiceApi, urlEnvConfig, form, barCodeEmitter, storesManager, true, tagManager)
     }
 
@@ -78,9 +75,8 @@ class SignUpModule {
     fun provideAccountCompleteFormViewModel(accountService: AccountService,
                                             userProfile: UserProfile,
                                             countries: List<Country>,
-                                            genders: List<Gender>,
-                                            optinValues: List<OptinValue>): AccountCompletionViewModel {
-        val form = FullFormModel(defaultCountry = france, countries = countries, genders = genders, optinValues = optinValues)
+                                            genders: List<Gender>): AccountCompletionViewModel {
+        val form = FullFormModel(defaultCountry = france, countries = countries, genders = genders)
         return AccountCompletionViewModel(accountService, userProfile, form)
     }
 }

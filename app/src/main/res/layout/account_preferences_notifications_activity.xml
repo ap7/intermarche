@@ -1,33 +1,227 @@
 <?xml version="1.0" encoding="utf-8"?>
-<android.support.design.widget.CoordinatorLayout
-    android:id="@+id/notifications"
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent">
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:bind="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Toolbar -->
-    <android.support.design.widget.AppBarLayout
+    <data>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.account.management.preferences.NotificationsViewModel"/>
+    </data>
+
+    <android.support.design.widget.CoordinatorLayout
+        android:id="@+id/notifications"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:layout_behavior="@string/appbar_scrolling_view_behavior">
-        <include
-            layout="@layout/toolbar"/>
-    </android.support.design.widget.AppBarLayout>
+        android:layout_height="match_parent">
 
-    <android.support.v4.widget.NestedScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        app:layout_behavior="@string/appbar_scrolling_view_behavior">
-
-        <LinearLayout
+        <!-- Toolbar -->
+        <android.support.design.widget.AppBarLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+            <include
+                layout="@layout/toolbar"/>
+        </android.support.design.widget.AppBarLayout>
+
+        <android.support.v4.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            visible="@{model.error == null}"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
             <!-- Optins -->
-            <include layout="@layout/account_form_optins"/>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
 
-        </LinearLayout>
-    </android.support.v4.widget.NestedScrollView>
-</android.support.design.widget.CoordinatorLayout>
+                <!-- Mobile Notifications -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@color/white"
+                    android:orientation="vertical"
+                    android:padding="@dimen/value_16dp">
+
+                    <TextView
+                        android:id="@+id/notifications_title"
+                        style="@style/AppTheme.TextAppearance.Title.H4"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/preferences_notifications_settings_title"/>
+
+                    <android.support.v7.widget.SwitchCompat
+                        android:id="@+id/notifications_switch"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:checked="@={model.form.mobileNotifications}"
+                        android:text="@string/preferences_notifications_settings_accept_text"
+                        />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        style="@style/AppTheme.TextAppearance.Warning"
+                        android:text="@string/account_preferences_warning_system_notifications_disabled"
+                        visible="@{model.form.notificationWarning}"
+                        android:onClick="@{() -> model.goToSystemPreferences()}"/>
+                </LinearLayout>
+
+                <!-- Optins -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@color/background_grey"
+                    android:orientation="vertical"
+                    android:padding="@dimen/value_16dp">
+
+
+                    <!-- Title -->
+                    <TextView
+                        style="@style/AppTheme.TextAppearance.Title.H4"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/full_form_optin_title"/>
+
+                    <!-- Subtitle -->
+                    <TextView
+                        style="@style/AppTheme.TextAppearance"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/full_form_optin_body"/>
+
+                    <!-- Mail -->
+                    <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
+                        android:id="@+id/full_form_optin_mail"
+                        style="@style/AppTheme.BooleanRadioGroup"
+                        value="@={model.form.optinMail}"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:label="@string/full_form_optin_mail"/>
+
+
+                    <!-- SMS -->
+                    <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
+                        android:id="@+id/full_form_optin_sms"
+                        style="@style/AppTheme.BooleanRadioGroup"
+                        value="@={model.form.optinSms}"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:label="@string/full_form_optin_sms"/>
+
+
+                    <!-- (separator) -->
+                    <View
+                        style="@style/separatorHorizontal"
+                        android:layout_marginBottom="@dimen/value_8dp"
+                        android:layout_marginTop="@dimen/value_8dp"/>
+
+                    <!-- Email -->
+                    <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
+                        android:id="@+id/full_form_optin_email"
+                        style="@style/AppTheme.BooleanRadioGroup"
+                        value="@={model.form.optinEmail}"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:label="@string/full_form_optin_email"/>
+
+                    <!-- Newsletter -->
+
+                    <!-- Newsletter options -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/value_16dp"
+                        android:enabled="@{model.form.optinEmail == true}"
+                        android:text="@string/full_form_optin_newsletter_options"
+                        />
+
+                    <!-- Newsletter : drive news-->
+
+                    <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
+                        style="@style/AppTheme.BooleanRadioGroup.Subgroup"
+                        enabled="@{model.form.optinEmail == true}"
+                        value="@={model.form.optinDriveInfo}"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/value_16dp"
+                        app:label="@string/full_form_optin_email_drive_news"/>
+
+
+                    <!-- Newsletter : promos -->
+
+                    <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
+                        style="@style/AppTheme.BooleanRadioGroup.Subgroup"
+                        enabled="@{model.form.optinEmail == true}"
+                        value="@={model.form.optinPromo}"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:label="@string/full_form_optin_email_promo"/>
+
+
+                    <!-- Newsletter : vouchers -->
+                    <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
+                        style="@style/AppTheme.BooleanRadioGroup.Subgroup"
+                        enabled="@{model.form.optinEmail == true}"
+                        value="@={model.form.optinVouchers}"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:label="@string/full_form_optin_email_voucher"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@color/white"
+                    android:orientation="vertical"
+                    android:padding="@dimen/value_16dp">
+
+                    <!-- Partners -->
+                    <TextView
+                        style="@style/AppTheme.TextAppearance"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/full_form_optin_share_details"/>
+
+                    <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
+                        android:id="@+id/full_form_optin_share_details"
+                        style="@style/AppTheme.BooleanRadioGroup"
+                        value="@={model.form.optinShareDetails}"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        />
+                </LinearLayout>
+            </LinearLayout>
+        </android.support.v4.widget.NestedScrollView>
+
+        <!-- Error state with retry -->
+        <include
+            layout="@layout/commons_empty_state"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            bind:model="@{model.error}"
+            tools:visibility="gone"
+            />
+
+        <FrameLayout
+            blockTouchEvents="@{true}"
+            visible="@{model.isLoading}"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/semi_transparent_shadow"
+
+            tools:visibility="gone"
+            >
+
+            <ProgressBar
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"/>
+        </FrameLayout>
+
+    </android.support.design.widget.CoordinatorLayout>
+</layout>

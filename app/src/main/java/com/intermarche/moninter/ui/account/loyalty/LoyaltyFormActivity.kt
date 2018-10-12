@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.account.loyalty
 
 import android.app.DatePickerDialog
-import android.app.DatePickerDialog.OnDateSetListener
 import android.content.Context
 import android.os.Bundle
 import android.view.MenuItem
@@ -11,7 +10,9 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.ui.account.configureForPostalCode
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType
-import com.intermarche.moninter.ui.account.signup.OptinValue
+import com.intermarche.moninter.ui.account.signup.legalSubscriptionBirthDate
+import com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
+import com.intermarche.moninter.ui.shared.views.DateInputView
 import com.intermarche.moninter.ui.shared.views.OptionalSpinner
 import com.intermarche.moninter.ui.shared.views.form.Field
 import com.intermarche.moninter.ui.shared.views.form.Field.AddressField
@@ -24,21 +25,14 @@ import com.intermarche.moninter.ui.shared.views.form.Field.PhoneField
 import com.intermarche.moninter.ui.shared.views.form.Field.PhoneType.ANY
 import com.intermarche.moninter.ui.shared.views.form.Field.SmsOptinField
 import com.intermarche.moninter.ui.shared.views.form.Field.SublocalityField
-import com.intermarche.moninter.ui.shared.views.form.FormRadioGroupLayout
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
-import com.intermarche.moninter.ui.shared.views.optInOptionsAdapter
-import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.showLegalBirthDatePicker
 import com.intermarche.moninter.utils.text
 import com.intermarche.moninter.utils.unsafeLazy
-import org.threeten.bp.Month
-import java.util.Locale
 import javax.inject.Inject
 
 
@@ -56,7 +50,7 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
     private val firstNameInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_firstname)
     private val emailInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_email)
     private val addressInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_address)
-    private val birthDate by bindView<FormTextInputLayout>(R.id.full_form_textinput_birthdate)
+    private val birthDate by bindView<DateInputView>(R.id.full_form_birthday)
     private val buildingInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_building)
     private val sublocalityInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_locality)
     private val cityInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_city)
@@ -64,10 +58,10 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
     private val countryView by bindView<OptionalSpinner>(R.id.full_form_country_autocomplete)
     private val phoneInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_phone)
 
-    private val optinSms by bindView<FormRadioGroupLayout>(R.id.full_form_optin_sms)
-    private val optinEmail by unsafeLazy { findViewById<FormRadioGroupLayout>(R.id.full_form_optin_email).radioGroup }
-    private val optinMail by unsafeLazy { findViewById<FormRadioGroupLayout>(R.id.full_form_optin_mail).radioGroup }
-    private val optinShareDetails by unsafeLazy { findViewById<FormRadioGroupLayout>(R.id.full_form_optin_share_details).radioGroup }
+    private val optinSms by bindView<BooleanRadioGroup>(R.id.full_form_optin_sms)
+    private val optinEmail by unsafeLazy { findViewById<BooleanRadioGroup>(R.id.full_form_optin_email) }
+    private val optinMail by unsafeLazy { findViewById<BooleanRadioGroup>(R.id.full_form_optin_mail) }
+    private val optinShareDetails by unsafeLazy { findViewById<BooleanRadioGroup>(R.id.full_form_optin_share_details) }
 
     private val button by bindView<Button>(R.id.full_form_next_button)
 
@@ -90,22 +84,10 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
         if (viewModel.flowType == FlowType.CREATION) {
             setTitle(R.string.loyalty_form_title)
             button.setText(R.string.loyalty_form_create_cta)
-            val listener = DatePickerDialog.OnDateSetListener { _, year, monthOfYear, dayOfMonth ->
-                viewModel.form.birthDate = DateFormatter.format(year, Month.of(monthOfYear + 1), dayOfMonth, Locale.getDefault())
-                birthDate.text = viewModel.form.birthDate
-            }
-            birthDate.editText?.apply {
-                keyListener = null
-                setOnClickListener { view ->
-                    post { hideKeyboard(view) }
-                    post { showBirthDatePicker(listener) }
-                }
-                setOnFocusChangeListener { view, hasFocus ->
-                    if (hasFocus) {
-                        view.performClick()
-                    }
-                }
-            }
+
+            birthDate.date = viewModel.form.birthDate
+            birthDate.onDateChanged = { viewModel.form.birthDate = it }
+            birthDate.maxDate = legalSubscriptionBirthDate
         } else {
             setTitle(R.string.loyalty_linking_title)
             button.setText(R.string.loyalty_form_link_cta)
@@ -118,40 +100,34 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
             lastNameInput.editText?.isEnabled = false
         }
 
-        viewModel.form.birthDate?.let { birthDate.text = it }
+        viewModel.form.birthDate?.let { birthDate.date = it }
 
         genderView.apply {
-            values = viewModel.form.genders.map { it to it.label }
+            values = viewModel.form.selectableGenders
             addOnValueChangeListener { value -> viewModel.form.gender = value as Account.Gender? }
             viewModel.form.gender?.let { selectedValue = it }
         }
 
-        val optinValues = viewModel.form.optinValues.map { Pair(it.label, it) }
-
-        optinSms.validator = SmsOptinField(viewModel.form.optinValues.find { it.value }!!.toString(), { viewModel.form.country }, { viewModel.form.phone })::validate
-        optinSms.radioGroup.apply {
-            adapter = optInOptionsAdapter(optinValues)
-            addOnOptionChangeListener { _, value -> viewModel.form.optinSms = value as OptinValue? }
-            viewModel.form.optinSms?.let { selectOption(it) }
+        optinSms.validator = SmsOptinField({ viewModel.form.country }, { viewModel.form.phone })
+        optinSms.apply {
+            addOnOptionChangeListener { value -> viewModel.form.optinSms = value }
+            viewModel.form.optinSms?.let { value = it }
         }
 
         optinEmail.apply {
-            adapter = optInOptionsAdapter(optinValues)
-            addOnOptionChangeListener { _, value -> viewModel.form.optinEmail = value as OptinValue? }
-            viewModel.form.optinEmail?.let { selectOption(it) }
+            addOnOptionChangeListener { value -> viewModel.form.optinEmail = value }
+            viewModel.form.optinEmail?.let { value = it }
         }
         optinMail.apply {
-            adapter = optInOptionsAdapter(optinValues)
-            addOnOptionChangeListener { _, value -> viewModel.form.optinMail = value as OptinValue? }
-            viewModel.form.optinMail?.let { selectOption(it) }
+            addOnOptionChangeListener { value -> viewModel.form.optinMail = value }
+            viewModel.form.optinMail?.let { value = it }
         }
         optinShareDetails.apply {
-            adapter = optInOptionsAdapter(optinValues)
-            addOnOptionChangeListener { _, value -> viewModel.form.optinShareDetails = value as OptinValue? }
-            viewModel.form.optinShareDetails?.let { selectOption(it) }
+            addOnOptionChangeListener { value -> viewModel.form.optinShareDetails = value }
+            viewModel.form.optinShareDetails?.let { value = it }
         }
 
-        countryView.values = viewModel.form.countries.map { it to it.label }
+        countryView.values = viewModel.form.selectableCountries
         countryView.addOnValueChangeListener { value ->
             (value as Account.Country?).let { country ->
                 viewModel.form.country = country
@@ -222,11 +198,6 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
         formValidator.getNextEmptyField()?.requestFocus()
 
         button.setOnClickListener { attemptNext() }
-    }
-
-    private fun showBirthDatePicker(listener: OnDateSetListener) {
-        val birthDate = viewModel.form.birthDate?.let { DateFormatter.parse(it) }
-        dialog = showLegalBirthDatePicker(listener, birthDate)
     }
 
     private fun attemptNext() {

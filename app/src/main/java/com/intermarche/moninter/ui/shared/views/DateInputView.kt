@@ -1,0 +1,176 @@
+package com.intermarche.moninter.ui.shared.views
+
+import android.app.DatePickerDialog
+import android.app.DatePickerDialog.OnDateSetListener
+import android.content.Context
+import android.databinding.BindingAdapter
+import android.databinding.BindingMethod
+import android.databinding.BindingMethods
+import android.databinding.InverseBindingListener
+import android.databinding.InverseBindingMethod
+import android.databinding.InverseBindingMethods
+import android.support.annotation.AttrRes
+import android.support.design.widget.TextInputLayout
+import android.util.AttributeSet
+import android.view.View
+import android.view.View.OnClickListener
+import android.widget.DatePicker
+import com.intermarche.moninter.R
+import com.intermarche.moninter.R.style
+import com.intermarche.moninter.ui.shared.views.form.Field
+import com.intermarche.moninter.ui.shared.views.form.Field.DelegatedField
+import com.intermarche.moninter.ui.shared.views.form.FormInputValidator
+import com.intermarche.moninter.utils.DateFormatter
+import com.intermarche.moninter.utils.Either
+import com.intermarche.moninter.utils.hideKeyboard
+import com.intermarche.moninter.utils.setDrawableRight
+import com.intermarche.moninter.utils.toEpochMilli
+import kotlinx.android.synthetic.main.view_date_picker.view.*
+import org.threeten.bp.LocalDate
+
+@BindingMethods(
+        BindingMethod(type = DateInputView::class, attribute = "minDate", method = "setMinDate"),
+        BindingMethod(type = DateInputView::class, attribute = "maxDate", method = "setMaxDate"),
+        BindingMethod(type = DateInputView::class, attribute = "date", method = "setDate")
+)
+@InverseBindingMethods(
+        InverseBindingMethod(type = DateInputView::class, attribute = "date", method = "getDate")
+)
+class DateInputView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null, @AttrRes defStyleAttr: Int = 0)
+    : TextInputLayout(context, attrs, defStyleAttr), FormInputValidator, OnClickListener, OnDateSetListener {
+
+    interface Listener {
+        fun onDateChanged(date: LocalDate?)
+    }
+
+    var onDateChanged: ((LocalDate?) -> Unit)? = null
+
+    var date: LocalDate? = null
+        set(value) {
+            field = value
+            if (value == null) {
+                date_text_field.text = null
+            } else {
+                date_text_field.setText(DateFormatter.format(value))
+            }
+            onDateChanged?.invoke(date)
+        }
+
+    var minDate: LocalDate? = null
+
+    var maxDate: LocalDate? = null
+
+    var isRequired: Boolean = false
+        set(value) {
+            field = value
+            refreshHint()
+        }
+
+    private var localHint: CharSequence? = null
+        set(value) {
+            field = value
+            refreshHint()
+        }
+
+    private fun refreshHint() {
+        hint = if (isRequired) {
+            "$localHint*"
+        } else {
+            localHint
+        }
+    }
+
+    init {
+        inflate(context, R.layout.view_date_picker, this)
+
+        attrs?.let {
+            val attributes = context.obtainStyledAttributes(it, R.styleable.DateInputView)
+
+            localHint = attributes.getText(R.styleable.DateInputView_hint)
+
+            val calendarView = attributes.getResourceId(R.styleable.DateInputView_calendarDrawable, R.drawable.ic_calendar)
+            date_text_field.setDrawableRight(calendarView)
+
+            isRequired = attributes.getBoolean(R.styleable.DateInputView_isRequired, false)
+
+            attributes.recycle()
+        }
+
+        date_text_field.isFocusable = true
+        date_text_field.isFocusableInTouchMode = false
+
+        date_text_field.setOnClickListener(this)
+        setOnClickListener(this)
+
+        setOnFocusChangeListener { view, hasFocus ->
+            if (hasFocus) {
+                date_text_field.requestFocus()
+                onClick(view)
+            }
+        }
+    }
+
+    override fun onClick(v: View) {
+        post { hideKeyboard() }
+        post { showDatePicker() }
+    }
+
+    private var dialog: DatePickerDialog? = null
+
+    private fun showDatePicker() {
+        if (dialog?.isShowing == true) {
+            return
+        }
+
+        val date = this.date ?: LocalDate.now()
+
+        dialog = DatePickerDialog(context,
+                                  style.AppTheme_DatePickerDialog_Spinners,
+                                  this,
+                                  date.year,
+                                  date.monthValue.minus(1),
+                                  date.dayOfMonth
+        ).apply {
+            localHint?.let { setTitle(it) }
+            maxDate?.let { datePicker.maxDate = it.toEpochMilli() }
+            minDate?.let { datePicker.minDate = it.toEpochMilli() }
+            show()
+        }
+    }
+
+    override fun onDateSet(view: DatePicker, year: Int, month: Int, dayOfMonth: Int) {
+        date = LocalDate.of(year, month + 1, dayOfMonth)
+        this.error = null
+    }
+
+    var validator: Field<LocalDate> = DelegatedField {
+        when {
+            it == null -> Either(!isRequired, R.string.signup_error_field_required)
+            maxDate == null && minDate == null -> Either.OK
+            minDate != null && it < minDate -> Either(false, R.string.common_error_invalid_date)
+            maxDate != null && it > maxDate -> Either(false, R.string.common_error_invalid_date)
+            else -> Either.OK
+        }
+
+    }
+
+    override fun isEmpty(): Boolean = date == null
+
+    override fun validate(checkIfEmpty: Boolean): Boolean {
+        if (!checkIfEmpty && date == null) {
+            return true
+        }
+        val (isValid, message) = validator.validate(date, isRequired)
+        this.error = if (isValid) null else context.getString(message)
+        return isValid
+
+    }
+
+    override val view: View
+        get() = this
+}
+
+@BindingAdapter("dateAttrChanged")
+fun addDateChangedEvent(view: DateInputView, listener: InverseBindingListener) {
+    view.onDateChanged = { listener.onChange() }
+}

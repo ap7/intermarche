@@ -138,7 +138,6 @@ class AccountAddressesViewModel(private val addressesRepository: UserAddressesRe
     var listener: Listener? = null
 
     interface Listener {
-        fun onGotoCompleteAccount()
         fun onEditBillingAddress(billingAddress: BillingAddress)
         fun onEditShippingAddress(userAddress: UserAddress)
         fun onNewShippingAddress()

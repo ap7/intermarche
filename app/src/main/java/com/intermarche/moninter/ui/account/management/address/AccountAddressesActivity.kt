@@ -12,7 +12,6 @@ import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
-import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
 import com.intermarche.moninter.ui.account.management.address.AccountAddressesViewModel.Listener
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
@@ -81,9 +80,6 @@ class AccountAddressesActivity : NavigableActivity(R.layout.account_addresses_ac
      * ViewModel Listeners
      * *********************************************/
     val listener = object : Listener {
-        override fun onGotoCompleteAccount() {
-            goTo(AccountCompletionActivity.createIntent(this@AccountAddressesActivity), COMPLETE_FORM_REQUEST_CODE)
-        }
 
         override fun onEditBillingAddress(billingAddress: BillingAddress) {
             goTo(AccountEditBillingAddressActivity.createIntent(this@AccountAddressesActivity, billingAddress), EDIT_ADDRESS_REQUEST_CODE)

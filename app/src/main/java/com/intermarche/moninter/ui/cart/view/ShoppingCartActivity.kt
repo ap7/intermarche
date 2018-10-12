@@ -369,7 +369,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     private fun handleError(throwable: Throwable) {
         if (throwable is UnauthorizedException) {
-            Timber.d("Token refresh failed, user will be logged out")
+            Timber.d("Token initialize failed, user will be logged out")
             tokenRefreshFailedLogOutUser()
             return
         }

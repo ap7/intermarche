@@ -43,6 +43,7 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.account.GetOptInsUseCase
 import com.intermarche.moninter.domain.account.SubmitSmsOptinAndPhoneInteractor
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.account.SyncAccountService
@@ -84,6 +85,7 @@ import com.intermarche.moninter.domain.versioning.AppVersioningRepository
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.AppVersionManager
 import com.intermarche.moninter.system.ApplicationInfo
+import com.intermarche.moninter.system.MobileNotificationsManager
 import com.intermarche.moninter.tools.analytics.TagTasks
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
@@ -100,7 +102,6 @@ import com.intermarche.moninter.ui.account.management.address.AccountEditBilling
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressViewModelFactory
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsViewModelFactory
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneViewModelFactory
-import com.intermarche.moninter.ui.account.signup.OptinValue
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationViewModel
 import com.intermarche.moninter.ui.checkout.payment.PaymentViewModelFactory
@@ -522,18 +523,17 @@ class AppModule(private val application: Application) {
                                              userProfile: UserProfile) =
             AccountOrdersViewModelFactory(resources, context, userProfile, ordersPlacedRepository)
 
+
     @Provides
     @Singleton
-    fun provideFullFormOptins(context: Context): List<OptinValue> {
-        return context.resources.getIntArray(R.array.optins_code)
-                .zip(context.resources.getStringArray(R.array.optins_label)) { code, label -> OptinValue(code == 1, label) }
+    fun provideNotificationManagerWrapper(application: Application): MobileNotificationsManager {
+        return MobileNotificationsManager(application)
     }
 
     @Provides
-    fun provideNotificationsViewModelFactory(updateOptInsUseCase: UpdateOptInsUseCase,
-                                             userPreferences: OnlinePreferences,
-                                             optInValues: List<OptinValue>): NotificationsViewModelFactory {
-        return NotificationsViewModelFactory(updateOptInsUseCase, userPreferences, optInValues)
+    @Singleton
+    fun provideNotificationsViewModelFactory(getOptInsUseCase: GetOptInsUseCase, updateOptInsUseCase: UpdateOptInsUseCase, notificationManager: MobileNotificationsManager): NotificationsViewModelFactory {
+        return NotificationsViewModelFactory(getOptInsUseCase, updateOptInsUseCase, notificationManager)
     }
 
     @Provides

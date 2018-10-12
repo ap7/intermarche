@@ -1,13 +1,23 @@
 package com.intermarche.moninter.ui.account.signup
 
 import android.content.Context
+import android.databinding.DataBindingUtil
+import android.os.Bundle
+import android.support.v4.app.Fragment
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
 import com.intermarche.moninter.R
+import com.intermarche.moninter.databinding.FullFormLayoutBinding
+import com.intermarche.moninter.ui.account.signup.SignUpViewModel.Listener
+import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
 
 
-class SignUpTypePartFragment : FullFormFragment(isDisplayingTermsOfService = true, actionLabel = R.string.signup_create_account_cta) {
+class SignUpTypePartFragment : Fragment(), Listener {
 
     companion object {
         fun newInstance() = SignUpTypePartFragment()
@@ -15,17 +25,42 @@ class SignUpTypePartFragment : FullFormFragment(isDisplayingTermsOfService = tru
 
     @Inject lateinit var viewModel: SignUpViewModel
 
-    override lateinit var form: FullFormModel
-    override val validationAction = { viewModel.createAccount() }
+    private lateinit var binding: FullFormLayoutBinding
 
-    override val validationCallback = {
-        activity.goTo(SignUpSuccessActivity.createIntent(activity, viewModel.form.email!!))
-        activity.injector.releaseSignUpComponent()
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+        binding = DataBindingUtil.inflate(inflater, R.layout.full_form_layout, container, true)
+        return binding.root
     }
 
     override fun onAttach(context: Context?) {
         super.onAttach(context)
         activity.injector.signUpComponent().inject(this)
-        form = viewModel.form
     }
+
+    override fun onActivityCreated(savedInstanceState: Bundle?) {
+        super.onActivityCreated(savedInstanceState)
+        binding.model = viewModel
+    }
+
+    override fun onResume() {
+        super.onResume()
+        viewModel.listener = this
+    }
+
+    override fun onPause() {
+        super.onPause()
+        if (viewModel.listener === this) {
+            viewModel.listener = null
+        }
+    }
+
+    override fun onAccountCreated() {
+        activity.goTo(SignUpSuccessActivity.createIntent(activity, viewModel.form.email!!))
+        activity.injector.releaseSignUpComponent()
+    }
+
+    override fun onError(error: Throwable) {
+        activity.displaySnackbar(error.toCommonErrorStringRes(true))
+    }
+
 }

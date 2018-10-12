@@ -26,7 +26,7 @@ class IndividualFormViewManager(view: View,
     private val birthDateView by view.bindView<FormTextInputLayout>(R.id.account_profil_textinput_birthdate)
 
     init {
-        birthDateView.applyWithoutHintAnimation { text = form.birthDate }
+        birthDateView.applyWithoutHintAnimation { text = form.birthDate?.let { DateFormatter.format(it) } }
         birthDateView.editText?.apply {
             keyListener = null
             setOnClickListener { view ->
@@ -47,11 +47,11 @@ class IndividualFormViewManager(view: View,
     }
 
     private fun showBirthDatePicker() {
-        showBirthDatePicker(form.birthDate?.let { DateFormatter.parse(it) },
+        showBirthDatePicker(form.birthDate,
                             DatePickerDialog.OnDateSetListener { _, year, monthOfYear, dayOfMonth ->
-                                DateFormatter.format(year, Month.of(monthOfYear + 1), dayOfMonth, locale).let { date ->
+                                LocalDate.of(year, monthOfYear + 1, dayOfMonth).let { date ->
                                     form.birthDate = date
-                                    birthDateView.text = date
+                                    birthDateView.text = DateFormatter.format(date)
                                 }
                             })
     }

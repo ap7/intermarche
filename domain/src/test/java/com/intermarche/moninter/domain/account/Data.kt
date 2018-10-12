@@ -4,6 +4,7 @@ import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Corporation
 import com.intermarche.moninter.domain.account.Account.LoyaltyCard
 import com.intermarche.moninter.domain.auth.AuthProfile
+import org.threeten.bp.LocalDate
 
 object Data {
     val authProfile = AuthProfile("accessToken", "accountId")
@@ -58,7 +59,7 @@ object Data {
             password = "password",
             gender = Account.Gender(1, "Unknown"),
             address = billingAddress,
-            birthDate = "2000-01-01",
+            birthDate = LocalDate.of(2000,1, 1),
             cellPhone = null,
             corporation = null,
             firstName = "FirstName",

@@ -1,0 +1,107 @@
+package com.intermarche.moninter.domain.account
+
+import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.account.Account.Optins
+import com.intermarche.moninter.domain.auth.AuthProfile
+import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.argThat
+import com.intermarche.moninter.utils.eq
+import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.never
+import io.reactivex.Completable
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.mockito.Mock
+import org.mockito.Mockito.verify
+import org.mockito.Mockito.verifyZeroInteractions
+import org.mockito.junit.MockitoJUnitRunner
+
+@RunWith(MockitoJUnitRunner::class)
+class UpdateOptInsUseCaseTest {
+
+    @Mock private lateinit var accountService: AccountService
+    @Mock private lateinit var newsletterService: NewsletterService
+    @Mock private lateinit var onlinePreferences: OnlinePreferences
+
+    private val useCase: UpdateOptInsUseCase by lazy {
+        UpdateOptInsUseCase(accountService, newsletterService, onlinePreferences)
+    }
+
+    @Test
+    fun should_not_update_account_when_data_has_not_changed() {
+        // Given
+        val optins = Optins(false, true, true, true)
+        val account = Data.partAccount.copy(optins = optins)
+        val newsletterOptions = NewsletterOptions(true, true, true)
+        given(onlinePreferences.getAccount()).willReturn(account)
+
+        // When
+        val test = useCase.set(OptinStatus(optins, newsletterOptions)).test()
+
+        // Then
+        test.assertComplete()
+                .assertNoErrors()
+
+        verifyZeroInteractions(accountService)
+        verifyZeroInteractions(newsletterService)
+    }
+
+    @Test
+    fun should_update_account_only_when_optins_have_changed_and_email_is_false() {
+        // Given
+        val optins = Optins(false, true, true, true)
+        val account = Data.partAccount.copy(optins = optins)
+        val newsletterOptions = NewsletterOptions(true, true, true)
+        given(onlinePreferences.getAccount()).willReturn(account)
+        given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
+        val toUpdate = optins.copy(mail = false)
+        given(accountService.updateAccount(any(),  any())).willReturn(Completable.complete())
+
+        // When
+        val test = useCase.set(OptinStatus(toUpdate, newsletterOptions)).test()
+
+        // Then
+        test.assertComplete()
+                .assertNoErrors()
+
+        verify(accountService).updateAccount(eq("accountId"), argThat {
+            it.optins?.email == false
+        })
+        verifyZeroInteractions(newsletterService)
+    }
+
+    @Test
+    fun should_update_newsletter_when_email_is_optin() {
+        // Given
+        val optins = Optins(true, true, true, true)
+        val account = Data.partAccount.copy(optins = optins)
+        val newsletterOptions = NewsletterOptions(true, true, true)
+        given(onlinePreferences.getAccount()).willReturn(account)
+        given(newsletterService.updateNewsletterIfNecessary(any())).willReturn(Completable.complete())
+
+        // When
+        val test = useCase.set(OptinStatus(optins, newsletterOptions)).test()
+
+        // Then
+        test.assertComplete()
+                .assertNoErrors()
+
+        verify(accountService, never()).updateAccount(any(), any())
+        verify(newsletterService).updateNewsletterIfNecessary(eq(newsletterOptions))
+    }
+
+    @Test
+    fun should_except_with_noMobilePhone_when_sms_optin_is_set_and_phone_number_is_not_mobile() {
+        val optins = Optins(true, true, false, true)
+        val account = Data.partAccount.copy(optins = optins.copy(sms = false))
+        given(onlinePreferences.getAccount()).willReturn(account)
+        val newsletterOptions = NewsletterOptions(null, null, null)
+
+        // When
+        val test = useCase.set(OptinStatus(optins, newsletterOptions)).test()
+
+        // Then
+        test.assertError(NoMobilePhoneNumberException::class.java)
+
+    }
+}

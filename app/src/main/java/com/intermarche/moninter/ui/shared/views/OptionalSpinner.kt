@@ -170,7 +170,7 @@ class OptionalSpinner @JvmOverloads constructor(context: Context, attrs: Attribu
  * ****************************************/
 
 @BindingAdapter(value = ["possibleValues"])
-fun setPossibleValues(view: OptionalSpinner, possibleValues: List<Pair<Any, String>>) {
+fun setPossibleValues(view: OptionalSpinner, possibleValues: List<Pair<Any, String>>?) {
     view.values = possibleValues
 }
 

@@ -18,3 +18,9 @@ val france = Account.Country("FRA", "France")
 
 val Account.isMinimal: Boolean
     get() = address == null
+
+fun Account.hasMobilePhone(): Boolean = when {
+    cellPhone?.isMobilePhone(this.address?.country) == true -> true
+    phone?.isMobilePhone(this.address?.country) == true -> true
+    else -> false
+}

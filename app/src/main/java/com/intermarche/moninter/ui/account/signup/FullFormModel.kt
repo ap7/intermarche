@@ -1,41 +1,116 @@
 package com.intermarche.moninter.ui.account.signup
 
+import android.databinding.BaseObservable
+import android.databinding.Bindable
+import com.intermarche.moninter.BR
 import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.domain.account.Account.Country
+import com.intermarche.moninter.domain.account.Account.Gender
+import com.intermarche.moninter.ui.shared.views.form.Field.AddressField
+import com.intermarche.moninter.ui.shared.views.form.Field.CityField
+import com.intermarche.moninter.ui.shared.views.form.Field.EmailField
+import com.intermarche.moninter.ui.shared.views.form.Field.FirstNameField
+import com.intermarche.moninter.ui.shared.views.form.Field.LastNameField
+import com.intermarche.moninter.ui.shared.views.form.Field.PhoneField
+import com.intermarche.moninter.ui.shared.views.form.Field.PhoneType.ANY
+import com.intermarche.moninter.ui.shared.views.form.Field.PostCodeField
+import com.intermarche.moninter.ui.shared.views.form.FormValidator
+import com.intermarche.moninter.utils.bindable
+import org.threeten.bp.LocalDate
 
-class FullFormModel(private val defaultCountry: Account.Country?,
-                    val countries: List<Account.Country>,
-                    val genders: List<Account.Gender>,
-                    val optinValues: List<OptinValue>) {
+class FullFormModel(defaultCountry: Country?,
+                    countries: List<Country>,
+                    genders: List<Gender>,
+                    val validator: FormValidator = FormValidator()) : BaseObservable() {
 
-    var isPro: Boolean = false
-    var companyName: String? = null
-    var siren: String? = null
-    var storeId: String? = null
-    var loyaltyStoreId: String? = null
-    var gender: Account.Gender? = null
-    var firstName: String? = null
-    var lastName: String? = null
-    var birthDate: String? = null
-    var email: String? = null
-    var password: String? = null
-    var address: String? = null
-    var sublocality: String? = null
-    var building: String? = null
-    var postCode: String? = null
-    var city: String? = null
-    var country: Account.Country? = defaultCountry
+    val selectableGenders = genders.map { it to it.label }
+    val selectableCountries = countries.map { it to it.label }
+    val maxBirthDate = legalSubscriptionBirthDate
+
+    @Bindable var isPro: Boolean = false
         set(value) {
-            field = value ?: defaultCountry
+            field = value
+            notifyPropertyChanged(BR.isPro)
         }
-    var phone: String? = null
-    var optinEmail: OptinValue? = null
-    var optinSms: OptinValue? = null
-    var optinMail: OptinValue? = null
-    var optinShareDetails: OptinValue? = null
-    var loyaltyCardNumber: String? = null
 
-}
+    @get:Bindable
+    var companyName: String? by bindable(null, BR.companyName)
 
-data class OptinValue(val value: Boolean, val label: String) {
-    override fun toString() = label
+    @get:Bindable
+    var siren: String? by bindable(null, BR.siren)
+
+    @get:Bindable
+    var storeId: String? by bindable(null, BR.storeId)
+
+    @get:Bindable
+    var loyaltyStoreId: String? by bindable(null, BR.loyaltyStoreId)
+
+    @get:Bindable
+    var gender: Account.Gender? by bindable(null, BR.gender)
+
+    @get:Bindable
+    var firstName: String? by bindable(null, BR.firstName)
+
+    val firstNameValidator = FirstNameField
+
+    @get:Bindable
+    var lastName: String? by bindable(null, BR.lastName)
+
+    val lastNameValidator = LastNameField
+
+    @get:Bindable
+    var birthDate: LocalDate? by bindable(null, BR.birthDate)
+
+    @get:Bindable
+    var email: String? by bindable(null, BR.email)
+
+    val emailValidator = EmailField
+
+    @get:Bindable
+    var password: String? by bindable(null, BR.password)
+
+    @get:Bindable
+    var address: String?by bindable(null, BR.address)
+
+    val addressValidator = AddressField
+
+    @get:Bindable
+    var sublocality: String? by bindable(null, BR.sublocality)
+
+    @get:Bindable
+    var building: String? by bindable(null, BR.building)
+
+    @get:Bindable
+    var postCode: String? by bindable(null, BR.postCode)
+
+    val postCodeValidator = PostCodeField { country }
+
+    @get:Bindable
+    var city: String? by bindable(null, BR.city)
+
+    val cityValidator = CityField
+
+    @get:Bindable
+    var country: Account.Country? by bindable(defaultCountry, BR.country)
+
+    @get:Bindable
+    var phone: String? by bindable(null, BR.phone)
+
+    val phoneValidator = PhoneField(ANY) { country }
+
+    @get:Bindable
+    var optinEmail: Boolean? by bindable(null, BR.optinEmail)
+
+    @get:Bindable
+    var optinSms: Boolean? by bindable(null, BR.optinSms)
+
+    @get:Bindable
+    var optinMail: Boolean? by bindable(null, BR.optinMail)
+
+    @get:Bindable
+    var optinShareDetails: Boolean? by bindable(null, BR.optinShareDetails)
+
+    @get:Bindable
+    var loyaltyCardNumber: String? by bindable(null, BR.loyaltyCardNumber)
+
 }

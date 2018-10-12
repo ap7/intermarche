@@ -251,14 +251,12 @@ sealed class Field<T> {
         }
     }
 
-    class SmsOptinField(private val validatingValue: String, private val getCountry: (() -> Country?), private val getPhone: (() -> String?)) : Field<String>() {
-        override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
-            return validateRequired(value, required) {
-                if (it != validatingValue || getPhone()?.isMobilePhone(getCountry()) == true) {
-                    Either.OK
-                } else {
-                    Either(false, R.string.signup_error_optin_sms)
-                }
+    class SmsOptinField(private val getCountry: () -> Country?, private val getPhone: () -> String?) : Field<Boolean?>() {
+        override fun validate(value: Boolean?, required: Boolean): Either<Boolean, Int> {
+            return when {
+                value == null -> Either(false, R.string.signup_error_field_required)
+                value != true || getPhone()?.isMobilePhone(getCountry()) == true -> Either.OK
+                else -> Either(false, R.string.signup_error_optin_sms)
             }
         }
     }

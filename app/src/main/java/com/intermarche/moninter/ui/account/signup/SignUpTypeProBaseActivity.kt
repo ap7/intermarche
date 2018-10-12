@@ -9,6 +9,7 @@ import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.account.configureForPostalCode
+import com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
 import com.intermarche.moninter.ui.shared.views.OptionalSpinner
 import com.intermarche.moninter.ui.shared.views.form.Field
 import com.intermarche.moninter.ui.shared.views.form.Field.AddressField
@@ -23,10 +24,8 @@ import com.intermarche.moninter.ui.shared.views.form.Field.PhoneType.ANY
 import com.intermarche.moninter.ui.shared.views.form.Field.SirenField
 import com.intermarche.moninter.ui.shared.views.form.Field.SmsOptinField
 import com.intermarche.moninter.ui.shared.views.form.Field.SublocalityField
-import com.intermarche.moninter.ui.shared.views.form.FormRadioGroupLayout
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
-import com.intermarche.moninter.ui.shared.views.optInOptionsAdapter
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
@@ -55,10 +54,10 @@ abstract class SignUpTypeProBaseActivity : SignUpFlowActivity(R.layout.signup_ty
     private val countryView by bindView<OptionalSpinner>(R.id.signup_pro_country_autocomplete)
     private val phoneInput by bindView<FormTextInputLayout>(R.id.signup_pro_textinput_phone)
 
-    private val optinSms by bindView<FormRadioGroupLayout>(R.id.signup_pro_optin_sms)
-    private val optinEmail by unsafeLazy { findViewById<FormRadioGroupLayout>(R.id.signup_pro_optin_email).radioGroup }
-    private val optinMail by unsafeLazy { findViewById<FormRadioGroupLayout>(R.id.signup_pro_optin_mail).radioGroup }
-    private val optinShareDetails by unsafeLazy { findViewById<FormRadioGroupLayout>(R.id.signup_pro_optin_share_details).radioGroup }
+    private val optinSms by bindView<BooleanRadioGroup>(R.id.signup_pro_optin_sms)
+    private val optinEmail by unsafeLazy { findViewById<BooleanRadioGroup>(R.id.signup_pro_optin_email) }
+    private val optinMail by unsafeLazy { findViewById<BooleanRadioGroup>(R.id.signup_pro_optin_mail) }
+    private val optinShareDetails by unsafeLazy { findViewById<BooleanRadioGroup>(R.id.signup_pro_optin_share_details) }
 
     private val button by bindView<LoadingButton>(R.id.signup_pro_next_button)
 
@@ -79,38 +78,32 @@ abstract class SignUpTypeProBaseActivity : SignUpFlowActivity(R.layout.signup_ty
         formValidator.setFormRootView(scrollView)
 
         genderView.apply {
-            values = viewModel.form.genders.map { it to it.label }
+            values = viewModel.form.selectableGenders
             addOnValueChangeListener { value -> viewModel.form.gender = value as Account.Gender? }
             viewModel.form.gender?.let { selectedValue = it }
         }
 
-        val optinValues = viewModel.form.optinValues.map { Pair(it.label, it) }
-
-        optinSms.validator = SmsOptinField(viewModel.form.optinValues.find { it.value }!!.toString(), { viewModel.form.country }, { viewModel.form.phone })::validate
-        optinSms.radioGroup.apply {
-            adapter = optInOptionsAdapter(optinValues)
-            addOnOptionChangeListener { _, value -> viewModel.form.optinSms = value as OptinValue? }
-            viewModel.form.optinSms?.let { selectOption(it) }
+        optinSms.validator = SmsOptinField({ viewModel.form.country }, { viewModel.form.phone })
+        optinSms.apply {
+            addOnOptionChangeListener { value -> viewModel.form.optinSms = value }
+            viewModel.form.optinSms?.let { value = it }
         }
 
         optinEmail.apply {
-            adapter = optInOptionsAdapter(optinValues)
-            addOnOptionChangeListener { _, value -> viewModel.form.optinEmail = value as OptinValue? }
-            viewModel.form.optinEmail?.let { selectOption(it) }
+            addOnOptionChangeListener { value -> viewModel.form.optinEmail = value }
+            viewModel.form.optinEmail?.let { value = it }
         }
         optinMail.apply {
-            adapter = optInOptionsAdapter(optinValues)
-            addOnOptionChangeListener { _, value -> viewModel.form.optinMail = value as OptinValue? }
-            viewModel.form.optinMail?.let { selectOption(it) }
+            addOnOptionChangeListener { value -> viewModel.form.optinMail = value }
+            viewModel.form.optinMail?.let { value = it }
         }
         optinShareDetails.apply {
-            adapter = optInOptionsAdapter(optinValues)
-            addOnOptionChangeListener { _, value -> viewModel.form.optinShareDetails = value as OptinValue? }
-            viewModel.form.optinShareDetails?.let { selectOption(it) }
+            addOnOptionChangeListener { value -> viewModel.form.optinShareDetails = value }
+            viewModel.form.optinShareDetails?.let { value = it }
         }
 
         countryView.apply {
-            values = viewModel.form.countries.map { it to it.label }
+            values = viewModel.form.selectableCountries
             addOnValueChangeListener { value ->
                 (value as Account.Country?).let { country ->
                     viewModel.form.country = country

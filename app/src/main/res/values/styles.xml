@@ -305,6 +305,15 @@
         <item name="android:buttonTint">@color/optin_radio_button</item>
     </style>
 
+    <style name="AppTheme.BooleanRadioGroup">
+        <item name="titleTextAppearance">@style/AppTheme.TextAppearance.Title.H4</item>
+        <item name="errorTextAppearance">@style/AppTheme.TextAppearance.Warning</item>
+    </style>
+
+    <style name="AppTheme.BooleanRadioGroup.Subgroup">
+        <item name="titleTextAppearance">@style/AppTheme.TextAppearance.Title.H4.Regular</item>
+    </style>
+
     <style name="AppTheme.Button.Flattened.Header">
         <item name="android:background">@color/off_white</item>
         <item name="android:foreground">?selectableItemBackground</item>

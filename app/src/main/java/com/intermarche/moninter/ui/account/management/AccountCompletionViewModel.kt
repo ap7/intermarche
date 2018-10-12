@@ -60,10 +60,10 @@ class AccountCompletionViewModel(private val accountService: AccountService,
             }
 
             optins {
-                mail = form.optinMail?.value ?: false
-                sms = form.optinSms?.value ?: false
-                email = form.optinEmail?.value ?: false
-                shareDetails = form.optinShareDetails?.value ?: false
+                mail = form.optinMail ?: false
+                sms = form.optinSms ?: false
+                email = form.optinEmail ?: false
+                shareDetails = form.optinShareDetails ?: false
             }
         }
         return accountService.updateAccount(userProfile.getAuthProfile()?.accountId!!, account)

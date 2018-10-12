@@ -4,6 +4,8 @@ import com.intermarche.moninter.domain.account.Account.Corporation
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.Account.Optins
+import com.intermarche.moninter.utils.DateFormatter
+import org.threeten.bp.LocalDate
 
 data class AccountRequest(val isPro: Boolean,
                           val email: String?,
@@ -55,7 +57,7 @@ class AccountRequestBuilder private constructor() {
                                   oldPassword = accountCreationBuilder.oldPassword,
                                   firstName = accountCreationBuilder.firstName,
                                   lastName = accountCreationBuilder.lastName,
-                                  birthDate = accountCreationBuilder.birthDate,
+                                  birthDate = accountCreationBuilder.birthDate?.let { DateFormatter.format(it) },
                                   gender = accountCreationBuilder.gender,
                                   phone = accountCreationBuilder.phone,
                                   cellPhone = accountCreationBuilder.cellPhone,
@@ -85,7 +87,7 @@ class AccountRequestBuilder private constructor() {
     var isPro: Boolean = false
     var firstName: String? = null
     var lastName: String? = null
-    var birthDate: String? = null
+    var birthDate: LocalDate? = null
     var email: String? = null
     var password: String? = null
     var oldPassword: String? = null

@@ -15,13 +15,12 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.CREATION
 import com.intermarche.moninter.ui.account.signup.FullFormModel
-import com.intermarche.moninter.utils.toLocalDate
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Scheduler
 import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
-import org.threeten.bp.format.DateTimeFormatter
+import org.threeten.bp.LocalDate
 
 class LoyaltyFlowViewModel(private val accountService: AccountService,
                            private val verifyLoyaltyCardUseCase: VerifyLoyaltyCardUseCase,
@@ -107,10 +106,10 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
             }
 
             optins {
-                mail = form.optinMail?.value ?: false orAccountValue userAccount?.optins?.mail
-                sms = form.optinSms?.value ?: false orAccountValue userAccount?.optins?.sms
-                email = form.optinEmail?.value ?: false orAccountValue userAccount?.optins?.email
-                shareDetails = form.optinShareDetails?.value ?: false orAccountValue userAccount?.optins?.shareDetails
+                mail = form.optinMail ?: false orAccountValue userAccount?.optins?.mail
+                sms = form.optinSms ?: false orAccountValue userAccount?.optins?.sms
+                email = form.optinEmail ?: false orAccountValue userAccount?.optins?.email
+                shareDetails = form.optinShareDetails ?: false orAccountValue userAccount?.optins?.shareDetails
             }
         }
         return accountService.updateAccount(userProfile.getAuthProfile()?.accountId!!, account)
@@ -158,9 +157,7 @@ private infix fun <T> T?.orAccountValue(accountCurrentValue: T?): T? = when {
 }
 
 
-private val BIRTH_DATE_FORMATTER = DateTimeFormatter.ofPattern("dd/MM/yyyy")
-
 internal fun quadruplet(form: FullFormModel) = Quadruplet(form.loyaltyCardNumber!!,
                                                           form.firstName!!,
                                                           form.lastName!!,
-                                                          form.birthDate!!.toLocalDate(BIRTH_DATE_FORMATTER))
+                                                          form.birthDate!!)

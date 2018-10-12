@@ -1,0 +1,40 @@
+package com.intermarche.moninter.data.network.account.newsletter
+
+import com.google.common.truth.Truth.assertThat
+import com.intermarche.moninter.domain.account.NewsletterOptions
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+
+@RunWith(RobolectricTestRunner::class)
+class LocalNewsletterOptionsStorageTest {
+
+    @Test
+    fun should_get_null_when_nothing_is_in_storage() {
+        // Given
+        val storage = LocalNewsletterOptionsStorage(RuntimeEnvironment.application)
+
+        // When
+        val localOptions = storage.localOptions
+
+        // Then
+        assertThat(localOptions).isNull()
+    }
+
+    @Test
+    fun should_get_inserted_value_when_value_was_inserted_in_storage() {
+        // Given
+        val storage = LocalNewsletterOptionsStorage(RuntimeEnvironment.application)
+        val toInsert = NewsletterOptions(driveInfo = true, promo = true, voucher = false)
+        storage.localOptions = toInsert
+
+        // When
+        val localOptions = storage.localOptions
+
+        // Then
+        assertThat(localOptions).isEqualTo(toInsert)
+    }
+
+
+}

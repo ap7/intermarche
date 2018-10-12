@@ -6,6 +6,7 @@ import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.UpdateProfileInteractor
 import io.reactivex.Completable
+import org.threeten.bp.LocalDate
 
 class AccountProfileViewModelFactory(private val updateProfileInteractor: UpdateProfileInteractor,
                                      private val userProfile: UserProfile,
@@ -46,16 +47,13 @@ class AccountProfileViewModel(private val updateProfileInteractor: UpdateProfile
 
     private fun missingField(field: String) = Completable.error(IllegalStateException("Missing field $field !"))
 
-    private fun Account.matchesFormLoyaltyInformation(): Boolean = firstName == form.firstName && lastName == form.lastName && birthDate == form.birthDate
-
-
     data class FormModel(var isProfessionnal: Boolean,
                          var gender: Gender? = null,
                          var firstName: String? = null,
                          var lastName: String? = null,
                          var phone: String? = null,
                          var cellPhone: String? = null,
-                         var birthDate: String? = null,
+                         var birthDate: LocalDate? = null,
                          var companyName: String? = null,
                          var companyId: String? = null,
                          var country: Account.Country? = null)

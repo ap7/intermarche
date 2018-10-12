@@ -30,7 +30,7 @@ internal fun AccountJson.toAccount(genders: List<Account.Gender>, countries: Lis
         if (it.companyName != null && it.siren != null)
             Account.Corporation(companyName = it.companyName, siren = it.siren) else null
     }
-    val birthDate = birthDate
+    val birthDate = birthDate?.let { DateFormatter.parse(it) }
     val isLoyaltyPending = loyaltyCardStatus in arrayOf(STATUS_CARD_ON_GOING, STATUS_CARD_ASKED)
 
     val address = if (address != null && postCode != null && city != null && countries.find { it.code == country } != null)

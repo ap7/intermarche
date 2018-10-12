@@ -11,6 +11,7 @@ import com.intermarche.moninter.data.network.ItmInterceptor.TokenProvider
 import com.intermarche.moninter.data.network.RxJava2ErrorHandlingCallAdapterFactory
 import com.intermarche.moninter.data.network.account.management.AccountApi
 import com.intermarche.moninter.data.network.account.management.CouponApi
+import com.intermarche.moninter.data.network.account.newsletter.NewsletterApi
 import com.intermarche.moninter.data.network.account.signin.SignInApi
 import com.intermarche.moninter.data.network.account.util.GeolocationApi
 import com.intermarche.moninter.data.network.cart.ShoppingCartApi
@@ -258,5 +259,12 @@ class NetworkModule {
     fun provideVoucherApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): VoucherApi {
         return buildRetrofit(okHttpClient, urlEnvConfig.catalinaBaseUrl, gsonConverterFactory)
                 .create(VoucherApi::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideNewsletterApi(okHttpClient: OkHttpClient, urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory): NewsletterApi {
+        return buildRetrofit(okHttpClient, urlEnvConfig.accountApiBaseUrl, gsonConverterFactory)
+                .create(NewsletterApi::class.java)
     }
 }

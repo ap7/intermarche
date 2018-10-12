@@ -39,7 +39,7 @@ class SignUpViewModelTest {
     fun before() {
         viewModel = SignUpViewModel(mockedAccountService,
                                     storesManager,
-                                    FullFormModel(null, listOf(), listOf(), listOf()),
+                                    FullFormModel(null, listOf(), listOf()),
                                     true)
     }
 

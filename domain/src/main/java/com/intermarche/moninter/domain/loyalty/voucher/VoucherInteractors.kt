@@ -1,7 +1,6 @@
 package com.intermarche.moninter.domain.loyalty.voucher
 
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.utils.now
 import io.reactivex.Completable
 import io.reactivex.Single
 

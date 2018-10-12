@@ -54,7 +54,7 @@ abstract class SignUpTypeProBaseFragment : Fragment() {
         formValidator.setFormRootView(view as ViewGroup)
 
         genderView.apply {
-            values = viewModel.form.genders.map { it to it.label }
+            values = viewModel.form.selectableGenders
             addOnValueChangeListener { value -> viewModel.form.gender = value as Account.Gender? }
             selectedValue = viewModel.form.gender
         }

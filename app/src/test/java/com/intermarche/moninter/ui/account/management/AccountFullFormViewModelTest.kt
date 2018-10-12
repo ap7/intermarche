@@ -41,7 +41,7 @@ class AccountFullFormViewModelTest {
         userProfile = IntermarcheUserProfile(localPreferences, onlinePreferences)
         viewModel = AccountCompletionViewModel(mockedAccountService,
                                                userProfile,
-                                               form = FullFormModel(null, listOf(), listOf(), listOf()))
+                                               form = FullFormModel(null, listOf(), listOf()))
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
     }
 

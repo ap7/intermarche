@@ -2,6 +2,7 @@ package com.intermarche.moninter.domain.account
 
 import android.os.Parcelable
 import kotlinx.android.parcel.Parcelize
+import org.threeten.bp.LocalDate
 
 data class Account(val isPro: Boolean,
                    val email: String?,
@@ -9,7 +10,7 @@ data class Account(val isPro: Boolean,
                    val gender: Gender?,
                    val firstName: String?,
                    val lastName: String?,
-                   val birthDate: String?,
+                   val birthDate: LocalDate?,
                    val phone: String?,
                    val cellPhone: String?,
                    val address: BillingAddress?,
@@ -30,13 +31,21 @@ data class Account(val isPro: Boolean,
     }
 
     @Parcelize
-    data class Country(val code: String, val label: String) : Parcelable {
+    class Country(val code: String, val label: String) : Parcelable {
 
         companion object {
             const val FRANCE_CODE = "FRA"
         }
 
         override fun toString() = label
+
+        override fun equals(other: Any?): Boolean {
+            return code == (other as? Country)?.code
+        }
+
+        override fun hashCode(): Int {
+            return code.hashCode()
+        }
     }
 
     data class Corporation(val companyName: String, val siren: String)

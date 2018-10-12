@@ -1,132 +1,182 @@
 package com.intermarche.moninter.ui.account.management.preferences
 
 import com.google.common.truth.Truth.assertThat
-import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.account.Account.Optins
+import com.intermarche.moninter.domain.account.GetOptInsUseCase
+import com.intermarche.moninter.domain.account.NewsletterOptions
+import com.intermarche.moninter.domain.account.NoMobilePhoneNumberException
+import com.intermarche.moninter.domain.account.OptinStatus
 import com.intermarche.moninter.domain.account.UpdateOptInsUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
-import com.intermarche.moninter.ui.account.Data
-import com.intermarche.moninter.ui.account.signup.OptinValue
+import com.intermarche.moninter.system.MobileNotificationsManager
+import com.intermarche.moninter.ui.account.management.preferences.NotificationsViewModel.Listener
 import com.intermarche.moninter.utils.any
-import com.intermarche.moninter.utils.deepMock
-import com.intermarche.moninter.utils.fullMock
+import com.intermarche.moninter.utils.argThat
+import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
+import com.intermarche.moninter.utils.once
 import io.reactivex.Completable
+import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
+import org.mockito.Mockito.verify
 
 
 class NotificationsViewModelTest {
 
-    private lateinit var useCase: UpdateOptInsUseCase
-    private lateinit var userPreferences: OnlinePreferences
-    private lateinit var viewModel: NotificationsViewModel
-    private val optInValue = OptinValue(true, "Oui")
+    private val updateUseCase: UpdateOptInsUseCase = mock()
+    private val getUseCase: GetOptInsUseCase = mock()
+    private val notificationManager : MobileNotificationsManager = mock()
+
+    private val viewModel: NotificationsViewModel by lazy {
+        NotificationsViewModel(getUseCase, updateUseCase, notificationManager)
+    }
 
     @Before
     fun before() {
         ItmSchedulers.initForTests()
-        useCase = mock()
-        userPreferences = mock()
-        val optInValues = listOf(optInValue)
-        viewModel = NotificationsViewModel(useCase, userPreferences, optInValues)
+    }
+
+
+    @Test
+    fun should_be_loading_with_local_prefs_when_refresh_was_called() {
+        // Given
+        given(getUseCase.get(any())).willReturn(Single.just(OptinStatus(
+                accountOptins = Optins(true, true, true, true),
+                newsletterOptions = NewsletterOptions(true, true, true)
+        )))
+
+        // When
+        viewModel.initialize()
+
+        // Then
+        assertThat(viewModel.form.optinMail).isTrue()
+        assertThat(viewModel.form.optinSms).isTrue()
+        assertThat(viewModel.form.optinEmail).isTrue()
+        assertThat(viewModel.form.optinDriveInfo).isTrue()
+        assertThat(viewModel.form.optinPromo).isTrue()
+        assertThat(viewModel.form.optinVouchers).isTrue()
+        assertThat(viewModel.form.optinShareDetails).isTrue()
+        assertThat(viewModel.isLoading.get()).isFalse()
     }
 
     @Test
-    fun should_observe() {
+    fun should_trigger_an_update_when_switch_value_changed() {
         // Given
-        given(userPreferences.getAccount()).willReturn(fullMock())
-        given(useCase.execute(any(), any(), any(), any())).willReturn(Completable.complete())
+        given(getUseCase.get(any())).willReturn(Single.just(OptinStatus(
+                accountOptins = Optins(true, true, true, true),
+                newsletterOptions = NewsletterOptions(true, true, true)
+        )))
+        given(updateUseCase.set(any())).willReturn(Completable.complete())
+
         // When
-        val observer = viewModel.optIns.test()
+        viewModel.initialize()
+
+        viewModel.form.optinShareDetails = false
+
         // Then
-        observer.assertValueAt(0) { it.loading }
-                .assertValueAt(1) { it.success }
-                .assertValueCount(2)
-                .assertNotComplete()
-                .assertNoErrors()
+        verify(updateUseCase, once()).set(argThat { it.accountOptins.shareDetails == false })
+        assertThat(viewModel.isLoading.get()).isFalse()
     }
 
     @Test
-    fun should_update_fail() {
+    fun should_be_loading_when_update_in_progress() {
         // Given
-        given(userPreferences.getAccount()).willReturn(fullMock())
-        given(useCase.execute(any(), any(), any(), any())).willReturn(Completable.error(Exception()))
-        val observer = viewModel.optIns.test()
-        observer.assertValueCount(2)
+        given(getUseCase.get(any())).willReturn(Single.just(OptinStatus(
+                accountOptins = Optins(true, true, true, true),
+                newsletterOptions = NewsletterOptions(true, true, true)
+        )))
+        given(updateUseCase.set(any())).willReturn(Completable.create { /* Infinite loading */ })
+
         // When
-        viewModel.updateOptIns(UiOptIns(optInValue, optInValue, optInValue, optInValue))
+        viewModel.initialize()
+
+        viewModel.form.optinShareDetails = false
+
         // Then
-        observer.assertValueAt(2) { it.loading }
-                .assertValueAt(3) { it.error }
-                .assertValueAt(4) { it.success }
-                .assertValueCount(5)
-                .assertNotComplete()
-                .assertNoErrors()
+        assertThat(viewModel.isLoading.get()).isTrue()
     }
 
     @Test
-    fun should_update_success() {
+    fun should_request_new_phone_number_when_user_phone_is_not_mobile_and_sms_optin_was_activated() {
         // Given
-        given(userPreferences.getAccount()).willReturn(fullMock())
-        given(useCase.execute(any(), any(), any(), any())).willReturn(Completable.complete())
-        val observer = viewModel.optIns.test()
-        observer.assertValueCount(2)
+        val listener = mock<Listener>()
+        viewModel.listener = listener
+        given(getUseCase.get(any())).willReturn(Single.just(
+                OptinStatus(
+                        accountOptins = Optins(email = false, sms = false, mail = true, shareDetails = true),
+                        newsletterOptions = NewsletterOptions(null, null, null)
+                )
+        ))
+        given(updateUseCase.set(any())).willReturn(Completable.error(NoMobilePhoneNumberException()))
+
         // When
-        viewModel.updateOptIns(UiOptIns(optInValue, optInValue, optInValue, optInValue))
+        viewModel.initialize()
+
+        viewModel.form.optinSms = true
+
         // Then
-        observer.assertValueAt(2) { it.loading }
-                .assertValueAt(3) { it.success }
-        observer.assertValueCount(4)
-                .assertNotComplete()
-                .assertNoErrors()
+        assertThat(viewModel.form.optinSms).isFalse()
+        verify(listener).onMobilePhoneNumberRequested()
     }
 
     @Test
-    fun should_have_a_mobile_phone_when_online_prefs_has_one() {
+    fun should_add_a_warning_when_mobile_notifications_is_active_and_system_will_block_it() {
         // Given
-        given(userPreferences.getAccount()).willReturn(Data.onlineAccount.copy(cellPhone = "0678945612"))
+        given(getUseCase.get(any())).willReturn(Single.just(
+                OptinStatus(
+                        accountOptins = Optins(email = false, sms = false, mail = true, shareDetails = true),
+                        newsletterOptions = NewsletterOptions(null, null, null)
+                )
+        ))
+        given(notificationManager.isSystemNotificationEnabled()).willReturn(false)
+        given(notificationManager.isNotificationOptin()).willReturn(true)
 
         // When
-        val result = viewModel.hasValidMobilePhone()
+        viewModel.initialize()
 
         // Then
-        assertThat(result).isTrue()
+        assertThat(viewModel.form.notificationWarning).isTrue()
+
     }
 
     @Test
-    fun should_not_have_a_mobile_phone_when_online_prefs_has_none() {
+    fun should_remove_warning_when_mobile_notifications_is_not_active_however_system_still_blocks_it() {
         // Given
-        given(userPreferences.getAccount()).willReturn(Data.onlineAccount.copy(cellPhone = null))
+        given(getUseCase.get(any())).willReturn(Single.just(
+                OptinStatus(
+                        accountOptins = Optins(email = false, sms = false, mail = true, shareDetails = true),
+                        newsletterOptions = NewsletterOptions(null, null, null)
+                )
+        ))
+        given(notificationManager.isSystemNotificationEnabled()).willReturn(false)
+        given(notificationManager.isNotificationOptin()).willReturn(false)
 
         // When
-        val result = viewModel.hasValidMobilePhone()
+        viewModel.initialize()
 
         // Then
-        assertThat(result).isFalse()
+        assertThat(viewModel.form.notificationWarning).isFalse()
     }
 
     @Test
-    fun should_refresh_when_refresh_is_invoked() {
-        // Given
-        val o1 = mock<Optins>()
-        val o2 = mock<Optins>()
-        given(userPreferences.getAccount()).willReturn(deepMock())
-        given(userPreferences.getAccount()!!.optins).willReturn(o1, o2)
-
-        val test = viewModel.optIns.test()
-        test.assertValueCount(2)
-                .assertValueAt(0) { it.loading }
-                .assertValueAt(1) { it.success }
+    fun should_update_notification_settings_when_value_changed() {
+        given(getUseCase.get(any())).willReturn(Single.just(
+                OptinStatus(
+                        accountOptins = Optins(email = false, sms = false, mail = true, shareDetails = true),
+                        newsletterOptions = NewsletterOptions(null, null, null)
+                )
+        ))
+        given(notificationManager.isSystemNotificationEnabled()).willReturn(true)
+        given(notificationManager.isNotificationOptin()).willReturn(false)
 
         // When
-        viewModel.refresh()
+        viewModel.initialize()
+        viewModel.form.mobileNotifications = true
 
         // Then
-        test.assertValueCount(3)
-                .assertValueAt(2) { it.success }
-
+        verify(notificationManager).setNotificationOptin(eq(true))
     }
 }

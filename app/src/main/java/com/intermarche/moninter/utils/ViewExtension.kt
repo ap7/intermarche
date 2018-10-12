@@ -17,7 +17,6 @@ import android.util.Pair
 import android.view.LayoutInflater
 import android.view.MenuItem
 import android.view.View
-import android.view.View.OnClickListener
 import android.view.ViewGroup
 import android.view.ViewStub
 import android.view.animation.Animation
@@ -256,7 +255,7 @@ fun ViewGroup.inflate(layoutId: Int, attachToRoot: Boolean = false): View = Layo
 fun ViewGroup.addView(layoutId: Int): View = inflate(layoutId).also { this.addView(it) }
 
 val ViewGroup.children: Sequence<View>
-    get() = if (childCount == 0) emptySequence() else (0..childCount).map { getChildAt(it) }.asSequence()
+    get() = if (childCount == 0) emptySequence() else (0..childCount).mapNotNull { getChildAt(it) }.asSequence()
 
 fun <T : View> T.observeClicks(): Observable<T> {
     return Observable.create<T> { emitter ->
@@ -350,3 +349,15 @@ fun Group.setOnClickListenerToViews(listener: () -> Unit) {
  * Create an Android pair of this shared element with the given transitionName (for ActivityOptions)
  */
 infix fun View.into(transitionName: String): Pair<View, String> = Pair.create(this, transitionName)
+
+/**
+ * Enable or disable the subtree of the view
+ */
+fun View.deepEnable(enable: Boolean) {
+    if (this is ViewGroup) {
+        for (child in children) {
+            child.deepEnable(enable)
+        }
+    }
+    this.isEnabled = enable
+}

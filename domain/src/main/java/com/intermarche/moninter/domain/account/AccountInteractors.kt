@@ -5,6 +5,7 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account.Gender
 import io.reactivex.Completable
 import org.threeten.bp.Duration
+import org.threeten.bp.LocalDate
 import org.threeten.bp.temporal.ChronoUnit
 import timber.log.Timber
 import java.util.concurrent.atomic.AtomicReference
@@ -64,7 +65,7 @@ class UpdateProfileInteractor(private val accountService: AccountService, privat
                  lastName: String,
                  phone: String?,
                  cellPhone: String?,
-                 birthDate: String,
+                 birthDate: LocalDate,
                  companyName: String?,
                  siren: String?,
                  removeLoyaltyOnConflict: Boolean = false): Completable {

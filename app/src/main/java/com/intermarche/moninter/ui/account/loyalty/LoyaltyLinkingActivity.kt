@@ -36,7 +36,7 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.showLegalBirthDatePicker
 import com.intermarche.moninter.utils.text
 import io.reactivex.disposables.CompositeDisposable
-import org.threeten.bp.Month
+import org.threeten.bp.LocalDate
 import timber.log.Timber
 import java.util.Locale
 import javax.inject.Inject
@@ -154,8 +154,8 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
         formValidator.setFormRootView(scrollView)
 
         val listener = DatePickerDialog.OnDateSetListener { _, year, monthOfYear, dayOfMonth ->
-            viewModel.form.birthDate = DateFormatter.format(year, Month.of(monthOfYear + 1), dayOfMonth, locale)
-            birthDate.text = viewModel.form.birthDate
+            viewModel.form.birthDate = LocalDate.of(year, monthOfYear, dayOfMonth)
+            birthDate.text = viewModel.form.birthDate?.let { DateFormatter.format(it) }
         }
 
         birthDate.editText?.apply {
@@ -172,7 +172,7 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
             }
         }
 
-        viewModel.form.birthDate?.let { birthDate.text = it }
+        viewModel.form.birthDate?.let { birthDate.text = DateFormatter.format(it) }
 
         lastNameInput.apply {
             text = viewModel.form.lastName
@@ -214,7 +214,7 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
     }
 
     private fun showBirthDatePicker(listener: OnDateSetListener) {
-        val birthDate = viewModel.form.birthDate?.let { DateFormatter.parse(it) }
+        val birthDate = viewModel.form.birthDate
         datePickerDialog = showLegalBirthDatePicker(listener, birthDate)
     }
 

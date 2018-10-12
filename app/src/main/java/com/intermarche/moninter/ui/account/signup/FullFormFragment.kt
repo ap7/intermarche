@@ -21,30 +21,25 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.ItmLinkSpan
 import com.intermarche.moninter.ui.account.configureForPostalCode
+import com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
+import com.intermarche.moninter.ui.shared.views.DateInputView
 import com.intermarche.moninter.ui.shared.views.OptionalSpinner
 import com.intermarche.moninter.ui.shared.views.form.Field
 import com.intermarche.moninter.ui.shared.views.form.Field.PhoneType.ANY
 import com.intermarche.moninter.ui.shared.views.form.Field.SmsOptinField
-import com.intermarche.moninter.ui.shared.views.form.FormRadioGroupLayout
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
-import com.intermarche.moninter.ui.shared.views.optInOptionsAdapter
 import com.intermarche.moninter.ui.widget.LoadingButton
-import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.SnackbarType
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.findView
 import com.intermarche.moninter.utils.go
-import com.intermarche.moninter.utils.hideKeyboard
-import com.intermarche.moninter.utils.showLegalBirthDatePicker
 import com.intermarche.moninter.utils.text
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.Completable
 import io.reactivex.disposables.CompositeDisposable
-import org.threeten.bp.Month
 import timber.log.Timber
-import java.util.Locale
 
 
 abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean = false,
@@ -60,7 +55,7 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
     private val firstNameInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_firstname)
     private val emailInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_email)
     private val addressInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_address)
-    private val birthDate by bindView<FormTextInputLayout>(R.id.full_form_textinput_birthdate)
+    private val birthDate by bindView<DateInputView>(R.id.full_form_birthday)
     private val buildingInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_building)
     private val sublocalityInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_locality)
     private val cityInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_city)
@@ -68,12 +63,10 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
     private val countryView by bindView<OptionalSpinner>(R.id.full_form_country_autocomplete)
     private val phoneInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_phone)
 
-    private val optinSms by bindView<FormRadioGroupLayout>(R.id.full_form_optin_sms)
-    private val optinEmail by unsafeLazy { findView<FormRadioGroupLayout>(R.id.full_form_optin_email).radioGroup }
-    private val optinMail by unsafeLazy { findView<FormRadioGroupLayout>(R.id.full_form_optin_mail).radioGroup }
-    private val optinShareDetails by unsafeLazy { findView<FormRadioGroupLayout>(R.id.full_form_optin_share_details).radioGroup }
-
-    private val optinPush by bindView<View>(R.id.notification_push_block)
+    private val optinSms by bindView<BooleanRadioGroup>(R.id.full_form_optin_sms)
+    private val optinEmail by unsafeLazy { findView<BooleanRadioGroup>(R.id.full_form_optin_email) }
+    private val optinMail by unsafeLazy { findView<BooleanRadioGroup>(R.id.full_form_optin_mail) }
+    private val optinShareDetails by unsafeLazy { findView<BooleanRadioGroup>(R.id.full_form_optin_share_details) }
 
     private val termsOfServiceView by bindView<TextView>(R.id.full_form_part_terms_of_service)
 
@@ -107,58 +100,36 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
     }
 
     private fun initFormFields() {
-        val listener = DatePickerDialog.OnDateSetListener { _, year, monthOfYear, dayOfMonth ->
-            form.birthDate = DateFormatter.format(year, Month.of(monthOfYear + 1), dayOfMonth, Locale.getDefault())
-            birthDate.text = form.birthDate
-        }
-        birthDate.editText?.apply {
-            keyListener = null
-            setOnClickListener { view ->
-                post { activity.hideKeyboard(view) }
-                post { showBirthDatePicker(listener) }
-            }
-            setOnFocusChangeListener { view, hasFocus ->
-                if (hasFocus) {
-                    view.performClick()
-                }
-            }
-        }
-
-        form.birthDate?.let { birthDate.text = it }
+        birthDate.date = form.birthDate
+        birthDate.onDateChanged = { form.birthDate = it }
 
         genderView.apply {
-            values = form.genders.map { it to it.label }
+            values = form.selectableGenders
             addOnValueChangeListener { value -> form.gender = value as Account.Gender? }
             form.gender?.let { selectedValue = it }
         }
 
-        val optinValues = form.optinValues.map { Pair(it.label, it) }
-
-        optinSms.validator = SmsOptinField(form.optinValues.find { it.value }!!.toString(), { form.country }, { form.phone })::validate
-        optinSms.radioGroup.apply {
-            adapter = optInOptionsAdapter(optinValues)
-            addOnOptionChangeListener { _, value -> form.optinSms = value as OptinValue? }
-            form.optinSms?.let { selectOption(it) }
+        optinSms.validator = SmsOptinField({ form.country }, { form.phone })
+        optinSms.apply {
+            addOnOptionChangeListener { value -> form.optinSms = value }
+            form.optinSms?.let { value = it }
         }
 
         optinEmail.apply {
-            adapter = optInOptionsAdapter(optinValues)
-            addOnOptionChangeListener { _, value -> form.optinEmail = value as OptinValue? }
-            form.optinEmail?.let { selectOption(it) }
+            addOnOptionChangeListener { value -> form.optinEmail = value }
+            form.optinEmail?.let { value = it }
         }
         optinMail.apply {
-            adapter = optInOptionsAdapter(optinValues)
-            addOnOptionChangeListener { _, value -> form.optinMail = value as OptinValue? }
-            form.optinMail?.let { selectOption(it) }
+            addOnOptionChangeListener { value -> form.optinMail = value }
+            form.optinMail?.let { value = it }
         }
         optinShareDetails.apply {
-            adapter = optInOptionsAdapter(optinValues)
-            addOnOptionChangeListener { _, value -> form.optinShareDetails = value as OptinValue? }
-            form.optinShareDetails?.let { selectOption(it) }
+            addOnOptionChangeListener { value -> form.optinShareDetails = value }
+            form.optinShareDetails?.let { value = it }
         }
 
         countryView.apply {
-            values = form.countries.map { it to it.label }
+            values = form.selectableCountries
             addOnValueChangeListener { value ->
                 (value as Account.Country?).let { country ->
                     form.country = country
@@ -247,8 +218,6 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
             setText(actionLabel)
             setOnClickListener { updateAccount() }
         }
-
-        optinPush.go()
     }
 
     private fun updateAccount() {
@@ -269,10 +238,5 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
                                                             SnackbarType.ERROR) { updateAccount() }
                                })
         }
-    }
-
-    private fun showBirthDatePicker(listener: DatePickerDialog.OnDateSetListener) {
-        val birthDate = form.birthDate?.let { DateFormatter.parse(it) }
-        dialog = activity.showLegalBirthDatePicker(listener, birthDate)
     }
 }

@@ -12,15 +12,6 @@
         <attr name="hasStarSuffix" format="boolean"/>
     </declare-styleable>
 
-    <declare-styleable name="FormRadioGroupLayout">
-        <attr name="isRequired"/>
-        <attr name="errorTextAppearance" format="reference"/>
-    </declare-styleable>
-
-    <declare-styleable name="OptinFormRadioGroupLayout">
-        <attr name="label" format="string"/>
-    </declare-styleable>
-
     <declare-styleable name="LoadingButton">
         <attr name="itm_spinner_width" format="dimension"/>
         <attr name="itm_spinner_color" format="color"/>
@@ -47,4 +38,15 @@
         <attr name="lineWidth" format="dimension"/>
     </declare-styleable>
 
+    <declare-styleable name="BooleanRadioGroup">
+        <attr name="label" format="string"/>
+        <attr name="titleTextAppearance" format="reference"/>
+        <attr name="errorTextAppearance" format="reference"/>
+    </declare-styleable>
+
+    <declare-styleable name="DateInputView">
+        <attr name="hint" format="string"/>
+        <attr name="calendarDrawable" format="reference"/>
+        <attr name="isRequired"/>
+    </declare-styleable>
 </resources>

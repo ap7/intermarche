@@ -6,6 +6,7 @@ import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.Account.Optins
 import org.junit.Assert
 import org.junit.Test
+import org.threeten.bp.LocalDate
 
 class AccountRequestTest {
 
@@ -17,7 +18,7 @@ class AccountRequestTest {
         val account = AccountRequestBuilder.createAccount {
             lastName = "RED"
             firstName = "ALAIN"
-            birthDate = "01/01/1970"
+            birthDate = LocalDate.of(1970, 1, 1)
             loyaltyCardNumber = "123456789"
             isPro = true
             email = "alain@red.com"

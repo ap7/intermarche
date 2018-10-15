@@ -1,7 +1,7 @@
 package com.intermarche.moninter.ui.account.loyalty.voucher
 
-import android.databinding.BaseObservable
-import android.databinding.Bindable
+import androidx.databinding.BaseObservable
+import androidx.databinding.Bindable
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency

@@ -1,9 +1,9 @@
 package com.intermarche.moninter.ui.utils.databinding
 
 import android.annotation.SuppressLint
-import android.databinding.BindingAdapter
-import android.support.annotation.ColorRes
-import android.support.v4.content.res.ResourcesCompat
+import androidx.databinding.BindingAdapter
+import androidx.annotation.ColorRes
+import androidx.core.content.res.ResourcesCompat
 import android.view.MotionEvent
 import android.view.View
 import com.intermarche.moninter.utils.deepEnable

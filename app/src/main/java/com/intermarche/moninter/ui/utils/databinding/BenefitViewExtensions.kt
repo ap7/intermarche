@@ -1,6 +1,6 @@
 package com.intermarche.moninter.ui.utils.databinding
 
-import android.databinding.BindingAdapter
+import androidx.databinding.BindingAdapter
 import com.intermarche.moninter.ui.shared.views.benefit.BenefitView
 import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 

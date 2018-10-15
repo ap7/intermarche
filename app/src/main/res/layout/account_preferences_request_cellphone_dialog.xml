@@ -10,7 +10,7 @@
             type="com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneViewModel"/>
     </data>
 
-    <android.support.constraint.ConstraintLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:padding="@dimen/value_24dp"
@@ -104,6 +104,6 @@
             visible="@{!model.isLoading}"
             />
 
-    </android.support.constraint.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
 </layout>

@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.store
 
+import android.annotation.SuppressLint
 import android.view.MotionEvent
 import android.view.View
 import com.google.android.gms.maps.CameraUpdateFactory
@@ -40,7 +41,7 @@ class StoreMapManager(private val mapFragment: TouchableMapFragment) {
     private fun initGoogleMap(map: GoogleMap) {
         onMapReady?.invoke(map)
 
-        clusterManager = MapClusterManager(mapFragment.context, map).apply {
+        clusterManager = MapClusterManager(mapFragment.requireContext(), map).apply {
             algorithm = PreCachingAlgorithmDecorator<StoreClusterItem>(NonHierarchicalDistanceBasedAlgorithm())
             onCameraIdleListener = {
                 mapChangeRelay.accept(MapUpdate(map.cameraPosition,
@@ -52,7 +53,7 @@ class StoreMapManager(private val mapFragment: TouchableMapFragment) {
             onMapItemClickedListener = {
                 mapItemSelectedRelay.accept(it)
             }
-            renderer = MapClusterRenderer(mapFragment.context, map, this)
+            renderer = MapClusterRenderer(mapFragment.requireContext(), map, this)
         }
 
         _map = map.apply {
@@ -84,6 +85,7 @@ class StoreMapManager(private val mapFragment: TouchableMapFragment) {
 
     fun clearMap() = clusterManager?.clearItems()
 
+    @SuppressLint("MissingPermission")
     fun enableMyLocation(enable: Boolean) {
         _map?.isMyLocationEnabled = enable
     }

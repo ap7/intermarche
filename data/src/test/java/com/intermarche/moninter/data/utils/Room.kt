@@ -1,6 +1,6 @@
 package com.intermarche.moninter.data.utils
 
-import android.arch.persistence.room.Room
+import androidx.room.Room
 import com.intermarche.moninter.data.local.MonInterDatabase
 import org.robolectric.RuntimeEnvironment
 

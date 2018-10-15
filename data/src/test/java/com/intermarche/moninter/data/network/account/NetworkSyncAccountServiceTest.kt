@@ -39,11 +39,11 @@ class NetworkSyncAccountServiceTest {
     @Mock lateinit var onlinePreferences: OnlinePreferences
     @Mock lateinit var authStateManager: AuthStateManager
     @Mock lateinit var currentState: AuthState
-    val gson = Gson()
+    private val gson = Gson()
 
     private val storeJson = Data.Json().storeJson
 
-    lateinit var itmConnectService: NetworkSyncAccountService
+    private lateinit var itmConnectService: NetworkSyncAccountService
 
     private val authProfile = AuthProfile(ACCESS_TOKEN, EXPECTED_TOKEN_ID)
 
@@ -83,6 +83,8 @@ class NetworkSyncAccountServiceTest {
     @Test
     fun should_sign_in_complete() {
         //given
+        given(authStateManager.currentState).willReturn(currentState)
+        given(currentState.accessToken).willReturn(ACCESS_TOKEN)
         given(accountService.fetchAccount(EXPECTED_TOKEN_ID)).willReturn(Single.create { emitter -> emitter.onSuccess(account) })
         given(storeApi.storeDetails(any())).willReturn(Single.create { emitter -> emitter.onSuccess(storeJson) })
         //then
@@ -93,6 +95,8 @@ class NetworkSyncAccountServiceTest {
     @Test
     fun should_get_account_when_load_user_info() {
         //given
+        given(authStateManager.currentState).willReturn(currentState)
+        given(currentState.accessToken).willReturn(ACCESS_TOKEN)
         given(accountService.fetchAccount(any())).willReturn(Single.create { emitter -> emitter.onSuccess(any()) })
         //when
         itmConnectService.syncUserInfo().test()
@@ -104,6 +108,8 @@ class NetworkSyncAccountServiceTest {
     @Test
     fun should_save_account_when_get_account_success() {
         //given
+        given(authStateManager.currentState).willReturn(currentState)
+        given(currentState.accessToken).willReturn(ACCESS_TOKEN)
         given(accountService.fetchAccount(any())).willReturn(Single.create { emitter -> emitter.onSuccess(any()) })
         //when
         itmConnectService.syncUserInfo().test()
@@ -114,6 +120,8 @@ class NetworkSyncAccountServiceTest {
     @Test
     fun should_save_auth_profile_when_get_account_success() {
         //given
+        given(authStateManager.currentState).willReturn(currentState)
+        given(currentState.accessToken).willReturn(ACCESS_TOKEN)
         given(accountService.fetchAccount(any())).willReturn(Single.create { emitter -> emitter.onSuccess(any()) })
         //when
         itmConnectService.syncUserInfo().test()
@@ -125,6 +133,9 @@ class NetworkSyncAccountServiceTest {
 
     @Test
     fun should_sign_in_fail() {
+        //given
+        given(authStateManager.currentState).willReturn(currentState)
+        given(currentState.accessToken).willReturn(ACCESS_TOKEN)
         val throwable = Throwable("")
         given(accountService.fetchAccount(EXPECTED_TOKEN_ID)).willReturn(Single.error(throwable))
 
@@ -136,6 +147,8 @@ class NetworkSyncAccountServiceTest {
 
     @Test
     fun should_remove_auth_profile_when_sign_in_fail() {
+        given(authStateManager.currentState).willReturn(currentState)
+        given(currentState.accessToken).willReturn(ACCESS_TOKEN)
         val throwable = Throwable("")
         given(accountService.fetchAccount(EXPECTED_TOKEN_ID)).willReturn(Single.error(throwable))
 
@@ -147,6 +160,8 @@ class NetworkSyncAccountServiceTest {
 
     @Test
     fun should_remove_auth_state_when_sign_in_fail() {
+        given(authStateManager.currentState).willReturn(currentState)
+        given(currentState.accessToken).willReturn(ACCESS_TOKEN)
         val throwable = Throwable("")
         given(accountService.fetchAccount(EXPECTED_TOKEN_ID)).willReturn(Single.error(throwable))
 
@@ -160,6 +175,8 @@ class NetworkSyncAccountServiceTest {
 
     @Test
     fun should_remove_account_when_sign_in_fail() {
+        given(authStateManager.currentState).willReturn(currentState)
+        given(currentState.accessToken).willReturn(ACCESS_TOKEN)
         val throwable = Throwable("")
         given(accountService.fetchAccount(EXPECTED_TOKEN_ID)).willReturn(Single.error(throwable))
 
@@ -173,6 +190,8 @@ class NetworkSyncAccountServiceTest {
 
     @Test
     fun should_not_squash_user_data_when_sync_failed_and_parameter_specified() {
+        given(authStateManager.currentState).willReturn(currentState)
+        given(currentState.accessToken).willReturn(ACCESS_TOKEN)
         val throwable = Throwable("")
         given(accountService.fetchAccount(EXPECTED_TOKEN_ID)).willReturn(Single.error(throwable))
 

@@ -1,17 +1,17 @@
 package com.intermarche.moninter.ui.shared.views.product
 
 import android.content.Context
-import android.support.v7.util.DiffUtil
-import android.support.v7.util.DiffUtil.DiffResult
-import android.support.v7.widget.RecyclerView
-import android.support.v7.widget.RecyclerView.ViewHolder
 import android.view.ViewGroup
+import androidx.recyclerview.widget.DiffUtil
+import androidx.recyclerview.widget.DiffUtil.DiffResult
+import androidx.recyclerview.widget.RecyclerView
+import androidx.recyclerview.widget.RecyclerView.ViewHolder
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.utils.inflate
 
 class ProductListAdapter(private val context: Context,
-                         private val onItemClickListener: OnItemClickListener) : RecyclerView.Adapter<ProductListAdapter.ProductCellViewHolder>() {
+                         onItemClickListener: OnItemClickListener) : RecyclerView.Adapter<ProductListAdapter.ProductCellViewHolder>() {
 
     private var itemClickListener: OnItemClickListener = onItemClickListener
 
@@ -57,7 +57,7 @@ class ProductListAdapter(private val context: Context,
 
     override fun getItemCount(): Int = models.size
 
-    override fun onCreateViewHolder(parent: ViewGroup?, viewType: Int): ProductCellViewHolder {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ProductCellViewHolder {
         return ProductCellViewHolder(context.inflate(R.layout.product_list_item, parent) as ProductCellLayout,
                                      viewType == ViewType.EXPANDED.ordinal)
     }

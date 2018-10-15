@@ -1,7 +1,7 @@
 package com.intermarche.moninter.ui.product.details
 
-import android.support.annotation.ColorRes
-import android.support.annotation.StringRes
+import androidx.annotation.ColorRes
+import androidx.annotation.StringRes
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.details.NutritionFacts

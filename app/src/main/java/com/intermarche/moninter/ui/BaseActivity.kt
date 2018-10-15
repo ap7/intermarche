@@ -4,10 +4,10 @@ import android.app.Dialog
 import android.content.Context
 import android.content.pm.ActivityInfo
 import android.os.Bundle
-import android.support.v4.app.DialogFragment
-import android.support.v7.app.AlertDialog
-import android.support.v7.widget.Toolbar
 import android.view.MotionEvent
+import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.widget.Toolbar
+import androidx.fragment.app.DialogFragment
 import com.atinternet.tracker.ATInternet
 import com.atinternet.tracker.Debugger
 import com.intermarche.moninter.BuildConfig
@@ -22,8 +22,10 @@ import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.feedback.FeedbackActivity
 import com.intermarche.moninter.ui.shared.gestures.TwoFingerLongPressDetector
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
+import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.unsafeLazy
 import timber.log.Timber
+import java.lang.IllegalStateException
 import javax.inject.Inject
 
 
@@ -166,9 +168,10 @@ class MandatoryUpdateDialog : DialogFragment() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        message = arguments.getParcelable<AppVersionInfos.Message>(ARG_MESSAGE)
-        updateUrl = arguments.getString(ARG_UPDATE_URL)
+        requiredArguments {
+            message = getParcelable(ARG_MESSAGE)
+            updateUrl = getString(ARG_UPDATE_URL)
+        }
     }
 
     override fun onAttach(context: Context?) {
@@ -181,7 +184,7 @@ class MandatoryUpdateDialog : DialogFragment() {
         super.onDetach()
     }
 
-    override fun onCreateDialog(savedInstanceState: Bundle?) = activity.createAlertDialog {
+    override fun onCreateDialog(savedInstanceState: Bundle?) = requireActivity().createAlertDialog {
         setTitle(message.title)
         setMessage(message.text)
         setPositiveButton(R.string.splash_dialog_update_ok) { _, _ -> /* Nothing to do : see workaround in onResume() */ }

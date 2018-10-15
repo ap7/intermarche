@@ -113,7 +113,7 @@
         app:layout_constraintStart_toEndOf="@id/store_cell_name_guideline"
         app:layout_constraintTop_toTopOf="parent"/>
 
-    <android.support.constraint.Guideline
+    <androidx.constraintlayout.widget.Guideline
         android:id="@+id/store_cell_name_guideline"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

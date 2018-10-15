@@ -1,6 +1,6 @@
 package com.intermarche.moninter.ui.account.management.profile
 
-import android.arch.lifecycle.ViewModel
+import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.Gender

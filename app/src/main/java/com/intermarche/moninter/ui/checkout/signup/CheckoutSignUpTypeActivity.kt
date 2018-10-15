@@ -2,10 +2,10 @@ package com.intermarche.moninter.ui.checkout.signup
 
 import android.content.Context
 import android.os.Bundle
-import android.support.design.widget.TabLayout
-import android.support.design.widget.TabLayout.OnTabSelectedListener
-import android.support.design.widget.TabLayout.Tab
-import android.support.v4.view.ViewPager
+import com.google.android.material.tabs.TabLayout
+import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
+import com.google.android.material.tabs.TabLayout.Tab
+import androidx.viewpager.widget.ViewPager
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.account.signup.SignUpFlowActivity
 import com.intermarche.moninter.ui.account.signup.SignUpViewModel

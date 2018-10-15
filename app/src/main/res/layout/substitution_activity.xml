@@ -19,7 +19,7 @@
 
         <include layout="@layout/toolbar"/>
 
-        <android.support.v7.widget.RecyclerView
+        <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/usual_products_lists"
             autobind="@{model.productsViewModel}"
             itemDecoration="@{model.supplyItemDecoration(context)}"

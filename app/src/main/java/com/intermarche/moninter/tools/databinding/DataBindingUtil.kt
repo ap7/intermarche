@@ -1,8 +1,8 @@
 package com.intermarche.moninter.tools.databinding
 
 import android.app.Activity
-import android.databinding.DataBindingUtil
-import android.databinding.ViewDataBinding
+import androidx.databinding.DataBindingUtil
+import androidx.databinding.ViewDataBinding
 import android.view.View
 import com.intermarche.moninter.utils.unsafeLazy
 

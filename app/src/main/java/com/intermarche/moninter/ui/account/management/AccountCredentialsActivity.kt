@@ -2,8 +2,8 @@ package com.intermarche.moninter.ui.account.management
 
 import android.app.Activity
 import android.os.Bundle
-import android.support.design.widget.Snackbar
-import android.support.design.widget.TextInputEditText
+import com.google.android.material.snackbar.Snackbar
+import com.google.android.material.textfield.TextInputEditText
 import android.view.inputmethod.EditorInfo
 import android.widget.TextView.OnEditorActionListener
 import com.intermarche.moninter.R

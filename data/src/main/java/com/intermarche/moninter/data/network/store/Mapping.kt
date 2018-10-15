@@ -1,6 +1,6 @@
 package com.intermarche.moninter.data.network.store
 
-import android.support.annotation.VisibleForTesting
+import androidx.annotation.VisibleForTesting
 import com.intermarche.moninter.data.network.store.StoreJson.CalendarJson
 import com.intermarche.moninter.data.network.store.StoreJson.ContactJson
 import com.intermarche.moninter.data.network.store.StoreJson.ServiceJson

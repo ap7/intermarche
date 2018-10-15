@@ -1,10 +1,10 @@
 package com.intermarche.moninter.ui.store.status
 
 import android.os.Bundle
-import android.support.v4.app.DialogFragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.fragment.app.DialogFragment
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.DRIVE
@@ -32,7 +32,8 @@ class GotoStoreLocatorDialogFragment : DialogFragment() {
     }
 
     private fun gotoStoreLocator() {
-        startActivity(StoreLocatorActivity.createIntent(context, DRIVE))
+        val context = context
+        if (isAdded && context != null) startActivity(StoreLocatorActivity.createIntent(context, DRIVE))
         dismiss()
     }
 }

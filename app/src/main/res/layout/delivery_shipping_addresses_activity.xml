@@ -8,21 +8,21 @@
             type="com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressViewModel"/>
     </data>
 
-    <android.support.design.widget.CoordinatorLayout android:id="@+id/delivery_shipping_addresses"
-                                                     xmlns:android="http://schemas.android.com/apk/res/android"
-                                                     xmlns:tools="http://schemas.android.com/tools"
-                                                     android:layout_width="match_parent"
-                                                     android:layout_height="match_parent">
+    <androidx.coordinatorlayout.widget.CoordinatorLayout android:id="@+id/delivery_shipping_addresses"
+                                                         xmlns:android="http://schemas.android.com/apk/res/android"
+                                                         xmlns:tools="http://schemas.android.com/tools"
+                                                         android:layout_width="match_parent"
+                                                         android:layout_height="match_parent">
 
-        <android.support.design.widget.AppBarLayout
+        <com.google.android.material.appbar.AppBarLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
             <include layout="@layout/toolbar"/>
-        </android.support.design.widget.AppBarLayout>
+        </com.google.android.material.appbar.AppBarLayout>
 
-        <android.support.v7.widget.RecyclerView
+        <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/delivery_shipping_addresses_recycler"
             contentModels="@{viewModel.addresses}"
             contentViewLayout="@{@layout/delivery_shipping_address_cell}"
@@ -75,5 +75,5 @@
             visible="@{viewModel.isLoading}"
             />
 
-    </android.support.design.widget.CoordinatorLayout>
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
 </layout>

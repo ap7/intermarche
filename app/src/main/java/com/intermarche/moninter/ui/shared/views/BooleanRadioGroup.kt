@@ -1,16 +1,16 @@
 package com.intermarche.moninter.ui.shared.views
 
 import android.content.Context
-import android.databinding.BindingAdapter
-import android.databinding.BindingMethod
-import android.databinding.BindingMethods
-import android.databinding.InverseBindingListener
-import android.databinding.InverseBindingMethod
-import android.databinding.InverseBindingMethods
-import android.support.v4.widget.TextViewCompat
 import android.util.AttributeSet
 import android.view.View
 import android.widget.LinearLayout
+import androidx.core.widget.TextViewCompat
+import androidx.databinding.BindingAdapter
+import androidx.databinding.BindingMethod
+import androidx.databinding.BindingMethods
+import androidx.databinding.InverseBindingListener
+import androidx.databinding.InverseBindingMethod
+import androidx.databinding.InverseBindingMethods
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.shared.views.form.Field
 import com.intermarche.moninter.ui.shared.views.form.Field.DelegatedField

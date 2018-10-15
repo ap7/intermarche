@@ -1,9 +1,9 @@
 package com.intermarche.moninter.ui.store
 
 import android.content.Context
-import android.support.v7.widget.RecyclerView
-import android.support.v7.widget.RecyclerView.ViewHolder
 import android.view.ViewGroup
+import androidx.recyclerview.widget.RecyclerView
+import androidx.recyclerview.widget.RecyclerView.ViewHolder
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.store.StoreCellLayout.OnStoreClickListener
 import com.intermarche.moninter.ui.store.StoreListAdapter.ViewType.HEADER
@@ -32,7 +32,7 @@ class StoreListAdapter(private val context: Context) : RecyclerView.Adapter<View
         HEADER, STORE_CELL
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup?, viewType: Int): ViewHolder {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         return when (ViewType.values()[viewType]) {
             HEADER -> HeaderViewHolder(context.inflate(R.layout.store_locator_store_list_header, parent) as StoreListHeaderLayout)
             STORE_CELL -> StoreViewHolder(context.inflate(R.layout.store_locator_store_cell, parent) as StoreCellLayout)
@@ -42,9 +42,7 @@ class StoreListAdapter(private val context: Context) : RecyclerView.Adapter<View
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         when (holder) {
             is StoreViewHolder -> holder.view.apply {
-                stores[position - 1].let {
-                    bind(it)
-                }
+                bind(stores[position - 1])
                 onStoreClickListener = this@StoreListAdapter.onStoreClickListener
             }
             is HeaderViewHolder -> holder.view.apply {

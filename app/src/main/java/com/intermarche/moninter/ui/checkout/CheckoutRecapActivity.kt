@@ -2,8 +2,8 @@ package com.intermarche.moninter.ui.checkout
 
 import android.content.Context
 import android.os.Bundle
-import android.support.design.widget.Snackbar
-import android.support.v7.app.AlertDialog
+import com.google.android.material.snackbar.Snackbar
+import androidx.appcompat.app.AlertDialog
 import android.view.Menu
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING

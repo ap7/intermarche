@@ -9,21 +9,21 @@
             type="com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressViewModel"/>
     </data>
 
-    <android.support.design.widget.CoordinatorLayout
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:id="@+id/account_address_edit"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
         <!-- Toolbar -->
-        <android.support.design.widget.AppBarLayout
+        <com.google.android.material.appbar.AppBarLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
             <include layout="@layout/toolbar"/>
-        </android.support.design.widget.AppBarLayout>
+        </com.google.android.material.appbar.AppBarLayout>
 
-        <android.support.v4.widget.NestedScrollView
+        <androidx.core.widget.NestedScrollView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             app:layout_behavior="@string/appbar_scrolling_view_behavior">
@@ -45,7 +45,7 @@
                     app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                     app:isRequired="true">
 
-                    <android.support.design.widget.TextInputEditText
+                    <com.google.android.material.textfield.TextInputEditText
                         style="@style/AppTheme.TextAppearance.EditText"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -75,7 +75,7 @@
                     app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                     app:isRequired="false">
 
-                    <android.support.design.widget.TextInputEditText
+                    <com.google.android.material.textfield.TextInputEditText
                         style="@style/AppTheme.TextAppearance.EditText"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -93,7 +93,7 @@
                     app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                     app:isRequired="false">
 
-                    <android.support.design.widget.TextInputEditText
+                    <com.google.android.material.textfield.TextInputEditText
                         style="@style/AppTheme.TextAppearance.EditText"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -111,7 +111,7 @@
                     app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                     app:isRequired="true">
 
-                    <android.support.design.widget.TextInputEditText
+                    <com.google.android.material.textfield.TextInputEditText
                         style="@style/AppTheme.TextAppearance.EditText"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -129,7 +129,7 @@
                     app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                     app:isRequired="true">
 
-                    <android.support.design.widget.TextInputEditText
+                    <com.google.android.material.textfield.TextInputEditText
                         style="@style/AppTheme.TextAppearance.EditText"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -159,6 +159,6 @@
                     android:text="@string/account_address_edit_save"/>
 
             </LinearLayout>
-        </android.support.v4.widget.NestedScrollView>
-    </android.support.design.widget.CoordinatorLayout>
+        </androidx.core.widget.NestedScrollView>
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
 </layout>

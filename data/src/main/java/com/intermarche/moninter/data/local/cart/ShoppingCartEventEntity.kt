@@ -1,7 +1,7 @@
 package com.intermarche.moninter.data.local.cart
 
-import android.arch.persistence.room.ColumnInfo
-import android.arch.persistence.room.Entity
+import androidx.room.ColumnInfo
+import androidx.room.Entity
 import org.threeten.bp.LocalDateTime
 
 @Entity(tableName = "shopping_cart_event",

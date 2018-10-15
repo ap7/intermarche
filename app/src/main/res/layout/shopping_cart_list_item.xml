@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<android.support.constraint.ConstraintLayout
+<androidx.constraintlayout.widget.ConstraintLayout
     style="@style/AppTheme.Liftable"
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -12,14 +12,14 @@
     tools:context=".ui.cart.view.ShoppingCartActivity">
 
     <!-- Groups -->
-    <android.support.constraint.Group
+    <androidx.constraintlayout.widget.Group
         android:id="@+id/cart_item_available"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         app:constraint_referenced_ids="cart_item_total_price, cart_item_product_price,
         cart_item_quantity, cart_item_quantity, cart_item_total_initial_price"/>
 
-    <android.support.constraint.Group
+    <androidx.constraintlayout.widget.Group
         android:id="@+id/cart_item_unavailable"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -183,4 +183,4 @@
         app:layout_constraintStart_toStartOf="@id/cart_item_description"
         tools:visibility="gone"/>
 
-</android.support.constraint.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

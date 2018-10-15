@@ -1,12 +1,12 @@
 package com.intermarche.moninter.ui.store.shop.view
 
-import android.support.design.widget.TabLayout
-import android.support.v4.app.Fragment
-import android.support.v4.app.FragmentManager
-import android.support.v4.app.FragmentPagerAdapter
-import android.support.v4.view.ViewPager
 import android.view.View
 import android.view.ViewGroup
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentManager
+import androidx.fragment.app.FragmentPagerAdapter
+import androidx.viewpager.widget.ViewPager
+import com.google.android.material.tabs.TabLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.store.shop.Shop
@@ -49,7 +49,7 @@ class ShopViewManager(view: View,
 
         override fun getPageTitle(position: Int) = shop.categories[position].title
 
-        override fun setPrimaryItem(container: ViewGroup?, position: Int, any: Any?) {
+        override fun setPrimaryItem(container: ViewGroup, position: Int, any: Any) {
             currentFragment = any as ShopCategoryFragment
             super.setPrimaryItem(container, position, any)
         }

@@ -1,6 +1,6 @@
 package com.intermarche.moninter.data.network.cart
 
-import android.support.annotation.VisibleForTesting
+import androidx.annotation.VisibleForTesting
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer.Event.IdleEvent
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository

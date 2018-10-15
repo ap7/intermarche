@@ -1,10 +1,10 @@
 package com.intermarche.moninter.ui.account.management.address
 
-import android.arch.lifecycle.ViewModel
-import android.databinding.ObservableArrayList
-import android.databinding.ObservableBoolean
-import android.databinding.ObservableField
-import android.databinding.ObservableInt
+import androidx.lifecycle.ViewModel
+import androidx.databinding.ObservableArrayList
+import androidx.databinding.ObservableBoolean
+import androidx.databinding.ObservableField
+import androidx.databinding.ObservableInt
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.network.ServiceNotFoundException
 import com.intermarche.moninter.domain.account.UserAddressesRepository

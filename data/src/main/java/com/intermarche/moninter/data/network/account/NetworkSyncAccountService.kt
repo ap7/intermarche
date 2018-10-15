@@ -1,6 +1,6 @@
 package com.intermarche.moninter.data.network.account
 
-import android.support.annotation.VisibleForTesting
+import androidx.annotation.VisibleForTesting
 import com.google.gson.Gson
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.domain.OnlinePreferences

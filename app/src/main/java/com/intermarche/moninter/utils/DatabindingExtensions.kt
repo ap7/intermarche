@@ -1,9 +1,9 @@
 package com.intermarche.moninter.utils
 
-import android.arch.lifecycle.ViewModel
-import android.databinding.BaseObservable
-import android.databinding.Observable
-import android.databinding.PropertyChangeRegistry
+import androidx.databinding.BaseObservable
+import androidx.databinding.Observable
+import androidx.databinding.PropertyChangeRegistry
+import androidx.lifecycle.ViewModel
 import kotlin.properties.ObservableProperty
 import kotlin.reflect.KProperty
 

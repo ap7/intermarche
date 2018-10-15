@@ -1,13 +1,13 @@
 package com.intermarche.moninter.ui.product.families.view
 
-import android.support.design.widget.TabLayout
-import android.support.v4.app.Fragment
-import android.support.v4.app.FragmentManager
-import android.support.v4.app.FragmentPagerAdapter
-import android.support.v4.view.ViewPager
-import android.support.v4.view.ViewPager.OnPageChangeListener
 import android.view.View
 import android.view.ViewGroup
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentManager
+import androidx.fragment.app.FragmentPagerAdapter
+import androidx.viewpager.widget.ViewPager
+import androidx.viewpager.widget.ViewPager.OnPageChangeListener
+import com.google.android.material.tabs.TabLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.product.category.ProductCategory
@@ -75,7 +75,7 @@ class ProductFamiliesViewManager(view: View,
 
         override fun getPageTitle(position: Int) = families[position].name
 
-        override fun setPrimaryItem(container: ViewGroup?, position: Int, any: Any?) {
+        override fun setPrimaryItem(container: ViewGroup, position: Int, any: Any) {
             currentFragment = any as ProductFamilyFragment
             super.setPrimaryItem(container, position, any)
         }

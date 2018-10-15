@@ -1,7 +1,7 @@
 package com.intermarche.moninter.ui.checkout.payment
 
-import android.support.constraint.Group
-import android.support.v7.widget.GridLayout
+import androidx.constraintlayout.widget.Group
+import androidx.gridlayout.widget.GridLayout
 import android.view.View
 import android.widget.ImageView
 import android.widget.ScrollView

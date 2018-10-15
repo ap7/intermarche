@@ -1,7 +1,7 @@
 package com.intermarche.moninter.di
 
 import android.app.Application
-import android.support.annotation.Nullable
+import androidx.annotation.Nullable
 import com.google.gson.Gson
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.data.local.AuthStateManager

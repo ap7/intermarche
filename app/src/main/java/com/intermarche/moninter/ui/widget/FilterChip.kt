@@ -2,8 +2,8 @@ package com.intermarche.moninter.ui.widget
 
 import android.content.Context
 import android.graphics.drawable.GradientDrawable
-import android.support.annotation.ColorRes
-import android.support.annotation.Dimension
+import androidx.annotation.ColorRes
+import androidx.annotation.Dimension
 import android.util.AttributeSet
 import android.widget.ImageView
 import android.widget.LinearLayout

@@ -46,7 +46,7 @@
                 fieldValidator="@{model.form.firstNameValidator}"
                 app:isRequired="true">
 
-                <android.support.design.widget.TextInputEditText
+                <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/full_form_firstname"
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
@@ -68,7 +68,7 @@
                 fieldValidator="@{model.form.lastNameValidator}"
                 app:isRequired="true">
 
-                <android.support.design.widget.TextInputEditText
+                <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/full_form_lastname"
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
@@ -91,7 +91,7 @@
                 fieldValidator="@{model.form.emailValidator}"
                 app:isRequired="true">
 
-                <android.support.design.widget.TextInputEditText
+                <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/full_form_email"
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
@@ -123,7 +123,7 @@
                 fieldValidator="@{model.form.addressValidator}"
                 app:isRequired="true">
 
-                <android.support.design.widget.TextInputEditText
+                <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/full_form_address"
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
@@ -144,7 +144,7 @@
                 android:layout_marginTop="@dimen/value_32dp"
                 app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend">
 
-                <android.support.design.widget.TextInputEditText
+                <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/full_form_locality"
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
@@ -165,7 +165,7 @@
                 android:layout_marginTop="@dimen/value_32dp"
                 app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend">
 
-                <android.support.design.widget.TextInputEditText
+                <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/full_form_building"
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
@@ -188,7 +188,7 @@
                 app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                 app:isRequired="true">
 
-                <android.support.design.widget.TextInputEditText
+                <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/full_form_postcode"
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
@@ -211,7 +211,7 @@
                 fieldValidator="@{model.form.cityValidator}"
                 app:isRequired="true">
 
-                <android.support.design.widget.TextInputEditText
+                <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/full_form_city"
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
@@ -248,7 +248,7 @@
                 app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                 app:isRequired="true">
 
-                <android.support.design.widget.TextInputEditText
+                <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/full_form_phone"
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"

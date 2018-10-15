@@ -1,6 +1,6 @@
 package com.intermarche.moninter.ui.shared.views.product.filter
 
-import android.support.annotation.StringRes
+import androidx.annotation.StringRes
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.search.Query
 

@@ -3,7 +3,7 @@ package com.intermarche.moninter.ui.account.management
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
-import android.support.design.widget.Snackbar
+import com.google.android.material.snackbar.Snackbar
 import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager

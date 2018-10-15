@@ -1,6 +1,6 @@
 package com.intermarche.moninter.ui.account.signup
 
-import android.databinding.ObservableBoolean
+import androidx.databinding.ObservableBoolean
 
 interface FullFormViewModel {
 

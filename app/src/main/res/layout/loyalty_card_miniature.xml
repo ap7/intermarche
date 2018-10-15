@@ -10,7 +10,7 @@
             type="com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel"/>
     </data>
 
-    <android.support.constraint.ConstraintLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:padding="@dimen/value_16dp"
@@ -82,5 +82,5 @@
             android:drawablePadding="@dimen/value_8dp"
             style="@style/TextAppearance.AppCompat.Caption"/>
 
-    </android.support.constraint.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

@@ -12,7 +12,7 @@
         <import type="com.intermarche.moninter.ui.prospectus.ProspectusViewModel.Mode"/>
     </data>
 
-    <android.support.constraint.ConstraintLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/prospectus_header"
         xmlns:tools="http://schemas.android.com/tools"
         android:layout_width="match_parent"
@@ -77,5 +77,5 @@
         <!--app:layout_constraintRight_toLeftOf="@+id/prospectus_grid"-->
         <!--/>-->
 
-    </android.support.constraint.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

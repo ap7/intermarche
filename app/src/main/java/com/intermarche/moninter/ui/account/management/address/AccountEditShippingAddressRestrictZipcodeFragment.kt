@@ -1,15 +1,16 @@
 package com.intermarche.moninter.ui.account.management.address
 
 import android.content.Context
-import android.databinding.DataBindingUtil
 import android.os.Bundle
-import android.support.v4.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.databinding.DataBindingUtil
+import androidx.fragment.app.Fragment
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountAddressEditZipcodeFragmentBinding
 import com.intermarche.moninter.ui.account.management.address.EditCityViewModel.Listener
+import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.getActivityViewModel
 import com.intermarche.moninter.utils.injector
 import io.reactivex.disposables.CompositeDisposable
@@ -59,14 +60,16 @@ class AccountEditShippingAddressRestrictZipcodeFragment : Fragment(), Listener {
         }
     }
 
-    override fun onViewCreated(view: View?, savedInstanceState: Bundle?) {
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
         injector.appComponent().inject(this)
 
         // Depending on the situation, this viewModel may be shared with another fragment inside the same activity
         // => that's why getActivityViewModel()
-        viewModel = getActivityViewModel { vmFactory.supply(null, arguments.getBoolean(ARG_FORCE_FAVORITE, false), restrictToStore = true) }
+        requiredArguments {
+            viewModel = getActivityViewModel { vmFactory.supply(null, getBoolean(ARG_FORCE_FAVORITE, false), restrictToStore = true) }
+        }
 
         binding.cityViewModel = viewModel.cityViewModel
     }

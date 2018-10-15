@@ -1,8 +1,5 @@
 package com.intermarche.moninter.ui
 
-import android.support.design.widget.NavigationView
-import android.support.v4.view.MenuItemCompat
-import android.support.v7.app.AppCompatActivity
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
@@ -10,14 +7,17 @@ import android.view.ViewGroup
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.widget.FrameLayout
 import android.widget.Switch
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.MenuItemCompat
+import com.google.android.material.navigation.NavigationView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.tools.environmentswitch.Environment
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.GCPPREPROD
-import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.QA
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.INT
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.PREPROD
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.PROD
+import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.QA
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.tools.featureflipping.Feature
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum

@@ -1,8 +1,8 @@
 package com.intermarche.moninter.ui.search.view
 
 import android.os.Bundle
-import android.support.v7.widget.RecyclerView
-import android.support.v7.widget.SearchView
+import androidx.recyclerview.widget.RecyclerView
+import androidx.appcompat.widget.SearchView
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button

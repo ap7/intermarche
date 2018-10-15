@@ -9,7 +9,7 @@
 
     <include layout="@layout/toolbar"/>
 
-    <android.support.constraint.ConstraintLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/off_white"
@@ -49,7 +49,7 @@
             app:layout_constraintLeft_toLeftOf="@id/account_info_title"
             app:layout_constraintRight_toRightOf="@id/account_info_title"
             app:layout_constraintTop_toBottomOf="@id/account_info_title"/>
-    </android.support.constraint.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
     <View style="@style/separatorHorizontal"/>
 

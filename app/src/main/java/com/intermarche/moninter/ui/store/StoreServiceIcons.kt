@@ -1,6 +1,6 @@
 package com.intermarche.moninter.ui.store
 
-import android.support.annotation.DrawableRes
+import androidx.annotation.DrawableRes
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.Store
 

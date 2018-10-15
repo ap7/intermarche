@@ -1,5 +1,5 @@
 package com.intermarche.moninter.ui
 
-import android.support.v7.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatActivity
 
 abstract class BuildTypeActivity : AppCompatActivity()

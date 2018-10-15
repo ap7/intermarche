@@ -1,9 +1,8 @@
 package com.intermarche.moninter.ui.account.signup
 
+import android.app.Activity
 import android.content.Context
 import android.os.Bundle
-import android.support.v4.app.Fragment
-import android.support.v7.app.AlertDialog
 import android.text.Html
 import android.text.Spannable
 import android.text.method.LinkMovementMethod
@@ -12,6 +11,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
+import androidx.fragment.app.Fragment
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.account.Account
@@ -69,6 +70,9 @@ class SignUpTypePartMinimumFragment : Fragment() {
 
     private lateinit var disposable: CompositeDisposable
 
+    val activity: Activity
+        get() = requireActivity()
+
     //================================================
     // Lifecycle
     //================================================
@@ -82,7 +86,7 @@ class SignUpTypePartMinimumFragment : Fragment() {
         return inflater.inflate(R.layout.signup_identity_form_part_fragment, container, false)
     }
 
-    override fun onViewCreated(view: View?, savedInstanceState: Bundle?) {
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
         formValidator.setFormRootView(view as ViewGroup)

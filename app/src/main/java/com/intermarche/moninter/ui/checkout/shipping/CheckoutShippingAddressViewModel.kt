@@ -1,8 +1,8 @@
 package com.intermarche.moninter.ui.checkout.shipping
 
-import android.arch.lifecycle.ViewModel
-import android.databinding.ObservableBoolean
-import android.databinding.ObservableField
+import androidx.lifecycle.ViewModel
+import androidx.databinding.ObservableBoolean
+import androidx.databinding.ObservableField
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.account.CandidateUserAddress

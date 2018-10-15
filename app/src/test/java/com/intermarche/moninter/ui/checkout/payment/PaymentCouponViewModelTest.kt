@@ -22,6 +22,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class)
@@ -38,7 +39,7 @@ class PaymentCouponViewModelTest {
     @Before
     fun setUp() {
         resources = AndroidResources(RuntimeEnvironment.application)
-        viewModel = PaymentCouponViewModel(interactor, resources, DRIVE)
+        viewModel = PaymentCouponViewModel(interactor, resources, DRIVE, Locale.FRANCE)
         ItmSchedulers.initForTests()
     }
 

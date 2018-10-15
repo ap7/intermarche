@@ -1,6 +1,6 @@
 package com.intermarche.moninter.data.network.account.management
 
-import android.support.annotation.VisibleForTesting
+import androidx.annotation.VisibleForTesting
 import com.google.gson.Gson
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.data.local.AuthStateManager
@@ -17,7 +17,6 @@ import com.intermarche.moninter.domain.account.UpdateAccountException
 import com.intermarche.moninter.utils.isNullOrEmpty
 import io.reactivex.Completable
 import io.reactivex.Single
-import org.json.JSONException
 import timber.log.Timber
 
 class NetworkAccountService(private val accountApi: AccountApi,

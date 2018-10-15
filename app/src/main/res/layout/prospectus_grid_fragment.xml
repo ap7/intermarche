@@ -11,7 +11,7 @@
             type="com.intermarche.moninter.ui.prospectus.ProspectusViewModel"/>
     </data>
 
-    <android.support.v7.widget.RecyclerView
+    <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/prospectus_list"
         autobind="@{model.prospectusThumbnails}"
         firstPosition="@={model.firstPageShown}"

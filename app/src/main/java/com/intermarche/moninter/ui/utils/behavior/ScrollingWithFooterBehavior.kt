@@ -1,9 +1,9 @@
 package com.intermarche.moninter.ui.utils.behavior
 
 import android.content.Context
-import android.support.design.widget.AppBarLayout
-import android.support.design.widget.AppBarLayout.ScrollingViewBehavior
-import android.support.design.widget.CoordinatorLayout
+import com.google.android.material.appbar.AppBarLayout
+import com.google.android.material.appbar.AppBarLayout.ScrollingViewBehavior
+import androidx.coordinatorlayout.widget.CoordinatorLayout
 import android.util.AttributeSet
 import android.view.View
 

@@ -8,7 +8,7 @@
             type="com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel"/>
     </data>
 
-    <android.support.constraint.ConstraintLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@drawable/bg_craft_texture"
@@ -29,7 +29,7 @@
             app:layout_constraintRight_toRightOf="parent"
             app:layout_constraintTop_toTopOf="parent"/>
 
-        <android.support.constraint.Guideline
+        <androidx.constraintlayout.widget.Guideline
             android:id="@+id/loyalty_discounts_guideline"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -63,5 +63,5 @@
             app:layout_constraintTop_toTopOf="@+id/loyalty_discounts_percent"
             android:text="@string/loyalty_discounts_contents"
             />
-    </android.support.constraint.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

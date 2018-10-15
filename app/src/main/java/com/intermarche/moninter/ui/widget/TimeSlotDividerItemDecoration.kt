@@ -4,10 +4,10 @@ import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Rect
 import android.graphics.drawable.Drawable
-import android.support.v7.widget.GridLayoutManager
-import android.support.v7.widget.RecyclerView
 import android.util.Log
 import android.view.View
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 
 class TimeSlotDividerItemDecoration(context: Context) : RecyclerView.ItemDecoration() {
 
@@ -24,7 +24,7 @@ class TimeSlotDividerItemDecoration(context: Context) : RecyclerView.ItemDecorat
         a.recycle()
     }
 
-    override fun onDraw(c: Canvas, parent: RecyclerView, state: RecyclerView.State?) {
+    override fun onDraw(c: Canvas, parent: RecyclerView, state: RecyclerView.State) {
         if (parent.layoutManager == null || mDivider == null) {
             return
         }
@@ -61,7 +61,7 @@ class TimeSlotDividerItemDecoration(context: Context) : RecyclerView.ItemDecorat
     }
 
     override fun getItemOffsets(outRect: Rect, view: View, parent: RecyclerView,
-                                state: RecyclerView.State?) {
+                                state: RecyclerView.State) {
         if (mDivider == null) {
             outRect.set(0, 0, 0, 0)
             return

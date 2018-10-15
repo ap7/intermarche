@@ -2,20 +2,21 @@ package com.intermarche.moninter.ui.shared.dialog
 
 import android.content.Context
 import android.os.Bundle
-import android.support.v4.app.DialogFragment
-import android.support.v4.app.FragmentActivity
-import android.support.v7.widget.DividerItemDecoration
-import android.support.v7.widget.LinearLayoutManager
-import android.support.v7.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
+import androidx.fragment.app.DialogFragment
+import androidx.fragment.app.FragmentActivity
+import androidx.recyclerview.widget.DividerItemDecoration
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ui.shared.dialog.QuantityContent.Item
 import com.intermarche.moninter.ui.shared.dialog.QuantityRecyclerViewAdapter.OnQuantityPickerListener
 import com.intermarche.moninter.ui.shared.views.SmoothScrollLinearLayoutManager
+import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.toJavaArrayList
 import com.intermarche.moninter.utils.unsafeLazy
 
@@ -29,7 +30,12 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
     private lateinit var product: Product
     private var selectedQuantityIncrementCount: Int = 0
 
-    private val adapter by unsafeLazy { QuantityRecyclerViewAdapter(activity, selectedQuantityIncrementCount).apply { setOnQuantityPickListener(this@QuantityPickerDialog) } }
+    private val adapter by unsafeLazy {
+        QuantityRecyclerViewAdapter(requireContext(),
+                                    selectedQuantityIncrementCount).apply {
+            setOnQuantityPickListener(this@QuantityPickerDialog)
+        }
+    }
 
     private var listener: OnDialogInteractionListener? = null
     private lateinit var recyclerView: RecyclerView
@@ -70,10 +76,9 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        if (arguments != null) {
-            product = arguments.getParcelable(ARG_PRODUCT)
-            selectedQuantityIncrementCount = arguments.getInt(ARG_PRODUCT_QUANTITY_SELECTED)
+        requiredArguments {
+            product = getParcelable(ARG_PRODUCT)
+            selectedQuantityIncrementCount = getInt(ARG_PRODUCT_QUANTITY_SELECTED)
 
         }
     }
@@ -83,7 +88,7 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
         val metrics = resources.displayMetrics
         val width = (metrics.widthPixels * 0.65f).toInt()
         val height = (metrics.heightPixels * 0.69f).toInt()
-        dialog.window.setLayout(width, height)
+        dialog.window?.setLayout(width, height)
     }
 
 
@@ -126,7 +131,7 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        outState.putParcelable(STATE_RECYCLERVIEW, recyclerView.layoutManager.onSaveInstanceState())
+        recyclerView.layoutManager?.let { outState.putParcelable(STATE_RECYCLERVIEW, it.onSaveInstanceState()) }
         outState.putParcelableArrayList(STATE_ADAPTER, adapter.onSaveInstanceState().toJavaArrayList())
     }
 
@@ -134,7 +139,7 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
         super.onViewStateRestored(savedInstanceState)
         if (savedInstanceState != null) {
             adapter.onRestoreInstanceState(savedInstanceState.getParcelableArrayList<Item>(STATE_ADAPTER))
-            recyclerView.layoutManager.onRestoreInstanceState(savedInstanceState.getParcelable(STATE_RECYCLERVIEW))
+            recyclerView.layoutManager?.onRestoreInstanceState(savedInstanceState.getParcelable(STATE_RECYCLERVIEW))
         }
     }
 

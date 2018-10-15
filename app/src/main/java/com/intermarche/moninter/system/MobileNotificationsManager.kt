@@ -1,7 +1,7 @@
 package com.intermarche.moninter.system
 
 import android.content.Context
-import android.support.v4.app.NotificationManagerCompat
+import androidx.core.app.NotificationManagerCompat
 import com.batch.android.Batch
 import com.batch.android.Batch.Push.setNotificationsType
 import com.batch.android.PushNotificationType.ALERT

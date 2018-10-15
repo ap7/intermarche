@@ -1,19 +1,20 @@
 package com.intermarche.moninter.ui.checkout
 
 import android.content.Context
-import android.databinding.DataBindingUtil
 import android.os.Bundle
-import android.support.v4.app.DialogFragment
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.databinding.DataBindingUtil
+import androidx.fragment.app.DialogFragment
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.DeliveryBenefitWarningDialogBinding
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.checkout.DeliveryAlertDialogViewModel.OnDialogClickListener
+import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.toJavaArrayList
@@ -51,6 +52,7 @@ class DeliveryAlertDialogFragment : DialogFragment() {
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
+        val activity = requireActivity()
         try {
             activity.injector.checkoutComponent().inject(this)
         } catch (e: UninitializedPropertyAccessException) {
@@ -61,15 +63,17 @@ class DeliveryAlertDialogFragment : DialogFragment() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        requiredArguments {
+            val loyaltyBenefitExpirationItemList: List<ShoppingCart.Item> = getParcelableArrayList(ITEM_LIST_ARG)
+            val loyaltyBenefitAmountExpired = getDouble(BENEFIT_AMOUNT_ARG)
+            val selectedSlot: TimeSlot = getParcelable(SELECTED_SLOT_ARG)
 
-        val loyaltyBenefitExpirationItemList: List<ShoppingCart.Item> = arguments.getParcelableArrayList(ITEM_LIST_ARG)
-        val loyaltyBenefitAmountExpired = arguments.getDouble(BENEFIT_AMOUNT_ARG)
-        val selectedSlot: TimeSlot = arguments.getParcelable(SELECTED_SLOT_ARG)
+            viewModel = viewModelFactory.supply(loyaltyBenefitExpirationItemList, loyaltyBenefitAmountExpired, selectedSlot, object : OnDialogClickListener {
+                override fun onConfirm(timeSlot: TimeSlot) = (activity as OnDialogClickListener).onConfirm(timeSlot)
+                override fun onCancel() = dismiss()
+            })
+        }
 
-        viewModel = viewModelFactory.supply(loyaltyBenefitExpirationItemList, loyaltyBenefitAmountExpired, selectedSlot, object : OnDialogClickListener {
-            override fun onConfirm(timeSlot: TimeSlot) = (activity as OnDialogClickListener).onConfirm(timeSlot)
-            override fun onCancel() = dismiss()
-        })
     }
 
 

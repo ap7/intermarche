@@ -1,16 +1,17 @@
 package com.intermarche.moninter.ui.account.management.address
 
 import android.content.Context
-import android.databinding.DataBindingUtil
 import android.os.Bundle
-import android.support.v4.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.databinding.DataBindingUtil
+import androidx.fragment.app.Fragment
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountAddressEditMainFragmentBinding
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressViewModel.Listener
+import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.getActivityViewModel
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
@@ -61,20 +62,22 @@ class AccountEditShippingAddressMainFragment : Fragment(), Listener {
 
     lateinit var viewModel: AccountEditShippingAddressViewModel
 
-    override fun onViewCreated(view: View?, savedInstanceState: Bundle?) {
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
         injector.appComponent().inject(this)
 
         // Depending on the situation, this viewModel may be shared with another fragment inside the same activity
         // => that's why getActivityViewModel()
-        viewModel = getActivityViewModel {
-            vmFactory.supply(arguments.getParcelable(ARG_INITIAL_ADDRESS),
-                             arguments.getBoolean(ARG_FORCE_FAVORITE, false),
-                             arguments.getBoolean(ARG_RESTRICT_TO_STORE, false))
-        }
+        requiredArguments {
+            viewModel = getActivityViewModel {
+                vmFactory.supply(getParcelable(ARG_INITIAL_ADDRESS),
+                                 getBoolean(ARG_FORCE_FAVORITE, false),
+                                 getBoolean(ARG_RESTRICT_TO_STORE, false))
+            }
 
-        bindings.model = viewModel
+            bindings.model = viewModel
+        }
     }
 
     override fun onResume() {
@@ -110,7 +113,7 @@ class AccountEditShippingAddressMainFragment : Fragment(), Listener {
     }
 
     override fun onEditRestrictedPart() {
-        if (!arguments.getBoolean(ARG_RESTRICT_TO_STORE)) throw IllegalStateException("Not in zipcode-restricted mode !")
+        if (!arguments!!.getBoolean(ARG_RESTRICT_TO_STORE)) throw IllegalStateException("Not in zipcode-restricted mode !")
         callbacks?.onBackToZipcodeRestrictedPart()
     }
 }

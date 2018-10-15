@@ -52,7 +52,7 @@
                 app:isRequired="true"
                 app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend">
 
-                <android.support.design.widget.TextInputEditText
+                <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/signin_email"
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
@@ -71,7 +71,7 @@
                 app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                 app:passwordToggleEnabled="true">
 
-                <android.support.design.widget.TextInputEditText
+                <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/signin_password"
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"

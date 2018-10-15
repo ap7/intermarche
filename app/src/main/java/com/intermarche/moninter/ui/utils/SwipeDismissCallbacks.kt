@@ -5,12 +5,11 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Paint.Style.FILL_AND_STROKE
 import android.graphics.Rect
-import android.support.v4.content.ContextCompat
-import android.support.v7.widget.RecyclerView
-import android.support.v7.widget.RecyclerView.ViewHolder
-import android.support.v7.widget.helper.ItemTouchHelper
-import android.support.v7.widget.helper.ItemTouchHelper.Callback
-import android.view.View
+import androidx.core.content.ContextCompat
+import androidx.recyclerview.widget.RecyclerView
+import androidx.recyclerview.widget.RecyclerView.ViewHolder
+import androidx.recyclerview.widget.ItemTouchHelper
+import androidx.recyclerview.widget.ItemTouchHelper.Callback
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.dimen
 import com.intermarche.moninter.R.drawable

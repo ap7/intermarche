@@ -4,10 +4,10 @@ import android.R.layout
 import android.database.Cursor
 import android.database.MatrixCursor
 import android.provider.BaseColumns
-import android.support.v4.widget.CursorAdapter
-import android.support.v4.widget.SimpleCursorAdapter
-import android.support.v7.widget.SearchView
-import android.support.v7.widget.SearchView.OnQueryTextListener
+import androidx.cursoradapter.widget.CursorAdapter
+import androidx.cursoradapter.widget.SimpleCursorAdapter
+import androidx.appcompat.widget.SearchView
+import androidx.appcompat.widget.SearchView.OnQueryTextListener
 import android.view.View
 import android.view.View.OnFocusChangeListener
 import com.intermarche.moninter.R

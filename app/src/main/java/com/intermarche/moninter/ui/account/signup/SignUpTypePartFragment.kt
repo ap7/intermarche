@@ -1,12 +1,13 @@
 package com.intermarche.moninter.ui.account.signup
 
+import android.app.Activity
 import android.content.Context
-import android.databinding.DataBindingUtil
 import android.os.Bundle
-import android.support.v4.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.databinding.DataBindingUtil
+import androidx.fragment.app.Fragment
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.FullFormLayoutBinding
 import com.intermarche.moninter.ui.account.signup.SignUpViewModel.Listener
@@ -22,6 +23,9 @@ class SignUpTypePartFragment : Fragment(), Listener {
     companion object {
         fun newInstance() = SignUpTypePartFragment()
     }
+
+    val activity: Activity
+        get() = requireActivity()
 
     @Inject lateinit var viewModel: SignUpViewModel
 

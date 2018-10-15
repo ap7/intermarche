@@ -9,5 +9,8 @@ class SignUpTypeProFragment : SignUpTypeProBaseFragment() {
         fun newInstance() = SignUpTypeProFragment()
     }
 
-    override val onSuccessValidation = { activity.goTo(SignUpTypeProActivity.createIntent(activity)) }
+    override val onSuccessValidation = {
+        val activity = requireActivity()
+        activity.goTo(SignUpTypeProActivity.createIntent(activity))
+    }
 }

@@ -1,7 +1,7 @@
 package com.intermarche.moninter.ui.shared.views.product
 
 import android.content.Context
-import android.support.v7.app.AlertDialog
+import androidx.appcompat.app.AlertDialog
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.product.BundleDiscount

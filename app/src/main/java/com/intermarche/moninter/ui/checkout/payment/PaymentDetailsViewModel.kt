@@ -1,7 +1,7 @@
 package com.intermarche.moninter.ui.checkout.payment
 
 import android.content.Context
-import android.support.annotation.VisibleForTesting
+import androidx.annotation.VisibleForTesting
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.store.delivery.Amount

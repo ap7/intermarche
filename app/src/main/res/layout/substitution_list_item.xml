@@ -13,7 +13,7 @@
 
     </data>
 
-    <android.support.constraint.ConstraintLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:clickable="true"
@@ -24,7 +24,7 @@
         android:paddingBottom="@dimen/value_4dp"
         tools:context=".ui.cart.view.ShoppingCartActivity">
 
-        <android.support.v7.widget.AppCompatCheckBox
+        <androidx.appcompat.widget.AppCompatCheckBox
             android:id="@+id/cart_item_substitution_check"
             visible="@{model.isSubstitutable}"
             whenNotVisible='@{"invisible"}'
@@ -179,6 +179,6 @@
             android:text="@string/substitution_not_substitutable"
             app:layout_constraintTop_toBottomOf="@+id/cart_item_benefit"/>
 
-    </android.support.constraint.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
 </layout>

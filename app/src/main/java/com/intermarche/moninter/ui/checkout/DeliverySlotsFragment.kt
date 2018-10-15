@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsView
 import com.intermarche.moninter.ui.store.delivery.UiTimeSlotItem
+import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.PagerAware
 import com.intermarche.moninter.utils.injector
 import org.threeten.bp.ZonedDateTime
@@ -67,34 +68,41 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
     }
 
     override fun onPageSelected() {
-        val deliveryMethod: DeliveryMethod = arguments.getParcelable(DELIVERY_METHOD_ARG)
-        tagManager.sendShowTimeSlotsFromCheckout(deliveryMethod)
+        requiredArguments {
+            val deliveryMethod: DeliveryMethod = getParcelable(DELIVERY_METHOD_ARG)
+            tagManager.sendShowTimeSlotsFromCheckout(deliveryMethod)
+        }
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        val deliveryMethod: DeliveryMethod = arguments.getParcelable(DELIVERY_METHOD_ARG)
-        val isInSingleMode: Boolean = arguments.getBoolean(IS_SINGLE_ARG)
-        val cartSummary: ShoppingCartSummary = arguments.getParcelable(CART_SUMMARY_ARG)
-        val benefitExpirationDate = arguments.getSerializable(BENEFIT_EXPIRATION_DATE_ARG) as ZonedDateTime?
+        requiredArguments {
+            val deliveryMethod: DeliveryMethod = getParcelable(DELIVERY_METHOD_ARG)
+            val isInSingleMode: Boolean = getBoolean(IS_SINGLE_ARG)
+            val cartSummary: ShoppingCartSummary = getParcelable(CART_SUMMARY_ARG)
+            val benefitExpirationDate = getSerializable(BENEFIT_EXPIRATION_DATE_ARG) as ZonedDateTime?
 
-        isInEmptyState = !deliveryMethod.isAvailable(cartSummary.price)
+            isInEmptyState = !deliveryMethod.isAvailable(cartSummary.price)
 
-        viewManager = DeliverySlotsViewManager(view = view,
-                                               timeSlotView = TimeSlotsView(view = view.findViewById(R.id.time_slot_picker_list),
-                                                                            accessMode = deliveryMethod.accessMode,
-                                                                            days = deliveryMethod.daysList,
-                                                                            benefitExpirationDate = benefitExpirationDate,
-                                                                            onDeliverySlotSelected = { timeSlot -> callbacks?.onTimeSlotPicked(timeSlot) },
-                                                                            isInSingleMode = isInSingleMode),
-                                               emptyView = EmptyDeliveryView(view.findViewById(R.id.delivery_empty_view),
-                                                                             deliveryMethod.toImage(), deliveryMethod.minAmountLabel()))
+            viewManager = DeliverySlotsViewManager(view = view,
+                                                   timeSlotView = TimeSlotsView(view = view.findViewById(R.id.time_slot_picker_list),
+                                                                                accessMode = deliveryMethod.accessMode,
+                                                                                days = deliveryMethod.daysList,
+                                                                                benefitExpirationDate = benefitExpirationDate,
+                                                                                onDeliverySlotSelected = { timeSlot ->
+                                                                                    callbacks?.onTimeSlotPicked(timeSlot)
+                                                                                },
+                                                                                isInSingleMode = isInSingleMode),
+                                                   emptyView = EmptyDeliveryView(view.findViewById(R.id.delivery_empty_view),
+                                                                                 deliveryMethod.toImage(), deliveryMethod.minAmountLabel()))
 
-
-        if (isInEmptyState) {
-            viewManager.showEmptyView()
-            deliveryMethod.apply {
-                tagManager.sendMinimumOrderDeliveryMethodMessageView(this, context.getString(R.string.delivery_empty_state_title, this.minAmountLabel()))
+            if (isInEmptyState) {
+                viewManager.showEmptyView()
+                deliveryMethod.let {
+                    tagManager.sendMinimumOrderDeliveryMethodMessageView(it,
+                                                                         requireContext().getString(R.string.delivery_empty_state_title,
+                                                                                                    it.minAmountLabel()))
+                }
             }
         }
     }
@@ -105,7 +113,7 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
     }
 
     override fun inject() {
-        activity.injector.checkoutComponent().inject(this)
+        requireActivity().injector.checkoutComponent().inject(this)
     }
 
 }

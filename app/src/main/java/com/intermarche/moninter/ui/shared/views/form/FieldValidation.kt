@@ -1,6 +1,6 @@
 package com.intermarche.moninter.ui.shared.views.form
 
-import android.support.annotation.StringRes
+import androidx.annotation.StringRes
 import android.util.Patterns
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account.Country

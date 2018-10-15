@@ -1,6 +1,6 @@
 package com.intermarche.moninter.ui.checkout.shipping
 
-import android.databinding.ObservableBoolean
+import androidx.databinding.ObservableBoolean
 import com.intermarche.moninter.domain.account.UserAddress
 
 /**

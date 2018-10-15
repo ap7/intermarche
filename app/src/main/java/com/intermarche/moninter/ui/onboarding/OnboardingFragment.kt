@@ -1,13 +1,14 @@
 package com.intermarche.moninter.ui.onboarding
 
 import android.os.Bundle
-import android.support.v4.app.Fragment
 import android.text.method.LinkMovementMethod
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.fragment.app.Fragment
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 
 
@@ -31,7 +32,9 @@ class OnboardingFragment : Fragment() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        position = arguments.getInt(POSITION)
+        requiredArguments {
+            position = getInt(POSITION)
+        }
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
@@ -46,7 +49,7 @@ class OnboardingFragment : Fragment() {
     }
 
     private fun getLayoutId(): Int {
-        return when(position) {
+        return when (position) {
             0 -> R.layout.onboarding_step1
             1 -> R.layout.onboarding_step2
             2 -> R.layout.onboarding_step3

@@ -1,9 +1,9 @@
 package com.intermarche.moninter.ui.utils.databinding
 
-import android.databinding.BindingAdapter
-import android.databinding.DataBindingUtil
-import android.databinding.ViewDataBinding
-import android.support.annotation.LayoutRes
+import androidx.databinding.BindingAdapter
+import androidx.databinding.DataBindingUtil
+import androidx.databinding.ViewDataBinding
+import androidx.annotation.LayoutRes
 import android.view.LayoutInflater
 import android.widget.LinearLayout
 import com.intermarche.moninter.BR

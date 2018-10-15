@@ -1,10 +1,5 @@
 package com.intermarche.moninter.ui.shared.views.product.filter
 
-import android.support.annotation.StringRes
-import android.support.v7.widget.DividerItemDecoration
-import android.support.v7.widget.LinearLayoutManager
-import android.support.v7.widget.RecyclerView
-import android.support.v7.widget.Toolbar
 import android.text.SpannableString
 import android.text.SpannableStringBuilder
 import android.text.Spanned
@@ -13,6 +8,11 @@ import android.view.MenuItem.SHOW_AS_ACTION_ALWAYS
 import android.view.View
 import android.widget.CheckBox
 import android.widget.TextView
+import androidx.annotation.StringRes
+import androidx.appcompat.widget.Toolbar
+import androidx.recyclerview.widget.DividerItemDecoration
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.R.style
@@ -193,7 +193,7 @@ class FilterGroupListViewManager(private val header: HeaderViewManager,
 
     private fun updateFilterButton() {
         header.setResetAction(string.search_filter_deselect_all,
-                              filterGroups.any { it.filters.any { it.isSelected } },
+                              filterGroups.any { group -> group.filters.any { it.isSelected } },
                               ::deleteAllFilters)
     }
 
@@ -201,7 +201,7 @@ class FilterGroupListViewManager(private val header: HeaderViewManager,
         val selectedFilters = filterGroups.flatMap { it.filters }.filter { it.isSelected }
         if (selectedFilters.isEmpty()) return // avoid reloading data if nothing changed
         selectedFilters.forEach { it.isSelected = false }
-        recyclerView.adapter.notifyDataSetChanged()
+        recyclerView.adapter?.notifyDataSetChanged()
         onFilterSelectionChange()
         updateFilterButton()
     }
@@ -255,7 +255,7 @@ class FilterListViewManager(private val header: HeaderViewManager,
             val selectedFilters = filters.filter { it.isSelected }
             if (selectedFilters.isEmpty()) return@setResetAction // avoid reloading data if nothing changed
             selectedFilters.forEach { it.isSelected = false }
-            recyclerView.adapter.notifyDataSetChanged()
+            recyclerView.adapter?.notifyDataSetChanged()
             onFilterChange()
         }
     }

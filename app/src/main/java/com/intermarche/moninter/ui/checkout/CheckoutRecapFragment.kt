@@ -47,7 +47,7 @@ open class CheckoutRecapFragment : CheckoutFlowFragment(), OnValidationListener 
                                                timeSlotInfo = viewModel.form.pickedSlot!!,
                                                storeInfoViewManager = StoreInfoViewManager(view),
                                                country = viewModel.form.country,
-                                               onSlotRequested = activity::onBackPressed)
+                                               onSlotRequested = requireActivity()::onBackPressed)
 
         viewModel.form.apply {
             viewManager.bindPhone(phoneNumber = orderPhoneNumber,
@@ -73,7 +73,7 @@ open class CheckoutRecapFragment : CheckoutFlowFragment(), OnValidationListener 
     }
 
     override fun inject() {
-        activity.injector.checkoutComponent().inject(this)
+        requireActivity().injector.checkoutComponent().inject(this)
     }
 
     /* ******************* */

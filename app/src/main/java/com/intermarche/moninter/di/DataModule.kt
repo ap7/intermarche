@@ -1,7 +1,7 @@
 package com.intermarche.moninter.di
 
 import android.app.Application
-import android.arch.persistence.room.Room
+import androidx.room.Room
 import com.google.gson.Gson
 import com.intermarche.moninter.data.BuildConfig
 import com.intermarche.moninter.data.DataProductCategoryRepository

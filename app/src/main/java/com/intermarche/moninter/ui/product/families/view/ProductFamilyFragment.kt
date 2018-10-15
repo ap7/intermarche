@@ -1,12 +1,13 @@
 package com.intermarche.moninter.ui.product.families.view
 
+import android.app.Activity
 import android.content.Context
 import android.os.Bundle
-import android.support.v4.app.Fragment
-import android.support.v7.app.AlertDialog
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.appcompat.app.AlertDialog
+import androidx.fragment.app.Fragment
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.product.toSelectedFilters
@@ -26,6 +27,7 @@ import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
 import com.intermarche.moninter.utils.injector
 import io.reactivex.Observable
@@ -66,6 +68,9 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
     private var delegate: Delegate? = null
     private var dialog: AlertDialog? = null
 
+    val activity: Activity
+        get() = requireActivity()
+
 
     /* ***************** */
     /*     Life cycle    */
@@ -73,9 +78,11 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        family = arguments.getParcelable(ARG_FAMILY_CATEGORY)
-        shelf = arguments.getParcelable(ARG_SHELF_CATEGORY)
-        universe = arguments.getParcelable(ARG_UNIVERSE_CATEGORY)
+        requiredArguments {
+            family = getParcelable(ARG_FAMILY_CATEGORY)
+            shelf = getParcelable(ARG_SHELF_CATEGORY)
+            universe = getParcelable(ARG_UNIVERSE_CATEGORY)
+        }
     }
 
     override fun onAttach(context: Context?) {
@@ -136,7 +143,7 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
     /* ***************** */
 
     override fun onShoppingCartClick(model: ProductCellLayout.Model) {
-        dialog = activity.addToShoppingCart(model.product) { quantity ->
+        dialog = requireActivity().addToShoppingCart(model.product) { quantity ->
             viewModel.addOrUpdateShoppingCart(model.product, quantity)
         }
         tagManager.sendAddToCartFromUniverses(product = model.product,

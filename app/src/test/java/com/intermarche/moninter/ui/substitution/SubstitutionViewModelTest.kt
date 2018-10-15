@@ -1,6 +1,6 @@
 package com.intermarche.moninter.ui.substitution
 
-import android.support.v7.widget.AppCompatCheckBox
+import androidx.appcompat.widget.AppCompatCheckBox
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart

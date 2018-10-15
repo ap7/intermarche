@@ -2,8 +2,8 @@ package com.intermarche.moninter.ui.store.shop.view
 
 import android.app.Activity
 import android.os.Bundle
-import android.support.design.widget.Snackbar
-import android.support.v4.view.ViewPager
+import com.google.android.material.snackbar.Snackbar
+import androidx.viewpager.widget.ViewPager
 import android.view.View
 import android.widget.ImageView
 import com.intermarche.moninter.R

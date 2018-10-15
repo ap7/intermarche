@@ -2,7 +2,7 @@ package com.intermarche.moninter.ui.account.management
 
 import android.content.Context
 import android.content.res.Resources.NotFoundException
-import android.databinding.ObservableBoolean
+import androidx.databinding.ObservableBoolean
 import android.view.View
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.feedback.FeedbackType

@@ -1,22 +1,22 @@
 package com.intermarche.moninter.ui.utils.databinding
 
 import android.content.Context
-import android.databinding.BindingAdapter
-import android.databinding.DataBindingUtil
-import android.databinding.InverseBindingAdapter
-import android.databinding.InverseBindingListener
-import android.databinding.ViewDataBinding
-import android.support.annotation.LayoutRes
-import android.support.v7.widget.GridLayoutManager
-import android.support.v7.widget.LinearLayoutManager
-import android.support.v7.widget.RecyclerView
-import android.support.v7.widget.RecyclerView.ItemDecoration
-import android.support.v7.widget.RecyclerView.LayoutManager
-import android.support.v7.widget.RecyclerView.OnScrollListener
-import android.support.v7.widget.RecyclerView.VERTICAL
-import android.support.v7.widget.RecyclerView.ViewHolder
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.annotation.LayoutRes
+import androidx.databinding.BindingAdapter
+import androidx.databinding.DataBindingUtil
+import androidx.databinding.InverseBindingAdapter
+import androidx.databinding.InverseBindingListener
+import androidx.databinding.ViewDataBinding
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import androidx.recyclerview.widget.RecyclerView.ItemDecoration
+import androidx.recyclerview.widget.RecyclerView.LayoutManager
+import androidx.recyclerview.widget.RecyclerView.OnScrollListener
+import androidx.recyclerview.widget.RecyclerView.VERTICAL
+import androidx.recyclerview.widget.RecyclerView.ViewHolder
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import timber.log.Timber
@@ -75,7 +75,7 @@ fun setItemDecoration(recycler: RecyclerView, itemsDecoration: Collection<ItemDe
 private fun onScroll(recycler: RecyclerView, firstPosition: Int?, lastPosition: Int?, firstPositionChangedEvent: InverseBindingListener?, lastPositionChangedEvent: InverseBindingListener?) {
     if (recycler.getTag(R.id.binding_init_was_done) as? Boolean != true && (firstPositionChangedEvent != null || lastPositionChangedEvent != null)) {
         recycler.addOnScrollListener(object : OnScrollListener() {
-            override fun onScrolled(recyclerView: RecyclerView?, dx: Int, dy: Int) {
+            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
                 super.onScrolled(recyclerView, dx, dy)
                 firstPositionChangedEvent?.onChange()
                 lastPositionChangedEvent?.onChange()
@@ -97,7 +97,7 @@ fun captureFirstPosition(view: RecyclerView): Int {
     return when (layoutManager) {
         is GridLayoutManager -> layoutManager.findFirstVisibleItemPosition()
         is LinearLayoutManager -> layoutManager.findFirstVisibleItemPosition()
-        else -> 0.also { Timber.e("Could not find item position for unknown manager type ${layoutManager.javaClass}") }
+        else -> 0.also { Timber.e("Could not find item position for unknown manager type ${layoutManager?.javaClass}") }
     }
 }
 
@@ -107,7 +107,7 @@ fun captureLastPosition(view: RecyclerView): Int {
     return when (layoutManager) {
         is GridLayoutManager -> layoutManager.findLastVisibleItemPosition()
         is LinearLayoutManager -> layoutManager.findLastVisibleItemPosition()
-        else -> 0.also { Timber.e("Could not find item position for unknown manager type ${layoutManager.javaClass}") }
+        else -> 0.also { Timber.e("Could not find item position for unknown manager type ${layoutManager?.javaClass}") }
     }
 }
 

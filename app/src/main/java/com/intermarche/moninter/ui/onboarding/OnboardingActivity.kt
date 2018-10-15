@@ -3,11 +3,11 @@ package com.intermarche.moninter.ui.onboarding
 import android.app.Activity
 import android.content.Context
 import android.os.Bundle
-import android.support.v4.app.Fragment
-import android.support.v4.app.FragmentManager
-import android.support.v4.app.FragmentPagerAdapter
-import android.support.v4.view.ViewPager
-import android.support.v4.view.ViewPager.OnPageChangeListener
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentManager
+import androidx.fragment.app.FragmentPagerAdapter
+import androidx.viewpager.widget.ViewPager
+import androidx.viewpager.widget.ViewPager.OnPageChangeListener
 import android.widget.Button
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.BaseActivity
@@ -71,17 +71,17 @@ class OnboardingActivity : BaseActivity(R.layout.onboarding_activity) {
                             setOnClickListener { pager.currentItem++ }
                         }
                     }
-                    title = pager.adapter.getPageTitle(position)
+                    title = pager.adapter!!.getPageTitle(position)
                 }
             })
         }
         actionButton.setOnClickListener { pager.currentItem++ }
         skipButton.setOnClickListener { finish() }
         pagerIndicator.setViewPager(pager)
-        title = pager.adapter.getPageTitle(pager.currentItem)
+        title = pager.adapter!!.getPageTitle(pager.currentItem)
     }
 
-    private fun isLastElement(position: Int) = position == pager.adapter.count - 1
+    private fun isLastElement(position: Int) = position == pager.adapter!!.count - 1
 }
 
 class OnboardingFragmentPagerAdapter(val context: Context, fragmentManager: FragmentManager) : FragmentPagerAdapter(fragmentManager) {
@@ -92,6 +92,6 @@ class OnboardingFragmentPagerAdapter(val context: Context, fragmentManager: Frag
 
     override fun getCount() = steps.size
 
-    override fun getPageTitle(position: Int) = context.getString(steps[position])!!
+    override fun getPageTitle(position: Int): String = context.getString(steps[position])
 
 }

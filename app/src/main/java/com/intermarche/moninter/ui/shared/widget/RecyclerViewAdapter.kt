@@ -1,9 +1,9 @@
 package com.intermarche.moninter.ui.shared.widget
 
-import android.support.v7.widget.RecyclerView
 import android.util.SparseArray
 import android.view.View
 import android.view.ViewGroup
+import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate.Item
 import com.intermarche.moninter.utils.inflate
 
@@ -15,7 +15,7 @@ abstract class RecyclerViewAdapter<T : Any>(private val delegate: AdapterDelegat
 
     override fun onBindViewHolder(holder: ViewHolder<T>, position: Int) = holder.bind(getItem(position))
 
-    override fun onBindViewHolder(holder: ViewHolder<T>, position: Int, payloads: List<Any>?) = holder.bind(getItem(position), payloads)
+    override fun onBindViewHolder(holder: ViewHolder<T>, position: Int, payloads: List<Any>) = holder.bind(getItem(position), payloads)
 
     abstract fun getItem(position: Int): T
 
@@ -74,15 +74,15 @@ class ArrayAdapter<D : Any>(delegate: AdapterDelegate<D>,
 
     fun removeItemAt(position: Int, notifyChanges: Boolean = true) {
         itemList.removeAt(position)
-        if (notifyChanges)notifyItemRemoved(position)
+        if (notifyChanges) notifyItemRemoved(position)
     }
 
     fun addItemAt(item: D, position: Int, notifyChanges: Boolean = true) {
         itemList.add(position, item)
-        if (notifyChanges)notifyItemInserted(position)
+        if (notifyChanges) notifyItemInserted(position)
     }
 
-    fun removeItems(itemList: List<D>, notifyChanges: Boolean = true) = this.itemList.removeAll(itemList, {  if (notifyChanges) notifyItemRemoved(it) })
+    fun removeItems(itemList: List<D>, notifyChanges: Boolean = true) = this.itemList.removeAll(itemList, { if (notifyChanges) notifyItemRemoved(it) })
 }
 
 fun <D : Any> ArrayAdapter<D>.removeItem(item: D) {

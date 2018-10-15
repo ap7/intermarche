@@ -1,6 +1,6 @@
 package com.intermarche.moninter.ui.utils.databinding
 
-import android.databinding.BindingAdapter
+import androidx.databinding.BindingAdapter
 import android.graphics.Rect
 import android.view.View
 import android.widget.Button

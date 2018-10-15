@@ -11,7 +11,7 @@
             type="com.intermarche.moninter.ui.store.StoreAccessModeViewModel"/>
     </data>
 
-    <android.support.constraint.ConstraintLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="?android:attr/selectableItemBackground"
@@ -62,5 +62,5 @@
             app:layout_constraintTop_toBottomOf="@+id/store_access_mode_cell_title"
             tools:text="Lundi 03 Juillet, 09:00 - 18:00"/>
 
-    </android.support.constraint.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

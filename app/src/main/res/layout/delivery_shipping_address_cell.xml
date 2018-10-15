@@ -10,7 +10,7 @@
             type="com.intermarche.moninter.ui.checkout.shipping.SelectableShippingAddressViewModel"/>
     </data>
 
-    <android.support.constraint.ConstraintLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:padding="@dimen/value_16dp"
@@ -116,5 +116,5 @@
             visible="@{!model.isAvailable}"
             />
 
-    </android.support.constraint.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

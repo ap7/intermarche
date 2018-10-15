@@ -9,16 +9,16 @@ import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.net.ConnectivityManager
 import android.provider.CalendarContract
-import android.support.design.widget.Snackbar
-import android.support.v4.app.Fragment
-import android.support.v4.content.ContextCompat
-import android.support.v7.app.AppCompatActivity
 import android.util.DisplayMetrics
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.InputMethodManager
 import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
+import androidx.fragment.app.Fragment
+import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.domain.NetworkInfo
@@ -90,7 +90,7 @@ val Activity.injector
     get() = (application as MonInterApplication).injector
 
 val Fragment.injector
-    get() = (context.applicationContext as MonInterApplication).injector
+    get() = (requireContext().applicationContext as MonInterApplication).injector
 
 val Activity.monInterApplication
     get() = (application as MonInterApplication)
@@ -203,7 +203,7 @@ val AppCompatActivity.retrieveSignInFragment: SignInDialog?
 
 
 fun Fragment.launchSignInActivity(authRequestCode: Int) {
-    goTo(context.intentFor<ItmConnectActivity>(), authRequestCode)
+    goTo(requireContext().intentFor<ItmConnectActivity>(), authRequestCode)
 }
 
 val Context.isLandscape

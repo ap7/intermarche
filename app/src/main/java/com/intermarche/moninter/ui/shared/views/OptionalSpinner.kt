@@ -1,11 +1,11 @@
 package com.intermarche.moninter.ui.shared.views
 
 import android.content.Context
-import android.databinding.BindingAdapter
-import android.databinding.InverseBindingAdapter
-import android.databinding.InverseBindingListener
+import androidx.databinding.BindingAdapter
+import androidx.databinding.InverseBindingAdapter
+import androidx.databinding.InverseBindingListener
 import android.graphics.Rect
-import android.support.annotation.AttrRes
+import androidx.annotation.AttrRes
 import android.util.AttributeSet
 import android.view.View
 import android.widget.AdapterView

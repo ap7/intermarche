@@ -1,16 +1,16 @@
 package com.intermarche.moninter.ui.checkout
 
-import android.arch.lifecycle.ViewModel
 import android.content.Context
-import android.databinding.ObservableBoolean
-import android.databinding.ObservableDouble
-import android.databinding.ObservableField
-import android.databinding.ObservableInt
 import android.graphics.Typeface
-import android.support.annotation.VisibleForTesting
 import android.text.SpannableString
 import android.text.SpannableStringBuilder
 import android.text.style.StyleSpan
+import androidx.annotation.VisibleForTesting
+import androidx.databinding.ObservableBoolean
+import androidx.databinding.ObservableDouble
+import androidx.databinding.ObservableField
+import androidx.databinding.ObservableInt
+import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.fullStoreName

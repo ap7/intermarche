@@ -2,7 +2,7 @@ package com.intermarche.moninter.ui.account.management
 
 import android.app.Activity
 import android.os.Bundle
-import android.support.design.widget.Snackbar
+import com.google.android.material.snackbar.Snackbar
 import android.view.Menu
 import android.view.MenuItem
 import android.widget.Button

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<android.support.design.widget.CoordinatorLayout
+<androidx.coordinatorlayout.widget.CoordinatorLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -8,12 +8,12 @@
     android:animateLayoutChanges="true">
 
     <!-- Toolbar -->
-    <android.support.design.widget.AppBarLayout
+    <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-        <android.support.v7.widget.Toolbar
+        <androidx.appcompat.widget.Toolbar
             android:id="@+id/home_toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
@@ -28,7 +28,7 @@
                 android:padding="0dp">
 
                 <!-- View (fake one to fill space and push search and shopping cart to right) -->
-                <android.support.v4.widget.Space
+                <androidx.legacy.widget.Space
                     android:layout_width="0dp"
                     android:layout_height="0dp"
                     android:layout_weight="1.0"/>
@@ -38,17 +38,17 @@
                 <include layout="@layout/toolbar_shopping_cart_summary"/>
             </LinearLayout>
 
-        </android.support.v7.widget.Toolbar>
-    </android.support.design.widget.AppBarLayout>
+        </androidx.appcompat.widget.Toolbar>
+    </com.google.android.material.appbar.AppBarLayout>
 
     <!-- Content -->
-    <android.support.v4.widget.SwipeRefreshLayout
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:id="@+id/swipe_refresh_home"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-        <android.support.v4.widget.NestedScrollView
+        <androidx.core.widget.NestedScrollView
             android:layout_width="match_parent"
             android:layout_height="match_parent">
 
@@ -60,7 +60,7 @@
                 android:paddingTop="@dimen/value_4dp">
 
                 <!-- Store -->
-                <android.support.v7.widget.CardView
+                <androidx.cardview.widget.CardView
                     style="@style/AppTheme.CardView"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -72,10 +72,10 @@
                     <include layout="@layout/home_store"/>
 
 
-                </android.support.v7.widget.CardView>
+                </androidx.cardview.widget.CardView>
 
                 <!-- Pending order -->
-                <android.support.v7.widget.CardView
+                <androidx.cardview.widget.CardView
                     style="@style/AppTheme.CardView"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -85,10 +85,10 @@
                     android:layout_marginTop="@dimen/value_4dp">
 
                     <include layout="@layout/home_pending_order"/>
-                </android.support.v7.widget.CardView>
+                </androidx.cardview.widget.CardView>
 
                 <!-- Loyalty -->
-                <android.support.v7.widget.CardView
+                <androidx.cardview.widget.CardView
                     android:id="@+id/home_loyalty"
                     style="@style/AppTheme.CardView"
                     android:layout_width="match_parent"
@@ -101,9 +101,9 @@
                     tools:visibility="visible">
 
                     <include layout="@layout/home_loyalty"/>
-                </android.support.v7.widget.CardView>
+                </androidx.cardview.widget.CardView>
 
-                <android.support.v7.widget.CardView
+                <androidx.cardview.widget.CardView
                     android:id="@+id/home_no_loyalty"
                     style="@style/AppTheme.CardView"
                     android:layout_width="match_parent"
@@ -116,10 +116,10 @@
                     tools:visibility="visible">
 
                     <include layout="@layout/home_no_loyalty"/>
-                </android.support.v7.widget.CardView>
+                </androidx.cardview.widget.CardView>
 
                 <!-- Shops -->
-                <android.support.v7.widget.CardView
+                <androidx.cardview.widget.CardView
                     android:id="@+id/home_shops"
                     style="@style/AppTheme.CardView"
                     android:layout_width="match_parent"
@@ -130,10 +130,10 @@
                     android:layout_marginTop="@dimen/value_4dp">
 
                     <include layout="@layout/home_shops"/>
-                </android.support.v7.widget.CardView>
+                </androidx.cardview.widget.CardView>
 
                 <!-- Prospectus -->
-                <android.support.v7.widget.CardView
+                <androidx.cardview.widget.CardView
                     style="@style/AppTheme.CardView"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -145,8 +145,8 @@
                     <include
                         android:id="@+id/home_prospectuses"
                         layout="@layout/home_prospectus"/>
-                </android.support.v7.widget.CardView>
+                </androidx.cardview.widget.CardView>
             </LinearLayout>
-        </android.support.v4.widget.NestedScrollView>
-    </android.support.v4.widget.SwipeRefreshLayout>
-</android.support.design.widget.CoordinatorLayout>
+        </androidx.core.widget.NestedScrollView>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

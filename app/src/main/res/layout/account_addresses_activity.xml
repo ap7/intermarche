@@ -13,18 +13,18 @@
             type="java.util.List"/>
     </data>
 
-    <android.support.design.widget.CoordinatorLayout
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:id="@+id/account_addresses"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <android.support.design.widget.AppBarLayout
+        <com.google.android.material.appbar.AppBarLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
             <include layout="@layout/toolbar"/>
-        </android.support.design.widget.AppBarLayout>
+        </com.google.android.material.appbar.AppBarLayout>
 
         <me.zhanghai.android.materialprogressbar.MaterialProgressBar
             style="@style/AppTheme.Progress.Horizontal"
@@ -35,7 +35,7 @@
 
         <!-- Addresses -->
 
-        <android.support.v4.widget.SwipeRefreshLayout
+        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             app:layout_behavior="@string/appbar_scrolling_view_behavior"
@@ -43,7 +43,7 @@
             app:refreshing="@{model.isLoading}">
 
 
-            <android.support.v7.widget.RecyclerView
+            <androidx.recyclerview.widget.RecyclerView
                 autobind="@{model.addressItems}"
                 itemDecoration="@{decorations}"
                 android:layout_width="match_parent"
@@ -53,8 +53,8 @@
                 app:layout_constraintTop_toBottomOf="@id/toolbar"
                 tools:listitem="@layout/account_address_shipping"
                 />
-        </android.support.v4.widget.SwipeRefreshLayout>
+        </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
-    </android.support.design.widget.CoordinatorLayout>
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
 
 </layout>

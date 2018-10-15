@@ -1,13 +1,13 @@
 package com.intermarche.moninter.ui.store.restricted
 
 import android.content.Context
-import android.databinding.DataBindingUtil
 import android.os.Bundle
-import android.support.v4.app.DialogFragment
 import android.view.ContextThemeWrapper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.databinding.DataBindingUtil
+import androidx.fragment.app.DialogFragment
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.StorePrivatePasswordDialogBinding
 import com.intermarche.moninter.domain.store.Store
@@ -48,7 +48,7 @@ class PrivateStorePasswordDialogFragment : DialogFragment(), Listener {
         callbacks = null
     }
 
-    override fun onCreateView(inflater: LayoutInflater?, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         val themedInflater = LayoutInflater.from(ContextThemeWrapper(context, R.style.AppTheme))
         bindings = DataBindingUtil.inflate(themedInflater, R.layout.store_private_password_dialog, container, false)
         return bindings.root
@@ -56,8 +56,8 @@ class PrivateStorePasswordDialogFragment : DialogFragment(), Listener {
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
-
-        val store: Store = arguments.getParcelable(ARG_STORE)
+        val arguments = this.arguments ?: return
+        val store: Store = arguments.getParcelable(ARG_STORE)!!
 
         viewModel = getViewModel { factory.supply(store) }
         viewModel.listener = this

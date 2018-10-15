@@ -1,8 +1,8 @@
 package com.intermarche.moninter.ui.utils.databinding
 
-import android.databinding.BindingAdapter
-import android.support.annotation.StringRes
-import android.support.v7.widget.Toolbar
+import androidx.databinding.BindingAdapter
+import androidx.annotation.StringRes
+import androidx.appcompat.widget.Toolbar
 
 @BindingAdapter("titleRes")
 fun setTitle(toolbar: Toolbar, @StringRes titleRes: Int) {

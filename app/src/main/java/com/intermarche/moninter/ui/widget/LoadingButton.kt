@@ -3,7 +3,7 @@ package com.intermarche.moninter.ui.widget
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.drawable.Drawable
-import android.support.v7.widget.AppCompatButton
+import androidx.appcompat.widget.AppCompatButton
 import android.util.AttributeSet
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.widget.LoadingButton.State.IDLE

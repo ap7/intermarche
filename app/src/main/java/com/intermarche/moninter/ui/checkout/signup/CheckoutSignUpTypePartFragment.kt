@@ -23,15 +23,18 @@ class CheckoutSignUpTypePartFragment : FullFormFragment(isDisplayingTermsOfServi
     override val validationAction = { viewModel.createAccount() }
 
     override val validationCallback = {
-        activity.goTo(CheckoutSignUpSuccessActivity.createIntent(activity, form.email!!).apply {
-            addFlags(Intent.FLAG_ACTIVITY_FORWARD_RESULT)
-        })
-        activity.injector.releaseSignUpComponent()
+        requireActivity().let {
+            it.goTo(CheckoutSignUpSuccessActivity.createIntent(it, form.email!!).apply {
+                addFlags(Intent.FLAG_ACTIVITY_FORWARD_RESULT)
+            })
+            it.injector.releaseSignUpComponent()
+
+        }
     }
 
     override fun onAttach(context: Context?) {
         super.onAttach(context)
-        activity.injector.signUpComponent().inject(this)
+        requireActivity().injector.signUpComponent().inject(this)
         form = viewModel.form
     }
 }

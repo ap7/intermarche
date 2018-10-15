@@ -2,13 +2,13 @@ package com.intermarche.moninter.ui.account.signup
 
 import android.content.Context
 import android.os.Bundle
-import android.support.v4.app.Fragment
-import android.support.v7.app.AlertDialog
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
+import androidx.fragment.app.Fragment
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.ui.shared.views.OptionalSpinner
@@ -42,14 +42,14 @@ abstract class SignUpTypeProBaseFragment : Fragment() {
 
     override fun onAttach(context: Context?) {
         super.onAttach(context)
-        activity.injector.signUpComponent().inject(this)
+        requireActivity().injector.signUpComponent().inject(this)
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         return inflater.inflate(R.layout.signup_identity_form_pro_fragment, container, false)
     }
 
-    override fun onViewCreated(view: View?, savedInstanceState: Bundle?) {
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         formValidator.setFormRootView(view as ViewGroup)
 
@@ -72,7 +72,7 @@ abstract class SignUpTypeProBaseFragment : Fragment() {
             validator = FirstNameField::validate
             textChangeListener = viewModel.form::firstName::set
             editText!!.setOnEditorActionListener(TextView.OnEditorActionListener { view, _, _ ->
-                activity.hideKeyboard(view)
+                activity?.hideKeyboard(view)
                 attemptSubmit()
                 return@OnEditorActionListener true
             })
@@ -90,7 +90,7 @@ abstract class SignUpTypeProBaseFragment : Fragment() {
         if (formValidator.validateForm()) {
             onSuccessValidation()
         } else {
-            alertDialog = activity.showAlertDialog {
+            alertDialog = activity?.showAlertDialog {
                 setTitle(R.string.signup_form_alert_title)
                 setMessage(R.string.signup_form_alert_body)
                 setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }

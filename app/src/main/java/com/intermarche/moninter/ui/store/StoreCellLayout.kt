@@ -1,7 +1,7 @@
 package com.intermarche.moninter.ui.store
 
 import android.content.Context
-import android.support.constraint.ConstraintLayout
+import androidx.constraintlayout.widget.ConstraintLayout
 import android.util.AttributeSet
 import android.widget.Button
 import android.widget.TextView

@@ -2,11 +2,11 @@ package com.intermarche.moninter.ui.checkout
 
 import android.app.Activity
 import android.content.Intent
-import android.databinding.DataBindingUtil
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.databinding.DataBindingUtil
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.DeliverySlotsShippingFragmentBinding
 import com.intermarche.moninter.domain.account.UserAddress
@@ -85,11 +85,11 @@ class DeliverySlotsShippingFragment : DeliverySlotsFragment(), Listener, PagerAw
     }
 
     override fun inject() {
-        activity.injector.checkoutComponent().inject(this)
+        requireActivity().injector.checkoutComponent().inject(this)
     }
 
     override fun onCreateAddress(templateAddress: UserAddress?) {
-        startActivityForResult(AccountEditShippingAddressActivity.createIntent(context,
+        startActivityForResult(AccountEditShippingAddressActivity.createIntent(requireContext(),
                                                                                templateAddress,
                                                                                markAsFavorite = true,
                                                                                restrictToCurrentStore = true),
@@ -97,6 +97,6 @@ class DeliverySlotsShippingFragment : DeliverySlotsFragment(), Listener, PagerAw
     }
 
     override fun onChooseAnotherAddress(current: UserAddress?) {
-        startActivityForResult(SelectShippingAddressActivity.createIntent(context, current), REQUEST_CODE_CHOOSE_ADDRESS)
+        startActivityForResult(SelectShippingAddressActivity.createIntent(requireContext(), current), REQUEST_CODE_CHOOSE_ADDRESS)
     }
 }

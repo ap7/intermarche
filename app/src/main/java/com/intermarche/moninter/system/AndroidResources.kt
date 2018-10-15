@@ -1,7 +1,7 @@
 package com.intermarche.moninter.system
 
 import android.content.Context
-import android.support.v4.content.ContextCompat
+import androidx.core.content.ContextCompat
 
 class AndroidResources(private val context: Context) {
     private val resources = context.resources

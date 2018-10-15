@@ -1,6 +1,6 @@
 package com.intermarche.moninter.ui.favourite
 
-import android.databinding.ObservableBoolean
+import androidx.databinding.ObservableBoolean
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.product.Product

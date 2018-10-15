@@ -2,8 +2,6 @@ package com.intermarche.moninter.ui.account.signup
 
 import android.app.DatePickerDialog
 import android.os.Bundle
-import android.support.design.widget.Snackbar
-import android.support.v4.app.Fragment
 import android.text.Html
 import android.text.Spannable
 import android.text.method.LinkMovementMethod
@@ -15,6 +13,8 @@ import android.view.View.VISIBLE
 import android.view.ViewGroup
 import android.widget.ScrollView
 import android.widget.TextView
+import androidx.fragment.app.Fragment
+import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -34,7 +34,6 @@ import com.intermarche.moninter.utils.SnackbarType
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.findView
-import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.text
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.Completable
@@ -82,7 +81,7 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
         return inflater.inflate(R.layout.full_form_layout, container, false)
     }
 
-    override fun onViewCreated(view: View?, savedInstanceState: Bundle?) {
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         formValidator.setFormRootView(scrollView)
         initFormFields()
@@ -232,10 +231,10 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
                                },
                                { throwable ->
                                    Timber.w(throwable)
-                                   activity.displaySnackbar(R.string.full_form_submit_error_message,
-                                                            R.string.full_form_submit_error_retry,
-                                                            Snackbar.LENGTH_LONG,
-                                                            SnackbarType.ERROR) { updateAccount() }
+                                   activity?.displaySnackbar(R.string.full_form_submit_error_message,
+                                                             R.string.full_form_submit_error_retry,
+                                                             Snackbar.LENGTH_LONG,
+                                                             SnackbarType.ERROR) { updateAccount() }
                                })
         }
     }

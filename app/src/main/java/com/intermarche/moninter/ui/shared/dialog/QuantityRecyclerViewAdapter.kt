@@ -2,11 +2,11 @@ package com.intermarche.moninter.ui.shared.dialog
 
 import android.content.Context
 import android.graphics.Typeface
-import android.support.v7.widget.RecyclerView
-import android.support.v7.widget.RecyclerView.ViewHolder
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.recyclerview.widget.RecyclerView
+import androidx.recyclerview.widget.RecyclerView.ViewHolder
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.drawable
 import com.intermarche.moninter.R.string
@@ -29,7 +29,7 @@ class QuantityRecyclerViewAdapter(private val context: Context,
     private var onQuantityPickerListener: OnQuantityPickerListener? = null
     private var items = arrayListOf<Item>()
 
-    override fun onCreateViewHolder(parent: ViewGroup?, viewType: Int): ViewHolder {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
 
         return CellViewHolder(context.inflate(R.layout.search_quantity_picker_cell, parent))
     }

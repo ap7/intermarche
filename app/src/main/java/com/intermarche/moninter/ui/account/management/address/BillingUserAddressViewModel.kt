@@ -1,6 +1,6 @@
 package com.intermarche.moninter.ui.account.management.address
 
-import android.support.annotation.VisibleForTesting
+import androidx.annotation.VisibleForTesting
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.BillingAddress

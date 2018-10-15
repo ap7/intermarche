@@ -3,8 +3,8 @@ package com.intermarche.moninter.ui
 import android.app.Activity
 import android.content.Context
 import android.net.Uri
-import android.support.customtabs.CustomTabsIntent
-import android.support.v4.content.res.ResourcesCompat
+import androidx.browser.customtabs.CustomTabsIntent
+import androidx.core.content.res.ResourcesCompat
 import android.util.TypedValue
 import android.view.ContextThemeWrapper
 import com.intermarche.moninter.R

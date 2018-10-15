@@ -97,7 +97,7 @@
         app:layout_constraintTop_toBottomOf="@+id/next_time_slot_title"
         tools:text="Lundi 03/12 à 09:00"/>
 
-    <android.support.constraint.Group
+    <androidx.constraintlayout.widget.Group
         android:id="@+id/next_time_slot_group"
         android:layout_width="0dp"
         android:layout_height="0dp"

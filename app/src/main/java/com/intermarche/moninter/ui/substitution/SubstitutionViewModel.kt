@@ -1,13 +1,13 @@
 package com.intermarche.moninter.ui.substitution
 
-import android.arch.lifecycle.LifecycleObserver
-import android.arch.lifecycle.ViewModel
+import androidx.lifecycle.LifecycleObserver
+import androidx.lifecycle.ViewModel
 import android.content.Context
-import android.databinding.ObservableArrayList
-import android.databinding.ObservableBoolean
-import android.databinding.ObservableField
-import android.support.v7.widget.AppCompatCheckBox
-import android.support.v7.widget.DividerItemDecoration
+import androidx.databinding.ObservableArrayList
+import androidx.databinding.ObservableBoolean
+import androidx.databinding.ObservableField
+import androidx.appcompat.widget.AppCompatCheckBox
+import androidx.recyclerview.widget.DividerItemDecoration
 import android.view.View
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R

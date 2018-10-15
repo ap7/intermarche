@@ -3,10 +3,10 @@ package com.intermarche.moninter.ui.shared.views.product
 import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
-import android.support.constraint.ConstraintLayout
-import android.support.constraint.ConstraintSet
-import android.support.constraint.Group
-import android.support.transition.TransitionManager
+import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.constraintlayout.widget.ConstraintSet
+import androidx.constraintlayout.widget.Group
+import androidx.transition.TransitionManager
 import android.util.AttributeSet
 import android.view.View
 import android.widget.Button

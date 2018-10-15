@@ -3,8 +3,8 @@ package com.intermarche.moninter.ui.account.loyalty.voucher
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.support.design.widget.TabLayout.OnTabSelectedListener
-import android.support.design.widget.TabLayout.Tab
+import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
+import com.google.android.material.tabs.TabLayout.Tab
 import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.VouchersActivityBinding

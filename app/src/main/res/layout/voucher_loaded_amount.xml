@@ -10,7 +10,7 @@
             type="com.intermarche.moninter.ui.account.loyalty.voucher.VoucherLoadedHeaderViewModel"/>
     </data>
 
-    <android.support.constraint.ConstraintLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/background_grey"
@@ -57,5 +57,5 @@
             style="@style/AppTheme.TextAppearance.Title.H4.Regular"
             />
 
-    </android.support.constraint.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

@@ -12,7 +12,7 @@
             type="com.intermarche.moninter.ui.product.details.ProductDetailsViewModel"/>
     </data>
 
-    <android.support.constraint.ConstraintLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:paddingBottom="@dimen/value_8dp"
@@ -103,6 +103,6 @@
             app:layout_constraintTop_toBottomOf="@id/product_details_name"
             tools:text="La bouteille de 1 Litre"/>
 
-    </android.support.constraint.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
 </layout>

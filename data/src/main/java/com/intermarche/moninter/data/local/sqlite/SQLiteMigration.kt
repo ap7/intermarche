@@ -1,7 +1,7 @@
 package com.intermarche.moninter.data.local.sqlite
 
-import android.arch.persistence.db.SupportSQLiteDatabase
-import android.arch.persistence.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
+import androidx.room.migration.Migration
 
 abstract class SQLiteMigration(val startVersion: Int, val endVersion: Int) {
     abstract fun migrate(): List<String>

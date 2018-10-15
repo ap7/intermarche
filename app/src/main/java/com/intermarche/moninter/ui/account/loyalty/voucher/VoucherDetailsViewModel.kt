@@ -1,6 +1,6 @@
 package com.intermarche.moninter.ui.account.loyalty.voucher
 
-import android.arch.lifecycle.ViewModel
+import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVoucher
 import com.intermarche.moninter.utils.PriceFormatter

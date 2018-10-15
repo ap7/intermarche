@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.utils
 
-import android.support.v4.app.Fragment
 import android.transition.ChangeBounds
 import android.transition.ChangeImageTransform
 import android.transition.Explode
@@ -9,6 +8,7 @@ import android.transition.Slide
 import android.transition.Transition
 import android.transition.TransitionSet
 import android.view.Window
+import androidx.fragment.app.Fragment
 
 
 fun <T : Fragment> T.applyDefaultTransitions(enter: Transition = Slide(),

@@ -1,7 +1,7 @@
 package com.intermarche.moninter.ui.checkout
 
 import android.content.Context
-import android.support.v7.widget.DividerItemDecoration
+import androidx.recyclerview.widget.DividerItemDecoration
 import android.text.Spanned
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R

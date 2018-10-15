@@ -10,11 +10,11 @@
             type="com.intermarche.moninter.ui.checkout.shipping.CheckoutShippingAddressViewModel"/>
     </data>
 
-    <android.support.constraint.ConstraintLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <android.support.constraint.Group
+        <androidx.constraintlayout.widget.Group
             visible="@{viewModel.deliveryAddress != null}"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -41,5 +41,5 @@
             app:layout_constraintTop_toTopOf="parent"
             bind:model="@{viewModel.emptyState}"/>
 
-    </android.support.constraint.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

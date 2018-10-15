@@ -11,6 +11,11 @@ import java.util.Locale
 @Parcelize
 data class ShoppingCartSummary(val price: Double, val itemCount: Int) : Parcelable
 
-fun ShoppingCartSummary.toItemCountLabel(androidResources: AndroidResources): String = androidResources.getPluralString(R.plurals.shopping_cart_item_count, itemCount, itemCount)
+fun ShoppingCartSummary.toItemCountLabel(androidResources: AndroidResources): String =
+        when (itemCount) {
+            0 -> androidResources.getString(R.string.shopping_cart_item_zero_count)
+            else -> androidResources.getPluralString(R.plurals.shopping_cart_item_count, itemCount, itemCount)
+        }
+
 fun ShoppingCartSummary.toPriceLabel(locale: Locale = Locale.getDefault()): String = PriceFormatter.format(locale, currency, price)
 fun ShoppingCartSummary.toUiShoppingCartSummary(androidResources: AndroidResources, locale: Locale = Locale.getDefault()) = UiCartFooter(toPriceLabel(locale), toItemCountLabel(androidResources))

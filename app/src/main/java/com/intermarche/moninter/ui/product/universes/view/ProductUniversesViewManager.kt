@@ -1,6 +1,6 @@
 package com.intermarche.moninter.ui.product.universes.view
 
-import android.support.v7.widget.LinearLayoutManager
+import androidx.recyclerview.widget.LinearLayoutManager
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button

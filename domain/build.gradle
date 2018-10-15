@@ -10,12 +10,12 @@ kapt {
 }
 
 android {
-    compileSdkVersion 26
+    compileSdkVersion 28
 
 
     defaultConfig {
         minSdkVersion 21
-        targetSdkVersion 26
+        targetSdkVersion 28
         versionCode 1
         versionName "1.0"
     }
@@ -36,16 +36,18 @@ dependencies {
     implementation project(':commons')
 
     implementation "com.jakewharton.rxrelay2:rxrelay:$rxrelay_version"
-    implementation "io.reactivex.rxjava2:rxjava:$rxjava_version"
     implementation "io.reactivex.rxjava2:rxkotlin:$rxjava_version"
-    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
 
     testImplementation "com.google.truth:truth:$truth_version"
-    testImplementation "org.threeten:threetenbp:$threetenbp_version"
     testImplementation "junit:junit:$junit_version"
     testImplementation "com.google.code.gson:gson:$gson_version"
     testImplementation "org.mockito:mockito-core:$mockito_version"
     testImplementation "org.robolectric:robolectric:$robolectric_version"
+    /**
+     * We use the regular version of thretenbp for unit tests
+     * see : https://github.com/JakeWharton/ThreeTenABP/issues/14
+     */
+    testImplementation "org.threeten:threetenbp:$threetenbp_version"
 
     testImplementation project(":commons-test")
 }

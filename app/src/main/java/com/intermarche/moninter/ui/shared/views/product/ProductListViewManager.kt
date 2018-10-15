@@ -1,10 +1,10 @@
 package com.intermarche.moninter.ui.shared.views.product
 
 import android.os.Bundle
-import android.support.v7.util.DiffUtil
-import android.support.v7.widget.DividerItemDecoration
-import android.support.v7.widget.LinearLayoutManager
-import android.support.v7.widget.RecyclerView
+import androidx.recyclerview.widget.DiffUtil
+import androidx.recyclerview.widget.DividerItemDecoration
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
@@ -94,11 +94,11 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
     }
 
     fun onSaveInstanceState(outState: Bundle) {
-        outState.putParcelable(STATE_RECYCLER_VIEW, recyclerView.layoutManager.onSaveInstanceState())
+        recyclerView.layoutManager?.let{outState.putParcelable(STATE_RECYCLER_VIEW, it.onSaveInstanceState())}
     }
 
     fun onRestoreInstanceState(savedInstanceState: Bundle) {
-        recyclerView.layoutManager.onRestoreInstanceState(savedInstanceState.getParcelable(STATE_RECYCLER_VIEW))
+        recyclerView.layoutManager?.onRestoreInstanceState(savedInstanceState.getParcelable(STATE_RECYCLER_VIEW))
     }
 
 

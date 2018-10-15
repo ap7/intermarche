@@ -2,8 +2,8 @@ package com.intermarche.moninter.ui.product.universes.view
 
 import android.app.Activity
 import android.os.Bundle
-import android.support.design.widget.Snackbar
-import android.support.v4.widget.SwipeRefreshLayout
+import com.google.android.material.snackbar.Snackbar
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager

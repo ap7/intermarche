@@ -2,11 +2,11 @@ package com.intermarche.moninter.ui.checkout.shipping
 
 import android.app.Activity
 import android.content.Intent
-import android.databinding.DataBindingUtil
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.databinding.DataBindingUtil
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.CheckoutRecapFragmentBinding
 import com.intermarche.moninter.domain.account.UserAddress
@@ -65,7 +65,7 @@ class CheckoutRecapShippingFragment : CheckoutRecapFragment() {
     }
 
     override fun inject() {
-        activity.injector.checkoutComponent().inject(this)
+        requireActivity().injector.checkoutComponent().inject(this)
     }
     /* ******************* */
     /*       Methods       */
@@ -95,14 +95,14 @@ class CheckoutRecapShippingFragment : CheckoutRecapFragment() {
     private val shippingListener = object : Listener {
         override fun onCreateAddress(templateAddress: UserAddress?) {
             startActivityForResult(
-                    AccountEditShippingAddressActivity.createIntent(context, templateAddress, markAsFavorite = true, restrictToCurrentStore = true),
+                    AccountEditShippingAddressActivity.createIntent(requireContext(), templateAddress, markAsFavorite = true, restrictToCurrentStore = true),
                     ADDRESS_PICKER_REQUEST_CODE
             )
         }
 
         override fun onChooseAnotherAddress(current: UserAddress?) {
             startActivityForResult(
-                    SelectShippingAddressActivity.createIntent(context, current),
+                    SelectShippingAddressActivity.createIntent(requireContext(), current),
                     ADDRESS_PICKER_REQUEST_CODE
             )
         }

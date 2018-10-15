@@ -1,13 +1,13 @@
 package com.intermarche.moninter.ui.utils.databinding
 
 import android.content.Context
-import android.databinding.BindingAdapter
-import android.databinding.DataBindingUtil
-import android.databinding.InverseBindingAdapter
-import android.databinding.InverseBindingListener
-import android.databinding.ViewDataBinding
-import android.support.v4.view.ViewPager
-import android.support.v4.view.ViewPager.OnPageChangeListener
+import androidx.databinding.BindingAdapter
+import androidx.databinding.DataBindingUtil
+import androidx.databinding.InverseBindingAdapter
+import androidx.databinding.InverseBindingListener
+import androidx.databinding.ViewDataBinding
+import androidx.viewpager.widget.ViewPager
+import androidx.viewpager.widget.ViewPager.OnPageChangeListener
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import com.intermarche.moninter.R

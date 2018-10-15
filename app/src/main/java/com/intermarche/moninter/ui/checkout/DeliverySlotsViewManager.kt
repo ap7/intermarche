@@ -1,6 +1,6 @@
 package com.intermarche.moninter.ui.checkout
 
-import android.support.v7.widget.RecyclerView
+import androidx.recyclerview.widget.RecyclerView
 import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.checkout.drive24.cumbersome.CumbersomeViewManager

@@ -2,10 +2,10 @@ apply plugin: 'java-library'
 apply plugin: 'kotlin'
 
 dependencies {
-    compile "junit:junit:$junit_version"
-    compile "io.reactivex.rxjava2:rxjava:$rxjava_version"
-    compile "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
-    compile "com.google.truth:truth:$truth_version"
-    compile "org.mockito:mockito-core:$mockito_version"
-    compile "com.google.code.gson:gson:$gson_version"
+    implementation "junit:junit:$junit_version"
+    implementation "io.reactivex.rxjava2:rxjava:$rxjava_version"
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
+    implementation "com.google.truth:truth:$truth_version"
+    implementation "org.mockito:mockito-core:$mockito_version"
+    implementation "com.google.code.gson:gson:$gson_version"
 }

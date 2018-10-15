@@ -1,10 +1,10 @@
 package com.intermarche.moninter.ui.store.delivery
 
 import android.os.Bundle
-import android.support.v4.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.fragment.app.Fragment
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 
@@ -27,7 +27,8 @@ class TimeSlotsFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        val deliveryMethod: DeliveryMethod = arguments.getParcelable(DELIVERY_METHOD_ARG)
+        val arguments = this.arguments ?: return
+        val deliveryMethod: DeliveryMethod = arguments.getParcelable(DELIVERY_METHOD_ARG)!!
         val isInSingleMode = arguments.getBoolean(IS_IN_SINGLE_MODE_ARG)
         TimeSlotsView(view = view.findViewById(R.id.time_slot_picker_list),
                       accessMode = deliveryMethod.accessMode,

@@ -1,6 +1,6 @@
 package com.intermarche.moninter.ui.shared.views
 
-import android.support.constraint.Group
+import androidx.constraintlayout.widget.Group
 import android.view.ViewGroup
 import android.widget.TextView
 import com.intermarche.moninter.R

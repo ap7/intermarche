@@ -14,7 +14,7 @@ class AndroidLocationProvider(private val client: FusedLocationProviderClient) :
         return Maybe.create<Location> { emitter ->
             client.lastLocation
                     .addOnCompleteListener {
-                        if (it.result != null) emitter.onSuccess(it.result)
+                        if (it.result != null) emitter.onSuccess(it.result!!)
                         else emitter.onComplete()
                     }
                     .addOnFailureListener { emitter.onError(it) }

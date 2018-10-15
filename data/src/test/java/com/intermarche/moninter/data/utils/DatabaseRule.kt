@@ -1,6 +1,6 @@
 package com.intermarche.moninter.data.utils
 
-import android.arch.persistence.room.Room
+import androidx.room.Room
 import android.content.Context
 import com.intermarche.moninter.data.local.DaoProvider
 import com.intermarche.moninter.data.local.MonInterDatabase

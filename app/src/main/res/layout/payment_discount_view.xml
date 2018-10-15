@@ -12,7 +12,7 @@
             type="com.intermarche.moninter.ui.checkout.DiscountViewModel"/>
     </data>
 
-    <android.support.constraint.ConstraintLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:paddingBottom="@dimen/value_16dp"
@@ -39,7 +39,7 @@
             app:layout_constraintEnd_toStartOf="@id/payment_discount_add_button"
             app:layout_constraintStart_toEndOf="@id/payment_discount_icon">
 
-            <android.support.design.widget.TextInputEditText
+            <com.google.android.material.textfield.TextInputEditText
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:enabled="@{model.isTypingEnabled}"
@@ -91,6 +91,6 @@
             app:layout_constraintTop_toBottomOf="@id/payment_discount_text_input"
             tools:text="5 € offerts dès 70 € d'achats"/>
 
-    </android.support.constraint.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
 </layout>

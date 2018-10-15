@@ -25,16 +25,16 @@ kapt {
 }
 
 android {
-    compileSdkVersion 26
+    compileSdkVersion 28
 
     defaultConfig {
         applicationId "com.intermarche.moninter"
         minSdkVersion 21
-        targetSdkVersion 26
+        targetSdkVersion 28
         multiDexEnabled true
         versionCode generateVersionCode()
         versionName generateVersion()
-        testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
         def app_scheme = "monintermarche"
         def app_host = "intermarche.com"
@@ -188,73 +188,60 @@ android {
 configurations.all rootProject.ext.get("forceVersions")
 
 dependencies {
-    implementation(project(':domain')) {
-        exclude group: "org.threeten", module: 'threetenbp'
-    }
-    implementation(project(':data')) {
-        exclude group: "org.threeten", module: 'threetenbp'
-    }
-    implementation(project(':commons')) {
-        exclude group: "org.threeten", module: 'threetenbp'
-    }
+    implementation(project(':domain'))
+    implementation(project(':data'))
+    implementation(project(':commons'))
+
     implementation(name: 'critizr', ext: 'aar')
-    implementation "com.android.support:support-core-utils:$appcompat_version"
-    implementation "com.android.support:appcompat-v7:$appcompat_version"
-    implementation "com.android.support:cardview-v7:$appcompat_version"
-    implementation "com.android.support:gridlayout-v7:$appcompat_version"
-    implementation "com.android.support:design:$appcompat_version"
-    implementation "com.android.support.constraint:constraint-layout:$constraint_layout_version"
-    implementation "com.android.support:support-v4:$appcompat_version"
+
+    implementation "androidx.appcompat:appcompat:$androidx_version"
+    implementation "androidx.cardview:cardview:$androidx_version"
+    implementation "androidx.gridlayout:gridlayout:$androidx_version"
+    implementation "com.google.android.material:material:$material_version"
+    implementation "androidx.constraintlayout:constraintlayout:$constraint_layout_version"
     implementation("com.crashlytics.sdk.android:crashlytics:$crashlytics_version@aar") {
         transitive = true
     }
     implementation "com.github.bumptech.glide:glide:$glide_version"
     kapt "com.github.bumptech.glide:compiler:$glide_version"
-    implementation "com.google.android.gms:play-services-location:$play_services_version"
-    implementation "com.google.android.gms:play-services-maps:$play_services_version"
-    implementation "com.google.android.gms:play-services-places:$play_services_version"
-    implementation "com.google.android.gms:play-services-vision:$play_services_version"
-    implementation "com.google.android.gms:play-services-ads:$play_services_version"
+    implementation "com.google.android.gms:play-services-location:$play_services_location_version"
+    implementation "com.google.android.gms:play-services-maps:$play_services_maps_version"
+    implementation "com.google.android.gms:play-services-places:$play_services_places_version"
+    implementation "com.google.android.gms:play-services-vision:$play_services_vision_version"
+    implementation "com.google.android.gms:play-services-ads:$play_services_ads_version"
+    implementation "com.google.maps.android:android-maps-utils:$android_maps_utils_version"
     implementation "com.google.dagger:dagger:$dagger_version"
     kapt "com.google.dagger:dagger-compiler:$dagger_version"
-    implementation "android.arch.lifecycle:runtime:$android_arch_version"
-    implementation "android.arch.lifecycle:extensions:$android_arch_version"
-    kapt "android.arch.lifecycle:compiler:$android_arch_version"
-    implementation "com.google.maps.android:android-maps-utils:$android_maps_utils_version"
+    implementation "androidx.lifecycle:lifecycle-runtime:$android_lifecycle_version"
+    implementation "androidx.lifecycle:lifecycle-extensions:$android_lifecycle_version"
+    kapt "androidx.lifecycle:lifecycle-compiler:$android_lifecycle_version"
     implementation "com.jakewharton.rxrelay2:rxrelay:$rxrelay_version"
-    implementation "com.jakewharton.threetenabp:threetenabp:$threetenabp_version"
-    implementation "com.jakewharton.timber:timber:$timber_version"
     implementation "com.squareup.okhttp3:okhttp:$okhttp_version"
     implementation "com.squareup.okhttp3:logging-interceptor:$okhttp_version"
     implementation "com.squareup.retrofit2:retrofit:$retrofit_version"
     implementation "com.squareup.retrofit2:adapter-rxjava2:$retrofit_version"
     implementation "com.squareup.retrofit2:converter-gson:$retrofit_version"
     implementation "io.reactivex.rxjava2:rxandroid:$rxandroid_version"
-    implementation "io.reactivex.rxjava2:rxjava:$rxjava_version"
     implementation "io.reactivex.rxjava2:rxkotlin:$rxjava_version"
-    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
     implementation "net.openid:appauth:$appauth_version"
     implementation "me.zhanghai.android.materialprogressbar:library:$materialprogressbar_version"
     implementation "com.pacioianu.david:ink-page-indicator:$inkpagerindicator_version"
     implementation "com.dynatrace.agent:agent-android:$dynatrace_version@aar"
+
     testImplementation "com.google.truth:truth:$truth_version"
     testImplementation "com.squareup.okhttp3:mockwebserver:$okhttp_version"
     testImplementation "junit:junit:$junit_version"
     testImplementation "org.skyscreamer:jsonassert:$json_assert_version"
     testImplementation "org.mockito:mockito-core:$mockito_version"
     testImplementation "org.robolectric:robolectric:$robolectric_version"
-    testImplementation("org.threeten:threetenbp:$threetenbp_version") {
-        exclude group: 'com.jakewharton.threetenabp', module: 'threetenabp'
-    }
-    testImplementation(project(':commons-test')) {
-        exclude group: "org.threeten", module: 'threetenbp'
-    }
-    implementation "com.google.firebase:firebase-core:$play_services_version"
-    implementation "com.google.firebase:firebase-messaging:$play_services_version"
+    testImplementation("org.threeten:threetenbp:$threetenbp_version")
+    testImplementation(project(':commons-test'))
+    implementation "com.google.firebase:firebase-core:$firebase_core_version"
+    implementation "com.google.firebase:firebase-messaging:$firebase_messaging_version"
     implementation "com.google.zxing:core:$zxing_version"
 
-    implementation 'me.relex:photodraweeview:1.1.3'
-    implementation 'com.facebook.fresco:fresco:0.12.0'
+    implementation "me.relex:photodraweeview:$photodraweeview_version"
+    implementation "com.facebook.fresco:fresco:$fresco_version"
 }
 
 appaloosaDeploy {

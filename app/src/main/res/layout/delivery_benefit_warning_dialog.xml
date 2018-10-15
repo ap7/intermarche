@@ -63,7 +63,7 @@
             app:layout_constraintTop_toBottomOf="@id/dialog_desc"
             tools:text="PRODUIT CONCERNE"/>
 
-        <android.support.v7.widget.RecyclerView
+        <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/dialog_products"
             autobind="@{viewModel.itemsViewModel}"
             itemDecoration="@{viewModel.itemDecoration}"

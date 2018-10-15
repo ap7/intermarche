@@ -1,9 +1,9 @@
 package com.intermarche.moninter.data.local
 
-import android.arch.persistence.room.Database
-import android.arch.persistence.room.RoomDatabase
-import android.arch.persistence.room.TypeConverter
-import android.arch.persistence.room.TypeConverters
+import androidx.room.Database
+import androidx.room.RoomDatabase
+import androidx.room.TypeConverter
+import androidx.room.TypeConverters
 import com.intermarche.moninter.data.local.cart.ShoppingCartEventDao
 import com.intermarche.moninter.data.local.cart.ShoppingCartEventEntity
 import com.intermarche.moninter.data.local.cart.ShoppingCartItemDao

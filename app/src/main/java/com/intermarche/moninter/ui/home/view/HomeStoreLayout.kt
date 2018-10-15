@@ -1,8 +1,8 @@
 package com.intermarche.moninter.ui.home.view
 
 import android.content.Context
-import android.support.constraint.ConstraintLayout
-import android.support.constraint.Group
+import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.constraintlayout.widget.Group
 import android.util.AttributeSet
 import android.view.View
 import android.widget.ImageView

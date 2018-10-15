@@ -3,8 +3,8 @@ package com.intermarche.moninter.ui.store
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
-import android.support.v4.content.res.ResourcesCompat
-import android.support.v4.graphics.drawable.DrawableCompat
+import androidx.core.content.res.ResourcesCompat
+import androidx.core.graphics.drawable.DrawableCompat
 import android.util.SparseArray
 import com.google.android.gms.maps.model.BitmapDescriptor
 import com.google.android.gms.maps.model.BitmapDescriptorFactory

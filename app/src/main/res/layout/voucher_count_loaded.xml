@@ -10,7 +10,7 @@
             type="com.intermarche.moninter.ui.account.loyalty.voucher.VoucherCountLoadedViewModel"/>
     </data>
 
-    <android.support.constraint.ConstraintLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:padding="@dimen/value_16dp"
@@ -77,5 +77,5 @@
             textArgs="@{model.remainingTextArgs}"
             android:layout_marginTop="@dimen/value_4dp"/>
 
-    </android.support.constraint.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

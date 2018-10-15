@@ -1,7 +1,7 @@
 package com.intermarche.moninter.ui.checkout
 
 import android.content.Context
-import android.support.v4.app.Fragment
+import androidx.fragment.app.Fragment
 import com.intermarche.moninter.di.DaggerComponentInjector
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.utils.goTo

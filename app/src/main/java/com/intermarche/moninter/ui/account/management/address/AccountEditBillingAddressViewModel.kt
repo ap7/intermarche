@@ -1,10 +1,10 @@
 package com.intermarche.moninter.ui.account.management.address
 
-import android.arch.lifecycle.ViewModel
+import androidx.lifecycle.ViewModel
 import android.content.Context
-import android.databinding.ObservableBoolean
-import android.databinding.ObservableField
-import android.support.annotation.VisibleForTesting
+import androidx.databinding.ObservableBoolean
+import androidx.databinding.ObservableField
+import androidx.annotation.VisibleForTesting
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.BillingAddress

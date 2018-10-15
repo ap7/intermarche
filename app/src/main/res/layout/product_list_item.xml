@@ -100,7 +100,7 @@
         app:layout_constraintStart_toStartOf="@id/search_result_cell_conditioning"
         app:layout_constraintTop_toBottomOf="@id/search_result_cell_conditioning"/>
 
-    <android.support.constraint.Group
+    <androidx.constraintlayout.widget.Group
         android:id="@+id/search_result_cell_picto_group"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -261,7 +261,7 @@
     <!-- SPACES & GUIDELINES -->
 
     <!-- Used to align product Image & Volume on right -->
-    <android.support.constraint.Guideline
+    <androidx.constraintlayout.widget.Guideline
         android:id="@+id/search_result_cell_image_ver_guideline"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -269,7 +269,7 @@
         tools:layout_constraintGuide_begin="@dimen/product_cell_image_normal_width"/>
 
     <!-- Used to align product Image & Volume on bottom -->
-    <android.support.constraint.Guideline
+    <androidx.constraintlayout.widget.Guideline
         android:id="@+id/search_result_cell_image_hor_guideline"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

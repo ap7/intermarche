@@ -28,7 +28,7 @@
             android:gravity="start|center_vertical"
             />
 
-        <android.support.v4.widget.Space
+        <androidx.legacy.widget.Space
             android:layout_width="@dimen/value_16dp"
             android:layout_height="wrap_content"
             visible="@{model.isMyFidelityStore}"

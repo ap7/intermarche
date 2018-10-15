@@ -1,15 +1,15 @@
 package com.intermarche.moninter.ui.widget
 
-import android.support.annotation.LayoutRes
-import android.support.v7.widget.RecyclerView
-import android.support.v7.widget.RecyclerView.Adapter
-import android.support.v7.widget.RecyclerView.AdapterDataObserver
-import android.support.v7.widget.RecyclerView.ViewHolder
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.TextView
+import androidx.annotation.LayoutRes
+import androidx.recyclerview.widget.RecyclerView
+import androidx.recyclerview.widget.RecyclerView.Adapter
+import androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+import androidx.recyclerview.widget.RecyclerView.ViewHolder
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter.State.ERROR
 import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter.State.FINISHED
@@ -115,7 +115,7 @@ class PagingRecyclerAdapter<T : RecyclerView.ViewHolder>(
                 else -> adapter.onBindViewHolder(holder as T, position)
             }
 
-    override fun onViewAttachedToWindow(holder: RecyclerView.ViewHolder?) {
+    override fun onViewAttachedToWindow(holder: RecyclerView.ViewHolder) {
         super.onViewAttachedToWindow(holder)
 
         if (currentState != LOADING && holder is LoadingHolder) {
@@ -124,12 +124,12 @@ class PagingRecyclerAdapter<T : RecyclerView.ViewHolder>(
         }
     }
 
-    override fun onAttachedToRecyclerView(recyclerView: RecyclerView?) {
+    override fun onAttachedToRecyclerView(recyclerView: RecyclerView) {
         adapter.registerAdapterDataObserver(observerAdapter)
         super.onAttachedToRecyclerView(recyclerView)
     }
 
-    override fun onDetachedFromRecyclerView(recyclerView: RecyclerView?) {
+    override fun onDetachedFromRecyclerView(recyclerView: RecyclerView) {
         super.onDetachedFromRecyclerView(recyclerView)
         adapter.unregisterAdapterDataObserver(observerAdapter)
     }

@@ -1,17 +1,17 @@
 package com.intermarche.moninter.ui.store
 
 import android.Manifest.permission
-import android.arch.lifecycle.Lifecycle
-import android.arch.lifecycle.LifecycleObserver
-import android.arch.lifecycle.OnLifecycleEvent
-import android.arch.lifecycle.ViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleObserver
+import androidx.lifecycle.OnLifecycleEvent
+import androidx.lifecycle.ViewModel
 import android.content.Context
 import android.content.pm.PackageManager
-import android.databinding.ObservableBoolean
-import android.databinding.ObservableInt
-import android.support.annotation.DrawableRes
-import android.support.annotation.StringRes
-import android.support.v4.content.ContextCompat
+import androidx.databinding.ObservableBoolean
+import androidx.databinding.ObservableInt
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
+import androidx.core.content.ContextCompat
 import android.util.Base64
 import android.view.View
 import com.intermarche.moninter.R

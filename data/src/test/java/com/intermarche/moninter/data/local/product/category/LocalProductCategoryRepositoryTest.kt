@@ -1,6 +1,6 @@
 package com.intermarche.moninter.data.local.product.category
 
-import android.arch.core.executor.testing.InstantTaskExecutorRule
+import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import com.google.common.truth.Truth
 import com.intermarche.moninter.data.local.MonInterDatabase
 import com.intermarche.moninter.data.local.config.LocalConfigRepository

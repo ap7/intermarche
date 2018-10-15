@@ -1,8 +1,7 @@
 package com.intermarche.moninter.ui.store
 
-import android.support.design.widget.Snackbar
-import android.support.v4.app.FragmentManager
-import android.support.v7.app.AppCompatActivity
+import androidx.fragment.app.FragmentManager
+import androidx.appcompat.app.AppCompatActivity
 import android.view.View
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.StoreStatusUnknown
@@ -38,6 +37,6 @@ private fun showChooserDialog(supportFragmentManager: FragmentManager, storeStat
 }
 
 private fun AppCompatActivity.showErrorSnackbar(snackbarLocation: View, storeStatus: StoreStatusUnknown) {
-    displaySnackbar(storeStatus.throwable.toCommonErrorStringRes(), Snackbar.LENGTH_LONG, snackbarLocation)
+    displaySnackbar(storeStatus.throwable.toCommonErrorStringRes(), com.google.android.material.snackbar.Snackbar.LENGTH_LONG, snackbarLocation)
 }
 

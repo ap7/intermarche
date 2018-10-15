@@ -15,6 +15,7 @@ class AccountCompletionFragment : FullFormFragment(isDisplayingTermsOfService = 
         fun newInstance() = AccountCompletionFragment()
     }
 
+
     override lateinit var form: FullFormModel
 
     @Inject lateinit var viewModel: AccountCompletionViewModel
@@ -26,6 +27,9 @@ class AccountCompletionFragment : FullFormFragment(isDisplayingTermsOfService = 
         activity.setResult(Activity.RESULT_OK)
         activity.finish()
     }
+
+    val activity: Activity
+        get() = requireActivity()
 
     override fun onAttach(context: Context?) {
         super.onAttach(context)

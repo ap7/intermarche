@@ -1,8 +1,8 @@
 package com.intermarche.moninter.ui.checkout.payment
 
-import android.arch.lifecycle.ViewModel
-import android.databinding.ObservableBoolean
-import android.databinding.ObservableField
+import androidx.lifecycle.ViewModel
+import androidx.databinding.ObservableBoolean
+import androidx.databinding.ObservableField
 import android.graphics.Typeface
 import android.text.Spannable
 import android.text.SpannableString
@@ -23,7 +23,8 @@ import java.util.Locale
 
 class PaymentCouponViewModel(private val interactor: ComputeAvailableCouponsAmountInteractor,
                              private val androidResources: AndroidResources,
-                             private val accessMode: AccessMode) : ViewModel() {
+                             private val accessMode: AccessMode,
+                             private val locale: Locale = Locale.getDefault()) : ViewModel() {
     /* ****************************************
      * Exposed values
      * ****************************************/
@@ -86,7 +87,7 @@ class PaymentCouponViewModel(private val interactor: ComputeAvailableCouponsAmou
     }
 
     private fun showText(shownAmount: Double) {
-        val price = PriceFormatter.format(locale = Locale.getDefault(),
+        val price = PriceFormatter.format(locale = locale,
                                           currency = currency,
                                           round = true,
                                           price = shownAmount)

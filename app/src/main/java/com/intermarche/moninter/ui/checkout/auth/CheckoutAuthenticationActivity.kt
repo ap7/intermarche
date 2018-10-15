@@ -3,7 +3,7 @@ package com.intermarche.moninter.ui.checkout.auth
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
-import android.support.design.widget.Snackbar
+import com.google.android.material.snackbar.Snackbar
 import android.widget.Button
 import android.widget.TextView
 import com.intermarche.moninter.R

@@ -2,7 +2,7 @@ package com.intermarche.moninter.core
 
 import android.content.Context
 import android.graphics.Typeface
-import android.support.annotation.DrawableRes
+import androidx.annotation.DrawableRes
 import android.text.Spannable
 import android.text.SpannableString
 import android.text.SpannableStringBuilder

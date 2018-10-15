@@ -2,11 +2,11 @@ package com.intermarche.moninter.ui.store.shop.view
 
 import android.content.Context
 import android.os.Bundle
-import android.support.v4.app.Fragment
-import android.support.v7.app.AlertDialog
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.appcompat.app.AlertDialog
+import androidx.fragment.app.Fragment
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.core.product.Sort
@@ -26,6 +26,7 @@ import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.store.shop.ProductListViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
 import com.intermarche.moninter.utils.injector
 import io.reactivex.Observable
@@ -37,8 +38,8 @@ import javax.inject.Inject
 class ShopCategoryFragment : Fragment(), ProductListViewManager.Callbacks {
 
     companion object {
-        private val ARG_SHOP = "x-shop"
-        private val ARG_CATEGORY = "x-category"
+        private const val ARG_SHOP = "x-shop"
+        private const val ARG_CATEGORY = "x-category"
 
         fun newInstance(shop: Shop, category: Shop.Category) = ShopCategoryFragment().apply {
             arguments = Bundle().apply {
@@ -70,13 +71,16 @@ class ShopCategoryFragment : Fragment(), ProductListViewManager.Callbacks {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        parentShop = arguments.getParcelable(ARG_SHOP)
-        parentCategory = arguments.getParcelable(ARG_CATEGORY)
+
+        requiredArguments {
+            parentShop = getParcelable(ARG_SHOP)
+            parentCategory = getParcelable(ARG_CATEGORY)
+        }
     }
 
     override fun onAttach(context: Context?) {
         super.onAttach(context)
-        activity.injector.appComponent().inject(this)
+        injector.appComponent().inject(this)
         delegate = activity as Delegate
     }
 
@@ -144,7 +148,7 @@ class ShopCategoryFragment : Fragment(), ProductListViewManager.Callbacks {
     }
 
     override fun onShoppingCartClick(model: ProductCellLayout.Model) {
-        dialog = activity.addToShoppingCart(model.product) { quantity ->
+        dialog = activity!!.addToShoppingCart(model.product) { quantity ->
             viewModel.addOrUpdateShoppingCart(model.product, quantity)
         }
         tagManager.sendAddToCartFromShop(model.product)

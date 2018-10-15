@@ -1,9 +1,9 @@
 package com.intermarche.moninter.ui.widget
 
 import android.content.Context
-import android.support.v7.widget.RecyclerView
 import android.util.AttributeSet
 import android.view.View
+import androidx.recyclerview.widget.RecyclerView
 
 class EmptyRecyclerView(context: Context, attrs: AttributeSet? = null) : RecyclerView(context, attrs) {
 
@@ -40,7 +40,6 @@ class EmptyRecyclerView(context: Context, attrs: AttributeSet? = null) : Recycle
     }
 
     override fun setAdapter(adapter: Adapter<*>?) {
-        getAdapter()?.unregisterAdapterDataObserver(dataObserver)
         adapter?.registerAdapterDataObserver(dataObserver)
         super.setAdapter(adapter)
         updateEmptyView()
@@ -48,7 +47,7 @@ class EmptyRecyclerView(context: Context, attrs: AttributeSet? = null) : Recycle
 
     private fun updateEmptyView() {
         if (emptyView != null && adapter != null) {
-            val showEmptyView = adapter.itemCount == 0
+            val showEmptyView = adapter!!.itemCount == 0
             emptyView!!.visibility = if (showEmptyView) View.VISIBLE else View.GONE
             visibility = if (showEmptyView) View.GONE else View.VISIBLE
         }

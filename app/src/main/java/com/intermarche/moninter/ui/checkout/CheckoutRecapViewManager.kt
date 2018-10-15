@@ -1,6 +1,6 @@
 package com.intermarche.moninter.ui.checkout
 
-import android.support.constraint.Group
+import androidx.constraintlayout.widget.Group
 import android.view.View
 import android.widget.Switch
 import com.intermarche.moninter.R

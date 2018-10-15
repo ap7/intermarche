@@ -12,20 +12,20 @@
             type="com.intermarche.moninter.ui.favourite.UsualProductsViewModel"/>
     </data>
 
-    <android.support.design.widget.CoordinatorLayout
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:id="@+id/usual_products"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:clipChildren="false"
         android:transitionGroup="false">
 
-        <android.support.design.widget.AppBarLayout
+        <com.google.android.material.appbar.AppBarLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:transitionGroup="false"
             app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-            <android.support.v7.widget.Toolbar
+            <androidx.appcompat.widget.Toolbar
                 android:id="@+id/toolbar"
                 android:layout_width="match_parent"
                 android:layout_height="?attr/actionBarSize"
@@ -41,7 +41,7 @@
                     android:orientation="horizontal">
 
                     <!-- View (fake one to fill space and push search and shopping cart to right) -->
-                    <android.support.v4.widget.Space
+                    <androidx.legacy.widget.Space
                         android:layout_width="0dp"
                         android:layout_height="0dp"
                         android:layout_weight="1.0"/>
@@ -55,8 +55,8 @@
                              bind:shoppingCartInfo="@{model.shoppingCartInfo}"/>
                 </LinearLayout>
 
-            </android.support.v7.widget.Toolbar>
-        </android.support.design.widget.AppBarLayout>
+            </androidx.appcompat.widget.Toolbar>
+        </com.google.android.material.appbar.AppBarLayout>
 
         <include
             layout="@layout/commons_scrollable_empty_state"
@@ -74,7 +74,7 @@
             app:layout_anchor="@+id/toolbar"
             app:layout_anchorGravity="bottom"/>
 
-        <android.support.v7.widget.RecyclerView
+        <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/usual_products_lists"
             autobind="@{model.productsViewModel}"
             itemDecoration="@{model.itemDecoration}"
@@ -86,5 +86,5 @@
             app:layout_behavior="@string/appbar_scrolling_view_behavior"
             tools:listitem="@layout/binded_product_list_item"/>
 
-    </android.support.design.widget.CoordinatorLayout>
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
 </layout>

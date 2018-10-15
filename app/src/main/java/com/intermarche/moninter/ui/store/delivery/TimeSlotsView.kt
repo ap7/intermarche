@@ -1,11 +1,11 @@
 package com.intermarche.moninter.ui.store.delivery
 
 import android.content.Context
-import android.support.v7.widget.GridLayoutManager
-import android.support.v7.widget.GridLayoutManager.SpanSizeLookup
-import android.support.v7.widget.RecyclerView
 import android.view.View
 import android.widget.TextView
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.GridLayoutManager.SpanSizeLookup
+import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.toLabel
 import com.intermarche.moninter.domain.store.Store.AccessMode
@@ -57,7 +57,7 @@ class TimeSlotsView(private val view: RecyclerView,
             layoutManager = GridLayoutManager(context, 3).apply {
                 spanSizeLookup = object : SpanSizeLookup() {
                     override fun getSpanSize(position: Int): Int =
-                            when (adapter.getItemViewType(position)) {
+                            when (adapter?.getItemViewType(position)) {
                                 R.id.type_delivery_slot_item -> 1
                                 else -> 3
                             }

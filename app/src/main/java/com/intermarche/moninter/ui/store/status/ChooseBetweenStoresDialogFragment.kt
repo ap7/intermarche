@@ -1,17 +1,18 @@
 package com.intermarche.moninter.ui.store.status
 
 import android.content.Context
-import android.databinding.DataBindingUtil
 import android.os.Bundle
-import android.support.v4.app.DialogFragment
 import android.view.ContextThemeWrapper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.databinding.DataBindingUtil
+import androidx.fragment.app.DialogFragment
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.StoreStatusChooseBetweenBinding
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ui.store.status.ChooseBetweenStoresDialogViewModel.Listener
+import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
@@ -21,7 +22,7 @@ class ChooseBetweenStoresDialogFragment : DialogFragment(), Listener {
     companion object {
         private const val ARG_STORES = "ARG_STORES"
 
-        fun newInstance( stores: List<Store>) = ChooseBetweenStoresDialogFragment().apply {
+        fun newInstance(stores: List<Store>) = ChooseBetweenStoresDialogFragment().apply {
             arguments = Bundle().apply {
                 putParcelableArray(ARG_STORES, stores.toTypedArray())
             }
@@ -48,8 +49,11 @@ class ChooseBetweenStoresDialogFragment : DialogFragment(), Listener {
 
         injector.appComponent().inject(this)
 
-        val stores: Array<Store> = arguments.getParcelableArray(ARG_STORES) as Array<Store>
-        viewModel = getViewModel { factory.supply(stores) }
+        requiredArguments {
+            val stores: Array<Store> = getParcelableArray(ARG_STORES) as Array<Store>
+            viewModel = getViewModel { factory.supply(stores) }
+        }
+
     }
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {

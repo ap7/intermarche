@@ -1,9 +1,9 @@
 package com.intermarche.moninter.ui.utils.databinding
 
-import android.databinding.Observable
-import android.databinding.Observable.OnPropertyChangedCallback
-import android.databinding.ObservableBoolean
-import android.databinding.ObservableField
+import androidx.databinding.Observable
+import androidx.databinding.Observable.OnPropertyChangedCallback
+import androidx.databinding.ObservableBoolean
+import androidx.databinding.ObservableField
 import io.reactivex.subjects.BehaviorSubject
 
 fun <T> ObservableField<T>.observe(): io.reactivex.Observable<T> {

@@ -1,11 +1,11 @@
 package com.intermarche.moninter.ui
 
 import android.os.Bundle
-import android.support.design.widget.CoordinatorLayout
-import android.support.design.widget.TabLayout
-import android.support.design.widget.TabLayout.OnTabSelectedListener
-import android.support.design.widget.TabLayout.Tab
-import android.support.v4.widget.DrawerLayout
+import androidx.coordinatorlayout.widget.CoordinatorLayout
+import com.google.android.material.tabs.TabLayout
+import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
+import com.google.android.material.tabs.TabLayout.Tab
+import androidx.drawerlayout.widget.DrawerLayout
 import android.widget.FrameLayout
 import android.widget.TextView
 import com.intermarche.moninter.R

@@ -10,6 +10,6 @@ class CheckoutSignUpTypeProFragment : SignUpTypeProBaseFragment() {
         fun newInstance() = CheckoutSignUpTypeProFragment()
     }
 
-    override val onSuccessValidation = { activity.goTo(CheckoutSignUpTypeProActivity.createIntent(activity)) }
+    override val onSuccessValidation = { requireActivity().goTo(CheckoutSignUpTypeProActivity.createIntent(requireActivity())) }
 
 }

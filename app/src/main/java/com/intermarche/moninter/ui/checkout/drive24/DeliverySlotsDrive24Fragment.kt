@@ -2,8 +2,8 @@ package com.intermarche.moninter.ui.checkout.drive24
 
 import android.content.Context
 import android.os.Bundle
-import android.support.v7.app.AlertDialog
 import android.view.View
+import androidx.appcompat.app.AlertDialog
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
@@ -11,6 +11,7 @@ import com.intermarche.moninter.ui.checkout.DeliverySlotsFragment
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
 import com.intermarche.moninter.ui.checkout.drive24.cumbersome.CumbersomeViewManager
 import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.PagerAware
 import org.threeten.bp.ZonedDateTime
 
@@ -25,10 +26,7 @@ class DeliverySlotsDrive24Fragment : DeliverySlotsFragment(), PagerAware {
     private var alertDialog: AlertDialog? = null
 
     companion object {
-        private const val DELIVERY_METHOD_ARG = "DELIVERY_METHOD_ARG"
-        private const val IS_SINGLE_ARG = "IS_SINGLE_ARG"
         private const val CART_SUMMARY_ARG = "CART_SUMMARY_ARG"
-        private const val BENEFIT_EXPIRATION_DATE_ARG = "BENEFIT_EXPIRATION_DATE_ARG"
         private const val CUMBERSOME_LIST_ARG = "CUMBERSOME_LIST_ARG"
 
         fun newInstance(deliveryMethod: DeliveryMethod,
@@ -51,10 +49,12 @@ class DeliverySlotsDrive24Fragment : DeliverySlotsFragment(), PagerAware {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        val cartSummary: ShoppingCartSummary = arguments.getParcelable(CART_SUMMARY_ARG)
-        val cumbersome: List<ShoppingCart.Item> = arguments.getParcelableArray(CUMBERSOME_LIST_ARG).map { it as ShoppingCart.Item }
+        requiredArguments {
+            val cartSummary: ShoppingCartSummary = getParcelable(CART_SUMMARY_ARG)
+            val cumbersome: List<ShoppingCart.Item> = getParcelableArray(CUMBERSOME_LIST_ARG).map { it as ShoppingCart.Item }
 
-        if (!isInEmptyState) initCumbersomeView(cumbersome, cartSummary.itemCount, view)
+            if (!isInEmptyState) initCumbersomeView(cumbersome, cartSummary.itemCount, view)
+        }
     }
 
     private fun initCumbersomeView(cumbersomeProducts: List<ShoppingCart.Item>, totalProductCount: Int, view: View) {
@@ -71,7 +71,7 @@ class DeliverySlotsDrive24Fragment : DeliverySlotsFragment(), PagerAware {
     }
 
     private fun showCumbersomeDeletionDialog() {
-        alertDialog = context.showAlertDialog {
+        alertDialog = context?.showAlertDialog {
             setTitle(R.string.delivery_drive24_cumbersome_recap_delete_dialog_title)
             setMessage(R.string.delivery_drive24_cumbersome_recap_delete_dialog_msg)
             setCancelable(false)

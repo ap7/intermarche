@@ -1,6 +1,6 @@
 package com.intermarche.moninter.data.local.cart
 
-import android.arch.persistence.room.Room
+import androidx.room.Room
 import com.google.common.truth.Expect
 import com.google.common.truth.Truth
 import com.intermarche.moninter.data.local.MonInterDatabase

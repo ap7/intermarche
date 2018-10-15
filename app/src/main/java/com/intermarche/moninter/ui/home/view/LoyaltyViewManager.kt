@@ -79,7 +79,7 @@ class LoyaltyViewManager(private val loyaltyView: View,
         } else {
             when (visitsInProgress) {
                 0, 1, 2 -> {
-                    loyaltyTitleView.text = context.resources.getQuantityString(R.plurals.home_loyalty_desc_remaining_visits, remainingVisits(visitsInProgress), remainingVisits(visitsInProgress))
+                    loyaltyTitleView.text = context.resources.getString(R.string.home_loyalty_title, remainingVisits(visitsInProgress))
                     loyaltyDescView.apply {
                         text = context.getString(R.string.home_loyalty_desc)
                     }

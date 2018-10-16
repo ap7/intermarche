@@ -47,12 +47,12 @@ private fun List<ContactJson>.toContact(): Contact {
 
 private fun StoreJson.extractAddress(): Address {
     val mainAddress = addresses.firstOrNull()
-    return Address(address = mainAddress?.address?.toLowerCase()?.capitalize() ?: "",
-                   additionalAddress = mainAddress?.additionalAddress?.toLowerCase()?.capitalize(),
+    return Address(address = mainAddress?.address ?: "",
+                   additionalAddress = mainAddress?.additionalAddress,
                    latLon = LatLon(mainAddress?.latitude ?: .0, mainAddress?.longitude ?: .0),
                    postCode = mainAddress?.postCode ?: "",
                    region = geoIdentity?.region ?: "",
-                   townLabel = mainAddress?.townLabel?.toLowerCase()?.capitalize() ?: "")
+                   townLabel = mainAddress?.townLabel ?: "")
 }
 
 internal fun CalendarJson.toOpeningDays(): List<OpeningDay> = openings?.flatMap { storeOpening ->

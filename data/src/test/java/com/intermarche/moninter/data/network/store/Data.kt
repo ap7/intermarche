@@ -31,12 +31,12 @@ class Data {
     val json by lazy { Json() }
 
     class Json {
-        private val chateauPonsac = StoreJson.AddressJson(address = "AVENUE DE LORRAINE",
-                                                          additionalAddress = "LE REPEROUX",
+        private val chateauPonsac = StoreJson.AddressJson(address = "Avenue de Lorraine",
+                                                          additionalAddress = "Le Reperoux",
                                                           postCode = "87290",
                                                           latitude = 46.13396,
                                                           longitude = 1.27541,
-                                                          townLabel = "CHATEAUPONSAC")
+                                                          townLabel = "Châteauponsac")
         private val driveAnd24ECommerce = ECommerceJson(
                 services = listOf(StoreJson.ServiceJson("bou", "Boucherie", url = null),
                                   StoreJson.ServiceJson("ess24", "Station service 24/24", url = null),
@@ -356,11 +356,11 @@ class Data {
         val store = Store(id = "50302",
                           tradeNameLabel = "Intermarche",
                           modelLabel = "Contact",
-                          address = Store.Address(address = "Avenue de lorraine",
-                                                  additionalAddress = "Le reperoux",
+                          address = Store.Address(address = "Avenue de Lorraine",
+                                                  additionalAddress = "Le Reperoux",
                                                   postCode = "87290",
                                                   latLon = LatLon(46.13396, 1.27541),
-                                                  townLabel = "Chateauponsac",
+                                                  townLabel = "Châteauponsac",
                                                   region = "Nord"),
                           services = listOf(Store.Service("bou", "Boucherie"),
                                             Store.Service("ess24", "Station service 24/24"),

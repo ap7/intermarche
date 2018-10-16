@@ -91,6 +91,7 @@ class MonInterApplication : BuildTypeApplication() {
                                                   Timber.e(p0, "Dynatrace failure")
                                               }
                                           })
+                                          .withCrashReporting(true)
                                           .loadDefaultProperties(this@MonInterApplication)
                                           .withDebugLogging(BuildConfig.DEBUG)
                                           .buildConfiguration())

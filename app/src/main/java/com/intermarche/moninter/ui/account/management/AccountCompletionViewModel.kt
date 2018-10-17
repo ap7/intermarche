@@ -29,6 +29,10 @@ class AccountCompletionViewModel(private val accountService: AccountService,
                 }
                 email = account.email
                 phone = account.cellPhone ?: account.phone
+                optinEmail = account.optins?.email
+                optinShareDetails = account.optins?.shareDetails
+                optinSms = account.optins?.sms
+                optinMail = account.optins?.mail
             }
         }
     }

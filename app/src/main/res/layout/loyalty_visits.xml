@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:bind="http://schemas.android.com/apk/res-auto"
         xmlns:tools="http://schemas.android.com/tools">
 
     <data>
+
         <variable
             name="model"
             type="com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel"/>
@@ -15,39 +17,80 @@
         android:background="@color/white"
         android:orientation="vertical"
         android:paddingBottom="@dimen/value_12dp"
-        android:paddingEnd="@dimen/value_16dp"
-        android:paddingStart="@dimen/value_16dp"
         android:paddingTop="@dimen/value_12dp">
 
         <TextView
-            style="@style/AppTheme.TextAppearance.Title.H4"
+            style="@style/AppTheme.TextAppearance.Title.H3"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@color/intermarche_grey"
             android:gravity="center"
-            tools:text="Encore 2 visites pour bénéficier de 10% tous les jours en avantage carte sur les fruits, les légumes et les produits BIO de nos marques."
-            android:text="@{model.loyaltyVisitsContents}"
+            android:padding="@dimen/value_16dp"
+            android:text="@{model.getAdvantagesTitle(context)}"
+            android:textColor="@color/white"
+            tools:text="Mes avantages de décembre"
             />
 
-        <com.intermarche.moninter.ui.account.loyalty.OngoingVisitsView
-            android:layout_width="wrap_content"
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:layout_marginTop="@dimen/value_8dp"
-            app:fontSize="16sp"
-            app:spacing="@dimen/value_16dp"
-            app:drawableSpacing="@dimen/value_8dp"
-            maxCadisCount="@{model.nbVisitsForBonus}"
-            currentCadisCount="@{model.nbVisits}"
-            />
+            android:padding="@dimen/value_16dp">
+
+            <com.intermarche.moninter.ui.account.loyalty.OngoingVisitsView
+                android:id="@+id/loyalty_visits_representation"
+                currentCadisCount="@{model.nbVisits}"
+                maxCadisCount="@{model.nbVisitsForBonus}"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/value_8dp"
+                app:cadisColumns="2"
+                app:drawableSpacing="@dimen/value_4dp"
+                app:fontSize="16sp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_bias=".5"
+                app:spacing="@dimen/value_24dp"
+                />
+
+            <TextView
+                android:id="@+id/loyalty_visits_body"
+                style="@style/AppTheme.TextAppearance.Title.H4"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/value_16dp"
+                android:gravity="start|bottom"
+                app:layout_constraintVertical_chainStyle="packed"
+                android:text="@{model.loyaltyVisitsContents}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/loyalty_visits_representation"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toTopOf="@+id/loyalty_visits_show_more"
+                tools:text="Effectuez votre première visite."
+                />
 
 
-        <Button
-            style="@style/AppTheme.Button.Borderless"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:text="@string/loyalty_visits_show_more"
-            android:onClick="@{() -> model.onShowAdvantages()}"/>
+            <Button
+                android:id="@+id/loyalty_visits_show_more"
+                style="@style/AppTheme.Button.Borderless.NoPadding"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start"
+                android:onClick="@{() -> model.onShowAdvantages()}"
+                android:text="@string/loyalty_visits_show_more"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="@+id/loyalty_visits_body"
+                app:layout_constraintTop_toBottomOf="@id/loyalty_visits_body"/>
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <include
+            layout="@layout/loyalty_discounts"
+            bind:model="@{model}"
+            android:layout_height="100dp"
+            android:layout_width="match_parent"
+            android:layout_margin="@dimen/value_8dp"/>
 
     </LinearLayout>
 </layout>

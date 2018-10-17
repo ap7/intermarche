@@ -64,13 +64,10 @@
                         />
 
                     <include
-                        layout="@layout/loyalty_discounts"
-                        bind:model="@{model}"/>
-
-                    <include
                         layout="@layout/loyalty_visits"
                         bind:model="@{model}"
                         tools:visibility="visible"/>
+
 
                     <include
                         layout="@layout/loyalty_downloadable_vouchers"

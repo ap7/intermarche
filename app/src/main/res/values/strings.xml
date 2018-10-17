@@ -957,7 +957,7 @@ VOTRE CARTE</item>
     <string name="loyalty_discount_value_content_desc">%1$d pourcents tous les jours en avantage carte</string>
     <string name="loyalty_discount_right_part">%\ntous les\njours</string>
     <string name="loyalty_discount_bottom_part">en avantage carte</string>
-    <string name="loyalty_discounts_contents">sur les fruits, les légumes et les produits bio de nos marques</string>
+    <string name="loyalty_discounts_contents">en avantage carte sur les fruits, les légumes et les produits bio de nos marques</string>
     <string name="loyalty_visits_show_more">En savoir plus</string>
     <string name="loyalty_ongoing_visits_content_desc">Image : %1$d visites sur %2$d.</string>
     <string name="close_dialog_content_desc">Touchez pour fermer cet écran.</string>
@@ -1109,4 +1109,19 @@ VOTRE CARTE</item>
     <string name="account_preferences_warning_system_notifications_disabled">Les notifications sont désactivées dans vos préférénces système. Cliquez sur ce message pour accéder aux préférences.</string>
     <string name="common_error_invalid_date">La date saisie n\'est pas valide !</string>
     <string name="loyalty_rotate_screen_button_content_desc">Afficher la carte de fidélité en plein écran</string>
+
+    <string-array name="loyalty_advantages_title">
+        <item>Mes avantages de janvier</item>
+        <item>Mes avantages de février</item>
+        <item>Mes avantages de mars</item>
+        <item>Mes avantages d\'avril</item>
+        <item>Mes avantages de mai</item>
+        <item>Mes avantages de juin</item>
+        <item>Mes avantages de juillet</item>
+        <item>Mes avantages d\'août</item>
+        <item>Mes avantages de septembre</item>
+        <item>Mes avantages d\'octobre</item>
+        <item>Mes avantages de novembre</item>
+        <item>Mes avantages de décembre</item>
+    </string-array>
 </resources>

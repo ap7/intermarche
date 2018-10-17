@@ -15,7 +15,7 @@ class TimeSlotItemView(override val view: View,
 
     override fun bindItem(item: UiTimeSlotItem) {
         timeSlotView.text = item.label
-        if (item.slot.fees > 0) {
+        if (item.slot.fees > 0 && !item.slot.freeShipping) {
             timeSlotFeesView.apply {
                 text = item.fees
                 show()

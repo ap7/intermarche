@@ -1109,6 +1109,7 @@ VOTRE CARTE</item>
     <string name="account_preferences_warning_system_notifications_disabled">Les notifications sont désactivées dans vos préférénces système. Cliquez sur ce message pour accéder aux préférences.</string>
     <string name="common_error_invalid_date">La date saisie n\'est pas valide !</string>
     <string name="loyalty_rotate_screen_button_content_desc">Afficher la carte de fidélité en plein écran</string>
+    <string name="loyalty_store_limitations">Vous ne pouves décagnotter que dans votre magasin fidélité.</string>
 
     <string-array name="loyalty_advantages_title">
         <item>Mes avantages de janvier</item>

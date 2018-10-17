@@ -55,7 +55,9 @@
                         bind:model="@{model}"
                         tools:visibility="visible"/>
 
+                    <!-- Separator -->
                     <ImageView
+                        android:importantForAccessibility="no"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:src="@drawable/img_loyalty_friez_separator"

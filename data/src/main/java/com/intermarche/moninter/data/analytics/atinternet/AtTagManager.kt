@@ -287,10 +287,10 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
                     storeZipCode ?: "",
                     storePickupModes.joinToString(",") {
                         when (it) {
-                            Store.AccessMode.PICKUP -> "drive_pieton"
-                            Store.AccessMode.DRIVE -> "drive"
-                            Store.AccessMode.DRIVE24 -> "drive_24"
-                            Store.AccessMode.SHIPPING -> "livraison"
+                            Store.AccessMode.PICKUP -> ATPickupMode.PICKUP.paramValue
+                            Store.AccessMode.DRIVE -> ATPickupMode.DRIVE.paramValue
+                            Store.AccessMode.DRIVE24 -> ATPickupMode.DRIVE24.paramValue
+                            Store.AccessMode.SHIPPING -> ATPickupMode.DELIVERY.paramValue
                         }
                     }
             )
@@ -353,7 +353,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
             name = "message_minimum_commande",
             level2 = 6,
             chapter1 = "retrait_et_creneau",
-            chapter2 = "drive",
+            chapter2 = ATPickupMode.DRIVE.paramValue,
             screenVars = listOf(pickupModeMinimumMessage)
     )
 
@@ -364,7 +364,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
             name = "message_minimum_commande",
             level2 = 6,
             chapter1 = "retrait_et_creneau",
-            chapter2 = "drive24",
+            chapter2 = ATPickupMode.DRIVE24.paramValue,
             screenVars = listOf(pickupModeMinimumMessage)
     )
 
@@ -375,7 +375,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
             name = "message_minimum_commande",
             level2 = 6,
             chapter1 = "retrait_et_creneau",
-            chapter2 = "livraison",
+            chapter2 = ATPickupMode.DELIVERY.paramValue,
             screenVars = listOf(pickupModeMinimumMessage)
     )
 
@@ -386,7 +386,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
             name = "message_minimum_commande",
             level2 = 6,
             chapter1 = "retrait_et_creneau",
-            chapter2 = "drive_pieton",
+            chapter2 = ATPickupMode.PICKUP.paramValue,
             screenVars = listOf(pickupModeMinimumMessage)
     )
 
@@ -397,7 +397,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
             name = "selection_adresse",
             level2 = 6,
             chapter1 = "retrait_et_creneau",
-            chapter2 = "livraison"
+            chapter2 = ATPickupMode.DELIVERY.paramValue
     )
 
 
@@ -442,7 +442,6 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
             chapter1 = "confirmation_achat",
             level2 = 6,
             screenVars = listOf(tagContext.pdvId ?: "",
-                                tagContext.pdvName ?: "",
                                 tagContext.pdvZipCode ?: "",
                                 timeSlot.start.toLocalDate().toAtDate(),
                                 formatTimeSlot(timeSlot.start.toLocalTime(), timeSlot.end.toLocalTime()),
@@ -509,12 +508,12 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
             chapter1 = null,
             chapter2 = null,
             chapter3 = null,
-            name = "debut_tunnel_achat",
+            name = "debut_tunnel_dachat",
             appVars = defaultCustomVarApps,
             screenVars = listOf(
                     tagContext.pdvId ?: "",
                     tagContext.pdvZipCode ?: "",
-                    cartAmount.toAtPrice(),
+                    cartAmount.toString(),
                     totalQuantityCount.toString(),
                     distinctProducts.toString(),
                     wasSubstitution.toAtBoolean()),
@@ -538,7 +537,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
             name = "pas_de_creneau_car_pas_dadresse_de_livraison",
             level2 = 6,
             chapter1 = "mon_creneau",
-            chapter2 = "livraison"
+            chapter2 = ATPickupMode.DELIVERY.paramValue
     )
 
     /**
@@ -548,7 +547,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
             name = "pas_de_creneau_car_pas_dadresse_desservie",
             level2 = 6,
             chapter1 = "mon_creneau",
-            chapter2 = "livraison"
+            chapter2 = ATPickupMode.DELIVERY.paramValue
     )
 
 
@@ -577,10 +576,10 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
 private fun DeliveryMethod.toATPickupMode(): String = accessMode.toATPickupMode()
 
 private fun AccessMode.toATPickupMode() = when (this) {
-    DRIVE -> "DRIVE"
-    DRIVE24 -> "DRIVE 24"
-    SHIPPING -> "LIVRAISON"
-    PICKUP -> "DRIVE PIETON"
+    DRIVE -> ATPickupMode.DRIVE.paramValue
+    DRIVE24 -> ATPickupMode.DRIVE24.paramValue
+    SHIPPING -> ATPickupMode.DELIVERY.paramValue
+    PICKUP -> ATPickupMode.PICKUP.paramValue
 }
 
 private fun Boolean.toAtBoolean(): String = if (this) "1" else "0"
@@ -588,11 +587,11 @@ private fun Boolean.toAtBoolean(): String = if (this) "1" else "0"
 
 private fun getAtDeliveryMethod(accessModeString: String): String {
     return when (accessModeString) {
-        PICKUP.value -> "drive_pieton"
-        DRIVE.value -> "drive"
-        DRIVE24.value -> "drive_24"
-        SHIPPING.value -> "livraison"
-        else -> "drive"
+        PICKUP.value -> ATPickupMode.PICKUP.paramValue
+        DRIVE.value -> ATPickupMode.DRIVE.paramValue
+        DRIVE24.value -> ATPickupMode.DRIVE24.paramValue
+        SHIPPING.value -> ATPickupMode.DELIVERY.paramValue
+        else -> ATPickupMode.DRIVE.paramValue
     }
 }
 
@@ -616,3 +615,13 @@ private fun getAtPaiementMethod(type: Type, card: PaymentCard?): Int {
 private val priceFormat = NumberFormat.getCurrencyInstance(Locale.FRANCE)
 
 private fun Double.toAtPrice(): String = synchronized(priceFormat) { priceFormat.format(this) }
+
+enum class ATPickupMode(val paramValue: String) {
+    HOME_DELIVERY("domicile"),
+    DRIVE("drive"),
+    DRIVELIGHT("drivelight"),
+    DRIVESOLO("drivesolo"),
+    DRIVE24("drive24"),
+    PICKUP("drivepieton"),
+    DELIVERY("livraison")
+}

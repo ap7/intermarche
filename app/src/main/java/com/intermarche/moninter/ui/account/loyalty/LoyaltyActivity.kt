@@ -7,6 +7,7 @@ import android.os.Bundle
 import androidx.appcompat.app.AlertDialog
 import android.view.Menu
 import android.view.MenuItem
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.LoyaltyActivityBinding
@@ -113,6 +114,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
         if (viewModel.hasData.get()) {
             menuInflater.inflate(R.menu.loyalty_delete_menu, menu)
+            menuInflater.inflate(R.menu.loyalty_conditions_menu, menu)
         }
         return true
     }
@@ -121,6 +123,10 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         return when (item?.itemId) {
             R.id.loyalty_delete_menu_item_delete -> {
                 startActivityForResult(LoyaltyDeleteActivity.createIntent(this), DELETE_REQUEST_CODE)
+                true
+            }
+            R.id.loyalty_menu_conditions -> {
+                openCustomTab(BuildConfig.LOYALTY_TOS_URL)
                 true
             }
             else -> super.onOptionsItemSelected(item)

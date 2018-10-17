@@ -47,7 +47,7 @@
                         bind:model="@{model}"/>
 
                     <include
-                        layout="@layout/loyalty_discounts"
+                        layout="@layout/loyalty_raz_warning"
                         bind:model="@{model}"/>
 
                     <include
@@ -55,13 +55,18 @@
                         bind:model="@{model}"
                         tools:visibility="visible"/>
 
+                    <!-- Separator -->
+                    <ImageView
+                        android:importantForAccessibility="no"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:src="@drawable/img_loyalty_friez_separator"
+                        android:adjustViewBounds="true"
+                        android:scaleType="centerCrop"/>
+                    
                     <include
                         layout="@layout/loyalty_downloadable_vouchers"
                         bind:model="@{model.downloadableVouchers}"/>
-
-                    <include
-                        layout="@layout/loyalty_card_miniature"
-                        bind:model="@{model}"/>
 
                     <include
                         layout="@layout/loyalty_store_summary"

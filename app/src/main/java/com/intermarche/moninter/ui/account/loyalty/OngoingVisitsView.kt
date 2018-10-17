@@ -4,13 +4,14 @@ import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Typeface
-import androidx.core.content.ContextCompat
 import android.util.AttributeSet
 import android.view.View
+import androidx.core.content.ContextCompat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.utils.tint
 import kotlin.math.ceil
 import kotlin.math.max
+import kotlin.math.min
 import kotlin.math.roundToInt
 
 
@@ -48,6 +49,13 @@ class OngoingVisitsView @JvmOverloads constructor(context: Context, attrs: Attri
     private val drawableSpacing: Int
     private val fontSize: Int
     private val textHeight: Float
+    private val columns: Int
+
+    private val nbHorizontalCadis
+        get() = min(maxCadisCount, columns)
+
+    private val nbVerticalCadis
+        get() = ceil(maxCadisCount * 1F / columns).toInt()
 
     /* *********************************************
      * Exposed values
@@ -79,6 +87,7 @@ class OngoingVisitsView @JvmOverloads constructor(context: Context, attrs: Attri
         fontSize = styleAttrs.getDimensionPixelSize(R.styleable.OngoingVisitsView_fontSize, resources.getDimensionPixelSize(R.dimen.value_16dp))
         visitedPaint.textSize = fontSize.toFloat()
         notVisitedPaint.textSize = fontSize.toFloat()
+        columns = styleAttrs.getInt(R.styleable.OngoingVisitsView_cadisColumns, 2)
 
         textHeight = visitedPaint.fontMetrics.let { ceil(it.descent - it.ascent) }
 
@@ -102,45 +111,45 @@ class OngoingVisitsView @JvmOverloads constructor(context: Context, attrs: Attri
         setMeasuredDimension(width, height)
     }
 
-    private fun computeWidth(): Int =
-            paddingLeft + paddingRight + cadisDrawable.intrinsicWidth * maxCadisCount + distanceBetweenCadis * maxOf(maxCadisCount - 1, 0)
+    private fun computeWidth(): Int {
+        return paddingLeft + paddingRight + cadisDrawable.intrinsicWidth * nbHorizontalCadis + distanceBetweenCadis * maxOf(nbHorizontalCadis - 1, 0)
+    }
 
-    private fun computeHeight(): Int =
-            paddingTop + +drawableSpacing + paddingBottom + cadisDrawable.intrinsicHeight + textHeight.roundToInt()
+    private fun computeHeight(): Int {
+        return paddingTop + (drawableSpacing * 2 + cadisDrawable.intrinsicHeight + textHeight.roundToInt()) * nbVerticalCadis + paddingBottom
+    }
 
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
 
-        // Text area Y axis
-        val startTextYf = paddingTop + textHeight
-
         // Cadis area Y axis
-        val startCadisYf = startTextYf + drawableSpacing
-        val startCadisYi = startCadisYf.roundToInt()
         val cadisWidth = cadisDrawable.intrinsicWidth
         val cadisHeight = cadisDrawable.intrinsicHeight
 
-        // X axis
-        var currentXi = paddingLeft
-        var currentXf = currentXi.toFloat()
+        val lineHeight = cadisHeight + textHeight + drawableSpacing * 2
 
         // Draw
-        for (i in 1..maxCadisCount) {
+        for (currentCadis in 1..maxCadisCount) {
+            val line = (currentCadis - 1) / columns
+            val column = (currentCadis - 1) % columns
+
+            val currentX = column * (cadisWidth + distanceBetweenCadis) + paddingStart
+            val startTextY = paddingTop + line * lineHeight + textHeight
+            val startCadisY = (startTextY + drawableSpacing).toInt()
+
             // Text
-            val text = i.toString()
-            val paint = if (i > currentCadisCount) notVisitedPaint else visitedPaint
+            val text = currentCadis.toString()
+            val paint = if (currentCadis > currentCadisCount) notVisitedPaint else visitedPaint
             val textWidth = paint.measureText(text)
             val xOffset = max((cadisWidth - textWidth) / 2f, 0f)
-            canvas.drawText(text, currentXf + xOffset, startTextYf, paint)
+            canvas.drawText(text, currentX + xOffset, startTextY, paint)
 
             // Cadis
-            val currentDrawable = if (i > currentCadisCount) cadisDrawableUnvisited else cadisDrawableVisited
-            currentDrawable.setBounds(currentXi, startCadisYi, currentXi + cadisWidth, startCadisYi + cadisHeight)
+            val currentDrawable = if (currentCadis > currentCadisCount) cadisDrawableUnvisited else cadisDrawableVisited
+            currentDrawable.setBounds(currentX, startCadisY, currentX + cadisWidth, startCadisY + cadisHeight)
             currentDrawable.draw(canvas)
 
-            currentXi += distanceBetweenCadis + cadisWidth
-            currentXf += distanceBetweenCadis + cadisWidth
         }
     }
 

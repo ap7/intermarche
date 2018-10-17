@@ -290,8 +290,8 @@
     <!-- Loyalty -->
     <string name="loyalty_advantages_subtitle">Tout savoir pour mieux en profiter.</string>
     <string name="loyalty_advantages_title">Retrouver mes avantages</string>
-    <string name="loyalty_balance_title">Mon solde</string>
-    <string name="loyalty_balance_timestamp">mis à jour le %1$s à %2$s</string>
+    <string name="loyalty_balance_title">Mon solde fidélité</string>
+    <string name="loyalty_balance_timestamp">le %1$s à %2$s</string>
     <string name="loyalty_bonus_description">Mon bonus +%1$d%% de %2$s</string>
     <string name="loyalty_bonus_title_ok">%s de bonus</string>
     <string name="loyalty_bonus_title_nok">%s de bonus à saisir</string>
@@ -325,7 +325,7 @@
     <string name="loyalty_pending_msg">Vous recevrez un email de confirmation à l’adresse %s dès qu’elle sera créée. Il contient votre numéro de carte. Conservez-le précieusement\u00a0!</string>
     <string name="loyalty_pending_title">Votre carte est en cours de création.</string>
     <string name="loyalty_reminder">@string/reminder</string>
-    <string name="loyalty_reset_warn_sentence">Dont %1$s à utiliser avant le %2$s (solde calculé le %3$s).</string>
+    <string name="loyalty_reset_warn_sentence">Dont %1$s à utiliser avant le %2$s\n(solde calculé le %3$s).</string>
     <string name="loyalty_pro_not_available">La carte de fidélité est réservée aux particuliers.</string>
     <string name="loyalty_pro_not_available_explanation">Mais avec votre compte professionnel, profitez de toutes les promotions du moment.</string>
     <string name="loyalty_setup_linking_cta">Associer ma carte</string>
@@ -957,7 +957,7 @@ VOTRE CARTE</item>
     <string name="loyalty_discount_value_content_desc">%1$d pourcents tous les jours en avantage carte</string>
     <string name="loyalty_discount_right_part">%\ntous les\njours</string>
     <string name="loyalty_discount_bottom_part">en avantage carte</string>
-    <string name="loyalty_discounts_contents">sur les fruits, les légumes et les produits bio de nos marques</string>
+    <string name="loyalty_discounts_contents">en avantage carte sur les fruits, les légumes et les produits bio de nos marques</string>
     <string name="loyalty_visits_show_more">En savoir plus</string>
     <string name="loyalty_ongoing_visits_content_desc">Image : %1$d visites sur %2$d.</string>
     <string name="close_dialog_content_desc">Touchez pour fermer cet écran.</string>
@@ -1108,4 +1108,21 @@ VOTRE CARTE</item>
     <string name="full_form_optin_email_voucher">- Bons de réduction :</string>
     <string name="account_preferences_warning_system_notifications_disabled">Les notifications sont désactivées dans vos préférénces système. Cliquez sur ce message pour accéder aux préférences.</string>
     <string name="common_error_invalid_date">La date saisie n\'est pas valide !</string>
+    <string name="loyalty_rotate_screen_button_content_desc">Afficher la carte de fidélité en plein écran</string>
+    <string name="loyalty_store_limitations">Vous ne pouves décagnotter que dans votre magasin fidélité.</string>
+
+    <string-array name="loyalty_advantages_title">
+        <item>Mes avantages de janvier</item>
+        <item>Mes avantages de février</item>
+        <item>Mes avantages de mars</item>
+        <item>Mes avantages d\'avril</item>
+        <item>Mes avantages de mai</item>
+        <item>Mes avantages de juin</item>
+        <item>Mes avantages de juillet</item>
+        <item>Mes avantages d\'août</item>
+        <item>Mes avantages de septembre</item>
+        <item>Mes avantages d\'octobre</item>
+        <item>Mes avantages de novembre</item>
+        <item>Mes avantages de décembre</item>
+    </string-array>
 </resources>

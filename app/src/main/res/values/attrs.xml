@@ -22,6 +22,7 @@
         <attr name="spacing" format="dimension"/>
         <attr name="fontSize" format="dimension"/>
         <attr name="drawableSpacing" format="dimension"/>
+        <attr name="cadisColumns" format="integer"/>
     </declare-styleable>
 
     <declare-styleable name="OptionalSpinner">

@@ -1,12 +1,13 @@
 package com.intermarche.moninter.ui.account.loyalty
 
+import android.content.Context
+import androidx.databinding.ObservableBoolean
+import androidx.databinding.ObservableField
+import androidx.databinding.ObservableInt
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ViewModel
-import androidx.databinding.ObservableBoolean
-import androidx.databinding.ObservableField
-import androidx.databinding.ObservableInt
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.UserProfile
@@ -32,6 +33,7 @@ import com.intermarche.moninter.utils.TimeFormatter
 import io.reactivex.Maybe
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
+import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 import java.util.Locale
@@ -85,6 +87,11 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
         listener?.onShowFullScreenCard()?.also {
             fullScreenWasShown = true
         }
+    }
+
+    fun getAdvantagesTitle(context: Context): String {
+        val indexOfMonth = LocalDate.now().monthValue - 1
+        return context.resources.getStringArray(R.array.loyalty_advantages_title)[indexOfMonth]
     }
 
     data class ResetViewModel(val balance: String, val ceilingDate: String, val updateDate: String)

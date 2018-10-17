@@ -325,7 +325,7 @@
     <string name="loyalty_pending_msg">Vous recevrez un email de confirmation à l’adresse %s dès qu’elle sera créée. Il contient votre numéro de carte. Conservez-le précieusement\u00a0!</string>
     <string name="loyalty_pending_title">Votre carte est en cours de création.</string>
     <string name="loyalty_reminder">@string/reminder</string>
-    <string name="loyalty_reset_warn_sentence">Dont %1$s à utiliser avant le %2$s (solde calculé le %3$s).</string>
+    <string name="loyalty_reset_warn_sentence">Dont %1$s à utiliser avant le %2$s\n(solde calculé le %3$s).</string>
     <string name="loyalty_pro_not_available">La carte de fidélité est réservée aux particuliers.</string>
     <string name="loyalty_pro_not_available_explanation">Mais avec votre compte professionnel, profitez de toutes les promotions du moment.</string>
     <string name="loyalty_setup_linking_cta">Associer ma carte</string>

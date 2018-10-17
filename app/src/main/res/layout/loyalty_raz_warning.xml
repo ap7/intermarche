@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools">
+    <data>
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel"/>
+    </data>
+
+    <TextView
+        android:id="@+id/loyalty_reminder_contents"
+        style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/background_raz"
+        android:drawablePadding="@dimen/value_16dp"
+        android:drawableStart="@drawable/ic_warning"
+        android:gravity="start"
+        android:paddingTop="@dimen/value_8dp"
+        android:paddingBottom="@dimen/value_8dp"
+        android:paddingStart="@dimen/value_16dp"
+        android:paddingEnd="@dimen/value_16dp"
+        android:visibility="gone"
+        tools:text="@string/loyalty_reset_warn_sentence"
+        tools:visibility="visible"
+        visible="@{model.reset != null}"
+        android:text="@{@string/loyalty_reset_warn_sentence(model.reset.balance, model.reset.ceilingDate, model.reset.updateDate)}"
+        />
+</layout>

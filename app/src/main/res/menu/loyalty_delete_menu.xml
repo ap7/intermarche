@@ -4,5 +4,5 @@
     <item android:id="@+id/loyalty_delete_menu_item_delete"
           android:icon="@drawable/ic_trash"
           android:title="@string/loyalty_delete_title"
-          app:showAsAction="always"/>
+          app:showAsAction="never"/>
 </menu>

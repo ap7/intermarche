@@ -290,8 +290,8 @@
     <!-- Loyalty -->
     <string name="loyalty_advantages_subtitle">Tout savoir pour mieux en profiter.</string>
     <string name="loyalty_advantages_title">Retrouver mes avantages</string>
-    <string name="loyalty_balance_title">Mon solde</string>
-    <string name="loyalty_balance_timestamp">mis à jour le %1$s à %2$s</string>
+    <string name="loyalty_balance_title">Mon solde fidélité</string>
+    <string name="loyalty_balance_timestamp">le %1$s à %2$s</string>
     <string name="loyalty_bonus_description">Mon bonus +%1$d%% de %2$s</string>
     <string name="loyalty_bonus_title_ok">%s de bonus</string>
     <string name="loyalty_bonus_title_nok">%s de bonus à saisir</string>
@@ -1108,4 +1108,5 @@ VOTRE CARTE</item>
     <string name="full_form_optin_email_voucher">- Bons de réduction :</string>
     <string name="account_preferences_warning_system_notifications_disabled">Les notifications sont désactivées dans vos préférénces système. Cliquez sur ce message pour accéder aux préférences.</string>
     <string name="common_error_invalid_date">La date saisie n\'est pas valide !</string>
+    <string name="loyalty_rotate_screen_button_content_desc">Afficher la carte de fidélité en plein écran</string>
 </resources>

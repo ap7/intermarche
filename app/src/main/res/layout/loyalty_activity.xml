@@ -46,6 +46,23 @@
                         layout="@layout/loyalty_balance"
                         bind:model="@{model}"/>
 
+                    <TextView
+                        android:id="@+id/loyalty_reminder_contents"
+                        style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@color/background_grey"
+                        android:drawablePadding="@dimen/value_12dp"
+                        android:drawableStart="@drawable/ic_warning"
+                        android:gravity="start"
+                        android:padding="@dimen/value_8dp"
+                        android:visibility="gone"
+                        tools:text="Dont xx,xx€ à utiliser avant le xx/xx/xxxx (solde calculé le yy/yy/yyyy)"
+                        tools:visibility="visible"
+                        visible="@{model.reset != null}"
+                        android:text="@{@string/loyalty_reset_warn_sentence(model.reset.balance, model.reset.ceilingDate, model.reset.updateDate)}"
+                        />
+
                     <include
                         layout="@layout/loyalty_discounts"
                         bind:model="@{model}"/>
@@ -58,10 +75,6 @@
                     <include
                         layout="@layout/loyalty_downloadable_vouchers"
                         bind:model="@{model.downloadableVouchers}"/>
-
-                    <include
-                        layout="@layout/loyalty_card_miniature"
-                        bind:model="@{model}"/>
 
                     <include
                         layout="@layout/loyalty_store_summary"

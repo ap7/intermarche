@@ -24,7 +24,8 @@ data class Account(val isPro: Boolean,
     data class Optins(val email: Boolean?,
                       val sms: Boolean?,
                       val mail: Boolean?,
-                      val shareDetails: Boolean?)
+                      val shareDetails: Boolean?,
+                      val phone: Boolean? = false)
 
     data class Gender(val value: Int, val label: String) {
         override fun toString() = label

@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.utils.databinding
 import androidx.databinding.BindingAdapter
 import com.google.android.material.textfield.TextInputLayout
 import android.view.ViewGroup
+import com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
 import com.intermarche.moninter.ui.shared.views.DateInputView
 import com.intermarche.moninter.ui.shared.views.OptionalSpinner
 import com.intermarche.moninter.ui.shared.views.form.Field
@@ -31,6 +32,11 @@ fun setValidator(view: OptionalSpinner, validator: Field<*>?) {
 @BindingAdapter("fieldValidator")
 fun setValidator(view: DateInputView, validator: Field<*>?) {
     view.validator = validator as Field<LocalDate>
+}
+
+@BindingAdapter("fieldValidator")
+fun setValidator(view: BooleanRadioGroup, validator: Field<*>?) {
+    view.validator = validator as Field<Boolean?>
 }
 
 @BindingAdapter("errorRes")

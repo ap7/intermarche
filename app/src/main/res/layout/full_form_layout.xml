@@ -293,6 +293,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:label="@string/full_form_optin_sms"
+                fieldValidator="@{model.form.optinSmsValidator}"
                 value="@={model.form.optinSms}"/>
 
 

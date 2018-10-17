@@ -97,6 +97,7 @@ class SignUpViewModel(private val accountService: AccountService,
                 sms = form.optinSms ?: false
                 email = form.optinEmail ?: false
                 shareDetails = form.optinShareDetails ?: false
+                phone = if (form.phone?.isMobilePhone(form.country) == true) null else false
             }
         }
         return accountService.createAccount(account).onErrorResumeNext(this::handleError)

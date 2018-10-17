@@ -14,6 +14,7 @@ import com.intermarche.moninter.ui.shared.views.form.Field.LastNameField
 import com.intermarche.moninter.ui.shared.views.form.Field.PhoneField
 import com.intermarche.moninter.ui.shared.views.form.Field.PhoneType.ANY
 import com.intermarche.moninter.ui.shared.views.form.Field.PostCodeField
+import com.intermarche.moninter.ui.shared.views.form.Field.SmsOptinField
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.utils.bindable
 import org.threeten.bp.LocalDate
@@ -103,6 +104,8 @@ class FullFormModel(defaultCountry: Country?,
 
     @get:Bindable
     var optinSms: Boolean? by bindable(null, BR.optinSms)
+
+    val optinSmsValidator = SmsOptinField({ country }, { phone })
 
     @get:Bindable
     var optinMail: Boolean? by bindable(null, BR.optinMail)

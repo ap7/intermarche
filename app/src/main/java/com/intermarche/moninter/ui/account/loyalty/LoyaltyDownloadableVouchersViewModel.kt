@@ -1,12 +1,12 @@
 package com.intermarche.moninter.ui.account.loyalty
 
 import android.content.Context
-import androidx.databinding.ObservableBoolean
-import androidx.databinding.ObservableField
-import androidx.databinding.ObservableInt
 import android.text.SpannableString
 import android.text.SpannableStringBuilder
 import android.text.style.ImageSpan
+import androidx.databinding.ObservableBoolean
+import androidx.databinding.ObservableField
+import androidx.databinding.ObservableInt
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVouchers
@@ -86,8 +86,7 @@ class LoyaltyDownloadableVouchersViewModel(private val userVouchersInteractor: G
                 if (count == max) {
                     append(SpannableString(" ").withSpan(ImageSpan(context, R.drawable.img_thumb_up_voucher)))
                     append("\n")
-                    append(count.toString().withAppearance(context, R.style.AppTheme_TextAppearance_VoucherProgress_Count))
-                    append("/$max".withAppearance(context, R.style.AppTheme_TextAppearance_VoucherProgress_Max))
+                    append(context.getString(R.string.loyalty_voucher_congrats).withAppearance(context, R.style.AppTheme_TextAppearance_VoucherProgress_Count))
                 } else {
                     append(count.toString().withAppearance(context, R.style.AppTheme_TextAppearance_VoucherProgress_Count_Big))
                     append("/$max".withAppearance(context, R.style.AppTheme_TextAppearance_VoucherProgress_Max))
@@ -106,17 +105,20 @@ class LoyaltyDownloadableVouchersViewModel(private val userVouchersInteractor: G
     fun formatTitleSentence(context: Context, count: Int, max: Int, amount: String?): CharSequence =
             amount?.let {
                 if (count == max) {
-                    context.getString(R.string.loyalty_voucher_congrats)
+                    context.getString(R.string.loyalty_voucher_complete, count, max, it)
                 } else {
                     context.getString(R.string.loyalty_voucher_amount, it)
                 }
             } ?: ""
 
     fun formatInfoSentence(context: Context, count: Int, max: Int, amount: String?): CharSequence =
-            if(count == max) {
-                context.getString(R.string.loyalty_voucher_all_offers_loaded)
+            context.getString(R.string.loyalty_voucher_in_card_advantages)
+
+    fun formatCtaSentence(context: Context, count: Int, max: Int): CharSequence =
+            if (count == max) {
+                context.getString(R.string.loyalty_vouchers_access_complete_offers_cta)
             } else {
-                context.getString(R.string.loyalty_voucher_in_card_advantages)
+                context.getString(R.string.loyalty_vouchers_access_offers_cta)
             }
 
     /* ****************************************

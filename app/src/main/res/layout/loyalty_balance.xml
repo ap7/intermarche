@@ -71,11 +71,11 @@
 
         <TextView
             android:id="@+id/loyalty_balance_timestamp"
-            style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+            style="@style/AppTheme.TextAppearance.Legend"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:gravity="start"
-            tools:text="le 31/12/2017 à 17h48"
+            tools:text="@string/loyalty_balance_timestamp"
             android:textColor="@color/white"
             app:layout_constraintTop_toBottomOf="@+id/loyalty_balance_title"
             app:layout_constraintStart_toStartOf="@id/loyalty_balance_title"

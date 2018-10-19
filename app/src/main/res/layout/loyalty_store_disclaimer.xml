@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/loyalty_store_disclaimer"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:text="@string/loyalty_store_limitations"
+    style="@style/AppTheme.TextAppearance.Legend.Black"
+    android:paddingStart="@dimen/value_8dp"
+    android:paddingEnd="@dimen/value_8dp"
+    android:paddingTop="@dimen/value_4dp"
+    android:paddingBottom="@dimen/value_4dp"
+    android:drawableStart="@drawable/ic_info"
+    android:drawablePadding="@dimen/value_4dp"/>

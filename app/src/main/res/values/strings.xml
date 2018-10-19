@@ -291,7 +291,7 @@
     <string name="loyalty_advantages_subtitle">Tout savoir pour mieux en profiter.</string>
     <string name="loyalty_advantages_title">Retrouver mes avantages</string>
     <string name="loyalty_balance_title">Mon solde fidélité</string>
-    <string name="loyalty_balance_timestamp">le %1$s à %2$s</string>
+    <string name="loyalty_balance_timestamp">Mis à jour le %1$s à %2$s</string>
     <string name="loyalty_bonus_description">Mon bonus +%1$d%% de %2$s</string>
     <string name="loyalty_bonus_title_ok">%s de bonus</string>
     <string name="loyalty_bonus_title_nok">%s de bonus à saisir</string>
@@ -302,7 +302,7 @@
     <string name="loyalty_delete_3">Si vous le souhaitez, vous pouvez exercer vos droits d\'accès, de modification, de rectification et de suppression des informations vous concernant des manières suivantes :\n\n- par courrier\nService Carte de fidélité Intermarché\nCS 61704\n35617 Cession Sévigné Cedex\n\n- ou par email\ncartefidelite@mousquetaires.com\n\n- ou en magasin\nEn remplissant un nouveau bulletin d\'adhésion disponible à l\'accueil du magasin qui vous a délivré votre carte de fidélité</string>
     <string name="loyalty_delete_4">Êtes vous sûr de vouloir dissocier votre carte de fidélité\u00a0? Elle ne sera plus liée à votre compte.</string>
     <string name="loyalty_delete_action">Supprimer ma carte</string>
-    <string name="loyalty_delete_title">Supprimer ma carte</string>
+    <string name="loyalty_delete_title">Supprimer</string>
     <string name="loyalty_barcode_rationale_msg">L\'application a besoin d\'accéder à la caméra de votre téléphone.</string>
     <string name="loyalty_cta_create_card">Créer ma carte</string>
     <string name="loyalty_form_create_cta">Créer ma carte</string>
@@ -345,7 +345,7 @@
     <string name="loyalty_success_linking_msg">Retrouvez dès à présent votre solde et vos avantages dans la rubrique Fidélité.</string>
     <string name="loyalty_success_linking_title">Votre carte est associée\u00a0!</string>
     <string name="loyalty_success_title">Félicitations</string>
-    <string name="loyalty_title">Ma carte de fidélité</string>
+    <string name="loyalty_title">Mon espace fidélité</string>
     <string name="loyalty_tos_accept_button">J\'accepte</string>
     <string name="loyalty_tos_msg">En cliquant sur ce bouton, j\'accepte les CGU et je crée ma carte</string>
     <string name="loyalty_tos_title">Conditions générales d\'utilisation</string>
@@ -1082,18 +1082,22 @@ VOTRE CARTE</item>
     <string name="voucher_preloaded_warning_info">Vous n\'avez pas chargé l\'offre sélectionnée sur votre carte de fidélité</string>
     <string name="voucher_preloaded_warning_ignore">Ne pas charger et sortir</string>
     <string name="voucher_preloaded_count">(+%1$d)</string>
+
     <string name="loyalty_vouchers_title">Mes offres personnalisées</string>
-    <string name="loyalty_vouchers_first_use_info">Chaque mois, vous pourriez obtenir des offres personnalisées sur + de 100 produits avec la carte de fidélité. Tentant, non ?</string>
-    <string name="loyalty_vouchers_see_offers_cta">Télécharger des offres</string>
+    <string name="loyalty_vouchers_first_use_info">choisissez vos offres personnalisées et profitez-en automatiquement en ligne ou en magasin</string>
+    <string name="loyalty_vouchers_see_offers_cta">Voir les offres</string>
     <string name="loyalty_vouchers_first_use_banner">Jusqu\'à\n<b><font size="32">100 offres</font></b>\npersonnalisées en avantage carte</string>
     <string name="loyalty_voucher_amount">Soit %1$s</string>
-    <string name="loyalty_vouchers_access_offers_cta">Accéder aux offres</string>
+    <string name="loyalty_vouchers_access_offers_cta">Voir les offres</string>
     <string name="loyalty_voucher_offers">Offres</string>
-    <string name="loyalty_voucher_congrats">Bien joué !</string>
+    <string name="loyalty_voucher_congrats">Bravo</string>
     <string name="loyalty_voucher_all_offers_loaded">Vous avez téléchargé la totalité des offres ce mois-ci.</string>
     <string name="loyalty_voucher_count_offers_content_desc">%1$d offres chargées sur un total de %2$d</string>
     <string name="loyalty_voucher_full_offers_content_desc">Le maximum de %1$d offres à charger a été atteint.</string>
-    <string name="loyalty_voucher_in_card_advantages">minimum en avantage carte</string>
+    <string name="loyalty_voucher_in_card_advantages">en avantage carte*</string>
+    <string name="loyalty_voucher_complete">%1$d/%2$d offres\nsoit %3$s</string>
+    <string name="loyalty_vouchers_access_complete_offers_cta">Profiter de mes offres</string>
+
     <string name="prospectus_switch_to_single_page_content_desc">Voir les prospectus en images plein écran</string>
     <string name="prospectus_switch_to_grid_page_content_desc">Voir les prospectus sous forme de grille d\'images</string>
     <plurals name="voucher_loaded_offers_count">
@@ -1109,7 +1113,8 @@ VOTRE CARTE</item>
     <string name="account_preferences_warning_system_notifications_disabled">Les notifications sont désactivées dans vos préférénces système. Cliquez sur ce message pour accéder aux préférences.</string>
     <string name="common_error_invalid_date">La date saisie n\'est pas valide !</string>
     <string name="loyalty_rotate_screen_button_content_desc">Afficher la carte de fidélité en plein écran</string>
-    <string name="loyalty_store_limitations">Vous ne pouves décagnotter que dans votre magasin fidélité.</string>
+    <string name="loyalty_store_limitations">Vous ne pouvez décagnotter que dans votre magasin fidélité.</string>
+    <string name="loyalty_vouchers_first_use_subtitle">Chaque mois à télécharger sur votre carte.</string>
 
     <string-array name="loyalty_advantages_title">
         <item>Mes avantages de janvier</item>

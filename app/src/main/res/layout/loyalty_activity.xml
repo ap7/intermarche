@@ -12,7 +12,8 @@
     <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:id="@+id/loyalty_layout"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:background="@color/background_grey_darker">
 
         <com.google.android.material.appbar.AppBarLayout
             android:layout_width="match_parent"
@@ -38,9 +39,9 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:divider="@drawable/divider_loyalty"
-                    android:orientation="vertical"
-                    android:showDividers="middle|end">
+                    android:orientation="vertical">
+
+                    <!-- Balance + separator -->
 
                     <include
                         layout="@layout/loyalty_balance"
@@ -50,27 +51,47 @@
                         layout="@layout/loyalty_raz_warning"
                         bind:model="@{model}"/>
 
+                    <!-- Ongoing visits -->
+                    <Space
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/value_16dp"/>
+
                     <include
                         layout="@layout/loyalty_visits"
                         bind:model="@{model}"
                         tools:visibility="visible"/>
 
-                    <!-- Separator -->
+                    <!-- Vouchers -->
                     <ImageView
-                        android:importantForAccessibility="no"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:src="@drawable/img_loyalty_friez_separator"
                         android:adjustViewBounds="true"
-                        android:scaleType="centerCrop"/>
-                    
+                        android:importantForAccessibility="no"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/img_loyalty_friez_separator"/>
+
                     <include
                         layout="@layout/loyalty_downloadable_vouchers"
                         bind:model="@{model.downloadableVouchers}"/>
 
+                    <!-- Store -->
+                    <View style="@style/separatorHorizontal"/>
+
+                    <Space
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/value_16dp"/>
+
+                    <View style="@style/separatorHorizontal"/>
+
                     <include
                         layout="@layout/loyalty_store_summary"
                         bind:model="@{model.storeSummary}"/>
+
+                    <View style="@style/separatorHorizontal"/>
+
+                    <include layout="@layout/loyalty_store_disclaimer"/>
+
+                    <View style="@style/separatorHorizontal"/>
 
                 </LinearLayout>
             </androidx.core.widget.NestedScrollView>

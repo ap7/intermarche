@@ -11,6 +11,7 @@
     </data>
 
     <LinearLayout
+        android:background="@color/white"
         android:foreground="?android:attr/selectableItemBackground"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -59,6 +60,12 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/AppTheme.TextAppearance.Title.H4"
+                android:text="@string/loyalty_vouchers_first_use_subtitle"/>
 
             <TextView
                 style="@style/AppTheme.TextAppearance"
@@ -159,7 +166,8 @@
                 style="@style/AppTheme.Button.Borderless.NoPadding"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/loyalty_vouchers_access_offers_cta"
+                android:text="@{model.formatCtaSentence(context, model.countOffers, model.maxOffers)}"
+                tools:text="Voir mes offres"
                 android:onClick="@{() -> model.onShowMore()}"
                 app:layout_constraintStart_toStartOf="@+id/loyalty_voucher_amount"
                 app:layout_constraintTop_toBottomOf="@+id/loyalty_voucher_advantage"

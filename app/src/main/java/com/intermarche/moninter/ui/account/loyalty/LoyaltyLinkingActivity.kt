@@ -154,7 +154,7 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
         formValidator.setFormRootView(scrollView)
 
         val listener = DatePickerDialog.OnDateSetListener { _, year, monthOfYear, dayOfMonth ->
-            viewModel.form.birthDate = LocalDate.of(year, monthOfYear, dayOfMonth)
+            viewModel.form.birthDate = LocalDate.of(year, monthOfYear + 1, dayOfMonth)
             birthDate.text = viewModel.form.birthDate?.let { DateFormatter.format(it) }
         }
 

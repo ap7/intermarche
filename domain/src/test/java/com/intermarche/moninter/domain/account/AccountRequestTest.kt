@@ -37,6 +37,7 @@ class AccountRequestTest {
                 sms = true
                 email = true
                 shareDetails = true
+                phone = false
             }
             corporation {
                 companyName = "RED"

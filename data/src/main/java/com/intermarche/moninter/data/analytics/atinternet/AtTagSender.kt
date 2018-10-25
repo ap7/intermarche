@@ -117,15 +117,12 @@ class AtTagSender {
         val atCart = tracker.Cart().set("1")//CartId
 
         items.forEach { item ->
-            val atProduct = tracker.Products().add("${item.product.ean13}[${item.product.label}]")
+            val atProduct = atCart.Products().add("${item.product.ean13}[${item.product.label}]")
             atProduct.setCategory1("${item.product.universeId}[]")//TODO add universeName into brackets
                     .setCategory2("${item.product.shelveId}[]")//TODO add shelveName into brackets
                     .setCategory3("${item.product.familyId}[]")//TODO add familyName into brackets
                     .setQuantity(item.quantityIncrementCount)
                     .setUnitPriceTaxIncluded(item.product.price)
-
-            atCart.Products().add(atProduct)
-
         }
         return atCart
 

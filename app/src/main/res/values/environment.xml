@@ -4,5 +4,6 @@
     <string name="env_qa">QA</string>
     <string name="env_preprod">PréProduction</string>
     <string name="env_preprod_gcp">PréProduction - GCP</string>
+    <string name="env_postprod">PostProduction</string>
     <string name="env_prod">Production</string>
 </resources>

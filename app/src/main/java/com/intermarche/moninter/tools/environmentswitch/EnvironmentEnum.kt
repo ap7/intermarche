@@ -5,6 +5,7 @@ enum class EnvironmentEnum {
     INT,
     QA,
     PREPROD,
+    POSTPROD,
     PROD,
     GCPPREPROD
 }

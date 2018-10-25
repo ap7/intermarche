@@ -29,6 +29,7 @@ import com.intermarche.moninter.data.network.versioning.AppVersioningApi
 import com.intermarche.moninter.tools.environmentswitch.DynatraceEnvConfig
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.GCPPREPROD
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.INT
+import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.POSTPROD
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.PREPROD
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.QA
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
@@ -111,6 +112,7 @@ class NetworkModule {
             INT -> UrlEnvConfig.INTEG
             PREPROD -> UrlEnvConfig.PREPROD
             GCPPREPROD -> UrlEnvConfig.GCPPREPROD
+            POSTPROD -> UrlEnvConfig.POSTPROD
             else -> UrlEnvConfig.PROD
         }
     }
@@ -122,6 +124,7 @@ class NetworkModule {
             QA -> DynatraceEnvConfig.QA
             INT -> DynatraceEnvConfig.INTEG
             PREPROD -> DynatraceEnvConfig.PREPROD
+            POSTPROD -> DynatraceEnvConfig.POSTPROD
             GCPPREPROD -> DynatraceEnvConfig.GCPPREPROD
             else -> DynatraceEnvConfig.PROD
         }

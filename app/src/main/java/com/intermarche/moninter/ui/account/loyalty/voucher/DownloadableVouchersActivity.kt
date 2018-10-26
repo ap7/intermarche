@@ -27,8 +27,12 @@ import javax.inject.Inject
 class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity), UserVouchersListener {
 
     companion object {
-
-        fun createIntent(context: Context): Intent = context.intentFor<DownloadableVouchersActivity>()
+        private const val EXTRA_SHOW_LOADED_VOUCHERS: String = "showLoadedVouchers"
+        fun createIntent(context: Context, showLoadedVouchers:Boolean): Intent {
+           val intent: Intent = context.intentFor<DownloadableVouchersActivity>()
+            intent.putExtra(EXTRA_SHOW_LOADED_VOUCHERS,showLoadedVouchers)
+            return intent
+        }
 
         private const val TAG_AVAILABLE_VOUCHERS = "TAG_AVAILABLE_VOUCHERS"
         private const val TAG_LOADED_VOUCHERS = "TAG_LOADED_VOUCHERS"
@@ -61,6 +65,9 @@ class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity), U
         viewModel = getViewModel { userVouchersViewModelFactory.supply() }
         val binding by bind<VouchersActivityBinding>(R.id.vouchers_activity)
         binding.model = viewModel
+        if(intent.getBooleanExtra(EXTRA_SHOW_LOADED_VOUCHERS,false)){
+            gotoLoaded()
+        }
     }
 
     private val availableVouchersFragment by unsafeLazy {

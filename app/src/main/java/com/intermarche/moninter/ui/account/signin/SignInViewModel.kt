@@ -4,6 +4,7 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import io.reactivex.Completable
+import java.lang.IllegalStateException
 
 class SignInViewModel(private val userSession: UserSession,
                       private val userProfile: UserProfile,
@@ -11,8 +12,7 @@ class SignInViewModel(private val userSession: UserSession,
 
 
     fun signIn(email: String, password: String): Completable {
-        return userSession.signIn(email, password)
-                .doOnComplete { appLifecycleSyncer.processLifecycleEvent(AppLifecycleSyncer.Event.SignIn()) }
+        return Completable.error(IllegalStateException("This method is not supported anymore. Use ITM connect"))
     }
 
     fun shouldShowOnboarding() = userProfile.shouldShowOnboarding()

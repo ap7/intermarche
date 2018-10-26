@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network.account
 
 import androidx.annotation.VisibleForTesting
 import com.google.gson.Gson
+import com.intermarche.moninter.data.cart.ShoppingCartSyncer
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.account.AccountService
@@ -14,6 +15,7 @@ import io.reactivex.Observable
 import timber.log.Timber
 
 class NetworkSyncAccountService(private val accountService: AccountService,
+                                private val cartSyncer: ShoppingCartSyncer,
                                 private val onlinePreferences: OnlinePreferences,
                                 private val gson: Gson,
                                 private val authStateManager: AuthStateManager) : SyncAccountService {
@@ -51,6 +53,7 @@ class NetworkSyncAccountService(private val accountService: AccountService,
                     // Save local data
                     onlinePreferences.saveAccount(account)
                     onlinePreferences.saveAuthProfile(AuthProfile(authStateManager.currentState.accessToken!!, accountId))
+                    cartSyncer.notifyChange()
                 }
                 .doOnError {
                     if (squashDataOnFailure) {

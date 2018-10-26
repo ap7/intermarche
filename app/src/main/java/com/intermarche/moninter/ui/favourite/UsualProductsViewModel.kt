@@ -1,15 +1,17 @@
 package com.intermarche.moninter.ui.favourite
 
+import android.content.Context
+import android.view.View
+import androidx.databinding.BaseObservable
+import androidx.databinding.Bindable
+import androidx.databinding.ObservableArrayList
+import androidx.databinding.ObservableBoolean
+import androidx.databinding.ObservableField
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ViewModel
-import android.content.Context
-import androidx.databinding.ObservableArrayList
-import androidx.databinding.ObservableBoolean
-import androidx.databinding.ObservableField
 import androidx.recyclerview.widget.DividerItemDecoration
-import android.view.View
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.toVolumeLabel
@@ -115,14 +117,6 @@ class UsualProductsViewModel(
         }
     }
 
-    fun expandView(productId: String) {
-        viewsExpanded.add(productId)
-    }
-
-    fun collapseView(productId: String) {
-        viewsExpanded.remove(productId)
-    }
-
     private fun observeSearchAvailability() {
         compositeDisposable += observeSearchAvailability(storesManager)
                 .subscribeOn(ItmSchedulers.io())
@@ -136,7 +130,7 @@ class UsualProductsViewModel(
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ cart -> shoppingCartInfo.set(cart) },
-                           { error -> Timber.w(error) })
+                           Timber::w)
     }
 
     private fun fetchUsualProducts(): Observable<List<ProductCellLayout.Model>> {
@@ -216,7 +210,7 @@ class UsualProductsViewModel(
     private fun List<ProductCellLayout.Model>.toUsualProductViewModel(): List<UsualProductViewModel> {
         return this.map {
             UsualProductViewModel(cellModel = it,
-                                  isExpanded = ObservableBoolean(viewsExpanded.contains(it.product.ean13)),
+                                  expandedViews = viewsExpanded,
                                   listener = listener)
         }
     }
@@ -305,14 +299,13 @@ class UsualProductsViewModel(
 
 class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
                             val listener: UsualProductsViewModel.UsualProductsListener?,
-                            val isExpanded: ObservableBoolean,
+                            val expandedViews: MutableSet<String>,
                             override val layout: Int = R.layout.binded_product_list_item,
-                            override val variable: Int = BR.model) : AutobindedViewModel {
+                            override val variable: Int = BR.model) : AutobindedViewModel, BaseObservable() {
 
     //================================================
     // Exposed data
     //================================================
-
     var isAvailable = cellModel.product.isAvailable
     var isProductInCart = ObservableBoolean(cellModel.quantity != 0)
     var quantityLabel: String = cellModel.quantityLabel
@@ -323,7 +316,7 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
     val benefit: UiBenefit? = cellModel.benefit
     val hasBenefit: Boolean = cellModel.product.hasBenefit
     val benefitDescription: String? = cellModel.benefitDescription
-    var isBenefitDescriptionVisible = ObservableBoolean(!cellModel.benefitDescription.isNullOrBlank() && isExpanded.get())
+    var isBenefitDescriptionVisible = ObservableBoolean(!cellModel.benefitDescription.isNullOrBlank() && expandedViews.contains(cellModel.product.ean13))
     val imageUrl: String? = cellModel.product.imageUrl
     val volume: String? = cellModel.product.toVolumeLabel()
     val hasVolume: Boolean? = !cellModel.product.toVolumeLabel().isNullOrEmpty()
@@ -331,7 +324,15 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
     val urlPicto1 = if (cellModel.pictogramsToQuickView.size > 0) cellModel.pictogramsToQuickView[0].imageUrl else ""
     val urlPicto2 = if (cellModel.pictogramsToQuickView.size > 1) cellModel.pictogramsToQuickView[1].imageUrl else ""
     val urlPicto3 = if (cellModel.pictogramsToQuickView.size > 2) cellModel.pictogramsToQuickView[2].imageUrl else ""
-    var hasPictogramsShown = ObservableBoolean(urlPicto1 != "" && isExpanded.get())
+
+    @get:Bindable
+    val isExpanded: Boolean
+        get() = expandedViews.contains(cellModel.product.ean13)
+
+    @get:Bindable("expanded")
+    val hasPictogramsShown: Boolean
+        get() = urlPicto1 != "" && isExpanded
+
     val hasCollector = cellModel.collectorViewModel != null
 
     fun onShoppingCartQuantityClick(view: View? = null) {
@@ -344,23 +345,23 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
 
     fun onQuickViewOpen(view: View) {
         if (!isAvailable) return
-        val wasExpanded = isExpanded.get()
+        val wasExpanded = isExpanded
         if (wasExpanded) {
             listener?.onShowDetails(cellModel.product, view as ProductCellLayout)
         } else {
             listener?.onQuickViewOpen(cellModel.product)
-            isExpanded.set(true)
+            expandedViews += cellModel.product.ean13
+            notifyPropertyChanged(BR.expanded)
         }
         isBenefitDescriptionVisible.set(!cellModel.benefitDescription.isNullOrBlank())
-        hasPictogramsShown.set(urlPicto1 != "")
     }
 
 
     fun onQuickViewClose(view: View? = null) {
         listener?.onQuickViewClose(cellModel.product.ean13)
-        isExpanded.set(false)
+        expandedViews -= cellModel.product.ean13
         isBenefitDescriptionVisible.set(false)
-        hasPictogramsShown.set(false)
+        notifyPropertyChanged(BR.expanded)
     }
 
     fun transitionName(baseName: String) = "${baseName}_${cellModel.product.ean13}"

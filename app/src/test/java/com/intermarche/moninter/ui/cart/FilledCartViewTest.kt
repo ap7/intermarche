@@ -3,7 +3,8 @@ package com.intermarche.moninter.ui.cart
 import android.content.Context
 import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
-import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.ui.cart.view.FilledCartView
 import com.intermarche.moninter.ui.cart.view.Header
 import com.intermarche.moninter.ui.cart.view.processList
 import com.intermarche.moninter.ui.product.Data
@@ -51,7 +52,6 @@ class FilledCartViewTest {
         val cart = UiCart(price = "1.0",
                           itemCount = "12",
                           items = cartItems,
-                          benefits = null,
                           uiSubstitution = null)
         val universes = listOf(UiUniverse(100, "nom1"),
                                UiUniverse(101, "nom2"),
@@ -96,7 +96,6 @@ class FilledCartViewTest {
         val cart = UiCart(price = "1.0",
                           itemCount = "12",
                           items = cartItems,
-                          benefits = null,
                           uiSubstitution = null)
         val universes = listOf(
                 // =========!!! Universe 100 is missing !!! ==========
@@ -121,38 +120,6 @@ class FilledCartViewTest {
     }
 
     @Test
-    fun should_process_benefits() {
-        // Given
-        val benefits = UiCartBenefits("1", "2", true)
-        val expectedItems = listOf(benefits)
-        val cart = UiCart(price = "1.0",
-                          itemCount = "12",
-                          items = emptyList(),
-                          benefits = benefits,
-                          uiSubstitution = null)
-        // When
-        val processedItems = processList(cart, emptyList(), context)
-        // Then
-        Truth.assertThat(processedItems).isEqualTo(expectedItems)
-    }
-
-    @Test
-    fun should_process_no_benefits() {
-        // Given
-        val expectedItems = emptyList<MixedDelegate.Item>()
-        val cart = UiCart(price = "1.0",
-                          itemCount = "12",
-                          items = emptyList(),
-                          benefits = null,
-                          uiSubstitution = null)
-        // When
-        val processedItems = processList(cart, emptyList(), context)
-        // Then
-        Truth.assertThat(processedItems).isEqualTo(expectedItems)
-    }
-
-
-    @Test
     fun should_process_substitution() {
         // Given
         val substitution = UiSubstitution(true, 2)
@@ -160,7 +127,6 @@ class FilledCartViewTest {
         val cart = UiCart(price = "1.0",
                           itemCount = "12",
                           items = emptyList(),
-                          benefits = null,
                           uiSubstitution = UiSubstitution(true, 2))
         // When
         val processedItems = processList(cart, emptyList(), context)
@@ -175,7 +141,6 @@ class FilledCartViewTest {
         val cart = UiCart(price = "1.0",
                           itemCount = "12",
                           items = emptyList(),
-                          benefits = null,
                           uiSubstitution = null)
         // When
         val processedItems = processList(cart, emptyList(), context)
@@ -185,9 +150,9 @@ class FilledCartViewTest {
 
     private fun createUiItem(id: String,
                              universeId: Int,
-                             isAvailable: Boolean) = UiCartItem(ShoppingCart.Item.create(data.domain.product.copy(universeId = universeId),
-                                                                                         2,
-                                                                                         true),
+                             isAvailable: Boolean) = UiCartItem(Item(data.domain.product.copy(universeId = universeId),
+                                                                     2,
+                                                                     true),
                                                                 id = id,
                                                                 description = "",
                                                                 conditioning = "",

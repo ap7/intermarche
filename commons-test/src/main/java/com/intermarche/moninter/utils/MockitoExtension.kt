@@ -3,6 +3,7 @@ package com.intermarche.moninter.utils
 import com.google.gson.internal.ConstructorConstructor
 import com.google.gson.reflect.TypeToken
 import org.mockito.ArgumentCaptor
+import org.mockito.ArgumentMatcher
 import org.mockito.BDDMockito
 import org.mockito.InOrder
 import org.mockito.Mockito
@@ -45,6 +46,11 @@ fun willReturn(toBeReturned: Any) = BDDMockito.willReturn(toBeReturned)
 fun willCallRealMethod() = BDDMockito.willCallRealMethod()
 //region Matchers
 inline fun <reified T> any(): T = BDDMockito.any() ?: fakeInstance()
+
+inline fun <reified T> ArgumentCaptor<T>.kapture() : T {
+    capture()
+    return fakeInstance()
+}
 
 inline fun <reified T> any(fakeValueBecauseKotlinIsRubbish: T): T = BDDMockito.any() ?: fakeValueBecauseKotlinIsRubbish
 inline fun <reified T> same(value: T): T = BDDMockito.same(value) ?: value ?: fakeInstance()

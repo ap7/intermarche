@@ -2,12 +2,10 @@ package com.intermarche.moninter.data.utils
 
 import androidx.room.Room
 import android.content.Context
+import com.intermarche.moninter.data.cart.ShoppingCartItemsDao
 import com.intermarche.moninter.data.local.DaoProvider
 import com.intermarche.moninter.data.local.MonInterDatabase
-import com.intermarche.moninter.data.local.cart.ShoppingCartEventDao
-import com.intermarche.moninter.data.local.cart.ShoppingCartItemDao
 import com.intermarche.moninter.data.local.config.ConfigDao
-import com.intermarche.moninter.data.local.product.ProductEntityDao
 import com.intermarche.moninter.data.local.product.category.ProductCategoryDao
 import org.junit.rules.ExternalResource
 
@@ -15,11 +13,7 @@ class DatabaseRule(private val getContext: () -> Context) : ExternalResource(), 
 
     private lateinit var db: MonInterDatabase
 
-    override fun shoppingCartEventDao(): ShoppingCartEventDao = db.shoppingCartEventDao()
-
-    override fun shoppingCartItemDao(): ShoppingCartItemDao = db.shoppingCartItemDao()
-
-    override fun productDao(): ProductEntityDao = db.productDao()
+    override fun shoppingCartItemsDao(): ShoppingCartItemsDao = db.shoppingCartItemsDao()
 
     override fun productCategoryDao(): ProductCategoryDao = db.productCategoryDao()
 

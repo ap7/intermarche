@@ -125,12 +125,10 @@ class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FA
         }
 
         override fun onQuickViewOpen(product: Product) {
-            viewModel.expandView(product.ean13)
             tagManager.sendQuickViewOpenedFromFavourites(product)
         }
 
         override fun onQuickViewClose(productId: String) {
-            viewModel.collapseView(productId)
         }
 
         override fun onShoppingCartClick(model: ProductCellLayout.Model) {

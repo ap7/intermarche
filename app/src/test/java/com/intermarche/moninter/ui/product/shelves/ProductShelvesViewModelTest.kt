@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.product.shelves
 
 import com.intermarche.moninter.domain.LocalPreferences
-import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.add
 import com.intermarche.moninter.domain.product.category.ProductCategory
@@ -38,24 +37,10 @@ class ProductShelvesViewModelTest {
         storeData = storeData()
         repository = mock()
         locale = Locale.FRANCE
-        shoppingCart = MemoryShoppingCart(listOf())
+        shoppingCart = mock()
         localPreferences = mock()
         storesManager = mock()
         viewModel = ProductShelvesViewModel(repository, shoppingCart, storesManager)
-    }
-
-    @Test
-    fun should_observe_shopping_cart() {
-        // Given
-        val product = productData.domain.product
-        val store = storeData.domain.store
-        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = listOf(mock())))))
-        val observer = viewModel.observeShoppingCart().test()
-        // When
-        shoppingCart.add(product)
-        // Then
-        observer.assertValueCount(2)
-                .assertNoErrors()
     }
 
     @Test

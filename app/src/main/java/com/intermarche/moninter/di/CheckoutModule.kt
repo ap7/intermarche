@@ -1,12 +1,13 @@
 package com.intermarche.moninter.di
 
 import android.content.Context
+import com.intermarche.moninter.data.order.PlaceOrderService
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.account.france
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.checkout.CheckoutRepository
+import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
 import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
@@ -26,22 +27,22 @@ class CheckoutModule {
     @Provides
     fun provideCheckoutViewModel(deliveryMethods: DeliveryMethods,
                                  userProfile: UserProfile,
-                                 checkoutRepository: CheckoutRepository,
                                  couponRepository: CouponRepository,
                                  storeRepository: StoreRepository,
                                  upsertShippingAddressInteractor: UpsertShippingAddressInteractor,
                                  shoppingCartSummary: ShoppingCartSummary,
                                  shoppingCart: ShoppingCart,
+                                 placeOrderService: PlaceOrderService,
                                  storesManager: UserStoresManager,
                                  androidResources: AndroidResources): CheckoutViewModel {
 
         return CheckoutViewModel(checkoutMethods = deliveryMethods,
-                                 checkoutRepository = checkoutRepository,
                                  couponRepository = couponRepository,
                                  upsertShippingAddressInteractor = upsertShippingAddressInteractor,
                                  storeRepository = storeRepository,
                                  shoppingCartSummary = shoppingCartSummary,
                                  shoppingCart = shoppingCart,
+                                 placeOrderService = placeOrderService,
                                  userProfile = userProfile,
                                  storesManager = storesManager,
                                  androidResources = androidResources,

@@ -14,7 +14,6 @@ import com.intermarche.moninter.core.getQuantityLabel
 import com.intermarche.moninter.core.toPricePerUnitLabel
 import com.intermarche.moninter.core.toVolumeLabel
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.cart.asObservable
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
@@ -43,7 +42,7 @@ class ProductDetailsViewModelFactory(private val storesManager: UserStoresManage
 
 class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                               private val shoppingCart: ShoppingCart,
-                              private val productDetailsInteractor: GetProductDetailsInteractor,
+                              productDetailsInteractor: GetProductDetailsInteractor,
                               private val product: Product) : ViewModel(), LifecycleObserver {
 
     /* ****************************************
@@ -150,10 +149,10 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     }
 
     init {
-        compositeDisposable += shoppingCart.asObservable()
+        compositeDisposable += shoppingCart.observeItems()
                 .subscribeOn(ItmSchedulers.computation())
-                .subscribe { shoppingCartModel ->
-                    val myProductInCart = shoppingCartModel.products.firstOrNull { it.product.ean13 == this.product.ean13 }
+                .subscribe { cart ->
+                    val myProductInCart = cart.firstOrNull { it.product.ean13 == this.product.ean13 }
                     if (myProductInCart == null) {
                         isInCart.set(false)
                         currentQuantity.set(null)

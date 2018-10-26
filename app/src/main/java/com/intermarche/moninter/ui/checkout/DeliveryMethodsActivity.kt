@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.Bundle
 import androidx.fragment.app.DialogFragment
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.ui.checkout.drive24.DeliverySlotsDrive24Fragment
@@ -35,6 +36,7 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     }
 
     @Inject override lateinit var viewModel: CheckoutViewModel
+    @Inject lateinit var shoppingCart: ShoppingCart
 
     private lateinit var viewManager: DeliveryMethodsViewManager
     private var benefitExpirationDialog: DialogFragment? = null
@@ -45,8 +47,8 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     /* ******************* */
 
     override fun injectAndInit(savedInstanceState: Bundle?) {
-        val checkoutResponse = intent.extras.getParcelable<DeliveryMethods>(DELIVERY_METHODS_PARAM)
-        val cartSummary = intent.extras.getParcelable<ShoppingCartSummary>(CART_SUMMARY_PARAM)
+        val checkoutResponse = intent.getParcelableExtra<DeliveryMethods>(DELIVERY_METHODS_PARAM)
+        val cartSummary = intent.getParcelableExtra<ShoppingCartSummary>(CART_SUMMARY_PARAM)
 
         injector.initializeCheckoutComponent(checkoutResponse, cartSummary).inject(this)
 
@@ -59,7 +61,7 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
                                                  cumbersome = viewModel.cumbersomeProducts,
                                                  tagManager = tagManager)
 
-        tagManager.sendEnterCheckout(cartSummary.price, cartSummary.itemCount, checkoutResponse.cartItems)
+        tagManager.sendEnterCheckout(cartSummary.price, cartSummary.itemCount, shoppingCart.getItems().toList())
     }
 
     override fun onPause() {

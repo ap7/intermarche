@@ -6,10 +6,12 @@ import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.never
 import com.intermarche.moninter.utils.once
 import io.reactivex.Completable
 import net.openid.appauth.AuthorizationService
+import org.junit.Assume
 import org.junit.Before
 import org.junit.Test
 import org.mockito.Mock
@@ -27,6 +29,12 @@ class ItmConnectProviderTest {
 
     @Before
     fun before() {
+        try {
+            mock<AuthorizationService>()
+        } catch (e: Exception) {
+            Assume.assumeNoException("AuthorizationService is not mockable with this JDK version", e)
+        }
+
         MockitoAnnotations.initMocks(this)
         itmConnectProvider = ItmConnectProvider(authStateManager,
                                                 authorizationService,

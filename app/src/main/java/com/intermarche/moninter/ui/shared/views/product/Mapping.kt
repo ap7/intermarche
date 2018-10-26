@@ -9,7 +9,6 @@ import com.intermarche.moninter.core.getQuantityLabel
 import com.intermarche.moninter.core.pictosToQuickView
 import com.intermarche.moninter.core.toPricePerUnitLabel
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.cart.asObservable
 import com.intermarche.moninter.domain.product.Benefit
 import com.intermarche.moninter.domain.product.BenefitType
 import com.intermarche.moninter.domain.product.BundleDiscount
@@ -30,7 +29,7 @@ import timber.log.Timber
 import java.util.Locale
 
 fun List<Product>.combineWithShoppingCart(shoppingCart: ShoppingCart, locale: Locale, resources: AndroidResources): Observable<List<ProductCellLayout.Model>> {
-    val shoppingCartObservable = shoppingCart.asObservable().map { it.products.associateBy { it.product.ean13 } }
+    val shoppingCartObservable = shoppingCart.observeItems().map { items -> items.associateBy { it.product.ean13 } }
             .doOnNext { Timber.i("New ShoppingCart ") }
     return Observables.combineLatest(shoppingCartObservable, Observable.just(this))
             .flatMap { (shoppingCart, products) ->

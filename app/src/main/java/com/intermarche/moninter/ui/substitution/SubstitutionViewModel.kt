@@ -1,14 +1,14 @@
 package com.intermarche.moninter.ui.substitution
 
-import androidx.lifecycle.LifecycleObserver
-import androidx.lifecycle.ViewModel
 import android.content.Context
+import android.view.View
+import androidx.appcompat.widget.AppCompatCheckBox
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
-import androidx.appcompat.widget.AppCompatCheckBox
+import androidx.lifecycle.LifecycleObserver
+import androidx.lifecycle.ViewModel
 import androidx.recyclerview.widget.DividerItemDecoration
-import android.view.View
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
@@ -18,8 +18,7 @@ import com.intermarche.moninter.core.decoratePriceBeforeDiscount
 import com.intermarche.moninter.core.toPricePerUnitLabel
 import com.intermarche.moninter.core.toVolumeLabel
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.cart.ShoppingCartModel
-import com.intermarche.moninter.domain.cart.asObservable
+import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.isSubstituteAll
 import com.intermarche.moninter.domain.cart.substitutables
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
@@ -75,7 +74,7 @@ class SubstitutionViewModel(
     private fun observeShoppingCart() {
         clearContent()
         compositeDisposable.clear()
-        compositeDisposable += Observables.combineLatest(shoppingCart.asObservable(),
+        compositeDisposable += Observables.combineLatest(shoppingCart.observeItems(),
                                                          productCategoryRepository.observeUniverses())
                 .map { (products, universes) ->
                     products to universes.map { it.toUiUniverse() }
@@ -87,19 +86,19 @@ class SubstitutionViewModel(
 
     private lateinit var substitutableItems: List<ShoppingCart.Item>
 
-    private fun updateContent(pair: Pair<ShoppingCartModel, List<UiUniverse>>) {
+    private fun updateContent(pair: Pair<Collection<Item>, List<UiUniverse>>) {
         clearContent()
-        isSubstituteAll.set(pair.first.products.isSubstituteAll)
-        substitutableItems = pair.first.products.substitutables
+        isSubstituteAll.set(pair.first.isSubstituteAll)
+        substitutableItems = pair.first.substitutables
         substitutableItems.substitutables.forEach { updatedSubstitutions[it.product.ean13] = it.acceptsSubstitution }
 
         productsViewModel.addAll(computeItemList(pair.first, pair.second))
     }
 
-    private fun computeItemList(shoppingCart: ShoppingCartModel,
+    private fun computeItemList(shoppingCart: Collection<Item>,
                                 universes: List<UiUniverse>): MutableList<AutobindedViewModel> {
         val resultList = mutableListOf<AutobindedViewModel>()
-        val cartItems = shoppingCart.products
+        val cartItems = shoppingCart
         cartItems.partition { item -> universes.any { it.id == item.product.universeId } }.run {
             val productsGrouped = first.groupBy { it.product.universeId }
             val productsWithoutUniverses = second

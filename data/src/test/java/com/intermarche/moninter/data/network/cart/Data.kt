@@ -1,20 +1,42 @@
 package com.intermarche.moninter.data.network.cart
 
 import com.intermarche.moninter.data.network.cart.LastSynchronizedShoppingCartJson.ItemJson
+import com.intermarche.moninter.data.network.product.Data
 import com.intermarche.moninter.data.network.product.ProductJson
+import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.SynchronizedItems
+import com.intermarche.moninter.utils.ZONE_ID_PARIS
+import org.threeten.bp.ZonedDateTime
 
 class Data {
 
     val domain by lazy { Domain() }
     val json by lazy { Json() }
 
-    class Domain
+    class Domain {
+        val cartEmpty = SynchronizedItems.Empty
+
+        val item1 = ShoppingCart.Item(product =  Data().domain.puProduct,
+                                      quantityIncrementCount = 1,
+                                      acceptsSubstitution = true)
+        val cartFilled = SynchronizedItems.FilledSynchronizedItems(
+                    lastSynchronizedDateTime = "2017-08-31T15:00:53+01:00".toDate(),
+                    totalDiscount = 2.00,
+                    totalLoyaltyCardBenefit = 3.00,
+                    acceptsSubstitution = true,
+                    items = listOf(item1)
+
+            )
+
+
+
+    }
 
     class Json {
 
         val responseCart1 by lazy {
             ShoppingCartSynchronizeResponseJson.ShoppingCartJson(
-                    lastSynchronizedDate = "2017-08-31T15:00:53",
+                    lastSynchronizedDate = "2017-08-31T15:00:53+01:00".toDate(),
                     products = listOf(responseCartItem1, responseCartItem2),
                     valorization = ShoppingCartSynchronizeResponseJson.ShoppingCartJson.ValorizationJson(totalDiscount = 2.02,
                                                                                                          totalDiscountStatus = "SUCCESS",
@@ -94,7 +116,7 @@ class Data {
         }
 
         val requestShoppingCart1 by lazy {
-            LastSynchronizedShoppingCartJson("2017-08-31T14:57:06", listOf(requestCartItem1))
+            LastSynchronizedShoppingCartJson(ZonedDateTime.of(2017, 8, 31, 14, 57, 6, 0, ZONE_ID_PARIS), listOf(requestCartItem1))
         }
 
         val requestCartItem1 by lazy {
@@ -108,28 +130,28 @@ class Data {
         val event1 by lazy {
             EventJson(productId = "3410280026190",
                       privateData = "{\"nfProductId\": 2302}",
-                      modificationDate = "2017-08-31T14:58:30",
+                      modificationDate = "2017-08-31T14:58:30+01:00".toDate(),
                       quantityDiff = 1,
                       acceptsSubstitution = null)
         }
         val event2 by lazy {
             EventJson(productId = "3410280026190",
                       privateData = "{\"nfProductId\": 2302}",
-                      modificationDate = "2017-08-31T14:58:31",
+                      modificationDate = "2017-08-31T14:58:31+01:00".toDate(),
                       quantityDiff = -1,
                       acceptsSubstitution = null)
         }
         val event3 by lazy {
             EventJson(productId = "3410280026190",
                       privateData = "{\"nfProductId\": 2302}",
-                      modificationDate = "2017-08-31T14:58:32",
+                      modificationDate = "2017-08-31T14:58:32+01:00".toDate(),
                       quantityDiff = 1,
                       acceptsSubstitution = null)
         }
         val event4 by lazy {
             EventJson(productId = "3256540010864",
                       privateData = "{\"nfProductId\": 3462}",
-                      modificationDate = "2017-08-31T14:59:30",
+                      modificationDate = "2017-08-31T14:59:30+01:00".toDate(),
                       quantityDiff = 1,
                       acceptsSubstitution = null)
         }
@@ -140,5 +162,7 @@ class Data {
         val unitSalesPriceType2 by lazy { ProductJson.UnitSalesPriceTypeJson(value = "€/Kg") }
     }
 }
+
+internal fun String.toDate(): ZonedDateTime = ZonedDateTime.parse(this)
 
 

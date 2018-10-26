@@ -1,0 +1,333 @@
+package com.intermarche.moninter.data.cart
+
+import com.google.common.truth.Truth.assertThat
+import com.intermarche.moninter.data.network.product.Data
+import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.eq
+import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.once
+import com.intermarche.moninter.utils.twice
+import io.reactivex.subjects.PublishSubject
+import org.junit.Before
+import io.reactivex.Single
+import org.junit.Assert
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.mockito.Mock
+import org.mockito.Mockito.verify
+import org.mockito.Mockito.verifyZeroInteractions
+import org.mockito.junit.MockitoJUnitRunner
+import com.intermarche.moninter.data.network.cart.Data as CartData
+
+@RunWith(MockitoJUnitRunner::class)
+class LocalShoppingCartTest {
+
+    @Mock lateinit var cartRepository: LocalShoppingCartRepository
+    @Mock lateinit var syncer: ShoppingCartSyncer
+
+    private val localShoppingCart by lazy {
+        LocalShoppingCart(shoppingCartRepository = cartRepository,
+                          syncer = syncer)
+    }
+
+    val domain = Data.Domain()
+    val cart = CartData()
+    private val defaultProduct = domain.puProduct
+
+    /* *****************************************************
+     * Add or update
+     * *****************************************************/
+
+    @Before
+    fun setUp() {
+        ItmSchedulers.initForTests()
+    }
+
+    @Test
+    fun should_persist_and_add_event_when_item_is_added() {
+        //Given
+        val product = defaultProduct
+
+        //When
+        localShoppingCart.addOrUpdate(product, 1)
+
+        //Then
+        verify(cartRepository).addOrUpdate(eq(product), eq(1), any())
+        verify(syncer).notifyChange()
+    }
+
+    @Test
+    fun should_update_an_item_with_quantity_difference_when_it_is_already_present() {
+        //Given
+        val product = defaultProduct
+
+        //When
+        localShoppingCart.addOrUpdate(product, 3)
+
+        //Then
+        verify(cartRepository).addOrUpdate(eq(product), eq(3), any())
+        verify(syncer).notifyChange()
+    }
+
+    @Test
+    fun should_send_negative_quantity_event_when_delete_item() {
+        //Given
+        val product = defaultProduct
+
+        //When
+        localShoppingCart.delete(product)
+
+        //Then
+        verify(cartRepository).delete(eq(product.ean13))
+        verify(syncer).notifyChange()
+    }
+
+
+    @Test
+    fun should_send_multiple_event_negative_quantity_event_when_delete_list() {
+        //Given
+        val product1 = defaultProduct.copy(ean13 = "ean1")
+        val product2 = defaultProduct.copy(ean13 = "ean2")
+
+        //When
+        localShoppingCart.delete(listOf(product1, product2))
+
+        //Then
+        verify(cartRepository).delete(eq(product1.ean13))
+        verify(cartRepository).delete(eq(product2.ean13))
+        verify(syncer, twice()).notifyChange()
+    }
+
+    @Test
+    fun should_send_update_status_event_when_update_substitution_status() {
+        //Given
+        val product1 = defaultProduct
+        val product2 = defaultProduct.copy(ean13 = "product2")
+        given(cartRepository[eq(product1.ean13)]).willReturn(Item(
+                product = product1,
+                quantityIncrementCount = 3,
+                acceptsSubstitution = true
+        ))
+        given(cartRepository[eq(product2.ean13)]).willReturn(Item(
+                product = product2,
+                quantityIncrementCount = 3,
+                acceptsSubstitution = true
+        ))
+
+        //When
+        localShoppingCart.updateSubstitutionStatus(listOf(product1.ean13 to false, product2.ean13 to true))
+
+        //Then
+        verify(cartRepository).addOrUpdate(eq(product1), eq(3), eq(false))
+        verify(cartRepository).addOrUpdate(eq(product2), eq(3), eq(true))
+
+        verify(syncer, once()).notifyChange()
+    }
+
+    @Test
+    fun should_compute_total_price_when_total_price() {
+        // Given
+        val itemsFromRepository = listOf(
+                defaultProduct.copy(ean13 = "ean1", initialPrice = 10.0, benefits = emptyList()).toItem(quantity = 1),
+                defaultProduct.copy(ean13 = "ean2", initialPrice = 5.0, benefits = emptyList()).toItem(quantity = 2)
+        )
+        given(cartRepository.getAll()).willReturn(itemsFromRepository)
+
+        // When
+        val price = localShoppingCart.totalPrice
+
+        // Then
+        assertThat(price).isEqualTo(20.0)
+
+    }
+
+    @Test
+    fun should_count_distinct_products_in_cart_when_count_unique() {
+        // Given
+        val itemsFromRepository = listOf(
+                defaultProduct.copy(ean13 = "ean1", pricePerUnit = 10.0).toItem(quantity = 1),
+                defaultProduct.copy(ean13 = "ean2", pricePerUnit = 5.0).toItem(quantity = 2)
+        )
+        given(cartRepository.getAll()).willReturn(itemsFromRepository)
+
+        // When
+        val countUnique = localShoppingCart.countUnique
+
+        // Then
+        assertThat(countUnique).isEqualTo(2)
+    }
+
+    @Test
+    fun should_count_total_products_in_cart_when_count_total() {
+        // Given
+        val itemsFromRepository = listOf(
+                defaultProduct.copy(ean13 = "ean1", pricePerUnit = 10.0).toItem(quantity = 1),
+                defaultProduct.copy(ean13 = "ean2", pricePerUnit = 5.0).toItem(quantity = 2)
+        )
+        given(cartRepository.getAll()).willReturn(itemsFromRepository)
+
+        // When
+        val countTotal = localShoppingCart.countTotal
+
+        // Then
+        assertThat(countTotal).isEqualTo(3)
+    }
+
+    /* *****************************************************
+     * Pass Through
+     * *****************************************************/
+    @Test
+    fun should_delegate_to_local_repository_when_get_items() {
+        //Given
+        val itemsFromRepository = listOf(
+                defaultProduct.copy(ean13 = "ean1").toItem(),
+                defaultProduct.copy(ean13 = "ean2").toItem()
+        )
+        given(cartRepository.getAll()).willReturn(itemsFromRepository)
+
+        //When
+        val items = localShoppingCart.getItems()
+
+        //Then
+        assertThat(items).isEqualTo(itemsFromRepository)
+    }
+
+    @Test
+    fun should_delegate_to_local_repository_when_get_item() {
+        //Given
+        val ean13 = "ean13"
+        val expectedItem = defaultProduct.toItem()
+        given(cartRepository[eq(ean13)]).willReturn(expectedItem)
+
+        //When
+        val item = localShoppingCart[ean13]
+
+        //Then
+        assertThat(item).isEqualTo(expectedItem)
+    }
+
+    @Test
+    fun should_return_all_cart_info_and_all_info_when_get_valorisation() {
+        //Given
+        val totalDiscount = 3.50
+        val totalLoyaltyBenefit = 4.08
+        val item1 = defaultProduct.copy(ean13 = "product1").toItem()
+        val newListItems = listOf(item1)
+        given(syncer.forceSyncNow(eq(true)))
+                .willReturn(Single.just(cart.domain.cartFilled.copy(
+                        totalDiscount = totalDiscount,
+                        totalLoyaltyCardBenefit = totalLoyaltyBenefit,
+                        items = newListItems)))
+
+
+        //When
+        val test = localShoppingCart.syncForCheckout().test()
+
+        //Then
+        verify(syncer).forceSyncNow(eq(true))
+        test.assertNoErrors()
+                .assertValue { preOrderStatus -> preOrderStatus.totalDiscount == totalDiscount }
+                .assertValue { preOrderStatus -> preOrderStatus.totalLoyaltyBenefit == totalLoyaltyBenefit }
+
+    }
+
+    @Test
+    fun should_return_cartEmptyException_when_cart_is_empty() {
+        given(syncer.forceSyncNow(eq(true))).willReturn(Single.just(CartData().domain.cartEmpty))
+
+        //When
+        val test = localShoppingCart.syncForCheckout().test()
+
+        //Then
+        verify(syncer).forceSyncNow(eq(true))
+        test.assertError(EmptyShoppingCartException::class.java)
+    }
+
+    /* *********************************************
+     * Observe
+     * *********************************************/
+    @Test
+    fun should_observeItems_send_an_event_when_data_changed_on_repository_side() {
+        // Given
+        val itemsFromRepository = listOf(
+                defaultProduct.copy(ean13 = "ean1", initialPrice = 10.0, benefits = emptyList()).toItem(quantity = 1),
+                defaultProduct.copy(ean13 = "ean2", initialPrice = 5.0, benefits = emptyList()).toItem(quantity = 2)
+        )
+        val laterAddedProduct = defaultProduct.copy(ean13 = "ean3").toItem(1)
+        given(cartRepository.getAll()).willReturn(
+                itemsFromRepository,                            // First call : items from repo
+                itemsFromRepository + laterAddedProduct  // Second call : items + added product
+        )
+        val changes = PublishSubject.create<Unit>()
+        given(cartRepository.changes).willReturn(changes)
+
+        // When
+        val test = localShoppingCart.observeItems().test()
+        changes.onNext(Unit)
+
+        // Then
+        test.assertValueCount(2)
+                .assertValueAt(0) { it.size == 2 } // First event when data is created from DB
+                .assertValueAt(1) { it.size == 3 } // Second event when data is inserted with addOrUpdate()
+
+    }
+
+    @Test
+    fun should_observeItems_not_send_an_event_when_data_changed_on_repository_side_but_contents_are_the_same() {
+        // Given
+        val itemsFromRepository = listOf(
+                defaultProduct.copy(ean13 = "ean1", initialPrice = 10.0, benefits = emptyList()).toItem(quantity = 1),
+                defaultProduct.copy(ean13 = "ean2", initialPrice = 5.0, benefits = emptyList()).toItem(quantity = 2)
+        )
+        given(cartRepository.getAll()).willReturn(
+                itemsFromRepository,    // First call : items from repo
+                itemsFromRepository     // Second call : same items
+        )
+        val changes = PublishSubject.create<Unit>()
+        given(cartRepository.changes).willReturn(changes)
+
+        // When
+        val test = localShoppingCart.observeItems().test()
+        changes.onNext(Unit)
+
+        // Then
+        test.assertValueCount(1)
+                .assertValueAt(0) { it.size == 2 } // First event when data is created from DB
+
+    }
+
+    @Test
+    fun should_erase_local_basket_when_disconnect() {
+        // Given
+
+        // When
+        localShoppingCart.disconnect()
+
+        // Then
+        verify(cartRepository).drop()
+        verifyZeroInteractions(syncer)
+    }
+
+    @Test
+    fun should_insert_a_clear_event_when_clear() {
+        // Given
+
+        // When
+        localShoppingCart.clear()
+
+        // Then
+        verify(cartRepository).clearBasket()
+        verify(syncer).notifyChange()
+
+    }
+
+}
+
+internal fun Product.toItem(quantity: Int = 1, acceptsSubstitution: Boolean = true) = Item(this, quantity, acceptsSubstitution)
+
+internal fun Product.toSnapshotItem(quantity: Int = 1, acceptsSubstitution: Boolean = true) =
+        SnapshotItem(ean13, privateData!!, acceptsSubstitution, quantity)

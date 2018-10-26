@@ -1,11 +1,8 @@
 package com.intermarche.moninter.ui.product.families
 
-import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.data.network.NetworkUnavailableException
-import com.intermarche.moninter.domain.LocalPreferences
-import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
@@ -21,6 +18,7 @@ import com.intermarche.moninter.ui.shared.views.product.filter.Data
 import com.intermarche.moninter.ui.shared.views.product.filter.clone
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
+import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.times
@@ -46,9 +44,8 @@ import com.intermarche.moninter.ui.shared.views.product.filter.Data as FilterDat
 class ProductListViewModelTest {
 
     private val locale: Locale = Locale.FRANCE
-    private val shoppingCart: ShoppingCart = MemoryShoppingCart(listOf())
+    private val shoppingCart: ShoppingCart = mock()
     private val repository: ProductSearchRepository = mock()
-    private val localPreferences: LocalPreferences = mock()
     private lateinit var viewModel: ProductListViewModel
     private lateinit var resources: AndroidResources
     private val exceptionReporter: ExceptionReporter = mock()
@@ -57,9 +54,11 @@ class ProductListViewModelTest {
     @Before
     fun before() {
         ItmSchedulers.init(computation = Schedulers.trampoline(),
-                io = Schedulers.trampoline(),
-                mainThread = Schedulers.trampoline())
+                           io = Schedulers.trampoline(),
+                           mainThread = Schedulers.trampoline())
         given(storesManager.getStoreOrError()).willReturn(Single.just(store))
+        given(shoppingCart.getItems()).willReturn(emptyList())
+        given(shoppingCart.observeItems()).willReturn(Observable.just(emptyList()))
         resources = AndroidResources(RuntimeEnvironment.application)
         viewModel = ProductListViewModel(repository, shoppingCart, locale, storesManager, resources, exceptionReporter)
     }
@@ -67,10 +66,12 @@ class ProductListViewModelTest {
     @Test
     fun should_trigger_product_list() {
         // Given
-        given(repository.searchProduct(any(), any())).willReturn(Single.fromObservable(Observable.just(monoProductList)))
-        val observer = viewModel.productList.test()
+        given(repository.searchProduct(any(), any())).willReturn(Single.just(monoProductList))
+
         // When
+        val observer = viewModel.productList.test()
         viewModel.setCategory(category)
+
         // Then
         observer.assertNotComplete()
                 .assertNoErrors()
@@ -171,12 +172,12 @@ class ProductListViewModelTest {
     @Test
     fun should_add_or_update_shopping_cart_item() {
         // Given
-        viewModel.addOrUpdateShoppingCart(product, 2)
+
         // When
-        val cartItem = shoppingCart["3571492480009"]
+        viewModel.addOrUpdateShoppingCart(product, 2)
+
         // Then
-        Truth.assertThat(cartItem).isNotNull()
-        Truth.assertThat(cartItem!!.product).isEqualTo(product)
+        verify(shoppingCart).addOrUpdate(eq(product), eq(2), any())
     }
 
     @Test
@@ -341,10 +342,10 @@ class ProductListViewModelTest {
         given(repository.searchProduct(any(), any())).will {
             Single.create<ProductList> { emitter ->
                 emitter.onSuccess(ProductList(totalCount = 0,
-                        lastPageIndex = 1,
-                        totalPageCount = 1,
-                        products = listOf(),
-                        filters = filterData.domain.all))
+                                              lastPageIndex = 1,
+                                              totalPageCount = 1,
+                                              products = listOf(),
+                                              filters = filterData.domain.all))
             }
         }
         val observer = viewModel.productList.test()
@@ -369,26 +370,26 @@ class ProductListViewModelTest {
 private val category = 12
 
 private val store = Store(id = "50302",
-        tradeNameLabel = "Intermarche",
-        modelLabel = "Contact",
-        address = Store.Address(address = "Avenue de lorraine",
-                additionalAddress = "Le reperoux",
-                postCode = "87290",
-                latLon = LatLon(46.13396, 1.27541),
-                townLabel = "Chateauponsac"),
-        services = listOf(Store.Service("bou", "Boucherie"),
-                Store.Service("ess24", "Station service 24/24"),
-                Store.Service("D", "Drive"),
-                Store.Service("D24", "Drive 24")),
-        contact = Store.Contact(tel = "0555765758",
-                mail = "PDV50302@MOUSQUETAIRES.COM",
-                fax = "0555765900",
-                web = null),
-        distance = 22834,
-        eCommerceServices = listOf(Store.ECommerceService(Store.AccessMode.DRIVE), Store.ECommerceService(Store.AccessMode.DRIVE24)),
-        openingDays = listOf(OpeningDay(MONDAY, mutableListOf(timeSlot("09:00", "20:00"))),
-                OpeningDay(TUESDAY, mutableListOf(timeSlot("09:00", "20:00"))),
-                OpeningDay(WEDNESDAY, mutableListOf(timeSlot("09:00", "20:00"))))
+                          tradeNameLabel = "Intermarche",
+                          modelLabel = "Contact",
+                          address = Store.Address(address = "Avenue de lorraine",
+                                                  additionalAddress = "Le reperoux",
+                                                  postCode = "87290",
+                                                  latLon = LatLon(46.13396, 1.27541),
+                                                  townLabel = "Chateauponsac"),
+                          services = listOf(Store.Service("bou", "Boucherie"),
+                                            Store.Service("ess24", "Station service 24/24"),
+                                            Store.Service("D", "Drive"),
+                                            Store.Service("D24", "Drive 24")),
+                          contact = Store.Contact(tel = "0555765758",
+                                                  mail = "PDV50302@MOUSQUETAIRES.COM",
+                                                  fax = "0555765900",
+                                                  web = null),
+                          distance = 22834,
+                          eCommerceServices = listOf(Store.ECommerceService(Store.AccessMode.DRIVE), Store.ECommerceService(Store.AccessMode.DRIVE24)),
+                          openingDays = listOf(OpeningDay(MONDAY, mutableListOf(timeSlot("09:00", "20:00"))),
+                                               OpeningDay(TUESDAY, mutableListOf(timeSlot("09:00", "20:00"))),
+                                               OpeningDay(WEDNESDAY, mutableListOf(timeSlot("09:00", "20:00"))))
 )
 
 private val product = com.intermarche.moninter.ui.product.Data().domain.product

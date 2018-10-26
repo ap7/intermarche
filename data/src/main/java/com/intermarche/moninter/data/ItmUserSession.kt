@@ -7,14 +7,10 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import io.reactivex.Completable
 
-class ItmUserSession(private val signInService: LegacySignInService,
-                     private val onlinePreferences: OnlinePreferences,
+// FIXME check real utility of this class VS defer responsibility to each component
+class ItmUserSession(private val onlinePreferences: OnlinePreferences,
                      private val authStateManager: AuthStateManager,
                      private val shoppingCart: ShoppingCart) : UserSession {
-
-    override fun signIn(email: String, password: String): Completable {
-        return signInService.signIn(email = email, password = password)
-    }
 
     override fun isSignedIn(): Boolean {
         return onlinePreferences.containsAccount()
@@ -27,8 +23,6 @@ class ItmUserSession(private val signInService: LegacySignInService,
             removeLoyaltyStore()
         }
         authStateManager.removeAuthState()
-        shoppingCart.setItems(listOf())
-
-
+        shoppingCart.disconnect()
     }
 }

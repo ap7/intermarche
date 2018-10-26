@@ -1,8 +1,8 @@
 package com.intermarche.moninter.ui.shared.logic
 
 import com.intermarche.moninter.core.update
-import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.add
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
@@ -29,7 +29,7 @@ class ToolbarShoppingCartObservableTest {
     @Before
     fun before() {
         storesManager = mock()
-        shoppingCart = MemoryShoppingCart(emptyList())
+        shoppingCart = mock()
         productData = productData()
         storeData = storeData()
     }
@@ -39,6 +39,10 @@ class ToolbarShoppingCartObservableTest {
         // Given
         val store = storeData.domain.store
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = listOf(mock())))))
+        given(shoppingCart.observeItems()).willReturn(Observable.create {
+            it.onNext(emptyList())
+        })
+
         // Then
         observeShoppingCartForToolbar(storesManager, shoppingCart).test()
                 .assertNotComplete()
@@ -53,8 +57,10 @@ class ToolbarShoppingCartObservableTest {
         val product = productData.domain.product
         val store = storeData.domain.store
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = listOf(mock())))))
-        shoppingCart.add(product)
-        shoppingCart.update(product, 12)
+        given(shoppingCart.observeItems()).willReturn(Observable.create { emitter ->
+            emitter.onNext(listOf(Item(product, 1, true)))
+        })
+
         // Then
         observeShoppingCartForToolbar(storesManager, shoppingCart).test()
                 .assertNotComplete()
@@ -89,27 +95,4 @@ class ToolbarShoppingCartObservableTest {
                 .assertValueAt(0) { it == ToolbarShoppingCartSummary.Model.UnavailableCart }
     }
 
-    @Test
-    fun should_not_complete() {
-        // Given
-        val product = productData.domain.product
-        val store = storeData.domain.store
-        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = listOf(mock())))))
-        shoppingCart.add(product.copy(ean13 = "1"))
-        val observer = observeShoppingCartForToolbar(storesManager, shoppingCart).test()
-        // When
-        shoppingCart.add(product.copy(ean13 = "2"))
-        shoppingCart.update(product.copy(ean13 = "1"), 12)
-        shoppingCart.delete(product.copy(ean13 = "2"))
-        shoppingCart.delete(product.copy(ean13 = "1"))
-        // Then
-        observer.assertValueCount(5)
-                .assertValueAt(0) { it is ToolbarShoppingCartSummary.Model.FilledCart && it.productCount == 1 }
-                .assertValueAt(1) { it is ToolbarShoppingCartSummary.Model.FilledCart && it.productCount == 2 }
-                .assertValueAt(2) { it is ToolbarShoppingCartSummary.Model.FilledCart && it.productCount == 2 }
-                .assertValueAt(3) { it is ToolbarShoppingCartSummary.Model.FilledCart && it.productCount == 1 }
-                .assertValueAt(4) { it is ToolbarShoppingCartSummary.Model.EmptyCart }
-                .assertNotComplete()
-                .assertNoErrors()
-    }
 }

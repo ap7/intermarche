@@ -5,13 +5,9 @@ import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account
-import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
-import com.intermarche.moninter.domain.cart.AppLifecycleSyncer.Event.ShoppingCartOpening
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.cart.ShoppingCartModel
-import com.intermarche.moninter.domain.cart.asObservable
-import com.intermarche.moninter.domain.checkout.CheckoutRepository
+import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
@@ -22,41 +18,48 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
 import com.intermarche.moninter.utils.PriceFormatter
+import io.reactivex.Maybe
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.rxkotlin.Observables
 import java.util.Locale
 
 class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
-                            private val checkoutRepository: CheckoutRepository,
                             private val userProfile: UserProfile,
                             private val userSession: UserSession,
                             private val userStoresManager: UserStoresManager,
                             private val locale: Locale,
-                            private val syncAccountInteractor: SyncAccountInteractor,
+                            private val deliveryMethodsRepository: DeliveryMethodsRepository,
                             private val appLifecycleSyncer: AppLifecycleSyncer,
                             private val productCategoryRepository: ProductCategoryRepository,
                             private val androidResources: AndroidResources) {
 
-    init {
-        syncCart()
+
+    fun syncCart(): Maybe<UiCartBenefits> {
+
+        return shoppingCart.syncForCheckout()
+                .flatMapMaybe {
+                    if (it.totalDiscount != null || it.totalLoyaltyBenefit != null)
+                        Maybe.just(it.toUiCartBenefits(locale, currency, userProfile.hasLoyaltyCard()))
+                    else
+                        Maybe.empty()
+
+                }
+
     }
 
-    fun syncCart() {
-        if (isUserSignedIn) appLifecycleSyncer.processLifecycleEvent(ShoppingCartOpening())
-    }
 
     fun observeShoppingCart(): Observable<Triple<UiCart, List<UiUniverse>, Boolean>> {
-
-        return Observables.combineLatest(shoppingCart.asObservable(),
+//TODO call shoppingCart.
+        return Observables.combineLatest(shoppingCart.observeItems(),
                                          productCategoryRepository.observeUniverses(),
                                          observeStoreEcommerceStatus())
-                .map { (shoppingCart, universes, eCommerceStatus) ->
-                    mapToCartUi(shoppingCart, universes, eCommerceStatus)
+                .map { (_, universes, eCommerceStatus) ->
+                    mapToCartUi(universes, eCommerceStatus)
                 }
     }
 
-    private fun mapToCartUi(shoppingCart: ShoppingCartModel, universes: List<ProductCategory>, eCommerceStatus: Boolean):
+    private fun mapToCartUi(universes: List<ProductCategory>, eCommerceStatus: Boolean):
             Triple<UiCart, List<UiUniverse>, Boolean> {
         return Triple(shoppingCart.toUiCart(locale,
                                             currency,
@@ -82,7 +85,7 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
 
     fun observeDeliverySlots(): Single<DeliveryMethods> {
         return userStoresManager.getStoreOrError()
-                .flatMap { checkoutRepository.getDeliveryMethods(it.id) }
+                .flatMap { deliveryMethodsRepository.getDeliveryMethods(it.id) }
                 .map { validateCart(it) }
     }
 

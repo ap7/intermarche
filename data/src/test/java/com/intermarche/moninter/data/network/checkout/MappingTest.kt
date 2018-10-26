@@ -4,6 +4,7 @@ import com.google.common.truth.Truth
 import com.intermarche.moninter.data.network.cart.LastSynchronizedShoppingCartJson
 import com.intermarche.moninter.data.network.store.delivery.OrderResponseJson
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.checkout.OrderRecap
@@ -114,7 +115,7 @@ class MappingTest {
     @Test
     fun should_map_order_reponse_to_order_recap() {
         val product = ProductData().domain.puProduct
-        val cartItem = ShoppingCart.Item.create(product, 12, product.isSubstitutable)
+        val cartItem = Item(product, 12, product.isSubstitutable)
         val items = listOf(cartItem)
         Truth.assertThat(OrderResponseJson("orderNumber", url = null).toOrderRecap(items)).isEqualTo(OrderRecap("orderNumber", items))
     }
@@ -122,7 +123,7 @@ class MappingTest {
     @Test
     fun should_map_order_reponse_to_order_payment_redirection() {
         val product = ProductData().domain.puProduct
-        val cartItem = ShoppingCart.Item.create(product, 12, product.isSubstitutable)
+        val cartItem = Item(product, 12, product.isSubstitutable)
         val items = listOf(cartItem)
         Truth.assertThat(OrderResponseJson(null, url = "uneurl").toOrderPaymentRedirection(items)).isEqualTo(OrderPaymentRedirection("uneurl", items))
     }

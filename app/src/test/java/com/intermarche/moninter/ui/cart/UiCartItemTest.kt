@@ -6,7 +6,7 @@ import android.text.style.StrikethroughSpan
 import com.google.common.truth.Truth
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
-import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Discount
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.utils.given
@@ -28,24 +28,24 @@ class UiCartItemTest {
     private val productData = ProductData()
     private val resources = AndroidResources(RuntimeEnvironment.application)
 
-    private val shoppingCartItem = ShoppingCart.Item.create(productData.domain.product, 5, productData.domain.product.isSubstitutable)
+    private val shoppingCartItem = Item(productData.domain.product, 5, productData.domain.product.isSubstitutable)
 
     private val currency = Currency.getInstance("EUR")
 
     @Test
     fun should_format_price() {
         //given
-        val item = shoppingCartItem.copy(price = 35.29)
+        val item = shoppingCartItem.copy()
         //when
         val decoratePrice = item.decoratePrice(resources, Locale.FRANCE, currency)
         //then
-        Truth.assertThat(decoratePrice.toString()).isEqualTo("35,29 €")
+        Truth.assertThat(decoratePrice.toString()).isEqualTo("37,15 €")
     }
 
     @Test
     fun should_apply_size_span_to_integer_portion_of_price() {
         //given
-        val item = shoppingCartItem.copy(product = productData.domain.product, price = 35.29)
+        val item = shoppingCartItem.copy(product = productData.domain.product)
         val decimalSeparatorIndex = 2
         //when
         val decoratePrice = item.decoratePrice(resources, Locale.FRANCE, currency)
@@ -57,7 +57,7 @@ class UiCartItemTest {
     @Test
     fun should_not_apply_size_span_to_fraction_portion_of_price() {
         //given
-        val item = shoppingCartItem.copy(product = shoppingCartItem.product, price = 35.29)
+        val item = shoppingCartItem.copy(product = shoppingCartItem.product)
         val decimalSeparatorIndex = 2
         //when
         val decoratePrice = item.decoratePrice(resources, Locale.FRANCE, currency)

@@ -24,7 +24,7 @@ class ShoppingCartApiTest {
         data = Data()
         mockServer = MockServer().apply { start() }
         httpApiFactory = HttpApiFactory(mockServer.baseUrl)
-        api = httpApiFactory.createHttpAPi<ShoppingCartApi>()
+        api = httpApiFactory.createHttpAPi()
     }
 
     @After

@@ -5,9 +5,8 @@ import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.data.network.NetworkUnavailableException
 import com.intermarche.moninter.domain.NetworkInfo
 import com.intermarche.moninter.domain.NetworkInfoStream
-import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.cart.add
+import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
@@ -20,13 +19,12 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
-import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
-import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.shared.views.product.filter.clone
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.inOrder
+import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.once
 import io.reactivex.Observable
 import io.reactivex.Single
@@ -75,7 +73,8 @@ class SearchViewModelTest {
     fun before() {
         ItmSchedulers.initForTests()
         MockitoAnnotations.initMocks(SearchViewModelTest::class.java)
-        shoppingCart = MemoryShoppingCart(listOf())
+        shoppingCart = mock()
+        givenCart(emptyList())
         given(storesManager.getStoreOrError()).willReturn(Single.just(storeData.domain.store.copy(id = "pdvId")))
         resources = AndroidResources(RuntimeEnvironment.application)
         searchViewModel = SearchViewModel(networkInfoStream,
@@ -278,36 +277,6 @@ class SearchViewModelTest {
                 .assertValueAt(3) { it.asError().throwable.let { it is NetworkUnavailableException && it.message == "message" } }
     }
 
-    @Test
-    fun should_observe_shopping_cart_change_when_add_product() {
-        // Given
-        val product = productData.domain.product
-        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(storeData.domain.store)))
-        val observer = searchViewModel.observeShoppingCart().test()
-        // When
-        shoppingCart.add(product.copy(ean13 = "1"))
-        shoppingCart.add(product.copy(ean13 = "2"))
-        // Then
-        observer.assertValueCount(3)
-                .assertValueAt(1) { infos -> infos is ToolbarShoppingCartSummary.Model.FilledCart }
-                .assertValueAt(2) { infos -> infos is ToolbarShoppingCartSummary.Model.FilledCart }
-    }
-
-
-    @Test
-    fun should_observe_shopping_cart_change_when_remove_product() {
-        // Given
-        val product = productData.domain.product
-        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(storeData.domain.store)))
-        val observer = searchViewModel.observeShoppingCart().test()
-        // When
-        shoppingCart.add(product)
-        shoppingCart.delete(product)
-        // Then
-        observer.assertValueCount(3)
-        observer.assertValueAt(1) { infos -> infos is ToolbarShoppingCartSummary.Model.FilledCart }
-        observer.assertValueAt(2) { infos -> infos is ToolbarShoppingCartSummary.Model.EmptyCart }
-    }
 
     @Test
     fun should_observe_network_even_when_stream_do_not_complete() {
@@ -512,4 +481,10 @@ class SearchViewModelTest {
                                                conditioning = "Conditionning" + "${random.nextInt(100)}",
                                                initialPrice = random.nextDouble())
     }
+
+    private fun givenCart(items: List<Item>) {
+        given(shoppingCart.getItems()).willReturn(items)
+        given(shoppingCart.observeItems()).willReturn(Observable.create { it.onNext(items) })
+    }
+
 }

@@ -63,12 +63,12 @@ class Data {
                 )
         )
 
-        val itemsWithCumbersome = listOf(ShoppingCart.Item(product = product.copy(ean13 = "1", isCumbersome = false), price = 10.0, quantityIncrementCount = 3, acceptsSubstitution = product.isSubstitutable),
-                                         ShoppingCart.Item(product = product.copy(ean13 = "2", isCumbersome = true), price = 10.0, quantityIncrementCount = 2, acceptsSubstitution = product.isSubstitutable),
-                                         ShoppingCart.Item(product = product.copy(ean13 = "3", isCumbersome = false), price = 10.0, quantityIncrementCount = 4, acceptsSubstitution = product.isSubstitutable))
-        val itemsWithoutCumbersome = listOf(ShoppingCart.Item(product = product.copy(ean13 = "1", isCumbersome = false), price = 10.0, quantityIncrementCount = 3, acceptsSubstitution = product.isSubstitutable),
-                                            ShoppingCart.Item(product = product.copy(ean13 = "2", isCumbersome = false), price = 10.0, quantityIncrementCount = 2, acceptsSubstitution = product.isSubstitutable),
-                                            ShoppingCart.Item(product = product.copy(ean13 = "3", isCumbersome = false), price = 10.0, quantityIncrementCount = 4, acceptsSubstitution = product.isSubstitutable))
+        val itemsWithCumbersome = listOf(ShoppingCart.Item(product = product.copy(ean13 = "1", isCumbersome = false), quantityIncrementCount = 3, acceptsSubstitution = product.isSubstitutable),
+                                         ShoppingCart.Item(product = product.copy(ean13 = "2", isCumbersome = true), quantityIncrementCount = 2, acceptsSubstitution = product.isSubstitutable),
+                                         ShoppingCart.Item(product = product.copy(ean13 = "3", isCumbersome = false), quantityIncrementCount = 4, acceptsSubstitution = product.isSubstitutable))
+        val itemsWithoutCumbersome = listOf(ShoppingCart.Item(product = product.copy(ean13 = "1", isCumbersome = false), quantityIncrementCount = 3, acceptsSubstitution = product.isSubstitutable),
+                                            ShoppingCart.Item(product = product.copy(ean13 = "2", isCumbersome = false), quantityIncrementCount = 2, acceptsSubstitution = product.isSubstitutable),
+                                            ShoppingCart.Item(product = product.copy(ean13 = "3", isCumbersome = false), quantityIncrementCount = 4, acceptsSubstitution = product.isSubstitutable))
     }
 
 }

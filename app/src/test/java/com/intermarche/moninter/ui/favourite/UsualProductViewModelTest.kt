@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.favourite
 
-import androidx.databinding.ObservableBoolean
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.product.Product
@@ -38,7 +37,7 @@ class UsualProductViewModelTest {
         MockitoAnnotations.initMocks(this)
         viewModel = UsualProductViewModel(cellModel = productCellModel,
                                           listener = listener,
-                                          isExpanded = ObservableBoolean(false))
+                                          expandedViews = mutableSetOf())
 
     }
 
@@ -49,7 +48,7 @@ class UsualProductViewModelTest {
         //when
         viewModel = UsualProductViewModel(cellModel = productCellModel,
                                           listener = listener,
-                                          isExpanded = ObservableBoolean(false))
+                                          expandedViews = mutableSetOf())
         //then
         assertThat(viewModel.isProductInCart.get()).isTrue()
     }
@@ -58,10 +57,11 @@ class UsualProductViewModelTest {
     fun should_product_not_be_in_cart() {
         //given
         val productCellModel = productCellModel.copy(quantity = 0)
+
         //when
         viewModel = UsualProductViewModel(cellModel = productCellModel,
                                           listener = listener,
-                                          isExpanded = ObservableBoolean(false))
+                                          expandedViews = mutableSetOf())
         //then
         assertThat(viewModel.isProductInCart.get()).isFalse()
     }
@@ -69,12 +69,12 @@ class UsualProductViewModelTest {
     @Test
     fun should_benefit_description_be_visible_when_present_and_expanded() {
         //given
-        val isExpandedTrue = ObservableBoolean(true)
         val productCellModel = productCellModel.copy(benefitDescription = "description")
+
         //when
         viewModel = UsualProductViewModel(cellModel = productCellModel,
                                           listener = listener,
-                                          isExpanded = isExpandedTrue)
+                                          expandedViews = mutableSetOf(productCellModel.product.ean13))
         //then
         assertThat(viewModel.isBenefitDescriptionVisible.get()).isTrue()
     }
@@ -83,11 +83,11 @@ class UsualProductViewModelTest {
     fun should_benefit_description_be_invisible_when_present_and_collapsed() {
         //given
         val productCellModel = productCellModel.copy(benefitDescription = "description")
-        val isExpandedFalse = ObservableBoolean(false)
+
         //when
         viewModel = UsualProductViewModel(cellModel = productCellModel,
                                           listener = listener,
-                                          isExpanded = isExpandedFalse)
+                                          expandedViews = mutableSetOf())
         //then
         assertThat(viewModel.isBenefitDescriptionVisible.get()).isFalse()
     }
@@ -96,11 +96,11 @@ class UsualProductViewModelTest {
     fun should_benefit_description_be_invisible_when_not_present_and_collapsed() {
         //given
         val productCellModel = productCellModel.copy(benefitDescription = null)
-        val isExpandedFalse = ObservableBoolean(false)
+
         //when
         viewModel = UsualProductViewModel(cellModel = productCellModel,
                                           listener = listener,
-                                          isExpanded = isExpandedFalse)
+                                          expandedViews = mutableSetOf())
         //then
         assertThat(viewModel.isBenefitDescriptionVisible.get()).isFalse()
     }
@@ -109,11 +109,11 @@ class UsualProductViewModelTest {
     fun should_benefit_description_be_invisible_when_empty_and_expanded() {
         //given
         val productCellModel = productCellModel.copy(benefitDescription = "")
-        val isExpandedTrue = ObservableBoolean(true)
+
         //when
         viewModel = UsualProductViewModel(cellModel = productCellModel,
                                           listener = listener,
-                                          isExpanded = isExpandedTrue)
+                                          expandedViews = mutableSetOf(productCellModel.product.ean13))
         //then
         assertThat(viewModel.isBenefitDescriptionVisible.get()).isFalse()
     }
@@ -122,11 +122,11 @@ class UsualProductViewModelTest {
     fun should_benefit_description_be_invisible_when_null_and_expanded() {
         //given
         val productCellModel = productCellModel.copy(benefitDescription = null)
-        val isExpandedTrue = ObservableBoolean(true)
+
         //when
         viewModel = UsualProductViewModel(cellModel = productCellModel,
                                           listener = listener,
-                                          isExpanded = isExpandedTrue)
+                                          expandedViews = mutableSetOf(productCellModel.product.ean13))
         //then
         assertThat(viewModel.isBenefitDescriptionVisible.get()).isFalse()
     }
@@ -135,11 +135,11 @@ class UsualProductViewModelTest {
     fun should_benefit_description_be_invisible_when_blank_and_expanded() {
         //given
         val productCellModel = productCellModel.copy(benefitDescription = "    ")
-        val isExpandedTrue = ObservableBoolean(true)
+
         //when
         viewModel = UsualProductViewModel(cellModel = productCellModel,
                                           listener = listener,
-                                          isExpanded = isExpandedTrue)
+                                          expandedViews = mutableSetOf(productCellModel.product.ean13))
         //then
         assertThat(viewModel.isBenefitDescriptionVisible.get()).isFalse()
     }
@@ -151,7 +151,7 @@ class UsualProductViewModelTest {
         //when
         viewModel = UsualProductViewModel(cellModel = productCellModel,
                                           listener = listener,
-                                          isExpanded = ObservableBoolean(true))
+                                          expandedViews = mutableSetOf(productCellModel.product.ean13))
         //then
         assertThat(viewModel.hasVolume).isTrue()
     }
@@ -163,7 +163,7 @@ class UsualProductViewModelTest {
         //when
         viewModel = UsualProductViewModel(cellModel = productCellModel,
                                           listener = listener,
-                                          isExpanded = ObservableBoolean(true))
+                                          expandedViews = mutableSetOf(productCellModel.product.ean13))
         //then
         assertThat(viewModel.hasVolume).isFalse()
     }
@@ -173,7 +173,7 @@ class UsualProductViewModelTest {
         //given
         viewModel = UsualProductViewModel(cellModel = productCellModel,
                                           listener = listener,
-                                          isExpanded = ObservableBoolean(false))
+                                          expandedViews = mutableSetOf())
         //when
         viewModel.onShoppingCartClick()
         //then
@@ -185,7 +185,7 @@ class UsualProductViewModelTest {
         //given
         viewModel = UsualProductViewModel(cellModel = productCellModel,
                                           listener = listener,
-                                          isExpanded = ObservableBoolean(false))
+                                          expandedViews = mutableSetOf())
         //when
         viewModel.onShoppingCartQuantityClick()
         //then
@@ -197,7 +197,7 @@ class UsualProductViewModelTest {
         //given
         viewModel = UsualProductViewModel(cellModel = productCellModel,
                                           listener = listener,
-                                          isExpanded = ObservableBoolean(false))
+                                          expandedViews = mutableSetOf())
         //when
         viewModel.onQuickViewOpen(mock())
         //then
@@ -209,7 +209,7 @@ class UsualProductViewModelTest {
         //given
         viewModel = UsualProductViewModel(cellModel = productCellModel,
                                           listener = listener,
-                                          isExpanded = ObservableBoolean(false))
+                                          expandedViews = mutableSetOf())
         //when
         viewModel.onQuickViewClose()
         //then
@@ -222,7 +222,7 @@ class UsualProductViewModelTest {
         val productCellModel = productCellModel.copy(benefitDescription = "description")
         viewModel = UsualProductViewModel(cellModel = productCellModel,
                                           listener = listener,
-                                          isExpanded = ObservableBoolean(false))
+                                          expandedViews = mutableSetOf())
         //when
         viewModel.onQuickViewOpen(mock())
         //then
@@ -235,7 +235,7 @@ class UsualProductViewModelTest {
         val productCellModel = productCellModel.copy(benefitDescription = "")
         viewModel = UsualProductViewModel(cellModel = productCellModel,
                                           listener = listener,
-                                          isExpanded = ObservableBoolean(false))
+                                          expandedViews = mutableSetOf())
         //when
         viewModel.onQuickViewOpen(mock())
         //then
@@ -247,7 +247,7 @@ class UsualProductViewModelTest {
         //given
         viewModel = UsualProductViewModel(cellModel = productCellModel,
                                           listener = listener,
-                                          isExpanded = ObservableBoolean(false))
+                                          expandedViews = mutableSetOf())
         //when
         viewModel.onQuickViewClose()
         //then
@@ -259,11 +259,11 @@ class UsualProductViewModelTest {
         //given
         viewModel = UsualProductViewModel(cellModel = productCellModel,
                                           listener = listener,
-                                          isExpanded = ObservableBoolean(false))
+                                          expandedViews = mutableSetOf())
         //when
         viewModel.onQuickViewOpen(mock())
         //then
-        assertThat(viewModel.isExpanded.get()).isTrue()
+        assertThat(viewModel.isExpanded).isTrue()
     }
 
     @Test
@@ -271,11 +271,11 @@ class UsualProductViewModelTest {
         //given
         viewModel = UsualProductViewModel(cellModel = productCellModel,
                                           listener = listener,
-                                          isExpanded = ObservableBoolean(false))
+                                          expandedViews = mutableSetOf())
         //when
         viewModel.onQuickViewClose()
         //then
-        assertThat(viewModel.isExpanded.get()).isFalse()
+        assertThat(viewModel.isExpanded).isFalse()
     }
 
     @Test
@@ -283,13 +283,13 @@ class UsualProductViewModelTest {
         // Given
         viewModel = UsualProductViewModel(cellModel = productCellModel,
                                           listener = listener,
-                                          isExpanded = ObservableBoolean(false))
+                                          expandedViews = mutableSetOf())
         //when
         viewModel.onQuickViewOpen(mock<ProductCellLayout>())
         viewModel.onQuickViewOpen(mock<ProductCellLayout>())
 
         //then
-        assertThat(viewModel.isExpanded.get()).isTrue()
+        assertThat(viewModel.isExpanded).isTrue()
         verify(listener, once()).onQuickViewOpen(any())
         verify(listener, once()).onShowDetails(any(), any())
     }
@@ -300,7 +300,7 @@ class UsualProductViewModelTest {
         //given
         viewModel = UsualProductViewModel(cellModel = productCellModel,
                                           listener = listener,
-                                          isExpanded = ObservableBoolean(true))
+                                          expandedViews = mutableSetOf(productCellModel.product.ean13))
         //when
         viewModel.onQuickViewOpen(mock<ProductCellLayout>())
 
@@ -308,7 +308,7 @@ class UsualProductViewModelTest {
         assertThat(viewModel.urlPicto1).isEqualTo("")
         assertThat(viewModel.urlPicto2).isEqualTo("")
         assertThat(viewModel.urlPicto3).isEqualTo("")
-        assertThat(viewModel.hasPictogramsShown.get()).isEqualTo(false)
+        assertThat(viewModel.hasPictogramsShown).isEqualTo(false)
     }
 
     //Test if url are filled
@@ -317,7 +317,7 @@ class UsualProductViewModelTest {
         //given
         viewModel = UsualProductViewModel(cellModel = productCellModel,
                                           listener = listener,
-                                          isExpanded = ObservableBoolean(false))
+                                          expandedViews = mutableSetOf())
         //when
         viewModel.onQuickViewClose(mock<ProductCellLayout>())
 
@@ -325,7 +325,7 @@ class UsualProductViewModelTest {
         assertThat(viewModel.urlPicto1).isEqualTo("")
         assertThat(viewModel.urlPicto2).isEqualTo("")
         assertThat(viewModel.urlPicto3).isEqualTo("")
-        assertThat(viewModel.hasPictogramsShown.get()).isEqualTo(false)
+        assertThat(viewModel.hasPictogramsShown).isEqualTo(false)
     }
 
     @Test
@@ -339,7 +339,7 @@ class UsualProductViewModelTest {
 
         viewModel = UsualProductViewModel(cellModel = productCellModelWithQuality,
                                           listener = listener,
-                                          isExpanded = ObservableBoolean(true))
+                                          expandedViews = mutableSetOf(productWithPictoQuality.ean13))
 
         //when
         viewModel.onQuickViewOpen(mock<ProductCellLayout>())
@@ -349,7 +349,7 @@ class UsualProductViewModelTest {
         assertThat(viewModel.urlPicto1).isNotEqualTo(notQualityPictogram.imageUrl)
         assertThat(viewModel.urlPicto2).isEqualTo("")
         assertThat(viewModel.urlPicto3).isEqualTo("")
-        assertThat(viewModel.hasPictogramsShown.get()).isEqualTo(true)
+        assertThat(viewModel.hasPictogramsShown).isEqualTo(true)
     }
 
     @Test
@@ -363,7 +363,7 @@ class UsualProductViewModelTest {
 
         viewModel = UsualProductViewModel(cellModel = productCellModelWithQuality,
                                           listener = listener,
-                                          isExpanded = ObservableBoolean(false))
+                                          expandedViews = mutableSetOf())
 
         //when
         viewModel.onQuickViewClose(mock<ProductCellLayout>())
@@ -373,7 +373,7 @@ class UsualProductViewModelTest {
         assertThat(viewModel.urlPicto1).isNotEqualTo(notQualityPictogram.imageUrl)
         assertThat(viewModel.urlPicto2).isEqualTo("")
         assertThat(viewModel.urlPicto3).isEqualTo("")
-        assertThat(viewModel.hasPictogramsShown.get()).isEqualTo(false)
+        assertThat(viewModel.hasPictogramsShown).isEqualTo(false)
     }
 
     @Test
@@ -389,7 +389,7 @@ class UsualProductViewModelTest {
 
         viewModel = UsualProductViewModel(cellModel = productCellModelWithQuality,
                                           listener = listener,
-                                          isExpanded = ObservableBoolean(true))
+                                          expandedViews = mutableSetOf(productWithPictoQuality.ean13))
 
         //when
 
@@ -416,7 +416,7 @@ class UsualProductViewModelTest {
 
         viewModel = UsualProductViewModel(cellModel = productCellModelWithQuality,
                                           listener = listener,
-                                          isExpanded = ObservableBoolean(true))
+                                          expandedViews = mutableSetOf(productWithPictoQuality.ean13))
 
         //when
 
@@ -442,7 +442,7 @@ class UsualProductViewModelTest {
 
         viewModel = UsualProductViewModel(cellModel = productCellModelWithQuality,
                                           listener = listener,
-                                          isExpanded = ObservableBoolean(true))
+                                          expandedViews = mutableSetOf(productWithPictoQuality.ean13))
 
         //when
 

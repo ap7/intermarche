@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.product.universes
 
 import com.intermarche.moninter.app.TestApplication
-import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.add
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
@@ -45,22 +44,8 @@ class ProductUniversesViewModelTest {
         storeData = storeData()
         useCase = mock()
         storesManager = mock()
-        shoppingCart = MemoryShoppingCart(listOf())
+        shoppingCart = mock()
         viewModel = ProductUniversesViewModel(useCase, storesManager, shoppingCart)
-    }
-
-    @Test
-    fun should_observe_shopping_cart() {
-        // Given
-        val product = productData.domain.product
-        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(storeData.domain.store.copy(eCommerceServices = listOf(mock())))))
-        val observer = viewModel.observeShoppingCart().test()
-        // When
-        shoppingCart.add(product)
-        // Then
-        observer.assertNotComplete()
-                .assertValueCount(2)
-                .assertNoErrors()
     }
 
     @Test

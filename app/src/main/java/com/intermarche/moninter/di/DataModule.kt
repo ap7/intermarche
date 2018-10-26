@@ -1,10 +1,13 @@
 package com.intermarche.moninter.di
 
 import android.app.Application
+import android.content.Context
 import androidx.room.Room
 import com.google.gson.Gson
+import com.intermarche.moninter.data.AppLifecycleRouter
 import com.intermarche.moninter.data.BuildConfig
 import com.intermarche.moninter.data.DataProductCategoryRepository
+import com.intermarche.moninter.data.ItmUserSession
 import com.intermarche.moninter.data.analytics.TagContext
 import com.intermarche.moninter.data.analytics.TagLooper
 import com.intermarche.moninter.data.analytics.TagManager
@@ -18,8 +21,14 @@ import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.cache.InMemoryCache
 import com.intermarche.moninter.data.cache.LRUPersistentCache
 import com.intermarche.moninter.data.cache.TTL
+import com.intermarche.moninter.data.cart.LocalShoppingCart
+import com.intermarche.moninter.data.cart.LocalShoppingCartDao
+import com.intermarche.moninter.data.cart.LocalShoppingCartRepository
+import com.intermarche.moninter.data.cart.ProductToDatabaseEntityConverter
+import com.intermarche.moninter.data.cart.ShoppingCartItemsDao
+import com.intermarche.moninter.data.cart.ShoppingCartSyncer
+import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.local.MonInterDatabase
-import com.intermarche.moninter.data.local.cart.ReactivePersistedShoppingCartEventRepository
 import com.intermarche.moninter.data.local.config.LocalConfigRepository
 import com.intermarche.moninter.data.local.product.ProductLocalSharedPreferences
 import com.intermarche.moninter.data.local.product.category.LocalProductCategoryRepository
@@ -27,9 +36,13 @@ import com.intermarche.moninter.data.local.sqlite.Transaction
 import com.intermarche.moninter.data.local.sqlite.provideSQLiteMigrations
 import com.intermarche.moninter.data.local.sqlite.toRoomMigration
 import com.intermarche.moninter.data.local.store.user.SharedPrefUserLocalStoreRepository
+import com.intermarche.moninter.data.network.account.NetworkSyncAccountService
 import com.intermarche.moninter.data.network.account.newsletter.LocalNewsletterOptionsStorage
 import com.intermarche.moninter.data.network.account.newsletter.NetworkNewsletterService
 import com.intermarche.moninter.data.network.account.newsletter.NewsletterApi
+import com.intermarche.moninter.data.network.cart.ShoppingCartApi
+import com.intermarche.moninter.data.network.checkout.CheckoutApi
+import com.intermarche.moninter.data.network.checkout.NetworkDeliveryMethodsRepository
 import com.intermarche.moninter.data.network.discount.DiscountCodeApi
 import com.intermarche.moninter.data.network.discount.NetworkDiscountCodeRepository
 import com.intermarche.moninter.data.network.loyalty.LoyaltyApi
@@ -53,11 +66,17 @@ import com.intermarche.moninter.data.network.store.prospectus.NetworkProspectusR
 import com.intermarche.moninter.data.network.store.prospectus.ProspectusApi
 import com.intermarche.moninter.data.network.versioning.AppVersioningApi
 import com.intermarche.moninter.data.network.versioning.NetworkAppVersioningRepository
+import com.intermarche.moninter.data.order.PlaceOrderService
+import com.intermarche.moninter.data.util.buildGson
+import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.NewsletterService
-import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository
+import com.intermarche.moninter.domain.account.SyncAccountService
+import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
+import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
@@ -93,6 +112,34 @@ import javax.inject.Singleton
 
 @Module
 class DataModule {
+
+    @Provides
+    @Singleton
+    fun provideLifecycleSyncer(): AppLifecycleSyncer = AppLifecycleRouter()
+
+    @Provides
+    fun provideItmConnectService(onlinePreferences: OnlinePreferences,
+                                 gson: Gson,
+                                 cartSyncer: ShoppingCartSyncer,
+                                 accountService: AccountService,
+                                 authStateManager: AuthStateManager): SyncAccountService {
+
+        return NetworkSyncAccountService(accountService = accountService,
+                                         onlinePreferences = onlinePreferences,
+                                         gson = gson,
+                                         authStateManager = authStateManager,
+                                         cartSyncer = cartSyncer)
+    }
+
+    @Provides
+    @Singleton
+    fun provideGson(): Gson = buildGson()
+
+    @Provides
+    @Singleton
+    fun provideUserSession(onlinePreferences: OnlinePreferences, authStateManager: AuthStateManager, shoppingCart: ShoppingCart): UserSession {
+        return ItmUserSession(onlinePreferences, authStateManager, shoppingCart)
+    }
 
     @Provides
     @Singleton
@@ -141,10 +188,49 @@ class DataModule {
         return DataProductCategoryRepository(networkProductCategoryRepository, localProductCategoryRepository)
     }
 
+
     @Provides
     @Singleton
-    fun provideShoppingCartEventRepository(db: MonInterDatabase): ShoppingCartEventRepository {
-        return ReactivePersistedShoppingCartEventRepository(db.shoppingCartEventDao())
+    fun provideShoppingCart(localShoppingCartRepository: LocalShoppingCartRepository,
+                            shoppingCartSyncer: ShoppingCartSyncer): ShoppingCart {
+        return LocalShoppingCart(localShoppingCartRepository, shoppingCartSyncer)
+    }
+
+    @Provides
+    @Singleton
+    fun provideProductToDatabaseEntityConverter(gson: Gson): ProductToDatabaseEntityConverter {
+        return ProductToDatabaseEntityConverter(gson)
+    }
+
+    @Provides
+    @Singleton
+    fun provideLocalShoppingCartRepository(localShoppingCartDao: LocalShoppingCartDao, converter: ProductToDatabaseEntityConverter): LocalShoppingCartRepository {
+        return LocalShoppingCartRepository(localShoppingCartDao, converter)
+    }
+
+    @Provides
+    @Singleton
+    fun provideDeliveryMethodsRepository(checkoutApi: CheckoutApi, localShoppingCartRepository: LocalShoppingCartRepository): DeliveryMethodsRepository {
+        return NetworkDeliveryMethodsRepository(checkoutApi, localShoppingCartRepository)
+    }
+
+    @Provides
+    @Singleton
+    fun provideLocalShoppingCartDao(shoppingcartItemsDao: ShoppingCartItemsDao, context: Context): LocalShoppingCartDao {
+        return LocalShoppingCartDao(shoppingcartItemsDao, context)
+    }
+
+    @Provides
+    @Singleton
+    fun provideShoppingCartItemsDao(monInterDatabase: MonInterDatabase): ShoppingCartItemsDao {
+        return monInterDatabase.shoppingCartItemsDao()
+    }
+
+
+    @Provides
+    @Singleton
+    fun provideShoppingCartSyncer(localShoppingRepository: LocalShoppingCartRepository, shoppingCartApi: ShoppingCartApi, networkInfoStream: NetworkInfoStream, onlinePreferences: OnlinePreferences): ShoppingCartSyncer {
+        return ShoppingCartSyncer(localShoppingRepository, shoppingCartApi, networkInfoStream, onlinePreferences)
     }
 
     @Provides
@@ -359,4 +445,8 @@ class DataModule {
     @Provides
     fun provideTagManager(tagLooper: TagLooper, atTagManager: AtTagManager, batchTagManager: BatchTagManager, dynatraceTagManager: DynatraceTagManager) = TagManager(tagLooper, batchTagManager, atTagManager, dynatraceTagManager)
 
+
+    @Provides
+    @Singleton
+    fun providePlaceOrderService(shoppingCartRepository: LocalShoppingCartRepository, checkoutApi: CheckoutApi) = PlaceOrderService(shoppingCartRepository, checkoutApi)
 }

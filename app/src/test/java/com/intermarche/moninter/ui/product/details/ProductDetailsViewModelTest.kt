@@ -1,10 +1,8 @@
 package com.intermarche.moninter.ui.product.details
 
 import com.google.common.truth.Truth.assertThat
-import com.intermarche.moninter.domain.cart.ObservableShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
-import com.intermarche.moninter.domain.cart.ShoppingCartModel
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
@@ -35,19 +33,19 @@ import org.mockito.junit.MockitoJUnitRunner
 @RunWith(MockitoJUnitRunner::class)
 class ProductDetailsViewModelTest {
 
-    @Mock private lateinit var shoppingCart: ObservableShoppingCart
+    @Mock private lateinit var shoppingCart: ShoppingCart
     @Mock private lateinit var productDetailsInteractor: GetProductDetailsInteractor
     @Mock private lateinit var storesManager: UserStoresManager
 
     private val product = Data.Domain().product
     private val productDetails = Data.Domain().productDetails
 
-    private val mockCartObservable = BehaviorSubject.create<ShoppingCartModel>()
+    private val mockCartObservable = BehaviorSubject.create<Collection<Item>>()
 
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
-        given(shoppingCart.observe()).willReturn(mockCartObservable)
+        given(shoppingCart.observeItems()).willReturn(mockCartObservable)
         given(productDetailsInteractor.get(any())).willReturn(Single.error(RuntimeException("test error")))
     }
 
@@ -77,7 +75,7 @@ class ProductDetailsViewModelTest {
         // Given
         val viewModel = viewModel()
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = listOf(ECommerceService(DRIVE))))))
-        given(shoppingCart.observe()).willReturn(Observable.just(shoppingCart()))
+        given(shoppingCart.observeItems()).willReturn(Observable.just(shoppingCart()))
         val listener = mock<Listener>()
         viewModel.listener = listener
 
@@ -136,7 +134,7 @@ class ProductDetailsViewModelTest {
     fun should_item_be_in_cart_when_it_was_added() {
         // Given
         val viewModel = viewModel()
-        val newCart = shoppingCart(items = listOf(ShoppingCart.Item(product, 12.0, 1, product.isSubstitutable)))
+        val newCart = shoppingCart(items = listOf(ShoppingCart.Item(product, 1, product.isSubstitutable)))
 
         // When
         mockCartObservable.onNext(newCart)
@@ -151,7 +149,7 @@ class ProductDetailsViewModelTest {
     fun should_item_not_be_in_cart_when_it_is_absent() {
         // Given
         val viewModel = viewModel()
-        val newCart = shoppingCart(items = listOf(ShoppingCart.Item(product.copy(ean13 = "somethingElse"), 12.0, 1, product.isSubstitutable)))
+        val newCart = shoppingCart(items = listOf(ShoppingCart.Item(product.copy(ean13 = "somethingElse"), 1, product.isSubstitutable)))
 
         // When
         mockCartObservable.onNext(newCart)
@@ -241,10 +239,5 @@ class ProductDetailsViewModelTest {
     /* ****************************************
      * Helpers
      * ****************************************/
-    private fun shoppingCart(price: Double = 12.0,
-                             itemCount: Int = 5,
-                             items: List<Item> = emptyList(),
-                             totalBenefit: Double? = null,
-                             hasProductChanged: Boolean = false) =
-            ShoppingCartModel(price, itemCount, items, totalBenefit, totalBenefit, hasProductChanged)
+    private fun shoppingCart(items: List<Item> = emptyList()) = items
 }

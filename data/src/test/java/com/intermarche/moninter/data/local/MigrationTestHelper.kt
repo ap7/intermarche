@@ -79,10 +79,10 @@ class MigrationHelper(private val dbName: String) : ExternalResource() {
                     "SELECT name FROM sqlite_master WHERE type='table'" +
                             " AND name NOT IN('${Room.MASTER_TABLE_NAME}', 'android_metadata', 'sqlite_sequence')").use {
 
-                it.forEach {
-                    val tableName = it.getString("name")
+                it.forEach { rs ->
+                    val tableName = rs.getString("name")
                     if (!tables.containsKey(tableName)) {
-                        throw IllegalStateException("Migration failed. Unexpected table " + tableName)
+                        throw IllegalStateException("Migration failed. Unexpected table $tableName")
                     }
                 }
             }

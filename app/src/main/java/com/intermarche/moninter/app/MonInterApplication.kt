@@ -14,6 +14,7 @@ import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
 import com.intermarche.moninter.data.analytics.TagManager
+import com.intermarche.moninter.data.cart.ShoppingCartSyncer
 import com.intermarche.moninter.di.DaggerComponentInjector
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.analytics.TagTasks
@@ -61,6 +62,7 @@ class MonInterApplication : BuildTypeApplication() {
         @Inject lateinit var productCategoryRefreshStrategy: ProductCategoryRefreshStrategy
         @Inject lateinit var tagManager: TagManager
         @Inject lateinit var tagTasks: TagTasks
+        @Inject lateinit var cartSyncer: ShoppingCartSyncer
         @Inject @JvmField var dynatraceEnvConfig: DynatraceEnvConfig? = null
 
         init {
@@ -73,6 +75,7 @@ class MonInterApplication : BuildTypeApplication() {
             registerActivityLifecycleCallbacks(BatchActivityLifecycleHelper())
             initDynatrace()
             tagTasks.init()
+            cartSyncer.initialize()
         }
 
         @Suppress("ConstantConditionIf")
@@ -103,6 +106,7 @@ class MonInterApplication : BuildTypeApplication() {
         fun tearDown() {
             tagTasks.tearDown()
             productCategoryRefreshStrategy.tearDown()
+            cartSyncer.terminate()
         }
     }
 

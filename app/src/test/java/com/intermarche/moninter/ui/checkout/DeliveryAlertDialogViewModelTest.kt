@@ -17,7 +17,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.threeten.bp.ZonedDateTime
-import java.util.*
+import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class)
@@ -92,7 +92,7 @@ class DeliveryAlertDialogViewModelTest {
 
     private fun getShoppingCartItems(size: Int, product: Product = Data().domain.product): List<ShoppingCart.Item> =
             mutableListOf<ShoppingCart.Item>().apply {
-                for (i in 1..size) add(ShoppingCart.Item(product, 10.0, 1, product.isSubstitutable))
+                for (i in 1..size) add(ShoppingCart.Item(product, 1, product.isSubstitutable))
             }
 
     private val start = ZonedDateTime.now().withDayOfYear(1)

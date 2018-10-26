@@ -8,9 +8,9 @@ import com.intermarche.moninter.core.decoratePriceBeforeDiscount
 import com.intermarche.moninter.core.getQuantityLabel
 import com.intermarche.moninter.core.toPricePerUnitLabel
 import com.intermarche.moninter.core.toVolumeLabel
+import com.intermarche.moninter.domain.cart.PreOrderStatus
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
-import com.intermarche.moninter.domain.cart.ShoppingCartModel
 import com.intermarche.moninter.domain.cart.substitutables
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.benefit
@@ -28,7 +28,6 @@ import com.intermarche.moninter.core.currency as defaultCurrency
 data class UiCart(val price: String,
                   val itemCount: String,
                   val items: Collection<UiCartItem>,
-                  val benefits: UiCartBenefits?,
                   val uiSubstitution: UiSubstitution?)
 
 data class UiCartItem(val cartItem: Item,
@@ -67,27 +66,27 @@ data class UiSubstitution(val isAccepted: Boolean, val substitutableCount: Int) 
 /*      Mapping      */
 /* ***************** */
 
-fun ShoppingCartModel.toUiCart(locale: Locale,
-                               currency: Currency,
-                               resources: AndroidResources,
-                               userHasLoyaltyCard: Boolean,
-                               isUserSignedIn: Boolean): UiCart {
+fun ShoppingCart.toUiCart(locale: Locale,
+                          currency: Currency,
+                          resources: AndroidResources,
+                          userHasLoyaltyCard: Boolean,
+                          isUserSignedIn: Boolean): UiCart {
+    val products = getItems()
     val hasASubstitutableItem = products.substitutables.any { it.acceptsSubstitution }
     val uiSubstitution = if (isUserSignedIn) UiSubstitution(hasASubstitutableItem,
                                                             products.substitutables.count { it.acceptsSubstitution }
     ) else null
-    return UiCart(price = PriceFormatter.format(locale, currency, price),
-                  itemCount = resources.getPluralString(R.plurals.shopping_cart_item_count, itemCount, itemCount),
+    return UiCart(price = PriceFormatter.format(locale, currency, totalPrice),
+                  itemCount = resources.getPluralString(R.plurals.shopping_cart_item_count, countUnique, countUnique),
                   items = products.map { it.toUiCartItem(locale, currency, resources) },
-                  benefits = toUiCartBenefits(locale, currency, userHasLoyaltyCard),
                   uiSubstitution = uiSubstitution)
 }
 
 
-fun ShoppingCartModel.toUiCartBenefits(locale: Locale,
-                                       currency: Currency,
-                                       userHasLoyalTyCard: Boolean) = if (totalDiscount == null && totalLoyaltyCardBenefit == null) null
-else UiCartBenefits(totalLoyaltyCardBenefit = totalLoyaltyCardBenefit?.let { PriceFormatter.format(locale, currency, it, round = true) },
+fun PreOrderStatus.toUiCartBenefits(locale: Locale,
+                                  currency: Currency,
+                                  userHasLoyalTyCard: Boolean) = if (totalDiscount == null && totalLoyaltyBenefit == null) null
+else UiCartBenefits(totalLoyaltyCardBenefit = totalLoyaltyBenefit?.let { PriceFormatter.format(locale, currency, it, round = true) },
                     totalDiscount = totalDiscount?.let { PriceFormatter.format(locale, currency, it, round = true) },
                     userHasLoyaltyCard = userHasLoyalTyCard)
 

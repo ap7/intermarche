@@ -37,7 +37,6 @@ class ShoppingCartViewTest {
         cartView.setData(UiCart("0 €",
                                 "0",
                                 listOf(),
-                                null,
                                 UiSubstitution(true, 2)),
                          emptyList(),
                          true)
@@ -60,7 +59,6 @@ class ShoppingCartViewTest {
         cartView.setData(UiCart("0 €",
                                 "0",
                                 emptyList(),
-                                null,
                                 UiSubstitution(true, 2)),
                          emptyList(),
                          false)
@@ -82,7 +80,6 @@ class ShoppingCartViewTest {
         cartView.setData(UiCart("3,14 €",
                                 "1 article",
                                 listOf(mock()),
-                                null,
                                 UiSubstitution(true, 2)),
                          emptyList(),
                          true)

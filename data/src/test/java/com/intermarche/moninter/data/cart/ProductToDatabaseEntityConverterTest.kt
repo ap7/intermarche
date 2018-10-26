@@ -1,0 +1,73 @@
+package com.intermarche.moninter.data.cart
+
+import com.google.common.truth.Truth.assertThat
+import com.google.gson.Gson
+import com.intermarche.moninter.data.network.product.Data
+import com.intermarche.moninter.data.util.buildGson
+import com.intermarche.moninter.domain.product.BenefitType.AMOUNT
+import com.intermarche.moninter.domain.product.BenefitType.PERCENTAGE
+import com.intermarche.moninter.domain.product.BundleDiscount
+import com.intermarche.moninter.domain.product.ImmediateReduction
+import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
+import com.intermarche.moninter.domain.product.ProspectusBenefit
+import org.junit.Test
+import org.threeten.bp.ZonedDateTime
+
+class ProductToDatabaseEntityConverterTest {
+
+    private val gson: Gson = buildGson()
+
+    private val data = Data().domain
+
+    private val converter: ProductToDatabaseEntityConverter = ProductToDatabaseEntityConverter(gson)
+
+
+    @Test
+    fun should_get_what_was_converted_when_unconvert() {
+        // Given
+        val product = data.puProduct
+        val json = converter.toJson(product)
+
+        // When
+        val productFromJson = converter.fromJson(json)
+
+        // Then
+        assertThat(productFromJson).isEqualTo(product)
+    }
+
+    @Test
+    fun should_succeed_when_data_is_pvi() {
+        // Given
+        val product = data.pviProduct
+        val json = converter.toJson(product)
+
+        // When
+        val productFromJson = converter.fromJson(json)
+
+        // Then
+        assertThat(productFromJson).isEqualTo(product)
+    }
+
+    @Test
+    fun should_succeed_when_data_has_benefits_of_all_kinds() {
+        // Given
+        val expirationDate = ZonedDateTime.now().withNano(0).withFixedOffsetZone() // To prevent mismatches due to nanoseconds or ZONE ID
+        val product = data.puProduct.copy(benefits = listOf(
+                ProspectusBenefit(maxAllowedCount = 1, expirationDate = expirationDate),
+                ProspectusBenefit(maxAllowedCount = null, expirationDate = expirationDate),
+                LoyaltyCardBenefit(maxAllowedCount = 1, expirationDate = expirationDate, type = AMOUNT, value = 1.0, amount = 5.0),
+                LoyaltyCardBenefit(maxAllowedCount = null, expirationDate = expirationDate, type = AMOUNT, value = 1.0, amount = 5.0),
+                BundleDiscount(type = BundleDiscount.Type.UNIT, value = 5.0, amount = 7.0, bundleSize = 3, maxAllowedCount = 1, expirationDate = expirationDate),
+                BundleDiscount(type = BundleDiscount.Type.UNIT, value = 5.0, amount = 7.0, bundleSize = 3, maxAllowedCount = null, expirationDate = expirationDate),
+                ImmediateReduction(type = PERCENTAGE, value = 3.0, amount = 11.0, maxAllowedCount = 19, expirationDate = expirationDate),
+                ImmediateReduction(type = PERCENTAGE, value = 3.0, amount = 11.0, maxAllowedCount = null, expirationDate = expirationDate)
+        ))
+        val json = converter.toJson(product)
+
+        // When
+        val productFromJson = converter.fromJson(json)
+
+        // Then
+        assertThat(productFromJson).isEqualTo(product)
+    }
+}

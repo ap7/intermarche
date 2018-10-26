@@ -1,0 +1,246 @@
+package com.intermarche.moninter.data.cart
+
+import com.google.gson.Gson
+import com.google.gson.annotations.SerializedName
+import com.intermarche.moninter.data.cart.BenefitCategoryEntity.BUNDLE_DISCOUNT
+import com.intermarche.moninter.data.cart.BenefitCategoryEntity.IMMEDIATE_REDUCTION
+import com.intermarche.moninter.data.cart.BenefitCategoryEntity.LOYALTY_CARD_BENEFIT
+import com.intermarche.moninter.data.cart.BenefitCategoryEntity.PROSPECTUS_BENEFIT
+import com.intermarche.moninter.data.cart.BenefitTypeEntity.AMOUNT
+import com.intermarche.moninter.domain.product.Benefit
+import com.intermarche.moninter.domain.product.BenefitType
+import com.intermarche.moninter.domain.product.BundleDiscount
+import com.intermarche.moninter.domain.product.BundleDiscount.Type
+import com.intermarche.moninter.domain.product.ImmediateReduction
+import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
+import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.Product.Collector
+import com.intermarche.moninter.domain.product.Product.Pictogram
+import com.intermarche.moninter.domain.product.Product.ProductType
+import com.intermarche.moninter.domain.product.ProspectusBenefit
+import org.threeten.bp.ZonedDateTime
+
+class ProductToDatabaseEntityConverter(private val gson: Gson) {
+    fun toJson(product: Product): String = gson.toJson(product.asEntity())
+
+    fun fromJson(productJson: String): Product = gson.fromJson(productJson, ProductEntity::class.java).asDomain()
+}
+
+private fun ProductEntity.asDomain() = Product(
+        ean13 = ean13,
+        privateData = privateData,
+        type = type,
+        benefits = benefits.map { it.fromBenefitEntity() },
+        brand = brand,
+        collector = collector?.fromCollectorEntity(),
+        conditioning = conditioning,
+        familyId = familyId,
+        firstQuantityIncrement = firstQuantityIncrement,
+        imageUrl = imageUrl,
+        initialPrice = initialPrice,
+        isAvailableInStore = isAvailableInStore,
+        isCumbersome = isCumbersome,
+        isSubstitutable = isSubstitutable,
+        label = label,
+        maxQuantityIncrementCount = maxQuantityIncrementCount,
+        pictograms = pictograms.map { it.fromPictogramEntity() },
+        pricePerUnit = pricePerUnit,
+        priceUnitLabel = priceUnitLabel,
+        quantityIncrement = quantityIncrement,
+        shelveId = shelveId,
+        stock = stock,
+        universeId = universeId,
+        volume = volume
+)
+
+private fun Product.asEntity() = ProductEntity(
+        ean13 = ean13,
+        privateData = privateData,
+        type = type,
+        benefits = benefits.map { it.toBenefitEntity() },
+        brand = brand,
+        collector = collector?.toCollectorEntity(),
+        conditioning = conditioning,
+        familyId = familyId,
+        firstQuantityIncrement = firstQuantityIncrement,
+        imageUrl = imageUrl,
+        initialPrice = initialPrice,
+        isAvailableInStore = isAvailableInStore,
+        isCumbersome = isCumbersome,
+        isSubstitutable = isSubstitutable,
+        label = label,
+        maxQuantityIncrementCount = maxQuantityIncrementCount,
+        pictograms = pictograms.map { it.toPictogramEntity() },
+        pricePerUnit = pricePerUnit,
+        priceUnitLabel = priceUnitLabel,
+        quantityIncrement = quantityIncrement,
+        shelveId = shelveId,
+        stock = stock,
+        universeId = universeId,
+        volume = volume
+)
+
+private fun Pictogram.toPictogramEntity() = PictogramEntity(
+        id = id,
+        imageUrl = imageUrl,
+        idCategory = idCategory,
+        idZone = idZone,
+        labelCategory = labelCategory,
+        tooltip = tooltip
+)
+
+private fun PictogramEntity.fromPictogramEntity() = Pictogram(
+        id = id,
+        imageUrl = imageUrl,
+        idCategory = idCategory,
+        idZone = idZone,
+        labelCategory = labelCategory,
+        tooltip = tooltip
+)
+
+
+private fun Collector.toCollectorEntity() = CollectorEntity(
+        collectorLabel = collectorLabel,
+        collectorIcon = collectorIcon,
+        collectorPoint = collectorPoint
+)
+
+private fun CollectorEntity.fromCollectorEntity() = Collector(
+        collectorLabel = collectorLabel,
+        collectorIcon = collectorIcon,
+        collectorPoint = collectorPoint
+)
+
+private fun Benefit.toBenefitEntity(): BenefitEntity = when (this) {
+
+    is ProspectusBenefit -> BenefitEntity(
+            category = PROSPECTUS_BENEFIT,
+            maxAllowedProductCount = this.maxAllowedProductCount,
+            expirationDate = expirationDate
+    )
+
+    is LoyaltyCardBenefit -> BenefitEntity(
+            category = LOYALTY_CARD_BENEFIT,
+            type = type.toEntity(),
+            value = value,
+            maxAllowedProductCount = maxAllowedProductCount,
+            expirationDate = expirationDate,
+            amount = amount)
+
+    is ImmediateReduction -> BenefitEntity(
+            category = IMMEDIATE_REDUCTION,
+            type = type.toEntity(),
+            value = value,
+            amount = amount,
+            maxAllowedProductCount = maxAllowedProductCount,
+            expirationDate = expirationDate
+    )
+
+    is BundleDiscount -> BenefitEntity(
+            category = BUNDLE_DISCOUNT,
+            type = type.toEntity(),
+            expirationDate = expirationDate,
+            bundleSize = bundleSize,
+            maxAllowedProductCount = maxAllowedCount,
+            amount = amount,
+            value = value
+    )
+
+    else -> throw IllegalStateException("Unmapped benefit class")
+}
+
+private fun BenefitEntity.fromBenefitEntity(): Benefit = when (this.category) {
+    PROSPECTUS_BENEFIT -> ProspectusBenefit(maxAllowedProductCount, expirationDate)
+    LOYALTY_CARD_BENEFIT -> LoyaltyCardBenefit(type.toDomain(), value, amount, maxAllowedProductCount, expirationDate)
+    IMMEDIATE_REDUCTION -> ImmediateReduction(type.toDomain(), value, amount, maxAllowedProductCount, expirationDate)
+    BUNDLE_DISCOUNT -> BundleDiscount(type.toBundleDomain(), value, amount, bundleSize, maxAllowedProductCount, expirationDate)
+}
+
+private fun BenefitType.toEntity(): BenefitTypeEntity = when (this) {
+    BenefitType.AMOUNT -> BenefitTypeEntity.AMOUNT
+    BenefitType.PERCENTAGE -> BenefitTypeEntity.PERCENTAGE
+}
+
+private fun BenefitTypeEntity.toDomain(): BenefitType = when (this) {
+    BenefitTypeEntity.AMOUNT -> BenefitType.AMOUNT
+    BenefitTypeEntity.PERCENTAGE -> BenefitType.PERCENTAGE
+    BenefitTypeEntity.UNIT -> throw IllegalStateException("Mapping error : this type is not possible for the given Benefit kind")
+}
+
+
+private fun BenefitTypeEntity.toBundleDomain(): Type = when (this) {
+    BenefitTypeEntity.AMOUNT -> Type.AMOUNT
+    BenefitTypeEntity.PERCENTAGE -> Type.PERCENTAGE
+    BenefitTypeEntity.UNIT -> Type.UNIT
+}
+
+private fun Type.toEntity(): BenefitTypeEntity = when (this) {
+    Type.AMOUNT -> BenefitTypeEntity.AMOUNT
+    Type.PERCENTAGE -> BenefitTypeEntity.PERCENTAGE
+    Type.UNIT -> BenefitTypeEntity.UNIT
+}
+
+
+data class ProductEntity(
+        @SerializedName("ean13") val ean13: String,
+        @SerializedName("brand") val brand: String?,
+        @SerializedName("label") val label: String,
+        @SerializedName("conditioning") val conditioning: String,
+        @SerializedName("volume") val volume: Int,
+        @SerializedName("initialPrice") val initialPrice: Double,
+        @SerializedName("pricePerUnit") val pricePerUnit: Double,
+        @SerializedName("priceUnitLabel") val priceUnitLabel: String,
+        @SerializedName("firstQuantityIncrement") val firstQuantityIncrement: Int,
+        @SerializedName("quantityIncrement") val quantityIncrement: Int,
+        @SerializedName("maxQuantityIncrementCount") val maxQuantityIncrementCount: Int,
+        @SerializedName("stock") val stock: Int,
+        @SerializedName("isSubstitutable") val isSubstitutable: Boolean = true,
+        @SerializedName("type") val type: ProductType,
+        @SerializedName("imageUrl") val imageUrl: String?,
+        @SerializedName("privateData") val privateData: String?,
+        @SerializedName("benefits") val benefits: List<BenefitEntity>,
+        @SerializedName("isCumbersome") val isCumbersome: Boolean = false,
+        @SerializedName("shelveId") val shelveId: Int,
+        @SerializedName("familyId") val familyId: Int,
+        @SerializedName("pictograms") val pictograms: List<PictogramEntity>,
+        @SerializedName("universeId") val universeId: Int,
+        @SerializedName("isAvailableInStore") val isAvailableInStore: Boolean,
+        @SerializedName("collector") val collector: CollectorEntity?)
+
+data class CollectorEntity(
+        @SerializedName("collectorLabel") val collectorLabel: String,
+        @SerializedName("collectorIcon") val collectorIcon: String,
+        @SerializedName("collectorPoint") val collectorPoint: Int
+)
+
+data class PictogramEntity(
+        @SerializedName("id") val id: Int,
+        @SerializedName("idCategory") val idCategory: Int,
+        @SerializedName("labelCategory") val labelCategory: String,
+        @SerializedName("imageUrl") val imageUrl: String,
+        @SerializedName("idZone") val idZone: Int,
+        @SerializedName("tooltip") val tooltip: String
+)
+
+data class BenefitEntity(
+        @SerializedName("category") val category: BenefitCategoryEntity,
+        @SerializedName("type") val type: BenefitTypeEntity = AMOUNT,
+        @SerializedName("value") val value: Double = 0.0,
+        @SerializedName("discount") val amount: Double = 0.0,
+        @SerializedName("endDate") val expirationDate: ZonedDateTime,
+        @SerializedName("bundleSize") val bundleSize: Int = 0,
+        @SerializedName("maxAllowedCount") val maxAllowedProductCount: Int? = null
+)
+
+enum class BenefitCategoryEntity {
+    PROSPECTUS_BENEFIT,
+    LOYALTY_CARD_BENEFIT,
+    IMMEDIATE_REDUCTION,
+    BUNDLE_DISCOUNT
+}
+
+enum class BenefitTypeEntity {
+    AMOUNT,
+    PERCENTAGE,
+    UNIT
+}

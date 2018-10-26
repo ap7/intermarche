@@ -1,12 +1,17 @@
 package com.intermarche.moninter.core
 
 import com.google.common.truth.Truth
-import com.intermarche.moninter.domain.cart.MemoryShoppingCart
+import com.intermarche.moninter.data.cart.LocalShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ui.product.Data
+import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.eq
+import com.intermarche.moninter.utils.mock
 import org.junit.Before
 import org.junit.Test
+import org.mockito.Mockito.verify
 import java.util.Locale
 
 class ShoppingCartExtensionsTest {
@@ -16,51 +21,40 @@ class ShoppingCartExtensionsTest {
 
     @Before
     fun before() {
-        shoppingCart = MemoryShoppingCart(listOf())
+        shoppingCart = mock()
         product = Data().domain.product.copy(ean13 = "3571492480009")
     }
 
     @Test
     fun should_add_product() {
         // Given
-        Truth.assertThat(shoppingCart.countUnique).isEqualTo(0)
+        val quantity = 3
+
         // When
-        shoppingCart.update(product, 3)
+        shoppingCart.update(product, quantity)
+
         // Then
-        Truth.assertThat(shoppingCart.countUnique).isEqualTo(1)
-        Truth.assertThat(shoppingCart["3571492480009"]).isNotNull()
-        Truth.assertThat(shoppingCart["3571492480009"]!!.quantityIncrementCount).isEqualTo(3)
+        verify(shoppingCart).addOrUpdate(eq(product), eq(quantity), any())
     }
 
-    @Test
-    fun should_update_product() {
-        // Given
-        shoppingCart.update(product, 3)
-        Truth.assertThat(shoppingCart.countUnique).isEqualTo(1)
-        // When
-        shoppingCart.update(product, 8)
-        // Then
-        Truth.assertThat(shoppingCart.countUnique).isEqualTo(1)
-        Truth.assertThat(shoppingCart["3571492480009"]).isNotNull()
-        Truth.assertThat(shoppingCart["3571492480009"]!!.quantityIncrementCount).isEqualTo(8)
-    }
 
     @Test
     fun should_remove_product() {
         // Given
-        shoppingCart.update(product, 3)
-        Truth.assertThat(shoppingCart.countUnique).isEqualTo(1)
+        val quantity = 0
+
         // When
-        shoppingCart.update(product, 0)
+        shoppingCart.update(product, quantity)
+
         // Then
-        Truth.assertThat(shoppingCart.countUnique).isEqualTo(0)
-        Truth.assertThat(shoppingCart["3571492480009"]).isNull()
+        verify(shoppingCart).delete(eq(product), any())
     }
 
     @Test
     fun should_format_quantity_for_pu() {
         //given
         val product = product.copy(type = Product.ProductType.PU)
+
         //then
         Truth.assertThat(product.formatQuantity(5, Locale.FRANCE)).isEqualTo("5")
     }
@@ -125,9 +119,9 @@ class ShoppingCartExtensionsTest {
     @Test
     fun should_format_quantity_label_for_pu() {
         //given
-        val item = ShoppingCart.Item.create(product = product.copy(type = Product.ProductType.PU),
-                                            units = 5,
-                                            acceptsSubstitution = product.isSubstitutable)
+        val item = Item(product = product.copy(type = Product.ProductType.PU),
+                        quantityIncrementCount = 5,
+                        acceptsSubstitution = product.isSubstitutable)
         //then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("5")
     }
@@ -135,9 +129,9 @@ class ShoppingCartExtensionsTest {
     @Test
     fun should_format_quantity_label_for_puv() {
         //given
-        val item = ShoppingCart.Item.create(product.copy(type = Product.ProductType.PUV),
-                                            units = 5,
-                                            acceptsSubstitution = product.isSubstitutable)
+        val item = Item(product.copy(type = Product.ProductType.PUV),
+                        quantityIncrementCount = 5,
+                        acceptsSubstitution = product.isSubstitutable)
         //then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("5")
     }
@@ -145,9 +139,9 @@ class ShoppingCartExtensionsTest {
     @Test
     fun should_format_quantity_label_for_pup() {
         //given
-        val item = ShoppingCart.Item.create(product.copy(type = Product.ProductType.PUP),
-                                            units = 5,
-                                            acceptsSubstitution = product.isSubstitutable)
+        val item = Item(product.copy(type = Product.ProductType.PUP),
+                        quantityIncrementCount = 5,
+                        acceptsSubstitution = product.isSubstitutable)
         //then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("5")
     }
@@ -155,9 +149,9 @@ class ShoppingCartExtensionsTest {
     @Test
     fun should_format_quantity_label_for_ppv() {
         //given
-        val item = ShoppingCart.Item.create(product.copy(type = Product.ProductType.PPV),
-                                            units = 5,
-                                            acceptsSubstitution = product.isSubstitutable)
+        val item = Item(product.copy(type = Product.ProductType.PPV),
+                        quantityIncrementCount = 5,
+                        acceptsSubstitution = product.isSubstitutable)
         //then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("5")
     }
@@ -165,12 +159,12 @@ class ShoppingCartExtensionsTest {
     @Test
     fun should_format_quantity_label_pvi_when_quantity_greater_than_ratio() {
         //given
-        val item = ShoppingCart.Item.create(product.copy(type = Product.ProductType.PVI,
-                                                         firstQuantityIncrement = 500,
-                                                         quantityIncrement = 250,
-                                                         isSubstitutable = false),
-                                            units = 5,
-                                            acceptsSubstitution = false)
+        val item = Item(product.copy(type = Product.ProductType.PVI,
+                                     firstQuantityIncrement = 500,
+                                     quantityIncrement = 250,
+                                     isSubstitutable = false),
+                        quantityIncrementCount = 5,
+                        acceptsSubstitution = false)
         //then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("1,5kg")
     }
@@ -178,12 +172,12 @@ class ShoppingCartExtensionsTest {
     @Test
     fun should_format_quantity_label_pvi_when_quantity_less_than_ratio() {
         //given
-        val item = ShoppingCart.Item.create(product.copy(type = Product.ProductType.PVI,
-                                                         firstQuantityIncrement = 500,
-                                                         quantityIncrement = 250,
-                                                         isSubstitutable = false),
-                                            units = 1,
-                                            acceptsSubstitution = false)
+        val item = Item(product.copy(type = Product.ProductType.PVI,
+                                     firstQuantityIncrement = 500,
+                                     quantityIncrement = 250,
+                                     isSubstitutable = false),
+                        quantityIncrementCount = 1,
+                        acceptsSubstitution = false)
         //then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("500g")
     }
@@ -191,12 +185,12 @@ class ShoppingCartExtensionsTest {
     @Test
     fun should_format_quantity_label_pvi_when_quantity_equals_ratio() {
         //given
-        val item = ShoppingCart.Item.create(product.copy(type = Product.ProductType.PVI,
-                                                         firstQuantityIncrement = 500,
-                                                         quantityIncrement = 250,
-                                                         isSubstitutable = false),
-                                            units = 3,
-                                            acceptsSubstitution = false)
+        val item = Item(product.copy(type = Product.ProductType.PVI,
+                                     firstQuantityIncrement = 500,
+                                     quantityIncrement = 250,
+                                     isSubstitutable = false),
+                        quantityIncrementCount = 3,
+                        acceptsSubstitution = false)
         //then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("1kg")
     }

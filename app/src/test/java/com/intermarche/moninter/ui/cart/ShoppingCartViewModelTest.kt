@@ -13,13 +13,12 @@ import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account
-import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
-import com.intermarche.moninter.domain.cart.MemoryShoppingCart
+import com.intermarche.moninter.domain.cart.PreOrderStatus
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.add
-import com.intermarche.moninter.domain.cart.isEqualTo
-import com.intermarche.moninter.domain.checkout.CheckoutRepository
+import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
@@ -38,11 +37,15 @@ import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.NoDeliveryOptionsE
 import com.intermarche.moninter.ui.product.Data
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.check
+import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.never
 import com.intermarche.moninter.utils.once
 import com.intermarche.moninter.utils.then
+import io.reactivex.Maybe
+import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
 import io.reactivex.subjects.BehaviorSubject
@@ -50,6 +53,7 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
+import org.mockito.Mockito.verify
 import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
@@ -67,25 +71,23 @@ class ShoppingCartViewModelTest {
 
     @Mock private lateinit var sharedPreferencesStorage: PreferencesStorage
     @Mock private lateinit var userSession: UserSession
-    @Mock private lateinit var checkoutRepository: CheckoutRepository
-    @Mock private lateinit var syncAccInteractor: SyncAccountInteractor
     @Mock private lateinit var appLifecycleSyncer: AppLifecycleSyncer
     @Mock private lateinit var universeRepository: ProductCategoryRepository
     @Mock private lateinit var storesManager: UserStoresManager
+    @Mock private lateinit var deliveryMethodsRepository: DeliveryMethodsRepository
     private lateinit var resources: AndroidResources
 
     val productData = Data().domain
 
     private fun checkoutMethods(deliveryMethod: Map<AccessMode, DeliveryMethod>) = DeliveryMethods(isDiscountActive = false,
                                                                                                    isLoyaltyActive = false,
-                                                                                                   deliveryMethods = deliveryMethod,
-                                                                                                   cartItems = emptyList())
+                                                                                                   deliveryMethods = deliveryMethod)
 
     private fun product(price: Double) = Data().domain.product.copy(initialPrice = price)
 
-    private val uiCartItem = UiCartItem(ShoppingCart.Item.create(Data().domain.product,
-                                                                 2,
-                                                                 true),
+    private val uiCartItem = UiCartItem(Item(Data().domain.product,
+                                             2,
+                                             true),
                                         id = "id",
                                         conditioning = "La barquette de 4 tranches ",
                                         description = SpannableString("labeyrie - Saumon fumé BIO"),
@@ -145,64 +147,44 @@ class ShoppingCartViewModelTest {
     @Before
     fun before() {
         MockitoAnnotations.initMocks(this)
-        shoppingCart = MemoryShoppingCart(listOf())
+        shoppingCart = mock()
         userProfile = IntermarcheUserProfile(IntermarcheLocalPreferences(sharedPreferencesStorage),
                                              IntermarcheOnlinePreferences(sharedPreferencesStorage, Gson()))
         resources = AndroidResources(RuntimeEnvironment.application)
+      //  given(shoppingCart.syncForCheckout()).willReturn(Single.just(PreOrderStatus(any(),any(),any())))
+
         viewModel = ShoppingCartViewModel(shoppingCart = shoppingCart,
                                           locale = locale,
                                           userProfile = userProfile,
                                           userSession = userSession,
-                                          checkoutRepository = checkoutRepository,
+                                          deliveryMethodsRepository = deliveryMethodsRepository,
                                           appLifecycleSyncer = appLifecycleSyncer,
-                                          syncAccountInteractor = syncAccInteractor,
                                           productCategoryRepository = universeRepository,
                                           userStoresManager = storesManager,
                                           androidResources = resources)
+
     }
 
     @Test
     fun should_clear_cart() {
-        val product = Data().domain.product.copy(ean13 = "newProductId", initialPrice = 5.0, type = Product.ProductType.PU)
-        shoppingCart.add(product)
         //when
         viewModel.clearShoppingCart()
+
         //then
-        assertThat(shoppingCart.iterator().hasNext()).isEqualTo(false)
-        assertThat(shoppingCart.countUnique).isEqualTo(0)
-        assertThat(shoppingCart.countTotal).isEqualTo(0)
-        assertThat(shoppingCart.totalPrice).isEqualTo(0.0)
+        verify(shoppingCart).clear()
     }
 
     @Test
     fun should_update_shopping_cart() {
         //given
         val product = Data().domain.product.copy(ean13 = "newProductId", initialPrice = 5.0, type = Product.ProductType.PU)
+        shoppingCart.setupWith(product)
+
         //when
         viewModel.addOrUpdateToShoppingCart(product, 2)
-        //then
-        assertThat(shoppingCart.countTotal).isEqualTo(2)
-        assertThat(shoppingCart.countUnique).isEqualTo(1)
-        assertThat(shoppingCart["newProductId"]).isEqualTo(ShoppingCart.Item(product, 10.00, 2, product.isSubstitutable))
-    }
 
-    @Test
-    fun should_instantiating_trigger_shopping_cart_opening_event_when_user_signed_in() {
-        //given
-        given(userSession.isSignedIn()).willAnswer { true }
-        //when
-        ShoppingCartViewModel(shoppingCart = mock(),
-                              locale = mock(),
-                              userProfile = mock(),
-                              userSession = userSession,
-                              checkoutRepository = mock(),
-                              syncAccountInteractor = syncAccInteractor,
-                              appLifecycleSyncer = appLifecycleSyncer,
-                              productCategoryRepository = universeRepository,
-                              userStoresManager = storesManager,
-                              androidResources = resources)
         //then
-        then(appLifecycleSyncer).should(once()).processLifecycleEvent(any(AppLifecycleSyncer.Event.ShoppingCartOpening()))
+        verify(shoppingCart).addOrUpdate(eq(product), eq(2), any())
     }
 
     @Test
@@ -214,8 +196,7 @@ class ShoppingCartViewModelTest {
                               locale = mock(),
                               userProfile = mock(),
                               userSession = userSession,
-                              checkoutRepository = mock(),
-                              syncAccountInteractor = syncAccInteractor,
+                              deliveryMethodsRepository = deliveryMethodsRepository,
                               appLifecycleSyncer = appLifecycleSyncer,
                               productCategoryRepository = universeRepository,
                               userStoresManager = storesManager,
@@ -228,17 +209,14 @@ class ShoppingCartViewModelTest {
     fun should_succeed_in_cart_validation() {
         //given
         val minDeliveryAmount = 40.0
-        val productPrice = 40.0
         val checkoutMethods = checkoutMethods(mutableMapOf(AccessMode.DRIVE to deliveryMethod(minDeliveryAmount)))
         given(storesManager.getStoreOrError()).willReturn(Single.just(store))
-        given(checkoutRepository.getDeliveryMethods(any())).will {
-            Single.create<DeliveryMethods> { emitter -> emitter.onSuccess(checkoutMethods) }
-        }
-        shoppingCart.add(product(productPrice))
-        val observer = TestObserver<DeliveryMethods>()
+        given(deliveryMethodsRepository.getDeliveryMethods(eq(store.id))).willReturn(Single.just(checkoutMethods))
+        given(shoppingCart.totalPrice).willReturn(minDeliveryAmount + 1)
+        given(shoppingCart.observeItems()).willReturn(Observable.just(emptyList()))
 
         //when
-        viewModel.observeDeliverySlots().subscribe(observer)
+        val observer = viewModel.observeDeliverySlots().test()
 
         //then
         observer.assertValueAt(0) {
@@ -258,11 +236,12 @@ class ShoppingCartViewModelTest {
         val checkoutMethods = checkoutMethods(mutableMapOf(AccessMode.DRIVE to deliveryMethod(minDeliveryAmount)))
 
         given(storesManager.getStoreOrError()).willReturn(Single.just(store))
-        given(checkoutRepository.getDeliveryMethods(any())).will {
+        given(deliveryMethodsRepository.getDeliveryMethods(any())).will {
             Single.create<DeliveryMethods> { emitter -> emitter.onSuccess(checkoutMethods) }
         }
         shoppingCart.add(product(productPrice))
         val observer = TestObserver<DeliveryMethods>()
+        given(shoppingCart.observeItems()).willReturn(Observable.just(emptyList()))
 
         //when
         viewModel.observeDeliverySlots().subscribe(observer)
@@ -280,10 +259,11 @@ class ShoppingCartViewModelTest {
         val productPrice = 39.9
         val checkoutMethods = checkoutMethods(mutableMapOf(AccessMode.DRIVE to deliveryMethod(minDeliveryAmount)))
         given(storesManager.getStoreOrError()).willReturn(Single.just(store))
-        given(checkoutRepository.getDeliveryMethods(any())).will {
+        given(deliveryMethodsRepository.getDeliveryMethods(any())).will {
             Single.create<DeliveryMethods> { emitter -> emitter.onSuccess(checkoutMethods) }
         }
         shoppingCart.add(product(productPrice))
+        given(shoppingCart.observeItems()).willReturn(Observable.just(emptyList()))
         val observer = TestObserver<DeliveryMethods>()
 
         //when
@@ -300,13 +280,12 @@ class ShoppingCartViewModelTest {
     @Test
     fun should_throw_no_delivery_options_exception() {
         //given
-        val productPrice = 25.0
         val checkoutMethods = checkoutMethods(mutableMapOf())
         given(storesManager.getStoreOrError()).willReturn(Single.just(store))
-        given(checkoutRepository.getDeliveryMethods(any())).will {
+        given(deliveryMethodsRepository.getDeliveryMethods(any())).will {
             Single.create<DeliveryMethods> { emitter -> emitter.onSuccess(checkoutMethods) }
         }
-        shoppingCart.add(product(productPrice))
+        given(shoppingCart.observeItems()).willReturn(Observable.just(emptyList()))
         val observer = TestObserver<DeliveryMethods>()
 
         //when
@@ -355,8 +334,7 @@ class ShoppingCartViewModelTest {
                                               locale = locale,
                                               userProfile = userProfile,
                                               userSession = userSession,
-                                              syncAccountInteractor = syncAccInteractor,
-                                              checkoutRepository = checkoutRepository,
+                                              deliveryMethodsRepository = deliveryMethodsRepository,
                                               userStoresManager = storesManager,
                                               appLifecycleSyncer = appLifecycleSyncer,
                                               productCategoryRepository = universeRepository,
@@ -381,22 +359,21 @@ class ShoppingCartViewModelTest {
         val product2 = productData.product.copy(ean13 = "product2")
         val product3 = productData.product.copy(ean13 = "product3")
 
-        val uiCart1 = uiCartItem.copy(id = "product1", cartItem = ShoppingCart.Item.create(product1,
-                                                                                           1,
-                                                                                           true))
-        val uiCart2 = uiCartItem.copy(id = "product2", cartItem = ShoppingCart.Item.create(product2,
-                                                                                           1,
-                                                                                           true))
-        val uiCart3 = uiCartItem.copy(id = "product3", cartItem = ShoppingCart.Item.create(product3,
-                                                                                           1,
-                                                                                           true))
-        shoppingCart.add(product1)
-        shoppingCart.add(product2)
-        shoppingCart.add(product3)
+        val uiCart1 = uiCartItem.copy(id = "product1", cartItem = Item(product1,
+                                                                       1,
+                                                                       true))
+        val uiCart2 = uiCartItem.copy(id = "product2", cartItem = Item(product2,
+                                                                       1,
+                                                                       true))
+        val uiCart3 = uiCartItem.copy(id = "product3", cartItem = Item(product3,
+                                                                       1,
+                                                                       true))
+        shoppingCart.setupWith(product1, product2, product3)
+        given(shoppingCart.totalPrice).willReturn(22.29)
+        given(shoppingCart.countUnique).willReturn(3)
 
         val uiCart = UiCart(price = "22,29 €",
                             itemCount = "3 articles",
-                            benefits = null,
                             items = listOf(uiCart1, uiCart2, uiCart3),
                             uiSubstitution = UiSubstitution(isAccepted = true, substitutableCount = 2))
 
@@ -406,21 +383,12 @@ class ShoppingCartViewModelTest {
         viewModel.observeShoppingCart().test()
 
                 // Then
-                .assertValue { it.first.price == expected.first.price }
-                .assertValue { it.first.itemCount == expected.first.itemCount }
-                .assertValue { it.first.benefits == expected.first.benefits }
-                .assertValue {
-                    val uiCartItem = (it.first.items as List<UiCartItem>)[2]
-                    val uiCartItemExpected = (expected.first.items as List<UiCartItem>)[2]
-                    uiCartItem.cartItem.isEqualTo(uiCartItemExpected.cartItem) &&
-                            uiCartItem.id == uiCartItemExpected.id &&
-                            uiCartItem.quantity == uiCartItemExpected.quantity &&
-                            uiCartItem.productPrice == uiCartItemExpected.productPrice &&
-                            uiCartItem.conditioning == uiCartItemExpected.conditioning &&
-                            uiCartItem.description.toString() == uiCartItemExpected.description.toString()
+                .check(0) {
+                    assertThat(it.first.price).isEqualTo(expected.first.price)
+                    assertThat(it.first.itemCount).isEqualTo(expected.first.itemCount)
+                    assertThat(it.second).isEqualTo(expected.second)
+                    assertThat(it.third).isEqualTo(expected.third)
                 }
-                .assertValue { it.second == expected.second }
-                .assertValue { it.third == it.third }
     }
 
     @Test
@@ -436,9 +404,7 @@ class ShoppingCartViewModelTest {
         val product2 = productData.product.copy(ean13 = "product2", isSubstitutable = true)
         val product3 = productData.product.copy(ean13 = "product3", isSubstitutable = true)
 
-        shoppingCart.add(product1)
-        shoppingCart.add(product2)
-        shoppingCart.add(product3)
+        shoppingCart.setupWith(product1, product2, product3)
 
         // When
         viewModel.observeShoppingCart().test()
@@ -460,9 +426,7 @@ class ShoppingCartViewModelTest {
         val product2 = productData.product.copy(ean13 = "product2", isSubstitutable = true)
         val product3 = productData.product.copy(ean13 = "product3", isSubstitutable = true)
 
-        shoppingCart.add(product1)
-        shoppingCart.add(product2)
-        shoppingCart.add(product3)
+        shoppingCart.setupWith(product1, product2, product3)
 
         // When
         viewModel.observeShoppingCart().test()
@@ -484,13 +448,10 @@ class ShoppingCartViewModelTest {
         val product2 = productData.product.copy(ean13 = "product2", isSubstitutable = false)
         val product3 = productData.product.copy(ean13 = "product3", isSubstitutable = false)
 
-        shoppingCart.add(product1)
-        shoppingCart.add(product2)
-        shoppingCart.add(product3)
+        shoppingCart.setupWith(product1, product2, product3)
 
         val uiCart = UiCart(price = "22,29 €",
                             itemCount = "3 articles",
-                            benefits = null,
                             items = listOf(),
                             uiSubstitution = UiSubstitution(isAccepted = true, substitutableCount = 1))
 
@@ -517,13 +478,10 @@ class ShoppingCartViewModelTest {
         val product2 = productData.product.copy(ean13 = "product2", isSubstitutable = false)
         val product3 = productData.product.copy(ean13 = "product3", isSubstitutable = false)
 
-        shoppingCart.add(product1)
-        shoppingCart.add(product2)
-        shoppingCart.add(product3)
+        shoppingCart.setupWith(product1, product2, product3)
 
         val uiCart = UiCart(price = "22,29 €",
                             itemCount = "3 articles",
-                            benefits = null,
                             items = listOf(),
                             uiSubstitution = UiSubstitution(isAccepted = false, substitutableCount = 0))
 
@@ -536,4 +494,9 @@ class ShoppingCartViewModelTest {
                 .assertValue { it.first.uiSubstitution == expected.first.uiSubstitution }
     }
 
+}
+
+private fun ShoppingCart.setupWith(vararg products: Product) {
+    given(this.getItems()).willReturn(products.toList().map { Item(it, 1, it.isSubstitutable) })
+    given(this.observeItems()).willReturn(Observable.create { it.onNext(this.getItems()) })
 }

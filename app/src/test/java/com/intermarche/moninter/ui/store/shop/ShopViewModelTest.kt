@@ -1,11 +1,9 @@
 package com.intermarche.moninter.ui.store.shop
 
 import com.google.common.truth.Truth
-import com.intermarche.moninter.core.update
 import com.intermarche.moninter.domain.LocalPreferences
-import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.cart.add
+import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.store.shop.GetShopUseCase
 import com.intermarche.moninter.domain.store.user.StorePresent
@@ -13,12 +11,14 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Observable
 import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
+import org.mockito.Mockito.verify
 import java.util.Locale
 import com.intermarche.moninter.ui.product.Data as productData
 import com.intermarche.moninter.ui.store.Data as storeData
@@ -41,26 +41,10 @@ class ShopViewModelTest {
         storeData = storeData()
         useCase = mock()
         locale = Locale.FRANCE
-        shoppingCart = MemoryShoppingCart(listOf())
+        shoppingCart = mock()
         localPreferences = mock()
         storesManager = mock()
         viewModel = ShopViewModel(useCase, shoppingCart, storesManager)
-    }
-
-    @Test
-    fun should_observe_shopping_cart() {
-        // Given
-        val product = productData.domain.product
-        val store = storeData.domain.store
-        shoppingCart.add(product)
-        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = listOf(mock())))))
-        val observer = viewModel.observeShoppingCart().test()
-        // When
-        shoppingCart.add(product)
-        // Then
-        observer.assertValueCount(2)
-                .assertNoErrors()
-                .assertNotComplete()
     }
 
     @Test
@@ -79,24 +63,26 @@ class ShopViewModelTest {
     fun should_get_shopping_cart_item() {
         // Given
         val product = productData.domain.product
-        shoppingCart.update(product, 2)
+        val shoppingCartItem = Item(product, 1, false)
+        given(shoppingCart[eq("3571492480009")]).willReturn(shoppingCartItem)
+
         // When
         val cartItem = viewModel.getShoppingCartItem("3571492480009")
+
         // Then
-        Truth.assertThat(cartItem).isNotNull()
-        Truth.assertThat(cartItem!!.product).isEqualTo(product)
+        Truth.assertThat(cartItem).isEqualTo(shoppingCartItem)
     }
 
     @Test
     fun should_add_or_update_shopping_cart_item() {
         // Given
         val product = productData.domain.product
-        viewModel.addOrUpdateShoppingCart(product, 2)
+
         // When
-        val cartItem = shoppingCart["3571492480009"]
+        viewModel.addOrUpdateShoppingCart(product, 2)
+
         // Then
-        Truth.assertThat(cartItem).isNotNull()
-        Truth.assertThat(cartItem!!.product).isEqualTo(product)
+        verify(shoppingCart).addOrUpdate(eq(product), eq(2), any())
     }
 
     @Test

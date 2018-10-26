@@ -34,8 +34,7 @@ class MappingTest {
                 DeliveryMethods(isDiscountActive = true,
                                 isLoyaltyActive = true,
                                 deliveryMethods = mapOf(DRIVE24 to data.domain.drive24Option,
-                                                        SHIPPING to data.domain.shippingOption),
-                                cartItems = emptyList())
+                                                        SHIPPING to data.domain.shippingOption))
         )
     }
 
@@ -51,8 +50,7 @@ class MappingTest {
                                        deliveryMethods = mapOf(DRIVE24 to data.domain.drive24Option,
                                                                SHIPPING to data.domain.shippingOption,
                                                                DRIVE to data.domain.drive24Option.copy(accessMode = DRIVE),
-                                                               PICKUP to data.domain.shippingOption.copy(accessMode = PICKUP)),
-                                       cartItems = emptyList())
+                                                               PICKUP to data.domain.shippingOption.copy(accessMode = PICKUP)))
         // Then
         Truth.assertThat(checkoutMethods.toCheckoutMethods()).isEqualTo(expected)
     }
@@ -76,8 +74,7 @@ class MappingTest {
                                                        pickup = null)
         val expected = DeliveryMethods(isDiscountActive = false,
                                        isLoyaltyActive = false,
-                                       deliveryMethods = mapOf(),
-                                       cartItems = emptyList())
+                                       deliveryMethods = mapOf())
         // Then
         Truth.assertThat(response.toCheckoutMethods()).isEqualTo(expected)
     }

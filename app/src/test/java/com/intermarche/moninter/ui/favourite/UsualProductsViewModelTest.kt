@@ -6,8 +6,8 @@ import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.auth.AuthProfile
-import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
@@ -60,19 +60,19 @@ class UsualProductsViewModelTest {
 
     private val resources = AndroidResources(RuntimeEnvironment.application)
     private val context = RuntimeEnvironment.application
-    lateinit var shoppingCart: ShoppingCart
-    lateinit var viewModel: UsualProductsViewModel
+    private lateinit var shoppingCart: ShoppingCart
+    private lateinit var viewModel: UsualProductsViewModel
     private val product = ProductData().domain.product
     private val store = StoreData().domain.store
 
-    val storeStatusPresent = StorePresent(store)
+    private val storeStatusPresent = StorePresent(store)
     private val productCellModel: ProductCellLayout.Model = product.toCellModel(locale = Locale.FRANCE, resources = resources)
 
     @Before
     fun before() {
         MockitoAnnotations.initMocks(this)
         ItmSchedulers.initForTests()
-        shoppingCart = MemoryShoppingCart(emptyList())
+        shoppingCart = mock()
 
         given(usualProductsRepository.usualProducts(any()))
                 .willAnswer { Single.just(listOf(product)) }
@@ -86,6 +86,7 @@ class UsualProductsViewModelTest {
         given(userSession.isSignedIn()).willReturn(true)
 
         given(productLocalPreferences.userHasClosedUsualProductsTutorial).willReturn(true)
+        given(shoppingCart.observeItems()).willReturn(Observable.just(emptyList()))
 
         viewModel = instantiateUsualProductsViewModel()
 
@@ -191,9 +192,10 @@ class UsualProductsViewModelTest {
     @Test
     fun should_toolbar_shopping_cart_be_empty() {
         //given
-        shoppingCart = MemoryShoppingCart(emptyList())
+
         //when
         viewModel = instantiateUsualProductsViewModel()
+
         //then
         assertThat(viewModel.shoppingCartInfo.get()).isInstanceOf(ToolbarShoppingCartSummary.Model.EmptyCart::class.java)
     }
@@ -212,9 +214,15 @@ class UsualProductsViewModelTest {
     fun should_toolbar_shopping_cart_be_filled() {
         //given
         given(storesManager.getStoreOrError()).willReturn(Single.just(store.copy(eCommerceServices = listOf(mock()))))
-        shoppingCart.addOrUpdate(product.copy(initialPrice = 5.0, type = PU), 2)
+        val product = product.copy(initialPrice = 5.0, type = PU)
+        val items = listOf(Item(product, 2, false))
+        given(shoppingCart.getItems()).willReturn(items)
+        given(shoppingCart.observeItems()).willReturn(Observable.just(items))
+        given(shoppingCart.totalPrice).willReturn(10.0)
+
         //when
         viewModel = instantiateUsualProductsViewModel()
+
         //then
         assertThat(viewModel.shoppingCartInfo.get()).apply {
             isInstanceOf(ToolbarShoppingCartSummary.Model.FilledCart::class.java)
@@ -228,20 +236,21 @@ class UsualProductsViewModelTest {
         val product = product.copy(ean13 = "newProductId", initialPrice = 5.0, type = PU)
         //when
         viewModel.updateShoppingCart(product, 2)
+
         //then
-        assertThat(shoppingCart.countTotal).isEqualTo(2)
-        assertThat(shoppingCart.countUnique).isEqualTo(1)
-        assertThat(shoppingCart["newProductId"]).isEqualTo(ShoppingCart.Item(product, 10.00, 2, product.isSubstitutable))
+        verify(shoppingCart).addOrUpdate(eq(product), eq(2), any())
     }
 
     @Test
     fun should_get_shopping_cart_item() {
         //given
         val product = product.copy(ean13 = "newProductId", initialPrice = 5.0, type = PU)
-        val expectedItem = ShoppingCart.Item(product, 10.00, 2, product.isSubstitutable)
-        shoppingCart.addOrUpdate(product, 2)
+        val expectedItem = ShoppingCart.Item(product, 2, product.isSubstitutable)
+        given(shoppingCart[eq("newProductId")]).willReturn(expectedItem)
+
         //when
         val item = viewModel.getShoppingCartItem("newProductId")
+
         //then
         assertThat(item).isEqualTo(expectedItem)
     }
@@ -255,11 +264,10 @@ class UsualProductsViewModelTest {
         viewModel.initContent()
 
         //when
-        viewModel.expandView(product.ean13)
-        viewModel.updateShoppingCart(product, 2)
+        (viewModel.productsViewModel[1] as UsualProductViewModel).onQuickViewOpen(mock())
 
         //then
-        assertThat((viewModel.productsViewModel[1] as UsualProductViewModel).isExpanded.get()).isEqualTo(true)
+        assertThat((viewModel.productsViewModel[1] as UsualProductViewModel).isExpanded).isTrue()
     }
 
     @Test
@@ -271,21 +279,11 @@ class UsualProductsViewModelTest {
         viewModel.initContent()
 
         //when
-        viewModel.collapseView(product.ean13)
-        viewModel.updateShoppingCart(product, 2)
+        (viewModel.productsViewModel[1] as UsualProductViewModel).onQuickViewOpen(mock())
+        (viewModel.productsViewModel[1] as UsualProductViewModel).onQuickViewClose(mock())
 
         //then
-        assertThat((viewModel.productsViewModel[1] as UsualProductViewModel).isExpanded.get()).isEqualTo(false)
-    }
-
-    @Test
-    fun should_track_shopping_cart_changes() {
-        //given
-        viewModel.initContent()
-        //when
-        viewModel.updateShoppingCart(product, 6)
-        //then
-        assertThat((viewModel.productsViewModel[1] as UsualProductViewModel).quantityLabel).isEqualTo("6")
+        assertThat((viewModel.productsViewModel[1] as UsualProductViewModel).isExpanded).isEqualTo(false)
     }
 
     @Test

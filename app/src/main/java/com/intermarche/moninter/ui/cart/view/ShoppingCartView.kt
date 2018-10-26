@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.cart.view
 
 import com.intermarche.moninter.ui.cart.UiCart
+import com.intermarche.moninter.ui.cart.UiCartBenefits
 import com.intermarche.moninter.ui.cart.UiUniverse
 import com.intermarche.moninter.ui.cart.view.ShoppingCartView.State.EMPTY
 import com.intermarche.moninter.ui.cart.view.ShoppingCartView.State.FILLED
@@ -20,6 +21,10 @@ class ShoppingCartView(private val filledView: FilledCartView,
                 universes: List<UiUniverse>,
                 eCommerceAvailable: Boolean) {
         updateViews(shoppingCart, universes, eCommerceAvailable)
+    }
+
+    fun setValorisation(uiBenefit:UiCartBenefits ){
+        filledView.setValorisationData(uiBenefit = uiBenefit)
     }
 
     private fun updateViews(shoppingCart: UiCart,

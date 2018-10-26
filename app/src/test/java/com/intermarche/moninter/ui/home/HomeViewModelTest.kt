@@ -6,7 +6,6 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account.LoyaltyCard
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.auth.AuthProfile
-import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.add
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
@@ -80,7 +79,7 @@ class HomeViewModelTest {
         productData = productData()
         storeData = storeData()
         orderData = orderData()
-        shoppingCart = MemoryShoppingCart(listOf())
+        shoppingCart = mock()
         viewModel = HomeViewModel(shoppingCart,
                                   userProfile,
                                   storesManager,
@@ -92,38 +91,6 @@ class HomeViewModelTest {
                                   userSession,
                                   syncInteractor,
                                   AndroidResources(RuntimeEnvironment.application))
-    }
-
-    @Test
-    fun should_observe_shopping_cart_change_when_add_product() {
-        // Given
-        val product = productData.domain.product
-        val store = storeData.domain.store
-        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = listOf(mock())))))
-        val observer = viewModel.observeShoppingCart().test()
-        // When
-        shoppingCart.add(product)
-        shoppingCart.add(product)
-        // Then
-        observer.assertValueCount(3)
-                .assertValueAt(1) { infos -> infos is ToolbarShoppingCartSummary.Model.FilledCart }
-                .assertValueAt(2) { infos -> infos is ToolbarShoppingCartSummary.Model.FilledCart }
-    }
-
-    @Test
-    fun should_observe_shopping_cart_change_when_remove_product() {
-        // Given
-        val product = productData.domain.product
-        val store = storeData.domain.store
-        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = listOf(mock())))))
-        val observer = viewModel.observeShoppingCart().test()
-        // When
-        shoppingCart.add(product)
-        shoppingCart.delete(product)
-        // Then
-        observer.assertValueCount(3)
-                .assertValueAt(1) { infos -> infos is ToolbarShoppingCartSummary.Model.FilledCart }
-                .assertValueAt(2) { infos -> infos is ToolbarShoppingCartSummary.Model.EmptyCart }
     }
 
     @Test

@@ -3,8 +3,8 @@ package com.intermarche.moninter.ui.substitution
 import androidx.appcompat.widget.AppCompatCheckBox
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.app.TestApplication
-import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -14,7 +14,6 @@ import com.intermarche.moninter.ui.product.Data
 import com.intermarche.moninter.ui.shared.viewmodel.TutorialViewModel
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
-import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.once
 import io.reactivex.Observable
 import org.junit.Before
@@ -39,10 +38,8 @@ class SubstitutionViewModelTest {
 
     private val resources = AndroidResources(RuntimeEnvironment.application)
     private val context = RuntimeEnvironment.application
-    lateinit var shoppingCart: ShoppingCart
+    @Mock lateinit var shoppingCart: ShoppingCart
     private val product = Data().domain.product
-
-    private lateinit var viewModel: SubstitutionViewModel
 
 
     @Before
@@ -51,8 +48,8 @@ class SubstitutionViewModelTest {
         MockitoAnnotations.initMocks(this)
         given(productCategoryRepository.observeUniverses()).willReturn(Observable.just(emptyList()))
         given(productLocalPreferences.userHasClosedSubstitutionTutorial).willReturn(true)
+        given(shoppingCart.observeItems()).willReturn(Observable.just(emptyList()))
 
-        shoppingCart = MemoryShoppingCart(emptyList())
     }
 
     @Test
@@ -62,19 +59,19 @@ class SubstitutionViewModelTest {
         val product2 = product.copy(ean13 = "2", isSubstitutable = true, pricePerUnit = 3.66)
         val product3 = product.copy(ean13 = "3", isSubstitutable = false, pricePerUnit = 2.48)
 
-        val item1 = ShoppingCart.Item.create(product = product1,
-                                             units = 1,
-                                             acceptsSubstitution = true)
+        val item1 = Item(product = product1,
+                         quantityIncrementCount = 1,
+                         acceptsSubstitution = true)
 
-        val item2 = ShoppingCart.Item.create(product = product2,
-                                             units = 1,
-                                             acceptsSubstitution = false)
+        val item2 = Item(product = product2,
+                         quantityIncrementCount = 1,
+                         acceptsSubstitution = false)
 
-        val item3 = ShoppingCart.Item.create(product = product3,
-                                             units = 1,
-                                             acceptsSubstitution = false)
+        val item3 = Item(product = product3,
+                         quantityIncrementCount = 1,
+                         acceptsSubstitution = false)
 
-        val shoppingCart = MemoryShoppingCart(listOf(item1, item2, item3))
+        givenCart((listOf(item1, item2, item3)))
 
         //when
         val viewModel = SubstitutionViewModel(
@@ -123,7 +120,6 @@ class SubstitutionViewModelTest {
     @Test
     fun should_not_have_tutorial_when_already_dismissed() {
         //given
-        shoppingCart = MemoryShoppingCart(emptyList())
         given(productLocalPreferences.userHasClosedSubstitutionTutorial).willReturn(true)
 
         //when
@@ -181,10 +177,10 @@ class SubstitutionViewModelTest {
         val product1 = product.copy(ean13 = "1", isSubstitutable = true)
         val product2 = product.copy(ean13 = "2", isSubstitutable = true)
 
-        val item1 = ShoppingCart.Item.create(product = product1, units = 1, acceptsSubstitution = true)
-        val item2 = ShoppingCart.Item.create(product = product2, units = 1, acceptsSubstitution = true)
+        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = true)
+        val item2 = Item(product = product2, quantityIncrementCount = 1, acceptsSubstitution = true)
 
-        val shoppingCart = MemoryShoppingCart(listOf(item1, item2))
+        givenCart((listOf(item1, item2)))
 
         //when
         val viewModel = SubstitutionViewModel(
@@ -205,12 +201,12 @@ class SubstitutionViewModelTest {
         val product3 = product.copy(ean13 = "3", isSubstitutable = false)
         val product4 = product.copy(ean13 = "4", isSubstitutable = true)
 
-        val item1 = ShoppingCart.Item.create(product = product1, units = 1, acceptsSubstitution = false)
-        val item2 = ShoppingCart.Item.create(product = product2, units = 1, acceptsSubstitution = false)
-        val item3 = ShoppingCart.Item.create(product = product3, units = 1, acceptsSubstitution = false)
-        val item4 = ShoppingCart.Item.create(product = product4, units = 1, acceptsSubstitution = true)
+        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = false)
+        val item2 = Item(product = product2, quantityIncrementCount = 1, acceptsSubstitution = false)
+        val item3 = Item(product = product3, quantityIncrementCount = 1, acceptsSubstitution = false)
+        val item4 = Item(product = product4, quantityIncrementCount = 1, acceptsSubstitution = true)
 
-        val shoppingCart = MemoryShoppingCart(listOf(item1, item2, item3, item4))
+        givenCart((listOf(item1, item2, item3, item4)))
 
         //when
         val viewModel = SubstitutionViewModel(
@@ -230,11 +226,11 @@ class SubstitutionViewModelTest {
         val product2 = product.copy(ean13 = "2", isSubstitutable = true)
         val product3 = product.copy(ean13 = "3", isSubstitutable = true)
 
-        val item1 = ShoppingCart.Item.create(product = product1, units = 1, acceptsSubstitution = true)
-        val item2 = ShoppingCart.Item.create(product = product2, units = 1, acceptsSubstitution = true)
-        val item3 = ShoppingCart.Item.create(product = product3, units = 1, acceptsSubstitution = false)
+        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = true)
+        val item2 = Item(product = product2, quantityIncrementCount = 1, acceptsSubstitution = true)
+        val item3 = Item(product = product3, quantityIncrementCount = 1, acceptsSubstitution = false)
 
-        val shoppingCart = MemoryShoppingCart(listOf(item1, item2, item3))
+        givenCart((listOf(item1, item2, item3)))
 
         //when
         val viewModel = SubstitutionViewModel(
@@ -254,11 +250,11 @@ class SubstitutionViewModelTest {
         val product2 = product.copy(ean13 = "2", isSubstitutable = false)
         val product3 = product.copy(ean13 = "3", isSubstitutable = false)
 
-        val item1 = ShoppingCart.Item.create(product = product1, units = 1, acceptsSubstitution = true)
-        val item2 = ShoppingCart.Item.create(product = product2, units = 1, acceptsSubstitution = true)
-        val item3 = ShoppingCart.Item.create(product = product3, units = 1, acceptsSubstitution = false)
+        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = true)
+        val item2 = Item(product = product2, quantityIncrementCount = 1, acceptsSubstitution = true)
+        val item3 = Item(product = product3, quantityIncrementCount = 1, acceptsSubstitution = false)
 
-        val shoppingCart = MemoryShoppingCart(listOf(item1, item2, item3))
+        givenCart((listOf(item1, item2, item3)))
 
         //when
         val viewModel = SubstitutionViewModel(
@@ -279,12 +275,12 @@ class SubstitutionViewModelTest {
         val product3 = product.copy(ean13 = "3", isSubstitutable = false)
         val product4 = product.copy(ean13 = "4", isSubstitutable = true)
 
-        val item1 = ShoppingCart.Item.create(product = product1, units = 1, acceptsSubstitution = false)
-        val item2 = ShoppingCart.Item.create(product = product2, units = 1, acceptsSubstitution = false)
-        val item3 = ShoppingCart.Item.create(product = product3, units = 1, acceptsSubstitution = false)
-        val item4 = ShoppingCart.Item.create(product = product4, units = 1, acceptsSubstitution = true)
+        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = false)
+        val item2 = Item(product = product2, quantityIncrementCount = 1, acceptsSubstitution = false)
+        val item3 = Item(product = product3, quantityIncrementCount = 1, acceptsSubstitution = false)
+        val item4 = Item(product = product4, quantityIncrementCount = 1, acceptsSubstitution = true)
 
-        val shoppingCart = MemoryShoppingCart(listOf(item1, item2, item3, item4))
+        givenCart((listOf(item1, item2, item3, item4)))
 
         //when
         val viewModel = SubstitutionViewModel(
@@ -305,12 +301,13 @@ class SubstitutionViewModelTest {
         val product3 = product.copy(ean13 = "3", isSubstitutable = true)
         val product4 = product.copy(ean13 = "4", isSubstitutable = true)
 
-        val item1 = ShoppingCart.Item.create(product = product1, units = 1, acceptsSubstitution = false)
-        val item2 = ShoppingCart.Item.create(product = product2, units = 1, acceptsSubstitution = false)
-        val item3 = ShoppingCart.Item.create(product = product3, units = 1, acceptsSubstitution = false)
-        val item4 = ShoppingCart.Item.create(product = product4, units = 1, acceptsSubstitution = false)
+        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = false)
+        val item2 = Item(product = product2, quantityIncrementCount = 1, acceptsSubstitution = false)
+        val item3 = Item(product = product3, quantityIncrementCount = 1, acceptsSubstitution = false)
+        val item4 = Item(product = product4, quantityIncrementCount = 1, acceptsSubstitution = false)
 
-        val shoppingCart = MemoryShoppingCart(listOf(item1, item2, item3, item4))
+        givenCart((listOf(item1, item2, item3, item4)))
+
         val viewModel = SubstitutionViewModel(
                 resources = resources,
                 productLocalPreferences = productLocalPreferences,
@@ -341,12 +338,13 @@ class SubstitutionViewModelTest {
         val product3 = product.copy(ean13 = "3", isSubstitutable = true)
         val product4 = product.copy(ean13 = "4", isSubstitutable = true)
 
-        val item1 = ShoppingCart.Item.create(product = product1, units = 1, acceptsSubstitution = true)
-        val item2 = ShoppingCart.Item.create(product = product2, units = 1, acceptsSubstitution = true)
-        val item3 = ShoppingCart.Item.create(product = product3, units = 1, acceptsSubstitution = true)
-        val item4 = ShoppingCart.Item.create(product = product4, units = 1, acceptsSubstitution = true)
+        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = true)
+        val item2 = Item(product = product2, quantityIncrementCount = 1, acceptsSubstitution = true)
+        val item3 = Item(product = product3, quantityIncrementCount = 1, acceptsSubstitution = true)
+        val item4 = Item(product = product4, quantityIncrementCount = 1, acceptsSubstitution = true)
 
-        val shoppingCart = MemoryShoppingCart(listOf(item1, item2, item3, item4))
+        givenCart((listOf(item1, item2, item3, item4)))
+
         val viewModel = SubstitutionViewModel(
                 resources = resources,
                 productLocalPreferences = productLocalPreferences,
@@ -374,9 +372,9 @@ class SubstitutionViewModelTest {
         //given
         val product1 = product.copy(isSubstitutable = true)
 
-        val item1 = ShoppingCart.Item.create(product = product1, units = 1, acceptsSubstitution = true)
+        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = true)
 
-        val shoppingCart = MemoryShoppingCart(listOf(item1))
+        givenCart((listOf(item1)))
 
         //when
         val viewModel = SubstitutionViewModel(
@@ -394,9 +392,9 @@ class SubstitutionViewModelTest {
         //given
         val product1 = product.copy(isSubstitutable = true)
 
-        val item1 = ShoppingCart.Item.create(product = product1, units = 1, acceptsSubstitution = false)
+        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = false)
 
-        val shoppingCart = MemoryShoppingCart(listOf(item1))
+        givenCart((listOf(item1)))
 
         //when
         val viewModel = SubstitutionViewModel(
@@ -415,9 +413,10 @@ class SubstitutionViewModelTest {
         //given
         val product1 = product.copy(isSubstitutable = true)
 
-        val item1 = ShoppingCart.Item.create(product = product1, units = 1, acceptsSubstitution = false)
+        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = false)
 
-        val shoppingCart = MemoryShoppingCart(listOf(item1))
+        givenCart((listOf(item1)))
+
         val viewModel = SubstitutionViewModel(
                 resources = resources,
                 productLocalPreferences = productLocalPreferences,
@@ -439,9 +438,10 @@ class SubstitutionViewModelTest {
         //given
         val product1 = product.copy(isSubstitutable = true)
 
-        val item1 = ShoppingCart.Item.create(product = product1, units = 1, acceptsSubstitution = true)
+        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = true)
 
-        val shoppingCart = MemoryShoppingCart(listOf(item1))
+        givenCart((listOf(item1)))
+
         val viewModel = SubstitutionViewModel(
                 resources = resources,
                 productLocalPreferences = productLocalPreferences,
@@ -463,9 +463,10 @@ class SubstitutionViewModelTest {
         //given
         val product1 = product.copy(isSubstitutable = false)
 
-        val item1 = ShoppingCart.Item.create(product = product1, units = 1, acceptsSubstitution = false)
+        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = false)
 
-        val shoppingCart = MemoryShoppingCart(listOf(item1))
+        givenCart(listOf(item1))
+
         val viewModel = SubstitutionViewModel(
                 resources = resources,
                 productLocalPreferences = productLocalPreferences,
@@ -487,9 +488,9 @@ class SubstitutionViewModelTest {
         //given
         val product1 = product.copy(isSubstitutable = false)
 
-        val item1 = ShoppingCart.Item.create(product = product1, units = 1, acceptsSubstitution = false)
+        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = false)
 
-        val shoppingCart = MemoryShoppingCart(listOf(item1))
+        givenCart((listOf(item1)))
 
         //when
         val viewModel = SubstitutionViewModel(
@@ -511,12 +512,13 @@ class SubstitutionViewModelTest {
         val product3 = product.copy(ean13 = "3", isSubstitutable = true)
         val product4 = product.copy(ean13 = "4", isSubstitutable = true)
 
-        val item1 = ShoppingCart.Item.create(product = product1, units = 1, acceptsSubstitution = true)
-        val item2 = ShoppingCart.Item.create(product = product2, units = 1, acceptsSubstitution = true)
-        val item3 = ShoppingCart.Item.create(product = product3, units = 1, acceptsSubstitution = true)
-        val item4 = ShoppingCart.Item.create(product = product4, units = 1, acceptsSubstitution = false)
+        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = true)
+        val item2 = Item(product = product2, quantityIncrementCount = 1, acceptsSubstitution = true)
+        val item3 = Item(product = product3, quantityIncrementCount = 1, acceptsSubstitution = true)
+        val item4 = Item(product = product4, quantityIncrementCount = 1, acceptsSubstitution = false)
 
-        val shoppingCart = MemoryShoppingCart(listOf(item1, item2, item3, item4))
+        givenCart((listOf(item1, item2, item3, item4)))
+
         val viewModel = SubstitutionViewModel(
                 resources = resources,
                 productLocalPreferences = productLocalPreferences,
@@ -543,12 +545,13 @@ class SubstitutionViewModelTest {
         val product3 = product.copy(ean13 = "3", isSubstitutable = true)
         val product4 = product.copy(ean13 = "4", isSubstitutable = true)
 
-        val item1 = ShoppingCart.Item.create(product = product1, units = 1, acceptsSubstitution = true)
-        val item2 = ShoppingCart.Item.create(product = product2, units = 1, acceptsSubstitution = true)
-        val item3 = ShoppingCart.Item.create(product = product3, units = 1, acceptsSubstitution = true)
-        val item4 = ShoppingCart.Item.create(product = product4, units = 1, acceptsSubstitution = true)
+        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = true)
+        val item2 = Item(product = product2, quantityIncrementCount = 1, acceptsSubstitution = true)
+        val item3 = Item(product = product3, quantityIncrementCount = 1, acceptsSubstitution = true)
+        val item4 = Item(product = product4, quantityIncrementCount = 1, acceptsSubstitution = true)
 
-        val shoppingCart = MemoryShoppingCart(listOf(item1, item2, item3, item4))
+        givenCart((listOf(item1, item2, item3, item4)))
+
         val viewModel = SubstitutionViewModel(
                 resources = resources,
                 productLocalPreferences = productLocalPreferences,
@@ -575,13 +578,12 @@ class SubstitutionViewModelTest {
         val product3 = product.copy(ean13 = "3", isSubstitutable = true)
         val product4 = product.copy(ean13 = "4", isSubstitutable = true)
 
-        val item1 = ShoppingCart.Item.create(product = product1, units = 1, acceptsSubstitution = true)
-        val item2 = ShoppingCart.Item.create(product = product2, units = 1, acceptsSubstitution = true)
-        val item3 = ShoppingCart.Item.create(product = product3, units = 1, acceptsSubstitution = true)
-        val item4 = ShoppingCart.Item.create(product = product4, units = 1, acceptsSubstitution = true)
+        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = true)
+        val item2 = Item(product = product2, quantityIncrementCount = 1, acceptsSubstitution = true)
+        val item3 = Item(product = product3, quantityIncrementCount = 1, acceptsSubstitution = true)
+        val item4 = Item(product = product4, quantityIncrementCount = 1, acceptsSubstitution = true)
 
-        val shoppingCart = mock<MemoryShoppingCart>()
-        given(shoppingCart.getItems()).willReturn((listOf(item1, item2, item3, item4)))
+        givenCart((listOf(item1, item2, item3, item4)))
 
         val viewModel = SubstitutionViewModel(
                 resources = resources,
@@ -599,6 +601,15 @@ class SubstitutionViewModelTest {
         //then
 
         verify(shoppingCart, once()).updateSubstitutionStatus(expected)
+    }
+
+
+    /* *********************************************
+     * Helper
+     * *********************************************/
+    private fun givenCart(items: List<Item>) {
+        given(shoppingCart.getItems()).willReturn(items)
+        given(shoppingCart.observeItems()).willReturn(Observable.just(items))
     }
 
 }

@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.network.account
 
 import com.google.gson.Gson
+import com.intermarche.moninter.data.cart.ShoppingCartSyncer
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.network.store.Data
 import com.intermarche.moninter.data.network.store.StoreApi
@@ -39,6 +40,8 @@ class NetworkSyncAccountServiceTest {
     @Mock lateinit var onlinePreferences: OnlinePreferences
     @Mock lateinit var authStateManager: AuthStateManager
     @Mock lateinit var currentState: AuthState
+    @Mock lateinit var cartSyncer: ShoppingCartSyncer
+
     private val gson = Gson()
 
     private val storeJson = Data.Json().storeJson
@@ -77,7 +80,8 @@ class NetworkSyncAccountServiceTest {
         itmConnectService = NetworkSyncAccountService(accountService = accountService,
                                                       onlinePreferences = onlinePreferences,
                                                       gson = gson,
-                                                      authStateManager = authStateManager)
+                                                      authStateManager = authStateManager,
+                                                      cartSyncer = cartSyncer)
     }
 
     @Test
@@ -90,6 +94,8 @@ class NetworkSyncAccountServiceTest {
         //then
         itmConnectService.syncUserInfo().test()
                 .assertComplete()
+
+        verify(cartSyncer).notifyChange()
     }
 
     @Test

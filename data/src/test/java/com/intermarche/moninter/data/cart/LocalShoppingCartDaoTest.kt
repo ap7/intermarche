@@ -1,0 +1,94 @@
+package com.intermarche.moninter.data.cart
+
+import com.google.common.truth.Truth
+import com.google.common.truth.Truth.assertThat
+import com.intermarche.moninter.data.cart.DaoCartEventType.CLEAR
+import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY
+import com.intermarche.moninter.data.cart.DaoCartEventType.SNAPSHOT
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.utils.eq
+import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.mock
+import com.intermarche.moninter.utils.now
+import com.intermarche.moninter.utils.once
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.mockito.Mockito.verify
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment.application
+
+@RunWith(RobolectricTestRunner::class)
+class LocalShoppingCartDaoTest {
+
+    private val wrappedDao: ShoppingCartItemsDao = mock()
+
+
+    private val dao: LocalShoppingCartDao by lazy {
+        LocalShoppingCartDao(wrappedDao = wrappedDao, context = application)
+    }
+
+    @Before
+    fun setUp() {
+        ItmSchedulers.initForTests()
+    }
+
+    @Test
+    fun should_replace_snapshots_and_event_and_save_cart_date_and_substitution_when_replace_snapshot() {
+        //Given
+        val validateIds = listOf(1L)
+        val newEvents = listOf(DaoCartEvent("productId", "-----private--data", "-----------productJSON--------", 2, true, SNAPSHOT, 1243564L))
+        val substitutionStatus = false
+        val lastSnapShotDate = now()
+
+        //When
+        dao.replaceSnapshot(validatedEventIds = validateIds,
+                            newEvents = newEvents,
+                            lastSnapshotDate = lastSnapShotDate,
+                            substitutionStatus = substitutionStatus).test()
+
+        //Then
+        verify(wrappedDao, once()).replaceSnapshot(eq(validateIds),eq(newEvents))
+        Truth.assertThat(dao.lastSnapshotDate).isEqualTo(lastSnapShotDate)
+        Truth.assertThat(dao.substitutable).isFalse()
+    }
+
+    @Test
+    fun should_getEvents_fetch_SNAPSHOT_first_then_other_events_in_order_when_both_exist_in_DB() {
+        // Given
+        given(wrappedDao.getAllEvents()).willReturn(listOf(
+                cartEvent(5L, QUANTITY),
+                cartEvent(6L, QUANTITY),
+                cartEvent(7L, SNAPSHOT),
+                cartEvent(8L, SNAPSHOT),
+                cartEvent(9L, SNAPSHOT),
+                cartEvent(10L, CLEAR),
+                cartEvent(11L, QUANTITY),
+                cartEvent(12L, QUANTITY)
+        ))
+
+        // When
+        val allEvents = dao.getAllEvents().test()
+
+        // Then
+        val result = allEvents.values()[0]
+        assertThat(result.map { it.id }).containsExactly(
+                7L, 8L, 9L, // SNAPSHOT
+                5L, 6L, 10L, 11L, 12L // Other events in order
+        ).inOrder()
+
+    }
+
+    private fun cartEvent(id: Long, type: DaoCartEventType) =
+            DaoCartEvent(
+                    productId = "product$id",
+                    privateData = "privateData$id",
+                    productJson = "productJson$id",
+                    quantityDiff = 1,
+                    acceptsSubstitution = false,
+                    type = type,
+                    date = System.currentTimeMillis(),
+                    id = id
+            )
+}

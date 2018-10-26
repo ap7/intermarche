@@ -22,6 +22,13 @@ def batch_live_api_key = "5A1EDD91B7CF4C03F63AEE97057CDB"
 
 kapt {
     correctErrorTypes = true
+
+    javacOptions {
+        // Increase the max count of errors from annotation processors.
+        // Default is 50.
+        option("-Xmaxerrs", 1000)
+    }
+
 }
 
 android {

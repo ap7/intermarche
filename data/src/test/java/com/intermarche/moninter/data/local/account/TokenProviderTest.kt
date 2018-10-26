@@ -11,26 +11,36 @@ import net.openid.appauth.AuthState
 import net.openid.appauth.AuthorizationException
 import net.openid.appauth.AuthorizationService
 import org.junit.Assert.assertNull
+import org.junit.Assume.assumeNoException
+import org.junit.Assume.assumeThat
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.BDDMockito
-import org.mockito.Mock
 import org.mockito.Mockito.never
 import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner::class)
 class TokenProviderTest {
 
-    @Mock lateinit var authStateManager: AuthStateManager
-    @Mock lateinit var authorizationService: AuthorizationService
-    @Mock lateinit var currentState: AuthState
+    private val authStateManager: AuthStateManager = mock()
 
-    lateinit var tokenProvider: TokenProvider
+    private lateinit var authorizationService: AuthorizationService
+
+    private val currentState: AuthState = mock()
+
+    private lateinit var tokenProvider: TokenProvider
 
 
     @Before
     fun before() {
+
+        try {
+            authorizationService = mock()
+        } catch (e: Throwable) {
+            // Depending on JDK implementation, this class may not be mockable
+            assumeNoException(e)
+        }
 
         tokenProvider = ItmConnectTokenProvider(authStateManager, authorizationService)
 
@@ -39,9 +49,7 @@ class TokenProviderTest {
         given(authStateManager.currentState).willReturn(currentState)
         given(currentState.accessToken).willReturn(any())
         given(currentState.performActionWithFreshTokens(authorizationService, any()))
-                .willAnswer({ invocation -> (invocation.arguments[1] as AuthState.AuthStateAction).execute("accessToken", "123", null) })
-
-
+                .willAnswer { invocation -> (invocation.arguments[1] as AuthState.AuthStateAction).execute("accessToken", "123", null) }
     }
 
     @Test

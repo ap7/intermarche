@@ -1,8 +1,6 @@
 package com.intermarche.moninter.data.network.store.delivery
 
 import com.intermarche.moninter.data.network.order.toAccessMode
-import com.intermarche.moninter.domain.cart.ShoppingCartSyncer.SynchronizedItems
-import com.intermarche.moninter.domain.cart.ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
@@ -18,7 +16,7 @@ import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 
 
-fun StoreDeliveryJson.toCheckoutMethods(cartSnapshot: SynchronizedItems = SynchronizedItems.Empty): DeliveryMethods {
+fun StoreDeliveryJson.toCheckoutMethods(): DeliveryMethods {
     return DeliveryMethods(
             isLoyaltyActive = isLoyaltyActive ?: false,
             isDiscountActive = isDiscountActive ?: false,
@@ -27,8 +25,7 @@ fun StoreDeliveryJson.toCheckoutMethods(cartSnapshot: SynchronizedItems = Synchr
                 drive?.let { put(DRIVE, it.toDeliveryMethod(DRIVE)) }
                 drive24?.let { put(DRIVE24, it.toDeliveryMethod(DRIVE24)) }
                 pickup?.let { put(PICKUP, it.toDeliveryMethod(PICKUP)) }
-            }.toMap(),
-            cartItems = (cartSnapshot as? FilledSynchronizedItems)?.items ?: emptyList()
+            }.toMap()
     )
 }
 

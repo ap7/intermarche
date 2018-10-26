@@ -10,15 +10,11 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.app.AndroidNetworkInfoSource
 import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
 import com.intermarche.moninter.data.IntermarcheUserProfile
-import com.intermarche.moninter.data.ItmUserSession
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.data.local.AndroidSharedPreferencesStorage
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
-import com.intermarche.moninter.data.local.MonInterDatabase
-import com.intermarche.moninter.data.local.cart.PersistedShoppingCart
 import com.intermarche.moninter.data.network.IntermarcheOnlinePreferences
-import com.intermarche.moninter.data.network.account.NetworkSyncAccountService
 import com.intermarche.moninter.data.network.account.management.AccountApi
 import com.intermarche.moninter.data.network.account.management.CouponApi
 import com.intermarche.moninter.data.network.account.management.NetworkAccountService
@@ -27,10 +23,6 @@ import com.intermarche.moninter.data.network.account.signin.DirectAccessSignInSe
 import com.intermarche.moninter.data.network.account.signin.LegacySignInService
 import com.intermarche.moninter.data.network.account.signin.SignInApi
 import com.intermarche.moninter.data.network.account.util.GeolocationApi
-import com.intermarche.moninter.data.network.cart.NetworkShoppingCartSyncer
-import com.intermarche.moninter.data.network.cart.ShoppingCartApi
-import com.intermarche.moninter.data.network.checkout.CheckoutApi
-import com.intermarche.moninter.data.network.checkout.NetworkCheckoutRepository
 import com.intermarche.moninter.data.network.coupon.NetworkCouponRepository
 import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.domain.LocalPreferences
@@ -52,12 +44,8 @@ import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteracto
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
-import com.intermarche.moninter.domain.cart.MemoryShoppingCart
-import com.intermarche.moninter.domain.cart.ObservableShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository
-import com.intermarche.moninter.domain.cart.SyncedShoppingCart
-import com.intermarche.moninter.domain.checkout.CheckoutRepository
+import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
 import com.intermarche.moninter.domain.coupon.ComputeAvailableCouponsAmountInteractor
 import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
@@ -129,14 +117,12 @@ import com.intermarche.moninter.ui.store.restricted.PrivateStorePasswordViewMode
 import com.intermarche.moninter.ui.store.shop.ShopViewModel
 import com.intermarche.moninter.ui.store.status.ChooseBetweenStoresDialogViewModelFactory
 import com.intermarche.moninter.ui.substitution.SubstitutionViewModelFactory
-import com.intermarche.moninter.utils.buildGson
 import com.intermarche.moninter.utils.connectivityManager
 import dagger.Module
 import dagger.Provides
 import net.openid.appauth.AppAuthConfiguration
 import net.openid.appauth.AuthorizationService
 import java.util.Locale
-import java.util.concurrent.Executors
 import javax.inject.Singleton
 
 @Module
@@ -149,10 +135,6 @@ class AppModule(private val application: Application) {
     @Provides
     @Singleton
     fun provideApplication(): Application = application
-
-    @Provides
-    @Singleton
-    fun provideGson(): Gson = buildGson()
 
     @Provides
     fun provideLocale(): Locale = Locale.getDefault()
@@ -197,34 +179,6 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideShoppingCart(syncer: NetworkShoppingCartSyncer,
-                            networkInfoStream: NetworkInfoStream,
-                            db: MonInterDatabase,
-                            userProfile: UserProfile,
-                            lifecycleSyncer: AppLifecycleSyncer): ShoppingCart {
-        val memoryShoppingCart = MemoryShoppingCart(listOf())
-        val persistedShoppingCart = PersistedShoppingCart(memoryShoppingCart, db.productDao(), db.shoppingCartItemDao(), Executors.newSingleThreadExecutor())
-        val syncedShoppingCart = SyncedShoppingCart(shoppingCart = persistedShoppingCart,
-                                                    networkInfoStream = networkInfoStream,
-                                                    syncer = syncer,
-                                                    userProfile = userProfile,
-                                                    lifecycleSyncer = lifecycleSyncer)
-        return ObservableShoppingCart(syncedShoppingCart)
-    }
-
-    @Provides
-    @Singleton
-    fun provideShoppingCartSyncer(shoppingCartApi: ShoppingCartApi, eventRepository: ShoppingCartEventRepository): NetworkShoppingCartSyncer {
-        return NetworkShoppingCartSyncer(shoppingCartApi, eventRepository, Executors.newSingleThreadExecutor())
-    }
-
-    @Provides
-    fun provideAppLifecycleSyncer(appLifecycleSyncer: NetworkShoppingCartSyncer): AppLifecycleSyncer {
-        return appLifecycleSyncer
-    }
-
-    @Provides
-    @Singleton
     fun provideFusedLocation(context: Context): FusedLocationProviderClient = LocationServices.getFusedLocationProviderClient(context)
 
     @Provides
@@ -265,11 +219,6 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideCheckoutRepository(checkoutApi: CheckoutApi, cartSyncer: NetworkShoppingCartSyncer): CheckoutRepository {
-        return NetworkCheckoutRepository(checkoutApi, cartSyncer)
-    }
-
-    @Provides
     @Singleton
     fun provideCouponRepository(couponApi: CouponApi): CouponRepository {
         return NetworkCouponRepository(couponApi)
@@ -300,22 +249,20 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideShoppingCartViewModel(shoppingCart: ShoppingCart,
-                                     appLifeCycleSyncer: NetworkShoppingCartSyncer,
-                                     checkoutRepository: CheckoutRepository,
+                                     appLifeCycleSyncer: AppLifecycleSyncer,
                                      userProfile: UserProfile,
                                      userSession: UserSession,
+                                     deliveryMethodsRepository: DeliveryMethodsRepository,
                                      locale: Locale,
                                      storesManager: UserStoresManager,
                                      productCategoryRepository: ProductCategoryRepository,
-                                     syncAccountInteractor: SyncAccountInteractor,
                                      androidResources: AndroidResources): ShoppingCartViewModel {
         return ShoppingCartViewModel(shoppingCart = shoppingCart,
                                      appLifecycleSyncer = appLifeCycleSyncer,
-                                     checkoutRepository = checkoutRepository,
                                      userProfile = userProfile,
                                      userSession = userSession,
-                                     syncAccountInteractor = syncAccountInteractor,
                                      locale = locale,
+                                     deliveryMethodsRepository = deliveryMethodsRepository,
                                      productCategoryRepository = productCategoryRepository,
                                      androidResources = androidResources,
                                      userStoresManager = storesManager)
@@ -355,18 +302,7 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideAccountViewModel(userSession: UserSession, storesManager: UserStoresManager, userProfile: UserProfile, appLifeCycleSyncer: AppLifecycleSyncer, itmConnectProvider: ItmConnectProvider, syncAccountInteractor: SyncAccountInteractor): AccountViewModel {
-        return AccountViewModel(userSession, userProfile, storesManager, appLifeCycleSyncer, itmConnectProvider, syncAccountInteractor)
-    }
-
-    @Provides
-    fun provideUserSession(signInService: LegacySignInService,
-                           onlinePreferences: OnlinePreferences,
-                           authStateManager: AuthStateManager,
-                           shoppingCart: ShoppingCart): UserSession {
-        return ItmUserSession(signInService = signInService,
-                              onlinePreferences = onlinePreferences,
-                              authStateManager = authStateManager,
-                              shoppingCart = shoppingCart)
+        return AccountViewModel(userSession, userProfile, storesManager, itmConnectProvider, syncAccountInteractor)
     }
 
     @Provides
@@ -380,19 +316,6 @@ class AppModule(private val application: Application) {
                                          onlinePreferences = onlinePreferences,
                                          gson = gson)
     }
-
-    @Provides
-    fun provideItmConnectService(onlinePreferences: OnlinePreferences,
-                                 gson: Gson,
-                                 accountService: AccountService,
-                                 authStateManager: AuthStateManager): SyncAccountService {
-
-        return NetworkSyncAccountService(accountService = accountService,
-                                         onlinePreferences = onlinePreferences,
-                                         gson = gson,
-                                         authStateManager = authStateManager)
-    }
-
 
     @Provides
     fun provideUniversesViewModel(usecase: GetUniversesUseCase,
@@ -485,7 +408,7 @@ class AppModule(private val application: Application) {
     fun provideCheckoutAuthenticationViewModel(shoppingCart: ShoppingCart,
                                                storesManager: UserStoresManager,
                                                appLifeCycleSyncer: AppLifecycleSyncer): CheckoutAuthenticationViewModel {
-        return CheckoutAuthenticationViewModel(shoppingCart, storesManager, appLifeCycleSyncer)
+        return CheckoutAuthenticationViewModel(shoppingCart, storesManager)
     }
 
     @Provides

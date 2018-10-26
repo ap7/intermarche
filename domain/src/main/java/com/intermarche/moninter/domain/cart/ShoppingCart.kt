@@ -4,24 +4,22 @@ import android.os.Parcelable
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.computePrice
+import io.reactivex.Observable
+import io.reactivex.Single
+import kotlinx.android.parcel.IgnoredOnParcel
 import kotlinx.android.parcel.Parcelize
 
 interface ShoppingCart : Iterable<Item> {
     val totalPrice: Double
     val countUnique: Int
     val countTotal: Int
-    val hasContentChanged: Boolean
 
-    val totalLoyaltyCardBenefit: Double?
-    val totalDiscount: Double?
 
     fun clear()
 
-    fun setItems(items: Collection<Item>,
-                 totalLoyaltyCardBenefit: Double? = null,
-                 totalDiscount: Double? = null)
-
     fun getItems(): Collection<Item>
+
+    fun observeItems() : Observable<Collection<Item>>
 
     fun addOrUpdate(product: Product, units: Int, needsValorization: Boolean = false): Item
 
@@ -33,43 +31,31 @@ interface ShoppingCart : Iterable<Item> {
 
     operator fun get(ean13: String): Item?
 
-    fun contains(ean13: String): Boolean
+    fun disconnect()
 
-    fun addListener(listener: OnShoppingCartChangeListener)
-    fun removeListener(listener: OnShoppingCartChangeListener)
+    fun syncForCheckout(): Single<PreOrderStatus>
 
     @Parcelize
     data class Item(val product: Product,
-                    val price: Double,
                     val quantityIncrementCount: Int,
                     val acceptsSubstitution: Boolean) : Parcelable {
 
-        companion object {
-            fun create(product: Product, units: Int, acceptsSubstitution: Boolean): Item {
-                return Item(product = product,
-                            price = product.computePrice(units),
-                            quantityIncrementCount = units,
-                            acceptsSubstitution = acceptsSubstitution)
-            }
+        @IgnoredOnParcel
+        val price: Double by lazy {
+            product.computePrice(quantityIncrementCount)
         }
-    }
 
-    interface OnShoppingCartChangeListener {
-        fun onProductAdded(product: Product, quantity: Int)
-        fun onProductUpdated(product: Product, previousQuantity: Int, newQuantity: Int)
-        fun onClear()
-        fun onReset(items: Collection<Item>)
-        fun onProductsUpdated(oldToNewItems: Collection<Pair<Item, Item>>)
-        fun onSubstitutionStatusUpdate(items: Collection<Item>)
     }
 
 }
 
+//FIXME
 fun ShoppingCart.add(product: Product): Item {
     val existingUnits = get(product.ean13)?.quantityIncrementCount ?: 0
     return addOrUpdate(product, existingUnits + 1)
 }
 
+//FIXME
 fun Item.isEqualTo(other: Item): Boolean {
     if (price != other.price || quantityIncrementCount != other.quantityIncrementCount) return false
     if (!product.isEqualTo(other.product)) return false
@@ -77,11 +63,13 @@ fun Item.isEqualTo(other: Item): Boolean {
 
 }
 
+//FIXME
 fun Product.isEqualTo(other: Product): Boolean {
     if (ean13 != other.ean13) return false
     return true
 }
 
+//FIXME
 fun Collection<Item>.isEqualTo(other: Collection<Item>): Boolean {
     if (size != other.size) return false
     if (size == 0) return true
@@ -95,8 +83,10 @@ fun Collection<Item>.isEqualTo(other: Collection<Item>): Boolean {
     return isEqual
 }
 
+//FIXME
 val Collection<ShoppingCart.Item>.substitutables: List<ShoppingCart.Item>
     get() = filter { it.product.isSubstitutable }
 
+//FIXME
 val Collection<ShoppingCart.Item>.isSubstituteAll: Boolean
     get() = substitutables.let { list -> if (list.isEmpty()) false else !list.any { !it.acceptsSubstitution } }

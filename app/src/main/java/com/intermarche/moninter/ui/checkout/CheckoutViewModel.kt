@@ -5,12 +5,12 @@ import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.fullAddress
 import com.intermarche.moninter.core.toImageRes
 import com.intermarche.moninter.core.toLabel
+import com.intermarche.moninter.data.order.PlaceOrderService
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.checkout.OrderRecap
@@ -43,12 +43,12 @@ import timber.log.Timber
 import java.util.Locale
 
 class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
-                        private val checkoutRepository: CheckoutRepository,
                         private val couponRepository: CouponRepository,
                         private val upsertShippingAddressInteractor: UpsertShippingAddressInteractor,
                         private val storeRepository: StoreRepository,
                         val shoppingCartSummary: ShoppingCartSummary,
                         private val shoppingCart: ShoppingCart,
+                        private val placeOrderService: PlaceOrderService,
                         private val userProfile: UserProfile,
                         private val storesManager: UserStoresManager,
                         private val androidResources: AndroidResources,
@@ -66,7 +66,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
 
     val productCount: Int = shoppingCartSummary.itemCount
 
-    val cumbersomeProducts = checkoutMethods.cartItems.extractCumbersome()
+    val cumbersomeProducts = shoppingCart.getItems().extractCumbersome()
 
     val cartAmount = shoppingCartSummary.price
 
@@ -118,17 +118,17 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
     fun observePlacingOrder(): Completable {
         return storesManager.getStoreOrError()
                 .flatMap {
-                    checkoutRepository.placeOrder(form.toOrderPlacement(it.id))
-                }.map { orderRecap = it }
+                    placeOrderService.placeOrder(form.toOrderPlacement(it.id))
+                }.doOnSuccess { orderRecap = it }
                 .toCompletable()
     }
 
     fun observePlacingOrderWithPayment(): Completable {
         return storesManager.getStoreOrError()
                 .flatMap {
-                    checkoutRepository.placeOrderWithPayment(form.toOrderPlacement(it.id))
+                    placeOrderService.placeOrderWithPayment(form.toOrderPlacement(it.id))
                 }
-                .map { orderPaymentRedirection = it }
+                .doOnSuccess { orderPaymentRedirection = it }
                 .toCompletable()
     }
 

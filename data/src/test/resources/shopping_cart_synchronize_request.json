@@ -1,6 +1,6 @@
 {
   "lastSynchronizedPanier": {
-    "lastSynchronizedDate": "2017-08-31T14:57:06",
+    "lastSynchronizedDate": "2017-08-31T14:57:06+02:00",
     "products": [
       {
         "product": {
@@ -17,25 +17,25 @@
       "productId": "3410280026190",
       "privateData": "{\"nfProductId\": 2302}",
       "quantity": 1,
-      "modificationDate": "2017-08-31T14:58:30"
+      "modificationDate": "2017-08-31T14:58:30+01:00"
     },
     {
       "productId": "3410280026190",
       "privateData": "{\"nfProductId\": 2302}",
       "quantity": -1,
-      "modificationDate": "2017-08-31T14:58:31"
+      "modificationDate": "2017-08-31T14:58:31+01:00"
     },
     {
       "productId": "3410280026190",
       "privateData": "{\"nfProductId\": 2302}",
       "quantity": 1,
-      "modificationDate": "2017-08-31T14:58:32"
+      "modificationDate": "2017-08-31T14:58:32+01:00"
     },
     {
       "productId": "3256540010864",
       "privateData": "{\"nfProductId\": 3462}",
       "quantity": 1,
-      "modificationDate": "2017-08-31T14:59:30"
+      "modificationDate": "2017-08-31T14:59:30+01:00"
     }
   ],
   "valorisation": true

@@ -1,18 +1,18 @@
 package com.intermarche.moninter.ui.cart.view
 
 import android.content.Context
-import androidx.recyclerview.widget.DiffUtil
-import androidx.recyclerview.widget.DividerItemDecoration
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
-import androidx.recyclerview.widget.ItemTouchHelper
 import android.view.View
 import android.widget.Button
 import android.widget.TextView
+import androidx.recyclerview.widget.DiffUtil
+import androidx.recyclerview.widget.DividerItemDecoration
+import androidx.recyclerview.widget.ItemTouchHelper
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.ui.cart.UiCartBenefits
 import com.intermarche.moninter.ui.cart.UiCart
+import com.intermarche.moninter.ui.cart.UiCartBenefits
 import com.intermarche.moninter.ui.cart.UiCartItem
 import com.intermarche.moninter.ui.cart.UiSubstitution
 import com.intermarche.moninter.ui.cart.UiUniverse
@@ -21,6 +21,7 @@ import com.intermarche.moninter.ui.shared.widget.Binder
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate.Item
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
+import com.intermarche.moninter.ui.shared.widget.removeItem
 import com.intermarche.moninter.ui.utils.SwipeDismissCallbacks
 import com.intermarche.moninter.utils.drawableLeft
 import com.intermarche.moninter.utils.getColorCompat
@@ -108,6 +109,12 @@ class FilledCartView(private val view: RecyclerView,
             deferredScrollTo = ean13
         }
     }
+
+    fun setValorisationData(uiBenefit: UiCartBenefits) {
+        cartAdapter.getItems().indexOfFirst { it is UiCartBenefits }.let { position -> if (position > -1) cartAdapter.removeItemAt(position) }
+        cartAdapter.addItemAt(uiBenefit, 0, true)
+        view.smoothScrollToPosition(0)
+    }
 }
 
 internal fun processList(shoppingCart: UiCart,
@@ -123,8 +130,6 @@ internal fun processList(shoppingCart: UiCart,
 
         val result = mutableListOf<Item>()
 
-        // Benefits
-        shoppingCart.benefits?.let { result.add(it) }
         // Substitution
         shoppingCart.uiSubstitution?.let { result.add(it) }
 

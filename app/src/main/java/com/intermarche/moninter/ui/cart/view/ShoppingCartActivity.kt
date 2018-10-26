@@ -4,11 +4,11 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import com.google.android.material.snackbar.Snackbar
-import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
-import androidx.appcompat.app.AlertDialog
 import android.view.Menu
 import android.view.MenuItem
+import androidx.appcompat.app.AlertDialog
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagError.ERROR_CHECKOUT_MIN_CART
 import com.intermarche.moninter.data.analytics.TagError.ERROR_TIME_SLOTS_REQUEST
@@ -168,13 +168,23 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
                     if (shoppingCart.items.isEmpty()) tagManager.sendEmptyCartViewTag()
                 }
+
+        refreshData()
+
     }
 
     private fun refreshData() {
-
-        viewModel.syncCart()
-        swipeRefresh.isRefreshing = false
-
+        disposables += viewModel.syncCart()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .doOnSubscribe { swipeRefresh.isRefreshing = true }
+                .doFinally { swipeRefresh.isRefreshing = false }
+                .subscribe({
+                               view.setValorisation(it)
+                           }, {
+                               Timber.e(it)
+                               displaySnackbar(it.toCommonErrorStringRes())
+                           })
     }
 
 

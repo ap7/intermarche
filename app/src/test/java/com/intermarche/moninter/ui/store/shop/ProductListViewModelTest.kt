@@ -1,10 +1,9 @@
 package com.intermarche.moninter.ui.store.shop
 
-import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.core.product.Sort
-import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.store.shop.GetProductsByCategoryUseCase
@@ -17,6 +16,7 @@ import com.intermarche.moninter.ui.shared.views.product.filter.Data
 import com.intermarche.moninter.ui.shared.views.product.filter.clone
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
+import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Observable
@@ -24,6 +24,7 @@ import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.Mockito.verify
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
@@ -34,7 +35,7 @@ import java.util.Locale
 class ProductListViewModelTest {
 
     private val locale: Locale = Locale.FRANCE
-    private val shoppingCart: ShoppingCart = MemoryShoppingCart(listOf())
+    private val shoppingCart: ShoppingCart = mock()
     private val productsByCategoryUseCase: GetProductsByCategoryUseCase = mock()
     private lateinit var viewModel: ProductListViewModel
     private lateinit var resources: AndroidResources
@@ -43,6 +44,7 @@ class ProductListViewModelTest {
     fun before() {
         ItmSchedulers.initForTests()
         resources = AndroidResources(RuntimeEnvironment.application)
+        givenCart(emptyList())
         viewModel = ProductListViewModel(productsByCategoryUseCase, shoppingCart, locale, resources, mock())
     }
 
@@ -51,8 +53,10 @@ class ProductListViewModelTest {
         // Given
         given(productsByCategoryUseCase.execute(any(), any(), any())).willReturn(Single.fromObservable(Observable.just(monoProductList)))
         val observer = viewModel.productList.test()
+
         // When
         viewModel.setCategory(shop, "12")
+
         // Then
         observer.assertNotComplete()
                 .assertNoErrors()
@@ -130,8 +134,10 @@ class ProductListViewModelTest {
         given(productsByCategoryUseCase.execute(any(), any(), any())).willReturn(Single.fromObservable(Observable.just(monoProductList)))
         val observer = viewModel.productList.test()
         viewModel.setCategory(shop, "12")
+
         // When
         viewModel.setFilters(listOf(mock()))
+
         // Then
         observer.assertNotComplete()
                 .assertNoErrors()
@@ -148,18 +154,12 @@ class ProductListViewModelTest {
         given(productsByCategoryUseCase.execute(any(), any(), any())).willReturn(Single.fromObservable(Observable.just(monoProductList)))
         val observer = viewModel.productList.test()
         viewModel.setCategory(shop, "12")
+
         // When
         viewModel.addOrUpdateShoppingCart(product, 2)
+
         // Then
-        val cartItem = shoppingCart["3571492480009"]
-        Truth.assertThat(cartItem).isNotNull()
-        Truth.assertThat(cartItem!!.product).isEqualTo(product)
-        observer.assertNotComplete()
-                .assertNoErrors()
-                .assertValueCount(3)
-                .assertValueAt(0) { it.loading }
-                .assertValueAt(1) { it.success }
-                .assertValueAt(2) { it.success }
+        verify(shoppingCart).addOrUpdate(eq(product), eq(2), any())
     }
 
 
@@ -225,6 +225,15 @@ class ProductListViewModelTest {
                 .assertValueAt(4) { it.loading }
                 .assertValueAt(5) { it.asSuccess().data.filters == uiFiltersWithOneFiltersSelected }
     }
+
+    /* *********************************************
+     * Helper
+     * *********************************************/
+    private fun givenCart(items: List<ShoppingCart.Item>) {
+        given(shoppingCart.getItems()).willReturn(items)
+        given(shoppingCart.observeItems()).willReturn(Observable.create { it.onNext(items) })
+    }
+
 }
 
 private val shop = Shop("id", "title", "imageUrl", emptyList(), emptyList())

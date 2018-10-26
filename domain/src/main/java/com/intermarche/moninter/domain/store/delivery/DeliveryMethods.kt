@@ -11,8 +11,7 @@ import org.threeten.bp.ZonedDateTime
 data class DeliveryMethods(
         val isLoyaltyActive: Boolean,
         val isDiscountActive: Boolean,
-        val deliveryMethods: Map<AccessMode, DeliveryMethod>,
-        val cartItems: List<Item>) : Parcelable
+        val deliveryMethods: Map<AccessMode, DeliveryMethod>) : Parcelable
 
 @Parcelize
 data class DeliveryMethod(

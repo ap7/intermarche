@@ -7,6 +7,8 @@ import com.atinternet.tracker.CustomVar.CustomVarType.Screen
 import com.atinternet.tracker.Gesture
 import com.atinternet.tracker.Order
 import com.atinternet.tracker.SetConfigCallback
+import com.imangazaliev.slugify.Slugify
+import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.price
 
@@ -32,9 +34,11 @@ class AtTagSender {
                   orderVarApps: List<String>,
                   cartItems: Collection<Item>) {
 
+        //Build order before create screen
+        buildOrder(orderId = orderId, totalPrice = totalPrice, paymentMethod = paymentMethod, shippingFees = shippingFees, deliveryMethod = deliveryMethod, orderVarApps = orderVarApps)
+
         val screen = buildScreen(name = name, level2 = level2, screenVars = screenVars, appVars = appVars, chapter1 = chapter1, chapter2 = chapter2, chapter3 = chapter3)
         screen.setCart(buildCart(cartItems))
-        buildOrder(orderId = orderId, totalPrice = totalPrice, paymentMethod = paymentMethod, shippingFees = shippingFees, deliveryMethod = deliveryMethod, orderVarApps = orderVarApps)
         tracker.dispatch()
     }
 
@@ -117,7 +121,7 @@ class AtTagSender {
         val atCart = tracker.Cart().set("1")//CartId
 
         items.forEach { item ->
-            val atProduct = atCart.Products().add("${item.product.ean13}[${item.product.label}]")
+            val atProduct = atCart.Products().add("${item.product.ean13}[${item.product.label.toSlugify()}]")
             atProduct.setCategory1("${item.product.universeId}[]")//TODO add universeName into brackets
                     .setCategory2("${item.product.shelveId}[]")//TODO add shelveName into brackets
                     .setCategory3("${item.product.familyId}[]")//TODO add familyName into brackets

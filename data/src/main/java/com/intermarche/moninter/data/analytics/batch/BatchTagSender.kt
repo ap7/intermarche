@@ -4,6 +4,7 @@ import com.batch.android.Batch
 import com.batch.android.json.JSONObject
 import com.imangazaliev.slugify.Slugify
 import com.intermarche.moninter.data.BuildConfig
+import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.utils.toDate
 import org.threeten.bp.LocalDate
@@ -12,16 +13,6 @@ import timber.log.Timber
 import java.util.Date
 
 class BatchTagSender(private val locationSource: LocationSource) {
-
-    private val slugifier by lazy {
-        Slugify().apply {
-            withLowerCase(true)
-            withUnderscoreSeparator(true)
-            withCustomReplacement("'", "")
-        }
-    }
-
-    fun String.toSlugify(): String = slugifier.slugify(this)
 
     fun saveAttribute(attributeId: String,
                       value: Any) {

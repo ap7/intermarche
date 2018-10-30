@@ -23,5 +23,5 @@ class GetProductsByCategoryUseCase(private val shopRepository: ShopRepository,
 }
 
 private const val DEFAULT_CATEGORY_ID = "-1"
-//Size+1 to mock the pagination due to WS not returning real totalCount
-private fun List<Product>.toProductList() = ProductList(totalCount = if (size >= DEFAULT_PAGE_SIZE) size + 1 else size, lastPageIndex = 1, totalPageCount = 1, products = this, filters = emptyList())
+// TODO update when total count and pagination will be available
+private fun List<Product>.toProductList() = ProductList(totalCount = size, lastPageIndex = 1, totalPageCount = 1, products = this, filters = emptyList())

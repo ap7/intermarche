@@ -110,6 +110,7 @@ private data class QueryParams(val page: Int = 1,
 
 private fun QueryParams.toQuery() = Query(shopCategory = Query.ShopCategory(shop!!.shopId, categoryId!!),
                                           pageIndex = page,
+                                          pageSize = 999, // TODO update when total count and pagination will be available
                                           filters = filters,
                                           sortCriteria = sort.criteria,
                                           sortOrder = sort.order)

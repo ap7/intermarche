@@ -100,9 +100,9 @@ class ShopCategoryFragment : Fragment(), ProductListViewManager.Callbacks {
                                                         view.findViewById(R.id.product_list_header),
                                                         view.findViewById(R.id.product_list_progressbar),
                                                         this,
-                                                        filterEnabled = false,
-                                                        sortOrderEnabled = false,
-                                                        headerEnabled = false)
+                                                        filterEnabled = true,
+                                                        sortOrderEnabled = true,
+                                                        headerEnabled = true)
     }
 
     override fun onResume() {

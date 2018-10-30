@@ -69,8 +69,10 @@ class OngoingVisitsView @JvmOverloads constructor(context: Context, attrs: Attri
 
     var currentCadisCount: Int = 0
         set(value) {
+            val hasToRefresh = field != value
             field = value
             updateContentDesc()
+            if (hasToRefresh) invalidate()
         }
 
     private fun updateContentDesc() {
@@ -98,6 +100,7 @@ class OngoingVisitsView @JvmOverloads constructor(context: Context, attrs: Attri
 
         styleAttrs.recycle()
     }
+
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         val width = when (widthMeasureSpec) {

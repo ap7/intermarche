@@ -248,8 +248,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
+    @Singleton
     fun provideShoppingCartViewModel(shoppingCart: ShoppingCart,
-                                     appLifeCycleSyncer: AppLifecycleSyncer,
                                      userProfile: UserProfile,
                                      userSession: UserSession,
                                      deliveryMethodsRepository: DeliveryMethodsRepository,
@@ -258,14 +258,13 @@ class AppModule(private val application: Application) {
                                      productCategoryRepository: ProductCategoryRepository,
                                      androidResources: AndroidResources): ShoppingCartViewModel {
         return ShoppingCartViewModel(shoppingCart = shoppingCart,
-                                     appLifecycleSyncer = appLifeCycleSyncer,
                                      userProfile = userProfile,
                                      userSession = userSession,
+                                     userStoresManager = storesManager,
                                      locale = locale,
                                      deliveryMethodsRepository = deliveryMethodsRepository,
                                      productCategoryRepository = productCategoryRepository,
-                                     androidResources = androidResources,
-                                     userStoresManager = storesManager)
+                                     androidResources = androidResources)
     }
 
     @Provides

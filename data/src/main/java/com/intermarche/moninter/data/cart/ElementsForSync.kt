@@ -2,8 +2,14 @@ package com.intermarche.moninter.data.cart
 
 import org.threeten.bp.ZonedDateTime
 
+data class ElementsForSync(
+        val snapshot: CartSnapshot?,
+        val events: List<CartEvent>
+)
+
 data class CartSnapshot(val lastSyncDate: ZonedDateTime,
-                        val syncedItems: List<SnapshotItem>)
+                        val syncedItems: List<SnapshotItem>,
+                        val price: Double)
 
 data class SnapshotItem(val productId: String,
                         val privateData: String,

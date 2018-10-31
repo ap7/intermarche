@@ -4,17 +4,18 @@ import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.data.network.product.Data
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.computePrice
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.now
 import com.intermarche.moninter.utils.once
 import com.intermarche.moninter.utils.twice
+import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
 import org.junit.Before
-import io.reactivex.Single
-import org.junit.Assert
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
@@ -110,12 +111,14 @@ class LocalShoppingCartTest {
         given(cartRepository[eq(product1.ean13)]).willReturn(Item(
                 product = product1,
                 quantityIncrementCount = 3,
-                acceptsSubstitution = true
+                acceptsSubstitution = true,
+                isSynced = false
         ))
         given(cartRepository[eq(product2.ean13)]).willReturn(Item(
                 product = product2,
                 quantityIncrementCount = 3,
-                acceptsSubstitution = true
+                acceptsSubstitution = true,
+                isSynced = false
         ))
 
         //When
@@ -126,23 +129,6 @@ class LocalShoppingCartTest {
         verify(cartRepository).addOrUpdate(eq(product2), eq(3), eq(true))
 
         verify(syncer, once()).notifyChange()
-    }
-
-    @Test
-    fun should_compute_total_price_when_total_price() {
-        // Given
-        val itemsFromRepository = listOf(
-                defaultProduct.copy(ean13 = "ean1", initialPrice = 10.0, benefits = emptyList()).toItem(quantity = 1),
-                defaultProduct.copy(ean13 = "ean2", initialPrice = 5.0, benefits = emptyList()).toItem(quantity = 2)
-        )
-        given(cartRepository.getAll()).willReturn(itemsFromRepository)
-
-        // When
-        val price = localShoppingCart.totalPrice
-
-        // Then
-        assertThat(price).isEqualTo(20.0)
-
     }
 
     @Test
@@ -325,9 +311,128 @@ class LocalShoppingCartTest {
 
     }
 
+    @Test
+    fun should_get_snapshot_price_when_all_products_are_synced() {
+        // Given
+        given(cartRepository.snapshot).willReturn(CartSnapshot(
+                lastSyncDate = now(),
+                syncedItems = listOf(
+                        SnapshotItem("ean1", "privateData", true, 2),
+                        SnapshotItem("ean2", "privateData", true, 1)
+                ),
+                price = 175.0))
+        given(cartRepository.getAll()).willReturn(
+                listOf(
+                        defaultProduct.copy(ean13 = "ean1", initialPrice = 10.0, benefits = emptyList()).toItem(quantity = 2, price = 20.0),
+                        defaultProduct.copy(ean13 = "ean2", initialPrice = 5.0, benefits = emptyList()).toItem(quantity = 1, price = 5.0)
+                )
+        )
+
+        // When
+        val totalPrice = localShoppingCart.totalPrice
+
+        // Then
+        assertThat(totalPrice).isEqualTo(175.0)
+
+    }
+
+    @Test
+    fun should_append_local_product_prices_to_snapshot_when_a_product_was_added() {
+        // Given
+        given(cartRepository.getAll()).willReturn(listOf(
+                defaultProduct.copy(ean13 = "ean1", initialPrice = 10.0, benefits = emptyList()).toItem(quantity = 2),
+                defaultProduct.copy(ean13 = "ean2", initialPrice = 5.0, benefits = emptyList()).toItem(quantity = 1),
+                defaultProduct.copy(ean13 = "ean3", initialPrice = 5.0, benefits = emptyList()).toItem(quantity = 1, price = 84.0)
+        ))
+        given(cartRepository.snapshot).willReturn(CartSnapshot(
+                lastSyncDate = now(),
+                syncedItems = listOf(
+                        SnapshotItem("ean1", "privateData", true, 2),
+                        SnapshotItem("ean2", "privateData", true, 1)
+                ),
+                price = 175.0))
+
+        // When
+        val totalPrice = localShoppingCart.totalPrice
+
+        // Then
+        assertThat(totalPrice).isEqualTo(175.0 /* Cart price */ + 84.0 /* Item3's price */)
+    }
+
+    @Test
+    fun should_append_quantity_to_item_in_snapshot_price_when_a_quantity_was_added() {
+        // Given
+        given(cartRepository.getAll()).willReturn(listOf(
+                defaultProduct.copy(ean13 = "ean1", initialPrice = 10.0, benefits = emptyList()).toItem(quantity = 2), // 1 item more than in basket
+                defaultProduct.copy(ean13 = "ean2", initialPrice = 5.0, benefits = emptyList()).toItem(quantity = 1)
+        ))
+        given(cartRepository.snapshot).willReturn(CartSnapshot(
+                lastSyncDate = now(),
+                syncedItems = listOf(
+                        SnapshotItem("ean1", "privateData", true, 1),
+                        SnapshotItem("ean2", "privateData", true, 1)
+                ),
+                price = 175.0))
+
+        // When
+        val totalPrice = localShoppingCart.totalPrice
+
+        // Then
+        assertThat(totalPrice).isEqualTo(175.0 /* Cart price */ + 10.0 /* Item1's unit price */)
+    }
+
+
+    @Test
+    fun should_get_0_when_the_product_from_snapshot_was_removed() {
+        // Given
+        given(cartRepository.getAll()).willReturn(emptyList())
+        given(cartRepository.snapshot).willReturn(CartSnapshot(
+                lastSyncDate = now(),
+                syncedItems = listOf(
+                        SnapshotItem("ean1", "privateData", true, 2),
+                        SnapshotItem("ean2", "privateData", true, 1)
+                ),
+                price = 175.0))
+
+        // When
+        val totalPrice = localShoppingCart.totalPrice
+
+        // Then
+        assertThat(totalPrice).isEqualTo(0.0)
+    }
+
+    @Test
+    fun should_recompute_total_price_when_at_least_1_item_from_snapshot_is_not_present_in_cart() {
+        // Given
+        given(cartRepository.snapshot).willReturn(CartSnapshot(
+                lastSyncDate = now(),
+                syncedItems = listOf(
+                        SnapshotItem("ean1", "privateData", true, 2),
+                        SnapshotItem("ean2", "privateData", true, 1),
+                        SnapshotItem("ean3", "privateData", true, 1)
+                ),
+                price = 175.0))
+
+        given(cartRepository.getAll()).willReturn(listOf(
+                defaultProduct.copy(ean13 = "ean1", initialPrice = 10.0, benefits = emptyList()).toItem(quantity = 1, price = 13.0), // 1 item less than in shapshot
+                defaultProduct.copy(ean13 = "ean2", initialPrice = 5.0, benefits = emptyList()).toItem(quantity = 1, price = 11.0),
+                defaultProduct.copy(ean13 = "ean3", initialPrice = 5.0, benefits = emptyList()).toItem(quantity = 1, price = 14.0)
+        ))
+
+        // When
+        val totalPrice = localShoppingCart.totalPrice
+
+        // Then
+        assertThat(totalPrice).isEqualTo(13.0 // Item1's price
+                                                 + 11.0  // Item2's price
+                                                 + 14.0 // Item3's price
+        )
+    }
+
+
 }
 
-internal fun Product.toItem(quantity: Int = 1, acceptsSubstitution: Boolean = true) = Item(this, quantity, acceptsSubstitution)
+internal fun Product.toItem(quantity: Int = 1, acceptsSubstitution: Boolean = true, isSynced: Boolean = false, price: Double = this.computePrice(quantity)) = Item(this, quantity, acceptsSubstitution, isSynced, price)
 
 internal fun Product.toSnapshotItem(quantity: Int = 1, acceptsSubstitution: Boolean = true) =
         SnapshotItem(ean13, privateData!!, acceptsSubstitution, quantity)

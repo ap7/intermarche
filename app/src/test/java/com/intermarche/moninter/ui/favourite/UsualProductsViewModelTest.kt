@@ -215,7 +215,7 @@ class UsualProductsViewModelTest {
         //given
         given(storesManager.getStoreOrError()).willReturn(Single.just(store.copy(eCommerceServices = listOf(mock()))))
         val product = product.copy(initialPrice = 5.0, type = PU)
-        val items = listOf(Item(product, 2, false))
+        val items = listOf(Item(product, 2, false, true))
         given(shoppingCart.getItems()).willReturn(items)
         given(shoppingCart.observeItems()).willReturn(Observable.just(items))
         given(shoppingCart.totalPrice).willReturn(10.0)
@@ -245,7 +245,7 @@ class UsualProductsViewModelTest {
     fun should_get_shopping_cart_item() {
         //given
         val product = product.copy(ean13 = "newProductId", initialPrice = 5.0, type = PU)
-        val expectedItem = ShoppingCart.Item(product, 2, product.isSubstitutable)
+        val expectedItem = ShoppingCart.Item(product, 2, product.isSubstitutable, true)
         given(shoppingCart[eq("newProductId")]).willReturn(expectedItem)
 
         //when

@@ -36,15 +36,18 @@ class UiCartTest {
 
         val item1 = Item(product = product1,
                          quantityIncrementCount = 1,
-                         acceptsSubstitution = true)
+                         acceptsSubstitution = true,
+                         isSynced = true)
 
         val item2 = Item(product = product2,
                          quantityIncrementCount = 1,
-                         acceptsSubstitution = true)
+                         acceptsSubstitution = true,
+                         isSynced = true)
 
         val item3 = Item(product = product3,
                          quantityIncrementCount = 1,
-                         acceptsSubstitution = false)
+                         acceptsSubstitution = false,
+                         isSynced = true)
 
         val expected = UiCart(
                 price = "8,34 €",
@@ -75,15 +78,18 @@ class UiCartTest {
 
         val item1 = Item(product = product1,
                          quantityIncrementCount = 1,
-                         acceptsSubstitution = false)
+                         acceptsSubstitution = false,
+                         isSynced = true)
 
         val item2 = Item(product = product2,
                          quantityIncrementCount = 1,
-                         acceptsSubstitution = false)
+                         acceptsSubstitution = false,
+                         isSynced = true)
 
         val item3 = Item(product = product3,
                          quantityIncrementCount = 1,
-                         acceptsSubstitution = false)
+                         acceptsSubstitution = false,
+                         isSynced = true)
 
         val shoppingCart = mock<ShoppingCart>()
 

@@ -6,8 +6,7 @@ import org.threeten.bp.ZonedDateTime
 data class ShoppingCartSynchronizeRequestJson(
         @SerializedName("lastSynchronizedPanier") val shoppingCart: LastSynchronizedShoppingCartJson?,
         @SerializedName("events") val events: List<EventJson>,
-        @SerializedName("valorisation") val valorize: Boolean,
-        @SerializedName("accepteSubstitution") val isSubstitutable: Boolean? = null)
+        @SerializedName("valorisation") val valorize: Boolean)
 
 data class LastSynchronizedShoppingCartJson(
         @SerializedName("lastSynchronizedDate") val lastSynchronizedDate: ZonedDateTime?,
@@ -24,12 +23,28 @@ data class LastSynchronizedShoppingCartJson(
     }
 }
 
-data class EventJson(
-        @SerializedName("productId") val productId: String,
-        @SerializedName("privateData") val privateData: String?,
-        @SerializedName("modificationDate") val modificationDate: ZonedDateTime,
-        @SerializedName("quantity") val quantityDiff: Int?,
-        @SerializedName("accepteSubstitution") val acceptsSubstitution: Boolean?)
+sealed class EventJson(@SerializedName("type") val type: String) {
+
+    data class QuantityEventJson(
+            @SerializedName("productId") val productId: String,
+            @SerializedName("privateData") val privateData: String?,
+            @SerializedName("modificationDate") val modificationDate: ZonedDateTime,
+            @SerializedName("quantity") val quantityDiff: Int
+    ) : EventJson("QUANTITY")
+
+    data class ProductSubstitutionEventJson(
+            @SerializedName("productId") val productId: String,
+            @SerializedName("privateData") val privateData: String?,
+            @SerializedName("modificationDate") val modificationDate: ZonedDateTime,
+            @SerializedName("accepteSubstitution") val acceptsSubstitution: Boolean?
+    ) : EventJson("SUBSTITUTION_PRODUIT")
+
+    data class CartSubstitutionEventJson(
+            @SerializedName("modificationDate") val modificationDate: ZonedDateTime,
+            @SerializedName("accepteSubstitution") val acceptsSubstitution: Boolean?
+    ) : EventJson("SUBSTITUTION_PANIER")
+
+}
 
 
 

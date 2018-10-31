@@ -4,7 +4,6 @@ import android.content.Context
 import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
-import com.intermarche.moninter.ui.cart.view.FilledCartView
 import com.intermarche.moninter.ui.cart.view.Header
 import com.intermarche.moninter.ui.cart.view.processList
 import com.intermarche.moninter.ui.product.Data
@@ -69,7 +68,7 @@ class FilledCartViewTest {
                                    item2,
                                    item5)
         // When
-        val processedItems = processList(cart, universes, context)
+        val processedItems = processList(cart, universes, context, null)
         // Then
         Truth.assertThat(processedItems).isEqualTo(expectedItems)
     }
@@ -114,7 +113,7 @@ class FilledCartViewTest {
                                    item2,
                                    item5)
         // When
-        val processedItems = processList(cart, universes, context)
+        val processedItems = processList(cart, universes, context, null)
         // Then
         Truth.assertThat(processedItems).isEqualTo(expectedItems)
     }
@@ -129,7 +128,7 @@ class FilledCartViewTest {
                           items = emptyList(),
                           uiSubstitution = UiSubstitution(true, 2))
         // When
-        val processedItems = processList(cart, emptyList(), context)
+        val processedItems = processList(cart, emptyList(), context, null)
         // Then
         Truth.assertThat(processedItems).isEqualTo(expectedItems)
     }
@@ -143,7 +142,7 @@ class FilledCartViewTest {
                           items = emptyList(),
                           uiSubstitution = null)
         // When
-        val processedItems = processList(cart, emptyList(), context)
+        val processedItems = processList(cart, emptyList(), context, null)
         // Then
         Truth.assertThat(processedItems).isEqualTo(expectedItems)
     }
@@ -152,6 +151,7 @@ class FilledCartViewTest {
                              universeId: Int,
                              isAvailable: Boolean) = UiCartItem(Item(data.domain.product.copy(universeId = universeId),
                                                                      2,
+                                                                     true,
                                                                      true),
                                                                 id = id,
                                                                 description = "",

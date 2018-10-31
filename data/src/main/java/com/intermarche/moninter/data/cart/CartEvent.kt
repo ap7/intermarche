@@ -14,5 +14,5 @@ data class CartEvent(
 )
 
 enum class CartEventType {
-    QUANTITY, CLEAR, SUBSTITUTION
+    QUANTITY, CLEAR, SUBSTITUTION, CART_SUBSTITUTION
 }

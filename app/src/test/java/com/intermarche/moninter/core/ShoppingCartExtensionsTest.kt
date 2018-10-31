@@ -1,7 +1,6 @@
 package com.intermarche.moninter.core
 
 import com.google.common.truth.Truth
-import com.intermarche.moninter.data.cart.LocalShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
@@ -121,7 +120,8 @@ class ShoppingCartExtensionsTest {
         //given
         val item = Item(product = product.copy(type = Product.ProductType.PU),
                         quantityIncrementCount = 5,
-                        acceptsSubstitution = product.isSubstitutable)
+                        acceptsSubstitution = product.isSubstitutable,
+                        isSynced = true)
         //then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("5")
     }
@@ -131,7 +131,8 @@ class ShoppingCartExtensionsTest {
         //given
         val item = Item(product.copy(type = Product.ProductType.PUV),
                         quantityIncrementCount = 5,
-                        acceptsSubstitution = product.isSubstitutable)
+                        acceptsSubstitution = product.isSubstitutable,
+                        isSynced = true)
         //then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("5")
     }
@@ -141,7 +142,8 @@ class ShoppingCartExtensionsTest {
         //given
         val item = Item(product.copy(type = Product.ProductType.PUP),
                         quantityIncrementCount = 5,
-                        acceptsSubstitution = product.isSubstitutable)
+                        acceptsSubstitution = product.isSubstitutable,
+                        isSynced = true)
         //then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("5")
     }
@@ -151,7 +153,8 @@ class ShoppingCartExtensionsTest {
         //given
         val item = Item(product.copy(type = Product.ProductType.PPV),
                         quantityIncrementCount = 5,
-                        acceptsSubstitution = product.isSubstitutable)
+                        acceptsSubstitution = product.isSubstitutable,
+                        isSynced = true)
         //then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("5")
     }
@@ -164,7 +167,8 @@ class ShoppingCartExtensionsTest {
                                      quantityIncrement = 250,
                                      isSubstitutable = false),
                         quantityIncrementCount = 5,
-                        acceptsSubstitution = false)
+                        acceptsSubstitution = false,
+                        isSynced = true)
         //then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("1,5kg")
     }
@@ -177,7 +181,8 @@ class ShoppingCartExtensionsTest {
                                      quantityIncrement = 250,
                                      isSubstitutable = false),
                         quantityIncrementCount = 1,
-                        acceptsSubstitution = false)
+                        acceptsSubstitution = false,
+                        isSynced = true)
         //then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("500g")
     }
@@ -190,7 +195,8 @@ class ShoppingCartExtensionsTest {
                                      quantityIncrement = 250,
                                      isSubstitutable = false),
                         quantityIncrementCount = 3,
-                        acceptsSubstitution = false)
+                        acceptsSubstitution = false,
+                        isSynced = true)
         //then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("1kg")
     }

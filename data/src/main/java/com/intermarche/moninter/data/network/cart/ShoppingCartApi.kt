@@ -9,9 +9,9 @@ import retrofit2.http.Path
 
 interface ShoppingCartApi {
 
-    @POST("panier/v2/paniers/synchronize")
-    fun synchronize(@Body shoppingCart: ShoppingCartSynchronizeRequestJson): Single<ShoppingCartSynchronizeResponseJson.ShoppingCartJson>
+    @POST("panier/v3/paniers/{storeId}/synchronize")
+    fun synchronize(@Path("storeId") storeId: String, @Body shoppingCart: ShoppingCartSynchronizeRequestJson): Single<ShoppingCartSynchronizeResponseJson.ShoppingCartJson>
 
-    @DELETE("panier/v2/consommateurs/{accountId}/panier")
+    @DELETE("panier/v3/consommateurs/{accountId}/panier")
     fun clear(@Path("accountId") accountId: String): Completable
 }

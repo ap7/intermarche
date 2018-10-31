@@ -36,10 +36,10 @@ class ShoppingCartApiTest {
     @Test
     fun should_parse_synchronize_response() {
         // Given
-        mockServer.setDispatcher { request -> dispatchSynchronize(request, "shopping_cart_synchronize_response.json") }
+        mockServer.setDispatcher { request -> dispatchSynchronize(request, "shopping_cart_synchronize_response.json", "12345") }
         val observer = TestObserver<ShoppingCartSynchronizeResponseJson.ShoppingCartJson>()
         // When
-        api.synchronize(ShoppingCartSynchronizeRequestJson(shoppingCart = null,
+        api.synchronize("12345", ShoppingCartSynchronizeRequestJson(shoppingCart = null,
                                                            events = listOf(),
                                                            valorize = true)).subscribe(observer)
         // Then
@@ -54,11 +54,11 @@ class ShoppingCartApiTest {
         var request: RecordedRequest? = null
         mockServer.setDispatcher { r ->
             request = r
-            dispatchSynchronize(r, "shopping_cart_synchronize_response.json")
+            dispatchSynchronize(r, "shopping_cart_synchronize_response.json", "12345")
         }
         val observer = TestObserver<ShoppingCartSynchronizeResponseJson.ShoppingCartJson>()
         // When
-        api.synchronize(ShoppingCartSynchronizeRequestJson(
+        api.synchronize("12345", ShoppingCartSynchronizeRequestJson(
                 shoppingCart = data.json.requestShoppingCart1,
                 events = listOf(data.json.event1, data.json.event2, data.json.event3, data.json.event4),
                 valorize = true)).subscribe(observer)
@@ -72,7 +72,7 @@ class ShoppingCartApiTest {
         // Given
         mockServer.setDispatcher { request ->
             when {
-                request.path.startsWith("/panier/v2/consommateurs/accountId/panier") -> {
+                request.path.startsWith("/panier/v3/consommateurs/accountId/panier") -> {
                     MockResponse().setResponseCode(200)
                 }
                 else -> MockResponse().setResponseCode(404)
@@ -90,7 +90,7 @@ class ShoppingCartApiTest {
         // Given
         mockServer.setDispatcher { request ->
             when {
-                request.path.startsWith("/panier/v2/consommateurs/accountId/panier") -> {
+                request.path.startsWith("/panier/v3/consommateurs/accountId/panier") -> {
                     MockResponse().setResponseCode(401)
                 }
                 else -> MockResponse().setResponseCode(404)
@@ -103,8 +103,8 @@ class ShoppingCartApiTest {
                 .assertError { it is Exception }
     }
 
-    private fun dispatchSynchronize(request: RecordedRequest, fileName: String) = when {
-        request.path.startsWith("/panier/v2/paniers/synchronize") -> {
+    private fun dispatchSynchronize(request: RecordedRequest, fileName: String, storeId: String) = when {
+        request.path.startsWith("/panier/v3/paniers/$storeId/synchronize") -> {
             ProductSearchApiTest::class.java.classLoader.getResourceAsStream(fileName).use { stream ->
                 MockResponse().setResponseCode(200).setBody(Buffer().readFrom(stream))
             }

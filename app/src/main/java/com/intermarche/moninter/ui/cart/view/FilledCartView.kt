@@ -21,7 +21,6 @@ import com.intermarche.moninter.ui.shared.widget.Binder
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate.Item
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
-import com.intermarche.moninter.ui.shared.widget.removeItem
 import com.intermarche.moninter.ui.utils.SwipeDismissCallbacks
 import com.intermarche.moninter.utils.drawableLeft
 import com.intermarche.moninter.utils.getColorCompat
@@ -86,8 +85,9 @@ class FilledCartView(private val view: RecyclerView,
     private var deferredScrollTo: String? = null
 
     fun setData(shoppingCart: UiCart,
-                universes: List<UiUniverse>) {
-        processList(shoppingCart, universes, view.context).let { list ->
+                universes: List<UiUniverse>,
+                uiBenefit: UiCartBenefits?) {
+        processList(shoppingCart, universes, view.context, uiBenefit).let { list ->
             cartAdapter.apply {
                 val diff = DiffUtil.calculateDiff(DiffUtilCallback(getItems(), list))
                 setItems(list, notifyChanges = false)
@@ -97,7 +97,7 @@ class FilledCartView(private val view: RecyclerView,
         deferredScrollTo?.let { ean13 ->
             scrollToProduct(ean13)
             deferredScrollTo = null
-        }
+        } ?: uiBenefit?.let { view.smoothScrollToPosition(0) }
     }
 
     fun scrollToProduct(ean13: String) {
@@ -110,16 +110,12 @@ class FilledCartView(private val view: RecyclerView,
         }
     }
 
-    fun setValorisationData(uiBenefit: UiCartBenefits) {
-        cartAdapter.getItems().indexOfFirst { it is UiCartBenefits }.let { position -> if (position > -1) cartAdapter.removeItemAt(position) }
-        cartAdapter.addItemAt(uiBenefit, 0, true)
-        view.smoothScrollToPosition(0)
-    }
 }
 
 internal fun processList(shoppingCart: UiCart,
                          universes: List<UiUniverse>,
-                         context: Context): List<Item> {
+                         context: Context,
+                         uiBenefit: UiCartBenefits?): List<Item> {
 
     shoppingCart.items.partition { it.isAvailable }.let { (available, notAvailable) ->
 
@@ -129,6 +125,9 @@ internal fun processList(shoppingCart: UiCart,
         }
 
         val result = mutableListOf<Item>()
+
+        // Benefit
+        uiBenefit?.let { result.add(it) }
 
         // Substitution
         shoppingCart.uiSubstitution?.let { result.add(it) }

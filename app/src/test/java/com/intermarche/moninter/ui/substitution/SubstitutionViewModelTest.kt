@@ -61,15 +61,18 @@ class SubstitutionViewModelTest {
 
         val item1 = Item(product = product1,
                          quantityIncrementCount = 1,
-                         acceptsSubstitution = true)
+                         acceptsSubstitution = true,
+                         isSynced = true)
 
         val item2 = Item(product = product2,
                          quantityIncrementCount = 1,
-                         acceptsSubstitution = false)
+                         acceptsSubstitution = false,
+                         isSynced = true)
 
         val item3 = Item(product = product3,
                          quantityIncrementCount = 1,
-                         acceptsSubstitution = false)
+                         acceptsSubstitution = false,
+                         isSynced = true)
 
         givenCart((listOf(item1, item2, item3)))
 
@@ -177,8 +180,8 @@ class SubstitutionViewModelTest {
         val product1 = product.copy(ean13 = "1", isSubstitutable = true)
         val product2 = product.copy(ean13 = "2", isSubstitutable = true)
 
-        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = true)
-        val item2 = Item(product = product2, quantityIncrementCount = 1, acceptsSubstitution = true)
+        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = true, isSynced = true)
+        val item2 = Item(product = product2, quantityIncrementCount = 1, acceptsSubstitution = true, isSynced = true)
 
         givenCart((listOf(item1, item2)))
 
@@ -201,10 +204,10 @@ class SubstitutionViewModelTest {
         val product3 = product.copy(ean13 = "3", isSubstitutable = false)
         val product4 = product.copy(ean13 = "4", isSubstitutable = true)
 
-        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = false)
-        val item2 = Item(product = product2, quantityIncrementCount = 1, acceptsSubstitution = false)
-        val item3 = Item(product = product3, quantityIncrementCount = 1, acceptsSubstitution = false)
-        val item4 = Item(product = product4, quantityIncrementCount = 1, acceptsSubstitution = true)
+        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = false, isSynced = true)
+        val item2 = Item(product = product2, quantityIncrementCount = 1, acceptsSubstitution = false, isSynced = true)
+        val item3 = Item(product = product3, quantityIncrementCount = 1, acceptsSubstitution = false, isSynced = true)
+        val item4 = Item(product = product4, quantityIncrementCount = 1, acceptsSubstitution = true, isSynced = true)
 
         givenCart((listOf(item1, item2, item3, item4)))
 
@@ -226,9 +229,9 @@ class SubstitutionViewModelTest {
         val product2 = product.copy(ean13 = "2", isSubstitutable = true)
         val product3 = product.copy(ean13 = "3", isSubstitutable = true)
 
-        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = true)
-        val item2 = Item(product = product2, quantityIncrementCount = 1, acceptsSubstitution = true)
-        val item3 = Item(product = product3, quantityIncrementCount = 1, acceptsSubstitution = false)
+        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = true, isSynced = true)
+        val item2 = Item(product = product2, quantityIncrementCount = 1, acceptsSubstitution = true, isSynced = true)
+        val item3 = Item(product = product3, quantityIncrementCount = 1, acceptsSubstitution = false, isSynced = true)
 
         givenCart((listOf(item1, item2, item3)))
 
@@ -250,9 +253,9 @@ class SubstitutionViewModelTest {
         val product2 = product.copy(ean13 = "2", isSubstitutable = false)
         val product3 = product.copy(ean13 = "3", isSubstitutable = false)
 
-        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = true)
-        val item2 = Item(product = product2, quantityIncrementCount = 1, acceptsSubstitution = true)
-        val item3 = Item(product = product3, quantityIncrementCount = 1, acceptsSubstitution = false)
+        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = true, isSynced = true)
+        val item2 = Item(product = product2, quantityIncrementCount = 1, acceptsSubstitution = true, isSynced = true)
+        val item3 = Item(product = product3, quantityIncrementCount = 1, acceptsSubstitution = false, isSynced = true)
 
         givenCart((listOf(item1, item2, item3)))
 
@@ -275,10 +278,10 @@ class SubstitutionViewModelTest {
         val product3 = product.copy(ean13 = "3", isSubstitutable = false)
         val product4 = product.copy(ean13 = "4", isSubstitutable = true)
 
-        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = false)
-        val item2 = Item(product = product2, quantityIncrementCount = 1, acceptsSubstitution = false)
-        val item3 = Item(product = product3, quantityIncrementCount = 1, acceptsSubstitution = false)
-        val item4 = Item(product = product4, quantityIncrementCount = 1, acceptsSubstitution = true)
+        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = false, isSynced = true)
+        val item2 = Item(product = product2, quantityIncrementCount = 1, acceptsSubstitution = false, isSynced = true)
+        val item3 = Item(product = product3, quantityIncrementCount = 1, acceptsSubstitution = false, isSynced = true)
+        val item4 = Item(product = product4, quantityIncrementCount = 1, acceptsSubstitution = true, isSynced = true)
 
         givenCart((listOf(item1, item2, item3, item4)))
 
@@ -301,10 +304,10 @@ class SubstitutionViewModelTest {
         val product3 = product.copy(ean13 = "3", isSubstitutable = true)
         val product4 = product.copy(ean13 = "4", isSubstitutable = true)
 
-        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = false)
-        val item2 = Item(product = product2, quantityIncrementCount = 1, acceptsSubstitution = false)
-        val item3 = Item(product = product3, quantityIncrementCount = 1, acceptsSubstitution = false)
-        val item4 = Item(product = product4, quantityIncrementCount = 1, acceptsSubstitution = false)
+        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = false, isSynced = true)
+        val item2 = Item(product = product2, quantityIncrementCount = 1, acceptsSubstitution = false, isSynced = true)
+        val item3 = Item(product = product3, quantityIncrementCount = 1, acceptsSubstitution = false, isSynced = true)
+        val item4 = Item(product = product4, quantityIncrementCount = 1, acceptsSubstitution = false, isSynced = true)
 
         givenCart((listOf(item1, item2, item3, item4)))
 
@@ -338,10 +341,10 @@ class SubstitutionViewModelTest {
         val product3 = product.copy(ean13 = "3", isSubstitutable = true)
         val product4 = product.copy(ean13 = "4", isSubstitutable = true)
 
-        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = true)
-        val item2 = Item(product = product2, quantityIncrementCount = 1, acceptsSubstitution = true)
-        val item3 = Item(product = product3, quantityIncrementCount = 1, acceptsSubstitution = true)
-        val item4 = Item(product = product4, quantityIncrementCount = 1, acceptsSubstitution = true)
+        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = true, isSynced = true)
+        val item2 = Item(product = product2, quantityIncrementCount = 1, acceptsSubstitution = true, isSynced = true)
+        val item3 = Item(product = product3, quantityIncrementCount = 1, acceptsSubstitution = true, isSynced = true)
+        val item4 = Item(product = product4, quantityIncrementCount = 1, acceptsSubstitution = true, isSynced = true)
 
         givenCart((listOf(item1, item2, item3, item4)))
 
@@ -372,7 +375,7 @@ class SubstitutionViewModelTest {
         //given
         val product1 = product.copy(isSubstitutable = true)
 
-        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = true)
+        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = true, isSynced = true)
 
         givenCart((listOf(item1)))
 
@@ -392,7 +395,7 @@ class SubstitutionViewModelTest {
         //given
         val product1 = product.copy(isSubstitutable = true)
 
-        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = false)
+        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = false, isSynced = true)
 
         givenCart((listOf(item1)))
 
@@ -413,7 +416,7 @@ class SubstitutionViewModelTest {
         //given
         val product1 = product.copy(isSubstitutable = true)
 
-        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = false)
+        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = false, isSynced = true)
 
         givenCart((listOf(item1)))
 
@@ -438,7 +441,7 @@ class SubstitutionViewModelTest {
         //given
         val product1 = product.copy(isSubstitutable = true)
 
-        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = true)
+        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = true, isSynced = true)
 
         givenCart((listOf(item1)))
 
@@ -463,7 +466,7 @@ class SubstitutionViewModelTest {
         //given
         val product1 = product.copy(isSubstitutable = false)
 
-        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = false)
+        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = false, isSynced = true)
 
         givenCart(listOf(item1))
 
@@ -488,7 +491,7 @@ class SubstitutionViewModelTest {
         //given
         val product1 = product.copy(isSubstitutable = false)
 
-        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = false)
+        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = false, isSynced = true)
 
         givenCart((listOf(item1)))
 
@@ -512,10 +515,10 @@ class SubstitutionViewModelTest {
         val product3 = product.copy(ean13 = "3", isSubstitutable = true)
         val product4 = product.copy(ean13 = "4", isSubstitutable = true)
 
-        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = true)
-        val item2 = Item(product = product2, quantityIncrementCount = 1, acceptsSubstitution = true)
-        val item3 = Item(product = product3, quantityIncrementCount = 1, acceptsSubstitution = true)
-        val item4 = Item(product = product4, quantityIncrementCount = 1, acceptsSubstitution = false)
+        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = true, isSynced = true)
+        val item2 = Item(product = product2, quantityIncrementCount = 1, acceptsSubstitution = true, isSynced = true)
+        val item3 = Item(product = product3, quantityIncrementCount = 1, acceptsSubstitution = true, isSynced = true)
+        val item4 = Item(product = product4, quantityIncrementCount = 1, acceptsSubstitution = false, isSynced = true)
 
         givenCart((listOf(item1, item2, item3, item4)))
 
@@ -545,10 +548,10 @@ class SubstitutionViewModelTest {
         val product3 = product.copy(ean13 = "3", isSubstitutable = true)
         val product4 = product.copy(ean13 = "4", isSubstitutable = true)
 
-        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = true)
-        val item2 = Item(product = product2, quantityIncrementCount = 1, acceptsSubstitution = true)
-        val item3 = Item(product = product3, quantityIncrementCount = 1, acceptsSubstitution = true)
-        val item4 = Item(product = product4, quantityIncrementCount = 1, acceptsSubstitution = true)
+        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = true, isSynced = true)
+        val item2 = Item(product = product2, quantityIncrementCount = 1, acceptsSubstitution = true, isSynced = true)
+        val item3 = Item(product = product3, quantityIncrementCount = 1, acceptsSubstitution = true, isSynced = true)
+        val item4 = Item(product = product4, quantityIncrementCount = 1, acceptsSubstitution = true, isSynced = true)
 
         givenCart((listOf(item1, item2, item3, item4)))
 
@@ -578,10 +581,10 @@ class SubstitutionViewModelTest {
         val product3 = product.copy(ean13 = "3", isSubstitutable = true)
         val product4 = product.copy(ean13 = "4", isSubstitutable = true)
 
-        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = true)
-        val item2 = Item(product = product2, quantityIncrementCount = 1, acceptsSubstitution = true)
-        val item3 = Item(product = product3, quantityIncrementCount = 1, acceptsSubstitution = true)
-        val item4 = Item(product = product4, quantityIncrementCount = 1, acceptsSubstitution = true)
+        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = true, isSynced = true)
+        val item2 = Item(product = product2, quantityIncrementCount = 1, acceptsSubstitution = true, isSynced = true)
+        val item3 = Item(product = product3, quantityIncrementCount = 1, acceptsSubstitution = true, isSynced = true)
+        val item4 = Item(product = product4, quantityIncrementCount = 1, acceptsSubstitution = true, isSynced = true)
 
         givenCart((listOf(item1, item2, item3, item4)))
 

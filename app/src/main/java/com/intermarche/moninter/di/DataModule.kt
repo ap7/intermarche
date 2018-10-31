@@ -229,8 +229,8 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideShoppingCartSyncer(localShoppingRepository: LocalShoppingCartRepository, shoppingCartApi: ShoppingCartApi, networkInfoStream: NetworkInfoStream, onlinePreferences: OnlinePreferences): ShoppingCartSyncer {
-        return ShoppingCartSyncer(localShoppingRepository, shoppingCartApi, networkInfoStream, onlinePreferences)
+    fun provideShoppingCartSyncer(localShoppingRepository: LocalShoppingCartRepository, storesManager: UserStoresManager, shoppingCartApi: ShoppingCartApi, networkInfoStream: NetworkInfoStream, onlinePreferences: OnlinePreferences): ShoppingCartSyncer {
+        return ShoppingCartSyncer(localShoppingRepository, storesManager, shoppingCartApi, networkInfoStream, onlinePreferences)
     }
 
     @Provides

@@ -63,7 +63,7 @@ class ShopViewModelTest {
     fun should_get_shopping_cart_item() {
         // Given
         val product = productData.domain.product
-        val shoppingCartItem = Item(product, 1, false)
+        val shoppingCartItem = Item(product, 1, false, true)
         given(shoppingCart[eq("3571492480009")]).willReturn(shoppingCartItem)
 
         // When

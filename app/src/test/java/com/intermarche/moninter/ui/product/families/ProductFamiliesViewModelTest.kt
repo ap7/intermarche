@@ -67,7 +67,7 @@ class ProductFamiliesViewModelTest {
     fun should_get_shopping_cart_item() {
         // Given
         val product = productData.domain.product
-        given(shoppingCart[eq(product.ean13)]).willReturn(Item(product, 2, true))
+        given(shoppingCart[eq(product.ean13)]).willReturn(Item(product, 2, true, true))
 
         // When
         val cartItem = viewModel.getShoppingCartItem("3571492480009")

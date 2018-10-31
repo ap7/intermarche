@@ -3,7 +3,6 @@ package com.intermarche.moninter.data.cart
 import android.content.Context
 import androidx.room.ColumnInfo
 import androidx.room.Dao
-import androidx.room.Delete
 import androidx.room.Entity
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
@@ -12,20 +11,27 @@ import androidx.room.Query
 import androidx.room.Transaction
 import androidx.room.TypeConverter
 import com.intermarche.moninter.data.cart.DaoCartEventType.CLEAR
+import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY
 import com.intermarche.moninter.data.cart.DaoCartEventType.SNAPSHOT
+import com.intermarche.moninter.data.cart.DaoCartEventType.SUBSTITUTION
 import com.intermarche.moninter.utils.toEpochMilli
 import com.intermarche.moninter.utils.toZonedDateTime
 import io.reactivex.Completable
 import io.reactivex.Single
 import org.threeten.bp.ZonedDateTime
 
-private const val SUBSTITUTABLE = "substitutable"
-private val LAST_SNAPSHOT_DATE = "last snapshot date"
-
 /**
  *
  */
 class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context: Context) {
+
+
+    companion object {
+        private const val SUBSTITUTABLE = "substitutable"
+        private const val LAST_SNAPSHOT_DATE = "last snapshot date"
+        private const val SNAPSHOT_PRICE = "snapshot price"
+        private const val PRICE_FACTOR = 10000.0
+    }
 
     private val sharedPref = context.getSharedPreferences("cart_snapshot", Context.MODE_PRIVATE)
 
@@ -40,6 +46,13 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
     val substitutable: Boolean
         get() = sharedPref.getBoolean(SUBSTITUTABLE, true)
 
+    val snapshotPrice: Double?
+        get() = if (sharedPref.contains(SNAPSHOT_PRICE)) {
+            sharedPref.getLong(SNAPSHOT_PRICE, 0L) / PRICE_FACTOR
+        } else {
+            null
+        }
+
     fun insert(event: DaoCartEvent) = Completable.create { emitter ->
         wrappedDao.insertAll(event)
         emitter.onComplete()
@@ -47,19 +60,26 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
 
     fun getAllEvents(): Single<List<DaoCartEvent>> = Single.create { emitter ->
         val sortedEvents = wrappedDao.getAllEvents()
-                .sortedWith(Comparator { event1, event2 -> when {
-                    event1.type == SNAPSHOT && event2.type == SNAPSHOT -> event1.id.compareTo(event2.id)
-                    event1.type == SNAPSHOT -> -1
-                    event2.type == SNAPSHOT -> 1
-                    else -> event1.id.compareTo(event2.id)
-                }})
+                .sortedWith(Comparator { event1, event2 ->
+                    when {
+                        event1.type == SNAPSHOT && event2.type == SNAPSHOT -> event1.id.compareTo(event2.id)
+                        event1.type == SNAPSHOT -> -1
+                        event2.type == SNAPSHOT -> 1
+                        else -> event1.id.compareTo(event2.id)
+                    }
+                })
         emitter.onSuccess(sortedEvents)
     }
 
-    fun replaceSnapshot(validatedEventIds: List<Long>, newEvents: List<DaoCartEvent>, lastSnapshotDate: ZonedDateTime?, substitutionStatus: Boolean) = Completable.create { emitter ->
+    fun replaceSnapshot(validatedEventIds: List<Long>,
+                        newEvents: List<DaoCartEvent>,
+                        lastSnapshotDate: ZonedDateTime?,
+                        substitutionStatus: Boolean,
+                        snapshotPrice: Double?) = Completable.create { emitter ->
         wrappedDao.replaceSnapshot(validatedEventIds, newEvents)
         writeLastSnapshotDate(lastSnapshotDate)
         writeSubstitutable(substitutionStatus)
+        writeSnapshotPrice(snapshotPrice)
         emitter.onComplete()
     }
 
@@ -77,6 +97,15 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
     private fun writeLastSnapshotDate(lastSnapshotDate: ZonedDateTime?) {
         sharedPref.edit().putLong(LAST_SNAPSHOT_DATE, lastSnapshotDate?.toEpochMilli() ?: -1).apply()
     }
+
+    private fun writeSnapshotPrice(snapshotPrice: Double?) {
+        if (snapshotPrice == null) {
+            sharedPref.edit().remove(SNAPSHOT_PRICE).apply()
+        } else {
+            sharedPref.edit().putLong(SNAPSHOT_PRICE, (snapshotPrice * PRICE_FACTOR).toLong()).apply()
+        }
+    }
+
 }
 
 
@@ -113,16 +142,119 @@ abstract class ShoppingCartItemsDao {
 
 }
 
+/**
+ * This table represents a polymorphic event-sourcing database.
+ * An event is qualified by its type, then depending on the type may have several attributes.
+ * The implementation of polymorphism was done into "one table"/"all columns" pattern for simplicity purposes.
+ * Maybe this logic could be reconsidered later if too many events kinds are created, but what is important
+ * is to keep it ordered to maintain the consistency of the state at each step.
+ */
 @Entity(tableName = "dao_cart_event")
 data class DaoCartEvent(
+        /**
+         * The identifier of the product that was added (if any)
+         */
         @ColumnInfo(name = "product_id") val productId: String,
+
+        /**
+         * The private data of the product that was added (if any)
+         */
         @ColumnInfo(name = "private_data") val privateData: String,
+
+        /**
+         * The json of the product that was operated on (if any)
+         */
         @ColumnInfo(name = "product_json") val productJson: String,
+
+        /**
+         * The difference of quantity that was requested for this item
+         */
         @ColumnInfo(name = "quantity") val quantityDiff: Int,
+
+        /**
+         * The status of per-item substitution acceptance
+         */
         @ColumnInfo(name = "accept_substitution") val acceptsSubstitution: Boolean,
+        /**
+         * Amount is present when the price of an item was computed on server side
+         */
+        @ColumnInfo(name = "amount") val amount: Double?,
+        /**
+         * The type of event :
+         * - SNAPSHOT -> this item was validated on server-side and its price/status is known
+         * - QUANTITY -> an operation was done locally to add/remove quantities on this item
+         * - SUBSTITUTION -> the substitution status was changed locally
+         * - CLEAR -> a request to clear the contents of the cart was emitted locally
+         */
         @ColumnInfo(name = "type") val type: DaoCartEventType,
+
+        /**
+         * The date of this event, expressed in milliseconds since Epoch
+         */
         @ColumnInfo(name = "date") val date: Long,
+
+        /**
+         * Auto-generated increment-only identifier.
+         */
         @PrimaryKey(autoGenerate = true) @ColumnInfo(name = "id") val id: Long = 0)
+
+/**
+ * Create a quantity event.
+ */
+fun quantityEvent(productId: String, privateData: String, productJson: String, quantityDiff: Int, date: Long) = DaoCartEvent(
+        productId = productId,
+        privateData = privateData,
+        productJson = productJson,
+        quantityDiff = quantityDiff,
+        acceptsSubstitution = true,
+        amount = null,
+        type = QUANTITY,
+        date = date
+)
+
+/**
+ * Create a quantity event.
+ */
+fun snapshotEvent(productId: String, privateData: String, productJson: String, quantityDiff: Int, acceptsSubstitution: Boolean, amount: Double, date: Long) = DaoCartEvent(
+        productId = productId,
+        privateData = privateData,
+        productJson = productJson,
+        quantityDiff = quantityDiff,
+        acceptsSubstitution = acceptsSubstitution,
+        amount = amount,
+        type = SNAPSHOT,
+        date = date
+)
+
+/**
+ * Create a quantity event.
+ */
+fun substitutionEvent(productId: String, privateData: String, productJson: String, acceptsSubstitution: Boolean, date: Long) = DaoCartEvent(
+        productId = productId,
+        privateData = privateData,
+        productJson = productJson,
+        quantityDiff = 0,
+        acceptsSubstitution = acceptsSubstitution,
+        amount = null,
+        type = SUBSTITUTION,
+        date = date
+)
+
+/**
+ * Create a clear event.
+ */
+fun clearEvent(date: Long) = DaoCartEvent(
+        productId = "",
+        privateData = "",
+        productJson = "",
+        quantityDiff = 0,
+        acceptsSubstitution = true,
+        amount = null,
+        type = CLEAR,
+        date = date
+)
+
+
 
 enum class DaoCartEventType {
     SNAPSHOT,

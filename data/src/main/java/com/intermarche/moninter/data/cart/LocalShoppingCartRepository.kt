@@ -13,6 +13,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.utils.toEpochMilli
 import com.intermarche.moninter.utils.toZonedDateTime
+import com.intermarche.moninter.utils.tuple
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
@@ -20,6 +21,7 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.subjects.PublishSubject
 import org.threeten.bp.ZonedDateTime
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicReference
 
 class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                   private val productConverter: ProductToDatabaseEntityConverter) {
@@ -35,6 +37,18 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
      */
     val changes: Observable<Unit> = onChange
 
+    /**
+     * Reference to a snapshot
+     */
+    private val syncedSnapshot = AtomicReference<CartSnapshot>(null)
+
+    val snapshot: CartSnapshot?
+        get() = syncedSnapshot.get()
+
+    /* *********************************************
+     * Internal
+     * *********************************************/
+
     init {
         compositeDisposable += reloadDataCompletable().subscribe()
     }
@@ -45,12 +59,22 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                 .doOnSuccess { events ->
                     synchronized(cart) {
                         cart.clear()
+
+                        val snapshotItems = mutableListOf<SnapshotItem>()
                         events.forEach { event ->
                             when (event.type) {
                                 SNAPSHOT -> {
-                                    cart[event.productId] = Item(product = productConverter.fromJson(event.productJson),
-                                                                 quantityIncrementCount = event.quantityDiff,
-                                                                 acceptsSubstitution = event.acceptsSubstitution)
+                                    cart[event.productId] = event.amount?.let { serverPrice ->
+                                        Item(product = productConverter.fromJson(event.productJson),
+                                             quantityIncrementCount = event.quantityDiff,
+                                             acceptsSubstitution = event.acceptsSubstitution,
+                                             price = serverPrice,
+                                             isSynced = true)
+                                    } ?: Item(product = productConverter.fromJson(event.productJson),
+                                              quantityIncrementCount = event.quantityDiff,
+                                              acceptsSubstitution = event.acceptsSubstitution,
+                                              isSynced = true)
+                                    snapshotItems.add(event.toItem())
                                 }
                                 QUANTITY -> {
                                     val existing = cart[event.productId]
@@ -59,13 +83,17 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                     val product = existing?.product
                                             ?: productConverter.fromJson(event.productJson)
 
-                                    cart[event.productId] = Item(product = product,
-                                                                 quantityIncrementCount = event.quantityDiff + currentQuantity,
-                                                                 acceptsSubstitution = existing?.acceptsSubstitution ?: true)
+                                    val newItem = Item(product = product,
+                                                       quantityIncrementCount = event.quantityDiff + currentQuantity,
+                                                       acceptsSubstitution = existing?.acceptsSubstitution
+                                                               ?: true,
+                                                       isSynced = false)
+
+                                    cart[event.productId] = newItem
                                 }
                                 SUBSTITUTION -> {
                                     cart[event.productId]?.let { existing ->
-                                        cart[event.productId] = existing.copy(acceptsSubstitution = event.acceptsSubstitution)
+                                        cart[event.productId] = existing.copy(acceptsSubstitution = event.acceptsSubstitution, isSynced = false)
                                     }
                                 }
                                 CLEAR -> {
@@ -73,6 +101,15 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                 }
                             }
                         }
+                        // Finally set the snapshot (if all elements are present)
+                        syncedSnapshot.set(
+                                dao.snapshotPrice?.let { price ->
+                                    dao.lastSnapshotDate?.let { date ->
+                                        CartSnapshot(date, snapshotItems, price)
+                                    }
+                                }
+                        )
+
                     }
                 }.toCompletable()
     }
@@ -86,30 +123,26 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
 
         val toComplete = mutableListOf<Completable>()
         if (quantityDiff != 0) {
-            toComplete += dao.insert(DaoCartEvent(productId = product.ean13,
-                                                  privateData = product.privateData ?: "",
-                                                  productJson = productConverter.toJson(product),
-                                                  type = QUANTITY,
-                                                  quantityDiff = quantityDiff,
-                                                  acceptsSubstitution = substitutionStatus,
-                                                  date = System.currentTimeMillis()))
+            toComplete += dao.insert(quantityEvent(productId = product.ean13,
+                                                   privateData = product.privateData ?: "",
+                                                   productJson = productConverter.toJson(product),
+                                                   quantityDiff = quantityDiff,
+                                                   date = System.currentTimeMillis()))
         }
 
         if (currentSubstitution != substitutionStatus) {
-            toComplete += dao.insert(DaoCartEvent(productId = product.ean13,
-                                                  privateData = product.privateData ?: "",
-                                                  productJson = productConverter.toJson(product),
-                                                  type = SUBSTITUTION,
-                                                  quantityDiff = quantityDiff,
-                                                  acceptsSubstitution = substitutionStatus,
-                                                  date = System.currentTimeMillis()))
+            toComplete += dao.insert(substitutionEvent(productId = product.ean13,
+                                                       privateData = product.privateData ?: "",
+                                                       productJson = productConverter.toJson(product),
+                                                       acceptsSubstitution = substitutionStatus,
+                                                       date = System.currentTimeMillis()))
         }
 
         compositeDisposable += Completable.concat(toComplete)
                 .subscribeOn(ItmSchedulers.computation())
                 .subscribe { onChange.onNext(Unit) }
 
-        Item(product, quantity, substitutionStatus).let {
+        Item(product, quantity, substitutionStatus, false).let {
             cart[product.ean13] = it
             return it
         }
@@ -130,24 +163,35 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                 .subscribeOn(ItmSchedulers.computation())
                 .map { daoEvents ->
                     val (snapshotDaoEvents, otherEvents) = daoEvents.partition { it.type == SNAPSHOT }
-                    val snapshot: CartSnapshot? = dao.lastSnapshotDate?.let { lastSyncDateTime -> CartSnapshot(lastSyncDateTime, snapshotDaoEvents.map { it.toItem() }) }
+                    val snapshot: CartSnapshot? = dao.lastSnapshotDate?.let { date ->
+                        dao.snapshotPrice?.let { price ->
+                            CartSnapshot(date, snapshotDaoEvents.map { it.toItem() }, price)
+                        }
+                    }
                     val cartEvents = otherEvents.map { it.toCartEvent() }
 
-                    ElementsForSync(snapshot, cartEvents, dao.substitutable)
+                    ElementsForSync(snapshot, cartEvents)
                 }
     }
 
     fun setSnapshotAfterSync(validatedItems: List<CartEvent>, synchronizedItems: SynchronizedItems) {
-        val (newEvents, lastSnapshotDate, isSubstitutable) = when (synchronizedItems) {
-            is Empty -> Triple(emptyList<DaoCartEvent>(), null, false)
-            is FilledSynchronizedItems -> Triple(synchronizedItems.items.map { it.toDaoCartEvent(synchronizedItems.lastSynchronizedDateTime) }, synchronizedItems.lastSynchronizedDateTime, synchronizedItems.acceptsSubstitution)
+        val (newEvents, lastSnapshotDate, isSubstitutable, snapshotPrice) = when (synchronizedItems) {
+            is Empty -> tuple(emptyList<DaoCartEvent>(),
+                              null,
+                              false,
+                              null)
+            is FilledSynchronizedItems -> tuple(synchronizedItems.items.map { it.toSnapshotEvent(synchronizedItems.lastSynchronizedDateTime) },
+                                                synchronizedItems.lastSynchronizedDateTime,
+                                                synchronizedItems.acceptsSubstitution,
+                                                synchronizedItems.amount)
         }
 
         compositeDisposable += dao
                 .replaceSnapshot(validatedEventIds = validatedItems.map { it.id },
                                  newEvents = newEvents,
                                  lastSnapshotDate = lastSnapshotDate,
-                                 substitutionStatus = isSubstitutable
+                                 substitutionStatus = isSubstitutable,
+                                 snapshotPrice = snapshotPrice
                 )
                 .andThen(reloadDataCompletable())
                 .doOnComplete { onChange.onNext(Unit) }
@@ -155,14 +199,14 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                 .subscribe()
     }
 
-    private fun Item.toDaoCartEvent(lastSynchronizedDateTime: ZonedDateTime) = DaoCartEvent(
+    private fun Item.toSnapshotEvent(lastSynchronizedDateTime: ZonedDateTime) = snapshotEvent(
             productId = product.ean13,
             privateData = product.privateData ?: "",
             productJson = productConverter.toJson(product),
             acceptsSubstitution = acceptsSubstitution,
             date = lastSynchronizedDateTime.toEpochMilli(),
             quantityDiff = quantityIncrementCount,
-            type = SNAPSHOT
+            amount = this.price
     )
 
     /**
@@ -182,7 +226,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
      * Clear the basket (user action). Adds a CLEAR_BASKET event on the stack of events.
      */
     fun clearBasket() {
-        compositeDisposable += dao.insert(DaoCartEvent("", "", "", 0, false, CLEAR, System.currentTimeMillis()))
+        compositeDisposable += dao.insert(clearEvent(System.currentTimeMillis()))
                 .subscribeOn(ItmSchedulers.computation())
                 .doOnComplete {
                     cart.clear()
@@ -190,7 +234,6 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                 }
                 .subscribe()
     }
-
 }
 
 private fun DaoCartEvent.toItem() = SnapshotItem(productId, privateData, acceptsSubstitution, quantityDiff)
@@ -210,10 +253,3 @@ private fun DaoCartEventType.toDao(): CartEventType = when (this) {
     SUBSTITUTION -> CartEventType.SUBSTITUTION
     CLEAR -> CartEventType.CLEAR
 }
-
-
-data class ElementsForSync(
-        val snapshot: CartSnapshot?,
-        val events: List<CartEvent>,
-        val isSubstitutable: Boolean
-)

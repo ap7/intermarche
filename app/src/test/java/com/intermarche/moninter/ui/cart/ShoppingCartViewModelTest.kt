@@ -14,7 +14,6 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
-import com.intermarche.moninter.domain.cart.PreOrderStatus
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.add
@@ -44,7 +43,6 @@ import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.never
 import com.intermarche.moninter.utils.once
 import com.intermarche.moninter.utils.then
-import io.reactivex.Maybe
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
@@ -85,9 +83,10 @@ class ShoppingCartViewModelTest {
 
     private fun product(price: Double) = Data().domain.product.copy(initialPrice = price)
 
-    private val uiCartItem = UiCartItem(Item(Data().domain.product,
-                                             2,
-                                             true),
+    private val uiCartItem = UiCartItem(Item(product = Data().domain.product,
+                                             quantityIncrementCount = 2,
+                                             acceptsSubstitution = true,
+                                             isSynced = true),
                                         id = "id",
                                         conditioning = "La barquette de 4 tranches ",
                                         description = SpannableString("labeyrie - Saumon fumé BIO"),
@@ -151,16 +150,15 @@ class ShoppingCartViewModelTest {
         userProfile = IntermarcheUserProfile(IntermarcheLocalPreferences(sharedPreferencesStorage),
                                              IntermarcheOnlinePreferences(sharedPreferencesStorage, Gson()))
         resources = AndroidResources(RuntimeEnvironment.application)
-      //  given(shoppingCart.syncForCheckout()).willReturn(Single.just(PreOrderStatus(any(),any(),any())))
+        //  given(shoppingCart.syncForCheckout()).willReturn(Single.just(PreOrderStatus(any(),any(),any())))
 
         viewModel = ShoppingCartViewModel(shoppingCart = shoppingCart,
-                                          locale = locale,
                                           userProfile = userProfile,
                                           userSession = userSession,
-                                          deliveryMethodsRepository = deliveryMethodsRepository,
-                                          appLifecycleSyncer = appLifecycleSyncer,
-                                          productCategoryRepository = universeRepository,
                                           userStoresManager = storesManager,
+                                          locale = locale,
+                                          deliveryMethodsRepository = deliveryMethodsRepository,
+                                          productCategoryRepository = universeRepository,
                                           androidResources = resources)
 
     }
@@ -193,13 +191,12 @@ class ShoppingCartViewModelTest {
         given(userSession.isSignedIn()).willAnswer { false }
         //when
         ShoppingCartViewModel(shoppingCart = mock(),
-                              locale = mock(),
                               userProfile = mock(),
                               userSession = userSession,
-                              deliveryMethodsRepository = deliveryMethodsRepository,
-                              appLifecycleSyncer = appLifecycleSyncer,
-                              productCategoryRepository = universeRepository,
                               userStoresManager = storesManager,
+                              locale = mock(),
+                              deliveryMethodsRepository = deliveryMethodsRepository,
+                              productCategoryRepository = universeRepository,
                               androidResources = resources)
         //then
         then(appLifecycleSyncer).should(never()).processLifecycleEvent(any(AppLifecycleSyncer.Event.ShoppingCartOpening()))
@@ -331,12 +328,11 @@ class ShoppingCartViewModelTest {
         given(userProfile.getAccount()).willReturn(account)
 
         val viewModel = ShoppingCartViewModel(shoppingCart = shoppingCart,
-                                              locale = locale,
                                               userProfile = userProfile,
                                               userSession = userSession,
-                                              deliveryMethodsRepository = deliveryMethodsRepository,
                                               userStoresManager = storesManager,
-                                              appLifecycleSyncer = appLifecycleSyncer,
+                                              locale = locale,
+                                              deliveryMethodsRepository = deliveryMethodsRepository,
                                               productCategoryRepository = universeRepository,
                                               androidResources = resources)
         //when
@@ -361,33 +357,34 @@ class ShoppingCartViewModelTest {
 
         val uiCart1 = uiCartItem.copy(id = "product1", cartItem = Item(product1,
                                                                        1,
+                                                                       true,
                                                                        true))
         val uiCart2 = uiCartItem.copy(id = "product2", cartItem = Item(product2,
                                                                        1,
+                                                                       true,
                                                                        true))
         val uiCart3 = uiCartItem.copy(id = "product3", cartItem = Item(product3,
                                                                        1,
+                                                                       true,
                                                                        true))
         shoppingCart.setupWith(product1, product2, product3)
         given(shoppingCart.totalPrice).willReturn(22.29)
         given(shoppingCart.countUnique).willReturn(3)
 
-        val uiCart = UiCart(price = "22,29 €",
+        val expectedUiCart = UiCart(price = "22,29 €",
                             itemCount = "3 articles",
                             items = listOf(uiCart1, uiCart2, uiCart3),
                             uiSubstitution = UiSubstitution(isAccepted = true, substitutableCount = 2))
-
-        val expected = Triple<UiCart, List<UiUniverse>, Boolean>(uiCart, listOf(), true)
 
         // When
         viewModel.observeShoppingCart().test()
 
                 // Then
-                .check(0) {
-                    assertThat(it.first.price).isEqualTo(expected.first.price)
-                    assertThat(it.first.itemCount).isEqualTo(expected.first.itemCount)
-                    assertThat(it.second).isEqualTo(expected.second)
-                    assertThat(it.third).isEqualTo(expected.third)
+                .check(0) { (uiCart, universes, acceptsSubstitution, benefits) ->
+                    assertThat(uiCart.price).isEqualTo(expectedUiCart.price)
+                    assertThat(uiCart.itemCount).isEqualTo(expectedUiCart.itemCount)
+                    assertThat(universes).isEqualTo(emptyList<UiUniverse>())
+                    assertThat(acceptsSubstitution).isEqualTo(true)
                 }
     }
 
@@ -409,7 +406,8 @@ class ShoppingCartViewModelTest {
         // When
         viewModel.observeShoppingCart().test()
                 // Then
-                .assertValue { it.first.uiSubstitution == null }
+                .assertValue {(uiCart, universes, acceptsSubstitution, benefits) ->
+                    uiCart.uiSubstitution == null }
     }
 
 
@@ -431,7 +429,8 @@ class ShoppingCartViewModelTest {
         // When
         viewModel.observeShoppingCart().test()
                 // Then
-                .assertValue { it.first.uiSubstitution != null }
+                .assertValue {(uiCart, universes, acceptsSubstitution, benefits) ->
+                    uiCart.uiSubstitution != null }
     }
 
 
@@ -461,7 +460,8 @@ class ShoppingCartViewModelTest {
         viewModel.observeShoppingCart().test()
 
                 // Then
-                .assertValue { it.first.uiSubstitution == expected.first.uiSubstitution }
+                .assertValue {(uiCart, universes, acceptsSubstitution, benefits) ->
+                    uiCart.uiSubstitution == expected.first.uiSubstitution }
     }
 
 
@@ -491,12 +491,13 @@ class ShoppingCartViewModelTest {
         viewModel.observeShoppingCart().test()
 
                 // Then
-                .assertValue { it.first.uiSubstitution == expected.first.uiSubstitution }
+                .assertValue { (uiCart, universes, acceptsSubstitution, benefits) ->
+                    uiCart.uiSubstitution == expected.first.uiSubstitution }
     }
 
 }
 
 private fun ShoppingCart.setupWith(vararg products: Product) {
-    given(this.getItems()).willReturn(products.toList().map { Item(it, 1, it.isSubstitutable) })
+    given(this.getItems()).willReturn(products.toList().map { Item(it, 1, it.isSubstitutable, true) })
     given(this.observeItems()).willReturn(Observable.create { it.onNext(this.getItems()) })
 }

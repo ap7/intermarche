@@ -17,25 +17,27 @@
       "productId": "3410280026190",
       "privateData": "{\"nfProductId\": 2302}",
       "quantity": 1,
-      "modificationDate": "2017-08-31T14:58:30+01:00"
+      "modificationDate": "2017-08-31T14:58:30+01:00",
+      "type": "QUANTITY"
+    },
+    {
+      "modificationDate": "2017-08-31T14:58:31+01:00",
+      "accepteSubstitution": true,
+      "type": "SUBSTITUTION_PANIER"
     },
     {
       "productId": "3410280026190",
       "privateData": "{\"nfProductId\": 2302}",
-      "quantity": -1,
-      "modificationDate": "2017-08-31T14:58:31+01:00"
-    },
-    {
-      "productId": "3410280026190",
-      "privateData": "{\"nfProductId\": 2302}",
-      "quantity": 1,
+      "accepteSubstitution": true,
+      "type": "SUBSTITUTION_PRODUIT",
       "modificationDate": "2017-08-31T14:58:32+01:00"
     },
     {
       "productId": "3256540010864",
       "privateData": "{\"nfProductId\": 3462}",
       "quantity": 1,
-      "modificationDate": "2017-08-31T14:59:30+01:00"
+      "modificationDate": "2017-08-31T14:59:30+01:00",
+      "type": "QUANTITY"
     }
   ],
   "valorisation": true

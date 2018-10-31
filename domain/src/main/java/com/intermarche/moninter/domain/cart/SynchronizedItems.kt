@@ -11,5 +11,6 @@ sealed class SynchronizedItems {
             val items: List<Item>,
             val totalLoyaltyCardBenefit: Double?,
             val totalDiscount: Double?,
-            val acceptsSubstitution: Boolean) : SynchronizedItems()
+            val acceptsSubstitution: Boolean,
+            val amount: Double) : SynchronizedItems()
 }

@@ -10,7 +10,8 @@ class ShoppingCartSynchronizeResponseJson {
             @SerializedName("lastSynchronizedDate") val lastSynchronizedDate: ZonedDateTime,
             @SerializedName("products") val products: List<ItemJson>,
             @SerializedName("valorisation") val valorization: ValorizationJson?,
-            @SerializedName("accepteSubstitution") val acceptsSubstitution: Boolean?) {
+            @SerializedName("accepteSubstitution") val acceptsSubstitution: Boolean?,
+            @SerializedName("montantPanierTotal") val totalPrice: Double?) {
 
         data class ItemJson(
                 @SerializedName("product") val product: ProductJson,

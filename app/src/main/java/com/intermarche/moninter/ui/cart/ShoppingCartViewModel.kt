@@ -5,8 +5,10 @@ import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account
-import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
+import com.intermarche.moninter.domain.cart.PreOrderStatus
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.cart.isEqualTo
 import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
@@ -17,11 +19,17 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
+import com.intermarche.moninter.utils.FourUple
+import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.PriceFormatter
-import io.reactivex.Maybe
+import com.intermarche.moninter.utils.empty
+import com.intermarche.moninter.utils.some
+import com.intermarche.moninter.utils.tuple
+import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.rxkotlin.Observables
+import io.reactivex.subjects.BehaviorSubject
 import java.util.Locale
 
 class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
@@ -30,45 +38,53 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
                             private val userStoresManager: UserStoresManager,
                             private val locale: Locale,
                             private val deliveryMethodsRepository: DeliveryMethodsRepository,
-                            private val appLifecycleSyncer: AppLifecycleSyncer,
                             private val productCategoryRepository: ProductCategoryRepository,
                             private val androidResources: AndroidResources) {
 
+    private val lastValorisation = BehaviorSubject.createDefault<Optional<PreOrderStatus>>(empty())
 
-    fun syncCart(): Maybe<UiCartBenefits> {
+    fun syncCart(): Completable = shoppingCart.syncForCheckout()
+            .doOnSuccess {
+                lastValorisation.onNext(some(it))
+            }
+            .toCompletable()
 
-        return shoppingCart.syncForCheckout()
-                .flatMapMaybe {
-                    if (it.totalDiscount != null || it.totalLoyaltyBenefit != null)
-                        Maybe.just(it.toUiCartBenefits(locale, currency, userProfile.hasLoyaltyCard()))
-                    else
-                        Maybe.empty()
 
-                }
-
+    fun observeShoppingCart(): Observable<FourUple<UiCart, List<UiUniverse>, Boolean, UiCartBenefits?>> {
+        return Observables.combineLatest(
+                shoppingCart.observeItems().distinctUntilChanged(),
+                productCategoryRepository.observeUniverses(),
+                observeStoreEcommerceStatus(),
+                lastValorisation) { items, universes, eCommerceStatus, preOrderStatus ->
+            mapToCartUi(items, universes, eCommerceStatus, preOrderStatus)
+        }
     }
 
+    private fun mapToCartUi(items: Collection<Item>, universes: List<ProductCategory>, eCommerceStatus: Boolean, preOrderStatus: Optional<PreOrderStatus>):
+            FourUple<UiCart, List<UiUniverse>, Boolean, UiCartBenefits?> {
 
-    fun observeShoppingCart(): Observable<Triple<UiCart, List<UiUniverse>, Boolean>> {
-//TODO call shoppingCart.
-        return Observables.combineLatest(shoppingCart.observeItems(),
-                                         productCategoryRepository.observeUniverses(),
-                                         observeStoreEcommerceStatus())
-                .map { (_, universes, eCommerceStatus) ->
-                    mapToCartUi(universes, eCommerceStatus)
-                }
+        val uiBenefit = getBenefitsFromStatus(preOrderStatus, items)
+
+        return tuple(shoppingCart.toUiCart(locale,
+                                           currency,
+                                           androidResources,
+                                           userHasLoyaltyCard = isUserSignedIn &&
+                                                   userProfile.hasLoyaltyCard(),
+                                           isUserSignedIn = isUserSignedIn),
+                     universes.map { it.toUiUniverse() },
+                     eCommerceStatus,
+                     uiBenefit)
     }
 
-    private fun mapToCartUi(universes: List<ProductCategory>, eCommerceStatus: Boolean):
-            Triple<UiCart, List<UiUniverse>, Boolean> {
-        return Triple(shoppingCart.toUiCart(locale,
-                                            currency,
-                                            androidResources,
-                                            userHasLoyaltyCard = isUserSignedIn &&
-                                                    userProfile.hasLoyaltyCard(),
-                                            isUserSignedIn = isUserSignedIn),
-                      universes.map { it.toUiUniverse() },
-                      eCommerceStatus)
+    private fun getBenefitsFromStatus(optPreOrder: Optional<PreOrderStatus>, items: Collection<Item>): UiCartBenefits? {
+        if (optPreOrder.isPresent) {
+            val preOrderStatus = optPreOrder.get()
+            val valorizedItems = preOrderStatus.items
+            if (valorizedItems.isEqualTo(items)) {
+                return preOrderStatus.toUiCartBenefits(locale, currency, userProfile.hasLoyaltyCard())
+            }
+        }
+        return null
     }
 
     fun deleteFromShoppingCart(product: Product) {

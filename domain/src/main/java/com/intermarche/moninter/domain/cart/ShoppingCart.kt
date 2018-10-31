@@ -6,7 +6,6 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.computePrice
 import io.reactivex.Observable
 import io.reactivex.Single
-import kotlinx.android.parcel.IgnoredOnParcel
 import kotlinx.android.parcel.Parcelize
 
 interface ShoppingCart : Iterable<Item> {
@@ -19,7 +18,7 @@ interface ShoppingCart : Iterable<Item> {
 
     fun getItems(): Collection<Item>
 
-    fun observeItems() : Observable<Collection<Item>>
+    fun observeItems(): Observable<Collection<Item>>
 
     fun addOrUpdate(product: Product, units: Int, needsValorization: Boolean = false): Item
 
@@ -38,14 +37,10 @@ interface ShoppingCart : Iterable<Item> {
     @Parcelize
     data class Item(val product: Product,
                     val quantityIncrementCount: Int,
-                    val acceptsSubstitution: Boolean) : Parcelable {
-
-        @IgnoredOnParcel
-        val price: Double by lazy {
-            product.computePrice(quantityIncrementCount)
-        }
-
-    }
+                    val acceptsSubstitution: Boolean,
+                    val isSynced: Boolean,
+                    val price: Double = product.computePrice(quantityIncrementCount)
+    ) : Parcelable
 
 }
 

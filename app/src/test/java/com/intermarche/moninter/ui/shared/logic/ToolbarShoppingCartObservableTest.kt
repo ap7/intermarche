@@ -58,7 +58,7 @@ class ToolbarShoppingCartObservableTest {
         val store = storeData.domain.store
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = listOf(mock())))))
         given(shoppingCart.observeItems()).willReturn(Observable.create { emitter ->
-            emitter.onNext(listOf(Item(product, 1, true)))
+            emitter.onNext(listOf(Item(product, 1, true, true)))
         })
 
         // Then

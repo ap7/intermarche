@@ -134,7 +134,7 @@ class ProductDetailsViewModelTest {
     fun should_item_be_in_cart_when_it_was_added() {
         // Given
         val viewModel = viewModel()
-        val newCart = shoppingCart(items = listOf(ShoppingCart.Item(product, 1, product.isSubstitutable)))
+        val newCart = shoppingCart(items = listOf(ShoppingCart.Item(product, 1, product.isSubstitutable, true)))
 
         // When
         mockCartObservable.onNext(newCart)
@@ -149,7 +149,7 @@ class ProductDetailsViewModelTest {
     fun should_item_not_be_in_cart_when_it_is_absent() {
         // Given
         val viewModel = viewModel()
-        val newCart = shoppingCart(items = listOf(ShoppingCart.Item(product.copy(ean13 = "somethingElse"), 1, product.isSubstitutable)))
+        val newCart = shoppingCart(items = listOf(ShoppingCart.Item(product.copy(ean13 = "somethingElse"), 1, product.isSubstitutable, true)))
 
         // When
         mockCartObservable.onNext(newCart)

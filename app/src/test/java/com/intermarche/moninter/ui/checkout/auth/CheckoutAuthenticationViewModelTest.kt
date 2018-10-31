@@ -49,7 +49,7 @@ class CheckoutAuthenticationViewModelTest {
 
         //When
         val test = checkoutAuthenticationViewModel.observeShopOrCartUpdates().test()
-        cart.onNext(listOf(Item(Domain().product, 1, false)))
+        cart.onNext(listOf(Item(Domain().product, 1, false, true)))
 
         //Then
         test.assertNoErrors()

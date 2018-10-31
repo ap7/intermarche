@@ -1,5 +1,8 @@
 package com.intermarche.moninter.data.network.cart
 
+import com.intermarche.moninter.data.network.cart.EventJson.CartSubstitutionEventJson
+import com.intermarche.moninter.data.network.cart.EventJson.ProductSubstitutionEventJson
+import com.intermarche.moninter.data.network.cart.EventJson.QuantityEventJson
 import com.intermarche.moninter.data.network.cart.LastSynchronizedShoppingCartJson.ItemJson
 import com.intermarche.moninter.data.network.product.Data
 import com.intermarche.moninter.data.network.product.ProductJson
@@ -16,18 +19,18 @@ class Data {
     class Domain {
         val cartEmpty = SynchronizedItems.Empty
 
-        val item1 = ShoppingCart.Item(product =  Data().domain.puProduct,
+        val item1 = ShoppingCart.Item(product = Data().domain.puProduct,
                                       quantityIncrementCount = 1,
-                                      acceptsSubstitution = true)
+                                      acceptsSubstitution = true,
+                                      isSynced = false)
         val cartFilled = SynchronizedItems.FilledSynchronizedItems(
-                    lastSynchronizedDateTime = "2017-08-31T15:00:53+01:00".toDate(),
-                    totalDiscount = 2.00,
-                    totalLoyaltyCardBenefit = 3.00,
-                    acceptsSubstitution = true,
-                    items = listOf(item1)
-
-            )
-
+                lastSynchronizedDateTime = "2017-08-31T15:00:53+01:00".toDate(),
+                totalDiscount = 2.00,
+                totalLoyaltyCardBenefit = 3.00,
+                acceptsSubstitution = true,
+                items = listOf(item1),
+                amount = 7.43
+        )
 
 
     }
@@ -42,7 +45,8 @@ class Data {
                                                                                                          totalDiscountStatus = "SUCCESS",
                                                                                                          totalLoyaltyCardBenefit = 1.01,
                                                                                                          totalLoyaltyCardBenefitStatus = "SUCCESS"),
-                    acceptsSubstitution = null
+                    acceptsSubstitution = null,
+                    totalPrice = 349.55
             )
         }
 
@@ -128,32 +132,28 @@ class Data {
         }
 
         val event1 by lazy {
-            EventJson(productId = "3410280026190",
-                      privateData = "{\"nfProductId\": 2302}",
-                      modificationDate = "2017-08-31T14:58:30+01:00".toDate(),
-                      quantityDiff = 1,
-                      acceptsSubstitution = null)
+            QuantityEventJson(productId = "3410280026190",
+                              privateData = "{\"nfProductId\": 2302}",
+                              modificationDate = "2017-08-31T14:58:30+01:00".toDate(),
+                              quantityDiff = 1)
         }
         val event2 by lazy {
-            EventJson(productId = "3410280026190",
-                      privateData = "{\"nfProductId\": 2302}",
-                      modificationDate = "2017-08-31T14:58:31+01:00".toDate(),
-                      quantityDiff = -1,
-                      acceptsSubstitution = null)
+            CartSubstitutionEventJson(
+                    modificationDate = "2017-08-31T14:58:31+01:00".toDate(),
+                    acceptsSubstitution = true
+            )
         }
         val event3 by lazy {
-            EventJson(productId = "3410280026190",
-                      privateData = "{\"nfProductId\": 2302}",
-                      modificationDate = "2017-08-31T14:58:32+01:00".toDate(),
-                      quantityDiff = 1,
-                      acceptsSubstitution = null)
+            ProductSubstitutionEventJson(productId = "3410280026190",
+                                         privateData = "{\"nfProductId\": 2302}",
+                                         modificationDate = "2017-08-31T14:58:32+01:00".toDate(),
+                                         acceptsSubstitution = true)
         }
         val event4 by lazy {
-            EventJson(productId = "3256540010864",
-                      privateData = "{\"nfProductId\": 3462}",
-                      modificationDate = "2017-08-31T14:59:30+01:00".toDate(),
-                      quantityDiff = 1,
-                      acceptsSubstitution = null)
+            QuantityEventJson(productId = "3256540010864",
+                              privateData = "{\"nfProductId\": 3462}",
+                              modificationDate = "2017-08-31T14:59:30+01:00".toDate(),
+                              quantityDiff = 1)
         }
 
         val productType1 by lazy { ProductJson.ProductTypeJson("PUP", "Pièce avec poids") }

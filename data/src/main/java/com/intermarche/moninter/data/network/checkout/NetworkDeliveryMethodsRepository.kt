@@ -1,11 +1,17 @@
 package com.intermarche.moninter.data.network.checkout
 
 import com.intermarche.moninter.data.cart.CartEvent
+import com.intermarche.moninter.data.cart.CartEventType.CART_SUBSTITUTION
+import com.intermarche.moninter.data.cart.CartEventType.CLEAR
+import com.intermarche.moninter.data.cart.CartEventType.QUANTITY
+import com.intermarche.moninter.data.cart.CartEventType.SUBSTITUTION
 import com.intermarche.moninter.data.cart.CartSnapshot
 import com.intermarche.moninter.data.cart.ElementsForSync
 import com.intermarche.moninter.data.cart.LocalShoppingCartRepository
 import com.intermarche.moninter.data.cart.SnapshotItem
-import com.intermarche.moninter.data.network.cart.EventJson
+import com.intermarche.moninter.data.network.cart.EventJson.CartSubstitutionEventJson
+import com.intermarche.moninter.data.network.cart.EventJson.ProductSubstitutionEventJson
+import com.intermarche.moninter.data.network.cart.EventJson.QuantityEventJson
 import com.intermarche.moninter.data.network.cart.LastSynchronizedShoppingCartJson
 import com.intermarche.moninter.data.network.cart.LastSynchronizedShoppingCartJson.ItemJson
 import com.intermarche.moninter.data.network.cart.LastSynchronizedShoppingCartJson.ItemJson.ProductJson
@@ -24,6 +30,8 @@ class NetworkDeliveryMethodsRepository(private val checkoutApi: CheckoutApi,
 
 }
 
+// FIXME factorize rules for sync : make sure it has retroaction on local repo, and take care of CLEAR events
+
 private fun ElementsForSync.toJson(storeId: String) = CheckoutRequestJson(
         shoppingCart = ShoppingCartJson(
                 cartSnapshot = this.snapshot?.toJson(),
@@ -32,13 +40,29 @@ private fun ElementsForSync.toJson(storeId: String) = CheckoutRequestJson(
         storeId = storeId
 )
 
-private fun CartEvent.toJson() = EventJson(
-        productId = productId,
-        privateData = productPrivateData,
-        acceptsSubstitution = acceptsSubstitution,
-        quantityDiff = quantityDiff,
-        modificationDate = date
-)
+private fun CartEvent.toJson() = when (type) {
+    QUANTITY -> QuantityEventJson(
+            productId = productId,
+            privateData = productPrivateData,
+            quantityDiff = quantityDiff,
+            modificationDate = date
+    )
+
+    SUBSTITUTION -> ProductSubstitutionEventJson(
+            productId = productId,
+            privateData = productPrivateData,
+            acceptsSubstitution = acceptsSubstitution,
+            modificationDate = date
+    )
+
+    CART_SUBSTITUTION -> CartSubstitutionEventJson(
+            modificationDate = date,
+            acceptsSubstitution = acceptsSubstitution
+    )
+
+    CLEAR -> throw IllegalStateException("Clear event should not be sent to server for sync.")
+}
+
 
 private fun CartSnapshot.toJson() = LastSynchronizedShoppingCartJson(
         lastSynchronizedDate = lastSyncDate,

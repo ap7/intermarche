@@ -1,9 +1,13 @@
 package com.intermarche.moninter.data.cart
 
+import com.intermarche.moninter.data.cart.CartEventType.CART_SUBSTITUTION
 import com.intermarche.moninter.data.cart.CartEventType.CLEAR
 import com.intermarche.moninter.data.cart.CartEventType.QUANTITY
 import com.intermarche.moninter.data.cart.CartEventType.SUBSTITUTION
 import com.intermarche.moninter.data.network.cart.EventJson
+import com.intermarche.moninter.data.network.cart.EventJson.CartSubstitutionEventJson
+import com.intermarche.moninter.data.network.cart.EventJson.ProductSubstitutionEventJson
+import com.intermarche.moninter.data.network.cart.EventJson.QuantityEventJson
 import com.intermarche.moninter.data.network.cart.LastSynchronizedShoppingCartJson
 import com.intermarche.moninter.data.network.cart.LastSynchronizedShoppingCartJson.ItemJson
 import com.intermarche.moninter.data.network.cart.LastSynchronizedShoppingCartJson.ItemJson.ProductJson
@@ -14,6 +18,7 @@ import com.intermarche.moninter.data.network.cart.toSynchronizedItems
 import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.SynchronizedItems
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import io.reactivex.Completable
@@ -24,6 +29,7 @@ import org.threeten.bp.ZonedDateTime
 import java.util.concurrent.TimeUnit.MILLISECONDS
 
 class ShoppingCartSyncer(private val cartRepository: LocalShoppingCartRepository,
+                         private val storeManager: UserStoresManager,
                          private val shoppingCartApi: ShoppingCartApi,
                          private val networkInfoStream: NetworkInfoStream,
                          private val onlinePreferences: OnlinePreferences,
@@ -75,8 +81,8 @@ class ShoppingCartSyncer(private val cartRepository: LocalShoppingCartRepository
                     clearBasketIfNeeded(it)
                             .toSingleDefault(it)
                 }
-                .flatMap { (cartSnapshot, events, isSubstitutable) ->
-                    synchronizeAndWriteRepository(cartSnapshot, events, valorisationNeeded, isSubstitutable)
+                .flatMap { (cartSnapshot, events) ->
+                    synchronizeAndWriteRepository(cartSnapshot, events, valorisationNeeded)
                             .doOnSuccess {
                                 cartRepository.setSnapshotAfterSync(
                                         validatedItems = events,
@@ -86,32 +92,37 @@ class ShoppingCartSyncer(private val cartRepository: LocalShoppingCartRepository
                 .map { it.toSynchronizedItems() }
     }
 
-    private fun synchronizeAndWriteRepository(cartSnapshot: CartSnapshot?, events: List<CartEvent>, valorisationNeeded: Boolean, isSubstitutable: Boolean): Single<ShoppingCartJson> {
+    private fun synchronizeAndWriteRepository(cartSnapshot: CartSnapshot?, events: List<CartEvent>, valorisationNeeded: Boolean): Single<ShoppingCartJson> {
         val minimumEventDate = cartSnapshot?.lastSyncDate?.plusSeconds(1)
 
         val keptEvents = events.takeLastWhile { it.type != CLEAR }.map { it.toJson(minimumEventDate) } // Keep only events that are posterior to CLEAR event
         val shoppingCart = if (events.any { it.type == CLEAR }) null else cartSnapshot?.toJson() // If CLEAR event happened, snapshot should not be sent (it should be empty now)
 
-        return shoppingCartApi.synchronize(
-                ShoppingCartSynchronizeRequestJson(
-                        shoppingCart = shoppingCart,
-                        events = keptEvents,
-                        valorize = valorisationNeeded,
-                        isSubstitutable = isSubstitutable
-                ))
-                .subscribeOn(ItmSchedulers.io())
+        return storeManager.getStoreOrError()
+                .flatMap {
+                    shoppingCartApi.synchronize(
+                            storeId = it.id,
+                            shoppingCart = ShoppingCartSynchronizeRequestJson(
+                                    shoppingCart = shoppingCart,
+                                    events = keptEvents,
+                                    valorize = valorisationNeeded
+                            ))
+                }.subscribeOn(ItmSchedulers.io())
     }
 
     private fun clearBasketIfNeeded(elementsForSync: ElementsForSync): Completable {
-        if (elementsForSync.events.none { it.type == CLEAR }) {
-            // If no element is a clear, then nothing special to do, process to a normal sync
-            return Completable.complete()
-        } else {
-            val accountId = onlinePreferences.getAuthProfile()?.accountId
-                    ?: return Completable.error(IllegalStateException("An auth state should exist at this point !"))
+        val authProfile = onlinePreferences.getAuthProfile()
 
-            // If there is a clear, only keep latest elements
-            return shoppingCartApi.clear(accountId)
+        return when {
+            // If no event is a clear, then nothing special to do, process to a normal sync
+            elementsForSync.events.none { it.type == CLEAR } -> Completable.complete()
+
+            // User is not logged => process clear locally
+            authProfile == null -> Completable.complete()
+
+            // User is logged AND a clear event is in the pipe => process an API call to "clear shopping cart"
+            else -> shoppingCartApi
+                    .clear(authProfile.accountId)
                     .subscribeOn(ItmSchedulers.io())
         }
     }
@@ -134,19 +145,21 @@ private fun CartEvent.toJson(minimumEventDate: ZonedDateTime?): EventJson {
     }
 
     return when (type) {
-        QUANTITY -> EventJson(
+        QUANTITY -> QuantityEventJson(
                 productId = this.productId,
-                acceptsSubstitution = null, // FIXME with API v3 -> this.acceptsSubstitution + event type,
                 modificationDate = eventDate,
                 privateData = this.productPrivateData,
                 quantityDiff = this.quantityDiff
         )
-        SUBSTITUTION -> EventJson(
+        SUBSTITUTION -> ProductSubstitutionEventJson(
                 productId = this.productId,
                 acceptsSubstitution = acceptsSubstitution,
-                quantityDiff = null,
                 privateData = this.productPrivateData,
                 modificationDate = eventDate
+        )
+        CART_SUBSTITUTION -> CartSubstitutionEventJson(
+                modificationDate = eventDate,
+                acceptsSubstitution = acceptsSubstitution
         )
         CLEAR -> throw IllegalStateException("CLEAR events should not be sent as events inside sync !")
     }

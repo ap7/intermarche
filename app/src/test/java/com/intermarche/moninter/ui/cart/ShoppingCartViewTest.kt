@@ -39,7 +39,8 @@ class ShoppingCartViewTest {
                                 listOf(),
                                 UiSubstitution(true, 2)),
                          emptyList(),
-                         true)
+                         true,
+                         null)
 
         // Then
         then(emptyView).should(once()).show()
@@ -61,7 +62,8 @@ class ShoppingCartViewTest {
                                 emptyList(),
                                 UiSubstitution(true, 2)),
                          emptyList(),
-                         false)
+                         false,
+                         null)
 
         // Then
         then(noEcommerceView).should(never()).hide()
@@ -82,7 +84,8 @@ class ShoppingCartViewTest {
                                 listOf(mock()),
                                 UiSubstitution(true, 2)),
                          emptyList(),
-                         true)
+                         true,
+                         null)
 
         // Then
         then(filledView).should(once()).show()

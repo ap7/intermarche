@@ -40,9 +40,10 @@ internal fun ZonedDateTime.toJson(): String = format(DateTimeFormatter.ISO_OFFSE
 // SynchronizedItems
 internal fun ShoppingCartSynchronizeResponseJson.ShoppingCartJson.toSynchronizedItems() = SynchronizedItems.FilledSynchronizedItems(
         lastSynchronizedDateTime = lastSynchronizedDate,
-        items = products.map { Item(it.product.toProduct(), it.quantity, it.acceptsSubstitution) },
+        items = products.map { Item(it.product.toProduct(), it.quantity, it.acceptsSubstitution, true) },
         totalLoyaltyCardBenefit = if (valorization?.totalLoyaltyCardBenefitStatus == VALORIZATION_STATUS_SUCCESS) valorization.totalLoyaltyCardBenefit else null,
         totalDiscount = if (valorization?.totalDiscountStatus == VALORIZATION_STATUS_SUCCESS) valorization.totalDiscount else null,
-        acceptsSubstitution = acceptsSubstitution ?: true)
+        acceptsSubstitution = acceptsSubstitution ?: true,
+        amount = totalPrice ?: 0.0)
 
 private const val VALORIZATION_STATUS_SUCCESS = "SUCCESS"

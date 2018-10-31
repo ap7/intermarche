@@ -28,7 +28,7 @@ class PlaceOrderServiceTest {
     fun should_get_order_recap_when_place_order() {
         // Given
         given(checkoutApi.placeOrder(any())).willReturn(Single.just(orderResponseJson))
-        given(shoppingCartRepository.getElementsForSync()).willReturn(Single.just(ElementsForSync(mock(), listOf(), true)))
+        given(shoppingCartRepository.getElementsForSync()).willReturn(Single.just(ElementsForSync(mock(), listOf())))
 
         // When
         val testObserver = service.placeOrder(orderPlacement).test()
@@ -41,7 +41,7 @@ class PlaceOrderServiceTest {
     fun should_get_order_url_redirection_when_place_order_with_payment() {
         // Given
         given(checkoutApi.placeOrder(any())).willReturn(Single.just(orderResponseJson))
-        given(shoppingCartRepository.getElementsForSync()).willReturn(Single.just(ElementsForSync(mock(), listOf(), true)))
+        given(shoppingCartRepository.getElementsForSync()).willReturn(Single.just(ElementsForSync(mock(), listOf())))
 
         // When
         val testObserver = service.placeOrderWithPayment(orderPlacement).test()

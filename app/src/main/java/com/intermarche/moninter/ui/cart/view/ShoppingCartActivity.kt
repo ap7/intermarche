@@ -157,14 +157,14 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                 .subscribeOn(ItmSchedulers.io())
                 .subscribe { handleStoreStatus(it) }
 
-
         disposables += viewModel.observeShoppingCart()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { (shoppingCart, universes, eCommerceAvailable) ->
+                .subscribe { (shoppingCart, universes, eCommerceAvailable, benefits) ->
                     view.setData(shoppingCart,
                                  universes,
-                                 eCommerceAvailable)
+                                 eCommerceAvailable,
+                                 benefits)
 
                     if (shoppingCart.items.isEmpty()) tagManager.sendEmptyCartViewTag()
                 }
@@ -179,9 +179,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                 .observeOn(ItmSchedulers.mainThread())
                 .doOnSubscribe { swipeRefresh.isRefreshing = true }
                 .doFinally { swipeRefresh.isRefreshing = false }
-                .subscribe({
-                               view.setValorisation(it)
-                           }, {
+                .subscribe({}, {
                                Timber.e(it)
                                displaySnackbar(it.toCommonErrorStringRes())
                            })

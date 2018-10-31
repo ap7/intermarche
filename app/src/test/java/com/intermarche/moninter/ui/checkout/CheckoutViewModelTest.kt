@@ -117,7 +117,8 @@ class CheckoutViewModelTest {
         // given
         val expected = listOf(Item(product = product.copy(ean13 = "2", isCumbersome = true),
                                    quantityIncrementCount = 2,
-                                   acceptsSubstitution = product.isSubstitutable))
+                                   acceptsSubstitution = product.isSubstitutable,
+                                   isSynced = true))
         //then
         Truth.assertThat(itemsWithCumbersome.extractCumbersome()).isEqualTo(expected)
     }
@@ -146,7 +147,8 @@ class CheckoutViewModelTest {
         val expected = listOf(Item(product = product.copy(ean13 = "2",
                                                           isCumbersome = true),
                                    quantityIncrementCount = 2,
-                                   acceptsSubstitution = product.isSubstitutable))
+                                   acceptsSubstitution = product.isSubstitutable,
+                                   isSynced = true))
         //then
         Truth.assertThat(viewModel.cumbersomeProducts).isEqualTo(expected)
     }
@@ -660,10 +662,12 @@ class CheckoutViewModelTest {
         given(shoppingCart.getItems())
                 .willReturn(listOf(Item(product = product.copy(benefits = listOf(amountLoyaltyCardBenefit)),
                                         quantityIncrementCount = 1,
-                                        acceptsSubstitution = product.isSubstitutable),
+                                        acceptsSubstitution = product.isSubstitutable,
+                                        isSynced = true),
                                    Item(product = product,
                                         quantityIncrementCount = 1,
-                                        acceptsSubstitution = product.isSubstitutable)))
+                                        acceptsSubstitution = product.isSubstitutable,
+                                        isSynced = true)))
 
         // when
         viewModel = checkoutViewModel()
@@ -677,12 +681,14 @@ class CheckoutViewModelTest {
         // given
         given(shoppingCart.getItems()).willReturn(listOf(Item(product = product.copy(benefits = emptyList()),
                                                               quantityIncrementCount = 1,
-                                                              acceptsSubstitution = product.isSubstitutable),
+                                                              acceptsSubstitution = product.isSubstitutable,
+                                                              isSynced = true),
                                                          Item(product = product.copy(
                                                                  benefits = listOf(amountImmediateReduction
                                                                                            .copy(expirationDate = ZonedDateTime.now()))),
                                                               quantityIncrementCount = 1,
-                                                              acceptsSubstitution = product.isSubstitutable)))
+                                                              acceptsSubstitution = product.isSubstitutable,
+                                                              isSynced = true)))
 
         // when
         viewModel = checkoutViewModel()
@@ -696,17 +702,20 @@ class CheckoutViewModelTest {
         // given
         given(shoppingCart.getItems()).willReturn(listOf(Item(product = product.copy(benefits = emptyList()),
                                                               quantityIncrementCount = 1,
-                                                              acceptsSubstitution = product.isSubstitutable),
+                                                              acceptsSubstitution = product.isSubstitutable,
+                                                              isSynced = true),
                                                          Item(product = product.copy(
                                                                  benefits = listOf(amountLoyaltyCardBenefit.copy(
                                                                          expirationDate = ZonedDateTime.now().plusDays(2)))),
                                                               quantityIncrementCount = 1,
-                                                              acceptsSubstitution = product.isSubstitutable),
+                                                              acceptsSubstitution = product.isSubstitutable,
+                                                              isSynced = true),
                                                          Item(product = product.copy(
                                                                  benefits = listOf(amountImmediateReduction.copy(
                                                                          expirationDate = ZonedDateTime.now()))),
                                                               quantityIncrementCount = 1,
-                                                              acceptsSubstitution = product.isSubstitutable)))
+                                                              acceptsSubstitution = product.isSubstitutable,
+                                                              isSynced = true)))
 
         // when
         viewModel = checkoutViewModel()
@@ -720,24 +729,28 @@ class CheckoutViewModelTest {
         // given
         val item1 = Item(product = product.copy(benefits = emptyList()),
                          quantityIncrementCount = 1,
-                         acceptsSubstitution = product.isSubstitutable)
+                         acceptsSubstitution = product.isSubstitutable,
+                         isSynced = true)
         val item2 = Item(product =
                          product.copy(benefits = listOf(amountLoyaltyCardBenefit.copy(expirationDate =
                                                                                       ZonedDateTime.now()
                                                                                               .plusDays(2)))),
                          quantityIncrementCount = 1,
-                         acceptsSubstitution = product.isSubstitutable)
+                         acceptsSubstitution = product.isSubstitutable,
+                         isSynced = true)
         val item3 = Item(product =
                          product.copy(benefits = listOf(amountImmediateReduction.copy(expirationDate =
                                                                                       ZonedDateTime.now()))),
                          quantityIncrementCount = 1,
-                         acceptsSubstitution = product.isSubstitutable)
+                         acceptsSubstitution = product.isSubstitutable,
+                         isSynced = true)
         val item4 = Item(product =
                          product.copy(benefits = listOf(amountLoyaltyCardBenefit.copy(expirationDate =
                                                                                       ZonedDateTime.now()
                                                                                               .minusHours(2)))),
                          quantityIncrementCount = 1,
-                         acceptsSubstitution = product.isSubstitutable)
+                         acceptsSubstitution = product.isSubstitutable,
+                         isSynced = true)
         given(shoppingCart.getItems()).willReturn(listOf(item1, item2, item3, item4))
 
         // when

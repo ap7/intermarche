@@ -1,4 +1,4 @@
-package com.intermarche.moninter.data.cart
+package com.intermarche.moninter.domain.cart
 
 import org.threeten.bp.ZonedDateTime
 

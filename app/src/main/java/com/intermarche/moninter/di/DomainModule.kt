@@ -13,7 +13,9 @@ import com.intermarche.moninter.domain.account.UpdateProfileInteractor
 import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteractor
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
-import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
+import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.ShoppingCartRepository
+import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.coupon.ComputeAvailableCouponsAmountInteractor
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
@@ -64,9 +66,9 @@ class DomainModule {
 
     @Provides
     @Singleton
-    fun provideSaveUserDriveStoreInteractor(userProfile: UserProfile, storesManager: UserStoresManager, appLifecycleSyncer: AppLifecycleSyncer)
+    fun provideSaveUserDriveStoreInteractor(userProfile: UserProfile, storesManager: UserStoresManager, cartSyncer: ShoppingCartSyncer)
             : SaveUserDriveStoreInteractor {
-        return SaveUserDriveStoreInteractor(userProfile, storesManager, appLifecycleSyncer)
+        return SaveUserDriveStoreInteractor(userProfile, storesManager, cartSyncer)
     }
 
     @Provides
@@ -87,6 +89,17 @@ class DomainModule {
     fun provideStoreNextTimeSlotInteractor(storesManager: UserStoresManager, storeRepository: StoreRepository): StoreNextTimeSlotInteractor {
         return StoreNextTimeSlotInteractor(storeRepository, storesManager)
     }
+
+    /* *********************************************
+     * Cart
+     * *********************************************/
+    @Provides
+    @Singleton
+    fun provideShoppingCart(localShoppingCartRepository: ShoppingCartRepository,
+                            shoppingCartSyncer: ShoppingCartSyncer): ShoppingCart {
+        return ShoppingCart(localShoppingCartRepository, shoppingCartSyncer)
+    }
+
 
     /* *********************************************
      * Account

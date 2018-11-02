@@ -126,7 +126,7 @@ class ProductDetailsViewModelTest {
         viewModel.addToCart()
 
         // Then
-        verify(shoppingCart).addOrUpdate(same(product), eq(1), any())
+        verify(shoppingCart).addOrUpdate(same(product), eq(1))
 
     }
 
@@ -169,7 +169,7 @@ class ProductDetailsViewModelTest {
         viewModel.setQuantity(0)
 
         // Then
-        verify(shoppingCart).delete(eq(product), any())
+        verify(shoppingCart).delete(eq(product))
     }
 
     @Test
@@ -181,7 +181,7 @@ class ProductDetailsViewModelTest {
         viewModel.setQuantity(12)
 
         // Then
-        verify(shoppingCart).addOrUpdate(eq(product), eq(12), any())
+        verify(shoppingCart).addOrUpdate(eq(product), eq(12))
     }
 
 

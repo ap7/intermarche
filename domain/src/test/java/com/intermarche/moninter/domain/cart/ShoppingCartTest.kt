@@ -1,8 +1,11 @@
-package com.intermarche.moninter.data.cart
+package com.intermarche.moninter.domain.cart
 
 import com.google.common.truth.Truth.assertThat
-import com.intermarche.moninter.data.network.product.Data
+import com.intermarche.moninter.data.cart.EmptyShoppingCartException
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.cart.SynchronizedItems.Empty
+import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
+import com.intermarche.moninter.domain.product.Data
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.computePrice
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -13,6 +16,7 @@ import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.now
 import com.intermarche.moninter.utils.once
 import com.intermarche.moninter.utils.twice
+import com.intermarche.moninter.utils.withPredicates
 import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
 import org.junit.Before
@@ -20,24 +24,20 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.Mockito.verify
-import org.mockito.Mockito.verifyZeroInteractions
 import org.mockito.junit.MockitoJUnitRunner
-import com.intermarche.moninter.data.network.cart.Data as CartData
 
 @RunWith(MockitoJUnitRunner::class)
-class LocalShoppingCartTest {
+class ShoppingCartTest {
 
-    @Mock lateinit var cartRepository: LocalShoppingCartRepository
+    @Mock lateinit var cartRepository: ShoppingCartRepository
     @Mock lateinit var syncer: ShoppingCartSyncer
 
     private val localShoppingCart by lazy {
-        LocalShoppingCart(shoppingCartRepository = cartRepository,
-                          syncer = syncer)
+        ShoppingCart(shoppingCartRepository = cartRepository,
+                     syncer = syncer)
     }
 
-    val domain = Data.Domain()
-    val cart = CartData()
-    private val defaultProduct = domain.puProduct
+    private val defaultProduct = Data().puProduct
 
     /* *****************************************************
      * Add or update
@@ -204,10 +204,13 @@ class LocalShoppingCartTest {
         val item1 = defaultProduct.copy(ean13 = "product1").toItem()
         val newListItems = listOf(item1)
         given(syncer.forceSyncNow(eq(true)))
-                .willReturn(Single.just(cart.domain.cartFilled.copy(
-                        totalDiscount = totalDiscount,
-                        totalLoyaltyCardBenefit = totalLoyaltyBenefit,
-                        items = newListItems)))
+                .willReturn(Single.just(FilledSynchronizedItems(lastSynchronizedDateTime = now(),
+                                                                items = newListItems,
+                                                                totalDiscount = totalDiscount,
+                                                                totalLoyaltyCardBenefit = totalLoyaltyBenefit,
+                                                                acceptsSubstitution = true,
+                                                                amount = 10.2
+                )))
 
 
         //When
@@ -223,7 +226,7 @@ class LocalShoppingCartTest {
 
     @Test
     fun should_return_cartEmptyException_when_cart_is_empty() {
-        given(syncer.forceSyncNow(eq(true))).willReturn(Single.just(CartData().domain.cartEmpty))
+        given(syncer.forceSyncNow(eq(true))).willReturn(Single.just(Empty))
 
         //When
         val test = localShoppingCart.syncForCheckout().test()
@@ -284,18 +287,6 @@ class LocalShoppingCartTest {
         test.assertValueCount(1)
                 .assertValueAt(0) { it.size == 2 } // First event when data is created from DB
 
-    }
-
-    @Test
-    fun should_erase_local_basket_when_disconnect() {
-        // Given
-
-        // When
-        localShoppingCart.disconnect()
-
-        // Then
-        verify(cartRepository).drop()
-        verifyZeroInteractions(syncer)
     }
 
     @Test
@@ -429,6 +420,54 @@ class LocalShoppingCartTest {
         )
     }
 
+    @Test
+    fun should_ignore_products_without_stock_when_counting_products_but_still_show_them_in_cart() {
+        // Given
+        given(cartRepository.snapshot).willReturn(null)
+        given(cartRepository.getAll()).willReturn(listOf(
+                defaultProduct.copy(ean13 = "ean1", stock = 0).toItem(quantity = 1, price = 13.0),// No stock
+                defaultProduct.copy(ean13 = "ean2", stock = 1).toItem(quantity = 2, price = 11.0),
+                defaultProduct.copy(ean13 = "ean3", stock = 9).toItem(quantity = 3, price = 14.0)
+        ))
+
+        // When
+        val unique = localShoppingCart.countUnique
+        val total = localShoppingCart.countTotal
+        val totalPrice = localShoppingCart.totalPrice
+        val items = localShoppingCart.getItems()
+
+        // Then
+        assertThat(unique).isEqualTo(2)
+        assertThat(total).isEqualTo(5)
+        assertThat(totalPrice).isEqualTo(25.0)
+        assertThat(items).hasSize(3) // All items are present here !
+
+    }
+
+    @Test
+    fun should_ignore_products_unavailable_in_this_store_when_counting_or_showing_items() {
+        // Given
+        given(cartRepository.snapshot).willReturn(null)
+        given(cartRepository.getAll()).willReturn(listOf(
+                defaultProduct.copy(ean13 = "ean1", isAvailableInStore = false).toItem(quantity = 1, price = 13.0),// No stock
+                defaultProduct.copy(ean13 = "ean2", isAvailableInStore = true).toItem(quantity = 2, price = 11.0),
+                defaultProduct.copy(ean13 = "ean3", isAvailableInStore = true).toItem(quantity = 3, price = 14.0)
+        ))
+
+        // When
+        val unique = localShoppingCart.countUnique
+        val total = localShoppingCart.countTotal
+        val totalPrice = localShoppingCart.totalPrice
+        val items = localShoppingCart.getItems()
+
+        // Then
+        assertThat(unique).isEqualTo(2)
+        assertThat(total).isEqualTo(5)
+        assertThat(totalPrice).isEqualTo(25.0)
+        assertThat(items).hasSize(2)
+        assertThat(items).withPredicates().doesNotContain { it is Item && it.product.ean13 == "ean1" }
+
+    }
 
 }
 

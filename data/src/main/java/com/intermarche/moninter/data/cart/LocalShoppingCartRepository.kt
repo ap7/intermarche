@@ -4,7 +4,13 @@ import com.intermarche.moninter.data.cart.DaoCartEventType.CLEAR
 import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY
 import com.intermarche.moninter.data.cart.DaoCartEventType.SNAPSHOT
 import com.intermarche.moninter.data.cart.DaoCartEventType.SUBSTITUTION
+import com.intermarche.moninter.domain.cart.CartEvent
+import com.intermarche.moninter.domain.cart.CartEventType
+import com.intermarche.moninter.domain.cart.CartSnapshot
+import com.intermarche.moninter.domain.cart.ElementsForSync
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.cart.ShoppingCartRepository
+import com.intermarche.moninter.domain.cart.SnapshotItem
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Empty
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
@@ -24,7 +30,7 @@ import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicReference
 
 class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
-                                  private val productConverter: ProductToDatabaseEntityConverter) {
+                                  private val productConverter: ProductToDatabaseEntityConverter) : ShoppingCartRepository {
 
     private val compositeDisposable = CompositeDisposable()
 
@@ -35,14 +41,14 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
     /**
      * Subscribe to this observable to be notified when data changed
      */
-    val changes: Observable<Unit> = onChange
+    override val changes: Observable<Unit> = onChange
 
     /**
      * Reference to a snapshot
      */
     private val syncedSnapshot = AtomicReference<CartSnapshot>(null)
 
-    val snapshot: CartSnapshot?
+    override val snapshot: CartSnapshot?
         get() = syncedSnapshot.get()
 
     /* *********************************************
@@ -114,11 +120,11 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                 }.toCompletable()
     }
 
-    fun addOrUpdate(product: Product, quantity: Int, substitutionStatus: Boolean): Item {
+    override fun addOrUpdate(product: Product, units: Int, substitutable: Boolean): Item {
 
         val currentItem = cart[product.ean13]
         val currentQuantity = currentItem?.quantityIncrementCount ?: 0
-        val quantityDiff = quantity - currentQuantity
+        val quantityDiff = units - currentQuantity
         val currentSubstitution = currentItem?.acceptsSubstitution ?: true
 
         val toComplete = mutableListOf<Completable>()
@@ -130,11 +136,11 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                                    date = System.currentTimeMillis()))
         }
 
-        if (currentSubstitution != substitutionStatus) {
+        if (currentSubstitution != substitutable) {
             toComplete += dao.insert(substitutionEvent(productId = product.ean13,
                                                        privateData = product.privateData ?: "",
                                                        productJson = productConverter.toJson(product),
-                                                       acceptsSubstitution = substitutionStatus,
+                                                       acceptsSubstitution = substitutable,
                                                        date = System.currentTimeMillis()))
         }
 
@@ -142,23 +148,23 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                 .subscribeOn(ItmSchedulers.computation())
                 .subscribe { onChange.onNext(Unit) }
 
-        Item(product, quantity, substitutionStatus, false).let {
+        Item(product, units, substitutable, false).let {
             cart[product.ean13] = it
             return it
         }
     }
 
-    operator fun get(ean13: String): Item? = cart[ean13]?.let { if (it.quantityIncrementCount != 0) it else null }
+    override operator fun get(ean13: String): Item? = cart[ean13]?.let { if (it.quantityIncrementCount != 0) it else null }
 
-    fun getAll(): Collection<Item> = cart.values.filter { it.quantityIncrementCount != 0 }
+    override fun getAll(): Collection<Item> = cart.values.filter { it.quantityIncrementCount != 0 }
 
-    fun delete(ean13: String) {
+    override fun delete(ean13: String) {
         cart[ean13]?.let {
             addOrUpdate(it.product, 0, it.acceptsSubstitution)
         }
     }
 
-    fun getElementsForSync(): Single<ElementsForSync> {
+    override fun getElementsForSync(): Single<ElementsForSync> {
         return dao.getAllEvents()
                 .subscribeOn(ItmSchedulers.computation())
                 .map { daoEvents ->
@@ -174,7 +180,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                 }
     }
 
-    fun setSnapshotAfterSync(validatedItems: List<CartEvent>, synchronizedItems: SynchronizedItems) {
+    override fun setSnapshotAfterSync(validatedItems: List<CartEvent>, synchronizedItems: SynchronizedItems) {
         val (newEvents, lastSnapshotDate, isSubstitutable, snapshotPrice) = when (synchronizedItems) {
             is Empty -> tuple(emptyList<DaoCartEvent>(),
                               null,
@@ -212,20 +218,19 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
     /**
      * Drop the basket (on disconnect). Clear the database.
      */
-    fun drop() {
-        compositeDisposable += dao.clear()
+    override fun drop(): Completable {
+        return dao.clear()
                 .subscribeOn(ItmSchedulers.computation())
                 .doOnComplete {
                     cart.clear()
                     onChange.onNext(Unit)
                 }
-                .subscribe()
     }
 
     /**
      * Clear the basket (user action). Adds a CLEAR_BASKET event on the stack of events.
      */
-    fun clearBasket() {
+    override fun clearBasket() {
         compositeDisposable += dao.insert(clearEvent(System.currentTimeMillis()))
                 .subscribeOn(ItmSchedulers.computation())
                 .doOnComplete {

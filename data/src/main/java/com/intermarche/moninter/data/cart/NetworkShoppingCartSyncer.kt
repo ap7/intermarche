@@ -1,9 +1,9 @@
 package com.intermarche.moninter.data.cart
 
-import com.intermarche.moninter.data.cart.CartEventType.CART_SUBSTITUTION
-import com.intermarche.moninter.data.cart.CartEventType.CLEAR
-import com.intermarche.moninter.data.cart.CartEventType.QUANTITY
-import com.intermarche.moninter.data.cart.CartEventType.SUBSTITUTION
+import com.intermarche.moninter.domain.cart.CartEventType.CART_SUBSTITUTION
+import com.intermarche.moninter.domain.cart.CartEventType.CLEAR
+import com.intermarche.moninter.domain.cart.CartEventType.QUANTITY
+import com.intermarche.moninter.domain.cart.CartEventType.SUBSTITUTION
 import com.intermarche.moninter.data.network.cart.EventJson
 import com.intermarche.moninter.data.network.cart.EventJson.CartSubstitutionEventJson
 import com.intermarche.moninter.data.network.cart.EventJson.ProductSubstitutionEventJson
@@ -17,7 +17,13 @@ import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeRespons
 import com.intermarche.moninter.data.network.cart.toSynchronizedItems
 import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.cart.CartEvent
+import com.intermarche.moninter.domain.cart.CartSnapshot
+import com.intermarche.moninter.domain.cart.ElementsForSync
+import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
+import com.intermarche.moninter.domain.cart.SnapshotItem
 import com.intermarche.moninter.domain.cart.SynchronizedItems
+import com.intermarche.moninter.domain.cart.SyncingCartRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
@@ -28,17 +34,17 @@ import io.reactivex.subjects.PublishSubject
 import org.threeten.bp.ZonedDateTime
 import java.util.concurrent.TimeUnit.MILLISECONDS
 
-class ShoppingCartSyncer(private val cartRepository: LocalShoppingCartRepository,
-                         private val storeManager: UserStoresManager,
-                         private val shoppingCartApi: ShoppingCartApi,
-                         private val networkInfoStream: NetworkInfoStream,
-                         private val onlinePreferences: OnlinePreferences,
-                         private val debounceTimeMillis: Long = 1000) {
+class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepository,
+                                private val storeManager: UserStoresManager,
+                                private val shoppingCartApi: ShoppingCartApi,
+                                private val networkInfoStream: NetworkInfoStream,
+                                private val onlinePreferences: OnlinePreferences,
+                                private val debounceTimeMillis: Long = 1000) : ShoppingCartSyncer {
 
     private val compositeDisposable = CompositeDisposable()
     private val needsUpdate = PublishSubject.create<Unit>()
 
-    fun initialize() {
+    override fun initialize() {
         compositeDisposable.clear()
 
         // Synchronize data upon 'notifyChange' events
@@ -46,7 +52,7 @@ class ShoppingCartSyncer(private val cartRepository: LocalShoppingCartRepository
         // Cancel ongoing syncs when too long and a new one was sent later
         compositeDisposable += needsUpdate
                 .debounce(debounceTimeMillis, MILLISECONDS)
-                .switchMapSingle { _ -> processSync() }
+                .switchMapSingle { processSync() }
                 .subscribeOn(ItmSchedulers.computation())
                 .observeOn(ItmSchedulers.computation())
                 .subscribe()
@@ -57,12 +63,16 @@ class ShoppingCartSyncer(private val cartRepository: LocalShoppingCartRepository
                 .subscribe { needsUpdate.onNext(Unit) }
     }
 
-    fun terminate() {
+    override fun terminate() {
         compositeDisposable.clear()
     }
 
-    fun notifyChange() {
+    override fun notifyChange() {
         needsUpdate.onNext(Unit)
+    }
+
+    override fun clearData(): Completable {
+        return cartRepository.drop()
     }
 
     /* *********************************************
@@ -75,7 +85,7 @@ class ShoppingCartSyncer(private val cartRepository: LocalShoppingCartRepository
             .onErrorReturn { Unit }
 
 
-    fun forceSyncNow(valorisationNeeded: Boolean): Single<SynchronizedItems> {
+    override fun forceSyncNow(valorisationNeeded: Boolean): Single<SynchronizedItems> {
         return cartRepository.getElementsForSync()
                 .flatMap {
                     clearBasketIfNeeded(it)

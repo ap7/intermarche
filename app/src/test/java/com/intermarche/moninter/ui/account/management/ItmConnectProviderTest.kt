@@ -2,9 +2,8 @@ package com.intermarche.moninter.ui.account.management
 
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.domain.account.SyncAccountService
-import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
+import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
-import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.never
@@ -23,7 +22,7 @@ class ItmConnectProviderTest {
     @Mock private lateinit var authStateManager: AuthStateManager
     @Mock private lateinit var authorizationService: AuthorizationService
     @Mock private lateinit var syncAccountService: SyncAccountService
-    @Mock private lateinit var lifecycleSyncer: AppLifecycleSyncer
+    @Mock private lateinit var cartSyncer: ShoppingCartSyncer
 
     private lateinit var itmConnectProvider: ItmConnectProvider
 
@@ -39,7 +38,7 @@ class ItmConnectProviderTest {
         itmConnectProvider = ItmConnectProvider(authStateManager,
                                                 authorizationService,
                                                 syncAccountService,
-                                                lifecycleSyncer,
+                                                cartSyncer,
                                                 UrlEnvConfig.QA)
     }
 
@@ -51,7 +50,7 @@ class ItmConnectProviderTest {
         //when
         itmConnectProvider.loadUserInfo().test()
         //then
-        verify(lifecycleSyncer, once()).processLifecycleEvent(any(AppLifecycleSyncer.Event.SignIn()))
+        verify(cartSyncer, once()).notifyChange()
     }
 
     @Test
@@ -61,6 +60,6 @@ class ItmConnectProviderTest {
         //when
         itmConnectProvider.loadUserInfo().test()
         //then
-        verify(lifecycleSyncer, never()).processLifecycleEvent(any(AppLifecycleSyncer.Event.SignIn()))
+        verify(cartSyncer, never()).notifyChange()
     }
 }

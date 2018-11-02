@@ -21,12 +21,11 @@ import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.cache.InMemoryCache
 import com.intermarche.moninter.data.cache.LRUPersistentCache
 import com.intermarche.moninter.data.cache.TTL
-import com.intermarche.moninter.data.cart.LocalShoppingCart
 import com.intermarche.moninter.data.cart.LocalShoppingCartDao
 import com.intermarche.moninter.data.cart.LocalShoppingCartRepository
+import com.intermarche.moninter.data.cart.NetworkShoppingCartSyncer
 import com.intermarche.moninter.data.cart.ProductToDatabaseEntityConverter
 import com.intermarche.moninter.data.cart.ShoppingCartItemsDao
-import com.intermarche.moninter.data.cart.ShoppingCartSyncer
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.local.MonInterDatabase
 import com.intermarche.moninter.data.local.config.LocalConfigRepository
@@ -75,7 +74,8 @@ import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.NewsletterService
 import com.intermarche.moninter.domain.account.SyncAccountService
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
-import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.ShoppingCartRepository
+import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
@@ -137,8 +137,8 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideUserSession(onlinePreferences: OnlinePreferences, authStateManager: AuthStateManager, shoppingCart: ShoppingCart): UserSession {
-        return ItmUserSession(onlinePreferences, authStateManager, shoppingCart)
+    fun provideUserSession(onlinePreferences: OnlinePreferences, authStateManager: AuthStateManager, shoppingCartSyncer: ShoppingCartSyncer): UserSession {
+        return ItmUserSession(onlinePreferences, authStateManager, shoppingCartSyncer)
     }
 
     @Provides
@@ -191,27 +191,20 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideShoppingCart(localShoppingCartRepository: LocalShoppingCartRepository,
-                            shoppingCartSyncer: ShoppingCartSyncer): ShoppingCart {
-        return LocalShoppingCart(localShoppingCartRepository, shoppingCartSyncer)
-    }
-
-    @Provides
-    @Singleton
     fun provideProductToDatabaseEntityConverter(gson: Gson): ProductToDatabaseEntityConverter {
         return ProductToDatabaseEntityConverter(gson)
     }
 
     @Provides
     @Singleton
-    fun provideLocalShoppingCartRepository(localShoppingCartDao: LocalShoppingCartDao, converter: ProductToDatabaseEntityConverter): LocalShoppingCartRepository {
+    fun provideLocalShoppingCartRepository(localShoppingCartDao: LocalShoppingCartDao, converter: ProductToDatabaseEntityConverter): ShoppingCartRepository {
         return LocalShoppingCartRepository(localShoppingCartDao, converter)
     }
 
     @Provides
     @Singleton
-    fun provideDeliveryMethodsRepository(checkoutApi: CheckoutApi, localShoppingCartRepository: LocalShoppingCartRepository): DeliveryMethodsRepository {
-        return NetworkDeliveryMethodsRepository(checkoutApi, localShoppingCartRepository)
+    fun provideDeliveryMethodsRepository(checkoutApi: CheckoutApi, shoppingCartRepository: ShoppingCartRepository): DeliveryMethodsRepository {
+        return NetworkDeliveryMethodsRepository(checkoutApi, shoppingCartRepository)
     }
 
     @Provides
@@ -229,8 +222,8 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideShoppingCartSyncer(localShoppingRepository: LocalShoppingCartRepository, storesManager: UserStoresManager, shoppingCartApi: ShoppingCartApi, networkInfoStream: NetworkInfoStream, onlinePreferences: OnlinePreferences): ShoppingCartSyncer {
-        return ShoppingCartSyncer(localShoppingRepository, storesManager, shoppingCartApi, networkInfoStream, onlinePreferences)
+    fun provideShoppingCartSyncer(cartRepository: ShoppingCartRepository, storesManager: UserStoresManager, shoppingCartApi: ShoppingCartApi, networkInfoStream: NetworkInfoStream, onlinePreferences: OnlinePreferences): ShoppingCartSyncer {
+        return NetworkShoppingCartSyncer(cartRepository, storesManager, shoppingCartApi, networkInfoStream, onlinePreferences)
     }
 
     @Provides
@@ -448,5 +441,5 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun providePlaceOrderService(shoppingCartRepository: LocalShoppingCartRepository, checkoutApi: CheckoutApi) = PlaceOrderService(shoppingCartRepository, checkoutApi)
+    fun providePlaceOrderService(shoppingCartRepository: ShoppingCartRepository, checkoutApi: CheckoutApi, cartSyncer: ShoppingCartSyncer) = PlaceOrderService(shoppingCartRepository, checkoutApi, cartSyncer)
 }

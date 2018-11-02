@@ -45,6 +45,7 @@ import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
 import com.intermarche.moninter.domain.coupon.ComputeAvailableCouponsAmountInteractor
 import com.intermarche.moninter.domain.coupon.CouponRepository
@@ -375,9 +376,9 @@ class AppModule(private val application: Application) {
     fun provideItmConnectProvider(authStateManager: AuthStateManager,
                                   authorizationService: AuthorizationService,
                                   syncAccountService: SyncAccountService,
-                                  lifeCycleSyncer: AppLifecycleSyncer,
+                                  cartSyncer: ShoppingCartSyncer,
                                   urlEnvConfig: UrlEnvConfig): ItmConnectProvider {
-        return ItmConnectProvider(authStateManager, authorizationService, syncAccountService, lifeCycleSyncer, urlEnvConfig)
+        return ItmConnectProvider(authStateManager, authorizationService, syncAccountService, cartSyncer, urlEnvConfig)
     }
 
     @Provides
@@ -405,8 +406,7 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideCheckoutAuthenticationViewModel(shoppingCart: ShoppingCart,
-                                               storesManager: UserStoresManager,
-                                               appLifeCycleSyncer: AppLifecycleSyncer): CheckoutAuthenticationViewModel {
+                                               storesManager: UserStoresManager): CheckoutAuthenticationViewModel {
         return CheckoutAuthenticationViewModel(shoppingCart, storesManager)
     }
 

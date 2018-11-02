@@ -5,7 +5,6 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ui.product.Data
-import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.mock
 import org.junit.Before
@@ -33,7 +32,7 @@ class ShoppingCartExtensionsTest {
         shoppingCart.update(product, quantity)
 
         // Then
-        verify(shoppingCart).addOrUpdate(eq(product), eq(quantity), any())
+        verify(shoppingCart).addOrUpdate(eq(product), eq(quantity))
     }
 
 
@@ -46,7 +45,7 @@ class ShoppingCartExtensionsTest {
         shoppingCart.update(product, quantity)
 
         // Then
-        verify(shoppingCart).delete(eq(product), any())
+        verify(shoppingCart).delete(eq(product))
     }
 
     @Test

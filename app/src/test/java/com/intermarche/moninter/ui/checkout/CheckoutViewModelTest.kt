@@ -46,6 +46,7 @@ import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.never
 import com.intermarche.moninter.utils.once
 import com.intermarche.moninter.utils.then
+import io.reactivex.Completable
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
 import org.junit.Before
@@ -183,7 +184,7 @@ class CheckoutViewModelTest {
         //when
         viewModel.deleteCumbersomeProducts()
         //then
-        then(shoppingCart).should(once()).delete(expected, true)
+        then(shoppingCart).should(once()).delete(expected)
     }
 
     @Test
@@ -194,7 +195,7 @@ class CheckoutViewModelTest {
         //when
         viewModel.deleteCumbersomeProducts()
         //then
-        then(shoppingCart).should(never()).delete(listOf(any()), any())
+        then(shoppingCart).should(never()).delete(listOf(any()))
     }
 
     @Test
@@ -828,6 +829,32 @@ class CheckoutViewModelTest {
 
         // Assert
         assertThat(viewModel.useCashback).isTrue()
+    }
+
+    @Test
+    fun should_invoke_service_when_order_was_paid() {
+        // Given
+        given(placeOrderService.orderWasPaid()).willReturn(Completable.complete())
+
+        // When
+        val test = viewModel.orderWasPaid().test()
+
+        // Then
+        test.assertComplete()
+        verify(placeOrderService).orderWasPaid()
+    }
+
+    @Test
+    fun should_complete_even_when_order_payment_post_operations_failed() {
+        // Given
+        given(placeOrderService.orderWasPaid()).willReturn(Completable.error(RuntimeException("Test error on local basket")))
+
+        // When
+        val test = viewModel.orderWasPaid().test()
+
+        // Then
+        test.assertComplete()
+        verify(placeOrderService).orderWasPaid()
     }
 
     private fun checkoutViewModel(checkoutMethods: DeliveryMethods = checkoutMethod,

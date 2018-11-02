@@ -2,9 +2,6 @@ package com.intermarche.moninter.data.cart
 
 
 import com.google.common.truth.Truth.assertThat
-import com.intermarche.moninter.data.cart.CartEventType.CLEAR
-import com.intermarche.moninter.data.cart.CartEventType.QUANTITY
-import com.intermarche.moninter.data.cart.CartEventType.SUBSTITUTION
 import com.intermarche.moninter.data.network.cart.EventJson.ProductSubstitutionEventJson
 import com.intermarche.moninter.data.network.cart.EventJson.QuantityEventJson
 import com.intermarche.moninter.data.network.cart.ShoppingCartApi
@@ -15,7 +12,15 @@ import com.intermarche.moninter.domain.NetworkInfo
 import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.auth.AuthProfile
+import com.intermarche.moninter.domain.cart.CartEvent
+import com.intermarche.moninter.domain.cart.CartEventType.CLEAR
+import com.intermarche.moninter.domain.cart.CartEventType.QUANTITY
+import com.intermarche.moninter.domain.cart.CartEventType.SUBSTITUTION
+import com.intermarche.moninter.domain.cart.CartSnapshot
+import com.intermarche.moninter.domain.cart.ElementsForSync
+import com.intermarche.moninter.domain.cart.SnapshotItem
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
+import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
@@ -46,7 +51,7 @@ import com.intermarche.moninter.data.network.cart.Data as CartData
 import com.intermarche.moninter.data.network.store.Data as StoreData
 
 @RunWith(MockitoJUnitRunner::class)
-class ShoppingCartSyncerTest {
+class NetworkShoppingCartSyncerTest {
     @Mock private lateinit var shoppingCartAPI: ShoppingCartApi
     @Mock private lateinit var shoppingCartRepository: LocalShoppingCartRepository
     @Mock private lateinit var networkInfoStream: NetworkInfoStream
@@ -58,7 +63,7 @@ class ShoppingCartSyncerTest {
     private val store = StoreData.Domain().store
 
     private val syncer by lazy {
-        ShoppingCartSyncer(shoppingCartRepository, storesManager, shoppingCartAPI, networkInfoStream, onlinePreferences, debounceTimeMillis = 100)
+        NetworkShoppingCartSyncer(shoppingCartRepository, storesManager, shoppingCartAPI, networkInfoStream, onlinePreferences, debounceTimeMillis = 100)
     }
 
     private val networkState = PublishSubject.create<Boolean>()
@@ -403,3 +408,5 @@ class ShoppingCartSyncerTest {
         }
     }
 }
+
+private fun Product.toSnapshotItem() = SnapshotItem(productId = this.ean13, privateData = this.privateData!!, acceptSubstitution = true, quantity = 1)

@@ -1,8 +1,8 @@
 package com.intermarche.moninter.domain.store
 
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer.Event.StoreUpdated
+import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
@@ -23,13 +23,13 @@ class SaveUserDriveStoreInteractorTest {
 
     @Mock lateinit var userProfile: UserProfile
     @Mock lateinit var storesManager: UserStoresManager
-    @Mock lateinit var appLifecycleSyncer: AppLifecycleSyncer
+    @Mock lateinit var cartSyncer: ShoppingCartSyncer
 
     lateinit var interactor: SaveUserDriveStoreInteractor
 
     @Before
     fun setUp() {
-        interactor = SaveUserDriveStoreInteractor(userProfile, storesManager, appLifecycleSyncer)
+        interactor = SaveUserDriveStoreInteractor(userProfile, storesManager, cartSyncer)
     }
 
     @Test
@@ -43,7 +43,7 @@ class SaveUserDriveStoreInteractorTest {
         // Then
         test.assertComplete()
         verify(storesManager).saveStore(eq(Data.store))
-        verify(appLifecycleSyncer, once()).processLifecycleEvent(any(StoreUpdated()))
+        verify(cartSyncer, once()).notifyChange()
     }
 
     @Test
@@ -56,9 +56,9 @@ class SaveUserDriveStoreInteractorTest {
 
         // Then
         test.assertComplete()
-        inOrder(storesManager, appLifecycleSyncer) {
+        inOrder(storesManager, cartSyncer) {
             verify(storesManager).saveStore(eq(Data.store))
-            verify(appLifecycleSyncer, once()).processLifecycleEvent(any(StoreUpdated()))
+            verify(cartSyncer, once()).notifyChange()
             verifyNoMoreInteractions()
         }
     }
@@ -73,9 +73,9 @@ class SaveUserDriveStoreInteractorTest {
 
         // Then
         test.assertFailure(RuntimeException::class.java)
-        inOrder(storesManager, appLifecycleSyncer) {
+        inOrder(storesManager, cartSyncer) {
             verify(storesManager).saveStore(eq(Data.store))
-            verify(appLifecycleSyncer, never()).processLifecycleEvent(any(StoreUpdated()))
+            verify(cartSyncer, never()).notifyChange()
             verifyNoMoreInteractions()
         }
     }

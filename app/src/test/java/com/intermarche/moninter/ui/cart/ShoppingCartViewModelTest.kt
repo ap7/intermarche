@@ -182,7 +182,7 @@ class ShoppingCartViewModelTest {
         viewModel.addOrUpdateToShoppingCart(product, 2)
 
         //then
-        verify(shoppingCart).addOrUpdate(eq(product), eq(2), any())
+        verify(shoppingCart).addOrUpdate(eq(product), eq(2))
     }
 
     @Test

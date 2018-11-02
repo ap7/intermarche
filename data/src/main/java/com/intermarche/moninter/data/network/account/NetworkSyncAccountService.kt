@@ -2,12 +2,12 @@ package com.intermarche.moninter.data.network.account
 
 import androidx.annotation.VisibleForTesting
 import com.google.gson.Gson
-import com.intermarche.moninter.data.cart.ShoppingCartSyncer
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.SyncAccountService
 import com.intermarche.moninter.domain.auth.AuthProfile
+import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.Completable
 import io.reactivex.Maybe

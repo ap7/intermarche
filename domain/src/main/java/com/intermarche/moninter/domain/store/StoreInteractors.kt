@@ -1,8 +1,7 @@
 package com.intermarche.moninter.domain.store
 
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
-import com.intermarche.moninter.domain.cart.AppLifecycleSyncer.Event.StoreUpdated
+import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -20,7 +19,7 @@ import timber.log.Timber
 /**
  * Save the user's drive store. Depending on whether the user is authenticated or not, this will also trigger a sync.
  */
-class SaveUserDriveStoreInteractor(private val userProfile: UserProfile, private val storesManager: UserStoresManager, private val appLifecycleSyncer: AppLifecycleSyncer) {
+class SaveUserDriveStoreInteractor(private val userProfile: UserProfile, private val storesManager: UserStoresManager, private val cartSyncer: ShoppingCartSyncer) {
 
     fun execute(driveStore: Store): Completable {
 
@@ -28,7 +27,7 @@ class SaveUserDriveStoreInteractor(private val userProfile: UserProfile, private
             return Completable.error(PrivateStoreException())
         }
 
-        return storesManager.saveStore(driveStore).doOnComplete { appLifecycleSyncer.processLifecycleEvent(StoreUpdated()) }
+        return storesManager.saveStore(driveStore).doOnComplete { cartSyncer.notifyChange() }
     }
 }
 

@@ -205,7 +205,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
     } ?: Maybe.empty<UiOrderSummary>()
 
     fun deleteCumbersomeProducts() {
-        if (cumbersomeProducts.isNotEmpty()) shoppingCart.delete(cumbersomeProducts.map { it.product }, true)
+        if (cumbersomeProducts.isNotEmpty()) shoppingCart.delete(cumbersomeProducts.map { it.product })
     }
 
     fun cartFooter(locale: Locale = Locale.getDefault()): UiCartFooter = shoppingCartSummary.toUiShoppingCartSummary(androidResources, locale)
@@ -292,6 +292,10 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
     fun tearDown() {
         compositeDisposable.clear()
     }
+
+    fun orderWasPaid(): Completable = placeOrderService.orderWasPaid()
+            .onErrorComplete()
+
 
 }
 

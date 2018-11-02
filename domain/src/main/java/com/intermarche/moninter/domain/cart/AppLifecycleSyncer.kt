@@ -2,6 +2,14 @@ package com.intermarche.moninter.domain.cart
 
 import io.reactivex.Observable
 
+/**
+ * @deprecated stop using global routers for app events : it brings too much complexity to understand what event
+ * triggers what consequence.
+ * Main goal of DDD is to define clear rules, understandable at the place where they are written. This
+ * AppLifecycleSyncer pattern defers the understanding of rules to a higher level.
+ * Instead, directly call named components in order to have clear rules readable in each
+ * responsibility.
+ */
 interface AppLifecycleSyncer {
     fun observeLifecycleEventResult(): Observable<Event>
     fun processLifecycleEvent(event: Event)

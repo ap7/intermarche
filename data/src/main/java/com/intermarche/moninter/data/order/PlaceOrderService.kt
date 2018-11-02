@@ -1,7 +1,5 @@
 package com.intermarche.moninter.data.order
 
-import com.intermarche.moninter.data.cart.CartSnapshot
-import com.intermarche.moninter.data.cart.LocalShoppingCartRepository
 import com.intermarche.moninter.data.network.cart.LastSynchronizedShoppingCartJson
 import com.intermarche.moninter.data.network.cart.LastSynchronizedShoppingCartJson.ItemJson
 import com.intermarche.moninter.data.network.cart.LastSynchronizedShoppingCartJson.ItemJson.ProductJson
@@ -9,26 +7,35 @@ import com.intermarche.moninter.data.network.checkout.CheckoutApi
 import com.intermarche.moninter.data.network.checkout.toJson
 import com.intermarche.moninter.data.network.checkout.toOrderPaymentRedirection
 import com.intermarche.moninter.data.network.checkout.toOrderRecap
+import com.intermarche.moninter.domain.cart.CartSnapshot
+import com.intermarche.moninter.domain.cart.ShoppingCartRepository
+import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.checkout.OrderRecap
+import io.reactivex.Completable
 import io.reactivex.Single
 
-class PlaceOrderService(private val shoppingCartRepository: LocalShoppingCartRepository,
-                        private val checkoutApi: CheckoutApi) {
+class PlaceOrderService(private val shoppingCartRepository: ShoppingCartRepository,
+                        private val checkoutApi: CheckoutApi,
+                        private val cartSyncer: ShoppingCartSyncer) {
 
 
     fun placeOrder(order: OrderPlacement): Single<OrderRecap> =
             shoppingCartRepository.getElementsForSync()
                     .flatMap { (snapshot) ->
                         when (snapshot) {
-                            null -> Single.error(RuntimeException("Should not happen, snapshot should be filled"))
+                            null -> Single.error(IllegalStateException("Should not happen, snapshot should be filled"))
                             else -> checkoutApi
                                     .placeOrder(order.toJson(snapshot.toJson()))
                                     .map { orderResponse ->
                                         orderResponse.toOrderRecap(shoppingCartRepository.getAll().toList())
                                     }
                         }
+                    }
+                    .flatMap { orderRecap ->
+                        cartSyncer.clearData()
+                                .toSingleDefault(orderRecap)
                     }
 
     fun placeOrderWithPayment(order: OrderPlacement): Single<OrderPaymentRedirection> =
@@ -41,6 +48,8 @@ class PlaceOrderService(private val shoppingCartRepository: LocalShoppingCartRep
                             }
                         }
                     }
+
+    fun orderWasPaid(): Completable = cartSyncer.clearData()
 
 }
 

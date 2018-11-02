@@ -1,7 +1,6 @@
 package com.intermarche.moninter.data.network.account
 
 import com.google.gson.Gson
-import com.intermarche.moninter.data.cart.ShoppingCartSyncer
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.network.store.Data
 import com.intermarche.moninter.data.network.store.StoreApi
@@ -9,6 +8,7 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.auth.AuthProfile
+import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.utils.any

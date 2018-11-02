@@ -88,11 +88,11 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
     }
 
     fun deleteFromShoppingCart(product: Product) {
-        shoppingCart.delete(product, needsValorization = true)
+        shoppingCart.delete(product)
     }
 
     fun addOrUpdateToShoppingCart(product: Product, quantity: Int) {
-        shoppingCart.addOrUpdate(product, quantity, needsValorization = true)
+        shoppingCart.addOrUpdate(product, quantity)
     }
 
     fun clearShoppingCart() {

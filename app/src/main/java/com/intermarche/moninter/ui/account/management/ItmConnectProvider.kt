@@ -5,6 +5,7 @@ import android.net.Uri
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.domain.account.SyncAccountService
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
+import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import io.reactivex.Completable
 import io.reactivex.Single
@@ -19,7 +20,7 @@ import net.openid.appauth.ResponseTypeValues
 class ItmConnectProvider(val authStateManager: AuthStateManager,
                          val authorizationService: AuthorizationService,
                          private val syncAccountService: SyncAccountService,
-                         private val lifecycleSyncer: AppLifecycleSyncer,
+                         private val cartSyncer: ShoppingCartSyncer,
                          private val urlEnvConfig: UrlEnvConfig) {
 
     //================================================
@@ -77,7 +78,7 @@ class ItmConnectProvider(val authStateManager: AuthStateManager,
     }
 
     fun loadUserInfo(): Completable = syncAccountService.syncUserInfo()
-            .doOnComplete { lifecycleSyncer.processLifecycleEvent(AppLifecycleSyncer.Event.SignIn()) }
+            .doOnComplete { cartSyncer.notifyChange() }
 
 }
 

@@ -1,0 +1,32 @@
+package com.intermarche.moninter.domain.cart
+
+import io.reactivex.Completable
+import io.reactivex.Single
+
+interface ShoppingCartSyncer {
+
+    /**
+     * Start the auto-sync.
+     */
+    fun initialize()
+
+    /**
+     * Stop this component and release all its retained resources.
+     */
+    fun terminate()
+
+    /**
+     * Notify the syncer that it could be interesting to trigger a synchro.
+     */
+    fun notifyChange()
+
+    /**
+     * Process a sync right now, the get the result of the operation.
+     */
+    fun forceSyncNow(valorisationNeeded: Boolean): Single<SynchronizedItems>
+
+    /**
+     * Request that distant account info should be cleared locally.
+     */
+    fun clearData(): Completable
+}

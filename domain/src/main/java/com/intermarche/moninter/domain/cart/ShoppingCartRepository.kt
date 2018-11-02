@@ -1,0 +1,78 @@
+package com.intermarche.moninter.domain.cart
+
+import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.product.Product
+import io.reactivex.Completable
+import io.reactivex.Observable
+import io.reactivex.Single
+
+/**
+ * This interface is the aggregation of both usages of the shopping cart :
+ * - Being a repository for user interactions
+ * - Being a repository for the syncer
+ */
+interface ShoppingCartRepository : UserShoppingCartRepository, SyncingCartRepository
+
+interface UserShoppingCartRepository {
+
+    /**
+     * An observable that emits events whenever something changed on basket representation
+     */
+    val changes: Observable<Unit>
+
+    /**
+     * Get the current contents of the snapshot (the contents of the basket that are currently
+     * synchronized with server.
+     */
+    val snapshot: CartSnapshot?
+
+    /**
+     * Obtain the item in cart with the given identifier (or null if it is absent from shoppingCart)
+     */
+    operator fun get(ean13: String): Item?
+
+    /**
+     * Get all items in the basket.
+     */
+    fun getAll(): Collection<Item>
+
+    /**
+     * Delete an element in the basket if it is present. Otherwise does nothing.
+     */
+    fun delete(ean13: String)
+
+    /**
+     * Add or update a quantity in the basket.
+     * @param units the quantity increments ; must be a positive value.
+     */
+    fun addOrUpdate(product: Product, units: Int, substitutable: Boolean): Item
+
+    /**
+     * Clear the basket.
+     */
+    fun clearBasket()
+
+}
+
+/**
+ * A repository that responds to background syncing needs
+ */
+interface SyncingCartRepository {
+
+    /**
+     * Get elements that are ready to be synced with distant service
+     */
+    fun getElementsForSync(): Single<ElementsForSync>
+
+    /**
+     * Write elements that were reported by sync on distant service.
+     * @param validatedItems the items that were acknowledged by the server (and integrated into the snapshot)
+     * @param synchronizedItems the contents of the snapshot
+     */
+    fun setSnapshotAfterSync(validatedItems: List<CartEvent>, synchronizedItems: SynchronizedItems)
+
+    /**
+     * Drop the contents of the basket (because account requested a disconnect).
+     */
+    fun drop(): Completable
+}

@@ -4,9 +4,9 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import com.google.android.material.snackbar.Snackbar
-import androidx.appcompat.app.AlertDialog
 import android.view.Menu
+import androidx.appcompat.app.AlertDialog
+import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.PaymentActivityBinding
 import com.intermarche.moninter.domain.account.BillingAddress
@@ -34,6 +34,7 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.rootView
 import io.reactivex.disposables.CompositeDisposable
+import timber.log.Timber
 import javax.inject.Inject
 
 class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
@@ -110,7 +111,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
                 data?.let {
                     val status = it.extras[PaymentWebViewActivity.PAYMENT_STATUS_PARAMETER] as CBPaymentStatus
                     when (status) {
-                        SUCCESS -> goTo(OrderRecapActivity.createIntent(this))
+                        SUCCESS -> orderWasPaid()
                         FAIL_SECURITY,
                         FAIL,
                         TIMEOUT,
@@ -189,6 +190,15 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
                         }
                 )
         tagManager.sendPlaceOrderWithPayment()
+    }
+
+    private fun orderWasPaid() {
+        disposables += viewModel.orderWasPaid()
+                .subscribeOn(ItmSchedulers.computation())
+                .observeOn(ItmSchedulers.mainThread())
+                .doOnError(Timber::e)
+                .subscribe { goTo(OrderRecapActivity.createIntent(this)) }
+
     }
 
     private fun isPaymentValid(): Boolean {

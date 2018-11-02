@@ -1,14 +1,5 @@
 package com.intermarche.moninter.data.network.checkout
 
-import com.intermarche.moninter.data.cart.CartEvent
-import com.intermarche.moninter.data.cart.CartEventType.CART_SUBSTITUTION
-import com.intermarche.moninter.data.cart.CartEventType.CLEAR
-import com.intermarche.moninter.data.cart.CartEventType.QUANTITY
-import com.intermarche.moninter.data.cart.CartEventType.SUBSTITUTION
-import com.intermarche.moninter.data.cart.CartSnapshot
-import com.intermarche.moninter.data.cart.ElementsForSync
-import com.intermarche.moninter.data.cart.LocalShoppingCartRepository
-import com.intermarche.moninter.data.cart.SnapshotItem
 import com.intermarche.moninter.data.network.cart.EventJson.CartSubstitutionEventJson
 import com.intermarche.moninter.data.network.cart.EventJson.ProductSubstitutionEventJson
 import com.intermarche.moninter.data.network.cart.EventJson.QuantityEventJson
@@ -16,12 +7,21 @@ import com.intermarche.moninter.data.network.cart.LastSynchronizedShoppingCartJs
 import com.intermarche.moninter.data.network.cart.LastSynchronizedShoppingCartJson.ItemJson
 import com.intermarche.moninter.data.network.cart.LastSynchronizedShoppingCartJson.ItemJson.ProductJson
 import com.intermarche.moninter.data.network.store.delivery.toCheckoutMethods
+import com.intermarche.moninter.domain.cart.CartEvent
+import com.intermarche.moninter.domain.cart.CartEventType.CART_SUBSTITUTION
+import com.intermarche.moninter.domain.cart.CartEventType.CLEAR
+import com.intermarche.moninter.domain.cart.CartEventType.QUANTITY
+import com.intermarche.moninter.domain.cart.CartEventType.SUBSTITUTION
+import com.intermarche.moninter.domain.cart.CartSnapshot
+import com.intermarche.moninter.domain.cart.ElementsForSync
+import com.intermarche.moninter.domain.cart.ShoppingCartRepository
+import com.intermarche.moninter.domain.cart.SnapshotItem
 import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import io.reactivex.Single
 
 class NetworkDeliveryMethodsRepository(private val checkoutApi: CheckoutApi,
-                                       private val shoppingCartRepository: LocalShoppingCartRepository) : DeliveryMethodsRepository {
+                                       private val shoppingCartRepository: ShoppingCartRepository) : DeliveryMethodsRepository {
 
     override fun getDeliveryMethods(storeId: String): Single<DeliveryMethods> =
             shoppingCartRepository.getElementsForSync()

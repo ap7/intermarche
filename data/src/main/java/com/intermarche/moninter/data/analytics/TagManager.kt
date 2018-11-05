@@ -24,6 +24,7 @@ import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
 import com.intermarche.moninter.domain.store.Store.AccessMode.PICKUP
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 
 
 class TagManager(private val tagLooper: TagLooper, private val batchTagManager: BatchTagManager, private val atTagManager: AtTagManager, private val dynatraceTagManager: DynatraceTagManager) {
@@ -238,7 +239,16 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
 
     fun sendSaveNewEmail() = withBatch { saveUserEmail() }
 
-    fun sendShowProspectus(name: String) = withBatch { showProspectus(name) }
+    fun sendShowProspectus(homeProspectus: HomeProspectus, position: Int) {
+        withBatch { showProspectus(homeProspectus.name) }
+        withAT {
+            clickOnProspectus(homeProspectus, position + 1)
+            prospectusView(homeProspectus)
+        }
+    }
+
+    fun chooseProspectusDisplayType(homeProspectus: HomeProspectus, mode: String) =
+            withAT { selectProspectusMode(homeProspectus, mode) }
 
     fun sendSignupSuccessFromAccountCompletion() {
         withBatch { signupSuccessFromAccountCompletion() }
@@ -425,4 +435,14 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
             reportErrorDisplayProductsByCategory(tagError)
         }
     }
+
+    fun sendAddOneVoucher() = withAT { addOneVoucher() }
+
+    fun sendTooManyVouchersAdded() = withAT {
+        tooManyVouchersAdded()
+    }
+
+    fun sendHasNotConfirmedPreLoadedVouchers() = withAT { hasNotConfirmedPreLoadedVouchers() }
+
+    fun sendHasNotConfirmedPreloadedVouchersAndQuit() = withAT { hasNotConfirmedPreLoadedVouchersAndQuit() }
 }

@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.analytics.atinternet
 
 import com.intermarche.moninter.data.analytics.TagContext
+import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.product.Product
@@ -19,8 +20,10 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOpti
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.DELIVERY
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.TERMINAL
+import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime
+import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 import java.text.NumberFormat
 import java.util.Locale
@@ -400,6 +403,39 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
             chapter2 = ATPickupMode.DELIVERY.paramValue
     )
 
+    /**
+     * Ref #171
+     */
+    fun clickOnProspectus(homeProspectus: HomeProspectus, position: Int) = nav(
+            name = "${homeProspectus.name.toSlugify()}_${homeProspectus.toAtProspectusPeriod()}",
+            chapter1 = "prospectus",
+            chapter2 = "selection",
+            chapter3 = "position_${position}",
+            level2 = 4
+    )
+
+    /**
+     * Ref #172
+     */
+    fun prospectusView(homeProspectus: HomeProspectus) = screen(
+            name = "prospectus_affichage",
+            level2 = 4,
+            chapter1 = "prospectus",
+            screenVars = listOf(homeProspectus.name.toSlugify(), homeProspectus.toAtProspectusPeriod())
+    )
+
+    /**
+     * Ref #293
+     */
+    fun selectProspectusMode(homeProspectus: HomeProspectus, format: String) = screen(
+            name = "format_prospectus",
+            level2 = 4,
+            chapter1 = "prospectus",
+            chapter2 = format.toFlyerFormat(),
+            screenVars = listOf(homeProspectus.name.toSlugify(), homeProspectus.toAtProspectusPeriod())
+
+
+    )
 
     /**
      * old. Ref#124
@@ -567,6 +603,61 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
             )
     )
 
+    /**
+     * Ref #287
+     */
+    fun addOneVoucher() = sender.sendTouch(
+            name = "ajout_mat",
+            level2 = 2,
+            chapter1 = "mat",
+            chapter2 = "offres_disponibles"
+    )
+
+    /**
+     * Ref #298
+     */
+    fun tooManyVouchersAdded() = screen(
+            name = "popin_31_mat_erreur",
+            chapter1 = "mat",
+            chapter2 = "offres_disponibles",
+            level2 = 2
+    )
+
+    /**
+     * Ref #299
+     */
+    fun hasNotConfirmedPreLoadedVouchers() = screen(
+            name = "popin_mat_non_confirmees",
+            chapter1 = "mat",
+            chapter2 = "offres_disponibles",
+            level2 = 2
+    )
+
+    /**
+     * Ref #300
+     */
+    fun hasNotConfirmedPreLoadedVouchersAndQuit() = screen(
+            name = "confirmation_sortie_mat",
+            chapter1 = "mat",
+            chapter2 = "offres_disponibles",
+            level2 = 2
+    )
+}
+
+private fun HomeProspectus.toAtProspectusPeriod(): String {
+    return "Du ${validityStartDate.prospectusDateFormat()} au ${validityEndDate.prospectusDateFormat()}".toSlugify()
+}
+
+private fun ZonedDateTime.prospectusDateFormat(): String {
+    return this.format(DateTimeFormatter.ofPattern("dd/MM"))
+}
+
+private fun String.toFlyerFormat(): String {
+    return when (this) {
+        "SINGLE" -> "liseuse"
+        "GRID" -> "grille"
+        else -> "grille"
+    }
 }
 
 /* *********************************************
@@ -583,17 +674,6 @@ private fun AccessMode.toATPickupMode() = when (this) {
 }
 
 private fun Boolean.toAtBoolean(): String = if (this) "1" else "0"
-
-
-private fun getAtDeliveryMethod(accessModeString: String): String {
-    return when (accessModeString) {
-        PICKUP.value -> ATPickupMode.PICKUP.paramValue
-        DRIVE.value -> ATPickupMode.DRIVE.paramValue
-        DRIVE24.value -> ATPickupMode.DRIVE24.paramValue
-        SHIPPING.value -> ATPickupMode.DELIVERY.paramValue
-        else -> ATPickupMode.DRIVE.paramValue
-    }
-}
 
 private fun getAtPaiementMethod(type: Type, card: PaymentCard?): Int {
     return when (type) {

@@ -3,10 +3,11 @@ package com.intermarche.moninter.ui.account.loyalty.voucher
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
 import com.google.android.material.tabs.TabLayout.Tab
-import android.view.View
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.VouchersActivityBinding
 import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVoucher
 import com.intermarche.moninter.domain.loyalty.voucher.PartialLoadException
@@ -26,11 +27,12 @@ import javax.inject.Inject
 
 class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity), UserVouchersListener {
 
+
     companion object {
         private const val EXTRA_SHOW_LOADED_VOUCHERS: String = "showLoadedVouchers"
-        fun createIntent(context: Context, showLoadedVouchers:Boolean): Intent {
-           val intent: Intent = context.intentFor<DownloadableVouchersActivity>()
-            intent.putExtra(EXTRA_SHOW_LOADED_VOUCHERS,showLoadedVouchers)
+        fun createIntent(context: Context, showLoadedVouchers: Boolean): Intent {
+            val intent: Intent = context.intentFor<DownloadableVouchersActivity>()
+            intent.putExtra(EXTRA_SHOW_LOADED_VOUCHERS, showLoadedVouchers)
             return intent
         }
 
@@ -43,6 +45,9 @@ class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity), U
 
     @Inject lateinit var userVouchersViewModelFactory: UserVouchersViewModelFactory
     private lateinit var viewModel: UserVouchersViewModel
+
+    @Inject
+    lateinit var tagManager: TagManager
 
     /* *********************************************
      * Lifecycle
@@ -65,7 +70,7 @@ class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity), U
         viewModel = getViewModel { userVouchersViewModelFactory.supply() }
         val binding by bind<VouchersActivityBinding>(R.id.vouchers_activity)
         binding.model = viewModel
-        if(intent.getBooleanExtra(EXTRA_SHOW_LOADED_VOUCHERS,false)){
+        if (intent.getBooleanExtra(EXTRA_SHOW_LOADED_VOUCHERS, false)) {
             gotoLoaded()
         }
     }
@@ -144,8 +149,14 @@ class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity), U
                 setTitle(R.string.voucher_preloaded_warning)
                 setMessage(R.string.voucher_preloaded_warning_info)
                 setPositiveButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
-                setNegativeButton(R.string.voucher_preloaded_warning_ignore) { dialog, _ -> dialog.cancel().also { finish() } }
+                setNegativeButton(R.string.voucher_preloaded_warning_ignore) { dialog, _ ->
+                    dialog.cancel().also {
+                        tagManager.sendHasNotConfirmedPreloadedVouchersAndQuit()
+                        finish()
+                    }
+                }
             }
+            tagManager.sendHasNotConfirmedPreLoadedVouchers()
         } else {
             super.onBackPressed()
         }
@@ -190,5 +201,10 @@ class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity), U
             setMessage(R.string.voucher_too_many_loaded_body)
             setPositiveButton(R.string.close_dialog) { dialog, _ -> dialog.dismiss() }
         }
+        tagManager.sendTooManyVouchersAdded()
+    }
+
+    override fun onVoucherSelected() {
+        tagManager.sendAddOneVoucher()
     }
 }

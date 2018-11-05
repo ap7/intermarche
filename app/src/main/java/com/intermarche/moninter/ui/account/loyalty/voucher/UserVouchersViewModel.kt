@@ -1,16 +1,16 @@
 package com.intermarche.moninter.ui.account.loyalty.voucher
 
+import android.content.Context
+import android.view.View
+import androidx.databinding.ObservableArrayList
+import androidx.databinding.ObservableBoolean
+import androidx.databinding.ObservableField
 import androidx.lifecycle.Lifecycle.Event
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ViewModel
-import android.content.Context
-import androidx.databinding.ObservableArrayList
-import androidx.databinding.ObservableBoolean
-import androidx.databinding.ObservableField
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.GridLayoutManager.SpanSizeLookup
-import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVoucher
@@ -148,6 +148,7 @@ class UserVouchersViewModel(private val userVouchersInteractor: GetUserVouchersI
         fun onLoadSuccess()
         fun onLoadError(throwable: Throwable)
         fun onTooManyOffersSelected()
+        fun onVoucherSelected()
     }
 
 
@@ -227,6 +228,7 @@ class UserVouchersViewModel(private val userVouchersInteractor: GetUserVouchersI
     private fun onItemSelectChanged(item: DownloadableVoucher, isSelected: Boolean): Boolean {
         return if (isSelected) {
             val success = loadedCountViewModel.preload(item)
+            listener?.onVoucherSelected()
             if (!success) {
                 listener?.onTooManyOffersSelected()
             }

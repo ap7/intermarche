@@ -137,7 +137,7 @@ class UriToIntentMapper(private val activity: Activity,
     private fun handleProspectusLis(uri: Uri, it: List<HomeProspectus>, emitter: SingleEmitter<Intent>) {
         val id = uri.lastPathSegment.toInt()
         it.findProspectus(id)?.let { prospectus ->
-            emitter.onSuccess(ProspectusActivity.createIntent(activity, prospectus.name, id))
+            emitter.onSuccess(ProspectusActivity.createIntent(activity, prospectus.name, id, prospectus))
         } ?: emitter.onSuccess(splashScreenIntent)
     }
 

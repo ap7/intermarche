@@ -4,10 +4,10 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import android.view.View
-import com.intermarche.moninter.data.analytics.TagManager
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NOT_CONNECTED
@@ -234,9 +234,9 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     // Private methods
     //================================================
 
-    private fun showProspectus(uiHomeProspectus: UiHomeProspectus) {
-        goTo(ProspectusActivity.createIntent(this, uiHomeProspectus.name, uiHomeProspectus.catalogId))
-        tagManager.sendShowProspectus(uiHomeProspectus.name)
+    private fun showProspectus(uiHomeProspectus: UiHomeProspectus, position: Int) {
+        goTo(ProspectusActivity.createIntent(this, uiHomeProspectus.name, uiHomeProspectus.catalogId, uiHomeProspectus.homeProspectus))
+        tagManager.sendShowProspectus(uiHomeProspectus.homeProspectus, position)
     }
 
 

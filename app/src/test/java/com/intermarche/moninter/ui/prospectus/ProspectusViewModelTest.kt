@@ -26,7 +26,7 @@ class ProspectusViewModelTest {
     @Before
     fun before() {
         ItmSchedulers.initForTests()
-        viewModel = ProspectusViewModel(title = "Prospectus de ouf", id = 12345, prospectusRepository = repository)
+        viewModel = ProspectusViewModel(title = "Prospectus de ouf", id = 12345, prospectusRepository = repository, period = prospectusPeriod)
     }
 
     @Test

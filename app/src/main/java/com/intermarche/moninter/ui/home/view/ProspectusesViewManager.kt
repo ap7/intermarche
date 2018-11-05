@@ -7,15 +7,15 @@ import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.home.UiHomeProspectus
 import com.intermarche.moninter.ui.shared.views.loadUrl
-import com.intermarche.moninter.utils.addView
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.go
+import com.intermarche.moninter.utils.inflate
 import com.intermarche.moninter.utils.onDetached
 import com.intermarche.moninter.utils.removeOnClickListener
 import com.intermarche.moninter.utils.show
 
 class ProspectusesViewManager(private val view: View,
-                              private val onProspectusSelected: (UiHomeProspectus) -> Unit,
+                              private val onProspectusSelected: (UiHomeProspectus, Int) -> Unit,
                               private val onRetrySelected: () -> Unit) {
 
     private val listViewContainer by view.bindView<View>(R.id.home_prospectuses_list_container)
@@ -35,12 +35,19 @@ class ProspectusesViewManager(private val view: View,
             emptyTextView.show()
         } else {
             listViewContainer.show()
+
             // Fill views
-            prospectusList.fold(listView.apply { removeAllViews() }, { acc, prospectus ->
-                acc.apply {
-                    addView(R.layout.home_prospectus_list_item).also { view -> ProspectusViewManager(view, prospectus, onProspectusSelected) }
-                }
-            })
+            listView.removeAllViews()
+            prospectusList.map { prospectus ->
+                ProspectusViewManager(
+                        view = listView.inflate(R.layout.home_prospectus_list_item, false),
+                        uiHomeProspectus = prospectus,
+                        onProspectusSelected = onProspectusSelected
+                )
+            }.forEachIndexed { index, prospectusViewManager ->
+                listView.addView(prospectusViewManager.view)
+                prospectusViewManager.initialize(index)
+            }
         }
     }
 
@@ -71,20 +78,21 @@ class ProspectusesViewManager(private val view: View,
     }
 }
 
-private class ProspectusViewManager(view: View, uiHomeProspectus: UiHomeProspectus,
-                                    onProspectusSelected: (UiHomeProspectus) -> Unit) {
+private class ProspectusViewManager(val view: View,
+                                    private val uiHomeProspectus: UiHomeProspectus,
+                                    private val onProspectusSelected: (UiHomeProspectus, Int) -> Unit) {
 
     private val thumbnailView by view.bindView<ImageView>(R.id.home_prospectuses_item_thumbnail)
     private val validityView by view.bindView<TextView>(R.id.home_prospectuses_item_validity)
     private val nameView by view.bindView<TextView>(R.id.home_prospectuses_item_name)
 
-    init {
+    fun initialize(position: Int) {
         thumbnailView.apply {
             loadUrl(uiHomeProspectus.thumbnailUrl).let { cancel -> onDetached { cancel() } }
         }
         validityView.text = uiHomeProspectus.validity
         nameView.text = uiHomeProspectus.name
-        view.setOnClickListener { onProspectusSelected(uiHomeProspectus) }
+        view.setOnClickListener { onProspectusSelected(uiHomeProspectus, position) }
     }
 }
 

@@ -4,11 +4,14 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.ProspectusActivityBinding
+import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModel
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModel.Listener
+import com.intermarche.moninter.ui.prospectus.ProspectusViewModel.Mode
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModelFactory
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
@@ -26,6 +29,9 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener 
     private lateinit var viewModel: ProspectusViewModel
     private val bindings by bind<ProspectusActivityBinding>(R.id.prospectus_activity)
 
+    @Inject
+    lateinit var tagManager: TagManager
+    private lateinit var homeProspectus: HomeProspectus
 
     //================================================
     // Lifecycle
@@ -36,6 +42,7 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener 
         injector.appComponent().inject(this)
         val prospectusId = intent.getIntExtra(PROSPECTUS_ID_EXTRA, -1)
         val prospectusName = intent.getStringExtra(PROSPECTUS_NAME_EXTRA)
+        homeProspectus = intent.getParcelableExtra(HOME_PROSPECTUS_EXTRA)
 
         supportActionBar?.apply {
             setDisplayHomeAsUpEnabled(true)
@@ -67,15 +74,21 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener 
     //================================================
 
     override fun onSinglePageChosen() {
-        supportFragmentManager.beginTransaction()
-                .replace(R.id.fragment_placeholder, prospectusPagesFragment, TAG_PROSPECTUS_PAGES)
-                .commit()
+        if (supportFragmentManager.findFragmentByTag(TAG_PROSPECTUS_PAGES) == null) {
+            supportFragmentManager.beginTransaction()
+                    .replace(R.id.fragment_placeholder, prospectusPagesFragment, TAG_PROSPECTUS_PAGES)
+                    .commit()
+            tagManager.chooseProspectusDisplayType(homeProspectus, Mode.SINGLE.name)
+        }
     }
 
     override fun onGridPageChosen() {
-        supportFragmentManager.beginTransaction()
-                .replace(R.id.fragment_placeholder, prospectusGridFragment, TAG_PROSPECTUS_GRID)
-                .commit()
+        if (supportFragmentManager.findFragmentByTag(TAG_PROSPECTUS_GRID) == null) {
+            supportFragmentManager.beginTransaction()
+                    .replace(R.id.fragment_placeholder, prospectusGridFragment, TAG_PROSPECTUS_GRID)
+                    .commit()
+           tagManager.chooseProspectusDisplayType(homeProspectus, Mode.GRID.name)
+        }
     }
 
     //================================================
@@ -84,10 +97,11 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener 
 
     companion object {
 
-        fun createIntent(source: Activity, title: String, id: Int): Intent {
+        fun createIntent(source: Activity, title: String, id: Int, homeProspectus: HomeProspectus): Intent {
             return source.intentFor<ProspectusActivity>().apply {
                 putExtra(PROSPECTUS_NAME_EXTRA, title)
                 putExtra(PROSPECTUS_ID_EXTRA, id)
+                putExtra(HOME_PROSPECTUS_EXTRA, homeProspectus)
             }
         }
 
@@ -109,3 +123,4 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener 
 
 private const val PROSPECTUS_NAME_EXTRA = "PROSPECTUS_NAME"
 private const val PROSPECTUS_ID_EXTRA = "PROSPECTUS_ID"
+private const val HOME_PROSPECTUS_EXTRA = "HOME_PROSPECTUS_EXTRA"

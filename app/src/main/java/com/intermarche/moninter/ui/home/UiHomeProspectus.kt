@@ -9,7 +9,8 @@ import org.threeten.bp.ZoneId
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 
-data class UiHomeProspectus(val name: String,
+data class UiHomeProspectus(val homeProspectus: HomeProspectus,
+                            val name: String,
                             val thumbnailUrl: String,
                             val validity: String,
                             val catalogUrl: String,
@@ -17,6 +18,7 @@ data class UiHomeProspectus(val name: String,
 
 fun HomeProspectus.toUiHomeProspectus(androidResources: AndroidResources,
                                       zoneId: ZoneId = defaultZone) = UiHomeProspectus(
+        homeProspectus = this,
         name = name,
         thumbnailUrl = thumbnailUrl,
         validity = androidResources.getString(R.string.home_prospectus_list_item_validity,

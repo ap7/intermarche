@@ -301,8 +301,8 @@
     <string name="loyalty_delete_2">Vous pourrez néanmoins continuer à profiter des avantages en magasin et à recevoir les offres et informations Fidélité.</string>
     <string name="loyalty_delete_3">Si vous le souhaitez, vous pouvez exercer vos droits d\'accès, de modification, de rectification et de suppression des informations vous concernant des manières suivantes :\n\n- par courrier\nService Carte de fidélité Intermarché\nCS 61704\n35617 Cession Sévigné Cedex\n\n- ou par email\ncartefidelite@mousquetaires.com\n\n- ou en magasin\nEn remplissant un nouveau bulletin d\'adhésion disponible à l\'accueil du magasin qui vous a délivré votre carte de fidélité</string>
     <string name="loyalty_delete_4">Êtes vous sûr de vouloir dissocier votre carte de fidélité\u00a0? Elle ne sera plus liée à votre compte.</string>
-    <string name="loyalty_delete_action">Supprimer ma carte</string>
-    <string name="loyalty_delete_title">Supprimer</string>
+    <string name="loyalty_delete_action">Dissocier la carte</string>
+    <string name="loyalty_delete_title">Dissocier la carte</string>
     <string name="loyalty_barcode_rationale_msg">L\'application a besoin d\'accéder à la caméra de votre téléphone.</string>
     <string name="loyalty_cta_create_card">Créer ma carte</string>
     <string name="loyalty_form_create_cta">Créer ma carte</string>

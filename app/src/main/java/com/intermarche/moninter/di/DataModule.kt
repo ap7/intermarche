@@ -11,12 +11,13 @@ import com.intermarche.moninter.data.ItmUserSession
 import com.intermarche.moninter.data.analytics.TagContext
 import com.intermarche.moninter.data.analytics.TagLooper
 import com.intermarche.moninter.data.analytics.TagManager
-import com.intermarche.moninter.data.analytics.atinternet.AtTagManager
-import com.intermarche.moninter.data.analytics.atinternet.AtTagSender
-import com.intermarche.moninter.data.analytics.batch.BatchTagManager
-import com.intermarche.moninter.data.analytics.batch.BatchTagSender
-import com.intermarche.moninter.data.analytics.dynatrace.DynatraceActionSender
-import com.intermarche.moninter.data.analytics.dynatrace.DynatraceTagManager
+import com.intermarche.moninter.data.analytics.trackers.apptentive.ApptentiveTagManager
+import com.intermarche.moninter.data.analytics.trackers.atinternet.AtTagManager
+import com.intermarche.moninter.data.analytics.trackers.atinternet.AtTagSender
+import com.intermarche.moninter.data.analytics.trackers.batch.BatchTagManager
+import com.intermarche.moninter.data.analytics.trackers.batch.BatchTagSender
+import com.intermarche.moninter.data.analytics.trackers.dynatrace.DynatraceActionSender
+import com.intermarche.moninter.data.analytics.trackers.dynatrace.DynatraceTagManager
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.cache.InMemoryCache
 import com.intermarche.moninter.data.cache.LRUPersistentCache
@@ -433,10 +434,23 @@ class DataModule {
     @Singleton
     fun provideDynatraceTagManager(actionSender: DynatraceActionSender) = DynatraceTagManager(actionSender)
 
+    @Provides
+    @Singleton
+    fun provideApptentiveTagManager(context: Context) = ApptentiveTagManager(context)
 
     @Singleton
     @Provides
-    fun provideTagManager(tagLooper: TagLooper, atTagManager: AtTagManager, batchTagManager: BatchTagManager, dynatraceTagManager: DynatraceTagManager) = TagManager(tagLooper, batchTagManager, atTagManager, dynatraceTagManager)
+    fun provideTagManager(tagLooper: TagLooper, atTagManager: AtTagManager, batchTagManager: BatchTagManager, apptentiveTagManager: ApptentiveTagManager, dynatraceTagManager: DynatraceTagManager): TagManager {
+        return TagManager(
+                tagLooper = tagLooper,
+                batchTagManager = batchTagManager,
+                atTagManager = atTagManager,
+                dynatraceTagManager = dynatraceTagManager,
+                apptentiveTagManager = apptentiveTagManager,
+                isDynatraceEnabled = com.intermarche.moninter.BuildConfig.DYNATRACE_ENABLED,
+                isApptentiveEnabled = com.intermarche.moninter.BuildConfig.USE_APPTENTIVE
+        )
+    }
 
 
     @Provides

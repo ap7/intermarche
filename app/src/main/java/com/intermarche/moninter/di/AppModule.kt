@@ -80,6 +80,8 @@ import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.tools.log.RemoteLogger
+import com.intermarche.moninter.tools.userfeedback.ApptentiveService
+import com.intermarche.moninter.tools.userfeedback.LocalApptentiveService
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.voucher.UserVouchersViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.voucher.VoucherDetailsViewModelFactory
@@ -581,5 +583,11 @@ class AppModule(private val application: Application) {
     @Singleton
     fun provideProspectusViewModelFactory(prospectusRepository: ProspectusRepository): ProspectusViewModelFactory {
         return ProspectusViewModelFactory(prospectusRepository)
+    }
+
+    @Provides
+    @Singleton
+    fun provideApptentiveService(): ApptentiveService {
+        return LocalApptentiveService()
     }
 }

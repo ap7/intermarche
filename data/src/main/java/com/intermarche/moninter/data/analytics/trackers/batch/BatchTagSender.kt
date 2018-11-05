@@ -1,8 +1,7 @@
-package com.intermarche.moninter.data.analytics.batch
+package com.intermarche.moninter.data.analytics.trackers.batch
 
 import com.batch.android.Batch
 import com.batch.android.json.JSONObject
-import com.imangazaliev.slugify.Slugify
 import com.intermarche.moninter.data.BuildConfig
 import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.utils.LocationSource

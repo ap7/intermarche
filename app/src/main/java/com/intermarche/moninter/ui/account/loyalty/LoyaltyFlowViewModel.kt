@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.account.loyalty
 
 import com.google.android.gms.vision.barcode.Barcode
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
@@ -20,7 +19,6 @@ import io.reactivex.Observable
 import io.reactivex.Scheduler
 import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
-import org.threeten.bp.LocalDate
 
 class LoyaltyFlowViewModel(private val accountService: AccountService,
                            private val verifyLoyaltyCardUseCase: VerifyLoyaltyCardUseCase,
@@ -30,8 +28,7 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
                            val form: FullFormModel,
                            val barcodeEmitter: PublishSubject<Barcode>,
                            val storesManager: UserStoresManager,
-                           var shouldResetLoyaltyFlow: Boolean,
-                           val tagManager: TagManager) {
+                           var shouldResetLoyaltyFlow: Boolean) {
 
     enum class FlowType {
         CREATION,
@@ -81,7 +78,6 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
 
     fun updateAccountWithLoyaltyInfo(): Completable {
         val userAccount = userProfile.getAccount()
-        tagManager.sendLoyaltyTermsConfirmed()
         val account = AccountRequestBuilder.createAccount {
 
             isCreatingLoyaltyCard = flowType == CREATION

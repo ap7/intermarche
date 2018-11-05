@@ -1,9 +1,11 @@
 package com.intermarche.moninter.data.analytics
 
-import com.intermarche.moninter.data.analytics.atinternet.AtTagManager
-import com.intermarche.moninter.data.analytics.batch.BatchTagManager
-import com.intermarche.moninter.data.analytics.dynatrace.DynatraceErrorName
-import com.intermarche.moninter.data.analytics.dynatrace.DynatraceTagManager
+import com.intermarche.moninter.data.analytics.data.favourites.UsualProductsStats
+import com.intermarche.moninter.data.analytics.trackers.apptentive.ApptentiveTagManager
+import com.intermarche.moninter.data.analytics.trackers.atinternet.AtTagManager
+import com.intermarche.moninter.data.analytics.trackers.batch.BatchTagManager
+import com.intermarche.moninter.data.analytics.trackers.dynatrace.DynatraceErrorName
+import com.intermarche.moninter.data.analytics.trackers.dynatrace.DynatraceTagManager
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.CANCEL
@@ -19,15 +21,24 @@ import com.intermarche.moninter.domain.product.search.Query.Filter.Type.CATEGORY
 import com.intermarche.moninter.domain.product.search.Query.Filter.Type.CRITERIA
 import com.intermarche.moninter.domain.product.search.Query.Filter.Type.PROMO
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
 import com.intermarche.moninter.domain.store.Store.AccessMode.PICKUP
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 
 
-class TagManager(private val tagLooper: TagLooper, private val batchTagManager: BatchTagManager, private val atTagManager: AtTagManager, private val dynatraceTagManager: DynatraceTagManager) {
+class TagManager(private val tagLooper: TagLooper,
+                 private val batchTagManager: BatchTagManager,
+                 private val atTagManager: AtTagManager,
+                 private val dynatraceTagManager: DynatraceTagManager,
+                 private val apptentiveTagManager: ApptentiveTagManager,
+                 private val isDynatraceEnabled: Boolean,
+                 private val isApptentiveEnabled: Boolean) {
 
     private fun withBatch(closure: BatchTagManager.() -> Unit) {
         tagLooper.sendTag { batchTagManager.closure() }
@@ -38,9 +49,14 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
     }
 
     private fun withDynatrace(closure: DynatraceTagManager.() -> Unit) {
+        if (!isDynatraceEnabled) return
         tagLooper.sendTag { dynatraceTagManager.closure() }
     }
 
+    private fun withApptentive(closure: ApptentiveTagManager.() -> Unit) {
+        if (!isApptentiveEnabled) return
+        tagLooper.sendTag { apptentiveTagManager.closure() }
+    }
 
     //================================================
     // Tags sending
@@ -53,7 +69,12 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
         withBatch {
             appLaunch()
         }
+    }
 
+    fun sendShowHome() {
+        withApptentive {
+            homeShown()
+        }
     }
 
     fun sendAppGoesBackgroundTag() = withAT { appGoesBackground() }
@@ -64,7 +85,10 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
 
     fun sendAuthenticationViewTag() = withAT { authentication() }
 
-    fun sendAccountHomeViewTag() = withAT { accountHome() }
+    fun sendAccountHomeViewTag() {
+        withAT { accountHome() }
+        withApptentive { accountHomeShown() }
+    }
 
     fun sendAccountAuthenticationTouchTag() = withAT { accountAuthenticationConnectTouch() }
 
@@ -89,7 +113,13 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
     fun sendPartAccountCreationPartViewTag() = withAT { partAccountCreation() }
 
     fun sendStep1ProAccountCreationViewTag() = withAT { accountSignupProStep1() }
+
     fun sendStep2ProAccountCreationViewTag() = withAT { accountSignupProStep2() }
+
+    fun sendAccountCreationAborted() = withApptentive { accountCreationAborted() }
+
+    fun sendAccountCompletionAborted() = withApptentive { accountCompletionAborted() }
+
     fun sendEmptyCartViewTag() = withAT { cartEmptyView() }
 
     fun sendStoreDetailViewTag(id: String,
@@ -114,7 +144,15 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
     fun sendUserActiveStore() = withBatch { currentActiveStore() }
     fun sendUserChoseAStore() = withBatch { userChoseAStore() }
 
-    fun logOrderRecap(method: Store.AccessMode, timeSlot: DeliveryMethod.TimeSlot, cartTotalQuantity: Int, totalPrice: Double, orderId: String) {
+    fun logOrderRecap(method: AccessMode,
+                      timeSlot: TimeSlot,
+                      cartTotalQuantity: Int,
+                      totalPrice: Double,
+                      orderId: String,
+                      cashbackWasUsed: Boolean,
+                      benefitCodeWasUsed: Boolean,
+                      couponWasUsed: Boolean,
+                      paymentMethod: PaymentOption?) {
         withAT {
             orderRecap(timeSlot = timeSlot,
                        method = method,
@@ -128,6 +166,10 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
         withBatch {
             orderRecap(timeSlot.start.toLocalDate(),
                        timeSlot.start.toLocalTime())
+        }
+
+        withApptentive {
+            orderRecap(cashbackWasUsed, benefitCodeWasUsed, couponWasUsed, paymentMethod)
         }
     }
 
@@ -148,7 +190,10 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
 
     fun sendUniverseVisited(universeName: String) = withBatch { universeVisited(universeName) }
 
-    fun sendShelfVisited(shelfName: String) = withBatch { shelfVisited(shelfName) }
+    fun sendShelfVisited(shelfName: String) {
+        withBatch { shelfVisited(shelfName) }
+        withApptentive { shelfVisited() }
+    }
 
     fun sendFamilyVisited(familyName: String) = withBatch { familyVisited(familyName) }
 
@@ -164,6 +209,10 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
 
     fun sendQuickViewOpenedFromFavourites(product: Product) = withBatch { favouriteQuickViewVisited(product.label) }
 
+    fun sendFavouritesLeft(stats: UsualProductsStats) {
+        withApptentive { favouritesLeft(stats) }
+    }
+
     fun sendQuickViewOpenedFromFamily(product: Product, universe: String, shelf: String, family: String) {
         withBatch { quickViewVisited(product.label, product.brand) }
         withAT { showQuickViewFromFamily(product, universe, shelf, family) }
@@ -172,20 +221,40 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
     fun sendAddToCartFromUniverses(product: Product,
                                    universeName: String,
                                    shelfName: String,
-                                   familyName: String) = withBatch {
-        addToCartFromUniverse(universeName, shelfName, familyName, product.label, product.brand)
+                                   familyName: String) {
+        withBatch {
+            addToCartFromUniverse(universeName, shelfName, familyName, product.label, product.brand)
+        }
+        withApptentive {
+            productAddedToCart(product)
+        }
     }
 
-    fun sendAddToCartFromSearch(product: Product) = withBatch {
-        addToCartFromSearch(product.label, product.brand)
+    fun sendAddToCartFromSearch(product: Product) {
+        withBatch {
+            addToCartFromSearch(product.label, product.brand)
+        }
+        withApptentive {
+            productAddedToCart(product)
+        }
     }
 
-    fun sendAddToCartFromShop(product: Product) = withBatch {
-        addToCartFromShop(product.label, product.brand)
+    fun sendAddToCartFromShop(product: Product) {
+        withBatch {
+            addToCartFromShop(product.label, product.brand)
+        }
+        withApptentive {
+            productAddedToCart(product)
+        }
     }
 
-    fun sendUsedQuantityPicker() = withBatch {
-        usedQuantityPicker()
+    fun sendUsedQuantityPicker() {
+        withBatch {
+            usedQuantityPicker()
+        }
+        withApptentive {
+            usedQuantityPicker()
+        }
     }
 
     fun sendClickOnValidateCart() = withDynatrace {
@@ -193,7 +262,7 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
         launchCheckoutTimeSlot()
     }
 
-    fun sendPlaceOrder(pickedDeliveryMethod: DeliveryMethod?) {
+    fun sendPlaceOrder() {
         // TODO check why this tag was never used
         withDynatrace {
             finishCheckoutPayment()
@@ -245,32 +314,62 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
             clickOnProspectus(homeProspectus, position + 1)
             prospectusView(homeProspectus)
         }
+        withApptentive {
+            this.prospectusShown()
+        }
     }
 
-    fun chooseProspectusDisplayType(homeProspectus: HomeProspectus, mode: String) =
-            withAT { selectProspectusMode(homeProspectus, mode) }
+    fun sendProspectusLeft() {
+        withApptentive {
+            prospectusWasLeft()
+        }
+    }
+
+    fun sendProspectusPageSwiped() {
+        withApptentive {
+            prospectusPageSwiped()
+        }
+    }
+
+
+    fun chooseProspectusDisplayType(homeProspectus: HomeProspectus, mode: String) {
+        withAT { selectProspectusMode(homeProspectus, mode) }
+        withApptentive { prospectusModeChanged() }
+    }
 
     fun sendSignupSuccessFromAccountCompletion() {
         withBatch { signupSuccessFromAccountCompletion() }
         withAT { signupSuccessFromAccountCompletion() }
+        withApptentive { signupSuccess() }
     }
 
     fun sendSignupSuccessFromCheckout() = withBatch { signupSuccessFromCheckout() }
 
-    fun sendAddToCartFromFavourites(product: Product) = withBatch { addToCartFromFavourites(product.label) }
+    fun sendAddToCartFromFavourites(product: Product) {
+        withBatch { addToCartFromFavourites(product.label) }
+        withApptentive { productAddedToCart(product) }
+    }
 
-    fun sendFilterTypesUsage(usedTypes: Set<Filter>) = withBatch {
-        usedTypes.forEach {
-            when (it.type) {
-                BRAND -> filterBrand(it.name)
-                CRITERIA -> filterCriteria(it.name)
-                PROMO -> filterPromo(it.name)
-                CATEGORY -> filterCategory(it.name)
+    fun sendFilterTypesUsage(usedTypes: Set<Filter>) {
+        withBatch {
+            usedTypes.forEach {
+                when (it.type) {
+                    BRAND -> filterBrand(it.name)
+                    CRITERIA -> filterCriteria(it.name)
+                    PROMO -> filterPromo(it.name)
+                    CATEGORY -> filterCategory(it.name)
+                }
             }
+        }
+        withApptentive {
+            filtersUsed(usedTypes)
         }
     }
 
-    fun sendFilterButtonPressed() = withBatch { filterProducts() }
+    fun sendFilterButtonPressed() {
+        withBatch { filterProducts() }
+        withApptentive { filtersClosed() }
+    }
 
     fun sendProductSearch() = withBatch { searchProduct() }
 
@@ -298,7 +397,12 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
 
     fun sendEditBillingAddressView() = withAT { editBillingAddress() }
 
-    fun sendLoyaltyTermsConfirmed() = withBatch { loyaltyTermsConfirmed() }
+    fun sendLoyaltyTermsConfirmed(isCreation: Boolean) {
+        withBatch { loyaltyTermsConfirmed() }
+        withApptentive { loyaltyTermsConfirmed(isCreation) }
+    }
+
+    fun sendLeaveLoyalty() = withApptentive { loyaltyVisited() }
 
     fun sendEnterCheckout(price: Double, itemCount: Int, cartItems: List<Item>) {
         withAT {
@@ -358,6 +462,9 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
             cancelCheckoutPayment()
             abortCheckout()
         }
+        withApptentive {
+            checkoutAborted()
+        }
     }
 
     fun sendGoToPayment() {
@@ -404,6 +511,9 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
         withDynatrace {
             finishDisplayProductsBySearch()
         }
+        withApptentive {
+            searchResultShown()
+        }
     }
 
     fun sendErrorDisplayProductsBySearch(tagError: TagError) {
@@ -436,7 +546,63 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
         }
     }
 
-    fun sendAddOneVoucher() = withAT { addOneVoucher() }
+    fun sendStoreSelectorQuit() {
+        withApptentive {
+            storeSelectorWasLeft()
+        }
+    }
+
+    fun sendStoreChosenFromLocator() {
+        withApptentive {
+            storeWasChosenOnLocator()
+        }
+    }
+
+    fun sendSubstitutionScreen() {
+        withApptentive {
+            substitutionShown()
+        }
+    }
+
+    fun sendProductReplaced() {
+        withApptentive {
+            productReplaced()
+        }
+    }
+
+    fun sendClickOnCTAClearCart() {
+        withApptentive {
+            ctaClearCartClicked()
+        }
+    }
+
+    fun sendUsedQuantityPickerOnShoppingCart() {
+        withApptentive {
+            usedQuantityPickerOnShoppingCart()
+        }
+    }
+
+    fun sendSwipeDeleteProductOnShoppingCart() {
+        withApptentive {
+            this.swipedProductOnShoppingCart()
+        }
+    }
+
+    fun sendVouchersShown() {
+        withApptentive { vouchersVisited() }
+    }
+
+    fun sendVouchersLeft() {
+        withApptentive { vouchersLeft() }
+    }
+
+    fun sendAddOneVoucher() {
+        withAT { addOneVoucher() }
+    }
+
+    fun sendVouchersLoaded() {
+        withApptentive { vouchersLoaded() }
+    }
 
     fun sendTooManyVouchersAdded() = withAT {
         tooManyVouchersAdded()
@@ -445,4 +611,11 @@ class TagManager(private val tagLooper: TagLooper, private val batchTagManager: 
     fun sendHasNotConfirmedPreLoadedVouchers() = withAT { hasNotConfirmedPreLoadedVouchers() }
 
     fun sendHasNotConfirmedPreloadedVouchersAndQuit() = withAT { hasNotConfirmedPreLoadedVouchersAndQuit() }
+
+    fun sendFeedbackVisited() {
+        withApptentive {
+            feedbackClicked()
+        }
+    }
+
 }

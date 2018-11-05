@@ -102,11 +102,16 @@ android {
         beta {
             dimension "features"
             buildConfigField "boolean", "HAS_BETA_FEATURES", "true"
+            buildConfigField "boolean", "USE_APPTENTIVE", "true"
+            buildConfigField "String", "APPTENTIVE_KEY", "\"ANDROID-ANDROID-ITM-AI\""
+            buildConfigField "String", "APPTENTIVE_SIGNATURE", "\"3e437e8ac1ddcc9bfb28ba3fa3e49a14\""
+
         }
 
         prod {
             dimension "features"
             buildConfigField "boolean", "HAS_BETA_FEATURES", "false"
+            buildConfigField "boolean", "USE_APPTENTIVE", "false"
         }
 
         // Target dimensions

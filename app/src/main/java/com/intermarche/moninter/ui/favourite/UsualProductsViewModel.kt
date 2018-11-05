@@ -16,6 +16,7 @@ import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.toVolumeLabel
 import com.intermarche.moninter.core.update
+import com.intermarche.moninter.data.analytics.data.favourites.UsualProductsStats
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -294,6 +295,11 @@ class UsualProductsViewModel(
         super.onCleared()
     }
 
+    /* *********************************************
+     * Stats
+     * *********************************************/
+    val stats: UsualProductsStats
+        get() = UsualProductsStats(productsArePresent = productsViewModel.isNotEmpty())
 
 }
 

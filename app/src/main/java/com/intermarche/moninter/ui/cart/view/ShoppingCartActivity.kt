@@ -208,7 +208,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     override fun onOptionsItemSelected(item: MenuItem) = when (item.itemId) {
         R.id.empty_cart -> {
-            showConfirmDialog()
+            showClearCartConfirmDialog()
             true
         }
         else -> super.onOptionsItemSelected(item)
@@ -218,7 +218,8 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     /*  Dialogs & SnackBars  */
     /* ********************* */
 
-    private fun showConfirmDialog() {
+    private fun showClearCartConfirmDialog() {
+        tagManager.sendClickOnCTAClearCart()
         dialog = showAlertDialog {
             setIcon(R.drawable.img_delete)
             setTitle(R.string.shopping_cart_dialog_empty_title)
@@ -302,6 +303,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     private fun showQuantityPicker(item: Item) = QuantityPickerDialog.show(this, item.product, item.quantityIncrementCount)
 
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
+        tagManager.sendUsedQuantityPickerOnShoppingCart()
         if (oldQuantity != 0 && newQuantity == 0) {
             cancellableRemoveFromShoppingCart(product, oldQuantity)
         } else {
@@ -325,6 +327,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
      * *********************************************/
 
     private fun onDeleteProduct(shoppingCartItem: ShoppingCart.Item) {
+        tagManager.sendSwipeDeleteProductOnShoppingCart()
         cancellableRemoveFromShoppingCart(shoppingCartItem.product, shoppingCartItem.quantityIncrementCount)
     }
 

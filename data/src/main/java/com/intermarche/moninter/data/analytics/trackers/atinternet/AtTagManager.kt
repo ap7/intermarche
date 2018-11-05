@@ -1,4 +1,4 @@
-package com.intermarche.moninter.data.analytics.atinternet
+package com.intermarche.moninter.data.analytics.trackers.atinternet
 
 import com.intermarche.moninter.data.analytics.TagContext
 import com.intermarche.moninter.data.util.toSlugify

@@ -47,7 +47,16 @@ class SignUpTypeActivity : SignUpFlowActivity(R.layout.signup_type_activity), On
         tabLayout.removeOnTabSelectedListener(this)
     }
 
-    override fun onSupportNavigateUp() = finish().let { true }
+    override fun onBackPressed() {
+        tagManager.sendAccountCreationAborted()
+        super.onBackPressed()
+    }
+
+    override fun onSupportNavigateUp(): Boolean {
+        tagManager.sendAccountCreationAborted()
+        finish()
+        return true
+    }
 
     override fun onTabSelected(tab: Tab) {
         viewModel.form.isPro = tab.position == 1

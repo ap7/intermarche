@@ -12,9 +12,11 @@ import android.widget.LinearLayout
 import android.widget.ProgressBar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
+import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.CREATION
 import com.intermarche.moninter.ui.account.loyalty.ToSWebView.OnScrollListener
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.widget.LoadingButton
@@ -42,6 +44,7 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
 
     @Inject override lateinit var viewModel: LoyaltyFlowViewModel
     @Inject lateinit var urlEnvConfig: UrlEnvConfig
+    @Inject lateinit var tagManager: TagManager
 
     private val webView by bindView<ToSWebView>(R.id.loyalty_tos_webview)
     private val button by bindView<LoadingButton>(R.id.loyalty_tos_accept_button)
@@ -106,6 +109,8 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
                     .doFinally { button.revertAnimation() }
                     .subscribe(
                             {
+                                tagManager.sendLoyaltyTermsConfirmed(viewModel.flowType == CREATION)
+
                                 if (viewModel.userHasCardNumber())
                                     goTo(LoyaltySuccessActivity.createIntent(this))
                                 else {

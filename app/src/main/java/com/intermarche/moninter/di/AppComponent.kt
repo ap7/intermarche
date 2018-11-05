@@ -16,6 +16,7 @@ import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountAuthenticationActivity
 import com.intermarche.moninter.ui.account.management.AccountBetaActivity
 import com.intermarche.moninter.ui.account.management.AccountBetaQuestionsActivity
+import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
 import com.intermarche.moninter.ui.account.management.AccountDeletionActivity
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.ui.account.management.AccountInfoActivity
@@ -68,7 +69,6 @@ interface AppComponent {
     fun signInComponentBuilder(): SignInComponent.Builder
     fun checkoutComponentBuilder(): CheckoutComponent.Builder
 
-    fun inject(baseActivity: BaseActivity)
     fun inject(activity: SplashScreenActivity)
     fun inject(activity: RouterActivity)
     fun inject(activity: StoreDetailActivity)
@@ -124,6 +124,7 @@ interface AppComponent {
     fun inject(prospectusActivity: ProspectusActivity)
     fun inject(prospectusGridFragment: ProspectusGridFragment)
     fun inject(prospectusPagesFragment: ProspectusPagesFragment)
+    fun inject(activity: AccountCompletionActivity)
 
     fun inject(appInitializer: MonInterApplication.AppInitializer)
 }

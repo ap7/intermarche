@@ -39,8 +39,10 @@ class ProspectusViewModel(val title: String,
      */
     var uniquePageShown: Int
         set(value) {
+            if (firstPageShown == value && lastPageShown == value) return
             lastPageShown = value
             firstPageShown = value
+            listener?.onSinglePageChanged()
         }
         get() = firstPageShown
 
@@ -72,6 +74,7 @@ class ProspectusViewModel(val title: String,
     interface Listener {
         fun onSinglePageChosen()
         fun onGridPageChosen()
+        fun onSinglePageChanged()
     }
 
     var listener: Listener? = null

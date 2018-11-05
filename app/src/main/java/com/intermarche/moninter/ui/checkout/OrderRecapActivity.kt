@@ -8,7 +8,6 @@ import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.fullAddress
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.home.view.HomeActivity
 import com.intermarche.moninter.utils.addEventToCalendar
@@ -78,7 +77,11 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
                                      method = method,
                                      orderId = orderSummary.orderRecap.orderId,
                                      totalPrice = orderSummary.totalPayable,
-                                     cartTotalQuantity = orderSummary.cartItemCount)
+                                     cartTotalQuantity = orderSummary.cartItemCount,
+                                     cashbackWasUsed = viewModel.useCashback,
+                                     benefitCodeWasUsed = viewModel.currentBenefitCode != null,
+                                     couponWasUsed = viewModel.userCoupons.isNotEmpty(),
+                                     paymentMethod = viewModel.form.paymentMethod?.value)
 
             tagManager.sendOrderConfirmation(timeSlot = timeSlot,
                                              method = method,

@@ -1,4 +1,4 @@
-package com.intermarche.moninter.data.analytics.atinternet
+package com.intermarche.moninter.data.analytics.trackers.atinternet
 
 import com.atinternet.tracker.ATInternet
 import com.atinternet.tracker.Cart
@@ -7,7 +7,6 @@ import com.atinternet.tracker.CustomVar.CustomVarType.Screen
 import com.atinternet.tracker.Gesture
 import com.atinternet.tracker.Order
 import com.atinternet.tracker.SetConfigCallback
-import com.imangazaliev.slugify.Slugify
 import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.price

@@ -1,4 +1,4 @@
-package com.intermarche.moninter.data.analytics.batch
+package com.intermarche.moninter.data.analytics.trackers.batch
 
 import com.intermarche.moninter.data.analytics.TagContext
 import org.threeten.bp.LocalDate

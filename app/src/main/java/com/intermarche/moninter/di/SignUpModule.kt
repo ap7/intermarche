@@ -51,7 +51,7 @@ class SignUpModule {
                                 genders: List<Gender>,
                                 tagManager: TagManager): LoyaltyFlowViewModel {
         val form = FullFormModel(defaultCountry = france, countries = countries, genders = genders)
-        return LoyaltyFlowViewModel(accountService, verifyLoyaltyCardUseCase, userProfile, termsOfServiceApi, urlEnvConfig, form, barCodeEmitter, storesManager, true, tagManager)
+        return LoyaltyFlowViewModel(accountService, verifyLoyaltyCardUseCase, userProfile, termsOfServiceApi, urlEnvConfig, form, barCodeEmitter, storesManager, true)
     }
 
 

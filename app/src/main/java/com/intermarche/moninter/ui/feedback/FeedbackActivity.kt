@@ -16,6 +16,7 @@ import android.webkit.WebViewClient
 import com.batch.android.Batch
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.data.local.feedback.urlSuffix
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.feedback.FeedbackType
@@ -47,6 +48,7 @@ class FeedbackActivity : AppCompatActivity() {
 
     @Inject lateinit var userProfile: UserProfile
     @Inject lateinit var localPreferences: LocalPreferences
+    @Inject lateinit var tagManager: TagManager
 
     private lateinit var feedbackType: FeedbackType
 
@@ -151,6 +153,7 @@ class FeedbackActivity : AppCompatActivity() {
         injector.appComponent().inject(this)
 
         initWebView()
+        tagManager.sendFeedbackVisited()
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

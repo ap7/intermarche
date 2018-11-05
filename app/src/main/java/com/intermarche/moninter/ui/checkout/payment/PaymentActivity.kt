@@ -169,7 +169,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
                                             duration = Snackbar.LENGTH_SHORT)
                         }
                 )
-        tagManager.sendPlaceOrder(viewModel.form.pickedDeliveryMethod)
+        tagManager.sendPlaceOrder()
     }
 
     private fun placeOrderWithPayment() {

@@ -1,14 +1,14 @@
-package com.intermarche.moninter.data.analytics.dynatrace
+package com.intermarche.moninter.data.analytics.trackers.dynatrace
 
 import com.intermarche.moninter.data.analytics.TagError
-import com.intermarche.moninter.data.analytics.dynatrace.DynatraceActionName.CHECKOUT
-import com.intermarche.moninter.data.analytics.dynatrace.DynatraceActionName.CHECKOUT_PAYMENT
-import com.intermarche.moninter.data.analytics.dynatrace.DynatraceActionName.CHECKOUT_PAYMENT_CB
-import com.intermarche.moninter.data.analytics.dynatrace.DynatraceActionName.CHECKOUT_RECAP
-import com.intermarche.moninter.data.analytics.dynatrace.DynatraceActionName.CHECKOUT_TIME_SLOT
-import com.intermarche.moninter.data.analytics.dynatrace.DynatraceActionName.ORDER_RECAP
-import com.intermarche.moninter.data.analytics.dynatrace.DynatraceActionName.DISPLAY_PRODUCTS_BY_CATEGORY
-import com.intermarche.moninter.data.analytics.dynatrace.DynatraceActionName.DISPLAY_PRODUCTS_BY_SEARCH
+import com.intermarche.moninter.data.analytics.trackers.dynatrace.DynatraceActionName.CHECKOUT
+import com.intermarche.moninter.data.analytics.trackers.dynatrace.DynatraceActionName.CHECKOUT_PAYMENT
+import com.intermarche.moninter.data.analytics.trackers.dynatrace.DynatraceActionName.CHECKOUT_PAYMENT_CB
+import com.intermarche.moninter.data.analytics.trackers.dynatrace.DynatraceActionName.CHECKOUT_RECAP
+import com.intermarche.moninter.data.analytics.trackers.dynatrace.DynatraceActionName.CHECKOUT_TIME_SLOT
+import com.intermarche.moninter.data.analytics.trackers.dynatrace.DynatraceActionName.ORDER_RECAP
+import com.intermarche.moninter.data.analytics.trackers.dynatrace.DynatraceActionName.DISPLAY_PRODUCTS_BY_CATEGORY
+import com.intermarche.moninter.data.analytics.trackers.dynatrace.DynatraceActionName.DISPLAY_PRODUCTS_BY_SEARCH
 
 class DynatraceTagManager(private val sender: DynatraceActionSender) {
 

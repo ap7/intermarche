@@ -142,7 +142,6 @@ class UserVouchersViewModel(private val userVouchersInteractor: GetUserVouchersI
      * ****************************************/
     var listener: UserVouchersListener? = null
 
-
     interface UserVouchersListener {
         fun onShowDetails(voucher: DownloadableVoucher, voucherView: View)
         fun onLoadSuccess()

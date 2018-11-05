@@ -19,6 +19,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.analytics.TagTasks
 import com.intermarche.moninter.tools.environmentswitch.DynatraceEnvConfig
+import com.intermarche.moninter.tools.userfeedback.ApptentiveService
 import com.intermarche.moninter.utils.unsafeLazy
 import com.jakewharton.threetenabp.AndroidThreeTen
 import io.fabric.sdk.android.Fabric
@@ -64,6 +65,7 @@ class MonInterApplication : BuildTypeApplication() {
         @Inject lateinit var tagTasks: TagTasks
         @Inject lateinit var cartSyncer: ShoppingCartSyncer
         @Inject @JvmField var dynatraceEnvConfig: DynatraceEnvConfig? = null
+        @Inject lateinit var apptentiveService: ApptentiveService
 
         init {
             injector.appComponent().inject(this)
@@ -74,8 +76,14 @@ class MonInterApplication : BuildTypeApplication() {
             registerActivityLifecycleCallbacks(AppLifecycleTracker(tagManager))
             registerActivityLifecycleCallbacks(BatchActivityLifecycleHelper())
             initDynatrace()
+            initApptentive()
             tagTasks.init()
             cartSyncer.initialize()
+        }
+
+        @Suppress("ConstantConditionIf")
+        private fun initApptentive() {
+            apptentiveService.start(this@MonInterApplication)
         }
 
         @Suppress("ConstantConditionIf")

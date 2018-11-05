@@ -151,6 +151,7 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
         setResult(Activity.RESULT_OK, Intent().apply {
             putExtra(ARG_NEW_PRODUCT, product)
         })
+        tagManager.sendProductReplaced()
         finish()
     }
 

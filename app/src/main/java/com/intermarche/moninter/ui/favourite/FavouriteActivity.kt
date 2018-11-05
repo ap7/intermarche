@@ -7,6 +7,7 @@ import android.view.View
 import androidx.appcompat.app.AlertDialog
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import com.google.android.material.snackbar.Snackbar
+import com.google.android.material.tabs.TabLayout.Tab
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.FavouriteActivityBinding
@@ -93,6 +94,11 @@ class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FA
 
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
         viewModel.updateShoppingCart(product, newQuantity)
+    }
+
+    override fun onTabSelected(tab: Tab) {
+        super.onTabSelected(tab)
+        tagManager.sendFavouritesLeft(viewModel.stats)
     }
 
     //================================================

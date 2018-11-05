@@ -13,4 +13,9 @@ class CheckoutSignUpCredentialsActivity : SignUpCredentialsBaseActivity() {
     }
 
     override val onValidationCallback = { goTo(CheckoutSignUpTypeActivity.createIntent(this)) }
+
+    override fun onBackPressed() {
+        tagManager.sendAccountCreationAborted()
+        super.onBackPressed()
+    }
 }

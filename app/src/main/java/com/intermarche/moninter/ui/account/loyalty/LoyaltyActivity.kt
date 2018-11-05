@@ -4,9 +4,10 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import androidx.appcompat.app.AlertDialog
 import android.view.Menu
 import android.view.MenuItem
+import androidx.appcompat.app.AlertDialog
+import com.google.android.material.tabs.TabLayout.Tab
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
@@ -108,6 +109,19 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
     }
 
     /* *********************************************
+     * Special tags
+     * *********************************************/
+    override fun onTabSelected(tab: Tab) {
+        super.onTabSelected(tab)
+        tagManager.sendLeaveLoyalty()
+    }
+
+    override fun finish() {
+        super.finish()
+        tagManager.sendLeaveLoyalty()
+    }
+
+    /* *********************************************
      * Options menu
      * *********************************************/
 
@@ -148,7 +162,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
 
     override fun onDataChanged(hasData: Boolean) = invalidateOptionsMenu()
 
-    override fun onGotoVouchers(showLoadedVouchers: Boolean) = goTo(DownloadableVouchersActivity.createIntent(this,showLoadedVouchers))
+    override fun onGotoVouchers(showLoadedVouchers: Boolean) = goTo(DownloadableVouchersActivity.createIntent(this, showLoadedVouchers))
 
     //================================================
     // BaseActivity

@@ -81,9 +81,8 @@ class LoyaltyFlowViewModelTest {
                                          urlEnvConfig,
                                          form = form,
                                          barcodeEmitter = barcodeEmitter,
-                                         shouldResetLoyaltyFlow = true,
                                          storesManager = storesManager,
-                                         tagManager = tagManager)
+                                         shouldResetLoyaltyFlow = true)
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
     }
 
@@ -114,7 +113,7 @@ class LoyaltyFlowViewModelTest {
 
         // When
         val viewModel = LoyaltyFlowViewModel(mockedAccountService, verifyLoyaltyCardUseCase, userProfile, termsOfServiceApi,
-                                             urlEnvConfig, formModel, barcodeEmitter, storesManager, false, tagManager)
+                                             urlEnvConfig, formModel, barcodeEmitter, storesManager, false)
 
         // Then
         assertThat(formModel.lastName, equalTo(onlineAccount.lastName))

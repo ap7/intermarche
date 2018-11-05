@@ -69,9 +69,18 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener 
         viewModel.listener = null
     }
 
+    override fun onStop() {
+        super.onStop()
+        tagManager.sendProspectusLeft()
+    }
+
     //================================================
     // Listener
     //================================================
+
+    override fun onSinglePageChanged() {
+        tagManager.sendProspectusPageSwiped()
+    }
 
     override fun onSinglePageChosen() {
         if (supportFragmentManager.findFragmentByTag(TAG_PROSPECTUS_PAGES) == null) {

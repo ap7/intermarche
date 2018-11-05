@@ -92,4 +92,5 @@ class ProspectusViewModelTest {
         assertThat(viewModel.firstPageShown).isEqualTo(10)
         assertThat(viewModel.lastPageShown).isEqualTo(14)
     }
+
 }

@@ -26,6 +26,7 @@ import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListe
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.places.Places
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
@@ -96,6 +97,8 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
     @Inject lateinit var saveDriveStore: SaveUserDriveStoreInteractor
     @Inject lateinit var syncAccountInteractor: SyncAccountInteractor
     @Inject lateinit var storesManager: UserStoresManager
+
+    @Inject lateinit var tagManager: TagManager
 
     private val viewModel by unsafeLazy {
         StoreLocatorViewModel(
@@ -347,12 +350,19 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
 
         when {
             filterDrawerManager.isDrawerOpen() -> filterDrawerManager.closeDrawer()
-            storeListLayoutManager.state == STATE_COLLAPSED -> super.onBackPressed()
+            storeListLayoutManager.state == STATE_COLLAPSED -> {
+                tagManager.sendStoreSelectorQuit()
+                super.onBackPressed()
+            }
             else -> storeListLayoutManager.state = STATE_COLLAPSED
         }
     }
 
-    override fun onSupportNavigateUp() = finish().let { true }
+    override fun onSupportNavigateUp(): Boolean {
+        tagManager.sendStoreSelectorQuit()
+        finish()
+        return true
+    }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         if (requestCode == 1 && grantResults.isNotEmpty() && grantResults[0] == PERMISSION_GRANTED) {
@@ -404,6 +414,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
     fun onSuccess(store: Store) {
         Timber.i("Store updated")
         setResult(Activity.RESULT_OK, Intent().apply { putExtra(StoreLocatorActivity.EXTRA_STORE, store) })
+        tagManager.sendStoreChosenFromLocator()
         finish()
     }
 

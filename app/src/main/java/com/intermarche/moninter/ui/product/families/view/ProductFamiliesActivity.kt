@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.product.families.view
 
 import android.app.Activity
 import android.os.Bundle
+import android.os.PersistableBundle
 import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagError
@@ -89,10 +90,7 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
         universe = intent.extras.getParcelable(ProductFamiliesActivity.ARG_UNIVERSE_CATEGORY)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         title = shelf.name
-    }
 
-    override fun onStart() {
-        super.onStart()
         tagManager.sendShelfVisited(shelf.name)
     }
 

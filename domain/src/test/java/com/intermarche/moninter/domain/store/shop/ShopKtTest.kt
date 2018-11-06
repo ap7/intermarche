@@ -21,6 +21,6 @@ class ShopKtTest {
     }
 
     private val homeShops =
-        HomeShops(listOf(HomeShop("PROMOTIONS", "Promotions", "C'est bon les pommes", "http://image.jpg"),
+        HomeShops(listOf(HomeShop("PROMOTIONS", "PROMOTIONS", "C'est bon les pommes", "http://image.jpg"),
             HomeShop("01", "Mangez des pommes", "C'est bon les pommes", "http://image.jpg")))
 }

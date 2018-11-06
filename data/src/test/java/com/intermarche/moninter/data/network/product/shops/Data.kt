@@ -1,10 +1,13 @@
 package com.intermarche.moninter.data.network.product.shops
 
 import com.intermarche.moninter.data.network.product.ProductJson
+import com.intermarche.moninter.data.network.product.search.ProductSearchFilterJson
 import com.intermarche.moninter.domain.product.BenefitType
 import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.ProductList
+import com.intermarche.moninter.domain.product.search.Query.Filter
+import com.intermarche.moninter.domain.product.search.Query.Filter.Type.BRAND
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.shop.HomeShops
 import com.intermarche.moninter.domain.store.shop.Shop
@@ -97,7 +100,7 @@ class Data {
                                                            title = "Beauté & hygiène",
                                                            products = listOf(product),
                                                            metadata = null,
-                                                           filters = emptyList())
+                                                           filters = listOf(ProductSearchFilterJson(id = 10, type = 1, name = "Marque Repère", productCount = 1)))
 
 
     }
@@ -133,7 +136,7 @@ class Data {
 
 
         val benefits = HomeShop(shopId = "PROMOTIONS",
-                                title = "Economisez du temps et de l'argent !",
+                                title = "PROMOTIONS",
                                 description = null,
                                 imageUrl = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/9725.png")
         private val newProducts = HomeShop(shopId = "985",
@@ -164,7 +167,7 @@ class Data {
                                       1,
                                       1,
                                       listOf(product),
-                                      emptyList())
+                                      listOf(Filter(id = 10, type = BRAND, name = "Marque Repère", productCount = 1)))
 
     }
 }

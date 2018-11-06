@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.store.shop
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.store.shop.GetProductsByCategoryUseCase
@@ -51,7 +50,7 @@ class ProductListViewModelTest {
     @Test
     fun should_trigger_product_list() {
         // Given
-        given(productsByCategoryUseCase.execute(any(), any(), any())).willReturn(Single.fromObservable(Observable.just(monoProductList)))
+        given(productsByCategoryUseCase.execute(any(), any())).willReturn(Single.fromObservable(Observable.just(monoProductList)))
         val observer = viewModel.productList.test()
 
         // When
@@ -68,7 +67,7 @@ class ProductListViewModelTest {
     @Test
     fun should_trigger_error() {
         // Given
-        given(productsByCategoryUseCase.execute(any(), any(), any())).willReturn(Single.error(Exception()))
+        given(productsByCategoryUseCase.execute(any(), any())).willReturn(Single.error(Exception()))
         val observer = viewModel.productList.test()
         // When
         viewModel.setCategory(shop, "12")
@@ -84,7 +83,7 @@ class ProductListViewModelTest {
     fun should_retry() {
         // Given
         var triggerError = true
-        given(productsByCategoryUseCase.execute(any(), any(), any()))
+        given(productsByCategoryUseCase.execute(any(), any()))
                 .willReturn(Single.fromObservable(Observable.fromCallable<ProductList> {
                     when (triggerError) {
                         true -> {
@@ -113,7 +112,7 @@ class ProductListViewModelTest {
     @Test
     fun should_sort() {
         // Given
-        given(productsByCategoryUseCase.execute(any(), any(), any())).willReturn(Single.fromObservable(Observable.just(monoProductList)))
+        given(productsByCategoryUseCase.execute(any(), any())).willReturn(Single.fromObservable(Observable.just(monoProductList)))
         val observer = viewModel.productList.test()
         viewModel.setCategory(shop, "12")
         // When
@@ -131,7 +130,7 @@ class ProductListViewModelTest {
     @Test
     fun should_filter() {
         // Given
-        given(productsByCategoryUseCase.execute(any(), any(), any())).willReturn(Single.fromObservable(Observable.just(monoProductList)))
+        given(productsByCategoryUseCase.execute(any(), any())).willReturn(Single.fromObservable(Observable.just(monoProductList)))
         val observer = viewModel.productList.test()
         viewModel.setCategory(shop, "12")
 
@@ -151,7 +150,7 @@ class ProductListViewModelTest {
     @Test
     fun should_add_or_update_shopping_cart_item() {
         // Given
-        given(productsByCategoryUseCase.execute(any(), any(), any())).willReturn(Single.fromObservable(Observable.just(monoProductList)))
+        given(productsByCategoryUseCase.execute(any(), any())).willReturn(Single.fromObservable(Observable.just(monoProductList)))
         val observer = viewModel.productList.test()
         viewModel.setCategory(shop, "12")
 
@@ -169,9 +168,9 @@ class ProductListViewModelTest {
         val product1 = product
         val product2 = product.copy(ean13 = "anotherOne")
         val product3 = product.copy(ean13 = "yetAnotherOne")
-        given(productsByCategoryUseCase.execute(any(), any(), argThat { it.pageIndex == 1 })).willReturn(Single.just(ProductList(21, 1, 3, listOf(product1), emptyList())))
-        given(productsByCategoryUseCase.execute(any(), any(), argThat { it.pageIndex == 2 })).willReturn(Single.just(ProductList(21, 2, 3, listOf(product2), emptyList())))
-        given(productsByCategoryUseCase.execute(any(), any(), argThat { it.pageIndex == 3 })).willReturn(Single.just(ProductList(21, 3, 3, listOf(product3), emptyList())))
+        given(productsByCategoryUseCase.execute(any(), argThat { it.pageIndex == 1 })).willReturn(Single.just(ProductList(21, 1, 3, listOf(product1), emptyList())))
+        given(productsByCategoryUseCase.execute(any(), argThat { it.pageIndex == 2 })).willReturn(Single.just(ProductList(21, 2, 3, listOf(product2), emptyList())))
+        given(productsByCategoryUseCase.execute(any(), argThat { it.pageIndex == 3 })).willReturn(Single.just(ProductList(21, 3, 3, listOf(product3), emptyList())))
         val observer = viewModel.productList.test()
         viewModel.setCategory(shop, "12")
         // When
@@ -200,7 +199,7 @@ class ProductListViewModelTest {
         val uiFiltersWithOneFiltersSelected = uiFiltersAvailable.clone().apply {
             forEach { it.filters.forEach { if (it.name == filterData.ui.filter11.name) it.isSelected = true } }
         }
-        given(productsByCategoryUseCase.execute(any(), any(), any())).will {
+        given(productsByCategoryUseCase.execute(any(), any())).will {
             Single.create<ProductList> { emitter ->
                 emitter.onSuccess(ProductList(totalCount = 0,
                                               lastPageIndex = 1,

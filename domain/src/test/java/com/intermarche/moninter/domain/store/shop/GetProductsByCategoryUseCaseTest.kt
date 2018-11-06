@@ -14,6 +14,7 @@ import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import io.reactivex.Single
 import org.junit.Before
+import org.junit.Ignore
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
@@ -36,6 +37,7 @@ class GetProductsByCategoryUseCaseTest {
 
     }
 
+    @Ignore("While pagination is not available server side")
     @Test
     fun should_return_default_pageAll_and_totalCount_when_first_page_and_default_page_and_size_less_default() {
         //Given
@@ -44,7 +46,7 @@ class GetProductsByCategoryUseCaseTest {
         val query = query.copy(shopCategory = shopCategoryMain, pageIndex = 1)
         val expected = productList.copy(lastPageIndex = 1, totalCount = 1)
         //When
-        val test = getProductsByCategoryUseCase.execute(shop, lastTotalCountProduct, query).test()
+        val test = getProductsByCategoryUseCase.execute(shop, query).test()
         //Then
         val result = test.assertNoErrors()
                 .assertValueCount(1)
@@ -53,8 +55,10 @@ class GetProductsByCategoryUseCaseTest {
         Truth.assertThat(result.products).isEqualTo(expected.products)
         Truth.assertThat(result.lastPageIndex).isEqualTo(expected.lastPageIndex)
         Truth.assertThat(result.totalCount).isEqualTo(expected.totalCount)
+
     }
 
+    @Ignore("While pagination is not available server side")
     @Test
     fun should_return_default_pageAll_and_totalCountPlus1_when_first_page_and_default_page_and_size_is_default() {
         //Given
@@ -64,7 +68,7 @@ class GetProductsByCategoryUseCaseTest {
         val query = query.copy(shopCategory = shopCategoryMain, pageIndex = 1)
         val expected = productList.copy(products = listProducts, lastPageIndex = 1, totalCount = 21)
         //When
-        val test = getProductsByCategoryUseCase.execute(shop, lastTotalCountProduct, query).test()
+        val test = getProductsByCategoryUseCase.execute(shop, query).test()
         //Then
         val result = test.assertNoErrors()
                 .assertValueCount(1)
@@ -86,9 +90,9 @@ class GetProductsByCategoryUseCaseTest {
         val query = query.copy(shopCategory = shopCategoryMain, pageIndex = 2)
         val expected = productList.copy(products = listProducts, lastPageIndex = 2, totalCount = 41)
         given(storesManager.getStoreOrError()).willReturn(Single.just(store))
-        given(shopRepository.getProductsByCategory(any(), any(), any())).willReturn(Single.just(expected))
+        given(shopRepository.getProductsByCategory(any(), any())).willReturn(Single.just(expected))
         //When
-        val test = getProductsByCategoryUseCase.execute(shop, lastTotalCountProduct, query).test()
+        val test = getProductsByCategoryUseCase.execute(shop, query).test()
         //Then
         val result = test.assertNoErrors()
                 .assertValueCount(1)
@@ -110,9 +114,9 @@ class GetProductsByCategoryUseCaseTest {
         val query = query.copy(shopCategory = shopCategoryDrinks, pageIndex = 1)
         val expected = productList.copy(products = listProducts, lastPageIndex = 1, totalCount = 20)
         given(storesManager.getStoreOrError()).willReturn(Single.just(store))
-        given(shopRepository.getProductsByCategory(any(), any(), any())).willReturn(Single.just(expected))
+        given(shopRepository.getProductsByCategory(any(), any())).willReturn(Single.just(expected))
         //When
-        val test = getProductsByCategoryUseCase.execute(shop, lastTotalCountProduct, query).test()
+        val test = getProductsByCategoryUseCase.execute(shop, query).test()
         //Then
         val result = test.assertNoErrors()
                 .assertValueCount(1)

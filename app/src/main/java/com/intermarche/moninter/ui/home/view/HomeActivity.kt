@@ -8,15 +8,20 @@ import android.view.View
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
+import com.intermarche.moninter.databinding.HomeActivityBinding
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NOT_CONNECTED
+import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.OK
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel.Listener
+import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.home.UiHomeProspectus
@@ -47,7 +52,7 @@ import timber.log.Timber
 import javax.inject.Inject
 
 
-class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true) {
+class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true), Listener {
 
     companion object {
         private const val REQUEST_CODE_LOCATOR = 3
@@ -97,6 +102,8 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     @Inject lateinit var viewModel: HomeViewModel
     @Inject lateinit var exceptionReporter: ExceptionReporter
     @Inject lateinit var syncAccountInteractor: SyncAccountInteractor
+
+    private val binding by bind<HomeActivityBinding>(R.id.home_activity)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -206,6 +213,14 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                                       BiFunction { uiPendingOrder: Optional<UiPendingOrder>, loyaltyState: LoyaltyState? ->
                                           if (uiPendingOrder.isPresent) pendingOrderViewManager.bindOrder(uiPendingOrder.get()) else pendingOrderViewManager.hide()
                                           loyaltyViewManager.bindLoyalty(viewModel.userFirstName, !uiPendingOrder.isPresent, loyaltyState)
+                                          // FIXME refacto the whole activity+VM to use proper MVVM and avoid this vvv
+                                          if (loyaltyState?.status == OK) {
+                                              binding.vouchersViewModel = viewModel.vouchers.apply {
+                                                  listener = this@HomeActivity
+                                              }
+                                          } else {
+                                              binding.vouchersViewModel = null
+                                          }
                                       }
         ).subscribe()
 
@@ -233,6 +248,13 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     override fun onPause() {
         super.onPause()
         disposables.clear()
+    }
+
+    /* *********************************************
+     * ViewModel listener
+     * *********************************************/
+    override fun onShowMore() {
+        goTo(DownloadableVouchersActivity.createIntent(this, false))
     }
 
     //================================================

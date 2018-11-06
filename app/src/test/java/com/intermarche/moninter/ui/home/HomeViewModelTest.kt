@@ -7,13 +7,14 @@ import com.intermarche.moninter.domain.account.Account.LoyaltyCard
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.cart.add
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.INELIGIBLE
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NOT_CONNECTED
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NO_LOYALTY
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.OK
+import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVouchers
+import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
@@ -29,7 +30,6 @@ import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.account.Data
 import com.intermarche.moninter.ui.account.Data.store
-import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
@@ -45,6 +45,7 @@ import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.Mockito.`when`
 import org.mockito.Mockito.verify
+import org.mockito.Mockito.verifyZeroInteractions
 import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
@@ -71,6 +72,7 @@ class HomeViewModelTest {
     @Mock private lateinit var loyaltyRepository: LoyaltyRepository
     @Mock private lateinit var getHomeShopsUseCase: GetHomeShopsUseCase
     @Mock private lateinit var storesManager: UserStoresManager
+    @Mock private lateinit var getVouchersInteractor: GetUserVouchersInteractor
 
     @Before
     fun before() {
@@ -80,6 +82,7 @@ class HomeViewModelTest {
         storeData = storeData()
         orderData = orderData()
         shoppingCart = mock()
+        given(getVouchersInteractor.getUserVouchers(any())).willReturn(Single.just(DownloadableVouchers(emptyList(), emptyList())))
         viewModel = HomeViewModel(shoppingCart,
                                   userProfile,
                                   storesManager,
@@ -88,6 +91,7 @@ class HomeViewModelTest {
                                   loyaltyRepository,
                                   sotreNextTimeSlotInteractor,
                                   getHomeShopsUseCase,
+                                  getVouchersInteractor,
                                   userSession,
                                   syncInteractor,
                                   AndroidResources(RuntimeEnvironment.application))
@@ -336,6 +340,7 @@ class HomeViewModelTest {
                 // Then
                 .assertValue { loyaltyState -> loyaltyState.status == OK }
                 .assertNoErrors()
+        verify(getVouchersInteractor).getUserVouchers(any())
     }
 
     @Test
@@ -350,6 +355,7 @@ class HomeViewModelTest {
                 // Then
                 .assertValue { loyaltyState -> loyaltyState.status == NO_LOYALTY }
                 .assertNoErrors()
+        verifyZeroInteractions(getVouchersInteractor)
     }
 
     @Test
@@ -361,6 +367,7 @@ class HomeViewModelTest {
                 // Then
                 .assertValue { loyaltyState -> loyaltyState.status == NOT_CONNECTED }
                 .assertNoErrors()
+        verifyZeroInteractions(getVouchersInteractor)
     }
 
     @Test

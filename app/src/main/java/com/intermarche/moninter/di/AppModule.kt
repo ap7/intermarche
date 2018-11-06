@@ -279,6 +279,7 @@ class AppModule(private val application: Application) {
                              loyaltyRepository: LoyaltyRepository,
                              storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
                              getHomeShopsUseCase: GetHomeShopsUseCase,
+                             getUserVouchersInteractor: GetUserVouchersInteractor,
                              userSession: UserSession,
                              syncAccountInteractor: SyncAccountInteractor,
                              androidResources: AndroidResources): HomeViewModel {
@@ -291,6 +292,7 @@ class AppModule(private val application: Application) {
                              storeNextTimeSlotInteractor = storeNextTimeSlotInteractor,
                              getHomeShopsUseCase = getHomeShopsUseCase,
                              userSession = userSession,
+                             getUserVoucherInteractor = getUserVouchersInteractor,
                              syncAccountInteractor = syncAccountInteractor,
                              androidResources = androidResources)
     }

@@ -9,6 +9,8 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.INELIGIBLE
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NOT_CONNECTED
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NO_LOYALTY
+import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.OK
+import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.order.nearestPickupTimeOrder
 import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
@@ -25,6 +27,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.replayWhen
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.State
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel
 import com.intermarche.moninter.ui.loading
 import com.intermarche.moninter.ui.mapState
 import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
@@ -46,6 +49,7 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
                     private val loyaltyRepository: LoyaltyRepository,
                     private val storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
                     private val getHomeShopsUseCase: GetHomeShopsUseCase,
+                    private val getUserVoucherInteractor: GetUserVouchersInteractor,
                     private val userSession: UserSession,
                     private val syncAccountInteractor: SyncAccountInteractor,
                     private val androidResources: AndroidResources) {
@@ -55,6 +59,10 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
     private val nextSlotsRetry = PublishSubject.create<Unit>()
     private val loyaltyRetry = BehaviorSubject.create<Boolean>()
     private val pendingOrdersRetry = BehaviorSubject.createDefault(Unit)
+
+    val vouchers by lazy {
+        LoyaltyDownloadableVouchersViewModel(getUserVoucherInteractor)
+    }
 
     fun observeShoppingCart() = observeShoppingCartForToolbar(storesManager, shoppingCart)
 
@@ -131,6 +139,11 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
                                         dateTime = ZonedDateTime.now(),
                                         forceLoad = force).toObservable()
                             }
+                        }
+                    }
+                    .doOnNext {
+                        if (it.status == OK) {
+                            vouchers.load(force)
                         }
                     }
         }.doOnSubscribe { loyaltyRetry.onNext(false) }

@@ -638,6 +638,16 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
     )
 
     /**
+     * Ref#288
+     */
+    fun loadVouchersOnCard() = sender.sendTouch(
+            name = "validation_mat",
+            level2 = 2,
+            chapter1 = "mat",
+            chapter2 = "offres_disponibles"
+    )
+
+    /**
      * Ref#298
      */
     fun tooManyVouchersAdded() = screen(

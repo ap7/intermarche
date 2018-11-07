@@ -614,6 +614,7 @@ class TagManager(private val tagLooper: TagLooper,
 
     fun sendVouchersLoaded() {
         withApptentive { vouchersLoaded() }
+        withAT { loadVouchersOnCard() }
     }
 
     fun sendTooManyVouchersAdded() = withAT {

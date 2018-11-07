@@ -120,6 +120,8 @@ class TagManager(private val tagLooper: TagLooper,
 
     fun sendAccountCompletionAborted() = withApptentive { accountCompletionAborted() }
 
+    fun sendCartViewTag() = withAT { cartDisplayed() }
+
     fun sendEmptyCartViewTag() = withAT { cartEmptyView() }
 
     fun sendStoreDetailViewTag(id: String,
@@ -404,6 +406,11 @@ class TagManager(private val tagLooper: TagLooper,
 
     fun sendLeaveLoyalty() = withApptentive { loyaltyVisited() }
 
+    fun sendLoyaltyVouchersZonePressed() {
+        withAT { loyaltyVouchersZonePressed() }
+    }
+
+
     fun sendEnterCheckout(price: Double, itemCount: Int, cartItems: List<Item>) {
         withAT {
             val totalQuantityProducts = cartItems.sumBy { it.quantityIncrementCount }
@@ -617,5 +624,7 @@ class TagManager(private val tagLooper: TagLooper,
             feedbackClicked()
         }
     }
+
+
 
 }

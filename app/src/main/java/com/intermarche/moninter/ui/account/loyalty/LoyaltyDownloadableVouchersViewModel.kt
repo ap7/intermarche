@@ -4,6 +4,8 @@ import android.content.Context
 import android.text.SpannableString
 import android.text.SpannableStringBuilder
 import android.text.style.ImageSpan
+import android.view.View
+import android.widget.Button
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.databinding.ObservableInt
@@ -28,7 +30,7 @@ class LoyaltyDownloadableVouchersViewModel(private val userVouchersInteractor: G
      * Listener
      * ****************************************/
     interface Listener {
-        fun onShowMore()
+        fun onShowMore(isMaximumReached: Boolean, isPressOnZone: Boolean)
     }
 
     var listener: Listener? = null
@@ -70,7 +72,8 @@ class LoyaltyDownloadableVouchersViewModel(private val userVouchersInteractor: G
     /**
      * User clicked on it to see details
      */
-    fun onShowMore() = listener?.onShowMore()
+    fun onShowMore(view: View) = listener?.onShowMore(isMaximumReached = countOffers.get() == maxOffers,
+                                                      isPressOnZone = view !is Button)
 
     /**
      * First load failed, then retry.

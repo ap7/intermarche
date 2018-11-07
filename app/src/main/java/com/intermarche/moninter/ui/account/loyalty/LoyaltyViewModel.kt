@@ -103,7 +103,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
         fun onGotoStoreSummary(store: Store)
         fun onShowFullScreenCard()
         fun onDataChanged(hasData: Boolean)
-        fun onGotoVouchers(showLoadedVouchers: Boolean)
+        fun onGotoVouchers(showLoadedVouchers: Boolean, isPressOnZone: Boolean)
     }
 
     /* *********************************************
@@ -253,8 +253,8 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
      * *********************************************/
     private fun loadVouchers(force: Boolean) {
         downloadableVouchers.listener = object : LoyaltyDownloadableVouchersViewModel.Listener {
-            override fun onShowMore() {
-                listener?.onGotoVouchers(downloadableVouchers.maxOffers == downloadableVouchers.countOffers.get())
+            override fun onShowMore(isMaximumReached: Boolean, isPressOnZone: Boolean) {
+                listener?.onGotoVouchers(showLoadedVouchers = isMaximumReached, isPressOnZone = isPressOnZone)
             }
         }
         downloadableVouchers.load(force)

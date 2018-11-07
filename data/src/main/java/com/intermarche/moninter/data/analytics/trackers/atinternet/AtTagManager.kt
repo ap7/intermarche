@@ -350,6 +350,11 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
     fun cartEmptyView() = screen("panier_vide", 13)
 
     /**
+     * Ref#109
+     */
+    fun cartDisplayed() = screen("contenu_panier", 13)
+
+    /**
      * Ref#118
      */
     fun driveMinimumOrderMessage(pickupModeMinimumMessage: String) = screen(
@@ -604,7 +609,16 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
     )
 
     /**
-     * Ref #287
+     * Ref#285
+     */
+    fun loyaltyVouchersZonePressed() = nav(
+            name = "zone_voir_les_offres",
+            level2 = 2,
+            chapter1 = "accueil_fid_associe"
+    )
+
+    /**
+     * Ref#287
      */
     fun addOneVoucher() = sender.sendTouch(
             name = "ajout_mat",
@@ -614,7 +628,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
     )
 
     /**
-     * Ref #298
+     * Ref#298
      */
     fun tooManyVouchersAdded() = screen(
             name = "popin_31_mat_erreur",
@@ -624,7 +638,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
     )
 
     /**
-     * Ref #299
+     * Ref#299
      */
     fun hasNotConfirmedPreLoadedVouchers() = screen(
             name = "popin_mat_non_confirmees",
@@ -634,7 +648,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
     )
 
     /**
-     * Ref #300
+     * Ref#300
      */
     fun hasNotConfirmedPreLoadedVouchersAndQuit() = screen(
             name = "confirmation_sortie_mat",
@@ -642,6 +656,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
             chapter2 = "offres_disponibles",
             level2 = 2
     )
+
 }
 
 private fun HomeProspectus.toAtProspectusPeriod(): String {

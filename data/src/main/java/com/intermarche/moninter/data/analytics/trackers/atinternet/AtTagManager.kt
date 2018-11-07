@@ -667,6 +667,15 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
             chapter2 = "offres_chargees"
     )
 
+    /**
+     * Ref#291
+     */
+    fun emptyLoadedVoucherShown() = screen(
+            name = "offres_chargees_vide",
+            level2 = 2,
+            chapter1 = "mat",
+            chapter2 = "offres_chargees"
+    )
 
     /**
      * Ref#298

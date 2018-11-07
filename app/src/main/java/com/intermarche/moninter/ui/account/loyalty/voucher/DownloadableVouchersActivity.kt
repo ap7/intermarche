@@ -148,7 +148,7 @@ class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity), U
                 .replace(R.id.fragment_placeholder, loadedVouchersFragment, TAG_LOADED_VOUCHERS)
                 .commit()
 
-        tagManager.sendLoadedVouchersShown()
+        tagManager.sendLoadedVouchersShown(viewModel.loadedContents.isNotEmpty())
     }
 
     override fun onBackPressed() {

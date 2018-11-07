@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.account.management
 
 import android.app.Activity
+import android.content.Context
 import com.intermarche.moninter.domain.feedback.FeedbackType
 import com.intermarche.moninter.ui.feedback.FeedbackActivity
 
@@ -9,6 +10,6 @@ import com.intermarche.moninter.ui.feedback.FeedbackActivity
  */
 class AccountHelpActivity: Activity() {
     companion object {
-        fun createIntent(source: Activity) = FeedbackActivity.createIntent(source, FeedbackType.BETA_TESTERS_CONTACT_US)
+        fun createIntent(source: Context) = FeedbackActivity.createIntent(source, FeedbackType.BETA_TESTERS_CONTACT_US)
     }
 }

@@ -17,7 +17,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="@dimen/value_16dp"
-        android:onClick="@{model::onShowMore}">
+        android:onClick="@{(view) -> model.onShowMore(view)}">
 
         <TextView
             style="@style/AppTheme.TextAppearance.Title.H3"
@@ -78,7 +78,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/loyalty_vouchers_see_offers_cta"
-                android:onClick="@{model::onShowMore}"/>
+                android:onClick="@{(view) -> model.onShowMore(view)}"/>
 
             <TextView
                 android:layout_width="match_parent"
@@ -168,7 +168,7 @@
                 android:layout_height="wrap_content"
                 android:text="@{model.formatCtaSentence(context, model.countOffers, model.maxOffers)}"
                 tools:text="Voir mes offres"
-                android:onClick="@{model::onShowMore}"
+                android:onClick="@{(view) -> model.onShowMore(view)}"
                 app:layout_constraintStart_toStartOf="@+id/loyalty_voucher_amount"
                 app:layout_constraintTop_toBottomOf="@+id/loyalty_voucher_advantage"
                 app:layout_constraintBottom_toBottomOf="@+id/loyalty_voucher_progress"

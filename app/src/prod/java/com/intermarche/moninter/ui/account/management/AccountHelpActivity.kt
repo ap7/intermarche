@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.account.management
 
 import android.app.Activity
+import android.content.Context
 import android.os.Bundle
 import android.view.View
 import com.intermarche.moninter.R
@@ -15,7 +16,7 @@ import javax.inject.Inject
 class AccountHelpActivity : NavigableActivity(R.layout.account_help_activity, Type.ACCOUNT) {
 
     companion object {
-        fun createIntent(source: Activity) = source.intentFor<AccountHelpActivity>()
+        fun createIntent(source: Context) = source.intentFor<AccountHelpActivity>()
     }
 
     //================================================

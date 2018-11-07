@@ -4,22 +4,18 @@
 
     <item android:id="@+id/account_menu_gsc"
           android:icon="@null"
+          android:orderInCategory="10"
           android:title="@string/account_menu_general_sales_conditions"
           android:visible="false"
           app:showAsAction="never"/>
-    <item android:id="@+id/account_menu_tos"
-          android:title="@string/account_menu_terms_of_service"
-          android:visible="false"
-          app:showAsAction="never"/>
+
     <item android:id="@+id/account_menu_legal_notice"
-          android:title="@string/account_menu_legal_notice"
-          android:visible="false"
-          app:showAsAction="never"/>
-    <item android:id="@+id/account_menu_signout"
-          android:title="@string/account_menu_signout"
-          app:showAsAction="never"/>
-    <item android:id="@+id/account_menu_delete"
-          android:title="@string/account_menu_delete"
+          android:title="@string/account_menu_terms_of_service"
+          android:orderInCategory="20"
           app:showAsAction="never"/>
 
+    <item android:id="@+id/account_menu_credits"
+          android:title="@string/account_menu_legal_credits"
+          android:orderInCategory="30"
+          app:showAsAction="never"/>
 </menu>

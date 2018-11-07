@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.account.management
 
 import android.app.Activity
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import com.intermarche.moninter.R
@@ -21,7 +22,7 @@ class AccountOrdersActivity : NavigableActivity(R.layout.account_orders_activity
     companion object {
         private const val DETAIL_REQUEST_CODE = 1001
 
-        fun createIntent(source: Activity) = source.intentFor<AccountOrdersActivity>()
+        fun createIntent(source: Context) = source.intentFor<AccountOrdersActivity>()
     }
 
     //================================================

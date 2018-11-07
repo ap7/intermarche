@@ -98,7 +98,7 @@ abstract class NavigableActivity(private val layoutId: Int,
 
 
     private fun goToTab(tab: Tab) {
-        bottomNavigationTab.postDelayed({ NavigationBehaviour.changeTab(this, tab.position)}, 150)
+        NavigationBehaviour.changeTab(this, tab.position)
         tab.decorateWithSelectedDrawable()
     }
 

@@ -20,7 +20,7 @@ import com.intermarche.moninter.utils.launchSignInFragment
 import javax.inject.Inject
 
 
-class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.authentication, Type.LOYALTY), SignInDialog.Callbacks {
+class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.account_not_connected_fragment, Type.LOYALTY), SignInDialog.Callbacks {
 
     //================================================
     // Companion object

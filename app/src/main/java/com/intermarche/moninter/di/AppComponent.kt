@@ -2,8 +2,6 @@ package com.intermarche.moninter.di
 
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.system.LinkDispatcherActivity
-import com.intermarche.moninter.ui.BaseActivity
-import com.intermarche.moninter.ui.RouterActivity
 import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyAuthenticationActivity
@@ -13,10 +11,11 @@ import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersA
 import com.intermarche.moninter.ui.account.loyalty.voucher.LoadedVouchersFragment
 import com.intermarche.moninter.ui.account.loyalty.voucher.VoucherDetailsActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
-import com.intermarche.moninter.ui.account.management.AccountAuthenticationActivity
+import com.intermarche.moninter.ui.account.management.AccountNotConnectedFragment
 import com.intermarche.moninter.ui.account.management.AccountBetaActivity
 import com.intermarche.moninter.ui.account.management.AccountBetaQuestionsActivity
 import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
+import com.intermarche.moninter.ui.account.management.AccountConnectedFragment
 import com.intermarche.moninter.ui.account.management.AccountDeletionActivity
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.ui.account.management.AccountInfoActivity
@@ -70,7 +69,6 @@ interface AppComponent {
     fun checkoutComponentBuilder(): CheckoutComponent.Builder
 
     fun inject(activity: SplashScreenActivity)
-    fun inject(activity: RouterActivity)
     fun inject(activity: StoreDetailActivity)
     fun inject(activity: StoreLocatorActivity)
     fun inject(activity: SearchActivity)
@@ -78,7 +76,7 @@ interface AppComponent {
     fun inject(activity: LoyaltyAuthenticationActivity)
     fun inject(activity: LoyaltyDeleteActivity)
     fun inject(activity: AccountActivity)
-    fun inject(activity: AccountAuthenticationActivity)
+    fun inject(activity: AccountNotConnectedFragment)
     fun inject(activity: AccountDeletionActivity)
     fun inject(activity: AccountHelpActivity)
     fun inject(activity: AccountInfoActivity)
@@ -125,6 +123,7 @@ interface AppComponent {
     fun inject(prospectusGridFragment: ProspectusGridFragment)
     fun inject(prospectusPagesFragment: ProspectusPagesFragment)
     fun inject(activity: AccountCompletionActivity)
+    fun inject(fragment: AccountConnectedFragment)
 
     fun inject(appInitializer: MonInterApplication.AppInitializer)
 }

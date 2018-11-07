@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.account.management
 
 import android.app.Activity
+import android.content.Context
 import android.os.Bundle
 import android.view.View
 import com.intermarche.moninter.BuildConfig
@@ -23,7 +24,7 @@ class AccountBetaActivity : NavigableActivity(R.layout.account_beta_activity, Ty
     //================================================
 
     companion object {
-        fun createIntent(source: Activity) = source.intentFor<AccountBetaActivity>()
+        fun createIntent(source: Context) = source.intentFor<AccountBetaActivity>()
     }
 
     //================================================

@@ -1,40 +1,54 @@
 package com.intermarche.moninter.ui.account.management
 
-import android.app.Activity
+import android.content.Context
 import android.os.Bundle
-import com.google.android.material.snackbar.Snackbar
+import android.view.LayoutInflater
 import android.view.Menu
+import android.view.MenuInflater
 import android.view.MenuItem
+import android.view.View
+import android.view.ViewGroup
 import android.widget.Button
+import androidx.fragment.app.Fragment
+import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
-import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.launchSignInFragment
 import javax.inject.Inject
 
 
-class AccountAuthenticationActivity : NavigableActivity(R.layout.authentication, Type.ACCOUNT), SignInDialog.Callbacks {
+class AccountNotConnectedFragment : Fragment(), SignInDialog.Callbacks {
 
     //================================================
     // Companion object
     //================================================
 
     companion object {
-        fun createIntent(source: Activity) = source.intentFor<AccountAuthenticationActivity>()
+        fun newInstance() = AccountNotConnectedFragment()
     }
+
+    /* *********************************************
+     * Interactions with activity
+     * *********************************************/
+    interface Callbacks {
+        fun onSigninSuccess()
+    }
+
+    var callbacks: Callbacks? = null
 
     //================================================
     // Fields
     //================================================
 
-    @Inject override lateinit var tagManager: TagManager
+    @Inject lateinit var tagManager: TagManager
+
+    @Inject lateinit var viewModel: AccountViewModel
 
     private val signInButton by bindView<Button>(R.id.sign_in_button)
     private val signUpButton by bindView<Button>(R.id.sign_up_button)
@@ -43,12 +57,25 @@ class AccountAuthenticationActivity : NavigableActivity(R.layout.authentication,
     // Lifecycle
     //================================================
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+        return inflater.inflate(R.layout.account_not_connected_fragment, container, false)
+    }
 
+    override fun onAttach(context: Context?) {
+        super.onAttach(context)
         injector.appComponent().inject(this)
+        callbacks = context as Callbacks
+    }
 
+    override fun onDetach() {
+        super.onDetach()
+        callbacks = null
+    }
+
+    override fun onActivityCreated(savedInstanceState: Bundle?) {
+        super.onActivityCreated(savedInstanceState)
         initViews()
+        setHasOptionsMenu(true)
     }
 
     override fun onResume() {
@@ -56,14 +83,14 @@ class AccountAuthenticationActivity : NavigableActivity(R.layout.authentication,
         tagManager.sendAccountAuthenticationViewTag()
     }
 
-    override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        menuInflater.inflate(R.menu.authentication_account_menu, menu)
-        return super.onCreateOptionsMenu(menu)
+    override fun onCreateOptionsMenu(menu: Menu?, inflater: MenuInflater?) {
+        inflater?.inflate(R.menu.authentication_account_menu, menu)
+        return super.onCreateOptionsMenu(menu, inflater)
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
-            R.id.authentication_beta -> goTo(AccountBetaActivity.createIntent(this))
+            R.id.authentication_beta -> context?.run { goTo(AccountBetaActivity.createIntent(this)) }
         }
         return super.onOptionsItemSelected(item)
     }
@@ -77,7 +104,7 @@ class AccountAuthenticationActivity : NavigableActivity(R.layout.authentication,
             tagManager.sendAccountAuthenticationTouchTag()
             launchSignInFragment()
         }
-        signUpButton.setOnClickListener { goTo(SignUpCredentialsActivity.createIntent(this)) }
+        signUpButton.setOnClickListener { context?.run { goTo(SignUpCredentialsActivity.createIntent(this)) } }
     }
 
     //================================================
@@ -85,11 +112,10 @@ class AccountAuthenticationActivity : NavigableActivity(R.layout.authentication,
     //================================================
 
     override fun onSignInSuccess() {
-        goTo(AccountActivity.createIntent(this))
-        finish()
+        callbacks?.onSigninSuccess()
     }
 
     override fun onSignInFailure() {
-        displaySnackbar(R.string.signin_email_error_dialog_unknown_msg, Snackbar.LENGTH_LONG)
+        activity?.displaySnackbar(R.string.signin_email_error_dialog_unknown_msg, Snackbar.LENGTH_LONG)
     }
 }

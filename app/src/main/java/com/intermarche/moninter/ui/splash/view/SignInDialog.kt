@@ -20,11 +20,15 @@ class SignInDialog : DialogFragment() {
         fun newInstance() = SignInDialog()
     }
 
-    private var callbacks: Callbacks? = null
+    private val callbacks: Callbacks?
+            get() = when {
+                activity is Callbacks -> activity as? Callbacks
+                parentFragment is Callbacks -> parentFragment as? Callbacks
+                else -> null
+            }
 
     override fun onAttach(context: Context?) {
         super.onAttach(context)
-        callbacks = (activity as? Callbacks).let { it }
         launchSignInActivity(AUTH_REQUEST_CODE)
     }
 
@@ -50,6 +54,7 @@ class SignInDialog : DialogFragment() {
             AUTH_REQUEST_CODE ->
                 if (resultCode == Activity.RESULT_OK) {
                     callbacks?.onSignInSuccess()
+                    dismiss()
                 } else if (resultCode == ItmConnectActivity.FAIL_RESULT_CODE) {
                     callbacks?.onSignInFailure()
                     dismiss()

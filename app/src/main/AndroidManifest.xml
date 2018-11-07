@@ -37,11 +37,6 @@
                   android:parentActivityName=".ui.account.management.preferences.PreferencesActivity"
                   android:theme="@style/AppTheme.NavigableActivity"/>
 
-        <activity android:name=".ui.account.management.AccountAuthenticationActivity"
-                  android:label="@string/account_title"
-                  android:launchMode="singleTask"
-                  android:theme="@style/AppTheme.NavigableActivity"/>
-
         <activity android:name=".ui.account.management.AccountInfoActivity"
                   android:label="@string/account_info_title"
                   android:parentActivityName=".ui.account.management.AccountActivity"
@@ -324,6 +319,8 @@
                 <data android:pathPattern="/prospectus/.*"/>
             </intent-filter>
         </activity>
+
+        <activity android:name=".ui.account.management.CreditsActivity"/>
 
 
         <meta-data

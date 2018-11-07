@@ -22,12 +22,17 @@ class ItmConnectTokenProvider(val authStateManager: AuthStateManager, private va
         val startSignal = CountDownLatch(1)
         if (authStateManager.currentState.needsTokenRefresh) {
             Timber.d("Need refresh token")
-            authStateManager.currentState.performActionWithFreshTokens(authorizationService) { accessToken, idToken, authException ->
-                if (authException != null) {
-                    Timber.e(authException, "Error when refreshing token")
-                } else {
-                    authStateManager.saveCurrent()
+            try {
+                authStateManager.currentState.performActionWithFreshTokens(authorizationService) { accessToken, idToken, authException ->
+                    if (authException != null) {
+                        Timber.e(authException, "Error when refreshing token")
+                    } else {
+                        authStateManager.saveCurrent()
+                    }
+                    startSignal.countDown()
                 }
+            } catch (e: Exception) {
+                Timber.e(e)
                 startSignal.countDown()
             }
         } else {

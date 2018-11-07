@@ -1,275 +1,132 @@
 package com.intermarche.moninter.ui.account.management
 
-import android.app.Activity
-import android.content.ComponentName
 import android.content.Context
-import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
-import androidx.browser.customtabs.CustomTabsCallback
-import androidx.browser.customtabs.CustomTabsClient
-import androidx.browser.customtabs.CustomTabsIntent.Builder
-import androidx.browser.customtabs.CustomTabsServiceConnection
-import androidx.browser.customtabs.CustomTabsSession
-import com.google.android.material.snackbar.Snackbar
-import androidx.appcompat.app.AlertDialog
 import android.view.Menu
 import android.view.MenuItem
-import android.view.View
-import android.widget.TextView
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
-import com.intermarche.moninter.domain.account.fullName
+import com.intermarche.moninter.domain.store.eCommerceIsAvailable
+import com.intermarche.moninter.domain.store.user.StorePresent
+import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.NavigableActivity
-import com.intermarche.moninter.ui.account.management.preferences.PreferencesActivity
-import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.store.handleStoreStatus
-import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.displaySnackbar
-import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.show
 import io.reactivex.disposables.CompositeDisposable
-import net.openid.appauth.AppAuthConfiguration
-import net.openid.appauth.browser.BrowserSelector
-import timber.log.Timber
 import javax.inject.Inject
 
-class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUNT, true) {
+class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUNT, true),
+        AccountConnectedFragment.Callbacks, AccountNotConnectedFragment.Callbacks {
 
     //================================================
     // Companion Object
     //================================================
 
     companion object {
-        private const val ACCOUNT_DELETION_REQUEST_CODE = 1002
+
+        private const val TAG_FRAGMENT_CONNECTED = "TAG_FRAGMENT_CONNECTED"
+        private const val TAG_FRAGMENT_NOT_CONNECTED = "TAG_FRAGMENT_NOT_CONNECTED"
 
         fun createIntent(source: Context) = source.intentFor<AccountActivity>()
     }
 
     //================================================
-    // Fields
+    // Lifecycle
     //================================================
 
-    private var alertDialog: AlertDialog? = null
-
-    private val nameView by bindView<TextView>(R.id.account_user_name)
-    private val profileView by bindView<View>(R.id.account_item_info)
-    private val ordersView by bindView<View>(R.id.account_item_orders)
-    private val preferencesView by bindView<View>(R.id.account_item_preferences)
-    private val helpView by bindView<View>(R.id.account_item_help)
-    private val betaTestView by bindView<View>(R.id.account_item_beta_test)
+    @Inject override lateinit var tagManager: TagManager
+    @Inject lateinit var viewModel: AccountViewModel
 
     private val disposable = CompositeDisposable()
 
-    @Inject lateinit var viewModel: AccountViewModel
-    @Inject override lateinit var tagManager: TagManager
-    @Inject lateinit var authConfig: AppAuthConfiguration
-
-    private lateinit var customTabsLogoutHelper: CustomTabsLogoutHelper
-
-    //================================================
-    // Lifecycle
-    //================================================
+    private var lastStoreStatus: StoreStatus? = null
+    private val storeId
+        get() = lastStoreStatus?.let { (it as? StorePresent)?.store?.id }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-
-        initViews()
-        initCustomTabsForLogout()
-    }
-
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == ACCOUNT_DELETION_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
-            finish()
-        }
     }
 
     override fun onResume() {
         super.onResume()
-        tagManager.sendAccountHomeViewTag()
-
-        disposable += viewModel.observeAccount()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .filter { it.isPresent }
-                .map { it.get() }
-                .subscribe { account -> nameView.text = account.fullName }
-
-        disposable += viewModel.requestSync()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({},
-                           { Timber.w(it, "Failed to sync account") })
 
         disposable += viewModel.observeStoreStatus()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { handleStoreStatus(it) }
+                .subscribe {
+                    lastStoreStatus = it
+                    invalidateOptionsMenu()
+                    handleStoreStatus(it)
+                }
 
+        toggleFragment()
     }
 
-    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
         menuInflater.inflate(R.menu.account_menu, menu)
+        lastStoreStatus?.let {
+            if (it is StorePresent && it.store.eCommerceIsAvailable()) {
+                menu?.findItem(R.id.account_menu_gsc)?.isVisible = true
+            }
+        }
         return super.onCreateOptionsMenu(menu)
     }
 
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        when (item.itemId) {
-            R.id.account_menu_signout -> showSignOutDialog()
-            R.id.account_menu_delete -> goTo(AccountDeletionActivity.createIntent(this), ACCOUNT_DELETION_REQUEST_CODE)
+    override fun onOptionsItemSelected(item: MenuItem?): Boolean {
+        when (item?.itemId) {
+            R.id.account_menu_legal_notice -> openCustomTab(BuildConfig.LEGAL_MENTIONS_URL)
+            R.id.account_menu_credits -> goTo(CreditsActivity.createIntent(this))
+            R.id.account_menu_gsc -> openCustomTab("${BuildConfig.TOS_BASE_URL}/$storeId")
         }
         return super.onOptionsItemSelected(item)
     }
 
-    override fun onPause() {
-        alertDialog?.dismiss()
-        disposable.clear()
-        super.onPause()
+    /* *********************************************
+     * Interactions with child fragments
+     * *********************************************/
+    override fun onAccountStatusChanged() {
+        toggleFragment()
     }
 
-    //================================================
-    // Private methods
-    //================================================
+    override fun onSigninSuccess() {
+        toggleFragment()
+    }
+    /* *********************************************
+     * Internal
+     * *********************************************/
 
-    private fun initViews() {
-        profileView.setOnClickListener { goTo(AccountInfoActivity.createIntent(this)) }
-        ordersView.setOnClickListener { goTo(AccountOrdersActivity.createIntent(this)) }
-        preferencesView.setOnClickListener { goTo(PreferencesActivity.createIntent(this)) }
-        helpView.setOnClickListener { goTo(AccountHelpActivity.createIntent(this)) }
-        betaTestView.apply {
-            if (BuildConfig.HAS_BETA_FEATURES) {
-                show()
-                setOnClickListener { goTo(AccountBetaActivity.createIntent(this@AccountActivity)) }
-            } else {
-                go()
-            }
+    private fun toggleFragment() {
+        if (viewModel.isConnected) {
+            showConnectedFragment()
+        } else {
+            showNotConnectedFragment()
         }
     }
 
-    private fun initCustomTabsForLogout() {
-        customTabsLogoutHelper = CustomTabsLogoutHelper(this,
-                                                        viewModel.getEndSessionUrl(),
-                                                        {
-                                                            goTo(createIntent(this@AccountActivity))
-                                                        },
-                                                        {
-                                                            goTo(createIntent(this@AccountActivity))
-                                                            displaySnackbar(R.string.error_ws, Snackbar.LENGTH_LONG)
-                                                        },
-                                                        BrowserSelector.select(this, authConfig.browserMatcher)?.packageName)
-    }
-
-    private fun showSignOutDialog() {
-        alertDialog = showAlertDialog {
-            setTitle(R.string.account_signout_title)
-            setMessage(R.string.account_signout_msg)
-            setCancelable(false)
-            setPositiveButton(R.string.confirm) { dialog, _ ->
-                tagManager.sendAccountLogOutTouchTag()
-                signOut()
-                dialog.dismiss()
-
-            }
-            setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
+    private fun showConnectedFragment() {
+        if (supportFragmentManager.findFragmentByTag(TAG_FRAGMENT_CONNECTED)?.isVisible == true) {
+            return
         }
+
+        supportFragmentManager.beginTransaction()
+                .replace(R.id.fragment_placeholder, AccountConnectedFragment.newInstance(), TAG_FRAGMENT_CONNECTED)
+                .commit()
     }
 
-
-    private fun signOut() {
-        disposable += viewModel.signOut()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({
-                               customTabsLogoutHelper.startCustomTabsForLogout(this)
-                               finish()
-                           },
-                           { error ->
-                               Timber.w(error)
-                               finish()
-                           })
-    }
-}
-
-class CustomTabsLogoutHelper(val activity: Activity,
-                             private val endSessionUrl: String?,
-                             val onSuccessCallback: () -> Unit,
-                             val onErrorCallback: () -> Unit,
-                             private val browserPackageName: String?) {
-
-
-    private lateinit var customTabsServiceConnection: CustomTabsServiceConnection
-    private lateinit var customTabsSession: CustomTabsSession
-    private lateinit var customTabsClient: CustomTabsClient
-    private var customTabsOk: Boolean = false
-
-
-    init {
-        customTabsOk = connectAndInitializeCustomTabs()
-    }
-
-
-    private fun connectAndInitializeCustomTabs(): Boolean {
-        val applicationContext = activity.applicationContext
-        customTabsServiceConnection = object : CustomTabsServiceConnection() {
-            override fun onCustomTabsServiceConnected(name: ComponentName, client: CustomTabsClient) {
-                client.warmup(0L)
-                customTabsClient = client
-                customTabsSession = client.newSession(null)
-            }
-
-            override fun onServiceDisconnected(componentName: ComponentName) {
-                applicationContext.unbindService(this)
-            }
+    private fun showNotConnectedFragment() {
+        if (supportFragmentManager.findFragmentByTag(TAG_FRAGMENT_NOT_CONNECTED)?.isVisible == true) {
+            return
         }
-        return try {
-            CustomTabsClient.bindCustomTabsService(applicationContext, browserPackageName, customTabsServiceConnection)
-        } catch (e: SecurityException) {
-            Timber.e(e.stackTrace.toString())
-            false
-        }
-    }
 
-
-    fun startCustomTabsForLogout(context: Context) {
-
-        if (endSessionUrl == null || !customTabsOk) return
-
-        val session = customTabsClient.newSession(object : CustomTabsCallback() {
-            var navigationFailed = false
-            override fun onNavigationEvent(navigationEvent: Int, extras: Bundle?) {
-                when (navigationEvent) {
-                    NAVIGATION_STARTED -> {
-                        Timber.d("Navigation Started")
-                    }
-                    NAVIGATION_FINISHED -> {
-                        Timber.d("Navigation Finished")
-                        if (!navigationFailed) onSuccessCallback()
-                        else onErrorCallback()
-                    }
-                    NAVIGATION_FAILED -> {
-                        Timber.d("Navigation Failed")
-                        navigationFailed = true
-                    }
-                    NAVIGATION_ABORTED -> {
-                        Timber.d("Navigation Aborted")
-                        navigationFailed = true
-                    }
-                }
-            }
-        })
-
-        Builder(session)
-                .setStartAnimations(context, R.anim.fade_in, 0)
-                .build()
-                .apply { intent.flags = Intent.FLAG_ACTIVITY_NO_HISTORY }
-                .launchUrl(activity, Uri.parse(endSessionUrl))
+        supportFragmentManager.beginTransaction()
+                .replace(R.id.fragment_placeholder, AccountNotConnectedFragment.newInstance(), TAG_FRAGMENT_NOT_CONNECTED)
+                .commit()
     }
 }

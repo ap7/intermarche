@@ -43,7 +43,6 @@ import com.intermarche.moninter.domain.account.UpdateOptInsUseCase
 import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteractor
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
-import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
@@ -305,7 +304,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideAccountViewModel(userSession: UserSession, storesManager: UserStoresManager, userProfile: UserProfile, appLifeCycleSyncer: AppLifecycleSyncer, itmConnectProvider: ItmConnectProvider, syncAccountInteractor: SyncAccountInteractor): AccountViewModel {
+    @Singleton
+    fun provideAccountViewModel(userSession: UserSession, storesManager: UserStoresManager, userProfile: UserProfile, itmConnectProvider: ItmConnectProvider, syncAccountInteractor: SyncAccountInteractor): AccountViewModel {
         return AccountViewModel(userSession, userProfile, storesManager, itmConnectProvider, syncAccountInteractor)
     }
 

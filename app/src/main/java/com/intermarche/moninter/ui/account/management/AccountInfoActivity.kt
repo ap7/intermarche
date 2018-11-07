@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.account.management
 
 import android.app.Activity
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import com.google.android.material.snackbar.Snackbar
@@ -19,7 +20,7 @@ import javax.inject.Inject
 class AccountInfoActivity : NavigableActivity(R.layout.account_info_activity, Type.ACCOUNT) {
 
     companion object {
-        fun createIntent(source: Activity) = source.intentFor<AccountInfoActivity>()
+        fun createIntent(source: Context) = source.intentFor<AccountInfoActivity>()
     }
 
     //================================================

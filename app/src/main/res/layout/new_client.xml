@@ -9,7 +9,7 @@
     android:background="@color/white"
     android:gravity="center_vertical"
     android:orientation="vertical"
-    tools:showIn="@layout/authentication">
+    tools:showIn="@layout/account_not_connected_fragment">
 
     <ImageView
         android:id="@+id/sign_up_image"

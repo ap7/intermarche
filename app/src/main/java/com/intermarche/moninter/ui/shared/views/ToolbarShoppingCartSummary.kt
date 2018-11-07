@@ -13,12 +13,12 @@ import android.widget.FrameLayout
 import android.widget.TextSwitcher
 import android.widget.TextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.RouterActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model.EmptyCart
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model.FilledCart
 import com.intermarche.moninter.utils.activityContext
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.setCompoundDrawables
 import com.intermarche.moninter.utils.show
@@ -60,7 +60,7 @@ class ToolbarShoppingCartSummary : FrameLayout {
      * *********************************************/
     init {
         setOnClickListener {
-            context.activityContext?.let { RouterActivity.goTo(it, ShoppingCartActivity.createIntent(it)) }
+            context.activityContext?.let { activity -> activity.goTo(ShoppingCartActivity.createIntent(activity)) }
         }
     }
 

@@ -51,19 +51,6 @@ class AccountViewModelTest {
 
 
     @Test
-    fun should_fire_and_forget_accountSync_when_requestAccountSync() {
-        // Given
-        given(syncAccountInteractor.doSync()).willReturn(Completable.complete())
-
-        // When
-        viewModel.requestSync().test()
-
-        // Then
-        verify(syncAccountInteractor).doSync()
-
-    }
-
-    @Test
     fun should_simply_map_store_status_for_UI() {
         // Given
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(storeStatusNotPresent, storeStatusPresent))

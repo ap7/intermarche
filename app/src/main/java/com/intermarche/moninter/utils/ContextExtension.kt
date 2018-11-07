@@ -22,7 +22,6 @@ import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.domain.NetworkInfo
-import com.intermarche.moninter.ui.RouterActivity
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity
 import com.intermarche.moninter.ui.account.signup.legalSubscriptionBirthDate
 import com.intermarche.moninter.ui.splash.view.SignInDialog
@@ -75,15 +74,19 @@ fun Activity.hideKeyboard(view: View?) {
 }
 
 fun Activity.goTo(intent: Intent) {
-    RouterActivity.goTo(this, intent)
+    startActivity(intent)
 }
 
 fun Activity.goTo(intent: Intent, requestCode: Int) {
-    RouterActivity.goTo(this, intent, requestCode)
+    startActivityForResult(intent, requestCode)
 }
 
 fun Fragment.goTo(intent: Intent, requestCode: Int) {
     startActivityForResult(intent, requestCode)
+}
+
+fun Fragment.goTo(intent: Intent) {
+    startActivity(intent)
 }
 
 val Activity.injector
@@ -192,6 +195,10 @@ fun Context.showLegalBirthDatePicker(listener: DatePickerDialog.OnDateSetListene
             show()
         }
     }
+}
+
+fun Fragment.launchSignInFragment() {
+    return SignInDialog.newInstance().show(childFragmentManager, "SignInDialog")
 }
 
 fun AppCompatActivity.launchSignInFragment() {

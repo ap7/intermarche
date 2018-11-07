@@ -9,7 +9,7 @@
               android:orientation="vertical"
               android:paddingLeft="@dimen/form_horizontal_margin"
               android:paddingRight="@dimen/form_horizontal_margin"
-              tools:showIn="@layout/authentication">
+              tools:showIn="@layout/account_not_connected_fragment">
 
     <LinearLayout
         android:layout_width="match_parent"

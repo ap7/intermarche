@@ -22,7 +22,7 @@ import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
 
-class CheckoutAuthenticationActivity : BaseActivity(R.layout.authentication), SignInDialog.Callbacks {
+class CheckoutAuthenticationActivity : BaseActivity(R.layout.account_not_connected_fragment), SignInDialog.Callbacks {
 
     //================================================
     // Companion object

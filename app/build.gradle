@@ -63,6 +63,8 @@ android {
 
         buildConfigField "String", "LOYALTY_TOS_URL", "\"https://www.intermarche.com/home/conditions-generales.html\""
 
+        buildConfigField "String", "LEGAL_MENTIONS_URL", "\"https://www.intermarche.com/home/mentions-legales.html\""
+
         buildConfigField "String", "FEEDBACK_URL", "\"https://fr.surveymonkey.com/r\""
 
         buildConfigField "String", "CRITIZR_KEY", "\"b0838318040e151e2bf189b12a86c7c5\""

@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.account.management.preferences
 
 import android.app.Activity
+import android.content.Context
 import android.os.Bundle
 import android.view.View
 import com.intermarche.moninter.R
@@ -42,6 +43,6 @@ class PreferencesActivity : NavigableActivity(R.layout.account_preferences_activ
     /* ***************** */
 
     companion object {
-        fun createIntent(source: Activity) = source.intentFor<PreferencesActivity>()
+        fun createIntent(source: Context) = source.intentFor<PreferencesActivity>()
     }
 }

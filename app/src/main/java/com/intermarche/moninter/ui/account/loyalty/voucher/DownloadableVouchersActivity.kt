@@ -45,8 +45,7 @@ class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity), U
     @Inject lateinit var userVouchersViewModelFactory: UserVouchersViewModelFactory
     private lateinit var viewModel: UserVouchersViewModel
 
-    @Inject
-    lateinit var tagManager: TagManager
+    @Inject lateinit var tagManager: TagManager
 
     /* *********************************************
      * Lifecycle
@@ -132,6 +131,7 @@ class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity), U
                 .beginTransaction()
                 .replace(R.id.fragment_placeholder, availableVouchersFragment, TAG_AVAILABLE_VOUCHERS)
                 .commit()
+        tagManager.sendAvailableVouchersShown()
     }
 
 

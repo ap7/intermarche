@@ -618,6 +618,16 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
     )
 
     /**
+     * Ref#286
+     */
+    fun availableVouchersShown() = screen(
+            name = "liste_des_offres_disponibles",
+            level2 = 2,
+            chapter1 = "mat",
+            chapter2 = "offres_disponibles"
+    )
+
+    /**
      * Ref#287
      */
     fun addOneVoucher() = sender.sendTouch(

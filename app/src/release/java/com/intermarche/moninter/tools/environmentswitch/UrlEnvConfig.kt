@@ -41,6 +41,8 @@ class UrlEnvConfig private constructor(
 
         val GCPPREPROD = EMPTY
 
+        val POSTPREPROD = EMPTY
+
         val PROD = wsConfig(baseUrl = "https://api-red.mousquetaires.com",
                             appVersionApiBaseUrl = "https://api-red.mousquetaires.com/mobileversions/",
                             appProspectusApiBaseUrl = "https://intermarche.webalogues.fr/",

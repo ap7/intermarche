@@ -54,6 +54,15 @@ class UrlEnvConfig private constructor(
                                catalinaUrl = "https://itm-preprod.intermarche.uat.couponnetwork.fr",
                                catalinaKey = "1320686422602744")
 
+        val POSTPROD = wsConfig(baseUrl = "https://pp-gcp-api-red.mousquetaires.com",
+                                appVersionApiBaseUrl = "https://pp-api-red.mousquetaires.com/mobileversions/",
+                                appProspectusApiBaseUrl = "https://intermarche.webalogues.fr/",
+                                itmConnectDiscoveryUrl = "https://ppr-itmconnect.mousquetaires.com/auth/realms/red-mobile-postprod/.well-known/openid-configuration",
+                                loyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html",
+                                termsOfServiceUrl = "https://www.intermarche.com/home.getCguData.do/",
+                                loyaltyBasePath = "/cartefidelite/ReferentielMetaService/card/v1/",
+                                catalinaUrl = "https://itm-preprod.intermarche.uat.couponnetwork.fr",
+                                catalinaKey = "1320686422602744")
 
         val PROD = wsConfig(baseUrl = "https://api-red.mousquetaires.com",
                             appVersionApiBaseUrl = "https://api-red.mousquetaires.com/mobileversions/",

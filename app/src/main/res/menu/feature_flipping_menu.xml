@@ -32,6 +32,11 @@
             android:id="@+id/env_preprod_gcp"
             android:checkable="true"
             android:title="@string/env_preprod_gcp"/>
+
+        <item
+            android:id="@+id/env_postprod"
+            android:checkable="true"
+            android:title="@string/env_postprod"/>
         <item
             android:id="@+id/env_prod"
             android:checkable="true"

@@ -162,7 +162,12 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
 
     override fun onDataChanged(hasData: Boolean) = invalidateOptionsMenu()
 
-    override fun onGotoVouchers(showLoadedVouchers: Boolean) = goTo(DownloadableVouchersActivity.createIntent(this, showLoadedVouchers))
+    override fun onGotoVouchers(showLoadedVouchers: Boolean, isPressOnZone: Boolean) {
+        if (isPressOnZone) {
+            tagManager.sendLoyaltyVouchersZonePressed()
+        }
+        goTo(DownloadableVouchersActivity.createIntent(this, showLoadedVouchers))
+    }
 
     //================================================
     // BaseActivity

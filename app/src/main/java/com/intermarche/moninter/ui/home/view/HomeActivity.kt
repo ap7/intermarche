@@ -253,8 +253,11 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     /* *********************************************
      * ViewModel listener
      * *********************************************/
-    override fun onShowMore() {
-        goTo(DownloadableVouchersActivity.createIntent(this, false))
+    override fun onShowMore(isMaximumReached: Boolean, isPressOnZone: Boolean) {
+        goTo(DownloadableVouchersActivity.createIntent(
+                context = this,
+                showLoadedVouchers = isMaximumReached
+        ))
     }
 
     //================================================

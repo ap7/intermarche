@@ -166,7 +166,10 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                                  eCommerceAvailable,
                                  benefits)
 
-                    if (shoppingCart.items.isEmpty()) tagManager.sendEmptyCartViewTag()
+                    if (shoppingCart.items.isEmpty())
+                        tagManager.sendEmptyCartViewTag()
+                    else
+                        tagManager.sendCartViewTag()
                 }
 
         refreshData()

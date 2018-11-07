@@ -603,6 +603,9 @@ class TagManager(private val tagLooper: TagLooper,
         withAT { availableVouchersShown() }
     }
 
+    fun sendVoucherDetailsShown() {
+        withAT { voucherDetails() }
+    }
 
     fun sendVouchersLeft() {
         withApptentive { vouchersLeft() }
@@ -630,7 +633,6 @@ class TagManager(private val tagLooper: TagLooper,
             feedbackClicked()
         }
     }
-
 
 
 }

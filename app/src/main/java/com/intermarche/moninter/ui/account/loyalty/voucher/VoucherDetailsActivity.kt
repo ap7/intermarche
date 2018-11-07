@@ -9,6 +9,7 @@ import android.os.Bundle
 import androidx.appcompat.widget.Toolbar
 import android.view.View
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.VoucherDetailsActivityBinding
 import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVoucher
 import com.intermarche.moninter.tools.databinding.bind
@@ -23,6 +24,8 @@ import javax.inject.Inject
 
 class VoucherDetailsActivity : BaseActivity(R.layout.voucher_details_activity) {
     @Inject lateinit var voucherDetailsViewModelFactory: VoucherDetailsViewModelFactory
+    @Inject lateinit var tagManager: TagManager
+
     private lateinit var voucherViewModel: VoucherDetailsViewModel
 
     private val binding by bind<VoucherDetailsActivityBinding>(R.id.voucher_details_activity)
@@ -59,6 +62,11 @@ class VoucherDetailsActivity : BaseActivity(R.layout.voucher_details_activity) {
         voucherViewModel = getViewModel { voucherDetailsViewModelFactory.supply(voucher = voucher) }
 
         binding.model = voucherViewModel
+    }
+
+    override fun onResume() {
+        super.onResume()
+        tagManager.sendVoucherDetailsShown()
     }
 
     override fun onSupportNavigateUp(): Boolean {

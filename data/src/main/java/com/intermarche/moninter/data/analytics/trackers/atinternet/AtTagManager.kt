@@ -648,6 +648,16 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
     )
 
     /**
+     * Ref#289
+     */
+    fun voucherDetails() = screen(
+            name = "fiche_produit",
+            level2 = 2,
+            chapter1 = "mat",
+            chapter2 = "offres_chargees"
+    )
+
+    /**
      * Ref#298
      */
     fun tooManyVouchersAdded() = screen(

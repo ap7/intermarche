@@ -2,8 +2,6 @@ package com.intermarche.moninter.data.network.product.shops
 
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.product.search.ProductSearchApi
-import com.intermarche.moninter.data.network.product.search.ProductSearchRequestJson
-import com.intermarche.moninter.data.network.product.search.toFilter
 import com.intermarche.moninter.data.network.product.search.toJson
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.Query
@@ -54,15 +52,14 @@ class NetworkShopRepository(private val productApi: ProductSearchApi,
                                                  categoryId = query.shopCategory!!.categoryId,
                                                  body = query.toJson())
                 .map { category ->
-                    val totalCount =
-                            if (query.filters.isNotEmpty())
-                                // TODO ce calcul est foireux
-                                category.filters.filter { query.filters.map { filter -> filter.toJson() }.contains(it) }.groupBy { filter -> filter.type }.values.first().sumBy { filter -> filter.productCount }
-
-                            else // Compute total count of product based on total of each filter product count in type "BRAND" (type ==1)
-                                category.filters.filter { filter -> filter.type == FILTER_TYPE_BRAND }.sumBy { filter -> filter.productCount }
-
-                    category.toProductList(totalCount, query.pageIndex)
+                    // Si un/des filtre/s brand est/sont selectionné/s on ne prend pour total que la somme des productcounts du/des filtre/s selectionné/s
+                    if (query.filters.isNotEmpty() && query.filters.any { filter -> filter.type.toJson() == FILTER_TYPE_BRAND })
+                        category.toProductList(newTotalCountProduct = category.filters.filter { filter -> filter.type == FILTER_TYPE_BRAND && query.filters.map { it.toJson() }.any { it.isEqualsTo(filter) } }.sumBy { filter -> filter.productCount },
+                                               currentPage = query.pageIndex)
+                    else
+                    // Compute total count of product based on total of each filter product count in type "BRAND" (type ==1)
+                        category.toProductList(newTotalCountProduct = category.filters.filter { filter -> filter.type == FILTER_TYPE_BRAND }.sumBy { filter -> filter.productCount },
+                                               currentPage = query.pageIndex)
                 }
     }
 }

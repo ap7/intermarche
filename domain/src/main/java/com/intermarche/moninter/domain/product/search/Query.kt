@@ -35,6 +35,28 @@ data class Query(val text: String? = null,
             PROMO("promo"),
             CATEGORY("category")
         }
+
+        override fun equals(other: Any?): Boolean {
+            if (this === other) return true
+            if (javaClass != other?.javaClass) return false
+
+            other as Filter
+
+            if (id != other.id) return false
+            if (type != other.type) return false
+            if (name != other.name) return false
+
+            return true
+        }
+
+        override fun hashCode(): Int {
+            var result = id
+            result = 31 * result + type.hashCode()
+            result = 31 * result + name.hashCode()
+            return result
+        }
+
+
     }
 
     data class ShopCategory(val shopId: String,

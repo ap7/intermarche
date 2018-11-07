@@ -658,6 +658,17 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
     )
 
     /**
+     * Ref#290
+     */
+    fun loadedVouchersShown() = screen(
+            name = "liste_des_offres_chargees",
+            level2 = 2,
+            chapter1 = "mat",
+            chapter2 = "offres_chargees"
+    )
+
+
+    /**
      * Ref#298
      */
     fun tooManyVouchersAdded() = screen(

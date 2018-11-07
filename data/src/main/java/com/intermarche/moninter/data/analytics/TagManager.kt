@@ -599,6 +599,10 @@ class TagManager(private val tagLooper: TagLooper,
         withApptentive { vouchersVisited() }
     }
 
+    fun sendLoadedVouchersShown() {
+        withAT { loadedVouchersShown() }
+    }
+
     fun sendAvailableVouchersShown() {
         withAT { availableVouchersShown() }
     }

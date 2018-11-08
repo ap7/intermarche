@@ -24,6 +24,5 @@ class DynatraceEnvConfig private constructor(val dynatraceAppId: String,
         val PROD = DynatraceEnvConfig(dynatraceAppId = "6b16100c-5458-4975-9d9c-521c42c23a17",
                                       dynatraceEnvId = "98b6bebd-8629-4300-bdf2-bd04724ff822",
                                       dynatraceCluster = "https://dynatrace-gw-red.mousquetaires.com:443")
-        val GCPPREPROD = null
     }
 }

@@ -13,7 +13,6 @@ import com.google.android.material.navigation.NavigationView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.tools.environmentswitch.Environment
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum
-import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.GCPPREPROD
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.INT
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.POSTPROD
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.PREPROD
@@ -105,7 +104,6 @@ abstract class BuildTypeActivity : AppCompatActivity() {
             R.id.env_qa -> QA
             R.id.env_int -> INT
             R.id.env_preprod -> PREPROD
-            R.id.env_preprod_gcp -> GCPPREPROD
             R.id.env_postprod -> POSTPROD
             R.id.env_prod -> PROD
             else -> PROD

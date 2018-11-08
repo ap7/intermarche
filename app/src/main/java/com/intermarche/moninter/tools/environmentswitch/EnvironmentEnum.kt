@@ -6,6 +6,5 @@ enum class EnvironmentEnum {
     QA,
     PREPROD,
     POSTPROD,
-    PROD,
-    GCPPREPROD
+    PROD
 }

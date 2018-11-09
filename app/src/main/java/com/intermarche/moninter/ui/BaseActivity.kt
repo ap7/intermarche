@@ -19,13 +19,15 @@ import com.intermarche.moninter.system.AppVersionManager
 import com.intermarche.moninter.system.createIntent
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.AT_DEBUGGER
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.tools.userfeedback.USE_APPTENTIVE
+import com.intermarche.moninter.ui.feedback.ApptentiveViewDecorator
 import com.intermarche.moninter.ui.feedback.FeedbackActivity
 import com.intermarche.moninter.ui.shared.gestures.TwoFingerLongPressDetector
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.utils.requiredArguments
+import com.intermarche.moninter.utils.rootView
 import com.intermarche.moninter.utils.unsafeLazy
 import timber.log.Timber
-import java.lang.IllegalStateException
 import javax.inject.Inject
 
 
@@ -45,6 +47,7 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         if (shouldLockOrientation()) requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         if (layoutId > 0) setContentView(layoutId)
     }
+
 
     override fun onResume() {
         super.onResume()
@@ -71,6 +74,11 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
     override fun setContentView(layoutResID: Int) {
         super.setContentView(layoutResID)
         initToolbar()
+
+        @Suppress("ConstantConditionIf")
+        if (USE_APPTENTIVE) {
+            ApptentiveViewDecorator.injectApptentiveButton(rootView)
+        }
     }
 
     override fun setTitle(titleId: Int) {

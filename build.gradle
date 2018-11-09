@@ -72,6 +72,7 @@ ext {
     guava_version = "20.0"
     junit_version = "4.12"
     json_assert_version = "1.5.0"
+    jjwt_version = '0.10.5'
     material_version = "1.0.0"
     materialprogressbar_version = "1.4.1"
     mockito_version = "2.23.0"

@@ -8,6 +8,7 @@ import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.SyncAccountService
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
+import com.intermarche.moninter.domain.feedback.FeedbackManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.Completable
 import io.reactivex.Maybe
@@ -18,6 +19,7 @@ class NetworkSyncAccountService(private val accountService: AccountService,
                                 private val cartSyncer: ShoppingCartSyncer,
                                 private val onlinePreferences: OnlinePreferences,
                                 private val gson: Gson,
+                                private val feedbackManager: FeedbackManager,
                                 private val authStateManager: AuthStateManager) : SyncAccountService {
 
     @VisibleForTesting
@@ -54,12 +56,14 @@ class NetworkSyncAccountService(private val accountService: AccountService,
                     onlinePreferences.saveAccount(account)
                     onlinePreferences.saveAuthProfile(AuthProfile(authStateManager.currentState.accessToken!!, accountId))
                     cartSyncer.notifyChange()
+                    feedbackManager.login(accountId)
                 }
                 .doOnError {
                     if (squashDataOnFailure) {
                         onlinePreferences.removeAccount()
                         onlinePreferences.removeAuthProfile()
                         authStateManager.removeAuthState()
+                        feedbackManager.logout()
                     }
                 }
                 .toCompletable()

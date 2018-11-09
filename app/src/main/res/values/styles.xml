@@ -462,5 +462,11 @@
         <item name="android:textSize">12sp</item>
     </style>
 
+    <style name="AppTheme.FeedbackFloatingButton" parent="Apptentive.Style.Widget.FloatingActionButton">
+        <item name="backgroundTint">@color/feedback_button</item>
+        <item name="android:src">@drawable/ic_feedback_fab</item>
+        <item name="fabSize">normal</item>
+    </style>
+
 
 </resources>

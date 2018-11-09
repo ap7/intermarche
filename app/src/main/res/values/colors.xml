@@ -71,4 +71,7 @@
 
     <!-- Home -->
     <color name="home_loyalty">#FF1F9849</color>
+
+    <!-- Feedback -->
+    <color name="feedback_button">#232323</color>
 </resources>

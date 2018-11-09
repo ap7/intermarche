@@ -4,8 +4,8 @@ import android.app.Application
 import android.content.Context
 import androidx.room.Room
 import com.google.gson.Gson
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.data.AppLifecycleRouter
-import com.intermarche.moninter.data.BuildConfig
 import com.intermarche.moninter.data.DataProductCategoryRepository
 import com.intermarche.moninter.data.ItmUserSession
 import com.intermarche.moninter.data.analytics.TagContext
@@ -27,6 +27,8 @@ import com.intermarche.moninter.data.cart.LocalShoppingCartRepository
 import com.intermarche.moninter.data.cart.NetworkShoppingCartSyncer
 import com.intermarche.moninter.data.cart.ProductToDatabaseEntityConverter
 import com.intermarche.moninter.data.cart.ShoppingCartItemsDao
+import com.intermarche.moninter.data.feedback.ApptentiveFeedbackManager
+import com.intermarche.moninter.data.feedback.NoOpsFeedbackManager
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.local.MonInterDatabase
 import com.intermarche.moninter.data.local.config.LocalConfigRepository
@@ -79,6 +81,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
+import com.intermarche.moninter.domain.feedback.FeedbackManager
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVoucher
@@ -103,6 +106,8 @@ import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
+import com.intermarche.moninter.tools.userfeedback.LocalApptentiveService
+import com.intermarche.moninter.tools.userfeedback.USE_APPTENTIVE
 import com.jakewharton.disklrucache.DiskLruCache
 import dagger.Module
 import dagger.Provides
@@ -123,13 +128,15 @@ class DataModule {
                                  gson: Gson,
                                  cartSyncer: ShoppingCartSyncer,
                                  accountService: AccountService,
+                                 feedbackManager: FeedbackManager,
                                  authStateManager: AuthStateManager): SyncAccountService {
 
         return NetworkSyncAccountService(accountService = accountService,
                                          onlinePreferences = onlinePreferences,
                                          gson = gson,
                                          authStateManager = authStateManager,
-                                         cartSyncer = cartSyncer)
+                                         cartSyncer = cartSyncer,
+                                         feedbackManager = feedbackManager)
     }
 
     @Provides
@@ -447,8 +454,8 @@ class DataModule {
                 atTagManager = atTagManager,
                 dynatraceTagManager = dynatraceTagManager,
                 apptentiveTagManager = apptentiveTagManager,
-                isDynatraceEnabled = com.intermarche.moninter.BuildConfig.DYNATRACE_ENABLED,
-                isApptentiveEnabled = com.intermarche.moninter.BuildConfig.USE_APPTENTIVE
+                isDynatraceEnabled = BuildConfig.DYNATRACE_ENABLED,
+                isApptentiveEnabled = USE_APPTENTIVE
         )
     }
 
@@ -456,4 +463,15 @@ class DataModule {
     @Provides
     @Singleton
     fun providePlaceOrderService(shoppingCartRepository: ShoppingCartRepository, checkoutApi: CheckoutApi, cartSyncer: ShoppingCartSyncer) = PlaceOrderService(shoppingCartRepository, checkoutApi, cartSyncer)
+
+
+    @Provides
+    @Singleton
+    fun provideFeedbackManager(context: Context): FeedbackManager {
+        if (USE_APPTENTIVE) {
+            return ApptentiveFeedbackManager(context, LocalApptentiveService.APPTENTIVE_JWT_SECRET)
+        } else {
+            return NoOpsFeedbackManager()
+        }
+    }
 }

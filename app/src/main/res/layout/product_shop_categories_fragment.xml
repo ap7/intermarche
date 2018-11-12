@@ -15,7 +15,7 @@
         <include android:id="@+id/product_list_header"
                  layout="@layout/product_list_header"
                  android:layout_width="match_parent"
-                 android:layout_height="@dimen/value_40dp"/>
+                 android:layout_height="wrap_content"/>
 
         <com.intermarche.moninter.ui.widget.EmptyRecyclerView
             android:id="@+id/product_list_recyclerview"

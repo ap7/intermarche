@@ -1,31 +1,31 @@
 {
   "boutiques":[
     {
-      "id":"PROMOTIONS",
-      "titre":"Economisez du temps et de l'argent !",
-      "description":"",
-      "groupe":"Menu",
-      "images":[
-        "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/9725.png"
-      ]
+      "id": "PROMOTIONS",
+      "titre": "PROMOTIONS",
+      "description": "",
+      "groupe": "Menu",
+      "images": {
+        "principale": "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/9725.png"
+      }
     },
     {
       "id":"985",
       "titre":"Les nouveautés",
       "description":"",
       "groupe":"Menu",
-      "images":[
-        "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/12552.png"
-      ]
+      "images": {
+        "principale": "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/12552.png"
+      }
     },
     {
       "id":"222",
       "titre":"Notre sélection Bio",
       "description":"",
       "groupe":"Menu",
-      "images":[
-        "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/12477.png"
-      ]
+      "images": {
+        "principale": "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/12477.png"
+      }
     }
   ]
 }

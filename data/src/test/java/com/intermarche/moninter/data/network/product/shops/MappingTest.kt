@@ -25,7 +25,7 @@ class MappingTest {
     @Test
     fun should_map_shop() {
         val shopResponse = data.json.shopResponse
-        val shopImageUrl = data.json.benefits.imageUrls!![0]
+        val shopImageUrl = data.json.benefits.imageUrls!!.shopMain
         val expected = data.domain.shop
         Truth.assertThat(shopResponse.toShop(shopImageUrl)).isEqualTo(expected)
     }
@@ -38,7 +38,7 @@ class MappingTest {
         val expectedProducts = listOf(data.domain.product)
 
         val shopResponse = data.json.shopResponse.copy(defaultCategoryProducts = listOf(product, unavailableProductWithPromo))
-        val shopImageUrl = data.json.benefits.imageUrls!![0]
+        val shopImageUrl = data.json.benefits.imageUrls!!.shopMain
         val expected = data.domain.shop.copy(defaultCategoryProducts = expectedProducts)
         //then
         Truth.assertThat(shopResponse.toShop(shopImageUrl)).isEqualTo(expected)
@@ -56,7 +56,7 @@ class MappingTest {
 
         val shopResponse = data.json.shopResponse.copy(defaultCategoryProducts = listOf(productResponse,
                                                                                         unavailableProductWithoutPromoResponse))
-        val shopImageUrl = data.json.benefits.imageUrls!![0]
+        val shopImageUrl = data.json.benefits.imageUrls!!.shopMain
         val expected = data.domain.shop.copy(defaultCategoryProducts = expectedProducts)
         //then
         Truth.assertThat(shopResponse.toShop(shopImageUrl)).isEqualTo(expected)

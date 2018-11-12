@@ -28,7 +28,7 @@ private fun UiFilterGroup.computeGroupWithSelection(selectedFilters: List<Filter
     selectedFilters.forEach { selectedFilter ->
         // For each pre-selected filter, select the matching uiFilter or create a new one (and add it to addedFilters)
         val matchingFilter = filters.find { it.filter.uniqueIdentifier == selectedFilter.uniqueIdentifier }
-                ?: selectedFilter.toUiModel().also { addedFilters.add(it) }
+                ?: selectedFilter.copy(productCount = 0).toUiModel().also { addedFilters.add(it) }
 
         matchingFilter.run {
             isSelected = true

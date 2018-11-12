@@ -6,6 +6,7 @@ import com.intermarche.moninter.data.network.product.ProductJson.ProductTypeJson
 import com.intermarche.moninter.data.network.product.ProductJson.UnitSalesPriceTypeJson
 import com.intermarche.moninter.data.network.product.shops.Data
 import com.intermarche.moninter.data.utils.MockServer
+import com.intermarche.moninter.domain.product.search.Query
 import okhttp3.mockwebserver.MockResponse
 import okio.Buffer
 import org.junit.After
@@ -144,7 +145,7 @@ class ProductSearchApiTest {
     fun should_parse_shops_light_response() {
         mockServer.setDispatcher { request ->
             when {
-                request.path.startsWith("/produits/v1/pdvs/storeId/boutiques") -> {
+                request.path.startsWith("/produits/v2/pdvs/storeId/boutiques") -> {
                     ProductSearchApiTest::class.java.classLoader.getResourceAsStream("shops_light_response.json").use { stream ->
                         MockResponse().setResponseCode(200).setBody(Buffer().readFrom(stream))
                     }
@@ -164,7 +165,7 @@ class ProductSearchApiTest {
     fun should_parse_shop_response() {
         mockServer.setDispatcher { request ->
             when {
-                request.path.startsWith("/produits/v1/pdvs/storeId/boutiques/PROMOTIONS") -> {
+                request.path.startsWith("/produits/v2/pdvs/storeId/boutiques/PROMOTIONS") -> {
                     ProductSearchApiTest::class.java.classLoader.getResourceAsStream("shop_response.json").use { stream ->
                         MockResponse().setResponseCode(200).setBody(Buffer().readFrom(stream))
                     }
@@ -173,9 +174,9 @@ class ProductSearchApiTest {
             }
         }
 
-        api.shop("storeId", shopId = "PROMOTIONS").test()
+        api.shop("storeId", shopId = "PROMOTIONS", body = Query().toJson()).test()
                 .assertValue { shopResponse -> shopResponse.shopId == "PROMOTIONS" }
-                .assertValue { shopResponse -> shopResponse.title == "Toutes nos promotions" }
+                .assertValue { shopResponse -> shopResponse.title == "PROMOTIONS" }
                 .assertValue { shopResponse -> shopResponse.categories.size == 5 }
                 .assertValue { shopResponse -> shopResponse.categories == data.json.categories }
                 .assertValue { shopResponse -> shopResponse.defaultCategoryProducts[0] == data.json.product }

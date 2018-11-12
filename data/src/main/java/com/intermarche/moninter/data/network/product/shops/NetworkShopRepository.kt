@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network.product.shops
 
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.product.search.ProductSearchApi
+import com.intermarche.moninter.data.network.product.search.toJson
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.shop.HomeShops
@@ -24,7 +25,9 @@ class NetworkShopRepository(private val productApi: ProductSearchApi,
         return productApi.shopsLight(storeId)
                 .map { it.toHomeShops() }
                 .doOnSuccess { homeShopsCache.put(storeId, it) }
-                .onErrorReturn { (homeShopsCache.get(storeId) ?: HomeShops(emptyList())).apply { failedToRefresh = true } }
+                .onErrorReturn {
+                    (homeShopsCache.get(storeId) ?: HomeShops(emptyList())).apply { failedToRefresh = true }
+                }
     }
 
     override fun getShop(storeId: String, shopId: String, imageUrl: String?, forceLoad: Boolean): Single<Shop> {
@@ -36,30 +39,29 @@ class NetworkShopRepository(private val productApi: ProductSearchApi,
             }
         }
 
-        return productApi.shop(storeId = storeId, shopId = shopId)
+        return productApi.shop(storeId = storeId,
+                               shopId = shopId,
+                               body = Query().toJson())
                 .map { it.toShop(imageUrl) }
                 .doOnSuccess { shopCache.put(cacheKey, it) }
     }
 
-    override fun getProductsByCategory(storeId: String, lastTotalCountProduct: Int, query: Query): Single<ProductList> {
+    override fun getProductsByCategory(storeId: String, query: Query): Single<ProductList> {
         return productApi.shopProductsByCategory(storeId = storeId,
                                                  shopId = query.shopCategory!!.shopId,
                                                  categoryId = query.shopCategory!!.categoryId,
-                                                 pageIndex = query.pageIndex,
-                                                 pageSize = query.pageSize)
-                .map {
-                    //Pagination inside app (The WS do not return the number of total products)
-                    val newTotalCountProduct = when {
-                        (lastTotalCountProduct == 0 && it.products.size >= query.pageSize) -> it.products.size + 1
-                        (lastTotalCountProduct == 0 && it.products.size < query.pageSize) -> it.products.size
-                        (lastTotalCountProduct > 0 && it.products.size >= query.pageSize) -> lastTotalCountProduct + it.products.size
-                        (lastTotalCountProduct > 0 && it.products.size < query.pageSize) -> lastTotalCountProduct + it.products.size - 1
-                        else -> it.products.size
-                    }
-
-                    it.toProductList(newTotalCountProduct, query.pageIndex)
+                                                 body = query.toJson())
+                .map { category ->
+                    // Si un/des filtre/s brand est/sont selectionné/s on ne prend pour total que la somme des productcounts du/des filtre/s selectionné/s
+                    if (query.filters.isNotEmpty() && query.filters.any { filter -> filter.type.toJson() == FILTER_TYPE_BRAND })
+                        category.toProductList(newTotalCountProduct = category.filters.filter { filter -> filter.type == FILTER_TYPE_BRAND && query.filters.map { it.toJson() }.any { it.isEqualsTo(filter) } }.sumBy { filter -> filter.productCount },
+                                               currentPage = query.pageIndex)
+                    else
+                    // Compute total count of product based on total of each filter product count in type "BRAND" (type ==1)
+                        category.toProductList(newTotalCountProduct = category.filters.filter { filter -> filter.type == FILTER_TYPE_BRAND }.sumBy { filter -> filter.productCount },
+                                               currentPage = query.pageIndex)
                 }
     }
-
-
 }
+
+private const val FILTER_TYPE_BRAND = 1

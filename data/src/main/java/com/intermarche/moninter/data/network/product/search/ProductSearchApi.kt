@@ -20,19 +20,19 @@ interface ProductSearchApi {
     @GET("produits/v2/consommateurs/{accountId}/produits-favoris")
     fun usualProducts(@Path("accountId") accountId: String): Single<List<ProductJson>>
 
-    @GET("produits/v1/pdvs/{storeId}/boutiques")
+    @GET("produits/v2/pdvs/{storeId}/boutiques")
     fun shopsLight(@Path("storeId") storeId: String): Single<ShopsLightJson>
 
-    @GET("produits/v1/pdvs/{storeId}/boutiques/{shopId}")
+    @POST("produits/v2/pdvs/{storeId}/boutiques/{shopId}")
     fun shop(@Path("storeId") storeId: String,
-             @Path("shopId") shopId: String): Single<ShopJson>
+             @Path("shopId") shopId: String,
+             @Body body: ProductSearchRequestJson): Single<ShopJson>
 
-    @GET("produits/v1/pdvs/{storeId}/boutiques/{shopId}/rubriques/{categoryId}")
+    @POST("produits/v2/pdvs/{storeId}/boutiques/{shopId}/rubriques/{categoryId}")
     fun shopProductsByCategory(@Path("storeId") storeId: String,
                                @Path("shopId") shopId: String,
                                @Path("categoryId") categoryId: String,
-                               @Query("page") pageIndex: Int,
-                               @Query("size") pageSize: Int): Single<ShopJson.CategoryJson>
+                               @Body body: ProductSearchRequestJson): Single<ShopJson.CategoryJson>
 
     @GET("produits/v2/pdvs/{storeId}/produits/{productId}")
     fun productDetails(@Path("storeId") storeId: String,

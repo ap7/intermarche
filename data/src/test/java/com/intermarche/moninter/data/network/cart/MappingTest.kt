@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.network.cart
 
 import com.google.common.truth.Truth
+import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponseJson.ShoppingCartJson
 import com.intermarche.moninter.data.network.product.Data
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -9,6 +10,7 @@ import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import org.junit.Test
 import org.threeten.bp.ZoneId
 import org.threeten.bp.ZonedDateTime
+import com.intermarche.moninter.data.network.cart.Data as CartData
 
 class MappingTest {
 
@@ -84,6 +86,49 @@ class MappingTest {
         val synchronizedItems = response.toSynchronizedItems()
         // Then
         Truth.assertThat(synchronizedItems).isEqualTo(expected)
+    }
+
+
+    @Test
+    fun should_map_json_price_when_it_exists_inside_response() {
+        // Given
+        val response = ShoppingCartJson(
+                lastSynchronizedDate = "2017-08-31T15:00:53+01:00".toDate(),
+                products = listOf(
+                        CartData.Json().responseCartItem1.copy(price = 12.5)
+                ),
+                valorization = null,
+                acceptsSubstitution = true,
+                totalPrice = 7.43)
+
+        // When
+        val synchronizedItems = response.toSynchronizedItems()
+
+        // Then
+        assertThat(synchronizedItems).isInstanceOf(FilledSynchronizedItems::class.java)
+        assertThat((synchronizedItems).items[0].price).isEqualTo(12.5)
+    }
+
+    @Test
+    fun should_map_default_computation_when_product_price_does_not_exist_inside_response() {
+        // Given
+        val response = ShoppingCartJson(
+                lastSynchronizedDate = "2017-08-31T15:00:53+01:00".toDate(),
+                products = listOf(
+                        CartData.Json().responseCartItem1.let {
+                            it.copy(price = null, product = it.product.copy(price = 3.6), quantity = 2)
+                        }
+                ),
+                valorization = null,
+                acceptsSubstitution = true,
+                totalPrice = 7.19)
+
+        // When
+        val synchronizedItems = response.toSynchronizedItems()
+
+        // Then
+        assertThat(synchronizedItems).isInstanceOf(FilledSynchronizedItems::class.java)
+        assertThat((synchronizedItems).items[0].price).isEqualTo(7.2)
     }
 
     @Test

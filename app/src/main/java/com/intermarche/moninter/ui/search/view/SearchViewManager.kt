@@ -59,6 +59,7 @@ class SearchViewManager(rootView: View,
 
     private lateinit var filterDrawerManager: FilterDrawerManager
 
+    private val lastFilledFilterData = BehaviorSubject.create<State<Pair<List<UiFilterGroup>, Int>>>()
     private val filterData = BehaviorSubject.create<State<Pair<List<UiFilterGroup>, Int>>>()
 
     private val noStoreView by unsafeLazy {
@@ -165,9 +166,12 @@ class SearchViewManager(rootView: View,
 
     fun closeFilterDrawer() = filterDrawerManager.close()
 
-    fun onFilterClick() = filterDrawerManager.bind(filterData.map { state -> state.map { SearchFilterViewManager.Model(it.first, it.second) } })
+    fun onFilterClick() = filterDrawerManager.bind(lastFilledFilterData.map { state -> state.map { SearchFilterViewManager.Model(it.first, it.second) } })
 
-    fun publishFilter(state: State<Pair<List<UiFilterGroup>, Int>>) = filterData.onNext(state)
+    fun publishFilter(state: State<Pair<List<UiFilterGroup>, Int>>) {
+        if (state.success) lastFilledFilterData.onNext(state)
+        filterData.onNext(state)
+    }
 
     val shouldDisplayResultMode: Boolean
         get() = isSearchMode && searchTerms.isNotBlank()

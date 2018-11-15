@@ -46,7 +46,7 @@ class GetProductsByCategoryUseCaseTest {
         val query = query.copy(shopCategory = shopCategoryMain, pageIndex = 1)
         val expected = productList.copy(lastPageIndex = 1, totalCount = 1)
         //When
-        val test = getProductsByCategoryUseCase.execute(shop, query).test()
+        val test = getProductsByCategoryUseCase.execute(query).test()
         //Then
         val result = test.assertNoErrors()
                 .assertValueCount(1)
@@ -68,7 +68,7 @@ class GetProductsByCategoryUseCaseTest {
         val query = query.copy(shopCategory = shopCategoryMain, pageIndex = 1)
         val expected = productList.copy(products = listProducts, lastPageIndex = 1, totalCount = 21)
         //When
-        val test = getProductsByCategoryUseCase.execute(shop, query).test()
+        val test = getProductsByCategoryUseCase.execute(query).test()
         //Then
         val result = test.assertNoErrors()
                 .assertValueCount(1)
@@ -92,7 +92,7 @@ class GetProductsByCategoryUseCaseTest {
         given(storesManager.getStoreOrError()).willReturn(Single.just(store))
         given(shopRepository.getProductsByCategory(any(), any())).willReturn(Single.just(expected))
         //When
-        val test = getProductsByCategoryUseCase.execute(shop, query).test()
+        val test = getProductsByCategoryUseCase.execute(query).test()
         //Then
         val result = test.assertNoErrors()
                 .assertValueCount(1)
@@ -116,7 +116,7 @@ class GetProductsByCategoryUseCaseTest {
         given(storesManager.getStoreOrError()).willReturn(Single.just(store))
         given(shopRepository.getProductsByCategory(any(), any())).willReturn(Single.just(expected))
         //When
-        val test = getProductsByCategoryUseCase.execute(shop, query).test()
+        val test = getProductsByCategoryUseCase.execute(query).test()
         //Then
         val result = test.assertNoErrors()
                 .assertValueCount(1)

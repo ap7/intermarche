@@ -175,7 +175,7 @@ class TagManager(private val tagLooper: TagLooper,
         }
     }
 
-    fun sendOrderConfirmation(method: Store.AccessMode, timeSlot: DeliveryMethod.TimeSlot, orderId: String, orderPlacement: OrderPlacement, shippingFees: Double, cartItems: List<Item>, totalPrice: Double) {
+    fun sendOrderConfirmation(method: Store.AccessMode, timeSlot: DeliveryMethod.TimeSlot, orderId: String, orderPlacement: OrderPlacement, shippingFees: Double, cartId: String, cartItems: List<Item>, totalPrice: Double) {
         withAT {
             orderConfirmation(timeSlot = timeSlot,
                               method = method,
@@ -183,6 +183,7 @@ class TagManager(private val tagLooper: TagLooper,
                               orderPlacement = orderPlacement,
                               shippingFees = shippingFees,
                               cartItems = cartItems,
+                              cartId = cartId,
                               totalPrice = totalPrice)
         }
     }
@@ -411,11 +412,11 @@ class TagManager(private val tagLooper: TagLooper,
     }
 
 
-    fun sendEnterCheckout(price: Double, itemCount: Int, cartItems: List<Item>) {
+    fun sendEnterCheckout(price: Double, itemCount: Int, cartId: String, cartItems: List<Item>) {
         withAT {
             val totalQuantityProducts = cartItems.sumBy { it.quantityIncrementCount }
             val hasSubstitutableItem = cartItems.any { it.acceptsSubstitution }
-            enterCheckout(price, totalQuantityProducts, itemCount, hasSubstitutableItem, cartItems)
+            enterCheckout(price, totalQuantityProducts, itemCount, hasSubstitutableItem, cartItems, cartId)
         }
     }
 

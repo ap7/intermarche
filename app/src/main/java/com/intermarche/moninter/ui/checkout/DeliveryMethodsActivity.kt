@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.checkout
 import android.content.Context
 import android.os.Bundle
 import androidx.fragment.app.DialogFragment
-import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
@@ -61,7 +60,7 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
                                                  cumbersome = viewModel.cumbersomeProducts,
                                                  tagManager = tagManager)
 
-        tagManager.sendEnterCheckout(cartSummary.price, cartSummary.itemCount, shoppingCart.getItems().toList())
+        tagManager.sendEnterCheckout(cartSummary.price, cartSummary.itemCount, shoppingCart.cartId, shoppingCart.getItems().toList())
     }
 
     override fun onPause() {

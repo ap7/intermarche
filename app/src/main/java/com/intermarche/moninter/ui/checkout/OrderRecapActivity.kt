@@ -6,7 +6,6 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
-import com.intermarche.moninter.R
 import com.intermarche.moninter.core.fullAddress
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.home.view.HomeActivity
@@ -89,7 +88,8 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
                                              orderPlacement = orderSummary.orderPlacement,
                                              shippingFees = orderSummary.totalFees,
                                              cartItems = orderSummary.orderRecap.cartItemsSnap,
-                                             totalPrice = orderSummary.totalPayable)
+                                             totalPrice = orderSummary.totalPayable,
+                                             cartId = orderSummary.orderRecap.cartId)
 
         }
     }

@@ -31,19 +31,20 @@ class AtTagSender {
                   shippingFees: Double,
                   deliveryMethod: String,
                   orderVarApps: List<String>,
-                  cartItems: Collection<Item>) {
+                  cartItems: Collection<Item>,
+                  cartId: String) {
 
         //Build order before create screen
         buildOrder(orderId = orderId, totalPrice = totalPrice, paymentMethod = paymentMethod, shippingFees = shippingFees, deliveryMethod = deliveryMethod, orderVarApps = orderVarApps)
 
         val screen = buildScreen(name = name, level2 = level2, screenVars = screenVars, appVars = appVars, chapter1 = chapter1, chapter2 = chapter2, chapter3 = chapter3)
-        screen.setCart(buildCart(cartItems))
+        screen.setCart(buildCart(cartId, cartItems))
         tracker.dispatch()
     }
 
-    fun sendCart(name: String, level2: Int, screenVars: List<String>, appVars: List<String>, eCommerceProduct: ATECommerceProduct?, chapter1: String?, chapter2: String?, chapter3: String?, cartItems: Collection<Item>) {
+    fun sendCart(name: String, level2: Int, screenVars: List<String>, appVars: List<String>, eCommerceProduct: ATECommerceProduct?, chapter1: String?, chapter2: String?, chapter3: String?, cartId: String, cartItems: Collection<Item>) {
         val screen = buildScreen(name = name, level2 = level2, screenVars = screenVars, appVars = appVars, eCommerceProduct = eCommerceProduct, chapter1 = chapter1, chapter2 = chapter2, chapter3 = chapter3)
-        screen.setCart(buildCart(cartItems))
+        screen.setCart(buildCart(cartId, cartItems))
         screen.sendView()
     }
 
@@ -115,9 +116,9 @@ class AtTagSender {
 
     }
 
-    private fun buildCart(items: Collection<Item>): Cart {
+    private fun buildCart(cartId: String, items: Collection<Item>): Cart {
         tracker.Cart().unset()
-        val atCart = tracker.Cart().set("1")//CartId
+        val atCart = tracker.Cart().set(cartId)//CartId
 
         items.forEach { item ->
             val atProduct = atCart.Products().add("${item.product.ean13}[${item.product.label.toSlugify()}]")

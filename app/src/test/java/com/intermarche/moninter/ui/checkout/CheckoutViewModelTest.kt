@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.checkout
 
 import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertThat
-import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.data.order.PlaceOrderService
 import com.intermarche.moninter.domain.UserProfile
@@ -10,7 +9,6 @@ import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
-import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
 import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.checkout.OrderRecap
@@ -90,7 +88,6 @@ class CheckoutViewModelTest {
     @Mock private lateinit var placeOrderService: PlaceOrderService
     @Mock private lateinit var userProfile: UserProfile
     @Mock private lateinit var userAccount: Account
-    @Mock private lateinit var deliveryMethodsRepository: DeliveryMethodsRepository
     @Mock private lateinit var couponRepository: CouponRepository
     @Mock private lateinit var upsertShippingAddressInteractor: UpsertShippingAddressInteractor
     @Mock private lateinit var storeRepository: StoreRepository
@@ -110,6 +107,7 @@ class CheckoutViewModelTest {
         given(userProfile.getAccount()).willAnswer { userAccount }
         given(userAccount.cellPhone).willReturn(null)
         given(storesManager.getStoreOrError()).willReturn(Single.just(store))
+        given(shoppingCart.cartId).willReturn("cartId")
         viewModel = checkoutViewModel()
     }
 
@@ -474,7 +472,7 @@ class CheckoutViewModelTest {
         viewModel.form.paymentMethod = UiPaymentOption(label = "Paiement à la borne",
                                                        value = deliveryMethodsData.payment.copy(type = PaymentOption.Type.TERMINAL))
         viewModel.form.pickedDeliveryMethod = deliveryMethodsData.drive24Option
-        viewModel.orderRecap = OrderRecap("123", shoppingCart.getItems().toList())//TODO CARTITEM
+        viewModel.orderRecap = OrderRecap("123", shoppingCart.getItems().toList(), shoppingCart.cartId)//TODO CARTITEM
 
         //then
         viewModel.orderSummary(Locale.FRANCE).test()
@@ -523,7 +521,7 @@ class CheckoutViewModelTest {
     @Test
     fun should_observe_placing_order() {
         //given
-        val orderRecap = OrderRecap("1234", shoppingCart.getItems().toMutableList())
+        val orderRecap = OrderRecap("1234", shoppingCart.getItems().toMutableList(), shoppingCart.cartId)
         val pickedSlot = TimeSlotInfo(method = DRIVE,
                                       timeSlot = deliveryMethodsData.slot11.copy(id = 1234),
                                       fees = emptyList())
@@ -562,7 +560,7 @@ class CheckoutViewModelTest {
     @Test
     fun should_placing_order_update_order_recap() {
         //given
-        val orderRecap = OrderRecap("1234", shoppingCart.getItems().toMutableList())
+        val orderRecap = OrderRecap("1234", shoppingCart.getItems().toList(), shoppingCart.cartId)
         val pickedSlot = deepMock<TimeSlotInfo>()
         val paymentOption = deepMock<UiPaymentOption>()
         val deliveryMethod = mock<DeliveryMethod>()
@@ -619,7 +617,7 @@ class CheckoutViewModelTest {
     @Test
     fun should_observe_placing_order_with_payment() {
         //given
-        val orderPaymentRedirection = OrderPaymentRedirection("url", shoppingCart.getItems().toMutableList())
+        val orderPaymentRedirection = OrderPaymentRedirection("url", shoppingCart.getItems().toList(), shoppingCart.cartId)
         val pickedSlot = deepMock<TimeSlotInfo>()
         val paymentOption = deepMock<UiPaymentOption>()
         val deliveryMethod = mock<DeliveryMethod>()

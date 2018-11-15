@@ -31,6 +31,7 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
         private const val LAST_SNAPSHOT_DATE = "last snapshot date"
         private const val SNAPSHOT_PRICE = "snapshot price"
         private const val PRICE_FACTOR = 10000.0
+        private const val CART_ID = "cart identifier"
     }
 
     private val sharedPref = context.getSharedPreferences("cart_snapshot", Context.MODE_PRIVATE)
@@ -51,6 +52,12 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
             sharedPref.getLong(SNAPSHOT_PRICE, 0L) / PRICE_FACTOR
         } else {
             null
+        }
+
+    var cartId: String?
+        get() = sharedPref.getString(CART_ID, null)
+        set(value) {
+            sharedPref.edit().putString(CART_ID, value).apply()
         }
 
     fun insert(event: DaoCartEvent) = Completable.create { emitter ->
@@ -86,6 +93,7 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
 
     fun clear(): Completable = Completable.create { emitter ->
         wrappedDao.deleteAll()
+        sharedPref.edit().clear().apply()
         emitter.onComplete()
     }
 
@@ -253,7 +261,6 @@ fun clearEvent(date: Long) = DaoCartEvent(
         type = CLEAR,
         date = date
 )
-
 
 
 enum class DaoCartEventType {

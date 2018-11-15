@@ -500,6 +500,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
                           orderPlacement: OrderPlacement,
                           shippingFees: Double,
                           cartItems: List<Item>,
+                          cartId: String,
                           totalPrice: Double
     ) {
         val formattedSlot = formatTimeSlot(timeSlot.start.toLocalTime(), timeSlot.end.toLocalTime())
@@ -526,6 +527,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
                                       tagContext.pdvId ?: "",
                                       tagContext.pdvZipCode ?: "",
                                       formattedSlot),
+                cartId = cartId,
                 cartItems = cartItems
         )
 
@@ -543,7 +545,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
     /**
      * Ref#214_#215
      */
-    fun enterCheckout(cartAmount: Double, totalQuantityCount: Int, distinctProducts: Int, wasSubstitution: Boolean, cartItems: List<Item>) = sender.sendCart(
+    fun enterCheckout(cartAmount: Double, totalQuantityCount: Int, distinctProducts: Int, wasSubstitution: Boolean, cartItems: List<Item>, cartId: String) = sender.sendCart(
             level2 = 6,
             eCommerceProduct = null,
             chapter1 = null,
@@ -558,6 +560,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
                     totalQuantityCount.toString(),
                     distinctProducts.toString(),
                     wasSubstitution.toAtBoolean()),
+            cartId = cartId,
             cartItems = cartItems)
 
 

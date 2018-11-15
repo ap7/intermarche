@@ -7,6 +7,7 @@ import android.os.Bundle
 import android.view.Menu
 import androidx.appcompat.app.AlertDialog
 import com.google.android.material.snackbar.Snackbar
+import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.PaymentActivityBinding
 import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus

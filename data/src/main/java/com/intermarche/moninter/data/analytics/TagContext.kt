@@ -2,16 +2,20 @@ package com.intermarche.moninter.data.analytics
 
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.product.category.ProductCategory
+import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 
 class TagContext(private val storesManager: UserStoresManager,
                  private val onlinePreferences: OnlinePreferences,
+                 private val productCategoryRepository: ProductCategoryRepository,
                  val userSession: UserSession) {
 
     init {
         observePdv()
+        observeCategories()
     }
 
     //================================================
@@ -31,6 +35,7 @@ class TagContext(private val storesManager: UserStoresManager,
     var pdvName: String? = null
         private set
 
+    var categoriesById: Map<Int, ProductCategory> = HashMap()
 
     //================================================
     // Private method
@@ -47,6 +52,15 @@ class TagContext(private val storesManager: UserStoresManager,
                             pdvName = status.store.tradeNameLabel
                         }
                     }
+                }
+    }
+
+    private fun observeCategories() {
+        productCategoryRepository.observeCategories()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.io())
+                .subscribe { categories ->
+                    categoriesById = categories.associateBy{ it.id }
                 }
     }
 }

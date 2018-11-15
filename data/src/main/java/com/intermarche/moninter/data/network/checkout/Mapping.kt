@@ -34,11 +34,11 @@ internal fun DeliveryMethod.PaymentOption.Type.toJson(): String = when (this) {
     Type.DELIVERY -> "LIVRAISON"
 }
 
-internal fun OrderResponseJson.toOrderRecap(cartItemsSnap: List<Item>): OrderRecap {
-    return OrderRecap(orderId = orderNumber!!, cartItemsSnap = cartItemsSnap)
+internal fun OrderResponseJson.toOrderRecap(cartId: String, cartItemsSnap: List<Item>): OrderRecap {
+    return OrderRecap(orderId = orderNumber!!, cartId = cartId, cartItemsSnap = cartItemsSnap)
 }
 
-internal fun OrderResponseJson.toOrderPaymentRedirection(cartItemsSnap: List<Item>) = OrderPaymentRedirection(url = url!!, cartItemsSnap = cartItemsSnap)
+internal fun OrderResponseJson.toOrderPaymentRedirection(cartId: String, cartItemsSnap: List<Item>) = OrderPaymentRedirection(url = url!!, cartItemsSnap = cartItemsSnap, cartId = cartId)
 
 internal fun PaymentCard.toJson(): String = when (this) {
     DeliveryMethod.PaymentOption.PaymentCard.CB -> "CB"

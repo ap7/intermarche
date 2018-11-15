@@ -29,7 +29,7 @@ class PlaceOrderService(private val shoppingCartRepository: ShoppingCartReposito
                             else -> checkoutApi
                                     .placeOrder(order.toJson(snapshot.toJson()))
                                     .map { orderResponse ->
-                                        orderResponse.toOrderRecap(shoppingCartRepository.getAll().toList())
+                                        orderResponse.toOrderRecap(shoppingCartRepository.cartId, shoppingCartRepository.getAll().toList())
                                     }
                         }
                     }
@@ -44,7 +44,7 @@ class PlaceOrderService(private val shoppingCartRepository: ShoppingCartReposito
                         when (snapshot) {
                             null -> Single.error(RuntimeException("Should not happen, snapshot should be filled"))
                             else -> checkoutApi.placeOrder(order.toJson(snapshot.toJson())).map { orderResponse ->
-                                orderResponse.toOrderPaymentRedirection(shoppingCartRepository.getAll().toList())
+                                orderResponse.toOrderPaymentRedirection(shoppingCartRepository.cartId, shoppingCartRepository.getAll().toList())
                             }
                         }
                     }

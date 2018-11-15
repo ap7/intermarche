@@ -13,6 +13,7 @@ import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Completable
 import io.reactivex.Single
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
@@ -28,6 +29,12 @@ class PlaceOrderServiceTest {
     @Mock private lateinit var cartSyncer: ShoppingCartSyncer
 
     private val service by lazy { PlaceOrderService(shoppingCartRepository, checkoutApi, cartSyncer) }
+
+    @Before
+    fun setUp() {
+        given(shoppingCartRepository.getAll()).willReturn(emptyList())
+        given(shoppingCartRepository.cartId).willReturn("cartId")
+    }
 
     @Test
     fun should_get_order_recap_when_place_order() {

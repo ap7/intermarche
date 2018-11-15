@@ -26,6 +26,12 @@ interface UserShoppingCartRepository {
      */
     val snapshot: CartSnapshot?
 
+
+    /**
+     * Get the current identifier of the cart
+     */
+    val cartId: String
+
     /**
      * Obtain the item in cart with the given identifier (or null if it is absent from shoppingCart)
      */

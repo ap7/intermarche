@@ -4,6 +4,7 @@ import com.intermarche.moninter.data.cart.DaoCartEventType.CLEAR
 import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY
 import com.intermarche.moninter.data.cart.DaoCartEventType.SNAPSHOT
 import com.intermarche.moninter.data.cart.DaoCartEventType.SUBSTITUTION
+import com.intermarche.moninter.data.util.UUIDWrapper
 import com.intermarche.moninter.domain.cart.CartEvent
 import com.intermarche.moninter.domain.cart.CartEventType
 import com.intermarche.moninter.domain.cart.CartSnapshot
@@ -30,7 +31,8 @@ import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicReference
 
 class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
-                                  private val productConverter: ProductToDatabaseEntityConverter) : ShoppingCartRepository {
+                                  private val productConverter: ProductToDatabaseEntityConverter,
+                                  private val uuid: UUIDWrapper = UUIDWrapper) : ShoppingCartRepository {
 
     private val compositeDisposable = CompositeDisposable()
 
@@ -50,6 +52,10 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
 
     override val snapshot: CartSnapshot?
         get() = syncedSnapshot.get()
+
+    override val cartId: String
+        get() = dao.cartId ?: generateAndStoreUUID()
+
 
     /* *********************************************
      * Internal
@@ -239,6 +245,13 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                 }
                 .subscribe()
     }
+
+    private fun generateAndStoreUUID(): String {
+        return uuid.randomUUID().also {
+            dao.cartId = it
+        }
+    }
+
 }
 
 private fun DaoCartEvent.toItem() = SnapshotItem(productId, privateData, acceptsSubstitution, quantityDiff)

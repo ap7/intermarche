@@ -4,12 +4,10 @@ import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import androidx.appcompat.app.AlertDialog
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import com.intermarche.moninter.BuildConfig
-import com.intermarche.moninter.R
+import androidx.appcompat.app.AlertDialog
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.CANCEL
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.ERROR
@@ -31,11 +29,12 @@ import javax.inject.Inject
 class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_activity) {
 
     companion object {
-        fun createIntent(source: Activity, url: String, useCashback: Boolean = false, cartItemsSnap: List<Item>) = source.intentFor<PaymentWebViewActivity>().apply {
+        fun createIntent(source: Activity, url: String, useCashback: Boolean = false, cartItemsSnap: List<Item>, cartId: String) = source.intentFor<PaymentWebViewActivity>().apply {
             putExtra(URL_PARAM, url)
             putExtra(USE_CASHBACK_PARAM, useCashback)
 
             putExtra(CART_ITEMS_SNAP, cartItemsSnap.toJavaArrayList())
+            putExtra(CART_ID, cartId)
         }
 
         const val PAYMENT_STATUS_PARAMETER = "PAYMENT_STATUS_PARAMETER"
@@ -51,13 +50,14 @@ class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_act
 
         val url = intent.getStringExtra(URL_PARAM)
         val cartItemsSnap: ArrayList<Item> = intent.getParcelableArrayListExtra<Item>(CART_ITEMS_SNAP)
+        val cartId: String = intent.getStringExtra(CART_ID)
 
         webView.settings.javaScriptEnabled = true
         webView.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                 when {
                     request.url.isPaymentUrl() -> {
-                        viewModel.orderRecap = OrderRecap(request.url.getQueryParameter(ORDER_ID_QUERY_PARAM), cartItemsSnap.toList())
+                        viewModel.orderRecap = OrderRecap(request.url.getQueryParameter(ORDER_ID_QUERY_PARAM), cartItemsSnap.toList(), cartId)
                         tagManager.sendOrderWithPaymentConfirmed()
                         setResult(Activity.RESULT_OK, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, SUCCESS) })
                         finish()
@@ -121,3 +121,4 @@ private const val ORDER_ID_QUERY_PARAM = "NumeroCommande"
 private const val URL_PARAM = "URL"
 private const val USE_CASHBACK_PARAM = "USE_CASHBACK"
 private const val CART_ITEMS_SNAP = "CART_ITEMS_SNAP"
+private const val CART_ID = "CART_ID"

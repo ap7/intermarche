@@ -7,6 +7,7 @@ import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY
 import com.intermarche.moninter.data.cart.DaoCartEventType.SNAPSHOT
 import com.intermarche.moninter.data.cart.DaoCartEventType.SUBSTITUTION
 import com.intermarche.moninter.data.network.product.Data
+import com.intermarche.moninter.data.util.UUIDWrapper
 import com.intermarche.moninter.domain.cart.CartEvent
 import com.intermarche.moninter.domain.cart.CartEventType
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
@@ -42,11 +43,12 @@ import org.threeten.bp.ZonedDateTime
 class LocalShoppingCartRepositoryTest {
 
     private val repository: LocalShoppingCartRepository by lazy {
-        LocalShoppingCartRepository(dao, converter)
+        LocalShoppingCartRepository(dao, converter, uuid)
     }
 
     @Mock private lateinit var dao: LocalShoppingCartDao
     @Mock private lateinit var converter: ProductToDatabaseEntityConverter
+    @Mock private lateinit var uuid: UUIDWrapper
 
     val domain = Data.Domain()
     private val defaultProduct = domain.puProduct
@@ -456,5 +458,29 @@ class LocalShoppingCartRepositoryTest {
         assertThat(snapshot.syncedItems[1].productId).isEqualTo(product2.ean13)
     }
 
+    @Test
+    fun should_get_cartId_from_DAO_when_it_exists() {
+        // Given
+        given(dao.cartId).willReturn("cartId")
 
+        // When
+        val cartId = repository.cartId
+
+        // Then
+        assertThat(cartId).isEqualTo("cartId")
+    }
+
+    @Test
+    fun should_set_a_new_UUID_into_dao_when_it_is_not_present() {
+        // Given
+        given(dao.cartId).willReturn(null)
+        given(uuid.randomUUID()).willReturn("RANDOM_UUID")
+
+        // When
+        val cartId = repository.cartId
+
+        // Then
+        assertThat(cartId).isEqualTo("RANDOM_UUID")
+        verify(dao).cartId = eq("RANDOM_UUID")
+    }
 }

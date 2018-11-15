@@ -469,6 +469,19 @@ class ShoppingCartTest {
 
     }
 
+    @Test
+    fun should_get_basket_ID_from_repository_when_requested() {
+        // Given
+        given(cartRepository.cartId).willReturn("myCartId")
+
+        // When
+        val cartId = localShoppingCart.cartId
+
+        // Then
+        assertThat(cartId).isEqualTo("myCartId")
+
+    }
+
 }
 
 internal fun Product.toItem(quantity: Int = 1, acceptsSubstitution: Boolean = true, isSynced: Boolean = false, price: Double = this.computePrice(quantity)) = Item(this, quantity, acceptsSubstitution, isSynced, price)

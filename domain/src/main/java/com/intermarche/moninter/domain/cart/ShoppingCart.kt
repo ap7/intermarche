@@ -54,6 +54,9 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
     val countTotal: Int
         get() = filterItems(includeNoStock = false).map { it.quantityIncrementCount }.sum()
 
+    val cartId: String
+        get() = shoppingCartRepository.cartId
+
     fun clear() {
         shoppingCartRepository.clearBasket()
         syncer.notifyChange()

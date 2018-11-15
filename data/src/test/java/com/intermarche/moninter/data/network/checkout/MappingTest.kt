@@ -116,7 +116,7 @@ class MappingTest {
         val product = ProductData().domain.puProduct
         val cartItem = Item(product, 12, product.isSubstitutable, true)
         val items = listOf(cartItem)
-        Truth.assertThat(OrderResponseJson("orderNumber", url = null).toOrderRecap(items)).isEqualTo(OrderRecap("orderNumber", items))
+        Truth.assertThat(OrderResponseJson("orderNumber", url = null).toOrderRecap("cartId", items)).isEqualTo(OrderRecap("orderNumber", items, "cartId"))
     }
 
     @Test
@@ -124,6 +124,6 @@ class MappingTest {
         val product = ProductData().domain.puProduct
         val cartItem = Item(product, 12, product.isSubstitutable, true)
         val items = listOf(cartItem)
-        Truth.assertThat(OrderResponseJson(null, url = "uneurl").toOrderPaymentRedirection(items)).isEqualTo(OrderPaymentRedirection("uneurl", items))
+        Truth.assertThat(OrderResponseJson(null, url = "uneurl").toOrderPaymentRedirection("cartId", items)).isEqualTo(OrderPaymentRedirection("uneurl", items, "cartId"))
     }
 }

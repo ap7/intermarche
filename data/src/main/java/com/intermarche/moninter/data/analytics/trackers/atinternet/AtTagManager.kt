@@ -528,7 +528,8 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
                                       tagContext.pdvZipCode ?: "",
                                       formattedSlot),
                 cartId = cartId,
-                cartItems = cartItems
+                cartItems = cartItems,
+                categoriesById = tagContext.categoriesById
         )
 
 
@@ -561,7 +562,8 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
                     distinctProducts.toString(),
                     wasSubstitution.toAtBoolean()),
             cartId = cartId,
-            cartItems = cartItems)
+            cartItems = cartItems,
+            categoriesById = tagContext.categoriesById)
 
 
     /**

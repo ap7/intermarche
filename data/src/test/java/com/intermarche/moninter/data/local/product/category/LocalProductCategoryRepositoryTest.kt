@@ -71,6 +71,19 @@ class LocalProductCategoryRepositoryTest {
     }
 
     @Test
+    fun should_observe_categories() {
+        // Given
+        val observer = repository.observeCategories().test()
+        // When
+        repository.saveCategories("12", listOf(data.json.category4))
+        // Then
+        observer.assertNotComplete()
+                .assertNoErrors()
+                .assertValueCount(2)
+                .assertValues(listOf(), listOf(data.domain.category1, data.domain.category2, data.domain.category4))
+    }
+
+    @Test
     fun should_clear() {
         // Given
         repository.saveCategories("12", listOf(data.json.category1))

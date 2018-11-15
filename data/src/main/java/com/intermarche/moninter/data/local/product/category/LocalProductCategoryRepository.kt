@@ -32,10 +32,14 @@ class LocalProductCategoryRepository(
     }
 
     fun observeRootCategories(): Observable<List<ProductCategory>> {
-        return categoryDao.getRootCategories().map { it.map { it.toCategory() } }.toObservable()
+        return categoryDao.getRootCategories().map { categories -> categories.map { it.toCategory() } }.toObservable()
     }
 
     fun observeCategories(parent: ProductCategory): Observable<List<ProductCategory>> {
-        return categoryDao.getCategories(parent.id).map { it.map { it.toCategory() } }.toObservable()
+        return categoryDao.getCategories(parent.id).map { categories -> categories.map { it.toCategory() } }.toObservable()
+    }
+
+    fun observeCategories(): Observable<List<ProductCategory>> {
+        return categoryDao.getCategories().map { categories -> categories.map { it.toCategory() } }.toObservable()
     }
 }

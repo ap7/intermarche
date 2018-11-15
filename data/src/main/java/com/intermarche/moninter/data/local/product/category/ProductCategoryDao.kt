@@ -15,6 +15,9 @@ abstract class ProductCategoryDao {
     @Query("SELECT * FROM product_category WHERE parent_category_id = :parentCategoryId ORDER BY sequence")
     abstract fun getCategories(parentCategoryId: Int): Flowable<List<ProductCategoryEntity>>
 
+    @Query("SELECT * FROM product_category")
+    abstract fun getCategories(): Flowable<List<ProductCategoryEntity>>
+
     @Query("DELETE FROM product_category")
     abstract fun deleteAll()
 

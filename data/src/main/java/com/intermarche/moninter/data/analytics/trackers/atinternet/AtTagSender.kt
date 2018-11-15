@@ -9,6 +9,7 @@ import com.atinternet.tracker.Order
 import com.atinternet.tracker.SetConfigCallback
 import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.price
 
 class AtTagSender {
@@ -32,19 +33,30 @@ class AtTagSender {
                   deliveryMethod: String,
                   orderVarApps: List<String>,
                   cartItems: Collection<Item>,
-                  cartId: String) {
+                  cartId: String,
+                  categoriesById: Map<Int, ProductCategory>) {
 
         //Build order before create screen
         buildOrder(orderId = orderId, totalPrice = totalPrice, paymentMethod = paymentMethod, shippingFees = shippingFees, deliveryMethod = deliveryMethod, orderVarApps = orderVarApps)
 
         val screen = buildScreen(name = name, level2 = level2, screenVars = screenVars, appVars = appVars, chapter1 = chapter1, chapter2 = chapter2, chapter3 = chapter3)
-        screen.setCart(buildCart(cartId, cartItems))
+        screen.setCart(buildCart(cartId, cartItems, categoriesById))
         tracker.dispatch()
     }
 
-    fun sendCart(name: String, level2: Int, screenVars: List<String>, appVars: List<String>, eCommerceProduct: ATECommerceProduct?, chapter1: String?, chapter2: String?, chapter3: String?, cartId: String, cartItems: Collection<Item>) {
+    fun sendCart(name: String,
+                 level2: Int,
+                 screenVars: List<String>,
+                 appVars: List<String>,
+                 eCommerceProduct: ATECommerceProduct?,
+                 chapter1: String?,
+                 chapter2: String?,
+                 chapter3: String?,
+                 cartId: String,
+                 cartItems: Collection<Item>,
+                 categoriesById: Map<Int, ProductCategory>) {
         val screen = buildScreen(name = name, level2 = level2, screenVars = screenVars, appVars = appVars, eCommerceProduct = eCommerceProduct, chapter1 = chapter1, chapter2 = chapter2, chapter3 = chapter3)
-        screen.setCart(buildCart(cartId, cartItems))
+        screen.setCart(buildCart(cartId, cartItems, categoriesById))
         screen.sendView()
     }
 
@@ -112,19 +124,17 @@ class AtTagSender {
         orderVarApps.forEachIndexed { index, elt ->
             order.CustomVars().add(index + 1, elt)
         }
-
-
     }
 
-    private fun buildCart(cartId: String, items: Collection<Item>): Cart {
+    private fun buildCart(cartId: String, items: Collection<Item>, categoriesById: Map<Int, ProductCategory>): Cart {
         tracker.Cart().unset()
         val atCart = tracker.Cart().set(cartId)//CartId
 
         items.forEach { item ->
             val atProduct = atCart.Products().add("${item.product.ean13}[${item.product.label.toSlugify()}]")
-            atProduct.setCategory1("${item.product.universeId}[]")//TODO add universeName into brackets
-                    .setCategory2("${item.product.shelveId}[]")//TODO add shelveName into brackets
-                    .setCategory3("${item.product.familyId}[]")//TODO add familyName into brackets
+            atProduct.setCategory1(item.product.universeId.let { universId -> "$universId[${categoriesById[universId]?.name?.toSlugify()}]" })
+                    .setCategory2(item.product.shelveId.let { shelveId -> "$shelveId[${categoriesById[shelveId]?.name?.toSlugify()}]" })
+                    .setCategory3(item.product.familyId.let { familyId -> "$familyId[${categoriesById[familyId]?.name?.toSlugify()}]" })
                     .setQuantity(item.quantityIncrementCount)
                     .setUnitPriceTaxIncluded(item.product.price)
         }
@@ -140,8 +150,6 @@ class AtTagSender {
                 .setChapter2(chapter2)
                 .setChapter3(chapter3)
     }
-
-
 }
 
 /**

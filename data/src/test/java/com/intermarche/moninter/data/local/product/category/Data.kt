@@ -13,11 +13,13 @@ class Data {
         val category2 = ProductCategoryJson(2, "name2", "url2", 2, listOf())
         val category1 = ProductCategoryJson(1, "name1", "url1", 0, listOf(category2))
         val category3 = ProductCategoryJson(3, "name", "url3", null, null)
+        val category4 = ProductCategoryJson(4, "name4", "url4", 3, listOf(category1))
     }
 
     class Domain {
         val category1 = ProductCategory(1, "name1", "url1", 0, true)
         val category2 = ProductCategory(2, "name2", "url2", 2, false)
+        val category4 = ProductCategory(4, "name4", "url4", 3, true)
     }
 
     class Db {

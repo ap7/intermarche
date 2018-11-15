@@ -71,5 +71,18 @@ class SubmitUserVouchersInteractorTest {
         test.assertError(IllegalStateException::class.java)
     }
 
-    private fun voucher(id: String) = DownloadableVoucher(id = id, itmId = "itm_$id",label = "label", headline = null, description = null, startAvailability = now(), endAvailability = now(), amount = 12.0, uri = null, imageUrl = null, thumbnailUrl = null)
+    private fun voucher(id: String) = DownloadableVoucher(id = id,
+                                                          itmId = "itm_$id",
+                                                          label = "label",
+                                                          headline = null,
+                                                          description = null,
+                                                          startAvailability = now(),
+                                                          endAvailability = now(),
+                                                          amount = 12.0,
+                                                          uri = null,
+                                                          imageUrl = null,
+                                                          thumbnailUrl = null,
+                                                          brands = emptyList(),
+                                                          categories = emptyList()
+    )
 }

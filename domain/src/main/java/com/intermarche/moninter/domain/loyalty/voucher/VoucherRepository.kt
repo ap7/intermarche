@@ -24,9 +24,9 @@ interface VoucherRepository {
 }
 
 /**
- * Convenience class to report what vouchers are available or loaded
+ * Convenience class to report what vouchers are available or loaded, also brands and categories for filters
  */
-data class DownloadableVouchers(val available: List<DownloadableVoucher>, val loaded: List<DownloadableVoucher>)
+data class DownloadableVouchers(val available: List<DownloadableVoucher>, val loaded: List<DownloadableVoucher>, val brands: List<VoucherFilter>, val categories: List<VoucherFilter>)
 
 /**
  * Exception when a partial load happened.

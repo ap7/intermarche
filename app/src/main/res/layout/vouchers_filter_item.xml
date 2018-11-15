@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.account.loyalty.voucher.VouchersFilterItemViewModel"/>
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/min_touch"
+        android:gravity="center_vertical"
+        android:onClick="@{model::onItemClick}"
+        android:orientation="horizontal"
+        android:paddingEnd="@dimen/value_16dp"
+        android:paddingStart="@dimen/value_16dp">
+
+        <CheckBox
+            android:layout_width="@dimen/value_16dp"
+            android:layout_height="@dimen/value_16dp"
+            android:layout_marginEnd="@dimen/value_16dp"
+            android:button="@drawable/ic_check"
+            android:checked="@{model.isSelected}"
+            android:clickable="false"
+            android:contentDescription="@{model.filterName +' '+ model.itemCount}"
+            android:focusable="false"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="middle"
+            android:singleLine="true"
+            android:text="@{model.filterName}"
+            android:textColor="@color/text_strong"
+            tools:text="Sélection des mousquetaires"/>
+
+        <TextView
+            style="@style/AppTheme.TextAppearance.Legend"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="middle"
+            android:paddingLeft="@dimen/value_4dp"
+            android:singleLine="true"
+            android:text="@{model.itemCount}"
+            tools:text="(5)"/>
+
+    </LinearLayout>
+</layout>
+

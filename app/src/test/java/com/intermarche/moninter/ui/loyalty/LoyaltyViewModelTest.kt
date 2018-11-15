@@ -63,7 +63,7 @@ class LoyaltyViewModelTest {
         val account = mock<Account>()
         given(userProfile.getAccount()).willReturn(account)
         given(storeRepository.getStoreDetails(any(), any())).willReturn(Single.error(RuntimeException("Test error : mock it yourself !")))
-        given(getUserVouchersInteractor.getUserVouchers(any())).willReturn(Single.just(DownloadableVouchers(emptyList(), emptyList())))
+        given(getUserVouchersInteractor.getUserVouchers(any())).willReturn(Single.just(DownloadableVouchers(emptyList(), emptyList(), emptyList(), emptyList())))
 
         viewModel = LoyaltyViewModel(loyaltyRepository, userProfile, accountService, storeRepository, getUserVouchersInteractor)
     }
@@ -432,8 +432,9 @@ class LoyaltyViewModelTest {
         val loyaltyState = createLoyaltyState(reset = BalanceReset(1250, LocalDate.of(2018, 1, 5), LocalDate.of(2018, 1, 7)))
         given(userProfile.getAuthProfile()).willReturn(authProfile)
         given(userProfile.getAccount()).willReturn(onlineAccount)
-        given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(), eq(false))).willReturn(Single.just(loyaltyState))
-        given(getUserVouchersInteractor.getUserVouchers()).willReturn(Single.just(DownloadableVouchers(emptyList(), emptyList())))
+        given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(),
+                                                any(), eq(false))).willReturn(Single.just(loyaltyState))
+        given(getUserVouchersInteractor.getUserVouchers()).willReturn(Single.just(DownloadableVouchers(emptyList(), emptyList(), emptyList(), emptyList())))
 
         // When
         viewModel.refreshData(false)

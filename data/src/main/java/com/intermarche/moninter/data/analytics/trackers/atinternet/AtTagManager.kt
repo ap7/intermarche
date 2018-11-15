@@ -681,6 +681,16 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
     )
 
     /**
+     * Ref#292
+     */
+    fun maxVouchersDownloadedShown() = screen(
+            name="30_offres_telechargees",
+            level2 = 2,
+            chapter1 = "mat",
+            chapter2 = "offres_disponibles"
+    )
+
+    /**
      * Ref#298
      */
     fun tooManyVouchersAdded() = screen(

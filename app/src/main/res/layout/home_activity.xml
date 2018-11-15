@@ -128,23 +128,6 @@
                         <include layout="@layout/home_no_loyalty"/>
                     </androidx.cardview.widget.CardView>
 
-                    <!-- Vouchers -->
-                    <androidx.cardview.widget.CardView
-                        style="@style/AppTheme.CardView"
-                        android:visibility="gone"
-                        tools:visibility="visible"
-                        visible="@{vouchersViewModel != null}"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="@dimen/value_4dp"
-                        android:layout_marginEnd="@dimen/value_8dp"
-                        android:layout_marginStart="@dimen/value_8dp"
-                        android:layout_marginTop="@dimen/value_4dp">
-
-                        <include
-                            layout="@layout/loyalty_downloadable_vouchers"
-                            bind:model="@{vouchersViewModel}"/>
-                    </androidx.cardview.widget.CardView>
 
                     <!-- Shops -->
                     <androidx.cardview.widget.CardView
@@ -173,6 +156,24 @@
                         <include
                             android:id="@+id/home_prospectuses"
                             layout="@layout/home_prospectus"/>
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- Vouchers -->
+                    <androidx.cardview.widget.CardView
+                        style="@style/AppTheme.CardView"
+                        android:visibility="gone"
+                        tools:visibility="visible"
+                        visible="@{vouchersViewModel != null}"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="@dimen/value_4dp"
+                        android:layout_marginEnd="@dimen/value_8dp"
+                        android:layout_marginStart="@dimen/value_8dp"
+                        android:layout_marginTop="@dimen/value_4dp">
+
+                        <include
+                            layout="@layout/loyalty_downloadable_vouchers"
+                            bind:model="@{vouchersViewModel}"/>
                     </androidx.cardview.widget.CardView>
                 </LinearLayout>
             </androidx.core.widget.NestedScrollView>

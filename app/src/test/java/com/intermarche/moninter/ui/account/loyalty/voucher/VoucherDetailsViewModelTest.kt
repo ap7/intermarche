@@ -4,14 +4,12 @@ import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVoucher
 import com.intermarche.moninter.utils.PriceFormatter
-import org.junit.Assert.*
-import java.util.Currency
-import java.util.Locale
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.junit.MockitoJUnitRunner
 import org.threeten.bp.ZonedDateTime
+import java.util.Locale
 
 @RunWith(MockitoJUnitRunner::class)
 class VoucherDetailsViewModelTest {
@@ -53,7 +51,10 @@ class VoucherDetailsViewModelTest {
                 headline = "headline",
                 imageUrl = "imageUrl",
                 thumbnailUrl = thumbnailUrl,
-                uri = "uri"
+                uri = "uri",
+                brands = listOf("1", "2"),
+                categories = listOf("3", "4")
+
         )
     }
 }

@@ -17,7 +17,20 @@ interface VoucherApi {
 
     @POST("api/offers/load")
     fun submitUserVouchers(@Body request: VoucherSubmitRequestJson): Single<VoucherSubmitResponseJson>
+
+    @POST("api/brands")
+    fun getBrands(): Single<List<VoucherFilterJson>>
+
+    @POST("api/categories")
+    fun getCategories(): Single<List<VoucherFilterJson>>
 }
+
+class VoucherFilterJson(
+        @SerializedName("id") val id: String,
+        @SerializedName("name") val name: String,
+        @SerializedName("count_offers") val countOffers: Int
+)
+
 
 data class VoucherOrderRequestJson(
         @SerializedName("fsc") val cryptedLoyaltyId: String,
@@ -53,13 +66,13 @@ data class VoucherJson(
         @SerializedName("created") val created: Long,
         @SerializedName("updated") val updated: Long?,
         @SerializedName("brand_id") val brandId: Long?,
-        @SerializedName("brands") val brands: List<Long>?,
-        @SerializedName("categories") val categories: List<Long>?,
+        @SerializedName("brands") val brands: List<String>?,
+        @SerializedName("categories") val categories: List<String>?,
         @SerializedName("prints") val prints: Long?,
         @SerializedName("prints_cap") val printsCap: Long?
 )
 
-data class VoucherSubmitResponseJson (
+data class VoucherSubmitResponseJson(
         @SerializedName("already_loaded") val alreadyLoaded: List<String>?,
         @SerializedName("loaded") val loaded: List<String>?,
         @SerializedName("failed") val failed: List<String>?,

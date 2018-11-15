@@ -85,6 +85,7 @@ import com.intermarche.moninter.domain.feedback.FeedbackManager
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVoucher
+import com.intermarche.moninter.domain.loyalty.voucher.VoucherFilter
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherRepository
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
@@ -372,6 +373,13 @@ class DataModule {
 
     @Provides
     @Singleton
+    fun provideVoucherFiltersCache(gson: Gson, diskLruCache: DiskLruCache): Cache<Array<VoucherFilter>> {
+        return LRUPersistentCache(gson, Array<VoucherFilter>::class.java, diskLruCache, TTL.expiringTomorrow())
+    }
+
+
+    @Provides
+    @Singleton
     fun provideCatalinaEncrypter(urlEnvConfig: UrlEnvConfig): CatalinaEncrypter {
         return CatalinaEncrypter(urlEnvConfig.catalinaKey)
     }
@@ -381,8 +389,13 @@ class DataModule {
     fun provideVoucherRepository(voucherApi: VoucherApi,
                                  voucherCache: Cache<Array<DownloadableVoucher>>,
                                  voucherStatusCache: Cache<UserVouchersStatus>,
+                                 voucherBrandsCache: Cache<Array<VoucherFilter>>,
                                  catalinaEncrypter: CatalinaEncrypter): VoucherRepository {
-        return NetworkVoucherRepository(voucherApi, voucherCache, voucherStatusCache, catalinaEncrypter)
+        return NetworkVoucherRepository(voucherApi = voucherApi,
+                                        voucherCache = voucherCache,
+                                        voucherStatusCache = voucherStatusCache,
+                                        voucherFiltersCache = voucherBrandsCache,
+                                        catalinaEncrypter = catalinaEncrypter)
     }
 
 

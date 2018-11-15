@@ -11,6 +11,8 @@ import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.VouchersActivityBinding
 import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVoucher
 import com.intermarche.moninter.domain.loyalty.voucher.PartialLoadException
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.loyalty.voucher.UserVouchersViewModel.UserVouchersListener
@@ -21,8 +23,10 @@ import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.unsafeLazy
+import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import kotlinx.android.synthetic.main.vouchers_activity.*
+import java.util.concurrent.TimeUnit.SECONDS
 import javax.inject.Inject
 
 class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity), UserVouchersListener {
@@ -37,6 +41,8 @@ class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity), U
 
         private const val TAG_AVAILABLE_VOUCHERS = "TAG_AVAILABLE_VOUCHERS"
         private const val TAG_LOADED_VOUCHERS = "TAG_LOADED_VOUCHERS"
+        private const val TAG_VOUCHERS_FILTERS = "TAG_VOUCHERS_FILTERS"
+        private const val TAG_VOUCHERS_FILTERS_LIST = "TAG_VOUCHERS_FILTERS_LIST"
 
         private const val TAB_AVAILABLE_POSITION = 0
         private const val TAB_LOADED_POSITION = 1
@@ -58,14 +64,15 @@ class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity), U
         injector.appComponent().inject(this)
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        viewModel = getViewModel { userVouchersViewModelFactory.supply() }
 
         if (savedInstanceState == null) {
             showAvailableFragment()
+            showFilterFragment()
         }
 
         manageTabsChange()
 
-        viewModel = getViewModel { userVouchersViewModelFactory.supply() }
         val binding by bind<VouchersActivityBinding>(R.id.vouchers_activity)
         binding.model = viewModel
         if (intent.getBooleanExtra(EXTRA_SHOW_LOADED_VOUCHERS, false)) {
@@ -81,6 +88,12 @@ class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity), U
 
     private val loadedVouchersFragment by unsafeLazy {
         supportFragmentManager.findFragmentByTag(TAG_LOADED_VOUCHERS) ?: LoadedVouchersFragment.newInstance()
+    }
+    private val filtersFragment by unsafeLazy {
+        supportFragmentManager.findFragmentByTag(TAG_VOUCHERS_FILTERS) ?: VouchersFiltersFragment.newInstance()
+    }
+    private val filtersListFragment by unsafeLazy {
+        supportFragmentManager.findFragmentByTag(TAG_VOUCHERS_FILTERS_LIST) ?: VouchersFiltersListFragment.newInstance()
     }
 
     override fun onStart() {
@@ -131,9 +144,34 @@ class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity), U
                 .beginTransaction()
                 .replace(R.id.fragment_placeholder, availableVouchersFragment, TAG_AVAILABLE_VOUCHERS)
                 .commit()
-        tagManager.sendAvailableVouchersShown()
+
+        //Wait for 1sec to send tag, for view model to get vouchers from repository
+        compositeDisposable += Observable.timer(1L, SECONDS)
+                .subscribeOn(ItmSchedulers.computation())
+                .subscribe {
+                    tagManager.sendAvailableVouchersShown(viewModel.loadedCountViewModel.full)
+                }
     }
 
+    /**
+     * Filters shown on drawerLayout
+     */
+
+    private fun showFilterFragment() {
+        if (supportFragmentManager.findFragmentByTag(TAG_VOUCHERS_FILTERS)?.isVisible == true) return
+        supportFragmentManager
+                .beginTransaction()
+                .replace(R.id.fragment_filter, filtersFragment, TAG_VOUCHERS_FILTERS)
+                .commit()
+    }
+
+    private fun showFilterListFragment() {
+        if (supportFragmentManager.findFragmentByTag(TAG_VOUCHERS_FILTERS_LIST)?.isVisible == true) return
+        supportFragmentManager
+                .beginTransaction()
+                .replace(R.id.fragment_filter, filtersListFragment, TAG_VOUCHERS_FILTERS_LIST)
+                .commit()
+    }
 
     private fun gotoLoaded() {
         val loadedTab = voucher_tabs.getTabAt(TAB_LOADED_POSITION)!!
@@ -216,4 +254,13 @@ class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity), U
     override fun onVoucherSelected() {
         tagManager.sendAddOneVoucher()
     }
+
+    override fun onChangeFilterView(showMainFilterView: Boolean) {
+        if (showMainFilterView || supportFragmentManager.findFragmentByTag(TAG_VOUCHERS_FILTERS_LIST)?.isVisible == true)
+            showFilterFragment()
+        else
+            showFilterListFragment()
+    }
+
+
 }

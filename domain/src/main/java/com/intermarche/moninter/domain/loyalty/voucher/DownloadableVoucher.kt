@@ -15,4 +15,6 @@ data class DownloadableVoucher(val id: String,
                                val amount: Double,
                                val uri: String?,
                                val imageUrl: String?,
-                               val thumbnailUrl: String?) : Parcelable
+                               val thumbnailUrl: String?,
+                               val brands: List<String>,
+                               val categories: List<String>) : Parcelable

@@ -58,7 +58,7 @@ class GetUserVouchersInteractorTest {
     @Test
     fun should_invoke_repository_when_parameters_are_present_in_profile() {
         // Given
-        val vouchers = DownloadableVouchers(emptyList(), emptyList())
+        val vouchers = DownloadableVouchers(emptyList(), emptyList(), emptyList(), emptyList())
 
         given(userProfile.getAccount())
                 .willReturn(Data.partAccount.copy(loyaltyCard = LoyaltyCard("12345", "storeId")))

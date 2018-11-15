@@ -1083,6 +1083,18 @@ VOTRE CARTE</item>
     <string name="voucher_preloaded_warning_ignore">Ne pas charger et sortir</string>
     <string name="voucher_preloaded_count">(+%1$d)</string>
 
+    <string name="voucher_filters_filter">Filtrer par</string>
+    <string name="voucher_filters_brands">Marque</string>
+    <string name="voucher_filters_categories">Catégorie</string>
+    <string name="voucher_filters_delete_all">Tout effacer</string>
+    <string name="voucher_filters_delete">Effacer</string>
+    <plurals name="voucher_filters_validate_button">
+        <item quantity="zero">Pas d\'offre</item>
+        <item quantity="one">Voir l\'offre</item>
+        <item quantity="other">Voir les %1$d offres</item>
+    </plurals>
+
+
     <string name="loyalty_vouchers_title">Mes offres personnalisées</string>
     <string name="loyalty_vouchers_first_use_info">choisissez vos offres personnalisées et profitez-en automatiquement en ligne ou en magasin</string>
     <string name="loyalty_vouchers_see_offers_cta">Voir les offres</string>

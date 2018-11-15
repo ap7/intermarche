@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.account.loyalty.voucher.VoucherCountAvailableAndFiltersViewModel"/>
+    </data>
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/white">
+
+
+        <!-- Header -->
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/voucher_filters_list_toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:theme="@style/AppTheme.Panel"
+            titleRes="@{model.titleTextRes}"
+            menuBinding="@{model.filterMenuBinding}"
+            navigationIconId="@{model.backIcon}"
+            navigationListener="@{() -> model.backToMainFragment()}"
+            tools:title="@string/store_locator_filters_header_title"
+            />
+
+        <!-- List -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/voucher_filters_list"
+            autobind="@{model.loadedFilters}"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            itemDecoration="@{model.getItemDecoration(context)}"
+            android:dividerHeight="@dimen/value_4dp"
+            app:layout_constraintTop_toBottomOf="@+id/voucher_filters_list_toolbar"
+            app:layout_constraintBottom_toTopOf="@+id/voucher_filters_submit"
+            />
+
+        <!-- Submit -->
+        <Button
+            android:id="@+id/voucher_filters_submit"
+            style="@style/AppTheme.Button.Flattened"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            textRes="@{model.validateButtonTextRes}"
+            textArgs="@{model.validateButtonTextArg}"
+            isPlural="@{model.validateButtonTextIsPlural}"
+            android:onClick="@{()-> model.closeDrawer()}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

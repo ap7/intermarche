@@ -18,6 +18,7 @@ import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVouchers
 import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
 import com.intermarche.moninter.domain.loyalty.voucher.PartialLoadException
 import com.intermarche.moninter.domain.loyalty.voucher.SubmitUserVouchersInteractor
+import com.intermarche.moninter.domain.loyalty.voucher.VoucherFilteringRules
 import com.intermarche.moninter.domain.loyalty.voucher.isFull
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
@@ -42,7 +43,9 @@ import timber.log.Timber
  * count remaining, amounts, loaded VS available, etc...) => avoid all inconsistency because the model is a
  * unit-tested singleton.
  */
-class UserVouchersViewModel(private val userVouchersInteractor: GetUserVouchersInteractor, private val submitVouchersInteractor: SubmitUserVouchersInteractor) : ViewModel(), LifecycleObserver {
+class UserVouchersViewModel(private val userVouchersInteractor: GetUserVouchersInteractor,
+                            private val voucherFilteringRules: VoucherFilteringRules,
+                            private val submitVouchersInteractor: SubmitUserVouchersInteractor) : ViewModel(), LifecycleObserver {
     private val compositeDisposable = CompositeDisposable()
 
     /* ****************************************
@@ -53,6 +56,7 @@ class UserVouchersViewModel(private val userVouchersInteractor: GetUserVouchersI
      */
     val availableContents = ObservableArrayList<AutobindedViewModel>()
     val hasAvailableContents = ObservableBoolean(false)
+
 
     fun getAvailableLayoutManager(context: Context) = GridLayoutManager(context, 2).apply {
         spanSizeLookup = object : SpanSizeLookup() {
@@ -73,7 +77,12 @@ class UserVouchersViewModel(private val userVouchersInteractor: GetUserVouchersI
     /**
      * Header : how many items are available + manage filters
      */
-    val availableAndFiltersViewModel = VoucherCountAvailableAndFiltersViewModel()
+    val availableAndFiltersViewModel = VoucherCountAvailableAndFiltersViewModel(voucherFilterRules = voucherFilteringRules,
+                                                                                onFilterButtonClick = ::onFilterClick,
+                                                                                onOpenFilterClick = ::onOpenFilterClick,
+                                                                                onNewFilterSelected = ::updateAvailableContent,
+                                                                                onBackClick = ::onBackClick)
+
 
     /**
      * Contents of the list in "Loaded" tab
@@ -148,6 +157,7 @@ class UserVouchersViewModel(private val userVouchersInteractor: GetUserVouchersI
         fun onLoadError(throwable: Throwable)
         fun onTooManyOffersSelected()
         fun onVoucherSelected()
+        fun onChangeFilterView(showMainFilterView: Boolean = false)
     }
 
 
@@ -172,33 +182,36 @@ class UserVouchersViewModel(private val userVouchersInteractor: GetUserVouchersI
     private fun showVouchers(vouchers: DownloadableVouchers) {
         fillAvailableVouchers(vouchers)
         fillLoadedVouchers(vouchers)
-
+        fillFilters(vouchers)
         errorState.set(null)
     }
+
+    private fun fillFilters(vouchers: DownloadableVouchers) {
+        availableAndFiltersViewModel.setFilters(brands = vouchers.brands, categories = vouchers.categories)
+    }
+
 
     private fun fillAvailableVouchers(vouchers: DownloadableVouchers) {
         availableContents.clear()
 
-        val preloaded = loadedCountViewModel.getPreloaded()
         loadedCountViewModel.loaded = vouchers.loaded
         availableAndFiltersViewModel.available = if (vouchers.isFull) emptyList() else vouchers.available
 
         when {
             vouchers.available.isEmpty() -> availableContents.add(EmptyStateViewModel(titleRes = string.voucher_none_available_title))
-            vouchers.isFull -> availableContents.add(
-                    EmptyStateViewModel(
-                            titleRes = R.string.voucher_max_loaded_reached_title,
-                            infoRes = R.string.voucher_max_loaded_reached_desc,
-                            imageRes = R.drawable.img_thumb_up)
-            )
-            else -> availableContents.addAll(
-                    vouchers.available.map {
-                        VoucherAvailableItemViewModel(it, true, ::onItemSelectChanged, ::onItemClickListener).apply {
+            vouchers.isFull -> {
+                availableContents.add(
+                        EmptyStateViewModel(
+                                titleRes = R.string.voucher_max_loaded_reached_title,
+                                infoRes = R.string.voucher_max_loaded_reached_desc,
+                                imageRes = R.drawable.img_thumb_up)
+                )
 
-                            selected = preloaded.contains(it)
-                        }
-                    }
-            )
+            }
+            else -> {
+                availableAndFiltersViewModel.allVouchers = if (vouchers.isFull) emptyList() else vouchers.available
+                updateAvailableContent()
+            }
         }
         hasAvailableContents.set(true)
     }
@@ -242,6 +255,38 @@ class UserVouchersViewModel(private val userVouchersInteractor: GetUserVouchersI
         listener?.onShowDetails(voucher, voucherItemView)
     }
 
+    private fun onFilterClick() {
+        listener?.onChangeFilterView(true)
+        availableAndFiltersViewModel.isDrawerOpen.set(true)
+    }
+
+
+    private fun onOpenFilterClick() {
+        listener?.onChangeFilterView()
+    }
+
+
+    private fun onBackClick() {
+        listener?.onChangeFilterView()
+    }
+
+
+    private fun updateAvailableContent() {
+        val preloaded = loadedCountViewModel.getPreloaded()
+        availableContents.clear()
+        val contentsWithFilter = voucherFilteringRules.filter(availableAndFiltersViewModel.allVouchers, availableAndFiltersViewModel.addedFiltersList)
+        availableContents.addAll(
+                contentsWithFilter.map {
+                    VoucherAvailableItemViewModel(it, true, ::onItemSelectChanged, ::onItemClickListener).apply {
+                        selected = preloaded.contains(it)
+                    }
+                }
+
+        )
+        availableAndFiltersViewModel.available = contentsWithFilter.toList()
+
+    }
+
     private fun onError(throwable: Throwable, wasForcing: Boolean) {
         Timber.e(throwable)
         errorState.set(
@@ -265,6 +310,6 @@ class UserVouchersViewModel(private val userVouchersInteractor: GetUserVouchersI
 }
 
 
-class UserVouchersViewModelFactory(private val getUserVouchersInteractor: GetUserVouchersInteractor, private val submitUserVouchersInteractor: SubmitUserVouchersInteractor) {
-    fun supply() = UserVouchersViewModel(getUserVouchersInteractor, submitUserVouchersInteractor)
+class UserVouchersViewModelFactory(private val getUserVouchersInteractor: GetUserVouchersInteractor, private val voucherFilteringRules: VoucherFilteringRules, private val submitUserVouchersInteractor: SubmitUserVouchersInteractor) {
+    fun supply() = UserVouchersViewModel(getUserVouchersInteractor, voucherFilteringRules, submitUserVouchersInteractor)
 }

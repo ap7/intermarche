@@ -82,7 +82,7 @@ class HomeViewModelTest {
         storeData = storeData()
         orderData = orderData()
         shoppingCart = mock()
-        given(getVouchersInteractor.getUserVouchers(any())).willReturn(Single.just(DownloadableVouchers(emptyList(), emptyList())))
+        given(getVouchersInteractor.getUserVouchers(any())).willReturn(Single.just(DownloadableVouchers(emptyList(), emptyList(), emptyList(), emptyList())))
         viewModel = HomeViewModel(shoppingCart,
                                   userProfile,
                                   storesManager,

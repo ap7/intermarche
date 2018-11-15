@@ -610,8 +610,14 @@ class TagManager(private val tagLooper: TagLooper,
         }
     }
 
-    fun sendAvailableVouchersShown() {
-        withAT { availableVouchersShown() }
+    fun sendAvailableVouchersShown(isFull: Boolean) {
+        withAT {
+            if (isFull) {
+                maxVouchersDownloadedShown()
+            } else {
+                availableVouchersShown()
+            }
+        }
     }
 
     fun sendVoucherDetailsShown() {

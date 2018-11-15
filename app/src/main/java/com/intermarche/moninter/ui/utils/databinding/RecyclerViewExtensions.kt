@@ -68,8 +68,9 @@ fun autobind(recycler: RecyclerView,
 }
 
 @BindingAdapter("itemDecoration")
-fun setItemDecoration(recycler: RecyclerView, itemsDecoration: Collection<ItemDecoration>) {
-    itemsDecoration.onEach { recycler.addItemDecoration(it) }
+fun setItemDecoration(recycler: RecyclerView, oldItemsDecoration: Collection<ItemDecoration>?, itemsDecoration: Collection<ItemDecoration>?) {
+    oldItemsDecoration?.forEach { recycler.removeItemDecoration(it) }
+    itemsDecoration?.forEach { recycler.addItemDecoration(it) }
 }
 
 private fun onScroll(recycler: RecyclerView, firstPosition: Int?, lastPosition: Int?, firstPositionChangedEvent: InverseBindingListener?, lastPositionChangedEvent: InverseBindingListener?) {

@@ -1,18 +1,18 @@
 package com.intermarche.moninter.ui.store
 
-import com.google.android.material.navigation.NavigationView
-import androidx.drawerlayout.widget.DrawerLayout
-import android.view.Gravity
 import android.widget.CheckBox
 import android.widget.CompoundButton
 import android.widget.TextView
+import androidx.core.view.GravityCompat
+import androidx.drawerlayout.widget.DrawerLayout
+import com.google.android.material.navigation.NavigationView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService.DELIVERY
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService.DRIVE
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService.DRIVE24
-import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService.PICKUP
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService.FUEL
+import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService.PICKUP
 
 class FilterDrawerManager(private val filterDrawer: DrawerLayout) {
 
@@ -62,7 +62,7 @@ class FilterDrawerManager(private val filterDrawer: DrawerLayout) {
         }
     }
 
-    fun resetFilters(){
+    fun resetFilters() {
         invokeListener = false
         driveCheckBox.isChecked = false
         drivePedestrianCheckBox.isChecked = false
@@ -73,13 +73,13 @@ class FilterDrawerManager(private val filterDrawer: DrawerLayout) {
         invokeListener = true
     }
 
-    fun isDrawerOpen() = filterDrawer.isDrawerOpen(Gravity.END)
+    fun isDrawerOpen() = filterDrawer.isDrawerOpen(GravityCompat.END)
     fun closeDrawer() {
-        filterDrawer.closeDrawer(Gravity.END)
+        filterDrawer.closeDrawer(GravityCompat.END)
     }
 
     fun openDrawer() {
-        filterDrawer.openDrawer(Gravity.END)
+        filterDrawer.openDrawer(GravityCompat.END)
     }
 
     private fun initListeners(listener: CompoundButton.OnCheckedChangeListener) {

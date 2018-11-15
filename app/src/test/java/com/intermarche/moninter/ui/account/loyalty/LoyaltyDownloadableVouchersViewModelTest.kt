@@ -43,7 +43,7 @@ class LoyaltyDownloadableVouchersViewModelTest {
     @Test
     fun should_show_empty_data_when_load_succeeded_with_empty_contents() {
         // Given
-        given(getUserVouchersInteractor.getUserVouchers(any())).willReturn(Single.just(DownloadableVouchers(emptyList(), emptyList())))
+        given(getUserVouchersInteractor.getUserVouchers(any())).willReturn(Single.just(DownloadableVouchers(emptyList(), emptyList(), emptyList(), emptyList())))
 
         // When
         viewModel.load(true)

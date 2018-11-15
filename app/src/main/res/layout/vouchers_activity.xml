@@ -10,78 +10,94 @@
             type="com.intermarche.moninter.ui.account.loyalty.voucher.UserVouchersViewModel"/>
     </data>
 
-    <androidx.coordinatorlayout.widget.CoordinatorLayout
+    <androidx.drawerlayout.widget.DrawerLayout
         android:id="@+id/vouchers_activity"
+        isOpen="@={model.availableAndFiltersViewModel.isDrawerOpen}"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <com.google.android.material.appbar.AppBarLayout
+        <androidx.coordinatorlayout.widget.CoordinatorLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="match_parent">
 
-            <androidx.appcompat.widget.Toolbar
-                android:id="@id/toolbar"
+            <com.google.android.material.appbar.AppBarLayout
                 android:layout_width="match_parent"
-                android:layout_height="?android:attr/actionBarSize"
-                android:transitionName="@string/shared_elt_toolbar"
-                android:elevation="0dp"
-                app:layout_scrollFlags="scroll|enterAlways|snap"/>
+                android:layout_height="wrap_content">
 
-            <com.google.android.material.tabs.TabLayout
-                android:id="@+id/voucher_tabs"
-                style="@style/AppTheme.TabLayout"
+                <androidx.appcompat.widget.Toolbar
+                    android:id="@id/toolbar"
+                    android:layout_width="match_parent"
+                    android:layout_height="?android:attr/actionBarSize"
+                    android:elevation="0dp"
+                    android:transitionName="@string/shared_elt_toolbar"
+                    app:layout_scrollFlags="scroll|enterAlways|snap"/>
+
+                <com.google.android.material.tabs.TabLayout
+                    android:id="@+id/voucher_tabs"
+                    style="@style/AppTheme.TabLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:layout_scrollFlags="scroll|enterAlways|snap">
+
+                    <com.google.android.material.tabs.TabItem
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/voucher_tab_available_offers"/>
+
+                    <com.google.android.material.tabs.TabItem
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/voucher_tab_loaded_offers"/>
+                </com.google.android.material.tabs.TabLayout>
+
+            </com.google.android.material.appbar.AppBarLayout>
+
+            <!-- Error state -->
+            <include
+                layout="@layout/commons_empty_state"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:layout_scrollFlags="scroll|enterAlways|snap">
-
-                <com.google.android.material.tabs.TabItem
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/voucher_tab_available_offers"/>
-
-                <com.google.android.material.tabs.TabItem
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/voucher_tab_loaded_offers"/>
-            </com.google.android.material.tabs.TabLayout>
-
-        </com.google.android.material.appbar.AppBarLayout>
-
-        <!-- Error state -->
-        <include
-            layout="@layout/commons_empty_state"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            bind:model="@{model.errorState}"
-            />
-
-        <!-- Swipe refresh (with embedded loader) -->
-        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
-            visible="@{model.errorState == null}"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            refreshing="@{model.isLoading}"
-            onRefreshListener="@{() -> model.refreshData(true)}"
-            app:layout_behavior="com.intermarche.moninter.ui.utils.behavior.ScrollingWithFooterBehavior">
-
-            <!-- Fragment placeholder -->
-            <FrameLayout
-                android:id="@+id/fragment_placeholder"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                bind:model="@{model.errorState}"
                 />
 
-        </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+            <!-- Swipe refresh (with embedded loader) -->
+            <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+                onRefreshListener="@{() -> model.refreshData(true)}"
+                refreshing="@{model.isLoading}"
+                visible="@{model.errorState == null}"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:layout_behavior="com.intermarche.moninter.ui.utils.behavior.ScrollingWithFooterBehavior">
 
-        <!-- Loader overlay, to prevent user interactions when loading -->
+                <!-- Fragment placeholder -->
+                <FrameLayout
+                    android:id="@+id/fragment_placeholder"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    />
+
+            </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+
+            <!-- Loader overlay, to prevent user interactions when loading -->
+            <FrameLayout
+                blockTouchEvents="@{true}"
+                visible="@{model.isLoading}"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/semi_transparent_shadow"
+                android:touchscreenBlocksFocus="true"/>
+
+        </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+
         <FrameLayout
-            visible="@{model.isLoading}"
-            android:touchscreenBlocksFocus="true"
+            android:id="@+id/fragment_filter"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            blockTouchEvents="@{true}"
-            android:background="@color/semi_transparent_shadow"/>
+            android:layout_gravity="end"
+            />
 
-    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+    </androidx.drawerlayout.widget.DrawerLayout>
 </layout>

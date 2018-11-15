@@ -10,6 +10,8 @@ import com.intermarche.moninter.ui.account.loyalty.voucher.AvailableVouchersFrag
 import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
 import com.intermarche.moninter.ui.account.loyalty.voucher.LoadedVouchersFragment
 import com.intermarche.moninter.ui.account.loyalty.voucher.VoucherDetailsActivity
+import com.intermarche.moninter.ui.account.loyalty.voucher.VouchersFiltersFragment
+import com.intermarche.moninter.ui.account.loyalty.voucher.VouchersFiltersListFragment
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountNotConnectedFragment
 import com.intermarche.moninter.ui.account.management.AccountBetaActivity
@@ -115,6 +117,8 @@ interface AppComponent {
     fun inject(fragment: ChooseBetweenStoresDialogFragment)
     fun inject(fragment: AvailableVouchersFragment)
     fun inject(fragment: LoadedVouchersFragment)
+    fun inject(fragment: VouchersFiltersFragment)
+    fun inject(fragment: VouchersFiltersListFragment)
     fun inject(activity: DownloadableVouchersActivity)
     fun inject(activity: VoucherDetailsActivity)
     fun inject(substitutionActivity: SubstitutionActivity)

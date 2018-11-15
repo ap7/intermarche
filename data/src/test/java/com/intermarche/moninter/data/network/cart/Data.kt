@@ -81,7 +81,8 @@ class Data {
                             isCollectorPartners = false,
                             collectorPoint = 0),
                     quantity = 4,
-                    acceptsSubstitution = true
+                    acceptsSubstitution = true,
+                    price = 3.16
             )
         }
 
@@ -116,7 +117,8 @@ class Data {
                             isCollectorPartners = false,
                             collectorPoint = 0),
                     quantity = 1,
-                    acceptsSubstitution = true)
+                    acceptsSubstitution = true,
+                    price = 2.0)
         }
 
         val requestShoppingCart1 by lazy {

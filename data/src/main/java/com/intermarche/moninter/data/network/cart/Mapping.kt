@@ -1,11 +1,13 @@
 package com.intermarche.moninter.data.network.cart
 
+import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponseJson.ShoppingCartJson.ItemJson
 import com.intermarche.moninter.data.network.product.toProduct
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.computePrice
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 
@@ -40,10 +42,23 @@ internal fun ZonedDateTime.toJson(): String = format(DateTimeFormatter.ISO_OFFSE
 // SynchronizedItems
 internal fun ShoppingCartSynchronizeResponseJson.ShoppingCartJson.toSynchronizedItems() = SynchronizedItems.FilledSynchronizedItems(
         lastSynchronizedDateTime = lastSynchronizedDate,
-        items = products.map { Item(it.product.toProduct(), it.quantity, it.acceptsSubstitution, true) },
+        items = products.map { it.toItem() },
         totalLoyaltyCardBenefit = if (valorization?.totalLoyaltyCardBenefitStatus == VALORIZATION_STATUS_SUCCESS) valorization.totalLoyaltyCardBenefit else null,
         totalDiscount = if (valorization?.totalDiscountStatus == VALORIZATION_STATUS_SUCCESS) valorization.totalDiscount else null,
         acceptsSubstitution = acceptsSubstitution ?: true,
         amount = totalPrice ?: 0.0)
+
+private fun ItemJson.toItem(): Item {
+    return product.toProduct().let { domainProduct ->
+        Item(
+                product = domainProduct,
+                quantityIncrementCount = quantity,
+                acceptsSubstitution = acceptsSubstitution,
+                isSynced = true,
+                price = this.price ?: domainProduct.computePrice(quantity)
+        )
+    }
+
+}
 
 private const val VALORIZATION_STATUS_SUCCESS = "SUCCESS"

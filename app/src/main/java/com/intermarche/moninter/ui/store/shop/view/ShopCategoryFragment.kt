@@ -54,6 +54,7 @@ class ShopCategoryFragment : Fragment(), ProductListViewManager.Callbacks {
 
     private val disposables = CompositeDisposable()
 
+    private val lastFilledFilterData = BehaviorSubject.create<State<Pair<List<UiFilterGroup>, Int>>>()
     private val filterData = BehaviorSubject.create<State<Pair<List<UiFilterGroup>, Int>>>()
 
     private lateinit var parentShop: Shop
@@ -113,7 +114,10 @@ class ShopCategoryFragment : Fragment(), ProductListViewManager.Callbacks {
                     filterData.onNext(state.map { products -> Pair(products.filters, products.totalProductCount) })
                     when {
                         state.loading -> onLoading()
-                        state.success -> onSuccess(state.asSuccess().data)
+                        state.success -> {
+                            lastFilledFilterData.onNext(state.map { products -> Pair(products.filters, products.totalProductCount) })
+                            onSuccess(state.asSuccess().data)
+                        }
                         state.error -> onError(state.asError().throwable)
                     }
                 }
@@ -136,7 +140,8 @@ class ShopCategoryFragment : Fragment(), ProductListViewManager.Callbacks {
         productListViewManager.setData(totalItemCount = productListResult.totalProductCount,
                                        filterCount = productListResult.filters.size,
                                        selectedFilters = productListResult.filters.toSelectedFilters(),
-                                       items = productListResult.products)
+                                       items = productListResult.products,
+                                       lastPageIndex = productListResult.lastPageIndex)
     }
 
     private fun onLoading() {
@@ -169,7 +174,7 @@ class ShopCategoryFragment : Fragment(), ProductListViewManager.Callbacks {
     }
 
     override fun onFilterClick() {
-        delegate!!.showFilters(filterData)
+        delegate!!.showFilters(lastFilledFilterData)
     }
 
     override fun onNextPageRequested() {

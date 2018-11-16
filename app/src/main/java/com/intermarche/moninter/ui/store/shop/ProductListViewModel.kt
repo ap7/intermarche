@@ -44,9 +44,9 @@ class ProductListViewModel(private val productsByCategoryUseCase: GetProductsByC
 
     private val queryParams = BehaviorRelay.createDefault<QueryParams>(QueryParams.INVALID).also { queryRelay ->
         queryRelay.filter { it.isValid }
-                .map { Pair(it, it.toQuery()) }
-                .switchMap { (queryParams, query) ->
-                    productsByCategoryUseCase.execute(queryParams.shop!!, query)
+                .map { it.toQuery() }
+                .switchMap { query ->
+                    productsByCategoryUseCase.execute(query)
                             .toObservable()
                             .subscribeOn(ItmSchedulers.io())
                             .map { lastProductList.addPage(it, exceptionReporter) }

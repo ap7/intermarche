@@ -47,7 +47,8 @@
         ]
       },
       "quantity": 4,
-      "accepteSubstitution": true
+      "accepteSubstitution": true,
+      "montant": 3.16
     },
     {
       "product": {
@@ -95,7 +96,8 @@
         ]
       },
       "quantity": 1,
-      "accepteSubstitution": true
+      "accepteSubstitution": true,
+      "montant":2.0
     }
   ],
   "valorisation": {

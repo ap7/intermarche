@@ -3,11 +3,13 @@ package com.intermarche.moninter.data.network.cart
 import com.intermarche.moninter.data.network.HttpApiFactory
 import com.intermarche.moninter.data.network.product.search.ProductSearchApiTest
 import com.intermarche.moninter.data.utils.MockServer
+import com.intermarche.moninter.utils.check
 import io.reactivex.observers.TestObserver
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.RecordedRequest
 import okio.Buffer
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
 import org.skyscreamer.jsonassert.JSONAssert
@@ -44,7 +46,9 @@ class ShoppingCartApiTest {
                                                            valorize = true)).subscribe(observer)
         // Then
         observer.assertValueCount(1)
-        observer.assertValue { response -> response == data.json.responseCart1 }
+        observer.check(0) {
+            assertEquals(data.json.responseCart1, it)
+        }
         observer.assertComplete()
     }
 

@@ -120,11 +120,13 @@ class SearchViewManager(rootView: View,
     fun setData(totalItemCount: Int,
                 filterCount: Int,
                 selectedFilters: List<Query.Filter>,
-                items: List<ProductCellLayout.Model>) {
+                items: List<ProductCellLayout.Model>,
+                lastPageIndex: Int) {
         productListViewManager.setData(totalItemCount = totalItemCount,
                                        filterCount = filterCount,
                                        selectedFilters = selectedFilters,
-                                       items = items)
+                                       items = items,
+                                       lastPageIndex = lastPageIndex)
     }
 
     fun onLoading() = productListViewManager.onLoading()

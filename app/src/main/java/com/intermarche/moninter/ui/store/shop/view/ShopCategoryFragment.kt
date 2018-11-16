@@ -140,7 +140,8 @@ class ShopCategoryFragment : Fragment(), ProductListViewManager.Callbacks {
         productListViewManager.setData(totalItemCount = productListResult.totalProductCount,
                                        filterCount = productListResult.filters.size,
                                        selectedFilters = productListResult.filters.toSelectedFilters(),
-                                       items = productListResult.products)
+                                       items = productListResult.products,
+                                       lastPageIndex = productListResult.lastPageIndex)
     }
 
     private fun onLoading() {

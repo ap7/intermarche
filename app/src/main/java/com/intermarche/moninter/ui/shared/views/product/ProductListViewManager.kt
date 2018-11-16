@@ -69,10 +69,11 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
     fun setData(totalItemCount: Int,
                 filterCount: Int,
                 selectedFilters: List<Query.Filter>,
-                items: List<ProductCellLayout.Model>) {
+                items: List<ProductCellLayout.Model>,
+                lastPageIndex: Int) {
         progressBar.hide()
         productsAdapter.updateData(items, DiffUtil.calculateDiff(ProductListAdapter.DiffUtilCallback(productsAdapter.getItems(), items)))
-        recyclerView.scrollToPosition(0)
+        if (lastPageIndex == 1) recyclerView.scrollToPosition(0)
         pagingAdapter.maxItems = totalItemCount
         if (items.isEmpty()) {
             headerViewManager.hide()

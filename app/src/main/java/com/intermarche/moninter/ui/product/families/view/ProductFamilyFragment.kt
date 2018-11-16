@@ -122,7 +122,8 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
                             productListViewManager.setData(totalItemCount = productList.totalProductCount,
                                                            filterCount = productList.filters.size,
                                                            selectedFilters = selectedFilters,
-                                                           items = productList.products)
+                                                           items = productList.products,
+                                                           lastPageIndex = productList.lastPageIndex)
                         }
                         state.error -> state.asError().throwable.let { error -> productListViewManager.onError(getString(error.toCommonErrorStringRes())) }
                     }

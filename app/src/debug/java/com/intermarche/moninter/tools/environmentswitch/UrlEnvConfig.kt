@@ -50,7 +50,7 @@ class UrlEnvConfig private constructor(
                                itmConnectDiscoveryUrl = "https://ppr-itmconnect.mousquetaires.com/auth/realms/red-mobile-postprod/.well-known/openid-configuration",
                                loyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html",
                                termsOfServiceUrl = "https://www.intermarche.com/home.getCguData.do/",
-                               loyaltyBasePath = "/cartefidelite/ReferentielMetaService/card/v1/",
+                               loyaltyBasePath = "/cartefidelite/ReferentielMetaService/card/env/postprod/v1/",
                                catalinaUrl = "https://itm-preprod.intermarche.uat.couponnetwork.fr",
                                catalinaKey = "1320686422602744")
 

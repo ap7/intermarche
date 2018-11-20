@@ -103,7 +103,11 @@ android {
 
         beta {
             dimension "features"
-            buildConfigField "boolean", "HAS_BETA_FEATURES", "true"
+
+            /** Help center (in account screen) -> phone number + email address */
+            buildConfigField "boolean", "SHOW_HELP_CENTER", "false"
+
+            /** Apptentive configuration */
             buildConfigField "String", "APPTENTIVE_KEY", "\"ANDROID-ANDROID-ITM-AI\""
             buildConfigField "String", "APPTENTIVE_SIGNATURE", "\"3e437e8ac1ddcc9bfb28ba3fa3e49a14\""
             buildConfigField "String", "APPTENTIVE_JWT_SECRET", "\"a32c45ab86b9c723b10aa9e0bc224cae\""
@@ -111,7 +115,11 @@ android {
 
         prod {
             dimension "features"
-            buildConfigField "boolean", "HAS_BETA_FEATURES", "false"
+
+            /** Help center (in account screen) -> phone number + email address */
+            buildConfigField "boolean", "SHOW_HELP_CENTER", "true"
+
+            /** No Apptentive configuration */
         }
 
         // Target dimensions

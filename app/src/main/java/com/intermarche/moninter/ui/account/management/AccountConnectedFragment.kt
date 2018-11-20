@@ -13,7 +13,6 @@ import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
-import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.browser.customtabs.CustomTabsCallback
 import androidx.browser.customtabs.CustomTabsClient
@@ -31,7 +30,7 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.account.management.preferences.PreferencesActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.go
+import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.show
 import io.reactivex.disposables.CompositeDisposable
@@ -68,7 +67,6 @@ class AccountConnectedFragment : Fragment() {
     private val ordersView by bindView<View>(R.id.account_item_orders)
     private val preferencesView by bindView<View>(R.id.account_item_preferences)
     private val helpView by bindView<View>(R.id.account_item_help)
-    private val betaTestView by bindView<View>(R.id.account_item_beta_test)
 
     private val disposable = CompositeDisposable()
 
@@ -163,13 +161,12 @@ class AccountConnectedFragment : Fragment() {
         profileView.setOnClickListener { startActivity(AccountInfoActivity.createIntent(it.context)) }
         ordersView.setOnClickListener { startActivity(AccountOrdersActivity.createIntent(it.context)) }
         preferencesView.setOnClickListener { startActivity(PreferencesActivity.createIntent(it.context)) }
-        helpView.setOnClickListener { startActivity(AccountHelpActivity.createIntent(it.context)) }
-        betaTestView.apply {
-            if (BuildConfig.HAS_BETA_FEATURES) {
+        helpView.apply {
+            if (BuildConfig.SHOW_HELP_CENTER) {
                 show()
-                setOnClickListener { startActivity(AccountBetaActivity.createIntent(it.context)) }
+                setOnClickListener { startActivity(AccountHelpActivity.createIntent(it.context)) }
             } else {
-                go()
+                hide()
             }
         }
     }

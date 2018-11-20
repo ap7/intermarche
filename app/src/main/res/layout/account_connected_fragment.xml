@@ -250,7 +250,5 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <include layout="@layout/account_beta_item"/>
-
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

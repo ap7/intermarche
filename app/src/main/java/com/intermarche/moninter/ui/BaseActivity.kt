@@ -4,13 +4,11 @@ import android.app.Dialog
 import android.content.Context
 import android.content.pm.ActivityInfo
 import android.os.Bundle
-import android.view.MotionEvent
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.Toolbar
 import androidx.fragment.app.DialogFragment
 import com.atinternet.tracker.ATInternet
 import com.atinternet.tracker.Debugger
-import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.id
 import com.intermarche.moninter.domain.versioning.AppVersionInfos
@@ -36,7 +34,6 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
     @Inject lateinit var appVersionManager: AppVersionManager
 
     var toolbar: Toolbar? = null
-    private val gestureDetector by unsafeLazy { TwoFingerLongPressDetector(this) { startActivity(FeedbackActivity.createIntent(this)) } }
 
     private var dialog: AlertDialog? = null
 
@@ -52,13 +49,6 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
     override fun onResume() {
         super.onResume()
         if (LocalFeatureFlipping.isFeatureActivated(AT_DEBUGGER)) Debugger.create(this, ATInternet.getInstance().defaultTracker)
-    }
-
-    override fun dispatchTouchEvent(event: MotionEvent): Boolean {
-        if (BuildConfig.HAS_BETA_FEATURES && gestureDetector.onTouchEvent(event)) {
-            event.action = MotionEvent.ACTION_CANCEL
-        }
-        return super.dispatchTouchEvent(event)
     }
 
     override fun onPause() {

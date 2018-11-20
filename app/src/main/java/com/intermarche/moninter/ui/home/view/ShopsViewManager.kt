@@ -31,14 +31,21 @@ class ShopsViewManager(private val view: View,
 
     fun bindShops(homeShops: HomeShops) {
         reset()
-        if (homeShops.promotionShop != null) {
-            if (homeShops.failedToRefresh) onRetryFailed()
-            shopPromotion.setOnClickListener { onShopSelected(homeShops.promotionShop!!) }
-            shopPromotion.show(animated = true)
-            view.show(animated = true)
-        } else {
+        val promotionShop = homeShops.promotionShop
+
+        if (promotionShop == null && homeShops.regularShops.isEmpty()) {
             view.go(animated = true)
             return
+        }
+
+        view.show(animated = true)
+
+        if (promotionShop != null) {
+            if (homeShops.failedToRefresh) onRetryFailed()
+            shopPromotion.setOnClickListener { onShopSelected(promotionShop) }
+            shopPromotion.show(animated = true)
+        } else {
+            shopPromotion.go(animated = true)
         }
 
         if (homeShops.regularShops.isEmpty()) {
@@ -46,11 +53,11 @@ class ShopsViewManager(private val view: View,
         } else {
             listContainer.show(animated = true)
             // Fill views
-            homeShops.regularShops.fold(listView.apply { removeAllViews() }, { acc, homeShop ->
+            homeShops.regularShops.fold(listView.apply { removeAllViews() }) { acc, homeShop ->
                 acc.apply {
                     addView(R.layout.home_shop_list_item).also { view -> ShopViewManager(view, homeShop, onShopSelected) }
                 }
-            })
+            }
         }
     }
 

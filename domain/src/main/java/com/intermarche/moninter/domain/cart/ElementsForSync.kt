@@ -14,4 +14,5 @@ data class CartSnapshot(val lastSyncDate: ZonedDateTime,
 data class SnapshotItem(val productId: String,
                         val privateData: String,
                         val acceptSubstitution: Boolean,
-                        val quantity: Int)
+                        val quantity: Int,
+                        val price: Double)

@@ -308,8 +308,8 @@ class ShoppingCartTest {
         given(cartRepository.snapshot).willReturn(CartSnapshot(
                 lastSyncDate = now(),
                 syncedItems = listOf(
-                        SnapshotItem("ean1", "privateData", true, 2),
-                        SnapshotItem("ean2", "privateData", true, 1)
+                        SnapshotItem("ean1", "privateData", true, 2, 3.0),
+                        SnapshotItem("ean2", "privateData", true, 1, 2.0)
                 ),
                 price = 175.0))
         given(cartRepository.getAll()).willReturn(
@@ -333,13 +333,13 @@ class ShoppingCartTest {
         given(cartRepository.getAll()).willReturn(listOf(
                 defaultProduct.copy(ean13 = "ean1", initialPrice = 10.0, benefits = emptyList()).toItem(quantity = 2),
                 defaultProduct.copy(ean13 = "ean2", initialPrice = 5.0, benefits = emptyList()).toItem(quantity = 1),
-                defaultProduct.copy(ean13 = "ean3", initialPrice = 5.0, benefits = emptyList()).toItem(quantity = 1, price = 84.0)
+                defaultProduct.copy(ean13 = "ean3", initialPrice = 5.0, benefits = emptyList()).toItem(quantity = 1, price = 84.0) // New item
         ))
         given(cartRepository.snapshot).willReturn(CartSnapshot(
                 lastSyncDate = now(),
                 syncedItems = listOf(
-                        SnapshotItem("ean1", "privateData", true, 2),
-                        SnapshotItem("ean2", "privateData", true, 1)
+                        SnapshotItem("ean1", "privateData", true, 2, 2.0),
+                        SnapshotItem("ean2", "privateData", true, 1, 1.0)
                 ),
                 price = 175.0))
 
@@ -351,7 +351,7 @@ class ShoppingCartTest {
     }
 
     @Test
-    fun should_append_quantity_to_item_in_snapshot_price_when_a_quantity_was_added() {
+    fun should_substract_snapshot_price_then_add_local_computed_item_price_when_a_quantity_was_added() {
         // Given
         given(cartRepository.getAll()).willReturn(listOf(
                 defaultProduct.copy(ean13 = "ean1", initialPrice = 10.0, benefits = emptyList()).toItem(quantity = 2), // 1 item more than in basket
@@ -360,8 +360,8 @@ class ShoppingCartTest {
         given(cartRepository.snapshot).willReturn(CartSnapshot(
                 lastSyncDate = now(),
                 syncedItems = listOf(
-                        SnapshotItem("ean1", "privateData", true, 1),
-                        SnapshotItem("ean2", "privateData", true, 1)
+                        SnapshotItem("ean1", "privateData", true, 1, 100.0),// This price is important
+                        SnapshotItem("ean2", "privateData", true, 1, 75.0)
                 ),
                 price = 175.0))
 
@@ -369,7 +369,7 @@ class ShoppingCartTest {
         val totalPrice = localShoppingCart.totalPrice
 
         // Then
-        assertThat(totalPrice).isEqualTo(175.0 /* Cart price */ + 10.0 /* Item1's unit price */)
+        assertThat(totalPrice).isEqualTo(175.0 /* Cart price */ - 100.0 /* Item1's snapshot price */ + 2 * 10.0 /* Item 1 recomputed price */)
     }
 
 
@@ -380,8 +380,8 @@ class ShoppingCartTest {
         given(cartRepository.snapshot).willReturn(CartSnapshot(
                 lastSyncDate = now(),
                 syncedItems = listOf(
-                        SnapshotItem("ean1", "privateData", true, 2),
-                        SnapshotItem("ean2", "privateData", true, 1)
+                        SnapshotItem("ean1", "privateData", true, 2, 100.0),
+                        SnapshotItem("ean2", "privateData", true, 1, 75.0)
                 ),
                 price = 175.0))
 
@@ -398,9 +398,9 @@ class ShoppingCartTest {
         given(cartRepository.snapshot).willReturn(CartSnapshot(
                 lastSyncDate = now(),
                 syncedItems = listOf(
-                        SnapshotItem("ean1", "privateData", true, 2),
-                        SnapshotItem("ean2", "privateData", true, 1),
-                        SnapshotItem("ean3", "privateData", true, 1)
+                        SnapshotItem("ean1", "privateData", true, 2, 1.0),
+                        SnapshotItem("ean2", "privateData", true, 1, 1.0),
+                        SnapshotItem("ean3", "privateData", true, 1, 1.0)
                 ),
                 price = 175.0))
 
@@ -485,6 +485,3 @@ class ShoppingCartTest {
 }
 
 internal fun Product.toItem(quantity: Int = 1, acceptsSubstitution: Boolean = true, isSynced: Boolean = false, price: Double = this.computePrice(quantity)) = Item(this, quantity, acceptsSubstitution, isSynced, price)
-
-internal fun Product.toSnapshotItem(quantity: Int = 1, acceptsSubstitution: Boolean = true) =
-        SnapshotItem(ean13, privateData!!, acceptsSubstitution, quantity)

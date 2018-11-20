@@ -27,8 +27,8 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
             val allItems = filterItems(includeNoStock = false)
             val snapshot = shoppingCartRepository.snapshot
 
-            val snapshotQuantitiesPerEans = snapshot?.syncedItems?.associate { it.productId to it.quantity }
-            if (snapshot == null || !allItems.containsSnapshot(snapshotQuantitiesPerEans!!)) {
+            val snapshotItemsPerEans = snapshot?.syncedItems?.associate { it.productId to it }
+            if (snapshot == null || !allItems.containsSnapshot(snapshotItemsPerEans!!.mapValues { it.value.quantity })) {
                 // Snapshot does not exist or some of its contents has been removed from basket => recompute locally
                 return allItems.sumByDouble { it.price }
             }
@@ -36,11 +36,11 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
             // Complex case : combine server global price with individual items in basket
             val snapshotPrice = snapshot.price
             val additionalPrice = allItems.sumByDouble { item ->
-                val quantityInSnapshot = snapshotQuantitiesPerEans[item.product.ean13] ?: 0
+                val snapshotItem = snapshotItemsPerEans[item.product.ean13]
                 when {
-                    quantityInSnapshot == 0 -> item.price
-                    quantityInSnapshot == item.quantityIncrementCount -> 0.0
-                    quantityInSnapshot < item.quantityIncrementCount -> item.product.computePrice(item.quantityIncrementCount - quantityInSnapshot)
+                    snapshotItem == null || snapshotItem.quantity == 0 -> item.price
+                    snapshotItem.quantity == item.quantityIncrementCount -> 0.0
+                    snapshotItem.quantity < item.quantityIncrementCount -> item.price - snapshotItem.price
                     else -> throw IllegalStateException("All snapshot items should be at least contained in the cart at that step, so quantityInSnapshot cannot be superior to quantity in cart !")
                 }
             }

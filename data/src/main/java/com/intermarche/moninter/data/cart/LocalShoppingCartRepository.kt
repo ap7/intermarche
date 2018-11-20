@@ -254,7 +254,13 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
 
 }
 
-private fun DaoCartEvent.toItem() = SnapshotItem(productId, privateData, acceptsSubstitution, quantityDiff)
+private fun DaoCartEvent.toItem() = SnapshotItem(
+        productId = productId,
+        privateData = privateData,
+        acceptSubstitution = acceptsSubstitution,
+        quantity = quantityDiff,
+        price = amount ?: 0.0
+)
 
 private fun DaoCartEvent.toCartEvent() = CartEvent(
         id = id,

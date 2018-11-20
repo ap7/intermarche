@@ -75,24 +75,12 @@ class AccountNotConnectedFragment : Fragment(), SignInDialog.Callbacks {
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
         initViews()
-        setHasOptionsMenu(true)
+        setHasOptionsMenu(false)
     }
 
     override fun onResume() {
         super.onResume()
         tagManager.sendAccountAuthenticationViewTag()
-    }
-
-    override fun onCreateOptionsMenu(menu: Menu?, inflater: MenuInflater?) {
-        inflater?.inflate(R.menu.authentication_account_menu, menu)
-        return super.onCreateOptionsMenu(menu, inflater)
-    }
-
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        when (item.itemId) {
-            R.id.authentication_beta -> context?.run { goTo(AccountBetaActivity.createIntent(this)) }
-        }
-        return super.onOptionsItemSelected(item)
     }
 
     //================================================

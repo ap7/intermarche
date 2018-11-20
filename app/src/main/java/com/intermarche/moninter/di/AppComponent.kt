@@ -14,8 +14,6 @@ import com.intermarche.moninter.ui.account.loyalty.voucher.VouchersFiltersFragme
 import com.intermarche.moninter.ui.account.loyalty.voucher.VouchersFiltersListFragment
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountNotConnectedFragment
-import com.intermarche.moninter.ui.account.management.AccountBetaActivity
-import com.intermarche.moninter.ui.account.management.AccountBetaQuestionsActivity
 import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
 import com.intermarche.moninter.ui.account.management.AccountConnectedFragment
 import com.intermarche.moninter.ui.account.management.AccountDeletionActivity
@@ -108,8 +106,6 @@ interface AppComponent {
     fun inject(activity: OnboardingActivity)
     fun inject(fragment: PrivateStorePasswordDialogFragment)
     fun inject(activity: FeedbackActivity)
-    fun inject(activity: AccountBetaActivity)
-    fun inject(activity: AccountBetaQuestionsActivity)
     fun inject(activity: ProductReplacementActivity)
     fun inject(fragment: AccountEditShippingAddressMainFragment)
     fun inject(fragment: AccountEditShippingAddressRestrictZipcodeFragment)

@@ -85,7 +85,6 @@ import com.intermarche.moninter.tools.userfeedback.LocalApptentiveService
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.voucher.UserVouchersViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.voucher.VoucherDetailsViewModelFactory
-import com.intermarche.moninter.ui.account.management.AccountBetaQuestionsViewModelFactory
 import com.intermarche.moninter.ui.account.management.AccountOrdersViewModelFactory
 import com.intermarche.moninter.ui.account.management.AccountViewModel
 import com.intermarche.moninter.ui.account.management.ItmConnectProvider
@@ -541,10 +540,6 @@ class AppModule(private val application: Application) {
     fun provideStorePasswordViewModelFactory(saveDriveStore: SaveUserDriveStoreInteractor, localPreferences: LocalPreferences, storeRepository: StoreRepository): PrivateStorePasswordViewModelFactory {
         return PrivateStorePasswordViewModelFactory(saveDriveStore, localPreferences, storeRepository)
     }
-
-    @Provides
-    @Singleton
-    fun provideAccountBetaQuestionsViewModelFactory(context: Context, localPreferences: LocalPreferences) = AccountBetaQuestionsViewModelFactory(context, localPreferences)
 
     @Provides
     @Singleton

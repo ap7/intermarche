@@ -146,4 +146,45 @@
         <item name="colorPrimary">@color/primary</item>
         <item name="colorAccent">@color/accent</item>
     </style>
+
+    <!-- Apptentive override theme -->
+    <style name="ApptentiveTheme" parent="ApptentiveDefaultTheme.Light">
+        <!-- Customize your theme here. -->
+        <item name="android:textAppearance">@style/AppTheme.TextAppearance</item>
+        <!-- textAppearanceSmall is used by TextView -->
+        <item name="android:textAppearanceSmall">@style/AppTheme.TextAppearance</item>
+        <!-- textAppearanceMediumInverse is used by SearchView -->
+        <item name="android:textAppearanceMediumInverse">@style/AppTheme.TextAppearance.Medium</item>
+        <item name="colorPrimary">@color/primary</item>
+        <item name="android:textColorPrimary">@color/text_normal</item>
+        <item name="colorPrimaryDark">@color/primary_dark</item>
+        <item name="colorAccent">@color/accent</item>
+        <item name="android:navigationBarColor">@color/intermarche_grey</item>
+        <item name="toolbarStyle">@style/AppTheme.Toolbar</item>
+        <item name="android:spinnerItemStyle">@style/AppTheme.SpinnerItem</item>
+        <item name="android:textColorLink">?attr/colorAccent</item>
+        <item name="android:windowBackground">@color/white</item>
+        <item name="android:panelBackground">@color/white</item>
+        <item name="android:homeAsUpIndicator">@drawable/ic_arrow_back</item>
+        <item name="android:colorButtonNormal">@color/intermarche_red</item>
+        <!-- colorButtonNormal is used by Button for background -->
+        <item name="colorButtonNormal">@color/intermarche_red</item>
+        <!-- progressButtonStyle is used by LoadingButton (custom) -->
+        <item name="progressButtonStyle">@style/AppTheme.Button.Loading</item>
+        <!-- buttonStyle is used by Button -->
+        <item name="android:buttonStyle">@style/AppTheme.Button</item>
+        <item name="buttonStyle">@style/AppTheme.Button</item>
+        <!-- textAppearanceLargePopupMenu is used by Toolbar menu -->
+        <item name="android:textAppearanceLargePopupMenu">@style/AppTheme.TextAppearance</item>
+
+        <item name="android:dialogTheme">@style/AppTheme.Dialog</item>
+        <item name="android:alertDialogTheme">@style/AppTheme.Dialog.Alert</item>
+        <item name="dialogTheme">@style/AppTheme.Dialog</item>
+        <item name="alertDialogTheme">@style/AppTheme.Dialog.Alert</item>
+        <item name="android:datePickerDialogTheme">@style/AppTheme.Dialog</item>
+        <item name="android:spinnerStyle">@style/AppTheme.Spinner.Underlined</item>
+        <item name="android:windowActivityTransitions">true</item>
+
+    </style>
+
 </resources>

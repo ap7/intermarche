@@ -19,6 +19,7 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
+import timber.log.Timber
 import javax.inject.Inject
 
 class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUNT, true),
@@ -60,11 +61,12 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
         disposable += viewModel.observeStoreStatus()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe {
-                    lastStoreStatus = it
-                    invalidateOptionsMenu()
-                    handleStoreStatus(it)
-                }
+                .subscribe({
+                               lastStoreStatus = it
+                               invalidateOptionsMenu()
+                               handleStoreStatus(it)
+                           },
+                           { t -> Timber.e(t) })
 
         toggleFragment()
     }

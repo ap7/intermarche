@@ -928,8 +928,8 @@ VOTRE CARTE</item>
     </plurals>
     <string name="benefit_bundle_discount_text"><![CDATA[SUR LE<br /><font color="#fff35f">%1$sÈME</font>]]></string>
     <plurals name="benefit_bundle_discount_unit_text">
-        <item quantity="one">GRATUIT</item>
-        <item quantity="other">GRATUITS</item>
+        <item quantity="one">OFFERT</item>
+        <item quantity="other">OFFERTS</item>
     </plurals>
     <string name="benefit_bundle_discount_percentage_description">"Soit %1$s de remise pour l'achat de %2$d produits jusqu'au %3$s."</string>
     <string name="benefit_bundle_discount_amount_description">"Pour l'achat de %1$d produits jusqu'au %2$s."</string>

@@ -170,7 +170,7 @@ class MappingTest {
                                                       value = 1.0,
                                                       bundleSize = 5)
         val expectedLeftText = "4+1"
-        val expectedRightText = "GRATUIT"
+        val expectedRightText = "OFFERT"
         // When
         val uiBenefit = benefit.toUiBenefit(resources, locale, currency)
         // Then
@@ -185,7 +185,7 @@ class MappingTest {
                                                       value = 2.0,
                                                       bundleSize = 5)
         val expectedLeftText = "3+2"
-        val expectedRightText = "GRATUITS"
+        val expectedRightText = "OFFERTS"
         // When
         val uiBenefit = benefit.toUiBenefit(resources, locale, currency)
         // Then

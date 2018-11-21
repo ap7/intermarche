@@ -272,17 +272,21 @@ class ProductExtensionsTest {
 
     @Test
     fun should_compute_initial_price_if_discount_present_and_product_pvi() {
+        //IF pvi has discount the initial price is regular price without discount.
         //given
         val discount = mock<Discount>()
         given(discount.isDiscount).willAnswer { true }
         given(discount.unitAmount).willAnswer { 1.0 }
-        val product = defaultProduct.copy(initialPrice = 3.00,
-                                          benefits = listOf(discount),
-                                          volume = 250,
-                                          type = Product.ProductType.PVI)
-        val expected = "12,00 €"
+        val product = defaultProduct.copy(
+                firstQuantityIncrement = 600, // First Increment ( 1 Quantity = 600g)
+                quantityIncrement = 150, // Increment Then (2 quantity = 750g, 4 quantity = 1050g)
+                pricePerUnit = 3.29, // Price for 1 KG
+                benefits = listOf(discount),
+                volume = 600,
+                type = Product.ProductType.PVI)
+        val expected = "3,45 €" // for 4 quantity = 1050g price = 3.45
         //when
-        val totalPriceBeforeDiscount = product.decoratePriceBeforeDiscount(Locale.FRANCE, currency, 1000)
+        val totalPriceBeforeDiscount = product.decoratePriceBeforeDiscount(Locale.FRANCE, currency, 4)
         //then
         Truth.assertThat(totalPriceBeforeDiscount.toString()).isEqualTo(expected)
     }
@@ -313,7 +317,7 @@ class ProductExtensionsTest {
     }
 
     @Test
-    fun should_get_measure_unit_for_pu(){
+    fun should_get_measure_unit_for_pu() {
         //when
         val product = defaultProduct.copy(type = Product.ProductType.PU)
         //then
@@ -321,7 +325,7 @@ class ProductExtensionsTest {
     }
 
     @Test
-    fun should_get_measure_unit_for_pvi(){
+    fun should_get_measure_unit_for_pvi() {
         //when
         val product = defaultProduct.copy(type = Product.ProductType.PVI)
         //then
@@ -329,21 +333,23 @@ class ProductExtensionsTest {
     }
 
     @Test
-    fun should_get_measure_unit_for_pup(){
+    fun should_get_measure_unit_for_pup() {
         //when
         val product = defaultProduct.copy(type = Product.ProductType.PVI)
         //then
         Truth.assertThat(product.measureUnit).isEqualTo("g")
     }
+
     @Test
-    fun should_get_measure_unit_for_ppv(){
+    fun should_get_measure_unit_for_ppv() {
         //when
         val product = defaultProduct.copy(type = Product.ProductType.PVI)
         //then
         Truth.assertThat(product.measureUnit).isEqualTo("g")
     }
+
     @Test
-    fun should_get_measure_unit_for_puv(){
+    fun should_get_measure_unit_for_puv() {
         //when
         val product = defaultProduct.copy(type = Product.ProductType.PUV)
         //then

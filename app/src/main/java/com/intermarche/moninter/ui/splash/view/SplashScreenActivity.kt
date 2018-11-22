@@ -26,6 +26,11 @@ class SplashScreenActivity : BaseActivity(R.layout.splash_screen_layout), Mandat
         const val OPTIONAL_UPDATE_REQUEST_CODE = 7465
     }
 
+    /**
+     * Feedback button should not be present on this screen.
+     */
+    override val mustHideFeedbackButton: Boolean = true
+
     /* ***************** */
     /*     Life cycle    */
     /* ***************** */

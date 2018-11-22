@@ -5,19 +5,13 @@ import android.animation.AnimatorListenerAdapter
 import android.content.res.TypedArray
 import android.graphics.Point
 import android.graphics.drawable.Drawable
-import androidx.annotation.DrawableRes
-import androidx.annotation.PluralsRes
-import androidx.annotation.StringRes
-import androidx.constraintlayout.widget.Group
-import com.google.android.material.textfield.TextInputLayout
-import androidx.appcompat.widget.PopupMenu
-import androidx.appcompat.widget.Toolbar
 import android.text.Editable
 import android.util.Pair
 import android.view.LayoutInflater
 import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
+import android.view.ViewGroup.LayoutParams
 import android.view.ViewStub
 import android.view.animation.Animation
 import android.view.animation.Animation.AnimationListener
@@ -26,6 +20,13 @@ import android.view.inputmethod.InputMethodManager
 import android.widget.RadioButton
 import android.widget.RadioGroup
 import android.widget.TextView
+import androidx.annotation.DrawableRes
+import androidx.annotation.PluralsRes
+import androidx.annotation.StringRes
+import androidx.appcompat.widget.PopupMenu
+import androidx.appcompat.widget.Toolbar
+import androidx.constraintlayout.widget.Group
+import com.google.android.material.textfield.TextInputLayout
 import com.intermarche.moninter.utils.AnimationDuration.MEDIUM
 import com.intermarche.moninter.utils.AnimationDuration.VERY_SHORT
 import io.reactivex.Observable
@@ -252,7 +253,13 @@ inline fun ViewGroup.forEachChild(f: (View) -> Unit) {
 
 fun ViewGroup.inflate(layoutId: Int, attachToRoot: Boolean = false): View = LayoutInflater.from(context).inflate(layoutId, this, attachToRoot)
 
-fun ViewGroup.addView(layoutId: Int): View = inflate(layoutId).also { this.addView(it) }
+fun ViewGroup.addView(layoutId: Int, layoutParams: LayoutParams? = null): View = inflate(layoutId).also {
+    if (layoutParams == null) {
+        this.addView(it)
+    } else {
+        this.addView(it, layoutParams)
+    }
+}
 
 val ViewGroup.children: Sequence<View>
     get() = if (childCount == 0) emptySequence() else (0..childCount).mapNotNull { getChildAt(it) }.asSequence()

@@ -19,12 +19,9 @@ import com.intermarche.moninter.tools.featureflipping.FeatureEnum.AT_DEBUGGER
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.userfeedback.USE_APPTENTIVE
 import com.intermarche.moninter.ui.feedback.ApptentiveViewDecorator
-import com.intermarche.moninter.ui.feedback.FeedbackActivity
-import com.intermarche.moninter.ui.shared.gestures.TwoFingerLongPressDetector
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.rootView
-import com.intermarche.moninter.utils.unsafeLazy
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -65,11 +62,15 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         super.setContentView(layoutResID)
         initToolbar()
 
-        @Suppress("ConstantConditionIf")
-        if (USE_APPTENTIVE) {
+        if (USE_APPTENTIVE && !mustHideFeedbackButton) {
             ApptentiveViewDecorator.injectApptentiveButton(rootView)
         }
     }
+
+    /**
+     * Override this method if the feedback button should be absent from this page
+     */
+    protected open val mustHideFeedbackButton: Boolean = false
 
     override fun setTitle(titleId: Int) {
         super.setTitle(titleId)

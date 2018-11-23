@@ -5,8 +5,7 @@ import org.threeten.bp.ZonedDateTime
 
 data class ShoppingCartSynchronizeRequestJson(
         @SerializedName("lastSynchronizedPanier") val shoppingCart: LastSynchronizedShoppingCartJson?,
-        @SerializedName("events") val events: List<EventJson>,
-        @SerializedName("valorisation") val valorize: Boolean)
+        @SerializedName("events") val events: List<EventJson>)
 
 data class LastSynchronizedShoppingCartJson(
         @SerializedName("lastSynchronizedDate") val lastSynchronizedDate: ZonedDateTime?,

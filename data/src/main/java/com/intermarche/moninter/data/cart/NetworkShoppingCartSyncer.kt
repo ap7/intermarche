@@ -1,9 +1,5 @@
 package com.intermarche.moninter.data.cart
 
-import com.intermarche.moninter.domain.cart.CartEventType.CART_SUBSTITUTION
-import com.intermarche.moninter.domain.cart.CartEventType.CLEAR
-import com.intermarche.moninter.domain.cart.CartEventType.QUANTITY
-import com.intermarche.moninter.domain.cart.CartEventType.SUBSTITUTION
 import com.intermarche.moninter.data.network.cart.EventJson
 import com.intermarche.moninter.data.network.cart.EventJson.CartSubstitutionEventJson
 import com.intermarche.moninter.data.network.cart.EventJson.ProductSubstitutionEventJson
@@ -18,6 +14,10 @@ import com.intermarche.moninter.data.network.cart.toSynchronizedItems
 import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.CartEvent
+import com.intermarche.moninter.domain.cart.CartEventType.CART_SUBSTITUTION
+import com.intermarche.moninter.domain.cart.CartEventType.CLEAR
+import com.intermarche.moninter.domain.cart.CartEventType.QUANTITY
+import com.intermarche.moninter.domain.cart.CartEventType.SUBSTITUTION
 import com.intermarche.moninter.domain.cart.CartSnapshot
 import com.intermarche.moninter.domain.cart.ElementsForSync
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
@@ -112,13 +112,17 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
                 .flatMap {
                     shoppingCartApi.synchronize(
                             storeId = it.id,
+                            actions = getActions(valorisationNeeded),
                             shoppingCart = ShoppingCartSynchronizeRequestJson(
                                     shoppingCart = shoppingCart,
-                                    events = keptEvents,
-                                    valorize = valorisationNeeded
+                                    events = keptEvents
                             ))
                 }.subscribeOn(ItmSchedulers.io())
     }
+
+    private fun getActions(valorisationNeeded: Boolean): List<String> =
+            if (!valorisationNeeded) emptyList() else listOf("VALORISATION", "ANIMATIONS")
+
 
     private fun clearBasketIfNeeded(elementsForSync: ElementsForSync): Completable {
         val authProfile = onlinePreferences.getAuthProfile()

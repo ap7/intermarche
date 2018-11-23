@@ -89,7 +89,7 @@ class NetworkShoppingCartSyncerTest {
         given(shoppingCartRepository.getElementsForSync()).willReturn(
                 Single.just(ElementsForSync(cartSnapshot, events))
         )
-        given(shoppingCartAPI.synchronize(any(), any())).willReturn(Single.just(shoppingCartData.json.responseCart1))
+        given(shoppingCartAPI.synchronize(any(), any(), any())).willReturn(Single.just(shoppingCartData.json.responseCart1))
 
         //When
         syncer.notifyChange()
@@ -97,7 +97,7 @@ class NetworkShoppingCartSyncerTest {
 
         //Then
         val captor = ArgumentCaptor.forClass(ShoppingCartSynchronizeRequestJson::class.java)
-        verify(shoppingCartAPI).synchronize(eq(store.id), captor.kapture())
+        verify(shoppingCartAPI).synchronize(eq(store.id), any(), captor.kapture())
 
         assertThat(captor.value.events).hasSize(1)
 
@@ -129,14 +129,14 @@ class NetworkShoppingCartSyncerTest {
         given(shoppingCartRepository.getElementsForSync()).willReturn(
                 Single.just(ElementsForSync(cartSnapshot, events))
         )
-        given(shoppingCartAPI.synchronize(any(), any())).willReturn(Single.just(shoppingCartData.json.responseCart1))
+        given(shoppingCartAPI.synchronize(any(), any(), any())).willReturn(Single.just(shoppingCartData.json.responseCart1))
 
         // When
         syncer.notifyChange()
         Thread.sleep(200)
 
         //Then
-        verify(shoppingCartAPI).synchronize(eq(store.id), argThat {
+        verify(shoppingCartAPI).synchronize(eq(store.id), any(), argThat {
             it.events.size == 1 &&
                     (it.events[0] as QuantityEventJson).modificationDate > lastSyncDate // At all cost, make sure the event date is not inferior to last sync date (or it will be ignored)
         })
@@ -154,7 +154,7 @@ class NetworkShoppingCartSyncerTest {
         given(shoppingCartRepository.getElementsForSync()).willReturn(
                 Single.just(ElementsForSync(cartSnapshot, events))
         )
-        given(shoppingCartAPI.synchronize(any(), any())).willReturn(Single.just(shoppingCartData.json.responseCart1))
+        given(shoppingCartAPI.synchronize(any(), any(), any())).willReturn(Single.just(shoppingCartData.json.responseCart1))
 
         // When
         syncer.notifyChange()
@@ -165,7 +165,7 @@ class NetworkShoppingCartSyncerTest {
         Thread.sleep(200)
 
         // Then
-        verify(shoppingCartAPI, once()).synchronize(eq(store.id), argThat {
+        verify(shoppingCartAPI, once()).synchronize(eq(store.id), any(), argThat {
             it.events.size == 2
         })
 
@@ -196,7 +196,7 @@ class NetworkShoppingCartSyncerTest {
                 Single.just(ElementsForSync(cartSnapshot, events2))
         )
 
-        given(shoppingCartAPI.synchronize(any(), any())).willReturn(
+        given(shoppingCartAPI.synchronize(any(), any(), any())).willReturn(
                 // Each call will take very long time to terminate
                 Single.timer(500, MILLISECONDS)
                         .map { shoppingCartData.json.responseCart1 }
@@ -210,7 +210,7 @@ class NetworkShoppingCartSyncerTest {
 
         // Then
         inOrder(shoppingCartAPI, shoppingCartRepository) {
-            verify(shoppingCartAPI, once()).synchronize(eq(store.id), argThat { request ->
+            verify(shoppingCartAPI, once()).synchronize(eq(store.id), any(), argThat { request ->
                 request.events.size == 1 && request.events[0].let { it is QuantityEventJson && it.productId == "productId1" }
             })
 
@@ -220,7 +220,7 @@ class NetworkShoppingCartSyncerTest {
                     argThat<FilledSynchronizedItems> { it.items.size == shoppingCartData.json.responseCart1.products.size }
             )
 
-            verify(shoppingCartAPI, once()).synchronize(eq(store.id), argThat { request ->
+            verify(shoppingCartAPI, once()).synchronize(eq(store.id), any(), argThat { request ->
                 request.events.size == 1 && request.events[0].let { it is QuantityEventJson && it.productId == "productId2" }
             })
 
@@ -243,7 +243,7 @@ class NetworkShoppingCartSyncerTest {
         given(shoppingCartRepository.getElementsForSync()).willReturn(
                 Single.just(ElementsForSync(cartSnapshot, events))
         )
-        given(shoppingCartAPI.synchronize(any(), any())).willReturn(Single.error(RuntimeException("Test error")))
+        given(shoppingCartAPI.synchronize(any(), any(), any())).willReturn(Single.error(RuntimeException("Test error")))
 
         // When
         syncer.notifyChange()
@@ -268,22 +268,25 @@ class NetworkShoppingCartSyncerTest {
         given(shoppingCartRepository.getElementsForSync()).willReturn(
                 Single.just(ElementsForSync(cartSnapshot, events))
         )
-        given(shoppingCartAPI.synchronize(any(), any())).willReturn(Single.just(shoppingCartData.json.responseCart1.copy(
+        given(shoppingCartAPI.synchronize(any(), any(), any())).willReturn(Single.just(shoppingCartData.json.responseCart1.copy(
                 valorization = ValorizationJson(totalDiscount, "SUCCESS", totalLoyaltyBenefit, "SUCCESS"))))
 
         //When
         val test = syncer.forceSyncNow(true).test()
 
         //Then
-        //TODO
         test.assertNoErrors()
                 .assertValue { it is FilledSynchronizedItems && it.totalDiscount == totalDiscount }
                 .assertValue { it is FilledSynchronizedItems && it.totalLoyaltyCardBenefit == totalLoyaltyBenefit }
                 .assertValue { it is FilledSynchronizedItems && it.items.size == shoppingCartData.json.responseCart1.products.size }
 
-        verify(shoppingCartAPI, once()).synchronize(eq(store.id), argThat { request ->
-            request.events.size == 2 && request.events[0].let { it is QuantityEventJson && it.productId == "productId1" }
-        })
+        verify(shoppingCartAPI, once()).synchronize(eq(store.id),
+                                                    argThat { actions ->
+                                                        actions.contains("VALORISATION") && actions.contains("ANIMATIONS")
+                                                    },
+                                                    argThat { request ->
+                                                        request.events.size == 2 && request.events[0].let { it is QuantityEventJson && it.productId == "productId1" }
+                                                    })
         verify(shoppingCartRepository, atMost(1)).getElementsForSync()
     }
 
@@ -296,7 +299,7 @@ class NetworkShoppingCartSyncerTest {
         given(shoppingCartRepository.getElementsForSync()).willReturn(
                 Single.just(ElementsForSync(cartSnapshot, events))
         )
-        given(shoppingCartAPI.synchronize(any(), any())).willReturn(Single.just(shoppingCartData.json.responseCart1))
+        given(shoppingCartAPI.synchronize(any(), any(), any())).willReturn(Single.just(shoppingCartData.json.responseCart1))
 
 
         // When
@@ -304,7 +307,7 @@ class NetworkShoppingCartSyncerTest {
         Thread.sleep(200)
 
         // Then
-        verify(shoppingCartAPI).synchronize(any(), any())
+        verify(shoppingCartAPI).synchronize(any(), any(), any())
         verify(shoppingCartRepository).setSnapshotAfterSync(any(), any<FilledSynchronizedItems>())
     }
 
@@ -333,7 +336,7 @@ class NetworkShoppingCartSyncerTest {
         given(shoppingCartRepository.getElementsForSync()).willReturn(
                 Single.just(ElementsForSync(cartSnapshot, events))
         )
-        given(shoppingCartAPI.synchronize(any(), any())).willReturn(Single.just(shoppingCartData.json.responseCart1))
+        given(shoppingCartAPI.synchronize(any(), any(), any())).willReturn(Single.just(shoppingCartData.json.responseCart1))
         given(shoppingCartAPI.clear(any())).willReturn(Completable.complete())
         given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
 
@@ -345,7 +348,7 @@ class NetworkShoppingCartSyncerTest {
         val captor = ArgumentCaptor.forClass(ShoppingCartSynchronizeRequestJson::class.java)
         inOrder(shoppingCartAPI, shoppingCartRepository) {
             verify(shoppingCartAPI).clear(eq("accountId"))
-            verify(shoppingCartAPI).synchronize(eq(store.id), captor.kapture())
+            verify(shoppingCartAPI).synchronize(eq(store.id), any(), captor.kapture())
             verify(shoppingCartRepository).setSnapshotAfterSync(eq(events), any<FilledSynchronizedItems>())// Check that ALL events are validated, and not only events that were effectively sent for synchro
         }
         assertThat(captor.value.events).hasSize(1)
@@ -364,7 +367,7 @@ class NetworkShoppingCartSyncerTest {
                         events = listOf(CartEvent(0, "productId", "privateData", 1, false, false, now(), SUBSTITUTION))
                 )
         ))
-        given(shoppingCartAPI.synchronize(any(), any())).willReturn(Single.just(shoppingCartData.json.responseCart1))
+        given(shoppingCartAPI.synchronize(any(), any(), any())).willReturn(Single.just(shoppingCartData.json.responseCart1))
 
         // When
         syncer.notifyChange()
@@ -372,7 +375,7 @@ class NetworkShoppingCartSyncerTest {
 
         // Then
         val captor = ArgumentCaptor.forClass(ShoppingCartSynchronizeRequestJson::class.java)
-        verify(shoppingCartAPI).synchronize(eq(store.id), captor.kapture())
+        verify(shoppingCartAPI).synchronize(eq(store.id), any(), captor.kapture())
         captor.value.let {
             assertThat(it.events).hasSize(1)
             assertThat((it.events[0])).isInstanceOf(ProductSubstitutionEventJson::class.java)
@@ -392,7 +395,7 @@ class NetworkShoppingCartSyncerTest {
                 Single.just(ElementsForSync(cartSnapshot, events))
         )
 
-        given(shoppingCartAPI.synchronize(any(), any())).willReturn(Single.just(shoppingCartData.json.responseCart1))
+        given(shoppingCartAPI.synchronize(any(), any(), any())).willReturn(Single.just(shoppingCartData.json.responseCart1))
 
         given(onlinePreferences.getAuthProfile()).willReturn(null)
 
@@ -402,7 +405,7 @@ class NetworkShoppingCartSyncerTest {
 
         // Then
         inOrder(shoppingCartRepository, shoppingCartAPI) {
-            verify(shoppingCartAPI, once()).synchronize(eq(store.id), argThat { it.events.size == 1 })
+            verify(shoppingCartAPI, once()).synchronize(eq(store.id), any(), argThat { it.events.size == 1 })
             verify(shoppingCartRepository).setSnapshotAfterSync(eq(events), any<FilledSynchronizedItems>())
             verify(shoppingCartAPI, never()).clear(any())
         }

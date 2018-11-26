@@ -5,6 +5,10 @@
     <data>
 
         <variable
+            name="onClick"
+            type="android.view.View.OnClickListener"/>
+
+        <variable
             name="visible"
             type="boolean"/>
     </data>
@@ -18,5 +22,6 @@
         android:background="?attr/actionBarItemBackground"
         android:contentDescription="@string/search"
         android:padding="8dp"
+        android:onClick="@{onClick}"
         android:src="@drawable/ic_search"/>
 </layout>

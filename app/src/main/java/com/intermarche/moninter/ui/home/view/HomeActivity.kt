@@ -48,6 +48,7 @@ import com.intermarche.moninter.utils.show
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.functions.BiFunction
+import kotlinx.android.synthetic.main.toolbar_search.view.*
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -66,11 +67,6 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
     private val swipeRefresh by bindView<SwipeRefreshLayout>(R.id.swipe_refresh_home)
 
-    private val searchView by lazy {
-        findViewById<View>(R.id.toolbar_search).apply {
-            setOnClickListener { goTo(SearchActivity.createIntent(this@HomeActivity)) }
-        }
-    }
     private val homeStoreLayout by bindView<HomeStoreLayout>(R.id.home_store_layout)
     private val prospectusesViewManager by lazy {
         ProspectusesViewManager(findViewById<View>(R.id.home_prospectuses),
@@ -104,6 +100,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     @Inject lateinit var syncAccountInteractor: SyncAccountInteractor
 
     private val binding by bind<HomeActivityBinding>(R.id.home_activity)
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -143,7 +140,10 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         disposables += viewModel.observeSearchAvailability()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ isAvailable -> searchView.apply { if (isAvailable) show() else go() } },
+                .subscribe({
+                               binding.searchAvailable = it
+                               binding.setOnSearch { goTo(SearchActivity.createIntent(this@HomeActivity)) }
+                           },
                            { error -> Timber.w(error) })
 
         disposables += viewModel.observeStore()

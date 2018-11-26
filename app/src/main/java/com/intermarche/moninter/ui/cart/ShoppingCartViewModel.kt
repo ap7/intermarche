@@ -65,11 +65,11 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
 
         val uiBenefit = getBenefitsFromStatus(preOrderStatus, items)
 
-        return tuple(items.toUiCart(locale, // TODO pass items here, remove receiver
-                                           currency,
-                                           androidResources,
-                                           totalPrice = shoppingCart.totalPrice,
-                                           isUserSignedIn = isUserSignedIn),
+        return tuple(items.toUiCart(locale,
+                                    currency,
+                                    androidResources,
+                                    totalPrice = shoppingCart.totalPrice,
+                                    isUserSignedIn = isUserSignedIn),
                      universes.map { it.toUiUniverse() },
                      eCommerceStatus,
                      uiBenefit)

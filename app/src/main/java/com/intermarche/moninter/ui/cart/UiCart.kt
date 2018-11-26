@@ -67,10 +67,10 @@ data class UiSubstitution(val isAccepted: Boolean, val substitutableCount: Int) 
 /* ***************** */
 
 fun Collection<Item>.toUiCart(locale: Locale,
-                          currency: Currency,
-                          resources: AndroidResources,
-                          totalPrice: Double,
-                          isUserSignedIn: Boolean): UiCart {
+                              currency: Currency,
+                              resources: AndroidResources,
+                              totalPrice: Double,
+                              isUserSignedIn: Boolean): UiCart {
     val hasASubstitutableItem = this.substitutables.any { it.acceptsSubstitution }
     val uiSubstitution = if (isUserSignedIn) UiSubstitution(hasASubstitutableItem,
                                                             substitutables.count { it.acceptsSubstitution }
@@ -83,8 +83,8 @@ fun Collection<Item>.toUiCart(locale: Locale,
 
 
 fun PreOrderStatus.toUiCartBenefits(locale: Locale,
-                                  currency: Currency,
-                                  userHasLoyalTyCard: Boolean) = if (totalDiscount == null && totalLoyaltyBenefit == null) null
+                                    currency: Currency,
+                                    userHasLoyalTyCard: Boolean) = if (totalDiscount == null && totalLoyaltyBenefit == null) null
 else UiCartBenefits(totalLoyaltyCardBenefit = totalLoyaltyBenefit?.let { PriceFormatter.format(locale, currency, it, round = true) },
                     totalDiscount = totalDiscount?.let { PriceFormatter.format(locale, currency, it, round = true) },
                     userHasLoyaltyCard = userHasLoyalTyCard)

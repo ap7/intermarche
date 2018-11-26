@@ -18,14 +18,14 @@
         android:padding="@dimen/value_24dp"
         android:showDividers="middle"
         android:clipChildren="false"
-        android:transitionGroup="false"
-        android:onClick="@{() -> model.onEditRestrictedPart()}">
+        android:transitionGroup="false">
 
         <!-- Store-restricted part -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             visible='@{model.restrictToStore &amp;&amp; !model.cityViewModel.zipCode.isEmpty()}'
+            android:onClick="@{() -> model.onEditRestrictedPart()}"
             android:orientation="horizontal"
             android:transitionGroup="false"
             android:clipChildren="false"

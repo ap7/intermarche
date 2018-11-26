@@ -66,19 +66,18 @@ data class UiSubstitution(val isAccepted: Boolean, val substitutableCount: Int) 
 /*      Mapping      */
 /* ***************** */
 
-fun ShoppingCart.toUiCart(locale: Locale,
+fun Collection<Item>.toUiCart(locale: Locale,
                           currency: Currency,
                           resources: AndroidResources,
-                          userHasLoyaltyCard: Boolean,
+                          totalPrice: Double,
                           isUserSignedIn: Boolean): UiCart {
-    val products = getItems()
-    val hasASubstitutableItem = products.substitutables.any { it.acceptsSubstitution }
+    val hasASubstitutableItem = this.substitutables.any { it.acceptsSubstitution }
     val uiSubstitution = if (isUserSignedIn) UiSubstitution(hasASubstitutableItem,
-                                                            products.substitutables.count { it.acceptsSubstitution }
+                                                            substitutables.count { it.acceptsSubstitution }
     ) else null
     return UiCart(price = PriceFormatter.format(locale, currency, totalPrice),
-                  itemCount = resources.getPluralString(R.plurals.shopping_cart_item_count, countUnique, countUnique),
-                  items = products.map { it.toUiCartItem(locale, currency, resources) },
+                  itemCount = resources.getPluralString(R.plurals.shopping_cart_item_count, size, size),
+                  items = map { it.toUiCartItem(locale, currency, resources) },
                   uiSubstitution = uiSubstitution)
 }
 

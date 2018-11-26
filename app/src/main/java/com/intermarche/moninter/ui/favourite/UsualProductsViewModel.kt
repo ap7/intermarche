@@ -84,6 +84,7 @@ class UsualProductsViewModel(
         fun onSelectStoreClick()
         fun onShowDetails(product: Product, productCellLayout: ProductCellLayout)
         fun onStoreStatus(storeStatus: StoreStatus)
+        fun onSearch()
     }
 
     //================================================
@@ -285,6 +286,9 @@ class UsualProductsViewModel(
     fun clearUsualProductsObserver() {
         usualProductsDisposable.clear()
     }
+
+    fun onSearch() = listener?.onSearch()
+
     //================================================
     // Lifecycle
     //================================================

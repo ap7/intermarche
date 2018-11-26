@@ -9,6 +9,14 @@
         <variable
             name="vouchersViewModel"
             type="com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel"/>
+
+        <variable
+            name="searchAvailable"
+            type="boolean"/>
+
+        <variable
+            name="onSearch"
+            type="android.view.View.OnClickListener"/>
     </data>
 
     <androidx.coordinatorlayout.widget.CoordinatorLayout
@@ -43,7 +51,10 @@
                         android:layout_height="0dp"
                         android:layout_weight="1.0"/>
                     <!-- Search View -->
-                    <include layout="@layout/toolbar_search"/>
+                    <include
+                        layout="@layout/toolbar_search"
+                        bind:visible="@{searchAvailable}"
+                        bind:onClick="@{onSearch}"/>
                     <!-- Shopping Cart -->
                     <include layout="@layout/toolbar_shopping_cart_summary"/>
                 </LinearLayout>
@@ -161,15 +172,15 @@
                     <!-- Vouchers -->
                     <androidx.cardview.widget.CardView
                         style="@style/AppTheme.CardView"
-                        android:visibility="gone"
-                        tools:visibility="visible"
                         visible="@{vouchersViewModel != null}"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="@dimen/value_4dp"
                         android:layout_marginEnd="@dimen/value_8dp"
                         android:layout_marginStart="@dimen/value_8dp"
-                        android:layout_marginTop="@dimen/value_4dp">
+                        android:layout_marginTop="@dimen/value_4dp"
+                        android:visibility="gone"
+                        tools:visibility="visible">
 
                         <include
                             layout="@layout/loyalty_downloadable_vouchers"

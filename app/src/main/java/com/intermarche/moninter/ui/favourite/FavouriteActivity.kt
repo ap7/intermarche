@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.favourite
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.view.View
 import androidx.appcompat.app.AlertDialog
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import com.google.android.material.snackbar.Snackbar
@@ -65,8 +64,6 @@ class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FA
         viewModel = getViewModel { vmFactory.supply() }
 
         bindings.model = viewModel
-
-        initSearchBar()
     }
 
     override fun onResume() {
@@ -80,12 +77,6 @@ class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FA
         dialog = null
         viewModel.listener = null
         super.onPause()
-    }
-
-    private fun initSearchBar() {
-        findViewById<View>(R.id.toolbar_search).apply {
-            setOnClickListener { goTo(SearchActivity.createIntent(this@FavouriteActivity)) }
-        }
     }
 
     private fun showQuantityPicker(product: Product) {
@@ -161,6 +152,10 @@ class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FA
 
         override fun onStoreStatus(storeStatus: StoreStatus) {
             handleStoreStatus(storeStatus, coordinator)
+        }
+
+        override fun onSearch() {
+            goTo(SearchActivity.createIntent(this@FavouriteActivity))
         }
     }
 }

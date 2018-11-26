@@ -2,15 +2,20 @@ package com.intermarche.moninter.data.analytics.trackers.apptentive
 
 import android.content.Context
 import com.apptentive.android.sdk.Apptentive
+import com.intermarche.moninter.data.BuildConfig
 import com.intermarche.moninter.data.analytics.data.favourites.UsualProductsStats
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.hasBenefit
 import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption
+import timber.log.Timber
 
 class ApptentiveTagManager(private val context: Context) {
 
     private fun sendEvent(eventName: String, extraParams: Map<String, Any> = emptyMap()) {
+        if (BuildConfig.DEBUG) {
+            Timber.v("Sending apptentive event [$eventName] with params : $extraParams")
+        }
         Apptentive.engage(context, eventName, extraParams)
     }
 

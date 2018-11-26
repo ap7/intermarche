@@ -46,13 +46,17 @@
                         android:layout_height="0dp"
                         android:layout_weight="1.0"/>
                     <!-- Search View -->
-                    <include layout="@layout/toolbar_search"
-                             android:layout_width="wrap_content"
-                             android:layout_height="wrap_content"
-                             bind:visible="@{model.isSearchAvailable}"/>
+                    <include
+                        layout="@layout/toolbar_search"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        bind:onClick="@{() -> model.onSearch()}"
+                        bind:visible="@{model.isSearchAvailable}"
+                        />
                     <!-- Shopping Cart -->
-                    <include layout="@layout/toolbar_shopping_cart_summary"
-                             bind:shoppingCartInfo="@{model.shoppingCartInfo}"/>
+                    <include
+                        layout="@layout/toolbar_shopping_cart_summary"
+                        bind:shoppingCartInfo="@{model.shoppingCartInfo}"/>
                 </LinearLayout>
 
             </androidx.appcompat.widget.Toolbar>

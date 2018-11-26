@@ -60,11 +60,11 @@ class UiCartTest {
         given(shoppingCart.getItems()).willReturn(listOf(item1, item2, item3))
 
         //when
-        val uiCart = shoppingCart.toUiCart(locale = locale,
-                                           currency = currency,
-                                           resources = resources,
-                                           userHasLoyaltyCard = false,
-                                           isUserSignedIn = true)
+        val uiCart = shoppingCart.getItems().toUiCart(locale = locale,
+                                                      currency = currency,
+                                                      resources = resources,
+                                                      totalPrice = shoppingCart.totalPrice,
+                                                      isUserSignedIn = true)
         //then
         Truth.assertThat(uiCart.uiSubstitution).isEqualTo(expected.uiSubstitution)
     }
@@ -102,11 +102,11 @@ class UiCartTest {
                 uiSubstitution = UiSubstitution(false, 0)
         )
         //when
-        val uiCart = shoppingCart.toUiCart(locale = locale,
-                                           currency = currency,
-                                           resources = resources,
-                                           userHasLoyaltyCard = false,
-                                           isUserSignedIn = true)
+        val uiCart = shoppingCart.getItems().toUiCart(locale = locale,
+                                                      currency = currency,
+                                                      resources = resources,
+                                                      totalPrice = shoppingCart.totalPrice,
+                                                      isUserSignedIn = true)
         //then
         Truth.assertThat(uiCart.uiSubstitution).isEqualTo(expected.uiSubstitution)
     }
@@ -118,10 +118,10 @@ class UiCartTest {
         given(shoppingCart.getItems()).willReturn(emptyList())
 
         //when
-        val uiCart = shoppingCart.toUiCart(locale = locale,
+        val uiCart = shoppingCart.getItems().toUiCart(locale = locale,
                                            currency = currency,
                                            resources = resources,
-                                           userHasLoyaltyCard = false,
+                                           totalPrice = shoppingCart.totalPrice,
                                            isUserSignedIn = false)
         //then
         Truth.assertThat(uiCart.uiSubstitution).isNull()

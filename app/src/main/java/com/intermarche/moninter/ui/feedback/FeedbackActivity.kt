@@ -4,25 +4,26 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
-import androidx.appcompat.app.AppCompatActivity
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.appcompat.app.AppCompatActivity
 import com.batch.android.Batch
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.data.local.feedback.urlSuffix
 import com.intermarche.moninter.domain.LocalPreferences
-import com.intermarche.moninter.domain.feedback.FeedbackType
-import com.intermarche.moninter.domain.feedback.FeedbackType.IN_APP_GENERIC
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.domain.feedback.FeedbackType
+import com.intermarche.moninter.domain.feedback.FeedbackType.IN_APP_GENERIC
 import com.intermarche.moninter.system.createFileChooserIntent
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.utils.go
@@ -58,7 +59,7 @@ class FeedbackActivity : AppCompatActivity() {
             val account: Account? = userProfile.getAccount()
 
 
-            val email = account?.email?: ""
+            val email = account?.email ?: ""
             val customerId = userProfile.getAuthProfile()?.accountId ?: ""
             val loyaltyID: String = account?.loyaltyCard?.cardNumber ?: ""
             val batchId: String = Batch.User.getInstallationID() ?: ""
@@ -95,6 +96,21 @@ class FeedbackActivity : AppCompatActivity() {
             }
 
             return true
+        }
+
+        override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
+            super.onPageStarted(view, url, favicon)
+            // FIX for old Android versions :
+            // - shouldOverrideUrlLoading is not reached
+            // - this method is reached after page is loaded
+            // So on old Android devices, the user will wait for page to be loaded (~300ms) before the form is closed
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
+                url?.let {
+                    if (Uri.parse(it).isCallbackUrl()) {
+                        onSuccess()
+                    }
+                }
+            }
         }
     }
 

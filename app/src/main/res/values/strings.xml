@@ -970,7 +970,7 @@ VOTRE CARTE</item>
 
     <string name="onboarding_step2_toolbar_title">Bienvenue dans la version bêta</string>
     <string name="onboarding_step2_title">Faites vos courses et laissez-vous guider !</string>
-    <string name="onboarding_step2_text"><![CDATA[
+    <string name="onboarding_step2_text"><![CDATA[<br/>
         <b>1.</b> Utilisez l\'appli comme vous en avez l\'habitude,<br/>
         <b>2.</b> Répondez simplement aux questions qui vous seront posées,<br/>
         <b>3.</b> Et poursuivez votre visite.<br/>
@@ -979,14 +979,14 @@ VOTRE CARTE</item>
     <string name="onboarding_step3_toolbar_title">Votre avis compte ! </string>
     <string name="onboarding_step3_title">Vous avez un commentaire à nous faire ?</string>
     <string name="onboarding_step3_text"><![CDATA[
-        Un problème, un avis, une bonne surprise… Vous pouvez à tout moment nous envoyer vos remarques.<br/>
+        Un problème, un avis, une bonne surprise… Vous pouvez à tout moment nous envoyer vos remarques.<br/><br/>
         <b>1.</b> Faites une capture de l’écran concerné,<br/>
         <b>2.</b> Utilisez le bouton situé en bas à droite,<br/>
         <b>3.</b> Remplissez le formulaire et joignez votre capture.]]></string>
 
     <string name="onboarding_step4_toolbar_title">Comment faire une capture d\’écran ?</string>
     <string name="onboarding_step4_title">Utilisez la fonction de votre téléphone</string>
-    <string name="onboarding_step4_text"><![CDATA[En général, il vous suffit d\’appuyer simultanément : <br/>sur le bouton Marche/Arrêt<br/> et sur Volume moins ou le bouton principal.]]></string>
+    <string name="onboarding_step4_text"><![CDATA[En général, il vous suffit d\’appuyer simultanément : <br/>sur le bouton Marche/Arrêt et sur Volume moins ou le bouton principal.]]></string>
 
 
     <string name="account_address_zipcode_not_found">Ce code postal n\'existe pas, veuillez vérifier votre saisie.</string>

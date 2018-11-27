@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.product.computePrice
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.check
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.now
@@ -234,6 +235,34 @@ class ShoppingCartTest {
         //Then
         verify(syncer).forceSyncNow(eq(true))
         test.assertError(EmptyShoppingCartException::class.java)
+    }
+
+    @Test
+    fun should_keep_only_relevant_items_when_syncingForCheckout() {
+
+        val item1 = defaultProduct.copy(ean13 = "ean1").toItem(quantity = 0) // Item with quantity 0
+        val item2 = defaultProduct.copy(ean13 = "ean2", isAvailableInStore = false).toItem(quantity = 1) // Not available in store
+        val item3 = defaultProduct.copy(ean13 = "ean3").toItem(quantity = 1) // Normal product, will be kept
+        val item4 = defaultProduct.copy(ean13 = "ean4", stock = 0).toItem(quantity = 1) // No stock, will be kept
+
+        val filledSynchronizedItems = FilledSynchronizedItems(lastSynchronizedDateTime = now(),
+                                                              items = listOf(item1, item2, item3, item4),
+                                                              totalLoyaltyCardBenefit = 1.0,
+                                                              acceptsSubstitution = true,
+                                                              totalDiscount = 2.0,
+                                                              amount = 3.0)
+        given(syncer.forceSyncNow(eq(true))).willReturn(Single.just(filledSynchronizedItems))
+
+        //When
+        val test = localShoppingCart.syncForCheckout().test()
+
+        //Then
+        verify(syncer).forceSyncNow(eq(true))
+        test.check(0) { status ->
+            assertThat(status.items).hasSize(2)
+            assertThat(status.items).withPredicates().contains { it is Item && it.product.ean13 == "ean3" }
+            assertThat(status.items).withPredicates().contains { it is Item && it.product.ean13 == "ean4" }
+        }
     }
 
     /* *********************************************

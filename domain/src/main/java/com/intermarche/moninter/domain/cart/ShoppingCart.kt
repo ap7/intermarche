@@ -64,7 +64,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
 
     private fun filterItems(includeNoStock: Boolean) = shoppingCartRepository
             .getAll()
-            .filter { it.product.isAvailableInStore && (includeNoStock || it.product.stock > 0) }
+            .keepRelevant(includeNoStock)
 
     fun getItems(): Collection<Item> = filterItems(includeNoStock = true)
 
@@ -105,7 +105,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
         return syncer.forceSyncNow(valorisationNeeded = true)
                 .map { syncedItems ->
                     if (syncedItems is FilledSynchronizedItems) {
-                        val filteredItems = syncedItems.items.filter { it.product.isAvailableInStore }
+                        val filteredItems = syncedItems.items.keepRelevant(includeNoStock = true)
                         PreOrderStatus(filteredItems, syncedItems.totalLoyaltyCardBenefit, syncedItems.totalDiscount)
                     } else {
                         throw EmptyShoppingCartException()
@@ -127,6 +127,8 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
     ) : Parcelable
 
 }
+
+private fun Collection<Item>.keepRelevant(includeNoStock: Boolean): List<Item> = filter { it.product.isAvailableInStore && (includeNoStock || it.product.stock > 0) && it.quantityIncrementCount > 0 }
 
 /**
  * Tells if the collection of items contains all items in the snapshot (provided as argument)

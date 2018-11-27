@@ -968,32 +968,27 @@ VOTRE CARTE</item>
     <string name="onboarding_cta_skip">Passer le tutoriel</string>
     <string name="onboarding_cta_done">J\'ai compris, c\'est parti !</string>
 
-    <string name="onboarding_step1_toolbar_title">Bienvenue dans notre version Bêta</string>
-    <string name="onboarding_step1_title">Votre aide est précieuse !</string>
-    <string name="onboarding_step1_text"><![CDATA[
-        Grâce à vous, nous allons pouvoir améliorer la nouvelle application de courses Intermarché. Suivez le guide, on vous explique tout dans les écrans qui vont suivre.
-        <br/><br/><b>Astuce :</b> retrouvez ce tutoriel à tout moment dans l\'onglet \"Compte\", rubrique « Bêta test ».]]></string>
-
-    <string name="onboarding_step2_toolbar_title">Répondez à nos questions</string>
+    <string name="onboarding_step2_toolbar_title">Bienvenue dans la version bêta</string>
     <string name="onboarding_step2_title">Faites vos courses et laissez-vous guider !</string>
     <string name="onboarding_step2_text"><![CDATA[
-        <b>1.</b> Utilisez l\'appli comme vous le souhaitez.<br/>
-        <b>2.</b> Répondez simplement aux questions qui vous seront posées en bas de l\'écran.<br/>
+        <b>1.</b> Utilisez l\'appli comme vous en avez l\'habitude,<br/>
+        <b>2.</b> Répondez simplement aux questions qui vous seront posées,<br/>
         <b>3.</b> Et poursuivez votre visite.<br/>
-        <b>Vous avez passé une question ?</b> Retrouvez-la dans votre compte, rubrique « Bêta test ».]]></string>
+    ]]></string>
 
-    <string name="onboarding_step3_toolbar_title">Donnez-nous votre avis</string>
+    <string name="onboarding_step3_toolbar_title">Votre avis compte ! </string>
     <string name="onboarding_step3_title">Vous avez un commentaire à nous faire ?</string>
     <string name="onboarding_step3_text"><![CDATA[
-        Un problème, un avis, une bonne surprise… Vous pouvez à tout moment nous envoyer vos remarques sur l’utilisation de l’application.<br/>
-        <b>1.</b> Faites une capture de l’écran sur lequel vous vous trouvez<br/>
-        <b>2.</b> Posez deux doigts sur l’écran pendant une demi-seconde<br/>
-        <b>3.</b> Et remplissez le formulaire.]]></string>
+        Un problème, un avis, une bonne surprise… Vous pouvez à tout moment nous envoyer vos remarques.<br/>
+        <b>1.</b> Faites une capture de l’écran concerné,<br/>
+        <b>2.</b> Utilisez le bouton situé en bas à droite,<br/>
+        <b>3.</b> Remplissez le formulaire et joignez votre capture.]]></string>
 
     <string name="onboarding_step4_toolbar_title">Comment faire une capture d\’écran ?</string>
     <string name="onboarding_step4_title">Utilisez la fonction de votre téléphone</string>
-    <string name="onboarding_step4_text"><![CDATA[En général, il vous suffit d\’appuyer simultanément : <br/>sur le bouton Marche/Arrêt<br/> et sur Volume moins ou le bouton principal.<br/>
-    Ça ne fonctionne pas ? Retrouvez <a href="http://www.phonandroid.com/android-comment-faire-capture-ecran-nimporte-quel-smartphone.html">sur cette page</a> la marche à suivre pour les principaux mobiles Android.]]></string>
+    <string name="onboarding_step4_text"><![CDATA[En général, il vous suffit d\’appuyer simultanément : <br/>sur le bouton Marche/Arrêt<br/> et sur Volume moins ou le bouton principal.]]></string>
+
+
     <string name="account_address_zipcode_not_found">Ce code postal n\'existe pas, veuillez vérifier votre saisie.</string>
     <string name="account_address_only_france">Seules les adresses de livraison en France sont disponibles pour le moment.</string>
     <string name="store_private_password_title">Petite vérification</string>

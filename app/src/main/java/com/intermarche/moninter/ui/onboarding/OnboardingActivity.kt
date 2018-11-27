@@ -3,12 +3,12 @@ package com.intermarche.moninter.ui.onboarding
 import android.app.Activity
 import android.content.Context
 import android.os.Bundle
+import android.widget.Button
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentPagerAdapter
 import androidx.viewpager.widget.ViewPager
 import androidx.viewpager.widget.ViewPager.OnPageChangeListener
-import android.widget.Button
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.utils.bindView
@@ -86,7 +86,7 @@ class OnboardingActivity : BaseActivity(R.layout.onboarding_activity) {
 
 class OnboardingFragmentPagerAdapter(val context: Context, fragmentManager: FragmentManager) : FragmentPagerAdapter(fragmentManager) {
 
-    private val steps = intArrayOf(R.string.onboarding_step1_toolbar_title, R.string.onboarding_step2_toolbar_title, R.string.onboarding_step3_toolbar_title, R.string.onboarding_step4_toolbar_title)
+    private val steps = intArrayOf(R.string.onboarding_step2_toolbar_title, R.string.onboarding_step3_toolbar_title, R.string.onboarding_step4_toolbar_title)
 
     override fun getItem(position: Int): Fragment = OnboardingFragment.newInstance(position)
 

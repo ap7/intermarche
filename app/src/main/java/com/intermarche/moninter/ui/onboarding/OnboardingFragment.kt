@@ -50,11 +50,10 @@ class OnboardingFragment : Fragment() {
 
     private fun getLayoutId(): Int {
         return when (position) {
-            0 -> R.layout.onboarding_step1
-            1 -> R.layout.onboarding_step2
-            2 -> R.layout.onboarding_step3
-            3 -> R.layout.onboarding_step4
-            else -> R.layout.onboarding_step1
+            0 -> R.layout.onboarding_step2
+            1 -> R.layout.onboarding_step3
+            2 -> R.layout.onboarding_step4
+            else -> R.layout.onboarding_step2
         }
     }
 }

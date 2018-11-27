@@ -107,10 +107,7 @@ android {
             /** Help center (in account screen) -> phone number + email address */
             buildConfigField "boolean", "SHOW_HELP_CENTER", "false"
 
-            /** Apptentive configuration */
-            buildConfigField "String", "APPTENTIVE_KEY", "\"ANDROID-ANDROID-ITM-AI\""
-            buildConfigField "String", "APPTENTIVE_SIGNATURE", "\"3e437e8ac1ddcc9bfb28ba3fa3e49a14\""
-            buildConfigField "String", "APPTENTIVE_JWT_SECRET", "\"a32c45ab86b9c723b10aa9e0bc224cae\""
+            /** Apptentive configuration in java classes */
         }
 
         prod {
@@ -119,7 +116,7 @@ android {
             /** Help center (in account screen) -> phone number + email address */
             buildConfigField "boolean", "SHOW_HELP_CENTER", "true"
 
-            /** No Apptentive configuration */
+            /** No Apptentive configuration in java classes */
         }
 
         // Target dimensions
@@ -153,6 +150,10 @@ android {
             buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "false"
             buildConfigField "String", "BATCH_API_KEY", "\"${batch_dev_api_key}\""
             buildConfigField "Boolean", "OKHTTP_LOGS_DEFAULT", "true"
+
+            buildConfigField "String", "APPTENTIVE_KEY", "\"ANDROID-ANDROID-ITM-AI\""
+            buildConfigField "String", "APPTENTIVE_SIGNATURE", "\"3e437e8ac1ddcc9bfb28ba3fa3e49a14\""
+            buildConfigField "String", "APPTENTIVE_JWT_SECRET", "\"a32c45ab86b9c723b10aa9e0bc224cae\""
         }
 
         latest {
@@ -178,6 +179,10 @@ android {
             buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "true"
             buildConfigField "String", "BATCH_API_KEY", "\"${batch_live_api_key}\""
             buildConfigField "Boolean", "OKHTTP_LOGS_DEFAULT", "false"
+
+            buildConfigField "String", "APPTENTIVE_KEY", "\"ANDROID-ANDROID-TEST-2604\""
+            buildConfigField "String", "APPTENTIVE_SIGNATURE", "\"671218847cf55823d8b4514026541ae7\""
+            buildConfigField "String", "APPTENTIVE_JWT_SECRET", "\"c8d6d30c3a0e62021a57b4157f21d9cd\""
         }
     }
 

@@ -8,10 +8,8 @@ class HomeShopAnimationsViewModel(shopAnimations: List<ShopAnimation>,
                                   private val listener: HomeShopAnimationsListener) : HomeShopAnimationsListener {
     private val layout = if (shopAnimations.size >= 2) {
         R.layout.home_shop_animations_item_vertical
-
     } else {
         R.layout.home_shop_animations_item_horizontal
-
     }
 
 

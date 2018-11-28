@@ -15,11 +15,14 @@ import com.intermarche.moninter.domain.product.BundleDiscount
 import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.Product.Pictogram.CategoryType.FIFTY_YEARS
 import com.intermarche.moninter.domain.product.ProspectusBenefit
 import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.hasUnitDiscount
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.viewmodel.CollectorViewModel
+import com.intermarche.moninter.ui.shared.viewmodel.FiftyYearsViewModel
+import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
 import com.intermarche.moninter.ui.shared.views.benefit.toUiBenefit
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.PriceFormatter
@@ -81,5 +84,16 @@ fun Product.toCellModel(item: ShoppingCart.Item? = null, locale: Locale, resourc
                                    benefit = benefit?.toUiBenefit(resources, locale, currency),
                                    benefitDescription = benefit?.toDescription(locale, resources),
                                    pictogramsToQuickView = pictosToQuickView(),
-                                   collectorViewModel = collector?.let { CollectorViewModel(it) })
+                                   importantPictoViewModel = chooseImportantPictoAsViewModel())
+}
+
+fun Product.chooseImportantPictoAsViewModel(): ImportantPictoViewModel? {
+    val collector = this.collector
+    val fiftyYears = this.pictograms.firstOrNull { it.idCategory == FIFTY_YEARS.id }
+
+    return when {
+        fiftyYears != null -> FiftyYearsViewModel(fiftyYears)
+        collector != null -> CollectorViewModel(collector)
+        else -> null
+    }
 }

@@ -106,7 +106,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                 .map { syncedItems ->
                     if (syncedItems is FilledSynchronizedItems) {
                         val filteredItems = syncedItems.items.filter { it.product.isAvailableInStore }
-                        PreOrderStatus(filteredItems, syncedItems.totalLoyaltyCardBenefit, syncedItems.totalDiscount)
+                        PreOrderStatus(filteredItems, syncedItems.totalLoyaltyCardBenefit, syncedItems.totalDiscount, syncedItems.animations)
                     } else {
                         throw EmptyShoppingCartException()
                     }

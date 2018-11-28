@@ -97,8 +97,7 @@ class SubstitutionViewModelTest {
         assertThat((viewModel.productsViewModel[2] as ProductViewModel).volume).isNull()
         assertThat((viewModel.productsViewModel[2] as ProductViewModel).hasVolume).isFalse()
         assertThat((viewModel.productsViewModel[2] as ProductViewModel).conditioning).isEqualTo("La barquette de 4 tranches ")
-        assertThat((viewModel.productsViewModel[2] as ProductViewModel).collectorViewModel).isNull()
-        assertThat((viewModel.productsViewModel[2] as ProductViewModel).hasCollector).isFalse()
+        assertThat((viewModel.productsViewModel[2] as ProductViewModel).importantPictoViewModel).isNull()
         assertThat((viewModel.productsViewModel[2] as ProductViewModel).isChecked.get()).isTrue()
         assertThat(viewModel.emptyStateViewModel.get()).isNull()
     }

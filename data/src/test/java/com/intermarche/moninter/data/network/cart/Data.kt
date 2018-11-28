@@ -25,11 +25,12 @@ class Data {
                                       isSynced = false)
         val cartFilled = SynchronizedItems.FilledSynchronizedItems(
                 lastSynchronizedDateTime = "2017-08-31T15:00:53+01:00".toDate(),
-                totalDiscount = 2.00,
-                totalLoyaltyCardBenefit = 3.00,
-                acceptsSubstitution = true,
                 items = listOf(item1),
-                amount = 7.43
+                totalLoyaltyCardBenefit = 3.00,
+                totalDiscount = 2.00,
+                acceptsSubstitution = true,
+                amount = 7.43,
+                animations = emptyList()
         )
 
 
@@ -46,7 +47,8 @@ class Data {
                                                                                                          totalLoyaltyCardBenefit = 1.01,
                                                                                                          totalLoyaltyCardBenefitStatus = "SUCCESS"),
                     acceptsSubstitution = null,
-                    totalPrice = 349.55
+                    totalPrice = 349.55,
+                    animations = emptyList()
             )
         }
 

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools">
+    <!---
+        This layout is a duplicate of product_collector_view_without_binding, product_important_picto_view use databinding while the other don't.
+    When using databinding, there was a conflict due to the "tag" of the imageView while loading the view URL  -->
+
+    <data>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel"/>
+
+        <variable
+            name="transitionName"
+            type="String"/>
+    </data>
+
+    <LinearLayout
+        android:id="@+id/product_important_picto"
+        backgroundRes="@{model.background}"
+        visible="@{model != null}"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/product_important_picto_height"
+        android:contentDescription="@{model.contentDescription}"
+        android:importantForAccessibility="yes"
+        android:orientation="horizontal"
+        android:transitionGroup="true"
+        android:transitionName="@{transitionName}"
+        tools:background="@drawable/product_collector_shape">
+
+        <!-- Product Image-->
+        <ImageView
+            android:id="@+id/product_important_picto_icon"
+            imageUrl="@{model.imageUrl}"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/product_important_picto_image_height"
+            android:layout_gravity="center_vertical"
+            android:contentDescription="@{model.label}"
+            android:importantForAccessibility="no"
+            tools:src="@drawable/ic_product_no_visual"/>
+
+        <!-- Volume -->
+        <TextView
+            android:id="@+id/product_important_picto_point"
+            style="@style/AppTheme.TextAppearence.ProductCell.CollectorPointNbr"
+            visible="@{model.points != null}"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:text="@{model.points}"
+            tools:text="+1"/>
+
+        <!-- Volume -->
+        <TextView
+            android:id="@+id/product_important_picto_label"
+            style="@style/AppTheme.TextAppearence.ProductCell.CollectorLabel"
+            visible="@{model.label != null}"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:text="@{model.label}"
+            tools:text="Crakers"/>
+
+
+    </LinearLayout>
+
+</layout>

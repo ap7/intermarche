@@ -3,10 +3,6 @@ package com.intermarche.moninter.ui.shared.views.product
 import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
-import androidx.constraintlayout.widget.ConstraintLayout
-import androidx.constraintlayout.widget.ConstraintSet
-import androidx.constraintlayout.widget.Group
-import androidx.transition.TransitionManager
 import android.util.AttributeSet
 import android.view.View
 import android.widget.Button
@@ -14,12 +10,17 @@ import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.constraintlayout.widget.ConstraintSet
+import androidx.constraintlayout.widget.Group
+import androidx.transition.TransitionManager
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.dimen
+import com.intermarche.moninter.R.string
 import com.intermarche.moninter.core.toVolumeLabel
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.isAvailable
-import com.intermarche.moninter.ui.shared.viewmodel.CollectorViewModel
+import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
 import com.intermarche.moninter.ui.shared.views.ImageOption
 import com.intermarche.moninter.ui.shared.views.benefit.BenefitView
 import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
@@ -54,15 +55,15 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     val pictogramImage1View by bindView<ImageView>(R.id.search_result_cell_picto1)
     val pictogramImage2View by bindView<ImageView>(R.id.search_result_cell_picto2)
     val pictogramImage3View by bindView<ImageView>(R.id.search_result_cell_picto3)
-    val collectorContainer by bindView<LinearLayout>(R.id.search_result_cell_collector)
-    val collectorIcon by bindView<ImageView>(R.id.product_collector_icon)
-    val collectorPointNbr by bindView<TextView>(R.id.product_collector_point)
-    val collectorLabel by bindView<TextView>(R.id.product_collector_label)
+    val importantPictoContainer by bindView<LinearLayout>(R.id.search_result_cell_important_picto)
+    val importantPictoIcon by bindView<ImageView>(R.id.product_important_picto_icon)
+    val importantPictoPointNbr by bindView<TextView>(R.id.product_important_picto_point)
+    val importantPictoLabel by bindView<TextView>(R.id.product_important_picto_label)
 
 
     private var listener: ProductClickListener? = null
 
-    var hasCollector: Boolean = false
+    var hasImportantPicto: Boolean = false
 
     var quantity: Int by Delegates.observable(0) { _, old, new ->
         (tag as Model).apply {
@@ -110,7 +111,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             } ?: volumeTextView.hide()
             volumeTextView.transitionName = transitionName(model, R.string.shared_elt_volume)
 
-            hasCollector = setCollector(model)
+            hasImportantPicto = setImportantPicto(model)
 
             originPriceTextView.apply {
                 priceOrigin?.let {
@@ -166,21 +167,38 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     /**
      * Setup collector view
      *
-     * @return hasCollector : Whether product has a collector or not
+     * @return hasImportantPicto : Whether product has a collector or not
      */
-    private fun setCollector(model: ProductCellLayout.Model): Boolean {
-        val hasCollector = model.collectorViewModel?.let {
-            collectorContainer.apply {
-                transitionName = transitionName(model, R.string.shared_elt_collector)
+    private fun setImportantPicto(model: ProductCellLayout.Model): Boolean {
+        if (model.importantPictoViewModel == null) {
+            importantPictoContainer.go()
+            return false
+        }
+
+        model.importantPictoViewModel.let {
+            importantPictoContainer.apply {
+                transitionName = transitionName(model, string.shared_elt_important_picto)
+                contentDescription = it.contentDescription
+                it.background.also { bg ->
+                    if (bg == null) {
+                        background = null
+                    } else {
+                        setBackgroundResource(bg)
+                    }
+                }
                 show()
             }
-            collectorPointNbr.text = resources.getString(R.string.search_product_collector_count, it.pointNumber[0])
-            collectorLabel.text = it.label
-            collectorIcon.loadUrl(it.imageUrl)
-            true
-
-        } ?: collectorContainer.go().let { false }
-        return hasCollector
+            importantPictoPointNbr.apply {
+                text = it.points
+                if (it.points == null) go() else show()
+            }
+            importantPictoLabel.apply {
+                text = it.label
+                if (it.label == null) go() else show()
+            }
+            importantPictoIcon.loadUrl(it.imageUrl)
+            return true
+        }
     }
 
     private fun transitionName(model: Model, resId: Int) = "${this.resources.getString(resId)}_${model.product.ean13}"
@@ -191,7 +209,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
         descriptionTextView.maxLines = 2
         pictogramsGroupView.go()
         TransitionManager.beginDelayedTransition(this)
-        updateConstraintSet(isExpanded = false, hasCollector = hasCollector).applyTo(this)
+        updateConstraintSet(isExpanded = false, hasImportantPicto = hasImportantPicto).applyTo(this)
     }
 
     private fun expand() {
@@ -208,10 +226,10 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             show()
         }
         TransitionManager.beginDelayedTransition(this)
-        updateConstraintSet(isExpanded = true, hasCollector = hasCollector).applyTo(this)
+        updateConstraintSet(isExpanded = true, hasImportantPicto = hasImportantPicto).applyTo(this)
     }
 
-    private fun updateConstraintSet(isExpanded: Boolean, hasCollector: Boolean): ConstraintSet {
+    private fun updateConstraintSet(isExpanded: Boolean, hasImportantPicto: Boolean): ConstraintSet {
         return when (isExpanded) {
             true -> ConstraintSet().apply {
                 clone(this@ProductCellLayout)
@@ -233,9 +251,9 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                 clear(R.id.search_result_cell_benefit, ConstraintSet.TOP)
                 connect(R.id.search_result_cell_benefit, ConstraintSet.START, R.id.search_result_cell_conditioning, ConstraintSet.START, 0)
 
-                if (hasCollector) {
+                if (hasImportantPicto) {
                     clear(R.id.search_result_cell_benefit, ConstraintSet.BOTTOM)
-                    connect(R.id.search_result_cell_benefit, ConstraintSet.TOP, R.id.search_result_cell_collector,
+                    connect(R.id.search_result_cell_benefit, ConstraintSet.TOP, R.id.search_result_cell_important_picto,
                             ConstraintSet.BOTTOM, resources.getDimensionPixelSize(dimen.value_8dp))
                     setMargin(R.id.search_result_cell_benefit, ConstraintSet.TOP, resources.getDimensionPixelSize(dimen.value_8dp))
                 } else {
@@ -304,8 +322,10 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     }
 
     private fun setPictoView(imageView: ImageView, pictogram: Product.Pictogram) {
-        imageView.contentDescription = pictogram.tooltip
-        pictogram.imageUrl.let { imageView.loadUrl(it) }
+        imageView.apply {
+            contentDescription = pictogram.tooltip
+            loadUrl(pictogram.imageUrl)
+        }
     }
 
     fun setOnProductClickListener(l: ProductClickListener) {
@@ -329,7 +349,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                      val pricePerUnit: CharSequence,
                      val benefit: UiBenefit?,
                      val benefitDescription: String?,
-                     val collectorViewModel: CollectorViewModel?,
+                     val importantPictoViewModel: ImportantPictoViewModel?,
                      val pictogramsToQuickView: List<Product.Pictogram>) {
 
         override fun equals(other: Any?): Boolean {

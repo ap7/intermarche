@@ -94,6 +94,11 @@
         <item name="android:textSize">11sp</item>
     </style>
 
+    <style name="AppTheme.TextAppearance.Title.H5.Regular">
+        <item name="android:fontFamily">@font/opensans_regular</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+
     <style name="AppTheme.TextAppearance.Link">
         <item name="android:fontFamily">@font/opensans_bold</item>
         <item name="android:textColor">@color/intermarche_red</item>

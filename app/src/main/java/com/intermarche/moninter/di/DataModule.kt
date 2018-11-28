@@ -62,6 +62,8 @@ import com.intermarche.moninter.data.network.product.details.NetworkProductDetai
 import com.intermarche.moninter.data.network.product.search.NetworkProductSearchRepository
 import com.intermarche.moninter.data.network.product.search.ProductSearchApi
 import com.intermarche.moninter.data.network.product.shops.NetworkShopRepository
+import com.intermarche.moninter.data.network.shopAnimations.ShopAnimationsApi
+import com.intermarche.moninter.data.network.shopAnimations.ShopAnimationsNetworkRepository
 import com.intermarche.moninter.data.network.store.NetworkStoreRepository
 import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.data.network.store.prospectus.NetworkProspectusRepository
@@ -92,6 +94,8 @@ import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.ProductDetailsRepository
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
+import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
+import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
@@ -411,6 +415,21 @@ class DataModule {
         return NetworkNewsletterService(onlinePreferences, newsletterApi, localStorage)
     }
 
+
+    @Provides
+    @Singleton
+    fun provideShopAnimationsNetworkRepository(shopAnimationApi: ShopAnimationsApi, cacheHomeAnimations: Cache<Array<ShopAnimation>>): ShopAnimationsRepository {
+        return ShopAnimationsNetworkRepository(shopAnimationApi, cacheHomeAnimations)
+    }
+
+
+    @Provides
+    @Singleton
+    fun provideHomeAnimationsCache(gson: Gson, diskLruCache: DiskLruCache): Cache<Array<ShopAnimation>> {
+        return LRUPersistentCache(gson, Array<ShopAnimation>::class.java, diskLruCache, TTL.expiringTomorrow())
+    }
+
+
     /* ****************************************
      * Analytics
      * ****************************************/
@@ -487,4 +506,5 @@ class DataModule {
             return NoOpsFeedbackManager()
         }
     }
+
 }

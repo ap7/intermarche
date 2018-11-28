@@ -6,6 +6,7 @@ import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
 
+@Deprecated("same in rxkotlin", replaceWith = ReplaceWith("io.reactivex.rxkotlin plusAssign"))
 operator fun CompositeDisposable.plusAssign(disposable: Disposable) {
     add(disposable)
 }

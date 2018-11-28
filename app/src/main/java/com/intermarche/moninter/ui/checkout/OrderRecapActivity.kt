@@ -8,13 +8,20 @@ import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.fullAddress
+import com.intermarche.moninter.databinding.OrderRecapActivityBinding
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.home.view.HomeActivity
+import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.utils.addEventToCalendar
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.show
+import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
+import kotlinx.android.synthetic.main.order_recap_activity.*
 import javax.inject.Inject
 
 class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
@@ -35,6 +42,8 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
     private val paymentMethodView by bindView<TextView>(R.id.order_recap_payment)
     private val addReminderButton by bindView<Button>(R.id.order_recap_add_reminder_button)
 
+    val disposable = CompositeDisposable()
+
     /* ******************* */
     /*      Lifecycle      */
     /* ******************* */
@@ -43,7 +52,7 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
         injector.checkoutComponent().inject(this)
         supportActionBar?.setDisplayShowTitleEnabled(false)
         tagManager.openOrderSummary()
-        viewModel.orderSummary()
+        disposable += viewModel.orderSummary({ url -> openCustomTab(url)})
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe(::initViews)
@@ -57,6 +66,7 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
     override fun onBackPressed() = gotToHomeActivity()
 
     private fun initViews(orderSummary: UiOrderSummary) {
+        order_recap_details_group.show()
         orderNumberView.text = orderSummary.orderNumber
         cartAmountView.text = orderSummary.totalPayableLabel
         cartCountView.text = orderSummary.cartItemCountLabel
@@ -91,8 +101,10 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
                                              cartItems = orderSummary.orderRecap.cartItemsSnap,
                                              totalPrice = orderSummary.totalPayable,
                                              cartId = orderSummary.orderRecap.cartId)
-
         }
+
+        val binding by bind<OrderRecapActivityBinding>(R.id.order_recap_activity)
+        binding.model = orderSummary.shopAnimations
     }
 
     private fun gotToHomeActivity() {

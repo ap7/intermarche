@@ -98,7 +98,7 @@ class ShoppingCartViewModelTest {
                                         volume = null,
                                         benefit = null,
                                         isAvailable = true,
-                                        collector = null
+                                        importantPicto = null
     )
 
     private val store = Store(id = "storeId",

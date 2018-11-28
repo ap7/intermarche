@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network.cart
 
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.data.network.product.ProductJson
+import com.intermarche.moninter.data.network.shopAnimations.ShopAnimationJson
 import org.threeten.bp.ZonedDateTime
 
 class ShoppingCartSynchronizeResponseJson {
@@ -10,6 +11,7 @@ class ShoppingCartSynchronizeResponseJson {
             @SerializedName("lastSynchronizedDate") val lastSynchronizedDate: ZonedDateTime,
             @SerializedName("products") val products: List<ItemJson>,
             @SerializedName("valorisation") val valorization: ValorizationJson?,
+            @SerializedName("animations") val animations: List<ShopAnimationJson>?,
             @SerializedName("accepteSubstitution") val acceptsSubstitution: Boolean?,
             @SerializedName("montantPanierTotal") val totalPrice: Double?) {
 

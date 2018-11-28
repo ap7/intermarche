@@ -99,19 +99,18 @@
             app:layout_constraintTop_toBottomOf="@id/cart_item_description"
             tools:text="La barquette de 100g"/>
 
-        <!-- Collector -->
+        <!-- Important Picto -->
 
         <include
-            android:id="@+id/cart_item_collector"
-            layout="@layout/product_collector_view"
+            android:id="@+id/cart_item_important_picto"
+            layout="@layout/product_important_picto_view"
             android:layout_width="wrap_content"
             android:layout_height="@dimen/value_24dp"
             android:layout_marginTop="@dimen/value_8dp"
             android:visibility="gone"
             app:layout_constraintStart_toStartOf="@id/cart_item_description"
             app:layout_constraintTop_toBottomOf="@id/cart_item_conditioning"
-            bind:hasCollector="@{model.hasCollector}"
-            bind:model="@{model.collectorViewModel}"
+            bind:model="@{model.importantPictoViewModel}"
             tools:visibility="visible"/>
 
         <!-- Benefit -->
@@ -125,7 +124,7 @@
             android:layout_marginTop="@dimen/value_8dp"
             android:visibility="visible"
             app:layout_constraintStart_toStartOf="@id/cart_item_description"
-            app:layout_constraintTop_toBottomOf="@id/cart_item_collector"
+            app:layout_constraintTop_toBottomOf="@id/cart_item_important_picto"
             app:layout_goneMarginTop="@dimen/value_24dp"
             bind:benefitView="@{model.benefit}"
             bind:hasBenefit="@{model.hasBenefit}"

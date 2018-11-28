@@ -27,6 +27,8 @@ import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.details.ProductDetailsRepository
+import com.intermarche.moninter.domain.shopAnimations.GetOrderRecapAnimationsInteractor
+import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
@@ -202,5 +204,11 @@ class DomainModule {
     @Singleton
     fun provideVoucherFilteringRules(): VoucherFilteringRules {
         return VoucherFilteringRules()
+    }
+
+    @Provides
+    @Singleton
+    fun provideOrderRecapAnimationsInteractor(shopAnimationsRepository: ShopAnimationsRepository): GetOrderRecapAnimationsInteractor {
+        return GetOrderRecapAnimationsInteractor(shopAnimationsRepository)
     }
 }

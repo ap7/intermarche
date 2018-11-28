@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.cart.view
 
+import com.intermarche.moninter.ui.cart.ShoppingCartAnimationsViewModel
 import com.intermarche.moninter.ui.cart.UiCart
 import com.intermarche.moninter.ui.cart.UiCartBenefits
 import com.intermarche.moninter.ui.cart.UiUniverse
@@ -20,14 +21,16 @@ class ShoppingCartView(private val filledView: FilledCartView,
     fun setData(shoppingCart: UiCart,
                 universes: List<UiUniverse>,
                 eCommerceAvailable: Boolean,
-                uiBenefit:UiCartBenefits?) {
-        updateViews(shoppingCart, universes, eCommerceAvailable, uiBenefit)
+                uiBenefit: UiCartBenefits?,
+                animations: ShoppingCartAnimationsViewModel?) {
+        updateViews(shoppingCart, universes, eCommerceAvailable, uiBenefit, animations)
     }
 
     private fun updateViews(shoppingCart: UiCart,
                             universes: List<UiUniverse>,
                             eCommerceAvailable: Boolean,
-                            uiBenefit: UiCartBenefits?) {
+                            uiBenefit: UiCartBenefits?,
+                            animations: ShoppingCartAnimationsViewModel?) {
 
         if (!eCommerceAvailable) changeState(NO_ECOMMERCE)
         else if (shoppingCart.items.isEmpty()) changeState(EMPTY)
@@ -40,7 +43,7 @@ class ShoppingCartView(private val filledView: FilledCartView,
             UNDEFINED -> Unit
         }
 
-        filledView.setData(shoppingCart, universes, uiBenefit)
+        filledView.setData(shoppingCart, universes, uiBenefit, animations)
         footerView.update(shoppingCart.price, shoppingCart.itemCount)
     }
 

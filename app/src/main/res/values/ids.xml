@@ -28,7 +28,7 @@
     <string name="shared_elt_cart_button" translatable="false">shared_elt_cart_button</string>
     <string name="shared_elt_picker_button" translatable="false">shared_elt_picker_button</string>
     <string name="shared_elt_toolbar" translatable="false">shared_elt_toolbar</string>
-    <string name="shared_elt_collector" translatable="false">shared_elt_collector</string>
+    <string name="shared_elt_important_picto" translatable="false">shared_elt_important_picto</string>
 
     <string name="shared_elt_loyalty_voucher_img" translatable="false">shared_elt_loyalty_voucher_img</string>
     <string name="shared_elt_loyalty_voucher_label" translatable="false">shared_elt_loyalty_voucher_label</string>

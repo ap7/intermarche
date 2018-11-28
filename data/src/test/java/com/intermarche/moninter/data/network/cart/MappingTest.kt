@@ -7,6 +7,7 @@ import com.intermarche.moninter.data.network.product.Data
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
+import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.threeten.bp.ZoneId
 import org.threeten.bp.ZonedDateTime
@@ -46,7 +47,8 @@ class MappingTest {
                                             totalLoyaltyCardBenefit = 1.01,
                                             totalDiscount = 2.02,
                                             acceptsSubstitution = true,
-                                            amount = 7.43)
+                                            amount = 7.43,
+                                            animations = emptyList())
         val expected = LastSynchronizedShoppingCartJson(dateTime, listOf(expectedItem))
         // Then
         Truth.assertThat(items.toJson()).isEqualTo(expected)
@@ -68,7 +70,8 @@ class MappingTest {
                                                                  totalLoyaltyCardBenefit = 1.01,
                                                                  totalLoyaltyCardBenefitStatus = "SUCCESS"),
                 acceptsSubstitution = true,
-                totalPrice = 7.43)
+                totalPrice = 7.43,
+                animations = emptyList())
         val expected = FilledSynchronizedItems(lastSynchronizedDateTime = ZonedDateTime.of(2017,
                                                                                            8,
                                                                                            31,
@@ -81,7 +84,8 @@ class MappingTest {
                                                totalLoyaltyCardBenefit = 1.01,
                                                totalDiscount = 2.02,
                                                acceptsSubstitution = true,
-                                               amount = 7.43)
+                                               amount = 7.43,
+                                               animations = emptyList())
         // When
         val synchronizedItems = response.toSynchronizedItems()
         // Then
@@ -99,7 +103,8 @@ class MappingTest {
                 ),
                 valorization = null,
                 acceptsSubstitution = true,
-                totalPrice = 7.43)
+                totalPrice = 7.43,
+                animations = emptyList())
 
         // When
         val synchronizedItems = response.toSynchronizedItems()
@@ -121,7 +126,8 @@ class MappingTest {
                 ),
                 valorization = null,
                 acceptsSubstitution = true,
-                totalPrice = 7.19)
+                totalPrice = 7.19,
+                animations = emptyList())
 
         // When
         val synchronizedItems = response.toSynchronizedItems()
@@ -142,7 +148,8 @@ class MappingTest {
                                                                  totalLoyaltyCardBenefit = 1.01,
                                                                  totalLoyaltyCardBenefitStatus = "FAIL"),
                 acceptsSubstitution = true,
-                totalPrice = 7.43)
+                totalPrice = 7.43,
+                animations = null)
         val expected = FilledSynchronizedItems(lastSynchronizedDateTime = ZonedDateTime.of(2017,
                                                                                            8,
                                                                                            31,
@@ -155,10 +162,11 @@ class MappingTest {
                                                totalLoyaltyCardBenefit = null,
                                                totalDiscount = null,
                                                acceptsSubstitution = true,
-                                               amount = 7.43)
+                                               amount = 7.43,
+                                               animations = null)
         // When
         val synchronizedItems = response.toSynchronizedItems()
         // Then
-        Truth.assertThat(synchronizedItems).isEqualTo(expected)
+        assertEquals(expected, synchronizedItems)
     }
 }

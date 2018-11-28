@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network.cart
 
 import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponseJson.ShoppingCartJson.ItemJson
 import com.intermarche.moninter.data.network.product.toProduct
+import com.intermarche.moninter.data.network.shopAnimations.toShopAnimation
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SynchronizedItems
@@ -46,7 +47,8 @@ internal fun ShoppingCartSynchronizeResponseJson.ShoppingCartJson.toSynchronized
         totalLoyaltyCardBenefit = if (valorization?.totalLoyaltyCardBenefitStatus == VALORIZATION_STATUS_SUCCESS) valorization.totalLoyaltyCardBenefit else null,
         totalDiscount = if (valorization?.totalDiscountStatus == VALORIZATION_STATUS_SUCCESS) valorization.totalDiscount else null,
         acceptsSubstitution = acceptsSubstitution ?: true,
-        amount = totalPrice ?: 0.0)
+        amount = totalPrice ?: 0.0,
+        animations = animations?.map { it.toShopAnimation() })
 
 private fun ItemJson.toItem(): Item {
     return product.toProduct().let { domainProduct ->

@@ -207,7 +207,7 @@ class LocalShoppingCartRepositoryTest {
         val items = listOf(
                 Item(defaultProduct, 1, true, true)
         )
-        val synchronizedItems = FilledSynchronizedItems(lastSynchronizedDateTime, items, null, null, true, 127.5)
+        val synchronizedItems = FilledSynchronizedItems(lastSynchronizedDateTime, items, null, null, true, 127.5, emptyList())
 
         // When
         repository.setSnapshotAfterSync(validatedItems, synchronizedItems)

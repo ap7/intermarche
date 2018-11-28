@@ -17,6 +17,12 @@ import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.product.BenefitType.AMOUNT
 import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
+import com.intermarche.moninter.domain.shopAnimations.GetOrderRecapAnimationsInteractor
+import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
+import com.intermarche.moninter.domain.shopAnimations.ShopAnimationAction
+import com.intermarche.moninter.domain.shopAnimations.ShopAnimationActionType.URL
+import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImage
+import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImageType.FOREGROUND
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
@@ -91,6 +97,7 @@ class CheckoutViewModelTest {
     @Mock private lateinit var userAccount: Account
     @Mock private lateinit var couponRepository: CouponRepository
     @Mock private lateinit var upsertShippingAddressInteractor: UpsertShippingAddressInteractor
+    @Mock private lateinit var orderAnimationInteractor: GetOrderRecapAnimationsInteractor
     @Mock private lateinit var storeRepository: StoreRepository
     @Mock private lateinit var storesManager: UserStoresManager
 
@@ -453,6 +460,15 @@ class CheckoutViewModelTest {
                 )
         )
         given(storesManager.getStoreOrError()).willReturn(Single.just(myStore))
+        val shopAnimation = ShopAnimation(title = "animationTitle",
+                                          text = "animationText",
+                                          footerText = "animationFooter",
+                                          order = 123,
+                                          images = listOf(ShopAnimationImage("animation.jpg", FOREGROUND)),
+                                          actions = listOf(ShopAnimationAction("animationAction", "animationUrl", URL)))
+        val shopAnimations = listOf(shopAnimation)
+
+        given(orderAnimationInteractor.execute("123")).willReturn(Single.just(shopAnimations))
 
         //Cart
         val shoppingCartSummary = ShoppingCartSummary(45.0, 14)
@@ -476,7 +492,7 @@ class CheckoutViewModelTest {
         viewModel.orderRecap = OrderRecap("123", shoppingCart.getItems().toList(), shoppingCart.cartId)//TODO CARTITEM
 
         //then
-        viewModel.orderSummary(Locale.FRANCE).test()
+        viewModel.orderSummary({}, Locale.FRANCE).test()
                 .assertNoErrors()
                 .assertValueCount(1)
                 .check(0) {
@@ -494,6 +510,12 @@ class CheckoutViewModelTest {
                     assertThat(it.totalPayable).isEqualTo(45.00)
                     assertThat(it.orderRecap).isEqualTo(viewModel.orderRecap)
                     //Test toOrderPlacement (Extension method)
+                    assertThat(it.shopAnimations).isNotNull()
+                    assertThat(it.shopAnimations?.animationViewModels).hasSize(1)
+                    assertThat(it.shopAnimations!!.animationViewModels[0].actionName).isEqualTo("animationAction")
+                    assertThat(it.shopAnimations!!.animationViewModels[0].footer).isEqualTo("animationFooter")
+                    assertThat(it.shopAnimations!!.animationViewModels[0].imageUrl).isEqualTo("animation.jpg")
+                    assertThat(it.shopAnimations!!.animationViewModels[0].title).isEqualTo("animationTitle")
                 }
     }
 
@@ -865,6 +887,7 @@ class CheckoutViewModelTest {
                                  shoppingCartSummary = shoppingCartSummary,
                                  shoppingCart = shoppingCart,
                                  placeOrderService = placeOrderService,
+                                 orderAnimationsInteractor = orderAnimationInteractor,
                                  userProfile = userProfile,
                                  storesManager = storesManager,
                                  androidResources = stringResource,

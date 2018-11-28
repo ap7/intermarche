@@ -17,6 +17,13 @@ import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVouchers
 import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
+import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
+import com.intermarche.moninter.domain.shopAnimations.ShopAnimationAction
+import com.intermarche.moninter.domain.shopAnimations.ShopAnimationActionType.URL
+import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImage
+import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImageType.BACKGROUND
+import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImageType.FOREGROUND
+import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
 import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.store.shop.GetHomeShopsUseCase
@@ -73,6 +80,7 @@ class HomeViewModelTest {
     @Mock private lateinit var getHomeShopsUseCase: GetHomeShopsUseCase
     @Mock private lateinit var storesManager: UserStoresManager
     @Mock private lateinit var getVouchersInteractor: GetUserVouchersInteractor
+    @Mock private lateinit var shopAnimationsRepository: ShopAnimationsRepository
 
     @Before
     fun before() {
@@ -83,18 +91,19 @@ class HomeViewModelTest {
         orderData = orderData()
         shoppingCart = mock()
         given(getVouchersInteractor.getUserVouchers(any())).willReturn(Single.just(DownloadableVouchers(emptyList(), emptyList(), emptyList(), emptyList())))
-        viewModel = HomeViewModel(shoppingCart,
-                                  userProfile,
-                                  storesManager,
-                                  prospectusRepository,
-                                  orderPlacedRepository,
-                                  loyaltyRepository,
-                                  sotreNextTimeSlotInteractor,
-                                  getHomeShopsUseCase,
-                                  getVouchersInteractor,
-                                  userSession,
-                                  syncInteractor,
-                                  AndroidResources(RuntimeEnvironment.application))
+        viewModel = HomeViewModel(shoppingCart = shoppingCart,
+                                  userProfile = userProfile,
+                                  storesManager = storesManager,
+                                  prospectusRepository = prospectusRepository,
+                                  shopAnimationsRepository = shopAnimationsRepository,
+                                  orderPlacedRepository = orderPlacedRepository,
+                                  loyaltyRepository = loyaltyRepository,
+                                  storeNextTimeSlotInteractor = sotreNextTimeSlotInteractor,
+                                  getHomeShopsUseCase = getHomeShopsUseCase,
+                                  getUserVoucherInteractor = getVouchersInteractor,
+                                  userSession = userSession,
+                                  syncAccountInteractor = syncInteractor,
+                                  androidResources = AndroidResources(RuntimeEnvironment.application))
     }
 
     @Test
@@ -396,4 +405,81 @@ class HomeViewModelTest {
         testObserver.assertNoErrors()
                 .assertValueCount(2)
     }
+
+    /* *****************************************************
+     * Home Shop Animations
+     * *****************************************************/
+    @Test
+    fun should_observe_home_shop_animations_when_store_is_present() {
+        //Given
+        val storeStatusSubject = BehaviorSubject.create<StoreStatus>()
+        storeStatusSubject.onNext(StorePresent(store))
+        given(storesManager.observeStoreStatus()).willReturn(storeStatusSubject)
+        val shopAnimation = ShopAnimation(
+                title = "title",
+                text = "text",
+                footerText = "footer",
+                order = 1,
+                images = listOf(ShopAnimationImage(url = "urlBackground", type = BACKGROUND),
+                                ShopAnimationImage(url = "urlForeground", type = FOREGROUND)),
+                actions = listOf(ShopAnimationAction(type = URL, text = "text du lien", value = "URL CTA")))
+        val animations = listOf(shopAnimation)
+        given(shopAnimationsRepository.getHomeShopAnimations(eq(store.id), any())).willReturn(Single.just(animations))
+
+        //When
+        val test = viewModel.observeHomeShopAnimations().test()
+
+        //Then
+        test.assertNoErrors()
+                .assertValueCount(1)
+                .assertValueAt(0) { it == animations }
+
+
+    }
+
+    @Test
+    fun should_return_empty_list_home_shop_animations_when_error() {
+        //Given
+        val storeStatusSubject = BehaviorSubject.create<StoreStatus>()
+        storeStatusSubject.onNext(StorePresent(store))
+        given(storesManager.observeStoreStatus()).willReturn(storeStatusSubject)
+        given(shopAnimationsRepository.getHomeShopAnimations(eq(store.id), any())).willReturn(Single.error(Throwable()))
+
+        //When
+        val test = viewModel.observeHomeShopAnimations().test()
+
+        //Then
+        test.assertNoErrors()
+                .assertValueCount(1)
+                .assertValueAt(0) { it == emptyList<ShopAnimation>() }
+    }
+
+    @Test
+    fun should_retry_shop_animations_when_retry() {
+        //Given
+        val storeStatusSubject = BehaviorSubject.create<StoreStatus>()
+        storeStatusSubject.onNext(StorePresent(store))
+        given(storesManager.observeStoreStatus()).willReturn(storeStatusSubject)
+        val shopAnimation = ShopAnimation(
+                title = "title",
+                text = "text",
+                footerText = "footer",
+                order = 1,
+                images = listOf(ShopAnimationImage(url = "urlBackground", type = BACKGROUND),
+                                ShopAnimationImage(url = "urlForeground", type = FOREGROUND)),
+                actions = listOf(ShopAnimationAction(type = URL, text = "text du lien", value = "URL CTA")))
+        val animations = listOf(shopAnimation)
+        given(shopAnimationsRepository.getHomeShopAnimations(eq(store.id), any())).willReturn(Single.just(animations))
+
+        //When
+        val test = viewModel.observeHomeShopAnimations().test()
+
+        viewModel.retryShopAnimationsLoad()
+        //Then
+        test.assertNoErrors()
+                .assertValueCount(2)
+
+
+    }
+
 }

@@ -25,10 +25,11 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
-import com.intermarche.moninter.ui.shared.viewmodel.CollectorViewModel
+import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model.UnavailableCart
 import com.intermarche.moninter.ui.shared.views.benefit.toUiBenefit
+import com.intermarche.moninter.ui.shared.views.product.chooseImportantPictoAsViewModel
 import com.intermarche.moninter.ui.shared.views.product.toDescription
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
@@ -93,9 +94,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
     val isLoading = ObservableBoolean()
 
-    val hasCollector = product.collector != null
-
-    val collectorViewModel: CollectorViewModel? = product.collector?.let { CollectorViewModel(it) }
+    val importantPictoViewModel: ImportantPictoViewModel? = product.chooseImportantPictoAsViewModel()
 
     /* ****************************************
      * Exposed events (user interactions)

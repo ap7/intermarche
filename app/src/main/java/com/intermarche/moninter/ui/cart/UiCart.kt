@@ -12,12 +12,13 @@ import com.intermarche.moninter.domain.cart.PreOrderStatus
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.substitutables
-import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
 import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.ui.shared.views.benefit.toUiBenefit
+import com.intermarche.moninter.ui.shared.views.product.chooseImportantPictoAsViewModel
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.utils.PriceFormatter
 import java.util.Currency
@@ -41,15 +42,10 @@ data class UiCartItem(val cartItem: Item,
                       val totalInitialPrice: Spannable?,
                       val volume: String?,
                       val benefit: UiBenefit?,
-                      val collector: UiCollector?,
+                      val importantPicto: ImportantPictoViewModel?,
                       val isAvailable: Boolean) : MixedDelegate.Item {
     override val viewType = R.id.type_shopping_cart_item
 }
-
-data class UiCollector(val label: String,
-                       val url: String,
-                       val pointNbr: String
-)
 
 data class UiCartBenefits(val totalLoyaltyCardBenefit: String?,
                           val totalDiscount: String?,
@@ -104,12 +100,8 @@ fun Item.toUiCartItem(locale: Locale,
                                                                                volume = product.toVolumeLabel(locale),
                                                                                benefit = product.benefit?.toUiBenefit(resources, locale, currency),
                                                                                isAvailable = isAvailable, //don't have Stock
-                                                                               collector = product.collector?.toUiCollector(resources)
+                                                                               importantPicto = product.chooseImportantPictoAsViewModel()
 )
-
-private fun Product.Collector.toUiCollector(resources: AndroidResources): UiCollector? {
-    return UiCollector(collectorLabel, collectorIcon, resources.getString(R.string.search_product_collector_count, collectorPoint))
-}
 
 fun ShoppingCart.Item.decoratePrice(resources: AndroidResources, locale: Locale, currency: Currency): Spannable {
     return decoratePrice(price, locale, currency, resources, product)

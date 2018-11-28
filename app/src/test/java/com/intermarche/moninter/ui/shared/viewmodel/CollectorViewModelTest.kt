@@ -35,6 +35,6 @@ class CollectorViewModelTest {
         //Then
         assertThat(viewModel.imageUrl).isEqualTo(url)
         assertThat(viewModel.label).isEqualTo(label)
-        assertThat(viewModel.pointNumber[0]).isEqualTo(point)
+        assertThat(viewModel.points).isEqualTo("+$point")
     }
 }

@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.cart
 
+import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.data.network.HttpApiFactory
 import com.intermarche.moninter.data.network.product.search.ProductSearchApiTest
 import com.intermarche.moninter.data.utils.MockServer

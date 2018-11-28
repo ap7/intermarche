@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.home.view.HomeShopAnimationsItemViewModel"/>
+    </data>
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        backgroundUrl="@{model.backgroundUrl}"
+        android:onClick="@{() -> model.onLaunchAction()}">
+
+        <ImageView
+            android:id="@+id/imageView"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="0.5"
+            imageUrl="@{model.foregroundUrl}"
+            tools:src="@drawable/bg_product_placeholder"/>
+
+
+        <TextView
+            android:id="@+id/textView"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="0.5"
+            android:layout_marginTop="@dimen/value_16dp"
+            android:layout_marginBottom="@dimen/value_16dp"
+            android:paddingLeft="@dimen/value_16dp"
+            android:paddingRight="@dimen/value_8dp"
+            style="@style/AppTheme.TextAppearance.Black.Bold"
+            android:text="@{model.text}"
+            tools:text="Un ticket de caisse c'est nul sauf quand ça vous fait gagner des milliers de cadeaux"/>
+    </LinearLayout>
+
+</layout>

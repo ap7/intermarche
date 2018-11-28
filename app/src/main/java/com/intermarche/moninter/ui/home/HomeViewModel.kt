@@ -13,6 +13,8 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.OK
 import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.order.nearestPickupTimeOrder
+import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
+import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
 import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
@@ -28,6 +30,8 @@ import com.intermarche.moninter.ext.rx.replayWhen
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel
+import com.intermarche.moninter.ui.home.view.HomeShopAnimationsListener
+import com.intermarche.moninter.ui.home.view.HomeShopAnimationsViewModel
 import com.intermarche.moninter.ui.loading
 import com.intermarche.moninter.ui.mapState
 import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
@@ -45,6 +49,7 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
                     private val userProfile: UserProfile,
                     private val storesManager: UserStoresManager,
                     private val prospectusRepository: ProspectusRepository,
+                    private val shopAnimationsRepository: ShopAnimationsRepository,
                     private val orderPlacedRepository: OrdersPlacedRepository,
                     private val loyaltyRepository: LoyaltyRepository,
                     private val storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
@@ -59,10 +64,14 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
     private val nextSlotsRetry = PublishSubject.create<Unit>()
     private val loyaltyRetry = BehaviorSubject.create<Boolean>()
     private val pendingOrdersRetry = BehaviorSubject.createDefault(Unit)
+    private val shopAnimationRetry = PublishSubject.create<Unit>()
 
     val vouchers by lazy {
         LoyaltyDownloadableVouchersViewModel(getUserVoucherInteractor)
     }
+
+    fun shopAnimations(animations: List<ShopAnimation>, listener: HomeShopAnimationsListener) = HomeShopAnimationsViewModel(animations, listener)
+
 
     fun observeShoppingCart() = observeShoppingCartForToolbar(storesManager, shoppingCart)
 
@@ -149,6 +158,20 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
         }.doOnSubscribe { loyaltyRetry.onNext(false) }
     }
 
+    fun observeHomeShopAnimations(): Observable<List<ShopAnimation>> {
+        return storesManager.observeStoreStatus()
+                .replayWhen(shopAnimationRetry)
+                .switchMap { (storeStatus, retry) ->
+                    when (storeStatus) {
+                        is StorePresent -> shopAnimationsRepository.getHomeShopAnimations(storeStatus.toStoreOrException().id, retry)
+                                .subscribeOn(ItmSchedulers.io())
+                                .toObservable()
+                                .onErrorReturn { emptyList() }
+                        else -> Observable.just(emptyList())
+                    }
+                }
+    }
+
     val userFirstName: String?
         get() = userProfile.getAccount()?.firstName
 
@@ -159,5 +182,6 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
     fun retryNextSlots(): Unit = nextSlotsRetry.onNext(Unit)
     fun retryLoyalty(): Unit = loyaltyRetry.onNext(true)
     fun retryPendingOrders(): Unit = pendingOrdersRetry.onNext(Unit)
+    fun retryShopAnimationsLoad(): Unit = shopAnimationRetry.onNext(Unit)
 
 }

@@ -26,6 +26,7 @@ import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.home.UiHomeProspectus
 import com.intermarche.moninter.ui.home.UiPendingOrder
+import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.order.OrderDetailActivity
 import com.intermarche.moninter.ui.prospectus.view.ProspectusActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
@@ -53,7 +54,8 @@ import timber.log.Timber
 import javax.inject.Inject
 
 
-class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true), Listener {
+class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true), Listener, HomeShopAnimationsListener {
+
 
     companion object {
         private const val REQUEST_CODE_LOCATOR = 3
@@ -243,6 +245,18 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                            { error ->
                                exceptionReporter.reportException(error)
                            })
+
+        disposables += viewModel.observeHomeShopAnimations()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe { animations ->
+                    if (animations.isEmpty()) {
+                        binding.shopAnimationsViewModel = null
+                    } else {
+                        binding.shopAnimationsViewModel = viewModel.shopAnimations(animations, this@HomeActivity)
+
+                    }
+                }
     }
 
     override fun onPause() {
@@ -260,9 +274,17 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         ))
     }
 
+    override fun onGotoUrl(url: String) {
+        openCustomTab(url)
+    }
+
+    override fun onGotoShop(shopId: String) {
+        startActivity(ShopActivity.createIntent(this, shopId, null))
+    }
     //================================================
     // Private methods
     //================================================
+
 
     private fun showProspectus(uiHomeProspectus: UiHomeProspectus, position: Int) {
         goTo(ProspectusActivity.createIntent(this, uiHomeProspectus.name, uiHomeProspectus.catalogId, uiHomeProspectus.homeProspectus))
@@ -277,6 +299,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
             retryNextSlots()
             retryLoyalty()
             retryPendingOrders()
+            retryShopAnimationsLoad()
         }
         swipeRefresh.isRefreshing = false
     }

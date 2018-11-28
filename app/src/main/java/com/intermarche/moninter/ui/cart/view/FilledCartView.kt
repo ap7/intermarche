@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.ui.cart.ShoppingCartAnimationsViewModel
 import com.intermarche.moninter.ui.cart.UiCart
 import com.intermarche.moninter.ui.cart.UiCartBenefits
 import com.intermarche.moninter.ui.cart.UiCartItem
@@ -18,6 +19,8 @@ import com.intermarche.moninter.ui.cart.UiSubstitution
 import com.intermarche.moninter.ui.cart.UiUniverse
 import com.intermarche.moninter.ui.shared.widget.ArrayAdapter
 import com.intermarche.moninter.ui.shared.widget.Binder
+import com.intermarche.moninter.ui.shared.widget.DatabindingMixedDelegateItem
+import com.intermarche.moninter.ui.shared.widget.DatabindingViewHolderDelegate
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate.Item
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
@@ -55,7 +58,12 @@ class FilledCartView(private val view: RecyclerView,
                                              { view -> BenefitsView(view, showLoyaltyDialog) }),
                 Binder<Item, UiSubstitution>(R.id.type_shopping_cart_substitution,
                                              R.layout.shopping_cart_list_substitution,
-                                             { view -> SubstitutionView(view, onSubstitutionClicked) })
+                                             { view -> SubstitutionView(view, onSubstitutionClicked) }),
+                Binder<Item, DatabindingMixedDelegateItem>(
+                        R.layout.shopping_cart_animations,
+                        R.layout.shopping_cart_animations,
+                        { view -> DatabindingViewHolderDelegate(view) }
+                )
         )).also { view.adapter = it }
     }
 
@@ -86,8 +94,9 @@ class FilledCartView(private val view: RecyclerView,
 
     fun setData(shoppingCart: UiCart,
                 universes: List<UiUniverse>,
-                uiBenefit: UiCartBenefits?) {
-        processList(shoppingCart, universes, view.context, uiBenefit).let { list ->
+                uiBenefit: UiCartBenefits?,
+                animations: ShoppingCartAnimationsViewModel?) {
+        processList(shoppingCart, universes, view.context, uiBenefit, animations).let { list ->
             cartAdapter.apply {
                 val diff = DiffUtil.calculateDiff(DiffUtilCallback(getItems(), list))
                 setItems(list, notifyChanges = false)
@@ -115,7 +124,8 @@ class FilledCartView(private val view: RecyclerView,
 internal fun processList(shoppingCart: UiCart,
                          universes: List<UiUniverse>,
                          context: Context,
-                         uiBenefit: UiCartBenefits?): List<Item> {
+                         uiBenefit: UiCartBenefits?,
+                         animations: ShoppingCartAnimationsViewModel?): List<Item> {
 
     shoppingCart.items.partition { it.isAvailable }.let { (available, notAvailable) ->
 
@@ -125,6 +135,12 @@ internal fun processList(shoppingCart: UiCart,
         }
 
         val result = mutableListOf<Item>()
+
+        // Animations
+        if (animations?.hasAnimations == true) {
+            // Glue to make Databinding fit into MixedDelegate code
+            result.add(DatabindingMixedDelegateItem(animations))
+        }
 
         // Benefit
         uiBenefit?.let { result.add(it) }
@@ -169,6 +185,7 @@ private class DiffUtilCallback(private val oldItems: List<Item>,
             oldItem is UiSubstitution && newItem is UiSubstitution -> true
             oldItem is UiCartItem && newItem is UiCartItem -> oldItem.id == newItem.id
             oldItem is UiCartBenefits && newItem is UiCartBenefits -> true
+            oldItem is DatabindingMixedDelegateItem && newItem is DatabindingMixedDelegateItem -> true
             else -> false
         }
     }

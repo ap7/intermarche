@@ -285,6 +285,12 @@
     <string name="home_no_loyalty_desc">Profitez tout de suite des avantages fidélité en créant ou renseignant une carte.</string>
     <string name="home_deeplink_title">Accueil</string>
 
+    <!-- Home ShopAnimations -->
+    <string name="home_shop_animations_text_tension_end"> pour participer à notre anniversaire.</string>
+    <string name="home_shop_animations_text_tension_more_3days">Encore %d jours </string>
+    <string name="home_shop_animations_text_tension_less_3days">Plus que %d jours </string>
+    <string name="home_shop_animations_text_tension_last_day">Dernier jour </string>
+
     <string name="refresh_data_failed">Impossible de mettre à jour les données</string>
 
     <!-- Loyalty -->
@@ -510,7 +516,6 @@
     <string name="search_product_see_details">Voir plus de détails</string>
     <string name="search_product_unavailable">Bientôt disponible</string>
     <string name="search_product_volume">%1$d%2$s</string>
-    <string name="search_product_collector_count">+%1$d</string>
     <string name="search_query_hint">Rechercher un produit…</string>
     <string name="search_snackbar_cta_ok">@string/ok</string>
     <string name="search_snackbar_cta_retry">réessayer</string>
@@ -1122,6 +1127,8 @@ VOTRE CARTE</item>
     <string name="loyalty_rotate_screen_button_content_desc">Afficher la carte de fidélité en plein écran</string>
     <string name="loyalty_store_limitations">Vous ne pouvez décagnotter que dans votre magasin fidélité.</string>
     <string name="loyalty_vouchers_first_use_subtitle">Chaque mois à télécharger sur votre carte.</string>
+
+    <string name="shop_animation_order_recap_play_later">Pas envie de jouer maintenant ?\nVous pouvez retrouver votre code-barre à tout moment dans votre email de confirmation de commande.</string>
 
     <string-array name="loyalty_advantages_title">
         <item>Mes avantages de janvier</item>

@@ -40,6 +40,7 @@ class ShoppingCartViewTest {
                                 UiSubstitution(true, 2)),
                          emptyList(),
                          true,
+                         null,
                          null)
 
         // Then
@@ -63,6 +64,7 @@ class ShoppingCartViewTest {
                                 UiSubstitution(true, 2)),
                          emptyList(),
                          false,
+                         null,
                          null)
 
         // Then
@@ -85,6 +87,7 @@ class ShoppingCartViewTest {
                                 UiSubstitution(true, 2)),
                          emptyList(),
                          true,
+                         null,
                          null)
 
         // Then

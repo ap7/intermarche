@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.checkout
 
+import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.fullAddress
@@ -19,6 +20,10 @@ import com.intermarche.moninter.domain.coupon.StoreCoupons
 import com.intermarche.moninter.domain.discount.BenefitCode
 import com.intermarche.moninter.domain.discount.PaymentBenefit
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
+import com.intermarche.moninter.domain.shopAnimations.GetOrderRecapAnimationsInteractor
+import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
+import com.intermarche.moninter.domain.shopAnimations.ShopAnimationActionType.URL
+import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImageType.FOREGROUND
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.StoreRepository
@@ -32,12 +37,15 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.utils.android.toHtmlSpanned
 import io.reactivex.Completable
 import io.reactivex.Maybe
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.functions.BiFunction
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 import java.util.Locale
@@ -49,6 +57,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                         val shoppingCartSummary: ShoppingCartSummary,
                         private val shoppingCart: ShoppingCart,
                         private val placeOrderService: PlaceOrderService,
+                        private val orderAnimationsInteractor: GetOrderRecapAnimationsInteractor,
                         private val userProfile: UserProfile,
                         private val storesManager: UserStoresManager,
                         private val androidResources: AndroidResources,
@@ -183,8 +192,9 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
         return UiPaymentSummary(paymentOptions = form.pickedDeliveryMethod!!.paymentsList.map { it.toUiPaymentOption(androidResources) })
     }
 
-    fun orderSummary(locale: Locale = Locale.getDefault()): Maybe<UiOrderSummary> = orderRecap?.let { recap ->
-        storesManager.getStoreOrError().map { store ->
+    fun orderSummary(onAnimationClick: (url: String) -> Unit, locale: Locale = Locale.getDefault()): Maybe<UiOrderSummary> = orderRecap?.let { recap ->
+        Single.zip(storesManager.getStoreOrError(), orderAnimationsInteractor.execute(recap.orderId), BiFunction<Store, List<ShopAnimation>, UiOrderSummary> { store, animations ->
+
             UiOrderSummary(orderNumber = androidResources.getString(R.string.order_recap_number, recap.orderId),
                            totalPayableLabel = PriceFormatter.format(locale, currency, totalPayable),
                            cartItemCountLabel = shoppingCartSummary.toItemCountLabel(androidResources),
@@ -200,8 +210,9 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                            totalFees = fees.sumByDouble { if (it.amount.isFree) .0 else it.amount.value },
                            totalPayable = totalPayable,
                            orderRecap = recap,
-                           orderPlacement = form.toOrderPlacement(store.id))
-        }.toMaybe()
+                           orderPlacement = form.toOrderPlacement(store.id),
+                           shopAnimations = animations.toShopAnimationsViewModel(onAnimationClick))
+        }).toMaybe()
     } ?: Maybe.empty<UiOrderSummary>()
 
     fun deleteCumbersomeProducts() {
@@ -325,4 +336,32 @@ data class UiOrderSummary(val orderNumber: String,
                           val totalFees: Double,
                           val totalPayable: Double,
                           val orderRecap: OrderRecap,
-                          val orderPlacement: OrderPlacement)
+                          val orderPlacement: OrderPlacement,
+                          val shopAnimations: CheckoutShopAnimationsViewModel?)
+
+data class CheckoutShopAnimationsViewModel(val animationViewModels: List<CheckoutShopAnimationViewModel>)
+
+data class CheckoutShopAnimationViewModel(val title: String,
+                                          val text: String,
+                                          val footer: String?,
+                                          val actionName: String,
+                                          val imageUrl: String?,
+                                          val action: () -> Unit,
+                                          override val layout: Int = R.layout.order_recap_shop_animation_item,
+                                          override val variable: Int = BR.model) : AutobindedViewModel {
+
+    val formattedText = text.toHtmlSpanned()
+}
+
+private fun List<ShopAnimation>.toShopAnimationsViewModel(onAnimationClick: (url: String) -> Unit) = CheckoutShopAnimationsViewModel(this.map { it.toShopAnimationViewModel(onAnimationClick) })
+
+private fun ShopAnimation.toShopAnimationViewModel(onAnimationClick: (url: String) -> Unit): CheckoutShopAnimationViewModel {
+
+    val action = actions.first { it.type == URL }
+    return CheckoutShopAnimationViewModel(title = title,
+                                          text = text,
+                                          footer = footerText,
+                                          actionName = action.text,
+                                          imageUrl = images.firstOrNull { it.type == FOREGROUND }?.url,
+                                          action = { onAnimationClick(action.value) })
+}

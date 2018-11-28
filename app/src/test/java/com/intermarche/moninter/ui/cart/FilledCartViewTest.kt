@@ -68,7 +68,7 @@ class FilledCartViewTest {
                                    item2,
                                    item5)
         // When
-        val processedItems = processList(cart, universes, context, null)
+        val processedItems = processList(cart, universes, context, null, null)
         // Then
         Truth.assertThat(processedItems).isEqualTo(expectedItems)
     }
@@ -113,7 +113,7 @@ class FilledCartViewTest {
                                    item2,
                                    item5)
         // When
-        val processedItems = processList(cart, universes, context, null)
+        val processedItems = processList(cart, universes, context, null, null)
         // Then
         Truth.assertThat(processedItems).isEqualTo(expectedItems)
     }
@@ -128,7 +128,7 @@ class FilledCartViewTest {
                           items = emptyList(),
                           uiSubstitution = UiSubstitution(true, 2))
         // When
-        val processedItems = processList(cart, emptyList(), context, null)
+        val processedItems = processList(cart, emptyList(), context, null, null)
         // Then
         Truth.assertThat(processedItems).isEqualTo(expectedItems)
     }
@@ -142,7 +142,7 @@ class FilledCartViewTest {
                           items = emptyList(),
                           uiSubstitution = null)
         // When
-        val processedItems = processList(cart, emptyList(), context, null)
+        val processedItems = processList(cart, emptyList(), context, null, null)
         // Then
         Truth.assertThat(processedItems).isEqualTo(expectedItems)
     }
@@ -164,7 +164,7 @@ class FilledCartViewTest {
                                                                 volume = null,
                                                                 benefit = null,
                                                                 isAvailable = isAvailable,
-                                                                collector = null
+                                                                importantPicto = null
     )
 
 

@@ -3,8 +3,11 @@ package com.intermarche.moninter.ui.shared.widget
 import android.util.SparseArray
 import android.view.View
 import android.view.ViewGroup
+import androidx.databinding.DataBindingUtil
+import androidx.databinding.ViewDataBinding
 import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate.Item
+import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.inflate
 
 abstract class RecyclerViewAdapter<T : Any>(private val delegate: AdapterDelegate<T>) : RecyclerView.Adapter<ViewHolder<T>>() {
@@ -39,6 +42,21 @@ interface ViewHolderDelegate<in T : Any> {
     fun bindItem(item: T)
 
     fun unbindItem() {}
+}
+
+class DatabindingMixedDelegateItem(val viewModel: AutobindedViewModel) : Item {
+    override val viewType: Int = viewModel.layout
+}
+
+class DatabindingViewHolderDelegate<T : DatabindingMixedDelegateItem>(override val view: View) : ViewHolderDelegate<T> {
+
+    override fun bindItem(item: T) {
+        DataBindingUtil.bind<ViewDataBinding>(view)!!.apply {
+            setVariable(item.viewModel.variable, item.viewModel)
+            executePendingBindings()
+        }
+    }
+
 }
 
 interface AdapterDelegate<in T : Any> {

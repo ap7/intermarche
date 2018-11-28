@@ -1,11 +1,15 @@
 package com.intermarche.moninter.ui.utils.databinding
 
-import android.annotation.SuppressLint
-import androidx.databinding.BindingAdapter
-import androidx.annotation.ColorRes
-import androidx.core.content.res.ResourcesCompat
-import android.view.MotionEvent
+import android.graphics.drawable.Drawable
 import android.view.View
+import android.view.View.OnLayoutChangeListener
+import androidx.annotation.ColorRes
+import androidx.annotation.DrawableRes
+import androidx.core.content.res.ResourcesCompat
+import androidx.databinding.BindingAdapter
+import com.bumptech.glide.Glide
+import com.bumptech.glide.request.target.SimpleTarget
+import com.bumptech.glide.request.transition.Transition
 import com.intermarche.moninter.utils.deepEnable
 import timber.log.Timber
 
@@ -31,9 +35,14 @@ fun setVisible(view: View, visible: Boolean?, whenNotVisible: String?) {
     }
 }
 
-@BindingAdapter("backgroundColorRes")
-fun setBackgroundColor(view: View, @ColorRes color: Int) =
-        view.setBackgroundColor(ResourcesCompat.getColor(view.resources, color, null))
+@BindingAdapter("backgroundColorRes", "backgroundRes", requireAll = false)
+fun setBackgroundColor(view: View, @ColorRes color: Int?, @DrawableRes drawableRes: Int?) {
+    when {
+        color == null && drawableRes == null -> view.background = null
+        drawableRes != null -> view.setBackgroundResource(drawableRes)
+        color != null -> view.setBackgroundColor(ResourcesCompat.getColor(view.resources, color, null))
+    }
+}
 
 
 @BindingAdapter("blockTouchEvents")
@@ -48,4 +57,40 @@ fun blockTouchEvents(view: View, block: Boolean) {
 @BindingAdapter("enabled")
 fun enable(view: View, enable: Boolean) {
     view.deepEnable(enable)
+}
+
+@BindingAdapter("backgroundUrl", "backgroundPlaceholder", "backgroundPlaceholderRes", requireAll = false)
+fun setBackgroundUrl(view: View, url: String?, placeholder: Drawable?, @DrawableRes placeholderRes: Int?) {
+    placeholderRes?.let { view.setBackgroundResource(it) }
+    placeholder?.let { view.background = it }
+
+    if (url.isNullOrBlank()) {
+        return
+    }
+
+    if (!loadIntoBackground(view, url)) {
+        view.addOnLayoutChangeListener(object : OnLayoutChangeListener {
+            override fun onLayoutChange(v: View?, left: Int, top: Int, right: Int, bottom: Int, oldLeft: Int, oldTop: Int, oldRight: Int, oldBottom: Int) {
+                if (loadIntoBackground(view, url)) view.removeOnLayoutChangeListener(this)
+            }
+        })
+    }
+
+}
+
+private fun loadIntoBackground(view: View, url: String?): Boolean {
+    return if (view.width > 0 && view.height > 0) {
+        Glide.with(view)
+                .load(url)
+                .into(BackgroundTarget(view))
+        true
+    } else {
+        false
+    }
+}
+
+private class BackgroundTarget(private val view: View) : SimpleTarget<Drawable>(view.width, view.height) {
+    override fun onResourceReady(resource: Drawable?, transition: Transition<in Drawable>?) {
+        view.background = resource
+    }
 }

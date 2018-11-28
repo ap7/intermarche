@@ -17,6 +17,11 @@
         <variable
             name="onSearch"
             type="android.view.View.OnClickListener"/>
+
+        <variable
+            name="shopAnimationsViewModel"
+            type="com.intermarche.moninter.ui.home.view.HomeShopAnimationsViewModel"/>
+
     </data>
 
     <androidx.coordinatorlayout.widget.CoordinatorLayout
@@ -139,6 +144,23 @@
                         <include layout="@layout/home_no_loyalty"/>
                     </androidx.cardview.widget.CardView>
 
+                    <!-- SHOP ANIMATIONS -->
+                    <androidx.cardview.widget.CardView
+                        style="@style/AppTheme.CardView"
+                        tools:visibility="visible"
+                        android:visibility="gone"
+                        visible="@{shopAnimationsViewModel != null}"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="@dimen/value_4dp"
+                        android:layout_marginEnd="@dimen/value_8dp"
+                        android:layout_marginStart="@dimen/value_8dp"
+                        android:layout_marginTop="@dimen/value_4dp">
+
+                        <include
+                            layout="@layout/home_shop_animations"
+                            bind:model="@{shopAnimationsViewModel}"/>
+                    </androidx.cardview.widget.CardView>
 
                     <!-- Shops -->
                     <androidx.cardview.widget.CardView

@@ -13,9 +13,9 @@ fun LocalDate.toEpochMilli(): Long {
     return this.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
 }
 
-fun LocalDate.toDate() : Date = this.atStartOfDay(ZONE_ID_PARIS).toDate()
+fun LocalDate.toDate(): Date = this.atStartOfDay(ZONE_ID_PARIS).toDate()
 
-fun ZonedDateTime.toDate() : Date = Date(this.toEpochMilli())
+fun ZonedDateTime.toDate(): Date = Date(this.toEpochMilli())
 
 val ZONE_ID_PARIS: ZoneId = ZoneId.of("Europe/Paris")
 val defaultZone: ZoneId
@@ -46,3 +46,4 @@ fun String.toLocalDate(formatter: DateTimeFormatter = DateTimeFormatter.ISO_LOCA
 
 private val uiFormatter = DateTimeFormatter.ofPattern("HH:mm")
 fun LocalTime.uiFormat(): String = this.format(uiFormatter)
+

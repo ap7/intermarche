@@ -206,10 +206,11 @@ class ShoppingCartTest {
         given(syncer.forceSyncNow(eq(true)))
                 .willReturn(Single.just(FilledSynchronizedItems(lastSynchronizedDateTime = now(),
                                                                 items = newListItems,
-                                                                totalDiscount = totalDiscount,
                                                                 totalLoyaltyCardBenefit = totalLoyaltyBenefit,
+                                                                totalDiscount = totalDiscount,
                                                                 acceptsSubstitution = true,
-                                                                amount = 10.2
+                                                                amount = 10.2,
+                                                                animations = emptyList()
                 )))
 
 

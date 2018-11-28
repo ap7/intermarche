@@ -59,6 +59,7 @@ import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
+import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
@@ -274,6 +275,7 @@ class AppModule(private val application: Application) {
                              userProfile: UserProfile,
                              storesManager: UserStoresManager,
                              prospectusRepository: ProspectusRepository,
+                             shopAnimations: ShopAnimationsRepository,
                              ordersPlacedRepository: OrdersPlacedRepository,
                              loyaltyRepository: LoyaltyRepository,
                              storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
@@ -286,6 +288,7 @@ class AppModule(private val application: Application) {
                              userProfile = userProfile,
                              storesManager = storesManager,
                              prospectusRepository = prospectusRepository,
+                             shopAnimationsRepository = shopAnimations,
                              orderPlacedRepository = ordersPlacedRepository,
                              loyaltyRepository = loyaltyRepository,
                              storeNextTimeSlotInteractor = storeNextTimeSlotInteractor,

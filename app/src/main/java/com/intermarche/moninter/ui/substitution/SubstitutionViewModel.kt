@@ -31,12 +31,13 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.cart.UiUniverse
 import com.intermarche.moninter.ui.cart.toUiUniverse
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
-import com.intermarche.moninter.ui.shared.viewmodel.CollectorViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
+import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ProductHeaderViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.TutorialViewModel
 import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.ui.shared.views.benefit.toUiBenefit
+import com.intermarche.moninter.ui.shared.views.product.chooseImportantPictoAsViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.deleteIf
@@ -238,8 +239,7 @@ class ProductViewModel(private val cartItem: ShoppingCart.Item,
     val volume: String? = product.toVolumeLabel()
     val hasVolume: Boolean? = !product.toVolumeLabel().isNullOrEmpty()
     val conditioning: CharSequence = product.conditioning
-    val collectorViewModel: CollectorViewModel? = product.collector?.let { CollectorViewModel(it) }
-    val hasCollector = collectorViewModel != null
+    val importantPictoViewModel: ImportantPictoViewModel? = product.chooseImportantPictoAsViewModel()
 
     var isChecked: ObservableBoolean = ObservableBoolean(cartItem.acceptsSubstitution)
 

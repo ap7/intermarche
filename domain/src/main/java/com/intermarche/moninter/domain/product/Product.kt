@@ -61,8 +61,9 @@ data class Product(
                          val idZone: Int,
                          val tooltip: String) : Parcelable {
 
-        enum class categoryType(val id: Int) {
-            QUALITY(6)
+        enum class CategoryType(val id: Int) {
+            QUALITY(6),
+            FIFTY_YEARS(29)
         }
     }
 

@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.cart
 
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
 import org.threeten.bp.ZonedDateTime
 
 sealed class SynchronizedItems {
@@ -12,5 +13,6 @@ sealed class SynchronizedItems {
             val totalLoyaltyCardBenefit: Double?,
             val totalDiscount: Double?,
             val acceptsSubstitution: Boolean,
-            val amount: Double) : SynchronizedItems()
+            val amount: Double,
+            val animations: List<ShopAnimation>?) : SynchronizedItems()
 }

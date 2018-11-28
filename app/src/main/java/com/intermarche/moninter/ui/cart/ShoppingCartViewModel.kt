@@ -19,7 +19,7 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
-import com.intermarche.moninter.utils.FourUple
+import com.intermarche.moninter.utils.FiveUple
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.empty
@@ -41,6 +41,8 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
                             private val productCategoryRepository: ProductCategoryRepository,
                             private val androidResources: AndroidResources) {
 
+    var listener: Listener? = null
+
     private val lastValorisation = BehaviorSubject.createDefault<Optional<PreOrderStatus>>(empty())
 
     fun syncCart(): Completable = shoppingCart.syncForCheckout()
@@ -50,7 +52,7 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
             .toCompletable()
 
 
-    fun observeShoppingCart(): Observable<FourUple<UiCart, List<UiUniverse>, Boolean, UiCartBenefits?>> {
+    fun observeShoppingCart(): Observable<FiveUple<UiCart, List<UiUniverse>, Boolean, UiCartBenefits?, ShoppingCartAnimationsViewModel?>> {
         return Observables.combineLatest(
                 shoppingCart.observeItems().distinctUntilChanged(),
                 productCategoryRepository.observeUniverses(),
@@ -61,9 +63,21 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
     }
 
     private fun mapToCartUi(items: Collection<Item>, universes: List<ProductCategory>, eCommerceStatus: Boolean, preOrderStatus: Optional<PreOrderStatus>):
-            FourUple<UiCart, List<UiUniverse>, Boolean, UiCartBenefits?> {
+            FiveUple<UiCart, List<UiUniverse>, Boolean, UiCartBenefits?, ShoppingCartAnimationsViewModel?> {
 
         val uiBenefit = getBenefitsFromStatus(preOrderStatus, items)
+
+        val animations = preOrderStatus.value?.animations?.let {
+            ShoppingCartAnimationsViewModel(it, object : ShoppingCartAnimationsListener {
+                override fun onGotoShop(shopId: String) {
+                    listener?.onGotoShop(shopId)
+                }
+
+                override fun onGotoUrl(url: String) {
+                    listener?.onGotoUrl(url)
+                }
+            })
+        }
 
         return tuple(items.toUiCart(locale,
                                     currency,
@@ -72,7 +86,8 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
                                     isUserSignedIn = isUserSignedIn),
                      universes.map { it.toUiUniverse() },
                      eCommerceStatus,
-                     uiBenefit)
+                     uiBenefit,
+                     animations)
     }
 
     private fun getBenefitsFromStatus(optPreOrder: Optional<PreOrderStatus>, items: Collection<Item>): UiCartBenefits? {
@@ -137,5 +152,7 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
 
     fun observeStore() = userStoresManager.observeStoreStatus()
 
+
+    interface Listener : ShoppingCartAnimationsListener
 }
 

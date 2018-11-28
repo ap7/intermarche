@@ -31,10 +31,10 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
     private val availableView = view.findViewById<View>(R.id.cart_item_available)
     private val unavailableView = view.findViewById<View>(R.id.cart_item_unavailable)
     private val replaceView = view.findViewById<View>(R.id.cart_item_unavailable_replace)
-    private val collectorContainer = view.findViewById<LinearLayout>(R.id.cart_item_collector)
-    private val collectorIcon = view.findViewById<ImageView>(R.id.product_collector_icon)
-    private val collectorPointNbr = view.findViewById<TextView>(R.id.product_collector_point)
-    private val collectorLabel = view.findViewById<TextView>(R.id.product_collector_label)
+    private val importantPictoContainer = view.findViewById<LinearLayout>(R.id.cart_item_important_picto)
+    private val importantPictoIcon = view.findViewById<ImageView>(R.id.product_important_picto_icon)
+    private val importantPictoPointNbr = view.findViewById<TextView>(R.id.product_important_picto_point)
+    private val importantPictoLabel = view.findViewById<TextView>(R.id.product_important_picto_label)
 
 
     override fun bindItem(item: UiCartItem) {
@@ -57,17 +57,21 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
                 }
             }
 
-            collector?.let {
-                collectorContainer.apply {
-                    show()
+            if (importantPicto == null) {
+                importantPictoContainer.go()
+            } else {
+                importantPictoIcon.loadUrl(importantPicto.imageUrl)
+                importantPictoPointNbr.apply {
+                    if (importantPicto.points.isNullOrBlank()) {
+                        go()
+                    } else {
+                        text = importantPicto.points
+                        show()
+                    }
                 }
-                collectorPointNbr.text = collector.pointNbr
-                collectorLabel.text = collector.label
-                collectorIcon.apply {
-                    collector.url.let { url -> loadUrl(url) }
-                }
-            } ?: collectorContainer.apply { go() }
-
+                importantPictoLabel.text = importantPicto.label
+                importantPictoContainer.show()
+            }
 
             if (isAvailable) {
                 availableView.show()

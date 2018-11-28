@@ -22,6 +22,7 @@ import com.intermarche.moninter.data.network.loyalty.voucher.VoucherApi
 import com.intermarche.moninter.data.network.order.OrdersPlacedApi
 import com.intermarche.moninter.data.network.product.category.ProductCategoryApi
 import com.intermarche.moninter.data.network.product.search.ProductSearchApi
+import com.intermarche.moninter.data.network.shopAnimations.ShopAnimationsApi
 import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.data.network.store.prospectus.ProspectusApi
 import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
@@ -263,5 +264,14 @@ class NetworkModule {
     fun provideNewsletterApi(okHttpClient: OkHttpClient, urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory): NewsletterApi {
         return buildRetrofit(okHttpClient, urlEnvConfig.accountApiBaseUrl, gsonConverterFactory)
                 .create(NewsletterApi::class.java)
+    }
+
+
+    @Provides
+    @Singleton
+    fun provideShopAnimationsApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): ShopAnimationsApi {
+        return buildRetrofit(okHttpClient, urlEnvConfig.animationsApiBaseUrl, gsonConverterFactory)
+                .create(ShopAnimationsApi::class.java)
+
     }
 }

@@ -217,14 +217,14 @@ class ProductDetailsViewModelTest {
     }
 
     @Test
-    fun should_product_have_collector() {
+    fun should_product_have_important_picto() {
         //given
         val collector = Product.Collector("label", "url", 2)
 
         val product = product.copy(collector = collector)
         val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product)
         //Then
-        assertThat(viewModel.hasCollector).isTrue()
+        assertThat(viewModel.importantPictoViewModel).isNotNull()
     }
 
     @Test
@@ -233,7 +233,7 @@ class ProductDetailsViewModelTest {
         val product = product.copy(collector = null)
         val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product)
         //Then
-        assertThat(viewModel.hasCollector).isFalse()
+        assertThat(viewModel.importantPictoViewModel).isNull()
     }
 
     /* ****************************************

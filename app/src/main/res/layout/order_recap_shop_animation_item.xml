@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable name="model" type="com.intermarche.moninter.ui.checkout.CheckoutShopAnimationViewModel"/>
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/off_white">
+
+        <ImageView
+            android:id="@+id/shop_animation_img"
+            imageUrl="@{model.imageUrl}"
+            onError="@{@drawable/ic_product_no_visual}"
+            placeholder="@{@drawable/bg_product_placeholder}"
+            android:layout_width="@dimen/value_64dp"
+            android:layout_height="@dimen/value_40dp"
+            android:importantForAccessibility="no"
+            android:scaleType="centerInside"
+            app:layout_constraintBottom_toBottomOf="@+id/shop_animation_desc"
+            app:layout_constraintEnd_toStartOf="@+id/shop_animation_title"
+            app:layout_constraintStart_toEndOf="@+id/guideline_left"
+            app:layout_constraintTop_toTopOf="@+id/shop_animation_title"/>
+
+        <TextView
+            android:id="@+id/shop_animation_title"
+            style="@style/AppTheme.TextAppearance.Title.H4"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/value_16dp"
+            android:text="@{model.title}"
+            app:layout_constraintBottom_toTopOf="@+id/shop_animation_desc"
+            app:layout_constraintEnd_toEndOf="@id/guideline_right"
+            app:layout_constraintStart_toEndOf="@+id/shop_animation_img"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Bonne chance Jean-Mi,"/>
+
+        <TextView
+            android:id="@+id/shop_animation_desc"
+            style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@{model.formattedText}"
+            app:layout_constraintBottom_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="@id/guideline_right"
+            app:layout_constraintStart_toStartOf="@+id/shop_animation_title"
+            app:layout_constraintTop_toBottomOf="@+id/shop_animation_title"
+            tools:text="grâce à votre commande, vous pouvez jouer 2 fois sur notre appli au jeu 50 ans et tentez de gagner des cadeaux."/>
+
+        <TextView
+            android:id="@+id/shop_animation_action"
+            style="@style/AppTheme.TextAppearance.Link"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:onClick="@{() -> model.action.invoke()}"
+            android:paddingBottom="@dimen/value_8dp"
+            android:paddingTop="@dimen/value_8dp"
+            android:text="@{model.actionName}"
+            app:layout_constraintBottom_toTopOf="@+id/shop_animation_bottom_separator"
+            app:layout_constraintEnd_toStartOf="@id/guideline_right"
+            app:layout_constraintStart_toStartOf="@id/shop_animation_title"
+            app:layout_constraintTop_toBottomOf="@+id/shop_animation_desc"
+            tools:text="Jouer au jeu des 50 ans"/>
+
+        <View android:id="@+id/shop_animation_bottom_separator"
+              style="@style/separatorHorizontal"
+              android:layout_width="0dp"
+              app:layout_constraintBottom_toTopOf="@+id/shop_animations_play_later_text"
+              app:layout_constraintEnd_toStartOf="@id/guideline_right"
+              app:layout_constraintStart_toStartOf="@id/guideline_left"
+              app:layout_constraintTop_toBottomOf="@+id/shop_animation_action"/>
+
+        <TextView
+            android:id="@+id/shop_animations_play_later_text"
+            style="@style/AppTheme.TextAppearance.Legend"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:paddingBottom="@dimen/value_8dp"
+            android:paddingTop="@dimen/value_8dp"
+            android:text="@{model.footer}"
+            android:textColor="@color/intermarche_grey"
+            android:textSize="12sp"
+            app:layout_constraintBottom_toTopOf="@+id/shop_animations_bottom_separator"
+            app:layout_constraintEnd_toStartOf="@id/guideline_right"
+            app:layout_constraintStart_toEndOf="@id/guideline_left"
+            app:layout_constraintTop_toBottomOf="@+id/shop_animation_bottom_separator"
+            tools:text="@string/shop_animation_order_recap_play_later"/>
+
+        <View android:id="@+id/shop_animations_bottom_separator"
+              style="@style/separatorHorizontal"
+              app:layout_constraintBottom_toBottomOf="parent"
+              app:layout_constraintTop_toBottomOf="@+id/shop_animations_play_later_text"/>
+
+        <!-- Guidelines -->
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guideline_left"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_begin="@dimen/value_16dp"/>
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guideline_right"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_end="@dimen/value_16dp"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

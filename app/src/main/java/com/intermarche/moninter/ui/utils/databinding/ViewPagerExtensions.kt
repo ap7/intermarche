@@ -1,6 +1,8 @@
 package com.intermarche.moninter.ui.utils.databinding
 
 import android.content.Context
+import android.view.LayoutInflater
+import android.view.ViewGroup
 import androidx.databinding.BindingAdapter
 import androidx.databinding.DataBindingUtil
 import androidx.databinding.InverseBindingAdapter
@@ -8,8 +10,6 @@ import androidx.databinding.InverseBindingListener
 import androidx.databinding.ViewDataBinding
 import androidx.viewpager.widget.ViewPager
 import androidx.viewpager.widget.ViewPager.OnPageChangeListener
-import android.view.LayoutInflater
-import android.view.ViewGroup
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.widget.fresco.adapter.PagerViewHolder
 import com.intermarche.moninter.ui.widget.fresco.adapter.RecyclingPagerAdapter
@@ -18,8 +18,8 @@ import com.intermarche.moninter.ui.widget.fresco.adapter.RecyclingPagerAdapter
  * Adapters
  * *********************************************/
 
-@BindingAdapter("autobind", "currentPage", "pageChangedEvent", requireAll = false)
-fun autobindPager(view: ViewPager, viewModels: List<AutobindedViewModel>, currentPage: Int?, pageChangedEvent: InverseBindingListener?) {
+@BindingAdapter("autobind", "currentPage", "pageWidthPercent", "pageChangedEvent", requireAll = false)
+fun autobindPager(view: ViewPager, viewModels: List<AutobindedViewModel>, currentPage: Int?, pageWidthPercent: Number?, pageChangedEvent: InverseBindingListener?) {
 
     if (view.getTag(R.id.binding_init_was_done) as? Boolean != true) {
         view.addOnPageChangeListener(object : OnPageChangeListener {
@@ -37,6 +37,10 @@ fun autobindPager(view: ViewPager, viewModels: List<AutobindedViewModel>, curren
     val adapter = view.adapter as? PagerAutoBindedAdapter
             ?: PagerAutoBindedAdapter(view.context).also { view.adapter = it }
 
+    pageWidthPercent?.run {
+        adapter.pageWidth = this.toFloat()
+    }
+
     adapter.models = viewModels
 
     currentPage?.let { view.currentItem = it }
@@ -50,6 +54,8 @@ fun captureCurrentPage(view: ViewPager) = view.currentItem
  * *********************************************/
 
 class PagerAutoBindedAdapter(context: Context) : RecyclingPagerAdapter<AutobindedViewHolder>() {
+
+    var pageWidth: Float = 1F
 
     private val inflater = LayoutInflater.from(context)
 
@@ -72,6 +78,10 @@ class PagerAutoBindedAdapter(context: Context) : RecyclingPagerAdapter<Autobinde
 
     override fun onBindViewHolder(holder: AutobindedViewHolder, position: Int) {
         holder.model = models[position]
+    }
+
+    override fun getPageWidth(position: Int): Float {
+        return pageWidth
     }
 }
 

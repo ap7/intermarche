@@ -27,17 +27,20 @@ import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
+import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.Listener
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
 import com.intermarche.moninter.ui.cart.view.ShoppingCartView.State.FILLED
 import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
+import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
 import com.intermarche.moninter.ui.shared.views.FooterCartView
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.handleStoreStatus
+import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.substitution.SubstitutionActivity
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.bindView
@@ -54,8 +57,7 @@ import timber.log.Timber
 import java.util.Locale
 import javax.inject.Inject
 
-class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDialogInteractionListener {
-
+class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDialogInteractionListener, Listener {
     companion object {
         private const val AUTH_REQUEST_CODE = 150
         private const val CHECKOUT_REQUEST_CODE = 160
@@ -160,20 +162,23 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         disposables += viewModel.observeShoppingCart()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { (shoppingCart, universes, eCommerceAvailable, benefits) ->
+                .subscribe { (shoppingCart, universes, eCommerceAvailable, benefits, animations) ->
                     view.setData(shoppingCart,
                                  universes,
                                  eCommerceAvailable,
-                                 benefits)
+                                 benefits,
+                                 animations)
 
                     if (shoppingCart.items.isEmpty())
                         tagManager.sendEmptyCartViewTag()
                     else
                         tagManager.sendCartViewTag()
+
                 }
 
         refreshData()
 
+        viewModel.listener = this
     }
 
     private fun refreshData() {
@@ -183,15 +188,16 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                 .doOnSubscribe { swipeRefresh.isRefreshing = true }
                 .doFinally { swipeRefresh.isRefreshing = false }
                 .subscribe({}, {
-                               Timber.e(it)
-                               displaySnackbar(it.toCommonErrorStringRes())
-                           })
+                    Timber.e(it)
+                    displaySnackbar(it.toCommonErrorStringRes())
+                })
     }
 
 
     override fun onPause() {
         dialog?.dismiss()
         disposables.clear()
+        viewModel.listener = null
         super.onPause()
     }
 
@@ -421,6 +427,18 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     private fun attemptLogin() {
         goTo(CheckoutAuthenticationActivity.createIntent(this), AUTH_REQUEST_CODE)
+    }
+
+
+    /* *********************************************
+     * Interactions with viewModel
+     * *********************************************/
+    override fun onGotoShop(shopId: String) {
+        startActivity(ShopActivity.createIntent(this, shopId, null))
+    }
+
+    override fun onGotoUrl(url: String) {
+        openCustomTab(url)
     }
 
 }

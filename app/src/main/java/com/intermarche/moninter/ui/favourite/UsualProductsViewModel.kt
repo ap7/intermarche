@@ -343,7 +343,7 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
     val hasPictogramsShown: Boolean
         get() = urlPicto1 != "" && isExpanded
 
-    val hasCollector = cellModel.collectorViewModel != null
+    val hasImportantPicto = cellModel.importantPictoViewModel != null
 
     fun onShoppingCartQuantityClick(view: View? = null) {
         listener?.onShoppingCartQuantityClick(cellModel)

@@ -21,11 +21,11 @@ node {
                         exec(c, "./gradlew clean jenkinsTest assembleBetaCrashlyticsLatest --info --stacktrace")
                     }
 
-                    if (branchName == "develop") {
+//                    if (branchName == "develop") {
                         stage('Deploy') {
                             exec(c, "./gradlew crashlyticsUploadDistributionBetaCrashlyticsLatest")
                         }
-                    }
+//                    }
                 }
             }
         }

@@ -51,7 +51,7 @@ class MappingTest {
         val unavailableProductWithoutPromoResponse = data.json.product.copy(stock = 0, benefits = emptyList(), price = 3.0)
 
         val expectedProduct = data.domain.product
-        val expectedUnavailableProductWithoutPromo = expectedProduct.copy(stock = 0, benefits = emptyList(), initialPrice = 3.0)
+        val expectedUnavailableProductWithoutPromo = expectedProduct.copy(stock = 0, benefits = emptyList())
         val expectedProducts = listOf(expectedProduct, expectedUnavailableProductWithoutPromo)
 
         val shopResponse = data.json.shopResponse.copy(defaultCategoryProducts = listOf(productResponse,

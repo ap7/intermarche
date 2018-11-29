@@ -32,6 +32,7 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
     private val unavailableView = view.findViewById<View>(R.id.cart_item_unavailable)
     private val replaceView = view.findViewById<View>(R.id.cart_item_unavailable_replace)
     private val importantPictoContainer = view.findViewById<LinearLayout>(R.id.cart_item_important_picto)
+    private val importantPictoForAnimations = view.findViewById<ImageView>(R.id.product_important_picto_icon_animations)
     private val importantPictoIcon = view.findViewById<ImageView>(R.id.product_important_picto_icon)
     private val importantPictoPointNbr = view.findViewById<TextView>(R.id.product_important_picto_point)
     private val importantPictoLabel = view.findViewById<TextView>(R.id.product_important_picto_label)
@@ -60,7 +61,22 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
             if (importantPicto == null) {
                 importantPictoContainer.go()
             } else {
-                importantPictoIcon.loadUrl(importantPicto.imageUrl)
+                importantPictoIcon.apply {
+                    if (!importantPicto.points.isNullOrBlank()) {
+                        loadUrl(importantPicto.imageUrl)
+                        show()
+                    } else {
+                        go()
+                    }
+                }
+                importantPictoForAnimations.apply {
+                    if (importantPicto.points.isNullOrBlank()) {
+                        loadUrl(importantPicto.imageUrl)
+                        show()
+                    } else {
+                        go()
+                    }
+                }
                 importantPictoPointNbr.apply {
                     if (importantPicto.points.isNullOrBlank()) {
                         go()

@@ -56,6 +56,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     val pictogramImage2View by bindView<ImageView>(R.id.search_result_cell_picto2)
     val pictogramImage3View by bindView<ImageView>(R.id.search_result_cell_picto3)
     val importantPictoContainer by bindView<LinearLayout>(R.id.search_result_cell_important_picto)
+    val importantPictoForAnimations by bindView<ImageView>(R.id.product_important_picto_icon_animations)
     val importantPictoIcon by bindView<ImageView>(R.id.product_important_picto_icon)
     val importantPictoPointNbr by bindView<TextView>(R.id.product_important_picto_point)
     val importantPictoLabel by bindView<TextView>(R.id.product_important_picto_label)
@@ -196,8 +197,26 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                 text = it.label
                 if (it.label == null) go() else show()
             }
-            importantPictoIcon.loadUrl(it.imageUrl)
+            importantPictoForAnimations.apply {
+                if (it.points == null) {
+                    loadUrl(it.imageUrl)
+                    show()
+                } else {
+                    go()
+                }
+            }
+
+
+            importantPictoIcon.apply {
+                if (it.points != null) {
+                    loadUrl(it.imageUrl)
+                    show()
+                } else {
+                    go()
+                }
+            }
             return true
+
         }
     }
 

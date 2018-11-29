@@ -1,8 +1,12 @@
 package com.intermarche.moninter.data.network.product
 
 import com.google.common.truth.Truth
+import com.google.common.truth.Truth.assertThat
+import com.intermarche.moninter.data.util.buildGson
+import com.intermarche.moninter.domain.product.Discount
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.Collector
+import com.intermarche.moninter.domain.product.price
 import org.junit.Before
 import org.junit.Test
 
@@ -110,26 +114,12 @@ class MappingTest {
     }
 
     @Test
-    fun should_map_productjson_with_discount_without_unit_discount_to_product_with_known_discount() {
-        // Given
-        val json = data.json.product.copy(price = 10.0,
-                                          strikethroughPrice = 20.0,
-                                          benefits = listOf(data.json.percentageBundleDiscount))
-        val expected = data.domain.puProduct.copy(initialPrice = 10.0,
-                                                  benefits = listOf(data.domain.percentageBundleDiscount))
-        // When
-        val product = json.toProduct()
-        // Then
-        Truth.assertThat(product).isEqualTo(expected)
-    }
-
-    @Test
     fun should_map_productjson_with_unknown_discount_to_product_with_no_discount() {
         // Given
         val json = data.json.product.copy(price = 10.0,
                                           strikethroughPrice = 20.0,
                                           benefits = listOf(data.json.unkownTypeBenefit))
-        val expected = data.domain.puProduct.copy(initialPrice = 10.0,
+        val expected = data.domain.puProduct.copy(initialPrice = 20.0,
                                                   benefits = emptyList())
         // When
         val product = json.toProduct()
@@ -293,6 +283,82 @@ class MappingTest {
         //Then
         Truth.assertThat(product.collector).isEqualTo(null)
 
+    }
+
+    /**
+     * @since 2018-11-29 : real example in prod, product price is 0€
+     */
+    @Test
+    fun should_parse_product_correctly_when_it_is_PUP_with_discount_PER() {
+        // Given
+        val json = "{\n" +
+                "      \"idProduit\": \"3220035220007\",\n" +
+                "      \"produitEan13\": \"3220035220007\",\n" +
+                "      \"typeProduit\": {\n" +
+                "        \"code\": \"PUP\",\n" +
+                "        \"value\": \"Pièce avec poids\"\n" +
+                "      },\n" +
+                "      \"unitePrixVente\": {\n" +
+                "        \"value\": \"€/Kg\"\n" +
+                "      },\n" +
+                "      \"pviIncrement\": 1,\n" +
+                "      \"capacite\": 750,\n" +
+                "      \"qteMaxPanier\": 99,\n" +
+                "      \"marque\": \"Saint Louis\",\n" +
+                "      \"libelle\": \"Cassonade\",\n" +
+                "      \"conditionnement\": \"la brique de 750 g\",\n" +
+                "      \"prix\": 0.7700,\n" +
+                "      \"images\": [\n" +
+                "        \"https://driveimg1.intermarche.com/fr/Ressources/images/produit/zoom/FB28FD39570923E3816018881A475DAE.jpg\"\n" +
+                "      ],\n" +
+                "      \"privateData\": \"{\\\"nfProductId\\\":28703}\",\n" +
+                "      \"prixBarre\": 1.5400,\n" +
+                "      \"prixKg\": 1.0300,\n" +
+                "      \"stock\": 999999,\n" +
+                "      \"favori\": false,\n" +
+                "      \"precommande\": false,\n" +
+                "      \"collectorPartenaire\": true,\n" +
+                "      \"libelleVignette\": \"NoëXXL\",\n" +
+                "      \"vignetteCollector\": 1,\n" +
+                "      \"pictoCollector\": \"https://driveimg1.intermarche.com/fr/Ressources/images/publication/16916.png\",\n" +
+                "      \"pictogrammes\": [],\n" +
+                "      \"avantages\": [\n" +
+                "        {\n" +
+                "          \"dateFin\": \"2018-12-02T23:59:59.999999999+01:00\",\n" +
+                "          \"remise\": 0.7700,\n" +
+                "          \"maxDeclenchement\": 99,\n" +
+                "          \"dateDebut\": \"2018-11-20T00:00:00+01:00\",\n" +
+                "          \"categorie\": \"RI\",\n" +
+                "          \"type\": \"PCT\",\n" +
+                "          \"valeur\": 50\n" +
+                "        },\n" +
+                "        {\n" +
+                "          \"dateFin\": \"2018-12-02T23:59:59.999999999+01:00\",\n" +
+                "          \"categorie\": \"PROSPECTUS\"\n" +
+                "        }\n" +
+                "      ],\n" +
+                "      \"poidsMinimum\": 750,\n" +
+                "      \"idUnivers\": 2874,\n" +
+                "      \"idRayon\": 4677,\n" +
+                "      \"idFamille\": 4682,\n" +
+                "      \"idSousFamille\": 0,\n" +
+                "      \"compatibleConsigne\": true,\n" +
+                "      \"substituable\": false,\n" +
+                "      \"dispoCataloguePdv\": true,\n" +
+                "      \"produitsLot\": []\n" +
+                "    }"
+        val productJson = buildGson().fromJson(json, ProductJson::class.java)
+
+        // When
+        val product = productJson.toProduct()
+
+        // Then
+        assertThat(product.initialPrice).isEqualTo(1.54)
+        assertThat(product.price).isEqualTo(0.77)
+        assertThat(product.benefits).isNotEmpty()
+        assertThat(product.benefits[0]).isInstanceOf(Discount::class.java)
+        val discount = product.benefits[0] as Discount
+        assertThat(discount.unitAmount).isEqualTo(0.77)
     }
 
 }

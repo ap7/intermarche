@@ -1,10 +1,15 @@
 package com.intermarche.moninter.domain.product
 
 import com.google.common.truth.Truth
+import com.google.common.truth.Truth.assertThat
+import com.intermarche.moninter.domain.product.BenefitType.PERCENTAGE
+import com.intermarche.moninter.domain.product.Product.Collector
+import com.intermarche.moninter.domain.product.Product.ProductType.PUP
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import org.junit.Before
 import org.junit.Test
+import org.threeten.bp.ZonedDateTime
 
 class ProductRulesTest {
 
@@ -95,5 +100,57 @@ class ProductRulesTest {
         val price = product.computePrice(3)
         // Then
         Truth.assertThat(price).isEqualTo(expected)
+    }
+
+    @Test
+    fun should_compute_correct_price_when_product_has_percentage_advantage() {
+        // Given
+        val product = Product(
+                ean13 = "3220035220007",
+                type = PUP,
+                privateData = "{\"nfProductId\":28703}",
+                firstQuantityIncrement = 1,
+                imageUrl = "https://driveimg1.intermarche.com/fr/Ressources/images/produit/zoom/FB28FD39570923E3816018881A475DAE.jpg",
+                label = "Cassonade",
+                brand = "Saint Louis",
+                collector = Collector("NoëXXL", "https://driveimg1.intermarche.com/fr/Ressources/images/publication/16916.png", 1),
+                conditioning = "la brique de 750 g",
+                familyId = 4682,
+                isAvailableInStore = true,
+                isCumbersome = false,
+                isSubstitutable = false,
+                pictograms = emptyList(),
+                maxQuantityIncrementCount = 99,
+                priceUnitLabel = "€/kg",
+                quantityIncrement = 1,
+                universeId = 2874,
+                shelveId = 4677,
+                stock = 99999,
+                volume = 750,
+                initialPrice = 1.5400,
+                pricePerUnit = 1.0300,
+                benefits = listOf(
+                        ImmediateReduction(
+                                type = PERCENTAGE,
+                                value = 50.0,
+                                amount = 0.7700,
+                                expirationDate = ZonedDateTime.now().plusDays(1),
+                                maxAllowedCount = 99
+                        ),
+                        ProspectusBenefit(
+                                maxAllowedCount = null,
+                                expirationDate = ZonedDateTime.now().plusDays(1)
+                        )
+                )
+        )
+
+        // When
+        val price = product.price
+        val initialPrice = product.initialPrice
+
+        // Then
+        assertThat(price).isEqualTo(0.77)
+        assertThat(initialPrice).isEqualTo(1.54)
+
     }
 }

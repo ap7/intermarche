@@ -26,8 +26,7 @@ internal fun ProductJson.toProduct(): Product {
         Timber.w(e)
         null
     } ?: emptyList()
-    val hasUnitDiscount = benefits.isNotEmpty() && benefits.all { it.isDiscount && (it as Discount).unitAmount != null }
-    val initialPrice = if (hasUnitDiscount) strikethroughPrice!! else price
+    val initialPrice = strikethroughPrice.nullIfZero() ?: price
 
     val pictogram = pictograms?.map { it.toPictogram() }.orEmpty()
 
@@ -60,6 +59,11 @@ internal fun ProductJson.toProduct(): Product {
                    isAvailableInStore = isAvailableInStore,
                    collector = toCollector(isCollectorPartners, collectorLabel, collectorPoint, collectorIcon))
 
+}
+
+private fun Double?.nullIfZero(): Double? = when (this) {
+    null, 0.0 -> null
+    else -> this
 }
 
 

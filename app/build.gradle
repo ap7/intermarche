@@ -148,7 +148,7 @@ android {
             signingConfig signingConfigs.debug
             matchingFallbacks = ['debug']
 
-            buildConfigField "String", "DEFAULT_ENVIRONMENT", "\"${getDefaultEnvironmentOr("INTEG")}\""
+            buildConfigField "String", "DEFAULT_ENVIRONMENT", "\"${getDefaultEnvironmentOr("INT")}\""
             buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "false"
             buildConfigField "String", "BATCH_API_KEY", "\"${batch_dev_api_key}\""
             buildConfigField "Boolean", "OKHTTP_LOGS_DEFAULT", "true"
@@ -165,7 +165,8 @@ android {
             versionNameSuffix = "-latest"
             resValue 'string', 'app_name', "Latest-" + generateVersionName()
 
-            buildConfigField "String", "DEFAULT_ENVIRONMENT", "\"${getDefaultEnvironmentOr("QA")}\""
+//            buildConfigField "String", "DEFAULT_ENVIRONMENT", "\"${getDefaultEnvironmentOr("QA")}\""
+            buildConfigField "String", "DEFAULT_ENVIRONMENT", "\"${getDefaultEnvironmentOr("PREPROD")}\""
             buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "true"
             buildConfigField "String", "BATCH_API_KEY", "\"${batch_dev_api_key}\""
             buildConfigField "Boolean", "OKHTTP_LOGS_DEFAULT", "false"

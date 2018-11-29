@@ -62,7 +62,7 @@
                 android:layout_marginBottom="@dimen/value_8dp"
                 android:layout_marginTop="@dimen/value_8dp"
                 android:layout_weight="1"
-                android:gravity="bottom"
+                android:gravity="top"
                 android:text="@{model.text}"
                 tools:text="Un ticket de caisse c'est nul sauf quand ça vous fait gagner des milliers de cadeaux"/>
         </LinearLayout>

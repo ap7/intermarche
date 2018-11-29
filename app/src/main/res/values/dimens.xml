@@ -33,6 +33,7 @@
 
     <!-- Important Picto -->
     <dimen name="product_important_picto_height">24dp</dimen>
+    <dimen name="product_important_picto_width">100dp</dimen>
     <dimen name="product_important_picto_image_height">18dp</dimen>
     <dimen name="product_important_picto_image_width">34dp</dimen>
 

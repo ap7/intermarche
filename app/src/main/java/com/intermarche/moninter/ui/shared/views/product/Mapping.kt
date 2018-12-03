@@ -84,7 +84,8 @@ fun Product.toCellModel(item: ShoppingCart.Item? = null, locale: Locale, resourc
                                    benefit = benefit?.toUiBenefit(resources, locale, currency),
                                    benefitDescription = benefit?.toDescription(locale, resources),
                                    pictogramsToQuickView = pictosToQuickView(),
-                                   importantPictoViewModel = chooseImportantPictoAsViewModel())
+                                   importantPictoViewModel = chooseImportantPictoAsViewModel(),
+                                   productOrigin = productOrigin)
 }
 
 fun Product.chooseImportantPictoAsViewModel(): ImportantPictoViewModel? {

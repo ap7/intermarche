@@ -47,6 +47,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     val shoppingCartView by bindView<ImageButton>(R.id.search_result_cell_cart_button)
     val quantityTextView by bindView<Button>(R.id.search_result_cell_quantity)
     val volumeTextView by bindView<TextView>(R.id.search_result_cell_volume)
+    val productOriginTextView by bindView<TextView>(R.id.search_result_product_origin)
     val unavailableProductTextView by bindView<TextView>(R.id.search_result_cell_unavailable_product)
     val closeQuickView by bindView<ImageView>(R.id.search_result_cell_quickview_close)
     val benefitView by bindView<BenefitView>(R.id.search_result_cell_benefit)
@@ -111,7 +112,12 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                 }
             } ?: volumeTextView.hide()
             volumeTextView.transitionName = transitionName(model, R.string.shared_elt_volume)
-
+            productOriginTextView.apply {
+                productOrigin?.let {
+                    text = it
+                    show()
+                } ?: go()
+            }
             hasImportantPicto = setImportantPicto(model)
 
             originPriceTextView.apply {
@@ -369,7 +375,8 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                      val benefit: UiBenefit?,
                      val benefitDescription: String?,
                      val importantPictoViewModel: ImportantPictoViewModel?,
-                     val pictogramsToQuickView: List<Product.Pictogram>) {
+                     val pictogramsToQuickView: List<Product.Pictogram>,
+                     val productOrigin: String?) {
 
         override fun equals(other: Any?): Boolean {
             if (other == null || other !is Model) return false

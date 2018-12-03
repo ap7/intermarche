@@ -50,7 +50,8 @@ private fun ProductEntity.asDomain() = Product(
         shelveId = shelveId,
         stock = stock,
         universeId = universeId,
-        volume = volume
+        volume = volume,
+        productOrigin = productOrigin
 )
 
 private fun Product.asEntity() = ProductEntity(
@@ -77,7 +78,8 @@ private fun Product.asEntity() = ProductEntity(
         shelveId = shelveId,
         stock = stock,
         universeId = universeId,
-        volume = volume
+        volume = volume,
+        productOrigin = productOrigin
 )
 
 private fun Pictogram.toPictogramEntity() = PictogramEntity(
@@ -205,7 +207,8 @@ data class ProductEntity(
         @SerializedName("pictograms") val pictograms: List<PictogramEntity>,
         @SerializedName("universeId") val universeId: Int,
         @SerializedName("isAvailableInStore") val isAvailableInStore: Boolean,
-        @SerializedName("collector") val collector: CollectorEntity?)
+        @SerializedName("collector") val collector: CollectorEntity?,
+        @SerializedName("productOrigin") val productOrigin: String?)
 
 data class CollectorEntity(
         @SerializedName("collectorLabel") val collectorLabel: String,

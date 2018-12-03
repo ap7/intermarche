@@ -22,6 +22,7 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
     private val conditioningView = view.findViewById<TextView>(R.id.cart_item_conditioning)
     private val benefitView = view.findViewById<BenefitView>(R.id.cart_item_benefit)
     private val imageView = view.findViewById<ImageView>(R.id.cart_item_image)
+    private val productOriginView = view.findViewById<TextView>(R.id.cart_item_product_origin)
     private val volumeView = view.findViewById<TextView>(R.id.cart_item_volume)
     private val productPriceView = view.findViewById<TextView>(R.id.cart_item_product_price)
     private val totalPriceView = view.findViewById<TextView>(R.id.cart_item_total_price)
@@ -57,7 +58,12 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
                         loadUrl(it, ImageOption.disabled(), ImageOption.placeholder(R.drawable.bg_product_placeholder), ImageOption.error(R.drawable.ic_product_no_visual))
                 }
             }
-
+            productOriginView.apply {
+                productOrigin?.let {
+                    show()
+                    text = it
+                } ?: go()
+            }
             if (importantPicto == null) {
                 importantPictoContainer.go()
             } else {

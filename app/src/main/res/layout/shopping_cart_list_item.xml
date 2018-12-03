@@ -47,14 +47,30 @@
         app:layout_constraintTop_toTopOf="parent"
         tools:src="@drawable/ic_product_no_visual"/>
 
+    <!-- Product origin -->
+    <TextView
+        android:id="@+id/cart_item_product_origin"
+        style="@style/AppTheme.TextAppearence.ProductCell.ProductOrigin"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@color/white_eighty"
+        android:ellipsize="end"
+        android:maxLines="2"
+        android:paddingTop="@dimen/value_4dp"
+        app:layout_constraintBottom_toBottomOf="@id/cart_item_image"
+        app:layout_constraintEnd_toEndOf="@id/cart_item_image"
+        app:layout_constraintStart_toStartOf="@id/cart_item_image"
+        tools:text="Mexique"/>
+
     <TextView
         android:id="@+id/cart_item_volume"
         style="@style/AppTheme.TextAppearence.ProductCell.Volume"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:background="@drawable/volume_textview_shape"
-        app:layout_constraintBottom_toBottomOf="@id/cart_item_image"
-        app:layout_constraintEnd_toEndOf="@id/cart_item_image"
+        app:layout_constraintBottom_toTopOf="@id/cart_item_product_origin"
+        app:layout_constraintStart_toStartOf="@id/cart_item_image"
+        android:layout_marginBottom="@dimen/value_4dp"
         tools:text="6x50cl"/>
 
     <!-- Description -->

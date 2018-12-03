@@ -8,11 +8,11 @@ apply plugin: 'com.google.gms.google-services'
 
 apply from: "$rootDir/gradle/jacoco.gradle"
 
-ext.versionMajor = 0
+ext.versionMajor = 1
 ext.versionMinor = 2
-ext.versionPatch = 3
+ext.versionPatch = 0
 ext.versionClassifier = ""
-ext.appName = "Intermarché"
+ext.appName = "Mon Inter"
 
 /* API KEYS */
 def batch_dev_api_key = "DEV5A1EDD91B80E843DB02FADD7E0F"

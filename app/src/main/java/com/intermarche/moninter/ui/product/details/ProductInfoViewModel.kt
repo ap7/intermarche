@@ -27,7 +27,7 @@ class ProductInfoViewModel(private val productInfo: ProductInfo) {
 
     val ingredients = productInfo.ingredients?.toHtmlSpanned()
 
-    val allergens = productInfo.allergens?.joinToString(separator = ", ")
+    val allergens = productInfo.allergens?.joinToString(separator = ", ")?.toUpperCase()
 
     val producer = productInfo.producer?.toHtmlSpanned()
 

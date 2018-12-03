@@ -132,6 +132,10 @@ android {
             dimension "target"
         }
 
+        store {
+            dimension "target"
+        }
+
         crashlytics {
             dimension "target"
             versionName = generateVersionName()

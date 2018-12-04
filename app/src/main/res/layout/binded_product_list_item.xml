@@ -81,10 +81,27 @@
             android:background="@drawable/volume_textview_shape"
             android:text="@{model.volume}"
             android:transitionName="@{model.transitionName(@string/shared_elt_volume)}"
-            app:layout_constraintBottom_toBottomOf="@id/search_result_cell_image_hor_guideline"
-            app:layout_constraintEnd_toEndOf="@id/search_result_cell_image_ver_guideline"
+            android:layout_marginBottom="@dimen/value_4dp"
+            app:layout_constraintBottom_toTopOf="@id/search_result_product_origin"
+            app:layout_constraintStart_toStartOf="@id/search_result_cell_image"
             tools:text="6x50cl"/>
 
+        <!-- Product origin -->
+        <TextView
+            android:id="@+id/search_result_product_origin"
+            style="@style/AppTheme.TextAppearence.ProductCell.ProductOrigin"
+            visible="@{model.productOrigin != null}"
+            android:text="@{model.productOrigin}"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:background="@color/white_eighty"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:paddingTop="@dimen/value_4dp"
+            app:layout_constraintBottom_toBottomOf="@id/search_result_cell_image_hor_guideline"
+            app:layout_constraintEnd_toEndOf="@id/search_result_cell_image"
+            app:layout_constraintStart_toStartOf="@id/search_result_cell_image"
+            tools:text="Mexique"/>
 
         <!-- DESCRIPTION -->
 

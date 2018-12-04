@@ -30,6 +30,7 @@ data class ProductJson(
         @SerializedName("libelleVignette") val collectorLabel: String? = null,
         @SerializedName("vignetteCollector") val collectorPoint: Int,
         @SerializedName("pictoCollector") val collectorIcon : String? = null,
+        @SerializedName("origine") val productOrigin : String? = null,
         @SerializedName("idUnivers") val universeId: Int,
         @SerializedName("dispoCataloguePdv") val isAvailableInStore: Boolean) {
 

@@ -28,6 +28,7 @@ data class Product(
         val shelveId: Int,
         val familyId: Int,
         val pictograms: List<Pictogram>,
+        val productOrigin: String? = null,
         val universeId: Int,
         val isAvailableInStore: Boolean,
         val collector: Collector?) : Parcelable {

@@ -74,20 +74,18 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     private val swipeRefresh by bindView<SwipeRefreshLayout>(R.id.swipe_refresh_cart)
 
     private val view by unsafeLazy {
-        rootView.let {
-            ShoppingCartView(FilledCartView(it.findViewById(R.id.filled_view),
+        rootView.let { rootView ->
+            ShoppingCartView(FilledCartView(rootView.findViewById(R.id.filled_view),
                                             { showQuantityPicker(it) },
                                             ::onDeleteProduct,
                                             ::showLoyaltyDialog,
                                             ::replaceProduct,
                                             ::onSubstitutionClicked),
-                             EmptyCartView(it,
-                                           { goTo(FavouriteActivity.createIntent(this)) }),
-                             NoEcommerceCartView(it,
-                                                 { goTo(StoreLocatorActivity.createIntent(this)) }),
-                             FooterCartView(it.findViewById(R.id.shopping_cart_footer),
+                             EmptyCartView(rootView) { goTo(FavouriteActivity.createIntent(this)) },
+                             NoEcommerceCartView(rootView) { goTo(StoreLocatorActivity.createIntent(this)) },
+                             FooterCartView(rootView.findViewById(R.id.shopping_cart_footer),
                                             actionNameResource = R.string.shopping_cart_footer_validate_action)
-                             { validateUserStatus() },
+                                            { validateUserStatus() },
                              onStateChange = { invalidateOptionsMenu() })
         }
     }

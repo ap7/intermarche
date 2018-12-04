@@ -164,7 +164,8 @@ class FilledCartViewTest {
                                                                 volume = null,
                                                                 benefit = null,
                                                                 isAvailable = isAvailable,
-                                                                importantPicto = null
+                                                                importantPicto = null,
+                                                                productOrigin = null
     )
 
 

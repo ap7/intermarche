@@ -41,6 +41,7 @@ data class UiCartItem(val cartItem: Item,
                       val totalPrice: Spannable,
                       val totalInitialPrice: Spannable?,
                       val volume: String?,
+                      val productOrigin: String?,
                       val benefit: UiBenefit?,
                       val importantPicto: ImportantPictoViewModel?,
                       val isAvailable: Boolean) : MixedDelegate.Item {
@@ -98,6 +99,7 @@ fun Item.toUiCartItem(locale: Locale,
                                                                                totalPrice = decoratePrice(resources, locale, currency),
                                                                                totalInitialPrice = decoratePriceBeforeDiscount(locale, currency),
                                                                                volume = product.toVolumeLabel(locale),
+                                                                               productOrigin = product.productOrigin,
                                                                                benefit = product.benefit?.toUiBenefit(resources, locale, currency),
                                                                                isAvailable = isAvailable, //don't have Stock
                                                                                importantPicto = product.chooseImportantPictoAsViewModel()

@@ -88,6 +88,46 @@ class ShopAnimationsNetworkRepositoryTest {
     }
 
     @Test
+    fun should_get_home_shopAnimations_from_cache_when_have_cache_and_ws_fail() {
+        //Given
+        given(shopAnimationApi.getHomeShopAnimations(eq("pdvId"))).willReturn(Single.error(Throwable()))
+        val shopAnimation1 = shopAnimation()
+        given(homeShopAnimationCache.get(eq(HOME_ANIMATIONS_CACHE_KEY))).willReturn(arrayOf(shopAnimation1))
+
+
+        //When
+        val test = shopAnimationsNetworkRepository.getHomeShopAnimations("pdvId", true).test()
+
+        //Then
+        verify(shopAnimationApi).getHomeShopAnimations(eq("pdvId"))
+        verify(homeShopAnimationCache, never()).put(any(), any(), any())
+        verify(homeShopAnimationCache).get(any())
+        test.assertNoErrors()
+                .assertValueCount(1)
+                .assertValue(listOf(shopAnimation1))
+    }
+
+    @Test
+    fun should_return_empty_list_when_ws_error_and_no_cache() {
+        //Given
+        given(shopAnimationApi.getHomeShopAnimations(eq("pdvId"))).willReturn(Single.error(Throwable()))
+        val shopAnimation1 = shopAnimation()
+        given(homeShopAnimationCache.get(eq(HOME_ANIMATIONS_CACHE_KEY))).willReturn(null)
+
+
+        //When
+        val test = shopAnimationsNetworkRepository.getHomeShopAnimations("pdvId", true).test()
+
+        //Then
+        verify(shopAnimationApi).getHomeShopAnimations(eq("pdvId"))
+        verify(homeShopAnimationCache, never()).put(any(), any(), any())
+        verify(homeShopAnimationCache).get(any())
+        test.assertNoErrors()
+                .assertValueCount(1)
+                .assertValue(emptyList())
+    }
+
+    @Test
     fun should_get_shop_animations_for_order_recap() {
         // Given
         val shopAnimationsJson = shopAnimationsJson()

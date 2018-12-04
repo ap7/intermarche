@@ -150,7 +150,11 @@
                         orientation="@{shopAnimationsViewModel.orientation}"
                         visible="@{shopAnimationsViewModel != null}"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"/>
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="@dimen/value_4dp"
+                        android:layout_marginEnd="@dimen/value_4dp"
+                        android:layout_marginStart="@dimen/value_4dp"
+                        android:layout_marginTop="@dimen/value_4dp"/>
 
                     <!-- Shops -->
                     <androidx.cardview.widget.CardView

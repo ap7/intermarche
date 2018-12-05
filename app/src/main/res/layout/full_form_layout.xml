@@ -244,7 +244,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/value_48dp"
                 android:layout_marginTop="@dimen/value_32dp"
-                fieldValidator="@{model.form.phoneValidator}"
+                fieldValidator="@{model.form.mobilePhoneValidator}"
                 app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                 app:isRequired="true">
 

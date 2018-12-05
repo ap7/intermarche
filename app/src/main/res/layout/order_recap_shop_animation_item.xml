@@ -69,6 +69,7 @@
 
         <View android:id="@+id/shop_animation_bottom_separator"
               style="@style/separatorHorizontal"
+              visible="@{model.footer != null}"
               android:layout_width="0dp"
               app:layout_constraintBottom_toTopOf="@+id/shop_animations_play_later_text"
               app:layout_constraintEnd_toStartOf="@id/guideline_right"
@@ -78,6 +79,7 @@
         <TextView
             android:id="@+id/shop_animations_play_later_text"
             style="@style/AppTheme.TextAppearance.Legend"
+            visible="@{model.footer != null}"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:paddingBottom="@dimen/value_8dp"

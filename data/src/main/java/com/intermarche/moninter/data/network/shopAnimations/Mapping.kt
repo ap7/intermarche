@@ -18,12 +18,12 @@ fun ShopAnimationsJson.toShopAnimationsList(): List<ShopAnimation> {
 }
 
 fun ShopAnimationJson.toShopAnimation() = ShopAnimation(title = title ?: "",
-                                                                text = text ?: "",
-                                                                footerText = footerText ?: "",
-                                                                order = order,
-                                                                actions = actions?.toShopAnimationActions()
-                                                                        ?: emptyList(),
-                                                                images = images.toShopAnimationImages())
+                                                        text = text ?: "",
+                                                        footerText = footerText,
+                                                        order = order,
+                                                        actions = actions?.toShopAnimationActions()
+                                                                ?: emptyList(),
+                                                        images = images.toShopAnimationImages())
 
 private fun List<ShopAnimationImageJson>.toShopAnimationImages() = map { it.toShopAnimationImage() }
 

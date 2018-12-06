@@ -3,9 +3,12 @@ package com.intermarche.moninter.ui.account.loyalty
 import android.app.DatePickerDialog
 import android.content.Context
 import android.os.Bundle
+import android.text.method.LinkMovementMethod
 import android.view.MenuItem
+import android.view.View
 import android.widget.Button
 import android.widget.ScrollView
+import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.ui.account.configureForPostalCode
@@ -27,6 +30,7 @@ import com.intermarche.moninter.ui.shared.views.form.Field.SmsOptinField
 import com.intermarche.moninter.ui.shared.views.form.Field.SublocalityField
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
+import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -62,6 +66,8 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
     private val optinEmail by unsafeLazy { findViewById<BooleanRadioGroup>(R.id.full_form_optin_email) }
     private val optinMail by unsafeLazy { findViewById<BooleanRadioGroup>(R.id.full_form_optin_mail) }
     private val optinShareDetails by unsafeLazy { findViewById<BooleanRadioGroup>(R.id.full_form_optin_share_details) }
+
+    private val tosTextView by bindView<TextView>(R.id.full_form_part_terms_of_service)
 
     private val button by bindView<Button>(R.id.full_form_next_button)
 
@@ -196,6 +202,12 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
         }
 
         formValidator.getNextEmptyField()?.requestFocus()
+
+        tosTextView.apply {
+            visibility = View.VISIBLE
+            text = getString(R.string.full_form_submit_long_terms_of_service).toHtmlSpanned()
+            movementMethod = LinkMovementMethod.getInstance()
+        }
 
         button.setOnClickListener { attemptNext() }
     }

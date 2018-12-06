@@ -59,9 +59,9 @@
 
     <string name="account_menu_delete">Supprimer mon compte</string>
     <string name="account_menu_general_sales_conditions">CGV</string>
-    <string name="account_menu_legal_credits">Crédits</string>
+    <string name="account_menu_personal_data">Données personnelles</string>
     <string name="account_menu_signout">Déconnexion</string>
-    <string name="account_menu_terms_of_service">Mentions légales</string>
+    <string name="account_menu_terms_of_service">Conditions d\'utilisation</string>
     <string name="account_signout_msg">Souhaitez-vous vous déconnecter de l\'application Intermarché\u00a0?</string>
     <string name="account_signout_title">Confirmer la déconnexion</string>
     <string name="account_signout_warning_dialog_confirm">@string/confirm</string>
@@ -1159,7 +1159,6 @@ VOTRE CARTE</item>
         <item>Mes avantages de décembre</item>
     </string-array>
 
-    <string name="credits">Conception :\nITM ALIMENTAIRE INTERNATIONAL\nSAS au capital de 144.184 euros\n24 rue Auguste Chabrières 75737 Paris Cedex 15\nSIREN 341 192 227 RCS Paris\n\nDéveloppement et maintenance technique :\nSTIME\nSiège social : 24 rue Auguste Chabrières – 75037 Paris Cedex 15 SA au capital de 128.000 euros\nRCS Nº 301 850 277\nToute modification, représentation et reproduction intégrale ou partielle, pour un usage autre que privé est formellement interdite. Cette interdiction vaut quel que soit le support, le procédé de reproduction, de représentation et/ou de modification et quelle qu’en soit la durée.</string>
     <string name="account_item_discount_title">Mes avantages</string>
     <string name="account_item_discount_subtitle">Mes bons d\'achat et réductions</string>
     <string name="account_discount_discounts">Mes codes de réduction</string>

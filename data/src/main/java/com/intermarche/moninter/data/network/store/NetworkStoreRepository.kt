@@ -64,4 +64,14 @@ class NetworkStoreRepository(private val storeApi: StoreApi,
             it.toCheckoutMethods()
         }
     }
+
+    override fun getStoresIdDelivered(city: String, zipCode: String): Single<List<String>> {
+        return storeApi.getStoresShippingInCity(city, zipCode)
+                .map { storeIds ->
+                    storeIds.map {
+                        it.storeId
+                    }
+                }.onErrorReturn { emptyList() }
+    }
+
 }

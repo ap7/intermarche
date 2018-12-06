@@ -253,6 +253,8 @@ class StoreLocatorViewModelTest {
                 storeDrive24Fuel, storeDrive24, storeFuel
         )))
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(UserShouldChoose))
+        given(placeSearch.getZipCodeAndCityFromLatlon(any())).willReturn(Single.just("" to ""))
+        given(storeRepository.getStoresIdDelivered(any(), any())).willReturn(Single.just(emptyList()))
 
         val observable = viewModel.requestStoresNearby(center, bounds, minResults).test()
 
@@ -264,6 +266,42 @@ class StoreLocatorViewModelTest {
                 .assertNoErrors()
                 .assertValueCount(2)
                 .assertValueAt(1) { it.filteredStores.size == 1 && it.filteredStores[0].store == storeDrive24Fuel }
+
+    }
+
+    @Test
+    fun should_get_delivered_pdv_from_latlgn_when_requestStoresNearby() {
+        //Given
+        val viewModel = viewModel(StoreType.DRIVE)
+        val center = LatLon(0.0, 0.0)
+        val bounds = LatLonBounds(center, center)
+        val minResults = 10
+        val storeDelivery1 = storeDelivery.copy(id = "storeDelivery1",
+                                                tradeNameLabel = "storeDelivery1",
+                                                modelLabel = "storeDelivery1")
+        val storeDelivery2 = storeDelivery.copy(id = "storeDelivery2",
+                                                tradeNameLabel = "storeDelivery2",
+                                                modelLabel = "storeDelivery2")
+
+        given(storeRepository.searchStores(any())).willReturn(Single.just(listOf(
+                storeDelivery1, storeDrive24, storeDelivery2
+        )))
+        given(storesManager.observeStoreStatus()).willReturn(Observable.just(UserShouldChoose))
+        given(placeSearch.getZipCodeAndCityFromLatlon(any())).willReturn(Single.just("" to ""))
+        given(storeRepository.getStoresIdDelivered(any(), any())).willReturn(Single.just(listOf(storeDelivery1.id)))
+
+        //When
+        val test = viewModel.requestStoresNearby(center, bounds, minResults).test()
+
+        //Then
+        test.assertNoErrors()
+                .assertValueCount(1)
+                .assertValueAt(0) { result ->
+                    result.filteredStores[0].store.id == storeDelivery1.id && result.filteredStores[0].canBeDelivered
+                }
+                .assertValueAt(0) { result ->
+                    result.filteredStores[2].store.id == storeDelivery2.id && !result.filteredStores[2].canBeDelivered
+                }
 
     }
 
@@ -357,6 +395,20 @@ private val storeDrive24 = Store(
         services = emptyList(),
         eCommerceServices = listOf(
                 ECommerceService(accessMode = Store.AccessMode.DRIVE24)
+        ),
+        openingDays = emptyList(),
+        distance = 1
+)
+
+private val storeDelivery = Store(
+        id = "storeDelivery",
+        tradeNameLabel = "storeDelivery",
+        modelLabel = "storeDelivery",
+        contact = null,
+        address = mockAddress,
+        services = emptyList(),
+        eCommerceServices = listOf(
+                ECommerceService(accessMode = Store.AccessMode.SHIPPING)
         ),
         openingDays = emptyList(),
         distance = 1

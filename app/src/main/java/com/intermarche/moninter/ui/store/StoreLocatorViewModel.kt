@@ -92,17 +92,27 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
                     .map { storeStatus -> Optional((storeStatus as? StorePresent)?.store) }
             LOYALTY -> Observable.just(Optional(userProfile.getLoyaltyStore()))
         }
-        val storesNearBy = Observables.combineLatest(optionalStore,
+
+        val getDeliverableStoreFromPosition: Observable<List<String>> = placeSearch.getZipCodeAndCityFromLatlon(latLon)
+                .flatMap { (city, zipCode) ->
+                    storeRepository.getStoresIdDelivered(city, zipCode)
+                }.toObservable()
+
+
+        val storesNearBy = Observables.combineLatest(optionalStore, getDeliverableStoreFromPosition,
                                                      storeRepository.searchStores(Query(latLon, minResults, latLonBounds)).toObservable())
-                .map { (userStore, storeList) ->
+                .map { (userStore, deliverableStores, storeList) ->
                     storeList.map {
                         val distance = it.address.latLon.distance(latLon)
+                        val isDeliverable = deliverableStores.contains(it.id)
                         StoreCellLayout.Model(
                                 storeDetail = DistanceFormatter.formatDistance(locale, distance),
                                 storeLabel = it.decorateStoreNameWithBold,
                                 distance = distance,
                                 store = it,
-                                isUserStore = userStore.value?.id == it.id
+                                isUserStore = userStore.value?.id == it.id,
+                                canBeDelivered = isDeliverable
+
                         )
                     }.fold(StoreServiceFilter()) { filter, model -> filter.apply { add(model) } }
                 }

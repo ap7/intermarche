@@ -11,6 +11,7 @@ interface StoreRepository {
     fun checkPassword(storeId: String, accessCode: String): Single<Boolean>
     fun getNextTimeSlot(storeId: String, forceLoad: Boolean = false): Single<NextTimeSlot>
     fun storeTimeSlots(storeId: String): Single<DeliveryMethods>
+    fun getStoresIdDelivered(city: String, zipCode: String): Single<List<String>>
 
 
     data class Query(val latLon: LatLon, val minResult: Int, val zone: LatLonBounds)

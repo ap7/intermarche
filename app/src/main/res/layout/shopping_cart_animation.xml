@@ -25,6 +25,7 @@
                 android:foreground="@drawable/bg_animation_placeholder"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
+                android:onClick="@{() -> model.onCta()}"
                 android:padding="@dimen/value_16dp">
 
                 <androidx.constraintlayout.widget.Guideline
@@ -57,6 +58,10 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/value_8dp"
                     android:text="@{model.text}"
+                    app:autoSizeTextType="uniform"
+                    app:autoSizeMinTextSize="8sp"
+                    app:autoSizeMaxTextSize="13sp"
+                    app:autoSizeStepGranularity="2sp"
                     app:layout_constraintBottom_toTopOf="@+id/animation_cta"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="@+id/guideline"

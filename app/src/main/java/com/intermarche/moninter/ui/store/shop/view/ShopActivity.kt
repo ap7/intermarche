@@ -2,10 +2,10 @@ package com.intermarche.moninter.ui.store.shop.view
 
 import android.app.Activity
 import android.os.Bundle
-import com.google.android.material.snackbar.Snackbar
-import androidx.viewpager.widget.ViewPager
 import android.view.View
 import android.widget.ImageView
+import androidx.viewpager.widget.ViewPager
+import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.product.Product
@@ -97,7 +97,18 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
         injector.appComponent().inject(this)
         shopId = intent.extras.getString(ARG_SHOP_ID)
         shopImageUrl = intent.extras.getString(ARG_SHOP_IMAGE_URL)
-        if (isPromotionsById(shopId)) shopImageView.setImageResource(R.drawable.bg_shop_promotion) else shopImageUrl?.let { shopImageView.loadUrl(it) }
+        if (isPromotionsById(shopId)) {
+            shopImageView.setImageResource(R.drawable.bg_shop_promotion)
+            shopImageView.show()
+        } else shopImageUrl?.let {
+            if (it.isNotEmpty()) {
+                shopImageView.loadUrl(it)
+                shopImageView.show()
+            } else {
+                shopImageView.go()
+            }
+        } ?: let { shopImageView.go() }
+
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
     }
 

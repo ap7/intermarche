@@ -1145,4 +1145,17 @@ VOTRE CARTE</item>
     </string-array>
 
     <string name="credits">Conception :\nITM ALIMENTAIRE INTERNATIONAL\nSAS au capital de 144.184 euros\n24 rue Auguste Chabrières 75737 Paris Cedex 15\nSIREN 341 192 227 RCS Paris\n\nDéveloppement et maintenance technique :\nSTIME\nSiège social : 24 rue Auguste Chabrières – 75037 Paris Cedex 15 SA au capital de 128.000 euros\nRCS Nº 301 850 277\nToute modification, représentation et reproduction intégrale ou partielle, pour un usage autre que privé est formellement interdite. Cette interdiction vaut quel que soit le support, le procédé de reproduction, de représentation et/ou de modification et quelle qu’en soit la durée.</string>
+    <string name="account_item_discount_title">Mes avantages</string>
+    <string name="account_item_discount_subtitle">Mes bons d\'achat et réductions</string>
+    <string name="account_discount_discounts">Mes codes de réduction</string>
+    <string name="account_discount_coupons">Mes bons d\'achat</string>
+    <string name="account_discount_help">Comment ça marche ?</string>
+    <string name="account_coupons_no_coupon_title">Vous n\'avez pas de bon d\'achat pour le moment</string>
+    <string name="account_coupons_no_coupon_subtitle">Un peu de patience, une bonne nouvelle est si vite arrivée !</string>
+    <string name="account_coupons_info">disponibles sous forme de bons d\'achat</string>
+    <string name="account_coupons_store_selected">Magasin sélectionné</string>
+    <string name="account_coupon_offered">Offert par votre magasin</string>
+    <string name="account_coupon_expiration">Valable jusqu\'au %1$s</string>
+    <string name="account_discounts_title">Mes avantages</string>
+
 </resources>

@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.account.management.discount.AccountStoreCouponsViewModel"/>
+    </data>
+
+    <androidx.cardview.widget.CardView
+        style="@style/AppTheme.CardView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/value_8dp"
+        app:cardElevation="@dimen/card_elevation">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintGuide_percent="0.2"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                />
+
+            <ImageView
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/bg_store_coupon_header"
+                app:layout_constraintBottom_toBottomOf="@+id/account_store_coupon_info"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"/>
+
+            <TextView
+                android:id="@+id/account_store_coupon_total_amount"
+                style="@style/AppTheme.TextAppearance.Title.H1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/value_16dp"
+                android:gravity="end"
+                android:text="@{model.totalAmount}"
+                app:layout_constraintEnd_toStartOf="@+id/guideline"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="2,30 €"
+                />
+
+            <TextView
+                android:id="@+id/account_store_coupon_store"
+                style="@style/AppTheme.TextAppearance.Title.H4"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/value_16dp"
+                android:layout_marginEnd="@dimen/value_16dp"
+                android:layout_marginTop="@dimen/value_16dp"
+                android:text="@{model.getStoreName(context)}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/guideline"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="Express Intermarché Paris"
+                />
+
+            <TextView
+                android:id="@+id/account_store_coupon_info"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/value_16dp"
+                android:layout_marginStart="@dimen/value_16dp"
+                android:paddingBottom="@dimen/value_8dp"
+                android:text="@string/account_coupons_info"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/guideline"
+                app:layout_constraintTop_toBottomOf="@+id/account_store_coupon_store"
+                />
+
+            <LinearLayout
+                android:id="@+id/coupons_container"
+                autobind="@{model.coupons}"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/account_store_coupon_info"
+                />
+
+            <View
+                android:id="@+id/coupons_divider"
+                style="@style/separatorHorizontal"
+                android:layout_marginEnd="@dimen/value_16dp"
+                android:layout_marginStart="@dimen/value_16dp"
+                app:layout_constraintTop_toBottomOf="@+id/coupons_container"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                />
+
+            <Button
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                style="@style/AppTheme.Button.Borderless"
+                tools:text="@string/store_detail_cta_choose_label"
+                app:layout_constraintTop_toBottomOf="@+id/coupons_divider"
+                app:layout_constraintStart_toStartOf="parent"
+                android:text="@{model.isMyStore ? @string/account_coupons_store_selected : @string/store_detail_cta_choose_label}"
+                android:onClick="@{() -> model.onStoreChosen()}"
+                android:enabled="@{!model.isMyStore}"
+                android:padding="@dimen/value_16dp"
+                />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.cardview.widget.CardView>
+</layout>

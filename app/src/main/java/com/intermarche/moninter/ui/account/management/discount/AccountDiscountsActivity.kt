@@ -1,0 +1,82 @@
+package com.intermarche.moninter.ui.account.management.discount
+
+import android.content.Context
+import android.content.Intent
+import android.os.Bundle
+import com.google.android.material.snackbar.Snackbar
+import com.intermarche.moninter.R
+import com.intermarche.moninter.data.analytics.TagManager
+import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import com.intermarche.moninter.utils.displaySnackbar
+import com.intermarche.moninter.utils.getViewModel
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.intentFor
+import kotlinx.android.synthetic.main.account_discount_activity.*
+import javax.inject.Inject
+
+class AccountDiscountsActivity : NavigableActivity(layoutId = R.layout.account_discount_activity, type = NavigableActivity.Type.ACCOUNT, isRootActivity = false),
+        AccountDiscountsViewModel.Listener {
+
+    @Inject override lateinit var tagManager: TagManager
+    @Inject lateinit var viewModelFactory: AccountDiscountsViewModelFactory
+    lateinit var viewModel: AccountDiscountsViewModel
+
+    companion object {
+        fun createIntent(context: Context): Intent = context.intentFor<AccountDiscountsActivity>()
+    }
+
+    /* *********************************************
+     * Lifecycle
+     * *********************************************/
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        injector.appComponent().inject(this)
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+
+        viewModel = getViewModel { viewModelFactory.supply() }
+
+        if (savedInstanceState == null) {
+            showMainFragment()
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        viewModel.listener = this
+    }
+
+    override fun onPause() {
+        super.onPause()
+        viewModel.listener = null
+    }
+
+    override fun onSupportNavigateUp(): Boolean {
+        onBackPressed()
+        return true
+    }
+
+    /* *********************************************
+     * Fragments management
+     * *********************************************/
+
+    private fun showMainFragment() {
+        supportFragmentManager.beginTransaction()
+                .replace(R.id.fragment_placeholder, AccountDiscountsMainFragment.newInstance())
+                .commit()
+    }
+
+
+    override fun onShowCoupons() {
+        supportFragmentManager.beginTransaction()
+                .setCustomAnimations(R.anim.slide_in_left, R.anim.slide_out_left, R.anim.slide_in_right, R.anim.slide_out_right)
+                .replace(R.id.fragment_placeholder, AccountCouponsFragment.newInstance())
+                .addToBackStack(null)
+                .commit()
+    }
+
+    override fun onGlobalError(throwable: Throwable) {
+        displaySnackbar(throwable.toCommonErrorStringRes(true), Snackbar.LENGTH_LONG, coordinator)
+    }
+}

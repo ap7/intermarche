@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.account.management.discount.CouponViewModel"/>
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="@dimen/value_8dp"
+        android:weightSum="5">
+
+        <TextView
+            style="@style/AppTheme.TextAppearance.Title.H3"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_weight="1"
+            android:gravity="end"
+            android:text="@{model.amount}"
+            tools:text="1,20 €"
+            />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/value_16dp"
+            android:layout_weight="4"
+            android:text="@{model.getDescription(context)}"
+            tools:text="Offert par votre magasin.\nValable jusqu'au 30/01/2018"
+            />
+    </LinearLayout>
+</layout>

@@ -71,6 +71,11 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
         toggleFragment()
     }
 
+    override fun onPause() {
+        super.onPause()
+        disposable.clear()
+    }
+
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
         menuInflater.inflate(R.menu.account_menu, menu)
         lastStoreStatus?.let {

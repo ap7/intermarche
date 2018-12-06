@@ -27,6 +27,7 @@ import com.intermarche.moninter.domain.account.fullName
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsActivity
 import com.intermarche.moninter.ui.account.management.preferences.PreferencesActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.bindView
@@ -67,6 +68,7 @@ class AccountConnectedFragment : Fragment() {
     private val ordersView by bindView<View>(R.id.account_item_orders)
     private val preferencesView by bindView<View>(R.id.account_item_preferences)
     private val helpView by bindView<View>(R.id.account_item_help)
+    private val discountView by bindView<View>(R.id.account_item_discount_codes)
 
     private val disposable = CompositeDisposable()
 
@@ -161,6 +163,7 @@ class AccountConnectedFragment : Fragment() {
         profileView.setOnClickListener { startActivity(AccountInfoActivity.createIntent(it.context)) }
         ordersView.setOnClickListener { startActivity(AccountOrdersActivity.createIntent(it.context)) }
         preferencesView.setOnClickListener { startActivity(PreferencesActivity.createIntent(it.context)) }
+        discountView.setOnClickListener { startActivity(AccountDiscountsActivity.createIntent(it.context))}
         helpView.apply {
             if (BuildConfig.SHOW_HELP_CENTER) {
                 show()

@@ -127,6 +127,47 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/account_item_discount_codes"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/value_72dp"
+            android:background="?android:attr/selectableItemBackground">
+
+            <ImageView
+                android:id="@+id/account_item_discount_icon"
+                android:layout_width="@dimen/value_56dp"
+                android:layout_height="wrap_content"
+                android:importantForAccessibility="no"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:srcCompat="@drawable/ic_discount"/>
+
+            <TextView
+                android:id="@+id/account_item_discount_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:text="@string/account_item_discount_title"
+                android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
+                app:layout_constraintBottom_toTopOf="@id/account_item_discount_subtitle"
+                app:layout_constraintStart_toEndOf="@id/account_item_discount_icon"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_chainStyle="packed"/>
+
+            <TextView
+                android:id="@+id/account_item_discount_subtitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="@string/account_item_discount_subtitle"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintStart_toStartOf="@id/account_item_discount_title"
+                app:layout_constraintTop_toBottomOf="@id/account_item_discount_title"/>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/account_item_preferences"
             android:layout_width="match_parent"
             android:layout_height="@dimen/value_72dp"

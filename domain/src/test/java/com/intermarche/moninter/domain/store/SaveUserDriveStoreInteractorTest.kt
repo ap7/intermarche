@@ -1,7 +1,6 @@
 package com.intermarche.moninter.domain.store
 
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.cart.AppLifecycleSyncer.Event.StoreUpdated
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.utils.any
@@ -11,11 +10,13 @@ import com.intermarche.moninter.utils.inOrder
 import com.intermarche.moninter.utils.never
 import com.intermarche.moninter.utils.once
 import io.reactivex.Completable
+import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.Mockito.verify
+import org.mockito.Mockito.verifyZeroInteractions
 import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner::class)
@@ -24,12 +25,13 @@ class SaveUserDriveStoreInteractorTest {
     @Mock lateinit var userProfile: UserProfile
     @Mock lateinit var storesManager: UserStoresManager
     @Mock lateinit var cartSyncer: ShoppingCartSyncer
+    @Mock lateinit var storeRepository: StoreRepository
 
     lateinit var interactor: SaveUserDriveStoreInteractor
 
     @Before
     fun setUp() {
-        interactor = SaveUserDriveStoreInteractor(userProfile, storesManager, cartSyncer)
+        interactor = SaveUserDriveStoreInteractor(userProfile, storesManager, cartSyncer, storeRepository)
     }
 
     @Test
@@ -44,6 +46,7 @@ class SaveUserDriveStoreInteractorTest {
         test.assertComplete()
         verify(storesManager).saveStore(eq(Data.store))
         verify(cartSyncer, once()).notifyChange()
+        verifyZeroInteractions(storeRepository)
     }
 
     @Test
@@ -61,6 +64,7 @@ class SaveUserDriveStoreInteractorTest {
             verify(cartSyncer, once()).notifyChange()
             verifyNoMoreInteractions()
         }
+        verifyZeroInteractions(storeRepository)
     }
 
     @Test
@@ -78,6 +82,7 @@ class SaveUserDriveStoreInteractorTest {
             verify(cartSyncer, never()).notifyChange()
             verifyNoMoreInteractions()
         }
+        verifyZeroInteractions(storeRepository)
     }
 
     @Test
@@ -91,6 +96,7 @@ class SaveUserDriveStoreInteractorTest {
 
         // Then
         test.assertError { it is PrivateStoreException }
+        verifyZeroInteractions(storeRepository)
     }
 
     @Test
@@ -106,5 +112,27 @@ class SaveUserDriveStoreInteractorTest {
         // Then
         test.assertNoErrors()
         verify(storesManager).saveStore(eq(privateStore))
+        verifyZeroInteractions(storeRepository)
+    }
+
+    @Test
+    fun should_save_store_when_invoking_interactor_with_storeId() {
+        // Given
+        given(storesManager.saveStore(any())).willReturn(Completable.complete())
+
+        val savedStore = Data.store.copy(id = "storeId")
+        given(storeRepository.getStoreDetails(eq("storeId"), any())).willReturn(Single.just(savedStore))
+
+        // When
+        val test = interactor.execute("storeId").test()
+
+        // Then
+        test.assertComplete()
+                .assertNoErrors()
+        inOrder(storesManager, cartSyncer) {
+            verify(storesManager).saveStore(eq(savedStore))
+            verify(cartSyncer, once()).notifyChange()
+            verifyNoMoreInteractions()
+        }
     }
 }

@@ -41,6 +41,11 @@ fun setTextResource(view: TextView, stringRes: Int?, args: Array<Any?>?, isPlura
     }
 }
 
+@BindingAdapter("numericText")
+fun setNumericText(view: TextView, number: Number?) {
+    view.text = number?.toString()
+}
+
 @BindingAdapter("drawableStartRes", "drawableTopRes", "drawableEndRes", "drawableBottomRes", requireAll = false)
 fun drawableRes(view: TextView, @DrawableRes start: Int?, @DrawableRes top: Int?, @DrawableRes end: Int?, @DrawableRes bottom: Int?) {
     view.setCompoundDrawablesRelativeWithIntrinsicBounds(start ?: 0, top ?: 0, end ?: 0, bottom ?: 0)

@@ -4,6 +4,7 @@ import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
+import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
@@ -46,7 +47,7 @@ class PrivateStorePasswordViewModelTest {
         viewModel.password.set("passw0rd")
         viewModel.listener = listener
         given(storeRepository.checkPassword(eq(store.id), eq("passw0rd"))).willReturn(Single.just(true))
-        given(saveUserDriveStoreInteractor.execute(any())).willReturn(Completable.complete())
+        given(saveUserDriveStoreInteractor.execute(any<Store>())).willReturn(Completable.complete())
 
         // When
         viewModel.onContinue()

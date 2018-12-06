@@ -474,5 +474,18 @@
         <item name="fabSize">normal</item>
     </style>
 
+    <style name="AppTheme.TextAppearance.Badge">
+        <item name="android:background">@drawable/bg_discount_badge</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:padding">2dp</item>
+        <item name="layout_constraintDimensionRatio">1:1</item>
+    </style>
+
+    <style name="AppTheme.TextAppearance.StoreVocation" parent="AppTheme.TextAppearance.Title.H4">
+        <item name="android:textColor">?colorAccent</item>
+    </style>
 
 </resources>

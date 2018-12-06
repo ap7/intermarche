@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.store.status
 
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
+import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.ui.account.Data.store
@@ -50,7 +51,7 @@ class ChooseBetweenStoresDialogViewModelTest {
     @Test
     fun should_save_drive_when_one_store_is_selected() {
         // Given
-        given(interactor.execute(any())).willReturn(Completable.complete())
+        given(interactor.execute(any<Store>())).willReturn(Completable.complete())
         viewModel.candidates.first().isChosen.set(true)
         viewModel.onCheckChanged()
         val listener = mock<Listener>()

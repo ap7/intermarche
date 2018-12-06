@@ -48,6 +48,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
 import com.intermarche.moninter.domain.coupon.ComputeAvailableCouponsAmountInteractor
 import com.intermarche.moninter.domain.coupon.CouponRepository
+import com.intermarche.moninter.domain.coupon.GetUserCouponsInteractor
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
@@ -91,6 +92,7 @@ import com.intermarche.moninter.ui.account.management.AccountViewModel
 import com.intermarche.moninter.ui.account.management.ItmConnectProvider
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressViewModelFactory
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressViewModelFactory
+import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsViewModelFactory
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsViewModelFactory
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneViewModelFactory
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
@@ -590,5 +592,15 @@ class AppModule(private val application: Application) {
     @Singleton
     fun provideApptentiveService(): ApptentiveService {
         return LocalApptentiveService()
+    }
+
+    @Provides
+    @Singleton
+    fun provideAccountDiscountsViewModelFactory(getCouponsInteractor: GetUserCouponsInteractor, userStoresManager: UserStoresManager, saveUserStoreInteractor: SaveUserDriveStoreInteractor): AccountDiscountsViewModelFactory {
+        return AccountDiscountsViewModelFactory(
+                getCouponsInteractor = getCouponsInteractor,
+                userStoresManager = userStoresManager,
+                storeInteractor = saveUserStoreInteractor
+        )
     }
 }

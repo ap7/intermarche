@@ -19,7 +19,7 @@ import timber.log.Timber
 /**
  * Save the user's drive store. Depending on whether the user is authenticated or not, this will also trigger a sync.
  */
-class SaveUserDriveStoreInteractor(private val userProfile: UserProfile, private val storesManager: UserStoresManager, private val cartSyncer: ShoppingCartSyncer) {
+class SaveUserDriveStoreInteractor(private val userProfile: UserProfile, private val storesManager: UserStoresManager, private val cartSyncer: ShoppingCartSyncer, private val storeRepository: StoreRepository) {
 
     fun execute(driveStore: Store): Completable {
 
@@ -29,6 +29,9 @@ class SaveUserDriveStoreInteractor(private val userProfile: UserProfile, private
 
         return storesManager.saveStore(driveStore).doOnComplete { cartSyncer.notifyChange() }
     }
+
+    fun execute(storeId: String): Completable = storeRepository.getStoreDetails(storeId)
+            .flatMapCompletable(::execute)
 }
 
 /**

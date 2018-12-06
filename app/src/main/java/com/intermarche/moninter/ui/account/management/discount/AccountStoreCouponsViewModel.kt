@@ -1,0 +1,68 @@
+package com.intermarche.moninter.ui.account.management.discount
+
+import android.content.Context
+import android.text.Spannable
+import android.text.SpannableStringBuilder
+import android.text.style.TextAppearanceSpan
+import androidx.databinding.ObservableBoolean
+import androidx.databinding.library.baseAdapters.BR
+import com.intermarche.moninter.R
+import com.intermarche.moninter.core.currency
+import com.intermarche.moninter.domain.coupon.Coupon
+import com.intermarche.moninter.domain.coupon.StoreCoupons
+import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
+import com.intermarche.moninter.utils.DateFormatter
+import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.utils.android.toSpannable
+import com.intermarche.moninter.utils.android.withAppearance
+import java.util.Locale
+
+class AccountStoreCouponsViewModel(private val storeCoupons: StoreCoupons,
+                                   initialStoreId: String,
+                                   private val onStoreChosen: (String) -> Unit,
+                                   override val layout: Int = R.layout.account_store_coupons_item,
+                                   override val variable: Int = BR.model) : AutobindedViewModel {
+
+    var currentStoreId: String = initialStoreId
+        set(value) {
+            field = value
+            isMyStore.set(currentStoreId == storeCoupons.storeId)
+        }
+
+    val totalAmount: CharSequence = PriceFormatter.format(
+            locale = Locale.getDefault(),
+            currency = currency,
+            price = storeCoupons.coupons.sumByDouble { it.amount },
+            round = true
+    )
+
+    val coupons: List<CouponViewModel> = storeCoupons.coupons.map { CouponViewModel(it) }
+
+    val isMyStore = ObservableBoolean(currentStoreId == storeCoupons.storeId)
+
+    fun getStoreName(context: Context): CharSequence = "${storeCoupons.storeName} ${storeCoupons.cityName}".let {
+        val firstWhiteSpace = it.indexOfFirst { it == ' ' }
+        if (firstWhiteSpace <= 0) {
+            it
+        } else {
+            it.toSpannable().apply {
+                setSpan(TextAppearanceSpan(context, R.style.AppTheme_TextAppearance_StoreVocation), 0, firstWhiteSpace, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
+            }
+        }
+
+    }
+
+    fun onStoreChosen() = onStoreChosen(storeCoupons.storeId)
+}
+
+class CouponViewModel(private val coupon: Coupon, override val layout: Int = R.layout.account_store_coupon, override val variable: Int = BR.model) : AutobindedViewModel {
+
+    val amount = PriceFormatter.format(Locale.getDefault(), currency, coupon.amount, true)
+
+    fun getDescription(context: Context): CharSequence = SpannableStringBuilder().apply {
+        val expiration = DateFormatter.format(coupon.endDate.toLocalDate())
+        append(context.getString(R.string.account_coupon_offered).withAppearance(context, R.style.AppTheme_TextAppearance_Title_H4_Regular))
+        append('\n')
+        append(context.getString(R.string.account_coupon_expiration, expiration).withAppearance(context, R.style.AppTheme_TextAppearance_Legend))
+    }
+}

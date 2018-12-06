@@ -25,6 +25,9 @@ import com.intermarche.moninter.ui.account.management.address.AccountEditBilling
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressActivity
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressMainFragment
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressRestrictZipcodeFragment
+import com.intermarche.moninter.ui.account.management.discount.AccountCouponsFragment
+import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsActivity
+import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsMainFragment
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
 import com.intermarche.moninter.ui.account.management.preferences.PreferencesActivity
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneDialogFragment
@@ -124,6 +127,9 @@ interface AppComponent {
     fun inject(prospectusPagesFragment: ProspectusPagesFragment)
     fun inject(activity: AccountCompletionActivity)
     fun inject(fragment: AccountConnectedFragment)
+    fun inject(activity: AccountDiscountsActivity)
+    fun inject(fragment: AccountDiscountsMainFragment)
+    fun inject(fragment: AccountCouponsFragment)
 
     fun inject(appInitializer: MonInterApplication.AppInitializer)
 }

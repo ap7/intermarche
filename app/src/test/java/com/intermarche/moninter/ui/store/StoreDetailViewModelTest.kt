@@ -135,7 +135,7 @@ class StoreDetailViewModelTest {
         // Given
         val viewModel = storeDetailViewModel()
         viewModel.listener = listener
-        given(saveUserDrive.execute(any())).willReturn(Completable.complete())
+        given(saveUserDrive.execute(any<Store>())).willReturn(Completable.complete())
 
         // When
         viewModel.onChoose(mock())
@@ -169,7 +169,7 @@ class StoreDetailViewModelTest {
         // Given
         val viewModel = storeDetailViewModel()
         viewModel.listener = listener
-        given(saveUserDrive.execute(any())).willReturn(Completable.complete())
+        given(saveUserDrive.execute(any<Store>())).willReturn(Completable.complete())
 
         // When
         viewModel.onChoose(mock())

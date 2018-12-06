@@ -4,6 +4,7 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.coupon.CouponStatus.ACTIVE
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.utils.now
+import io.reactivex.Single
 
 class ComputeAvailableCouponsAmountInteractor(private val userProfile: UserProfile) {
 
@@ -23,6 +24,23 @@ class ComputeAvailableCouponsAmountInteractor(private val userProfile: UserProfi
                     it.status == ACTIVE && it.deliveryModes.contains(deliveryMode) && it.endDate.isAfter(now())
                 }
                 .sumByDouble { it.amount }
+    }
+
+}
+
+/**
+ * Interactor that will fetch user coupons
+ */
+class GetUserCouponsInteractor(private val couponRepository: CouponRepository, private val userProfile: UserProfile) {
+
+    fun getAllCoupons(): Single<List<StoreCoupons>> {
+        val accountId = userProfile.getAuthProfile()?.accountId
+                ?: return Single.error(java.lang.IllegalStateException("An account should exist at that point !"))
+
+        // No filter needed, all coupons are filtered by backend service
+        // -> only AVAILABLE
+        // -> only with expiration date in the future
+        return couponRepository.getCoupons(accountId)
     }
 
 }

@@ -1,11 +1,12 @@
 package com.intermarche.moninter.ui.account.signup
 
 import android.os.Bundle
-import com.google.android.material.snackbar.Snackbar
-import androidx.appcompat.app.AlertDialog
+import android.text.method.LinkMovementMethod
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
+import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.store.Store
@@ -21,6 +22,7 @@ import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.widget.LoadingButton
+import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getColorCompat
@@ -48,6 +50,8 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
 
     private val emailInputLayout by bindView<FormTextInputLayout>(R.id.signup_email_textinput_email)
     private val passwordInputLayout by bindView<FormTextInputLayout>(R.id.signup_email_textinput_password)
+    private val tosTextView by bindView<TextView>(R.id.signup_terms_of_service)
+
     private val progressButton by bindView<LoadingButton>(R.id.signup_email_next_button)
     private lateinit var disposable: CompositeDisposable
     private lateinit var storeViewManager: StoreInfoViewManager
@@ -93,6 +97,11 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
                 attemptSubmit()
                 return@OnEditorActionListener true
             })
+        }
+
+        tosTextView.apply {
+            text = getString(R.string.full_form_submit_long_terms_of_service).toHtmlSpanned()
+            movementMethod = LinkMovementMethod.getInstance()
         }
 
         progressButton.setOnClickListener {

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.checkout.TermsOfServiceViewModel"/>
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/off_white"
+        android:padding="@dimen/value_8dp"
+        tools:showIn="@layout/payment_activity">
+
+        <CheckBox
+            android:id="@+id/payment_tos_checkbox"
+            android:layout_width="wrap_content"
+            android:layout_height="0dp"
+            android:checked="@={model.isTosChecked}"
+            android:onCheckedChanged="@{(view, checked) -> model.onCheckedChanged(view, checked)}"
+            app:layout_constraintBottom_toBottomOf="@+id/payment_tos_text"
+            app:layout_constraintTop_toTopOf="@+id/payment_tos_text"/>
+
+        <TextView
+            android:id="@+id/payment_tos_text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:foreground="?selectableItemBackground"
+            android:onClick="@{() -> model.showTermsOfSale()}"
+            android:paddingStart="@dimen/value_16dp"
+            android:text="@string/payment_tos"
+            app:isRequired="true"
+            app:layout_constraintLeft_toRightOf="@+id/payment_tos_checkbox"
+            app:layout_constraintRight_toRightOf="parent"/>
+
+        <androidx.constraintlayout.widget.Group
+            android:id="@+id/tos_error_group"
+            visible="@{model.hasTosError}"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:constraint_referenced_ids="tos_error_separator, tos_error_text"/>
+
+        <View
+            android:id="@+id/tos_error_separator"
+            style="@style/separatorHorizontal"
+            android:layout_margin="@dimen/value_16dp"
+            android:background="@color/intermarche_red"
+            app:layout_constraintTop_toBottomOf="@+id/payment_tos_text"/>
+
+        <TextView
+            android:id="@+id/tos_error_text"
+            style="@style/AppTheme.TextAppearance.Error"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/value_16dp"
+            android:text="@string/shopping_cart_error_field_required"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/payment_tos_text"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

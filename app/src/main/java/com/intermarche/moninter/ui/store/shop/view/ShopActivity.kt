@@ -97,18 +97,19 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
         injector.appComponent().inject(this)
         shopId = intent.extras.getString(ARG_SHOP_ID)
         shopImageUrl = intent.extras.getString(ARG_SHOP_IMAGE_URL)
-        if (isPromotionsById(shopId)) {
-            shopImageView.setImageResource(R.drawable.bg_shop_promotion)
-            shopImageView.show()
-        } else shopImageUrl?.let {
-            if (it.isNotEmpty()) {
-                shopImageView.loadUrl(it)
+        when {
+            isPromotionsById(shopId) -> {
+                shopImageView.setImageResource(R.drawable.bg_shop_promotion)
                 shopImageView.show()
-            } else {
+            }
+            !shopImageUrl.isNullOrBlank() -> {
+                shopImageView.loadUrl(shopImageUrl)
+                shopImageView.show()
+            }
+            else -> {
                 shopImageView.go()
             }
-        } ?: let { shopImageView.go() }
-
+        }
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
     }
 

@@ -113,7 +113,7 @@
     <string name="full_form_field_gender">Civilité</string>
     <string name="full_form_field_lastname">Nom</string>
     <string name="full_form_field_locality">Lieu-dit ou boîte postale</string>
-    <string name="full_form_field_phone">Téléphone portable</string>
+    <string name="full_form_field_phone">Numéro de téléphone</string>
     <string name="full_form_field_postcode">Code postal</string>
     <string name="full_form_optin_body">Recevoir les communications de la part d\'Intermarché et de ses filiales (Netto, Bricomarché, Roady, etc.)</string>
     <string name="full_form_optin_email">Par email\u00a0:</string>

@@ -28,6 +28,7 @@
     <dimen name="shopping_cart_empty_margin_horizontal">@dimen/value_40dp</dimen>
     <dimen name="shopping_cart_no_ecommerce_margin_horizontal">@dimen/value_40dp</dimen>
 
+    <dimen name="toolbar_shop_image">@dimen/value_200dp</dimen>
     <dimen name="toolbar_shopping_cart_summary_height">@dimen/value_56dp</dimen>
     <dimen name="toolbar_shopping_cart_summary_width">76dp</dimen>
 

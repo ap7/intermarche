@@ -14,7 +14,7 @@
 
         <com.google.android.material.appbar.CollapsingToolbarLayout
             android:layout_width="match_parent"
-            android:layout_height="@dimen/value_256dp"
+            android:layout_height="wrap_content"
             app:contentScrim="?attr/colorPrimary"
             app:expandedTitleMarginEnd="64dp"
             app:expandedTitleMarginStart="48dp"
@@ -23,16 +23,17 @@
 
             <ImageView
                 android:id="@+id/shop_image"
+                android:visibility="gone"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_height="@dimen/value_200dp"
                 android:foreground="@color/transparent_white"
-				tools:src ="@drawable/bg_shop_promotion"
-				android:scaleType="centerCrop"
+                tools:src="@drawable/bg_shop_promotion"
+                android:scaleType="centerCrop"
                 android:layout_marginTop="@dimen/value_56dp"
                 android:layout_marginBottom="@dimen/min_touch"
                 app:layout_collapseMode="parallax"/>
 
-			<!-- Toolbar -->
+            <!-- Toolbar -->
             <androidx.appcompat.widget.Toolbar
                 android:id="@id/toolbar"
                 android:layout_width="match_parent"
@@ -68,7 +69,7 @@
                 app:tabMode="scrollable"/>
 
 
-		</com.google.android.material.appbar.CollapsingToolbarLayout>
+        </com.google.android.material.appbar.CollapsingToolbarLayout>
 
     </com.google.android.material.appbar.AppBarLayout>
 

@@ -13,7 +13,6 @@ import com.intermarche.moninter.ui.shared.views.form.Field.FirstNameField
 import com.intermarche.moninter.ui.shared.views.form.Field.LastNameField
 import com.intermarche.moninter.ui.shared.views.form.Field.PhoneField
 import com.intermarche.moninter.ui.shared.views.form.Field.PhoneType.ANY
-import com.intermarche.moninter.ui.shared.views.form.Field.PhoneType.MOBILE
 import com.intermarche.moninter.ui.shared.views.form.Field.PostCodeField
 import com.intermarche.moninter.ui.shared.views.form.Field.SmsOptinField
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
@@ -98,7 +97,7 @@ class FullFormModel(defaultCountry: Country?,
     @get:Bindable
     var phone: String? by bindable(null, BR.phone)
 
-    val mobilePhoneValidator = PhoneField(MOBILE) { country }
+    val phoneValidator = PhoneField(ANY) { country }
 
     @get:Bindable
     var optinEmail: Boolean? by bindable(null, BR.optinEmail)

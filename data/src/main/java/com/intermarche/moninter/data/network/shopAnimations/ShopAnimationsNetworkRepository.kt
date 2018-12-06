@@ -21,6 +21,9 @@ class ShopAnimationsNetworkRepository(private val shopApi: ShopAnimationsApi,
             shopApi.getHomeShopAnimations(idStore)
                     .map { it.toShopAnimationsList() }
                     .doOnSuccess { homeShopAnimationCache.put(HOME_ANIMATIONS_CACHE_KEY, it.toTypedArray()) }
+                    .onErrorReturn { homeShopAnimationCache.get(HOME_ANIMATIONS_CACHE_KEY).orEmpty().toList() }
+
+
         }
     }
 

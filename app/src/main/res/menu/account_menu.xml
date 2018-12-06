@@ -14,8 +14,8 @@
           android:orderInCategory="20"
           app:showAsAction="never"/>
 
-    <item android:id="@+id/account_menu_credits"
-          android:title="@string/account_menu_legal_credits"
+    <item android:id="@+id/account_menu_personal_data"
+          android:title="@string/account_menu_personal_data"
           android:orderInCategory="30"
           app:showAsAction="never"/>
 </menu>

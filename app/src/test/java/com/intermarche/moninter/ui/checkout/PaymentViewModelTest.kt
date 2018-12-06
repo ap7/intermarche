@@ -37,7 +37,6 @@ class PaymentViewModelTest {
     @Mock private lateinit var discountViewModel: DiscountCodeRepository
     @Mock private lateinit var userProfile: UserProfile
     @Mock private lateinit var checkoutViewModel: CheckoutViewModel
-    @Mock private lateinit var tosViewModel: TermsOfServiceViewModel
     @Mock private lateinit var validator: FormValidator
     lateinit var viewModel: PaymentViewModel
 
@@ -102,8 +101,8 @@ class PaymentViewModelTest {
         given(validator.validateForm()).willReturn(true)
         val paymentDetails = mock<PaymentDetailsViewModel>()
         given(paymentDetails.isValid).willReturn(true)
-        given(tosViewModel.validateTos()).willReturn(true)
         viewModel.paymentDetails.set(paymentDetails)
+        viewModel.termsOfService.isTosChecked.set(true)
 
         // When
         val result = viewModel.validate()

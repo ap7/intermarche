@@ -89,7 +89,7 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
     override fun onOptionsItemSelected(item: MenuItem?): Boolean {
         when (item?.itemId) {
             R.id.account_menu_legal_notice -> openCustomTab(BuildConfig.LEGAL_MENTIONS_URL)
-            R.id.account_menu_credits -> goTo(CreditsActivity.createIntent(this))
+            R.id.account_menu_personal_data -> openCustomTab(BuildConfig.PERSONAL_DATA_URL)
             R.id.account_menu_gsc -> openCustomTab("${BuildConfig.TOS_BASE_URL}/$storeId")
         }
         return super.onOptionsItemSelected(item)

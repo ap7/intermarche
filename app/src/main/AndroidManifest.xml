@@ -311,7 +311,6 @@
             </intent-filter>
         </activity>
 
-        <activity android:name=".ui.account.management.CreditsActivity"/>
         <activity android:name=".ui.account.management.discount.AccountDiscountsActivity"
                   android:label="@string/account_discounts_title"/>
 

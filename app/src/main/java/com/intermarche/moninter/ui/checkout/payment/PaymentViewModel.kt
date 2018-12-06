@@ -6,7 +6,6 @@ import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ViewModel
 import androidx.databinding.ObservableField
 import androidx.annotation.VisibleForTesting
-import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.BillingAddress
@@ -20,6 +19,7 @@ import com.intermarche.moninter.ui.account.management.address.BillingUserAddress
 import com.intermarche.moninter.ui.checkout.CashbackViewModel
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
 import com.intermarche.moninter.ui.checkout.DiscountViewModel
+import com.intermarche.moninter.ui.checkout.TermsOfServiceViewModel
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.toMaybe
@@ -55,20 +55,23 @@ class PaymentViewModel(
                                      cartAmount = checkoutViewModel.cartAmount,
                                      resources = resources)
 
+    var listener: Listener? = null
+    set(value) {
+        termsOfService.listener = value
+    }
+
+    val termsOfService = TermsOfServiceViewModel(userProfile, listener)
+
     val paymentDetails = ObservableField<PaymentDetailsViewModel>()
 
     val coupons = PaymentCouponViewModel(couponInteractor, resources, checkoutViewModel.form.pickedDeliveryMethod!!.accessMode)
 
-    var listener: Listener? = null
 
     //TODO : Check if we have proper feedback to user on why validation failed for the cases cashback.isValid() == false and paymentDetails.get().isValid == false
-    fun validate(): Boolean = formValidator.validateForm() && cashback.isValid() && paymentDetails.get()!!.isValid
-
-    fun showTermsOfSale() {
-        //TODO à modifier quand on pourra enregistrer dans le storeId en prod
-        val storeId = userProfile.getAccount()?.driveStoreId ?: return
-        listener?.onRequestTermsOfSale("${BuildConfig.TOS_BASE_URL}/$storeId")
-    }
+    fun validate(): Boolean = termsOfService.validateTos()
+            && formValidator.validateForm()
+            && cashback.isValid()
+            && paymentDetails.get()!!.isValid
 
     /* *********************************************
      * Internal
@@ -136,7 +139,6 @@ class PaymentViewModel(
                                                    discount.validatedAmount.value,
                                                    coupons.validatedAmount.value))
     }
-
 
     override fun onCleared() {
         super.onCleared()

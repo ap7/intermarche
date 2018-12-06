@@ -415,7 +415,7 @@
     <string name="payment_method_title">Modalités de paiement</string>
     <string name="payment_method_desc">Sélectionner une modalité de paiement</string>
     <string name="payment_title">Paiement</string>
-    <string name="payment_tos">En confirmant votre commande, vous acceptez les <b><font color="#EF1033">conditions générales de vente</font></b> d\'Intermarché.</string>
+    <string name="payment_tos">J’ai lu les <b><font color="#EF1033">conditions générales de d’utilisation et de vente</font></b> et les accepte sans réserve.*</string>
     <string name="payment_total_cart">Total panier</string>
     <string name="payment_total_payable">Total à payer</string>
     <string name="payment_type_terminal">Paiement à la borne</string>
@@ -779,6 +779,8 @@
     <string name="shopping_cart_loyalty_dialog_message">"Bénéficiez sans plus attendre des avantages exclusifs fidélité en associant votre carte à votre compte. Ou créez-la en quelques secondes seulement."</string>
     <string name="shopping_cart_loyalty_dialog_go">"Créer ou associer ma carte"</string>
     <string name="shopping_cart_loyalty_dialog_cancel">@string/cancel</string>
+
+    <string name="shopping_cart_error_field_required">Ce champ est obligatoire</string>
 
 
     <string name="substitution_all_title">Produits remplaçables (%d)</string>

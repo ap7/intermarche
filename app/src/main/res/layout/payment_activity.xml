@@ -20,12 +20,22 @@
 
         <include layout="@layout/toolbar"/>
 
+        <!-- Terms of service -->
+
+        <include
+            android:id="@+id/payment_tos"
+            layout="@layout/payment_terms_of_service_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/toolbar"
+            bind:model="@{viewModel.termsOfService}"/>
+
         <ScrollView
             android:id="@+id/payment_scroll_view"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_above="@+id/shopping_cart_footer"
-            android:layout_below="@id/toolbar"
+            android:layout_below="@+id/payment_tos"
             android:fillViewport="true">
 
             <LinearLayout
@@ -33,18 +43,6 @@
                 android:layout_height="wrap_content"
                 android:focusableInTouchMode="true"
                 android:orientation="vertical">
-
-                <!-- Terms of sale -->
-                <TextView
-                    android:id="@+id/payment_tos"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="@color/off_white"
-                    android:foreground="?selectableItemBackground"
-                    android:onClick="@{() -> viewModel.showTermsOfSale()}"
-                    android:padding="@dimen/value_16dp"
-                    android:text="@string/payment_tos"
-                    />
 
                 <View style="@style/separatorHorizontal"/>
 

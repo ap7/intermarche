@@ -36,7 +36,7 @@
             visible="@{model.points == null}"
             android:layout_width="@dimen/product_important_picto_width"
             android:scaleType="fitXY"
-            android:layout_height="@dimen/product_important_picto_image_height"
+            android:layout_height="@dimen/product_important_picto_height"
             android:layout_gravity="center_vertical"
             android:contentDescription="@{model.label}"
             android:importantForAccessibility="no"

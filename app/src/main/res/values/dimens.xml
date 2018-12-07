@@ -33,8 +33,8 @@
     <dimen name="toolbar_shopping_cart_summary_width">76dp</dimen>
 
     <!-- Important Picto -->
-    <dimen name="product_important_picto_height">24dp</dimen>
-    <dimen name="product_important_picto_width">100dp</dimen>
+    <dimen name="product_important_picto_height">32dp</dimen>
+    <dimen name="product_important_picto_width">108dp</dimen>
     <dimen name="product_important_picto_image_height">18dp</dimen>
     <dimen name="product_important_picto_image_width">34dp</dimen>
 

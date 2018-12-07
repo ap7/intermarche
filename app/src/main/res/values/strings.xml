@@ -1171,5 +1171,20 @@ VOTRE CARTE</item>
     <string name="account_coupon_offered">Offert par votre magasin</string>
     <string name="account_coupon_expiration">Valable jusqu\'au %1$s</string>
     <string name="account_discounts_title">Mes avantages</string>
+    <string name="account_discount_codes_none">Vous n\'avez pas de code de réduction pour le moment</string>
+    <string name="account_discount_codes_none_details">On parie que vous en aurez la prochaine fois ?</string>
+    <string name="account_discount_code_gift">Un cadeau offert : %1$s</string>
+    <string name="account_discount_code_immediate_no_cond">%1$s de remise immédiate</string>
+    <string name="account_discount_code_immediate_with_min">%1$s de remise immédiate à partir de %2$s d\'achats</string>
+    <string name="account_discount_code_deferred_no_cond">%1$s de réduction sur votre prochaine commande sous forme de bon d\'achat</string>
+    <string name="account_discount_code_deferred_with_min">%1$s de réduction sous forme de bon d\'achat à partir de %2$s d\'achats sur votre prochaine commande</string>
+    <string name="account_discount_code_application_period">du %1$s au %2$s</string>
+    <string name="account_discount_code_used_code">Code à utiliser : <b>%1$s</b></string>
+    <string name="account_discount_code_share">Partager ce  code</string>
+    <string name="account_discount_code_explanation">Comment utiliser votre code de réduction ?\n<b>1.</b> Ajoutez vos produits au panier\n<b>2.</b> Validez votre panier\n<b>3.</b> Sélectionnez votre créneau\n<b>4.</b> Renseignez votre code de réduction\n<b>5.</b> Validez votre commande\n</string>
+    <string name="account_discount_code_clipboard_label">Code de réduction intermarché</string>
+    <string name="account_discount_code_clipboard_success">Le code a été ajouté au presse-papier</string>
+    <string name="account_discount_code_share_intent">Code avantage Intermarché : %1$s. %2$s</string>
+    <string name="account_discount_code_share_intent_title">Partager ce code via...</string>
 
 </resources>

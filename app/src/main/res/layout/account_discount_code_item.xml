@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:bind="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.account.management.discount.AccountDiscountCodeViewModel"/>
+    </data>
+
+    <androidx.cardview.widget.CardView
+        style="@style/AppTheme.CardView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/value_8dp"
+        android:foreground="?attr/selectableItemBackground"
+        android:onClick="@{() -> model.onShowDetails()}"
+        app:cardElevation="@dimen/card_elevation"
+        app:contentPadding="@dimen/value_16dp">
+
+        <include
+            layout="@layout/account_discount_code_item_summary"
+            bind:model="@{model}"/>
+    </androidx.cardview.widget.CardView>
+</layout>

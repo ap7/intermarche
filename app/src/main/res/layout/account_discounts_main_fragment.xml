@@ -107,7 +107,7 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/account_discount_coupons"
-                android:enabled="false"
+                android:onClick="@{() -> model.onShowDiscountCodes()}"
                 />
 
             <TextView

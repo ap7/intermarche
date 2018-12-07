@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:bind="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.account.management.discount.AccountDiscountCodesViewModel"/>
+    </data>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <TextView
+                style="@style/AppTheme.TextAppearance.Title.H4"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/value_16dp"
+                android:background="@color/background_grey_darker"
+                android:drawableStart="@drawable/ic_store"
+                android:drawablePadding="@dimen/value_16dp"
+                tools:text="Express Intermarché Paris"
+                android:text="@{model.currentStore}"
+                visible="@{model.currentStore != null}"
+                />
+
+            <androidx.recyclerview.widget.RecyclerView
+                autobind="@{model.items}"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"/>
+        </LinearLayout>
+
+        <include
+            layout="@layout/commons_empty_state"
+            bind:model="@{model.emptyState}"/>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/semi_transparent_shadow"
+            visible="@{model.loading}"
+            blockTouchEvents="@{true}">
+
+            <ProgressBar
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"/>
+        </FrameLayout>
+
+    </FrameLayout>
+</layout>

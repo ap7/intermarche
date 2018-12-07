@@ -50,6 +50,7 @@ import com.intermarche.moninter.domain.coupon.ComputeAvailableCouponsAmountInter
 import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.coupon.GetUserCouponsInteractor
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
+import com.intermarche.moninter.domain.discount.GetUserDiscountCodesInteractor
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
 import com.intermarche.moninter.domain.loyalty.voucher.SubmitUserVouchersInteractor
@@ -596,11 +597,12 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideAccountDiscountsViewModelFactory(getCouponsInteractor: GetUserCouponsInteractor, userStoresManager: UserStoresManager, saveUserStoreInteractor: SaveUserDriveStoreInteractor): AccountDiscountsViewModelFactory {
+    fun provideAccountDiscountsViewModelFactory(getCouponsInteractor: GetUserCouponsInteractor, userStoresManager: UserStoresManager, saveUserStoreInteractor: SaveUserDriveStoreInteractor, discountCodesInteractor: GetUserDiscountCodesInteractor): AccountDiscountsViewModelFactory {
         return AccountDiscountsViewModelFactory(
                 getCouponsInteractor = getCouponsInteractor,
                 userStoresManager = userStoresManager,
-                storeInteractor = saveUserStoreInteractor
+                storeInteractor = saveUserStoreInteractor,
+                discountCodesInteractor = discountCodesInteractor
         )
     }
 }

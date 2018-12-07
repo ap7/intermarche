@@ -11,4 +11,7 @@ interface DiscountCodeApi {
     fun validateDiscountCode(@Path("accountId") accountId: String,
                              @Path("discountCode") discountCode: String,
                              @Query("typeLivraison") deliveryType: String?): Single<DiscountCodeResponse>
+
+    @GET("codereduction/v1/consommateurs/{accountId}/code-reductions")
+    fun getDiscountCodes(@Path("accountId") accountId: String): Single<List<DiscountCodeResponse>>
 }

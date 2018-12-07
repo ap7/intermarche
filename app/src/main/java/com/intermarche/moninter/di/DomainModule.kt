@@ -19,6 +19,8 @@ import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.coupon.ComputeAvailableCouponsAmountInteractor
 import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.coupon.GetUserCouponsInteractor
+import com.intermarche.moninter.domain.discount.DiscountCodeRepository
+import com.intermarche.moninter.domain.discount.GetUserDiscountCodesInteractor
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
 import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
@@ -219,5 +221,11 @@ class DomainModule {
     @Singleton
     fun provideGetUserCouponsInteractor(couponRepository: CouponRepository, userProfile: UserProfile): GetUserCouponsInteractor {
         return GetUserCouponsInteractor(couponRepository, userProfile)
+    }
+
+    @Provides
+    @Singleton
+    fun provideGetUserDiscountCodesInteractor(userProfile: UserProfile, discountCodeRepository: DiscountCodeRepository): GetUserDiscountCodesInteractor {
+        return GetUserDiscountCodesInteractor(userProfile, discountCodeRepository)
     }
 }

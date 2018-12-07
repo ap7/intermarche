@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.account.management.discount.AccountDiscountCodeViewModel"/>
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <ImageView
+            android:id="@+id/account_discount_item_image"
+            drawableRes="@{model.image}"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:importantForAccessibility="no"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:src="@drawable/ic_discount_code"
+            />
+
+        <TextView
+            android:id="@+id/account_discount_item_title"
+            style="@style/AppTheme.TextAppearance.Title.H4"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/value_8dp"
+            android:text="@{model.getTitle(context)}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/account_discount_item_image"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Une clef USB 8Go pour 18 € d'achat"
+            />
+
+        <TextView
+            android:id="@+id/account_discount_item_conditions"
+            style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/value_8dp"
+            android:text="@{model.getApplicationPeriod(context)}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/account_discount_item_image"
+            app:layout_constraintTop_toBottomOf="@+id/account_discount_item_title"
+            tools:text="du 01/01/2019 au 02/01/2019"
+            />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
+    

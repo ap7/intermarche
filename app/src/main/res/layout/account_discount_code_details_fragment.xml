@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:bind="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.account.management.discount.AccountDiscountCodeViewModel"/>
+    </data>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            visible="@{model.code != null}"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:divider="@drawable/divider_grey"
+            android:orientation="vertical"
+            android:showDividers="middle">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/background_grey_darker"
+                android:padding="@dimen/value_16dp">
+
+                <include
+                    layout="@layout/account_discount_code_item_summary"
+                    bind:model="@{model}"/>
+            </FrameLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/value_16dp"
+                android:background="?attr/selectableItemBackground"
+                android:drawableEnd="@drawable/ic_copy_to_clipboard"
+                android:onClick="@{() -> model.onCopyToClipboard(context)}"
+                android:text="@{@string/account_discount_code_used_code(model.discountCode)}"
+                tools:text="@string/account_discount_code_used_code"
+                />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/value_16dp"
+                android:background="?attr/selectableItemBackground"
+                android:drawableEnd="@drawable/ic_share"
+                android:onClick="@{() -> model.onShare(context)}"
+                android:text="@string/account_discount_code_share"
+                android:gravity="center_vertical"
+                />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/value_16dp"
+                android:text="@string/account_discount_code_explanation"/>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</layout>

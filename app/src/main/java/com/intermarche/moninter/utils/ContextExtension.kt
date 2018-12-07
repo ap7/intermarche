@@ -2,6 +2,8 @@ package com.intermarche.moninter.utils
 
 import android.app.Activity
 import android.app.DatePickerDialog
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Context
 import android.content.ContextWrapper
 import android.content.Intent
@@ -215,3 +217,20 @@ fun Fragment.launchSignInActivity(authRequestCode: Int) {
 
 val Context.isLandscape
     get() = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+
+fun Context.copyToClipboard(label: String, text: String) {
+    val manager = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+    manager.primaryClip = ClipData.newPlainText(label, text)
+}
+
+fun Context.shareText(text: String, shareTitle: String) {
+    Intent()
+            .apply {
+                action = Intent.ACTION_SEND
+                type = "text/plain"
+                putExtra(Intent.EXTRA_TEXT, text)
+            }.run {
+                startActivity(Intent.createChooser(this, shareTitle))
+            }
+
+}

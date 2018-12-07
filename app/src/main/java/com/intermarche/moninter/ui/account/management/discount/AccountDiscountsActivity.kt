@@ -6,6 +6,7 @@ import android.os.Bundle
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
+import com.intermarche.moninter.domain.discount.BenefitCode
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.displaySnackbar
@@ -72,6 +73,22 @@ class AccountDiscountsActivity : NavigableActivity(layoutId = R.layout.account_d
         supportFragmentManager.beginTransaction()
                 .setCustomAnimations(R.anim.slide_in_left, R.anim.slide_out_left, R.anim.slide_in_right, R.anim.slide_out_right)
                 .replace(R.id.fragment_placeholder, AccountCouponsFragment.newInstance())
+                .addToBackStack(null)
+                .commit()
+    }
+
+    override fun onShowDiscountCodes() {
+        supportFragmentManager.beginTransaction()
+                .setCustomAnimations(R.anim.slide_in_left, R.anim.slide_out_left, R.anim.slide_in_right, R.anim.slide_out_right)
+                .replace(R.id.fragment_placeholder, AccountDiscountCodesFragment.newInstance())
+                .addToBackStack(null)
+                .commit()
+    }
+
+    override fun onShowDiscountCodeDetails(code: BenefitCode) {
+        supportFragmentManager.beginTransaction()
+                .setCustomAnimations(R.anim.slide_in_left, R.anim.slide_out_left, R.anim.slide_in_right, R.anim.slide_out_right)
+                .replace(R.id.fragment_placeholder, AccountDiscountCodeDetailsFragment.newInstance(code))
                 .addToBackStack(null)
                 .commit()
     }

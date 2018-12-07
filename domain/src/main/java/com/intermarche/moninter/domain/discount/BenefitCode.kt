@@ -2,7 +2,7 @@ package com.intermarche.moninter.domain.discount
 
 import org.threeten.bp.ZonedDateTime
 
-sealed class BenefitCode {
+sealed class BenefitCode : PaymentBenefit {
     data class DiscountBenefit(override val code: String,
                                override val startDate: ZonedDateTime?,
                                override val endDate: ZonedDateTime?,
@@ -12,7 +12,7 @@ sealed class BenefitCode {
                                override val isImmediate: Boolean,
                                val deferredDiscountEndDate: ZonedDateTime?,
                                val discountAmount: Double,
-                               val type: Type) : BenefitCode(), PaymentBenefit
+                               val type: Type) : BenefitCode()
 
     data class GiftBenefit(override val code: String,
                            override val startDate: ZonedDateTime?,
@@ -21,9 +21,8 @@ sealed class BenefitCode {
                            override val minCartAmount: Double,
                            override val termsOfUse: TermsOfUse,
                            override val isImmediate: Boolean = false,
-                           val description: String) : BenefitCode(), PaymentBenefit
+                           val description: String) : BenefitCode()
 }
-
 
 interface PaymentBenefit {
     val code: String

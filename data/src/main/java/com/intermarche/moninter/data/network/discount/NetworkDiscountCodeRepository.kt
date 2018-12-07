@@ -6,6 +6,7 @@ import com.intermarche.moninter.domain.discount.BenefitCode
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import io.reactivex.Single
 import io.reactivex.SingleSource
+import timber.log.Timber
 
 
 class NetworkDiscountCodeRepository(private val discountCodeApi: DiscountCodeApi) : DiscountCodeRepository {
@@ -15,6 +16,20 @@ class NetworkDiscountCodeRepository(private val discountCodeApi: DiscountCodeApi
                 .map { it.toDiscountCode() }
                 .onErrorResumeNext { t: Throwable -> handleInvalidDiscount(t) }
 
+    }
+
+    override fun getCodes(accountId: String): Single<List<BenefitCode>> {
+        return discountCodeApi.getDiscountCodes(accountId)
+                .map { response ->
+                    response.mapNotNull {
+                        try {
+                            it.toDiscountCode()
+                        } catch (e: Exception) {
+                            Timber.w(e)
+                            null
+                        }
+                    }
+                }
     }
 
     /**

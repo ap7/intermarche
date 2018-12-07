@@ -26,6 +26,8 @@ import com.intermarche.moninter.ui.account.management.address.AccountEditShippin
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressMainFragment
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressRestrictZipcodeFragment
 import com.intermarche.moninter.ui.account.management.discount.AccountCouponsFragment
+import com.intermarche.moninter.ui.account.management.discount.AccountDiscountCodeDetailsFragment
+import com.intermarche.moninter.ui.account.management.discount.AccountDiscountCodesFragment
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsActivity
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsMainFragment
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
@@ -130,6 +132,8 @@ interface AppComponent {
     fun inject(activity: AccountDiscountsActivity)
     fun inject(fragment: AccountDiscountsMainFragment)
     fun inject(fragment: AccountCouponsFragment)
+    fun inject(fragment: AccountDiscountCodesFragment)
+    fun inject(fragment: AccountDiscountCodeDetailsFragment)
 
     fun inject(appInitializer: MonInterApplication.AppInitializer)
 }

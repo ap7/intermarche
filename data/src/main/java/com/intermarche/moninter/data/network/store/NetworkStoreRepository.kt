@@ -65,6 +65,10 @@ class NetworkStoreRepository(private val storeApi: StoreApi,
         }
     }
 
+    /**
+     * get StoresDelivered by city, zipcode. This Webservice usually fail as some cities are not referenced.
+     * The repository will return an emptyList in that case.
+     */
     override fun getStoresIdDelivered(city: String, zipCode: String): Single<List<String>> {
         return storeApi.getStoresShippingInCity(city, zipCode)
                 .map { storeIds ->

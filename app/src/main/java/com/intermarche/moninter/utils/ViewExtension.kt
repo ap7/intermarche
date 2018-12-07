@@ -295,7 +295,7 @@ fun TextView.setDrawableTop(@DrawableRes drawableRes: Int?) {
 }
 
 fun TextView.setDrawableTopAlpha(alpha: Int) {
-    drawableTop?.alpha = alpha
+    drawableTop?.mutateAlpha(alpha)
 }
 
 var TextView.drawableTop: Drawable?

@@ -8,3 +8,9 @@ fun Drawable.tint(color: Int): Drawable {
         setColorFilter(color, PorterDuff.Mode.SRC_ATOP)
     }
 }
+
+fun Drawable.mutateAlpha(alpha:Int):Drawable{
+    return mutate().apply{
+        setAlpha(alpha)
+    }
+}

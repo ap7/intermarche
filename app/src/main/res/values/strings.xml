@@ -128,7 +128,7 @@
     <string name="full_form_submit_error_retry">@string/retry</string>
     <string name="full_form_submit_success_message">Vos modifications ont bien été prises en compte</string>
     <string name="full_form_submit_long_terms_of_service"><![CDATA[
-        Les champs marqués d\'un astérisque sont obligatoires. À défaut, votre demande d\'inscription ne sera pas être prise en compte.<br/>
+        Les champs marqués d\'un astérisque sont obligatoires. À défaut, votre demande d\'inscription ne sera pas prise en compte.<br/>
         Le responsable de traitement est ITM ALIMENTAIRE INTERNATIONAL, dont le siège social est situé 24 rue Auguste Chabrières 75015 PARIS.<br/><br/>
         Vos données à caractère personnel sont traitées pour la création de votre compte, l\'exécution de vos commandes passées via l\'application mobile,
         la gestion de la facturation, la communication et l\'échange d\'informations entre nous, le suivi de la relation-client, la gestion de vos commentaires

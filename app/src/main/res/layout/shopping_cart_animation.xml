@@ -25,8 +25,8 @@
                 android:foreground="@drawable/bg_animation_placeholder"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:onClick="@{() -> model.onCta()}"
-                android:padding="@dimen/value_16dp">
+                android:layout_marginTop="@dimen/value_16dp"
+                android:onClick="@{() -> model.onCta()}">
 
                 <androidx.constraintlayout.widget.Guideline
                     android:id="@+id/guideline"
@@ -55,7 +55,7 @@
                 <TextView
                     android:id="@+id/animation_text"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="0dp"
                     android:layout_marginStart="@dimen/value_8dp"
                     android:text="@{model.text}"
                     app:autoSizeTextType="uniform"
@@ -66,7 +66,7 @@
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="@+id/guideline"
                     app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintVertical_chainStyle="packed"
+                    android:gravity="center_vertical"
                     style="@style/AppTheme.TextAppearance.Title.H4.Regular"
                     tools:text="Ajoutez 12 produits partenaires, et augmentez vos chances de participer à notre anniversaire"
                     />

@@ -6,6 +6,7 @@ import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.store.shop.HomeShop
+import com.intermarche.moninter.domain.store.shop.HomeShop.ShopImages
 import com.intermarche.moninter.domain.store.shop.HomeShops
 import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.user.StorePresent
@@ -194,11 +195,11 @@ internal class UriToIntentMapperTest {
         val homeShops = HomeShops(listOf(HomeShop("PROMOTIONS",
                                                   "Promotions",
                                                   "C'est bon les pommes",
-                                                  "http://image1.jpg"),
+                                                  ShopImages("http://image1.jpg", "http://image1h.jpg")),
                                          HomeShop("222",
                                                   "Mangez des pommes",
                                                   "C'est bon les pommes",
-                                                  "http://image222.jpg")))
+                                                  ShopImages("http://image222.jpg", "http://image222h.jpg"))))
 
         given(userStoreManager.observeStoreStatus()).willReturn(Observable.just(storeStatusPresent))
         given(shopRepository.getHomeShops(storeStatusPresent.store.id)).willReturn(Single.just(homeShops))
@@ -210,7 +211,7 @@ internal class UriToIntentMapperTest {
         verify(linkDispatcherActivity).startActivity(argThat {
             it.component.className == ShopActivity::class.java.canonicalName
                     && it.extras.get("x-shop_id") == "222"
-                    && it.extras.get("x-image_url") == "http://image222.jpg"
+                    && it.extras.get("x-image_url") == "http://image222h.jpg"
         })
     }
 
@@ -220,11 +221,11 @@ internal class UriToIntentMapperTest {
         val homeShops = HomeShops(listOf(HomeShop("PROMOTIONS",
                                                   "Promotions",
                                                   "C'est bon les pommes",
-                                                  "http://image1.jpg"),
+                                                  ShopImages("http://image1.jpg", "http://image1h.jpg")),
                                          HomeShop("Boutique des pommes",
                                                   "Mangez des pommes",
                                                   "C'est bon les pommes",
-                                                  "http://image222.jpg")))
+                                                  ShopImages("http://image222.jpg", "http://image222h.jpg"))))
 
         given(userStoreManager.observeStoreStatus()).willReturn(Observable.just(storeStatusPresent))
         given(shopRepository.getHomeShops(storeStatusPresent.store.id)).willReturn(Single.just(homeShops))

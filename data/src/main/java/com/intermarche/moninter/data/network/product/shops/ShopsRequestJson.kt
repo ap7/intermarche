@@ -13,9 +13,7 @@ data class ShopLightJson(
         @SerializedName("images") val imageUrls: ShopImages?,
         @SerializedName("titre") val title: String)
 
-data class ShopImages(@SerializedName("boutiqueBandeau") val shopHeader: String?,
-                      @SerializedName("boutiqueFond") val shopBackground: String?,
-                      @SerializedName("boutiquePicto") val shopPicto: String?,
+data class ShopImages(@SerializedName("boutiqueFond") val shopHeader: String?,
                       @SerializedName("principale") val shopMain: String?)
 
 data class ShopJson(

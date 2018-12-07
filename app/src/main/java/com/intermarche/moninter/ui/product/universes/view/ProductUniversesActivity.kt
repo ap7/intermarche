@@ -2,9 +2,9 @@ package com.intermarche.moninter.ui.product.universes.view
 
 import android.app.Activity
 import android.os.Bundle
-import com.google.android.material.snackbar.Snackbar
-import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import android.view.View
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.store.NotECommerceStoreException
@@ -65,8 +65,9 @@ class ProductUniversesActivity : NavigableActivity(R.layout.product_universes_ac
                                                       goTo(ProductShelvesActivity.createIntent(this, uiCategory.category))
                                                   },
                                                   onPromotionsClick = { uiShop ->
-                                                      goTo(ShopActivity.createIntent(this@ProductUniversesActivity
-                                                                                     , uiShop.shop.shopId, uiShop.shop.imageUrl!!))
+                                                      goTo(ShopActivity.createIntent(this@ProductUniversesActivity,
+                                                                                     uiShop.shop.shopId,
+                                                                                     uiShop.shop.images.headerImageUrl))
                                                   },
                                                   onChangeStore = { goTo(StoreLocatorActivity.createIntent(this)) })
 

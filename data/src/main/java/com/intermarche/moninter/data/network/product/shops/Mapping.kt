@@ -9,6 +9,7 @@ import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.shop.HomeShop
+import com.intermarche.moninter.domain.store.shop.HomeShop.ShopImages
 import com.intermarche.moninter.domain.store.shop.HomeShops
 import com.intermarche.moninter.domain.store.shop.Shop
 
@@ -17,7 +18,7 @@ fun ShopsLightJson.toHomeShops() = HomeShops(shops = shops.map { it.toHomeShop()
 fun ShopLightJson.toHomeShop() = HomeShop(shopId = shopId,
                                           title = title,
                                           description = if (description.isNullOrBlank()) null else description,
-                                          imageUrl = imageUrls?.shopMain)
+                                          images = ShopImages(imageUrls?.shopMain, imageUrls?.shopHeader))
 
 fun ShopJson.toShop(imageUrl: String?) = Shop(shopId = shopId,
                                               title = title,

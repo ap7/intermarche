@@ -26,6 +26,7 @@ interface PlaceSearch {
     fun autocomplete(query: String, bounds: LatLonBounds): List<AutocompletePrediction>
     fun geocode(locationName: String, bounds: LatLonBounds): PlaceSearch.Address?
     fun getPlaceById(id: String): PlaceSearch.Address
+    fun getCityZipCodeByLatLng(latLong: LatLon): Pair<String, String>?
 
     fun autocompleteSingle(query: String, bounds: LatLonBounds): Single<List<AutocompletePrediction>> {
         return Single.create { emitter ->
@@ -56,6 +57,11 @@ interface PlaceSearch {
             }
         }
     }
+
+    fun getZipCodeAndCityFromLatlon(latLon: LatLon): Single<Pair<String, String>> {
+        return Single.just(getCityZipCodeByLatLng(latLon))
+
+    }
 }
 
 class GooglePlaceSearch(private val geoDataApi: GeoDataApi,
@@ -82,10 +88,24 @@ class GooglePlaceSearch(private val geoDataApi: GeoDataApi,
         return geoDataApi
                 .getPlaceById(googleApiClient, id)
                 .await()
-                .use { buffer -> buffer[0].let { PlaceSearch.Address("${it.name}, ${it.address}", it.latLng.toLatLon()) } }
+                .use { buffer ->
+                    buffer[0].let {
+                        PlaceSearch.Address("${it.name}, ${it.address}", it.latLng.toLatLon())
+                    }
+                }
     }
 
+    override fun getCityZipCodeByLatLng(latLong: LatLon): Pair<String, String> {
+        val address =
+                geocoder.getFromLocation(latLong.latitude, latLong.longitude, 1).firstOrNull()
+        return if (address != null) {
+            address.locality.orEmpty() to address.postalCode.orEmpty()
+        } else {
+            "" to ""
+        }
+    }
 }
+
 
 private fun <R> AutocompletePredictionBuffer.use(block: (AutocompletePredictionBuffer) -> R): R {
     return let { block(it).apply { release() } }

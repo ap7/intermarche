@@ -31,7 +31,7 @@ interface StoreApi {
     @GET("creneaux/v1/pdvs/{storeId}/prochains-creneaux")
     fun storeNextTimeSlots(@Path("storeId") id: String): Single<List<NextTimeSlotJson>>
 
-    @GET("pdvs/v2/pdvs/search-by-commune")
+    @GET("pdvs/v3/pdvs/search-by-commune")
     fun getStoresShippingInCity(
             @Query("commune") city: String,
             @Query("code_postal") zipCode: String): Single<List<SigmaStoreDetailJson>>

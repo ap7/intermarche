@@ -1,21 +1,23 @@
 package com.intermarche.moninter.ui.store
 
 import android.content.Context
-import androidx.constraintlayout.widget.ConstraintLayout
 import android.util.AttributeSet
 import android.widget.Button
 import android.widget.TextView
+import androidx.constraintlayout.widget.ConstraintLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.computeOpenTillMessage
 import com.intermarche.moninter.core.toImageRes
 import com.intermarche.moninter.core.toLabel
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.drawableTop
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.setDrawableTop
+import com.intermarche.moninter.utils.setDrawableTopAlpha
 import com.intermarche.moninter.utils.show
 import java.lang.System.currentTimeMillis
 import java.util.LinkedList
@@ -53,7 +55,7 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : Constrain
                 storeChoose.drawableTop = null
             }
         } else storeSelected()
-        model.store.eCommerceServices.displayAccessModeViews(accessModeViews)
+        model.store.eCommerceServices.displayAccessModeViews(accessModeViews, model.canBeDelivered)
     }
 
     private fun storeSelected() {
@@ -67,7 +69,8 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : Constrain
                      val storeLabel: CharSequence,
                      val storeDetail: CharSequence,
                      val distance: Int,
-                     val isUserStore: Boolean) {
+                     val isUserStore: Boolean,
+                     val canBeDelivered: Boolean = true) {
 
         val storeId = store.id
         val position = store.address.latLon
@@ -98,14 +101,15 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : Constrain
 }
 
 
-internal fun TextView.formatStoreAccessModeIcon(accessMode: Store.AccessMode) {
+internal fun TextView.formatStoreAccessModeIcon(accessMode: Store.AccessMode, storeCanBeDelivered: Boolean = true) {
     show()
     text = accessMode.toLabel(AndroidResources(context))
     setDrawableTop(accessMode.toImageRes())
+    if (accessMode == SHIPPING && !storeCanBeDelivered) setDrawableTopAlpha(70)
 }
 
 
-internal fun List<Store.ECommerceService>.displayAccessModeViews(accessModeViews: LinkedList<TextView>) {
-    forEach { accessModeViews.poll()?.formatStoreAccessModeIcon(it.accessMode) }
+internal fun List<Store.ECommerceService>.displayAccessModeViews(accessModeViews: LinkedList<TextView>, storeCanBeDelivered: Boolean = true) {
+    forEach { accessModeViews.poll()?.formatStoreAccessModeIcon(it.accessMode, storeCanBeDelivered) }
 }
 

@@ -294,6 +294,10 @@ fun TextView.setDrawableTop(@DrawableRes drawableRes: Int?) {
     drawableTop = drawableRes?.let { context.getDrawable(it) }
 }
 
+fun TextView.setDrawableTopAlpha(alpha: Int) {
+    drawableTop?.mutateAlpha(alpha)
+}
+
 var TextView.drawableTop: Drawable?
     get() = compoundDrawables[1]
     set(value) {

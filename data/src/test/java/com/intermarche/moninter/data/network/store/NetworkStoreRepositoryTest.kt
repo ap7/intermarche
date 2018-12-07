@@ -21,10 +21,13 @@ import okio.Buffer
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
+import org.junit.runner.RunWith
 import org.mockito.Mockito.never
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.verifyZeroInteractions
+import org.mockito.junit.MockitoJUnitRunner
 
+@RunWith(MockitoJUnitRunner::class)
 class NetworkStoreRepositoryTest {
     private val data = Data()
     private lateinit var mockServer: MockServer
@@ -216,5 +219,51 @@ class NetworkStoreRepositoryTest {
 
         verify(nextSlotsCache, never()).get(any())
         verify(nextSlotsCache).put(eq("storeId"), any(), any())
+    }
+
+
+    /* *****************************************************
+     *  get delivered pdv by CP/city
+     * *****************************************************/
+
+    @Test
+    fun should_get_list_of_pdv_that_deliver_CP_when_called() {
+        //Given
+        val storeApi = mock<StoreApi>()
+        val zipcode = "ZipCode"
+        val city = "myCity"
+        val repository = NetworkStoreRepository(storeApi, detailsCache, nextSlotsCache)
+        val sigmaStore = SigmaStoreDetailJson(1234, "storeId")
+        given(storeApi.getStoresShippingInCity(eq(city), eq(zipcode))).willReturn(Single.just(listOf(sigmaStore)))
+
+        //When
+        val test = repository.getStoresIdDelivered(city, zipcode).test()
+
+        //Then
+        test.assertNoErrors()
+                .assertValueCount(1)
+                .assertValueAt(0) {
+                    it.isNotEmpty() && it[0] == "storeId"
+                }
+    }
+
+    @Test
+    fun should_return_empty_list_when_ws_error() {
+        //Given
+        val storeApi = mock<StoreApi>()
+        val zipcode = "ZipCode"
+        val city = "myCity"
+        val repository = NetworkStoreRepository(storeApi, detailsCache, nextSlotsCache)
+        given(storeApi.getStoresShippingInCity(eq(city), eq(zipcode))).willReturn(Single.error(Throwable()))
+
+        //When
+        val test = repository.getStoresIdDelivered(city, zipcode).test()
+
+        //Then
+        test.assertNoErrors()
+                .assertValueCount(1)
+                .assertValueAt(0) {
+                    it.isEmpty()
+                }
     }
 }

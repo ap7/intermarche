@@ -69,15 +69,15 @@ class Data {
         val benefits = ShopLightJson(shopId = "PROMOTIONS",
                                      title = "PROMOTIONS",
                                      description = "",
-                                     imageUrls = ShopImages(shopHeader = null, shopBackground = null, shopMain = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/9725.png", shopPicto = null))
+                                     imageUrls = ShopImages(shopHeader = null, shopMain = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/9725.png"))
         val newProducts = ShopLightJson(shopId = "985",
                                         title = "Les nouveautés",
                                         description = "",
-                                        imageUrls = ShopImages(shopHeader = null, shopBackground = null, shopMain = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/12552.png", shopPicto = null))
+                                        imageUrls = ShopImages(shopHeader = null, shopMain = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/12552.png"))
         val organic = ShopLightJson(shopId = "222",
                                     title = "Notre sélection Bio",
                                     description = "",
-                                    imageUrls = ShopImages(shopHeader = null, shopBackground = null, shopMain = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/12477.png", shopPicto = null))
+                                    imageUrls = ShopImages(shopHeader = null, shopMain = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/12477.png"))
 
         val shopsLightResponse = ShopsLightJson(shops = listOf(benefits, newProducts, organic))
 
@@ -138,15 +138,18 @@ class Data {
         val benefits = HomeShop(shopId = "PROMOTIONS",
                                 title = "PROMOTIONS",
                                 description = null,
-                                imageUrl = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/9725.png")
+                                images = HomeShop.ShopImages("http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/9725.png",
+                                                             "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/header.png"))
         private val newProducts = HomeShop(shopId = "985",
                                            title = "Les nouveautés",
                                            description = null,
-                                           imageUrl = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/12552.png")
+                                           images = HomeShop.ShopImages("http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/12552.png",
+                                                                        "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/header985.png"))
         private val organic = HomeShop(shopId = "222",
                                        title = "Notre sélection Bio",
                                        description = null,
-                                       imageUrl = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/12477.png")
+                                       images = HomeShop.ShopImages("http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/12477.png",
+                                                                    "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/header222.png"))
 
         val homeShops = HomeShops(shops = listOf(benefits, newProducts, organic))
 

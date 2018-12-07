@@ -41,15 +41,12 @@ import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.empty
-import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.show
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.functions.BiFunction
-import kotlinx.android.synthetic.main.toolbar_search.view.*
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -83,7 +80,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
     private val shopsViewManager by lazy {
         ShopsViewManager(findViewById<View>(R.id.home_shops),
-                         { shop -> goTo(ShopActivity.createIntent(this@HomeActivity, shop.shopId, shop.imageUrl)) },
+                         { shop -> goTo(ShopActivity.createIntent(this@HomeActivity, shop.shopId, shop.images.headerImageUrl)) },
                          { viewModel.retryShopsLoad() },
                          { displaySnackbar(messageResId = R.string.refresh_data_failed) }
         )

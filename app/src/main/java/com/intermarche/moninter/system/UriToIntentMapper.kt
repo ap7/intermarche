@@ -104,10 +104,10 @@ class UriToIntentMapper(private val activity: Activity,
     }
 
     private fun handleShops(it: HomeShops, uri: Uri, emitter: SingleEmitter<Intent>) {
-        it.getShopImageUrl(uri.lastPathSegment)?.let { imageUrl ->
+        it.getShopImageUrl(uri.lastPathSegment)?.let { images ->
             emitter.onSuccess(ShopActivity.createIntent(activity,
                                                         uri.lastPathSegment,
-                                                        imageUrl))
+                                                        images.headerImageUrl))
 
         } ?: emitter.onSuccess(splashScreenIntent)
     }
@@ -174,8 +174,8 @@ class UriToIntentMapper(private val activity: Activity,
     }
 
     private fun HomeShops.getShopImageUrl(storeId: String) =
-            promotionShop?.takeIf { it.shopId == storeId }?.imageUrl
-                    ?: regularShops.firstOrNull { it.shopId == storeId }?.imageUrl
+            promotionShop?.takeIf { it.shopId == storeId }?.images
+                    ?: regularShops.firstOrNull { it.shopId == storeId }?.images
 
     private fun Collection<HomeProspectus>.findProspectus(id: Int) =
             firstOrNull { prospectus -> prospectus.catalogId == id }

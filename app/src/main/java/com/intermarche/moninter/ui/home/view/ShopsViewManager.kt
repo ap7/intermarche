@@ -96,7 +96,7 @@ private class ShopViewManager(view: View,
     private val titleView by view.bindView<TextView>(R.id.home_shop_title)
 
     init {
-        imageView.loadUrl(homeShop.imageUrl)
+        imageView.loadUrl(homeShop.images.mainImageUrl)
         titleView.text = homeShop.title
         view.setOnClickListener { onShopSelected(homeShop) }
     }

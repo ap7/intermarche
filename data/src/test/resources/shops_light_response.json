@@ -6,6 +6,7 @@
       "description": "",
       "groupe": "Menu",
       "images": {
+        "boutiqueFond": "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/header9725.png",
         "principale": "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/9725.png"
       }
     },
@@ -15,6 +16,7 @@
       "description":"",
       "groupe":"Menu",
       "images": {
+        "boutiqueFond": "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/header12552.png",
         "principale": "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/12552.png"
       }
     },
@@ -24,6 +26,7 @@
       "description":"",
       "groupe":"Menu",
       "images": {
+        "boutiqueFond": "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/header12477.png",
         "principale": "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/12477.png"
       }
     }

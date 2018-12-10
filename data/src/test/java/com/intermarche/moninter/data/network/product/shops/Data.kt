@@ -69,15 +69,15 @@ class Data {
         val benefits = ShopLightJson(shopId = "PROMOTIONS",
                                      title = "PROMOTIONS",
                                      description = "",
-                                     imageUrls = ShopImages(shopHeader = null, shopMain = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/9725.png"))
+                                     imageUrls = ShopImages(shopHeader = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/header9725.png", shopMain = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/9725.png"))
         val newProducts = ShopLightJson(shopId = "985",
                                         title = "Les nouveautés",
                                         description = "",
-                                        imageUrls = ShopImages(shopHeader = null, shopMain = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/12552.png"))
+                                        imageUrls = ShopImages(shopHeader = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/header12552.png", shopMain = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/12552.png"))
         val organic = ShopLightJson(shopId = "222",
                                     title = "Notre sélection Bio",
                                     description = "",
-                                    imageUrls = ShopImages(shopHeader = null, shopMain = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/12477.png"))
+                                    imageUrls = ShopImages(shopHeader = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/header12477.png", shopMain = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/12477.png"))
 
         val shopsLightResponse = ShopsLightJson(shops = listOf(benefits, newProducts, organic))
 
@@ -139,17 +139,17 @@ class Data {
                                 title = "PROMOTIONS",
                                 description = null,
                                 images = HomeShop.ShopImages("http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/9725.png",
-                                                             "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/header.png"))
+                                                             "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/header9725.png"))
         private val newProducts = HomeShop(shopId = "985",
                                            title = "Les nouveautés",
                                            description = null,
                                            images = HomeShop.ShopImages("http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/12552.png",
-                                                                        "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/header985.png"))
+                                                                        "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/header12552.png"))
         private val organic = HomeShop(shopId = "222",
                                        title = "Notre sélection Bio",
                                        description = null,
                                        images = HomeShop.ShopImages("http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/12477.png",
-                                                                    "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/header222.png"))
+                                                                    "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/header12477.png"))
 
         val homeShops = HomeShops(shops = listOf(benefits, newProducts, organic))
 

@@ -75,8 +75,8 @@ class GetHomeShopsUseCaseTest {
         // given
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(eCommerceStore)))
         val currentHomeShops = HomeShops(
-                listOf(HomeShop("PROMOTIONS", "PROMOTIONS", "C'est bon les pommes", "http://image.jpg"),
-                       HomeShop("01", "Mangez des pommes", "C'est bon les pommes", null)))
+                listOf(HomeShop("PROMOTIONS", "PROMOTIONS", "C'est bon les pommes", HomeShop.ShopImages("http://image.org", "header.png")),
+                       HomeShop("01", "Mangez des pommes", "C'est bon les pommes", HomeShop.ShopImages(null, null))))
         given(shopRepository.getHomeShops("storeId")).willReturn(Single.just(currentHomeShops))
         useCase = GetHomeShopsUseCase(shopRepository, storesManager)
 
@@ -91,8 +91,8 @@ class GetHomeShopsUseCaseTest {
     }
 
     private val homeShops =
-            HomeShops(listOf(HomeShop("PROMOTIONS", "PROMOTIONS", "C'est bon les pommes", "http://image.jpg"),
-                             HomeShop("01", "Mangez des pommes", "C'est bon les pommes", "http://image.jpg")))
+            HomeShops(listOf(HomeShop("PROMOTIONS", "PROMOTIONS", "C'est bon les pommes", HomeShop.ShopImages("http://image.org", "header.png")),
+                             HomeShop("01", "Mangez des pommes", "C'est bon les pommes", HomeShop.ShopImages("http://image1.org", "header1.png"))))
 
     private val eCommerceStore = Store(id = "storeId",
                                        tradeNameLabel = "tradeNameLabel",

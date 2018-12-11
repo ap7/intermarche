@@ -46,10 +46,11 @@
             android:id="@+id/product_important_picto_icon"
             imageUrl="@{model.imageUrl}"
             visible="@{model.points != null}"
-            android:layout_width="wrap_content"
+            android:layout_width="@dimen/product_important_picto_image_width"
             android:layout_height="@dimen/product_important_picto_image_height"
             android:layout_gravity="center_vertical"
             android:contentDescription="@{model.label}"
+            android:layout_marginEnd="@dimen/value_4dp"
             android:importantForAccessibility="no"
             tools:src="@drawable/ic_product_no_visual"/>
 

@@ -69,9 +69,11 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
             } else {
                 importantPictoIcon.apply {
                     if (!importantPicto.points.isNullOrBlank()) {
+                        importantPictoContainer.background = context.getDrawable(R.drawable.product_collector_shape)
                         loadUrl(importantPicto.imageUrl)
                         show()
                     } else {
+                        importantPictoContainer.background = null
                         go()
                     }
                 }

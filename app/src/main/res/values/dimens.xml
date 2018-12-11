@@ -35,8 +35,8 @@
     <!-- Important Picto -->
     <dimen name="product_important_picto_height">32dp</dimen>
     <dimen name="product_important_picto_width">108dp</dimen>
-    <dimen name="product_important_picto_image_height">18dp</dimen>
-    <dimen name="product_important_picto_image_width">34dp</dimen>
+    <dimen name="product_important_picto_image_height">24dp</dimen>
+    <dimen name="product_important_picto_image_width">32dp</dimen>
 
     <!-- Benefit -->
     <dimen name="benefit_text_left_width_immediate_reduction">36dp</dimen>

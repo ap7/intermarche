@@ -109,7 +109,7 @@
         android:id="@+id/search_result_cell_important_picto"
         layout="@layout/product_important_picto_view"
         android:layout_width="wrap_content"
-        android:layout_height="@dimen/value_24dp"
+        android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/value_8dp"
         android:visibility="visible"
         app:layout_constraintStart_toStartOf="@id/search_result_cell_conditioning"

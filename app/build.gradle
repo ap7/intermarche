@@ -12,7 +12,6 @@ ext.versionMajor = 1
 ext.versionMinor = 2
 ext.versionPatch = 0
 ext.versionClassifier = ""
-ext.appName = "Mon Inter"
 
 /* API KEYS */
 def batch_dev_api_key = "DEV5A1EDD91B80E843DB02FADD7E0F"
@@ -147,7 +146,6 @@ android {
             applicationIdSuffix = ".debug"
             versionClassifier = "debug"
             versionNameSuffix = "-debug"
-            resValue 'string', 'app_name', "debug-" + generateVersionName()
             minifyEnabled false
             signingConfig signingConfigs.debug
             matchingFallbacks = ['debug']
@@ -167,7 +165,6 @@ android {
             applicationIdSuffix = ".latest"
             versionClassifier = "latest"
             versionNameSuffix = "-latest"
-            resValue 'string', 'app_name', "Latest-" + generateVersionName()
 
 //            buildConfigField "String", "DEFAULT_ENVIRONMENT", "\"${getDefaultEnvironmentOr("QA")}\""
             buildConfigField "String", "DEFAULT_ENVIRONMENT", "\"${getDefaultEnvironmentOr("PREPROD")}\""
@@ -182,7 +179,6 @@ android {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
 
-            resValue 'string', 'app_name', appName
             buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "true"
             buildConfigField "String", "BATCH_API_KEY", "\"${batch_live_api_key}\""
             buildConfigField "Boolean", "OKHTTP_LOGS_DEFAULT", "false"

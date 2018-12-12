@@ -4,12 +4,14 @@ import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus
+import com.intermarche.moninter.domain.store.prospectus.ProspectusProducts
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import io.reactivex.Single
 
 class NetworkProspectusRepository(private val prospectusApi: ProspectusApi,
                                   private val cacheHomeProspectus: Cache<Array<HomeProspectus>>,
-                                  private val cacheProspectus: Cache<Prospectus>) : ProspectusRepository {
+                                  private val cacheProspectus: Cache<Prospectus>,
+                                  private val cacheProductList: Cache<ProspectusProducts>) : ProspectusRepository {
 
 
     override fun getHomeProspectuses(storeId: String, forceLoad: Boolean): Single<List<HomeProspectus>> {
@@ -26,21 +28,32 @@ class NetworkProspectusRepository(private val prospectusApi: ProspectusApi,
                     else Single.error(BusinessException())
                 }
                 .doOnSuccess { cacheHomeProspectus.put(storeId, it.toTypedArray()) }
-                .onErrorReturn { cacheHomeProspectus.get(storeId)?.let { it.toList() } ?: emptyList() }
+                .onErrorReturn { cacheHomeProspectus.get(storeId)?.toList() ?: emptyList() }
     }
 
     override fun getProspectus(prospectusId: Int, forceLoad: Boolean): Single<Prospectus> {
-        if(!forceLoad){
-            cacheProspectus.get(prospectusId.toString())?.let{
+        if (!forceLoad) {
+            cacheProspectus.get(prospectusId.toString())?.let {
                 return Single.just(it)
             }
         }
 
         return prospectusApi.getProspectus(prospectusId)
                 .map { it.toProspectus() }
-                .doOnSuccess {  cacheProspectus.put(prospectusId.toString(), it) }
-                .onErrorResumeNext{ cacheProspectus.get(prospectusId.toString())?.let {Single.just(it) }?: Single.error(it) }
+                .doOnSuccess { cacheProspectus.put(prospectusId.toString(), it) }
+                .onErrorResumeNext {
+                    cacheProspectus.get(prospectusId.toString())?.let { Single.just(it) } ?: Single.error(it)
+                }
     }
 
-
+    override fun getProspectusProductsAndFilters(prospectusId: Int, forceLoad: Boolean): Single<ProspectusProducts> {
+        val key = prospectusId.toString()
+        if (!forceLoad) {
+            cacheProductList.get(key)?.let {
+                return Single.just(it)
+            }
+        }
+        return prospectusApi.getCatalog(prospectusId).map { it.toProspectusProducts() }
+                .doOnSuccess { cacheProductList.put(key, it) }
+    }
 }

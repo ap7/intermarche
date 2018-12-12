@@ -1,8 +1,11 @@
 package com.intermarche.moninter.data.network.store.prospectus
 
+import com.intermarche.moninter.domain.product.ProspectusBenefit
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus.ProspectusPage
+import com.intermarche.moninter.domain.store.prospectus.ProspectusProduct
+import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import org.threeten.bp.ZoneId
 import org.threeten.bp.ZonedDateTime
 
@@ -79,6 +82,34 @@ class Data {
                                                                            doublepage = listOf(ProspectusResponseJson.ProspectusJson.ProspectusDoublePageJson.ProspectusPageJson(prospectusPageUrl = "page3.jpg"),
                                                                                                ProspectusResponseJson.ProspectusJson.ProspectusDoublePageJson.ProspectusPageJson(prospectusPageUrl = "page4.jpg")))
         }
+
+        val prospectusProduct1 = ProspectusProductJson(
+                productId = 1,
+                label = "Saumon Labeyrie",
+                brand = "Labeyrie",
+                price = 12.5,
+                oldPrice = null,
+                universeId = 53,
+                universeName = "Saumon fumé",
+                desc1 = "C'est du bon saumon fumé",
+                desc2 = "Fumé, je veux dire avec de la fumée",
+                desc3 = "Pas avec du chicha",
+                origin = "Suède - Norvège, enfin les pays froids toussa...",
+                ean13 = "516574987321876",
+                conditioning = "Avec plein de déchets plastique",
+                images = listOf(ProspectusImageJson("http://zoom.url", "http://middle.url", "http://thumb.url")),
+                advantage = ProspectusBenefitJson("PROSPECTUS", "20181216T235517+0100"),
+                mentions = "*Dans les magasins équipés d’un rayon traiteur traditionnel. (3)Espèces et origines des Saint- Jacques : Zygochlamys (Argentine, USA), Chlamys opercularis (Royaume-Uni).",
+                pageId = 200,
+                publicId = 39,
+                slug = "39-saumon-frais-bio-sous-emballage-plastique",
+                advantageDetails = ProspectusBenefitDetailsJson(
+                        type = "PCT",
+                        amount = 30.0,
+                        value = null,
+                        bundleQuantity = null
+                )
+        )
     }
 
     class Domain {
@@ -116,5 +147,24 @@ class Data {
                               ProspectusPage(pageImageUrl = "page3.jpg", position = 3),
                               ProspectusPage(pageImageUrl = "page4.jpg", position = 4)))
         }
+
+        val prospectusProduct1 = ProspectusProduct(
+                id = 1,
+                label = "Saumon Labeyrie",
+                brand = "Labeyrie",
+                price = 12.5,
+                oldPrice = null,
+                universeId = 53,
+                universe = "Saumon fumé",
+                description = "C'est du bon saumon fumé\nFumé, je veux dire avec de la fumée\nPas avec du chicha",
+                origin = "Suède - Norvège, enfin les pays froids toussa...",
+                ean13 = "516574987321876",
+                conditioning = "Avec plein de déchets plastique",
+                thumbnailUrl = "http://thumb.url",
+                zoomImageUrl = "http://zoom.url",
+                advantage = ProspectusBenefit(null, ZonedDateTime.of(2018, 12, 16, 23, 55, 17, 0, ZONE_ID_PARIS)),
+                mentions = "*Dans les magasins équipés d’un rayon traiteur traditionnel. (3)Espèces et origines des Saint- Jacques : Zygochlamys (Argentine, USA), Chlamys opercularis (Royaume-Uni)."
+        )
+
     }
 }

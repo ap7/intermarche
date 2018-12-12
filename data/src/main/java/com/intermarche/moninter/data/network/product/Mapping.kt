@@ -99,14 +99,14 @@ internal fun ProductJson.BenefitJson.toBenefit(productPrice: Double) = when (cat
     else -> throw IllegalArgumentException("Benefit type not known $this")
 }
 
-private fun ProductJson.BenefitJson.toImmediateReduction(productPrice: Double) = ImmediateReduction(type = type.toType(),
+private fun ProductJson.BenefitJson.toImmediateReduction(productPrice: Double) = ImmediateReduction(type = type.toBenefitType(),
                                                                                                     value = value
                                                                                                             ?: discount,
                                                                                                     amount = discount,
                                                                                                     maxAllowedCount = maxAllowedCount,
                                                                                                     expirationDate = endDate.toZonedDateTime())
 
-private fun ProductJson.BenefitJson.toLoyaltyCardBenefit(productPrice: Double) = LoyaltyCardBenefit(type = type.toType(),
+private fun ProductJson.BenefitJson.toLoyaltyCardBenefit(productPrice: Double) = LoyaltyCardBenefit(type = type.toBenefitType(),
                                                                                                     value = value
                                                                                                             ?: discount,
                                                                                                     amount = discount,
@@ -123,26 +123,27 @@ private fun ProductJson.BenefitJson.toBundleDiscount(productPrice: Double) = Bun
 private fun ProductJson.BenefitJson.toProspectusBenefit() = ProspectusBenefit(maxAllowedCount = maxAllowedCount,
                                                                               expirationDate = endDate.toZonedDateTime())
 
-private fun String.toType() = when (this) {
+internal fun String.toBenefitType() = when (this) {
     BENEFIT_TYPE_AMOUNT -> BenefitType.AMOUNT
     BENEFIT_TYPE_PERCENTAGE -> BenefitType.PERCENTAGE
     else -> throw IllegalArgumentException("Benefit type not known $this")
 }
 
-private fun String.toBundleDiscountType() = when (this) {
+internal fun String.toBundleDiscountType() = when (this) {
     BENEFIT_TYPE_AMOUNT -> BundleDiscount.Type.AMOUNT
     BENEFIT_TYPE_PERCENTAGE -> BundleDiscount.Type.PERCENTAGE
     BENEFIT_TYPE_UNIT -> BundleDiscount.Type.UNIT
     else -> throw IllegalArgumentException("Bundle discount type not known $this")
 }
 
-private const val BENEFIT_CATEGORY_IMMEDIATE_REDUCTION = "RI"
-private const val BENEFIT_CATEGORY_LOYALTY = "AC"
-private const val BENEFIT_CATEGORY_BUNDLE = "LV"
-private const val BENEFIT_CATEGORY_PROSPECTUS = "PROSPECTUS"
-private const val BENEFIT_TYPE_PERCENTAGE = "PCT"
-private const val BENEFIT_TYPE_AMOUNT = "DEVISE"
-private const val BENEFIT_TYPE_UNIT = "UNITE"
+const val BENEFIT_CATEGORY_IMMEDIATE_REDUCTION = "RI"
+const val BENEFIT_CATEGORY_LOYALTY = "AC"
+const val BENEFIT_CATEGORY_BUNDLE = "LV"
+const val BENEFIT_CATEGORY_PROSPECTUS = "PROSPECTUS"
+
+const val BENEFIT_TYPE_PERCENTAGE = "PCT"
+const val BENEFIT_TYPE_AMOUNT = "DEVISE"
+const val BENEFIT_TYPE_UNIT = "UNITE"
 
 const val PICTOGRAM_CATEGORY_QUALITY = 6
 

@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.utils.databinding
 
+import android.graphics.Paint
 import android.graphics.Typeface
 import android.graphics.drawable.Drawable
 import android.widget.TextView
@@ -59,6 +60,17 @@ fun drawable(view: TextView, start: Drawable?, @DrawableRes top: Drawable?, @Dra
 @BindingAdapter("textColorRes")
 fun textColorRes(view: TextView, @ColorRes colorRes: Int) {
     view.setTextColor(ContextCompat.getColor(view.context, colorRes))
+}
+
+// TODO everything that manages flags should be added to this adapter
+@BindingAdapter("strikeThrough")
+fun setTextViewFlags(view: TextView, strikeThrough:Boolean) {
+    var flags = 0
+    if (strikeThrough) {
+        flags = flags or Paint.STRIKE_THRU_TEXT_FLAG
+    }
+
+    view.paintFlags = flags
 }
 
 @BindingMethods(BindingMethod(type = TextView::class, attribute = "maxLines", method = "setMaxLines"))

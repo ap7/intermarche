@@ -1127,6 +1127,7 @@ VOTRE CARTE</item>
 
     <string name="prospectus_switch_to_single_page_content_desc">Voir les prospectus en images plein écran</string>
     <string name="prospectus_switch_to_grid_page_content_desc">Voir les prospectus sous forme de grille d\'images</string>
+    <string name="prospectus_switch_to_list_page_content_desc">Voir les prospectus sous forme de liste de produits</string>
     <plurals name="voucher_loaded_offers_count">
         <item quantity="one">%1$d offre téléchargée</item>
         <item quantity="other">%1$d offres téléchargées</item>
@@ -1187,5 +1188,7 @@ VOTRE CARTE</item>
     <string name="account_discount_code_clipboard_success">Le code a été ajouté au presse-papier</string>
     <string name="account_discount_code_share_intent">Code avantage Intermarché : %1$s. %2$s</string>
     <string name="account_discount_code_share_intent_title">Partager ce code via...</string>
+    <string name="prospectus_products_empty">Pas de produits pour le moment. Réessayez plus tard.</string>
+    <string name="close_quickview_content_desc">Replier cette cellule</string>
 
 </resources>

@@ -52,6 +52,7 @@ import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivi
 import com.intermarche.moninter.ui.prospectus.view.ProspectusActivity
 import com.intermarche.moninter.ui.prospectus.view.ProspectusGridFragment
 import com.intermarche.moninter.ui.prospectus.view.ProspectusPagesFragment
+import com.intermarche.moninter.ui.prospectus.view.ProspectusSortedListFragment
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.store.StoreDetailActivity
@@ -127,6 +128,7 @@ interface AppComponent {
     fun inject(prospectusActivity: ProspectusActivity)
     fun inject(prospectusGridFragment: ProspectusGridFragment)
     fun inject(prospectusPagesFragment: ProspectusPagesFragment)
+    fun inject(fragment: ProspectusSortedListFragment)
     fun inject(activity: AccountCompletionActivity)
     fun inject(fragment: AccountConnectedFragment)
     fun inject(activity: AccountDiscountsActivity)

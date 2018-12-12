@@ -96,7 +96,15 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener 
             supportFragmentManager.beginTransaction()
                     .replace(R.id.fragment_placeholder, prospectusGridFragment, TAG_PROSPECTUS_GRID)
                     .commit()
-           tagManager.chooseProspectusDisplayType(homeProspectus, Mode.GRID.name)
+            tagManager.chooseProspectusDisplayType(homeProspectus, Mode.GRID.name)
+        }
+    }
+
+    override fun onSortedListChosen() {
+        if (supportFragmentManager.findFragmentByTag(TAG_PROSPECTUS_LIST) == null) {
+            supportFragmentManager.beginTransaction()
+                    .replace(R.id.fragment_placeholder, prospectusListFragment, TAG_PROSPECTUS_LIST)
+                    .commit()
         }
     }
 
@@ -116,6 +124,7 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener 
 
         private const val TAG_PROSPECTUS_GRID = "TAG_PROSPECTUS_GRID"
         private const val TAG_PROSPECTUS_PAGES = "TAG_PROSPECTUS_PAGES"
+        private const val TAG_PROSPECTUS_LIST = "TAG_PROSPECTUS_LIST"
 
     }
 
@@ -127,6 +136,11 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener 
     private val prospectusGridFragment by unsafeLazy {
         supportFragmentManager.findFragmentByTag(TAG_PROSPECTUS_GRID)
                 ?: ProspectusGridFragment.newInstance(intent.getStringExtra(PROSPECTUS_NAME_EXTRA), intent.getIntExtra(PROSPECTUS_ID_EXTRA, -1))
+    }
+
+    private val prospectusListFragment by unsafeLazy {
+        supportFragmentManager.findFragmentByTag(TAG_PROSPECTUS_LIST)
+                ?: ProspectusSortedListFragment.newInstance(intent.getStringExtra(PROSPECTUS_NAME_EXTRA), intent.getIntExtra(PROSPECTUS_ID_EXTRA, -1))
     }
 }
 

@@ -66,6 +66,7 @@ import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
 import com.intermarche.moninter.domain.store.StoreRepository
+import com.intermarche.moninter.domain.store.prospectus.ProspectusProductsInteractor
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.store.shop.GetHomeShopsUseCase
 import com.intermarche.moninter.domain.store.shop.GetProductsByCategoryUseCase
@@ -585,8 +586,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideProspectusViewModelFactory(prospectusRepository: ProspectusRepository): ProspectusViewModelFactory {
-        return ProspectusViewModelFactory(prospectusRepository)
+    fun provideProspectusViewModelFactory(prospectusRepository: ProspectusRepository, interactor: ProspectusProductsInteractor): ProspectusViewModelFactory {
+        return ProspectusViewModelFactory(prospectusRepository, interactor)
     }
 
     @Provides

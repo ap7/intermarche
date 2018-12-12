@@ -5,13 +5,19 @@ import android.util.AttributeSet
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.core.currency
+import com.intermarche.moninter.domain.product.Benefit
+import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.utils.toColorStateList
+import com.intermarche.moninter.utils.android.toSpannable
 import com.intermarche.moninter.utils.bindView
+import java.util.Locale
 
-class BenefitView : LinearLayout {
+open class BenefitView : LinearLayout {
 
     constructor(context: Context) : super(context)
-    constructor(context: Context, attrs: AttributeSet) : super(context, attrs)
-    constructor(context: Context, attrs: AttributeSet, defStyleAttr: Int) : super(context, attrs, defStyleAttr)
+    constructor(context: Context, attrs: AttributeSet?) : super(context, attrs)
+    constructor(context: Context, attrs: AttributeSet?, defStyleAttr: Int) : super(context, attrs, defStyleAttr)
 
     private val leftView by bindView<TextView>(R.id.benefit_left)
     private val rightView by bindView<TextView>(R.id.benefit_right)
@@ -26,3 +32,30 @@ class BenefitView : LinearLayout {
     }
 }
 
+class BindableBenefitView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0) : BenefitView(context, attrs, defStyleAttr) {
+
+    init {
+        orientation = HORIZONTAL
+        inflate(context, R.layout.benefit_view_contents, this)
+
+        if (isInEditMode) {
+            setDummyBenefitForDebug()
+        }
+    }
+
+    private fun setDummyBenefitForDebug() {
+        val discountBenefit = UiBenefit(backgroundTint = resources.getColor(R.color.benefit_immediate_reduction).toColorStateList(),
+                                        leftText = "10%".toSpannable(),
+                                        rightText = resources.getString(R.string.benefit_immediate_reduction_text).toSpannable(),
+                                        leftTextWidth = resources.getDimension(R.dimen.benefit_text_left_width_immediate_reduction).toInt())
+        bindBenefit(discountBenefit)
+    }
+
+    var benefit: Benefit? = null
+        set(value) {
+            field = value
+            benefit?.toUiBenefit(AndroidResources(context), Locale.getDefault(), currency)?.let {
+                bindBenefit(it)
+            }
+        }
+}

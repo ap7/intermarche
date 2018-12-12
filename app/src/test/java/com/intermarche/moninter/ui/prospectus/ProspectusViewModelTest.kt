@@ -8,16 +8,19 @@ import com.intermarche.moninter.ui.prospectus.Data.Domain
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import io.reactivex.Single
+import org.junit.Assert.fail
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
+import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner::class)
 class ProspectusViewModelTest {
 
     @Mock private lateinit var repository: ProspectusRepository
+    @Mock private lateinit var productsViewModel: ProspectusProductListViewModel
 
     private lateinit var viewModel: ProspectusViewModel
     private val domain = Domain()
@@ -26,7 +29,7 @@ class ProspectusViewModelTest {
     @Before
     fun before() {
         ItmSchedulers.initForTests()
-        viewModel = ProspectusViewModel(title = "Prospectus de ouf", id = 12345, prospectusRepository = repository)
+        viewModel = ProspectusViewModel(title = "Prospectus de ouf", id = 12345, prospectusRepository = repository, productsViewModel = productsViewModel)
     }
 
     @Test
@@ -93,4 +96,27 @@ class ProspectusViewModelTest {
         assertThat(viewModel.lastPageShown).isEqualTo(14)
     }
 
+
+    @Test
+    fun should_call_refresh_subModel_lifecycle_when_viewModel_refreshed() {
+        // Given
+        given(repository.getProspectus(any(), any())).willReturn(Single.error(RuntimeException("Test error")))
+
+        // When
+        viewModel.refreshData()
+
+        // Then
+        verify(productsViewModel).refreshData()
+    }
+
+    @Test
+    fun should_tearDown_subModel_lifecycle_when_viewModel_destroyed() {
+        // Given
+
+        // When
+        viewModel.onDestroy()
+
+        // Then
+        verify(productsViewModel).tearDown()
+    }
 }

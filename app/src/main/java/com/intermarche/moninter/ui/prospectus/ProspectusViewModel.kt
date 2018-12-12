@@ -13,21 +13,24 @@ import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.prospectus.Prospectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus.ProspectusPage
+import com.intermarche.moninter.domain.store.prospectus.ProspectusProductsInteractor
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModel.Mode.GRID
+import com.intermarche.moninter.ui.prospectus.ProspectusViewModel.Mode.LIST
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModel.Mode.SINGLE
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
 
 
 class ProspectusViewModel(val title: String,
                           val id: Int,
-                          private val prospectusRepository: ProspectusRepository) : ViewModel(), LifecycleObserver {
+                          private val prospectusRepository: ProspectusRepository,
+                          val productsViewModel: ProspectusProductListViewModel) : ViewModel(), LifecycleObserver {
 
 
     /* *********************************************
@@ -75,6 +78,7 @@ class ProspectusViewModel(val title: String,
         fun onSinglePageChosen()
         fun onGridPageChosen()
         fun onSinglePageChanged()
+        fun onSortedListChosen()
     }
 
     var listener: Listener? = null
@@ -92,11 +96,13 @@ class ProspectusViewModel(val title: String,
                 .observeOn(ItmSchedulers.mainThread())
                 .doFinally { isLoading.set(false) }
                 .subscribe(::showProspectus, ::onError)
+        productsViewModel.refreshData()
     }
 
     @OnLifecycleEvent(Lifecycle.Event.ON_DESTROY)
     fun onDestroy() {
         disposables.clear()
+        productsViewModel.tearDown()
     }
 
     /* *********************************************
@@ -154,7 +160,7 @@ class ProspectusViewModel(val title: String,
     val mode = ObservableField<Mode>(SINGLE)
 
     enum class Mode {
-        SINGLE, GRID
+        SINGLE, GRID, LIST
     }
 
     @JvmOverloads
@@ -171,6 +177,13 @@ class ProspectusViewModel(val title: String,
         mode.set(GRID)
     }
 
+    @JvmOverloads
+    fun onSortedListChosen(position: Int = firstPageShown) {
+        firstPageShown = position
+        listener?.onSortedListChosen()
+        mode.set(LIST)
+    }
+
     /* *********************************************
      * Single
      * *********************************************/
@@ -182,6 +195,7 @@ class ProspectusViewModel(val title: String,
     fun getLayoutManager(context: Context) = GridLayoutManager(context, 2)
 
     val prospectusThumbnails = ObservableArrayList<AutobindedViewModel>()
+
 
 }
 
@@ -204,10 +218,11 @@ class ProspectusThumbnailViewModel(private val item: ProspectusPage,
  * Factory part
  * *********************************************/
 
-class ProspectusViewModelFactory(private val prospectusRepository: ProspectusRepository) {
+class ProspectusViewModelFactory(private val prospectusRepository: ProspectusRepository, private val interactor: ProspectusProductsInteractor) {
     fun supply(prospectusTitle: String, prospectusId: Int) = ProspectusViewModel(id = prospectusId,
                                                                                  title = prospectusTitle,
-                                                                                 prospectusRepository = prospectusRepository)
+                                                                                 prospectusRepository = prospectusRepository,
+                                                                                 productsViewModel = ProspectusProductListViewModel(prospectusId, interactor))
 }
 
 

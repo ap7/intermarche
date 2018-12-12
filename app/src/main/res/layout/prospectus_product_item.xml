@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.prospectus.ProspectusProductViewModel"/>
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/value_8dp"
+        android:animateLayoutChanges="true"
+        android:background="@color/white"
+        android:foreground="?selectableItemBackground"
+        android:onClick="@{() -> model.setQuickView(true)}">
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guideline"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintGuide_percent="0.3"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"/>
+
+        <ImageButton
+            android:contentDescription="@string/close_quickview_content_desc"
+            android:id="@+id/prospectus_product_close_quickview"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_close"
+            style="@style/AppTheme.ImageButton.NoBg"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            visible="@{model.isQuickView}"
+            android:onClick="@{() -> model.setQuickView(false)}"
+            />
+
+        <ImageView
+            imageUrl="@{model.imageUrl}"
+            onError="@{@drawable/ic_product_no_visual}"
+            placeholder="@{@drawable/bg_product_placeholder}"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:importantForAccessibility="no"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintEnd_toStartOf="@+id/guideline"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:src="@drawable/ic_product_no_visual"
+            />
+
+        <TextView
+            android:id="@+id/prospectus_product_price"
+            style="@style/AppTheme.TextAppearence.ProductCell.Price.Accent"
+            visible="@{model.price != null}"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@{model.price}"
+            app:layout_constraintBottom_toTopOf="@+id/prospectus_product_conditioning"
+            app:layout_constraintEnd_toEndOf="parent"
+            tools:text="149,00 €"
+            />
+
+        <TextView
+            android:id="@+id/prospectus_product_conditioning"
+            style="@style/AppTheme.TextAppearance.SubPrice.Accent"
+            visible="@{model.conditioning != null}"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@{model.conditioning}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            tools:text="prix payé en caisse"
+            />
+
+        <TextView
+            android:id="@+id/prospectus_product_old_price"
+            style="@style/AppTheme.TextAppearence.ProductCell.OriginPrice"
+            strikeThrough="@{true}"
+            visible="@{model.oldPrice != null}"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@{model.oldPrice}"
+            app:layout_constraintBottom_toTopOf="@+id/prospectus_product_price"
+            app:layout_constraintEnd_toEndOf="parent"
+            tools:text="17,90 €"
+            />
+
+        <TextView
+            android:id="@+id/prospectus_product_title"
+            style="@style/AppTheme.TextAppearance.Title.H4"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/value_8dp"
+            android:text="@{model.title}"
+            app:layout_constraintEnd_toStartOf="@+id/prospectus_product_close_quickview"
+            app:layout_constraintStart_toEndOf="@+id/guideline"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Servante d'atelier avec plateau ouvrant"
+            />
+
+        <TextView
+            android:id="@+id/prospectus_product_desc"
+            style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toBottomOf="@+id/prospectus_product_title"
+            app:layout_constraintBottom_toTopOf="@+id/prospectus_product_old_price"
+            app:layout_constraintStart_toEndOf="@+id/guideline"
+            app:layout_constraintEnd_toEndOf="parent"
+            tools:text="Servante d'atelier avec plateau ouvrant en bois synthétique"
+            android:layout_marginStart="@dimen/value_8dp"
+            android:text="@{model.description}"
+            visible="@{model.isQuickView}"
+            />
+
+        <com.intermarche.moninter.ui.shared.views.benefit.BindableBenefitView
+            style="@style/AppTheme.Benefit"
+            benefit="@{model.benefit}"
+            visible="@{model.benefit != null}"
+            whenNotVisible='@{"invisible"}'
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/value_8dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/guideline"
+            app:layout_constraintTop_toBottomOf="@+id/prospectus_product_desc"
+            android:layout_marginTop="@dimen/value_8dp"
+            />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

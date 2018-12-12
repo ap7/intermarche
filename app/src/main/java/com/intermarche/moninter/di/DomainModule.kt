@@ -37,6 +37,8 @@ import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
 import com.intermarche.moninter.domain.store.StoreRepository
+import com.intermarche.moninter.domain.store.prospectus.ProspectusProductsInteractor
+import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.store.shop.GetHomeShopsUseCase
 import com.intermarche.moninter.domain.store.shop.GetProductsByCategoryUseCase
 import com.intermarche.moninter.domain.store.shop.GetShopUseCase
@@ -227,5 +229,11 @@ class DomainModule {
     @Singleton
     fun provideGetUserDiscountCodesInteractor(userProfile: UserProfile, discountCodeRepository: DiscountCodeRepository): GetUserDiscountCodesInteractor {
         return GetUserDiscountCodesInteractor(userProfile, discountCodeRepository)
+    }
+
+    @Provides
+    @Singleton
+    fun provideProspectusProductsInteractor(prospectusRepository: ProspectusRepository): ProspectusProductsInteractor {
+        return ProspectusProductsInteractor(prospectusRepository)
     }
 }

@@ -34,40 +34,44 @@ interface Cache<T> {
 /**
  * Represents the time to live of a cache.
  */
-class TTL private constructor(val expiration: Instant) {
+class TTL private constructor(val expiration: () -> Instant) {
 
-    fun expirationEpochMillis() = expiration.toEpochMilli()
+    fun expirationEpochMillis() = expiration().toEpochMilli()
 
     companion object {
         /**
          * Creates a TTL that expires tomorrow at midnight (French Timezone)
          */
-        fun expiringTomorrow(): TTL = TTL(ZonedDateTime.now(ZONE_ID_PARIS)
-                                                  .plusDays(1)
-                                                  .withHour(0)
-                                                  .withMinute(0)
-                                                  .withSecond(0)
-                                                  .withNano(0)
-                                                  .toInstant())
+        fun expiringTomorrow(): TTL = TTL {
+            ZonedDateTime.now(ZONE_ID_PARIS)
+                    .plusDays(1)
+                    .withHour(0)
+                    .withMinute(0)
+                    .withSecond(0)
+                    .withNano(0)
+                    .toInstant()
+        }
 
         /**
          * Creates a TTL that expires after a certain amount of time
          */
-        fun expiringAfter(duration: TemporalAmount) = TTL(Instant.now().plus(duration))
+        fun expiringAfter(duration: TemporalAmount) = TTL { Instant.now().plus(duration) }
 
         /**
          * Creates a TTL that expires at the given instant
          */
-        fun expiringAt(instant: Instant) = TTL(instant)
+        fun expiringAt(instant: Instant) = TTL { instant }
 
         /**
          * Expires on next hour.
          */
-        fun expiringOnNextHour(): TTL = TTL(ZonedDateTime.now(ZONE_ID_PARIS)
-                                                    .plusHours(1)
-                                                    .withMinute(0)
-                                                    .withSecond(0)
-                                                    .withNano(0)
-                                                    .toInstant())
+        fun expiringOnNextHour(): TTL = TTL {
+            ZonedDateTime.now(ZONE_ID_PARIS)
+                    .plusHours(1)
+                    .withMinute(0)
+                    .withSecond(0)
+                    .withNano(0)
+                    .toInstant()
+        }
     }
 }

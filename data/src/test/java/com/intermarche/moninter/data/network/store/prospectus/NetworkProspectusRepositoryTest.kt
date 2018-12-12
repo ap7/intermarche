@@ -1,10 +1,18 @@
 package com.intermarche.moninter.data.network.store.prospectus
 
+import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.data.cache.Cache
+import com.intermarche.moninter.data.network.store.prospectus.Data.Json
+import com.intermarche.moninter.domain.product.ProspectusBenefit
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus.ProspectusPage
+import com.intermarche.moninter.domain.store.prospectus.ProspectusFilters
+import com.intermarche.moninter.domain.store.prospectus.ProspectusProduct
+import com.intermarche.moninter.domain.store.prospectus.ProspectusProducts
 import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.argThat
+import com.intermarche.moninter.utils.check
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.never
@@ -25,6 +33,7 @@ class NetworkProspectusRepositoryTest {
     @Mock private lateinit var api: ProspectusApi
     @Mock private lateinit var homeProspectusCache: Cache<Array<HomeProspectus>>
     @Mock private lateinit var prospectusCache: Cache<Prospectus>
+    @Mock private lateinit var prospectusListCache: Cache<ProspectusProducts>
     private val data = Data()
 
     private lateinit var repository: NetworkProspectusRepository
@@ -32,7 +41,7 @@ class NetworkProspectusRepositoryTest {
     @Before
     fun before() {
 
-        repository = NetworkProspectusRepository(api, homeProspectusCache, prospectusCache)
+        repository = NetworkProspectusRepository(api, homeProspectusCache, prospectusCache, prospectusListCache)
     }
 
     @Test
@@ -184,4 +193,84 @@ class NetworkProspectusRepositoryTest {
         verify(prospectusCache, once()).get(eq("17"))
         verify(api, once()).getProspectus(eq(17))
     }
+
+    /* *********************************************
+     * Catalog invocations
+     * *********************************************/
+
+    @Test
+    fun should_get_prospectus_products_from_API_when_cache_is_empty() {
+        // Given
+        given(prospectusListCache.get(any())).willReturn(null)
+        val p1 = Data.Json().prospectusProduct1
+        val response = listOf(p1).toResponse()
+        given(api.getCatalog(eq(17))).willReturn(Single.just(response))
+
+        // When
+        val test = repository.getProspectusProductsAndFilters(17, forceLoad = false).test()
+
+        // Then
+        test.assertNoErrors()
+                .check(0) {
+                    assertThat(it.products).hasSize(1)
+                    assertThat(it.products[0].id).isEqualTo(p1.productId)
+                    assertThat(it.products[0].ean13).isEqualTo(p1.ean13)
+                    assertThat(it.products[0].advantage).isNotNull()
+                    assertThat(it.products[0].advantage).isInstanceOf(ProspectusBenefit::class.java)
+                }
+        verify(prospectusListCache).put(eq("17"), argThat { it.products.size == 1 }, any())
+    }
+
+    @Test
+    fun should_get_prospectus_from_cache_when_it_has_data() {
+        // Given
+        val p1 = Data.Domain().prospectusProduct1
+        val products = listOf(p1).toProducts()
+        given(prospectusListCache.get(any())).willReturn(products)
+
+        // When
+        val test = repository.getProspectusProductsAndFilters(17, forceLoad = false).test()
+
+        // Then
+        test.assertNoErrors()
+                .check(0) {
+                    assertThat(it).isEqualTo(products)
+                }
+        verify(prospectusListCache, never()).put(any(), any(), any())
+        verifyZeroInteractions(api)
+    }
+
+    @Test
+    fun should_get_prospectus_products_from_API_when_cache_is_not_empty_but_force() {
+        // Given
+        val p1 = Json().prospectusProduct1
+        val response = listOf(p1).toResponse()
+        given(api.getCatalog(eq(17))).willReturn(Single.just(response))
+
+        // When
+        val test = repository.getProspectusProductsAndFilters(17, forceLoad = true).test()
+
+        // Then
+        test.assertNoErrors()
+                .check(0) {
+                    assertThat(it.products).hasSize(1)
+                    assertThat(it.products[0].id).isEqualTo(p1.productId)
+                    assertThat(it.products[0].ean13).isEqualTo(p1.ean13)
+                    assertThat(it.products[0].advantage).isNotNull()
+                    assertThat(it.products[0].advantage).isInstanceOf(ProspectusBenefit::class.java)
+                }
+
+        verify(prospectusListCache).put(eq("17"), argThat { it.products.size == 1 }, any())
+        verify(prospectusListCache, never()).get(any())
+        verify(api).getCatalog(eq(17))
+    }
+
 }
+
+private fun List<ProspectusProduct>.toProducts(): ProspectusProducts = ProspectusProducts(this, ProspectusFilters(emptyList(), emptyList()))
+
+private fun List<ProspectusProductJson>.toResponse(): ProspectusProductListResponseJson = ProspectusProductListResponseJson(
+        products = this,
+        marks = this.mapNotNull { it.brand }.distinct(),
+        universes = this.map { ProspectusUniverseJson(it.universeId, it.universeName) }.distinct()
+)

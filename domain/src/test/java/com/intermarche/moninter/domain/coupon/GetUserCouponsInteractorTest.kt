@@ -54,7 +54,7 @@ class GetUserCouponsInteractorTest {
 
         val coupons = StoreCoupons("storeId", "storeName", "cityName", "vocation", listOf(
                 Coupon(123, 0, 1.0, "comment", now(), now(), now(), "emitter", "motive", ACTIVE, COMMERCIAL_GESTURE, emptyList())
-        ))
+        ), now().plusDays(1))
         given(couponRepository.getCoupons(eq("accountId"))).willReturn(Single.just(listOf(coupons)))
 
         // When

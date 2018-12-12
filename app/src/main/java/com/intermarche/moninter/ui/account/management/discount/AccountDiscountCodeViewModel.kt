@@ -1,7 +1,5 @@
 package com.intermarche.moninter.ui.account.management.discount
 
-import android.content.ClipData
-import android.content.ClipboardManager
 import android.content.Context
 import android.widget.Toast
 import androidx.annotation.DrawableRes
@@ -12,6 +10,13 @@ import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.discount.BenefitCode
 import com.intermarche.moninter.domain.discount.BenefitCode.DiscountBenefit
 import com.intermarche.moninter.domain.discount.BenefitCode.GiftBenefit
+import com.intermarche.moninter.domain.discount.TermsOfUse.AccessMode.ALL
+import com.intermarche.moninter.domain.discount.TermsOfUse.AccessMode.DRIVE
+import com.intermarche.moninter.domain.discount.TermsOfUse.AccessMode.DRIVE24
+import com.intermarche.moninter.domain.discount.TermsOfUse.AccessMode.DRIVELIGHT
+import com.intermarche.moninter.domain.discount.TermsOfUse.AccessMode.DRIVESOLO
+import com.intermarche.moninter.domain.discount.TermsOfUse.AccessMode.PICKUP
+import com.intermarche.moninter.domain.discount.TermsOfUse.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.discount.Type.AMOUNT
 import com.intermarche.moninter.domain.discount.Type.PERCENTAGE
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
@@ -56,6 +61,23 @@ class AccountDiscountCodeViewModel(val code: BenefitCode, private val onShowDeta
         return context.getString(template, what, minAmount)
     }
 
+    val deliveryModes: List<Int> = when (code.termsOfUse.accessMode) {
+        ALL -> listOf(R.drawable.ic_shipping, R.drawable.ic_pickup, R.drawable.ic_drive, R.drawable.ic_drive_24)
+        SHIPPING -> listOf(R.drawable.ic_shipping)
+        PICKUP -> listOf(R.drawable.ic_pickup)
+        DRIVE, DRIVELIGHT, DRIVESOLO -> listOf(R.drawable.ic_drive)
+        DRIVE24 -> listOf(R.drawable.ic_drive_24)
+    }
+
+    fun getDeliveryModesContentDesc(context: Context): String = context.getString(when (code.termsOfUse.accessMode) {
+                                                                              SHIPPING -> R.string.delivery_access_mode_shipping
+                                                                              PICKUP -> R.string.delivery_access_mode_pickup
+                                                                              DRIVE, DRIVELIGHT, DRIVESOLO -> R.string.delivery_access_mode_drive
+                                                                              DRIVE24 -> R.string.delivery_access_mode_drive24
+                                                                              else -> R.string.account_discounts_codes_all_access_modes
+                                                                          })
+
+
     fun getApplicationPeriod(context: Context): CharSequence? {
         val start = code.startDate?.toLocalDate() ?: return null
         val end = code.endDate?.toLocalDate() ?: return null
@@ -75,5 +97,6 @@ class AccountDiscountCodeViewModel(val code: BenefitCode, private val onShowDeta
         val title = context.getString(R.string.account_discount_code_share_intent_title)
         context.shareText(contents, title)
     }
+
 }
 

@@ -55,6 +55,16 @@
             tools:text="du 01/01/2019 au 02/01/2019"
             />
 
+        <TextView
+            android:id="@+id/account_discount_item_delivery_modes"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintStart_toEndOf="@+id/account_discount_item_image"
+            app:layout_constraintTop_toBottomOf="@+id/account_discount_item_conditions"
+            android:layout_marginStart="@dimen/value_8dp"
+            android:contentDescription="@{model.getDeliveryModesContentDesc(context)}"
+            imagesAsText="@{model.deliveryModes}"
+            />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

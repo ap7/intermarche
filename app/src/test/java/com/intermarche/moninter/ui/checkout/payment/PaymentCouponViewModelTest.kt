@@ -34,7 +34,7 @@ class PaymentCouponViewModelTest {
 
     private val coupons = listOf(StoreCoupons("storeId", "storeName", "cityName", "vocation", listOf(
             Coupon(1, 1, 12.0, "", now(), now(), now(), "emitter", "motive", UNKNOWN_STATUS, COMMERCIAL_GESTURE, emptyList())
-    )))
+    ), now()))
 
     @Before
     fun setUp() {

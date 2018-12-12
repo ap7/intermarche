@@ -10,12 +10,17 @@ import androidx.fragment.app.Fragment
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountDiscountCodeDetailsFragmentBinding
 import com.intermarche.moninter.domain.discount.BenefitCode
+import com.intermarche.moninter.ui.utils.TitledFragment
 import com.intermarche.moninter.utils.getActivityViewModel
 import com.intermarche.moninter.utils.injector
 import timber.log.Timber
 import javax.inject.Inject
 
-class AccountDiscountCodeDetailsFragment : Fragment() {
+class AccountDiscountCodeDetailsFragment : Fragment(), TitledFragment {
+
+    override val title: String by lazy {
+        getString(R.string.account_discounts_codes_title)
+    }
 
     companion object {
         private const val ARG_CODE = "ARG_CODE"

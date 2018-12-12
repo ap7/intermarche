@@ -1168,7 +1168,7 @@ VOTRE CARTE</item>
     <string name="account_discount_help">Comment ça marche ?</string>
     <string name="account_coupons_no_coupon_title">Vous n\'avez pas de bon d\'achat pour le moment</string>
     <string name="account_coupons_no_coupon_subtitle">Un peu de patience, une bonne nouvelle est si vite arrivée !</string>
-    <string name="account_coupons_info">disponibles sous forme de bons d\'achat</string>
+    <string name="account_coupons_info">disponibles sous forme de bons d\'achat jusqu\'au %1$s</string>
     <string name="account_coupons_store_selected">Magasin sélectionné</string>
     <string name="account_coupon_offered">Offert par votre magasin</string>
     <string name="account_coupon_expiration">Valable jusqu\'au %1$s</string>
@@ -1177,7 +1177,7 @@ VOTRE CARTE</item>
     <string name="account_discount_codes_none_details">On parie que vous en aurez la prochaine fois ?</string>
     <string name="account_discount_code_gift">Un cadeau offert : %1$s</string>
     <string name="account_discount_code_immediate_no_cond">%1$s de remise immédiate</string>
-    <string name="account_discount_code_immediate_with_min">%1$s de remise immédiate à partir de %2$s d\'achats</string>
+    <string name="account_discount_code_immediate_with_min">%1$s de remise immédiate à partir de %2$s d\'achat</string>
     <string name="account_discount_code_deferred_no_cond">%1$s de réduction sur votre prochaine commande sous forme de bon d\'achat</string>
     <string name="account_discount_code_deferred_with_min">%1$s de réduction sous forme de bon d\'achat à partir de %2$s d\'achats sur votre prochaine commande</string>
     <string name="account_discount_code_application_period">du %1$s au %2$s</string>
@@ -1190,5 +1190,12 @@ VOTRE CARTE</item>
     <string name="account_discount_code_share_intent_title">Partager ce code via...</string>
     <string name="prospectus_products_empty">Pas de produits pour le moment. Réessayez plus tard.</string>
     <string name="close_quickview_content_desc">Replier cette cellule</string>
+    <string name="account_coupons_title">Mes bons d\'achat</string>
+    <string name="account_discounts_codes_title">Mes codes de réduction</string>
+    <string name="account_coupon_refund">Remboursement</string>
+    <string name="account_coupon_loyalty">Fidélité</string>
+    <string name="account_coupon_sponsorship">Parrainage</string>
+    <string name="account_coupon_reduction">Code de réduction</string>
+    <string name="account_discounts_codes_all_access_modes">Tous modes de livraison</string>
 
 </resources>

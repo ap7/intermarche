@@ -55,7 +55,7 @@ class ComputeAvailableCouponsAmountInteractorTest {
         val allCoupons = listOf(
                 StoreCoupons(storeId = "MyStoreId", storeName = "My Store", cityName = "CityName", vocation = "vocation", coupons = listOf(
                         coupon(amount = 12.00, endDate = now().plusDays(1), accessMode = listOf(DRIVE))
-                ))
+                ), expiration = now().plusDays(1))
         )
 
         // When
@@ -72,7 +72,7 @@ class ComputeAvailableCouponsAmountInteractorTest {
         val allCoupons = listOf(
                 StoreCoupons(storeId = "MyStoreId", storeName = "My Store", cityName = "CityName", vocation = "vocation", coupons = listOf(
                         coupon(amount = 12.00, endDate = now().plusDays(1), accessMode = listOf(DRIVE24, SHIPPING))
-                ))
+                ), expiration = now().plusDays(1))
         )
 
         // When
@@ -89,7 +89,7 @@ class ComputeAvailableCouponsAmountInteractorTest {
         val allCoupons = listOf(
                 StoreCoupons(storeId = "SomeOtherStoreId", storeName = "My Other Store", cityName = "CityName", vocation = "vocation", coupons = listOf(
                         coupon(amount = 12.00, endDate = now().plusDays(1), accessMode = listOf(DRIVE))
-                ))
+                ), expiration = now().plusDays(1))
         )
 
         // When
@@ -106,7 +106,7 @@ class ComputeAvailableCouponsAmountInteractorTest {
         val allCoupons = listOf(
                 StoreCoupons(storeId = "MyStoreId", storeName = "My Other Store", cityName = "CityName", vocation = "vocation", coupons = listOf(
                         coupon(amount = 12.00, endDate = now().minusDays(1), accessMode = listOf(DRIVE))
-                ))
+                ), expiration = now().plusDays(1))
         )
 
         // When
@@ -126,7 +126,7 @@ class ComputeAvailableCouponsAmountInteractorTest {
                         coupon(amount = 12.00, endDate = now().plusDays(1), accessMode = listOf(DRIVE), status = IN_CREATION),
                         coupon(amount = 12.00, endDate = now().plusDays(1), accessMode = listOf(DRIVE), status = EXPIRED),
                         coupon(amount = 12.00, endDate = now().plusDays(1), accessMode = listOf(DRIVE), status = TECHNICAL_ERROR)
-                ))
+                ), expiration = now().plusDays(1))
         )
 
         // When

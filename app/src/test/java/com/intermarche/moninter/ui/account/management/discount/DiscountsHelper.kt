@@ -19,7 +19,7 @@ import com.intermarche.moninter.ui.account.Data
 import com.intermarche.moninter.utils.now
 import org.threeten.bp.ZonedDateTime
 
-fun storeCoupons(currentStore: Store = Data.store, coupons: List<Coupon>): StoreCoupons = StoreCoupons(currentStore.id, currentStore.fullStoreName, currentStore.address.townLabel.orEmpty(), currentStore.tradeNameLabel, coupons = coupons)
+fun storeCoupons(currentStore: Store = Data.store, coupons: List<Coupon>): StoreCoupons = StoreCoupons(currentStore.id, currentStore.fullStoreName, currentStore.address.townLabel.orEmpty(), currentStore.tradeNameLabel, coupons = coupons, expiration = coupons.minBy { it.endDate }?.endDate ?: ZonedDateTime.now())
 
 fun coupon(id: Int = 0,
                    orderId: Int = 0,

@@ -3,6 +3,8 @@ package com.intermarche.moninter.ui.utils.databinding
 import android.graphics.Paint
 import android.graphics.Typeface
 import android.graphics.drawable.Drawable
+import android.text.SpannableStringBuilder
+import android.text.style.ImageSpan
 import android.widget.TextView
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
@@ -10,6 +12,8 @@ import androidx.core.content.ContextCompat
 import androidx.databinding.BindingAdapter
 import androidx.databinding.BindingMethod
 import androidx.databinding.BindingMethods
+import com.intermarche.moninter.utils.android.toSpannable
+import com.intermarche.moninter.utils.android.withSpan
 
 @BindingAdapter("bold")
 fun setBold(view: TextView, bold: Boolean) {
@@ -45,6 +49,17 @@ fun setTextResource(view: TextView, stringRes: Int?, args: Array<Any?>?, isPlura
 @BindingAdapter("numericText")
 fun setNumericText(view: TextView, number: Number?) {
     view.text = number?.toString()
+}
+
+@BindingAdapter("imagesAsText")
+fun setImagesAsText(view: TextView, images: List<Int>?) {
+    if (images == null) {
+        view.text = null
+        return
+    }
+    view.text = images.joinTo(buffer = SpannableStringBuilder(), separator = " ") { drawableRes ->
+        " ".toSpannable().withSpan(ImageSpan(view.context, drawableRes))
+    }
 }
 
 @BindingAdapter("drawableStartRes", "drawableTopRes", "drawableEndRes", "drawableBottomRes", requireAll = false)

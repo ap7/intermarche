@@ -8,6 +8,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.discount.BenefitCode
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.utils.bindTitleToFragment
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
@@ -41,6 +42,8 @@ class AccountDiscountsActivity : NavigableActivity(layoutId = R.layout.account_d
         if (savedInstanceState == null) {
             showMainFragment()
         }
+
+        bindTitleToFragment(R.id.fragment_placeholder)
     }
 
     override fun onResume() {

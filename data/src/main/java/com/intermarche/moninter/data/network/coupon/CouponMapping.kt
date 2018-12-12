@@ -32,7 +32,8 @@ fun StoreCouponsJson.toModel(): StoreCoupons =
                      storeName = store.name,
                      cityName = store.cityName,
                      vocation = store.vocation,
-                     coupons = coupons.map { it.toCouponModel() })
+                     coupons = coupons.map { it.toCouponModel() },
+                     expiration = expirationDate)
 
 
 private fun CouponJson.toCouponModel(): Coupon =

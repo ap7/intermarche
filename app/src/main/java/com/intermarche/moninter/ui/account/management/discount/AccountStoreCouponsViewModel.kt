@@ -9,6 +9,16 @@ import androidx.databinding.library.baseAdapters.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.coupon.Coupon
+import com.intermarche.moninter.domain.coupon.CouponType.COMMERCIAL_GESTURE
+import com.intermarche.moninter.domain.coupon.CouponType.DISCOUNT_CODE
+import com.intermarche.moninter.domain.coupon.CouponType.DISCOVER
+import com.intermarche.moninter.domain.coupon.CouponType.LOYALTY
+import com.intermarche.moninter.domain.coupon.CouponType.ONLINE_PAYMENT_REFUND
+import com.intermarche.moninter.domain.coupon.CouponType.REFUND_FEE
+import com.intermarche.moninter.domain.coupon.CouponType.REFUND_PRODUCT
+import com.intermarche.moninter.domain.coupon.CouponType.SPECIAL_OPERATION
+import com.intermarche.moninter.domain.coupon.CouponType.SPONSORSHIP_GODSON
+import com.intermarche.moninter.domain.coupon.CouponType.SPONSORSHIP_SPONSOR
 import com.intermarche.moninter.domain.coupon.StoreCoupons
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.DateFormatter
@@ -28,6 +38,8 @@ class AccountStoreCouponsViewModel(private val storeCoupons: StoreCoupons,
             field = value
             isMyStore.set(currentStoreId == storeCoupons.storeId)
         }
+
+    val expirationDate = DateFormatter.format(storeCoupons.expiration.toLocalDate())
 
     val totalAmount: CharSequence = PriceFormatter.format(
             locale = Locale.getDefault(),
@@ -61,7 +73,16 @@ class CouponViewModel(private val coupon: Coupon, override val layout: Int = R.l
 
     fun getDescription(context: Context): CharSequence = SpannableStringBuilder().apply {
         val expiration = DateFormatter.format(coupon.endDate.toLocalDate())
-        append(context.getString(R.string.account_coupon_offered).withAppearance(context, R.style.AppTheme_TextAppearance_Title_H4_Regular))
+
+        val wording = when(coupon.type) {
+            COMMERCIAL_GESTURE, DISCOVER, SPECIAL_OPERATION -> R.string.account_coupon_offered
+            REFUND_PRODUCT, REFUND_FEE, ONLINE_PAYMENT_REFUND -> R.string.account_coupon_refund
+            LOYALTY -> R.string.account_coupon_loyalty
+            SPONSORSHIP_GODSON, SPONSORSHIP_SPONSOR -> R.string.account_coupon_sponsorship
+            DISCOUNT_CODE -> R.string.account_coupon_reduction
+            else -> R.string.account_coupon_offered
+        }
+        append(context.getString(wording).withAppearance(context, R.style.AppTheme_TextAppearance_Title_H4_Regular))
         append('\n')
         append(context.getString(R.string.account_coupon_expiration, expiration).withAppearance(context, R.style.AppTheme_TextAppearance_Legend))
     }

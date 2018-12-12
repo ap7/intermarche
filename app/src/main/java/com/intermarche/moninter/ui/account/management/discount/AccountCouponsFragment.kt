@@ -9,11 +9,16 @@ import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountCouponsFragmentBinding
+import com.intermarche.moninter.ui.utils.TitledFragment
 import com.intermarche.moninter.utils.getActivityViewModel
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
 
-class AccountCouponsFragment : Fragment() {
+class AccountCouponsFragment : Fragment() , TitledFragment {
+
+    override val title: String by lazy {
+        getString(R.string.account_coupons_title)
+    }
 
     companion object {
         fun newInstance(): AccountCouponsFragment = AccountCouponsFragment()

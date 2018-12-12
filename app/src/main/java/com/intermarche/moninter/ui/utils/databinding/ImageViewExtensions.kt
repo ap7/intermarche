@@ -12,7 +12,8 @@ import com.intermarche.moninter.ui.shared.views.loadUrl
 
 
 @BindingAdapter("drawableRes")
-fun drawableRes(view: ImageView, @DrawableRes drawableRes: Int) {
+fun drawableRes(view: ImageView, @DrawableRes drawableRes: Int?) {
+    if (drawableRes == null || drawableRes == 0) return
     view.setImageDrawable(ContextCompat.getDrawable(view.context, drawableRes))
 }
 

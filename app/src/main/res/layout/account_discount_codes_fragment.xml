@@ -29,7 +29,7 @@
                 android:drawablePadding="@dimen/value_16dp"
                 tools:text="Express Intermarché Paris"
                 android:text="@{model.currentStore}"
-                visible="@{model.currentStore != null}"
+                visible="@{model.currentStore != null &amp;&amp; model.emptyState == null }"
                 />
 
             <androidx.recyclerview.widget.RecyclerView

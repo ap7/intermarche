@@ -624,7 +624,7 @@
     <string name="signup_pro_field_gender">Civilité</string>
     <string name="signup_pro_field_lastname">Nom</string>
     <string name="signup_pro_field_locality">Ville</string>
-    <string name="signup_pro_field_phone">Téléphone (de préférence portable)</string>
+    <string name="signup_pro_field_phone">Numéro de téléphone</string>
     <string name="signup_pro_field_postcode">Code Postal</string>
     <string name="signup_pro_field_siren">Siren</string>
     <string name="signup_pro_field_sublocality">Lieu-dit ou boîte postale</string>
@@ -821,7 +821,7 @@
     <string name="account_profile_lastname">Nom</string>
     <string name="account_profile_firstname">Prénom</string>
     <string name="account_profile_phone">Numéro de téléphone fixe</string>
-    <string name="account_profile_cell_phone">Numéro de mobile</string>
+    <string name="account_profile_cell_phone">Numéro de téléphone mobile</string>
     <string name="account_profile_gender">Civilité</string>
     <string name="account_profile_birthdate">Date de naissance</string>
     <string name="account_profile_error_field_phones">"L'un des deux numéros de téléphone est obligatoire"</string>

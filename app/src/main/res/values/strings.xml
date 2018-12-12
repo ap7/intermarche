@@ -2,6 +2,7 @@
            tools:locale="fr">
 
     <!-- General -->
+    <string name="app_name">Intermarché</string>
     <string name="apply">Appliquer</string>
     <string name="add">Ajouter</string>
     <string name="cancel">Annuler</string>

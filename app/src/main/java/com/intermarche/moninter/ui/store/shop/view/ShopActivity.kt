@@ -8,10 +8,13 @@ import androidx.viewpager.widget.ViewPager
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
+import com.intermarche.moninter.data.network.ServiceNotFoundException
+import com.intermarche.moninter.databinding.ProductShopActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.store.shop.isPromotionsById
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.asError
@@ -20,6 +23,7 @@ import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
+import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
@@ -61,6 +65,8 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
 
     @Inject override lateinit var tagManager: TagManager
     @Inject lateinit var viewModel: ShopViewModel
+    private val binding by bind<ProductShopActivityBinding>(R.id.product_shop_activity)
+    var emptyStateViewModel: EmptyStateViewModel? = null
     private val viewManager by unsafeLazy { ShopViewManager(rootView, supportFragmentManager, tagManager) }
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
     private val searchView by lazy {
@@ -97,6 +103,7 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
         injector.appComponent().inject(this)
         shopId = intent.extras.getString(ARG_SHOP_ID)
         shopImageUrl = intent.extras.getString(ARG_SHOP_IMAGE_URL)
+
         when {
             isPromotionsById(shopId) -> {
                 shopImageView.setImageResource(R.drawable.bg_shop_promotion)
@@ -124,12 +131,24 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
                             viewManager.setShop(shop)
                             title = shop.title
                         }
-                        state.error -> displaySnackbar(messageResId = state.asError().throwable.toCommonErrorStringRes(),
-                                                       actionResId = R.string.retry,
-                                                       duration = Snackbar.LENGTH_INDEFINITE,
-                                                       snackbarType = SnackbarType.ERROR,
-                                                       view = viewPager,
-                                                       action = { viewModel.retry() })
+                        state.error -> {
+                            if (state.asError().throwable is ServiceNotFoundException) {
+                                emptyStateViewModel = EmptyStateViewModel(imageRes = R.drawable.img_no_product,
+                                                                          titleRes = R.string.shop_no_product)
+                                binding.emptyStateViewModel = emptyStateViewModel
+
+                            } else {
+                                emptyStateViewModel = null
+                                displaySnackbar(messageResId = state.asError().throwable.toCommonErrorStringRes(),
+                                                actionResId = R.string.retry,
+                                                duration = Snackbar.LENGTH_INDEFINITE,
+                                                snackbarType = SnackbarType.ERROR,
+                                                view = viewPager,
+                                                action = { viewModel.retry() })
+                            }
+
+
+                        }
                     }
                 }
 

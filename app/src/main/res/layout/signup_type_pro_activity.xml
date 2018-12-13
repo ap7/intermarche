@@ -326,9 +326,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@color/light_grey"
-                android:layout_marginEnd="@dimen/form_horizontal_margin"
-                android:layout_marginStart="@dimen/form_horizontal_margin"
-                android:layout_marginTop="@dimen/value_24dp"
+                android:paddingEnd="@dimen/form_horizontal_margin"
+                android:paddingStart="@dimen/form_horizontal_margin"
+                android:paddingTop="@dimen/value_24dp"
                 app:label="@string/signup_pro_optin_email"/>
 
 
@@ -337,9 +337,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@color/light_grey"
-                android:layout_marginEnd="@dimen/form_horizontal_margin"
-                android:layout_marginStart="@dimen/form_horizontal_margin"
-                android:layout_marginTop="@dimen/value_24dp"
+                android:paddingEnd="@dimen/form_horizontal_margin"
+                android:paddingStart="@dimen/form_horizontal_margin"
+                android:paddingTop="@dimen/value_24dp"
                 app:label="@string/signup_pro_optin_sms"/>
 
             <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
@@ -347,9 +347,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@color/light_grey"
-                android:layout_marginEnd="@dimen/form_horizontal_margin"
-                android:layout_marginStart="@dimen/form_horizontal_margin"
-                android:layout_marginTop="@dimen/value_24dp"
+                android:paddingEnd="@dimen/form_horizontal_margin"
+                android:paddingStart="@dimen/form_horizontal_margin"
+                android:paddingTop="@dimen/value_24dp"
                 app:label="@string/signup_pro_optin_mail"/>
 
             <TextView
@@ -368,9 +368,9 @@
                 android:layout_height="wrap_content"
                 android:background="@color/light_grey"
                 android:gravity="end"
-                android:layout_marginEnd="@dimen/form_horizontal_margin"
-                android:layout_marginStart="@dimen/form_horizontal_margin"
-                android:layout_marginTop="@dimen/value_24dp"
+                android:paddingEnd="@dimen/form_horizontal_margin"
+                android:paddingStart="@dimen/form_horizontal_margin"
+                android:paddingTop="@dimen/value_24dp"
                 app:isRequired="true"/>
 
             <com.intermarche.moninter.ui.widget.LoadingButton

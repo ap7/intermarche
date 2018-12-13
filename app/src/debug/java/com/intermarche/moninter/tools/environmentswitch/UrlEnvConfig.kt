@@ -3,6 +3,7 @@ package com.intermarche.moninter.tools.environmentswitch
 class UrlEnvConfig private constructor(
         val signInApiBaseUrl: String,
         val accountApiBaseUrl: String,
+        val newsletterApiBaseUrl: String,
         val geolocationApiBaseUrl: String,
         val loyaltyApiBaseUrl: String,
         val storeApiBaseUrl: String,
@@ -25,6 +26,7 @@ class UrlEnvConfig private constructor(
 
     companion object {
         val QA = wsConfig(baseUrl = "https://qa-api-red.mousquetaires.com",
+                          newsletterEnv = "/gestiondecompte/ReferentielClient/env/10/v1/",
                           appVersionApiBaseUrl = "https://qa-api-red.mousquetaires.com/mobileversions/develop/",
                           appProspectusApiBaseUrl = "https://intermarche.webalogues.fr/",
                           itmConnectDiscoveryUrl = "https://uat-itmconnect.mousquetaires.com/auth/realms/red-mobile/.well-known/openid-configuration",
@@ -36,6 +38,7 @@ class UrlEnvConfig private constructor(
         )
 
         val INTEG = wsConfig(baseUrl = "https://int-api-red.mousquetaires.com",
+                             newsletterEnv = "/gestiondecompte/ReferentielClient/env/8/v1/",
                              appVersionApiBaseUrl = "https://qa-api-red.mousquetaires.com/mobileversions/develop/",
                              appProspectusApiBaseUrl = "https://intermarche.webalogues.fr/",
                              itmConnectDiscoveryUrl = "https://int2-itmconnect.mousquetaires.com/auth/realms/red-mobile/.well-known/openid-configuration",
@@ -46,6 +49,7 @@ class UrlEnvConfig private constructor(
                              catalinaKey = "1320686422602744")
 
         val PREPROD = wsConfig(baseUrl = "https://pp-api-red.mousquetaires.com",
+                               newsletterEnv = "/gestiondecompte/ReferentielClient/env/postprod/v1/",
                                appVersionApiBaseUrl = "https://pp-api-red.mousquetaires.com/mobileversions/",
                                appProspectusApiBaseUrl = "https://intermarche.webalogues.fr/",
                                itmConnectDiscoveryUrl = "https://ppr-itmconnect.mousquetaires.com/auth/realms/red-mobile-postprod/.well-known/openid-configuration",
@@ -56,6 +60,7 @@ class UrlEnvConfig private constructor(
                                catalinaKey = "1320686422602744")
 
         val PROD = wsConfig(baseUrl = "https://api-red.mousquetaires.com",
+                            newsletterEnv = "/gestiondecompte/ReferentielClient/v1/",
                             appVersionApiBaseUrl = "https://api-red.mousquetaires.com/mobileversions/",
                             appProspectusApiBaseUrl = "https://intermarche.webalogues.fr/",
                             itmConnectDiscoveryUrl = "https://itmconnect.mousquetaires.com/auth/realms/red-mobile/.well-known/openid-configuration",
@@ -73,24 +78,26 @@ class UrlEnvConfig private constructor(
                              loyaltyAdvantagesUrl: String,
                              termsOfServiceUrl: String,
                              catalinaUrl: String,
-                             catalinaKey: String) = UrlEnvConfig(signInApiBaseUrl = baseUrl,
-                                                                 accountApiBaseUrl = baseUrl,
-                                                                 geolocationApiBaseUrl = baseUrl,
-                                                                 loyaltyApiBaseUrl = baseUrl + loyaltyBasePath,
-                                                                 storeApiBaseUrl = baseUrl,
-                                                                 productApiBaseUrl = baseUrl,
-                                                                 productCategoryApiBaseUrl = baseUrl,
-                                                                 checkoutApiBaseUrl = baseUrl,
-                                                                 shoppingCartApiBaseUrl = baseUrl,
-                                                                 ordersPlacedApiBaseUrl = baseUrl,
-                                                                 animationsApiBaseUrl = baseUrl,
-                                                                 appVersionApiBaseUrl = appVersionApiBaseUrl,
-                                                                 appProspectusApiBaseUrl = appProspectusApiBaseUrl,
-                                                                 itmConnectDiscoveryUrl = itmConnectDiscoveryUrl,
-                                                                 loyaltyAdvantagesUrl = loyaltyAdvantagesUrl,
-                                                                 termsOfServiceUrl = termsOfServiceUrl,
-                                                                 couponApiBaseUrl = baseUrl,
-                                                                 catalinaBaseUrl = catalinaUrl,
-                                                                 catalinaKey = catalinaKey)
+                             catalinaKey: String,
+                             newsletterEnv: String) = UrlEnvConfig(signInApiBaseUrl = baseUrl,
+                                                                   accountApiBaseUrl = baseUrl,
+                                                                   newsletterApiBaseUrl = baseUrl + newsletterEnv,
+                                                                   geolocationApiBaseUrl = baseUrl,
+                                                                   loyaltyApiBaseUrl = baseUrl + loyaltyBasePath,
+                                                                   storeApiBaseUrl = baseUrl,
+                                                                   productApiBaseUrl = baseUrl,
+                                                                   productCategoryApiBaseUrl = baseUrl,
+                                                                   checkoutApiBaseUrl = baseUrl,
+                                                                   shoppingCartApiBaseUrl = baseUrl,
+                                                                   ordersPlacedApiBaseUrl = baseUrl,
+                                                                   animationsApiBaseUrl = baseUrl,
+                                                                   appVersionApiBaseUrl = appVersionApiBaseUrl,
+                                                                   appProspectusApiBaseUrl = appProspectusApiBaseUrl,
+                                                                   itmConnectDiscoveryUrl = itmConnectDiscoveryUrl,
+                                                                   loyaltyAdvantagesUrl = loyaltyAdvantagesUrl,
+                                                                   termsOfServiceUrl = termsOfServiceUrl,
+                                                                   couponApiBaseUrl = baseUrl,
+                                                                   catalinaBaseUrl = catalinaUrl,
+                                                                   catalinaKey = catalinaKey)
     }
 }

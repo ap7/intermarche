@@ -42,6 +42,7 @@ import com.intermarche.moninter.data.network.account.NetworkSyncAccountService
 import com.intermarche.moninter.data.network.account.newsletter.LocalNewsletterOptionsStorage
 import com.intermarche.moninter.data.network.account.newsletter.NetworkNewsletterService
 import com.intermarche.moninter.data.network.account.newsletter.NewsletterApi
+import com.intermarche.moninter.data.network.account.newsletter.NewsletterPostApi
 import com.intermarche.moninter.data.network.cart.ShoppingCartApi
 import com.intermarche.moninter.data.network.checkout.CheckoutApi
 import com.intermarche.moninter.data.network.checkout.NetworkDeliveryMethodsRepository
@@ -101,7 +102,6 @@ import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus
-import com.intermarche.moninter.domain.store.prospectus.ProspectusProduct
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProducts
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.store.shop.HomeShops
@@ -152,8 +152,8 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideUserSession(onlinePreferences: OnlinePreferences, authStateManager: AuthStateManager, shoppingCartSyncer: ShoppingCartSyncer): UserSession {
-        return ItmUserSession(onlinePreferences, authStateManager, shoppingCartSyncer)
+    fun provideUserSession(onlinePreferences: OnlinePreferences, authStateManager: AuthStateManager, newsletterOptionsStorage: LocalNewsletterOptionsStorage, shoppingCartSyncer: ShoppingCartSyncer): UserSession {
+        return ItmUserSession(onlinePreferences, authStateManager, newsletterOptionsStorage, shoppingCartSyncer)
     }
 
     @Provides
@@ -261,7 +261,7 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideProspectusProductList(gson: Gson, diskLruCache: DiskLruCache) : Cache<ProspectusProducts> {
+    fun provideProspectusProductList(gson: Gson, diskLruCache: DiskLruCache): Cache<ProspectusProducts> {
         return LRUPersistentCache(gson, ProspectusProducts::class.java, diskLruCache, TTL.expiringTomorrow())
     }
 
@@ -419,8 +419,8 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideNewsletterService(onlinePreferences: OnlinePreferences, newsletterApi: NewsletterApi, localStorage: LocalNewsletterOptionsStorage): NewsletterService {
-        return NetworkNewsletterService(onlinePreferences, newsletterApi, localStorage)
+    fun provideNewsletterService(onlinePreferences: OnlinePreferences, newsletterApi: NewsletterApi, newsletterPostApi: NewsletterPostApi, localStorage: LocalNewsletterOptionsStorage): NewsletterService {
+        return NetworkNewsletterService(onlinePreferences, newsletterApi, newsletterPostApi, localStorage)
     }
 
 

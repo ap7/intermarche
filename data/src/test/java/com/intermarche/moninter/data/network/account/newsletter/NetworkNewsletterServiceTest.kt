@@ -25,9 +25,10 @@ class NetworkNewsletterServiceTest {
     @Mock private lateinit var onlinePreferences: OnlinePreferences
     @Mock private lateinit var localStorage: LocalNewsletterOptionsStorage
     @Mock private lateinit var newsletterApi: NewsletterApi
+    @Mock private lateinit var newsletterPostApi: NewsletterPostApi
 
     private val service by lazy {
-        NetworkNewsletterService(onlinePreferences, newsletterApi, localStorage)
+        NetworkNewsletterService(onlinePreferences, newsletterApi, newsletterPostApi, localStorage)
     }
 
 
@@ -114,7 +115,7 @@ class NetworkNewsletterServiceTest {
     fun should_post_values_to_server_when_local_storage_is_empty() {
         // Given
         given(onlinePreferences.getAuthProfile()).willReturn(authProfile)
-        given(newsletterApi.updateNewsletterOptions(eq("accountId"), any())).willReturn(Completable.complete())
+        given(newsletterPostApi.updateNewsletterOptions(eq("accountId"), any())).willReturn(Completable.complete())
         val options = NewsletterOptions(true, true, true)
 
         // When
@@ -122,7 +123,7 @@ class NetworkNewsletterServiceTest {
 
         // Then
         test.assertComplete()
-        verify(newsletterApi).updateNewsletterOptions(eq("accountId"), argThat { opt ->
+        verify(newsletterPostApi).updateNewsletterOptions(eq("accountId"), argThat { opt ->
             opt.subscriptions.any { it.optionCode == "1" && it.isActive == true }
                     && opt.subscriptions.any { it.optionCode == "10" && it.isActive == true }
                     && opt.subscriptions.any { it.optionCode == "3" && it.isActive == true }
@@ -135,7 +136,7 @@ class NetworkNewsletterServiceTest {
     fun should_not_write_to_local_storage_when_WS_failed() {
         // Given
         given(onlinePreferences.getAuthProfile()).willReturn(authProfile)
-        given(newsletterApi.updateNewsletterOptions(eq("accountId"), any())).willReturn(Completable.error(RuntimeException("Test error")))
+        given(newsletterPostApi.updateNewsletterOptions(eq("accountId"), any())).willReturn(Completable.error(RuntimeException("Test error")))
         val options = NewsletterOptions(true, true, true)
 
         // When
@@ -156,7 +157,7 @@ class NetworkNewsletterServiceTest {
         val test = service.updateNewsletterIfNecessary(options).test()
 
         // Then
-        verifyZeroInteractions(newsletterApi)
+        verifyZeroInteractions(newsletterPostApi)
         test.assertComplete()
                 .assertNoErrors()
     }

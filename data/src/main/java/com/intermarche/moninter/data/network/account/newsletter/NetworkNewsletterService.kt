@@ -9,6 +9,7 @@ import timber.log.Timber
 
 class NetworkNewsletterService(private val onlinePreferences: OnlinePreferences,
                                private val newsletterApi: NewsletterApi,
+                               private val newsletterPostApi: NewsletterPostApi,
                                private val localStorage: LocalNewsletterOptionsStorage) : NewsletterService {
 
     override fun getNewsletterOptions(force: Boolean): Single<NewsletterOptions> {
@@ -34,7 +35,7 @@ class NetworkNewsletterService(private val onlinePreferences: OnlinePreferences,
         val authProfile = onlinePreferences.getAuthProfile()
                 ?: return Completable.error(IllegalStateException("An auth profile should be present at that point !"))
 
-        return newsletterApi.updateNewsletterOptions(authProfile.accountId, options.toJson())
+        return newsletterPostApi.updateNewsletterOptions(authProfile.accountId, options.toJson())
                 .doOnComplete { localStorage.localOptions = options }
     }
 }

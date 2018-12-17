@@ -6,7 +6,14 @@
 
     <data>
 
-        <variable name="emptyStateViewModel" type="com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel"/>
+        <variable
+            name="emptyStateViewModel"
+            type="com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel"/>
+
+        <variable
+            name="isGlobalLoading"
+            type="Boolean"/>
+
     </data>
 
     <androidx.coordinatorlayout.widget.CoordinatorLayout
@@ -32,11 +39,9 @@
                 app:titleEnabled="false">
 
                 <ImageView
-
                     android:id="@+id/shop_image"
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/value_200dp"
-                    android:layout_marginBottom="@dimen/min_touch"
                     android:layout_marginTop="@dimen/value_56dp"
                     android:foreground="@color/transparent_white"
                     android:importantForAccessibility="no"
@@ -51,7 +56,6 @@
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/toolbar_shopping_cart_summary_height"
                     android:layout_gravity="top"
-                    android:layout_marginBottom="@dimen/min_touch"
                     android:background="@color/white"
                     android:elevation="0dp"
                     app:layout_collapseMode="pin">
@@ -68,33 +72,44 @@
                     </LinearLayout>
 
                 </androidx.appcompat.widget.Toolbar>
-
-                <!-- Tab Bar -->
-                <com.google.android.material.tabs.TabLayout
-                    android:id="@+id/families_tabs"
-                    style="@style/AppTheme.TabLayout"
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/min_touch"
-                    android:layout_gravity="bottom"
-                    android:background="@color/white"
-                    android:visibility="visible"
-                    app:tabGravity="center"
-                    app:tabMode="scrollable"/>
-
-
             </com.google.android.material.appbar.CollapsingToolbarLayout>
 
         </com.google.android.material.appbar.AppBarLayout>
 
         <!-- PAGER -->
-        <androidx.viewpager.widget.ViewPager
-            android:id="@+id/families_pager"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:nestedScrollingEnabled="true"
-            app:layout_behavior="@string/appbar_scrolling_view_behavior"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/families_app_bar"/>
+            android:orientation="vertical"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior">
+            <!-- Tab Bar -->
+            <com.google.android.material.tabs.TabLayout
+                android:id="@+id/families_tabs"
+                style="@style/AppTheme.TabLayout"
+                visible="@{emptyStateViewModel == null &amp;&amp; !isGlobalLoading}"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/min_touch"
+                android:layout_gravity="bottom"
+                android:background="@color/white"
+                android:visibility="visible"
+                app:tabGravity="center"
+                app:tabMode="scrollable"
+                android:elevation="@dimen/value_8dp"/>
+
+            <me.zhanghai.android.materialprogressbar.MaterialProgressBar
+                style="@style/AppTheme.Progress.Horizontal"
+                visible="@{isGlobalLoading}"
+                android:indeterminate="true"/>
+
+            <androidx.viewpager.widget.ViewPager
+                android:id="@+id/families_pager"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:nestedScrollingEnabled="true"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/families_app_bar"/>
+        </LinearLayout>
 
         <include
             layout="@layout/commons_empty_state"

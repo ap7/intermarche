@@ -5,7 +5,6 @@ import android.os.Bundle
 import android.view.View
 import android.widget.ImageView
 import androidx.viewpager.widget.ViewPager
-import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.data.network.ServiceNotFoundException
@@ -23,6 +22,7 @@ import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
+import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.shared.views.loadUrl
@@ -34,9 +34,7 @@ import com.intermarche.moninter.ui.shared.views.product.sort.SortOrderDrawerMana
 import com.intermarche.moninter.ui.store.shop.ShopViewModel
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
-import com.intermarche.moninter.utils.SnackbarType
 import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -66,7 +64,6 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
     @Inject override lateinit var tagManager: TagManager
     @Inject lateinit var viewModel: ShopViewModel
     private val binding by bind<ProductShopActivityBinding>(R.id.product_shop_activity)
-    var emptyStateViewModel: EmptyStateViewModel? = null
     private val viewManager by unsafeLazy { ShopViewManager(rootView, supportFragmentManager, tagManager) }
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
     private val searchView by lazy {
@@ -130,25 +127,34 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
                         state.success -> state.asSuccess().data.let { shop ->
                             viewManager.setShop(shop)
                             title = shop.title
+                            binding.emptyStateViewModel = null
+                            binding.isGlobalLoading = false
                         }
                         state.error -> {
-                            if (state.asError().throwable is ServiceNotFoundException) {
-                                emptyStateViewModel = EmptyStateViewModel(imageRes = R.drawable.img_no_product,
-                                                                          titleRes = R.string.shop_no_product)
-                                binding.emptyStateViewModel = emptyStateViewModel
-
-                            } else {
-                                emptyStateViewModel = null
-                                displaySnackbar(messageResId = state.asError().throwable.toCommonErrorStringRes(),
-                                                actionResId = R.string.retry,
-                                                duration = Snackbar.LENGTH_INDEFINITE,
-                                                snackbarType = SnackbarType.ERROR,
-                                                view = viewPager,
-                                                action = { viewModel.retry() })
-                            }
-
-
+                            val error = state.asError()
+                            val emptyStateViewModel =
+                                    if (error.throwable is ServiceNotFoundException) {
+                                        EmptyStateViewModel(imageRes = R.drawable.img_no_product,
+                                                            titleRes = R.string.shop_no_product)
+                                    } else {
+                                        EmptyStateViewModel(
+                                                titleRes = error.throwable.toCommonErrorStringRes(),
+                                                actions = listOf(
+                                                        ActionViewModel(
+                                                                actionRes = R.string.retry,
+                                                                onClick = { viewModel.retry() }
+                                                        )
+                                                )
+                                        )
+                                    }
+                            binding.emptyStateViewModel = emptyStateViewModel
+                            binding.isGlobalLoading = false
                         }
+                        else -> {
+                            binding.emptyStateViewModel = null
+                            binding.isGlobalLoading = true
+                        }
+
                     }
                 }
 

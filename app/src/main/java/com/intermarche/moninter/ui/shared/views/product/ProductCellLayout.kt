@@ -311,6 +311,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             }
         } else {
             unavailableProductTextView.visibility = VISIBLE
+            unavailableProductTextView.text = context.getString(R.string.search_product_unavailable)
             this@ProductCellLayout.isEnabled = false
             descriptionTextView.setTextColor(context.getColorCompat(R.color.text_light))
             conditioningTextView.setTextColor(context.getColorCompat(R.color.text_light))
@@ -320,7 +321,6 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             shoppingCartView.isEnabled = false
             quantityTextView.isEnabled = false
             this.setOnClickListener(null)
-            unavailableProductTextView.text = context.getString(R.string.search_product_unavailable)
         }
     }
 

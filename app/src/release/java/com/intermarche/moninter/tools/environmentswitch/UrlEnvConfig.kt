@@ -3,6 +3,7 @@ package com.intermarche.moninter.tools.environmentswitch
 class UrlEnvConfig private constructor(
         val signInApiBaseUrl: String,
         val accountApiBaseUrl: String,
+        val newsletterApiBaseUrl: String,
         val geolocationApiBaseUrl: String,
         val loyaltyApiBaseUrl: String,
         val storeApiBaseUrl: String,
@@ -32,7 +33,8 @@ class UrlEnvConfig private constructor(
                                      termsOfServiceUrl = "",
                                      loyaltyBasePath = "",
                                      catalinaKey = "",
-                                     catalinaUrl = "")
+                                     catalinaUrl = "",
+                                     newsletterEnv = "")
 
         val QA = EMPTY
 
@@ -45,6 +47,7 @@ class UrlEnvConfig private constructor(
         val POSTPREPROD = EMPTY
 
         val PROD = wsConfig(baseUrl = "https://api-red.mousquetaires.com",
+                            newsletterEnv = "/gestiondecompte/ReferentielClient/v1/",
                             appVersionApiBaseUrl = "https://api-red.mousquetaires.com/mobileversions/",
                             appProspectusApiBaseUrl = "https://intermarche.webalogues.fr/",
                             itmConnectDiscoveryUrl = "https://itmconnect.mousquetaires.com/auth/realms/red-mobile/.well-known/openid-configuration",
@@ -63,24 +66,26 @@ class UrlEnvConfig private constructor(
                              loyaltyAdvantagesUrl: String,
                              termsOfServiceUrl: String,
                              catalinaUrl: String,
-                             catalinaKey: String) = UrlEnvConfig(signInApiBaseUrl = baseUrl,
-                                                                 accountApiBaseUrl = baseUrl,
-                                                                 geolocationApiBaseUrl = baseUrl,
-                                                                 loyaltyApiBaseUrl = baseUrl + loyaltyBasePath,
-                                                                 storeApiBaseUrl = baseUrl,
-                                                                 productApiBaseUrl = baseUrl,
-                                                                 productCategoryApiBaseUrl = baseUrl,
-                                                                 checkoutApiBaseUrl = baseUrl,
-                                                                 shoppingCartApiBaseUrl = baseUrl,
-                                                                 ordersPlacedApiBaseUrl = baseUrl,
-                                                                 animationsApiBaseUrl = baseUrl,
-                                                                 appVersionApiBaseUrl = appVersionApiBaseUrl,
-                                                                 appProspectusApiBaseUrl = appProspectusApiBaseUrl,
-                                                                 itmConnectDiscoveryUrl = itmConnectDiscoveryUrl,
-                                                                 loyaltyAdvantagesUrl = loyaltyAdvantagesUrl,
-                                                                 termsOfServiceUrl = termsOfServiceUrl,
-                                                                 couponApiBaseUrl = baseUrl,
-                                                                 catalinaBaseUrl = catalinaUrl,
-                                                                 catalinaKey = catalinaKey)
+                             catalinaKey: String,
+                             newsletterEnv: String) = UrlEnvConfig(signInApiBaseUrl = baseUrl,
+                                                                   accountApiBaseUrl = baseUrl,
+                                                                   newsletterApiBaseUrl = baseUrl + newsletterEnv,
+                                                                   geolocationApiBaseUrl = baseUrl,
+                                                                   loyaltyApiBaseUrl = baseUrl + loyaltyBasePath,
+                                                                   storeApiBaseUrl = baseUrl,
+                                                                   productApiBaseUrl = baseUrl,
+                                                                   productCategoryApiBaseUrl = baseUrl,
+                                                                   checkoutApiBaseUrl = baseUrl,
+                                                                   shoppingCartApiBaseUrl = baseUrl,
+                                                                   ordersPlacedApiBaseUrl = baseUrl,
+                                                                   animationsApiBaseUrl = baseUrl,
+                                                                   appVersionApiBaseUrl = appVersionApiBaseUrl,
+                                                                   appProspectusApiBaseUrl = appProspectusApiBaseUrl,
+                                                                   itmConnectDiscoveryUrl = itmConnectDiscoveryUrl,
+                                                                   loyaltyAdvantagesUrl = loyaltyAdvantagesUrl,
+                                                                   termsOfServiceUrl = termsOfServiceUrl,
+                                                                   couponApiBaseUrl = baseUrl,
+                                                                   catalinaBaseUrl = catalinaUrl,
+                                                                   catalinaKey = catalinaKey)
     }
 }

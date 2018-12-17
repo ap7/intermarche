@@ -65,7 +65,7 @@ class UpdateProfileInteractor(private val accountService: AccountService, privat
                  lastName: String,
                  phone: String?,
                  cellPhone: String?,
-                 birthDate: LocalDate,
+                 birthDate: LocalDate?,
                  companyName: String?,
                  siren: String?,
                  removeLoyaltyOnConflict: Boolean = false): Completable {

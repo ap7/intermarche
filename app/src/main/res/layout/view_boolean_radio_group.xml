@@ -16,16 +16,17 @@
         <TextView
             android:id="@+id/title"
             android:layout_width="0dp"
-            android:layout_weight="5"
+            android:layout_weight="5.5"
             android:layout_height="wrap_content"
             tools:text="Description de l'option à saisir : "
+            android:maxLines="2"
             android:layout_marginBottom="@dimen/value_4dp"/>
 
         <RadioButton
             android:id="@+id/yes"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="3"
+            android:layout_weight="2.2"
             android:text="@string/yes"
             />
 
@@ -33,7 +34,7 @@
             android:id="@+id/no"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="3"
+            android:layout_weight="2.2"
             android:text="@string/no"
             />
     </RadioGroup>

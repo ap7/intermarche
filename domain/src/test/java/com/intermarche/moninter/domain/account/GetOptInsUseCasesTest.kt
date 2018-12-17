@@ -13,7 +13,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.junit.MockitoJUnitRunner
-import java.lang.RuntimeException
 
 @RunWith(MockitoJUnitRunner::class)
 class GetOptInsUseCasesTest {
@@ -31,7 +30,10 @@ class GetOptInsUseCasesTest {
     fun should_combine_optins_from_account_and_newsletter_when_exists() {
         // Given
         val account = Data.partAccount.copy(optins = Optins(true, true, true, true))
-        val newsletterOptions = NewsletterOptions(true, true, true)
+        val driveInfo = NewsletterOption("driveInfo", true)
+        val promo = NewsletterOption("promo", true)
+        val voucher = NewsletterOption("voucher", true)
+        val newsletterOptions = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher)
         given(newsletterService.getNewsletterOptions(eq(false))).willReturn(Single.just(newsletterOptions))
         given(userPreferences.getAccount()).willReturn(account)
 
@@ -53,7 +55,10 @@ class GetOptInsUseCasesTest {
     fun should_create_empty_optins_when_account_has_none() {
         // Given
         val account = Data.partAccount.copy(optins = null)
-        val newsletterOptions = NewsletterOptions(true, true, true)
+        val driveInfo = NewsletterOption("driveInfo", true)
+        val promo = NewsletterOption("promo", true)
+        val voucher = NewsletterOption("voucher", true)
+        val newsletterOptions = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher)
         given(newsletterService.getNewsletterOptions(eq(false))).willReturn(Single.just(newsletterOptions))
         given(userPreferences.getAccount()).willReturn(account)
 
@@ -77,7 +82,10 @@ class GetOptInsUseCasesTest {
     fun should_get_data_from_accountService_and_force_newsletter_when_force_is_set() {
         // Given
         val account = Data.partAccount.copy(optins = Optins(true, true, true, true))
-        val newsletterOptions = NewsletterOptions(true, true, true)
+        val driveInfo = NewsletterOption("driveInfo", true)
+        val promo = NewsletterOption("promo", true)
+        val voucher = NewsletterOption("voucher", true)
+        val newsletterOptions = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher)
         given(userPreferences.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
         given(newsletterService.getNewsletterOptions(eq(true))).willReturn(Single.just(newsletterOptions))
         given(accountService.fetchAccount(eq("accountId"))).willReturn(Single.just(account))

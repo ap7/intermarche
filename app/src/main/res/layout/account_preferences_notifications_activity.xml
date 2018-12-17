@@ -27,9 +27,9 @@
         </com.google.android.material.appbar.AppBarLayout>
 
         <androidx.core.widget.NestedScrollView
+            visible="@{model.error == null}"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            visible="@{model.error == null}"
             app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
             <!-- Optins -->
@@ -62,12 +62,12 @@
                         />
 
                     <TextView
+                        style="@style/AppTheme.TextAppearance.Warning"
+                        visible="@{model.form.notificationWarning}"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        style="@style/AppTheme.TextAppearance.Warning"
-                        android:text="@string/account_preferences_warning_system_notifications_disabled"
-                        visible="@{model.form.notificationWarning}"
-                        android:onClick="@{() -> model.goToSystemPreferences()}"/>
+                        android:onClick="@{() -> model.goToSystemPreferences()}"
+                        android:text="@string/account_preferences_warning_system_notifications_disabled"/>
                 </LinearLayout>
 
                 <!-- Optins -->
@@ -148,7 +148,9 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/value_16dp"
-                        app:label="@string/full_form_optin_email_drive_news"/>
+                        label="@{model.form.optinDriveInfoTitle}"
+                        app:label="@string/full_form_optin_email_drive_news"
+                        />
 
 
                     <!-- Newsletter : promos -->
@@ -159,17 +161,21 @@
                         value="@={model.form.optinPromo}"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        app:label="@string/full_form_optin_email_promo"/>
+                        label="@{model.form.optinPromoTitle}"
+                        app:label="@string/full_form_optin_email_promo"
+                        />
 
 
                     <!-- Newsletter : vouchers -->
                     <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
                         style="@style/AppTheme.BooleanRadioGroup.Subgroup"
                         enabled="@{model.form.optinEmail == true}"
-                        value="@={model.form.optinVouchers}"
+                        value="@={model.form.optinFid}"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        app:label="@string/full_form_optin_email_voucher"/>
+                        label="@{model.form.optinFidTitle}"
+                        app:label="@string/full_form_optin_email_voucher"
+                        />
                 </LinearLayout>
 
                 <LinearLayout

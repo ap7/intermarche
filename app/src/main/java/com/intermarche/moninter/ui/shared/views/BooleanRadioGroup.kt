@@ -12,6 +12,7 @@ import androidx.databinding.InverseBindingListener
 import androidx.databinding.InverseBindingMethod
 import androidx.databinding.InverseBindingMethods
 import com.intermarche.moninter.R
+import com.intermarche.moninter.R.styleable
 import com.intermarche.moninter.ui.shared.views.form.Field
 import com.intermarche.moninter.ui.shared.views.form.Field.DelegatedField
 import com.intermarche.moninter.ui.shared.views.form.FormInputValidator
@@ -23,7 +24,10 @@ import kotlinx.android.synthetic.main.view_boolean_radio_group.view.error as err
 import kotlinx.android.synthetic.main.view_boolean_radio_group.view.title as titleView
 
 
-@BindingMethods(BindingMethod(type = BooleanRadioGroup::class, attribute = "value", method = "setValue"))
+@BindingMethods(
+        BindingMethod(type = BooleanRadioGroup::class, attribute = "value", method = "setValue"),
+        BindingMethod(type = BooleanRadioGroup::class, attribute = "label", method = "setLabel")
+)
 @InverseBindingMethods(InverseBindingMethod(type = BooleanRadioGroup::class, attribute = "value", method = "getValue"))
 class BooleanRadioGroup @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0) : LinearLayout(context, attrs, defStyleAttr), FormInputValidator {
 
@@ -36,13 +40,8 @@ class BooleanRadioGroup @JvmOverloads constructor(context: Context, attrs: Attri
         attrs?.let {
             val attributes = context.obtainStyledAttributes(it, R.styleable.BooleanRadioGroup)
 
-            val label = attributes.getString(R.styleable.BooleanRadioGroup_label)
-            if (label.isNullOrBlank()) {
-                titleView.hide()
-            } else {
-                titleView.show()
-                titleView.text = label
-            }
+            label = attributes.getString(styleable.BooleanRadioGroup_label)
+
             val titleTextAppearance = attributes.getResourceId(R.styleable.BooleanRadioGroup_titleTextAppearance, -1)
             if (titleTextAppearance != -1) {
                 TextViewCompat.setTextAppearance(titleView, titleTextAppearance)
@@ -61,6 +60,17 @@ class BooleanRadioGroup @JvmOverloads constructor(context: Context, attrs: Attri
             listeners.forEach { it(currentValue) }
         }
     }
+
+    var label: String? = null
+        set(value) {
+            field = value
+            if (value.isNullOrBlank()) {
+                titleView.hide()
+            } else {
+                titleView.show()
+                titleView.text = value
+            }
+        }
 
     var value: Boolean?
         get() =

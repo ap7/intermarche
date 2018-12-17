@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network.account.newsletter
 
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.account.NewsletterOption
 import com.intermarche.moninter.domain.account.NewsletterOptions
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.utils.any
@@ -54,7 +55,7 @@ class NetworkNewsletterServiceTest {
                     assertThat(it).isNotNull()
                     assertThat(it.driveInfo).isNull()
                     assertThat(it.promo).isNull()
-                    assertThat(it.voucher).isNull()
+                    assertThat(it.fid).isNull()
                 }
 
     }
@@ -62,7 +63,11 @@ class NetworkNewsletterServiceTest {
     @Test
     fun should_get_local_optins_when_force_is_false_and_value_exists() {
         // Given
-        given(localStorage.localOptions).willReturn(NewsletterOptions(true, true, true))
+        val driveInfo = NewsletterOption("driveInfo", true)
+        val promo = NewsletterOption("promo", true)
+        val fid = NewsletterOption("fid", true)
+        val options = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = fid)
+        given(localStorage.localOptions).willReturn(options)
 
         // When
         val test = service.getNewsletterOptions().test()
@@ -72,9 +77,9 @@ class NetworkNewsletterServiceTest {
                 .assertNoErrors()
                 .check(0) {
                     assertThat(it).isNotNull()
-                    assertThat(it.driveInfo).isTrue()
-                    assertThat(it.promo).isTrue()
-                    assertThat(it.voucher).isTrue()
+                    assertThat(it.driveInfo).isEqualTo(driveInfo)
+                    assertThat(it.promo).isEqualTo(promo)
+                    assertThat(it.fid).isEqualTo(fid)
                 }
     }
 
@@ -84,18 +89,21 @@ class NetworkNewsletterServiceTest {
         // Given
         given(onlinePreferences.getAuthProfile()).willReturn(authProfile)
         given(newsletterApi.getNewsletterOptions(eq("accountId"))).willReturn(Single.just(NewsletterOptionsJson(listOf(
-                NewsletterSubscriptionJson(false, "1"), // Actualités et promotions Intermarché
-                NewsletterSubscriptionJson(true, "3"), // Actualités et offres de votre Drive Intermarché
-                NewsletterSubscriptionJson(true, "9"), // Actualités de votre magasin
-                NewsletterSubscriptionJson(false, "10"),// Actualité Intermarché Shopping
-                NewsletterSubscriptionJson(false, "2")  // Actualités de la carte de Fidelité Intermarché
+                NewsletterSubscriptionJson(false, "promo", "1"), // Actualités et promotions Intermarché
+                NewsletterSubscriptionJson(true, "driveInfo", "3"), // Actualités et offres de votre Drive Intermarché
+                NewsletterSubscriptionJson(true, "code 9", "9"), // Actualités de votre magasin
+                NewsletterSubscriptionJson(false, "code 10", "10"),// Actualité Intermarché Shopping
+                NewsletterSubscriptionJson(false, "fid", "2")  // Actualités de la carte de Fidelité Intermarché
         ))))
 
         // When
         val test = service.getNewsletterOptions(force = true).test()
 
         // Then
-        val expected = NewsletterOptions(promo = false, driveInfo = true, voucher = false)
+        val driveInfo = NewsletterOption("driveInfo", true)
+        val promo = NewsletterOption("promo", false)
+        val voucher = NewsletterOption("fid", false)
+        val expected = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher)
 
         test.assertValueCount(1)
                 .assertNoErrors()
@@ -116,7 +124,10 @@ class NetworkNewsletterServiceTest {
         // Given
         given(onlinePreferences.getAuthProfile()).willReturn(authProfile)
         given(newsletterPostApi.updateNewsletterOptions(eq("accountId"), any())).willReturn(Completable.complete())
-        val options = NewsletterOptions(true, true, true)
+        val driveInfo = NewsletterOption("driveInfo", true)
+        val promo = NewsletterOption("promo", true)
+        val voucher = NewsletterOption("fid", true)
+        val options = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher)
 
         // When
         val test = service.updateNewsletterIfNecessary(options).test()
@@ -125,7 +136,7 @@ class NetworkNewsletterServiceTest {
         test.assertComplete()
         verify(newsletterPostApi).updateNewsletterOptions(eq("accountId"), argThat { opt ->
             opt.subscriptions.any { it.optionCode == "1" && it.isActive == true }
-                    && opt.subscriptions.any { it.optionCode == "10" && it.isActive == true }
+                    && opt.subscriptions.any { it.optionCode == "2" && it.isActive == true }
                     && opt.subscriptions.any { it.optionCode == "3" && it.isActive == true }
         })
 
@@ -137,8 +148,10 @@ class NetworkNewsletterServiceTest {
         // Given
         given(onlinePreferences.getAuthProfile()).willReturn(authProfile)
         given(newsletterPostApi.updateNewsletterOptions(eq("accountId"), any())).willReturn(Completable.error(RuntimeException("Test error")))
-        val options = NewsletterOptions(true, true, true)
-
+        val driveInfo = NewsletterOption("driveInfo", true)
+        val promo = NewsletterOption("promo", true)
+        val voucher = NewsletterOption("fid", true)
+        val options = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher)
         // When
         val test = service.updateNewsletterIfNecessary(options).test()
 
@@ -150,7 +163,10 @@ class NetworkNewsletterServiceTest {
     @Test
     fun should_not_write_to_WS_when_data_did_not_change() {
         // Given
-        val options = NewsletterOptions(true, true, true)
+        val driveInfo = NewsletterOption("driveInfo", true)
+        val promo = NewsletterOption("promo", true)
+        val voucher = NewsletterOption("fid", true)
+        val options = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher)
         given(localStorage.localOptions).willReturn(options)
 
         // When

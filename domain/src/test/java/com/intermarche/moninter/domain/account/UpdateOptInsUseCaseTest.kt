@@ -32,7 +32,12 @@ class UpdateOptInsUseCaseTest {
         // Given
         val optins = Optins(false, true, true, true)
         val account = Data.partAccount.copy(optins = optins)
-        val newsletterOptions = NewsletterOptions(true, true, true)
+
+        val driveInfo = NewsletterOption("driveInfo", true)
+        val promo = NewsletterOption("promo", true)
+        val voucher = NewsletterOption("voucher", true)
+        val newsletterOptions = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher)
+
         given(onlinePreferences.getAccount()).willReturn(account)
 
         // When
@@ -51,11 +56,14 @@ class UpdateOptInsUseCaseTest {
         // Given
         val optins = Optins(false, true, true, true)
         val account = Data.partAccount.copy(optins = optins)
-        val newsletterOptions = NewsletterOptions(true, true, true)
+        val driveInfo = NewsletterOption("driveInfo", true)
+        val promo = NewsletterOption("promo", true)
+        val voucher = NewsletterOption("voucher", true)
+        val newsletterOptions = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher)
         given(onlinePreferences.getAccount()).willReturn(account)
         given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
         val toUpdate = optins.copy(mail = false)
-        given(accountService.updateAccount(any(),  any())).willReturn(Completable.complete())
+        given(accountService.updateAccount(any(), any())).willReturn(Completable.complete())
 
         // When
         val test = useCase.set(OptinStatus(toUpdate, newsletterOptions)).test()
@@ -75,7 +83,10 @@ class UpdateOptInsUseCaseTest {
         // Given
         val optins = Optins(true, true, true, true)
         val account = Data.partAccount.copy(optins = optins)
-        val newsletterOptions = NewsletterOptions(true, true, true)
+        val driveInfo = NewsletterOption("driveInfo", true)
+        val promo = NewsletterOption("promo", true)
+        val voucher = NewsletterOption("voucher", true)
+        val newsletterOptions = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher)
         given(onlinePreferences.getAccount()).willReturn(account)
         given(newsletterService.updateNewsletterIfNecessary(any())).willReturn(Completable.complete())
 

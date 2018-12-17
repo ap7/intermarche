@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.account.management.preferences
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.domain.account.Account.Optins
 import com.intermarche.moninter.domain.account.GetOptInsUseCase
+import com.intermarche.moninter.domain.account.NewsletterOption
 import com.intermarche.moninter.domain.account.NewsletterOptions
 import com.intermarche.moninter.domain.account.NoMobilePhoneNumberException
 import com.intermarche.moninter.domain.account.OptinStatus
@@ -28,7 +29,7 @@ class NotificationsViewModelTest {
 
     private val updateUseCase: UpdateOptInsUseCase = mock()
     private val getUseCase: GetOptInsUseCase = mock()
-    private val notificationManager : MobileNotificationsManager = mock()
+    private val notificationManager: MobileNotificationsManager = mock()
 
     private val viewModel: NotificationsViewModel by lazy {
         NotificationsViewModel(getUseCase, updateUseCase, notificationManager)
@@ -43,9 +44,14 @@ class NotificationsViewModelTest {
     @Test
     fun should_be_loading_with_local_prefs_when_refresh_was_called() {
         // Given
+
+        val driveInfo = NewsletterOption("driveInfo", true)
+        val promo = NewsletterOption("promo", true)
+        val voucher = NewsletterOption("voucher", true)
+        val options = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher)
         given(getUseCase.get(any())).willReturn(Single.just(OptinStatus(
                 accountOptins = Optins(true, true, true, true),
-                newsletterOptions = NewsletterOptions(true, true, true)
+                newsletterOptions = options
         )))
 
         // When
@@ -57,17 +63,24 @@ class NotificationsViewModelTest {
         assertThat(viewModel.form.optinEmail).isTrue()
         assertThat(viewModel.form.optinDriveInfo).isTrue()
         assertThat(viewModel.form.optinPromo).isTrue()
-        assertThat(viewModel.form.optinVouchers).isTrue()
+        assertThat(viewModel.form.optinFid).isTrue()
         assertThat(viewModel.form.optinShareDetails).isTrue()
+        assertThat(viewModel.form.optinDriveInfoTitle).isEqualTo(driveInfo.title)
+        assertThat(viewModel.form.optinPromoTitle).isEqualTo(promo.title)
+        assertThat(viewModel.form.optinFidTitle).isEqualTo(voucher.title)
         assertThat(viewModel.isLoading.get()).isFalse()
     }
 
     @Test
     fun should_trigger_an_update_when_switch_value_changed() {
         // Given
+        val driveInfo = NewsletterOption("driveInfo", true)
+        val promo = NewsletterOption("promo", true)
+        val voucher = NewsletterOption("voucher", true)
+        val options = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher)
         given(getUseCase.get(any())).willReturn(Single.just(OptinStatus(
                 accountOptins = Optins(true, true, true, true),
-                newsletterOptions = NewsletterOptions(true, true, true)
+                newsletterOptions = options
         )))
         given(updateUseCase.set(any())).willReturn(Completable.complete())
 
@@ -84,9 +97,13 @@ class NotificationsViewModelTest {
     @Test
     fun should_be_loading_when_update_in_progress() {
         // Given
+        val driveInfo = NewsletterOption("driveInfo", true)
+        val promo = NewsletterOption("promo", true)
+        val voucher = NewsletterOption("voucher", true)
+        val options = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher)
         given(getUseCase.get(any())).willReturn(Single.just(OptinStatus(
                 accountOptins = Optins(true, true, true, true),
-                newsletterOptions = NewsletterOptions(true, true, true)
+                newsletterOptions = options
         )))
         given(updateUseCase.set(any())).willReturn(Completable.create { /* Infinite loading */ })
 

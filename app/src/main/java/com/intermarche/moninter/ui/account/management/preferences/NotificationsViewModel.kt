@@ -12,6 +12,7 @@ import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account.Optins
 import com.intermarche.moninter.domain.account.GetOptInsUseCase
+import com.intermarche.moninter.domain.account.NewsletterOption
 import com.intermarche.moninter.domain.account.NewsletterOptions
 import com.intermarche.moninter.domain.account.NoMobilePhoneNumberException
 import com.intermarche.moninter.domain.account.OptinStatus
@@ -95,9 +96,13 @@ class NotificationsViewModel(private val getOptInsUseCase: GetOptInsUseCase,
             optinEmail = optinStatus.accountOptins.email
             optinShareDetails = optinStatus.accountOptins.shareDetails
 
-            optinPromo = optinStatus.newsletterOptions.promo
-            optinDriveInfo = optinStatus.newsletterOptions.driveInfo
-            optinVouchers = optinStatus.newsletterOptions.voucher
+            optinPromo = optinStatus.newsletterOptions.promo?.isActive
+            optinDriveInfo = optinStatus.newsletterOptions.driveInfo?.isActive
+            optinFid = optinStatus.newsletterOptions.fid?.isActive
+
+            optinDriveInfoTitle = optinStatus.newsletterOptions.driveInfo?.title ?: ""
+            optinPromoTitle = optinStatus.newsletterOptions.promo?.title ?: ""
+            optinFidTitle = optinStatus.newsletterOptions.fid?.title ?: ""
         }
     }
 
@@ -111,9 +116,11 @@ class NotificationsViewModel(private val getOptInsUseCase: GetOptInsUseCase,
                                 shareDetails = form.optinShareDetails
                         ),
                         newsletterOptions = NewsletterOptions(
-                                driveInfo = form.optinDriveInfo,
-                                promo = form.optinPromo,
-                                voucher = form.optinVouchers
+                                driveInfo = form.optinDriveInfo?.let {
+                                    NewsletterOption(form.optinDriveInfoTitle ?: "", form.optinDriveInfo ?: false)
+                                },
+                                promo = NewsletterOption(form.optinPromoTitle ?: "", form.optinPromo ?: false),
+                                fid = NewsletterOption(form.optinFidTitle ?: "", form.optinFid ?: false)
                         )
                 ))
                 .doOnSubscribe { isLoading.set(true) }
@@ -186,13 +193,22 @@ class NotificationsFormModel(private val notificationManager: MobileNotification
     var optinDriveInfo: Boolean? by bindable(null, BR.optinDriveInfo, ::onChange)
 
     @get:Bindable
-    var optinVouchers: Boolean? by bindable(null, BR.optinVouchers, ::onChange)
+    var optinFid: Boolean? by bindable(null, BR.optinFid, ::onChange)
 
     @get:Bindable
     var optinPromo: Boolean? by bindable(null, BR.optinPromo, ::onChange)
 
     @get:Bindable
     var optinShareDetails: Boolean? by bindable(null, BR.optinShareDetails, ::onChange)
+
+    @get:Bindable
+    var optinFidTitle: String by bindable("", BR.optinFidTitle)
+
+    @get:Bindable
+    var optinPromoTitle: String by bindable("", BR.optinPromoTitle)
+
+    @get:Bindable
+    var optinDriveInfoTitle: String by bindable("", BR.optinDriveInfoTitle)
 
     private val isWriting = AtomicBoolean(false)
 

@@ -6,5 +6,6 @@ data class NewsletterOptionsJson(@SerializedName("abonnements") val subscription
 
 data class NewsletterSubscriptionJson(
         @SerializedName("abo") val isActive: Boolean,
+        @SerializedName("libelle") val title: String,
         @SerializedName("code") val optionCode: String
 )

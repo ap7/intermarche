@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.network.account.newsletter
 
 import com.google.common.truth.Truth.assertThat
+import com.intermarche.moninter.domain.account.NewsletterOption
 import com.intermarche.moninter.domain.account.NewsletterOptions
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -26,7 +27,10 @@ class LocalNewsletterOptionsStorageTest {
     fun should_get_inserted_value_when_value_was_inserted_in_storage() {
         // Given
         val storage = LocalNewsletterOptionsStorage(RuntimeEnvironment.application)
-        val toInsert = NewsletterOptions(driveInfo = true, promo = true, voucher = false)
+        val driveInfo = NewsletterOption("driveInfo", true)
+        val promo = NewsletterOption("promo", true)
+        val voucher = NewsletterOption("voucher", false)
+        val toInsert = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher)
         storage.localOptions = toInsert
 
         // When

@@ -38,7 +38,7 @@ class AccountProfileViewModel(private val updateProfileInteractor: UpdateProfile
                 lastName = form.lastName ?: return missingField("lastName"),
                 phone = form.phone,
                 cellPhone = form.cellPhone,
-                birthDate = form.birthDate ?: return missingField("birthDate"),
+                birthDate = form.birthDate ?: if (!form.isProfessionnal) return missingField("birthDate") else null,
                 companyName = form.companyName,
                 siren = form.companyId,
                 removeLoyaltyOnConflict = removeLoyaltyOnConflict

@@ -148,8 +148,6 @@ class UsualProductsViewModel(
     }
 
     private fun observeUsualProducts() {
-        emptyStateViewModel.set(null)
-        productsViewModel.clear()
         usualProductsDisposable.clear()
         usualProductsDisposable += observeStore()
                 .subscribeOn(ItmSchedulers.io())

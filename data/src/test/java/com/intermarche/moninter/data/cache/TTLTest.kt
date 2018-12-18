@@ -65,8 +65,8 @@ class TTLTest {
         // Then
         val expiration = ZonedDateTime.ofInstant(expiringAt.expiration(), ZONE_ID_PARIS)
         assertThat(Duration.between(ZonedDateTime.now(), expiration).toMinutes()).apply {
-            isGreaterThan(0)
-            isLessThan(60)
+            isAtLeast(0)
+            isAtMost(60)
         }
 
     }

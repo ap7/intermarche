@@ -23,24 +23,46 @@
 
             <include layout="@layout/toolbar"/>
 
-            <include layout="@layout/prospectus_header" bind:model="@{model}"/>
-
-            <me.zhanghai.android.materialprogressbar.MaterialProgressBar
-                style="@style/AppTheme.Progress.Horizontal"
-                visible="@{model.isLoading}"
-                android:indeterminate="true"
-                tools:visibility="visible"/>
-
         </com.google.android.material.appbar.AppBarLayout>
 
         <!-- Fragment placeholder -->
-        <FrameLayout
-            android:id="@+id/fragment_placeholder"
+        <androidx.drawerlayout.widget.DrawerLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             app:layout_behavior="@string/appbar_scrolling_view_behavior"
+            isOpen="@={model.isFiltersOpened}">
 
-        />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+
+                <include
+                    layout="@layout/prospectus_header"
+                    bind:model="@{model}"/>
+
+                <me.zhanghai.android.materialprogressbar.MaterialProgressBar
+                    style="@style/AppTheme.Progress.Horizontal"
+                    visible="@{model.isLoading}"
+                    android:indeterminate="true"
+                    tools:visibility="visible"/>
+
+                <FrameLayout
+                    android:id="@+id/fragment_placeholder"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"/>
+
+            </LinearLayout>
+
+
+            <include
+                layout="@layout/prospectus_filters_drawer"
+                android:layout_width="@dimen/navigation_drawer_width"
+                android:layout_height="match_parent"
+                android:layout_gravity="end"
+                bind:model="@{model}"/>
+
+        </androidx.drawerlayout.widget.DrawerLayout>
 
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 </layout>

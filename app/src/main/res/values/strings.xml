@@ -1200,5 +1200,8 @@
     <string name="account_coupon_sponsorship">Parrainage</string>
     <string name="account_coupon_reduction">Code de réduction</string>
     <string name="account_discounts_codes_all_access_modes">Tous modes de livraison</string>
+    <string name="prospectus_filters_brands">Marques</string>
+    <string name="prospectus_filters_universes">Rayons</string>
+    <string name="prospectus_filter_cta">Filtrer</string>
 
 </resources>

@@ -7,6 +7,7 @@ import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.ui.prospectus.Data.Domain
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.mock
 import io.reactivex.Single
 import org.junit.Assert.fail
 import org.junit.Before
@@ -21,6 +22,7 @@ class ProspectusViewModelTest {
 
     @Mock private lateinit var repository: ProspectusRepository
     @Mock private lateinit var productsViewModel: ProspectusProductListViewModel
+    @Mock private lateinit var filtersViewModel: ProspectusProductFiltersViewModel
 
     private lateinit var viewModel: ProspectusViewModel
     private val domain = Domain()
@@ -29,6 +31,7 @@ class ProspectusViewModelTest {
     @Before
     fun before() {
         ItmSchedulers.initForTests()
+        given(productsViewModel.filtersViewModel).willReturn(filtersViewModel)
         viewModel = ProspectusViewModel(title = "Prospectus de ouf", id = 12345, prospectusRepository = repository, productsViewModel = productsViewModel)
     }
 

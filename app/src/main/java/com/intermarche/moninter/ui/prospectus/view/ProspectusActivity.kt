@@ -4,6 +4,8 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import com.intermarche.moninter.R
+import com.intermarche.moninter.R.anim
+import com.intermarche.moninter.R.id
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.ProspectusActivityBinding
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
@@ -13,6 +15,9 @@ import com.intermarche.moninter.ui.prospectus.ProspectusViewModel
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModel.Listener
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModel.Mode
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModelFactory
+import com.intermarche.moninter.ui.prospectus.view.ProspectusSubFiltersFragment.FilterKind
+import com.intermarche.moninter.ui.prospectus.view.ProspectusSubFiltersFragment.FilterKind.BRANDS
+import com.intermarche.moninter.ui.prospectus.view.ProspectusSubFiltersFragment.FilterKind.UNIVERSES
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -29,8 +34,7 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener 
     private lateinit var viewModel: ProspectusViewModel
     private val bindings by bind<ProspectusActivityBinding>(R.id.prospectus_activity)
 
-    @Inject
-    lateinit var tagManager: TagManager
+    @Inject lateinit var tagManager: TagManager
     private lateinit var homeProspectus: HomeProspectus
 
     //================================================
@@ -55,6 +59,7 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener 
 
         if (savedInstanceState == null) {
             onSinglePageChosen()
+            inflateFiltersFragment()
         }
 
     }
@@ -72,6 +77,15 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener 
     override fun onStop() {
         super.onStop()
         tagManager.sendProspectusLeft()
+    }
+
+    /* *********************************************
+     * Filters
+     * *********************************************/
+    private fun inflateFiltersFragment() {
+        supportFragmentManager.beginTransaction()
+                .replace(R.id.filters_placeholder, filtersFragment, TAG_PROSPECTUS_FILTERS)
+                .commit()
     }
 
     //================================================
@@ -108,6 +122,41 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener 
         }
     }
 
+    override fun onShowBrandFilters() {
+        onShowSubFilters(BRANDS)
+    }
+
+    override fun onShowUniverseFilters() {
+        onShowSubFilters(UNIVERSES)
+    }
+
+    private fun onShowSubFilters(filterKind: FilterKind) {
+        supportFragmentManager.beginTransaction()
+                .setCustomAnimations(anim.slide_in_left, anim.slide_out_left, anim.slide_in_right, anim.slide_out_right)
+                .replace(id.filters_placeholder, ProspectusSubFiltersFragment.newInstance(prospectusName, prospectusId, filterKind))
+                .addToBackStack(null)
+                .commit()
+    }
+
+    override fun onFiltersBack(): Boolean {
+        if (supportFragmentManager.backStackEntryCount >= 1) {
+            supportFragmentManager.popBackStack()
+            return true
+        }
+        return false
+    }
+
+    override fun onBackPressed() {
+        if (onFiltersBack()) {
+            return
+        }
+        if (viewModel.isFiltersOpened.get()) {
+            viewModel.isFiltersOpened.set(false)
+            return
+        }
+        super.onBackPressed()
+    }
+
     //================================================
     // Companion Object
     //================================================
@@ -125,23 +174,32 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener 
         private const val TAG_PROSPECTUS_GRID = "TAG_PROSPECTUS_GRID"
         private const val TAG_PROSPECTUS_PAGES = "TAG_PROSPECTUS_PAGES"
         private const val TAG_PROSPECTUS_LIST = "TAG_PROSPECTUS_LIST"
-
+        private const val TAG_PROSPECTUS_FILTERS = "TAG_PROSPECTUS_FILTERS"
     }
 
     private val prospectusPagesFragment by unsafeLazy {
         supportFragmentManager.findFragmentByTag(TAG_PROSPECTUS_PAGES)
-                ?: ProspectusPagesFragment.newInstance(intent.getStringExtra(PROSPECTUS_NAME_EXTRA), intent.getIntExtra(PROSPECTUS_ID_EXTRA, -1))
+                ?: ProspectusPagesFragment.newInstance(prospectusName, prospectusId)
     }
 
     private val prospectusGridFragment by unsafeLazy {
         supportFragmentManager.findFragmentByTag(TAG_PROSPECTUS_GRID)
-                ?: ProspectusGridFragment.newInstance(intent.getStringExtra(PROSPECTUS_NAME_EXTRA), intent.getIntExtra(PROSPECTUS_ID_EXTRA, -1))
+                ?: ProspectusGridFragment.newInstance(prospectusName, prospectusId)
     }
 
     private val prospectusListFragment by unsafeLazy {
         supportFragmentManager.findFragmentByTag(TAG_PROSPECTUS_LIST)
-                ?: ProspectusSortedListFragment.newInstance(intent.getStringExtra(PROSPECTUS_NAME_EXTRA), intent.getIntExtra(PROSPECTUS_ID_EXTRA, -1))
+                ?: ProspectusSortedListFragment.newInstance(prospectusName, prospectusId)
     }
+
+    private val filtersFragment by unsafeLazy {
+        supportFragmentManager.findFragmentByTag(TAG_PROSPECTUS_FILTERS)
+                ?: ProspectusFiltersFragment.newInstance(prospectusName, prospectusId)
+    }
+
+    private val prospectusId by lazy { intent.getIntExtra(PROSPECTUS_ID_EXTRA, -1) }
+
+    private val prospectusName by lazy { intent.getStringExtra(PROSPECTUS_NAME_EXTRA) }
 }
 
 private const val PROSPECTUS_NAME_EXTRA = "PROSPECTUS_NAME"

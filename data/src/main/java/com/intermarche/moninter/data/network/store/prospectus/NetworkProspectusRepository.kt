@@ -6,12 +6,13 @@ import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProducts
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
+import com.intermarche.moninter.utils.nullIfEmpty
 import io.reactivex.Single
 
 class NetworkProspectusRepository(private val prospectusApi: ProspectusApi,
                                   private val cacheHomeProspectus: Cache<Array<HomeProspectus>>,
                                   private val cacheProspectus: Cache<Prospectus>,
-                                  private val cacheProductList: Cache<ProspectusProducts>) : ProspectusRepository {
+                                  private val cacheProductList: Cache<ProspectusProductListResponseJson>) : ProspectusRepository {
 
 
     override fun getHomeProspectuses(storeId: String, forceLoad: Boolean): Single<List<HomeProspectus>> {
@@ -46,14 +47,19 @@ class NetworkProspectusRepository(private val prospectusApi: ProspectusApi,
                 }
     }
 
-    override fun getProspectusProductsAndFilters(prospectusId: Int, forceLoad: Boolean): Single<ProspectusProducts> {
-        val key = prospectusId.toString()
-        if (!forceLoad) {
+    override fun getProspectusProductsAndFilters(prospectusId: Int, forceLoad: Boolean, query: String?, universes: List<Int>, brands: List<String>): Single<ProspectusProducts> {
+        val key = "$prospectusId:${query.orEmpty()}:${universes.joinToString("+")}:${brands.joinToString("+")}"
+
+        val fromCache = if (!forceLoad) {
             cacheProductList.get(key)?.let {
-                return Single.just(it)
+                Single.just(it)
             }
-        }
-        return prospectusApi.getCatalog(prospectusId).map { it.toProspectusProducts() }
+        } else null
+
+        val finalCall = fromCache ?: prospectusApi
+                .getCatalog(prospectusId, query, brands.joinToString(",").nullIfEmpty(), universes.joinToString(",").nullIfEmpty())
                 .doOnSuccess { cacheProductList.put(key, it) }
+
+        return finalCall.map { it.toProspectusProducts() }
     }
 }

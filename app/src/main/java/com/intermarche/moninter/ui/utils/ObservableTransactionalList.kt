@@ -4,7 +4,9 @@ import androidx.databinding.ListChangeRegistry
 import androidx.databinding.ObservableList
 import androidx.databinding.ObservableList.OnListChangedCallback
 
-class ObservableTransactionalList<T>(private val delegate: ArrayList<T> = ArrayList()) : MutableList<T> by delegate, ObservableList<T> {
+class ObservableTransactionalList<T> private constructor(private val delegate: ArrayList<T>) : MutableList<T> by delegate, ObservableList<T> {
+
+    constructor() : this(ArrayList())
 
     @Transient private var mListeners = ListChangeRegistry()
 

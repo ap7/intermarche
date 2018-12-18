@@ -346,6 +346,7 @@ if (dynatraceEnabled()) {
     dynatrace {
         defaultConfig {
             agentProperties 'DTXAutoStart': 'false'
+            agentProperties 'DTXSecondaryDexLimit':'64996'
         }
     }
 }

@@ -4,7 +4,6 @@ import android.content.Context
 import android.view.View
 import androidx.databinding.BaseObservable
 import androidx.databinding.Bindable
-import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.lifecycle.Lifecycle
@@ -47,6 +46,7 @@ import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.combineWithShoppingCart
+import com.intermarche.moninter.ui.utils.ObservableTransactionalList
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.deleteIf
@@ -91,7 +91,7 @@ class UsualProductsViewModel(
     // Exposed data
     //================================================
 
-    val productsViewModel = ObservableArrayList<AutobindedViewModel>()
+    val productsViewModel = ObservableTransactionalList<AutobindedViewModel>()
     val emptyStateViewModel = ObservableField<EmptyStateViewModel>()
     val itemDecoration = listOf(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
     val isLoading = ObservableBoolean(false)
@@ -148,7 +148,8 @@ class UsualProductsViewModel(
     }
 
     private fun observeUsualProducts() {
-        clearContent()
+        emptyStateViewModel.set(null)
+        productsViewModel.clear()
         usualProductsDisposable.clear()
         usualProductsDisposable += observeStore()
                 .subscribeOn(ItmSchedulers.io())
@@ -171,11 +172,11 @@ class UsualProductsViewModel(
     private fun observeStore() = storesManager.observeStoreStatus()
 
     private fun updateContent(pair: Pair<List<ProductCellLayout.Model>, List<UiUniverse>>) {
-        clearContent()
         if (pair.first.isEmpty()) {
             displayEmptyState()
         } else {
-            productsViewModel.addAll(computeItemList(pair.first, pair.second))
+            emptyStateViewModel.set(null)
+            productsViewModel.replaceAll(computeItemList(pair.first, pair.second))
         }
     }
 
@@ -275,11 +276,6 @@ class UsualProductsViewModel(
     private fun dismissTutorial() {
         productLocalPreferences.userHasClosedUsualProductsTutorial = true
         productsViewModel.deleteIf { it is TutorialViewModel }
-    }
-
-    private fun clearContent() {
-        emptyStateViewModel.set(null)
-        productsViewModel.clear()
     }
 
     @OnLifecycleEvent(Lifecycle.Event.ON_PAUSE)

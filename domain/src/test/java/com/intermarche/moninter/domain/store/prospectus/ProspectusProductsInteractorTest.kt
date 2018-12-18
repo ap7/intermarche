@@ -26,10 +26,10 @@ class ProspectusProductsInteractorTest {
                 prosp(1),
                 prosp(2)
         ).toProducts()
-        given(repository.getProspectusProductsAndFilters(eq(1), any())).willReturn(Single.just(prospectusProducts))
+        given(repository.getProspectusProductsAndFilters(eq(1), any(), eq("query"), eq(listOf(1)), eq(listOf("brand")))).willReturn(Single.just(prospectusProducts))
 
         // When
-        val test = interactor.getProductsAndFilters(1).test()
+        val test = interactor.getProductsAndFilters(1, "query", listOf(1), listOf("brand")).test()
 
         // Then
         test.assertNoErrors()

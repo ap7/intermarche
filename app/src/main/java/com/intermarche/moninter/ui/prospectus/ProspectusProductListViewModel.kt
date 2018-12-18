@@ -12,6 +12,7 @@ import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProducts
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProductsInteractor
+import com.intermarche.moninter.domain.store.prospectus.ProspectusUniverse
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
@@ -21,7 +22,7 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import java.util.concurrent.atomic.AtomicReference
 
-class ProspectusProductListViewModel(private val prospectusId: Int, private val interactor: ProspectusProductsInteractor) {
+class ProspectusProductListViewModel(private val prospectusId: Int, private val interactor: ProspectusProductsInteractor, val filtersViewModel: ProspectusProductFiltersViewModel) {
 
     fun getLayoutManager(context: Context) = LinearLayoutManager(context, RecyclerView.VERTICAL, false)
 
@@ -36,15 +37,18 @@ class ProspectusProductListViewModel(private val prospectusId: Int, private val 
     /* *********************************************
      * Lifecycle
      * *********************************************/
+    init {
+        filtersViewModel.onFiltersChange = ::onFiltersChange
+    }
+
     private val compositeDisposable = CompositeDisposable()
 
     fun refreshData() {
-        compositeDisposable += interactor.getProductsAndFilters(prospectusId)
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .doOnSubscribe { isLoading.set(true) }
-                .doFinally { isLoading.set(false) }
-                .subscribe(::onResult, ::onError)
+        loadProductsAndFilters()
+    }
+
+    private fun onFiltersChange(brands: Set<String>, universes: Set<ProspectusUniverse>) {
+        loadProductsAndFilters(brands, universes)
     }
 
     fun tearDown() {
@@ -56,9 +60,21 @@ class ProspectusProductListViewModel(private val prospectusId: Int, private val 
      * *********************************************/
     private val lastProducts = AtomicReference<ProspectusProducts>()
 
+    private fun loadProductsAndFilters(brands: Set<String> = emptySet(), universes: Set<ProspectusUniverse> = emptySet()) {
+        compositeDisposable.clear()
+        compositeDisposable += interactor.getProductsAndFilters(prospectusId, universes = universes.map { it.id }, brands = brands.toList())
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .doOnSubscribe { isLoading.set(true) }
+                .doFinally { isLoading.set(false) }
+                .subscribe(::onResult, ::onError)
+    }
+
     private fun onResult(prospectusProducts: ProspectusProducts) {
         lastProducts.set(prospectusProducts)
         prospectusSortedItems.clear()
+
+        filtersViewModel.filters = prospectusProducts.filters
 
         if (prospectusProducts.products.isEmpty()) {
             emptyState.set(EmptyStateViewModel(titleRes = R.string.prospectus_products_empty))

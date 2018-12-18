@@ -79,6 +79,9 @@ class ProspectusViewModel(val title: String,
         fun onGridPageChosen()
         fun onSinglePageChanged()
         fun onSortedListChosen()
+        fun onShowBrandFilters()
+        fun onShowUniverseFilters()
+        fun onFiltersBack(): Boolean
     }
 
     var listener: Listener? = null
@@ -87,6 +90,18 @@ class ProspectusViewModel(val title: String,
     // LifeCycle
     //================================================
     private val disposables = CompositeDisposable()
+
+    init {
+        productsViewModel.filtersViewModel.listener = object : ProspectusProductFiltersViewModel.Listener {
+            override fun onShowBrandFilters() {
+                listener?.onShowBrandFilters()
+            }
+
+            override fun onShowUniverseFilters() {
+                listener?.onShowUniverseFilters()
+            }
+        }
+    }
 
     @OnLifecycleEvent(Lifecycle.Event.ON_CREATE)
     fun refreshData() {
@@ -196,7 +211,25 @@ class ProspectusViewModel(val title: String,
 
     val prospectusThumbnails = ObservableArrayList<AutobindedViewModel>()
 
+    /* *********************************************
+     * Filters
+     * *********************************************/
+    val isFiltersOpened = ObservableBoolean(false)
 
+    fun openFilters() {
+        isFiltersOpened.set(true)
+    }
+
+    fun onApplyFilters() {
+        listener?.onFiltersBack()
+        isFiltersOpened.set(false)
+    }
+
+    fun onUpPressed() {
+        if(listener?.onFiltersBack() == false) {
+            isFiltersOpened.set(false)
+        }
+    }
 }
 
 
@@ -222,7 +255,7 @@ class ProspectusViewModelFactory(private val prospectusRepository: ProspectusRep
     fun supply(prospectusTitle: String, prospectusId: Int) = ProspectusViewModel(id = prospectusId,
                                                                                  title = prospectusTitle,
                                                                                  prospectusRepository = prospectusRepository,
-                                                                                 productsViewModel = ProspectusProductListViewModel(prospectusId, interactor))
+                                                                                 productsViewModel = ProspectusProductListViewModel(prospectusId, interactor, ProspectusProductFiltersViewModel()))
 }
 
 

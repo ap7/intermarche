@@ -44,14 +44,14 @@ data class StoreJson(
                             @SerializedName("exceptionDates") val exceptionalDates: List<ExceptionalDateJson>?)
 
     data class OpeningJson(@SerializedName("days") val daysRepresentation: String,
-                           @SerializedName("startHours") val startHour: String,
-                           @SerializedName("endHours") val endHour: String)
+                           @SerializedName("startHours") val startHour: String?,
+                           @SerializedName("endHours") val endHour: String?)
 
     data class ExceptionalDateJson(
             @SerializedName("endDate") val endDateISO8601: String,
             @SerializedName("endHours") val endHour: String,
             @SerializedName("exceptionType") val exceptionType: String,
             @SerializedName("startDate") val startDateISO8601: String,
-            @SerializedName("startHours") val startHours: String
+            @SerializedName("startHours") val startHours: String?
     )
 }

@@ -3,8 +3,10 @@ package com.intermarche.moninter.data.network.store
 import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.data.cache.noCache
+import com.intermarche.moninter.data.network.account.management.AccountApi
 import com.intermarche.moninter.data.network.store.StoreJson.CalendarJson
 import com.intermarche.moninter.data.network.store.StoreJson.OpeningJson
+import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
 import com.intermarche.moninter.domain.store.Store.AccessMode.PICKUP
@@ -118,6 +120,33 @@ class MappingTest {
     }
 
     @Test
+    fun should_not_fail_when_start_hour_is_null() {
+        val nullDate = CalendarJson(openings = listOf(
+                OpeningJson(daysRepresentation = "1111111", startHour = null, endHour = "23h00"),
+                OpeningJson(daysRepresentation = "0000001", startHour = "14h00", endHour = "23h00")
+        ), exceptionalDates = null)
+
+        val openingDays = nullDate.toOpeningDays()
+
+        assertThat(openingDays).hasSize(1)//If Start hour is null, the days are not returned
+
+    }
+
+
+    @Test
+    fun should_not_fail_when_end_hour_is_null() {
+        val nullDate = CalendarJson(openings = listOf(
+                OpeningJson(daysRepresentation = "1111111", startHour = "14h00", endHour = null),
+                OpeningJson(daysRepresentation = "0000001", startHour = "14h00", endHour = "23h00")
+        ), exceptionalDates = null)
+
+        val openingDays = nullDate.toOpeningDays()
+
+        assertThat(openingDays).hasSize(1)//If Start hour is null, the days are not returned
+
+    }
+
+    @Test
     fun should_map_deliveryModes_correctly() {
         // Given
         val valuesFromSwagger = listOf("CONSIGNE", "DRIVE", "DRIVE_PIETON", "A_DOMICILE", "DRIVE_LIGHT", "DRIVE_SOLO", "?????")
@@ -135,7 +164,9 @@ class MappingTest {
     fun should_observe_time_slots() {
         //given
         val storeApi = mock<StoreApi>()
-        val repository = NetworkStoreRepository(storeApi, noCache(), noCache())
+        val accountApi = mock<AccountApi>()
+        val onlinePreferences = mock<OnlinePreferences>()
+        val repository = NetworkStoreRepository(storeApi, accountApi, noCache(), noCache(), onlinePreferences)
         val responseCheckout = DeliveryMethodsData().json.responseCheckout
         given(storeApi.storeTimeSlots(any())).willReturn(Single.just(responseCheckout))
 

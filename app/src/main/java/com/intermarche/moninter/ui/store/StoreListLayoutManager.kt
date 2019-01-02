@@ -1,18 +1,19 @@
 package com.intermarche.moninter.ui.store
 
+import android.view.View
+import android.view.ViewTreeObserver.OnGlobalLayoutListener
+import android.view.animation.AnimationUtils
+import androidx.recyclerview.widget.DividerItemDecoration
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetBehavior.BottomSheetCallback
 import com.google.android.material.bottomsheet.BottomSheetBehavior.PEEK_HEIGHT_AUTO
 import com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_COLLAPSED
-import androidx.recyclerview.widget.DividerItemDecoration
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
-import android.view.View
-import android.view.ViewTreeObserver.OnGlobalLayoutListener
-import android.view.animation.AnimationUtils
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.store.StoreCellLayout.Model
 import com.intermarche.moninter.ui.store.StoreCellLayout.OnStoreClickListener
+import com.intermarche.moninter.ui.store.StoreListHeaderLayout.OnFavoriteClickListener
 import com.intermarche.moninter.ui.store.StoreListHeaderLayout.OnFilterClickListener
 import com.intermarche.moninter.utils.findById
 import com.intermarche.moninter.utils.go
@@ -34,6 +35,39 @@ class StoreListLayoutManager(private val rootView: View) {
         set(value) {
             storeAdapter.onStoreClickListener = value
             storeCell.onStoreClickListener = value
+        }
+
+    var onFavoriteClickListener: OnFavoriteClickListener? = null
+        set(value) {
+            field = value
+            storeHeaderBottom.onFavoriteClickListener = value
+            storeHeaderTop.onFavoriteClickListener = value
+            storeAdapter.onFavoriteClickListener = value
+        }
+
+
+    var favoritesAreDisplayed: Boolean
+        get() = storeHeaderTop.favoritesAreDisplayed
+        set(value) {
+            storeHeaderTop.favoritesAreDisplayed = value
+            storeAdapter.favoritesAreDisplayed = value
+            storeHeaderBottom.setFavoritesAreDisplayed(value)
+        }
+
+    var userIsLoggedIn: Boolean
+        get() = storeHeaderTop.userIsLoggedIn
+        set(value) {
+            storeHeaderTop.userIsLoggedIn = value
+            storeAdapter.userIsLoggedIn = value
+            storeHeaderBottom.setUserLoggedOn(value)
+        }
+
+    var favoritesStoresIsLoading: Boolean
+        get() = storeHeaderTop.favoriteIsLoading
+        set(value) {
+            storeHeaderTop.favoriteIsLoading = value
+            storeAdapter.favoriteIsLoading = value
+            storeHeaderBottom.setFavoriteIsLoading(value)
         }
 
     var onFilterClickListener: OnFilterClickListener? = null

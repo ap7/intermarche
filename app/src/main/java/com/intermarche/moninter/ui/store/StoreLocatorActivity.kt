@@ -8,23 +8,23 @@ import android.content.pm.PackageManager.PERMISSION_DENIED
 import android.content.pm.PackageManager.PERMISSION_GRANTED
 import android.location.Geocoder
 import android.os.Bundle
-import com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_COLLAPSED
-import com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_HIDDEN
-import com.google.android.material.snackbar.Snackbar
-import androidx.core.app.ActivityCompat.requestPermissions
-import androidx.core.app.ActivityCompat.shouldShowRequestPermissionRationale
-import androidx.core.content.ContextCompat.checkSelfPermission
-import androidx.appcompat.app.AlertDialog
 import android.view.Menu
 import android.view.MenuItem
 import android.view.MotionEvent
 import android.view.View
 import android.view.View.OnFocusChangeListener
+import androidx.appcompat.app.AlertDialog
+import androidx.core.app.ActivityCompat.requestPermissions
+import androidx.core.app.ActivityCompat.shouldShowRequestPermissionRationale
+import androidx.core.content.ContextCompat.checkSelfPermission
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.api.GoogleApiClient
 import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListener
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.places.Places
+import com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_COLLAPSED
+import com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_HIDDEN
+import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.UserProfile
@@ -36,6 +36,7 @@ import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
+import com.intermarche.moninter.domain.store.StoresFromSearchOrFavoritesInteractor
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
@@ -46,10 +47,12 @@ import com.intermarche.moninter.ui.store.SearchLayoutManager.OnQueryListener
 import com.intermarche.moninter.ui.store.SearchLayoutManager.PlaceQuery
 import com.intermarche.moninter.ui.store.StoreCellLayout.Model
 import com.intermarche.moninter.ui.store.StoreCellLayout.OnStoreClickListener
+import com.intermarche.moninter.ui.store.StoreListHeaderLayout.OnFavoriteClickListener
 import com.intermarche.moninter.ui.store.StoreListHeaderLayout.OnFilterClickListener
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
 import com.intermarche.moninter.ui.store.restricted.PrivateStorePasswordDialogFragment
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getColorCompat
@@ -60,6 +63,8 @@ import com.intermarche.moninter.utils.tint
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.Observables
+import io.reactivex.subjects.BehaviorSubject
 import timber.log.Timber
 import java.util.Locale
 import javax.inject.Inject
@@ -97,6 +102,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
     @Inject lateinit var saveDriveStore: SaveUserDriveStoreInteractor
     @Inject lateinit var syncAccountInteractor: SyncAccountInteractor
     @Inject lateinit var storesManager: UserStoresManager
+    @Inject lateinit var storesOrFavoriteInteractor: StoresFromSearchOrFavoritesInteractor
 
     @Inject lateinit var tagManager: TagManager
 
@@ -115,6 +121,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 userStoreType = storeType,
                 locale = Locale.getDefault(),
                 syncAccountInteractor = syncAccountInteractor,
+                storesFromOrFavoriteInteractor = storesOrFavoriteInteractor,
                 saveUserDriveStoreInteractor = saveDriveStore,
                 saveUserLoyaltyStoreInteractor = saveLoyaltyStore,
                 storesManager = storesManager)
@@ -130,6 +137,8 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
 
     private lateinit var storeType: StoreType
 
+    private val retrySearchOrFavorite = BehaviorSubject.createDefault<Boolean>(true)// True if search, false if favorite
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
@@ -144,6 +153,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         }
 
         storeListLayoutManager = StoreListLayoutManager(coordinatorView).apply {
+
             onStoreClickListener = object : OnStoreClickListener {
                 override fun onStoreChosen(store: Store) {
                     viewModel.saveStore(store, storeType).subscribeOn(ItmSchedulers.io())
@@ -156,6 +166,17 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 override fun onStoreClick(store: Model) {
                     shouldCenterMap = false
                     StoreDetailActivity.startForResult(this@StoreLocatorActivity, store.store, storeType, DETAIL_REQUEST_CODE)
+                }
+            }
+            userIsLoggedIn = false
+            favoritesAreDisplayed = false
+            onFavoriteClickListener = object : OnFavoriteClickListener {
+                override fun onFavoriteClick(loadingButton: LoadingButton, loadFavorite: Boolean) {
+                    if (loadFavorite) {
+                        retrySearchOrFavorite.onNext(false)
+                    } else {
+                        retrySearchOrFavorite.onNext(true)
+                    }
                 }
             }
             onFilterClickListener = object : OnFilterClickListener {
@@ -220,7 +241,6 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         }
     }
 
-
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == DETAIL_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
@@ -273,17 +293,25 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                     storeMapManager.centerMap(latLon, zoom)
                 }
 
-        compositeDisposable += storeMapManager.map.toObservable()
-                .flatMap { storeMapManager.observeMapChange() }
-                .doOnNext { storeListLayoutManager.isLoading = true }
-                .switchMap { (cameraPosition, latLonBounds) ->
-                    viewModel.requestStoresNearby(cameraPosition.target.toLatLon(), latLonBounds, minStoreResults)
+
+        compositeDisposable += Observables.combineLatest(storeMapManager.map.toObservable()
+                                                                 .flatMap { storeMapManager.observeMapChange() }, retrySearchOrFavorite)
+                .doOnNext { (_, isStoreSearch) ->
+                    if (isStoreSearch) storeListLayoutManager.isLoading = true
+                    else {
+                        storeListLayoutManager.favoritesStoresIsLoading = true
+                    }
+                }
+                .switchMap { (mapUpdate, isStoreSearch) ->
+
+                    val (cameraPosition, latLonBounds) = mapUpdate
+                    viewModel.requestStoresNearby(isStoreSearch, cameraPosition.target.toLatLon(), latLonBounds, minStoreResults)
                             .onErrorResumeNext(Observable.empty())
-                            .defaultIfEmpty(StoreServiceFilter.Result(listOf(), 0))
+                            .defaultIfEmpty(StoreServiceFilter.Result(listOf(), 0) to isStoreSearch)
                             .subscribeOn(ItmSchedulers.io())
                 }
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { result ->
+                .subscribe { (result, isStoreSearch) ->
                     if (result.filteredStores.isNotEmpty()) snackbars.forEach { it.dismiss() }
                     storeListLayoutManager.bind(result.filteredStores)
                     storeMapManager.setMarkers(result.filteredStores)
@@ -293,7 +321,15 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                         shouldCollapseStoresBottomSheet = false
                         storeListLayoutManager.state = STATE_COLLAPSED
                     }
+                    storeListLayoutManager.favoritesStoresIsLoading = false
+                    if (!isStoreSearch) {
+                        storeListLayoutManager.favoritesAreDisplayed = true
+                    } else {
+                        storeListLayoutManager.favoritesAreDisplayed = false
+                    }
+
                 }
+
 
         compositeDisposable += viewModel.observePlaceSearchResult()
                 .observeOn(ItmSchedulers.mainThread())
@@ -327,8 +363,13 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         compositeDisposable += viewModel.requestAccountSync()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe({},
-                           { Timber.e(it, "Failed to sync account") })
+                .subscribe({
+                               storeListLayoutManager.userIsLoggedIn = true
+                           },
+                           {
+                               storeListLayoutManager.userIsLoggedIn = false
+                               Timber.e(it, "Failed to sync account")
+                           })
     }
 
     override fun onPause() {

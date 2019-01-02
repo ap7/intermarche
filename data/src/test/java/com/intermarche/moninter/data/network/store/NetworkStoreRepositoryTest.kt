@@ -3,7 +3,10 @@ package com.intermarche.moninter.data.network.store
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.HttpApiFactory
 import com.intermarche.moninter.data.network.UnauthorizedException
+import com.intermarche.moninter.data.network.account.management.AccountApi
 import com.intermarche.moninter.data.utils.MockServer
+import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.LatLonBounds
 import com.intermarche.moninter.domain.store.Store
@@ -36,11 +39,19 @@ class NetworkStoreRepositoryTest {
     private val detailsCache = mock<Cache<Store>>()
     private val nextSlotsCache = mock<Cache<NextTimeSlot>>()
 
+
+    private val storeApi = mock<StoreApi>()
+    private val accountApi = mock<AccountApi>()
+    private val onlinePreferences = mock<OnlinePreferences>()
+    private lateinit var repository: NetworkStoreRepository
+
+
     @Before()
     fun before() {
         mockServer = MockServer().apply { start() }
         httpApiFactory = HttpApiFactory(mockServer.baseUrl)
-        networkStoreRepository = NetworkStoreRepository(httpApiFactory.createHttpAPi(), detailsCache, nextSlotsCache)
+        networkStoreRepository = NetworkStoreRepository(httpApiFactory.createHttpAPi(), accountApi, detailsCache, nextSlotsCache, onlinePreferences)
+        repository = NetworkStoreRepository(storeApi = storeApi, accountApi = accountApi, storeDetailsCache = detailsCache, nextSlotsCache = nextSlotsCache, onlinePreferences = onlinePreferences)
     }
 
     @Test
@@ -89,8 +100,6 @@ class NetworkStoreRepositoryTest {
     @Test
     fun should_check_password_fail_when_server_failure() {
         // Given
-        val storeApi = mock<StoreApi>()
-        val repository = NetworkStoreRepository(storeApi, detailsCache, nextSlotsCache)
         given(storeApi.checkPassword(eq("id"), eq("pwd"))).willReturn(Completable.error(RuntimeException("Test error")))
 
         // When
@@ -104,8 +113,6 @@ class NetworkStoreRepositoryTest {
     @Test
     fun should_check_password_succeed_when_server_OK() {
         // Given
-        val storeApi = mock<StoreApi>()
-        val repository = NetworkStoreRepository(storeApi, detailsCache, nextSlotsCache)
         given(storeApi.checkPassword(eq("id"), eq("pwd"))).willReturn(Completable.complete())
 
         // When
@@ -121,8 +128,6 @@ class NetworkStoreRepositoryTest {
     @Test
     fun should_check_password_return_false_when_server_has_401() {
         // Given
-        val storeApi = mock<StoreApi>()
-        val repository = NetworkStoreRepository(storeApi, detailsCache, nextSlotsCache)
         given(storeApi.checkPassword(eq("id"), eq("pwd"))).willReturn(Completable.error(UnauthorizedException("", RuntimeException())))
 
         // When
@@ -138,8 +143,6 @@ class NetworkStoreRepositoryTest {
     @Test
     fun should_get_cache_for_details_when_it_is_present() {
         // Given
-        val storeApi = mock<StoreApi>()
-        val repository = NetworkStoreRepository(storeApi, detailsCache, nextSlotsCache)
 
         given(detailsCache.get("storeId")).willReturn(data.domain.store)
 
@@ -156,8 +159,6 @@ class NetworkStoreRepositoryTest {
     @Test
     fun should_not_get_cache_for_details_when_forceLoad_is_true() {
         // Given
-        val storeApi = mock<StoreApi>()
-        val repository = NetworkStoreRepository(storeApi, detailsCache, nextSlotsCache)
 
         given(storeApi.storeDetails(eq("storeId"))).willReturn(Single.just(data.json.storeJson))
 
@@ -190,8 +191,6 @@ class NetworkStoreRepositoryTest {
     @Test
     fun should_put_into_cache_when_storeApi_had_a_result() {
         // Given
-        val storeApi = mock<StoreApi>()
-        val repository = NetworkStoreRepository(storeApi, detailsCache, nextSlotsCache)
         given(storeApi.storeNextTimeSlots(eq("storeId"))).willReturn(Single.just(listOf(data.json.nextSlotJson)))
         given(nextSlotsCache.get(any())).willReturn(null)
 
@@ -207,8 +206,6 @@ class NetworkStoreRepositoryTest {
     @Test
     fun should_not_read_from_cache_when_forceLoad_is_specified() {
         // Given
-        val storeApi = mock<StoreApi>()
-        val repository = NetworkStoreRepository(storeApi, detailsCache, nextSlotsCache)
         given(storeApi.storeNextTimeSlots(eq("storeId"))).willReturn(Single.just(listOf(data.json.nextSlotJson)))
 
         // When
@@ -229,10 +226,8 @@ class NetworkStoreRepositoryTest {
     @Test
     fun should_get_list_of_pdv_that_deliver_CP_when_called() {
         //Given
-        val storeApi = mock<StoreApi>()
         val zipcode = "ZipCode"
         val city = "myCity"
-        val repository = NetworkStoreRepository(storeApi, detailsCache, nextSlotsCache)
         val sigmaStore = SigmaStoreDetailJson(1234, "storeId")
         given(storeApi.getStoresShippingInCity(eq(city), eq(zipcode))).willReturn(Single.just(listOf(sigmaStore)))
 
@@ -250,10 +245,8 @@ class NetworkStoreRepositoryTest {
     @Test
     fun should_return_empty_list_when_ws_error() {
         //Given
-        val storeApi = mock<StoreApi>()
         val zipcode = "ZipCode"
         val city = "myCity"
-        val repository = NetworkStoreRepository(storeApi, detailsCache, nextSlotsCache)
         given(storeApi.getStoresShippingInCity(eq(city), eq(zipcode))).willReturn(Single.error(Throwable()))
 
         //When
@@ -266,4 +259,42 @@ class NetworkStoreRepositoryTest {
                     it.isEmpty()
                 }
     }
+
+    /* *****************************************************
+     * get store history
+     * *****************************************************/
+
+    @Test
+    fun should_get_used_store_history() {
+        //Given
+        val storeJson = data.json.storeJson
+        val store = data.domain.store
+        given(accountApi.getUserFavoriteStores(any())).willReturn(Single.just(listOf(storeJson)))
+        given(onlinePreferences.getAuthProfile()).willReturn(authProfile)
+        //When
+        val test = repository.getStoresHistoryForUser().test()
+
+        //Then
+        test.assertNoErrors()
+                .assertValueCount(1)
+                .assertValueAt(0) {
+                    it.size == 1
+                            && it[0] == store
+
+                }
+
+    }
+
+    @Test
+    fun should_return_illegal_exception_when_no_account() {
+        //Given
+        given(onlinePreferences.getAuthProfile()).willReturn(null)
+        //When
+        val test = repository.getStoresHistoryForUser().test()
+
+        //Then
+        test.assertError { it is IllegalStateException }
+    }
+
+    private val authProfile = AuthProfile("accessToken", "accountId")
 }

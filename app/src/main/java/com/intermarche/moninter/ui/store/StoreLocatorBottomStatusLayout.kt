@@ -9,6 +9,7 @@ import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.store.StoreListHeaderLayout.OnFavoriteClickListener
 import com.intermarche.moninter.ui.store.StoreListHeaderLayout.OnFilterClickListener
 import com.intermarche.moninter.utils.bindView
 
@@ -26,6 +27,25 @@ class StoreLocatorBottomStatusLayout(context: Context, attrs: AttributeSet? = nu
             storeHeaderBottom.onFilterClickListener = value
         }
 
+    var onFavoriteClickListener: OnFavoriteClickListener?
+        get() = storeHeaderBottom.onFavoriteClickListener
+        set(value) {
+            storeHeaderBottom.onFavoriteClickListener = value
+        }
+
+    fun setFavoriteIsLoading(isLoading: Boolean) {
+        storeHeaderBottom.favoriteIsLoading = isLoading
+    }
+
+    fun setFavoritesAreDisplayed(isDisplayed: Boolean) {
+        storeHeaderBottom.favoritesAreDisplayed = isDisplayed
+    }
+
+    fun setUserLoggedOn(isLoggedIn: Boolean) {
+        storeHeaderBottom.userIsLoggedIn = isLoggedIn
+    }
+
+
     var isLoading: Boolean = false
         set(value) {
             field = value
@@ -39,6 +59,7 @@ class StoreLocatorBottomStatusLayout(context: Context, attrs: AttributeSet? = nu
                 progressbar.visibility = View.GONE
             }
         }
+
 
     fun bind(storeCount: Int) {
         storeHeaderBottom.bind(storeCount)

@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.ECommerceService
 import com.intermarche.moninter.domain.store.StoreRepository
+import com.intermarche.moninter.domain.store.StoresFromSearchOrFavoritesInteractor
 import com.intermarche.moninter.domain.store.user.UserShouldChoose
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.LocationSource
@@ -56,6 +57,7 @@ class StoreLocatorViewModelTest {
     private var saveUserDrive: SaveUserDriveStoreInteractor = mock()
     private var saveUserLoyalty: SaveUserLoyaltyStoreInteractor = mock()
     private var syncAccountInteractor: SyncAccountInteractor = mock()
+    private val storesFromOrFavoriteInteractor: StoresFromSearchOrFavoritesInteractor = mock()
     private val storesManager: UserStoresManager = mock()
     private val locale = Locale.FRANCE
 
@@ -67,6 +69,7 @@ class StoreLocatorViewModelTest {
             userProfile = userProfilePref,
             saveUserDriveStoreInteractor = saveUserDrive,
             saveUserLoyaltyStoreInteractor = saveUserLoyalty,
+            storesFromOrFavoriteInteractor = storesFromOrFavoriteInteractor,
             syncAccountInteractor = syncAccountInteractor,
             storesManager = storesManager,
             userStoreType = storeType
@@ -249,14 +252,14 @@ class StoreLocatorViewModelTest {
         val bounds = LatLonBounds(center, center)
         val minResults = 10
 
-        given(storeRepository.searchStores(any())).willReturn(Single.just(listOf(
+        given(storesFromOrFavoriteInteractor.execute(any(), any())).willReturn(Single.just(listOf(
                 storeDrive24Fuel, storeDrive24, storeFuel
         )))
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(UserShouldChoose))
         given(placeSearch.getZipCodeAndCityFromLatlon(any())).willReturn(Single.just("" to ""))
         given(storeRepository.getStoresIdDelivered(any(), any())).willReturn(Single.just(emptyList()))
 
-        val observable = viewModel.requestStoresNearby(center, bounds, minResults).test()
+        val observable = viewModel.requestStoresNearby(true, center, bounds, minResults).test()
 
         // When
         viewModel.filterStores(listOf(DRIVE24, FUEL))
@@ -265,7 +268,7 @@ class StoreLocatorViewModelTest {
         observable
                 .assertNoErrors()
                 .assertValueCount(2)
-                .assertValueAt(1) { it.filteredStores.size == 1 && it.filteredStores[0].store == storeDrive24Fuel }
+                .assertValueAt(1) { (result, _) -> result.filteredStores.size == 1 && result.filteredStores[0].store == storeDrive24Fuel }
 
     }
 
@@ -283,7 +286,7 @@ class StoreLocatorViewModelTest {
                                                 tradeNameLabel = "storeDelivery2",
                                                 modelLabel = "storeDelivery2")
 
-        given(storeRepository.searchStores(any())).willReturn(Single.just(listOf(
+        given(storesFromOrFavoriteInteractor.execute(any(), any())).willReturn(Single.just(listOf(
                 storeDelivery1, storeDrive24, storeDelivery2
         )))
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(UserShouldChoose))
@@ -291,15 +294,15 @@ class StoreLocatorViewModelTest {
         given(storeRepository.getStoresIdDelivered(any(), any())).willReturn(Single.just(listOf(storeDelivery1.id)))
 
         //When
-        val test = viewModel.requestStoresNearby(center, bounds, minResults).test()
+        val test = viewModel.requestStoresNearby(true, center, bounds, minResults).test()
 
         //Then
         test.assertNoErrors()
                 .assertValueCount(1)
-                .assertValueAt(0) { result ->
+                .assertValueAt(0) { (result, _) ->
                     result.filteredStores[0].store.id == storeDelivery1.id && result.filteredStores[0].canBeDelivered
                 }
-                .assertValueAt(0) { result ->
+                .assertValueAt(0) { (result, _) ->
                     result.filteredStores[2].store.id == storeDelivery2.id && !result.filteredStores[2].canBeDelivered
                 }
 

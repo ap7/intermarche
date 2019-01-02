@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.network.account.management
 
 import com.intermarche.moninter.data.network.account.management.UserAddressesJson.UserAddressJson
+import com.intermarche.moninter.data.network.store.StoreJson
 import io.reactivex.Completable
 import io.reactivex.Single
 import retrofit2.http.Body
@@ -42,6 +43,13 @@ interface AccountApi {
 
     @DELETE("gestiondecompte/v1/moncompte/{accountId}/adresses/{addressId}")
     fun deleteUserAddress(@Path("accountId") accountId: String, @Path("addressId") addressId: Int): Completable
+
+    /* *****************************************************
+     * Favorite pdvs
+     * *****************************************************/
+    @GET("gestiondecompte/v1/moncompte/{accountId}/favorite-pdvs")
+    fun getUserFavoriteStores(@Path("accountId") accountId: String): Single<List<StoreJson>>
+
 }
 
 

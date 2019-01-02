@@ -37,6 +37,7 @@ import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
 import com.intermarche.moninter.domain.store.StoreRepository
+import com.intermarche.moninter.domain.store.StoresFromSearchOrFavoritesInteractor
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProductsInteractor
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.store.shop.GetHomeShopsUseCase
@@ -98,6 +99,13 @@ class DomainModule {
     fun provideStoreNextTimeSlotInteractor(storesManager: UserStoresManager, storeRepository: StoreRepository): StoreNextTimeSlotInteractor {
         return StoreNextTimeSlotInteractor(storeRepository, storesManager)
     }
+
+    @Provides
+    @Singleton
+    fun provideStoreSearchOfFavoriteStoreInteractor(storeRepository: StoreRepository): StoresFromSearchOrFavoritesInteractor {
+        return StoresFromSearchOrFavoritesInteractor(storeRepository)
+    }
+
 
     /* *********************************************
      * Cart

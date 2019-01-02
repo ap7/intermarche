@@ -39,6 +39,7 @@ import com.intermarche.moninter.data.local.sqlite.provideSQLiteMigrations
 import com.intermarche.moninter.data.local.sqlite.toRoomMigration
 import com.intermarche.moninter.data.local.store.user.SharedPrefUserLocalStoreRepository
 import com.intermarche.moninter.data.network.account.NetworkSyncAccountService
+import com.intermarche.moninter.data.network.account.management.AccountApi
 import com.intermarche.moninter.data.network.account.newsletter.LocalNewsletterOptionsStorage
 import com.intermarche.moninter.data.network.account.newsletter.NetworkNewsletterService
 import com.intermarche.moninter.data.network.account.newsletter.NewsletterApi
@@ -69,7 +70,6 @@ import com.intermarche.moninter.data.network.store.NetworkStoreRepository
 import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.data.network.store.prospectus.NetworkProspectusRepository
 import com.intermarche.moninter.data.network.store.prospectus.ProspectusApi
-import com.intermarche.moninter.data.network.store.prospectus.ProspectusProductJson
 import com.intermarche.moninter.data.network.store.prospectus.ProspectusProductListResponseJson
 import com.intermarche.moninter.data.network.versioning.AppVersioningApi
 import com.intermarche.moninter.data.network.versioning.NetworkAppVersioningRepository
@@ -104,7 +104,6 @@ import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus
-import com.intermarche.moninter.domain.store.prospectus.ProspectusProducts
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.store.shop.HomeShops
 import com.intermarche.moninter.domain.store.shop.Shop
@@ -288,8 +287,8 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideStoreLocatorRepository(api: StoreApi, storeDetailsCache: Cache<Store>, nextTimeslotsCache: Cache<NextTimeSlot>): StoreRepository {
-        return NetworkStoreRepository(api, storeDetailsCache, nextTimeslotsCache)
+    fun provideStoreLocatorRepository(api: StoreApi, accountApi: AccountApi, storeDetailsCache: Cache<Store>, nextTimeslotsCache: Cache<NextTimeSlot>, onlinePreferences: OnlinePreferences): StoreRepository {
+        return NetworkStoreRepository(api, accountApi, storeDetailsCache, nextTimeslotsCache, onlinePreferences)
     }
 
     @Provides

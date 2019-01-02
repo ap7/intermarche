@@ -2,8 +2,10 @@ package com.intermarche.moninter.data.network.store
 
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.UnauthorizedException
+import com.intermarche.moninter.data.network.account.management.AccountApi
 import com.intermarche.moninter.data.network.store.delivery.toCheckoutMethods
 import com.intermarche.moninter.data.network.store.delivery.toNextTimeSlot
+import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
@@ -11,8 +13,11 @@ import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import io.reactivex.Single
 
 class NetworkStoreRepository(private val storeApi: StoreApi,
+                             private val accountApi: AccountApi,
                              private val storeDetailsCache: Cache<Store>,
-                             private val nextSlotsCache: Cache<NextTimeSlot>) : StoreRepository {
+                             private val nextSlotsCache: Cache<NextTimeSlot>,
+                             private val onlinePreferences: OnlinePreferences) : StoreRepository {
+
     override fun searchStores(query: StoreRepository.Query): Single<List<Store>> {
         return storeApi.search(query.zone.northEast.latitude,
                                query.zone.southWest.longitude,
@@ -77,5 +82,18 @@ class NetworkStoreRepository(private val storeApi: StoreApi,
                     }
                 }.onErrorReturn { emptyList() }
     }
+
+    /**
+     *
+     */
+    override fun getStoresHistoryForUser(): Single<List<Store>> {
+
+        return onlinePreferences.getAuthProfile()?.let { authProfile ->
+            accountApi.getUserFavoriteStores(authProfile.accountId)
+                    .map { storesJson: List<StoreJson> -> storesJson.map { it.toStore() } }
+        } ?: Single.error(IllegalStateException("An account should be defined to get the favorite stores of the user"))
+
+    }
+
 
 }

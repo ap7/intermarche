@@ -56,10 +56,11 @@ private fun StoreJson.extractAddress(): Address {
 }
 
 internal fun CalendarJson.toOpeningDays(): List<OpeningDay> = openings?.flatMap { storeOpening ->
-    val timeSlot = TimeSlot(from = storeOpening.startHour.toLocalTime(),
-                            to = storeOpening.endHour.toLocalTime())
+
     storeOpening.daysRepresentation.mapIndexedNotNull { dayOfWeek, isValid ->
-        if (isValid == '1') {
+        if (isValid == '1' && !storeOpening.startHour.isNullOrEmpty() && !storeOpening.endHour.isNullOrEmpty()) {
+            val timeSlot = TimeSlot(from = storeOpening.startHour!!.toLocalTime(),
+                                    to = storeOpening.endHour!!.toLocalTime())
             Pair<DayOfWeek, TimeSlot>(DayOfWeek.of(dayOfWeek + 1), timeSlot)
         } else {
             null
@@ -73,7 +74,8 @@ internal fun CalendarJson.toOpeningDays(): List<OpeningDay> = openings?.flatMap 
 
 internal fun String.firstWord() = split(" ")[0]
 
-@VisibleForTesting internal fun List<String>.toEcommerceServices(): List<ECommerceService> = this.mapNotNull {
+@VisibleForTesting
+internal fun List<String>.toEcommerceServices(): List<ECommerceService> = this.mapNotNull {
     val accessMode = when (it) {
         "DRIVE", "DRIVE_LIGHT", "DRIVE_SOLO" -> AccessMode.DRIVE
         "CONSIGNE" -> AccessMode.DRIVE24

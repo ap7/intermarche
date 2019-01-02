@@ -10,6 +10,7 @@ import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.StoreRepository.Query
+import com.intermarche.moninter.domain.store.StoresFromSearchOrFavoritesInteractor
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.LocationSource
@@ -37,6 +38,7 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
                             private val locale: Locale,
                             private val userProfile: UserProfile,
                             private val storesManager: UserStoresManager,
+                            private val storesFromOrFavoriteInteractor: StoresFromSearchOrFavoritesInteractor,
                             private val saveUserDriveStoreInteractor: SaveUserDriveStoreInteractor,
                             private val saveUserLoyaltyStoreInteractor: SaveUserLoyaltyStoreInteractor,
                             private val syncAccountInteractor: SyncAccountInteractor,
@@ -86,7 +88,7 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
         storeServiceFilterRelay.accept(storeServices)
     }
 
-    fun requestStoresNearby(latLon: LatLon, latLonBounds: LatLonBounds, minResults: Int): Observable<StoreServiceFilter.Result> {
+    fun requestStoresNearby(isStoreSearch: Boolean, latLon: LatLon, latLonBounds: LatLonBounds, minResults: Int): Observable<Pair<StoreServiceFilter.Result, Boolean>> {
         val optionalStore: Observable<Optional<Store>> = when (userStoreType) {
             DRIVE -> storesManager.observeStoreStatus()
                     .map { storeStatus -> Optional((storeStatus as? StorePresent)?.store) }
@@ -100,7 +102,7 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
 
 
         val storesNearBy = Observables.combineLatest(optionalStore, getDeliverableStoreFromPosition,
-                                                     storeRepository.searchStores(Query(latLon, minResults, latLonBounds)).toObservable())
+                                                     storesFromOrFavoriteInteractor.execute(isStoreSearch, Query(latLon, minResults, latLonBounds)).toObservable())
                 .map { (userStore, deliverableStores, storeList) ->
                     storeList.map {
                         val distance = it.address.latLon.distance(latLon)
@@ -114,15 +116,18 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
                                 canBeDelivered = isDeliverable
 
                         )
-                    }.fold(StoreServiceFilter()) { filter, model -> filter.apply { add(model) } }
+                    }.sortedBy { it.distance }
+                            .fold(StoreServiceFilter()) { filter, model -> filter.apply { add(model) } }
                 }
 
         return Observable.combineLatest(storesNearBy,
                                         storeServiceFilterRelay,
-                                        BiFunction<StoreServiceFilter, List<StoreService>, StoreServiceFilter.Result>
+                                        BiFunction<StoreServiceFilter, List<StoreService>, Pair<StoreServiceFilter.Result, Boolean>>
                                         { filter, storeServices ->
                                             if (storeServices.isEmpty()) storeServices.toMutableList().apply { add(StoreService.NONE) }
-                                            filter.find(storeServices)
+                                            filter.find(storeServices) to isStoreSearch
+
+
                                         })
                 .doOnError { errorsRelay.accept(it) }
     }
@@ -156,4 +161,7 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
     }
 
     fun requestAccountSync(): Completable = syncAccountInteractor.doSync()
+    fun formatDistance(distance: Int): CharSequence {
+        return DistanceFormatter.formatDistance(locale, distance)
+    }
 }

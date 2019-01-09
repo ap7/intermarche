@@ -144,8 +144,11 @@ class ProspectusViewModel(val title: String,
 
         count = prospectus.pages.count()
 
-        listener?.onSinglePageChosen()
-
+        when(mode.get()) {
+            Mode.SINGLE -> listener?.onSinglePageChosen()
+            Mode.GRID -> listener?.onGridPageChosen()
+            Mode.LIST -> listener?.onSortedListChosen()
+        }
     }
 
     private fun showSingleProspectusPage(prospectusPage: ProspectusPage) {

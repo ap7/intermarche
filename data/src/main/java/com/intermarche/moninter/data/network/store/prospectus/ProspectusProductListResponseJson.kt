@@ -13,7 +13,7 @@ data class ProspectusProductJson(
         @SerializedName("prix") val price: Double?,
         @SerializedName("prixBarre") val oldPrice: Double?,
         @SerializedName("idUnivers") val universeId: Int,
-        @SerializedName("univers") val universeName: String,
+        @SerializedName("univers") val universeName: String?,
         @SerializedName("description") val desc1: String?,
         @SerializedName("description2") val desc2: String?,
         @SerializedName("description3") val desc3: String?,

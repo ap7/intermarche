@@ -49,6 +49,6 @@ class Data {
 }
 
 fun List<ProspectusProduct>.toProducts() = ProspectusProducts(this, ProspectusFilters(
-        brands = this.mapNotNull { it.brand },
-        universes = this.map { ProspectusUniverse(it.universeId, it.universe) }
+        brands = this.mapNotNull { it.brand }.distinct(),
+        universes = this.map { ProspectusUniverse(it.universeId, it.universe ?: "") }.distinct()
 ))

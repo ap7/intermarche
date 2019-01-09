@@ -42,16 +42,5 @@
 
         />
 
-        <include
-            layout="@layout/commons_empty_state"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:layout_marginTop="@dimen/value_48dp"
-            bind:model="@{model.emptyState}"
-            tools:visibility="gone"
-            />
-
-
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 </layout>

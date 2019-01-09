@@ -10,6 +10,7 @@ import com.intermarche.moninter.domain.store.prospectus.Prospectus.ProspectusPag
 import com.intermarche.moninter.domain.store.prospectus.ProspectusFilters
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProduct
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProducts
+import com.intermarche.moninter.domain.store.prospectus.ProspectusUniverse
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.check
@@ -267,10 +268,13 @@ class NetworkProspectusRepositoryTest {
 
 }
 
-private fun List<ProspectusProduct>.toProducts(): ProspectusProducts = ProspectusProducts(this, ProspectusFilters(emptyList(), emptyList()))
+private fun List<ProspectusProduct>.toProducts(): ProspectusProducts = ProspectusProducts(this, ProspectusFilters(
+        brands = this.mapNotNull { it.brand }.distinct(),
+        universes = this.map { ProspectusUniverse(it.universeId, it.universe ?: "") }.distinct()
+))
 
 private fun List<ProspectusProductJson>.toResponse(): ProspectusProductListResponseJson = ProspectusProductListResponseJson(
         products = this,
         marks = this.mapNotNull { it.brand }.distinct(),
-        universes = this.map { ProspectusUniverseJson(it.universeId, it.universeName) }.distinct()
+        universes = this.map { ProspectusUniverseJson(it.universeId, it.universeName ?: "") }.distinct()
 )

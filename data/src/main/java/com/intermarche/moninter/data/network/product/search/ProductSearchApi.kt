@@ -2,6 +2,8 @@ package com.intermarche.moninter.data.network.product.search
 
 import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.data.network.product.details.ProductDetailsJson
+import com.intermarche.moninter.data.network.product.shops.ShopGaleriesJson
+import com.intermarche.moninter.data.network.product.shops.ShopGalleryJson
 import com.intermarche.moninter.data.network.product.shops.ShopJson
 import com.intermarche.moninter.data.network.product.shops.ShopsLightJson
 import io.reactivex.Single
@@ -41,4 +43,14 @@ interface ProductSearchApi {
     @GET("produits/v2/pdvs/{pdvId}/produits/suggestions")
     fun autocomplete(@Path("pdvId") storeId: String,
                      @Query("mot-cle") keyword: String): Single<SearchSuggestionJson>
+
+
+    @GET("produits/v2/pdvs/{pdvId}/galeries/{type}?scope=BOUTIQUES")
+    fun shopGallery(@Path("pdvId") storeId: String,
+                    @Path("type") galleryType: String): Single<ShopGalleryJson>
+
+
+    @GET("produits/v2/pdvs/{pdvId}/galeries?scope=BOUTIQUES")
+    fun shopGalleries(@Path("pdvId") storeId: String): Single<ShopGaleriesJson>
+
 }

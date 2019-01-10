@@ -8,6 +8,10 @@ import com.intermarche.moninter.domain.product.hasBenefit
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.Query
+import com.intermarche.moninter.domain.store.shop.Gallery
+import com.intermarche.moninter.domain.store.shop.GetGalleryInteractor.GalleryType.HOME
+import com.intermarche.moninter.domain.store.shop.GetGalleryInteractor.GalleryType.PROMOTIONS
+import com.intermarche.moninter.domain.store.shop.HomeGalleries
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.shop.HomeShop.ShopImages
 import com.intermarche.moninter.domain.store.shop.HomeShops
@@ -44,3 +48,18 @@ private fun ProductSearchFilterJson.toFilter() = Query.Filter(id = id,
                                                               type = type.toFilterType(),
                                                               name = name,
                                                               productCount = productCount)
+
+fun ShopGaleriesJson.toGalleries(): HomeGalleries {
+
+    return HomeGalleries(promoGallery = galleries.filter { it.id == PROMOTIONS.name }.firstOrNull()?.toGallery(),
+                         homeGallery = galleries.filter { it.id == HOME.name }.firstOrNull()?.toGallery())
+}
+
+fun ShopGalleryJson.toGallery() = Gallery(id = id,
+                                          title = title,
+                                          text = text,
+                                          imageUrl = imageUrl,
+                                          shops = shops.map { it.toHomeShop() }
+)
+
+

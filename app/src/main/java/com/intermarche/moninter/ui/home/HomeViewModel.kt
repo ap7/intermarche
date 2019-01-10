@@ -18,8 +18,7 @@ import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
 import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
-import com.intermarche.moninter.domain.store.shop.GetHomeShopsUseCase
-import com.intermarche.moninter.domain.store.shop.HomeShops
+import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.StoreStatusException
@@ -30,10 +29,10 @@ import com.intermarche.moninter.ext.rx.replayWhen
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel
+import com.intermarche.moninter.ui.home.view.HomeGalleryViewModel
 import com.intermarche.moninter.ui.home.view.HomeShopAnimationsListener
 import com.intermarche.moninter.ui.home.view.HomeShopAnimationsViewModel
 import com.intermarche.moninter.ui.loading
-import com.intermarche.moninter.ui.mapState
 import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.toState
@@ -53,14 +52,13 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
                     private val orderPlacedRepository: OrdersPlacedRepository,
                     private val loyaltyRepository: LoyaltyRepository,
                     private val storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
-                    private val getHomeShopsUseCase: GetHomeShopsUseCase,
+                    private val getHomeGalleriesInteractor: GetHomeGalleriesInteractor,
                     private val getUserVoucherInteractor: GetUserVouchersInteractor,
                     private val userSession: UserSession,
                     private val syncAccountInteractor: SyncAccountInteractor,
                     private val androidResources: AndroidResources) {
 
     private val prospectusesRetry = PublishSubject.create<Unit>()
-    private val shopsRetry = BehaviorSubject.create<Boolean>()
     private val nextSlotsRetry = PublishSubject.create<Unit>()
     private val loyaltyRetry = BehaviorSubject.create<Boolean>()
     private val pendingOrdersRetry = BehaviorSubject.createDefault(Unit)
@@ -68,6 +66,10 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
 
     val vouchers by lazy {
         LoyaltyDownloadableVouchersViewModel(getUserVoucherInteractor)
+    }
+
+    val homeGalleries by lazy {
+        HomeGalleryViewModel(getHomeGalleriesInteractor)
     }
 
     fun shopAnimations(animations: List<ShopAnimation>, listener: HomeShopAnimationsListener) = HomeShopAnimationsViewModel(animations, listener)
@@ -115,14 +117,6 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
             }
                     .toObservable()
         }
-    }
-
-    fun observeShops(): Observable<State<HomeShops>> {
-        return shopsRetry.flatMap { force ->
-            getHomeShopsUseCase.execute(force)
-                    .subscribeOn(ItmSchedulers.io())
-                    .mapState()
-        }.doOnSubscribe { shopsRetry.onNext(false) }
     }
 
     fun observeStoreNextTimeSlot(): Observable<Optional<NextTimeSlot>> {
@@ -178,10 +172,10 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
     fun requestAccountSync(): Completable = syncAccountInteractor.doSync()
 
     fun retryProspectusesLoad(): Unit = prospectusesRetry.onNext(Unit)
-    fun retryShopsLoad(): Unit = shopsRetry.onNext(true)
     fun retryNextSlots(): Unit = nextSlotsRetry.onNext(Unit)
     fun retryLoyalty(): Unit = loyaltyRetry.onNext(true)
     fun retryPendingOrders(): Unit = pendingOrdersRetry.onNext(Unit)
     fun retryShopAnimationsLoad(): Unit = shopAnimationRetry.onNext(Unit)
+    fun retryGalleries(): Unit = homeGalleries.loadGalleries()
 
 }

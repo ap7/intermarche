@@ -68,7 +68,8 @@ import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProductsInteractor
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
-import com.intermarche.moninter.domain.store.shop.GetHomeShopsUseCase
+import com.intermarche.moninter.domain.store.shop.GetGalleryInteractor
+import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
 import com.intermarche.moninter.domain.store.shop.GetProductsByCategoryUseCase
 import com.intermarche.moninter.domain.store.shop.GetShopUseCase
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
@@ -103,6 +104,7 @@ import com.intermarche.moninter.ui.checkout.payment.PaymentViewModelFactory
 import com.intermarche.moninter.ui.checkout.shipping.DeliveryShippingViewModelFactory
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressViewModelFactory
 import com.intermarche.moninter.ui.favourite.UsualProductsViewModelFactory
+import com.intermarche.moninter.ui.galleries.GalleriesViewModel.GalleriesViewModelFactory
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.onboarding.OnboardingViewModel
 import com.intermarche.moninter.ui.order.OrderDetailViewModel
@@ -283,7 +285,7 @@ class AppModule(private val application: Application) {
                              ordersPlacedRepository: OrdersPlacedRepository,
                              loyaltyRepository: LoyaltyRepository,
                              storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
-                             getHomeShopsUseCase: GetHomeShopsUseCase,
+                             getHomeGalleriesInteractor: GetHomeGalleriesInteractor,
                              getUserVouchersInteractor: GetUserVouchersInteractor,
                              userSession: UserSession,
                              syncAccountInteractor: SyncAccountInteractor,
@@ -296,7 +298,7 @@ class AppModule(private val application: Application) {
                              orderPlacedRepository = ordersPlacedRepository,
                              loyaltyRepository = loyaltyRepository,
                              storeNextTimeSlotInteractor = storeNextTimeSlotInteractor,
-                             getHomeShopsUseCase = getHomeShopsUseCase,
+                             getHomeGalleriesInteractor = getHomeGalleriesInteractor,
                              userSession = userSession,
                              getUserVoucherInteractor = getUserVouchersInteractor,
                              syncAccountInteractor = syncAccountInteractor,
@@ -605,5 +607,17 @@ class AppModule(private val application: Application) {
                 storeInteractor = saveUserStoreInteractor,
                 discountCodesInteractor = discountCodesInteractor
         )
+    }
+
+    @Provides
+    @Singleton
+    fun provideGalleriesViewModelFactory(galleriesInteractor: GetGalleryInteractor,
+                                         shoppingCart: ShoppingCart,
+                                         storesManager: UserStoresManager,
+                                         locale: Locale = Locale.getDefault()): GalleriesViewModelFactory {
+        return GalleriesViewModelFactory(interactor = galleriesInteractor,
+                                         shoppingCart = shoppingCart,
+                                         storesManager = storesManager,
+                                         locale = locale)
     }
 }

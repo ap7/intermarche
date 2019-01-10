@@ -13,12 +13,12 @@ import com.intermarche.moninter.ui.account.loyalty.voucher.VoucherDetailsActivit
 import com.intermarche.moninter.ui.account.loyalty.voucher.VouchersFiltersFragment
 import com.intermarche.moninter.ui.account.loyalty.voucher.VouchersFiltersListFragment
 import com.intermarche.moninter.ui.account.management.AccountActivity
-import com.intermarche.moninter.ui.account.management.AccountNotConnectedFragment
 import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
 import com.intermarche.moninter.ui.account.management.AccountConnectedFragment
 import com.intermarche.moninter.ui.account.management.AccountDeletionActivity
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.ui.account.management.AccountInfoActivity
+import com.intermarche.moninter.ui.account.management.AccountNotConnectedFragment
 import com.intermarche.moninter.ui.account.management.AccountOrdersActivity
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
@@ -41,6 +41,7 @@ import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivi
 import com.intermarche.moninter.ui.checkout.signup.CheckoutSignUpSuccessActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.feedback.FeedbackActivity
+import com.intermarche.moninter.ui.galleries.GalleriesActivity
 import com.intermarche.moninter.ui.home.view.HomeActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingActivity
 import com.intermarche.moninter.ui.order.OrderDetailActivity
@@ -140,6 +141,7 @@ interface AppComponent {
     fun inject(fragment: AccountDiscountCodeDetailsFragment)
     fun inject(fragment: ProspectusFiltersFragment)
     fun inject(fragment: ProspectusSubFiltersFragment)
+    fun inject(activity: GalleriesActivity)
 
     fun inject(appInitializer: MonInterApplication.AppInitializer)
 }

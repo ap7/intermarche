@@ -8,6 +8,8 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.domain.product.search.Query.Filter.Type.BRAND
+import com.intermarche.moninter.domain.store.shop.Gallery
+import com.intermarche.moninter.domain.store.shop.HomeGalleries
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.shop.HomeShops
 import com.intermarche.moninter.domain.store.shop.Shop
@@ -102,7 +104,13 @@ class Data {
                                                            metadata = null,
                                                            filters = listOf(ProductSearchFilterJson(id = 10, type = 1, name = "Marque Repère", productCount = 1)))
 
+        val gallery = ShopGalleryJson(id = "HOME", title = "title", text = "text", imageUrl = "imageURL",
+                                      shops = listOf(benefits, newProducts))
 
+        val promoGallery = ShopGalleryJson(id = "PROMOTIONS", title = "title", text = "text", imageUrl = "imageURL",
+                                           shops = listOf(benefits))
+
+        val galleries = ShopGaleriesJson(listOf(promoGallery, gallery))
     }
 
     class Domain {
@@ -171,6 +179,19 @@ class Data {
                                       1,
                                       listOf(product),
                                       listOf(Filter(id = 10, type = BRAND, name = "Marque Repère", productCount = 1)))
+
+        val gallery = Gallery(id = "HOME", title = "title", text = "text", imageUrl = "imageURL",
+                              shops = listOf(benefits, newProducts))
+
+
+        val promoGallery = Gallery(id = "PROMOTIONS", title = "title", text = "text", imageUrl = "imageURL",
+                                   shops = listOf(benefits))
+
+        val galleries = HomeGalleries(
+                promoGallery = promoGallery,
+                homeGallery = gallery
+
+        )
 
     }
 }

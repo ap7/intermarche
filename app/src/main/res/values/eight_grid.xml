@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <dimen name="value_1dp">1dp</dimen>
     <dimen name="value_2dp">2dp</dimen>
     <dimen name="value_4dp">4dp</dimen>
     <dimen name="value_8dp">8dp</dimen>
@@ -20,6 +21,7 @@
     <dimen name="value_128dp">128dp</dimen>
     <dimen name="value_168dp">168dp</dimen>
     <dimen name="value_200dp">200dp</dimen>
+    <dimen name="value_232dp">232dp</dimen>
     <dimen name="value_240dp">240dp</dimen>
     <dimen name="value_256dp">256dp</dimen>
     <dimen name="value_304dp">304dp</dimen>

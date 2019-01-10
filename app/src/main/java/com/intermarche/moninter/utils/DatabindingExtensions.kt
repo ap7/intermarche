@@ -1,5 +1,6 @@
 package com.intermarche.moninter.utils
 
+import androidx.annotation.NonNull
 import androidx.databinding.BaseObservable
 import androidx.databinding.Observable
 import androidx.databinding.PropertyChangeRegistry
@@ -7,69 +8,39 @@ import androidx.lifecycle.ViewModel
 import kotlin.properties.ObservableProperty
 import kotlin.reflect.KProperty
 
-/**
- * Interface to allow delegation for observable viewModels
- */
-interface NotifiableObservable : Observable {
-    fun setDelegator(delegator: NotifiableObservable)
-    fun notifyChange()
-    fun notifyPropertyChanged(propertyId: Int)
-}
-
-/**
- * Implementation similar to [android.databinding.BaseObservable], with the capability to delegate with
- * Kotlin's delegation pattern.
- */
-class BaseNotifiableObservable : NotifiableObservable {
-
-    companion object {
-        private const val ALL_PROPERTIES = 0
-    }
-
-    private val changeRegistryProperty = lazy { PropertyChangeRegistry() }
-    private val changeRegistry: PropertyChangeRegistry by changeRegistryProperty
-    private lateinit var delegator: NotifiableObservable
-
-    override fun setDelegator(delegator: NotifiableObservable) {
-        this.delegator = delegator
-    }
-
-    override fun addOnPropertyChangedCallback(callback: Observable.OnPropertyChangedCallback) {
-        changeRegistry.add(callback)
-    }
-
-    override fun removeOnPropertyChangedCallback(callback: Observable.OnPropertyChangedCallback) {
-        changeRegistry.remove(callback)
-    }
-
-    override fun notifyChange() {
-        if (changeRegistryProperty.isInitialized()) {
-            changeRegistry.notifyCallbacks(delegator, ALL_PROPERTIES, null)
-        }
-    }
-
-    override fun notifyPropertyChanged(propertyId: Int) {
-        if (changeRegistryProperty.isInitialized()) {
-            changeRegistry.notifyCallbacks(delegator, propertyId, null)
-        }
-    }
-}
 
 /**
  * ViewModel with ability to be dataBinded without using Observable* fields. Instead use [notifyChange] or
  * [notifyPropertyChanged] to tell the view that some data has to be refreshed on screen.
  * Simply extend this viewModel to obtain those capabilities.
  */
-open class ObservableViewModel() : ViewModel(), NotifiableObservable by BaseNotifiableObservable() {
+abstract class ObservableViewModel : ViewModel(), Observable {
 
-    init {
-        setDelegator(this)
+    private val mCallbacks: PropertyChangeRegistry by lazy {
+        PropertyChangeRegistry()
     }
+
+    override fun addOnPropertyChangedCallback(@NonNull callback: Observable.OnPropertyChangedCallback) {
+        mCallbacks.add(callback)
+    }
+
+    override fun removeOnPropertyChangedCallback(@NonNull callback: Observable.OnPropertyChangedCallback) {
+        mCallbacks.remove(callback)
+    }
+
+    fun notifyChange() {
+        mCallbacks.notifyCallbacks(this, 0, null)
+    }
+
+    fun notifyPropertyChanged(fieldId: Int) {
+        mCallbacks.notifyCallbacks(this, fieldId, null)
+    }
+
 }
 
 class BindableProperty<T>(
         initialValue: T,
-        private val observable: BaseObservable,
+        private val notifyPropertyChanged: (Int) -> Unit,
         private val propertyId: Int,
         private val onChange: ((T) -> Unit)? = null) : ObservableProperty<T>(initialValue) {
 
@@ -77,13 +48,20 @@ class BindableProperty<T>(
 
     override fun afterChange(property: KProperty<*>, oldValue: T, newValue: T) {
         onChange?.invoke(newValue)
-        observable.notifyPropertyChanged(propertyId)
+        notifyPropertyChanged(propertyId)
     }
 }
 
 fun <T> BaseObservable.bindable(initialValue: T, propertyId: Int, onChange: ((T) -> Unit)? = null) = BindableProperty(
         initialValue = initialValue,
-        observable = this,
+        notifyPropertyChanged = this::notifyPropertyChanged,
+        propertyId = propertyId,
+        onChange = onChange
+)
+
+fun <T> ObservableViewModel.bindable(initialValue: T, propertyId: Int, onChange: ((T) -> Unit)? = null) = BindableProperty(
+        initialValue = initialValue,
+        notifyPropertyChanged = this::notifyPropertyChanged,
         propertyId = propertyId,
         onChange = onChange
 )

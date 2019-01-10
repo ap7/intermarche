@@ -40,6 +40,8 @@ import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.StoresFromSearchOrFavoritesInteractor
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProductsInteractor
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
+import com.intermarche.moninter.domain.store.shop.GetGalleryInteractor
+import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
 import com.intermarche.moninter.domain.store.shop.GetHomeShopsUseCase
 import com.intermarche.moninter.domain.store.shop.GetProductsByCategoryUseCase
 import com.intermarche.moninter.domain.store.shop.GetShopUseCase
@@ -244,4 +246,20 @@ class DomainModule {
     fun provideProspectusProductsInteractor(prospectusRepository: ProspectusRepository): ProspectusProductsInteractor {
         return ProspectusProductsInteractor(prospectusRepository)
     }
+
+    @Provides
+    @Singleton
+    fun provideGetGalleriesUseCase(shopRepository: ShopRepository,
+                                   storesManager: UserStoresManager): GetGalleryInteractor {
+        return GetGalleryInteractor(shopRepository, storesManager)
+    }
+
+
+    @Provides
+    @Singleton
+    fun provideGetHomeGalleriesInteractor(shopRepository: ShopRepository,
+                                          storesManager: UserStoresManager): GetHomeGalleriesInteractor {
+        return GetHomeGalleriesInteractor(shopRepository, storesManager)
+    }
+
 }

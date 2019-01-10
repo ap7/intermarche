@@ -1,0 +1,69 @@
+package com.intermarche.moninter.ui.galleries
+
+import android.content.Context
+import android.content.Intent
+import android.os.Bundle
+import com.intermarche.moninter.R
+import com.intermarche.moninter.data.analytics.TagManager
+import com.intermarche.moninter.databinding.GalleriesActivityBinding
+import com.intermarche.moninter.domain.store.shop.HomeShop
+import com.intermarche.moninter.tools.databinding.bind
+import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.galleries.GalleriesViewModel.GalleriesViewModelFactory
+import com.intermarche.moninter.ui.search.view.SearchActivity
+import com.intermarche.moninter.ui.store.shop.view.ShopActivity
+import com.intermarche.moninter.utils.getViewModel
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.intentFor
+import javax.inject.Inject
+
+class GalleriesActivity : NavigableActivity(layoutId = R.layout.galleries_activity, type = NavigableActivity.Type.STORE, isRootActivity = false) {
+    @Inject override lateinit var tagManager: TagManager
+
+    @Inject lateinit var viewModelFactory: GalleriesViewModelFactory
+    lateinit var viewModel: GalleriesViewModel
+
+    private val binding by bind<GalleriesActivityBinding>(R.id.galleries_activity)
+
+    companion object {
+        fun createIntent(context: Context): Intent = context.intentFor<GalleriesActivity>()
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        injector.appComponent().inject(this)
+        viewModel = getViewModel { viewModelFactory.supply() }
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+
+        binding.model = viewModel
+
+
+    }
+
+
+    override fun onResume() {
+        super.onResume()
+        viewModel.listener = listener
+
+    }
+
+    override fun onPause() {
+        viewModel.listener = null
+        super.onPause()
+    }
+
+    val listener = object : GalleriesViewModel.Listener {
+        override fun openNewShop(shop: HomeShop) {
+            goTo(ShopActivity.createIntent(this@GalleriesActivity, shop.shopId, shop.images.headerImageUrl))
+        }
+
+        override fun onSearch() {
+            goTo(SearchActivity.createIntent(this@GalleriesActivity))
+        }
+
+    }
+
+    override fun onSupportNavigateUp() = finish().let { true }
+}

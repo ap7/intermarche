@@ -4,6 +4,8 @@ import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.product.search.ProductSearchApi
 import com.intermarche.moninter.data.network.product.search.toJson
 import com.intermarche.moninter.domain.product.search.Query
+import com.intermarche.moninter.domain.store.shop.Gallery
+import com.intermarche.moninter.domain.store.shop.HomeGalleries
 import com.intermarche.moninter.domain.store.shop.HomeShops
 import com.intermarche.moninter.domain.store.shop.Shop
 import com.intermarche.moninter.utils.any
@@ -29,10 +31,11 @@ class NetworkShopRepositoryTest {
     @Mock private lateinit var api: ProductSearchApi
     @Mock private lateinit var homeShopsCache: Cache<HomeShops>
     @Mock private lateinit var shopCache: Cache<Shop>
+    @Mock private lateinit var galleryCache: Cache<Gallery>
 
     @Before
     fun before() {
-        repository = NetworkShopRepository(api, homeShopsCache, shopCache)
+        repository = NetworkShopRepository(api, homeShopsCache, shopCache, galleryCache)
     }
 
     @Test
@@ -240,4 +243,271 @@ class NetworkShopRepositoryTest {
         //Then
         expectedValue.assertValue(expected)
     }
+
+    /* *****************************************************
+     * Gallery
+     * *****************************************************/
+    @Test
+    fun should_get_galleries_from_WS_when_force_true() {
+        //Given
+        val gallery = data.domain.gallery
+        given(api.shopGallery(eq("storeId"), eq("PROMOTIONS"))).willReturn(Single.just(data.json.gallery))
+
+        //When
+        val test = repository.getShopGallery("storeId", "PROMOTIONS", true).test()
+
+        //Then
+        test.assertNoErrors().assertValueAt(0) {
+            it == gallery
+        }
+        verify(galleryCache, once()).put(eq("storeIdPROMOTIONS"), eq(gallery), any())
+
+    }
+
+    @Test
+    fun should_get_galleries_from_cache_when_force_false_and_have_cache() {
+        //Given
+        val gallery = data.domain.gallery
+        given(galleryCache.get(eq("storeIdPROMOTIONS"))).willReturn(gallery)
+
+        //When
+        val test = repository.getShopGallery("storeId", "PROMOTIONS", false).test()
+
+        //Then
+        test.assertNoErrors().assertValueAt(0) {
+            it == gallery
+        }
+        verify(api, never()).shopGallery(any(), any())
+    }
+
+    @Test
+    fun should_get_galleries_from_cache_when_true_ws_failed() {
+        //Given
+        val gallery = data.domain.gallery
+        given(galleryCache.get(eq("storeId" + "PROMOTIONS"))).willReturn(gallery)
+        given(api.shopGallery(eq("storeId"), eq("PROMOTIONS"))).willReturn(Single.error(Throwable()))
+
+        //When
+        val test = repository.getShopGallery("storeId", "PROMOTIONS", true).test()
+
+        //Then
+        test.assertNoErrors().assertValueAt(0) {
+            it == gallery
+        }
+        verify(api, once()).shopGallery(any(), any())
+        verify(galleryCache, once()).get(eq("storeIdPROMOTIONS"))
+    }
+
+    @Test
+    fun should_throwable_when_ws_failed_and_no_cache() {
+        //Given
+        val gallery = data.domain.gallery
+        given(galleryCache.get(eq("storeIdPROMOTIONS"))).willReturn(null)
+        given(api.shopGallery(eq("storeId"), eq("PROMOTIONS"))).willReturn(Single.error(Throwable()))
+
+        //When
+        val test = repository.getShopGallery("storeId", "PROMOTIONS", true).test()
+
+        //Then
+        test.assertError {
+            it is Throwable
+        }
+        verify(api, once()).shopGallery(any(), any())
+        verify(galleryCache, once()).get(eq("storeIdPROMOTIONS"))
+    }
+
+    /* *****************************************************
+     * getGalleries
+     * *****************************************************/
+
+    @Test
+    fun should_get_galleries_from_ws_when_force_true() {
+        //Given
+        val galleries = data.domain.galleries
+        val homeGallery = data.domain.gallery
+        given(api.shopGalleries(eq("storeId"))).willReturn(Single.just(data.json.galleries))
+
+        //When
+        val test = repository.getShopGalleries("storeId", true).test()
+
+        //Then
+        test.assertNoErrors()
+                .assertValueAt(0) {
+                    it == galleries
+                }
+        verify(galleryCache, once()).put(eq("storeIdPROMOTIONS"), eq(galleries.promoGallery!!), any())
+        verify(galleryCache, once()).put(eq("storeIdHOME"), eq(homeGallery), any())
+
+    }
+
+    @Test
+    fun should_get_galleries_from_cache_when_force_false_and_both_gallery_are_set() {
+        //Given
+        val galleries = data.domain.galleries
+        given(galleryCache.get(eq("storeIdPROMOTIONS"))).willReturn(data.domain.promoGallery)
+        given(galleryCache.get(eq("storeIdHOME"))).willReturn(data.domain.gallery)
+
+
+        //When
+        val test = repository.getShopGalleries("storeId", false).test()
+
+        //Then
+        test.assertNoErrors()
+                .assertValueAt(0) {
+                    it == galleries
+                }
+
+
+    }
+
+    @Test
+    fun should_get_galleries_from_ws_when_force_false_and_cachePROMO_null() {
+        //Given
+        val galleries = data.domain.galleries
+        val homeGallery = data.domain.gallery
+        given(galleryCache.get(eq("storeIdPROMOTIONS"))).willReturn(null)
+        given(galleryCache.get(eq("storeIdHOME"))).willReturn(data.domain.gallery)
+        given(api.shopGalleries(eq("storeId"))).willReturn(Single.just(data.json.galleries))
+
+        //When
+        val test = repository.getShopGalleries("storeId", false).test()
+
+        //Then
+        test.assertNoErrors()
+                .assertValueAt(0) {
+                    it == galleries
+                }
+        verify(galleryCache, once()).put(eq("storeIdPROMOTIONS"), eq(galleries.promoGallery!!), any())
+        verify(galleryCache, once()).put(eq("storeIdHOME"), eq(homeGallery), any())
+    }
+
+    @Test
+    fun should_get_galleries_from_ws_when_force_false_and_cacheHOME_null() {
+        //Given
+        val galleries = data.domain.galleries
+        val homeGallery = data.domain.gallery
+        given(galleryCache.get(eq("storeIdPROMOTIONS"))).willReturn(data.domain.promoGallery)
+        given(galleryCache.get(eq("storeIdHOME"))).willReturn(null)
+        given(api.shopGalleries(eq("storeId"))).willReturn(Single.just(data.json.galleries))
+
+        //When
+        val test = repository.getShopGalleries("storeId", false).test()
+
+        //Then
+        test.assertNoErrors()
+                .assertValueAt(0) {
+                    it == galleries
+                }
+        verify(galleryCache, once()).put(eq("storeIdPROMOTIONS"), eq(galleries.promoGallery!!), any())
+        verify(galleryCache, once()).put(eq("storeIdHOME"), eq(homeGallery), any())
+    }
+
+    @Test
+    fun should_get_galleries_from_cache_when_Ws_Erreur_and_force_true_and_both_cache_not_null() {
+        //Given
+        val galleries = data.domain.galleries
+        val homeGallery = data.domain.gallery
+        given(galleryCache.get(eq("storeIdPROMOTIONS"))).willReturn(data.domain.promoGallery)
+        given(galleryCache.get(eq("storeIdHOME"))).willReturn(data.domain.gallery)
+        given(api.shopGalleries(eq("storeId"))).willReturn(Single.error(Throwable()))
+
+        //When
+        val test = repository.getShopGalleries("storeId", true).test()
+
+        //Then
+        test.assertNoErrors()
+                .assertValueAt(0) {
+                    it == galleries
+                }
+        verify(galleryCache, once()).get(eq("storeIdPROMOTIONS"))
+        verify(galleryCache, once()).get(eq("storeIdHOME"))
+        verify(api, once()).shopGalleries(any())
+    }
+
+    @Test
+    fun should_get_galleries_from_cache_when_Ws_Erreur_and_force_true_and_home_cache_null() {
+        //Given
+        val galleries = HomeGalleries(promoGallery = data.domain.promoGallery, homeGallery = null)
+        val homeGallery = data.domain.gallery
+        given(galleryCache.get(eq("storeIdPROMOTIONS"))).willReturn(data.domain.promoGallery)
+        given(galleryCache.get(eq("storeIdHOME"))).willReturn(null)
+        given(api.shopGalleries(eq("storeId"))).willReturn(Single.error(Throwable()))
+
+        //When
+        val test = repository.getShopGalleries("storeId", true).test()
+
+        //Then
+        test.assertNoErrors()
+                .assertValueAt(0) {
+                    it == galleries
+                }
+        verify(galleryCache, once()).get(eq("storeIdPROMOTIONS"))
+        verify(galleryCache, once()).get(eq("storeIdHOME"))
+        verify(api, once()).shopGalleries(any())
+    }
+
+    @Test
+    fun should_get_galleries_from_cache_when_Ws_Erreur_and_force_true_and_promo_cache_null() {
+        //Given
+        val galleries = HomeGalleries(promoGallery = null, homeGallery = data.domain.gallery)
+        val homeGallery = data.domain.gallery
+        given(galleryCache.get(eq("storeIdPROMOTIONS"))).willReturn(null)
+        given(galleryCache.get(eq("storeIdHOME"))).willReturn(data.domain.gallery)
+        given(api.shopGalleries(eq("storeId"))).willReturn(Single.error(Throwable()))
+
+        //When
+        val test = repository.getShopGalleries("storeId", true).test()
+
+        //Then
+        test.assertNoErrors()
+                .assertValueAt(0) {
+                    it == galleries
+                }
+        verify(galleryCache, once()).get(eq("storeIdPROMOTIONS"))
+        verify(galleryCache, once()).get(eq("storeIdHOME"))
+        verify(api, once()).shopGalleries(any())
+    }
+
+    @Test
+    fun should_get_galleries_from_cache_when_Ws_Erreur_and_force_true_and_both_cache_null() {
+        //Given
+
+        given(galleryCache.get(eq("storeIdPROMOTIONS"))).willReturn(null)
+        given(galleryCache.get(eq("storeIdHOME"))).willReturn(null)
+        given(api.shopGalleries(eq("storeId"))).willReturn(Single.error(Throwable()))
+
+        //When
+        val test = repository.getShopGalleries("storeId", true).test()
+
+        //Then
+        test.assertError {
+            it is Throwable
+        }
+        verify(galleryCache, once()).get(eq("storeIdPROMOTIONS"))
+        verify(galleryCache, once()).get(eq("storeIdHOME"))
+        verify(api, once()).shopGalleries(any())
+    }
+
+    @Test
+    fun should_update_cache_when_ws_return_empty_result() {
+        //Given
+        val jsonGalleries = ShopGaleriesJson(emptyList())
+        val galleries = HomeGalleries(promoGallery = null, homeGallery = null)
+
+        given(api.shopGalleries(eq("storeId"))).willReturn(Single.just(jsonGalleries))
+
+        //When
+        val test = repository.getShopGalleries("storeId", true).test()
+
+        //Then
+        test.assertNoErrors()
+                .assertValueAt(0) {
+                    it == galleries
+                }
+        verify(galleryCache, once()).drop(eq("storeIdPROMOTIONS"))
+        verify(galleryCache, once()).drop(eq("storeIdHOME"))
+        verify(api, once()).shopGalleries(any())
+    }
+
+
 }

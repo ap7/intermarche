@@ -13,6 +13,7 @@ import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NOT_CONNECTED
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.OK
+import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
@@ -23,6 +24,7 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel.Listener
 import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
 import com.intermarche.moninter.ui.asSuccess
+import com.intermarche.moninter.ui.galleries.GalleriesActivity
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.home.UiHomeProspectus
 import com.intermarche.moninter.ui.home.UiPendingOrder
@@ -39,7 +41,6 @@ import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.empty
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -51,7 +52,7 @@ import timber.log.Timber
 import javax.inject.Inject
 
 
-class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true), Listener, HomeShopAnimationsListener {
+class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true), Listener, HomeShopAnimationsListener, HomeGalleryViewModel.Listener {
 
 
     companion object {
@@ -76,14 +77,6 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     private val pendingOrderViewManager by lazy {
         PendingOrderViewManager(findViewById<View>(R.id.home_pending_order),
                                 { goTo(OrderDetailActivity.createIntent(this, it)) })
-    }
-
-    private val shopsViewManager by lazy {
-        ShopsViewManager(findViewById<View>(R.id.home_shops),
-                         { shop -> goTo(ShopActivity.createIntent(this@HomeActivity, shop.shopId, shop.images.headerImageUrl)) },
-                         { viewModel.retryShopsLoad() },
-                         { displaySnackbar(messageResId = R.string.refresh_data_failed) }
-        )
     }
 
     private val loyaltyViewManager by lazy {
@@ -223,25 +216,12 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                                       }
         ).subscribe()
 
-        disposables += viewModel.observeShops()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ state ->
-                               when {
-                                   state.success -> {
-                                       shopsViewManager.bindShops(state.asSuccess().data)
-                                   }
-                                   state.loading -> {
-                                       shopsViewManager.onLoading()
-                                   }
-                                   state.error -> {
-                                       shopsViewManager.onError()
-                                   }
-                               }
-                           },
-                           { error ->
-                               exceptionReporter.reportException(error)
-                           })
+        // Gallery (previously shop)
+        binding.homeGalleriesViewModel = viewModel.homeGalleries.apply {
+            listener = this@HomeActivity
+            this@HomeActivity.lifecycle.addObserver(this)
+        }
+
 
         disposables += viewModel.observeHomeShopAnimations()
                 .subscribeOn(ItmSchedulers.io())
@@ -275,9 +255,18 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         openCustomTab(url)
     }
 
+    override fun onGallerySelected(galleryTitle: String) {
+        goTo(GalleriesActivity.createIntent(this@HomeActivity))
+    }
+
+    override fun onShopSelected(homeShop: HomeShop) {
+        goTo(ShopActivity.createIntent(this@HomeActivity, homeShop.shopId, homeShop.images.headerImageUrl))
+    }
+
     override fun onGotoShop(shopId: String) {
         startActivity(ShopActivity.createIntent(this, shopId, null))
     }
+
     //================================================
     // Private methods
     //================================================
@@ -292,12 +281,14 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     private fun onRefreshAll() {
         viewModel.apply {
             retryProspectusesLoad()
-            retryShopsLoad()
             retryNextSlots()
             retryLoyalty()
             retryPendingOrders()
             retryShopAnimationsLoad()
+            retryGalleries()
         }
         swipeRefresh.isRefreshing = false
     }
+
+
 }

@@ -26,8 +26,7 @@ import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImageType.FOR
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
 import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
-import com.intermarche.moninter.domain.store.shop.GetHomeShopsUseCase
-import com.intermarche.moninter.domain.store.shop.HomeShops
+import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.UserShouldChoose
@@ -77,10 +76,10 @@ class HomeViewModelTest {
     @Mock private lateinit var prospectusRepository: ProspectusRepository
     @Mock private lateinit var orderPlacedRepository: OrdersPlacedRepository
     @Mock private lateinit var loyaltyRepository: LoyaltyRepository
-    @Mock private lateinit var getHomeShopsUseCase: GetHomeShopsUseCase
     @Mock private lateinit var storesManager: UserStoresManager
     @Mock private lateinit var getVouchersInteractor: GetUserVouchersInteractor
     @Mock private lateinit var shopAnimationsRepository: ShopAnimationsRepository
+    @Mock private lateinit var homeGalleriesInteractor: GetHomeGalleriesInteractor
 
     @Before
     fun before() {
@@ -99,7 +98,7 @@ class HomeViewModelTest {
                                   orderPlacedRepository = orderPlacedRepository,
                                   loyaltyRepository = loyaltyRepository,
                                   storeNextTimeSlotInteractor = sotreNextTimeSlotInteractor,
-                                  getHomeShopsUseCase = getHomeShopsUseCase,
+                                  getHomeGalleriesInteractor = homeGalleriesInteractor,
                                   getUserVoucherInteractor = getVouchersInteractor,
                                   userSession = userSession,
                                   syncAccountInteractor = syncInteractor,
@@ -286,54 +285,6 @@ class HomeViewModelTest {
         // Then
         verify(syncInteractor).doSync()
 
-    }
-
-
-    @Test
-    fun should_observe_shops() {
-        // Given
-        given(getHomeShopsUseCase.execute()).willReturn(Observable.create { emitter -> emitter.onNext(HomeShops(listOf())) })
-        // Then
-        viewModel.observeShops()
-                .test()
-                .assertNotComplete()
-                .assertNoErrors()
-                .assertValueCount(2)
-                .assertValueAt(0) { value -> value.loading }
-                .assertValueAt(1) { value -> value.success }
-    }
-
-    @Test
-    fun should_observe_shops_with_error() {
-        // Given
-        given(getHomeShopsUseCase.execute()).willReturn(Observable.create { emitter -> emitter.onError(mock()) })
-        // Then
-        viewModel.observeShops()
-                .test()
-                .assertNoErrors()
-                .assertNotComplete()
-                .assertValueCount(2)
-                .assertValueAt(0) { value -> value.loading }
-                .assertValueAt(1) { value -> value.error }
-    }
-
-    @Test
-    fun should_retry_shops() {
-        // Given
-        `when`(getHomeShopsUseCase.execute(any()))
-                .thenReturn(Observable.error(Exception()))
-                .thenReturn(Observable.just(HomeShops(listOf())))
-        val observable = viewModel.observeShops().test()
-        // When
-        viewModel.retryShopsLoad()
-        // Then
-        observable.assertNoErrors()
-                .assertValueCount(4)
-                .assertValueAt(0) { value -> value.loading }
-                .assertValueAt(1) { value -> value.error }
-                .assertValueAt(2) { value -> value.loading }
-                .assertValueAt(3) { value -> value.success }
-        verify(getHomeShopsUseCase).execute(eq(true))
     }
 
     @Test

@@ -33,6 +33,6 @@ data class Shop(val shopId: String,
                         val title: String) : Parcelable
 }
 
-private const val PROMOTION_SHOP_ID = "PROMOTIONS"
+const val PROMOTION_SHOP_ID = "PROMOTIONS"
 
 fun isPromotionsById(shopId: String) = shopId == PROMOTION_SHOP_ID

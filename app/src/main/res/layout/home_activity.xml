@@ -11,6 +11,10 @@
             type="com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel"/>
 
         <variable
+            name="homeGalleriesViewModel"
+            type="com.intermarche.moninter.ui.home.view.HomeGalleryViewModel"/>
+
+        <variable
             name="searchAvailable"
             type="boolean"/>
 
@@ -152,12 +156,13 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_margin="@dimen/value_4dp"
-                       />
+                        />
 
                     <!-- Shops -->
                     <androidx.cardview.widget.CardView
                         android:id="@+id/home_shops"
                         style="@style/AppTheme.CardView"
+                        visible="@{homeGalleriesViewModel!=null &amp;&amp; !homeGalleriesViewModel.error}"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="@dimen/value_4dp"
@@ -165,7 +170,8 @@
                         android:layout_marginStart="@dimen/value_8dp"
                         android:layout_marginTop="@dimen/value_4dp">
 
-                        <include layout="@layout/home_shops"/>
+                        <include layout="@layout/home_galleries"
+                                 bind:model="@{homeGalleriesViewModel}"/>
                     </androidx.cardview.widget.CardView>
 
                     <!-- Prospectus -->

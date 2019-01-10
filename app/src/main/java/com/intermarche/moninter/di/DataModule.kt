@@ -105,6 +105,7 @@ import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
+import com.intermarche.moninter.domain.store.shop.Gallery
 import com.intermarche.moninter.domain.store.shop.HomeShops
 import com.intermarche.moninter.domain.store.shop.Shop
 import com.intermarche.moninter.domain.store.shop.ShopRepository
@@ -330,11 +331,22 @@ class DataModule {
         )
     }
 
+    @Provides
+    @Singleton
+    fun provideGalleryCache(gson: Gson, diskLruCache: DiskLruCache): Cache<Gallery> {
+        return LRUPersistentCache(
+                gson = gson,
+                type = Gallery::class.java,
+                diskLruCache = diskLruCache,
+                defaultTtl = TTL.expiringTomorrow()
+        )
+    }
+
 
     @Provides
     @Singleton
-    fun provideShopRepository(productApi: ProductSearchApi, homeShopsCache: Cache<HomeShops>, shopCache: Cache<Shop>): ShopRepository {
-        return NetworkShopRepository(productApi, homeShopsCache, shopCache)
+    fun provideShopRepository(productApi: ProductSearchApi, homeShopsCache: Cache<HomeShops>, shopCache: Cache<Shop>, galleryCache: Cache<Gallery>): ShopRepository {
+        return NetworkShopRepository(productApi, homeShopsCache, shopCache, galleryCache)
     }
 
     @Provides

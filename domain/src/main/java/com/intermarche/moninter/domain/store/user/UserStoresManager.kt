@@ -96,7 +96,7 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
                     }
                 }
             } else {
-                updateAccount(favStoreId = driveStoreId).andThen(Single.just(StorePresent(driveStore)))
+                updateAccount(driveStoreId = driveStoreId).andThen(Single.just(StorePresent(driveStore)))
 
             }
         }
@@ -116,7 +116,7 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
 
     private fun manageDriveOnlyPresent(driveStoreId: String): Single<StoreStatus> {
         return getStore(driveStoreId).flatMap<StoreStatus> { driveStore ->
-            updateAccount(favStoreId = driveStoreId).andThen(Single.just(StorePresent(driveStore)))
+            updateAccount(driveStoreId = driveStoreId).andThen(Single.just(StorePresent(driveStore)))
         }
 
     }
@@ -125,21 +125,21 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
         val localStore = userLocalStoreRepository.getLocalStore()
         return when {
             localStore != null && localStore.eCommerceIsAvailable() -> {
-                updateAccount(favStoreId = localStore.id, driveStoreId = localStore.id).andThen(Single.just<StoreStatus>(StorePresent(localStore)))
+                updateAccount(driveStoreId = localStore.id).andThen(Single.just<StoreStatus>(StorePresent(localStore)))
             }
             localStore != null -> {
-                updateAccount(favStoreId = localStore.id).andThen(Single.just<StoreStatus>(StorePresent(localStore)))
+                updateAccount(driveStoreId = localStore.id).andThen(Single.just<StoreStatus>(StorePresent(localStore)))
             }
             else -> Single.just(UserShouldChoose)
         }
     }
 
 
-    private fun updateAccount(driveStoreId: String? = null, favStoreId: String? = null): Completable {
+    private fun updateAccount(driveStoreId: String? = null): Completable {
         return onlinePreferences.getAuthProfile()?.accountId?.let {
             accountService.updateAccount(it, AccountRequestBuilder.createAccount {
-                storeId = favStoreId
-                this.driveStoreId = driveStoreId
+                storeId = driveStoreId
+
             })
         } ?: Completable.error(IllegalStateException("Auth should be present"))
     }
@@ -160,7 +160,7 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
                                              AccountRequestBuilder.createAccount {
                                                  if (store.eCommerceIsAvailable()) {
                                                      this.storeId = store.id
-                                                     this.driveStoreId = store.id
+
                                                  } else
                                                      this.storeId = store.id
 

@@ -256,7 +256,34 @@ class NetworkAccountServiceTest {
     fun should_write_account_into_prefs_when_fetch_succeeded() {
         // Given
         val api = mock<AccountApi>()
-        val accountJson = AccountJson("email", "password", "old", 1, "first", "last", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, false, 0, 0, null, null)
+        val accountJson = AccountJson(
+                email = "email",
+                password = "password",
+                oldPassword = "old",
+                gender = 1,
+                firstName = "first",
+                lastName = "last",
+                birthDate = null,
+                phone = null,
+                cellPhone = null,
+                floor = null,
+                address = null,
+                building = null,
+                sublocality = null,
+                postCode = null,
+                city = null,
+                country = null,
+                optins = null,
+                corporation = null,
+                storeId = null,
+                loyaltyStoreId = null,
+                loyaltyCardNumber = null,
+                isCreatingLoyaltyCard = false,
+                loyaltyCardStatus = 0,
+                addressValidationStatus = 0,
+                addressValidationDate = null,
+                emailValidationDate = null
+        )
         given(api.getAccount(eq("accountId"))).willReturn(Single.just(accountJson))
         val onlinePreferences = mock<OnlinePreferences>()
         val service = NetworkAccountService(

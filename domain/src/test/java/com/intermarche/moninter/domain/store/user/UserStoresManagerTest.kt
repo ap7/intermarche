@@ -258,7 +258,7 @@ class UserStoresManagerTest {
                 .assertNoErrors()
                 .assertValueAt(0) { it is StorePresent && it.store == storeCopy }
         verify(userLocalStoreRepository).saveLocalStore(storeCopy)
-        verify(accountService).updateAccount(eq("accountId"), argThat { it.driveStoreId == storeCopy.id })
+        verify(accountService).updateAccount(eq("accountId"), argThat { it.storeId == storeCopy.id })
     }
 
     @Test
@@ -537,7 +537,7 @@ class UserStoresManagerTest {
         val test = userStoreManager.saveStore(driveStore).test()
 
         //Then
-        verify(accountService).updateAccount(eq("accountId"), argThat { it.storeId == driveStore.id && it.driveStoreId == driveStore.id })
+        verify(accountService).updateAccount(eq("accountId"), argThat { it.storeId == driveStore.id })
         verify(userLocalStoreRepository).saveLocalStore(driveStore)
         test.assertComplete()
     }
@@ -553,7 +553,7 @@ class UserStoresManagerTest {
         val test = userStoreManager.saveStore(driveStore).test()
 
         //Then
-        verify(accountService).updateAccount(eq("accountId"), argThat { it.storeId == driveStore.id && it.driveStoreId == driveStore.id })
+        verify(accountService).updateAccount(eq("accountId"), argThat { it.storeId == driveStore.id  })
         verify(userLocalStoreRepository).saveLocalStore(driveStore)
         test.assertComplete()
     }
@@ -571,7 +571,7 @@ class UserStoresManagerTest {
         val test = userStoreManager.saveStore(store).test()
 
         //Then
-        verify(accountService).updateAccount(eq("accountId"), argThat { it.storeId == store.id && it.driveStoreId == null })
+        verify(accountService).updateAccount(eq("accountId"), argThat { it.storeId == store.id})
         verify(userLocalStoreRepository).saveLocalStore(store)
         test.assertComplete()
     }
@@ -588,7 +588,7 @@ class UserStoresManagerTest {
         val test = userStoreManager.saveStore(store).test()
 
         //Then
-        verify(accountService).updateAccount(eq("accountId"), argThat { it.storeId == store.id && it.driveStoreId == store.id })
+        verify(accountService).updateAccount(eq("accountId"), argThat { it.storeId == store.id  })
         verify(userLocalStoreRepository).saveLocalStore(store)
         test.assertComplete()
     }

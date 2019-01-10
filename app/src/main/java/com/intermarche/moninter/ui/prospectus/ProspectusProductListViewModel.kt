@@ -103,6 +103,6 @@ class ProspectusProductListViewModel(private val prospectusId: Int, private val 
 
 }
 
-class ProspectusProductHeaderViewModel(universe: String, count: Int, override val layout: Int = R.layout.prospectus_product_header, override val variable: Int = BR.model) : AutobindedViewModel {
-    val title: String = "$universe ($count)"
+class ProspectusProductHeaderViewModel(universe: String?, count: Int, override val layout: Int = R.layout.prospectus_product_header, override val variable: Int = BR.model) : AutobindedViewModel {
+    val title: String = universe?.let { "$universe ($count)" } ?: ""
 }

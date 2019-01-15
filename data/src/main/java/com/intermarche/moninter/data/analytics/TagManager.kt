@@ -30,6 +30,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
+import org.json.JSONObject
 
 
 class TagManager(private val tagLooper: TagLooper,
@@ -651,5 +652,6 @@ class TagManager(private val tagLooper: TagLooper,
         }
     }
 
+    fun sendDownloadInfo(adjustData: JSONObject) = withAT { downloadInfo(adjustData) }
 
 }

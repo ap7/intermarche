@@ -11,6 +11,7 @@ import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.price
+import org.json.JSONObject
 
 class AtTagSender {
 
@@ -20,8 +21,24 @@ class AtTagSender {
     // Tag building methods
     //================================================
 
-    fun sendScreen(name: String, level2: Int, screenVars: List<String>, appVars: List<String>, eCommerceProduct: ATECommerceProduct? = null, chapter1: String? = null, chapter2: String? = null, chapter3: String? = null) {
-        val screen = buildScreen(name = name, level2 = level2, screenVars = screenVars, appVars = appVars, eCommerceProduct = eCommerceProduct, chapter1 = chapter1, chapter2 = chapter2, chapter3 = chapter3)
+    fun sendScreen(name: String,
+                   level2: Int,
+                   screenVars: List<String>,
+                   appVars: List<String>,
+                   customObject: JSONObject? = null,
+                   eCommerceProduct: ATECommerceProduct? = null,
+                   chapter1: String? = null,
+                   chapter2: String? = null,
+                   chapter3: String? = null) {
+        val screen = buildScreen(name = name,
+                                 level2 = level2,
+                                 screenVars = screenVars,
+                                 appVars = appVars,
+                                 customObject = customObject,
+                                 eCommerceProduct = eCommerceProduct,
+                                 chapter1 = chapter1,
+                                 chapter2 = chapter2,
+                                 chapter3 = chapter3)
         screen.sendView()
     }
 
@@ -76,7 +93,15 @@ class AtTagSender {
                 .sendExit()
     }
 
-    private fun buildScreen(name: String, level2: Int, screenVars: List<String>, appVars: List<String>, eCommerceProduct: ATECommerceProduct? = null, chapter1: String? = null, chapter2: String? = null, chapter3: String? = null): com.atinternet.tracker.Screen {
+    private fun buildScreen(name: String,
+                            level2: Int,
+                            screenVars: List<String>,
+                            appVars: List<String>,
+                            customObject: JSONObject? = null,
+                            eCommerceProduct: ATECommerceProduct? = null,
+                            chapter1: String? = null,
+                            chapter2: String? = null,
+                            chapter3: String? = null): com.atinternet.tracker.Screen {
         val screen = tracker.Screens()
                 .add(name)
                 .setLevel2(level2)
@@ -90,6 +115,10 @@ class AtTagSender {
 
         screenVars.forEachIndexed { index, elt ->
             screen.CustomVars().add(index + 1, elt, Screen)
+        }
+
+        customObject?.let {
+            screen.CustomObjects().add(customObject.toString())
         }
 
         eCommerceProduct?.let {

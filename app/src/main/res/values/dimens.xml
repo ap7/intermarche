@@ -7,6 +7,7 @@
 
     <dimen name="card_corner_radius">4dp</dimen>
     <dimen name="card_elevation">4dp</dimen>
+    <dimen name="no_elevation">0dp</dimen>
     <dimen name="menu_elevation">4dp</dimen>
     <dimen name="snackbar_elevation">8dp</dimen>
     <dimen name="snackbar_min_height">@dimen/value_56dp</dimen>

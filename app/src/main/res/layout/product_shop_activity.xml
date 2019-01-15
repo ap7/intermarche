@@ -41,7 +41,7 @@
                 <ImageView
                     android:id="@+id/shop_image"
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/value_200dp"
+                    android:layout_height="@dimen/value_160dp"
                     android:layout_marginTop="@dimen/value_56dp"
                     android:foreground="@color/transparent_white"
                     android:importantForAccessibility="no"
@@ -118,7 +118,8 @@
             app:layout_behavior="@string/appbar_scrolling_view_behavior"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintTop_toBottomOf="@id/families_app_bar"
-            bind:model="@{emptyStateViewModel}"/>
+            bind:model="@{emptyStateViewModel}"
+            />
 
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 </layout>

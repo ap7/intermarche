@@ -942,10 +942,8 @@
     <string name="benefit_loyalty_card_description">Soit %1$s en avantage carte pour une commande récupérée avant le %2$s.</string>
     <plurals name="benefit_loyalty_card_text">
         <!-- Line break is used instead of "\n" to let Robolectric tests pass -->
-        <item quantity="one">CUMULÉ SUR
-VOTRE CARTE</item>
-        <item quantity="other">CUMULÉS SUR
-VOTRE CARTE</item>
+        <item quantity="one">EN AVANTAGE CARTE</item>
+        <item quantity="other">EN AVANTAGE CARTE</item>
     </plurals>
     <string name="benefit_bundle_discount_text"><![CDATA[SUR LE<br /><font color="#fff35f">%1$sÈME</font>]]></string>
     <plurals name="benefit_bundle_discount_unit_text">

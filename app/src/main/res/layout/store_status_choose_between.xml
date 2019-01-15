@@ -19,6 +19,13 @@
             style="@style/AppTheme.TextAppearance.Title.H3"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:text="@string/signup_select_a_store_title"/>
+
+        <TextView
+            style="@style/AppTheme.TextAppearance"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/value_8dp"
             android:text="@string/signup_select_a_store_message"/>
 
         <RadioGroup

@@ -38,7 +38,6 @@ internal fun AccountJson.toAccount(genders: List<Account.Gender>, countries: Lis
 
     return Account(
             storeId = storeId,
-            driveStoreId = storeId,
             cellPhone = cellPhone,
             phone = phone,
             lastName = lastName,

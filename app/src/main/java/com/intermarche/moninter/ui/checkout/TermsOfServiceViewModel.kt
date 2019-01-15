@@ -18,7 +18,7 @@ class TermsOfServiceViewModel(private val userProfile: UserProfile, var listener
 
     fun showTermsOfSale() {
         //TODO à modifier quand on pourra enregistrer dans le storeId en prod
-        val storeId = userProfile.getAccount()?.driveStoreId ?: return
+        val storeId = userProfile.getAccount()?.storeId ?: return
         listener?.onRequestTermsOfSale("${BuildConfig.TOS_BASE_URL}/$storeId")
     }
 

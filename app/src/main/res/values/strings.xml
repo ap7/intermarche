@@ -638,7 +638,8 @@
     <string name="signup_prompt_email">Email</string>
     <string name="signup_prompt_password">Mot de passe</string>
     <string name="signup_selectedstore_change">Changer</string>
-    <string name="signup_select_a_store_message">Sélectionnez un magasin pour pouvoir continuer</string>
+    <string name="signup_select_a_store_title">Changement de magasin</string>
+    <string name="signup_select_a_store_message">Un autre magasin est associé à votre compte. Vous devez en sélectionner un pour faire vos courses. Changez-en à tout moment dans la rubrique "magasin".</string>
     <string name="signup_store_selected_not_found">Aucun magasin n\'est sélectionné</string>
     <string name="signup_selectedstore_title">MAGASIN SÉLECTIONNÉ</string>
     <string name="signup_success_body">Un email d\’activation vous a été envoyé à l\’adresse %1$s. Cliquez sur le lien contenu dans cet email pour finaliser la création de votre compte. Vous avez seulement 7 jours pour confirmer votre inscription. Passé ce délai, vos informations seront effacées.</string>

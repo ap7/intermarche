@@ -49,31 +49,19 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
      * ****************************************/
 
     private fun getStoreStatus(account: Account?): Single<StoreStatus> {
-        val favStoreId = account?.storeId
-        val driveStoreId = account?.driveStoreId
-
+        val accountStoreId = account?.storeId
+        val localStore = userLocalStoreRepository.getLocalStore()
         return when {
             account == null -> manageNoAccount()
-            driveStoreId != null && favStoreId != null -> manageDriveAndFavPresent(driveStoreId, favStoreId)
-            driveStoreId == null && favStoreId != null -> manageFavOnlyPresent(favStoreId)
-            driveStoreId != null && favStoreId == null -> manageDriveOnlyPresent(driveStoreId)
-            else -> manageDriveAndFavAbsent()
-        }.map { storeStatus ->
-            val localStore = userLocalStoreRepository.getLocalStore()
-            when {
-                localStore == null -> storeStatus
-                storeStatus is StorePresent && storeStatus.store.id == localStore.id -> storeStatus
-                storeStatus is StorePresent && storeStatus.store.id != localStore.id -> UserShouldChooseBetween(listOf(storeStatus.store, localStore))
-                storeStatus is UserShouldChooseBetween
-                        && !storeStatus.stores.any { store -> store.id == localStore.id } -> UserShouldChooseBetween(storeStatus.stores.plus(localStore))
-                else ->
-                    storeStatus
-            }
+            accountStoreId == null -> manageNoStoreAccount()
+            localStore != null && accountStoreId == localStore.id -> Single.just(StorePresent(localStore))
+            localStore == null -> manageGetAccountStore(accountStoreId)
+            else -> manageLocalStoreAndAccountStore(accountStoreId, localStore)
 
-        }.doAfterSuccess { storeStatus ->
-            if (storeStatus is StorePresent) saveToLocalStorageIfNecessary(storeStatus.store)
         }
+
     }
+
 
     private fun manageNoAccount(): Single<StoreStatus> {
         val localStore = userLocalStoreRepository.getLocalStore()
@@ -81,64 +69,36 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
         else Single.just(UserShouldChoose)
     }
 
-    private fun manageDriveAndFavPresent(driveStoreId: String, favStoreId: String): Single<StoreStatus> {
-        return getStore(driveStoreId).flatMap<StoreStatus> { driveStore ->
-            if (driveStore.eCommerceIsAvailable()) {
-                if (driveStore.id == favStoreId) {
-                    Single.just(StorePresent(driveStore))
-                } else {
-                    getStore(favStoreId).flatMap { favStore ->
-                        if (favStore.eCommerceIsAvailable()) {
-                            Single.just(UserShouldChooseBetween((listOf(driveStore, favStore))))
-                        } else {
-                            Single.just(StorePresent(favStore))
-                        }
-                    }
-                }
-            } else {
-                updateAccount(driveStoreId = driveStoreId).andThen(Single.just(StorePresent(driveStore)))
-
-            }
+    private fun manageGetAccountStore(storeId: String): Single<StoreStatus> {
+        return getStore(storeId).flatMap { store ->
+            saveToLocalStorageIfNecessary(store = store)
+            Single.just(StorePresent(store))
         }
 
     }
 
-    private fun manageFavOnlyPresent(favStoreId: String): Single<StoreStatus> {
-        return getStore(favStoreId).flatMap<StoreStatus> { favStore ->
-            if (favStore.eCommerceIsAvailable()) {
-                updateAccount(driveStoreId = favStoreId).andThen(Single.just(StorePresent(favStore)))
-            } else {
-                Single.just(StorePresent(favStore))
-            }
-
-        }
-    }
-
-    private fun manageDriveOnlyPresent(driveStoreId: String): Single<StoreStatus> {
-        return getStore(driveStoreId).flatMap<StoreStatus> { driveStore ->
-            updateAccount(driveStoreId = driveStoreId).andThen(Single.just(StorePresent(driveStore)))
-        }
-
-    }
-
-    private fun manageDriveAndFavAbsent(): Single<StoreStatus> {
+    private fun manageNoStoreAccount(): Single<StoreStatus> {
         val localStore = userLocalStoreRepository.getLocalStore()
-        return when {
-            localStore != null && localStore.eCommerceIsAvailable() -> {
-                updateAccount(driveStoreId = localStore.id).andThen(Single.just<StoreStatus>(StorePresent(localStore)))
-            }
-            localStore != null -> {
-                updateAccount(driveStoreId = localStore.id).andThen(Single.just<StoreStatus>(StorePresent(localStore)))
-            }
-            else -> Single.just(UserShouldChoose)
+        return if (localStore == null) Single.just(UserShouldChoose)
+        else {
+            updateAccount(localStore.id)
+            Single.just(StorePresent(localStore))
+        }
+
+
+    }
+
+    // If 2 store different return userShouldChooseBetween
+    private fun manageLocalStoreAndAccountStore(accountStoreId: String, localStore: Store): Single<StoreStatus> {
+        return getStore(accountStoreId).flatMap { store: Store ->
+            Single.just(UserShouldChooseBetween(listOf(localStore, store)))
         }
     }
 
-
-    private fun updateAccount(driveStoreId: String? = null): Completable {
+    private fun updateAccount(storeId: String? = null): Completable {
         return onlinePreferences.getAuthProfile()?.accountId?.let {
             accountService.updateAccount(it, AccountRequestBuilder.createAccount {
-                storeId = driveStoreId
+                this.storeId = storeId
 
             })
         } ?: Completable.error(IllegalStateException("Auth should be present"))

@@ -70,6 +70,8 @@ android {
 
         buildConfigField "String", "CRITIZR_KEY", "\"b0838318040e151e2bf189b12a86c7c5\""
 
+        buildConfigField "String", "ADJUST_TOKEN", "\"zfmu3g7ap7gg\""
+
         buildConfigField "String", "HEADER_VERSION", "\"${generateVersion()}\""
 
         ext.betaDistributionGroupAliases = "RED"
@@ -186,6 +188,7 @@ android {
             buildConfigField "String", "APPTENTIVE_KEY", "\"ANDROID-ANDROID-TEST-2604\""
             buildConfigField "String", "APPTENTIVE_SIGNATURE", "\"671218847cf55823d8b4514026541ae7\""
             buildConfigField "String", "APPTENTIVE_JWT_SECRET", "\"c8d6d30c3a0e62021a57b4157f21d9cd\""
+
         }
     }
 
@@ -257,6 +260,9 @@ dependencies {
     implementation "me.zhanghai.android.materialprogressbar:library:$materialprogressbar_version"
     implementation "com.pacioianu.david:ink-page-indicator:$inkpagerindicator_version"
     implementation "com.dynatrace.agent:agent-android:$dynatrace_version@aar"
+
+    implementation "com.adjust.sdk:adjust-android:$adjust_version"
+    implementation "com.android.installreferrer:installreferrer:$installreferer_version"
 
     testImplementation "com.google.truth:truth:$truth_version"
     testImplementation "com.squareup.okhttp3:mockwebserver:$okhttp_version"

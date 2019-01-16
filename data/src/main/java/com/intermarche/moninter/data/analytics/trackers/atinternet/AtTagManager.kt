@@ -21,6 +21,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOpti
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.DELIVERY
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.TERMINAL
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
+import org.json.JSONObject
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime
 import org.threeten.bp.ZonedDateTime
@@ -51,11 +52,12 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
                        level2: Int,
                        screenVars: List<String> = emptyList(),
                        appVars: List<String> = defaultCustomVarApps,
+                       customObject: JSONObject? = null,
                        eCommerceProduct: ATECommerceProduct? = null,
                        chapter1: String? = null,
                        chapter2: String? = null,
                        chapter3: String? = null) =
-            sender.sendScreen(name, level2, screenVars, appVars, eCommerceProduct, chapter1, chapter2, chapter3)
+            sender.sendScreen(name, level2, screenVars, appVars, customObject, eCommerceProduct, chapter1, chapter2, chapter3)
 
     private fun nav(name: String,
                     level2: Int,
@@ -686,7 +688,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
      * Ref#292
      */
     fun maxVouchersDownloadedShown() = screen(
-            name="30_offres_telechargees",
+            name = "30_offres_telechargees",
             level2 = 2,
             chapter1 = "mat",
             chapter2 = "offres_disponibles"
@@ -722,6 +724,22 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
             level2 = 2
     )
 
+    /**
+     * Adjust
+     */
+    fun downloadInfo(adjustData: JSONObject) {
+        if (adjustData.length() > 0) {
+            // Create custom object with Adjust data
+            val customObj = JSONObject()
+            customObj.put("adjust", adjustData)
+
+            return screen(
+                    name = "source_telechargement",
+                    chapter1 = "adjust",
+                    level2 = 17,
+                    customObject = customObj)
+        }
+    }
 }
 
 private fun HomeProspectus.toAtProspectusPeriod(): String {

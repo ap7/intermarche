@@ -3,15 +3,14 @@ package com.intermarche.moninter.ui.welcome
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
-import com.google.android.material.snackbar.Snackbar
 import android.widget.Button
+import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.signin.SignInViewModel
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.home.view.HomeActivity
-import com.intermarche.moninter.ui.onboarding.OnboardingActivity
 import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.utils.bindView
@@ -61,8 +60,8 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity), SignInDialog.Ca
         }
         startShoppingButton.setOnClickListener { startShopping() }
 
-        if (savedInstanceState == null && viewModel.shouldShowOnboarding())
-            goTo(OnboardingActivity.createIntent(this@WelcomeActivity))
+//        if (savedInstanceState == null && viewModel.shouldShowOnboarding() && BuildConfig.DEBUG)
+//            goTo(OnboardingActivity.createIntent(this@WelcomeActivity))
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

@@ -10,19 +10,24 @@ import com.intermarche.moninter.domain.store.prospectus.Prospectus.ProspectusPag
 import com.intermarche.moninter.domain.store.prospectus.ProspectusFilters
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProduct
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProducts
+import com.intermarche.moninter.domain.store.prospectus.ProspectusUniverse
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.check
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.kapture
 import com.intermarche.moninter.utils.never
 import com.intermarche.moninter.utils.once
+import com.intermarche.moninter.utils.times
 import com.intermarche.moninter.utils.twice
 import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.ArgumentCaptor
 import org.mockito.Mock
+import org.mockito.Mockito.startsWith
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.verifyZeroInteractions
 import org.mockito.junit.MockitoJUnitRunner
@@ -33,7 +38,7 @@ class NetworkProspectusRepositoryTest {
     @Mock private lateinit var api: ProspectusApi
     @Mock private lateinit var homeProspectusCache: Cache<Array<HomeProspectus>>
     @Mock private lateinit var prospectusCache: Cache<Prospectus>
-    @Mock private lateinit var prospectusListCache: Cache<ProspectusProducts>
+    @Mock private lateinit var prospectusListCache: Cache<ProspectusProductListResponseJson>
     private val data = Data()
 
     private lateinit var repository: NetworkProspectusRepository
@@ -204,7 +209,7 @@ class NetworkProspectusRepositoryTest {
         given(prospectusListCache.get(any())).willReturn(null)
         val p1 = Data.Json().prospectusProduct1
         val response = listOf(p1).toResponse()
-        given(api.getCatalog(eq(17))).willReturn(Single.just(response))
+        given(api.getCatalog(eq(17), any(), any(), any())).willReturn(Single.just(response))
 
         // When
         val test = repository.getProspectusProductsAndFilters(17, forceLoad = false).test()
@@ -218,7 +223,7 @@ class NetworkProspectusRepositoryTest {
                     assertThat(it.products[0].advantage).isNotNull()
                     assertThat(it.products[0].advantage).isInstanceOf(ProspectusBenefit::class.java)
                 }
-        verify(prospectusListCache).put(eq("17"), argThat { it.products.size == 1 }, any())
+        verify(prospectusListCache).put(startsWith("17"), argThat { it.products.size == 1 }, any())
     }
 
     @Test
@@ -226,7 +231,7 @@ class NetworkProspectusRepositoryTest {
         // Given
         val p1 = Data.Domain().prospectusProduct1
         val products = listOf(p1).toProducts()
-        given(prospectusListCache.get(any())).willReturn(products)
+        given(prospectusListCache.get(any())).willReturn(Data.Json().prospectusProductListResponse)
 
         // When
         val test = repository.getProspectusProductsAndFilters(17, forceLoad = false).test()
@@ -245,7 +250,7 @@ class NetworkProspectusRepositoryTest {
         // Given
         val p1 = Json().prospectusProduct1
         val response = listOf(p1).toResponse()
-        given(api.getCatalog(eq(17))).willReturn(Single.just(response))
+        given(api.getCatalog(eq(17), any(), any(), any())).willReturn(Single.just(response))
 
         // When
         val test = repository.getProspectusProductsAndFilters(17, forceLoad = true).test()
@@ -260,17 +265,39 @@ class NetworkProspectusRepositoryTest {
                     assertThat(it.products[0].advantage).isInstanceOf(ProspectusBenefit::class.java)
                 }
 
-        verify(prospectusListCache).put(eq("17"), argThat { it.products.size == 1 }, any())
+        verify(prospectusListCache).put(startsWith("17"), argThat { it.products.size == 1 }, any())
         verify(prospectusListCache, never()).get(any())
-        verify(api).getCatalog(eq(17))
+        verify(api).getCatalog(eq(17), any(), any(), any())
     }
 
+    @Test
+    fun should_use_different_keys_for_cache_when_queries_change() {
+        // Given
+        given(api.getCatalog(any(), any(), any(), any())).willReturn(Single.error(IllegalStateException("Test error")))
+
+        // When
+        repository.getProspectusProductsAndFilters(1, false, "query1", listOf(1, 2), listOf("1", "2")).test() // Same key
+        repository.getProspectusProductsAndFilters(1, false, "query1", listOf(1, 2), listOf("1", "2")).test() // Same key
+
+        repository.getProspectusProductsAndFilters(1, false, "query2", listOf(1, 2), listOf("1", "2")).test()
+        repository.getProspectusProductsAndFilters(1, false, "query1", listOf(1), listOf("1", "2")).test()
+        repository.getProspectusProductsAndFilters(1, false, "query1", listOf(1, 2), listOf("1")).test()
+        repository.getProspectusProductsAndFilters(2, false, "query1", listOf(1, 2), listOf("1", "2")).test()
+
+        // Then
+        val keyCaptor = ArgumentCaptor.forClass(String::class.java)
+        verify(prospectusListCache, times(6)).get(keyCaptor.kapture())
+        assertThat(keyCaptor.allValues.distinct()).hasSize(5) // All key values for cache should be different
+    }
 }
 
-private fun List<ProspectusProduct>.toProducts(): ProspectusProducts = ProspectusProducts(this, ProspectusFilters(emptyList(), emptyList()))
+private fun List<ProspectusProduct>.toProducts(): ProspectusProducts = ProspectusProducts(this, ProspectusFilters(
+        brands = this.mapNotNull { it.brand }.distinct(),
+        universes = this.map { ProspectusUniverse(it.universeId, it.universe?:"") }.distinct()
+))
 
 private fun List<ProspectusProductJson>.toResponse(): ProspectusProductListResponseJson = ProspectusProductListResponseJson(
         products = this,
         marks = this.mapNotNull { it.brand }.distinct(),
-        universes = this.map { ProspectusUniverseJson(it.universeId, it.universeName) }.distinct()
+        universes = this.map { ProspectusUniverseJson(it.universeId, it.universeName ?: "") }.distinct()
 )

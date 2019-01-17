@@ -8,6 +8,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.store.StoreCellLayout.OnStoreClickListener
 import com.intermarche.moninter.ui.store.StoreListAdapter.ViewType.HEADER
 import com.intermarche.moninter.ui.store.StoreListAdapter.ViewType.STORE_CELL
+import com.intermarche.moninter.ui.store.StoreListHeaderLayout.OnFavoriteClickListener
 import com.intermarche.moninter.ui.store.StoreListHeaderLayout.OnFilterClickListener
 import com.intermarche.moninter.utils.inflate
 
@@ -15,6 +16,15 @@ class StoreListAdapter(private val context: Context) : RecyclerView.Adapter<View
 
     var onStoreClickListener: OnStoreClickListener? = null
     var onFilterClickListener: OnFilterClickListener? = null
+    var onFavoriteClickListener: OnFavoriteClickListener? = null
+    var favoritesAreDisplayed: Boolean = false
+    var userIsLoggedIn: Boolean = false
+    var favoriteIsLoading: Boolean = false
+        set(value) {
+            field = value
+            notifyDataSetChanged()
+        }
+
 
     var data: Collection<StoreCellLayout.Model>?
         get() = stores
@@ -27,6 +37,7 @@ class StoreListAdapter(private val context: Context) : RecyclerView.Adapter<View
         }
 
     private val stores = arrayListOf<StoreCellLayout.Model>()
+
 
     private enum class ViewType {
         HEADER, STORE_CELL
@@ -48,6 +59,12 @@ class StoreListAdapter(private val context: Context) : RecyclerView.Adapter<View
             is HeaderViewHolder -> holder.view.apply {
                 bind(stores.size)
                 onFilterClickListener = this@StoreListAdapter.onFilterClickListener
+                userIsLoggedIn = this@StoreListAdapter.userIsLoggedIn
+                favoriteIsLoading = this@StoreListAdapter.favoriteIsLoading
+                if (userIsLoggedIn) {
+                    favoritesAreDisplayed = this@StoreListAdapter.favoritesAreDisplayed
+                    onFavoriteClickListener = this@StoreListAdapter.onFavoriteClickListener
+                }
             }
         }
     }

@@ -134,6 +134,10 @@
         <item name="android:paddingEnd">0dp</item>
     </style>
 
+    <style name="AppTheme.Button.Borderless.NoPadding.Black">
+        <item name="android:textColor">@color/black</item>
+    </style>
+
 
     <style name="Internal.AppTheme.Button.Small" parent="AppTheme.Button">
         <item name="android:layout_width">wrap_content</item>

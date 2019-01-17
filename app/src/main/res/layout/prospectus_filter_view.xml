@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.prospectus.ProspectusFilterViewModel"/>
+    </data>
+
+    <androidx.appcompat.widget.AppCompatCheckBox
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingTop="@dimen/value_16dp"
+        android:paddingBottom="@dimen/value_16dp"
+        android:paddingStart="@dimen/value_8dp"
+        android:paddingEnd="@dimen/value_16dp"
+        android:gravity="center_vertical"
+        tools:text="Intermarché"
+        style="@style/AppTheme.TextAppearance.StoreFilter"
+        android:text="@{model.filterName}"
+        android:checked="@={model.checked}"
+        />
+</layout>

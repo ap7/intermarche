@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <data>
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.prospectus.ProspectusProductFiltersViewModel"/>
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:divider="@drawable/divider_grey"
+        android:showDividers="middle">
+
+        <TextView
+            style="@style/AppTheme.TextAppearance.Title.H4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/value_16dp"
+            android:text="@string/prospectus_filters_brands"
+            android:onClick="@{() -> model.onShowBrandFilters()}"
+            />
+
+        <TextView
+            style="@style/AppTheme.TextAppearance.Title.H4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/value_16dp"
+            android:text="@string/prospectus_filters_universes"
+            android:onClick="@{() -> model.onShowUniverseFilters()}"
+            />
+    </LinearLayout>
+</layout>

@@ -709,6 +709,9 @@
     <string name="store_locator_services">Services</string>
     <string name="store_locator_store_update_toast">Vous avez bien changé de magasin</string>
 
+    <string name="store_locator_header_favorite">Mes magasins</string>
+
+
     <string name="universe_products_list_header_other_categories">Autres (%1$d)</string>
     <string name="universe_products_list_header">%1$s (%2$d)</string>
 
@@ -1197,5 +1200,8 @@
     <string name="account_coupon_sponsorship">Parrainage</string>
     <string name="account_coupon_reduction">Code de réduction</string>
     <string name="account_discounts_codes_all_access_modes">Tous modes de livraison</string>
+    <string name="prospectus_filters_brands">Marques</string>
+    <string name="prospectus_filters_universes">Rayons</string>
+    <string name="prospectus_filter_cta">Filtrer</string>
 
 </resources>

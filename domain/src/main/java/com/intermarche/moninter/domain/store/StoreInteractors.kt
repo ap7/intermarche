@@ -68,3 +68,17 @@ class StoreNextTimeSlotInteractor(private val storeRepository: StoreRepository, 
 }
 
 class PrivateStoreException : Exception("This store is private and requires an access code")
+
+/* *****************************************************
+ * search Store or get favouriteStore
+ * *****************************************************/
+class StoresFromSearchOrFavoritesInteractor(private val storeRepository: StoreRepository) {
+    fun execute(isStoreSearch: Boolean = true, searchQuery: StoreRepository.Query?): Single<List<Store>> {
+        return when {
+            isStoreSearch && searchQuery == null -> Single.error(Throwable("searchQuery can't be null when searching"))
+            isStoreSearch && searchQuery != null -> storeRepository.searchStores(searchQuery)
+            else -> storeRepository.getStoresHistoryForUser()
+        }
+    }
+
+}

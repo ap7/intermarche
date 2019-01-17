@@ -6,15 +6,61 @@ import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.getColorCompat
 
 class StoreListHeaderLayout(context: Context, attrs: AttributeSet? = null) : LinearLayout(context, attrs) {
 
     private val nbResultsTextView by bindView<TextView>(R.id.store_list_header_nb_results)
     private val filterTextView by bindView<TextView>(R.id.store_list_header_filters)
+    private val displayFavoritesButton by bindView<LoadingButton>(R.id.store_list_header_favorites)
+
 
     var onFilterClickListener: OnFilterClickListener? = null
+    var onFavoriteClickListener: OnFavoriteClickListener? = null
+        set(value) {
+            field = value
+            displayFavoritesButton.apply {
+                visibility = View.VISIBLE
+                setOnClickListener {
+                    if (!this@StoreListHeaderLayout.favoritesAreDisplayed) {
+                        favoriteIsLoading = true
+                        setTextColor(context.getColorCompat(R.color.intermarche_red))
+                        this@StoreListHeaderLayout.favoritesAreDisplayed = true
+                        onFavoriteClickListener?.onFavoriteClick(loadingButton = this, loadFavorite = true)
+                    } else {
+                        this@StoreListHeaderLayout.favoritesAreDisplayed = false
+                        setTextColor(context.getColorCompat(R.color.black))
+                        onFavoriteClickListener?.onFavoriteClick(loadingButton = this, loadFavorite = false)
+                    }
 
+                }
+            }
+        }
+
+    var favoriteIsLoading: Boolean = false
+        set(value) {
+            field = value
+            displayFavoritesButton.setLoading(value)
+        }
+
+    var favoritesAreDisplayed: Boolean = false
+        set(value) {
+            field = value
+            if (value) {
+                displayFavoritesButton.setTextColor(context.getColorCompat(R.color.intermarche_red))
+            } else {
+                displayFavoritesButton.setTextColor(context.getColorCompat(R.color.black))
+            }
+        }
+
+    var userIsLoggedIn: Boolean = false
+        set(value) {
+            field = value
+            if (value) displayFavoritesButton.visibility = View.VISIBLE
+            else displayFavoritesButton.visibility = View.GONE
+        }
 
     fun bind(resultsCount: Int) {
         nbResultsTextView.text = context.resources.getQuantityString(R.plurals.store_locator_list_header_nb_results, resultsCount, resultsCount)
@@ -27,9 +73,16 @@ class StoreListHeaderLayout(context: Context, attrs: AttributeSet? = null) : Lin
         } else {
             filterTextView.visibility = View.INVISIBLE
         }
+
     }
+
 
     interface OnFilterClickListener {
         fun onFilterClick()
     }
+
+    interface OnFavoriteClickListener {
+        fun onFavoriteClick(loadingButton: LoadingButton, loadFavorite: Boolean)
+    }
+
 }

@@ -2,6 +2,7 @@
 <layout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:bind="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
@@ -11,14 +12,24 @@
             type="com.intermarche.moninter.ui.prospectus.ProspectusViewModel"/>
     </data>
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/prospectus_list"
-        autobind="@{model.prospectusThumbnails}"
-        firstPosition="@={model.firstPageShown}"
-        lastPosition="@={model.lastPageShown}"
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        app:layoutManager="@{model.getLayoutManager(context)}"
-        tools:listitem="@layout/prospectus_thumbnail_item"/>
+        android:layout_height="match_parent">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/prospectus_list"
+            autobind="@{model.prospectusThumbnails}"
+            firstPosition="@={model.firstPageShown}"
+            lastPosition="@={model.lastPageShown}"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:layoutManager="@{model.getLayoutManager(context)}"
+            tools:listitem="@layout/prospectus_thumbnail_item"/>
+
+        <include
+            layout="@layout/commons_empty_state"
+            bind:model="@{model.emptyState}"
+            tools:visibility="gone"/>
+    </FrameLayout>
 
 </layout>

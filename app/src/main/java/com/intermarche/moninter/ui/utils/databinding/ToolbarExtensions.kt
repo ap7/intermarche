@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.utils.databinding
 
+import android.graphics.drawable.Drawable
 import android.view.MenuItem
 import android.view.MenuItem.OnMenuItemClickListener
 import android.view.View.OnClickListener
@@ -13,10 +14,10 @@ fun setTitle(toolbar: Toolbar, @StringRes titleRes: Int) {
     toolbar.setTitle(titleRes)
 }
 
-@BindingAdapter("navigationIconId", "navigationListener", requireAll = false)
-fun setNavigationIconAndListener(toolbar: Toolbar, @DrawableRes navigationIconId: Int, navigationListener: OnClickListener) {
+@BindingAdapter("navigationIconId", "navigationIcon", "navigationListener", requireAll = false)
+fun setNavigationIconAndListener(toolbar: Toolbar, @DrawableRes navigationIconId: Int?, navigationIcon: Drawable?, navigationListener: OnClickListener?) {
     toolbar.apply {
-        setNavigationIcon(navigationIconId)
+        navigationIconId?.let { setNavigationIcon(it) } ?: navigationIcon?.let { setNavigationIcon(it) }
         setNavigationOnClickListener(navigationListener)
     }
 }

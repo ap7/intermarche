@@ -5,6 +5,8 @@ import android.graphics.Canvas
 import android.graphics.drawable.Drawable
 import androidx.appcompat.widget.AppCompatButton
 import android.util.AttributeSet
+import androidx.databinding.BindingMethod
+import androidx.databinding.BindingMethods
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.widget.LoadingButton.State.IDLE
 import com.intermarche.moninter.ui.widget.LoadingButton.State.PROGRESS
@@ -12,6 +14,9 @@ import com.intermarche.moninter.ui.widget.LoadingButton.State.STOPPED
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.use
 
+@BindingMethods(
+        BindingMethod(type = LoadingButton::class, attribute = "loading", method = "setLoading")
+)
 class LoadingButton : AppCompatButton {
 
     constructor(context: Context) : super(context) {

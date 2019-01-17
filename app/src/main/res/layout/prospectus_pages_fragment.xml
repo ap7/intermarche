@@ -1,15 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout xmlns:android="http://schemas.android.com/apk/res/android">
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:bind="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools">
 
     <data>
+
         <variable
             name="model"
             type="com.intermarche.moninter.ui.prospectus.ProspectusViewModel"/>
     </data>
 
-    <com.intermarche.moninter.ui.widget.fresco.ImageViewerView
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        pages="@{model.prospectusPages}"
-        current="@={model.uniquePageShown}"/>
+        android:layout_height="match_parent">
+
+        <com.intermarche.moninter.ui.widget.fresco.ImageViewerView
+            current="@={model.uniquePageShown}"
+            pages="@{model.prospectusPages}"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"/>
+
+        <include
+            layout="@layout/commons_empty_state"
+            bind:model="@{model.emptyState}"
+            tools:visibility="gone"/>
+    </FrameLayout>
 </layout>

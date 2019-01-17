@@ -77,9 +77,21 @@
             android:onClick="@{() -> model.onSortedListChosen()}"
             android:tint="@{model.mode == Mode.LIST ? @color/intermarche_red : @color/primary_dark}"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/prospectus_filter_cta"
             app:layout_constraintTop_toTopOf="parent"/>
 
+        <Button
+            android:id="@+id/prospectus_filter_cta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/prospectus_filter_cta"
+            style="@style/AppTheme.Button.Borderless.NoPadding.Black"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            visible="@{model.mode == Mode.LIST}"
+            android:onClick="@{() -> model.openFilters()}"
+            />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

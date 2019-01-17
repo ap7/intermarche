@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="model"
+            type="java.util.List&lt;com.intermarche.moninter.ui.prospectus.ProspectusFilterViewModel&gt;"/>
+
+        <variable
+            name="decorations"
+            type="java.util.List&lt;androidx.recyclerview.widget.RecyclerView.ItemDecoration&gt;"/>
+    </data>
+
+    <androidx.recyclerview.widget.RecyclerView
+        autobind="@{model}"
+        itemDecoration="@{decorations}"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:listitem="@layout/prospectus_filter_view"
+        />
+
+</layout>

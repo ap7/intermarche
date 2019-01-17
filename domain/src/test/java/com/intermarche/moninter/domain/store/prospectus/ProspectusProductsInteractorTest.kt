@@ -26,10 +26,10 @@ class ProspectusProductsInteractorTest {
                 prosp(1),
                 prosp(2)
         ).toProducts()
-        given(repository.getProspectusProductsAndFilters(eq(1), any())).willReturn(Single.just(prospectusProducts))
+        given(repository.getProspectusProductsAndFilters(eq(1), any(), eq("query"), eq(listOf(1)), eq(listOf("brand")))).willReturn(Single.just(prospectusProducts))
 
         // When
-        val test = interactor.getProductsAndFilters(1).test()
+        val test = interactor.getProductsAndFilters(1, "query", listOf(1), listOf("brand")).test()
 
         // Then
         test.assertNoErrors()
@@ -39,7 +39,7 @@ class ProspectusProductsInteractorTest {
 
 }
 
-private fun List<ProspectusProduct>.toProducts() = ProspectusProducts(this, ProspectusFilters(this.mapNotNull { it.brand }, this.map { ProspectusUniverse(it.universeId, it.universe) }))
+private fun List<ProspectusProduct>.toProducts() = ProspectusProducts(this, ProspectusFilters(this.mapNotNull { it.brand }, this.map { ProspectusUniverse(it.universeId, it.universe ?: "") }))
 
 private fun prosp(id: Int, ean13: String="product_$id", label: String = "label", brand: String = "brand", oldPrice: Double? = null, price: Double = 1.0, universeId: Int = 1, universe: String = "Universe", description: String = "description", zoomImageUrl: String? = null, thumbnailUrl: String? = null, origin: String? = null, conditioning: String? = null, benefit: Benefit? = null, mentions: String? = null) = ProspectusProduct(
         id = id,

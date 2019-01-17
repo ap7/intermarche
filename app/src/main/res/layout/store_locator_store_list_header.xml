@@ -17,6 +17,19 @@
         android:textSize="14sp"
         tools:text="20 Résultats"/>
 
+    <com.intermarche.moninter.ui.widget.LoadingButton
+        android:id="@+id/store_list_header_favorites"
+        style="@style/AppTheme.Button.Loading.Borderless"
+        android:textAppearance="@style/AppTheme.TextAppearance.Black.Bold"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        tools:visibility="visible"
+        android:padding="16dp"
+        android:layout_gravity="center_vertical"
+        android:text="@string/store_locator_header_favorite"
+        />
+
     <TextView
         android:id="@+id/store_list_header_filters"
         android:layout_width="wrap_content"

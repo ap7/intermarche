@@ -39,6 +39,7 @@ import com.intermarche.moninter.data.local.sqlite.provideSQLiteMigrations
 import com.intermarche.moninter.data.local.sqlite.toRoomMigration
 import com.intermarche.moninter.data.local.store.user.SharedPrefUserLocalStoreRepository
 import com.intermarche.moninter.data.network.account.NetworkSyncAccountService
+import com.intermarche.moninter.data.network.account.management.AccountApi
 import com.intermarche.moninter.data.network.account.newsletter.LocalNewsletterOptionsStorage
 import com.intermarche.moninter.data.network.account.newsletter.NetworkNewsletterService
 import com.intermarche.moninter.data.network.account.newsletter.NewsletterApi
@@ -69,6 +70,8 @@ import com.intermarche.moninter.data.network.store.NetworkStoreRepository
 import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.data.network.store.prospectus.NetworkProspectusRepository
 import com.intermarche.moninter.data.network.store.prospectus.ProspectusApi
+import com.intermarche.moninter.data.network.store.prospectus.ProspectusProductJson
+import com.intermarche.moninter.data.network.store.prospectus.ProspectusProductListResponseJson
 import com.intermarche.moninter.data.network.versioning.AppVersioningApi
 import com.intermarche.moninter.data.network.versioning.NetworkAppVersioningRepository
 import com.intermarche.moninter.data.order.PlaceOrderService
@@ -261,13 +264,13 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideProspectusProductList(gson: Gson, diskLruCache: DiskLruCache): Cache<ProspectusProducts> {
-        return LRUPersistentCache(gson, ProspectusProducts::class.java, diskLruCache, TTL.expiringTomorrow())
+    fun provideProspectusProductListCache(gson: Gson, diskLruCache: DiskLruCache): Cache<ProspectusProductListResponseJson> {
+        return LRUPersistentCache(gson, ProspectusProductListResponseJson::class.java, diskLruCache, TTL.expiringTomorrow())
     }
 
     @Provides
     @Singleton
-    fun provideNetworkProspectusRepository(api: ProspectusApi, cacheHomeProspectus: Cache<Array<HomeProspectus>>, cacheProspectus: Cache<Prospectus>, cacheProducts: Cache<ProspectusProducts>): ProspectusRepository {
+    fun provideNetworkProspectusRepository(api: ProspectusApi, cacheHomeProspectus: Cache<Array<HomeProspectus>>, cacheProspectus: Cache<Prospectus>, cacheProducts: Cache<ProspectusProductListResponseJson>): ProspectusRepository {
         return NetworkProspectusRepository(api, cacheHomeProspectus, cacheProspectus, cacheProducts)
     }
 
@@ -286,8 +289,8 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideStoreLocatorRepository(api: StoreApi, storeDetailsCache: Cache<Store>, nextTimeslotsCache: Cache<NextTimeSlot>): StoreRepository {
-        return NetworkStoreRepository(api, storeDetailsCache, nextTimeslotsCache)
+    fun provideStoreLocatorRepository(api: StoreApi, accountApi: AccountApi, storeDetailsCache: Cache<Store>, nextTimeslotsCache: Cache<NextTimeSlot>, onlinePreferences: OnlinePreferences): StoreRepository {
+        return NetworkStoreRepository(api, accountApi, storeDetailsCache, nextTimeslotsCache, onlinePreferences)
     }
 
     @Provides

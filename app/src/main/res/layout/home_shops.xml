@@ -31,7 +31,7 @@
         android:layout_marginTop="@dimen/value_16dp"
         android:contentDescription="@string/home_shop_promotions"
         android:scaleType="fitXY"
-        android:src="@drawable/img_home_shop_promotion"
+        android:src="@drawable/bg_universe_promotions"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
         app:layout_constraintTop_toBottomOf="@id/home_shop_title"
@@ -42,18 +42,18 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/value_16dp"
-        android:text="@string/home_shop_promotions"
-        android:textColor="@color/white"
-        android:lines="2"
         android:gravity="center_vertical"
+        android:lines="2"
+        android:text="@string/home_shop_promotions"
+        android:textAllCaps="true"
+        android:textColor="@color/white"
         app:layout_constraintBottom_toBottomOf="@+id/home_shop_promotion"
-        app:layout_constraintStart_toStartOf="@+id/home_shop_promotion"
         app:layout_constraintEnd_toEndOf="@+id/home_shop_promotion"
+        app:layout_constraintHorizontal_bias="0"
+        app:layout_constraintStart_toStartOf="@+id/home_shop_promotion"
         app:layout_constraintTop_toTopOf="@+id/home_shop_promotion"
         app:layout_constraintWidth_percent=".48"
-        app:layout_constraintHorizontal_bias="0"
         />
-
 
 
     <!-- Shop List -->
@@ -119,8 +119,8 @@
                  android:layout_width="wrap_content"
                  android:layout_height="wrap_content"
                  android:layout_gravity="center"
-                 android:layout_marginTop="@dimen/value_80dp"
                  android:layout_marginBottom="@dimen/value_80dp"
+                 android:layout_marginTop="@dimen/value_80dp"
                  android:indeterminate="true"
                  android:visibility="gone"
                  app:layout_constraintBottom_toBottomOf="parent"

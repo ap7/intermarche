@@ -639,7 +639,7 @@
     <string name="signup_prompt_password">Mot de passe</string>
     <string name="signup_selectedstore_change">Changer</string>
     <string name="signup_select_a_store_title">Changement de magasin</string>
-    <string name="signup_select_a_store_message">Un autre magasin est associé à votre compte. Vous devez en sélectionner un pour faire vos courses. Changez-en à tout moment dans la rubrique "magasin".</string>
+    <string name="signup_select_a_store_message">Un autre magasin est associé à votre compte. Vous devez en sélectionner un pour faire vos courses. Changez-en à tout moment dans la rubrique \"Magasin\".</string>
     <string name="signup_store_selected_not_found">Aucun magasin n\'est sélectionné</string>
     <string name="signup_selectedstore_title">MAGASIN SÉLECTIONNÉ</string>
     <string name="signup_success_body">Un email d\’activation vous a été envoyé à l\’adresse %1$s. Cliquez sur le lien contenu dans cet email pour finaliser la création de votre compte. Vous avez seulement 7 jours pour confirmer votre inscription. Passé ce délai, vos informations seront effacées.</string>
@@ -708,9 +708,6 @@
     <string name="store_locator_search_hint">Recherchez une adresse, un lieu</string>
     <string name="store_locator_services">Services</string>
     <string name="store_locator_store_update_toast">Vous avez bien changé de magasin</string>
-
-    <string name="store_locator_header_favorite">Mes magasins</string>
-
 
     <string name="universe_products_list_header_other_categories">Autres (%1$d)</string>
     <string name="universe_products_list_header">%1$s (%2$d)</string>
@@ -1200,8 +1197,5 @@
     <string name="account_coupon_sponsorship">Parrainage</string>
     <string name="account_coupon_reduction">Code de réduction</string>
     <string name="account_discounts_codes_all_access_modes">Tous modes de livraison</string>
-    <string name="prospectus_filters_brands">Marques</string>
-    <string name="prospectus_filters_universes">Rayons</string>
-    <string name="prospectus_filter_cta">Filtrer</string>
 
 </resources>

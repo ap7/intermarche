@@ -283,7 +283,8 @@
         <activity android:name=".system.LinkDispatcherActivity"
                   android:launchMode="singleInstance"
                   android:noHistory="true"
-                  android:theme="@style/AppTheme.Transparent">
+                  android:windowSoftInputMode="stateHidden|adjustResize"
+                  android:theme="@style/AppTheme.DeepLink">
 
             <intent-filter android:label="@string/app_entry_deeplink_title">
                 <action android:name="android.intent.action.VIEW"/>

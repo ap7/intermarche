@@ -57,14 +57,14 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
                        chapter1: String? = null,
                        chapter2: String? = null,
                        chapter3: String? = null) =
-            sender.sendScreen(name, level2, screenVars, appVars, customObject, eCommerceProduct, chapter1, chapter2, chapter3)
+            sender.sendScreen(tagContext.clientID, name, level2, screenVars, appVars, customObject, eCommerceProduct, chapter1, chapter2, chapter3)
 
     private fun nav(name: String,
                     level2: Int,
                     chapter1: String? = null,
                     chapter2: String? = null,
                     chapter3: String? = null) =
-            sender.sendNavigation(name, level2, chapter1, chapter2, chapter3)
+            sender.sendNavigation(tagContext.clientID, name, level2, chapter1, chapter2, chapter3)
 
     private fun formatTimeSlot(start: LocalTime, end: LocalTime): String = "${timeFormatter.format(start)}/${timeFormatter.format(end)}"
 
@@ -134,6 +134,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
      * Ref#14
      */
     fun accountAuthenticationConnectTouch() = sender.sendTouch(
+            rcId = tagContext.clientID,
             name = "me_connecter",
             level2 = 3,
             chapter1 = "accueil_mon_compte"
@@ -159,6 +160,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
      */
     fun accountLogOutTouch() =
             sender.sendTouch(
+                    rcId = tagContext.clientID,
                     name = "me_deconnecter",
                     level2 = 3,
                     chapter1 = "accueil_mon_compte"
@@ -508,6 +510,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
         val formattedSlot = formatTimeSlot(timeSlot.start.toLocalTime(), timeSlot.end.toLocalTime())
         val atPickupMode = method.toATPickupMode()
         sender.sendOrder(
+                rcId = tagContext.clientID,
                 name = "confirmation_achat",
                 level2 = 6,
                 chapter1 = "confirmation_achat",
@@ -549,6 +552,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
      * Ref#214_#215
      */
     fun enterCheckout(cartAmount: Double, totalQuantityCount: Int, distinctProducts: Int, wasSubstitution: Boolean, cartItems: List<Item>, cartId: String) = sender.sendCart(
+            rcId = tagContext.clientID,
             level2 = 6,
             eCommerceProduct = null,
             chapter1 = null,
@@ -638,6 +642,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
      * Ref#287
      */
     fun addOneVoucher() = sender.sendTouch(
+            rcId = tagContext.clientID,
             name = "ajout_mat",
             level2 = 2,
             chapter1 = "mat",
@@ -648,6 +653,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
      * Ref#288
      */
     fun loadVouchersOnCard() = sender.sendTouch(
+            rcId = tagContext.clientID,
             name = "validation_mat",
             level2 = 2,
             chapter1 = "mat",

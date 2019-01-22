@@ -35,6 +35,9 @@ class TagContext(private val storesManager: UserStoresManager,
     var pdvName: String? = null
         private set
 
+    val clientID: String?
+        get() = onlinePreferences.getAuthProfile()?.accountId
+
     var categoriesById: Map<Int, ProductCategory> = HashMap()
 
     //================================================
@@ -60,7 +63,7 @@ class TagContext(private val storesManager: UserStoresManager,
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.io())
                 .subscribe { categories ->
-                    categoriesById = categories.associateBy{ it.id }
+                    categoriesById = categories.associateBy { it.id }
                 }
     }
 }

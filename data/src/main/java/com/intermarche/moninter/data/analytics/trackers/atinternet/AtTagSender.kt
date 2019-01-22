@@ -15,13 +15,20 @@ import org.json.JSONObject
 
 class AtTagSender {
 
-    private val tracker = ATInternet.getInstance().defaultTracker!!.apply { setConfig("enableCrashDetection", true, SetConfigCallback { }) }
+    private val tracker = ATInternet.getInstance().defaultTracker!!.apply {
+        setConfig("enableCrashDetection", true, SetConfigCallback { })
+    }
+
+    fun setIdentifiedVisitor(rcId: String?) {
+        rcId?.let { tracker.IdentifiedVisitor().set(rcId) }
+    }
 
     //================================================
     // Tag building methods
     //================================================
 
-    fun sendScreen(name: String,
+    fun sendScreen(rcId: String?,
+                   name: String,
                    level2: Int,
                    screenVars: List<String>,
                    appVars: List<String>,
@@ -30,6 +37,8 @@ class AtTagSender {
                    chapter1: String? = null,
                    chapter2: String? = null,
                    chapter3: String? = null) {
+
+        setIdentifiedVisitor(rcId)
         val screen = buildScreen(name = name,
                                  level2 = level2,
                                  screenVars = screenVars,
@@ -42,7 +51,8 @@ class AtTagSender {
         screen.sendView()
     }
 
-    fun sendOrder(name: String, level2: Int, screenVars: List<String>, appVars: List<String>, chapter1: String? = null, chapter2: String? = null, chapter3: String? = null,
+    fun sendOrder(rcId: String?,
+                  name: String, level2: Int, screenVars: List<String>, appVars: List<String>, chapter1: String? = null, chapter2: String? = null, chapter3: String? = null,
                   orderId: String,
                   totalPrice: Double,
                   paymentMethod: Int,
@@ -53,6 +63,8 @@ class AtTagSender {
                   cartId: String,
                   categoriesById: Map<Int, ProductCategory>) {
 
+        setIdentifiedVisitor(rcId)
+
         //Build order before create screen
         buildOrder(orderId = orderId, totalPrice = totalPrice, paymentMethod = paymentMethod, shippingFees = shippingFees, deliveryMethod = deliveryMethod, orderVarApps = orderVarApps)
 
@@ -61,7 +73,8 @@ class AtTagSender {
         tracker.dispatch()
     }
 
-    fun sendCart(name: String,
+    fun sendCart(rcId: String?,
+                 name: String,
                  level2: Int,
                  screenVars: List<String>,
                  appVars: List<String>,
@@ -72,18 +85,22 @@ class AtTagSender {
                  cartId: String,
                  cartItems: Collection<Item>,
                  categoriesById: Map<Int, ProductCategory>) {
+        setIdentifiedVisitor(rcId)
+
         val screen = buildScreen(name = name, level2 = level2, screenVars = screenVars, appVars = appVars, eCommerceProduct = eCommerceProduct, chapter1 = chapter1, chapter2 = chapter2, chapter3 = chapter3)
         screen.setCart(buildCart(cartId, cartItems, categoriesById))
         screen.sendView()
     }
 
 
-    fun sendTouch(name: String, level2: Int, chapter1: String? = null, chapter2: String? = null, chapter3: String? = null) {
+    fun sendTouch(rcId: String?, name: String, level2: Int, chapter1: String? = null, chapter2: String? = null, chapter3: String? = null) {
+        setIdentifiedVisitor(rcId)
         buildGesture(name, level2, chapter1, chapter2, chapter3)
                 .sendTouch()
     }
 
-    fun sendNavigation(name: String, level2: Int, chapter1: String? = null, chapter2: String? = null, chapter3: String? = null) {
+    fun sendNavigation(rcId: String?, name: String, level2: Int, chapter1: String? = null, chapter2: String? = null, chapter3: String? = null) {
+        setIdentifiedVisitor(rcId)
         buildGesture(name, level2, chapter1, chapter2, chapter3)
                 .sendNavigation()
     }
@@ -178,6 +195,7 @@ class AtTagSender {
                 .setChapter1(chapter1)
                 .setChapter2(chapter2)
                 .setChapter3(chapter3)
+
     }
 }
 

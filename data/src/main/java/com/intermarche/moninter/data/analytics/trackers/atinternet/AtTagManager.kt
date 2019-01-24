@@ -320,18 +320,18 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
             name = "quick_view_produit",
             level2 = 12,
             screenVars = listOf(
-                    universe,// CATALOG_UNIVERSE
-                    shelf,// CATALOG_AISLE
-                    family,// CATALOG_FAMILY
-                    product.label, // PRODUCT_NAME
+                    universe.toSlugify(),// CATALOG_UNIVERSE
+                    shelf.toSlugify(),// CATALOG_AISLE
+                    family.toSlugify(),// CATALOG_FAMILY
+                    product.label.toSlugify(), // PRODUCT_NAME
                     product.ean13, // PRODUCT_REF
-                    product.brand ?: "", // PRODUCT_BRAND
-                    product.pricePerUnit.toAtPrice() // PRODUCT_UNIT_PRICE
+                    product.brand?.toSlugify() ?: "", // PRODUCT_BRAND
+                    product.pricePerUnit.toString() // PRODUCT_UNIT_PRICE
             ),
-            eCommerceProduct = ATECommerceProduct(level1 = "${product.universeId}[$universe]",
-                                                  level2 = "${product.shelveId}[$shelf]",
-                                                  level3 = "${product.familyId}[$family]",
-                                                  level4 = "${product.ean13}[${product.label}]")
+            eCommerceProduct = ATECommerceProduct(level1 = "${product.universeId}[${universe.toSlugify()}]",
+                                                  level2 = "${product.shelveId}[${shelf.toSlugify()}]",
+                                                  level3 = "${product.familyId}[${family.toSlugify()}]",
+                                                  level4 = "${product.ean13}[${product.label.toSlugify()}]")
     )
 
     /**
@@ -340,7 +340,8 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
     fun showQuickViewFromSearch(productRef: String, productName: String) = screen(
             name = "quick_view_produit",
             level2 = 10,
-            eCommerceProduct = ATECommerceProduct(level1 = "[Recherche]", level2 = "$productRef[$productName]")
+            eCommerceProduct = ATECommerceProduct(level1 = "/[recherche]",
+                                                  level2 = "$productRef[${productName.toSlugify()}]")
     )
 
     /**

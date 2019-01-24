@@ -11,6 +11,7 @@ import com.intermarche.moninter.data.ItmUserSession
 import com.intermarche.moninter.data.analytics.TagContext
 import com.intermarche.moninter.data.analytics.TagLooper
 import com.intermarche.moninter.data.analytics.TagManager
+import com.intermarche.moninter.data.analytics.trackers.adjust.AdjustTagManager
 import com.intermarche.moninter.data.analytics.trackers.apptentive.ApptentiveTagManager
 import com.intermarche.moninter.data.analytics.trackers.atinternet.AtTagManager
 import com.intermarche.moninter.data.analytics.trackers.atinternet.AtTagSender
@@ -461,6 +462,12 @@ class DataModule {
 
     @Provides
     @Singleton
+    fun provideAdjustTagManager(): AdjustTagManager {
+        return AdjustTagManager()
+    }
+
+    @Provides
+    @Singleton
     fun provideATTagManager(atTagSender: AtTagSender, tagContext: TagContext) = AtTagManager(atTagSender, tagContext)
 
     @Provides
@@ -490,13 +497,14 @@ class DataModule {
 
     @Singleton
     @Provides
-    fun provideTagManager(tagLooper: TagLooper, atTagManager: AtTagManager, batchTagManager: BatchTagManager, apptentiveTagManager: ApptentiveTagManager, dynatraceTagManager: DynatraceTagManager): TagManager {
+    fun provideTagManager(tagLooper: TagLooper, atTagManager: AtTagManager, batchTagManager: BatchTagManager, apptentiveTagManager: ApptentiveTagManager, dynatraceTagManager: DynatraceTagManager, adjustTagManager: AdjustTagManager): TagManager {
         return TagManager(
                 tagLooper = tagLooper,
                 batchTagManager = batchTagManager,
                 atTagManager = atTagManager,
                 dynatraceTagManager = dynatraceTagManager,
                 apptentiveTagManager = apptentiveTagManager,
+                adjustTagManager = adjustTagManager,
                 isDynatraceEnabled = BuildConfig.DYNATRACE_ENABLED,
                 isApptentiveEnabled = USE_APPTENTIVE
         )

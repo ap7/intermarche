@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.analytics
 
 import com.intermarche.moninter.data.analytics.data.favourites.UsualProductsStats
+import com.intermarche.moninter.data.analytics.trackers.adjust.AdjustTagManager
 import com.intermarche.moninter.data.analytics.trackers.apptentive.ApptentiveTagManager
 import com.intermarche.moninter.data.analytics.trackers.atinternet.AtTagManager
 import com.intermarche.moninter.data.analytics.trackers.batch.BatchTagManager
@@ -38,6 +39,7 @@ class TagManager(private val tagLooper: TagLooper,
                  private val atTagManager: AtTagManager,
                  private val dynatraceTagManager: DynatraceTagManager,
                  private val apptentiveTagManager: ApptentiveTagManager,
+                 private val adjustTagManager: AdjustTagManager,
                  private val isDynatraceEnabled: Boolean,
                  private val isApptentiveEnabled: Boolean) {
 
@@ -57,6 +59,10 @@ class TagManager(private val tagLooper: TagLooper,
     private fun withApptentive(closure: ApptentiveTagManager.() -> Unit) {
         if (!isApptentiveEnabled) return
         tagLooper.sendTag { apptentiveTagManager.closure() }
+    }
+
+    private fun withAdjust(closure: AdjustTagManager.() -> Unit) {
+        tagLooper.sendTag { adjustTagManager.closure() }
     }
 
     //================================================
@@ -144,6 +150,8 @@ class TagManager(private val tagLooper: TagLooper,
     fun sendFirstValidSignUpCredentialsViewTag() = withAT { accountSignupCredentialsValidFirst() }
     fun sendValidSignUpCredentialsViewTag() = withAT { accountSignupCredentialsValid() }
 
+    fun sendSignInSuccess() = withAdjust { signInSuccess() }
+
     fun sendUserActiveStore() = withBatch { currentActiveStore() }
     fun sendUserChoseAStore() = withBatch { userChoseAStore() }
 
@@ -174,6 +182,11 @@ class TagManager(private val tagLooper: TagLooper,
         withApptentive {
             orderRecap(cashbackWasUsed, benefitCodeWasUsed, couponWasUsed, paymentMethod)
         }
+
+        withAdjust {
+            orderRecap(totalPrice, orderId)
+        }
+
     }
 
     fun sendOrderConfirmation(method: Store.AccessMode, timeSlot: DeliveryMethod.TimeSlot, orderId: String, orderPlacement: OrderPlacement, shippingFees: Double, cartId: String, cartItems: List<Item>, totalPrice: Double) {
@@ -232,6 +245,7 @@ class TagManager(private val tagLooper: TagLooper,
         withApptentive {
             productAddedToCart(product)
         }
+        withAdjust { addToCart() }
     }
 
     fun sendAddToCartFromSearch(product: Product) {
@@ -241,6 +255,7 @@ class TagManager(private val tagLooper: TagLooper,
         withApptentive {
             productAddedToCart(product)
         }
+        withAdjust { addToCart() }
     }
 
     fun sendAddToCartFromShop(product: Product) {
@@ -250,6 +265,7 @@ class TagManager(private val tagLooper: TagLooper,
         withApptentive {
             productAddedToCart(product)
         }
+        withAdjust { addToCart() }
     }
 
     fun sendUsedQuantityPicker() {
@@ -345,6 +361,7 @@ class TagManager(private val tagLooper: TagLooper,
         withBatch { signupSuccessFromAccountCompletion() }
         withAT { signupSuccessFromAccountCompletion() }
         withApptentive { signupSuccess() }
+        withAdjust { signUpSuccess() }
     }
 
     fun sendSignupSuccessFromCheckout() = withBatch { signupSuccessFromCheckout() }
@@ -352,6 +369,7 @@ class TagManager(private val tagLooper: TagLooper,
     fun sendAddToCartFromFavourites(product: Product) {
         withBatch { addToCartFromFavourites(product.label) }
         withApptentive { productAddedToCart(product) }
+        withAdjust { addToCart() }
     }
 
     fun sendFilterTypesUsage(usedTypes: Set<Filter>) {

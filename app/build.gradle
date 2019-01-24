@@ -156,6 +156,7 @@ android {
             buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "false"
             buildConfigField "String", "BATCH_API_KEY", "\"${batch_dev_api_key}\""
             buildConfigField "Boolean", "OKHTTP_LOGS_DEFAULT", "true"
+            buildConfigField "Boolean", "ADJUST_PRODUCTION_ENABLED", "false"
 
             buildConfigField "String", "APPTENTIVE_KEY", "\"ANDROID-ANDROID-ITM-AI\""
             buildConfigField "String", "APPTENTIVE_SIGNATURE", "\"3e437e8ac1ddcc9bfb28ba3fa3e49a14\""
@@ -184,6 +185,7 @@ android {
             buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "true"
             buildConfigField "String", "BATCH_API_KEY", "\"${batch_live_api_key}\""
             buildConfigField "Boolean", "OKHTTP_LOGS_DEFAULT", "false"
+            buildConfigField "Boolean", "ADJUST_PRODUCTION_ENABLED", "true"
 
             buildConfigField "String", "APPTENTIVE_KEY", "\"ANDROID-ANDROID-TEST-2604\""
             buildConfigField "String", "APPTENTIVE_SIGNATURE", "\"671218847cf55823d8b4514026541ae7\""

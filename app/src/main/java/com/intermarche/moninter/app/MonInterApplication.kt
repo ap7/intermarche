@@ -117,9 +117,11 @@ class MonInterApplication : BuildTypeApplication() {
             }
         }
 
+        @Suppress("ConstantConditionIf")
         private fun initAdjust() {
             val appToken = BuildConfig.ADJUST_TOKEN
-            val environment = AdjustConfig.ENVIRONMENT_SANDBOX
+            val environment = if (BuildConfig.ADJUST_PRODUCTION_ENABLED) AdjustConfig.ENVIRONMENT_PRODUCTION
+                              else AdjustConfig.ENVIRONMENT_SANDBOX
             val config = AdjustConfig(this@MonInterApplication, appToken, environment)
 
             config.setOnAttributionChangedListener { attribution ->

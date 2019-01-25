@@ -42,3 +42,8 @@
 
 ######### Local behavior class
 -keep class com.intermarche.moninter.ui.utils.behavior.* { *; }
+
+######### ContentSquare #########
+-keep class com.contentsquare.** { *; }
+-dontwarn com.contentsquare.**
+-dontwarn edu.umd.cs.findbugs.annotations.**

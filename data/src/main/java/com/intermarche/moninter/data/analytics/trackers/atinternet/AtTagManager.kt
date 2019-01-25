@@ -340,7 +340,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
     fun showQuickViewFromSearch(productRef: String, productName: String) = screen(
             name = "quick_view_produit",
             level2 = 10,
-            eCommerceProduct = ATECommerceProduct(level1 = "/[recherche]",
+            eCommerceProduct = ATECommerceProduct(level1 = "0[Recherche]",
                                                   level2 = "$productRef[${productName.toSlugify()}]")
     )
 

@@ -13,6 +13,7 @@ import com.intermarche.moninter.ui.welcome.WelcomeActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
 
 class SplashScreenActivity : BaseActivity(R.layout.splash_screen_layout), MandatoryUpdateDialog.Delegate {
@@ -39,7 +40,7 @@ class SplashScreenActivity : BaseActivity(R.layout.splash_screen_layout), Mandat
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         if (savedInstanceState == null) {
-            checkApplicationStatus(appAvailableAction = ::openApplication)
+            disposables += checkApplicationStatus(appAvailableAction = ::openApplication)
         }
         tagManager.sendAppLaunchTag()
     }

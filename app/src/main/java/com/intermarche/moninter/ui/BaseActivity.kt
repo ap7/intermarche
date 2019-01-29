@@ -22,6 +22,7 @@ import com.intermarche.moninter.ui.feedback.ApptentiveViewDecorator
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.rootView
+import io.reactivex.disposables.Disposable
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -95,27 +96,27 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         supportActionBar?.setDisplayShowTitleEnabled(isEnabled)
     }
 
-    protected fun checkApplicationStatus(appAvailableAction: () -> Unit, failureAction: () -> Unit = appAvailableAction) {
-        appVersionManager.observeAppVersionInfo()
-                .subscribeOn(ItmSchedulers.io())
-                .subscribe(
-                        { appVersionInfo ->
-                            when (appVersionInfo.status) {
-                                AppVersionInfos.Status.BLOCKED -> displayBlockedDialog(appVersionInfo.message!!)
-                                AppVersionInfos.Status.OPTIONAL_UPDATE -> displayOptionalUpdateDialog(appVersionInfo.message!!,
-                                                                                                      appVersionInfo.lastAppUrl,
-                                                                                                      appAvailableAction)
-                                AppVersionInfos.Status.MANDATORY_UPDATE -> displayMandatoryUpdateDialog(appVersionInfo.message!!,
-                                                                                                        appVersionInfo.lastAppUrl)
-                                else -> appAvailableAction.invoke()
+    protected fun checkApplicationStatus(appAvailableAction: () -> Unit, failureAction: () -> Unit = appAvailableAction): Disposable =
+            appVersionManager.observeAppVersionInfo()
+                    .subscribeOn(ItmSchedulers.io())
+                    .observeOn(ItmSchedulers.mainThread())
+                    .subscribe(
+                            { appVersionInfo ->
+                                when (appVersionInfo.status) {
+                                    AppVersionInfos.Status.BLOCKED -> displayBlockedDialog(appVersionInfo.message!!)
+                                    AppVersionInfos.Status.OPTIONAL_UPDATE -> displayOptionalUpdateDialog(appVersionInfo.message!!,
+                                                                                                          appVersionInfo.lastAppUrl,
+                                                                                                          appAvailableAction)
+                                    AppVersionInfos.Status.MANDATORY_UPDATE -> displayMandatoryUpdateDialog(appVersionInfo.message!!,
+                                                                                                            appVersionInfo.lastAppUrl)
+                                    else -> appAvailableAction.invoke()
+                                }
+                            },
+                            { error ->
+                                Timber.w(error)
+                                failureAction.invoke()
                             }
-                        },
-                        { error ->
-                            Timber.w(error)
-                            failureAction.invoke()
-                        }
-                )
-    }
+                    )
 
     private fun displayOptionalUpdateDialog(message: AppVersionInfos.Message, updateUrl: String, action: () -> Unit) = showAlertDialog {
         setTitle(message.title)

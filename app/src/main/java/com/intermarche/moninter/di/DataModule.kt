@@ -457,7 +457,7 @@ class DataModule {
     @Provides
     @Singleton
     fun provideAtTagSender(): AtTagSender {
-        return AtTagSender()
+        return AtTagSender(BuildConfig.AT_SITE_ID, BuildConfig.AT_SECURED_LOG, BuildConfig.AT_LOG)
     }
 
     @Provides

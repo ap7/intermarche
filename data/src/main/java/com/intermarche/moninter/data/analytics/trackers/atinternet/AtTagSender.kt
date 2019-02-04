@@ -13,10 +13,15 @@ import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.price
 import org.json.JSONObject
 
-class AtTagSender {
+class AtTagSender(private val siteId: Int,
+                  private val securedLog: String,
+                  private val log: String) {
 
     private val tracker = ATInternet.getInstance().defaultTracker!!.apply {
         setConfig("enableCrashDetection", true, SetConfigCallback { })
+        setSiteId(siteId, SetConfigCallback {  })
+        setLog(log, SetConfigCallback {  })
+        setSecuredLog(securedLog, SetConfigCallback {  })
     }
 
     fun setIdentifiedVisitor(rcId: String?) {

@@ -88,6 +88,8 @@ class ItmConnectActivity : AppCompatActivity() {
                 if (tokenResponse != null) {
                     itmConnectProvider.authStateManager.replace(itmConnectProvider.authStateManager.currentState)
                     loadUserInfo()
+                } else {
+                    finishWithResult(Activity.RESULT_CANCELED)
                 }
             }
         } else {
@@ -96,7 +98,7 @@ class ItmConnectActivity : AppCompatActivity() {
     }
 
     private fun loadUserInfo() {
-        itmConnectProvider.loadUserInfo()
+        disposable += itmConnectProvider.loadUserInfo()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ finishWithResult(Activity.RESULT_OK) },

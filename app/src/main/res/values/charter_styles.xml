@@ -166,9 +166,9 @@
         <item name="android:background">@color/transparent</item>
         <item name="itm_spinner_color">@color/intermarche_red</item>
         <item name="android:textColor">@color/text_accent</item>
-		<item name="android:minHeight">@dimen/min_touch</item>
-		<item name="android:minWidth">@dimen/min_touch</item>
-	</style>
+        <item name="android:minHeight">@dimen/min_touch</item>
+        <item name="android:minWidth">@dimen/min_touch</item>
+    </style>
 
     <style name="AppTheme.SpinnerItem" parent="@style/Widget.AppCompat.TextView.SpinnerItem">
         <item name="android:textAppearance">@style/AppTheme.TextAppearance</item>
@@ -202,7 +202,9 @@
     </style>
 
     <style name="AppTheme.TabLayout.Text" parent="@android:style/TextAppearance.Widget.TabWidget">
-        <item name="android:textAllCaps">true</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:fontFamily">@font/opensans_regular</item>
     </style>
 
 </resources>

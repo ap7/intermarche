@@ -1,13 +1,12 @@
 package com.intermarche.moninter.ui
 
 import android.os.Bundle
+import android.widget.FrameLayout
 import androidx.coordinatorlayout.widget.CoordinatorLayout
+import androidx.drawerlayout.widget.DrawerLayout
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
 import com.google.android.material.tabs.TabLayout.Tab
-import androidx.drawerlayout.widget.DrawerLayout
-import android.widget.FrameLayout
-import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.utils.bindView
@@ -66,14 +65,6 @@ abstract class NavigableActivity(private val layoutId: Int,
         tab.decorateWithUnselectedDrawable()
     }
 
-    private fun createNavBarItem(viewId: Int, textResId: Int, imgResId: Int): TextView {
-        return (inflate(R.layout.nav_bar_item) as TextView).apply {
-            id = viewId
-            setText(textResId)
-            setCompoundDrawablesRelativeWithIntrinsicBounds(0, imgResId, 0, 0)
-        }
-    }
-
     override fun onBackPressed() {
         if (isRootActivity) {
             NavigationBehaviour.onBackPressed(this)
@@ -84,12 +75,6 @@ abstract class NavigableActivity(private val layoutId: Int,
 
     private fun initBottomBar() {
         bottomNavigationTab.apply {
-            rotationX = 180f
-            addTab(newTab().setCustomView(createNavBarItem(R.id.bottom_bar_store, R.string.nav_bar_store, R.drawable.ic_store)), type == Type.STORE)
-            addTab(newTab().setCustomView(createNavBarItem(R.id.bottom_bar_shelves, R.string.nav_bar_shelves, R.drawable.ic_shelves)), type == Type.SHELVES)
-            addTab(newTab().setCustomView(createNavBarItem(R.id.bottom_bar_favourites, R.string.nav_bar_my_products, R.drawable.ic_my_products)), type == Type.FAVOURITES)
-            addTab(newTab().setCustomView(createNavBarItem(R.id.bottom_bar_loyalty, R.string.nav_bar_loyalty, R.drawable.ic_loyalty)), type == Type.LOYALTY)
-            addTab(newTab().setCustomView(createNavBarItem(R.id.bottom_bar_account, R.string.nav_bar_account, R.drawable.ic_account)), type == Type.ACCOUNT)
             addOnTabSelectedListener(this@NavigableActivity)
         }
 
@@ -116,11 +101,8 @@ abstract class NavigableActivity(private val layoutId: Int,
     private fun Tab.decorateWithUnselectedDrawable() = updateView(R.color.text_light)
 
     private fun Tab.updateView(colorResId: Int) {
-        (customView as TextView).apply {
-            val color = getColorCompat(colorResId)
-            compoundDrawables[1].tint(color)
-            setTextColor(color)
-        }
+        val color = getColorCompat(colorResId)
+        icon?.tint(color)
     }
 
     private fun sendNavigationTag(position: Int) = when (position) {

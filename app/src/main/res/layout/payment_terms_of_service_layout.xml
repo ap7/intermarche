@@ -33,7 +33,7 @@
             android:foreground="?selectableItemBackground"
             android:onClick="@{() -> model.showTermsOfSale()}"
             android:paddingStart="@dimen/value_16dp"
-            android:text="@string/payment_tos"
+            android:text="@{model.termsOfService}"
             app:isRequired="true"
             app:layout_constraintLeft_toRightOf="@+id/payment_tos_checkbox"
             app:layout_constraintRight_toRightOf="parent"/>

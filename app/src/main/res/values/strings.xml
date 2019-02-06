@@ -429,7 +429,7 @@
     <string name="payment_method_title">Modalités de paiement</string>
     <string name="payment_method_desc">Sélectionner une modalité de paiement</string>
     <string name="payment_title">Paiement</string>
-    <string name="payment_tos"><![CDATA[J’ai lu les <b><font color="#EF1033">conditions générales de d’utilisation et de vente</font></b> et les accepte sans réserve.*]]></string>
+    <string name="payment_tos"><![CDATA[J’ai lu les <b><font color="#EF1033">conditions générales d’utilisation et de vente</font></b> et les accepte sans réserve.*]]></string>
     <string name="payment_total_cart">Total panier</string>
     <string name="payment_total_payable">Total à payer</string>
     <string name="payment_type_terminal">Paiement à la borne</string>

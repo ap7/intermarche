@@ -11,6 +11,7 @@ import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.rxkotlin.Observables
+import io.reactivex.rxkotlin.toSingle
 import io.reactivex.subjects.BehaviorSubject
 
 class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepository,
@@ -57,9 +58,7 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
             localStore != null && accountStoreId == localStore.id -> Single.just(StorePresent(localStore))
             localStore == null -> manageGetAccountStore(accountStoreId)
             else -> manageLocalStoreAndAccountStore(accountStoreId, localStore)
-
         }
-
     }
 
 
@@ -74,15 +73,13 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
             saveToLocalStorageIfNecessary(store = store)
             Single.just(StorePresent(store))
         }
-
     }
 
     private fun manageNoStoreAccount(): Single<StoreStatus> {
         val localStore = userLocalStoreRepository.getLocalStore()
         return if (localStore == null) Single.just(UserShouldChoose)
         else {
-            updateAccount(localStore.id)
-            Single.just(StorePresent(localStore))
+            Single.just(StorePresent(localStore)).flatMap { single -> updateAccount(localStore.id).andThen(Single.just(single)) }
         }
 
 
@@ -95,7 +92,7 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
         }
     }
 
-    private fun updateAccount(storeId: String? = null): Completable {
+    fun updateAccount(storeId: String? = null): Completable {
         return onlinePreferences.getAuthProfile()?.accountId?.let {
             accountService.updateAccount(it, AccountRequestBuilder.createAccount {
                 this.storeId = storeId

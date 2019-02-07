@@ -156,7 +156,8 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
 
             onStoreClickListener = object : OnStoreClickListener {
                 override fun onStoreChosen(store: Store) {
-                    viewModel.saveStore(store, storeType).subscribeOn(ItmSchedulers.io())
+                    compositeDisposable += viewModel.saveStore(store, storeType)
+                            .subscribeOn(ItmSchedulers.io())
                             .observeOn(ItmSchedulers.mainThread())
                             .subscribe({ onSuccess(store) },
                                        { manageSaveStoreError(store, it) })

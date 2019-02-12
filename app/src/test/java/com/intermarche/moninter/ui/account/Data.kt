@@ -30,7 +30,6 @@ object Data {
             optins = null,
             corporation = null,
             storeId = "storeId",
-            driveStoreId = "driveStoreId",
             isLoyaltyPending = false,
             loyaltyCard = null
     )
@@ -67,7 +66,6 @@ object Data {
             optins = Account.Optins(true, true, true, true),
             corporation = Account.Corporation("companyName", "siren"),
             storeId = "storeId",
-            driveStoreId = "driveStoreId",
             isLoyaltyPending = false,
             loyaltyCard = Account.LoyaltyCard("cardNumber", "storeId")
     )

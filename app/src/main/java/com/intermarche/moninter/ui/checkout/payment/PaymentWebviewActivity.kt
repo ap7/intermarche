@@ -25,6 +25,7 @@ import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.toJavaArrayList
+import java.net.URI
 import javax.inject.Inject
 
 
@@ -56,35 +57,47 @@ class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_act
 
         webView.settings.javaScriptEnabled = true
         webView.webViewClient = object : WebViewClient() {
+
+            /**
+             * For API < 24(not included) the deprecated override is called.
+             */
+            override fun shouldOverrideUrlLoading(view: WebView?, url: String?): Boolean {
+                return url?.let{shouldOverrideUrl(Uri.parse(url))}?:false
+            }
+
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
+                return shouldOverrideUrl(request.url)
+            }
+
+            private fun shouldOverrideUrl(url: Uri):Boolean{
                 when {
-                    request.url.isPaymentUrl() -> {
-                        viewModel.orderRecap = OrderRecap(request.url.getQueryParameter(ORDER_ID_QUERY_PARAM), cartItemsSnap.toList(), cartId)
+                    url.isPaymentUrl() -> {
+                        viewModel.orderRecap = OrderRecap(url.getQueryParameter(ORDER_ID_QUERY_PARAM), cartItemsSnap.toList(), cartId)
                         tagManager.sendOrderWithPaymentConfirmed()
                         setResult(Activity.RESULT_OK, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, SUCCESS) })
                         finish()
                     }
-                    request.url.isCancelUrl() -> {
+                    url.isCancelUrl() -> {
                         tagManager.sendPaymentCBFail(CANCEL)
                         setResult(Activity.RESULT_CANCELED)
                         finish()
                     }
-                    request.url.isPaymentFailUrl() -> {
+                    url.isPaymentFailUrl() -> {
                         tagManager.sendPaymentCBFail(FAIL)
                         setResult(Activity.RESULT_OK, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, FAIL) })
                         finish()
                     }
-                    request.url.isPaymentFailSecurityUrl() -> {
+                    url.isPaymentFailSecurityUrl() -> {
                         tagManager.sendPaymentCBFail(FAIL_SECURITY)
                         setResult(Activity.RESULT_OK, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, FAIL_SECURITY) })
                         finish()
                     }
-                    request.url.isPaymentTimeoutUrl() -> {
+                    url.isPaymentTimeoutUrl() -> {
                         tagManager.sendPaymentCBFail(TIMEOUT)
                         setResult(Activity.RESULT_OK, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, TIMEOUT) })
                         finish()
                     }
-                    request.url.isPaymentErrorUrl() -> {
+                    url.isPaymentErrorUrl() -> {
                         tagManager.sendPaymentCBFail(ERROR)
                         setResult(Activity.RESULT_OK, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, ERROR) })
                         finish()
@@ -99,6 +112,7 @@ class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_act
         webView.loadUrl(url)
         if (intent.getBooleanExtra(USE_CASHBACK_PARAM, false)) displayCashbackAlertDialog()
     }
+
 
     private fun displayCashbackAlertDialog() {
         dialog = showAlertDialog {

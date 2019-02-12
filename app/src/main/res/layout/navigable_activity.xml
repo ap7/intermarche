@@ -33,12 +33,46 @@
                 style="@style/AppTheme.TabLayout"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                app:tabPaddingStart="0dp"
-                app:tabPaddingEnd="0dp"
                 app:tabGravity="fill"
                 app:tabIndicatorHeight="0dp"
                 app:tabMode="fixed"
-                />
+                app:tabPaddingEnd="0dp"
+                app:tabPaddingStart="0dp"
+
+                >
+
+                <com.google.android.material.tabs.TabItem
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:icon="@drawable/ic_store"
+                    android:text="@string/nav_bar_store"
+                    />
+
+                <com.google.android.material.tabs.TabItem
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:icon="@drawable/ic_shelves"
+                    android:text="@string/nav_bar_shelves"/>
+
+                <com.google.android.material.tabs.TabItem
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:icon="@drawable/ic_my_products"
+                    android:text="@string/nav_bar_my_products"/>
+
+                <com.google.android.material.tabs.TabItem
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:icon="@drawable/ic_loyalty"
+                    android:text="@string/nav_bar_loyalty"/>
+
+                <com.google.android.material.tabs.TabItem
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:icon="@drawable/ic_account"
+                    android:text="@string/nav_bar_account"/>
+
+            </com.google.android.material.tabs.TabLayout>
         </FrameLayout>
 
     </RelativeLayout>

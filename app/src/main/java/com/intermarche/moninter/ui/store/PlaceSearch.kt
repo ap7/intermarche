@@ -11,6 +11,8 @@ import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.LatLonBounds
 import io.reactivex.Maybe
 import io.reactivex.Single
+import timber.log.Timber
+import java.io.IOException
 
 interface PlaceSearch {
 
@@ -96,11 +98,15 @@ class GooglePlaceSearch(private val geoDataApi: GeoDataApi,
     }
 
     override fun getCityZipCodeByLatLng(latLong: LatLon): Pair<String, String> {
-        val address =
-                geocoder.getFromLocation(latLong.latitude, latLong.longitude, 1).firstOrNull()
-        return if (address != null) {
-            address.locality.orEmpty() to address.postalCode.orEmpty()
-        } else {
+        return try {
+            val address = geocoder.getFromLocation(latLong.latitude, latLong.longitude, 1).firstOrNull()
+            if (address != null) {
+                address.locality.orEmpty() to address.postalCode.orEmpty()
+            } else {
+                "" to ""
+            }
+        } catch (e: IOException) {
+            Timber.e(e)
             "" to ""
         }
     }

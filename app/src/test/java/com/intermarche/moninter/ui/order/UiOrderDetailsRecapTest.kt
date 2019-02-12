@@ -85,7 +85,7 @@ class UiOrderDetailsRecapTest {
     fun should_format_cart_details() {
         //given
         val order = orderPlaced
-        val expected = "10 articles - 35,95 €"
+        val expected = "10 produits - 35,95 €"
 
         //then
         Truth.assertThat(order.toCartDetails(resources, Locale.FRANCE)).isEqualTo(expected)

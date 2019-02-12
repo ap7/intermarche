@@ -39,6 +39,7 @@ import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.isNullOrEmpty
 import com.intermarche.moninter.utils.rootView
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
@@ -125,13 +126,20 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
                 .subscribe { state ->
                     when {
                         state.success -> state.asSuccess().data.let { shop ->
-                            viewManager.setShop(shop)
                             title = shop.title
-                            binding.emptyStateViewModel = null
                             binding.isGlobalLoading = false
+                            if (shop.defaultCategoryProducts.isNullOrEmpty()) {
+                                shopImageView.go()
+                                binding.emptyStateViewModel = EmptyStateViewModel(imageRes = R.drawable.img_no_product,
+                                                                                  titleRes = R.string.shop_no_product)
+                            } else {
+                                viewManager.setShop(shop)
+                                binding.emptyStateViewModel = null
+                            }
                         }
                         state.error -> {
                             val error = state.asError()
+                            shopImageView.go()
                             val emptyStateViewModel =
                                     if (error.throwable is ServiceNotFoundException) {
                                         EmptyStateViewModel(imageRes = R.drawable.img_no_product,

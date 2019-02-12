@@ -63,7 +63,6 @@ class SignUpViewModel(private val accountService: AccountService,
     internal fun createAccount(isMinimum: Boolean = false): Completable {
         val account = AccountRequestBuilder.createAccount {
             storeId = form.storeId
-            driveStoreId = form.storeId //TODO when pdv pref becomes main pdv
             isPro = form.isPro
             gender = form.gender
             firstName = form.firstName

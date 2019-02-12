@@ -133,7 +133,7 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
     }
 
     private fun loadTermsOfUse() {
-        viewModel.observeTermsOfService()
+        compositeDisposable += viewModel.observeTermsOfService()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .doOnSubscribe {
@@ -142,7 +142,7 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
                 }
                 .doOnSuccess { loader.hide() }
                 .subscribe({ rawToS ->
-                               webView.loadData(rawToS.toHtmlSpanned().toString(), "text/html", null)
+                               webView.loadDataWithBaseURL(null, rawToS.toHtmlSpanned().toString(), "text/html", "utf-8", null)
                                webView.setOnScrollListener(this)
                            },
                            {

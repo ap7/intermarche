@@ -66,8 +66,7 @@ class NetworkSyncAccountServiceTest {
                                   corporation = null,
                                   storeId = "01171",
                                   isLoyaltyPending = false,
-                                  loyaltyCard = null,
-                                  driveStoreId = null)
+                                  loyaltyCard = null)
 
     @Before
     fun before() {

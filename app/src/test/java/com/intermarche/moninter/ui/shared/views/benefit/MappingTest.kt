@@ -80,7 +80,7 @@ class MappingTest {
                                                           value = 60.0,
                                                           amount = 2.0)
         val expectedLeftText = "60%"
-        val expectedRightText = "CUMULÉS SUR\nVOTRE CARTE"
+        val expectedRightText = "EN AVANTAGE CARTE"
         // When
         val uiBenefit = benefit.toUiBenefit(resources, locale, currency)
         // Then
@@ -95,7 +95,7 @@ class MappingTest {
                                                           value = 2.0,
                                                           amount = 2.0)
         val expectedLeftText = "2 €"
-        val expectedRightText = "CUMULÉS SUR\nVOTRE CARTE"
+        val expectedRightText = "EN AVANTAGE CARTE"
         // When
         val uiBenefit = benefit.toUiBenefit(resources, locale, currency)
         // Then
@@ -110,7 +110,7 @@ class MappingTest {
                                                           value = 2.3,
                                                           amount = 2.3)
         val expectedLeftText = "2,30 €"
-        val expectedRightText = "CUMULÉS SUR\nVOTRE CARTE"
+        val expectedRightText = "EN AVANTAGE CARTE"
         // When
         val uiBenefit = benefit.toUiBenefit(resources, locale, currency)
         // Then
@@ -125,7 +125,7 @@ class MappingTest {
                                                           value = 1.2,
                                                           amount = 1.2)
         val expectedLeftText = "1,20 €"
-        val expectedRightText = "CUMULÉ SUR\nVOTRE CARTE"
+        val expectedRightText = "EN AVANTAGE CARTE"
         // When
         val uiBenefit = benefit.toUiBenefit(resources, locale, currency)
         // Then

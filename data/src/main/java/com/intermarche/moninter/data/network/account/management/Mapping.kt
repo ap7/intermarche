@@ -37,8 +37,7 @@ internal fun AccountJson.toAccount(genders: List<Account.Gender>, countries: Lis
         BillingAddress(address, postCode, city, countries.find { it.code == country }!!, building, sublocality, floor?.toFloor()) else null
 
     return Account(
-            storeId = favStoreId,
-            driveStoreId = driveStoreId,
+            storeId = storeId,
             cellPhone = cellPhone,
             phone = phone,
             lastName = lastName,
@@ -56,8 +55,7 @@ internal fun AccountJson.toAccount(genders: List<Account.Gender>, countries: Lis
 }
 
 internal fun AccountRequest.toJson() = AccountJson(
-        favStoreId = storeId,
-        driveStoreId = driveStoreId,
+        storeId = storeId,
         cellPhone = cellPhone,
         phone = phone,
         gender = gender?.value,
@@ -76,7 +74,7 @@ internal fun AccountRequest.toJson() = AccountJson(
         country = country?.code,
         addressValidationDate = DateFormatter.format(LocalDate.now()),
         emailValidationDate = DateFormatter.format(LocalDate.now()),
-        addressValidationStatus = 1,
+        addressValidationStatus = 4,
         loyaltyCardNumber = loyaltyCardNumber,
         loyaltyStoreId = loyaltyStoreId,
         isCreatingLoyaltyCard = isCreatingLoyaltyCard,

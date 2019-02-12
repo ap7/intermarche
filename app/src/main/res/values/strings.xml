@@ -429,7 +429,7 @@
     <string name="payment_method_title">Modalités de paiement</string>
     <string name="payment_method_desc">Sélectionner une modalité de paiement</string>
     <string name="payment_title">Paiement</string>
-    <string name="payment_tos">J’ai lu les <b><font color="#EF1033">conditions générales de d’utilisation et de vente</font></b> et les accepte sans réserve.*</string>
+    <string name="payment_tos"><![CDATA[J’ai lu les <b><font color="#EF1033">conditions générales d’utilisation et de vente</font></b> et les accepte sans réserve.*]]></string>
     <string name="payment_total_cart">Total panier</string>
     <string name="payment_total_payable">Total à payer</string>
     <string name="payment_type_terminal">Paiement à la borne</string>
@@ -638,7 +638,8 @@
     <string name="signup_prompt_email">Email</string>
     <string name="signup_prompt_password">Mot de passe</string>
     <string name="signup_selectedstore_change">Changer</string>
-    <string name="signup_select_a_store_message">Sélectionnez un magasin pour pouvoir continuer</string>
+    <string name="signup_select_a_store_title">Changement de magasin</string>
+    <string name="signup_select_a_store_message">Un autre magasin est associé à votre compte. Vous devez en sélectionner un pour faire vos courses. Changez-en à tout moment dans la rubrique \"Magasin\".</string>
     <string name="signup_store_selected_not_found">Aucun magasin n\'est sélectionné</string>
     <string name="signup_selectedstore_title">MAGASIN SÉLECTIONNÉ</string>
     <string name="signup_success_body">Un email d\’activation vous a été envoyé à l\’adresse %1$s. Cliquez sur le lien contenu dans cet email pour finaliser la création de votre compte. Vous avez seulement 7 jours pour confirmer votre inscription. Passé ce délai, vos informations seront effacées.</string>
@@ -707,9 +708,7 @@
     <string name="store_locator_search_hint">Recherchez une adresse, un lieu</string>
     <string name="store_locator_services">Services</string>
     <string name="store_locator_store_update_toast">Vous avez bien changé de magasin</string>
-
     <string name="store_locator_header_favorite">Mes magasins</string>
-
 
     <string name="universe_products_list_header_other_categories">Autres (%1$d)</string>
     <string name="universe_products_list_header">%1$s (%2$d)</string>
@@ -775,11 +774,11 @@
     <string name="shopping_cart_validation_warning_dialog_title">Attention</string>
     <string name="shopping_cart_validation_warning_dialog_msg">Le minimum de commande pour ce point de vente est de %s</string>
 
-    <string name="shopping_cart_item_zero_count">0 article</string>
+    <string name="shopping_cart_item_zero_count">0 produit</string>
 
     <plurals name="shopping_cart_item_count">
-        <item quantity="one">%d article</item>
-        <item quantity="other">%d articles</item>
+        <item quantity="one">%d produit</item>
+        <item quantity="other">%d produits</item>
     </plurals>
 
     <string name="shopping_cart_add_bundle_dialog_message">Pour profiter de %1$s de réduction, achetez ce produit par lot de %2$s.</string>
@@ -919,7 +918,7 @@
 
     <!-- Time Slots -->
     <string name="time_slots_title">Créneaux disponibles</string>
-    <string name="time_slots_error_message">Des avantages cartes ne seront plus disponible</string>
+    <string name="time_slots_error_message">Des avantages cartes ne seront plus disponibles</string>
     <string-array name="months">
         <item>Janvier</item>
         <item>Février</item>
@@ -944,10 +943,8 @@
     <string name="benefit_loyalty_card_description">Soit %1$s en avantage carte pour une commande récupérée avant le %2$s.</string>
     <plurals name="benefit_loyalty_card_text">
         <!-- Line break is used instead of "\n" to let Robolectric tests pass -->
-        <item quantity="one">CUMULÉ SUR
-VOTRE CARTE</item>
-        <item quantity="other">CUMULÉS SUR
-VOTRE CARTE</item>
+        <item quantity="one">EN AVANTAGE CARTE</item>
+        <item quantity="other">EN AVANTAGE CARTE</item>
     </plurals>
     <string name="benefit_bundle_discount_text"><![CDATA[SUR LE<br /><font color="#fff35f">%1$sÈME</font>]]></string>
     <plurals name="benefit_bundle_discount_unit_text">
@@ -961,8 +958,8 @@ VOTRE CARTE</item>
     <string name="benefit_prospectus_text_right"><![CDATA[<font color="#000000">EN<br/>PROSPECTUS</font>]]></string>
     <string name="benefit_prospectus_description">"Offre valable jusqu'au %s."</string>
 
-    <string name="home_shop_title">Exclu web</string>
-    <string name="home_shop_promotions">Toutes nos promotions</string>
+    <string name="home_shop_title">Offres du moment</string>
+    <string name="home_shop_promotions">Toutes nos promos</string>
 
     <string name="shop_no_product">Il n\'y a pas de produits correspondant à cette opération commerciale dans ce magasin</string>
 

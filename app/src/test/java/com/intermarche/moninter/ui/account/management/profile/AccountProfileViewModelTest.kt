@@ -75,7 +75,6 @@ class AccountProfileViewModelTest {
                                                              optins = null,
                                                              corporation = null,
                                                              storeId = null,
-                                                             driveStoreId = null,
                                                              isLoyaltyPending = false,
                                                              loyaltyCard = null)
 
@@ -92,7 +91,6 @@ class AccountProfileViewModelTest {
                                                               optins = null,
                                                               corporation = Corporation("CompanyName", companyId),
                                                               storeId = null,
-                                                              driveStoreId = null,
                                                               isLoyaltyPending = false,
                                                               loyaltyCard = null)
 

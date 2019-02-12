@@ -42,8 +42,7 @@ class IntermarcheOnlinePreferencesTest {
                                   corporation = null,
                                   storeId = null,
                                   isLoyaltyPending = false,
-                                  loyaltyCard = null,
-                                  driveStoreId = null)
+                                  loyaltyCard = null)
 
     private val authProfile = AuthProfile(accessToken = "fakeAccessToken",
                                           accountId = "fakeAccountId")

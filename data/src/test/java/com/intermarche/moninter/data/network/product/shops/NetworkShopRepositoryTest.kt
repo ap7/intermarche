@@ -248,23 +248,6 @@ class NetworkShopRepositoryTest {
      * Gallery
      * *****************************************************/
     @Test
-    fun should_get_galleries_from_WS_when_force_true() {
-        //Given
-        val gallery = data.domain.gallery
-        given(api.shopGallery(eq("storeId"), eq("PROMOTIONS"))).willReturn(Single.just(data.json.gallery))
-
-        //When
-        val test = repository.getShopGallery("storeId", "PROMOTIONS", true).test()
-
-        //Then
-        test.assertNoErrors().assertValueAt(0) {
-            it == gallery
-        }
-        verify(galleryCache, once()).put(eq("storeIdPROMOTIONS"), eq(gallery), any())
-
-    }
-
-    @Test
     fun should_get_galleries_from_cache_when_force_false_and_have_cache() {
         //Given
         val gallery = data.domain.gallery

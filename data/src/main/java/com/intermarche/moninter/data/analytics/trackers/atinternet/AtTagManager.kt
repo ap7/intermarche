@@ -21,6 +21,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOpti
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.DELIVERY
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.TERMINAL
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
+import org.json.JSONObject
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime
 import org.threeten.bp.ZonedDateTime
@@ -51,18 +52,19 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
                        level2: Int,
                        screenVars: List<String> = emptyList(),
                        appVars: List<String> = defaultCustomVarApps,
+                       customObject: JSONObject? = null,
                        eCommerceProduct: ATECommerceProduct? = null,
                        chapter1: String? = null,
                        chapter2: String? = null,
                        chapter3: String? = null) =
-            sender.sendScreen(name, level2, screenVars, appVars, eCommerceProduct, chapter1, chapter2, chapter3)
+            sender.sendScreen(tagContext.clientID, name, level2, screenVars, appVars, customObject, eCommerceProduct, chapter1, chapter2, chapter3)
 
     private fun nav(name: String,
                     level2: Int,
                     chapter1: String? = null,
                     chapter2: String? = null,
                     chapter3: String? = null) =
-            sender.sendNavigation(name, level2, chapter1, chapter2, chapter3)
+            sender.sendNavigation(tagContext.clientID, name, level2, chapter1, chapter2, chapter3)
 
     private fun formatTimeSlot(start: LocalTime, end: LocalTime): String = "${timeFormatter.format(start)}/${timeFormatter.format(end)}"
 
@@ -132,6 +134,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
      * Ref#14
      */
     fun accountAuthenticationConnectTouch() = sender.sendTouch(
+            rcId = tagContext.clientID,
             name = "me_connecter",
             level2 = 3,
             chapter1 = "accueil_mon_compte"
@@ -157,6 +160,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
      */
     fun accountLogOutTouch() =
             sender.sendTouch(
+                    rcId = tagContext.clientID,
                     name = "me_deconnecter",
                     level2 = 3,
                     chapter1 = "accueil_mon_compte"
@@ -316,18 +320,18 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
             name = "quick_view_produit",
             level2 = 12,
             screenVars = listOf(
-                    universe,// CATALOG_UNIVERSE
-                    shelf,// CATALOG_AISLE
-                    family,// CATALOG_FAMILY
-                    product.label, // PRODUCT_NAME
+                    universe.toSlugify(),// CATALOG_UNIVERSE
+                    shelf.toSlugify(),// CATALOG_AISLE
+                    family.toSlugify(),// CATALOG_FAMILY
+                    product.label.toSlugify(), // PRODUCT_NAME
                     product.ean13, // PRODUCT_REF
-                    product.brand ?: "", // PRODUCT_BRAND
-                    product.pricePerUnit.toAtPrice() // PRODUCT_UNIT_PRICE
+                    product.brand?.toSlugify() ?: "", // PRODUCT_BRAND
+                    product.pricePerUnit.toString() // PRODUCT_UNIT_PRICE
             ),
-            eCommerceProduct = ATECommerceProduct(level1 = "${product.universeId}[$universe]",
-                                                  level2 = "${product.shelveId}[$shelf]",
-                                                  level3 = "${product.familyId}[$family]",
-                                                  level4 = "${product.ean13}[${product.label}]")
+            eCommerceProduct = ATECommerceProduct(level1 = "${product.universeId}[${universe.toSlugify()}]",
+                                                  level2 = "${product.shelveId}[${shelf.toSlugify()}]",
+                                                  level3 = "${product.familyId}[${family.toSlugify()}]",
+                                                  level4 = "${product.ean13}[${product.label.toSlugify()}]")
     )
 
     /**
@@ -336,7 +340,8 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
     fun showQuickViewFromSearch(productRef: String, productName: String) = screen(
             name = "quick_view_produit",
             level2 = 10,
-            eCommerceProduct = ATECommerceProduct(level1 = "[Recherche]", level2 = "$productRef[$productName]")
+            eCommerceProduct = ATECommerceProduct(level1 = "0[Recherche]",
+                                                  level2 = "$productRef[${productName.toSlugify()}]")
     )
 
     /**
@@ -506,6 +511,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
         val formattedSlot = formatTimeSlot(timeSlot.start.toLocalTime(), timeSlot.end.toLocalTime())
         val atPickupMode = method.toATPickupMode()
         sender.sendOrder(
+                rcId = tagContext.clientID,
                 name = "confirmation_achat",
                 level2 = 6,
                 chapter1 = "confirmation_achat",
@@ -547,6 +553,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
      * Ref#214_#215
      */
     fun enterCheckout(cartAmount: Double, totalQuantityCount: Int, distinctProducts: Int, wasSubstitution: Boolean, cartItems: List<Item>, cartId: String) = sender.sendCart(
+            rcId = tagContext.clientID,
             level2 = 6,
             eCommerceProduct = null,
             chapter1 = null,
@@ -636,6 +643,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
      * Ref#287
      */
     fun addOneVoucher() = sender.sendTouch(
+            rcId = tagContext.clientID,
             name = "ajout_mat",
             level2 = 2,
             chapter1 = "mat",
@@ -646,6 +654,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
      * Ref#288
      */
     fun loadVouchersOnCard() = sender.sendTouch(
+            rcId = tagContext.clientID,
             name = "validation_mat",
             level2 = 2,
             chapter1 = "mat",
@@ -686,7 +695,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
      * Ref#292
      */
     fun maxVouchersDownloadedShown() = screen(
-            name="30_offres_telechargees",
+            name = "30_offres_telechargees",
             level2 = 2,
             chapter1 = "mat",
             chapter2 = "offres_disponibles"
@@ -722,6 +731,22 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
             level2 = 2
     )
 
+    /**
+     * Adjust
+     */
+    fun downloadInfo(adjustData: JSONObject) {
+        if (adjustData.length() > 0) {
+            // Create custom object with Adjust data
+            val customObj = JSONObject()
+            customObj.put("adjust", adjustData)
+
+            return screen(
+                    name = "source_telechargement",
+                    chapter1 = "adjust",
+                    level2 = 17,
+                    customObject = customObj)
+        }
+    }
 }
 
 private fun HomeProspectus.toAtProspectusPeriod(): String {

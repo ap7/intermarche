@@ -132,7 +132,7 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
 
     fun getCartSummary(): ShoppingCartSummary {
         return ShoppingCartSummary(shoppingCart.totalPrice,
-                                   shoppingCart.countTotal)
+                                   shoppingCart.countUnique)
     }
 
     private fun observeStoreEcommerceStatus() = userStoresManager.observeStoreStatus()

@@ -60,7 +60,7 @@ class PaymentViewModel(
         termsOfService.listener = value
     }
 
-    val termsOfService = TermsOfServiceViewModel(userProfile, listener)
+    val termsOfService = TermsOfServiceViewModel(userProfile, listener, resources)
 
     val paymentDetails = ObservableField<PaymentDetailsViewModel>()
 

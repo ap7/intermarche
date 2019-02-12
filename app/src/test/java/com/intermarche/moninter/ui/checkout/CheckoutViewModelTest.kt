@@ -498,7 +498,7 @@ class CheckoutViewModelTest {
                 .check(0) {
                     assertThat(it.orderNumber).isEqualTo("N°123")
                     assertThat(it.totalPayableLabel).isEqualTo("45,00 €")
-                    assertThat(it.cartItemCountLabel).isEqualTo("14 articles")
+                    assertThat(it.cartItemCountLabel).isEqualTo("14 produits")
                     assertThat(it.slotLabel).isEqualTo("Jeudi 18/01 à 11:00")
                     assertThat(it.accessModeLabel).isEqualTo("Drive")
                     assertThat(it.accesModeImageRes).isEqualTo(R.drawable.ic_drive)
@@ -534,7 +534,7 @@ class CheckoutViewModelTest {
     @Test
     fun should_create_cart_footer_ui_model() {
         //given
-        val expected = UiCartFooter("45,00 €", "12 articles")
+        val expected = UiCartFooter("45,00 €", "12 produits")
         val viewModel = checkoutViewModel(shoppingCartSummary = ShoppingCartSummary(45.0, 12))
 
         //then

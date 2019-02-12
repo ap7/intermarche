@@ -1,23 +1,32 @@
 package com.intermarche.moninter.ui.checkout
 
+import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.system.AndroidResources
 import org.junit.Assert
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
-import org.mockito.junit.MockitoJUnitRunner
+import org.mockito.MockitoAnnotations
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
 
-@RunWith(MockitoJUnitRunner::class)
+@RunWith(RobolectricTestRunner::class)
+@Config(application = TestApplication::class)
 class TermsOfServiceViewModelTest {
 
     @Mock private lateinit var userProfile: UserProfile
 
     private lateinit var viewModel: TermsOfServiceViewModel
+    private lateinit var resources: AndroidResources
 
     @Before
     fun setUp() {
-        viewModel = TermsOfServiceViewModel(userProfile, null)
+        MockitoAnnotations.initMocks(this)
+        resources = AndroidResources(RuntimeEnvironment.application)
+        viewModel = TermsOfServiceViewModel(userProfile, null, resources)
     }
 
     @Test

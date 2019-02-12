@@ -51,7 +51,7 @@ class UiCartTest {
 
         val expected = UiCart(
                 price = "8,34 €",
-                itemCount = "3 articles",
+                itemCount = "3 produits",
                 items = mock(),
                 uiSubstitution = UiSubstitution(true, 2)
         )
@@ -97,7 +97,7 @@ class UiCartTest {
 
         val expected = UiCart(
                 price = "8,34 €",
-                itemCount = "3 articles",
+                itemCount = "3 produits",
                 items = mock(),
                 uiSubstitution = UiSubstitution(false, 0)
         )

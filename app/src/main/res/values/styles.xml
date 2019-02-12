@@ -296,7 +296,11 @@
     <style name="AppTheme.CardViewGallery">
         <item name="cardCornerRadius">@dimen/card_corner_radius</item>
         <item name="cardElevation">@dimen/card_elevation_gallery</item>
+    </style>
 
+    <style name="AppTheme.CardView.Shop">
+        <item name="cardCornerRadius">@dimen/card_corner_radius</item>
+        <item name="cardElevation">1dp</item>
     </style>
 
     <style name="AppTheme.TextAppearance.White.Legend">

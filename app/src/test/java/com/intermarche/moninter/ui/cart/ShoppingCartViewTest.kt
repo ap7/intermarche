@@ -82,7 +82,7 @@ class ShoppingCartViewTest {
     fun should_display_filled_view() {
         // When
         cartView.setData(UiCart("3,14 €",
-                                "1 article",
+                                "1 produit",
                                 listOf(mock()),
                                 UiSubstitution(true, 2)),
                          emptyList(),

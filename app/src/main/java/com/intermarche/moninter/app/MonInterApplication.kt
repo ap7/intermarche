@@ -1,5 +1,10 @@
 package com.intermarche.moninter.app
 
+import android.app.Activity
+import android.app.Application.ActivityLifecycleCallbacks
+import android.os.Bundle
+import com.adjust.sdk.Adjust
+import com.adjust.sdk.AdjustConfig
 import com.batch.android.Batch
 import com.batch.android.BatchActivityLifecycleHelper
 import com.batch.android.Config
@@ -24,6 +29,7 @@ import com.intermarche.moninter.utils.unsafeLazy
 import com.jakewharton.threetenabp.AndroidThreeTen
 import io.fabric.sdk.android.Fabric
 import io.reactivex.android.schedulers.AndroidSchedulers
+import org.json.JSONObject
 import timber.log.Timber
 import timber.log.Timber.DebugTree
 import javax.inject.Inject
@@ -77,6 +83,7 @@ class MonInterApplication : BuildTypeApplication() {
             registerActivityLifecycleCallbacks(BatchActivityLifecycleHelper())
             initDynatrace()
             initApptentive()
+            initAdjust()
             tagTasks.init()
             cartSyncer.initialize()
         }
@@ -108,7 +115,30 @@ class MonInterApplication : BuildTypeApplication() {
                                           .buildConfiguration())
                 Timber.d("Dynatrace Started EnvId : ${it.dynatraceEnvId} ")
             }
+        }
 
+        @Suppress("ConstantConditionIf")
+        private fun initAdjust() {
+            val appToken = BuildConfig.ADJUST_TOKEN
+            val environment = if (BuildConfig.ADJUST_PRODUCTION_ENABLED) AdjustConfig.ENVIRONMENT_PRODUCTION
+                              else AdjustConfig.ENVIRONMENT_SANDBOX
+            val config = AdjustConfig(this@MonInterApplication, appToken, environment)
+
+            config.setOnAttributionChangedListener { attribution ->
+
+                // Get Adjust properties
+                val adjustData = JSONObject()
+                adjustData.put("network", attribution.network)
+                adjustData.put("campaign", attribution.campaign)
+                adjustData.put("adGroup", attribution.adgroup)
+                adjustData.put("creative", attribution.creative)
+
+                tagManager.sendDownloadInfo(adjustData)
+            }
+
+            Adjust.onCreate(config)
+
+            registerActivityLifecycleCallbacks(AdjustLifecycleCallbacks())
         }
 
         fun tearDown() {
@@ -122,4 +152,25 @@ class MonInterApplication : BuildTypeApplication() {
         ViewTarget.setTagId(R.id.glide_tag)
     }
 
+
+}
+
+private class AdjustLifecycleCallbacks : ActivityLifecycleCallbacks {
+    override fun onActivityStarted(p0: Activity?) {}
+
+    override fun onActivityDestroyed(p0: Activity?) {}
+
+    override fun onActivitySaveInstanceState(p0: Activity?, p1: Bundle?) {}
+
+    override fun onActivityStopped(p0: Activity?) {}
+
+    override fun onActivityCreated(p0: Activity?, p1: Bundle?) {}
+
+    override fun onActivityResumed(activity: Activity) {
+        Adjust.onResume()
+    }
+
+    override fun onActivityPaused(activity: Activity) {
+        Adjust.onPause()
+    }
 }

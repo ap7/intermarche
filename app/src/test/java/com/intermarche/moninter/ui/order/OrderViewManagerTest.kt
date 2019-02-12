@@ -34,7 +34,7 @@ class OrderViewManagerTest {
                                            storeLabel = "Intermarché Express Bastille",
                                            storeAddress = "34 rue du chemin pourpre, 75011 Bastille",
                                            paymentLabel = "Paiement à la borne",
-                                           cartDetails = "10 articles - 35,95 €",
+                                           cartDetails = "10 produits - 35,95 €",
                                            shouldShowCancellationStatus = true,
                                            isCancelable = false,
                                            canHaveEventReminder = true,

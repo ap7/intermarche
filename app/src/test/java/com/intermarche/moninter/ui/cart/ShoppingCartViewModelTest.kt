@@ -373,7 +373,7 @@ class ShoppingCartViewModelTest {
         given(shoppingCart.countUnique).willReturn(3)
 
         val expectedUiCart = UiCart(price = "22,29 €",
-                            itemCount = "3 articles",
+                            itemCount = "3 produits",
                             items = listOf(uiCart1, uiCart2, uiCart3),
                             uiSubstitution = UiSubstitution(isAccepted = true, substitutableCount = 2))
 
@@ -451,7 +451,7 @@ class ShoppingCartViewModelTest {
         shoppingCart.setupWith(product1, product2, product3)
 
         val uiCart = UiCart(price = "22,29 €",
-                            itemCount = "3 articles",
+                            itemCount = "3 produits",
                             items = listOf(),
                             uiSubstitution = UiSubstitution(isAccepted = true, substitutableCount = 1))
 
@@ -482,7 +482,7 @@ class ShoppingCartViewModelTest {
         shoppingCart.setupWith(product1, product2, product3)
 
         val uiCart = UiCart(price = "22,29 €",
-                            itemCount = "3 articles",
+                            itemCount = "3 produits",
                             items = listOf(),
                             uiSubstitution = UiSubstitution(isAccepted = false, substitutableCount = 0))
 

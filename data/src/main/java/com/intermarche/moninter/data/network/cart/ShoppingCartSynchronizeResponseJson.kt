@@ -13,7 +13,8 @@ class ShoppingCartSynchronizeResponseJson {
             @SerializedName("valorisation") val valorization: ValorizationJson?,
             @SerializedName("animations") val animations: List<ShopAnimationJson>?,
             @SerializedName("accepteSubstitution") val acceptsSubstitution: Boolean?,
-            @SerializedName("montantPanierTotal") val totalPrice: Double?) {
+            @SerializedName("montantPanierTotal") val totalPrice: Double?,
+            @SerializedName("metaData") val metaData: MetaDataJson?) {
 
         data class ItemJson(
                 @SerializedName("product") val product: ProductJson,
@@ -26,5 +27,18 @@ class ShoppingCartSynchronizeResponseJson {
                 @SerializedName("statutCalculBRI") val totalDiscountStatus: String,
                 @SerializedName("montantTotalFID") val totalLoyaltyCardBenefit: Double,
                 @SerializedName("statutCalculFID") val totalLoyaltyCardBenefitStatus: String)
+
+        data class MetaDataJson(
+                @SerializedName("valid") val valid: List<String>,
+                @SerializedName("invalid") val invalid: CheckoutConflictsJson
+        )
+
+        data class CheckoutConflictsJson(
+                @SerializedName("avantage") val invalidAdvantagesProducts: List<String>,
+                @SerializedName("indisponible") val unavailableProducts: List<String>,
+                @SerializedName("stock") val noStockProducts: List<String>)
+
     }
+
+
 }

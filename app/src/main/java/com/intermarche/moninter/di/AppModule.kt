@@ -2,9 +2,6 @@ package com.intermarche.moninter.di
 
 import android.app.Application
 import android.content.Context
-import com.crashlytics.android.answers.Answers
-import com.google.android.gms.location.FusedLocationProviderClient
-import com.google.android.gms.location.LocationServices
 import com.google.gson.Gson
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.AndroidNetworkInfoSource
@@ -99,6 +96,7 @@ import com.intermarche.moninter.ui.account.management.preferences.NotificationsV
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneViewModelFactory
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationViewModel
+import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictViewModelFactory
 import com.intermarche.moninter.ui.checkout.payment.PaymentViewModelFactory
 import com.intermarche.moninter.ui.checkout.shipping.DeliveryShippingViewModelFactory
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressViewModelFactory
@@ -127,8 +125,6 @@ import com.intermarche.moninter.ui.substitution.SubstitutionViewModelFactory
 import com.intermarche.moninter.utils.connectivityManager
 import dagger.Module
 import dagger.Provides
-import net.openid.appauth.AppAuthConfiguration
-import net.openid.appauth.AuthorizationService
 import java.util.Locale
 import javax.inject.Singleton
 
@@ -604,6 +600,16 @@ class AppModule(private val application: Application) {
                 userStoresManager = userStoresManager,
                 storeInteractor = saveUserStoreInteractor,
                 discountCodesInteractor = discountCodesInteractor
+        )
+    }
+
+    @Provides
+    @Singleton
+    fun provideCheckoutConflictViewModelFactory(shoppingCart: ShoppingCart, resources: AndroidResources, locale: Locale): CheckoutConflictViewModelFactory {
+        return CheckoutConflictViewModelFactory(
+                shoppingCart = shoppingCart,
+                resources = resources,
+                locale = locale
         )
     }
 }

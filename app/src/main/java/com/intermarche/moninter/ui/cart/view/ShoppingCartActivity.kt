@@ -15,6 +15,7 @@ import com.intermarche.moninter.data.analytics.TagError.ERROR_TIME_SLOTS_REQUEST
 import com.intermarche.moninter.data.analytics.TagError.ERROR_UNKOWN
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.data.network.BusinessException
+import com.intermarche.moninter.data.network.CheckoutConflictFoundException
 import com.intermarche.moninter.data.network.UnauthorizedException
 import com.intermarche.moninter.domain.account.isMinimal
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -32,6 +33,7 @@ import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmount
 import com.intermarche.moninter.ui.cart.view.ShoppingCartView.State.FILLED
 import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationActivity
+import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
@@ -53,7 +55,6 @@ import com.intermarche.moninter.utils.toast
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
 import kotlinx.android.synthetic.main.shopping_cart_activity.*
-import timber.log.Timber
 import java.util.Locale
 import javax.inject.Inject
 
@@ -63,6 +64,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         private const val CHECKOUT_REQUEST_CODE = 160
         private const val REPLACE_REQUEST_CODE = 170
         private const val COMPLETE_FORM_REQUEST_CODE = 15
+        private const val COMPLETE_CONFLICT_DELETION_CODE = 140
         fun createIntent(source: Context) = source.intentFor<ShoppingCartActivity>()
     }
 
@@ -85,7 +87,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                              NoEcommerceCartView(rootView) { goTo(StoreLocatorActivity.createIntent(this)) },
                              FooterCartView(rootView.findViewById(R.id.shopping_cart_footer),
                                             actionNameResource = R.string.shopping_cart_footer_validate_action)
-                                            { validateUserStatus() },
+                             { validateUserStatus() },
                              onStateChange = { invalidateOptionsMenu() })
         }
     }
@@ -143,6 +145,14 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                     showAccountCompletionFailedSnackBar()
                 }
             }
+            COMPLETE_CONFLICT_DELETION_CODE -> {
+                if (resultCode == Activity.RESULT_OK) {
+                    validateCart()
+                } else {
+                    showAccountCompletionFailedSnackBar()
+                }
+            }
+
             CHECKOUT_REQUEST_CODE -> if (resultCode == DeliveryMethodsActivity.CUMBERSOME_DELETION_RESULT_CODE) {
                 showCumbersomeSnackbar()
             }
@@ -409,6 +419,10 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                 }
                 showBusinessExceptionDialog(message)
             }
+            is CheckoutConflictFoundException -> {
+                goTo(CheckoutConflictActivity.createIntent(this@ShoppingCartActivity, throwable.synchronizedItems), COMPLETE_CONFLICT_DELETION_CODE)
+            }
+
             else -> {
                 val message = throwable.toCommonErrorStringRes()
                 displaySnackbar(view = shopping_cart_snackbar_container,

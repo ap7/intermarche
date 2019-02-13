@@ -808,6 +808,19 @@
     <string name="substitution_tutorial_message">Par défaut, vous autorisez le remplacement de tous vos produits par des produits équivalents s\'ils ne sont pas disponibles au moment de la préparation de la commande.</string>
     <string name="substitution_tutorial_title">La substitution c\'est quoi\u00a0?</string>
 
+    <!-- checkout conflict -->
+    <string name="checkout_conflict_cancel_action">ANNULER</string>
+    <string name="checkout_conflict_delete_action">CONTINUER</string>
+    <string name="checkout_conflict_activity">Vérifier mon panier</string>
+    <string name="checkout_conflict_next_button">Continuer\n sans remplacer</string>
+    <string name="checkout_conflict_advantage_header">Promotions Expirées</string>
+    <string name="checkout_conflict_no_stock_header">Produit Indisponibles</string>
+    <string name="checkout_conflict_no_stock_delete">Tout supprimer</string>
+    <string name="checkout_conflict_attention">Attention ! </string>
+    <string name="checkout_conflict_advantage_info">Votre panier à été mis à jour: les promotions suivantes ne sont plus disponibles</string>
+    <string name="checkout_conflict_no_stock_info">Les produits suivants ne sont pas disponibles et seront retirés de votre commande si vous ne remplacez pas.</string>
+
+
     <!-- Account -->
     <string name="account_login_title">Déjà enregistré\u00a0?</string>
     <string name="account_login_description">Connectez-vous à votre compte et accédez à l’ensemble des fonctionnalités de votre application !</string>

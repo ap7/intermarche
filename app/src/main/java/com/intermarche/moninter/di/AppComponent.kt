@@ -13,12 +13,12 @@ import com.intermarche.moninter.ui.account.loyalty.voucher.VoucherDetailsActivit
 import com.intermarche.moninter.ui.account.loyalty.voucher.VouchersFiltersFragment
 import com.intermarche.moninter.ui.account.loyalty.voucher.VouchersFiltersListFragment
 import com.intermarche.moninter.ui.account.management.AccountActivity
-import com.intermarche.moninter.ui.account.management.AccountNotConnectedFragment
 import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
 import com.intermarche.moninter.ui.account.management.AccountConnectedFragment
 import com.intermarche.moninter.ui.account.management.AccountDeletionActivity
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.ui.account.management.AccountInfoActivity
+import com.intermarche.moninter.ui.account.management.AccountNotConnectedFragment
 import com.intermarche.moninter.ui.account.management.AccountOrdersActivity
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
@@ -37,6 +37,7 @@ import com.intermarche.moninter.ui.account.signup.SignUpSuccessActivity
 import com.intermarche.moninter.ui.cart.view.ProductReplacementActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationActivity
+import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictActivity
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity
 import com.intermarche.moninter.ui.checkout.signup.CheckoutSignUpSuccessActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
@@ -140,6 +141,7 @@ interface AppComponent {
     fun inject(fragment: AccountDiscountCodeDetailsFragment)
     fun inject(fragment: ProspectusFiltersFragment)
     fun inject(fragment: ProspectusSubFiltersFragment)
+    fun inject(activity: CheckoutConflictActivity)
 
     fun inject(appInitializer: MonInterApplication.AppInitializer)
 }

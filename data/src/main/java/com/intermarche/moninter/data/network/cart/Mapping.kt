@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.cart
 
+import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponseJson.ShoppingCartJson.CheckoutConflictsJson
 import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponseJson.ShoppingCartJson.ItemJson
 import com.intermarche.moninter.data.network.product.toProduct
 import com.intermarche.moninter.data.network.shopAnimations.toShopAnimation
@@ -7,6 +8,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
+import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.computePrice
 import org.threeten.bp.ZonedDateTime
@@ -48,7 +50,9 @@ internal fun ShoppingCartSynchronizeResponseJson.ShoppingCartJson.toSynchronized
         totalDiscount = if (valorization?.totalDiscountStatus == VALORIZATION_STATUS_SUCCESS) valorization.totalDiscount else null,
         acceptsSubstitution = acceptsSubstitution ?: true,
         amount = totalPrice ?: 0.0,
-        animations = animations?.map { it.toShopAnimation() })
+        animations = animations?.map { it.toShopAnimation() },
+        invalid = metaData?.invalid?.toCheckoutConflicts() ?: CheckoutConflicts(emptyList(), emptyList(), emptyList())
+)
 
 private fun ItemJson.toItem(): Item {
     return product.toProduct().let { domainProduct ->
@@ -62,5 +66,10 @@ private fun ItemJson.toItem(): Item {
     }
 
 }
+
+
+private fun CheckoutConflictsJson.toCheckoutConflicts(): CheckoutConflicts = CheckoutConflicts(invalidAdvantagesProducts = invalidAdvantagesProducts,
+                                                                                               unavailableProducts = unavailableProducts,
+                                                                                               noStockProducts = noStockProducts)
 
 private const val VALORIZATION_STATUS_SUCCESS = "SUCCESS"

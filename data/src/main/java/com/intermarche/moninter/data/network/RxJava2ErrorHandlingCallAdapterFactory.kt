@@ -1,6 +1,8 @@
 package com.intermarche.moninter.data.network
 
 import com.google.gson.Gson
+import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponseJson.ShoppingCartJson
+import com.intermarche.moninter.data.network.cart.toSynchronizedItems
 import io.reactivex.Completable
 import io.reactivex.Flowable
 import io.reactivex.Maybe
@@ -59,6 +61,17 @@ class RxJava2ErrorHandlingCallAdapterFactory private constructor(private val ori
                 400 -> BadRequestException(t.response().errorBody()?.string(), t, "Bad Request")
                 401, 403 -> UnauthorizedException(t.response().errorBody()?.string(), t, "Unauthorized")
                 404 -> ServiceNotFoundException(t.response().errorBody()?.string(), t, "Not Found")
+                409 -> {
+                    t.response().errorBody()?.let {
+                        try {
+                            val error = Gson().fromJson(it.charStream(), ShoppingCartJson::class.java)
+                            CheckoutConflictFoundException(error.toSynchronizedItems(), t.response().errorBody()?.string(), t, "Conflict")
+                        } catch (e: Exception) {
+                            UnexpectedHttpException(t.response().errorBody()?.string(), t, "Unknown error code ${t.code()}")
+                        }
+                    }
+                            ?: UnexpectedHttpException(t.response().errorBody()?.string(), t, "Unknown error code ${t.code()}")
+                }
                 else -> UnexpectedHttpException(t.response().errorBody()?.string(), t, "Unknown error code ${t.code()}")
             }
             is UnknownHostException -> ServiceUnavailableException(t)
@@ -71,3 +84,4 @@ class RxJava2ErrorHandlingCallAdapterFactory private constructor(private val ori
 
     }
 }
+

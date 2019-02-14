@@ -68,7 +68,7 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
     private fun initViews(orderSummary: UiOrderSummary) {
         order_recap_details_group.show()
         orderNumberView.text = orderSummary.orderNumber
-        cartAmountView.text = orderSummary.totalPayableLabel
+        cartAmountView.text = viewModel.totalOrderPaied
         cartCountView.text = orderSummary.cartItemCountLabel
         slotLabelView.text = orderSummary.slotLabel
         accessModeView.text = orderSummary.accessModeLabel

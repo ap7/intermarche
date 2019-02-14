@@ -86,6 +86,8 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
     val totalPayable: Double
         get() = shoppingCartSummary.price + fees.sumByDouble { if (it.amount.isFree) .0 else it.amount.value } - computeReductions()
 
+    fun totalPayableLabel(locale: Locale = Locale.getDefault()) = PriceFormatter.format(locale = locale, currency = currency, price = totalPayable)
+
     val isSingleMode = sortedDeliveryMethodList.size == 1
 
     var fees: List<Fee> = listOf()

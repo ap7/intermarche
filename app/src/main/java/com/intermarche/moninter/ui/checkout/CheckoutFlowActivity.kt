@@ -53,7 +53,7 @@ abstract class CheckoutFlowActivity(layoutId: Int) : BaseActivity(layoutId) {
         super.onResume()
         if (footerView?.isDisplayingCartSummary == true)
             viewModel.cartFooter().apply {
-                footerView!!.update(viewModel.totalPayableLabel, itemCountLabel)
+                footerView!!.update(viewModel.totalPayableLabel(), itemCountLabel)
             }
     }
 

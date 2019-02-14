@@ -853,6 +853,17 @@ class CheckoutViewModelTest {
     }
 
     @Test
+    fun should_format_total_payable_amount() {
+        //given
+        val shoppingCartSummary = ShoppingCartSummary(45.0, 2)
+        val viewModel = checkoutViewModel(shoppingCartSummary = shoppingCartSummary)
+
+        //then
+        assertThat(viewModel.totalPayableLabel(Locale.FRANCE)).isEqualTo("45,00 €")
+
+    }
+
+    @Test
     fun should_invoke_service_when_order_was_paid() {
         // Given
         given(placeOrderService.orderWasPaid()).willReturn(Completable.complete())

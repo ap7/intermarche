@@ -149,6 +149,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
     private fun validate() {
         if (!paymentViewModel.validate()) return
         if (isPaymentValid()) {
+            setTotalOrderPaied()
             if (viewModel.isOnlinePayment()) placeOrderWithPayment()
             else placeOrder()
         }
@@ -162,7 +163,6 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
                 .doFinally { footerView?.stopLoading() }
                 .subscribe(
                         {
-                            viewModel.totalOrderPaied = paymentViewModel.paymentDetails.get()?.total
                             goTo(OrderRecapActivity.createIntent(this))
                         },
                         { throwable ->
@@ -175,6 +175,12 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
         tagManager.sendPlaceOrder()
     }
 
+    private fun setTotalOrderPaied() {
+        paymentViewModel.paymentDetails.get()?.let {
+            viewModel.totalOrderPaied = it.totalPriceWithoutLoyalty
+        }
+    }
+
     private fun placeOrderWithPayment() {
         disposables += viewModel.observePlacingOrderWithPayment()
                 .subscribeOn(ItmSchedulers.io())
@@ -183,7 +189,6 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
                 .doFinally { footerView?.stopLoading() }
                 .subscribe(
                         {
-                            viewModel.totalOrderPaied = paymentViewModel.paymentDetails.get()?.total
                             goTo(PaymentWebViewActivity.createIntent(this, viewModel.orderPaymentRedirection!!.url, viewModel.useCashback, viewModel.orderPaymentRedirection!!.cartItemsSnap, viewModel.orderPaymentRedirection!!.cartId), ONLINE_PAYMENT_REQUEST_CODE)
                         },
                         { throwable ->

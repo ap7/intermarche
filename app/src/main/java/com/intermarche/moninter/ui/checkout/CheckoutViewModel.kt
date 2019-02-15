@@ -105,7 +105,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
     val useCashback: Boolean
         get() = cashbackAmount > 0
 
-    var totalOrderPaied: Double = 0.0
+    var totalOrderPaid: Double = 0.0
 
     var loyaltyBenefitExpirationDate = shoppingCart.getItems().mapNotNull { item ->
         item.product.benefits.filter { it is LoyaltyCardBenefit }
@@ -199,7 +199,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
         Single.zip(storesManager.getStoreOrError(), orderAnimationsInteractor.execute(recap.orderId), BiFunction<Store, List<ShopAnimation>, UiOrderSummary> { store, animations ->
 
             UiOrderSummary(orderNumber = androidResources.getString(R.string.order_recap_number, recap.orderId),
-                           totalPayableLabel = PriceFormatter.format(locale, currency, totalOrderPaied),
+                           totalPayableLabel = PriceFormatter.format(locale, currency, totalOrderPaid),
                            cartItemCountLabel = shoppingCartSummary.toItemCountLabel(androidResources),
                            slotLabel = form.pickedSlot!!.toLabel(locale),
                            accessModeLabel = form.pickedSlot!!.method.toLabel(androidResources),
@@ -274,7 +274,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
             storeId = driveStoreId,
             slotId = pickedSlot!!.timeSlot.id,
             smsInfos = OrderPlacement.SmsInfos(orderPhoneOptin?.let { it }
-                    ?: false, orderPhoneNumber),
+                                                       ?: false, orderPhoneNumber),
             deliveryMethod = pickedDeliveryMethod!!.deliveryType,
             paymentType = paymentMethod!!.value.type,
             usingLoyalty = cashbackAmount,
@@ -300,7 +300,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.io())
                     .subscribe({ userCoupons = it },
-                            Timber::e)
+                               Timber::e)
         }
     }
 
@@ -363,9 +363,9 @@ private fun ShopAnimation.toShopAnimationViewModel(onAnimationClick: (url: Strin
 
     val action = actions.first { it.type == URL }
     return CheckoutShopAnimationViewModel(title = title,
-            text = text,
-            footer = footerText,
-            actionName = action.text,
-            imageUrl = images.firstOrNull { it.type == FOREGROUND }?.url,
-            action = { onAnimationClick(action.value) })
+                                          text = text,
+                                          footer = footerText,
+                                          actionName = action.text,
+                                          imageUrl = images.firstOrNull { it.type == FOREGROUND }?.url,
+                                          action = { onAnimationClick(action.value) })
 }

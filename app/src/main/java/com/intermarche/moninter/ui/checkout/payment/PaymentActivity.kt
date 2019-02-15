@@ -175,7 +175,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
 
     private fun setTotalOrderPaid() {
         paymentViewModel.paymentDetails.get()?.let {
-            viewModel.totalOrderPaied = it.totalPriceWithoutLoyalty
+            viewModel.totalOrderPaid = it.totalPriceWithoutLoyalty
         }
     }
 

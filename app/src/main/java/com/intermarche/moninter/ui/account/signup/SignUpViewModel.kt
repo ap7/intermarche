@@ -23,6 +23,7 @@ class SignUpViewModel(private val accountService: AccountService,
     interface Listener {
         fun onAccountCreated()
         fun onError(error: Throwable)
+        fun onMissingMandatoryInfoError()
     }
 
     private val compositeDisposable = CompositeDisposable()
@@ -35,6 +36,7 @@ class SignUpViewModel(private val accountService: AccountService,
 
     override fun validateForm() {
         if (!form.validator.validateForm()) {
+            listener?.onMissingMandatoryInfoError()
             return
         }
 

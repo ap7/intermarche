@@ -273,8 +273,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
     private fun CheckoutFormModel.toOrderPlacement(driveStoreId: String) = OrderPlacement(
             storeId = driveStoreId,
             slotId = pickedSlot!!.timeSlot.id,
-            smsInfos = OrderPlacement.SmsInfos(orderPhoneOptin?.let { it }
-                                                       ?: false, orderPhoneNumber),
+            smsInfos = OrderPlacement.SmsInfos(orderPhoneOptin?.let { it } ?: false, orderPhoneNumber),
             deliveryMethod = pickedDeliveryMethod!!.deliveryType,
             paymentType = paymentMethod!!.value.type,
             usingLoyalty = cashbackAmount,

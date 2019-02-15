@@ -55,6 +55,7 @@ import com.intermarche.moninter.utils.toast
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
 import kotlinx.android.synthetic.main.shopping_cart_activity.*
+import timber.log.Timber
 import java.util.Locale
 import javax.inject.Inject
 

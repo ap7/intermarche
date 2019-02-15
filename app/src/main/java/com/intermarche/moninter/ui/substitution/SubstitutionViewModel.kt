@@ -44,6 +44,7 @@ import com.intermarche.moninter.utils.deleteIf
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.Observables
 import io.reactivex.subjects.PublishSubject
+import timber.log.Timber
 import java.util.Currency
 import java.util.Locale
 

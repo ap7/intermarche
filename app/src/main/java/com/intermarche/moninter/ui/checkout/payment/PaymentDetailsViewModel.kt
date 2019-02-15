@@ -13,7 +13,7 @@ import com.intermarche.moninter.domain.store.delivery.Fee.Type.VOLUME
 import com.intermarche.moninter.utils.PriceFormatter
 import java.util.Locale
 
-class PaymentDetailsViewModel(cartPrice: Double, var fees: List<Fee>, cashbackValue: Double, discountValue: Double, couponValue: Double) {
+class PaymentDetailsViewModel(cartPrice: Double, fees: List<Fee>, cashbackValue: Double, discountValue: Double, couponValue: Double) {
 
     private val sortedFees = fees.associateBy { it.type }
 

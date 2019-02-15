@@ -50,10 +50,8 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
     /*       Fields       */
     /* ****************** */
 
-    @Inject
-    override lateinit var viewModel: CheckoutViewModel
-    @Inject
-    lateinit var paymentViewModelFactory: PaymentViewModelFactory
+    @Inject override lateinit var viewModel: CheckoutViewModel
+    @Inject lateinit var paymentViewModelFactory: PaymentViewModelFactory
 
     private lateinit var paymentViewModel: PaymentViewModel
     private val bindings by bind<PaymentActivityBinding>(R.id.payment_activity)
@@ -70,17 +68,17 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
         injector.checkoutComponent().inject(this)
 
         initCheckoutFooter(actionNameResource = R.string.payment_footer_action,
-                isDisplayingCartSummary = false) { validate() }
+                           isDisplayingCartSummary = false) { validate() }
 
         viewManager = PaymentViewManager(view = rootView,
-                model = viewModel.paymentSummary(),
-                defaultPaymentOption = viewModel.form.paymentMethod,
-                paymentSelectionAction = {
-                    viewModel.form.paymentMethod = it
-                },
-                paymentCardSelectionAction = {
-                    viewModel.form.paymentCard = it
-                })
+                                         model = viewModel.paymentSummary(),
+                                         defaultPaymentOption = viewModel.form.paymentMethod,
+                                         paymentSelectionAction = {
+                                             viewModel.form.paymentMethod = it
+                                         },
+                                         paymentCardSelectionAction = {
+                                             viewModel.form.paymentCard = it
+                                         })
         paymentViewModel = getViewModel { paymentViewModelFactory.supply(viewModel) }
 
         bindings.viewModel = paymentViewModel
@@ -168,8 +166,8 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
                         { throwable ->
                             val message = throwable.toCommonErrorStringRes()
                             displaySnackbar(view = rootView.findViewById(R.id.payment_snackbar_container),
-                                    messageResId = message,
-                                    duration = Snackbar.LENGTH_SHORT)
+                                            messageResId = message,
+                                            duration = Snackbar.LENGTH_SHORT)
                         }
                 )
         tagManager.sendPlaceOrder()
@@ -194,8 +192,8 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
                         { throwable ->
                             val message = throwable.toCommonErrorStringRes()
                             displaySnackbar(view = rootView.findViewById(R.id.payment_snackbar_container),
-                                    messageResId = message,
-                                    duration = Snackbar.LENGTH_SHORT)
+                                            messageResId = message,
+                                            duration = Snackbar.LENGTH_SHORT)
                         }
                 )
         tagManager.sendPlaceOrderWithPayment()

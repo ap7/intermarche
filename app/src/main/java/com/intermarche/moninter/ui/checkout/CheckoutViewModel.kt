@@ -64,7 +64,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                         country: Account.Country) {
 
     val form = CheckoutFormModel(orderPhoneNumber = userProfile.getAccount()!!.cellPhone,
-            country = country)
+                                 country = country)
 
     /**
      * Need to be a calculated val because [checkoutMethods]
@@ -175,9 +175,9 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                     storesManager.getStoreOrError().flatMap { storeRepository.storeTimeSlots(it.id) }
                             .subscribeOn(ItmSchedulers.io())
                             .subscribe({ newCheckoutMethods ->
-                                checkoutMethods = newCheckoutMethods
-                            },
-                                    Timber::e)
+                                           checkoutMethods = newCheckoutMethods
+                                       },
+                                       Timber::e)
         }
     }
 
@@ -199,22 +199,22 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
         Single.zip(storesManager.getStoreOrError(), orderAnimationsInteractor.execute(recap.orderId), BiFunction<Store, List<ShopAnimation>, UiOrderSummary> { store, animations ->
 
             UiOrderSummary(orderNumber = androidResources.getString(R.string.order_recap_number, recap.orderId),
-                    totalPayableLabel = PriceFormatter.format(locale, currency, totalOrderPaied),
-                    cartItemCountLabel = shoppingCartSummary.toItemCountLabel(androidResources),
-                    slotLabel = form.pickedSlot!!.toLabel(locale),
-                    accessModeLabel = form.pickedSlot!!.method.toLabel(androidResources),
-                    accesModeImageRes = form.pickedSlot!!.method.toImageRes(),
-                    storeLabel = store.tradeNameLabel,
-                    storeAddressLabel = store.fullAddress,
-                    paymentOptionLabel = form.paymentMethod!!.label,
-                    store = store,
+                           totalPayableLabel = PriceFormatter.format(locale, currency, totalOrderPaied),
+                           cartItemCountLabel = shoppingCartSummary.toItemCountLabel(androidResources),
+                           slotLabel = form.pickedSlot!!.toLabel(locale),
+                           accessModeLabel = form.pickedSlot!!.method.toLabel(androidResources),
+                           accesModeImageRes = form.pickedSlot!!.method.toImageRes(),
+                           storeLabel = store.tradeNameLabel,
+                           storeAddressLabel = store.fullAddress,
+                           paymentOptionLabel = form.paymentMethod!!.label,
+                           store = store,
                     // TAG NEEDS
-                    cartItemCount = shoppingCartSummary.itemCount,
-                    totalFees = fees.sumByDouble { if (it.amount.isFree) .0 else it.amount.value },
-                    totalPayable = totalPayable,
-                    orderRecap = recap,
-                    orderPlacement = form.toOrderPlacement(store.id),
-                    shopAnimations = animations.toShopAnimationsViewModel(onAnimationClick))
+                           cartItemCount = shoppingCartSummary.itemCount,
+                           totalFees = fees.sumByDouble { if (it.amount.isFree) .0 else it.amount.value },
+                           totalPayable = totalPayable,
+                           orderRecap = recap,
+                           orderPlacement = form.toOrderPlacement(store.id),
+                           shopAnimations = animations.toShopAnimationsViewModel(onAnimationClick))
         }).toMaybe()
     } ?: Maybe.empty<UiOrderSummary>()
 

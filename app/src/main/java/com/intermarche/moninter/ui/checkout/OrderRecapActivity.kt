@@ -13,7 +13,12 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.home.view.HomeActivity
 import com.intermarche.moninter.ui.openCustomTab
-import com.intermarche.moninter.utils.*
+import com.intermarche.moninter.utils.addEventToCalendar
+import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.show
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import kotlinx.android.synthetic.main.order_recap_activity.*
@@ -63,7 +68,7 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
     private fun initViews(orderSummary: UiOrderSummary) {
         order_recap_details_group.show()
         orderNumberView.text = orderSummary.orderNumber
-       cartAmountView.text = orderSummary.totalPayableLabel
+        cartAmountView.text = orderSummary.totalPayableLabel
         cartCountView.text = orderSummary.cartItemCountLabel
         slotLabelView.text = orderSummary.slotLabel
         accessModeView.text = orderSummary.accessModeLabel

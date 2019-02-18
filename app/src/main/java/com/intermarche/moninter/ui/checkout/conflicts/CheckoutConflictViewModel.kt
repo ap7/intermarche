@@ -34,6 +34,7 @@ import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.isNullOrEmpty
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
+import timber.log.Timber
 import java.util.Currency
 import java.util.Locale
 
@@ -49,10 +50,9 @@ class CheckoutConflictViewModel(private val shoppingCart: ShoppingCart,
     var deleteNoStock = false
 
     val compositeDisposable: CompositeDisposable = CompositeDisposable()
+
     @OnLifecycleEvent(ON_RESUME)
     fun setData() {
-
-
         compositeDisposable += shoppingCart.observeItems()
                 .subscribeOn(ItmSchedulers.io())
                 .subscribe(::onSuccess, ::handleError)
@@ -67,6 +67,7 @@ class CheckoutConflictViewModel(private val shoppingCart: ShoppingCart,
     /* *****************************************************
      * views
      * *****************************************************/
+
     val views = ObservableArrayList<AutobindedViewModel>()
 
     fun getDecorations(context: Context) = listOf(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
@@ -120,7 +121,7 @@ class CheckoutConflictViewModel(private val shoppingCart: ShoppingCart,
 
 
     private fun handleError(t: Throwable) {
-
+        Timber.e(t)
     }
 
     fun deleteNoStock() {

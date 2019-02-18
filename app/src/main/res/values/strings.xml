@@ -818,7 +818,11 @@
     <string name="checkout_conflict_no_stock_delete">Tout supprimer</string>
     <string name="checkout_conflict_attention">Attention ! </string>
     <string name="checkout_conflict_advantage_info">Votre panier à été mis à jour: les promotions suivantes ne sont plus disponibles</string>
-    <string name="checkout_conflict_no_stock_info">Les produits suivants ne sont pas disponibles et seront retirés de votre commande si vous ne remplacez pas.</string>
+    <string name="checkout_conflict_no_stock_info">Les produits suivants ne sont pas disponibles et seront retirés de votre commande si vous ne les remplacez pas.</string>
+    <string name="checkout_conflict_dialog_no_stock_title">Vérifier mon panier</string>
+    <string name="checkout_conflict_dialog_no_stock_info">Des produits ne sont pas disponibles et seront retirés de votre commande si vous ne les remplacez pas.</string>
+    <string name="checkout_conflict_dialog_no_stock_action_continue">Continuer</string>
+    <string name="checkout_conflict_dialog_no_stock_action_cancel">Remplacer</string>
 
 
     <!-- Account -->

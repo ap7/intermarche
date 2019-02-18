@@ -33,7 +33,6 @@ import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmount
 import com.intermarche.moninter.ui.cart.view.ShoppingCartView.State.FILLED
 import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationActivity
-import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
@@ -182,7 +181,6 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                         tagManager.sendEmptyCartViewTag()
                     else
                         tagManager.sendCartViewTag()
-
                 }
 
         refreshData()
@@ -421,7 +419,19 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                 showBusinessExceptionDialog(message)
             }
             is CheckoutConflictFoundException -> {
-                goTo(CheckoutConflictActivity.createIntent(this@ShoppingCartActivity, throwable.synchronizedItems), COMPLETE_CONFLICT_DELETION_CODE)
+
+                dialog = showAlertDialog {
+                    setTitle(R.string.checkout_conflict_dialog_no_stock_title)
+                    setMessage(R.string.checkout_conflict_dialog_no_stock_info)
+                    setPositiveButton(R.string.checkout_conflict_dialog_no_stock_action_continue) { dialog, _ ->
+                        dialog.dismiss()
+                        throwable.synchronizedItems.items.filter { it.product.stock < 1 && it.quantityIncrementCount > 0 }
+                                .forEach { viewModel.deleteFromShoppingCart(it.product) }
+                        validateCart()
+                    }
+                    setNegativeButton(R.string.checkout_conflict_dialog_no_stock_action_cancel) { dialog, _ -> dialog.dismiss() }
+                }
+                // goTo(CheckoutConflictActivity.createIntent(this@ShoppingCartActivity, throwable.synchronizedItems), COMPLETE_CONFLICT_DELETION_CODE)
             }
 
             else -> {

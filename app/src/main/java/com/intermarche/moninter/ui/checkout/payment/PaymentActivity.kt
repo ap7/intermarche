@@ -147,7 +147,6 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
     private fun validate() {
         if (!paymentViewModel.validate()) return
         if (isPaymentValid()) {
-            setTotalOrderPaid()
             if (viewModel.isOnlinePayment()) placeOrderWithPayment()
             else placeOrder()
         }
@@ -171,12 +170,6 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
                         }
                 )
         tagManager.sendPlaceOrder()
-    }
-
-    private fun setTotalOrderPaid() {
-        paymentViewModel.paymentDetails.get()?.let {
-            viewModel.totalOrderPaid = it.totalPriceWithoutLoyalty
-        }
     }
 
     private fun placeOrderWithPayment() {

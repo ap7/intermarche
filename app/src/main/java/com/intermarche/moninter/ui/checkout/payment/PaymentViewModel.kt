@@ -33,7 +33,7 @@ class PaymentViewModelFactory(private val userProfile: UserProfile,
 }
 
 class PaymentViewModel(
-        @Deprecated("Bridge parameter to avoid doing complete refactoring") private val checkoutViewModel: CheckoutViewModel,
+        @Deprecated("Bridge parameter to avoid doing complete refactoring") var checkoutViewModel: CheckoutViewModel,
         private val userProfile: UserProfile,
         loyaltyRepository: LoyaltyRepository,
         discountRepository: DiscountCodeRepository,
@@ -68,10 +68,18 @@ class PaymentViewModel(
 
 
     //TODO : Check if we have proper feedback to user on why validation failed for the cases cashback.isValid() == false and paymentDetails.get().isValid == false
-    fun validate(): Boolean = termsOfService.validateTos()
-            && formValidator.validateForm()
-            && cashback.isValid()
-            && paymentDetails.get()!!.isValid
+    fun validate(): Boolean {
+        val testValidate = termsOfService.validateTos()
+                && formValidator.validateForm()
+                && cashback.isValid()
+                && paymentDetails.get()!!.isValid
+        if (testValidate) {
+            paymentDetails.get()?.let {
+                checkoutViewModel.totalOrderPaid = it.totalPriceWithoutLoyalty
+            }
+        }
+        return testValidate
+    }
 
     /* *********************************************
      * Internal

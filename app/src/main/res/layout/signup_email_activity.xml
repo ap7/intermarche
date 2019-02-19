@@ -137,12 +137,27 @@
 
             </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
+
             <TextView
                 android:id="@+id/signup_terms_of_service"
                 style="@style/AppTheme.TextAppearance.Title.H4.Regular"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:maxLines="5"
                 android:padding="@dimen/value_40dp"/>
+
+            <Button style="@style/AppTheme.Button.Borderless"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="@string/signup_rgpd_see_more"/>
+
+            <FrameLayout android:layout_width="match_parent"
+                         android:background="@color/see_more_rgbd_separator"
+                         android:layout_marginEnd="@dimen/value_40dp"
+                         android:layout_marginStart="@dimen/value_40dp"
+                         android:layout_height="wrap_content"/>
+
 
             <com.intermarche.moninter.ui.widget.LoadingButton
                 android:id="@+id/signup_email_next_button"

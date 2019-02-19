@@ -60,8 +60,10 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
 
     private val formValidator = FormValidator()
 
-    @Inject override lateinit var viewModel: SignUpViewModel
-    @Inject lateinit var tagManager: TagManager
+    @Inject
+    override lateinit var viewModel: SignUpViewModel
+    @Inject
+    lateinit var tagManager: TagManager
     private var isFirstStartup = false
 
     //================================================

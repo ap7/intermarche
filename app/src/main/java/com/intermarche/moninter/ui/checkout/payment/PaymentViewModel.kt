@@ -33,7 +33,7 @@ class PaymentViewModelFactory(private val userProfile: UserProfile,
 }
 
 class PaymentViewModel(
-        @Deprecated("Bridge parameter to avoid doing complete refactoring") var checkoutViewModel: CheckoutViewModel,
+        @Deprecated("Bridge parameter to avoid doing complete refactoring") private var checkoutViewModel: CheckoutViewModel,
         private val userProfile: UserProfile,
         loyaltyRepository: LoyaltyRepository,
         discountRepository: DiscountCodeRepository,

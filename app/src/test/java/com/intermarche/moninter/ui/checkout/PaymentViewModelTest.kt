@@ -26,6 +26,7 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
+import org.mockito.Mockito.verify
 import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
@@ -146,21 +147,18 @@ class PaymentViewModelTest {
     fun should_update_price_without_loyalt() {
         //Given
         val paymentDetailsViewModel = PaymentDetailsViewModel(cartPrice = 100.0, fees = listOf(Fee(DELIVERY, Amount(9.0, false))), cashbackValue = 2.0, couponValue = 3.0, discountValue = 2.0)
-        val checkoutViewModelTest = CheckoutViewModelTest()
-        checkoutViewModelTest.before()
-        val localCheckoutViewModel = checkoutViewModelTest.checkoutViewModel()
-        viewModel.checkoutViewModel = localCheckoutViewModel
         viewModel.paymentDetails.set(paymentDetailsViewModel)
         viewModel.termsOfService.isTosChecked.set(true)
         viewModel.cashback.isShown.set(true)
         viewModel.cashback.isCashbackActive.set(true)
         viewModel.cashback.amountError.set(0)
         given(viewModel.formValidator.validateForm()).willReturn(true)
+
         //When
         val isValid = viewModel.validate()
-        //THEN
-        assertThat(isValid).isTrue()
-        assertThat(localCheckoutViewModel.totalOrderPaid).isEqualTo(104.0)
-    }
 
+        //Then
+        assertThat(isValid).isTrue()
+        verify(checkoutViewModel).totalOrderPaid = 104.0
+    }
 }

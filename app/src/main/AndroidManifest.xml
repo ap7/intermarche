@@ -21,6 +21,7 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         tools:replace="android:label">
+
         <uses-library
             android:name="org.apache.http.legacy"
             android:required="false"/>
@@ -271,6 +272,10 @@
             android:name=".ui.prospectus.view.ProspectusActivity"
             android:parentActivityName=".ui.home.view.HomeActivity"/>
         <activity
+            android:name=".ui.cart.view.CartItemCommentActivity"
+            android:windowSoftInputMode="adjustResize"/>
+
+        <activity
             android:name=".system.LinkDispatcherActivity"
             android:launchMode="singleInstance"
             android:noHistory="true"
@@ -313,8 +318,9 @@
             android:name="com.google.android.gms.vision.DEPENDENCIES"
             android:value="barcode"/>
 
-        <activity android:name=".ui.galleries.GalleriesActivity"
-                  android:label="@string/home_shop_promotions">
+        <activity
+            android:name=".ui.galleries.GalleriesActivity"
+            android:label="@string/home_shop_promotions">
         </activity>
     </application>
 

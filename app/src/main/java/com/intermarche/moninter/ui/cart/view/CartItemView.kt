@@ -15,6 +15,7 @@ import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.removeOnClickListener
 import com.intermarche.moninter.utils.show
+import com.intermarche.moninter.utils.showPopupMenu
 
 class CartItemView(override val view: View, private val callbacks: Callbacks) : ViewHolderDelegate<UiCartItem> {
 
@@ -37,6 +38,7 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
     private val importantPictoIcon = view.findViewById<ImageView>(R.id.product_important_picto_icon)
     private val importantPictoPointNbr = view.findViewById<TextView>(R.id.product_important_picto_point)
     private val importantPictoLabel = view.findViewById<TextView>(R.id.product_important_picto_label)
+    private val moreMenuCartPictoIcon = view.findViewById<ImageView>(R.id.more_menu_cart_item)
 
 
     override fun bindItem(item: UiCartItem) {
@@ -131,7 +133,14 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
             replaceView.apply {
                 setOnClickListener { callbacks.onReplaceClick(cartItem) }
             }
-
+            moreMenuCartPictoIcon.setOnClickListener { view ->
+                view.showPopupMenu(R.menu.cart_item_menu) {
+                    when (it.itemId) {
+                        R.id.cart_item_add_comment -> callbacks.onAddCommentClick(cartItem)
+                        R.id.remove_cart_item -> callbacks.onDeleteClick(cartItem)
+                    }
+                }
+            }
 
         }
     }
@@ -144,5 +153,6 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
         fun onQuantityClick(item: Item)
         fun onDeleteClick(item: Item)
         fun onReplaceClick(item: Item)
+        fun onAddCommentClick(item: Item)
     }
 }

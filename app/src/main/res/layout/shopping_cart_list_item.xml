@@ -82,12 +82,19 @@
         android:layout_marginEnd="@dimen/value_8dp"
         android:layout_marginStart="@dimen/value_8dp"
         app:layout_constraintBottom_toTopOf="@id/cart_item_conditioning"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@id/cart_item_image"
+        app:layout_constraintEnd_toStartOf="@+id/more_menu_cart_item"
+        app:layout_constraintStart_toEndOf="@+id/cart_item_image"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_chainStyle="spread_inside"
         tools:text="Boursin Roulé de jambon fumé échalotte &amp; ciboulette"/>
 
+    <ImageView
+        android:id="@+id/more_menu_cart_item"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:src="@drawable/ic_more"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
 
     <TextView
         android:id="@+id/cart_item_conditioning"

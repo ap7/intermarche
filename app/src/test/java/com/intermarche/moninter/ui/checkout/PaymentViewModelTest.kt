@@ -144,7 +144,7 @@ class PaymentViewModelTest {
     }
 
     @Test
-    fun should_update_price_without_loyalt() {
+    fun should_update_price_without_loyalty() {
         //Given
         val paymentDetailsViewModel = PaymentDetailsViewModel(cartPrice = 100.0, fees = listOf(Fee(DELIVERY, Amount(9.0, false))), cashbackValue = 2.0, couponValue = 3.0, discountValue = 2.0)
         viewModel.paymentDetails.set(paymentDetailsViewModel)

@@ -4,7 +4,6 @@ import android.os.Bundle
 import android.text.method.LinkMovementMethod
 import android.view.View
 import android.view.ViewGroup
-import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
@@ -28,6 +27,7 @@ import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getColorCompat
+import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.injector
@@ -53,7 +53,7 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
     private val emailInputLayout by bindView<FormTextInputLayout>(R.id.signup_email_textinput_email)
     private val passwordInputLayout by bindView<FormTextInputLayout>(R.id.signup_email_textinput_password)
     private val tosTextView by bindView<TextView>(R.id.signup_terms_of_service)
-    private val tosTextViewForeground by bindView<FrameLayout>(R.id.signup_terms_of_service_foreground)
+    private val tosTextViewForeground by bindView<View>(R.id.signup_terms_of_service_foreground)
     private val seeMore by bindView<LinearLayout>(R.id.see_more)
     private val progressButton by bindView<LoadingButton>(R.id.signup_email_next_button)
     private lateinit var disposable: CompositeDisposable
@@ -63,10 +63,8 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
 
     private val formValidator = FormValidator()
 
-    @Inject
-    override lateinit var viewModel: SignUpViewModel
-    @Inject
-    lateinit var tagManager: TagManager
+    @Inject override lateinit var viewModel: SignUpViewModel
+    @Inject lateinit var tagManager: TagManager
     private var isFirstStartup = false
 
     //================================================
@@ -109,9 +107,9 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
             movementMethod = LinkMovementMethod.getInstance()
         }
         seeMore.setOnClickListener {
-            tosTextViewForeground.visibility = View.GONE
+            tosTextViewForeground.go(true)
             tosTextView.maxLines = Int.MAX_VALUE
-            seeMore.visibility = View.GONE
+            seeMore.go(true)
         }
 
         progressButton.setOnClickListener {

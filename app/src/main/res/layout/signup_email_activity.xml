@@ -28,19 +28,19 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@color/light_grey"
-                android:paddingBottom="3dp"
+                android:paddingBottom="@dimen/value_4dp"
                 android:paddingLeft="@dimen/form_horizontal_margin"
                 android:paddingRight="@dimen/form_horizontal_margin"
-                android:paddingTop="3dp"
+                android:paddingTop="@dimen/value_4dp"
                 android:text="@string/signup_selectedstore_title"/>
 
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingBottom="18dp"
+                android:paddingBottom="@dimen/value_16dp"
                 android:paddingLeft="@dimen/form_horizontal_margin"
                 android:paddingRight="@dimen/form_horizontal_margin"
-                android:paddingTop="18dp">
+                android:paddingTop="@dimen/value_16dp">
 
 
                 <!-- STORE DESCRIPTION -->
@@ -59,8 +59,8 @@
                     android:layout_alignBottom="@id/store_description"
                     android:layout_alignTop="@id/store_description"
                     android:layout_marginBottom="4dp"
-                    android:layout_marginEnd="10dp"
-                    android:layout_marginStart="10dp"
+                    android:layout_marginEnd="@dimen/value_8dp"
+                    android:layout_marginStart="@dimen/value_8dp"
                     android:layout_marginTop="4dp"
                     android:layout_toStartOf="@+id/signup_email_selectedstore_change"
                     android:background="@color/grey_border"/>
@@ -72,7 +72,7 @@
                     android:layout_height="wrap_content"
                     android:layout_alignParentEnd="true"
                     android:layout_centerVertical="true"
-                    android:layout_marginStart="10dp"
+                    android:layout_marginStart="@dimen/value_8dp"
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:drawableTop="@drawable/ic_store_pin"
                     android:text="@string/signup_selectedstore_change"
@@ -89,7 +89,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="@dimen/form_horizontal_margin"
                 android:layout_marginStart="@dimen/form_horizontal_margin"
-                android:layout_marginTop="18dp"
+                android:layout_marginTop="@dimen/value_16dp"
                 android:text="@string/signup_account_creation_header"/>
 
             <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
@@ -98,7 +98,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="@dimen/form_horizontal_margin"
                 android:layout_marginStart="@dimen/form_horizontal_margin"
-                android:layout_marginTop="18dp"
+                android:layout_marginTop="@dimen/value_16dp"
                 app:hasStarSuffix="false"
                 app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                 app:isRequired="true">
@@ -120,7 +120,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="@dimen/form_horizontal_margin"
                 android:layout_marginStart="@dimen/form_horizontal_margin"
-                android:layout_marginTop="18dp"
+                android:layout_marginTop="@dimen/value_16dp"
                 app:hasStarSuffix="false"
                 app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                 app:isRequired="true"
@@ -143,19 +143,19 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="@dimen/value_40dp"
                 android:layout_marginStart="@dimen/value_40dp"
-                android:layout_marginTop="@dimen/value_34dp">
+                android:layout_marginTop="@dimen/value_32dp">
 
                 <TextView
                     android:id="@+id/signup_terms_of_service"
                     style="@style/AppTheme.TextAppearance.Title.H4.Regular"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:maxLines="5"
+                    android:maxLines="4"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"/>
 
-                <FrameLayout
+                <View
                     android:id="@+id/signup_terms_of_service_foreground"
                     android:layout_width="0dp"
                     android:layout_height="0dp"
@@ -172,14 +172,15 @@
             <LinearLayout android:id="@+id/see_more"
                           android:layout_width="match_parent"
                           android:layout_height="wrap_content"
-                          android:layout_marginTop="7dp"
+                          android:layout_marginTop="@dimen/value_8dp"
                           android:orientation="vertical">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:layout_marginBottom="7dp"
+                    android:layout_marginBottom="@dimen/value_8dp"
+                    android:layout_marginTop="@dimen/value_8dp"
                     android:fontFamily="@font/opensans_bold"
                     android:text="@string/signup_rgpd_see_more"
                     android:textColor="@color/color_accent_state_list"
@@ -191,7 +192,7 @@
                     android:layout_height="1dp"
                     android:layout_marginEnd="@dimen/value_40dp"
                     android:layout_marginStart="@dimen/value_40dp"
-                    android:background="@color/see_more_rgbd_separator"/>
+                    android:background="@color/see_more_separator"/>
             </LinearLayout>
 
             <com.intermarche.moninter.ui.widget.LoadingButton
@@ -201,7 +202,7 @@
                 android:layout_gravity="center_horizontal"
                 android:layout_marginEnd="@dimen/form_horizontal_margin"
                 android:layout_marginStart="@dimen/form_horizontal_margin"
-                android:layout_marginTop="@dimen/value_53dp"
+                android:layout_marginTop="@dimen/value_48dp"
                 android:text="@string/signup_action_next"/>
 
             <Button
@@ -211,7 +212,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="@dimen/form_horizontal_margin"
                 android:layout_marginStart="@dimen/form_horizontal_margin"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="@dimen/value_16dp"
                 android:text="@string/signup_action_later"/>
 
         </LinearLayout>

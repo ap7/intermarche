@@ -47,8 +47,6 @@ class PaymentDetailsViewModel(cartPrice: Double, fees: List<Fee>, cashbackValue:
 
     @VisibleForTesting
     val totalPrice = cartPrice + fees.filterNot { it.amount.isFree }.sumByDouble { it.amount.value } - (cashbackValue + discountValue + couponValue)
-
-    val totalPriceWithoutLoyalty = totalPrice + cashbackValue
     val total = totalPrice.toPriceLabel()
 
     val isValid = totalPrice >= 1.0

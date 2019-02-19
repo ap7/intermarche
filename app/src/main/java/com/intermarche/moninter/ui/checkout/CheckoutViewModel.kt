@@ -103,7 +103,6 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
     val useCashback: Boolean
         get() = cashbackAmount > 0
 
-    var totalOrderPaid: Double = 0.0
 
     var loyaltyBenefitExpirationDate = shoppingCart.getItems().mapNotNull { item ->
         item.product.benefits.filter { it is LoyaltyCardBenefit }
@@ -197,7 +196,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
         Single.zip(storesManager.getStoreOrError(), orderAnimationsInteractor.execute(recap.orderId), BiFunction<Store, List<ShopAnimation>, UiOrderSummary> { store, animations ->
 
             UiOrderSummary(orderNumber = androidResources.getString(R.string.order_recap_number, recap.orderId),
-                           totalPayableLabel = PriceFormatter.format(locale, currency, totalOrderPaid),
+                           totalPayableLabel = PriceFormatter.format(locale, currency, totalPayable),
                            cartItemCountLabel = shoppingCartSummary.toItemCountLabel(androidResources),
                            slotLabel = form.pickedSlot!!.toLabel(locale),
                            accessModeLabel = form.pickedSlot!!.method.toLabel(androidResources),

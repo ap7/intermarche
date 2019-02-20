@@ -83,6 +83,12 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
         return item
     }
 
+    fun addOrUpdateComment(product: Product, comment: String): Item {
+        val item = shoppingCartRepository.addOrUpdateComment(product = product, comment = comment, substitutable = product.isSubstitutable, units = product.quantityIncrement)
+        syncer.notifyChange()
+        return item
+    }
+
     fun delete(product: Product) {
         shoppingCartRepository.delete(product.ean13)
         syncer.notifyChange()
@@ -123,7 +129,8 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                     val quantityIncrementCount: Int,
                     val acceptsSubstitution: Boolean,
                     val isSynced: Boolean,
-                    val price: Double = product.computePrice(quantityIncrementCount)
+                    val price: Double = product.computePrice(quantityIncrementCount),
+                    val comment: String?
     ) : Parcelable
 
 }

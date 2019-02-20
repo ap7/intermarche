@@ -9,13 +9,15 @@
 
     <include layout="@layout/toolbar"/>
 
-    <Button
+    <com.intermarche.moninter.ui.widget.LoadingButton
         android:id="@+id/validate"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginBottom="@dimen/value_8dp"
         android:layout_marginEnd="@dimen/value_8dp"
         android:layout_marginStart="@dimen/value_8dp"
+        android:alpha="0.5"
+        android:enabled="false"
         android:minWidth="@dimen/value_80dp"
         android:text="@string/validate"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -26,11 +28,12 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginEnd="@dimen/value_16dp"
+        android:text="@string/length_comment"
         android:textColor="@color/black"
         android:textSize="14sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/validate"
-        app:layout_constraintTop_toBottomOf="@id/footer_separator" tools:text="1/120"/>
+        app:layout_constraintTop_toBottomOf="@id/footer_separator"/>
 
     <TextView
         android:id="@+id/error_length"
@@ -39,8 +42,10 @@
         android:layout_marginEnd="@dimen/value_24dp"
         android:layout_marginStart="@dimen/value_16dp"
         android:text="@string/error_length_comment"
-        android:textColor="#FFE65100"
+        android:textColor="@color/text_warning"
         android:textSize="14sp"
+        android:visibility="gone"
+        tools:visibility="visible"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@id/length_message"
         app:layout_constraintStart_toStartOf="parent"
@@ -55,6 +60,22 @@
         app:layout_constraintBottom_toTopOf="@+id/validate"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"/>
+
+    <EditText
+        android:id="@+id/editText"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@color/white"
+        android:gravity="top"
+        android:hint="@string/hint_editext_comment"
+        android:maxLength="128"
+        android:padding="@dimen/value_16dp"
+        android:textColor="@color/black"
+        android:textSize="14sp"
+        app:layout_constraintBottom_toTopOf="@id/footer_separator"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbar"/>
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -109,9 +109,15 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
         shoppingCart.addOrUpdate(product, quantity)
     }
 
+    fun addOrUpdateComment(product: Product, comment: String) {
+        shoppingCart.addOrUpdateComment(product = product, comment = comment)
+
+    }
+
     fun clearShoppingCart() {
         shoppingCart.clear()
     }
+
 
     fun observeDeliverySlots(): Single<DeliveryMethods> {
         return userStoresManager.getStoreOrError()

@@ -1205,5 +1205,8 @@
     <string name="add_comment_to_picker">Instructions au préparateur</string>
     <string name="remove_cart_item">Supprimer le produit</string>
     <string name="error_length_comment">128 caractères maximum</string>
+    <string name="hint_editext_comment">Laisser vos instructions au préparateur</string>
+    <string name="length_comment">%1s/%2s</string>
+    <string name="comment_activity">Instructions au préparateur</string>
 
 </resources>

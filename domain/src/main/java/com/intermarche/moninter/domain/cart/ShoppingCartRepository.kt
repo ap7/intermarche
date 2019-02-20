@@ -53,6 +53,7 @@ interface UserShoppingCartRepository {
      */
     fun addOrUpdate(product: Product, units: Int, substitutable: Boolean): Item
 
+    fun addOrUpdateComment(product: Product,units: Int,substitutable: Boolean,comment: String): Item
     /**
      * Clear the basket.
      */

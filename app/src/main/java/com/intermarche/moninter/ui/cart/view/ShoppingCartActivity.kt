@@ -84,7 +84,12 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                                             ::showLoyaltyDialog,
                                             ::replaceProduct,
                                             ::onSubstitutionClicked,
-                                            {}),
+                                            {
+                                                val intent = Intent(this, CartItemCommentActivity::class.java)
+                                                intent.putExtra(CartItemCommentActivity.CART_ITEM, it)
+                                                startActivity(intent)
+
+                                            }),
                              EmptyCartView(rootView) { goTo(FavouriteActivity.createIntent(this)) },
                              NoEcommerceCartView(rootView) { goTo(StoreLocatorActivity.createIntent(this)) },
                              FooterCartView(rootView.findViewById(R.id.shopping_cart_footer),

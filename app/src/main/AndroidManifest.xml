@@ -273,6 +273,7 @@
             android:parentActivityName=".ui.home.view.HomeActivity"/>
         <activity
             android:name=".ui.cart.view.CartItemCommentActivity"
+            android:label="@string/comment_activity"
             android:windowSoftInputMode="adjustResize"/>
 
         <activity

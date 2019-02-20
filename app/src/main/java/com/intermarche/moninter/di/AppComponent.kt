@@ -34,6 +34,7 @@ import com.intermarche.moninter.ui.account.management.preferences.NotificationsA
 import com.intermarche.moninter.ui.account.management.preferences.PreferencesActivity
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneDialogFragment
 import com.intermarche.moninter.ui.account.signup.SignUpSuccessActivity
+import com.intermarche.moninter.ui.cart.view.CartItemCommentActivity
 import com.intermarche.moninter.ui.cart.view.ProductReplacementActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationActivity
@@ -142,6 +143,7 @@ interface AppComponent {
     fun inject(fragment: ProspectusFiltersFragment)
     fun inject(fragment: ProspectusSubFiltersFragment)
     fun inject(activity: GalleriesActivity)
+    fun inject(activity: CartItemCommentActivity)
 
     fun inject(appInitializer: MonInterApplication.AppInitializer)
 }

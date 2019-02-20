@@ -44,7 +44,6 @@ class FilledCartView(private val view: RecyclerView,
     private val cartAdapter by unsafeLazy {
         val itemViewCallbacks = object : CartItemView.Callbacks {
             override fun onAddCommentClick(item: ShoppingCart.Item) = addCommentClicked(item)
-
             override fun onQuantityClick(item: ShoppingCart.Item) = modifyItemQuantity(item)
             override fun onDeleteClick(item: ShoppingCart.Item) = deleteItem(item)
             override fun onReplaceClick(item: ShoppingCart.Item) = replaceItem(item)

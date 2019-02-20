@@ -57,7 +57,8 @@ private fun ItemJson.toItem(): Item {
                 quantityIncrementCount = quantity,
                 acceptsSubstitution = acceptsSubstitution,
                 isSynced = true,
-                price = this.price ?: domainProduct.computePrice(quantity)
+                price = this.price ?: domainProduct.computePrice(quantity),
+                comment = comment
         )
     }
 

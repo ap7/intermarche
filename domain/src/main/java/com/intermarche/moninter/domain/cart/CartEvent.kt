@@ -10,9 +10,10 @@ data class CartEvent(
         val needsValorization: Boolean,
         val acceptsSubstitution: Boolean,
         val date: ZonedDateTime,
-        val type: CartEventType
+        val type: CartEventType,
+        val comment: String
 )
 
 enum class CartEventType {
-    QUANTITY, CLEAR, SUBSTITUTION, CART_SUBSTITUTION
+    QUANTITY, CLEAR, SUBSTITUTION, CART_SUBSTITUTION,COMMENT
 }

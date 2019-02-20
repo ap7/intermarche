@@ -14,6 +14,7 @@ data class LastSynchronizedShoppingCartJson(
     data class ItemJson(
             @SerializedName("product") val product: ProductJson,
             @SerializedName("quantity") val quantity: Int,
+            @SerializedName(value = "commentaire")val comment: String,
             @SerializedName("accepteSubstitution") val acceptsSubstitution: Boolean) {
 
         data class ProductJson(

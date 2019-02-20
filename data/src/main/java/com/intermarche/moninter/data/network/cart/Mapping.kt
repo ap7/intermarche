@@ -28,6 +28,7 @@ internal fun SynchronizedItems.toJson() = when (this) {
 internal fun ShoppingCart.Item.toJson() = LastSynchronizedShoppingCartJson.ItemJson(
         product.toJson(),
         quantityIncrementCount,
+        comment ?: "",
         acceptsSubstitution
 )
 

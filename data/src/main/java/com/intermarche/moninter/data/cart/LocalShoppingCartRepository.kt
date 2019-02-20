@@ -288,7 +288,8 @@ private fun DaoCartEvent.toItem() = SnapshotItem(
         privateData = privateData,
         acceptSubstitution = acceptsSubstitution,
         quantity = quantityDiff,
-        price = amount ?: 0.0
+        price = amount ?: 0.0,
+        comment = comment ?: ""
 )
 
 private fun DaoCartEvent.toCartEvent() = CartEvent(

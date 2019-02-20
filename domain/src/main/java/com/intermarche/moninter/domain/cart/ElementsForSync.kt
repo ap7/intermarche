@@ -15,4 +15,5 @@ data class SnapshotItem(val productId: String,
                         val privateData: String,
                         val acceptSubstitution: Boolean,
                         val quantity: Int,
-                        val price: Double)
+                        val price: Double,
+                        val comment:String)

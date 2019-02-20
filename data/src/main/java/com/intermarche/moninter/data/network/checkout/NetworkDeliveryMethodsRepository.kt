@@ -61,10 +61,10 @@ private fun CartEvent.toJson() = when (type) {
             modificationDate = date,
             acceptsSubstitution = acceptsSubstitution
     )
-    COMMENT-> ProductCommentEventJson(
-            productId=productId,
+    COMMENT -> ProductCommentEventJson(
+            productId = productId,
             privateData = productPrivateData,
-            comment=comment,
+            comment = comment,
             modificationDate = date
     )
 
@@ -81,5 +81,6 @@ private fun CartSnapshot.toJson() = LastSynchronizedShoppingCartJson(
 private fun SnapshotItem.toJson() = ItemJson(
         product = ProductJson(productId, privateData),
         acceptsSubstitution = acceptSubstitution,
-        quantity = quantity
+        quantity = quantity,
+        comment = comment
 )

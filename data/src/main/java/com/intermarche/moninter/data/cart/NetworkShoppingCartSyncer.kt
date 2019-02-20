@@ -150,7 +150,7 @@ private fun CartSnapshot.toJson() = LastSynchronizedShoppingCartJson(
         products = this.syncedItems.map { it.toJson() }
 )
 
-private fun SnapshotItem.toJson() = ItemJson(ProductJson(productId, privateData), quantity, acceptSubstitution)
+private fun SnapshotItem.toJson() = ItemJson(ProductJson(productId, privateData), quantity, comment, acceptSubstitution)
 
 private fun CartEvent.toJson(minimumEventDate: ZonedDateTime?): EventJson {
 

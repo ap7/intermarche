@@ -3,12 +3,14 @@ package com.intermarche.moninter.ui.cart.view
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
+import android.view.Menu
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
+import com.intermarche.moninter.ui.order.toCreationDateTimeLabel
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.show
@@ -26,6 +28,39 @@ class CartItemCommentActivity : BaseActivity(R.layout.activity_cart_item_comment
     lateinit var viewModel: ShoppingCartViewModel
     private var isErrorShowing = false
     private var isModificationMode = false
+
+
+    var cartItem: ShoppingCart.Item? = null
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        injector.appComponent().inject(this)
+        cartItem = intent?.getParcelableExtra(CART_ITEM)
+        initToolbar()
+        displayUpAsBack(true)
+        init()
+    }
+
+
+    override fun onSupportNavigateUp(): Boolean {
+        onBackPressed()
+        return true
+    }
+
+    private fun init() {
+        editText.addTextChangedListener(this)
+        setLengthCommentIndcator(0)
+        cartItem?.let {
+            isModificationMode = it.comment.isNullOrEmpty()
+            editText.setText(it.comment ?: "", TextView.BufferType.EDITABLE)
+        }
+        validate.setOnClickListener {
+            cartItem?.let {
+                viewModel.addOrUpdateComment(it.product, editText.text.toString())
+                finish()
+            }
+        }
+    }
+
     override fun afterTextChanged(s: Editable?) {
     }
 
@@ -49,31 +84,6 @@ class CartItemCommentActivity : BaseActivity(R.layout.activity_cart_item_comment
             }
         }
 
-    }
-
-    var cartItem: ShoppingCart.Item? = null
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        injector.appComponent().inject(this)
-        toolbar?.setNavigationOnClickListener {
-            finish()
-        }
-        cartItem = intent?.getParcelableExtra(CART_ITEM)
-        init()
-    }
-
-    private fun init() {
-        editText.addTextChangedListener(this)
-        setLengthCommentIndcator(0)
-        cartItem?.let {
-            isModificationMode = it.comment.isNullOrEmpty()
-            editText.setText(it.comment ?: "", TextView.BufferType.EDITABLE)
-        }
-        validate.setOnClickListener {
-            cartItem?.let {
-                viewModel.addOrUpdateComment(it.product, editText.text.toString())
-            }
-        }
     }
 
     private fun showError() {

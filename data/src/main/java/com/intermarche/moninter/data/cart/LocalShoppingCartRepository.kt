@@ -110,12 +110,14 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                 }
                                 SUBSTITUTION -> {
                                     cart[event.productId]?.let { existing ->
-                                        cart[event.productId] = existing.copy(acceptsSubstitution = event.acceptsSubstitution, isSynced = false)
+                                        cart[event.productId] = existing.copy(acceptsSubstitution = event.acceptsSubstitution, isSynced = false, comment = event.comment
+                                                ?: "")
                                     }
                                 }
                                 COMMENT -> {
                                     cart[event.productId]?.let {
-                                        cart[event.productId] = it.copy(comment = event.comment ?: "", isSynced = false)
+                                        cart[event.productId] = it.copy(comment = event.comment
+                                                ?: "", isSynced = false, acceptsSubstitution = event.acceptsSubstitution)
                                     }
                                 }
                                 CLEAR -> {
@@ -149,6 +151,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                                    privateData = product.privateData ?: "",
                                                    productJson = productConverter.toJson(product),
                                                    quantityDiff = quantityDiff,
+                                                   comment = currentComment,
                                                    date = System.currentTimeMillis()))
         }
 
@@ -157,6 +160,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                                        privateData = product.privateData ?: "",
                                                        productJson = productConverter.toJson(product),
                                                        acceptsSubstitution = substitutable,
+                                                       comment = currentComment,
                                                        date = System.currentTimeMillis()))
         }
 

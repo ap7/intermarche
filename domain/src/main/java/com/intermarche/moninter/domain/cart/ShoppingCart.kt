@@ -130,7 +130,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                     val acceptsSubstitution: Boolean,
                     val isSynced: Boolean,
                     val price: Double = product.computePrice(quantityIncrementCount),
-                    val comment: String?
+                    val comment: String? = ""
     ) : Parcelable
 
 }

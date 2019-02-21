@@ -3,15 +3,14 @@ package com.intermarche.moninter.ui.cart.view
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
-import android.view.Menu
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
-import com.intermarche.moninter.ui.order.toCreationDateTimeLabel
 import com.intermarche.moninter.utils.go
+import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.show
 import kotlinx.android.synthetic.main.activity_cart_item_comment.*
@@ -93,7 +92,7 @@ class CartItemCommentActivity : BaseActivity(R.layout.activity_cart_item_comment
     }
 
     private fun dismissError() {
-        error_length.go(true)
+        error_length.hide(true)
         length_message.setTextColor(ContextCompat.getColor(this, R.color.black))
         isErrorShowing = false
     }

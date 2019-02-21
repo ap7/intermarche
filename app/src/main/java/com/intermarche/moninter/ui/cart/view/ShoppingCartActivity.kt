@@ -85,9 +85,13 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                                             ::replaceProduct,
                                             ::onSubstitutionClicked,
                                             {
-                                                val intent = Intent(this, CartItemCommentActivity::class.java)
-                                                intent.putExtra(CartItemCommentActivity.CART_ITEM, it)
-                                                startActivity(intent)
+                                                if (viewModel.isUserSignedIn) {
+                                                    val intent = Intent(this, CartItemCommentActivity::class.java)
+                                                    intent.putExtra(CartItemCommentActivity.CART_ITEM, it)
+                                                    startActivity(intent)
+                                                }else{
+
+                                                }
 
                                             }),
                              EmptyCartView(rootView) { goTo(FavouriteActivity.createIntent(this)) },

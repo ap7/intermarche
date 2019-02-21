@@ -92,6 +92,7 @@ class LocalShoppingCartDaoTest {
                     type = type,
                     date = System.currentTimeMillis(),
                     amount = null,
-                    id = id
+                    id = id,
+                    comment = ""
             )
 }

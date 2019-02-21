@@ -39,7 +39,7 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
     private val importantPictoPointNbr = view.findViewById<TextView>(R.id.product_important_picto_point)
     private val importantPictoLabel = view.findViewById<TextView>(R.id.product_important_picto_label)
     private val moreMenuCartPictoIcon = view.findViewById<ImageView>(R.id.more_menu_cart_item)
-
+    private val productCommentPictoIcon = view.findViewById<ImageView>(R.id.product_comment_icon)
 
     override fun bindItem(item: UiCartItem) {
         item.apply {
@@ -140,6 +140,11 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
                         R.id.remove_cart_item -> callbacks.onDeleteClick(cartItem)
                     }
                 }
+            }
+            if (cartItem.comment.isNullOrEmpty()) {
+                productCommentPictoIcon.go(true)
+            } else {
+                productCommentPictoIcon.show(true)
             }
 
         }

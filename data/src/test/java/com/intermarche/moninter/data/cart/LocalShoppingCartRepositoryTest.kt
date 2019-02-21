@@ -3,6 +3,7 @@ package com.intermarche.moninter.data.cart
 import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.data.cart.DaoCartEventType.CLEAR
+import com.intermarche.moninter.data.cart.DaoCartEventType.COMMENT
 import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY
 import com.intermarche.moninter.data.cart.DaoCartEventType.SNAPSHOT
 import com.intermarche.moninter.data.cart.DaoCartEventType.SUBSTITUTION
@@ -46,9 +47,12 @@ class LocalShoppingCartRepositoryTest {
         LocalShoppingCartRepository(dao, converter, uuid)
     }
 
-    @Mock private lateinit var dao: LocalShoppingCartDao
-    @Mock private lateinit var converter: ProductToDatabaseEntityConverter
-    @Mock private lateinit var uuid: UUIDWrapper
+    @Mock
+    private lateinit var dao: LocalShoppingCartDao
+    @Mock
+    private lateinit var converter: ProductToDatabaseEntityConverter
+    @Mock
+    private lateinit var uuid: UUIDWrapper
 
     val domain = Data.Domain()
     private val defaultProduct = domain.puProduct
@@ -74,6 +78,17 @@ class LocalShoppingCartRepositoryTest {
         Mockito.verify(dao).insert(argThat {
             it.productId == defaultProduct.ean13 && it.quantityDiff == 1 && it.type == QUANTITY
         })
+    }
+
+    @Test
+    fun should_add_comment_event_in_memory() {
+        //When
+        repository.addOrUpdateComment(defaultProduct, 1, true, "test")
+        //Then
+        Mockito.verify(dao).insert(argThat {
+            it.productId == defaultProduct.ean13 && it.type == COMMENT && it.comment == "test"
+        })
+
     }
 
     @Test
@@ -199,7 +214,7 @@ class LocalShoppingCartRepositoryTest {
     fun should_squash_dao_contents_when_set_snapshot_after_sync() {
         // Given
         val lastSynchronizedDateTime = ZonedDateTime.now()
-        val validatedEvent = CartEvent(12345L, "productId", "privateData", 1, true, true, now(), CartEventType.QUANTITY)
+        val validatedEvent = CartEvent(12345L, "productId", "privateData", 1, true, true, now(), CartEventType.QUANTITY, comment = "")
 
         val validatedItems = listOf(
                 validatedEvent
@@ -236,6 +251,14 @@ class LocalShoppingCartRepositoryTest {
         // Then
         test.assertValueCount(1)
 
+    }
+    @Test
+    fun should_publish_an_comment_event (){
+        //Given
+        //When
+        val test= repository.changes.test()
+        repository.addOrUpdateComment(defaultProduct,1,substitutable = defaultProduct.isSubstitutable,comment = "test")
+        test.assertValueCount(1)
     }
 
     @Test

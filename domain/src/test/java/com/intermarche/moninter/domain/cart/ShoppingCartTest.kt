@@ -339,8 +339,8 @@ class ShoppingCartTest {
         given(cartRepository.snapshot).willReturn(CartSnapshot(
                 lastSyncDate = now(),
                 syncedItems = listOf(
-                        SnapshotItem("ean1", "privateData", true, 2, 3.0),
-                        SnapshotItem("ean2", "privateData", true, 1, 2.0)
+                        SnapshotItem("ean1", "privateData", true, 2, 3.0,comment = ""),
+                        SnapshotItem("ean2", "privateData", true, 1, 2.0,comment = "")
                 ),
                 price = 175.0))
         given(cartRepository.getAll()).willReturn(
@@ -369,8 +369,8 @@ class ShoppingCartTest {
         given(cartRepository.snapshot).willReturn(CartSnapshot(
                 lastSyncDate = now(),
                 syncedItems = listOf(
-                        SnapshotItem("ean1", "privateData", true, 2, 2.0),
-                        SnapshotItem("ean2", "privateData", true, 1, 1.0)
+                        SnapshotItem("ean1", "privateData", true, 2, 2.0,comment = ""),
+                        SnapshotItem("ean2", "privateData", true, 1, 1.0,comment = "")
                 ),
                 price = 175.0))
 
@@ -391,8 +391,8 @@ class ShoppingCartTest {
         given(cartRepository.snapshot).willReturn(CartSnapshot(
                 lastSyncDate = now(),
                 syncedItems = listOf(
-                        SnapshotItem("ean1", "privateData", true, 1, 100.0),// This price is important
-                        SnapshotItem("ean2", "privateData", true, 1, 75.0)
+                        SnapshotItem("ean1", "privateData", true, 1, 100.0,comment = ""),// This price is important
+                        SnapshotItem("ean2", "privateData", true, 1, 75.0,comment = "")
                 ),
                 price = 175.0))
 
@@ -411,8 +411,8 @@ class ShoppingCartTest {
         given(cartRepository.snapshot).willReturn(CartSnapshot(
                 lastSyncDate = now(),
                 syncedItems = listOf(
-                        SnapshotItem("ean1", "privateData", true, 2, 100.0),
-                        SnapshotItem("ean2", "privateData", true, 1, 75.0)
+                        SnapshotItem("ean1", "privateData", true, 2, 100.0,comment = ""),
+                        SnapshotItem("ean2", "privateData", true, 1, 75.0,comment = "")
                 ),
                 price = 175.0))
 
@@ -429,9 +429,9 @@ class ShoppingCartTest {
         given(cartRepository.snapshot).willReturn(CartSnapshot(
                 lastSyncDate = now(),
                 syncedItems = listOf(
-                        SnapshotItem("ean1", "privateData", true, 2, 1.0),
-                        SnapshotItem("ean2", "privateData", true, 1, 1.0),
-                        SnapshotItem("ean3", "privateData", true, 1, 1.0)
+                        SnapshotItem("ean1", "privateData", true, 2, 1.0,comment = ""),
+                        SnapshotItem("ean2", "privateData", true, 1, 1.0,comment = ""),
+                        SnapshotItem("ean3", "privateData", true, 1, 1.0,comment = "")
                 ),
                 price = 175.0))
 

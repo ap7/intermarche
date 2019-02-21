@@ -67,12 +67,18 @@ class ShoppingCartViewModelTest {
     private lateinit var userProfile: UserProfile
     private val locale = Locale.FRANCE
 
-    @Mock private lateinit var sharedPreferencesStorage: PreferencesStorage
-    @Mock private lateinit var userSession: UserSession
-    @Mock private lateinit var appLifecycleSyncer: AppLifecycleSyncer
-    @Mock private lateinit var universeRepository: ProductCategoryRepository
-    @Mock private lateinit var storesManager: UserStoresManager
-    @Mock private lateinit var deliveryMethodsRepository: DeliveryMethodsRepository
+    @Mock
+    private lateinit var sharedPreferencesStorage: PreferencesStorage
+    @Mock
+    private lateinit var userSession: UserSession
+    @Mock
+    private lateinit var appLifecycleSyncer: AppLifecycleSyncer
+    @Mock
+    private lateinit var universeRepository: ProductCategoryRepository
+    @Mock
+    private lateinit var storesManager: UserStoresManager
+    @Mock
+    private lateinit var deliveryMethodsRepository: DeliveryMethodsRepository
     private lateinit var resources: AndroidResources
 
     val productData = Data().domain
@@ -86,7 +92,8 @@ class ShoppingCartViewModelTest {
     private val uiCartItem = UiCartItem(Item(product = Data().domain.product,
                                              quantityIncrementCount = 2,
                                              acceptsSubstitution = true,
-                                             isSynced = true),
+                                             isSynced = true,
+                                             comment = ""),
                                         id = "id",
                                         conditioning = "La barquette de 4 tranches ",
                                         description = SpannableString("labeyrie - Saumon fumé BIO"),
@@ -359,23 +366,26 @@ class ShoppingCartViewModelTest {
         val uiCart1 = uiCartItem.copy(id = "product1", cartItem = Item(product1,
                                                                        1,
                                                                        true,
-                                                                       true))
+                                                                       true,
+                                                                       comment = ""))
         val uiCart2 = uiCartItem.copy(id = "product2", cartItem = Item(product2,
                                                                        1,
                                                                        true,
-                                                                       true))
+                                                                       true,
+                                                                       comment = ""))
         val uiCart3 = uiCartItem.copy(id = "product3", cartItem = Item(product3,
                                                                        1,
                                                                        true,
-                                                                       true))
+                                                                       true,
+                                                                       comment = ""))
         shoppingCart.setupWith(product1, product2, product3)
         given(shoppingCart.totalPrice).willReturn(22.29)
         given(shoppingCart.countUnique).willReturn(3)
 
         val expectedUiCart = UiCart(price = "22,29 €",
-                            itemCount = "3 produits",
-                            items = listOf(uiCart1, uiCart2, uiCart3),
-                            uiSubstitution = UiSubstitution(isAccepted = true, substitutableCount = 2))
+                                    itemCount = "3 produits",
+                                    items = listOf(uiCart1, uiCart2, uiCart3),
+                                    uiSubstitution = UiSubstitution(isAccepted = true, substitutableCount = 2))
 
         // When
         viewModel.observeShoppingCart().test()
@@ -407,8 +417,9 @@ class ShoppingCartViewModelTest {
         // When
         viewModel.observeShoppingCart().test()
                 // Then
-                .assertValue {(uiCart, universes, acceptsSubstitution, benefits) ->
-                    uiCart.uiSubstitution == null }
+                .assertValue { (uiCart, universes, acceptsSubstitution, benefits) ->
+                    uiCart.uiSubstitution == null
+                }
     }
 
 
@@ -430,8 +441,9 @@ class ShoppingCartViewModelTest {
         // When
         viewModel.observeShoppingCart().test()
                 // Then
-                .assertValue {(uiCart, universes, acceptsSubstitution, benefits) ->
-                    uiCart.uiSubstitution != null }
+                .assertValue { (uiCart, universes, acceptsSubstitution, benefits) ->
+                    uiCart.uiSubstitution != null
+                }
     }
 
 
@@ -461,8 +473,9 @@ class ShoppingCartViewModelTest {
         viewModel.observeShoppingCart().test()
 
                 // Then
-                .assertValue {(uiCart, universes, acceptsSubstitution, benefits) ->
-                    uiCart.uiSubstitution == expected.first.uiSubstitution }
+                .assertValue { (uiCart, universes, acceptsSubstitution, benefits) ->
+                    uiCart.uiSubstitution == expected.first.uiSubstitution
+                }
     }
 
 
@@ -493,12 +506,24 @@ class ShoppingCartViewModelTest {
 
                 // Then
                 .assertValue { (uiCart, universes, acceptsSubstitution, benefits) ->
-                    uiCart.uiSubstitution == expected.first.uiSubstitution }
+                    uiCart.uiSubstitution == expected.first.uiSubstitution
+                }
+    }
+
+    @Test
+    fun should_update_comment() {
+        //Given
+        val product = Data().domain.product.copy(ean13 = "newProductId", initialPrice = 5.0, type = Product.ProductType.PU)
+        shoppingCart.setupWith(product)
+        //When
+        viewModel.addOrUpdateComment(product, "test")
+        //Then
+        verify(shoppingCart).addOrUpdateComment(eq(product),comment = eq("test"))
     }
 
 }
 
 private fun ShoppingCart.setupWith(vararg products: Product) {
-    given(this.getItems()).willReturn(products.toList().map { Item(it, 1, it.isSubstitutable, true) })
+    given(this.getItems()).willReturn(products.toList().map { Item(it, 1, it.isSubstitutable, true, comment = "") })
     given(this.observeItems()).willReturn(Observable.create { it.onNext(this.getItems()) })
 }

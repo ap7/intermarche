@@ -399,6 +399,7 @@
     <!-- Order Placement -->
     <string name="order_recap_title">Félicitations\u00a0!</string>
     <string name="order_recap_msg">Votre commande est validée.</string>
+    <string name="order_recap_title_validation"><b>Votre commande a été validée,</b>\nvous allez recevoir un email de confirmation.</string>
     <string name="order_recap_number">N°%s</string>
 
     <!-- Order Status-->
@@ -1201,5 +1202,7 @@
     <string name="prospectus_filters_brands">Marques</string>
     <string name="prospectus_filters_universes">Rayons</string>
     <string name="prospectus_filter_cta">Filtrer</string>
+    <string name="order_info">Mes infos commande</string>
+    <string name="see_more_order_details">Voir le détail</string>
 
 </resources>

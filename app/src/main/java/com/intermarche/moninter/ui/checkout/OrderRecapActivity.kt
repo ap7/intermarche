@@ -24,7 +24,7 @@ import io.reactivex.rxkotlin.plusAssign
 import kotlinx.android.synthetic.main.order_recap_activity.*
 import javax.inject.Inject
 
-class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
+class OrderRecapActivity : CheckoutFlowActivity(R.layout.new_order_recap_activity) {
     @Inject override lateinit var viewModel: CheckoutViewModel
 
     companion object {

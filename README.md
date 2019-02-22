@@ -2,15 +2,33 @@
 
 # Project Setup
 
-###  prerequisites :
+###  Prerequisites :
 
 - Having  [Android Studio](https://developer.android.com/studio/install)  installed
--
-### installation
-1.  Open Terminal
-2.  Move to your project root dir
-3.  Open the file "local.properties" add the following line
-`itm.dynatrace.enabled=false`
+
+### Installation
+1.  Get the project source files 
+    ```
+    git clone https://tools.publicis.sapient.com/bitbucket/scm/itmred/app-android-moninter.git
+    ```
+2.  Edit your local.properties file (in your project root dir) to disable dynatrace
+    ```
+    itm.dynatrace.enabled=false
+    ```
+
+###  Libraries
+* [Kotlin](https://kotlinlang.org/)
+* [RxJava](https://github.com/ReactiveX/RxJava)
+* [Retrofit](https://square.github.io/retrofit/)
+* [Dagger](https://google.github.io/dagger/)
+* [Databinding](https://developer.android.com/topic/libraries/data-binding/)
+
+
+## Running the tests
+In order to run only "latest" flavor test, you can use this command to run tests 
+```
+./gradlew jenkinsTest
+```
 
 ### Project Structure
 - app/
@@ -64,5 +82,5 @@
 - util/
 - util/
 
-###  Libraries
+
 

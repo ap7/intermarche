@@ -74,4 +74,7 @@
 
     <!-- Feedback -->
     <color name="feedback_button">#232323</color>
+
+    <!--signup-->
+    <color name="see_more_separator">#FFD8D8D8</color>
 </resources>

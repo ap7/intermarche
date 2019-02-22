@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.text.method.LinkMovementMethod
 import android.view.View
 import android.view.ViewGroup
+import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import com.google.android.material.snackbar.Snackbar
@@ -26,6 +27,7 @@ import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getColorCompat
+import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.injector
@@ -51,7 +53,8 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
     private val emailInputLayout by bindView<FormTextInputLayout>(R.id.signup_email_textinput_email)
     private val passwordInputLayout by bindView<FormTextInputLayout>(R.id.signup_email_textinput_password)
     private val tosTextView by bindView<TextView>(R.id.signup_terms_of_service)
-
+    private val tosTextViewForeground by bindView<View>(R.id.signup_terms_of_service_foreground)
+    private val seeMore by bindView<LinearLayout>(R.id.see_more)
     private val progressButton by bindView<LoadingButton>(R.id.signup_email_next_button)
     private lateinit var disposable: CompositeDisposable
     private lateinit var storeViewManager: StoreInfoViewManager
@@ -102,6 +105,11 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
         tosTextView.apply {
             text = getString(R.string.full_form_submit_long_terms_of_service).toHtmlSpanned()
             movementMethod = LinkMovementMethod.getInstance()
+        }
+        seeMore.setOnClickListener {
+            tosTextViewForeground.go(true)
+            tosTextView.maxLines = Int.MAX_VALUE
+            seeMore.go(true)
         }
 
         progressButton.setOnClickListener {

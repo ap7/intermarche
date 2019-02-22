@@ -6,6 +6,9 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
+import com.intermarche.moninter.domain.store.delivery.Amount
+import com.intermarche.moninter.domain.store.delivery.Fee
+import com.intermarche.moninter.domain.store.delivery.Fee.Type.DELIVERY
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.system.AndroidResources
@@ -23,6 +26,7 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
+import org.mockito.Mockito.verify
 import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
@@ -137,5 +141,24 @@ class PaymentViewModelTest {
 
         // Then
         assertThat(initialMaxValue).isEqualTo(126.0)
+    }
+
+    @Test
+    fun should_update_price_without_loyalty() {
+        //Given
+        val paymentDetailsViewModel = PaymentDetailsViewModel(cartPrice = 100.0, fees = listOf(Fee(DELIVERY, Amount(9.0, false))), cashbackValue = 2.0, couponValue = 3.0, discountValue = 2.0)
+        viewModel.paymentDetails.set(paymentDetailsViewModel)
+        viewModel.termsOfService.isTosChecked.set(true)
+        viewModel.cashback.isShown.set(true)
+        viewModel.cashback.isCashbackActive.set(true)
+        viewModel.cashback.amountError.set(0)
+        given(viewModel.formValidator.validateForm()).willReturn(true)
+
+        //When
+        val isValid = viewModel.validate()
+
+        //Then
+        assertThat(isValid).isTrue()
+        verify(checkoutViewModel).totalOrderPaid = 104.0
     }
 }

@@ -24,6 +24,8 @@ import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImage
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImageType.BACKGROUND
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImageType.FOREGROUND
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
+import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
+import com.intermarche.moninter.domain.store.Store.ECommerceService
 import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.store.shop.GetHomeShopsUseCase
@@ -42,6 +44,7 @@ import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
+import com.intermarche.moninter.utils.never
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
@@ -413,7 +416,7 @@ class HomeViewModelTest {
     fun should_observe_home_shop_animations_when_store_is_present() {
         //Given
         val storeStatusSubject = BehaviorSubject.create<StoreStatus>()
-        storeStatusSubject.onNext(StorePresent(store))
+        storeStatusSubject.onNext(StorePresent(store.copy(eCommerceServices = listOf(ECommerceService(DRIVE, null)))))
         given(storesManager.observeStoreStatus()).willReturn(storeStatusSubject)
         val shopAnimation = ShopAnimation(
                 title = "title",
@@ -478,8 +481,23 @@ class HomeViewModelTest {
         //Then
         test.assertNoErrors()
                 .assertValueCount(2)
+    }
 
+    @Test
+    fun should_not_get_shop_animation_when_not_ecommerce() {
+        //Given
+        val storeStatusSubject = BehaviorSubject.create<StoreStatus>()
+        storeStatusSubject.onNext(StorePresent(store.copy(eCommerceServices = emptyList())))
+        given(storesManager.observeStoreStatus()).willReturn(storeStatusSubject)
 
+        //When
+        val test = viewModel.observeHomeShopAnimations().test()
+
+        //Then
+        test.assertNoErrors()
+                .assertValueCount(1)
+                .assertValueAt(0) { it == emptyList<ShopAnimation>() }
+        verify(shopAnimationsRepository, never()).getHomeShopAnimations(any(), any())
     }
 
 }

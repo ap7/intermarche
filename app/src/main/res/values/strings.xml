@@ -386,6 +386,13 @@
     <string name="order_reminder_event_title">Commande Drive Intermarché</string>
     <string name="order_display_invoice">Voir la facture</string>
 
+	<!-- Relaunch order -->
+	<string name="order_relaunch_order">Repasser cette commande</string>
+	<string name="order_relaunch_product_alert_message"><![CDATA[<b><font face="Open Sans">%1$s produits disponibles sur %2$s</font></b><br/><b><font face="Open Sans">pour un total de %3$s €</font></b><br/><br/>Les quantités sont identiques à celles de votre commande initiale, dans la limite des stocks disponibles. Souhaitez-vous continuer ?]]></string>
+	<string name="order_relaunch_poduct_successfully_added">Super ! Les produits ont été ajoutés à votre panier.</string>
+	<string name="order_relaunch_poduct_add_all">Tout ajouter</string>
+	<string name="order_relaunch_poduct_not_available">Les produits demandés ne sont plus disponible.</string>
+
     <!-- Orders history -->
     <string name="order_details_activity_title">Commande du %s</string>
     <string name="order_details_barcode_caption"><b>Astuce</b> : Pour afficher votre code-barres lors de votre retrait, basculez votre mobile.</string>
@@ -395,6 +402,7 @@
     <string name="order_details_cancellation_failed">Nous n\'avons pas pu annuler votre commande</string>
     <string name="order_details_non_cancelable_msg">Nous sommes déjà en train de préparer votre commande. Vous ne pouvez plus l\'annuler.</string>
     <string name="order_details_non_cancelable_title">@string/reminder</string>
+	<string name="order_details_see_cart">Voir mon panier</string>
 
     <!-- Order Placement -->
     <string name="order_recap_title">Félicitations\u00a0!</string>

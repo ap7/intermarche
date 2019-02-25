@@ -4,13 +4,16 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.AccountOrdersActivityBinding
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.order.OrderDetailActivity
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -67,6 +70,16 @@ class AccountOrdersActivity : NavigableActivity(R.layout.account_orders_activity
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == DETAIL_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
             accountOrderViewModel.refreshData()
+            if (data?.hasExtra(OrderDetailActivity.EXTRA_SYNC_CART_RESULT) == true) {
+                displaySnackbar(getString(R.string.order_relaunch_poduct_successfully_added),
+                                Snackbar.LENGTH_LONG).apply {
+                    setAction(getString(R.string.order_details_see_cart)) {
+                        dismiss()
+                        goTo(ShoppingCartActivity.createIntent(this@AccountOrdersActivity))
+                    }
+                    show()
+                }
+            }
         }
     }
 }

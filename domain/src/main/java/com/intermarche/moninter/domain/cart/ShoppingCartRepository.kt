@@ -54,6 +54,14 @@ interface UserShoppingCartRepository {
     fun addOrUpdate(product: Product, units: Int, substitutable: Boolean): Item
 
     /**
+     * Add the new product into cart when relaunching order.
+     *
+     * @param product the product.
+     * @param units the number of product items to add.
+     */
+    fun relaunchOrderCartUpdate(product: Product, units: Int, substitutable: Boolean): Item
+
+    /**
      * Clear the basket.
      */
     fun clearBasket()

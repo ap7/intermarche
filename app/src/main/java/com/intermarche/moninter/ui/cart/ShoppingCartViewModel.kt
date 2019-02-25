@@ -109,6 +109,10 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
         shoppingCart.addOrUpdate(product, quantity)
     }
 
+    fun addProductIntoCart(product: Product, quantity: Int) {
+        shoppingCart.addProductIntoCart(product, quantity)
+    }
+
     fun clearShoppingCart() {
         shoppingCart.clear()
     }

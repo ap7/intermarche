@@ -83,6 +83,10 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
         return item
     }
 
+    fun addProductIntoCart(product: Product, units: Int) {
+        shoppingCartRepository.relaunchOrderCartUpdate(product, units, product.isSubstitutable)
+    }
+
     fun delete(product: Product) {
         shoppingCartRepository.delete(product.ean13)
         syncer.notifyChange()

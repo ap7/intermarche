@@ -13,6 +13,7 @@ import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.order.OrderDetailActivity
+import com.intermarche.moninter.utils.SnackbarType.ERROR
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
@@ -72,7 +73,7 @@ class AccountOrdersActivity : NavigableActivity(R.layout.account_orders_activity
             accountOrderViewModel.refreshData()
             if (data?.hasExtra(OrderDetailActivity.EXTRA_SYNC_CART_RESULT) == true) {
                 displaySnackbar(getString(R.string.order_relaunch_poduct_successfully_added),
-                                Snackbar.LENGTH_LONG).apply {
+                                Snackbar.LENGTH_LONG, ERROR).apply {
                     setAction(getString(R.string.order_details_see_cart)) {
                         dismiss()
                         goTo(ShoppingCartActivity.createIntent(this@AccountOrdersActivity))

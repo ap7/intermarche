@@ -4,7 +4,6 @@ import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
@@ -22,7 +21,6 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.isLandscape
 import com.intermarche.moninter.utils.rootView
-import com.intermarche.moninter.utils.toast
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
@@ -147,11 +145,21 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
                                       availableProductsTotalPrice, BiFunction { availableProductNumber: Int, productsTotalPrice: Double ->
 
             if (availableProductNumber == 0) {
-                toast(getString(R.string.order_relaunch_poduct_not_available), Toast.LENGTH_LONG)
+                showUnavailableProductsDialog()
             } else {
                 showRelaunchOrderDialog(availableProductNumber, productsTotalPrice)
             }
         }).subscribe()
+    }
+
+    private fun showUnavailableProductsDialog() {
+        dialog = showAlertDialog {
+            setTitle(R.string.order_relaunch_poduct_not_available_title)
+            setMessage(getString(R.string.order_relaunch_poduct_not_available_message))
+            setPositiveButton(R.string.ok) { dialog, _ ->
+                dialog.dismiss()
+            }
+        }
     }
 
     private fun showRelaunchOrderDialog(availableProductNumber: Int, productsTotalPrice: Double) {

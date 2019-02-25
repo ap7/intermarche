@@ -14,7 +14,6 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.showAlertDialog
-import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.addEventToCalendar
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.displaySnackbar
@@ -28,7 +27,6 @@ import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.functions.BiFunction
-import timber.log.Timber
 import javax.inject.Inject
 
 
@@ -182,25 +180,16 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
     }
 
     private fun synchronizeCart() {
+        //Inform previous activity to display snackBar for cart redirection
+        setResult(Activity.RESULT_OK, Intent().apply {
+            putExtra(EXTRA_SYNC_CART_RESULT, true)
+        })
         //Sync Cart
         disposables += viewModel.syncCart()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe({
-                               setResult(Activity.RESULT_OK, Intent().apply {
-                                   putExtra(EXTRA_SYNC_CART_RESULT, true)
-                               })
-                               finish()
-                           }, {
-                               Timber.e(it)
-                               displaySnackbar(it.toCommonErrorStringRes(), Snackbar.LENGTH_LONG).apply {
-                                   setAction(getString(R.string.retry)) {
-                                       dismiss()
-                                       synchronizeCart()
-                                   }
-                                   show()
-                               }
-                           })
+                .subscribe()
+        finish()
     }
 
     //================================================

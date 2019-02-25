@@ -37,6 +37,7 @@ class LocalShoppingCartDaoTest {
     @Test
     fun should_replace_snapshots_and_event_and_save_cart_date_and_substitution_when_replace_snapshot() {
         //Given
+        val isUserConnected = true
         val validateIds = listOf(1L)
         val newEvents = listOf(snapshotEvent("productId", "-----private--data", "-----------productJSON--------", 2, true, 12.7, 1243564L))
         val substitutionStatus = false
@@ -47,7 +48,8 @@ class LocalShoppingCartDaoTest {
                             newEvents = newEvents,
                             lastSnapshotDate = lastSnapShotDate,
                             substitutionStatus = substitutionStatus,
-                            snapshotPrice = 27.3).test()
+                            snapshotPrice = 27.3,
+                            isUserConnected = isUserConnected).test()
 
         //Then
         verify(wrappedDao, once()).replaceSnapshot(eq(validateIds),eq(newEvents))

@@ -113,7 +113,8 @@ class NetworkShoppingCartSyncerTest {
 
         verify(shoppingCartRepository).setSnapshotAfterSync(
                 eq(events),
-                argThat<FilledSynchronizedItems> { it.items.size == shoppingCartData.json.responseCart1.products.size }
+                argThat<FilledSynchronizedItems> { it.items.size == shoppingCartData.json.responseCart1.products.size },
+                any()
         )
     }
 
@@ -171,7 +172,8 @@ class NetworkShoppingCartSyncerTest {
 
         verify(shoppingCartRepository, once()).setSnapshotAfterSync(
                 eq(events),
-                argThat<FilledSynchronizedItems> { it.items.size == shoppingCartData.json.responseCart1.products.size }
+                argThat<FilledSynchronizedItems> { it.items.size == shoppingCartData.json.responseCart1.products.size },
+                any()
         )
 
         verify(shoppingCartRepository, atMost(1)).getElementsForSync()
@@ -217,7 +219,8 @@ class NetworkShoppingCartSyncerTest {
             // ! This one will be aborted ! (so never())
             verify(shoppingCartRepository, never()).setSnapshotAfterSync(
                     eq(events1),
-                    argThat<FilledSynchronizedItems> { it.items.size == shoppingCartData.json.responseCart1.products.size }
+                    argThat<FilledSynchronizedItems> { it.items.size == shoppingCartData.json.responseCart1.products.size },
+                    any()
             )
 
             verify(shoppingCartAPI, once()).synchronize(eq(store.id), any(), argThat { request ->
@@ -226,7 +229,8 @@ class NetworkShoppingCartSyncerTest {
 
             verify(shoppingCartRepository, once()).setSnapshotAfterSync(
                     eq(events2),
-                    argThat<FilledSynchronizedItems> { it.items.size == shoppingCartData.json.responseCart1.products.size }
+                    argThat<FilledSynchronizedItems> { it.items.size == shoppingCartData.json.responseCart1.products.size },
+                    any()
             )
         }
     }
@@ -250,7 +254,7 @@ class NetworkShoppingCartSyncerTest {
         Thread.sleep(400)
 
         // Then
-        verify(shoppingCartRepository, never()).setSnapshotAfterSync(any(), any<FilledSynchronizedItems>())
+        verify(shoppingCartRepository, never()).setSnapshotAfterSync(any(), any<FilledSynchronizedItems>(), any())
     }
 
     @Test
@@ -308,7 +312,7 @@ class NetworkShoppingCartSyncerTest {
 
         // Then
         verify(shoppingCartAPI).synchronize(any(), any(), any())
-        verify(shoppingCartRepository).setSnapshotAfterSync(any(), any<FilledSynchronizedItems>())
+        verify(shoppingCartRepository).setSnapshotAfterSync(any(), any<FilledSynchronizedItems>(), any())
     }
 
     @Test
@@ -349,7 +353,7 @@ class NetworkShoppingCartSyncerTest {
         inOrder(shoppingCartAPI, shoppingCartRepository) {
             verify(shoppingCartAPI).clear(eq("accountId"))
             verify(shoppingCartAPI).synchronize(eq(store.id), any(), captor.kapture())
-            verify(shoppingCartRepository).setSnapshotAfterSync(eq(events), any<FilledSynchronizedItems>())// Check that ALL events are validated, and not only events that were effectively sent for synchro
+            verify(shoppingCartRepository).setSnapshotAfterSync(eq(events), any<FilledSynchronizedItems>(), any())// Check that ALL events are validated, and not only events that were effectively sent for synchro
         }
         assertThat(captor.value.events).hasSize(1)
         assertThat(captor.value.shoppingCart).isNull()
@@ -406,7 +410,7 @@ class NetworkShoppingCartSyncerTest {
         // Then
         inOrder(shoppingCartRepository, shoppingCartAPI) {
             verify(shoppingCartAPI, once()).synchronize(eq(store.id), any(), argThat { it.events.size == 1 })
-            verify(shoppingCartRepository).setSnapshotAfterSync(eq(events), any<FilledSynchronizedItems>())
+            verify(shoppingCartRepository).setSnapshotAfterSync(eq(events), any<FilledSynchronizedItems>(), any())
             verify(shoppingCartAPI, never()).clear(any())
         }
     }

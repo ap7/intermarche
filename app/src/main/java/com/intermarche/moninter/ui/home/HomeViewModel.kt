@@ -17,6 +17,7 @@ import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
 import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
+import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.store.shop.GetHomeShopsUseCase
 import com.intermarche.moninter.domain.store.shop.HomeShops
@@ -41,6 +42,7 @@ import com.intermarche.moninter.utils.Optional
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
+import io.reactivex.internal.operators.observable.ObservableAll
 import io.reactivex.subjects.BehaviorSubject
 import io.reactivex.subjects.PublishSubject
 import org.threeten.bp.ZonedDateTime
@@ -163,10 +165,15 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
                 .replayWhen(shopAnimationRetry)
                 .switchMap { (storeStatus, retry) ->
                     when (storeStatus) {
-                        is StorePresent -> shopAnimationsRepository.getHomeShopAnimations(storeStatus.toStoreOrException().id, retry)
-                                .subscribeOn(ItmSchedulers.io())
-                                .toObservable()
-                                .onErrorReturn { emptyList() }
+                        is StorePresent ->
+                            if(storeStatus.store.eCommerceIsAvailable()) {
+                                shopAnimationsRepository.getHomeShopAnimations(storeStatus.toStoreOrException().id, retry)
+                                        .subscribeOn(ItmSchedulers.io())
+                                        .toObservable()
+                                        .onErrorReturn { emptyList() }
+                            }else{
+                                Observable.just(emptyList())
+                            }
                         else -> Observable.just(emptyList())
                     }
                 }

@@ -27,6 +27,7 @@ import com.intermarche.moninter.utils.show
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import kotlinx.android.synthetic.main.new_order_recap_activity.*
+import kotlinx.android.synthetic.main.payment_recap_infos_details.*
 import timber.log.Timber
 import java.util.Currency
 import java.util.Locale
@@ -81,6 +82,7 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.new_order_recap_activit
     private fun initViews(orderSummary: UiOrderSummary) {
         binding.paymentDetails = viewModel.paymentDetailsViewModel
         binding.model = orderSummary.shopAnimations
+        title_cart_total.text = orderSummary.cartItemCountLabel
         orderNumberView.text = orderSummary.orderNumber
         cartAmountView.text = orderSummary.totalPayableLabel
         slotLabelView.text = orderSummary.slotLabel
@@ -116,12 +118,16 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.new_order_recap_activit
                                              cartId = orderSummary.orderRecap.cartId)
         }
         show_more.setOnClickListener {
-            var currentVisibility = order_recap_price_list.visibility
+            val currentVisibility = order_recap_price_list.visibility
             TransitionManager.beginDelayedTransition(rootView)
             if (currentVisibility == View.VISIBLE) {
                 order_recap_price_list.go(true)
+                arrow_picto.setImageResource(R.drawable.ic_keyboard_arrow_down)
+
             } else {
                 order_recap_price_list.show(true)
+                arrow_picto.setImageResource(R.drawable.ic_keyboard_arrow_up)
+
             }
         }
         setupBenefitsCart()

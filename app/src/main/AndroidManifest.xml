@@ -21,6 +21,7 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         tools:replace="android:label">
+
         <uses-library
             android:name="org.apache.http.legacy"
             android:required="false"/>
@@ -303,6 +304,20 @@
             </intent-filter>
         </activity>
         <activity
+            android:name=".ui.account.activation.ActivationEmailActivity">
+            <intent-filter android:label="Email Activation">
+                <action android:name="android.intent.action.VIEW"/>
+
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+
+                <data android:host="intermarche.com"
+                      android:pathPrefix="/activationcompte"
+                      android:scheme="monintermarche"/>
+            </intent-filter>
+        </activity>
+
+        <activity
             android:name=".ui.account.management.discount.AccountDiscountsActivity"
             android:label="@string/account_discounts_title"/>
 
@@ -313,8 +328,9 @@
             android:name="com.google.android.gms.vision.DEPENDENCIES"
             android:value="barcode"/>
 
-        <activity android:name=".ui.galleries.GalleriesActivity"
-                  android:label="@string/home_shop_promotions">
+        <activity
+            android:name=".ui.galleries.GalleriesActivity"
+            android:label="@string/home_shop_promotions">
         </activity>
     </application>
 

@@ -75,7 +75,7 @@ interface SyncingCartRepository {
      * @param validatedItems the items that were acknowledged by the server (and integrated into the snapshot)
      * @param synchronizedItems the contents of the snapshot
      */
-    fun setSnapshotAfterSync(validatedItems: List<CartEvent>, synchronizedItems: SynchronizedItems)
+    fun setSnapshotAfterSync(validatedItems: List<CartEvent>, synchronizedItems: SynchronizedItems, isUserConnected: Boolean)
 
     /**
      * Drop the contents of the basket (because account requested a disconnect).

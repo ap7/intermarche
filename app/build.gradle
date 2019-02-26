@@ -354,7 +354,7 @@ private boolean dynatraceEnabled() {
         }
         isDynatraceEnabled = properties.getProperty(dynatraceProperty, "true").toBoolean()
     }
-    return false
+    return isDynatraceEnabled
 }
 
 

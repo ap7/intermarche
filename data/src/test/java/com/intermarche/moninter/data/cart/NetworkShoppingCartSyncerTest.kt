@@ -90,6 +90,7 @@ class NetworkShoppingCartSyncerTest {
                 Single.just(ElementsForSync(cartSnapshot, events))
         )
         given(shoppingCartAPI.synchronize(any(), any(), any())).willReturn(Single.just(shoppingCartData.json.responseCart1))
+        given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("access", "account"))
 
         //When
         syncer.notifyChange()
@@ -114,7 +115,44 @@ class NetworkShoppingCartSyncerTest {
         verify(shoppingCartRepository).setSnapshotAfterSync(
                 eq(events),
                 argThat<FilledSynchronizedItems> { it.items.size == shoppingCartData.json.responseCart1.products.size },
-                any()
+                eq(true)
+        )
+    }
+
+    @Test
+    fun should_send_event_to_API_when_notify_change_with_empty_snapshot_if_not_connected() {
+        //Given
+        val cartSnapshot = CartSnapshot(now().minusDays(1), listOf(productData.puProduct.toSnapshotItem()), 1.0)
+        val events = listOf(CartEvent(0, "productId", "privateData", 1, false, true, now(), QUANTITY))
+        given(shoppingCartRepository.getElementsForSync()).willReturn(
+                Single.just(ElementsForSync(cartSnapshot, events))
+        )
+        given(shoppingCartAPI.synchronize(any(), any(), any())).willReturn(Single.just(shoppingCartData.json.responseCart1))
+        given(onlinePreferences.getAuthProfile()).willReturn(null)
+
+        //When
+        syncer.notifyChange()
+        Thread.sleep(200)
+
+        //Then
+        val captor = ArgumentCaptor.forClass(ShoppingCartSynchronizeRequestJson::class.java)
+        verify(shoppingCartAPI).synchronize(eq(store.id), any(), captor.kapture())
+
+        assertThat(captor.value.events).hasSize(1)
+
+        val eventJson = captor.value.events[0]
+        assertThat(eventJson).isInstanceOf(QuantityEventJson::class.java)
+
+        val event = captor.value.events[0] as QuantityEventJson
+        assertThat(event.productId).isEqualTo("productId")
+        assertThat(event.quantityDiff).isEqualTo(1)
+        assertThat(event.privateData).isEqualTo("privateData")
+        assertThat(captor.value.shoppingCart).isNull()
+
+        verify(shoppingCartRepository).setSnapshotAfterSync(
+                eq(events),
+                argThat<FilledSynchronizedItems> { it.items.size == shoppingCartData.json.responseCart1.products.size },
+                eq(false)
         )
     }
 
@@ -409,8 +447,8 @@ class NetworkShoppingCartSyncerTest {
 
         // Then
         inOrder(shoppingCartRepository, shoppingCartAPI) {
-            verify(shoppingCartAPI, once()).synchronize(eq(store.id), any(), argThat { it.events.size == 1 })
-            verify(shoppingCartRepository).setSnapshotAfterSync(eq(events), any<FilledSynchronizedItems>(), any())
+            verify(shoppingCartAPI, once()).synchronize(eq(store.id), any(), argThat { it.events.size == 2 })
+            verify(shoppingCartRepository, once()).setSnapshotAfterSync(any(), any<FilledSynchronizedItems>(), any())
             verify(shoppingCartAPI, never()).clear(any())
         }
     }

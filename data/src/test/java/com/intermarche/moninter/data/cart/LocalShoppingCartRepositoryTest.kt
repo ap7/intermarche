@@ -290,6 +290,27 @@ class LocalShoppingCartRepositoryTest {
     }
 
     @Test
+    fun should_not_save_snapshot_when_not_connected() {
+        // Given
+        val event = snapshotEvent(defaultProduct.ean13, "--private--data--", "________productGSON______", 1, true, 12.7, System.currentTimeMillis())
+        val isUserConnected = false
+        given(dao.getAllEvents()).willReturn(
+                Single.just(listOf(event)), // Before
+                Single.just(listOf(event)) // After
+        )
+        given(converter.fromJson(any())).willReturn(defaultProduct)
+
+        // When
+        val test = repository.changes.test()
+        repository.setSnapshotAfterSync(emptyList(), Empty, isUserConnected)
+
+        // Then
+        assertThat(repository.getAll()).isEmpty()
+        test.assertValueCount(1)
+        verify(dao, twice()).getAllEvents()
+    }
+
+    @Test
     fun should_have_an_empty_basket_when_data_is_dropped() {
         // Given
         given(dao.getAllEvents()).willReturn(Single.just(emptyList()))

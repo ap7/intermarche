@@ -6,12 +6,13 @@
               android:orientation="horizontal"
               android:paddingBottom="@dimen/value_12dp"
               android:paddingEnd="16dp"
+              android:gravity="center"
               android:paddingStart="16dp"
               android:paddingTop="@dimen/value_12dp">
 
     <!-- Loyalty -->
     <LinearLayout android:id="@+id/cart_benefit_loyalty_card"
-                  style="@style/AppTheme.Cart.Benefit">
+                   style="@style/AppTheme.Cart.Benefit">
 
         <TextView android:id="@+id/cart_benefit_loyalty_card_price"
                   style="@style/AppTheme.Cart.Benefit.Price.Loyalty"/>

@@ -56,9 +56,9 @@ class PaymentViewModel(
                                      resources = resources)
 
     var listener: Listener? = null
-    set(value) {
-        termsOfService.listener = value
-    }
+        set(value) {
+            termsOfService.listener = value
+        }
 
     val termsOfService = TermsOfServiceViewModel(userProfile, listener, resources)
 
@@ -75,7 +75,7 @@ class PaymentViewModel(
                 && paymentDetails.get()!!.isValid
         if (testValidate) {
             paymentDetails.get()?.let {
-                checkoutViewModel.totalOrderPaid = it.totalPriceWithoutLoyalty
+                checkoutViewModel.paymentDetailsViewModel = it
             }
         }
         return testValidate

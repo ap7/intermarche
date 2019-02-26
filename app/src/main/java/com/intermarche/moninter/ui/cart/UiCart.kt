@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.cart
 
+import android.os.Parcelable
 import android.text.Spannable
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.decorateLabel
@@ -21,6 +22,7 @@ import com.intermarche.moninter.ui.shared.views.benefit.toUiBenefit
 import com.intermarche.moninter.ui.shared.views.product.chooseImportantPictoAsViewModel
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.utils.PriceFormatter
+import kotlinx.android.parcel.Parcelize
 import java.util.Currency
 import java.util.Locale
 import com.intermarche.moninter.core.currency as defaultCurrency
@@ -47,10 +49,10 @@ data class UiCartItem(val cartItem: Item,
                       val isAvailable: Boolean) : MixedDelegate.Item {
     override val viewType = R.id.type_shopping_cart_item
 }
-
+@Parcelize
 data class UiCartBenefits(val totalLoyaltyCardBenefit: String?,
                           val totalDiscount: String?,
-                          val userHasLoyaltyCard: Boolean) : MixedDelegate.Item {
+                          val userHasLoyaltyCard: Boolean) : MixedDelegate.Item, Parcelable {
     override val viewType = R.id.type_shopping_cart_benefits
 }
 

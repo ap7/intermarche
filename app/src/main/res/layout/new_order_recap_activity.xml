@@ -1,0 +1,372 @@
+<layout id="@+id/layout"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:bind="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable name="model" type="com.intermarche.moninter.ui.checkout.CheckoutShopAnimationsViewModel"/>
+
+        <variable name="paymentDetails"
+                  type="com.intermarche.moninter.ui.checkout.payment.PaymentDetailsViewModel"/>
+
+
+    </data>
+
+    <LinearLayout
+        android:id="@+id/new_order_recap_activity"
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:elevation="@dimen/value_4dp"
+        android:orientation="vertical">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@id/toolbar"
+            xmlns:android="http://schemas.android.com/apk/res/android"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"/>
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/rootView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fillViewport="true"
+                android:focusableInTouchMode="true"
+                android:paddingBottom="10dp">
+
+                <ImageView
+                    android:id="@+id/order_recap_picto"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/value_32dp"
+                    android:layout_marginTop="@dimen/value_16dp"
+                    android:src="@drawable/ic_recap_order"
+                    app:layout_constraintBottom_toTopOf="@id/first_separtor"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"/>
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/value_16dp"
+                    android:layout_marginStart="@dimen/value_32dp"
+                    android:fontFamily="@font/opensans_bold"
+                    android:text="@string/order_recap_title_validation"
+                    android:textSize="16sp"
+                    app:layout_constraintBottom_toTopOf="@id/first_separtor"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/order_recap_picto"
+                    app:layout_constraintTop_toTopOf="parent"/>
+
+                <View
+                    android:id="@+id/first_separtor"
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="@dimen/value_16dp"
+                    android:background="@color/grey_border"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/order_recap_picto"/>
+
+                <LinearLayout
+                    android:id="@+id/shop_animations_layout"
+                    autobind="@{model.animationViewModels}"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/first_separtor"/>
+
+                <TextView
+                    android:id="@+id/info_order"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/value_16dp"
+                    android:layout_marginTop="@dimen/value_24dp"
+                    android:fontFamily="@font/intermarche_bold"
+                    android:text="@string/order_info"
+                    android:textSize="16sp"
+                    app:layout_constraintBottom_toTopOf="@id/order_recap_num"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/shop_animations_layout"/>
+
+                <TextView
+                    android:id="@+id/order_recap_num"
+                    style="@style/AppTheme.TextAppearance.Title.H4"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:drawablePadding="@dimen/value_16dp"
+                    android:drawableStart="@drawable/ic_order"
+                    android:paddingBottom="@dimen/value_16dp"
+                    android:paddingTop="@dimen/value_16dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="@id/order_recap_slot_ic"
+                    app:layout_constraintTop_toBottomOf="@+id/info_order"
+                    tools:text="N°12348374"/>
+
+                <ImageView
+                    android:id="@+id/order_recap_slot_ic"
+                    android:layout_width="@dimen/value_24dp"
+                    android:layout_height="@dimen/value_24dp"
+                    android:layout_marginStart="4dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_pickup"
+                    android:tint="@color/black"
+                    app:layout_constraintBottom_toBottomOf="@id/order_recap_access_mode"
+                    app:layout_constraintHorizontal_chainStyle="packed"
+                    app:layout_constraintStart_toStartOf="@+id/info_order"
+                    app:layout_constraintTop_toTopOf="@id/order_recap_slot"/>
+
+                <TextView
+                    android:id="@+id/order_recap_slot"
+                    style="@style/AppTheme.TextAppearance.Title.H4"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/value_16dp"
+                    app:layout_constraintBottom_toTopOf="@+id/order_recap_access_mode"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/order_recap_slot_ic"
+                    app:layout_constraintTop_toBottomOf="@id/order_recap_num"
+                    app:layout_constraintVertical_chainStyle="packed"
+                    tools:text="Lundi 12/09 à 15H30"/>
+
+                <TextView
+                    android:id="@+id/order_recap_access_mode"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintEnd_toEndOf="@+id/order_recap_store_address"
+                    app:layout_constraintStart_toStartOf="@+id/order_recap_slot"
+                    app:layout_constraintTop_toBottomOf="@+id/order_recap_slot" tools:text="Drive piéton"/>
+
+                <ImageView
+                    android:id="@+id/order_recap_store_ic"
+                    android:layout_width="24dp"
+                    android:layout_height="@dimen/value_24dp"
+                    android:layout_marginEnd="8dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_store"
+                    android:tint="@color/black"
+                    app:layout_constraintBottom_toBottomOf="@+id/order_recap_store_address"
+                    app:layout_constraintHorizontal_chainStyle="packed"
+                    app:layout_constraintStart_toStartOf="@+id/order_recap_slot_ic"
+                    app:layout_constraintTop_toTopOf="@+id/order_recap_store_label"/>
+
+                <TextView
+                    android:id="@+id/order_recap_store_label"
+                    style="@style/AppTheme.TextAppearance.Title.H4"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/value_16dp"
+                    app:layout_constraintBottom_toTopOf="@+id/order_recap_store_address"
+                    app:layout_constraintStart_toStartOf="@+id/order_recap_slot"
+                    app:layout_constraintTop_toBottomOf="@+id/order_recap_access_mode"
+                    app:layout_constraintVertical_chainStyle="packed"
+                    tools:text="Intermarché Bastille"/>
+
+                <TextView
+                    android:id="@+id/order_recap_store_address"
+                    style="@style/AppTheme.TextAppearance"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/value_16dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="@+id/order_recap_store_label"
+                    app:layout_constraintTop_toBottomOf="@+id/order_recap_store_label"
+                    tools:text="33 rue du Chemin pourpre, 750011 Paris"/>
+
+                <Button
+                    android:id="@+id/order_recap_add_reminder_button"
+                    style="@style/AppTheme.Button"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/value_16dp"
+                    android:layout_marginStart="@dimen/value_16dp"
+                    android:layout_marginTop="@dimen/value_16dp"
+                    android:text="@string/order_reminder_add_event"
+                    app:layout_constraintBottom_toTopOf="@id/second_separator"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/order_recap_store_address"/>
+
+                <View
+                    android:id="@+id/second_separator"
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="@dimen/value_16dp"
+                    android:background="@color/grey_border"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/order_recap_add_reminder_button"/>
+
+                <TextView
+                    android:id="@+id/order_total"
+                    style="@style/AppTheme.TextAppearance.Title.H4"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/value_16dp"
+                    android:paddingTop="@dimen/value_8dp"
+                    app:layout_constraintEnd_toStartOf="@+id/arrow_picto"
+                    app:layout_constraintStart_toEndOf="@+id/order_recap_cart_ic"
+                    app:layout_constraintTop_toBottomOf="@id/second_separator" tools:text="Total panier : 30,17 €"/>
+
+                <TextView
+                    android:id="@+id/see_more_order_total"
+                    style="@style/AppTheme.TextAppearance.Link"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:paddingBottom="@dimen/value_8dp"
+                    android:text="@string/see_more_order_details"
+                    app:layout_constraintEnd_toEndOf="@+id/order_total"
+                    app:layout_constraintStart_toStartOf="@id/order_total"
+                    app:layout_constraintTop_toBottomOf="@id/order_total"/>
+
+
+                <ImageView
+                    android:id="@+id/order_recap_cart_ic"
+                    android:layout_width="@dimen/value_24dp"
+                    android:layout_height="@dimen/value_24dp"
+                    android:layout_marginBottom="8dp"
+                    android:layout_marginStart="@dimen/value_16dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_cart"
+                    android:tint="@color/black"
+                    app:layout_constraintBottom_toBottomOf="@+id/see_more_order_total"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/order_total"/>
+
+                <ImageView
+                    android:id="@+id/arrow_picto"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/value_16dp"
+                    android:src="@drawable/ic_keyboard_arrow_down"
+                    app:layout_constraintBottom_toBottomOf="@+id/see_more_order_total"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/order_total"/>
+
+                <include
+                    android:id="@+id/order_recap_price_list"
+                    layout="@layout/payment_recap_infos_details"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/value_16dp"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="@id/order_total"
+                    app:layout_constraintTop_toBottomOf="@id/see_more_order_total"
+                    bind:paymentDetails="@{paymentDetails}"/>
+
+                <FrameLayout
+                    android:id="@+id/show_more"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:elevation="@dimen/value_2dp"
+                    android:foreground="?android:attr/selectableItemBackground"
+                    app:layout_constraintBottom_toBottomOf="@id/see_more_order_total"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/second_separator"/>
+
+                <View
+                    android:id="@+id/third_separator"
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:background="@color/grey_border"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/order_recap_price_list"/>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:background="@color/off_white"
+                    android:orientation="vertical"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/third_separator">
+
+                    <TextView
+                        android:id="@+id/benfits_header"
+                        style="@style/AppTheme.TextAppearance.Title.H4"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginTop="@dimen/value_16dp"
+                        android:drawablePadding="@dimen/value_16dp"
+                        android:drawableStart="@drawable/ic_benfits_recap"
+                        android:text="Vous avez cumulé"/>
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/benfits_cart_list"
+                        xmlns:android="http://schemas.android.com/apk/res/android"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+
+                        <LinearLayout
+                            android:id="@+id/cart_benefit_loyalty_card"
+                            style="@style/AppTheme.Cart.Benefit.Recap"
+                            android:layout_marginBottom="8dp"
+                            android:layout_marginTop="8dp"
+                            android:background="@color/white"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toStartOf="@+id/cart_benefit_discount"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent">
+
+                            <TextView android:id="@+id/cart_benefit_loyalty_card_price"
+                                      style="@style/AppTheme.Cart.Benefit.Price.Loyalty"
+                                />
+
+                            <TextView
+                                style="@style/AppTheme.Cart.Benefit.Recap.Text"
+                                android:text="@string/shopping_cart_benefit_loyalty_text"/>
+                        </LinearLayout>
+
+
+                        <LinearLayout android:id="@+id/cart_benefit_discount"
+                                      style="@style/AppTheme.Cart.Benefit.Recap"
+                                      android:layout_marginBottom="8dp"
+                                      android:layout_marginTop="8dp"
+                                      android:background="@color/white"
+                                      app:layout_constraintBottom_toBottomOf="parent"
+                                      app:layout_constraintEnd_toEndOf="parent"
+                                      app:layout_constraintStart_toEndOf="@id/cart_benefit_loyalty_card"
+                                      app:layout_constraintTop_toTopOf="parent">
+
+                            <TextView android:id="@+id/cart_benefit_discount_price"
+                                      style="@style/AppTheme.Cart.Benefit.Price.Discount"/>
+
+                            <TextView
+                                style="@style/AppTheme.Cart.Benefit.Recap.Text"
+                                android:text="@string/shopping_cart_benefit_discount_text"/>
+                        </LinearLayout>
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+                    <TextView
+                        android:id="@+id/order_recap_payment"
+                        style="@style/AppTheme.TextAppearance.Title.H4"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/benfits_cart_list"
+                        android:layout_marginStart="@dimen/value_16dp"
+                        android:drawablePadding="@dimen/value_16dp"
+                        android:drawableStart="@drawable/ic_wallet"
+                        android:paddingBottom="@dimen/value_16dp"
+                        android:paddingTop="@dimen/value_16dp"
+                        tools:text="Paiement à la réception"/>
+                </LinearLayout>
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.core.widget.NestedScrollView>
+
+    </LinearLayout>
+</layout>

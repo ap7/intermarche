@@ -24,6 +24,7 @@
         <TableRow android:layout_marginBottom="@dimen/value_8dp">
 
             <TextView
+                android:id="@+id/title_cart_total"
                 style="@style/AppTheme.TextAppearance.Black"
                 android:text="@string/payment_total_cart"/>
 

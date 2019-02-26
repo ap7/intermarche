@@ -2,11 +2,14 @@ package com.intermarche.moninter.ui
 
 import android.content.Context
 import android.content.DialogInterface
-import androidx.appcompat.app.AlertDialog
+import android.graphics.Typeface
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
 import com.intermarche.moninter.R
+import com.intermarche.moninter.utils.FontProvider
+import com.intermarche.moninter.utils.FontProvider.FontType.OPENSANS
 import com.intermarche.moninter.utils.inflate
 import com.intermarche.moninter.utils.inflateStub
 
@@ -87,10 +90,21 @@ class AlertDialogHelper(private val context: Context) {
     private fun inflateBody() = context.inflate(R.layout.alertdialog_message) as TextView
 }
 
+private fun setButtonsFonts(dialog: AlertDialog) {
+    dialog.getButton(AlertDialog.BUTTON_POSITIVE).apply {
+        typeface = FontProvider.getFont(context, OPENSANS, Typeface.BOLD)
+    }
+    dialog.getButton(AlertDialog.BUTTON_NEGATIVE).apply {
+        typeface = FontProvider.getFont(context, OPENSANS, Typeface.BOLD)
+    }
+}
+
 fun Context.createAlertDialog(f: AlertDialogHelper.() -> AlertDialogHelper): AlertDialog {
     return AlertDialogHelper(this).f().create()
 }
 
 fun Context.showAlertDialog(f: AlertDialogHelper.() -> AlertDialogHelper): AlertDialog {
-    return AlertDialogHelper(this).f().show()
+    return AlertDialogHelper(this).f().show().apply {
+        setButtonsFonts(this)
+    }
 }

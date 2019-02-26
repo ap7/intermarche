@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.checkout
 
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
+import com.intermarche.moninter.R.string
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.fullAddress
 import com.intermarche.moninter.core.toImageRes
@@ -203,8 +204,8 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
         Single.zip(storesManager.getStoreOrError(), orderAnimationsInteractor.execute(recap.orderId), BiFunction<Store, List<ShopAnimation>, UiOrderSummary> { store, animations ->
 
             UiOrderSummary(orderNumber = androidResources.getString(R.string.order_recap_number, recap.orderId),
-                           totalPayableLabel = "Total panier :" + PriceFormatter.format(locale, currency, paymentDetailsViewModel?.totalPriceWithoutLoyalty
-                                   ?: 0.0),
+                           totalPayableLabel = androidResources.getString(string.order_recap_total_commande, PriceFormatter.format(locale, currency, paymentDetailsViewModel?.totalPriceWithoutLoyalty
+                                   ?: 0.0)),
                            cartItemCountLabel = shoppingCartSummary.toItemCountLabel(androidResources),
                            slotLabel = form.pickedSlot!!.toLabel(locale),
                            accessModeLabel = form.pickedSlot!!.method.toLabel(androidResources),

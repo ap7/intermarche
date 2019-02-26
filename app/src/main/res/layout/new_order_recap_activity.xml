@@ -59,7 +59,7 @@
                     android:layout_marginTop="@dimen/value_16dp"
                     android:fontFamily="@font/opensans_bold"
                     android:text="@string/order_recap_title_validation_bold"
-                    android:textSize="16sp"
+                    android:textSize="13sp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@id/order_recap_picto"
                     app:layout_constraintTop_toTopOf="parent"/>
@@ -70,7 +70,7 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/opensans_regular"
                     android:text="@string/order_recap_title_validation_regular"
-                    android:textSize="16sp"
+                    android:textSize="13sp"
                     app:layout_constraintBottom_toTopOf="@id/first_separtor"
                     app:layout_constraintEnd_toEndOf="@+id/order_recap_title_bold"
                     app:layout_constraintStart_toStartOf="@id/order_recap_title_bold"
@@ -95,6 +95,16 @@
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/first_separtor"/>
+
+                <FrameLayout
+                    android:id="@+id/info_order_background"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:background="@color/off_white"
+                    app:layout_constraintBottom_toTopOf="@id/second_separator"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/shop_animations_layout"/>
 
                 <TextView
                     android:id="@+id/info_order"
@@ -155,7 +165,22 @@
                     android:layout_height="wrap_content"
                     app:layout_constraintEnd_toEndOf="@+id/order_recap_store_address"
                     app:layout_constraintStart_toStartOf="@+id/order_recap_slot"
-                    app:layout_constraintTop_toBottomOf="@+id/order_recap_slot" tools:text="Drive piéton"/>
+                    app:layout_constraintTop_toBottomOf="@+id/order_recap_slot"
+                    tools:text="Drive piéton"/>
+
+                <TextView
+                    android:id="@+id/order_recap_payment"
+                    style="@style/AppTheme.TextAppearance.Title.H4"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:layout_marginTop="@dimen/value_16dp"
+                    android:drawablePadding="@dimen/value_16dp"
+                    android:drawableStart="@drawable/ic_wallet"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="@+id/order_recap_slot_ic"
+                    app:layout_constraintTop_toBottomOf="@+id/order_recap_access_mode"
+                    tools:text="Paiement à la réception"/>
 
                 <ImageView
                     android:id="@+id/order_recap_store_ic"
@@ -170,6 +195,7 @@
                     app:layout_constraintStart_toStartOf="@+id/order_recap_slot_ic"
                     app:layout_constraintTop_toTopOf="@+id/order_recap_store_label"/>
 
+
                 <TextView
                     android:id="@+id/order_recap_store_label"
                     style="@style/AppTheme.TextAppearance.Title.H4"
@@ -178,7 +204,7 @@
                     android:layout_marginTop="@dimen/value_16dp"
                     app:layout_constraintBottom_toTopOf="@+id/order_recap_store_address"
                     app:layout_constraintStart_toStartOf="@+id/order_recap_slot"
-                    app:layout_constraintTop_toBottomOf="@+id/order_recap_access_mode"
+                    app:layout_constraintTop_toBottomOf="@+id/order_recap_payment"
                     app:layout_constraintVertical_chainStyle="packed"
                     tools:text="Intermarché Bastille"/>
 
@@ -286,6 +312,7 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="@id/second_separator"/>
 
+
                 <View
                     android:id="@+id/third_separator"
                     android:layout_width="0dp"
@@ -296,6 +323,7 @@
                     app:layout_constraintTop_toBottomOf="@id/order_recap_price_list"/>
 
                 <LinearLayout
+                    android:id="@+id/benefit_container"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:background="@color/off_white"
@@ -319,15 +347,16 @@
                         android:id="@+id/benfits_cart_list"
                         xmlns:android="http://schemas.android.com/apk/res/android"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content">
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="@dimen/value_16dp">
 
 
                         <LinearLayout
                             android:id="@+id/cart_benefit_loyalty_card"
                             style="@style/AppTheme.Cart.Benefit.Recap"
-                            android:layout_marginBottom="8dp"
                             android:layout_marginTop="8dp"
-                            android:background="@color/white"
+                            android:background="@drawable/bg_shopping_cart_benefit_recap"
+                            android:elevation="@dimen/value_2dp"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toStartOf="@+id/cart_benefit_discount"
                             app:layout_constraintStart_toStartOf="parent"
@@ -346,9 +375,8 @@
 
                         <LinearLayout android:id="@+id/cart_benefit_discount"
                                       style="@style/AppTheme.Cart.Benefit.Recap"
-                                      android:layout_marginBottom="8dp"
                                       android:layout_marginTop="8dp"
-                                      android:background="@color/white"
+                                      android:background="@drawable/bg_shopping_cart_benefit_recap"
                                       app:layout_constraintBottom_toBottomOf="parent"
                                       app:layout_constraintEnd_toEndOf="parent"
                                       app:layout_constraintStart_toEndOf="@id/cart_benefit_loyalty_card"
@@ -363,19 +391,26 @@
                         </LinearLayout>
                     </androidx.constraintlayout.widget.ConstraintLayout>
 
-
-                    <TextView
-                        android:id="@+id/order_recap_payment"
-                        style="@style/AppTheme.TextAppearance.Title.H4"
+                    <View
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/value_16dp"
-                        android:drawablePadding="@dimen/value_16dp"
-                        android:drawableStart="@drawable/ic_wallet"
-                        android:paddingBottom="@dimen/value_16dp"
-                        android:paddingTop="@dimen/value_16dp"
-                        tools:text="Paiement à la réception"/>
+                        android:layout_height="@dimen/value_1dp"
+                        android:background="@color/grey_border"/>
                 </LinearLayout>
+
+                <TextView android:layout_width="0dp"
+                          android:layout_height="wrap_content"
+                          android:fontFamily="@font/opensans_regular"
+                          android:paddingBottom="@dimen/value_8dp"
+                          android:paddingEnd="@dimen/value_16dp"
+                          android:paddingStart="@dimen/value_16dp"
+                          android:paddingTop="@dimen/value_8dp"
+                          android:text="@string/order_recap_footer"
+                          android:textColor="@color/grey_shade"
+                          android:textSize="12sp"
+                          app:layout_constraintBottom_toBottomOf="parent"
+                          app:layout_constraintEnd_toEndOf="parent"
+                          app:layout_constraintStart_toStartOf="parent"
+                          app:layout_constraintTop_toBottomOf="@id/benefit_container"/>
 
 
             </androidx.constraintlayout.widget.ConstraintLayout>

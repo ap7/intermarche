@@ -9,7 +9,7 @@ import com.intermarche.moninter.data.local.account.ItmConnectTokenProvider
 import com.intermarche.moninter.data.network.ItmInterceptor
 import com.intermarche.moninter.data.network.ItmInterceptor.TokenProvider
 import com.intermarche.moninter.data.network.RxJava2ErrorHandlingCallAdapterFactory
-import com.intermarche.moninter.data.network.account.activation.AccountActivationApi
+import com.intermarche.moninter.data.network.account.activation.EmailActivationApi
 import com.intermarche.moninter.data.network.account.management.AccountApi
 import com.intermarche.moninter.data.network.account.management.CouponApi
 import com.intermarche.moninter.data.network.account.newsletter.NewsletterApi
@@ -286,8 +286,8 @@ class NetworkModule {
 
     @Provides
     @Singleton
-    fun provideAccountActivationApi(okHttpClient: OkHttpClient, urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory): AccountActivationApi {
+    fun provideAccountActivationApi(okHttpClient: OkHttpClient, urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory): EmailActivationApi {
         return buildRetrofit(okHttpClient, urlEnvConfig.accountApiBaseUrl, gsonConverterFactory)
-                .create(AccountActivationApi::class.java)
+                .create(EmailActivationApi::class.java)
     }
 }

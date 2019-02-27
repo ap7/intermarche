@@ -10,7 +10,7 @@ import kotlinx.android.parcel.Parcelize
 import java.util.Locale
 
 @Parcelize
-data class ShoppingCartSummary(val price: Double, val itemCount: Int, val uiCartBenefits: UiCartBenefits?) : Parcelable
+data class ShoppingCartSummary(val price: Double, val itemCount: Int, val uiCartBenefits: UiCartBenefits? = null) : Parcelable
 
 fun ShoppingCartSummary.toItemCountLabel(androidResources: AndroidResources): String =
         when (itemCount) {

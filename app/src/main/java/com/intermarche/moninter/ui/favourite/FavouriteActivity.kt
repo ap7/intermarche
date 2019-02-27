@@ -44,8 +44,10 @@ class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FA
                 .apply { addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT) }
     }
 
-    @Inject lateinit var vmFactory: UsualProductsViewModelFactory
-    @Inject override lateinit var tagManager: TagManager
+    @Inject
+    lateinit var vmFactory: UsualProductsViewModelFactory
+    @Inject
+    override lateinit var tagManager: TagManager
 
     lateinit var viewModel: UsualProductsViewModel
     private val bindings by bind<FavouriteActivityBinding>(R.id.usual_products)
@@ -84,7 +86,7 @@ class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FA
     }
 
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
-        viewModel.updateShoppingCart(product, newQuantity)
+        viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
     }
 
     override fun onTabSelected(tab: Tab) {
@@ -130,7 +132,7 @@ class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FA
 
         override fun onShoppingCartClick(model: ProductCellLayout.Model) {
             dialog = addToShoppingCart(model.product) { quantity ->
-                viewModel.updateShoppingCart(model.product, quantity)
+                viewModel.updateItemQuantity(model.product, quantity)
             }
             tagManager.sendAddToCartFromFavourites(model.product)
         }

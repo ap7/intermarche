@@ -66,9 +66,12 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         fun createIntent(source: Context) = source.intentFor<ShoppingCartActivity>()
     }
 
-    @Inject lateinit var viewModel: ShoppingCartViewModel
-    @Inject lateinit var locale: Locale
-    @Inject lateinit var tagManager: TagManager
+    @Inject
+    lateinit var viewModel: ShoppingCartViewModel
+    @Inject
+    lateinit var locale: Locale
+    @Inject
+    lateinit var tagManager: TagManager
 
     private lateinit var androidResources: AndroidResources
     private val swipeRefresh by bindView<SwipeRefreshLayout>(R.id.swipe_refresh_cart)
@@ -85,7 +88,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                              NoEcommerceCartView(rootView) { goTo(StoreLocatorActivity.createIntent(this)) },
                              FooterCartView(rootView.findViewById(R.id.shopping_cart_footer),
                                             actionNameResource = R.string.shopping_cart_footer_validate_action)
-                                            { validateUserStatus() },
+                             { validateUserStatus() },
                              onStateChange = { invalidateOptionsMenu() })
         }
     }

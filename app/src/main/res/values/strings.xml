@@ -1204,5 +1204,6 @@
     <string name="prospectus_filters_brands">Marques</string>
     <string name="prospectus_filters_universes">Rayons</string>
     <string name="prospectus_filter_cta">Filtrer</string>
+    <string name="email_activation_activity_lablel">Félicitation !</string>
 
 </resources>

@@ -6,5 +6,5 @@ import retrofit2.http.Query
 
 interface EmailActivationApi {
     @GET("gestiondecompte/api/v1/client/compte/activation")
-    fun activationAccount(@Query("jeton") token: String): Completable
+    fun activationEmail(@Query("jeton") token: String): Completable
 }

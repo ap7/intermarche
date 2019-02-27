@@ -16,6 +16,7 @@ import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
 import com.intermarche.moninter.data.network.IntermarcheOnlinePreferences
 import com.intermarche.moninter.data.network.account.activation.EmailActivationApi
+import com.intermarche.moninter.data.network.account.activation.EmailActivationRepositoryImp
 import com.intermarche.moninter.data.network.account.management.AccountApi
 import com.intermarche.moninter.data.network.account.management.CouponApi
 import com.intermarche.moninter.data.network.account.management.NetworkAccountService
@@ -36,6 +37,7 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.account.EmailActivationRepository
 import com.intermarche.moninter.domain.account.GetOptInsUseCase
 import com.intermarche.moninter.domain.account.SubmitSmsOptinAndPhoneInteractor
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
@@ -624,7 +626,12 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideEmailActivationEmailViewModel(emailActivationApi: EmailActivationApi): EmailActivationViewModel {
-        return EmailActivationViewModel(emailActivationApi)
+    fun provideEmailActivationRepository(emailActivationApi: EmailActivationApi): EmailActivationRepository {
+        return EmailActivationRepositoryImp(emailActivationApi)
+    }
+
+    @Provides
+    fun provideEmailActivationEmailViewModel(emailActivationRepository: EmailActivationRepository): EmailActivationViewModel {
+        return EmailActivationViewModel(emailActivationRepository)
     }
 }

@@ -19,8 +19,7 @@ import javax.inject.Inject
 
 class EmailActivationActivity : BaseActivity(R.layout.activity_activation_email), SignInDialog.Callbacks {
 
-    @Inject
-    lateinit var viewModel: EmailActivationViewModel
+    @Inject lateinit var viewModel: EmailActivationViewModel
     val compositeDisposable = CompositeDisposable()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -35,6 +34,7 @@ class EmailActivationActivity : BaseActivity(R.layout.activity_activation_email)
         }
 
     }
+
 
     override fun onNewIntent(intent: Intent?) {
         super.onNewIntent(intent)
@@ -65,7 +65,6 @@ class EmailActivationActivity : BaseActivity(R.layout.activity_activation_email)
                                         root.show(true)
                                         progress.go(true)
                                     }, {
-                                        root.show(true)
                                         progress.go(true)
                                         Timber.e(it.toString())
                                     }))

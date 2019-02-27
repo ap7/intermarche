@@ -7,11 +7,10 @@ import android.view.View
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.transition.Transition
 import androidx.transition.TransitionManager
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.fullAddress
-import com.intermarche.moninter.databinding.NewOrderRecapActivityBinding
+import com.intermarche.moninter.databinding.OrderRecapActivityBinding
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.home.view.HomeActivity
@@ -26,14 +25,13 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.show
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import kotlinx.android.synthetic.main.new_order_recap_activity.*
+import kotlinx.android.synthetic.main.order_recap_activity.*
 import kotlinx.android.synthetic.main.payment_recap_infos_details.*
-import timber.log.Timber
 import java.util.Currency
 import java.util.Locale
 import javax.inject.Inject
 
-class OrderRecapActivity : CheckoutFlowActivity(R.layout.new_order_recap_activity) {
+class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
     @Inject
     override lateinit var viewModel: CheckoutViewModel
 
@@ -42,7 +40,7 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.new_order_recap_activit
     }
 
 
-    val orderNumberView by bindView<TextView>(R.id.order_recap_num)
+    private val orderNumberView by bindView<TextView>(R.id.order_recap_num)
     private val cartAmountView by bindView<TextView>(R.id.order_total)
     private val slotLabelView by bindView<TextView>(R.id.order_recap_slot)
     private val accessModeImageView by bindView<ImageView>(R.id.order_recap_slot_ic)
@@ -58,13 +56,13 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.new_order_recap_activit
     /*      Lifecycle      */
     /* ******************* */
 
-    val binding by bind<NewOrderRecapActivityBinding>(R.id.new_order_recap_activity)
+    val binding by bind<OrderRecapActivityBinding>(R.id.order_recap_activity)
 
 
     override fun injectAndInit(savedInstanceState: Bundle?) {
         injector.checkoutComponent().inject(this)
         supportActionBar?.setDisplayShowTitleEnabled(true)
-        order_recap_price_list.visibility = View.GONE
+        order_recap_price_list.go()
         tagManager.openOrderSummary()
         disposable += viewModel.orderSummary({ url -> openCustomTab(url) })
                 .subscribeOn(ItmSchedulers.io())

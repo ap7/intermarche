@@ -7,9 +7,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
-import com.intermarche.moninter.ui.cart.UiCartBenefits
 import com.intermarche.moninter.ui.checkout.drive24.DeliverySlotsDrive24Fragment
-import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.ui.store.delivery.UiTimeSlotItem
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -37,10 +35,8 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
         }
     }
 
-    @Inject
-    override lateinit var viewModel: CheckoutViewModel
-    @Inject
-    lateinit var shoppingCart: ShoppingCart
+    @Inject override lateinit var viewModel: CheckoutViewModel
+    @Inject lateinit var shoppingCart: ShoppingCart
 
     private lateinit var viewManager: DeliveryMethodsViewManager
     private var benefitExpirationDialog: DialogFragment? = null
@@ -55,6 +51,7 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
         val cartSummary = intent.getParcelableExtra<ShoppingCartSummary>(CART_SUMMARY_PARAM)
 
         injector.initializeCheckoutComponent(checkoutResponse, cartSummary).inject(this)
+
         viewManager = DeliveryMethodsViewManager(view = rootView,
                                                  supportFragmentManager = supportFragmentManager,
                                                  sortedDeliveryMethods = viewModel.sortedDeliveryMethodList,

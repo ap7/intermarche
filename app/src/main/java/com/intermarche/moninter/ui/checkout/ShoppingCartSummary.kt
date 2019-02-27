@@ -5,7 +5,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.cart.UiCartBenefits
-import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.utils.PriceFormatter
 import kotlinx.android.parcel.Parcelize
 import java.util.Locale

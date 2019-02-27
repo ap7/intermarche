@@ -308,12 +308,12 @@ class AppModule(private val application: Application) {
     @Provides
     fun provideOrderDetailViewModel(userProfile: UserProfile,
                                     ordersPlacedRepository: OrdersPlacedRepository,
-                                    userLocalStoreRepository: UserLocalStoreRepository,
-                                    shoppingCartViewModel: ShoppingCartViewModel): OrderDetailViewModel {
+                                    userStoresManager: UserStoresManager,
+                                    shoppingCart: ShoppingCart): OrderDetailViewModel {
         return OrderDetailViewModel(userProfile = userProfile,
                                     orderPlacedRepository = ordersPlacedRepository,
-                                    userLocalStoreRepository = userLocalStoreRepository,
-                                    shoppingCartViewModel = shoppingCartViewModel)
+                                    userStoresManager = userStoresManager,
+                                    shoppingCart = shoppingCart)
     }
 
     @Provides

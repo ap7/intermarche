@@ -162,7 +162,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
 
     override fun relaunchOrderCartUpdate(product: Product, units: Int, substitutable: Boolean): Item {
 
-        val currentCartItemCount = cart[product.ean13]?.quantityIncrementCount ?: 0
+        val currentCartItemQuantity = cart[product.ean13]?.quantityIncrementCount ?: 0
 
         compositeDisposable += dao.insert(quantityEvent(productId = product.ean13,
                                                         privateData = product.privateData ?: "",
@@ -173,7 +173,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                 .subscribe { onChange.onNext(Unit) }
 
         //Update current cart item
-        Item(product, units + currentCartItemCount, substitutable, false).let {
+        Item(product, units + currentCartItemQuantity, substitutable, false).let {
             cart[product.ean13] = it
             return it
         }

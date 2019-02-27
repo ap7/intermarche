@@ -2,7 +2,9 @@ package com.intermarche.moninter.ui.order
 
 import com.google.common.truth.Truth
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.fullMock
 import com.intermarche.moninter.utils.given
@@ -15,13 +17,19 @@ class OrderDetailViewModelTest {
 
     private lateinit var viewModel: OrderDetailViewModel
     private lateinit var ordersPlacedRepository: OrdersPlacedRepository
+    private lateinit var userStoresManager: UserStoresManager
+    private lateinit var shoppingCart: ShoppingCart
     private lateinit var userProfile: UserProfile
+    private val orderWithNoAvailableProducts = Data().domain.orders[0]
+    private val orderWithAvailableProducts = Data().domain.orders[1]
 
     @Before
     fun before() {
         userProfile = fullMock()
         ordersPlacedRepository = mock()
-        viewModel = OrderDetailViewModel(userProfile, ordersPlacedRepository)
+        userStoresManager = mock()
+        shoppingCart = mock()
+        viewModel = OrderDetailViewModel(userProfile, ordersPlacedRepository, userStoresManager, shoppingCart)
     }
 
 
@@ -76,5 +84,58 @@ class OrderDetailViewModelTest {
         //then
         Truth.assertThat(viewModel.shouldShowFullScreenBarcodeOnCreate(isLandscape)).isFalse()
     }
+
+    @Test
+    fun should_return_no_available_products() {
+        //When
+        viewModel.getAvailableProductsNumber(orderWithNoAvailableProducts)
+                //Then
+                .test()
+                .assertNotComplete()
+                .assertValueCount(1)
+                .assertValueAt(0) {
+                    it == 0
+                }
+    }
+
+    @Test
+    fun should_return_one_available_product() {
+        //When
+        viewModel.getAvailableProductsNumber(orderWithAvailableProducts)
+                //Then
+                .test()
+                .assertNotComplete()
+                .assertValueCount(1)
+                .assertValueAt(0) {
+                    it == 1
+                }
+    }
+
+    @Test
+    fun should_return_total_price() {
+        //When
+        viewModel.getAvailableProductsTotalPrice(orderWithAvailableProducts)
+                //Then
+                .test()
+                .assertNotComplete()
+                .assertValueCount(1)
+                .assertValueAt(0) {
+                    it == 37.15
+                }
+    }
+
+    @Test
+    fun should_return_zero_for_total_price() {
+        //When
+        viewModel.getAvailableProductsTotalPrice(orderWithNoAvailableProducts)
+                //Then
+                .test()
+                .assertNotComplete()
+                .assertValueCount(1)
+                .assertValueAt(0) {
+                    it == 0.0
+                }
+    }
+
 
 }

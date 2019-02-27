@@ -59,7 +59,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
 
     fun clear() {
         shoppingCartRepository.clearBasket()
-        syncer.notifyChange()
+        syncCart()
     }
 
     private fun filterItems(includeNoStock: Boolean) = shoppingCartRepository
@@ -79,7 +79,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
     fun addOrUpdate(product: Product, units: Int): Item {
         val substitutable = product.isSubstitutable // TODO update rule
         val item = shoppingCartRepository.addOrUpdate(product, units, substitutable)//TODO Units
-        syncer.notifyChange()
+        syncCart()
         return item
     }
 
@@ -89,7 +89,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
 
     fun delete(product: Product) {
         shoppingCartRepository.delete(product.ean13)
-        syncer.notifyChange()
+        syncCart()
     }
 
     fun delete(products: List<Product>) {
@@ -102,6 +102,10 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                 shoppingCartRepository.addOrUpdate(item.product, item.quantityIncrementCount, it.second)
             }
         }
+        syncCart()
+    }
+
+    fun syncCart() {
         syncer.notifyChange()
     }
 

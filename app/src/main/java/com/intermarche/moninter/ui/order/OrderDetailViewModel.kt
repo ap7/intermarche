@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.order
 
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.product.Product
@@ -8,16 +9,17 @@ import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.domain.product.round
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
-import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
-import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
+import com.intermarche.moninter.domain.store.user.StorePresent
+import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.Completable
 import io.reactivex.Observable
 
 
 class OrderDetailViewModel(private val userProfile: UserProfile,
                            private val orderPlacedRepository: OrdersPlacedRepository,
-                           private val userLocalStoreRepository: UserLocalStoreRepository,
-                           private val shoppingCartViewModel: ShoppingCartViewModel) {
+                           private val userStoresManager: UserStoresManager,
+                           private val shoppingCart: ShoppingCart) {
 
     private var fullScreenWasShown = false
 
@@ -34,7 +36,9 @@ class OrderDetailViewModel(private val userProfile: UserProfile,
 
     fun getAvailableProductsNumber(order: OrderPlaced): Observable<Int> {
         val availableItemsCount = order.items.filter {
-            it.product != null && it.product!!.isAvailable
+            it.product?.let { product ->
+                product.isAvailable && product.isAvailableInStore
+            } ?: false
         }.count()
 
         return Observable.create {
@@ -44,7 +48,9 @@ class OrderDetailViewModel(private val userProfile: UserProfile,
 
     fun getAvailableProductsTotalPrice(order: OrderPlaced): Observable<Double> {
         val totalAvailableProductsPrice = order.items.filter {
-            it.product != null && it.product!!.isAvailable
+            it.product?.let { product ->
+                product.isAvailable && product.isAvailableInStore
+            } ?: false
         }.map {
             it.product!!.price * it.quantityIncrementCount
         }.sum()
@@ -57,16 +63,23 @@ class OrderDetailViewModel(private val userProfile: UserProfile,
     /**
      * True if Store proposes Ecommerce services else False for "carrelage"
      */
-    fun isEcommerceAvailable(): Boolean {
-        return userLocalStoreRepository.getLocalStore()?.eCommerceIsAvailable() == true
+    fun isEcommerceAvailable(): Observable<Boolean> {
+        return userStoresManager.observeStoreStatus()
+                .map {
+                    if (it is StorePresent) {
+                        it.store.eCommerceIsAvailable()
+                    } else false
+                }
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribeOn(ItmSchedulers.io())
     }
 
     fun addProductIntoCart(product: Product, quantity: Int) {
-        shoppingCartViewModel.addProductIntoCart(product, quantity)
+        shoppingCart.addProductIntoCart(product, quantity)
     }
 
-    fun syncCart(): Completable {
-        return shoppingCartViewModel.syncCart()
+    fun syncCart() {
+        return shoppingCart.syncCart()
     }
 
 }

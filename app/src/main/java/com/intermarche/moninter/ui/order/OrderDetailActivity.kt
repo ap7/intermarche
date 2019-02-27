@@ -47,9 +47,10 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
 
     private val disposables = CompositeDisposable()
     private var dialog: AlertDialog? = null
+    private var isEcomAvailable: Boolean = false
 
     private val viewManager by unsafeLazy {
-        OrderViewManager(rootView.findViewById(R.id.order_details_list), viewModel.isEcommerceAvailable(),
+        OrderViewManager(rootView.findViewById(R.id.order_details_list), isEcomAvailable,
                          this::showCancellationDialog, this::addReminder, this::displayInvoice, this::showOrderDialog)
     }
 
@@ -65,7 +66,12 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
             title = getString(R.string.order_details_activity_title, order.toCreationDateTimeLabel())
         }
         toolbar?.setNavigationOnClickListener { finish() }
-        viewManager.setData(order)
+
+        disposables += viewModel.isEcommerceAvailable()
+                .subscribe {
+                    isEcomAvailable = it
+                    viewManager.setData(order)
+                }
 
         if (viewModel.shouldShowFullScreenBarcodeOnCreate(isLandscape)) showFullScreen()
     }
@@ -193,10 +199,7 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
             putExtra(EXTRA_SYNC_CART_RESULT, true)
         })
         //Sync Cart
-        disposables += viewModel.syncCart()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe()
+        viewModel.syncCart()
         finish()
     }
 

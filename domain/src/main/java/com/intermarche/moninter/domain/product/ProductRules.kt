@@ -7,7 +7,7 @@ import com.intermarche.moninter.domain.product.Product.ProductType.PUV
 import com.intermarche.moninter.domain.product.Product.ProductType.PVI
 
 val Product.isAvailable: Boolean
-    get() = stock > 0 && isAvailableInStore
+    get() = !stockFlag || stock > 0
 
 fun Product.computePrice(quantity: Int): Double = (computeRawPrice(quantity) - computeDiscount(quantity)).round()
 fun Product.computeInitialPrice(quantity: Int): Double = computeRawPrice(quantity).round()

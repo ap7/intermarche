@@ -46,9 +46,12 @@ class LocalShoppingCartRepositoryTest {
         LocalShoppingCartRepository(dao, converter, uuid)
     }
 
-    @Mock private lateinit var dao: LocalShoppingCartDao
-    @Mock private lateinit var converter: ProductToDatabaseEntityConverter
-    @Mock private lateinit var uuid: UUIDWrapper
+    @Mock
+    private lateinit var dao: LocalShoppingCartDao
+    @Mock
+    private lateinit var converter: ProductToDatabaseEntityConverter
+    @Mock
+    private lateinit var uuid: UUIDWrapper
 
     val domain = Data.Domain()
     private val defaultProduct = domain.puProduct
@@ -482,5 +485,47 @@ class LocalShoppingCartRepositoryTest {
         // Then
         assertThat(cartId).isEqualTo("RANDOM_UUID")
         verify(dao).cartId = eq("RANDOM_UUID")
+    }
+
+    @Test
+    fun should_add_product_from_order_recap_in_memory_and_add_event_when_add_product_and_empty_cart() {
+        // When
+        repository.relaunchOrderCartUpdate(defaultProduct, 1, true)
+
+        // Then
+        Truth.assertThat(repository[defaultProduct.ean13]!!.product).isEqualTo(defaultProduct)
+        Mockito.verify(dao).insert(argThat {
+            it.productId == defaultProduct.ean13 && it.quantityDiff == 1 && it.type == QUANTITY
+        })
+    }
+
+    @Test
+    fun should_add_product_from_order_recap_in_memory_and_add_event_when_add_existing_product() {
+        // When
+        repository.relaunchOrderCartUpdate(defaultProduct, 1, true)
+        repository.relaunchOrderCartUpdate(defaultProduct, 3, true)
+
+        // Then
+        Truth.assertThat(repository[defaultProduct.ean13]!!.product).isEqualTo(defaultProduct)
+        Truth.assertThat(repository[defaultProduct.ean13]!!.quantityIncrementCount).isEqualTo(4)
+        inOrder(dao) {
+            verify(dao).insert(argThat {
+                it.productId == defaultProduct.ean13 && it.quantityDiff == 1 && it.type == QUANTITY
+            })
+            verify(dao).insert(argThat {
+                it.productId == defaultProduct.ean13 && it.quantityDiff == 3 && it.type == QUANTITY
+            })
+        }
+    }
+
+    @Test
+    fun should_publish_an_event_when_data_was_added_from_recap() {
+        // When
+        val test = repository.changes.test()
+        repository.relaunchOrderCartUpdate(defaultProduct, 1, false)
+
+        // Then
+        test.assertValueCount(1)
+
     }
 }

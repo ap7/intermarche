@@ -107,10 +107,9 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
     val useCashback: Boolean
         get() = cashbackAmount > 0
 
-    var totalOrderPaid: Double = 0.0
-
 
     var paymentDetailsViewModel: PaymentDetailsViewModel? = null
+
 
     var loyaltyBenefitExpirationDate = shoppingCart.getItems().mapNotNull { item ->
         item.product.benefits.filter { it is LoyaltyCardBenefit }

@@ -66,9 +66,12 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         fun createIntent(source: Context) = source.intentFor<ShoppingCartActivity>()
     }
 
-    @Inject lateinit var viewModel: ShoppingCartViewModel
-    @Inject lateinit var locale: Locale
-    @Inject lateinit var tagManager: TagManager
+    @Inject
+    lateinit var viewModel: ShoppingCartViewModel
+    @Inject
+    lateinit var locale: Locale
+    @Inject
+    lateinit var tagManager: TagManager
 
     private lateinit var androidResources: AndroidResources
     private val swipeRefresh by bindView<SwipeRefreshLayout>(R.id.swipe_refresh_cart)
@@ -85,7 +88,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                              NoEcommerceCartView(rootView) { goTo(StoreLocatorActivity.createIntent(this)) },
                              FooterCartView(rootView.findViewById(R.id.shopping_cart_footer),
                                             actionNameResource = R.string.shopping_cart_footer_validate_action)
-                                            { validateUserStatus() },
+                             { validateUserStatus() },
                              onStateChange = { invalidateOptionsMenu() })
         }
     }
@@ -311,21 +314,18 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
         tagManager.sendUsedQuantityPickerOnShoppingCart()
-        if (oldQuantity != 0 && newQuantity == 0) {
+        if (newQuantity == 0) {
             cancellableRemoveFromShoppingCart(product, oldQuantity)
-        } else {
-            viewModel.addOrUpdateToShoppingCart(product, newQuantity)
-        }
+        } else viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
     }
 
     private fun cancellableRemoveFromShoppingCart(product: Product, oldQuantity: Int) {
-        viewModel.deleteFromShoppingCart(product)
+        viewModel.updateItemQuantity(product, 0, oldQuantity)
         displaySnackbar(view = shopping_cart_snackbar_container,
                         messageResId = R.string.shopping_cart_cancel_deletion_message,
                         actionResId = R.string.shopping_cart_cancel_deletion_action,
                         duration = Snackbar.LENGTH_LONG) {
-            viewModel.addOrUpdateToShoppingCart(product, oldQuantity)
-
+            viewModel.updateItemQuantity(product, oldQuantity)
         }
     }
 

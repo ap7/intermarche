@@ -48,18 +48,9 @@ interface UserShoppingCartRepository {
     fun delete(ean13: String)
 
     /**
-     * Add or update a quantity in the basket.
-     * @param units the quantity increments ; must be a positive value.
+     * Add products into cart.
      */
-    fun addOrUpdate(product: Product, units: Int, substitutable: Boolean): Item
-
-    /**
-     * Add the new product into cart when relaunching order.
-     *
-     * @param product the product.
-     * @param units the number of product items to add.
-     */
-    fun relaunchOrderCartUpdate(product: Product, units: Int, substitutable: Boolean): Item
+    fun addProductToCart(product: Product, units: Int, substitutable: Boolean): Item
 
     /**
      * Clear the basket.

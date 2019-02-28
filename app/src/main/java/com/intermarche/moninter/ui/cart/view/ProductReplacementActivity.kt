@@ -50,8 +50,10 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
         }
     }
 
-    @Inject lateinit var tagManager: TagManager
-    @Inject lateinit var viewModel: ProductListViewModel
+    @Inject
+    lateinit var tagManager: TagManager
+    @Inject
+    lateinit var viewModel: ProductListViewModel
 
     private val disposables = CompositeDisposable()
 
@@ -145,10 +147,8 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
          * Quantity picker callbacks
          * *********************************************/
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
-        if (newQuantity == oldQuantity) return
-
-        viewModel.addOrUpdateShoppingCart(product, newQuantity)
-        viewModel.addOrUpdateShoppingCart(replacedProduct, 0)
+        viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
+        viewModel.updateItemQuantity(replacedProduct, 0, oldQuantity)
         setResult(Activity.RESULT_OK, Intent().apply {
             putExtra(ARG_NEW_PRODUCT, product)
         })

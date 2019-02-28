@@ -187,7 +187,7 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
         //Insert quantity events into database
         order.items.map {
             it.product?.let { prod ->
-                viewModel.addProductIntoCart(prod, it.quantityIncrementCount)
+                viewModel.updateItemQuantity(prod, it.quantityIncrementCount, withSync = false)
             }
         }
         synchronizeCart()

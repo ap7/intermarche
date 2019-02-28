@@ -148,7 +148,7 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
         if (context is OnDialogInteractionListener) {
             listener = context
         } else {
-            throw RuntimeException(context.toString() + " must implement OnQuantityPickerListener")
+            throw RuntimeException("$context must implement OnQuantityPickerListener")
         }
         quantityContent = QuantityContent(context.applicationContext)
     }

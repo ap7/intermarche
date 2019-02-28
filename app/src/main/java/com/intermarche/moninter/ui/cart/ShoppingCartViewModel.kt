@@ -19,6 +19,7 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
+import com.intermarche.moninter.ui.shared.dialog.QuantityPickerViewModel
 import com.intermarche.moninter.utils.FiveUple
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.PriceFormatter
@@ -32,14 +33,14 @@ import io.reactivex.rxkotlin.Observables
 import io.reactivex.subjects.BehaviorSubject
 import java.util.Locale
 
-class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
+class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                             private val userProfile: UserProfile,
                             private val userSession: UserSession,
                             private val userStoresManager: UserStoresManager,
                             private val locale: Locale,
                             private val deliveryMethodsRepository: DeliveryMethodsRepository,
                             private val productCategoryRepository: ProductCategoryRepository,
-                            private val androidResources: AndroidResources) {
+                            private val androidResources: AndroidResources) : QuantityPickerViewModel(shoppingCart) {
 
     var listener: Listener? = null
 
@@ -103,10 +104,6 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
 
     fun deleteFromShoppingCart(product: Product) {
         shoppingCart.delete(product)
-    }
-
-    fun addOrUpdateToShoppingCart(product: Product, quantity: Int) {
-        shoppingCart.addOrUpdate(product, quantity)
     }
 
     fun clearShoppingCart() {

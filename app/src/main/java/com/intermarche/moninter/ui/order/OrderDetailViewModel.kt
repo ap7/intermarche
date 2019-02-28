@@ -4,7 +4,6 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
-import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.domain.product.round
@@ -12,6 +11,7 @@ import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ui.shared.dialog.QuantityPickerViewModel
 import io.reactivex.Completable
 import io.reactivex.Observable
 
@@ -19,7 +19,7 @@ import io.reactivex.Observable
 class OrderDetailViewModel(private val userProfile: UserProfile,
                            private val orderPlacedRepository: OrdersPlacedRepository,
                            private val userStoresManager: UserStoresManager,
-                           private val shoppingCart: ShoppingCart) {
+                           override val shoppingCart: ShoppingCart) : QuantityPickerViewModel(shoppingCart) {
 
     private var fullScreenWasShown = false
 
@@ -72,10 +72,6 @@ class OrderDetailViewModel(private val userProfile: UserProfile,
                 }
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribeOn(ItmSchedulers.io())
-    }
-
-    fun addProductIntoCart(product: Product, quantity: Int) {
-        shoppingCart.addProductIntoCart(product, quantity)
     }
 
     fun syncCart() {

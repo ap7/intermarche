@@ -5,9 +5,7 @@ import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.product.addPage
 import com.intermarche.moninter.core.product.applySelections
 import com.intermarche.moninter.core.product.toSelectedFilters
-import com.intermarche.moninter.core.update
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
@@ -18,6 +16,7 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.mapStateWithRetry
+import com.intermarche.moninter.ui.shared.dialog.QuantityPickerViewModel
 import com.intermarche.moninter.ui.shared.views.product.combineWithShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
@@ -30,11 +29,11 @@ import timber.log.Timber
 import java.util.Locale
 
 class ProductListViewModel(private val productSearchRepository: ProductSearchRepository,
-                           private val shoppingCart: ShoppingCart,
+                           override val shoppingCart: ShoppingCart,
                            private val locale: Locale,
                            private val storesManager: UserStoresManager,
                            private val resources: AndroidResources,
-                           private val exceptionReporter: ExceptionReporter) {
+                           private val exceptionReporter: ExceptionReporter) : QuantityPickerViewModel(shoppingCart) {
 
     /**
      * Observe the product list for the given category. Resilient to subscribe/unsubscribe, will
@@ -94,8 +93,6 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
     fun removeFilter(filter: Query.Filter) {
         queryParams.accept(queryParams.value.copy(filters = queryParams.value.filters.removeFilter(filter), page = 1))
     }
-
-    fun addOrUpdateShoppingCart(product: Product, newQuantity: Int): Unit = shoppingCart.update(product, newQuantity)
 
     fun nextPage(): Unit = queryParams.accept(queryParams.value.copy(page = lastProductList.lastPageIndex + 1))
 }

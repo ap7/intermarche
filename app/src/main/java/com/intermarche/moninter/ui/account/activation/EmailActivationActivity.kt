@@ -1,14 +1,15 @@
 package com.intermarche.moninter.ui.account.activation
 
 import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.home.view.HomeActivity
 import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.go
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.launchSignInFragment
 import com.intermarche.moninter.utils.show
@@ -30,7 +31,7 @@ class EmailActivationActivity : BaseActivity(R.layout.activity_activation_email)
         }
 
         later.setOnClickListener {
-            onBackPressed()
+            handleBack()
         }
 
     }
@@ -43,17 +44,29 @@ class EmailActivationActivity : BaseActivity(R.layout.activity_activation_email)
 
 
     override fun onSignInSuccess() {
-        onBackPressed()
+        handleBack()
     }
 
     override fun onSignInFailure() {
         displaySnackbar(R.string.signin_email_error_dialog_unknown_msg, Snackbar.LENGTH_LONG)
     }
 
+    override fun onBackPressed() {
+        handleBack()
+    }
 
     override fun onDestroy() {
         super.onDestroy()
         compositeDisposable.dispose()
+    }
+
+    private fun handleBack() {
+        if (isTaskRoot) {
+            goTo(HomeActivity.createIntent(this))
+            finish()
+        } else {
+            finish()
+        }
     }
 
     private fun handleIntent(intentDeeplink: Intent?) {

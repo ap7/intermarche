@@ -70,7 +70,8 @@
             android:layout_alignParentBottom="true"
             android:layout_centerHorizontal="true"
             android:layout_marginBottom="@dimen/value_32dp"
-            android:layout_marginTop="@dimen/value_16dp" android:text="Plus Tard"/>
+            android:layout_marginTop="@dimen/value_16dp"
+            android:text="Plus Tard"/>
 
     </RelativeLayout>
 

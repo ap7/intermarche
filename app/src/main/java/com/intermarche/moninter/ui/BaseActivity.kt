@@ -193,7 +193,7 @@ class MandatoryUpdateDialog : DialogFragment() {
 
     override fun onResume() {
         super.onResume()
-        // Workaround to prevent fragment to be closed when "OK" dismissButton is fired
+        // Workaround to prevent fragment to be closed when "OK" button is fired
         (dialog as? AlertDialog)?.let { dialog ->
             dialog.getButton(Dialog.BUTTON_POSITIVE).setOnClickListener { delegate?.onUpdate(updateUrl) }
         }

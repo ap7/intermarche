@@ -1,8 +1,8 @@
 package com.intermarche.moninter.ui.checkout.shipping
 
+import androidx.lifecycle.ViewModel
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
-import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.account.CandidateUserAddress
@@ -79,7 +79,7 @@ class CheckoutShippingAddressViewModel(private val userAddressesRepository: User
     fun observeInstructionsSwitch(): Observable<Boolean> = shippingInstructionsSwitchSubject
 
     /**
-     * When user presses dismissButton to change address
+     * When user presses button to change address
      */
     fun onEditShippingAddress() = listeners.forEach { it.onChooseAnotherAddress(deliveryAddressSubject.value.value) }
 

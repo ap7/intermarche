@@ -1,16 +1,16 @@
 package com.intermarche.moninter.ui.utils.databinding
 
-import androidx.databinding.BindingAdapter
 import android.graphics.Rect
 import android.view.View
 import android.widget.Button
+import androidx.databinding.BindingAdapter
 import com.intermarche.moninter.R
 import com.intermarche.moninter.utils.collapse
 import com.intermarche.moninter.utils.expand
 import com.intermarche.moninter.utils.setDrawableRight
 
 /**
- * Expand or collapse target view on button click.
+ * Expand or collapse target view on dismissButton click.
  * Use it inside XML by simply adding :
  * ```
  *     toggleView="@{refOfMyView}"

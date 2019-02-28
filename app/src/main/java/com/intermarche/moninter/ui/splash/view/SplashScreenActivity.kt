@@ -28,7 +28,7 @@ class SplashScreenActivity : BaseActivity(R.layout.splash_screen_layout), Mandat
     }
 
     /**
-     * Feedback button should not be present on this screen.
+     * Feedback dismissButton should not be present on this screen.
      */
     override val mustHideFeedbackButton: Boolean = true
 

@@ -305,7 +305,7 @@
         </activity>
         <activity
             android:name=".ui.account.activation.EmailActivationActivity"
-            android:label="@string/email_activation_activity_lablel"
+            android:label="@string/email_activation_activity_lablel_step_1"
             android:launchMode="singleTask">
             <intent-filter android:label="Email Activation">
                 <action android:name="android.intent.action.VIEW"/>

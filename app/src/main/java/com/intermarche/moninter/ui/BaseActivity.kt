@@ -69,7 +69,7 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
     }
 
     /**
-     * Override this method if the feedback button should be absent from this page
+     * Override this method if the feedback dismissButton should be absent from this page
      */
     protected open val mustHideFeedbackButton: Boolean = false
 
@@ -193,7 +193,7 @@ class MandatoryUpdateDialog : DialogFragment() {
 
     override fun onResume() {
         super.onResume()
-        // Workaround to prevent fragment to be closed when "OK" button is fired
+        // Workaround to prevent fragment to be closed when "OK" dismissButton is fired
         (dialog as? AlertDialog)?.let { dialog ->
             dialog.getButton(Dialog.BUTTON_POSITIVE).setOnClickListener { delegate?.onUpdate(updateUrl) }
         }

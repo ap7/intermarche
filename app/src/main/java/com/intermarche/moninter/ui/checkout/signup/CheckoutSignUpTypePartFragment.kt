@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.checkout.signup
 import android.content.Context
 import android.content.Intent
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.signup.FullFormFragment
 import com.intermarche.moninter.ui.account.signup.FullFormModel
 import com.intermarche.moninter.ui.account.signup.SignUpViewModel
@@ -17,17 +18,19 @@ class CheckoutSignUpTypePartFragment : FullFormFragment(isDisplayingTermsOfServi
         fun newInstance() = CheckoutSignUpTypePartFragment()
     }
 
-    @Inject lateinit var viewModel: SignUpViewModel
+    @Inject
+    lateinit var viewModel: SignUpViewModel
 
     override lateinit var form: FullFormModel
     override val validationAction = { viewModel.createAccount() }
 
     override val validationCallback = {
         requireActivity().let {
-            it.goTo(CheckoutSignUpSuccessActivity.createIntent(it, form.email!!).apply {
+            it.goTo(EmailActivationActivity.createFirstStepIntent(it, form.email!!).apply {
                 addFlags(Intent.FLAG_ACTIVITY_FORWARD_RESULT)
             })
             it.injector.releaseSignUpComponent()
+            it.finish()
 
         }
     }

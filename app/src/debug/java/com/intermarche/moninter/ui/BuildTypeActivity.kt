@@ -58,7 +58,7 @@ abstract class BuildTypeActivity : AppCompatActivity() {
 
             if (menuItem.groupId == R.id.feature_flipping_group) {
 
-                // Add a toggle dismissButton to each feature menu item
+                // Add a toggle button to each feature menu item
                 val menuItemSwitchView = Switch(this)
                 menuItemSwitchView.setOnClickListener { _ -> toggleFeature(menuItem) }
                 MenuItemCompat.setActionView(menuItem, menuItemSwitchView)
@@ -66,7 +66,7 @@ abstract class BuildTypeActivity : AppCompatActivity() {
                 // Display toggled features as checked in the menu
                 menuItemSwitchView.isChecked = LocalFeatureFlipping.isFeatureActivated(FeatureEnum.fromFeatureId(menuItem.itemId)!!)
             } else if (menuItem.groupId == R.id.env_group) {
-                // Add a toggle dismissButton to each environment menu item
+                // Add a toggle button to each environment menu item
                 val menuItemSwitchView = Switch(this)
                 menuItemSwitchView.setOnClickListener { _ -> updateEnvironment(debugNavigationView.menu, menuItem) }
                 MenuItemCompat.setActionView(menuItem, menuItemSwitchView)

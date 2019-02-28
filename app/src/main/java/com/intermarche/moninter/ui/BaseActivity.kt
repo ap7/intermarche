@@ -69,7 +69,7 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
     }
 
     /**
-     * Override this method if the feedback dismissButton should be absent from this page
+     * Override this method if the feedback button should be absent from this page
      */
     protected open val mustHideFeedbackButton: Boolean = false
 

@@ -10,7 +10,7 @@ import com.intermarche.moninter.utils.expand
 import com.intermarche.moninter.utils.setDrawableRight
 
 /**
- * Expand or collapse target view on dismissButton click.
+ * Expand or collapse target view on button click.
  * Use it inside XML by simply adding :
  * ```
  *     toggleView="@{refOfMyView}"

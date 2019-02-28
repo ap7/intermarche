@@ -42,7 +42,7 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
                             private val androidResources: AndroidResources) {
 
     var listener: Listener? = null
-
+    var uiCartBenefits: UiCartBenefits? = null
     private val lastValorisation = BehaviorSubject.createDefault<Optional<PreOrderStatus>>(empty())
 
     fun syncCart(): Completable = shoppingCart.syncForCheckout()
@@ -65,7 +65,7 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
     private fun mapToCartUi(items: Collection<Item>, universes: List<ProductCategory>, eCommerceStatus: Boolean, preOrderStatus: Optional<PreOrderStatus>):
             FiveUple<UiCart, List<UiUniverse>, Boolean, UiCartBenefits?, ShoppingCartAnimationsViewModel?> {
 
-        val uiBenefit = getBenefitsFromStatus(preOrderStatus, items)
+        uiCartBenefits = getBenefitsFromStatus(preOrderStatus, items)
 
         val animations = preOrderStatus.value?.animations?.let {
             ShoppingCartAnimationsViewModel(it, object : ShoppingCartAnimationsListener {
@@ -86,7 +86,7 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
                                     isUserSignedIn = isUserSignedIn),
                      universes.map { it.toUiUniverse() },
                      eCommerceStatus,
-                     uiBenefit,
+                     uiCartBenefits,
                      animations)
     }
 
@@ -132,7 +132,7 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
 
     fun getCartSummary(): ShoppingCartSummary {
         return ShoppingCartSummary(shoppingCart.totalPrice,
-                                   shoppingCart.countUnique)
+                                   shoppingCart.countUnique, uiCartBenefits)
     }
 
     private fun observeStoreEcommerceStatus() = userStoresManager.observeStoreStatus()

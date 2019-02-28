@@ -360,8 +360,12 @@
         <item name="android:layout_weight">1.0</item>
         <item name="android:background">@drawable/bg_shopping_cart_benefit</item>
         <item name="android:gravity">center</item>
-        <item name="android:padding">@dimen/value_8dp</item>
+        <item name="android:padding">@dimen/value_4dp</item>
         <item name="android:orientation">vertical</item>
+    </style>
+
+    <style name="AppTheme.Cart.Benefit.Recap" parent="AppTheme.Cart.Benefit">
+        <item name="android:layout_width">160dp</item>
     </style>
 
     <style name="AppTheme.Cart.Benefit.Loyalty"/>
@@ -390,6 +394,13 @@
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:textColor">@color/text_shopping_cart_benefit</item>
+        <item name="android:duplicateParentState">true</item>
+    </style>
+
+    <style name="AppTheme.Cart.Benefit.Recap.Text" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/black</item>
         <item name="android:duplicateParentState">true</item>
     </style>
 

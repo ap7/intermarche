@@ -263,6 +263,9 @@
     <string name="favourite_title">Mes produits habituels</string>
     <string name="favourite_deeplink_title">Mes produits habituels</string>
 
+    <string name="order_info">Mes infos commande</string>
+    <string name="see_more_order_details">Voir le détail</string>
+    <string name="recap_benefits_titles">Vous avez cumulé</string>
     <!-- Home -->
     <string name="home_hello_title">Bonjour %s</string>
     <string name="home_action_search">Rechercher</string>
@@ -401,7 +404,11 @@
     <!-- Order Placement -->
     <string name="order_recap_title">Félicitations\u00a0!</string>
     <string name="order_recap_msg">Votre commande est validée.</string>
+    <string name="order_recap_title_validation_bold">Votre commande a été validée,</string>
+    <string name="order_recap_title_validation_regular">vous allez recevoir un email de confirmation. Nos préparateurs sont dans les starting blocks !</string>
     <string name="order_recap_number">N°%s</string>
+    <string name="order_recap_footer">*La préparation des produits frais à la coupe ainsi que les substitutions (si vous les avez acceptées) peuvent faire varier le montant final de votre commande ainsi que le montant déduit de vos avantages fidélité.\n\nUn email récapitulatif avec le montant réellement débité vous sera envoyé dès la fin de la préparations par nos équipes.</string>
+    <string name="order_recap_total_commande">Total commande* : %s</string>
 
     <!-- Order Status-->
     <string name="order_status_pending_validation">En attente de validation</string>

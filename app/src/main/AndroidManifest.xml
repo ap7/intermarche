@@ -161,6 +161,7 @@
             android:windowSoftInputMode="adjustPan"/>
         <activity
             android:name=".ui.checkout.OrderRecapActivity"
+            android:label="@string/order_recap_title"
             android:theme="@style/AppTheme.Modal"/>
         <activity
             android:name=".ui.checkout.shipping.SelectShippingAddressActivity"

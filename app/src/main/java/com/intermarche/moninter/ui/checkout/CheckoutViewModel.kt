@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.checkout
 
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
+import com.intermarche.moninter.R.string
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.fullAddress
 import com.intermarche.moninter.core.toImageRes
@@ -37,6 +38,8 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.cart.UiCartBenefits
+import com.intermarche.moninter.ui.checkout.payment.PaymentDetailsViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.PriceFormatter
@@ -49,6 +52,7 @@ import io.reactivex.functions.BiFunction
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 import java.util.Locale
+import kotlin.properties.Delegates
 
 class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                         private val couponRepository: CouponRepository,
@@ -104,6 +108,9 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
         get() = cashbackAmount > 0
 
     var totalOrderPaid: Double = 0.0
+
+
+    var paymentDetailsViewModel: PaymentDetailsViewModel? = null
 
     var loyaltyBenefitExpirationDate = shoppingCart.getItems().mapNotNull { item ->
         item.product.benefits.filter { it is LoyaltyCardBenefit }
@@ -197,7 +204,8 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
         Single.zip(storesManager.getStoreOrError(), orderAnimationsInteractor.execute(recap.orderId), BiFunction<Store, List<ShopAnimation>, UiOrderSummary> { store, animations ->
 
             UiOrderSummary(orderNumber = androidResources.getString(R.string.order_recap_number, recap.orderId),
-                           totalPayableLabel = PriceFormatter.format(locale, currency, totalOrderPaid),
+                           totalPayableLabel = androidResources.getString(string.order_recap_total_commande, PriceFormatter.format(locale, currency, paymentDetailsViewModel?.totalPriceWithoutLoyalty
+                                   ?: 0.0)),
                            cartItemCountLabel = shoppingCartSummary.toItemCountLabel(androidResources),
                            slotLabel = form.pickedSlot!!.toLabel(locale),
                            accessModeLabel = form.pickedSlot!!.method.toLabel(androidResources),

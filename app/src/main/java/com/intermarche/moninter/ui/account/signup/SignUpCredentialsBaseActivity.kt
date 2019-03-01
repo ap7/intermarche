@@ -197,7 +197,6 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
 
     private fun goHomeAndFinish() {
         injector.releaseSignUpComponent()
-        goTo(HomeActivity.createIntent(this@SignUpCredentialsBaseActivity))
         finish()
     }
 

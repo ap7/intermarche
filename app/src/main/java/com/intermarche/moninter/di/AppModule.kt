@@ -626,11 +626,6 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideEmailActivationRepository(emailActivationApi: EmailActivationApi): EmailActivationRepository {
-        return EmailActivationRepositoryImp(emailActivationApi)
-    }
-
-    @Provides
     fun provideEmailActivationEmailViewModel(emailActivationRepository: EmailActivationRepository): EmailActivationViewModel {
         return EmailActivationViewModel(emailActivationRepository)
     }

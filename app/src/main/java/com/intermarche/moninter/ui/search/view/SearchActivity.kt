@@ -4,9 +4,9 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.os.Parcelable
-import com.google.android.material.snackbar.Snackbar
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.SearchView.OnQueryTextListener
+import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.core.product.toSelectedFilters
@@ -76,9 +76,12 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     @Parcelize
     data class DeepLinkOptions(val keyword: String, val filters: List<Int>) : Parcelable
 
-    @Inject override lateinit var tagManager: TagManager
-    @Inject lateinit var viewModel: SearchViewModel
-    @Inject lateinit var autocompleteViewModelFactory: ProductSearchAutocompleteViewModelFactory
+    @Inject
+    override lateinit var tagManager: TagManager
+    @Inject
+    lateinit var viewModel: SearchViewModel
+    @Inject
+    lateinit var autocompleteViewModelFactory: ProductSearchAutocompleteViewModelFactory
     private lateinit var autocompleteViewModel: ProductSearchAutocompleteViewModel
     private val bindings by bind<SearchActivityBinding>(R.id.search_activity)
 
@@ -302,7 +305,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     /* ***************** */
 
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
-        viewModel.addOrUpdateShoppingCart(product, newQuantity)
+        viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
     }
 
     private fun showQuantityPicker(product: Product) {
@@ -316,7 +319,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
     override fun onShoppingCartClick(model: ProductCellLayout.Model) {
         dialog = addToShoppingCart(model.product) { quantity ->
-            viewModel.addOrUpdateShoppingCart(model.product, quantity)
+            viewModel.updateItemQuantity(model.product, quantity)
         }
         tagManager.sendAddToCartFromSearch(model.product)
     }

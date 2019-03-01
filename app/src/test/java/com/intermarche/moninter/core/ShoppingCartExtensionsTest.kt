@@ -29,23 +29,10 @@ class ShoppingCartExtensionsTest {
         val quantity = 3
 
         // When
-        shoppingCart.update(product, quantity)
+        shoppingCart.addProductIntoCart(product, quantity, true)
 
         // Then
-        verify(shoppingCart).addOrUpdate(eq(product), eq(quantity))
-    }
-
-
-    @Test
-    fun should_remove_product() {
-        // Given
-        val quantity = 0
-
-        // When
-        shoppingCart.update(product, quantity)
-
-        // Then
-        verify(shoppingCart).delete(eq(product))
+        verify(shoppingCart).addProductIntoCart(eq(product), eq(quantity), eq(true))
     }
 
     @Test

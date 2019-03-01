@@ -311,9 +311,13 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideOrderDetailViewModel(userProfile: UserProfile,
-                                    ordersPlacedRepository: OrdersPlacedRepository): OrderDetailViewModel {
+                                    ordersPlacedRepository: OrdersPlacedRepository,
+                                    userStoresManager: UserStoresManager,
+                                    shoppingCart: ShoppingCart): OrderDetailViewModel {
         return OrderDetailViewModel(userProfile = userProfile,
-                                    orderPlacedRepository = ordersPlacedRepository)
+                                    orderPlacedRepository = ordersPlacedRepository,
+                                    userStoresManager = userStoresManager,
+                                    shoppingCart = shoppingCart)
     }
 
     @Provides

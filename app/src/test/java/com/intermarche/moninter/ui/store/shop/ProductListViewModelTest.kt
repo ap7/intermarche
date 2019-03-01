@@ -155,10 +155,10 @@ class ProductListViewModelTest {
         viewModel.setCategory(shop, "12")
 
         // When
-        viewModel.addOrUpdateShoppingCart(product, 2)
+        viewModel.updateItemQuantity(product, 2)
 
         // Then
-        verify(shoppingCart).addOrUpdate(eq(product), eq(2))
+        verify(shoppingCart).addProductIntoCart(eq(product), eq(2), eq(true))
     }
 
 

@@ -27,7 +27,3 @@ fun formatQuantity(quantity: Int,
     PVI -> QuantityFormatter.format(locale, quantity, 1000, type.toMeasureUnit())
     PPV, PUV, PUP, PU -> quantity.toString()
 }
-
-fun ShoppingCart.update(product: Product, quantity: Int) {
-    if (quantity > 0) addOrUpdate(product, quantity) else delete(product)
-}

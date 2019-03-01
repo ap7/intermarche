@@ -6,7 +6,6 @@ import androidx.databinding.ObservableField
 import androidx.lifecycle.Lifecycle.Event.ON_RESUME
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.OnLifecycleEvent
-import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.decoratePrice
 import com.intermarche.moninter.core.decoratePriceBeforeDiscount
@@ -24,6 +23,7 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.shared.dialog.QuantityPickerViewModel
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
@@ -42,9 +42,9 @@ class ProductDetailsViewModelFactory(private val storesManager: UserStoresManage
 }
 
 class ProductDetailsViewModel(private val storesManager: UserStoresManager,
-                              private val shoppingCart: ShoppingCart,
+                              override val shoppingCart: ShoppingCart,
                               productDetailsInteractor: GetProductDetailsInteractor,
-                              private val product: Product) : ViewModel(), LifecycleObserver {
+                              private val product: Product) : QuantityPickerViewModel(shoppingCart), LifecycleObserver {
 
     /* ****************************************
      * Listener
@@ -100,15 +100,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
      * Exposed events (user interactions)
      * ****************************************/
 
-    fun addToCart() = shoppingCart.addOrUpdate(product, 1)
-
-    fun setQuantity(newQuantity: Int) {
-        if (newQuantity == 0) {
-            shoppingCart.delete(product)
-        } else {
-            shoppingCart.addOrUpdate(product, newQuantity)
-        }
-    }
+    fun addToCart() = updateItemQuantity(product, 1)
 
     fun onSearch() {
         listener?.onSearchProduct()

@@ -10,7 +10,6 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.isEqualTo
 import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
-import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
@@ -19,6 +18,7 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
+import com.intermarche.moninter.ui.shared.dialog.QuantityPickerViewModel
 import com.intermarche.moninter.utils.FiveUple
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.PriceFormatter
@@ -32,14 +32,14 @@ import io.reactivex.rxkotlin.Observables
 import io.reactivex.subjects.BehaviorSubject
 import java.util.Locale
 
-class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
+class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                             private val userProfile: UserProfile,
                             private val userSession: UserSession,
                             private val userStoresManager: UserStoresManager,
                             private val locale: Locale,
                             private val deliveryMethodsRepository: DeliveryMethodsRepository,
                             private val productCategoryRepository: ProductCategoryRepository,
-                            private val androidResources: AndroidResources) {
+                            private val androidResources: AndroidResources) : QuantityPickerViewModel(shoppingCart) {
 
     var listener: Listener? = null
     var uiCartBenefits: UiCartBenefits? = null
@@ -99,14 +99,6 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
             }
         }
         return null
-    }
-
-    fun deleteFromShoppingCart(product: Product) {
-        shoppingCart.delete(product)
-    }
-
-    fun addOrUpdateToShoppingCart(product: Product, quantity: Int) {
-        shoppingCart.addOrUpdate(product, quantity)
     }
 
     fun clearShoppingCart() {

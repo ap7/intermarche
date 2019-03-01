@@ -142,7 +142,6 @@ class EmailActivationActivity : BaseActivity(R.layout.activity_activation_email)
                                     progress.go(true)
                                     root.show(true)
                                     Timber.e(it.toString())
-                                    setSuccessScreen()
                                 }))
     }
 

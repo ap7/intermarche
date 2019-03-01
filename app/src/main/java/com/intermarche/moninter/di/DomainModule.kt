@@ -265,7 +265,7 @@ class DomainModule {
         return GetHomeGalleriesInteractor(shopRepository, storesManager)
     }
     @Provides
-     fun provideEmailActivationService(emailActivationRepository: EmailActivationRepository): NetworkEmailActivationService {
+     fun provideEmailActivationService(emailActivationRepository: EmailActivationRepository): EmailActivationService {
         return NetworkEmailActivationService(emailActivationRepository)
     }
 }

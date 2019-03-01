@@ -99,10 +99,11 @@ class OrderDetailsRecapView(override val view: View,
             if (item.canDisplayRelaunchOrder) {
                 if (isEcommerceAvailable) {
                     setOnClickListener { onRelaunchButtonClicked() }
-                    show()
                 } else {
                     isEnabled = false
+                    background.alpha = 70
                 }
+                show()
             } else {
                 go()
             }

@@ -31,7 +31,7 @@ class QuantityPickerViewModelTest {
         //When
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
         //Then
-        verify(shoppingCart).addOrUpdate(eq(product), eq(expectedQuantity))
+        verify(shoppingCart).addProductIntoCart(eq(product), eq(expectedQuantity), eq(true))
     }
 
     @Test
@@ -43,7 +43,7 @@ class QuantityPickerViewModelTest {
         //When
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
         //Then
-        verify(shoppingCart).addOrUpdate(eq(product), eq(expectedQuantity))
+        verify(shoppingCart).addProductIntoCart(eq(product), eq(expectedQuantity), eq(true))
 
     }
 

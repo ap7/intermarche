@@ -10,7 +10,6 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.isEqualTo
 import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
-import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
@@ -100,10 +99,6 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
             }
         }
         return null
-    }
-
-    fun deleteFromShoppingCart(product: Product) {
-        shoppingCart.delete(product)
     }
 
     fun clearShoppingCart() {

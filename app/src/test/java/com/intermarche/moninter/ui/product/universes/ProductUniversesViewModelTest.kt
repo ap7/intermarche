@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.product.universes
 
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.cart.add
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.store.shop.HomeShop
@@ -51,12 +50,12 @@ class ProductUniversesViewModelTest {
     @Test
     fun should_observe_universes() {
         // Given
-        val observable = PublishSubject.create<Triple<HomeShop?, List<ProductCategory>,Boolean>>()
+        val observable = PublishSubject.create<Triple<HomeShop?, List<ProductCategory>, Boolean>>()
         given(useCase.execute(any())).willReturn(observable)
         given(storesManager.getStoreOrError()).willReturn(Single.just(storeData.domain.store.copy(eCommerceServices = listOf(mock()))))
         val observer = viewModel.observeCategories().test()
         // When
-       observable.onNext(Triple(null, listOf(category),false))
+        observable.onNext(Triple(null, listOf(category), false))
 
         // Then
         observer.assertNoErrors()

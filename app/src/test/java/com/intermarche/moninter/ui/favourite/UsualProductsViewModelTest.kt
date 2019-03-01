@@ -244,7 +244,7 @@ class UsualProductsViewModelTest {
         viewModel.updateItemQuantity(product, 2)
 
         //then
-        verify(shoppingCart).addOrUpdate(eq(product), eq(2))
+        verify(shoppingCart).addProductIntoCart(eq(product), eq(2), eq(true))
     }
 
     @Test

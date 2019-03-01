@@ -162,7 +162,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
 
     override fun delete(ean13: String) {
         cart[ean13]?.let {
-            addProductToCart(it.product, 0, it.acceptsSubstitution)
+            addProductToCart(it.product, -it.quantityIncrementCount, it.acceptsSubstitution)
         }
     }
 

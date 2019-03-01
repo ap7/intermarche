@@ -159,6 +159,7 @@ class PaymentViewModelTest {
 
         //Then
         assertThat(isValid).isTrue()
-        verify(checkoutViewModel).totalOrderPaid = 104.0
+        verify(checkoutViewModel).paymentDetailsViewModel = paymentDetailsViewModel
+
     }
 }

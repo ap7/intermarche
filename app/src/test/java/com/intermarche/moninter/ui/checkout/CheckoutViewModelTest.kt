@@ -28,16 +28,19 @@ import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.StoreRepository
+import com.intermarche.moninter.domain.store.delivery.Amount
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.delivery.Fee
+import com.intermarche.moninter.domain.store.delivery.Fee.Type.DELIVERY
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.account.Data.store
+import com.intermarche.moninter.ui.checkout.payment.PaymentDetailsViewModel
 import com.intermarche.moninter.ui.checkout.shipping.Data.address
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
@@ -90,16 +93,26 @@ class CheckoutViewModelTest {
     private val itemsWithoutCumbersome = productData.domain.itemsWithoutCumbersome
 
     private val deliveryMethodsData = DeliveryMethodsData().domain
-    @Mock private lateinit var shoppingCartSummary: ShoppingCartSummary
-    @Mock private lateinit var shoppingCart: ShoppingCart
-    @Mock private lateinit var placeOrderService: PlaceOrderService
-    @Mock private lateinit var userProfile: UserProfile
-    @Mock private lateinit var userAccount: Account
-    @Mock private lateinit var couponRepository: CouponRepository
-    @Mock private lateinit var upsertShippingAddressInteractor: UpsertShippingAddressInteractor
-    @Mock private lateinit var orderAnimationInteractor: GetOrderRecapAnimationsInteractor
-    @Mock private lateinit var storeRepository: StoreRepository
-    @Mock private lateinit var storesManager: UserStoresManager
+    @Mock
+    private lateinit var shoppingCartSummary: ShoppingCartSummary
+    @Mock
+    private lateinit var shoppingCart: ShoppingCart
+    @Mock
+    private lateinit var placeOrderService: PlaceOrderService
+    @Mock
+    private lateinit var userProfile: UserProfile
+    @Mock
+    private lateinit var userAccount: Account
+    @Mock
+    private lateinit var couponRepository: CouponRepository
+    @Mock
+    private lateinit var upsertShippingAddressInteractor: UpsertShippingAddressInteractor
+    @Mock
+    private lateinit var orderAnimationInteractor: GetOrderRecapAnimationsInteractor
+    @Mock
+    private lateinit var storeRepository: StoreRepository
+    @Mock
+    private lateinit var storesManager: UserStoresManager
 
     private val stringResource = AndroidResources(RuntimeEnvironment.application)
     private val franceCountry = Account.Country("FRA", "France")
@@ -474,6 +487,7 @@ class CheckoutViewModelTest {
         val shoppingCartSummary = ShoppingCartSummary(45.0, 14)
         val viewModel = checkoutViewModel(shoppingCartSummary = shoppingCartSummary)
 
+
         //Slot
         viewModel.form.pickedSlot = TimeSlotInfo(method = DRIVE,
                                                  timeSlot = deliveryMethodsData.slot11.copy(
@@ -486,6 +500,8 @@ class CheckoutViewModelTest {
                                                  fees = listOf())
 
         //Payment
+        val paymentDetailsViewModel = PaymentDetailsViewModel(cartPrice = shoppingCartSummary.price, fees = listOf(Fee(DELIVERY, Amount(9.0, false))), cashbackValue = 2.0, couponValue = 3.0, discountValue = 2.0)
+        viewModel.paymentDetailsViewModel = paymentDetailsViewModel
         viewModel.form.paymentMethod = UiPaymentOption(label = "Paiement à la borne",
                                                        value = deliveryMethodsData.payment.copy(type = PaymentOption.Type.TERMINAL))
         viewModel.form.pickedDeliveryMethod = deliveryMethodsData.drive24Option
@@ -497,7 +513,7 @@ class CheckoutViewModelTest {
                 .assertValueCount(1)
                 .check(0) {
                     assertThat(it.orderNumber).isEqualTo("N°123")
-                    assertThat(it.totalPayableLabel).isEqualTo("45,00 €")
+                    assertThat(it.totalPayableLabel.contains("49,00 €")).isTrue()
                     assertThat(it.cartItemCountLabel).isEqualTo("14 produits")
                     assertThat(it.slotLabel).isEqualTo("Jeudi 18/01 à 11:00")
                     assertThat(it.accessModeLabel).isEqualTo("Drive")

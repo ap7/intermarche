@@ -2,6 +2,7 @@ package com.intermarche.moninter.di
 
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.system.LinkDispatcherActivity
+import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyAuthenticationActivity
@@ -142,6 +143,6 @@ interface AppComponent {
     fun inject(fragment: ProspectusFiltersFragment)
     fun inject(fragment: ProspectusSubFiltersFragment)
     fun inject(activity: GalleriesActivity)
-
+    fun inject(activity: EmailActivationActivity)
     fun inject(appInitializer: MonInterApplication.AppInitializer)
 }

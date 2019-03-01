@@ -8,11 +8,13 @@ import com.intermarche.moninter.utils.intentFor
 class SignUpCredentialsActivity : SignUpCredentialsBaseActivity() {
 
     companion object {
-        fun createIntent(source: Context,
+         fun createIntent(source: Context,
                          isFirstStartup: Boolean = false) = source.intentFor<SignUpCredentialsActivity>().apply {
             putExtra(ARG_IS_FIRST_STARTUP, isFirstStartup)
         }
     }
 
-    override val onValidationCallback = { goTo(SignUpTypeActivity.createIntent(this)) }
+
+
+    override val onValidationCallback = { goTo(SignUpTypeActivity.createIntent(this), REQUEST_SIGN_IN_TYPE) }
 }

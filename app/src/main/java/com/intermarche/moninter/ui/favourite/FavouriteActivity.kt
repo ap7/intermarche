@@ -44,8 +44,10 @@ class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FA
                 .apply { addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT) }
     }
 
-    @Inject lateinit var vmFactory: UsualProductsViewModelFactory
-    @Inject override lateinit var tagManager: TagManager
+    @Inject
+    lateinit var vmFactory: UsualProductsViewModelFactory
+    @Inject
+    override lateinit var tagManager: TagManager
 
     lateinit var viewModel: UsualProductsViewModel
     private val bindings by bind<FavouriteActivityBinding>(R.id.usual_products)

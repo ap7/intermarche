@@ -1212,5 +1212,13 @@
     <string name="prospectus_filters_universes">Rayons</string>
     <string name="prospectus_filter_cta">Filtrer</string>
 
+    <!--email-activation-->
+    <string name="email_activation_activity_lablel_step_1">Félicitation !</string>
+    <string name="email_activation_activity_lablel_step_2">C’est tout bon !</string>
+    <string name="go_to_mail_button_label">Accéder à ma boite mail</string>
+    <string name="email_activation_header_sucess">Votre email a été vérifié et votre compte a été activé.</string>
+    <string name="email_activation_body_sucess">Votre compte est bien activé. Profitez de votre application Intermarché en vous connectant avec vos identifiants tout juste créés.</string>
+    <string name="email_acitvation_siginup">Me connecter</string>
+
 
 </resources>

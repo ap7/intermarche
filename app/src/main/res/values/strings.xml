@@ -119,7 +119,7 @@
     <string name="full_form_optin_body">Recevoir les communications de la part d\'Intermarché et de ses filiales (Netto, Bricomarché, Roady, etc.)</string>
     <string name="full_form_optin_email">Par email\u00a0:</string>
     <string name="full_form_optin_mail">Par courrier\u00a0:</string>
-    <string name="full_form_optin_share_details">Accepter que mes coordonnées soient transmises à des partenaires du Groupement des Mousquetaires pour bénéficier de promotions.</string>
+    <string name="full_form_optin_share_details">Accepter que mes coordonnées soient transmises à des partenaires du Groupement des Mousquetaires pour bénéficier de promotions.*</string>
     <string name="full_form_optin_sms">Par SMS\u00a0:</string>
     <string name="full_form_optin_spinner_hint">Sélectionner</string>
     <string name="full_form_optin_title">Recevoir les promotions et actualités</string>
@@ -641,7 +641,7 @@
     <string name="signup_pro_optin_body">Accepter de recevoir les communications de la part d\’Intermarché et de ses filiales (Netto, Bricomarché, Roady, etc.)</string>
     <string name="signup_pro_optin_email">Par email\u00a0:</string>
     <string name="signup_pro_optin_mail">Par courrier\u00a0:</string>
-    <string name="signup_pro_optin_share_details">Accepter que mes coordonnées soient transmises à des partenaires du Groupement des Mousquetaires pour bénéficier de promotions.</string>
+    <string name="signup_pro_optin_share_details">Accepter que mes coordonnées soient transmises à des partenaires du Groupement des Mousquetaires pour bénéficier de promotions.*</string>
     <string name="signup_pro_optin_sms">Par SMS\u00a0:</string>
     <string name="signup_pro_optin_title">Recevoir les promotions et actualités</string>
     <string name="signup_pro_title">Créer mon compte</string>

@@ -94,6 +94,7 @@
                 android:layout_marginTop="33dp"
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
+                android:layout_marginBottom="@dimen/value_2dp"
                 app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                 app:isRequired="true">
 

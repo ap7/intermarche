@@ -55,10 +55,10 @@ class ShoppingCartTest {
         val product = defaultProduct
 
         //When
-        localShoppingCart.addOrUpdate(product, 1)
+        localShoppingCart.addProductIntoCart(product, 1, true)
 
         //Then
-        verify(cartRepository).addOrUpdate(eq(product), eq(1), any())
+        verify(cartRepository).addProductToCart(eq(product), eq(1), any())
         verify(syncer).notifyChange()
     }
 
@@ -68,10 +68,10 @@ class ShoppingCartTest {
         val product = defaultProduct
 
         //When
-        localShoppingCart.addOrUpdate(product, 3)
+        localShoppingCart.addProductIntoCart(product, 3, true)
 
         //Then
-        verify(cartRepository).addOrUpdate(eq(product), eq(3), any())
+        verify(cartRepository).addProductToCart(eq(product), eq(3), any())
         verify(syncer).notifyChange()
     }
 
@@ -126,8 +126,8 @@ class ShoppingCartTest {
         localShoppingCart.updateSubstitutionStatus(listOf(product1.ean13 to false, product2.ean13 to true))
 
         //Then
-        verify(cartRepository).addOrUpdate(eq(product1), eq(3), eq(false))
-        verify(cartRepository).addOrUpdate(eq(product2), eq(3), eq(true))
+        verify(cartRepository).addProductToCart(eq(product1), eq(3), eq(false))
+        verify(cartRepository).addProductToCart(eq(product2), eq(3), eq(true))
 
         verify(syncer, once()).notifyChange()
     }

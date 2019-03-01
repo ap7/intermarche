@@ -114,7 +114,7 @@ allprojects {
                 username nexusUsername // Set it inside local.properties -> itm.nexus.username
                 password nexusPassword // Set it inside local.properties -> itm.nexus.password
             }
-            url 'https://registry-red.mousquetaires.com.pfex.digitas.fr/repository/red-releases'
+            url 'https://registry-red.mousquetaires.com/repository/red-releases'
         }
         maven {
             url "https://dl.bintray.com/atinternet/maven/"

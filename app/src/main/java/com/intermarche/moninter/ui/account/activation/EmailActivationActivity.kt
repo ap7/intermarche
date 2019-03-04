@@ -54,7 +54,7 @@ class EmailActivationActivity : BaseActivity(R.layout.activity_activation_email)
             }
 
             is SecondStep -> {
-                lunchActivation()
+                launchActivation()
             }
             is ErrorCase -> {
                 image.setImageResource(R.drawable.img_error_email)
@@ -124,10 +124,10 @@ class EmailActivationActivity : BaseActivity(R.layout.activity_activation_email)
     }
 
     private val retryActivation = {
-        lunchActivation()
+        launchActivation()
     }
 
-    private fun lunchActivation() {
+    private fun launchActivation() {
         progress.show()
         root.go()
         compositeDisposable.add(

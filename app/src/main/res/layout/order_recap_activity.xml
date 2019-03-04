@@ -356,7 +356,6 @@
                             style="@style/AppTheme.Cart.Benefit.Recap"
                             android:layout_marginTop="8dp"
                             android:background="@drawable/bg_shopping_cart_benefit_recap"
-                            android:elevation="@dimen/value_2dp"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toStartOf="@+id/cart_benefit_discount"
                             app:layout_constraintStart_toStartOf="parent"
@@ -364,8 +363,7 @@
 
                             <TextView
                                 android:id="@+id/cart_benefit_loyalty_card_price"
-                                style="@style/AppTheme.Cart.Benefit.Price.Loyalty"
-                                />
+                                style="@style/LoyaltyRecap"/>
 
                             <TextView
                                 style="@style/AppTheme.Cart.Benefit.Recap.Text"

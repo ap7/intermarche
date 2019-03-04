@@ -5,11 +5,9 @@ import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.product.addPage
 import com.intermarche.moninter.core.product.applySelections
 import com.intermarche.moninter.core.product.toSelectedFilters
-import com.intermarche.moninter.core.update
 import com.intermarche.moninter.domain.NetworkInfo
 import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
@@ -20,6 +18,7 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.mapStateWithRetry
+import com.intermarche.moninter.ui.shared.dialog.QuantityPickerViewModel
 import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.shared.views.product.combineWithShoppingCart
@@ -34,11 +33,11 @@ import java.util.Locale
 
 class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
                       private val productSearchRepository: ProductSearchRepository,
-                      private val shoppingCart: ShoppingCart,
+                      override val shoppingCart: ShoppingCart,
                       private val storesManager: UserStoresManager,
                       private val locale: Locale,
                       private val resources: AndroidResources,
-                      private val exceptionReporter: ExceptionReporter) {
+                      private val exceptionReporter: ExceptionReporter) : QuantityPickerViewModel(shoppingCart) {
 
     /**
      * Observe the product list for the given category. Resilient to subscribe/unsubscribe, will
@@ -111,8 +110,6 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
                                                                               page = 1))
 
     fun getShoppingCartItem(ean13: String): ShoppingCart.Item? = shoppingCart[ean13]
-
-    fun addOrUpdateShoppingCart(product: Product, newQuantity: Int): Unit = shoppingCart.update(product, newQuantity)
 
     fun observeShoppingCart() = observeShoppingCartForToolbar(storesManager, shoppingCart)
 

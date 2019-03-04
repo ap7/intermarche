@@ -59,7 +59,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
 
     fun clear() {
         shoppingCartRepository.clearBasket()
-        syncer.notifyChange()
+        syncCart()
     }
 
     private fun filterItems(includeNoStock: Boolean) = shoppingCartRepository
@@ -76,16 +76,16 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                     .distinctUntilChanged()
                     .subscribeOn(ItmSchedulers.computation())
 
-    fun addOrUpdate(product: Product, units: Int): Item {
-        val substitutable = product.isSubstitutable // TODO update rule
-        val item = shoppingCartRepository.addOrUpdate(product, units, substitutable)//TODO Units
-        syncer.notifyChange()
-        return item
+    fun addProductIntoCart(product: Product, units: Int, withSync: Boolean) {
+        shoppingCartRepository.addProductToCart(product, units, product.isSubstitutable)
+        if (withSync) {
+            syncCart()
+        }
     }
 
     fun delete(product: Product) {
         shoppingCartRepository.delete(product.ean13)
-        syncer.notifyChange()
+        syncCart()
     }
 
     fun delete(products: List<Product>) {
@@ -95,9 +95,13 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
     fun updateSubstitutionStatus(productsIdToSubstitutionStatus: List<Pair<String, Boolean>>) {
         productsIdToSubstitutionStatus.forEach {
             shoppingCartRepository[it.first]?.let { item ->
-                shoppingCartRepository.addOrUpdate(item.product, item.quantityIncrementCount, it.second)
+                shoppingCartRepository.addProductToCart(item.product, item.quantityIncrementCount, it.second)
             }
         }
+        syncCart()
+    }
+
+    fun syncCart() {
         syncer.notifyChange()
     }
 
@@ -138,12 +142,6 @@ private fun Collection<Item>.containsSnapshot(snapshotQuantitiesPerEans: Map<Str
     return snapshotQuantitiesPerEans.all { (key, value) ->
         itemsInBasket[key]?.let { it >= value } ?: false
     }
-}
-
-//FIXME
-fun ShoppingCart.add(product: Product): Item {
-    val existingUnits = get(product.ean13)?.quantityIncrementCount ?: 0
-    return addOrUpdate(product, existingUnits + 1)
 }
 
 //FIXME

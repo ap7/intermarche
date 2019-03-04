@@ -1,10 +1,10 @@
 package com.intermarche.moninter.ui.order
 
-import androidx.constraintlayout.widget.Group
 import android.view.View
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.constraintlayout.widget.Group
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.ui.shared.views.BarcodeView
@@ -16,9 +16,12 @@ import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.tint
 
 class OrderDetailsRecapView(override val view: View,
+                            private val isEcommerceAvailable: Boolean,
                             private val onCancelOrderClicked: (orderNumber: String) -> Unit,
                             private val onAddReminderClicked: (order: OrderPlaced) -> Unit,
-                            private val onDownloadInvoiceClicked: (invoiceUrl: String) -> Unit) : ViewHolderDelegate<UiOrderDetailsRecap> {
+                            private val onDownloadInvoiceClicked: (invoiceUrl: String) -> Unit,
+                            private val onRelaunchButtonClicked: () -> Unit) : ViewHolderDelegate<UiOrderDetailsRecap> {
+
     private val statusView = view.findViewById<TextView>(R.id.order_detail_status)
     private val pickupDateTimeView = view.findViewById<TextView>(R.id.order_detail_slot)
     private val accessModeImageView = view.findViewById<ImageView>(R.id.order_detail_access_mode_img)
@@ -36,6 +39,7 @@ class OrderDetailsRecapView(override val view: View,
     private val barcodeGroup = view.findViewById<Group>(R.id.order_detail_barcode_group)
     private val barcodeView = view.findViewById<BarcodeView>(R.id.order_detail_barcode)
     private val codeView = view.findViewById<TextView>(R.id.order_detail_code)
+    private val relaunchOrderButton = view.findViewById<Button>(R.id.order_details_relaunch_order)
 
     override fun bindItem(item: UiOrderDetailsRecap) {
         pickupDateTimeView.text = item.pickUpDateTime
@@ -81,8 +85,24 @@ class OrderDetailsRecapView(override val view: View,
         }
 
         downloadInvoiceButton.apply {
-            if (item.canDisplayInvoice) {
-                setOnClickListener { (onDownloadInvoiceClicked(item.invoiceUrl!!)) }
+            //            if (item.canDisplayInvoice) {
+//                setOnClickListener { (onDownloadInvoiceClicked(item.invoiceUrl!!)) }
+//                show()
+//            } else {
+//                go()
+//            }
+            //Hide the invoice button momentarily till we reactivate the feature.
+            go()
+        }
+
+        relaunchOrderButton.apply {
+            if (item.canDisplayRelaunchOrder) {
+                if (isEcommerceAvailable) {
+                    setOnClickListener { onRelaunchButtonClicked() }
+                } else {
+                    isEnabled = false
+                    background.alpha = 70
+                }
                 show()
             } else {
                 go()

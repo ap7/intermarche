@@ -119,7 +119,7 @@
     <string name="full_form_optin_body">Recevoir les communications de la part d\'Intermarché et de ses filiales (Netto, Bricomarché, Roady, etc.)</string>
     <string name="full_form_optin_email">Par email\u00a0:</string>
     <string name="full_form_optin_mail">Par courrier\u00a0:</string>
-    <string name="full_form_optin_share_details">Accepter que mes coordonnées soient transmises à des partenaires du Groupement des Mousquetaires pour bénéficier de promotions.</string>
+    <string name="full_form_optin_share_details">Accepter que mes coordonnées soient transmises à des partenaires du Groupement des Mousquetaires pour bénéficier de promotions.*</string>
     <string name="full_form_optin_sms">Par SMS\u00a0:</string>
     <string name="full_form_optin_spinner_hint">Sélectionner</string>
     <string name="full_form_optin_title">Recevoir les promotions et actualités</string>
@@ -391,6 +391,14 @@
     <string name="order_reminder_event_title">Commande Drive Intermarché</string>
     <string name="order_display_invoice">Voir la facture</string>
 
+	<!-- Relaunch order -->
+	<string name="order_relaunch_order">Repasser cette commande</string>
+	<string name="order_relaunch_product_alert_message"><![CDATA[<font face="Open Sans"><b>%1$s produits disponibles sur %2$s</b><br/><b>pour un total de %3$s €</b><br/><br/>Les quantités sont identiques à celles de votre commande initiale, dans la limite des stocks disponibles. Souhaitez-vous continuer ?</font>]]></string>
+	<string name="order_relaunch_poduct_successfully_added">Super ! Les produits ont été ajoutés à votre panier.</string>
+	<string name="order_relaunch_poduct_add_all">Tout ajouter</string>
+	<string name="order_relaunch_poduct_not_available_message">Text</string>
+    <string name="order_relaunch_poduct_not_available_title">Title</string>
+
     <!-- Orders history -->
     <string name="order_details_activity_title">Commande du %s</string>
     <string name="order_details_barcode_caption"><b>Astuce</b> : Pour afficher votre code-barres lors de votre retrait, basculez votre mobile.</string>
@@ -400,6 +408,7 @@
     <string name="order_details_cancellation_failed">Nous n\'avons pas pu annuler votre commande</string>
     <string name="order_details_non_cancelable_msg">Nous sommes déjà en train de préparer votre commande. Vous ne pouvez plus l\'annuler.</string>
     <string name="order_details_non_cancelable_title">@string/reminder</string>
+	<string name="order_details_see_cart">Voir mon panier</string>
 
     <!-- Order Placement -->
     <string name="order_recap_title">Félicitations\u00a0!</string>
@@ -641,7 +650,7 @@
     <string name="signup_pro_optin_body">Accepter de recevoir les communications de la part d\’Intermarché et de ses filiales (Netto, Bricomarché, Roady, etc.)</string>
     <string name="signup_pro_optin_email">Par email\u00a0:</string>
     <string name="signup_pro_optin_mail">Par courrier\u00a0:</string>
-    <string name="signup_pro_optin_share_details">Accepter que mes coordonnées soient transmises à des partenaires du Groupement des Mousquetaires pour bénéficier de promotions.</string>
+    <string name="signup_pro_optin_share_details">Accepter que mes coordonnées soient transmises à des partenaires du Groupement des Mousquetaires pour bénéficier de promotions.*</string>
     <string name="signup_pro_optin_sms">Par SMS\u00a0:</string>
     <string name="signup_pro_optin_title">Recevoir les promotions et actualités</string>
     <string name="signup_pro_title">Créer mon compte</string>

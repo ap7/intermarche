@@ -62,8 +62,10 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
         }
     }
 
-    @Inject override lateinit var tagManager: TagManager
-    @Inject lateinit var viewModel: ShopViewModel
+    @Inject
+    override lateinit var tagManager: TagManager
+    @Inject
+    lateinit var viewModel: ShopViewModel
     private val binding by bind<ProductShopActivityBinding>(R.id.product_shop_activity)
     private val viewManager by unsafeLazy { ShopViewManager(rootView, supportFragmentManager, tagManager) }
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
@@ -199,7 +201,7 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
     /* ***************** */
 
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
-        viewModel.addOrUpdateShoppingCart(product, newQuantity)
+        viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
     }
 
     override fun showQuantityPicker(product: Product) {

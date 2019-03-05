@@ -36,7 +36,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
 
     companion object {
         private const val DELETE_REQUEST_CODE = 1
-        private const val REQUEST_SIGN_IN =2
+        private const val REQUEST_SIGN_IN = 2
         fun createIntent(source: Context) = source.intentFor<LoyaltyActivity>()
     }
 
@@ -44,14 +44,10 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
     // Fields
     //================================================
 
-    @Inject
-    override lateinit var tagManager: TagManager
-    @Inject
-    lateinit var viewModelFactory: LoyaltyViewModelFactory
-    @Inject
-    lateinit var userSession: UserSession
-    @Inject
-    lateinit var urlEnvConfig: UrlEnvConfig
+    @Inject override lateinit var tagManager: TagManager
+    @Inject lateinit var viewModelFactory: LoyaltyViewModelFactory
+    @Inject lateinit var userSession: UserSession
+    @Inject lateinit var urlEnvConfig: UrlEnvConfig
 
     private lateinit var viewModel: LoyaltyViewModel
     private val bindings by bind<LoyaltyActivityBinding>(R.id.loyalty_layout)
@@ -67,7 +63,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         if (requestCode == DELETE_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
             viewModel.refreshData(force = true)
         }
-        if (requestCode==REQUEST_SIGN_IN){
+        if (requestCode == REQUEST_SIGN_IN) {
             forkWhenNotAuthenticated()
         }
     }
@@ -92,7 +88,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
     private fun forkWhenNotAuthenticated(): Boolean {
         if (!userSession.isSignedIn()) {
             // Route to authentication activity when no account exists
-            startActivityForResult(LoyaltyAuthenticationActivity.createIntent(this),REQUEST_SIGN_IN)
+            startActivityForResult(LoyaltyAuthenticationActivity.createIntent(this), REQUEST_SIGN_IN)
             return true
         }
         return false

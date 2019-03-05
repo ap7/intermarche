@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.account.activation
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import android.view.View.OnClickListener
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
@@ -20,12 +21,13 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.launchSignInFragment
 import com.intermarche.moninter.utils.show
 import io.reactivex.disposables.CompositeDisposable
-import kotlinx.android.synthetic.main.activity_activation_email.*
+import io.reactivex.rxkotlin.plusAssign
+import kotlinx.android.synthetic.main.email_activation_activity.*
 import timber.log.Timber
 import javax.inject.Inject
 import kotlin.properties.Delegates
 
-class EmailActivationActivity : BaseActivity(R.layout.activity_activation_email), SignInDialog.Callbacks {
+class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity), SignInDialog.Callbacks {
 
     companion object {
         const val EMAIL_EXTRAT = "email"
@@ -47,9 +49,9 @@ class EmailActivationActivity : BaseActivity(R.layout.activity_activation_email)
                 image.setImageResource(R.drawable.img_mail_step_1)
                 header.setText(R.string.signup_success_header)
                 body.text = getString(R.string.signup_success_body, email)
-                principal_action.setText(R.string.go_to_mail_button_label)
-                principal_action.setOnClickListener {
-                    showEmailClients()
+                with(principal_action) {
+                    setText(R.string.go_to_mail_button_label)
+                    setOnClickListener(showEmailClients)
                 }
             }
 
@@ -61,9 +63,9 @@ class EmailActivationActivity : BaseActivity(R.layout.activity_activation_email)
                 setTitle(R.string.email_activation_activity_lablel_error)
                 header.text = getString(R.string.error_ws)
                 body.text = ""
-                principal_action.setText(R.string.email_error_rety)
-                principal_action.setOnClickListener {
-                    retryActivation()
+                with(principal_action) {
+                    setText(R.string.email_error_rety)
+                    setOnClickListener(retryActivation)
                 }
             }
 
@@ -114,35 +116,34 @@ class EmailActivationActivity : BaseActivity(R.layout.activity_activation_email)
         }
     }
 
-    private val connectAction = {
+    private val connectAction = OnClickListener {
         launchSignInFragment()
     }
-    private val showEmailClients = {
+    private val showEmailClients = OnClickListener {
         val intent = Intent(Intent.ACTION_MAIN)
         intent.addCategory(Intent.CATEGORY_APP_EMAIL)
         startActivity(Intent.createChooser(intent, getString(string.chose_email_client)))
     }
 
-    private val retryActivation = {
+    private val retryActivation = OnClickListener {
         launchActivation()
     }
+
 
     private fun launchActivation() {
         progress.show()
         root.go()
-        compositeDisposable.add(
-                viewModel.activateEmail(token)
-                        .subscribe(
-                                {
-                                    setSuccessScreen()
-                                    root.show(true)
-                                    progress.go(true)
-                                }, {
-                                    step = ErrorCase
-                                    progress.go(true)
-                                    root.show(true)
-                                    Timber.e(it.toString())
-                                }))
+        compositeDisposable += viewModel.activateEmail(token)
+                .subscribe(
+                        {
+                            setSuccessScreen()
+                            root.show(true)
+                            progress.go(true)
+                        }, {
+                            step = ErrorCase
+                            progress.go(true)
+                            root.show(true)
+                        })
     }
 
     private fun setSuccessScreen() {
@@ -150,9 +151,9 @@ class EmailActivationActivity : BaseActivity(R.layout.activity_activation_email)
         image.setImageResource(R.drawable.img_mail_step_2)
         header.setText(R.string.email_activation_header_sucess)
         body.text = getString(R.string.email_activation_body_sucess)
-        principal_action.setText(R.string.email_acitvation_siginup)
-        principal_action.setOnClickListener {
-            connectAction()
+        with(principal_action) {
+            setText(R.string.email_acitvation_siginup)
+            setOnClickListener(connectAction)
         }
     }
 

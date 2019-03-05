@@ -37,7 +37,7 @@
             android:layout_marginBottom="@dimen/value_16dp"
             android:layout_marginEnd="@dimen/value_40dp"
             android:layout_marginStart="@dimen/value_40dp"
-            android:layout_marginTop="@dimen/value_16dp"
+            android:layout_marginTop="@dimen/value_32dp"
             android:text="@string/email_activation_header_sucess"/>
 
         <TextView
@@ -48,8 +48,7 @@
             android:layout_marginBottom="@dimen/value_40dp"
             android:layout_marginEnd="@dimen/value_32dp"
             android:layout_marginStart="@dimen/value_32dp"
-            android:layout_marginTop="@dimen/value_8dp"
-            android:textAlignment="center"/>
+            android:layout_marginTop="@dimen/value_8dp"/>
 
 
         <Button
@@ -71,7 +70,7 @@
             android:layout_centerHorizontal="true"
             android:layout_marginBottom="@dimen/value_32dp"
             android:layout_marginTop="@dimen/value_16dp"
-            android:text="Plus Tard"/>
+            android:text="@string/dissmis"/>
 
     </RelativeLayout>
 

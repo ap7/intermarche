@@ -1231,6 +1231,7 @@
     <string name="email_acitvation_siginup">Me connecter</string>
     <string name="email_error_rety">Réesayer</string>
     <string name="chose_email_client">Choisir un client mail</string>
+    <string name="dissmis">Plus Tard</string>
 
 
 </resources>

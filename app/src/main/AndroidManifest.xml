@@ -161,6 +161,7 @@
             android:windowSoftInputMode="adjustPan"/>
         <activity
             android:name=".ui.checkout.OrderRecapActivity"
+            android:label="@string/order_recap_title"
             android:theme="@style/AppTheme.Modal"/>
         <activity
             android:name=".ui.checkout.shipping.SelectShippingAddressActivity"
@@ -308,6 +309,22 @@
                 <data android:pathPattern="/prospectus/.*"/>
             </intent-filter>
         </activity>
+        <activity
+            android:name=".ui.account.activation.EmailActivationActivity"
+            android:label="@string/email_activation_activity_lablel_step_1"
+            android:launchMode="singleTask">
+            <intent-filter android:label="Email Activation">
+                <action android:name="android.intent.action.VIEW"/>
+
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+
+                <data android:host="intermarche.com"
+                      android:pathPrefix="/activationcompte"
+                      android:scheme="monintermarche"/>
+            </intent-filter>
+        </activity>
+
         <activity
             android:name=".ui.account.management.discount.AccountDiscountsActivity"
             android:label="@string/account_discounts_title"/>

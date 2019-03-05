@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.product.families.view
 
 import android.app.Activity
 import android.os.Bundle
-import android.os.PersistableBundle
 import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagError
@@ -52,8 +51,10 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
         }
     }
 
-    @Inject override lateinit var tagManager: TagManager
-    @Inject lateinit var viewModel: ProductFamiliesViewModel
+    @Inject
+    override lateinit var tagManager: TagManager
+    @Inject
+    lateinit var viewModel: ProductFamiliesViewModel
 
     private val viewManager by unsafeLazy { ProductFamiliesViewManager(rootView, supportFragmentManager, tagManager, shelf, universe) }
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
@@ -103,8 +104,7 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
                                if (categories.isNotEmpty()) {
                                    viewManager.setFamilies(categories)
                                    tagManager.sendFinishDisplayProductsByCategory()
-                               }
-                               else {
+                               } else {
                                    tagManager.sendErrorDisplayProductsByCategory(TagError.ERROR_NO_CATEGORY)
                                    //TODO empty state
                                }
@@ -145,7 +145,7 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
     /* ***************** */
 
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
-        viewModel.addOrUpdateShoppingCart(product, newQuantity)
+        viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
     }
 
     override fun showQuantityPicker(product: Product) {

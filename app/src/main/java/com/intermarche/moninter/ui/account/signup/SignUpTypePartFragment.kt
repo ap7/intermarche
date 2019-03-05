@@ -10,6 +10,7 @@ import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.FullFormLayoutBinding
+import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.signup.SignUpViewModel.Listener
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.displaySnackbar
@@ -27,7 +28,8 @@ class SignUpTypePartFragment : Fragment(), Listener {
     val activity: Activity
         get() = requireActivity()
 
-    @Inject lateinit var viewModel: SignUpViewModel
+    @Inject
+    lateinit var viewModel: SignUpViewModel
 
     private lateinit var binding: FullFormLayoutBinding
 
@@ -59,8 +61,9 @@ class SignUpTypePartFragment : Fragment(), Listener {
     }
 
     override fun onAccountCreated() {
-        activity.goTo(SignUpSuccessActivity.createIntent(activity, viewModel.form.email!!))
+        activity.goTo(EmailActivationActivity.createFirstStepIntent(activity, viewModel.form.email!!))
         activity.injector.releaseSignUpComponent()
+        activity.finish()
     }
 
     override fun onError(error: Throwable) {

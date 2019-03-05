@@ -52,8 +52,10 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
         }
     }
 
-    @Inject lateinit var tagManager: TagManager
-    @Inject lateinit var viewModel: ProductListViewModel
+    @Inject
+    lateinit var tagManager: TagManager
+    @Inject
+    lateinit var viewModel: ProductListViewModel
 
     private val disposables = CompositeDisposable()
 
@@ -145,7 +147,7 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
 
     override fun onShoppingCartClick(model: ProductCellLayout.Model) {
         dialog = requireActivity().addToShoppingCart(model.product) { quantity ->
-            viewModel.addOrUpdateShoppingCart(model.product, quantity)
+            viewModel.updateItemQuantity(model.product, quantity)
         }
         tagManager.sendAddToCartFromUniverses(product = model.product,
                                               familyName = family.name,

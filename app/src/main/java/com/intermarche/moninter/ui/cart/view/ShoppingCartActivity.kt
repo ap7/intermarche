@@ -324,21 +324,18 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
         tagManager.sendUsedQuantityPickerOnShoppingCart()
-        if (oldQuantity != 0 && newQuantity == 0) {
+        if (newQuantity == 0) {
             cancellableRemoveFromShoppingCart(product, oldQuantity)
-        } else {
-            viewModel.addOrUpdateToShoppingCart(product, newQuantity)
-        }
+        } else viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
     }
 
     private fun cancellableRemoveFromShoppingCart(product: Product, oldQuantity: Int) {
-        viewModel.deleteFromShoppingCart(product)
+        viewModel.updateItemQuantity(product, 0, oldQuantity)
         displaySnackbar(view = shopping_cart_snackbar_container,
                         messageResId = R.string.shopping_cart_cancel_deletion_message,
                         actionResId = R.string.shopping_cart_cancel_deletion_action,
                         duration = Snackbar.LENGTH_LONG) {
-            viewModel.addOrUpdateToShoppingCart(product, oldQuantity)
-
+            viewModel.updateItemQuantity(product, oldQuantity)
         }
     }
 

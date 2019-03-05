@@ -4,7 +4,6 @@ package com.intermarche.moninter.ui.account.loyalty
 import com.google.android.gms.vision.barcode.Barcode
 import com.google.common.truth.Truth
 import com.intermarche.moninter.data.IntermarcheUserProfile
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
@@ -47,13 +46,17 @@ class LoyaltyFlowViewModelTest {
 
     private val mockedAccountService = mock<AccountService>()
 
-    @Mock lateinit var localPreferences: LocalPreferences
+    @Mock
+    lateinit var localPreferences: LocalPreferences
 
-    @Mock private lateinit var onlinePreferences: OnlinePreferences
-    @Mock private lateinit var termsOfServiceApi: TermsOfServiceApi
-    @Mock private lateinit var urlEnvConfig: UrlEnvConfig
-    @Mock private lateinit var storesManager: UserStoresManager
-    @Mock private lateinit var tagManager: TagManager
+    @Mock
+    private lateinit var onlinePreferences: OnlinePreferences
+    @Mock
+    private lateinit var termsOfServiceApi: TermsOfServiceApi
+    @Mock
+    private lateinit var urlEnvConfig: UrlEnvConfig
+    @Mock
+    private lateinit var storesManager: UserStoresManager
     private lateinit var userProfile: UserProfile
     private val barcodeEmitter = PublishSubject.create<Barcode>()
 
@@ -233,7 +236,7 @@ class LoyaltyFlowViewModelTest {
 private fun FullFormModel.configure(loyaltyCardNumber: String? = "1234567890123456789",
                                     firstName: String? = "first name",
                                     lastName: String? = "last name",
-                                    birthDate: LocalDate? = LocalDate.of(11, 11,1970)) = let {
+                                    birthDate: LocalDate? = LocalDate.of(11, 11, 1970)) = let {
     this.loyaltyCardNumber = loyaltyCardNumber
     this.firstName = firstName
     this.lastName = lastName

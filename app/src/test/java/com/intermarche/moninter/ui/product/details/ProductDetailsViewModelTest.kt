@@ -33,9 +33,12 @@ import org.mockito.junit.MockitoJUnitRunner
 @RunWith(MockitoJUnitRunner::class)
 class ProductDetailsViewModelTest {
 
-    @Mock private lateinit var shoppingCart: ShoppingCart
-    @Mock private lateinit var productDetailsInteractor: GetProductDetailsInteractor
-    @Mock private lateinit var storesManager: UserStoresManager
+    @Mock
+    private lateinit var shoppingCart: ShoppingCart
+    @Mock
+    private lateinit var productDetailsInteractor: GetProductDetailsInteractor
+    @Mock
+    private lateinit var storesManager: UserStoresManager
 
     private val product = Data.Domain().product
     private val productDetails = Data.Domain().productDetails
@@ -126,7 +129,7 @@ class ProductDetailsViewModelTest {
         viewModel.addToCart()
 
         // Then
-        verify(shoppingCart).addOrUpdate(same(product), eq(1))
+        verify(shoppingCart).addProductIntoCart(same(product), eq(1), eq(true))
 
     }
 
@@ -159,31 +162,6 @@ class ProductDetailsViewModelTest {
         assertThat(viewModel.currentQuantity.get()).isNull()
 
     }
-
-    @Test
-    fun should_delete_item_from_cart_when_set_quantity_0() {
-        // Given
-        val viewModel = viewModel()
-
-        // When
-        viewModel.setQuantity(0)
-
-        // Then
-        verify(shoppingCart).delete(eq(product))
-    }
-
-    @Test
-    fun should_update_item_in_cart_when_set_quantity_X() {
-        // Given
-        val viewModel = viewModel()
-
-        // When
-        viewModel.setQuantity(12)
-
-        // Then
-        verify(shoppingCart).addOrUpdate(eq(product), eq(12))
-    }
-
 
     @Test
     fun should_fetch_a_productInfo_when_interactor_was_successful() {

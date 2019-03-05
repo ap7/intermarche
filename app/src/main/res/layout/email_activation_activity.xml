@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context="com.intermarche.moninter.ui.account.activation.EmailActivationActivity">
+
+    <RelativeLayout
+        android:id="@+id/root"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center"
+        android:orientation="vertical"
+        android:visibility="visible">
+
+        <include android:id="@+id/toolbar"
+                 layout="@layout/toolbar"/>
+
+
+        <ImageView
+            android:id="@+id/image"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/toolbar"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="@dimen/value_32dp"
+            android:src="@drawable/img_mail_step_1"/>
+
+        <TextView
+            android:id="@+id/header"
+            style="@style/AppTheme.TextAppearance.Title.H4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/image"
+            android:layout_marginBottom="@dimen/value_16dp"
+            android:layout_marginEnd="@dimen/value_40dp"
+            android:layout_marginStart="@dimen/value_40dp"
+            android:layout_marginTop="@dimen/value_32dp"
+            android:text="@string/email_activation_header_sucess"/>
+
+        <TextView
+            android:id="@+id/body"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/header"
+            android:layout_marginBottom="@dimen/value_40dp"
+            android:layout_marginEnd="@dimen/value_32dp"
+            android:layout_marginStart="@dimen/value_32dp"
+            android:layout_marginTop="@dimen/value_8dp"/>
+
+
+        <Button
+            android:id="@+id/principal_action"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_above="@+id/later"
+            android:layout_marginBottom="@dimen/value_16dp"
+            android:layout_marginEnd="@dimen/value_32dp"
+            android:layout_marginStart="@dimen/value_32dp"
+            android:text="@string/email_acitvation_siginup"/>
+
+        <Button
+            android:id="@+id/later"
+            style="@style/AppTheme.Button.Borderless"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:layout_centerHorizontal="true"
+            android:layout_marginBottom="@dimen/value_32dp"
+            android:layout_marginTop="@dimen/value_16dp"
+            android:text="@string/dissmis"/>
+
+    </RelativeLayout>
+
+    <ProgressBar
+        android:id="@+id/progress"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginBottom="8dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+
+
+</FrameLayout>

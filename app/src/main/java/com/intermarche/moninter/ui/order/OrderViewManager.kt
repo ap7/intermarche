@@ -1,9 +1,9 @@
 package com.intermarche.moninter.ui.order
 
+import android.text.Spannable
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import android.text.Spannable
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.decorateLabel
 import com.intermarche.moninter.core.decoratePrice
@@ -34,19 +34,21 @@ import java.util.Currency
 import java.util.Locale
 
 class OrderViewManager(private val view: RecyclerView,
+                       private val isEcommerceAvailable: Boolean,
                        onCancelOrderClicked: (orderNumber: String) -> Unit,
                        onAddReminderClicked: (order: OrderPlaced) -> Unit,
-                       onDisplayInvoiceClicked: (invoiceUrl: String) -> Unit
+                       onDisplayInvoiceClicked: (invoiceUrl: String) -> Unit,
+                       onRelaunchButtonClicked: () -> Unit
 ) {
 
     private val orderAdapter by unsafeLazy {
         ArrayAdapter<Item>(MixedDelegate(
                 Binder(R.id.type_order_details_recap_item,
-                       R.layout.order_details_list_recap_item,
-                       { view -> OrderDetailsRecapView(view, onCancelOrderClicked, onAddReminderClicked, onDisplayInvoiceClicked) }),
+                       R.layout.order_details_list_recap_item
+                ) { view -> OrderDetailsRecapView(view, isEcommerceAvailable, onCancelOrderClicked, onAddReminderClicked, onDisplayInvoiceClicked, onRelaunchButtonClicked) },
                 Binder(R.id.type_read_only_product_item,
-                       R.layout.product_list_item_read_only,
-                       { view -> ReadOnlyProductView(view) })
+                       R.layout.product_list_item_read_only
+                ) { view -> ReadOnlyProductView(view) }
         )).also { view.adapter = it }
     }
 
@@ -104,6 +106,7 @@ fun OrderPlaced.toUiOrderDetailsRecap(resources: AndroidResources,
                             canHaveEventReminder = canHaveReminder,
                             canDisplayInvoice = canDisplayInvoice,
                             canDisplayBarcode = canDisplayBarcode,
+                            canDisplayRelaunchOrder = canDisplayRelaunchOrder,
                             invoiceUrl = invoiceUrl)
 
 fun OrderPlaced.toProductList(locale: Locale = Locale.getDefault(),
@@ -133,6 +136,9 @@ internal val OrderPlaced.canHaveReminder: Boolean
 
 internal val OrderPlaced.canDisplayInvoice: Boolean
     get() = status == Status.DELIVERED && !invoiceUrl.isNullOrEmpty()
+
+internal val OrderPlaced.canDisplayRelaunchOrder: Boolean
+    get() = status in listOf(Status.DELIVERED, Status.DENIED, Status.CANCELED, Status.CONTACT_STORE)
 
 private val dateTimeFormatter = DateTimeFormatter.ofPattern("dd/MM 'à' HH:mm")
 internal fun OrderPlaced.toCreationDateTimeLabel(locale: Locale = Locale.getDefault()): String {

@@ -16,7 +16,6 @@ import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
-import com.intermarche.moninter.domain.cart.add
 import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
@@ -67,18 +66,12 @@ class ShoppingCartViewModelTest {
     private lateinit var userProfile: UserProfile
     private val locale = Locale.FRANCE
 
-    @Mock
-    private lateinit var sharedPreferencesStorage: PreferencesStorage
-    @Mock
-    private lateinit var userSession: UserSession
-    @Mock
-    private lateinit var appLifecycleSyncer: AppLifecycleSyncer
-    @Mock
-    private lateinit var universeRepository: ProductCategoryRepository
-    @Mock
-    private lateinit var storesManager: UserStoresManager
-    @Mock
-    private lateinit var deliveryMethodsRepository: DeliveryMethodsRepository
+    @Mock private lateinit var sharedPreferencesStorage: PreferencesStorage
+    @Mock private lateinit var userSession: UserSession
+    @Mock private lateinit var appLifecycleSyncer: AppLifecycleSyncer
+    @Mock private lateinit var universeRepository: ProductCategoryRepository
+    @Mock private lateinit var storesManager: UserStoresManager
+    @Mock private lateinit var deliveryMethodsRepository: DeliveryMethodsRepository
     private lateinit var resources: AndroidResources
 
     val productData = Data().domain
@@ -187,10 +180,10 @@ class ShoppingCartViewModelTest {
         shoppingCart.setupWith(product)
 
         //when
-        viewModel.addOrUpdateToShoppingCart(product, 2)
+        viewModel.updateItemQuantity(product, 2)
 
         //then
-        verify(shoppingCart).addOrUpdate(eq(product), eq(2))
+        verify(shoppingCart).addProductIntoCart(eq(product), eq(2), eq(true))
     }
 
     @Test
@@ -244,7 +237,7 @@ class ShoppingCartViewModelTest {
         given(deliveryMethodsRepository.getDeliveryMethods(any())).will {
             Single.create<DeliveryMethods> { emitter -> emitter.onSuccess(checkoutMethods) }
         }
-        shoppingCart.add(product(productPrice))
+        shoppingCart.addProductIntoCart(product(productPrice), 1, true)
         val observer = TestObserver<DeliveryMethods>()
         given(shoppingCart.observeItems()).willReturn(Observable.just(emptyList()))
 
@@ -267,7 +260,7 @@ class ShoppingCartViewModelTest {
         given(deliveryMethodsRepository.getDeliveryMethods(any())).will {
             Single.create<DeliveryMethods> { emitter -> emitter.onSuccess(checkoutMethods) }
         }
-        shoppingCart.add(product(productPrice))
+        shoppingCart.addProductIntoCart(product(productPrice), 1, true)
         given(shoppingCart.observeItems()).willReturn(Observable.just(emptyList()))
         val observer = TestObserver<DeliveryMethods>()
 
@@ -366,18 +359,15 @@ class ShoppingCartViewModelTest {
         val uiCart1 = uiCartItem.copy(id = "product1", cartItem = Item(product1,
                                                                        1,
                                                                        true,
-                                                                       true,
-                                                                       comment = ""))
+                                                                       true))
         val uiCart2 = uiCartItem.copy(id = "product2", cartItem = Item(product2,
                                                                        1,
                                                                        true,
-                                                                       true,
-                                                                       comment = ""))
+                                                                       true))
         val uiCart3 = uiCartItem.copy(id = "product3", cartItem = Item(product3,
                                                                        1,
                                                                        true,
-                                                                       true,
-                                                                       comment = ""))
+                                                                       true))
         shoppingCart.setupWith(product1, product2, product3)
         given(shoppingCart.totalPrice).willReturn(22.29)
         given(shoppingCart.countUnique).willReturn(3)
@@ -417,9 +407,8 @@ class ShoppingCartViewModelTest {
         // When
         viewModel.observeShoppingCart().test()
                 // Then
-                .assertValue { (uiCart, universes, acceptsSubstitution, benefits) ->
-                    uiCart.uiSubstitution == null
-                }
+                .assertValue {(uiCart, universes, acceptsSubstitution, benefits) ->
+                    uiCart.uiSubstitution == null }
     }
 
 
@@ -441,9 +430,8 @@ class ShoppingCartViewModelTest {
         // When
         viewModel.observeShoppingCart().test()
                 // Then
-                .assertValue { (uiCart, universes, acceptsSubstitution, benefits) ->
-                    uiCart.uiSubstitution != null
-                }
+                .assertValue {(uiCart, universes, acceptsSubstitution, benefits) ->
+                    uiCart.uiSubstitution != null }
     }
 
 
@@ -473,9 +461,8 @@ class ShoppingCartViewModelTest {
         viewModel.observeShoppingCart().test()
 
                 // Then
-                .assertValue { (uiCart, universes, acceptsSubstitution, benefits) ->
-                    uiCart.uiSubstitution == expected.first.uiSubstitution
-                }
+                .assertValue {(uiCart, universes, acceptsSubstitution, benefits) ->
+                    uiCart.uiSubstitution == expected.first.uiSubstitution }
     }
 
 

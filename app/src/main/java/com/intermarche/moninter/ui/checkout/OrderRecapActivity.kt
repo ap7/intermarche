@@ -3,9 +3,11 @@ package com.intermarche.moninter.ui.checkout
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.transition.TransitionManager
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.fullAddress
 import com.intermarche.moninter.databinding.OrderRecapActivityBinding
@@ -13,8 +15,10 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.home.view.HomeActivity
 import com.intermarche.moninter.ui.openCustomTab
+import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.addEventToCalendar
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -22,6 +26,9 @@ import com.intermarche.moninter.utils.show
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import kotlinx.android.synthetic.main.order_recap_activity.*
+import kotlinx.android.synthetic.main.payment_recap_infos_details.*
+import java.util.Currency
+import java.util.Locale
 import javax.inject.Inject
 
 class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
@@ -31,9 +38,9 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
         fun createIntent(source: Context) = source.intentFor<OrderRecapActivity>()
     }
 
+
     private val orderNumberView by bindView<TextView>(R.id.order_recap_num)
-    private val cartAmountView by bindView<TextView>(R.id.order_recap_total)
-    private val cartCountView by bindView<TextView>(R.id.order_recap_count)
+    private val cartAmountView by bindView<TextView>(R.id.order_total)
     private val slotLabelView by bindView<TextView>(R.id.order_recap_slot)
     private val accessModeImageView by bindView<ImageView>(R.id.order_recap_slot_ic)
     private val accessModeView by bindView<TextView>(R.id.order_recap_access_mode)
@@ -48,11 +55,15 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
     /*      Lifecycle      */
     /* ******************* */
 
+    val binding by bind<OrderRecapActivityBinding>(R.id.order_recap_activity)
+
+
     override fun injectAndInit(savedInstanceState: Bundle?) {
         injector.checkoutComponent().inject(this)
-        supportActionBar?.setDisplayShowTitleEnabled(false)
+        supportActionBar?.setDisplayShowTitleEnabled(true)
+        order_recap_price_list.go()
         tagManager.openOrderSummary()
-        disposable += viewModel.orderSummary({ url -> openCustomTab(url)})
+        disposable += viewModel.orderSummary({ url -> openCustomTab(url) })
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe(::initViews)
@@ -66,10 +77,11 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
     override fun onBackPressed() = gotToHomeActivity()
 
     private fun initViews(orderSummary: UiOrderSummary) {
-        order_recap_details_group.show()
+        binding.paymentDetails = viewModel.paymentDetailsViewModel
+        binding.model = orderSummary.shopAnimations
+        title_cart_total.text = orderSummary.cartItemCountLabel
         orderNumberView.text = orderSummary.orderNumber
         cartAmountView.text = orderSummary.totalPayableLabel
-        cartCountView.text = orderSummary.cartItemCountLabel
         slotLabelView.text = orderSummary.slotLabel
         accessModeView.text = orderSummary.accessModeLabel
         accessModeImageView.setImageResource(orderSummary.accesModeImageRes)
@@ -102,9 +114,37 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
                                              totalPrice = orderSummary.totalPayable,
                                              cartId = orderSummary.orderRecap.cartId)
         }
+        show_more.setOnClickListener {
+            val currentVisibility = order_recap_price_list.visibility
+            TransitionManager.beginDelayedTransition(rootView)
+            if (currentVisibility == View.VISIBLE) {
+                order_recap_price_list.go(true)
+                arrow_picto.setImageResource(R.drawable.ic_keyboard_arrow_down)
 
-        val binding by bind<OrderRecapActivityBinding>(R.id.order_recap_activity)
-        binding.model = orderSummary.shopAnimations
+            } else {
+                order_recap_price_list.show(true)
+                arrow_picto.setImageResource(R.drawable.ic_keyboard_arrow_up)
+
+            }
+        }
+        setupBenefitsCart()
+
+    }
+
+    private fun setupBenefitsCart() {
+        val uiCartBenefits = viewModel.shoppingCartSummary.uiCartBenefits
+        uiCartBenefits?.let {
+            if (it.userHasLoyaltyCard) {
+                cart_benefit_loyalty_card.visibility = View.VISIBLE
+                cart_benefit_loyalty_card_price.text = it.totalLoyaltyCardBenefit
+                        ?: PriceFormatter.format(Locale.FRANCE, Currency.getInstance("EUR"), 0.0)
+            } else {
+                cart_benefit_loyalty_card.visibility = View.GONE
+            }
+            cart_benefit_discount_price.text = it.totalDiscount
+                    ?: PriceFormatter.format(Locale.FRANCE, Currency.getInstance("EUR"), 0.0)
+        } ?: benefit_container.go()
+
     }
 
     private fun gotToHomeActivity() {

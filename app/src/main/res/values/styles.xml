@@ -385,6 +385,10 @@
         <item name="android:drawableLeft">@drawable/ic_cart_loyalty</item>
     </style>
 
+    <style name="LoyaltyRecap" parent="AppTheme.Cart.Benefit.Price.Loyalty">
+        <item name="android:textColor">@color/shopping_cart_benefit_loyalty</item>
+    </style>
+
     <style name="AppTheme.Cart.Benefit.Price.Discount">
         <item name="android:textColor">@color/shopping_cart_benefit_discount</item>
         <item name="android:drawableLeft">@drawable/ic_cart_wallet</item>

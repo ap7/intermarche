@@ -32,8 +32,7 @@ import java.util.Locale
 import javax.inject.Inject
 
 class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
-    @Inject
-    override lateinit var viewModel: CheckoutViewModel
+    @Inject override lateinit var viewModel: CheckoutViewModel
 
     companion object {
         fun createIntent(source: Context) = source.intentFor<OrderRecapActivity>()
@@ -144,7 +143,7 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
             }
             cart_benefit_discount_price.text = it.totalDiscount
                     ?: PriceFormatter.format(Locale.FRANCE, Currency.getInstance("EUR"), 0.0)
-        }
+        } ?: benefit_container.go()
 
     }
 

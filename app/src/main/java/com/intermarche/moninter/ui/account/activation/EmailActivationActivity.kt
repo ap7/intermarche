@@ -66,6 +66,7 @@ class EmailActivationActivity : BaseActivity(R.layout.activity_activation_email)
         injector.appComponent().inject(this)
         handleIntent(intent)
         later.setOnClickListener {
+            setResult(Activity.RESULT_CANCELED)
             handleBack()
         }
 
@@ -79,6 +80,7 @@ class EmailActivationActivity : BaseActivity(R.layout.activity_activation_email)
 
 
     override fun onSignInSuccess() {
+        setResult(Activity.RESULT_OK)
         handleBack()
     }
 
@@ -87,6 +89,7 @@ class EmailActivationActivity : BaseActivity(R.layout.activity_activation_email)
     }
 
     override fun onBackPressed() {
+        setResult(Activity.RESULT_CANCELED)
         handleBack()
     }
 
@@ -100,7 +103,6 @@ class EmailActivationActivity : BaseActivity(R.layout.activity_activation_email)
             goTo(HomeActivity.createIntent(this))
             finish()
         } else {
-            setResult(Activity.RESULT_CANCELED)
             finish()
         }
     }

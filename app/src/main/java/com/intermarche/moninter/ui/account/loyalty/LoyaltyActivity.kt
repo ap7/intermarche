@@ -36,6 +36,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
 
     companion object {
         private const val DELETE_REQUEST_CODE = 1
+        private const val REQUEST_SIGN_IN = 2
         fun createIntent(source: Context) = source.intentFor<LoyaltyActivity>()
     }
 
@@ -62,6 +63,9 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         if (requestCode == DELETE_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
             viewModel.refreshData(force = true)
         }
+        if (requestCode == REQUEST_SIGN_IN) {
+            forkWhenNotAuthenticated()
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -84,8 +88,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
     private fun forkWhenNotAuthenticated(): Boolean {
         if (!userSession.isSignedIn()) {
             // Route to authentication activity when no account exists
-            startActivity(LoyaltyAuthenticationActivity.createIntent(this))
-            finish()
+            startActivityForResult(LoyaltyAuthenticationActivity.createIntent(this), REQUEST_SIGN_IN)
             return true
         }
         return false
@@ -147,6 +150,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         }
     }
 
+
     /* *********************************************
      * ViewModel callbacks
      * *********************************************/
@@ -168,6 +172,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         }
         goTo(DownloadableVouchersActivity.createIntent(this, showLoadedVouchers))
     }
+
 
     //================================================
     // BaseActivity

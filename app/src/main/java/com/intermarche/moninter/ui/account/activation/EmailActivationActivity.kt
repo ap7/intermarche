@@ -3,9 +3,14 @@ package com.intermarche.moninter.ui.account.activation
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import android.view.View.OnClickListener
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
+import com.intermarche.moninter.R.string
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.account.activation.Step.ErrorCase
+import com.intermarche.moninter.ui.account.activation.Step.FirstStep
+import com.intermarche.moninter.ui.account.activation.Step.SecondStep
 import com.intermarche.moninter.ui.home.view.HomeActivity
 import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.utils.displaySnackbar
@@ -16,12 +21,13 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.launchSignInFragment
 import com.intermarche.moninter.utils.show
 import io.reactivex.disposables.CompositeDisposable
-import kotlinx.android.synthetic.main.activity_activation_email.*
+import io.reactivex.rxkotlin.plusAssign
+import kotlinx.android.synthetic.main.email_activation_activity.*
 import timber.log.Timber
 import javax.inject.Inject
 import kotlin.properties.Delegates
 
-class EmailActivationActivity : BaseActivity(R.layout.activity_activation_email), SignInDialog.Callbacks {
+class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity), SignInDialog.Callbacks {
 
     companion object {
         const val EMAIL_EXTRAT = "email"
@@ -33,31 +39,36 @@ class EmailActivationActivity : BaseActivity(R.layout.activity_activation_email)
     @Inject
     lateinit var viewModel: EmailActivationViewModel
     var email: String = ""
+    var token: String = ""
     val compositeDisposable = CompositeDisposable()
 
-    var step: Int by Delegates.observable(1) { _, _, newValue ->
-        when (step) {
-            1 -> {
+    private var step by Delegates.observable<Step>(FirstStep) { _, _, newValue ->
+        when (newValue) {
+            is FirstStep -> {
                 setTitle(R.string.email_activation_activity_lablel_step_1)
                 image.setImageResource(R.drawable.img_mail_step_1)
                 header.setText(R.string.signup_success_header)
                 body.text = getString(R.string.signup_success_body, email)
-                principal_action.setText(R.string.go_to_mail_button_label)
-                principal_action.setOnClickListener {
-                    showEmailClients()
+                with(principal_action) {
+                    setText(R.string.go_to_mail_button_label)
+                    setOnClickListener(showEmailClients)
                 }
             }
 
-            2 -> {
-                setTitle(R.string.email_activation_activity_lablel_step_2)
-                image.setImageResource(R.drawable.img_mail_step_2)
-                header.setText(R.string.email_activation_header_sucess)
-                body.text = getString(R.string.email_activation_body_sucess)
-                principal_action.setText(R.string.email_acitvation_siginup)
-                principal_action.setOnClickListener {
-                    connectAction()
+            is SecondStep -> {
+                launchActivation()
+            }
+            is ErrorCase -> {
+                image.setImageResource(R.drawable.img_error_email)
+                setTitle(R.string.email_activation_activity_lablel_error)
+                header.text = getString(R.string.error_ws)
+                body.text = ""
+                with(principal_action) {
+                    setText(R.string.email_error_rety)
+                    setOnClickListener(retryActivation)
                 }
             }
+
         }
     }
 
@@ -107,37 +118,58 @@ class EmailActivationActivity : BaseActivity(R.layout.activity_activation_email)
         }
     }
 
-    private val connectAction = {
+    private val connectAction = OnClickListener {
         launchSignInFragment()
     }
-    private val showEmailClients = {
+    private val showEmailClients = OnClickListener {
         val intent = Intent(Intent.ACTION_MAIN)
         intent.addCategory(Intent.CATEGORY_APP_EMAIL)
-        startActivity(Intent.createChooser(intent, "Choisir un client mail"))
+        startActivity(Intent.createChooser(intent, getString(string.chose_email_client)))
+    }
+
+    private val retryActivation = OnClickListener {
+        launchActivation()
+    }
+
+
+    private fun launchActivation() {
+        progress.show()
+        root.go()
+        compositeDisposable += viewModel.activateEmail(token)
+                .subscribe(
+                        {
+                            setSuccessScreen()
+                            root.show(true)
+                            progress.go(true)
+                        }, {
+                            step = ErrorCase
+                            progress.go(true)
+                            root.show(true)
+                        })
+    }
+
+    private fun setSuccessScreen() {
+        setTitle(R.string.email_activation_activity_lablel_step_2)
+        image.setImageResource(R.drawable.img_mail_step_2)
+        header.setText(R.string.email_activation_header_sucess)
+        body.text = getString(R.string.email_activation_body_sucess)
+        with(principal_action) {
+            setText(R.string.email_acitvation_siginup)
+            setOnClickListener(connectAction)
+        }
     }
 
     private fun handleIntent(intent: Intent?) {
         intent?.let {
             if (it.hasExtra(EMAIL_EXTRAT)) {
                 email = it.getStringExtra(EMAIL_EXTRAT)
-                body.setText(getString(R.string.signup_success_body, email))
-                step = 1
+                body.text = getString(R.string.signup_success_body, email)
+                step = FirstStep
 
             } else {
-                it.data?.lastPathSegment?.let { token ->
-                    step = 2
-                    progress.show()
-                    root.go()
-                    compositeDisposable.add(
-                            viewModel.activateEmail(token)
-                                    .subscribe(
-                                            {
-                                                root.show(true)
-                                                progress.go(true)
-                                            }, {
-                                                progress.go(true)
-                                                Timber.e(it.toString())
-                                            }))
+                it.data?.lastPathSegment?.let { intentToken ->
+                    token = intentToken
+                    step = SecondStep
                 }
             }
         }
@@ -145,4 +177,10 @@ class EmailActivationActivity : BaseActivity(R.layout.activity_activation_email)
     }
 
 
+}
+
+sealed class Step {
+    object FirstStep : Step()
+    object SecondStep : Step()
+    object ErrorCase : Step()
 }

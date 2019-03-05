@@ -17,6 +17,7 @@ import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
 import com.intermarche.moninter.data.network.IntermarcheOnlinePreferences
 import com.intermarche.moninter.data.network.account.activation.EmailActivationApi
 import com.intermarche.moninter.data.network.account.activation.EmailActivationRepositoryImp
+import com.intermarche.moninter.data.network.account.activation.EmailActivationService
 import com.intermarche.moninter.data.network.account.management.AccountApi
 import com.intermarche.moninter.data.network.account.management.CouponApi
 import com.intermarche.moninter.data.network.account.management.NetworkAccountService
@@ -630,12 +631,7 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideEmailActivationRepository(emailActivationApi: EmailActivationApi): EmailActivationRepository {
-        return EmailActivationRepositoryImp(emailActivationApi)
-    }
-
-    @Provides
-    fun provideEmailActivationEmailViewModel(emailActivationRepository: EmailActivationRepository): EmailActivationViewModel {
-        return EmailActivationViewModel(emailActivationRepository)
+    fun provideEmailActivationViewModel(emailActivationService: EmailActivationService): EmailActivationViewModel {
+        return EmailActivationViewModel(emailActivationService)
     }
 }

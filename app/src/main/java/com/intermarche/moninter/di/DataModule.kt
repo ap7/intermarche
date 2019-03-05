@@ -40,6 +40,8 @@ import com.intermarche.moninter.data.local.sqlite.provideSQLiteMigrations
 import com.intermarche.moninter.data.local.sqlite.toRoomMigration
 import com.intermarche.moninter.data.local.store.user.SharedPrefUserLocalStoreRepository
 import com.intermarche.moninter.data.network.account.NetworkSyncAccountService
+import com.intermarche.moninter.data.network.account.activation.EmailActivationApi
+import com.intermarche.moninter.data.network.account.activation.EmailActivationRepositoryImp
 import com.intermarche.moninter.data.network.account.management.AccountApi
 import com.intermarche.moninter.data.network.account.newsletter.LocalNewsletterOptionsStorage
 import com.intermarche.moninter.data.network.account.newsletter.NetworkNewsletterService
@@ -80,6 +82,7 @@ import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.account.EmailActivationRepository
 import com.intermarche.moninter.domain.account.NewsletterService
 import com.intermarche.moninter.domain.account.SyncAccountService
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
@@ -450,6 +453,12 @@ class DataModule {
     fun provideHomeAnimationsCache(gson: Gson, diskLruCache: DiskLruCache): Cache<Array<ShopAnimation>> {
         return LRUPersistentCache(gson, Array<ShopAnimation>::class.java, diskLruCache, TTL.expiringTomorrow())
     }
+
+    @Provides
+    fun provideEmailActivationRepository(emailActivationApi: EmailActivationApi): EmailActivationRepository {
+        return EmailActivationRepositoryImp(emailActivationApi)
+    }
+
 
 
     /* ****************************************

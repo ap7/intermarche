@@ -264,19 +264,23 @@
             android:name=".ui.account.loyalty.voucher.DownloadableVouchersActivity"
             android:label="@string/vouchers_activity"
             android:parentActivityName=".ui.account.loyalty.LoyaltyActivity"/>
+
         <activity android:name="com.CritizrSDK.CritizrActivity"/>
-        <activity
-            android:name=".ui.account.loyalty.voucher.VoucherDetailsActivity"
-            android:label="@string/vouchers_activity"
-            android:parentActivityName=".ui.account.loyalty.voucher.DownloadableVouchersActivity"/>
-        <activity
-            android:name=".ui.prospectus.view.ProspectusActivity"
-            android:parentActivityName=".ui.home.view.HomeActivity"/>
-        <activity
-            android:name=".system.LinkDispatcherActivity"
-            android:launchMode="singleInstance"
-            android:noHistory="true"
-            android:theme="@style/AppTheme.Transparent">
+
+        <activity android:name=".ui.account.loyalty.voucher.VoucherDetailsActivity"
+                  android:label="@string/vouchers_activity"
+                  android:parentActivityName=".ui.account.loyalty.voucher.DownloadableVouchersActivity"/>
+
+        <activity android:name=".ui.prospectus.view.ProspectusActivity"
+                  android:parentActivityName=".ui.home.view.HomeActivity"/>
+
+
+        <activity android:name=".system.LinkDispatcherActivity"
+                  android:launchMode="singleInstance"
+                  android:noHistory="true"
+                  android:windowSoftInputMode="stateHidden|adjustResize"
+                  android:theme="@style/AppTheme.DeepLink">
+
             <intent-filter android:label="@string/app_entry_deeplink_title">
                 <action android:name="android.intent.action.VIEW"/>
 

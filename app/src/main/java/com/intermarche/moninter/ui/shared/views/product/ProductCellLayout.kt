@@ -140,9 +140,9 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             imageView.apply {
                 product.imageUrl.let {
                     if (isProductAvailable)
-                        loadUrl(it, ImageOption.placeholder(R.drawable.bg_product_placeholder), ImageOption.error(R.drawable.ic_product_no_visual))
+                        loadUrl(it, ImageOption.placeholder(R.drawable.bg_product_placeholder), ImageOption.error(R.drawable.ic_product_error))
                     else
-                        loadUrl(it, ImageOption.disabled(), ImageOption.placeholder(R.drawable.bg_product_placeholder), ImageOption.error(R.drawable.ic_product_no_visual))
+                        loadUrl(it, ImageOption.disabled(), ImageOption.placeholder(R.drawable.bg_product_placeholder), ImageOption.error(R.drawable.ic_product_error))
                 }
                 transitionName = transitionName(model, R.string.shared_elt_product_image)
             }

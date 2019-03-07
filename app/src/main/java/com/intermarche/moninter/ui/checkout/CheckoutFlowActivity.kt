@@ -5,11 +5,13 @@ import android.os.Bundle
 import android.view.MenuItem
 import android.view.ViewGroup
 import com.intermarche.moninter.R
+import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.di.DaggerComponentInjector
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.shared.views.FooterCartView
+import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import timber.log.Timber
@@ -51,7 +53,7 @@ abstract class CheckoutFlowActivity(layoutId: Int) : BaseActivity(layoutId) {
         super.onResume()
         if (footerView?.isDisplayingCartSummary == true)
             viewModel.cartFooter().apply {
-                footerView!!.update(priceLabel, itemCountLabel)
+                footerView!!.update(viewModel.totalPayableLabel(), itemCountLabel)
             }
     }
 

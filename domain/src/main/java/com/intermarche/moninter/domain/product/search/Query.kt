@@ -7,7 +7,7 @@ data class Query(val text: String? = null,
                  val pageIndex: Int = 0,
                  val pageSize: Int = DEFAULT_PAGE_SIZE,
                  val sortCriteria: SortCriteria = SortCriteria.RELEVANCE,
-                 val sortOrder: SortOrder = SortOrder.ASCENDING,
+                 val sortOrder: SortOrder = SortOrder.DESCENDING,
                  val filters: List<Filter> = listOf()) {
 
     enum class SortCriteria(val value: String) {

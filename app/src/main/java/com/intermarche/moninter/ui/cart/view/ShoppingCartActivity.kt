@@ -117,8 +117,8 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                         val hasToChangeStore = it.getBooleanExtra(CheckoutAuthenticationActivity.NEED_STORE_CHANGED, false)
 
                         when {
-                            !hasToChangeStore && hasCartChanged -> showCartChangedDialog()
-                            !hasToChangeStore && !hasCartChanged -> validateCart()
+                            !hasToChangeStore && hasCartChanged -> showCartChangedDialog() // SOUNDS LIKE THERE IS A BUG WHEN CART HAS CHANGED, THIS IS NEVER CALLED
+                            !hasToChangeStore && !hasCartChanged -> {}// validateCart() DO NOTHING TO LET USER CHECK HIS CART AGAIN
                         }
 
                     }

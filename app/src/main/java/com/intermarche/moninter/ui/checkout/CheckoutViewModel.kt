@@ -38,7 +38,6 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.ui.cart.UiCartBenefits
 import com.intermarche.moninter.ui.checkout.payment.PaymentDetailsViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.Either
@@ -52,7 +51,6 @@ import io.reactivex.functions.BiFunction
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 import java.util.Locale
-import kotlin.properties.Delegates
 
 class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                         private val couponRepository: CouponRepository,
@@ -90,6 +88,8 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
     val totalPayable: Double
         get() = shoppingCartSummary.price + fees.sumByDouble { if (it.amount.isFree) .0 else it.amount.value } - computeReductions()
 
+    fun totalPayableLabel(locale: Locale = Locale.getDefault()) = PriceFormatter.format(locale = locale, currency = currency, price = totalPayable)
+
     val isSingleMode = sortedDeliveryMethodList.size == 1
 
     var fees: List<Fee> = listOf()
@@ -107,6 +107,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
     val useCashback: Boolean
         get() = cashbackAmount > 0
 
+    var totalOrderPaid: Double = shoppingCartSummary.price
 
     var paymentDetailsViewModel: PaymentDetailsViewModel? = null
 

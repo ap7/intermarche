@@ -76,6 +76,7 @@ class PaymentViewModel(
         if (testValidate) {
             paymentDetails.get()?.let {
                 checkoutViewModel.paymentDetailsViewModel = it
+                checkoutViewModel.totalOrderPaid = it.totalPriceWithoutLoyalty
             }
         }
         return testValidate

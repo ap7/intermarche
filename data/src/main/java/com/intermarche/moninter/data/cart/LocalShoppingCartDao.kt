@@ -82,8 +82,10 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
                         newEvents: List<DaoCartEvent>,
                         lastSnapshotDate: ZonedDateTime?,
                         substitutionStatus: Boolean,
-                        snapshotPrice: Double?) = Completable.create { emitter ->
-        wrappedDao.replaceSnapshot(validatedEventIds, newEvents)
+                        snapshotPrice: Double?,
+                        isUserConnected: Boolean) = Completable.create { emitter ->
+
+        if (isUserConnected) wrappedDao.replaceSnapshot(validatedEventIds, newEvents)
         writeLastSnapshotDate(lastSnapshotDate)
         writeSubstitutable(substitutionStatus)
         writeSnapshotPrice(snapshotPrice)

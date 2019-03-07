@@ -20,7 +20,6 @@ import com.intermarche.moninter.utils.toZonedDateTime
 import io.reactivex.Completable
 import io.reactivex.Single
 import org.threeten.bp.ZonedDateTime
-import org.w3c.dom.Comment
 
 /**
  *

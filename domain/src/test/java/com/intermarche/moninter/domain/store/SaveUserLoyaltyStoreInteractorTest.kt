@@ -4,6 +4,7 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
+import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -15,12 +16,13 @@ import org.mockito.junit.MockitoJUnitRunner
 class SaveUserLoyaltyStoreInteractorTest {
 
     @Mock lateinit var userProfile: UserProfile
+    @Mock lateinit var storeRepository: StoreRepository
 
     lateinit var interactor: SaveUserLoyaltyStoreInteractor
 
     @Before
     fun setUp() {
-        interactor = SaveUserLoyaltyStoreInteractor(userProfile)
+        interactor = SaveUserLoyaltyStoreInteractor(userProfile, storeRepository)
     }
 
     @Test
@@ -47,5 +49,19 @@ class SaveUserLoyaltyStoreInteractorTest {
 
         // Then
         test.assertFailure(RuntimeException::class.java)
+    }
+
+    @Test
+    fun should_get_store_detail_and_save_to_userProfile_when_save_loyaltyStore() {
+        // Given
+        val loyaltyStore = Data.store
+        given(storeRepository.getStoreDetails(loyaltyStore.id)).willReturn(Single.just(loyaltyStore))
+
+        // When
+        val test = interactor.execute(loyaltyStore.id).test()
+
+        // Then
+        test.assertComplete()
+        verify(userProfile).saveLoyaltyStore(eq(loyaltyStore))
     }
 }

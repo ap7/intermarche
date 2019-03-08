@@ -29,7 +29,8 @@ import javax.inject.Inject
 
 abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity() {
 
-    @Inject lateinit var appVersionManager: AppVersionManager
+    @Inject
+    lateinit var appVersionManager: AppVersionManager
 
     var toolbar: Toolbar? = null
 
@@ -63,9 +64,13 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         super.setContentView(layoutResID)
         initToolbar()
 
+        /**
+         *  feedback fab removed because it blocks the automation test
+
         if (USE_APPTENTIVE && !mustHideFeedbackButton) {
-            ApptentiveViewDecorator.injectApptentiveButton(rootView)
+        ApptentiveViewDecorator.injectApptentiveButton(rootView)
         }
+         */
     }
 
     /**
@@ -105,10 +110,10 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
                                 when (appVersionInfo.status) {
                                     AppVersionInfos.Status.BLOCKED -> displayBlockedDialog(appVersionInfo.message!!)
                                     AppVersionInfos.Status.OPTIONAL_UPDATE -> displayOptionalUpdateDialog(appVersionInfo.message!!,
-                                                                                                          appVersionInfo.lastAppUrl,
-                                                                                                          appAvailableAction)
+                                            appVersionInfo.lastAppUrl,
+                                            appAvailableAction)
                                     AppVersionInfos.Status.MANDATORY_UPDATE -> displayMandatoryUpdateDialog(appVersionInfo.message!!,
-                                                                                                            appVersionInfo.lastAppUrl)
+                                            appVersionInfo.lastAppUrl)
                                     else -> appAvailableAction.invoke()
                                 }
                             },

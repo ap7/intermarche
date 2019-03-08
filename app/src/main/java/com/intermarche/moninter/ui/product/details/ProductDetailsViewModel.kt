@@ -67,6 +67,11 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val description = product.label
     val conditioning = product.conditioning
     val volume = product.toVolumeLabel()
+    val visibilityPictos = ObservableField<Boolean>(false)
+    val picto1ImageUrl = ObservableField<String>("")
+    val picto2ImageUrl = ObservableField<String>("")
+    val picto3ImageUrl = ObservableField<String>("")
+    val picto4ImageUrl = ObservableField<String>("")
 
     fun getPrice(context: Context) = product.decoratePrice(AndroidResources(context), Locale.getDefault())
     val originPrice = with(product) {
@@ -163,6 +168,17 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     private fun setDetails(productDetails: ProductDetails) {
         productInfo.set(ProductInfoViewModel(productDetails.productInfo))
         nutritionFacts.set(productDetails.nutritionFacts?.let { ProductNutritionFactsViewModel(it) })
+        Timber.e(productDetails.pictograms.toString())
+        visibilityPictos.set(productDetails.pictograms.isNotEmpty())
+        if (productDetails.pictograms.isNotEmpty())
+            picto1ImageUrl.set(productDetails.pictograms[0].imageUrl)
+        if (productDetails.pictograms.size > 1)
+            picto2ImageUrl.set(productDetails.pictograms[1].imageUrl)
+        if (productDetails.pictograms.size > 2)
+            picto3ImageUrl.set(productDetails.pictograms[2].imageUrl)
+        if (productDetails.pictograms.size > 3)
+            picto4ImageUrl.set(productDetails.pictograms[4].imageUrl)
+
     }
 
     override fun onCleared() {

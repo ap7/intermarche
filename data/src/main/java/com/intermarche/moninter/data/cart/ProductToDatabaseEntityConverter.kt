@@ -219,10 +219,10 @@ data class CollectorEntity(
 data class PictogramEntity(
         @SerializedName("id") val id: Int,
         @SerializedName("idCategory") val idCategory: Int,
-        @SerializedName("labelCategory") val labelCategory: String,
-        @SerializedName("imageUrl") val imageUrl: String,
+        @SerializedName("labelCategory") val labelCategory: String = "",
+        @SerializedName("imageUrl") val imageUrl: String = "",
         @SerializedName("idZone") val idZone: Int,
-        @SerializedName("tooltip") val tooltip: String
+        @SerializedName("tooltip") val tooltip: String = ""
 )
 
 data class BenefitEntity(

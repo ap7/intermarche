@@ -1,7 +1,9 @@
 package com.intermarche.moninter.domain.product.details
 
+import com.intermarche.moninter.domain.product.Product.Pictogram
+
 data class ProductDetails(val productInfo: ProductInfo,
-                          val nutritionFacts: NutritionFacts?)
+                          val nutritionFacts: NutritionFacts?,val pictograms: List<Pictogram>)
 
 
 data class ProductInfo(val ingredients: String?,

@@ -2,7 +2,6 @@ package com.intermarche.moninter.data.network.product
 
 import com.intermarche.moninter.domain.product.BenefitType
 import com.intermarche.moninter.domain.product.BundleDiscount
-import com.intermarche.moninter.domain.product.Discount
 import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.product.Product
@@ -86,10 +85,10 @@ internal fun ProductJson.ProductTypeJson.toType() = when (code) {
 
 internal fun ProductJson.PictogramJson.toPictogram() = Product.Pictogram(id = idPicto,
                                                                          idCategory = idCategory,
-                                                                         labelCategory = labelCategory,
-                                                                         imageUrl = imageUrl,
+                                                                         labelCategory = labelCategory ?: "",
+                                                                         imageUrl = imageUrl ?: "",
                                                                          idZone = idZone,
-                                                                         tooltip = tooltip)
+                                                                         tooltip = tooltip ?: "")
 
 internal fun ProductJson.BenefitJson.toBenefit(productPrice: Double) = when (category) {
     BENEFIT_CATEGORY_IMMEDIATE_REDUCTION -> toImmediateReduction(productPrice)

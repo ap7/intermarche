@@ -100,61 +100,18 @@
             app:layout_constraintTop_toBottomOf="@id/product_details_name"
             tools:text="La bouteille de 1 Litre"/>
 
-        <androidx.constraintlayout.widget.ConstraintLayout
+        <LinearLayout
+            autobind="@{model.qualityPictogramItemViewModel}"
             visible="@{model.visibilityPictos}"
-            xmlns:android="http://schemas.android.com/apk/res/android"
             android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_marginBottom="@dimen/value_8dp"
-            android:layout_marginTop="@dimen/value_8dp"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingBottom="@dimen/value_8dp"
+            android:paddingTop="@dimen/value_8dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/product_details_conditioning">
-
-            <ImageView
-                android:id="@+id/picto1"
-                imageUrl="@{model.picto1ImageUrl}"
-                android:layout_width="wrap_content"
-                android:layout_height="@dimen/value_40dp"
-                app:layout_constraintEnd_toStartOf="@id/picto2"
-                app:layout_constraintHorizontal_chainStyle="spread_inside"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"/>
-
-            <ImageView
-                android:id="@+id/picto2"
-                imageUrl="@{model.picto2ImageUrl}"
-                android:layout_width="wrap_content"
-                android:layout_height="@dimen/value_40dp"
-                android:layout_marginStart="@dimen/value_32dp"
-                app:layout_constraintEnd_toStartOf="@id/picto3"
-                app:layout_constraintStart_toEndOf="@id/picto1"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintVertical_chainStyle="spread"/>
-
-            <ImageView
-                android:id="@+id/picto3"
-                imageUrl="@{model.picto3ImageUrl}"
-                android:layout_width="wrap_content"
-                android:layout_height="@dimen/value_40dp"
-                android:layout_marginStart="@dimen/value_32dp"
-                app:layout_constraintEnd_toStartOf="@id/picto4"
-                app:layout_constraintStart_toEndOf="@id/picto2"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintVertical_chainStyle="spread"/>
-
-            <ImageView
-                android:id="@+id/picto4"
-                imageUrl="@{model.picto4ImageUrl}"
-                android:layout_width="wrap_content"
-                android:layout_height="@dimen/value_40dp"
-                android:layout_marginStart="@dimen/value_32dp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@id/picto3"
-                app:layout_constraintTop_toTopOf="parent"/>
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
+            app:layout_constraintTop_toBottomOf="@+id/product_details_conditioning"/>
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>

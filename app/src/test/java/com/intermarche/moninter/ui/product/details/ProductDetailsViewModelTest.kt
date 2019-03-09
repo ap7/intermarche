@@ -4,6 +4,7 @@ import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.Product.Pictogram
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.domain.store.Store.ECommerceService
@@ -212,6 +213,32 @@ class ProductDetailsViewModelTest {
         val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product)
         //Then
         assertThat(viewModel.importantPictoViewModel).isNull()
+    }
+
+    @Test
+    fun should_show_not_pictos_quality_when_not_has_quality_pictos() {
+        //Given
+        val productDetails = productDetails.copy(pictograms = emptyList())
+        given(productDetailsInteractor.get(product)).willReturn(Single.just(productDetails))
+        val viewModel = viewModel()
+        //When
+
+        //Then
+        assertThat(viewModel.qualityPictogramItemViewModel.size == 0).isTrue()
+    }
+
+    @Test
+    fun should_show_pictos_when_has_quality_pictos() {
+        //Given
+        val picto = Pictogram(id = 1, idCategory = 6, imageUrl = "test", idZone = 0, labelCategory = "test")
+        val productDetails = productDetails.copy(pictograms = listOf(picto))
+        given(productDetailsInteractor.get(product)).willReturn(Single.just(productDetails))
+        val viewModel = viewModel()
+        //When
+
+        //Then
+        assertThat(viewModel.qualityPictogramItemViewModel.size == 1).isTrue()
+
     }
 
     /* ****************************************

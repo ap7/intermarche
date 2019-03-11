@@ -29,8 +29,7 @@ import javax.inject.Inject
 
 abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity() {
 
-    @Inject
-    lateinit var appVersionManager: AppVersionManager
+    @Inject lateinit var appVersionManager: AppVersionManager
 
     var toolbar: Toolbar? = null
 

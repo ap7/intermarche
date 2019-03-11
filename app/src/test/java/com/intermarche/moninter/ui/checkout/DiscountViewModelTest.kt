@@ -177,7 +177,7 @@ class DiscountViewModelTest {
         // When
         viewModel.validatedAmount.test()
                 // Then
-                .assertValueAt(0) { it == 1.59 }
+                .assertValueAt(0) { it == 1.60 }
                 .assertNotComplete()
                 .assertNoErrors()
     }
@@ -194,7 +194,7 @@ class DiscountViewModelTest {
         // When
         viewModel.validatedAmount.test()
                 // Then
-                .assertValueAt(0) { it == 7.97 }
+                .assertValueAt(0) { it == 7.98 }
                 .assertNotComplete()
                 .assertNoErrors()
     }

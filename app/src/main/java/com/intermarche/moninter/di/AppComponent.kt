@@ -146,5 +146,6 @@ interface AppComponent {
     fun inject(activity: GalleriesActivity)
     fun inject(activity: CartItemCommentActivity)
     fun inject(activity: EmailActivationActivity)
+
     fun inject(appInitializer: MonInterApplication.AppInitializer)
 }

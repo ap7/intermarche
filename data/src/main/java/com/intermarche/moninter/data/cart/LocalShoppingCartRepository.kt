@@ -35,7 +35,6 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                   private val productConverter: ProductToDatabaseEntityConverter,
                                   private val uuid: UUIDWrapper = UUIDWrapper) : ShoppingCartRepository {
 
-
     private val compositeDisposable = CompositeDisposable()
 
     private val cart: MutableMap<String, Item> = ConcurrentHashMap()
@@ -67,7 +66,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
         compositeDisposable += reloadDataCompletable().subscribe()
     }
 
-    private fun reloadDataCompletable(): Completable {
+    private fun reloadDataCompletable(isUserConnected: Boolean = true): Completable {
         return dao.getAllEvents()
                 .subscribeOn(ItmSchedulers.computation())
                 .doOnSuccess { events ->
@@ -78,19 +77,21 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                         events.forEach { event ->
                             when (event.type) {
                                 SNAPSHOT -> {
-                                    cart[event.productId] = event.amount?.let { serverPrice ->
-                                        Item(product = productConverter.fromJson(event.productJson),
-                                             quantityIncrementCount = event.quantityDiff,
-                                             acceptsSubstitution = event.acceptsSubstitution,
-                                             price = serverPrice,
-                                             isSynced = true,
+                                    if (isUserConnected) {
+                                        cart[event.productId] = event.amount?.let { serverPrice ->
+                                            Item(product = productConverter.fromJson(event.productJson),
+                                                 quantityIncrementCount = event.quantityDiff,
+                                                 acceptsSubstitution = event.acceptsSubstitution,
+                                                 price = serverPrice,
+                                                 isSynced = true,
                                              comment = event.comment ?: "")
                                     } ?: Item(product = productConverter.fromJson(event.productJson),
                                               quantityIncrementCount = event.quantityDiff,
                                               acceptsSubstitution = event.acceptsSubstitution,
                                               isSynced = true,
                                               comment = event.comment ?: "")
-                                    snapshotItems.add(event.toItem())
+                                        snapshotItems.add(event.toItem())
+                                    }
                                 }
                                 QUANTITY -> {
                                     val existing = cart[event.productId]
@@ -213,7 +214,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                 }
     }
 
-    override fun setSnapshotAfterSync(validatedItems: List<CartEvent>, synchronizedItems: SynchronizedItems) {
+    override fun setSnapshotAfterSync(validatedItems: List<CartEvent>, synchronizedItems: SynchronizedItems, isUserConnected: Boolean) {
         val (newEvents, lastSnapshotDate, isSubstitutable, snapshotPrice) = when (synchronizedItems) {
             is Empty -> tuple(emptyList<DaoCartEvent>(),
                               null,
@@ -230,9 +231,10 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                  newEvents = newEvents,
                                  lastSnapshotDate = lastSnapshotDate,
                                  substitutionStatus = isSubstitutable,
-                                 snapshotPrice = snapshotPrice
+                                 snapshotPrice = snapshotPrice,
+                                 isUserConnected = isUserConnected
                 )
-                .andThen(reloadDataCompletable())
+                .andThen(reloadDataCompletable(isUserConnected))
                 .doOnComplete { onChange.onNext(Unit) }
                 .subscribeOn(ItmSchedulers.computation())
                 .subscribe()

@@ -303,11 +303,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             shoppingCartView.isEnabled = true
             quantityTextView.isEnabled = true
             setOnClickListener {
-                if (!this@ProductCellLayout.isExpanded) {
-                    listener?.onQuickViewOpen(model)
-                } else {
-                    listener?.onShowDetails(model.product)
-                }
+                listener?.onShowDetails(model.product)
             }
         } else {
             unavailableProductTextView.visibility = VISIBLE

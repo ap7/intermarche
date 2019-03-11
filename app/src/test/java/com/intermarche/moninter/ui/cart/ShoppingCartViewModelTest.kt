@@ -85,8 +85,7 @@ class ShoppingCartViewModelTest {
     private val uiCartItem = UiCartItem(Item(product = Data().domain.product,
                                              quantityIncrementCount = 2,
                                              acceptsSubstitution = true,
-                                             isSynced = true,
-                                             comment = ""),
+                                             isSynced = true),
                                         id = "id",
                                         conditioning = "La barquette de 4 tranches ",
                                         description = SpannableString("labeyrie - Saumon fumé BIO"),
@@ -407,8 +406,9 @@ class ShoppingCartViewModelTest {
         // When
         viewModel.observeShoppingCart().test()
                 // Then
-                .assertValue {(uiCart, universes, acceptsSubstitution, benefits) ->
-                    uiCart.uiSubstitution == null }
+                .assertValue { (uiCart, universes, acceptsSubstitution, benefits) ->
+                    uiCart.uiSubstitution == null
+                }
     }
 
 
@@ -430,8 +430,9 @@ class ShoppingCartViewModelTest {
         // When
         viewModel.observeShoppingCart().test()
                 // Then
-                .assertValue {(uiCart, universes, acceptsSubstitution, benefits) ->
-                    uiCart.uiSubstitution != null }
+                .assertValue { (uiCart, universes, acceptsSubstitution, benefits) ->
+                    uiCart.uiSubstitution != null
+                }
     }
 
 
@@ -461,8 +462,9 @@ class ShoppingCartViewModelTest {
         viewModel.observeShoppingCart().test()
 
                 // Then
-                .assertValue {(uiCart, universes, acceptsSubstitution, benefits) ->
-                    uiCart.uiSubstitution == expected.first.uiSubstitution }
+                .assertValue { (uiCart, universes, acceptsSubstitution, benefits) ->
+                    uiCart.uiSubstitution == expected.first.uiSubstitution
+                }
     }
 
 
@@ -505,12 +507,12 @@ class ShoppingCartViewModelTest {
         //When
         viewModel.addOrUpdateComment(product, "test")
         //Then
-        verify(shoppingCart).addOrUpdateComment(eq(product),comment = eq("test"))
+        verify(shoppingCart).addOrUpdateComment(eq(product), comment = eq("test"))
     }
 
 }
 
 private fun ShoppingCart.setupWith(vararg products: Product) {
-    given(this.getItems()).willReturn(products.toList().map { Item(it, 1, it.isSubstitutable, true, comment = "") })
+    given(this.getItems()).willReturn(products.toList().map { Item(it, 1, it.isSubstitutable, true) })
     given(this.observeItems()).willReturn(Observable.create { it.onNext(this.getItems()) })
 }

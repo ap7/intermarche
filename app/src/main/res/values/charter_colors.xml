@@ -19,7 +19,6 @@
     <color name="purple_promo">#7a0d9b</color>
     <color name="blue_new_top">#473ce7</color>
 
-    <color name="text_warning">#FFE65100</color>
     <color name="text_strong_shade">@color/black</color>
     <color name="text_normal_shade">#4B4B4B</color>
     <color name="text_light_shade">#9f9f9f</color>

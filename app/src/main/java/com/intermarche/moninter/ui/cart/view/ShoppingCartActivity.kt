@@ -66,12 +66,9 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         fun createIntent(source: Context) = source.intentFor<ShoppingCartActivity>()
     }
 
-    @Inject
-    lateinit var viewModel: ShoppingCartViewModel
-    @Inject
-    lateinit var locale: Locale
-    @Inject
-    lateinit var tagManager: TagManager
+    @Inject lateinit var viewModel: ShoppingCartViewModel
+    @Inject lateinit var locale: Locale
+    @Inject lateinit var tagManager: TagManager
 
     private lateinit var androidResources: AndroidResources
     private val swipeRefresh by bindView<SwipeRefreshLayout>(R.id.swipe_refresh_cart)
@@ -84,16 +81,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                                             ::showLoyaltyDialog,
                                             ::replaceProduct,
                                             ::onSubstitutionClicked,
-                                            {
-                                                if (viewModel.isUserSignedIn) {
-                                                    val intent = Intent(this, CartItemCommentActivity::class.java)
-                                                    intent.putExtra(CartItemCommentActivity.CART_ITEM, it)
-                                                    startActivity(intent)
-                                                }else{
-
-                                                }
-
-                                            }),
+                                            ::onCommentClicked),
                              EmptyCartView(rootView) { goTo(FavouriteActivity.createIntent(this)) },
                              NoEcommerceCartView(rootView) { goTo(StoreLocatorActivity.createIntent(this)) },
                              FooterCartView(rootView.findViewById(R.id.shopping_cart_footer),
@@ -131,7 +119,8 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
                         when {
                             !hasToChangeStore && hasCartChanged -> showCartChangedDialog() // SOUNDS LIKE THERE IS A BUG WHEN CART HAS CHANGED, THIS IS NEVER CALLED
-                            !hasToChangeStore && !hasCartChanged -> {}// validateCart() DO NOTHING TO LET USER CHECK HIS CART AGAIN
+                            !hasToChangeStore && !hasCartChanged -> {
+                            }// validateCart() DO NOTHING TO LET USER CHECK HIS CART AGAIN
                         }
 
                     }
@@ -389,6 +378,14 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     private fun onSubstitutionClicked() {
         goTo(SubstitutionActivity.createIntent(this))
+    }
+
+    private fun onCommentClicked(shoppingCartItem: Item) {
+        if (viewModel.isUserSignedIn) {
+            startActivity(CartItemCommentActivity.createIntent(this, shoppingCartItem))
+        } else {
+
+        }
     }
 
     private fun startAccountCompletionFlow() {

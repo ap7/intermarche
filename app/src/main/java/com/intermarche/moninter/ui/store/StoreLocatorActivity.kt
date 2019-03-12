@@ -14,6 +14,7 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.View.OnFocusChangeListener
 import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.widget.SearchView
 import androidx.core.app.ActivityCompat.requestPermissions
 import androidx.core.app.ActivityCompat.shouldShowRequestPermissionRationale
 import androidx.core.content.ContextCompat.checkSelfPermission
@@ -89,6 +90,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
     }
 
     private val coordinatorView by bindView<View>(R.id.store_locator_coordinator)
+    private val searchView by bindView<SearchView>(R.id.store_locator_toolbar_searchview)
     private var rationaleDialog: AlertDialog? = null
 
     private lateinit var storeListLayoutManager: StoreListLayoutManager
@@ -196,7 +198,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
             }
         }
 
-        searchLayoutManager = SearchLayoutManager(coordinatorView).apply {
+        searchLayoutManager = SearchLayoutManager(coordinatorView, searchView = searchView).apply {
             onFocusChangeListener = OnFocusChangeListener { _, hasFocus ->
                 if (hasFocus) {
                     if (storeListLayoutManager.isStoreSelected) {

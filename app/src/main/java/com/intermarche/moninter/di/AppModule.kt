@@ -631,4 +631,5 @@ class AppModule(private val application: Application) {
     fun provideEmailActivationViewModel(emailActivationService: EmailActivationService): EmailActivationViewModel {
         return EmailActivationViewModel(emailActivationService)
     }
+
 }

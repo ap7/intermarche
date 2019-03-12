@@ -4,6 +4,7 @@
         xmlns:tools="http://schemas.android.com/tools">
 
     <data>
+
         <variable
             name="model"
             type="com.intermarche.moninter.ui.account.signup.FullFormViewModel"/>
@@ -39,11 +40,11 @@
 
             <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                 android:id="@+id/full_form_textinput_firstname"
+                fieldValidator="@{model.form.firstNameValidator}"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/value_32dp"
                 app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
-                fieldValidator="@{model.form.firstNameValidator}"
                 app:isRequired="true">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -61,11 +62,11 @@
 
             <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                 android:id="@+id/full_form_textinput_lastname"
+                fieldValidator="@{model.form.lastNameValidator}"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/value_32dp"
                 app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
-                fieldValidator="@{model.form.lastNameValidator}"
                 app:isRequired="true">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -84,11 +85,11 @@
 
             <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                 android:id="@+id/full_form_textinput_email"
+                fieldValidator="@{model.form.emailValidator}"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/value_32dp"
                 app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
-                fieldValidator="@{model.form.emailValidator}"
                 app:isRequired="true">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -104,38 +105,34 @@
 
             <com.intermarche.moninter.ui.shared.views.DateInputView
                 android:id="@+id/full_form_birthday"
+                date="@={model.form.birthDate}"
+                maxDate="@{model.form.maxBirthDate}"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/value_32dp"
+                app:hint="@string/full_form_field_birthdate"
                 app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                 app:isRequired="true"
-                app:hint="@string/full_form_field_birthdate"
-                maxDate="@{model.form.maxBirthDate}"
-                date="@={model.form.birthDate}"
                 />
 
-            <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
-                android:id="@+id/full_form_textinput_address"
+
+            <androidx.appcompat.widget.SearchView
+                android:id="@+id/address_search_view"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/value_32dp"
-                app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
-                fieldValidator="@{model.form.addressValidator}"
-                app:isRequired="true">
+                android:visibility="gone"
+                app:iconifiedByDefault="false"
+                app:queryHint="@string/full_form_field_address"
+                app:searchIcon="@null"/>
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/full_form_address"
-                    style="@style/AppTheme.TextAppearance.EditText"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="@string/full_form_field_address"
-                    android:inputType="textPostalAddress"
-                    android:lineSpacingMultiplier="1.31"
-                    android:maxLines="1"
-                    android:text="@={model.form.address}"
-                    />
+            <AutoCompleteTextView
+                android:id="@+id/address_auto_complete"
+                android:layout_width="match_parent"
+                android:layout_marginTop="@dimen/value_32dp"
+                android:layout_height="wrap_content"
+                android:hint="Adresse"/>
 
-            </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
             <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                 android:id="@+id/full_form_textinput_locality"
@@ -181,10 +178,10 @@
 
             <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                 android:id="@+id/full_form_textinput_postcode"
+                fieldValidator="@{model.form.postCodeValidator}"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/value_32dp"
-                fieldValidator="@{model.form.postCodeValidator}"
                 app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                 app:isRequired="true">
 
@@ -204,11 +201,11 @@
 
             <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                 android:id="@+id/full_form_textinput_city"
+                fieldValidator="@{model.form.cityValidator}"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/value_32dp"
                 app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
-                fieldValidator="@{model.form.cityValidator}"
                 app:isRequired="true">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -240,11 +237,11 @@
 
             <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                 android:id="@+id/full_form_textinput_phone"
+                fieldValidator="@{model.form.phoneValidator}"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/value_48dp"
                 android:layout_marginTop="@dimen/value_32dp"
-                fieldValidator="@{model.form.phoneValidator}"
                 app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                 app:isRequired="true">
 
@@ -280,21 +277,21 @@
             <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
                 android:id="@+id/full_form_optin_mail"
                 style="@style/AppTheme.BooleanRadioGroup"
+                value="@={model.form.optinMail}"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:label="@string/full_form_optin_mail"
-                value="@={model.form.optinMail}"/>
+                app:label="@string/full_form_optin_mail"/>
 
 
             <!-- SMS -->
             <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
                 android:id="@+id/full_form_optin_sms"
                 style="@style/AppTheme.BooleanRadioGroup"
+                fieldValidator="@{model.form.optinSmsValidator}"
+                value="@={model.form.optinSms}"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:label="@string/full_form_optin_sms"
-                fieldValidator="@{model.form.optinSmsValidator}"
-                value="@={model.form.optinSms}"/>
+                app:label="@string/full_form_optin_sms"/>
 
 
             <!-- (separator) -->
@@ -307,10 +304,10 @@
             <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
                 android:id="@+id/full_form_optin_email"
                 style="@style/AppTheme.BooleanRadioGroup"
+                value="@={model.form.optinEmail}"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:label="@string/full_form_optin_email"
-                value="@={model.form.optinEmail}"/>
+                app:label="@string/full_form_optin_email"/>
 
             <!-- Partners -->
             <TextView
@@ -341,16 +338,16 @@
 
             <com.intermarche.moninter.ui.widget.LoadingButton
                 android:id="@+id/full_form_next_button"
+                setLoading="@{model.isLoading}"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                setLoading="@{model.isLoading}"
                 android:layout_marginBottom="@dimen/value_40dp"
                 android:layout_marginEnd="@dimen/form_horizontal_margin"
                 android:layout_marginStart="@dimen/form_horizontal_margin"
                 android:layout_marginTop="@dimen/value_40dp"
                 android:onClick="@{() -> model.validateForm()}"
-                tools:text="@string/full_form_cta"
                 android:text="@{model.isCreation ? @string/full_form_cta : @string/account_completion_cta}"
+                tools:text="@string/full_form_cta"
                 />
 
         </LinearLayout>

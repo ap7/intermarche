@@ -15,9 +15,8 @@ import com.intermarche.moninter.utils.findById
 import com.intermarche.moninter.utils.inputMethodManager
 import com.intermarche.moninter.utils.unsafeLazy
 
-class SearchLayoutManager(private val rootView: View) {
+class SearchLayoutManager(private val rootView: View,private val searchView: SearchView) {
 
-    private val searchView = rootView.findById<SearchView>(R.id.store_locator_toolbar_searchview)
 
     private val suggestionsAdapter: SimpleCursorAdapter by unsafeLazy {
         val from = arrayOf("text")

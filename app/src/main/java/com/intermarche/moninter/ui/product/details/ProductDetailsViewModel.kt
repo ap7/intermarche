@@ -173,7 +173,6 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         nutritionFacts.set(productDetails.nutritionFacts?.let { ProductNutritionFactsViewModel(it) })
         productDetails.pictograms.map {
             qualityPictogramItemViewModel.add(QualityPictogramItemViewModel(picto = it))
-
         }
         visibilityPictos.set(qualityPictogramItemViewModel.size > 0)
     }

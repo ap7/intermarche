@@ -2,8 +2,11 @@ package com.intermarche.moninter.domain.cart
 
 import io.reactivex.Completable
 import io.reactivex.Single
+import io.reactivex.subjects.BehaviorSubject
 
 interface ShoppingCartSyncer {
+
+    val valorizationNeeded: BehaviorSubject<Boolean>
 
     /**
      * Start the auto-sync.

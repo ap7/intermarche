@@ -8,7 +8,6 @@ import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.cart.PreOrderStatus
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
-import com.intermarche.moninter.domain.cart.isEqualTo
 import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
@@ -23,14 +22,11 @@ import com.intermarche.moninter.ui.shared.dialog.QuantityPickerViewModel
 import com.intermarche.moninter.utils.FiveUple
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.PriceFormatter
-import com.intermarche.moninter.utils.empty
-import com.intermarche.moninter.utils.some
 import com.intermarche.moninter.utils.tuple
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.rxkotlin.Observables
-import io.reactivex.subjects.BehaviorSubject
 import java.util.Locale
 
 class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
@@ -44,21 +40,15 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
 
     var listener: Listener? = null
     var uiCartBenefits: UiCartBenefits? = null
-    private val lastValorisation = BehaviorSubject.createDefault<Optional<PreOrderStatus>>(empty())
 
     fun syncCart(): Completable = shoppingCart.syncForCheckout()
-            .doOnSuccess {
-                lastValorisation.onNext(some(it))
-            }
-            .toCompletable()
-
 
     fun observeShoppingCart(): Observable<FiveUple<UiCart, List<UiUniverse>, Boolean, UiCartBenefits?, ShoppingCartAnimationsViewModel?>> {
         return Observables.combineLatest(
                 shoppingCart.observeItems().distinctUntilChanged(),
                 productCategoryRepository.observeUniverses(),
                 observeStoreEcommerceStatus(),
-                lastValorisation) { items, universes, eCommerceStatus, preOrderStatus ->
+                shoppingCart.lastValorisation) { items, universes, eCommerceStatus, preOrderStatus ->
             mapToCartUi(items, universes, eCommerceStatus, preOrderStatus)
         }
     }
@@ -66,7 +56,7 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
     private fun mapToCartUi(items: Collection<Item>, universes: List<ProductCategory>, eCommerceStatus: Boolean, preOrderStatus: Optional<PreOrderStatus>):
             FiveUple<UiCart, List<UiUniverse>, Boolean, UiCartBenefits?, ShoppingCartAnimationsViewModel?> {
 
-        uiCartBenefits = getBenefitsFromStatus(preOrderStatus, items)
+        uiCartBenefits = getBenefitsFromStatus(preOrderStatus)
 
         val animations = preOrderStatus.value?.animations?.let {
             ShoppingCartAnimationsViewModel(it, object : ShoppingCartAnimationsListener {
@@ -91,13 +81,10 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                      animations)
     }
 
-    private fun getBenefitsFromStatus(optPreOrder: Optional<PreOrderStatus>, items: Collection<Item>): UiCartBenefits? {
+    private fun getBenefitsFromStatus(optPreOrder: Optional<PreOrderStatus>): UiCartBenefits? {
         if (optPreOrder.isPresent) {
             val preOrderStatus = optPreOrder.get()
-            val valorizedItems = preOrderStatus.items
-            if (valorizedItems.isEqualTo(items)) {
-                return preOrderStatus.toUiCartBenefits(locale, currency, userProfile.hasLoyaltyCard())
-            }
+            return preOrderStatus.toUiCartBenefits(locale, currency, userProfile.hasLoyaltyCard())
         }
         return null
     }
@@ -108,9 +95,11 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
 
     fun addOrUpdateComment(product: Product, comment: String) {
         shoppingCart.addOrUpdateComment(product = product, comment = comment)
-
     }
 
+    fun updateValorizationNeeds(needsValorization: Boolean) {
+        shoppingCart.updateValorizationNeed(needsValorization)
+    }
 
     fun observeDeliverySlots(): Single<DeliveryMethods> {
         return userStoresManager.getStoreOrError()

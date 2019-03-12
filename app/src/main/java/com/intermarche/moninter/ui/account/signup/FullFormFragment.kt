@@ -1,8 +1,6 @@
 package com.intermarche.moninter.ui.account.signup
 
 import android.app.DatePickerDialog
-import android.content.Context
-import android.location.Geocoder
 import android.os.Bundle
 import android.text.Html
 import android.text.Spannable
@@ -15,13 +13,7 @@ import android.view.View.VISIBLE
 import android.view.ViewGroup
 import android.widget.ScrollView
 import android.widget.TextView
-import androidx.appcompat.widget.SearchView
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.FragmentActivity
-import com.google.android.gms.common.ConnectionResult
-import com.google.android.gms.common.api.GoogleApiClient
-import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListener
-import com.google.android.gms.location.places.Places
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account
@@ -37,11 +29,6 @@ import com.intermarche.moninter.ui.shared.views.form.Field.PhoneType.ANY
 import com.intermarche.moninter.ui.shared.views.form.Field.SmsOptinField
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
-import com.intermarche.moninter.ui.store.GooglePlaceSearch
-import com.intermarche.moninter.ui.store.PlacesViewModel
-import com.intermarche.moninter.ui.store.SearchLayoutManager
-import com.intermarche.moninter.ui.store.SearchLayoutManager.OnQueryListener
-import com.intermarche.moninter.ui.store.SearchLayoutManager.PlaceQuery
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.SnackbarType
 import com.intermarche.moninter.utils.bindView
@@ -52,12 +39,10 @@ import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.Completable
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
-import java.util.Locale
 
 
 abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean = false,
-                                private val actionLabel: Int = R.string.signup_create_account_cta) : Fragment(), OnConnectionFailedListener {
-
+                                private val actionLabel: Int = R.string.signup_create_account_cta) : Fragment() {
 
     abstract val validationAction: () -> Completable
     abstract val validationCallback: () -> Unit
@@ -68,7 +53,6 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
     private val lastNameInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_lastname)
     private val firstNameInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_firstname)
     private val emailInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_email)
-    private val addressSearchView by bindView<SearchView>(R.id.address_search_view)
     private val birthDate by bindView<DateInputView>(R.id.full_form_birthday)
     private val buildingInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_building)
     private val sublocalityInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_locality)
@@ -91,27 +75,6 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
     private val compositeDisposable = CompositeDisposable()
 
     private var dialog: DatePickerDialog? = null
-
-    private lateinit var searchLayoutManager: SearchLayoutManager
-    private lateinit var addressSearchViewModel: PlacesViewModel
-
-    /**
-     * Called when a fragment is first attached to its activity.
-     * [.onCreate] will be called after this.
-     *
-     */
-    override fun onAttach(context: Context?) {
-        super.onAttach(context)
-        context?.let {
-            val placeSearch = GooglePlaceSearch(Places.GeoDataApi,
-                                                GoogleApiClient.Builder(it)
-                                                        .addApi(Places.GEO_DATA_API)
-                                                        .enableAutoManage(it as FragmentActivity, this)
-                                                        .build(),
-                                                Geocoder(it.application, Locale.getDefault()))
-            addressSearchViewModel = PlacesViewModel(placeSearch)
-        }
-    }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         return inflater.inflate(R.layout.full_form_layout, container, false)
@@ -205,27 +168,6 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
             }
             validator = { value, required -> Field.PhoneField(ANY, { form.country }).validate(value, required) }
         }
-//        addressInput.apply {
-//            text = form.address
-//            textChangeListener = form::address::set
-//            validator = Field.AddressField::validate
-//        }
-        addressSearchView.apply {
-            searchLayoutManager = SearchLayoutManager(rootView, this).apply {
-                onQueryListener = object : OnQueryListener {
-                    override fun onQuerySubmit(query: PlaceQuery): Boolean {
-                        return addressSearchViewModel.newPlaceQuery(query)
-                    }
-
-                    override fun onTextChange(text: String): Boolean {
-                        return addressSearchViewModel.newAutoCompleteQuery(text)
-
-                    }
-
-                }
-            }
-
-        }
         buildingInput.apply {
             text = form.building
             textChangeListener = form::building::set
@@ -269,8 +211,6 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
             setText(actionLabel)
             setOnClickListener { updateAccount() }
         }
-
-
     }
 
     private fun updateAccount() {
@@ -292,10 +232,4 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
                                })
         }
     }
-
-    override fun onConnectionFailed(p0: ConnectionResult) {
-
-    }
 }
-
-

@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.store
 
-import com.google.android.gms.location.places.AutocompleteFilter
 import com.intermarche.moninter.core.decorateStoreNameWithBold
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
@@ -15,25 +14,20 @@ import com.intermarche.moninter.domain.store.StoresFromSearchOrFavoritesInteract
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.LocationSource
-import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ui.store.PlaceSearch.AutocompletePrediction
-import com.intermarche.moninter.ui.store.SearchLayoutManager.PlaceQuery
+import com.intermarche.moninter.ui.PlacesViewModel
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.DRIVE
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.LOYALTY
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService
 import com.intermarche.moninter.utils.DistanceFormatter
 import com.intermarche.moninter.utils.Optional
 import com.jakewharton.rxrelay2.BehaviorRelay
-import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Completable
-import io.reactivex.Maybe
 import io.reactivex.Observable
-import io.reactivex.Scheduler
 import io.reactivex.functions.BiFunction
 import io.reactivex.rxkotlin.Observables
 import java.util.Locale
 
-class StoreLocatorViewModel(private val  locationSource: LocationSource,
+class StoreLocatorViewModel(locationSource: LocationSource,
                             private val placeSearch: PlaceSearch,
                             private val storeRepository: StoreRepository,
                             private val locale: Locale,
@@ -122,66 +116,3 @@ class StoreLocatorViewModel(private val  locationSource: LocationSource,
     }
 }
 
-open class PlacesViewModel(private val placeSearch: PlaceSearch, private val locationSource: LocationSource) {
-
-
-    val DEFAULT_BOUNDARIES = LatLonBounds(northEast = LatLon(49.668785, 5.217207),
-                                          southWest = LatLon(43.322318, -1.588831))
-    val filterCountry = AutocompleteFilter.Builder().setCountry("FR").build()
-    val autocompleteQueryRelay = PublishRelay.create<String>()
-    val geocodeQueryRelay = PublishRelay.create<PlaceQuery>()
-    val errorsRelay = PublishRelay.create<Throwable>()
-    var shouldFilterByCountry = false
-
-
-    fun observeLastKnownLocation(): Maybe<LatLon> {
-        return locationSource.observeCurrentLocation()
-    }
-
-    fun observeAutoCompletePlaceResult(scheduler: Scheduler = ItmSchedulers.io()): Observable<List<AutocompletePrediction>> {
-        return autocompleteQueryRelay
-                .observeOn(scheduler)
-                .filter { it.isNotEmpty() }
-                .withLatestFrom(observeLastKnownLocation()
-                                        .map { LatLonBounds.create(it, radiusInMeter = 100) }
-                                        .defaultIfEmpty(DEFAULT_BOUNDARIES)
-                                        .toObservable(),
-                                BiFunction<String, LatLonBounds, Pair<String, LatLonBounds>> { query, bounds -> query to bounds })
-                .switchMap { (text, bounds) -> placeSearch.autocompleteSingle(text, bounds).toObservable() }
-    }
-
-
-    fun newAutoCompleteQuery(text: String): Boolean {
-        autocompleteQueryRelay.accept(text)
-        return false
-    }
-
-    fun newPlaceQuery(placeQuery: PlaceQuery): Boolean {
-        geocodeQueryRelay.accept(placeQuery)
-        return false
-    }
-
-    fun observePlaceSearchResult(scheduler: Scheduler = ItmSchedulers.io()): Observable<PlaceSearch.Address> {
-        return geocodeQueryRelay
-                .flatMap { (id, text) ->
-                    when {
-                        id != null -> placeSearch.getPlaceByIdSingle(id).toObservable()
-                        else -> placeSearch.geocodeSingle(text, DEFAULT_BOUNDARIES).toObservable()
-                    }.subscribeOn(scheduler)
-                            .doOnError { errorsRelay.accept(it) }
-                            .onErrorResumeNext(Observable.empty())
-                }
-    }
-
-    fun getFullAddressByLatLon(scheduler: Scheduler = ItmSchedulers.io()): Observable<android.location.Address?> {
-        return observePlaceSearchResult(scheduler)
-                .flatMap {
-                    placeSearch.getFullAddress(latLon = it.latLon)
-                }
-
-    }
-
-    fun observeErrors(): Observable<Throwable> {
-        return errorsRelay
-    }
-}

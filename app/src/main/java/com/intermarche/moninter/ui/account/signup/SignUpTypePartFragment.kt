@@ -11,7 +11,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.AutoCompleteTextView
-import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
@@ -26,13 +25,13 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.FullFormLayoutBinding
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ui.PlacesViewModel
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.signup.SignUpViewModel.Listener
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.AndroidLocationProvider
 import com.intermarche.moninter.ui.store.AndroidLocationSource
 import com.intermarche.moninter.ui.store.GooglePlaceSearch
-import com.intermarche.moninter.ui.store.PlacesViewModel
 import com.intermarche.moninter.ui.store.SearchLayoutManager.PlaceQuery
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.displaySnackbar
@@ -68,6 +67,7 @@ class SignUpTypePartFragment : Fragment(), Listener, OnConnectionFailedListener 
     private val compositeDisposable = CompositeDisposable()
     private var alertDialog: AlertDialog? = null
 
+    private var placesQueryArrayList = ArrayList<PlaceQuery?>()
     private lateinit var placesAutoCompleteAdapter: ArrayAdapter<String>
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
@@ -118,10 +118,16 @@ class SignUpTypePartFragment : Fragment(), Listener, OnConnectionFailedListener 
 
         })
         addressAutoComplete.setOnItemClickListener { parent, view, position, id ->
+
             placesAutoCompleteAdapter.getItem(position)?.let {
-                addressSearchViewModel.newAutoCompleteQuery(it)
+                Timber.e("from adapter ", it)
+            }
+            placesQueryArrayList[position]?.let {
+                addressSearchViewModel.newPlaceQuery(it)
             }
         }
+
+
         compositeDisposable += addressSearchViewModel.observeAutoCompletePlaceResult()
                 .observeOn(ItmSchedulers.mainThread())
                 .flatMap {
@@ -131,20 +137,25 @@ class SignUpTypePartFragment : Fragment(), Listener, OnConnectionFailedListener 
                     PlaceQuery(it.placeId, it.fullText.toString())
                 }
                 .doOnSubscribe {
+                    placesQueryArrayList.clear()
                     placesAutoCompleteAdapter.clear()
                 }
                 .subscribe({
                                placesAutoCompleteAdapter.add(it.text)
                                placesAutoCompleteAdapter.notifyDataSetChanged()
+                               placesQueryArrayList.add(it)
                            }, {
                                Timber.e(it.toString())
                            })
+
+
         compositeDisposable += addressSearchViewModel.getFullAddressByLatLon()
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe {
                     viewModel.form.postCode = it.postalCode ?: ""
                     viewModel.form.city = it.locality ?: ""
                 }
+
         compositeDisposable += addressSearchViewModel.observeErrors().subscribe { error ->
             Timber.e(error, "error happened during communication with server ")
             val message = error.toCommonErrorStringRes()
@@ -186,19 +197,4 @@ class SignUpTypePartFragment : Fragment(), Listener, OnConnectionFailedListener 
 
 }
 
-class PlaceQueryAdapter(context: Context) : ArrayAdapter<PlaceQuery>(context, android.R.layout.simple_dropdown_item_1line) {
-    override fun getView(position: Int, convertView: View?, parent: ViewGroup): View? {
-        var itemView = convertView
-        if (convertView != null) {
-            val inflater = (context as Activity).layoutInflater
-            itemView = inflater.inflate(android.R.layout.simple_dropdown_item_1line, parent, false)
-
-        }
-        val textViewAddress = itemView?.findViewById<TextView>(android.R.id.text1)
-        textViewAddress?.text = getItem(position)?.text ?: ""
-        return itemView
-    }
-
-
-}
 

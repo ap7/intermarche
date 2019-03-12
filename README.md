@@ -7,9 +7,9 @@
 - Having  [Android Studio](https://developer.android.com/studio/install)  installed
 
 ### Installation
-1.  Get the project source files 
+1.  Get the project source files
     ```
-    git clone https://tools.publicis.sapient.com/bitbucket/scm/itmred/app-android-moninter.git
+    git clone https://bitbucket.org/Stime_EDC/app-android-moninter.git
     ```
 2.  Edit your local.properties file (in your project root dir) to disable dynatrace
     ```
@@ -25,7 +25,7 @@
 
 
 ## Running the tests
-In order to run only "latest" flavor test, you can use this command to run tests 
+In order to run only "latest" flavor test, you can use this command to run tests
 ```
 ./gradlew jenkinsTest
 ```
@@ -81,6 +81,3 @@ In order to run only "latest" flavor test, you can use this command to run tests
 - viewholders/
 - util/
 - util/
-
-
-

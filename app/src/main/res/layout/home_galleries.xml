@@ -38,6 +38,8 @@
             android:contentDescription="@{model.promoTitle}"
             android:scaleType="fitXY"
             imageUrl="@{model.promoImage}"
+            onError="@{@drawable/ic_product_no_visual}"
+            placeholder="@{@drawable/bg_product_placeholder}"
             visible="@{model.displayPromoGallery}"
             android:onClick="@{model::onPromoClick}"
             tools:src="@drawable/img_home_shop_promotion"
@@ -81,6 +83,8 @@
                           android:layout_width="wrap_content"
                           android:layout_height="wrap_content"
                           android:orientation="horizontal"
+
+
                           autobind="@{model.homeGalleryList}"
                 />
         </HorizontalScrollView>

@@ -16,7 +16,10 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.account.SubmitSmsOptinAndPhoneInteractor
 import com.intermarche.moninter.domain.account.UpdateAccountException
+import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
+import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
@@ -44,6 +47,7 @@ class NetworkAccountServiceTest {
     private lateinit var accountApi: AccountApi
     @Mock private lateinit var prefsStorage: PreferencesStorage
     @Mock private lateinit var authStateManager: AuthStateManager
+    @Mock private lateinit var saveLoyaltyStoreInteractor: SaveUserLoyaltyStoreInteractor
 
     @Before
     fun before() {
@@ -51,7 +55,7 @@ class NetworkAccountServiceTest {
         httpApiFactory = HttpApiFactory(mockServer.baseUrl)
         onLinePreferences = IntermarcheOnlinePreferences(prefsStorage, Gson())
         accountApi = httpApiFactory.createHttpAPi()
-        accountService = NetworkAccountService(accountApi, authStateManager, onLinePreferences, listOf(), listOf(), Gson())
+        accountService = NetworkAccountService(accountApi, authStateManager, onLinePreferences, saveLoyaltyStoreInteractor, listOf(), listOf(), Gson())
     }
 
     @After
@@ -253,6 +257,61 @@ class NetworkAccountServiceTest {
     }
 
     @Test
+    fun should_write_account_into_and_fid_store_prefs_when_fetch_succeeded() {
+        // Given
+        val api = mock<AccountApi>()
+        val accountJson = AccountJson(
+                email = "email",
+                password = "password",
+                oldPassword = "old",
+                gender = 1,
+                firstName = "first",
+                lastName = "last",
+                birthDate = null,
+                phone = null,
+                cellPhone = null,
+                floor = null,
+                address = null,
+                building = null,
+                sublocality = null,
+                postCode = null,
+                city = null,
+                country = null,
+                optins = null,
+                corporation = null,
+                storeId = null,
+                loyaltyStoreId = "12345",
+                loyaltyCardNumber = "123456789",
+                isCreatingLoyaltyCard = false,
+                loyaltyCardStatus = 0,
+                addressValidationStatus = 0,
+                addressValidationDate = null,
+                emailValidationDate = null
+        )
+        given(api.getAccount(eq("accountId"))).willReturn(Single.just(accountJson))
+        val onlinePreferences = mock<OnlinePreferences>()
+        val service = NetworkAccountService(
+                accountApi = api,
+                authStateManager = mock(),
+                onlinePreferences = onlinePreferences,
+                saveLoyaltyStoreInteractor = saveLoyaltyStoreInteractor,
+                genders = emptyList(),
+                countries = emptyList(),
+                gson = mock()
+        )
+
+        // When
+        val test = service.fetchAccount("accountId").test()
+
+        // Then
+        test.assertNoErrors()
+                .assertValueCount(1)
+                .assertValueAt(0) { it.email == "email" }
+        verify(onlinePreferences).saveAccount(argThat { it.email == "email" })
+        verify(saveLoyaltyStoreInteractor, once()).execute(eq("12345"))
+    }
+
+    @Test
     fun should_write_account_into_prefs_when_fetch_succeeded() {
         // Given
         val api = mock<AccountApi>()
@@ -290,6 +349,7 @@ class NetworkAccountServiceTest {
                 accountApi = api,
                 authStateManager = mock(),
                 onlinePreferences = onlinePreferences,
+                saveLoyaltyStoreInteractor = saveLoyaltyStoreInteractor,
                 genders = emptyList(),
                 countries = emptyList(),
                 gson = mock()
@@ -303,6 +363,6 @@ class NetworkAccountServiceTest {
                 .assertValueCount(1)
                 .assertValueAt(0) { it.email == "email" }
         verify(onlinePreferences).saveAccount(argThat { it.email == "email" })
-
+        verify(saveLoyaltyStoreInteractor, never()).execute(any<String>())
     }
 }

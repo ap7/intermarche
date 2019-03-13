@@ -124,7 +124,8 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
 
     fun getCartSummary(): ShoppingCartSummary {
         return ShoppingCartSummary(shoppingCart.totalPrice,
-                                   shoppingCart.countUnique, uiCartBenefits)
+                                   shoppingCart.countUnique,
+                                   uiCartBenefits)
     }
 
     private fun observeStoreEcommerceStatus() = userStoresManager.observeStoreStatus()

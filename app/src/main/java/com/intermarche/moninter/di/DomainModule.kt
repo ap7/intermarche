@@ -88,9 +88,9 @@ class DomainModule {
 
     @Provides
     @Singleton
-    fun provideSaveLoyaltyDriveStoreInteractor(userProfile: UserProfile)
+    fun provideSaveLoyaltyDriveStoreInteractor(userProfile: UserProfile, storeRepository: StoreRepository)
             : SaveUserLoyaltyStoreInteractor {
-        return SaveUserLoyaltyStoreInteractor(userProfile)
+        return SaveUserLoyaltyStoreInteractor(userProfile, storeRepository)
     }
 
     @Provides

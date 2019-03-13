@@ -58,7 +58,7 @@ class LocalShoppingCartRepositoryTest {
     fun init() {
         given(converter.toJson(any())).willReturn("____product____")
         given(dao.getAllEvents()).willReturn(Single.just(emptyList()))
-        given(dao.replaceSnapshot(any(), any(), any(), any(), any())).willReturn(Completable.complete())
+        given(dao.replaceSnapshot(any(), any(), any(), any(), any(), any())).willReturn(Completable.complete())
         given(dao.insert(any())).willReturn(Completable.complete())
         ItmSchedulers.initForTests()
     }
@@ -201,6 +201,7 @@ class LocalShoppingCartRepositoryTest {
         // Given
         val lastSynchronizedDateTime = ZonedDateTime.now()
         val validatedEvent = CartEvent(12345L, "productId", "privateData", 1, true, true, now(), CartEventType.QUANTITY)
+        val isUserConnected = true
 
         val validatedItems = listOf(
                 validatedEvent
@@ -211,7 +212,7 @@ class LocalShoppingCartRepositoryTest {
         val synchronizedItems = FilledSynchronizedItems(lastSynchronizedDateTime, items, null, null, true, 127.5, emptyList())
 
         // When
-        repository.setSnapshotAfterSync(validatedItems, synchronizedItems)
+        repository.setSnapshotAfterSync(validatedItems, synchronizedItems, isUserConnected)
 
         // FIXME also verify that contents of repository are up to date, and change is notified
 
@@ -221,7 +222,8 @@ class LocalShoppingCartRepositoryTest {
                 argThat { it.size == 1 && it[0].productId == defaultProduct.ean13 && it[0].type == SNAPSHOT },
                 eq(lastSynchronizedDateTime),
                 eq(true),
-                eq(127.5)
+                eq(127.5),
+                eq(isUserConnected)
         )
 
     }
@@ -271,6 +273,7 @@ class LocalShoppingCartRepositoryTest {
     fun should_reload_snapshot_when_data_was_written_from_server() {
         // Given
         val event = snapshotEvent(defaultProduct.ean13, "--private--data--", "________productGSON______", 1, true, 12.7, System.currentTimeMillis())
+        val isUserConnected = true
         given(dao.getAllEvents()).willReturn(
                 Single.just(listOf(event)), // Before
                 Single.just(emptyList()) // After
@@ -279,7 +282,28 @@ class LocalShoppingCartRepositoryTest {
 
         // When
         val test = repository.changes.test()
-        repository.setSnapshotAfterSync(emptyList(), Empty)
+        repository.setSnapshotAfterSync(emptyList(), Empty, isUserConnected)
+
+        // Then
+        assertThat(repository.getAll()).isEmpty()
+        test.assertValueCount(1)
+        verify(dao, twice()).getAllEvents()
+    }
+
+    @Test
+    fun should_not_save_snapshot_when_not_connected() {
+        // Given
+        val event = snapshotEvent(defaultProduct.ean13, "--private--data--", "________productGSON______", 1, true, 12.7, System.currentTimeMillis())
+        val isUserConnected = false
+        given(dao.getAllEvents()).willReturn(
+                Single.just(listOf(event)), // Before
+                Single.just(listOf(event)) // After
+        )
+        given(converter.fromJson(any())).willReturn(defaultProduct)
+
+        // When
+        val test = repository.changes.test()
+        repository.setSnapshotAfterSync(emptyList(), Empty, isUserConnected)
 
         // Then
         assertThat(repository.getAll()).isEmpty()

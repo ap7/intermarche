@@ -41,13 +41,12 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:contentDescription="@null"
-        android:scaleType="center"
         app:layout_constraintBottom_toBottomOf="@id/search_result_cell_image_hor_guideline"
         app:layout_constraintEnd_toEndOf="@id/search_result_cell_image_ver_guideline"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/search_result_cell_quickview_close"
         app:layout_goneMarginTop="10dp"
-        tools:src="@drawable/ic_product_no_visual"/>
+        tools:src="@drawable/ic_product_error"/>
 
     <!-- Product origin -->
     <TextView
@@ -129,10 +128,10 @@
         android:layout_height="30dp"
         android:layout_marginTop="@dimen/value_8dp"
         android:contentDescription="@null"
+        app:layout_constraintBottom_toTopOf="@id/search_result_cell_benefit"
         app:layout_constraintHorizontal_chainStyle="packed"
         app:layout_constraintStart_toStartOf="@id/search_result_cell_conditioning"
         app:layout_constraintTop_toBottomOf="@id/search_result_cell_important_picto"
-        app:layout_constraintBottom_toTopOf="@id/search_result_cell_benefit"
         tools:src="@android:drawable/ic_menu_gallery"
         tools:visibility="visible"/>
 

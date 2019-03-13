@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.AccountRequest
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.UpdateAccountException
+import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.utils.isNullOrEmpty
 import io.reactivex.Completable
 import io.reactivex.Single
@@ -22,6 +23,7 @@ import timber.log.Timber
 class NetworkAccountService(private val accountApi: AccountApi,
                             private val authStateManager: AuthStateManager,
                             private val onlinePreferences: OnlinePreferences,
+                            private val saveLoyaltyStoreInteractor: SaveUserLoyaltyStoreInteractor,
                             private val genders: List<Gender>,
                             private val countries: List<Country>,
                             private val gson: Gson) : AccountService {
@@ -29,7 +31,15 @@ class NetworkAccountService(private val accountApi: AccountApi,
     override fun fetchAccount(accountId: String): Single<Account> {
         return accountApi.getAccount(accountId)
                 .map { it.toAccount(genders, countries) }
-                .doOnSuccess { onlinePreferences.saveAccount(it) }
+                .flatMap { account ->
+                    account.loyaltyCard?.storeId?.let { saveLoyaltyStoreInteractor.execute(it) }
+                            ?.andThen(Single.just(account))
+                            ?.onErrorResumeNext(Single.just(account))
+                            ?: Single.just(account)
+                }
+                .doOnSuccess { account ->
+                    onlinePreferences.saveAccount(account)
+                }
     }
 
     override fun createAccount(account: AccountRequest): Completable {
@@ -49,7 +59,7 @@ class NetworkAccountService(private val accountApi: AccountApi,
 
     private fun wrapUpdateError(throwable: Throwable): Completable {
         if (throwable is ApiException) {
-            throwable.errorBody?.let {errorBody ->
+            throwable.errorBody?.let { errorBody ->
                 try {
                     gson.fromJson(errorBody, AccountErrorJson::class.java).message?.let { apiMessage ->
                         return Completable.error(UpdateAccountException(apiMessage, throwable))

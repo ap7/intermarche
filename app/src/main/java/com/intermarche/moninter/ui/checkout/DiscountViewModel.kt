@@ -160,7 +160,7 @@ class DiscountViewModel(private val userProfile: UserProfile,
 
     private fun BenefitCode.DiscountBenefit.amountInCurrency(): Double = when (type) {
         Type.AMOUNT -> discountAmount
-        Type.PERCENTAGE -> Math.floor(discountAmount * cartAmount) / 100
+        Type.PERCENTAGE -> Math.round(discountAmount * cartAmount).toDouble() / 100
     }
 
     private fun BenefitCode.DiscountBenefit.format() = when (type) {

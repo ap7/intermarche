@@ -53,4 +53,4 @@ class PlaceOrderService(private val shoppingCartRepository: ShoppingCartReposito
 
 }
 
-private fun CartSnapshot.toJson() = LastSynchronizedShoppingCartJson(lastSyncDate, this.syncedItems.map { ItemJson(ProductJson(it.productId, it.privateData), it.quantity, it.acceptSubstitution) })
+private fun CartSnapshot.toJson() = LastSynchronizedShoppingCartJson(lastSyncDate, this.syncedItems.map { ItemJson(ProductJson(it.productId, it.privateData), it.quantity, it.comment, it.acceptSubstitution) })

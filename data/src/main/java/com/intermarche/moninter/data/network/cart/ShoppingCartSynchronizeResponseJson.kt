@@ -19,7 +19,8 @@ class ShoppingCartSynchronizeResponseJson {
                 @SerializedName("product") val product: ProductJson,
                 @SerializedName("quantity") val quantity: Int,
                 @SerializedName("accepteSubstitution") val acceptsSubstitution: Boolean,
-                @SerializedName("montant") val price: Double?)
+                @SerializedName("montant") val price: Double?,
+                @SerializedName("commentaire") val comment: String?)
 
         data class ValorizationJson(
                 @SerializedName("montantTotalBRI") val totalDiscount: Double,

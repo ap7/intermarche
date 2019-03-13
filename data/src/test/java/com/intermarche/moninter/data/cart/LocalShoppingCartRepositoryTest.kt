@@ -3,6 +3,7 @@ package com.intermarche.moninter.data.cart
 import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.data.cart.DaoCartEventType.CLEAR
+import com.intermarche.moninter.data.cart.DaoCartEventType.COMMENT
 import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY
 import com.intermarche.moninter.data.cart.DaoCartEventType.SNAPSHOT
 import com.intermarche.moninter.data.cart.DaoCartEventType.SUBSTITUTION
@@ -75,6 +76,17 @@ class LocalShoppingCartRepositoryTest {
         Mockito.verify(dao).insert(argThat {
             it.productId == defaultProduct.ean13 && it.quantityDiff == 1 && it.type == QUANTITY
         })
+    }
+
+    @Test
+    fun should_add_comment_event_in_memory() {
+        //When
+        repository.addOrUpdateComment(defaultProduct, 1, true, "test")
+        //Then
+        Mockito.verify(dao).insert(argThat {
+            it.productId == defaultProduct.ean13 && it.type == COMMENT && it.comment == "test"
+        })
+
     }
 
     @Test
@@ -239,6 +251,15 @@ class LocalShoppingCartRepositoryTest {
         // Then
         test.assertValueCount(1)
 
+    }
+    @Test
+    fun should_publish_an_comment_event (){
+        //Given
+        //When
+        val test= repository.changes.test()
+        repository.addOrUpdateComment(defaultProduct,1,substitutable = defaultProduct.isSubstitutable,comment = "test")
+       //Then
+        test.assertValueCount(1)
     }
 
     @Test

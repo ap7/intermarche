@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item android:id="@+id/cart_item_add_comment"
+          android:title="@string/add_comment_to_picker"/>
+
+    <item android:id="@+id/remove_cart_item"
+          android:title="@string/remove_cart_item"/>
+
+</menu>

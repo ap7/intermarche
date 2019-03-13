@@ -270,7 +270,7 @@ class UsualProductsViewModelTest {
         viewModel.initContent()
 
         //when
-        (viewModel.productsViewModel[1] as UsualProductViewModel).onQuickViewOpen(mock())
+        (viewModel.productsViewModel[1] as UsualProductViewModel).onProductClicked(mock())
 
         //then
         assertThat((viewModel.productsViewModel[1] as UsualProductViewModel).isExpanded).isTrue()
@@ -285,7 +285,7 @@ class UsualProductsViewModelTest {
         viewModel.initContent()
 
         //when
-        (viewModel.productsViewModel[1] as UsualProductViewModel).onQuickViewOpen(mock())
+        (viewModel.productsViewModel[1] as UsualProductViewModel).onProductClicked(mock())
         (viewModel.productsViewModel[1] as UsualProductViewModel).onQuickViewClose(mock())
 
         //then

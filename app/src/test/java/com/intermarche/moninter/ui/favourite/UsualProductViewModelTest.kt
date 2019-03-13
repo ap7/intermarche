@@ -199,7 +199,7 @@ class UsualProductViewModelTest {
                                           listener = listener,
                                           expandedViews = mutableSetOf())
         //when
-        viewModel.onQuickViewOpen(mock())
+        viewModel.onProductClicked(mock())
         //then
         verify(listener, once()).onQuickViewOpen(productCellModel.product)
     }
@@ -224,7 +224,7 @@ class UsualProductViewModelTest {
                                           listener = listener,
                                           expandedViews = mutableSetOf())
         //when
-        viewModel.onQuickViewOpen(mock())
+        viewModel.onProductClicked(mock())
         //then
         assertThat(viewModel.isBenefitDescriptionVisible.get()).isTrue()
     }
@@ -237,7 +237,7 @@ class UsualProductViewModelTest {
                                           listener = listener,
                                           expandedViews = mutableSetOf())
         //when
-        viewModel.onQuickViewOpen(mock())
+        viewModel.onProductClicked(mock())
         //then
         assertThat(viewModel.isBenefitDescriptionVisible.get()).isFalse()
     }
@@ -261,7 +261,7 @@ class UsualProductViewModelTest {
                                           listener = listener,
                                           expandedViews = mutableSetOf())
         //when
-        viewModel.onQuickViewOpen(mock())
+        viewModel.onProductClicked(mock())
         //then
         assertThat(viewModel.isExpanded).isTrue()
     }
@@ -285,8 +285,8 @@ class UsualProductViewModelTest {
                                           listener = listener,
                                           expandedViews = mutableSetOf())
         //when
-        viewModel.onQuickViewOpen(mock<ProductCellLayout>())
-        viewModel.onQuickViewOpen(mock<ProductCellLayout>())
+        viewModel.onProductClicked(mock<ProductCellLayout>())
+        viewModel.onProductClicked(mock<ProductCellLayout>())
 
         //then
         assertThat(viewModel.isExpanded).isTrue()
@@ -302,7 +302,7 @@ class UsualProductViewModelTest {
                                           listener = listener,
                                           expandedViews = mutableSetOf(productCellModel.product.ean13))
         //when
-        viewModel.onQuickViewOpen(mock<ProductCellLayout>())
+        viewModel.onProductClicked(mock<ProductCellLayout>())
 
         //then
         assertThat(viewModel.urlPicto1).isEqualTo("")
@@ -342,7 +342,7 @@ class UsualProductViewModelTest {
                                           expandedViews = mutableSetOf(productWithPictoQuality.ean13))
 
         //when
-        viewModel.onQuickViewOpen(mock<ProductCellLayout>())
+        viewModel.onProductClicked(mock<ProductCellLayout>())
 
         //then
         assertThat(viewModel.urlPicto1).isEqualTo(qualityPictogram.imageUrl)

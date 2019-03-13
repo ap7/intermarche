@@ -123,7 +123,7 @@ class UsualProductsViewModel(
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ isSearchAvailable.set(it) },
-                           { error -> Timber.w(error) })
+                        { error -> Timber.w(error) })
     }
 
     private fun observeShoppingCart() {
@@ -131,7 +131,7 @@ class UsualProductsViewModel(
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ cart -> shoppingCartInfo.set(cart) },
-                           Timber::w)
+                        Timber::w)
     }
 
     private fun fetchUsualProducts(): Observable<List<ProductCellLayout.Model>> {
@@ -184,8 +184,8 @@ class UsualProductsViewModel(
             val resultList = mutableListOf<AutobindedViewModel>()
             if (!productLocalPreferences.userHasClosedUsualProductsTutorial) {
                 resultList.add(TutorialViewModel(titleRes = R.string.usual_products_tutorial_title,
-                                                 messageRes = R.string.usual_products_tutorial_contents,
-                                                 onDismissListener = ::dismissTutorial))
+                        messageRes = R.string.usual_products_tutorial_contents,
+                        onDismissListener = ::dismissTutorial))
             }
             universes.fold(resultList) { acc, universe ->
                 //list all available products grouped by universe
@@ -210,8 +210,8 @@ class UsualProductsViewModel(
     private fun List<ProductCellLayout.Model>.toUsualProductViewModel(): List<UsualProductViewModel> {
         return this.map {
             UsualProductViewModel(cellModel = it,
-                                  expandedViews = viewsExpanded,
-                                  listener = listener)
+                    expandedViews = viewsExpanded,
+                    listener = listener)
         }
     }
 
@@ -226,7 +226,7 @@ class UsualProductsViewModel(
                 listener?.onStoreStatus(error.storeStatus)
             }
             else -> emptyStateViewModel.set(EmptyStateViewModel(titleRes = error.toCommonErrorStringRes(),
-                                                                actions = listOf(ActionViewModel(actionRes = R.string.retry, onClick = { observeUsualProducts() }))))
+                    actions = listOf(ActionViewModel(actionRes = R.string.retry, onClick = { observeUsualProducts() }))))
         }
     }
 
@@ -237,37 +237,37 @@ class UsualProductsViewModel(
     private fun displayEmptyState() {
         productsViewModel.clear()
         emptyStateViewModel.set(EmptyStateViewModel(titleRes = R.string.usual_products_empty_state_title,
-                                                    imageRes = R.drawable.img_usual_products,
-                                                    infoRes = R.string.usual_products_empty_state_msg,
-                                                    actions = listOf(ActionViewModel(actionRes = R.string.usual_products_empty_state_action,
-                                                                                     onClick = { listener?.onStartShoppingClick() },
-                                                                                     isPrimary = true))))
+                imageRes = R.drawable.img_usual_products,
+                infoRes = R.string.usual_products_empty_state_msg,
+                actions = listOf(ActionViewModel(actionRes = R.string.usual_products_empty_state_action,
+                        onClick = { listener?.onStartShoppingClick() },
+                        isPrimary = true))))
     }
 
     private fun displayNotSignedInState() {
         productsViewModel.clear()
         emptyStateViewModel.set(EmptyStateViewModel(titleRes = R.string.usual_products_not_signed_state_title,
-                                                    imageRes = R.drawable.img_usual_products,
-                                                    infoRes = R.string.usual_products_not_signed_state_msg,
-                                                    actions = listOf(ActionViewModel(actionRes = R.string.usual_products_not_signed_state_sign_in,
-                                                                                     onClick = { listener?.onSignInClick() },
-                                                                                     isPrimary = true),
-                                                                     ActionViewModel(actionRes = R.string.usual_products_not_signed_state_sign_up,
-                                                                                     onClick = { listener?.onSignUpClick() },
-                                                                                     isPrimary = false,
-                                                                                     actionDescriptionRes = R.string.usual_products_not_signed_state_sign_up_desc))))
+                imageRes = R.drawable.img_usual_products,
+                infoRes = R.string.usual_products_not_signed_state_msg,
+                actions = listOf(ActionViewModel(actionRes = R.string.usual_products_not_signed_state_sign_in,
+                        onClick = { listener?.onSignInClick() },
+                        isPrimary = true),
+                        ActionViewModel(actionRes = R.string.usual_products_not_signed_state_sign_up,
+                                onClick = { listener?.onSignUpClick() },
+                                isPrimary = false,
+                                actionDescriptionRes = R.string.usual_products_not_signed_state_sign_up_desc))))
     }
 
     private fun displayNoECommerceState() {
         productsViewModel.clear()
         emptyStateViewModel.set(EmptyStateViewModel(titleRes = R.string.not_an_ecommerce_store,
-                                                    imageRes = R.drawable.img_usual_products,
-                                                    infoRes = R.string.not_an_ecommerce_explain,
-                                                    actions = listOf(
-                                                            ActionViewModel(actionRes = R.string.home_change_store,
-                                                                            onClick = { listener?.onSelectStoreClick() },
-                                                                            isPrimary = true)
-                                                    )))
+                imageRes = R.drawable.img_usual_products,
+                infoRes = R.string.not_an_ecommerce_explain,
+                actions = listOf(
+                        ActionViewModel(actionRes = R.string.home_change_store,
+                                onClick = { listener?.onSelectStoreClick() },
+                                isPrimary = true)
+                )))
     }
 
     private fun dismissTutorial() {
@@ -347,17 +347,9 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
         listener?.onShoppingCartClick(cellModel)
     }
 
-    fun onQuickViewOpen(view: View) {
+    fun onProductClicked(view: View) {
         if (!isAvailable) return
-        val wasExpanded = isExpanded
-        if (wasExpanded) {
-            listener?.onShowDetails(cellModel.product, view as ProductCellLayout)
-        } else {
-            listener?.onQuickViewOpen(cellModel.product)
-            expandedViews += cellModel.product.ean13
-            notifyPropertyChanged(BR.expanded)
-        }
-        isBenefitDescriptionVisible.set(!cellModel.benefitDescription.isNullOrBlank())
+        listener?.onShowDetails(cellModel.product, view as ProductCellLayout)
     }
 
 
@@ -381,12 +373,12 @@ class UsualProductsViewModelFactory(private val resources: AndroidResources,
                                     private val productCategoryRepository: ProductCategoryRepository,
                                     private val usualProductsRepository: ProductSearchRepository) {
     fun supply() = UsualProductsViewModel(context = context,
-                                          resources = resources,
-                                          userProfile = userProfile,
-                                          userSession = userSession,
-                                          shoppingCart = shoppingCart,
-                                          productCategoryRepository = productCategoryRepository,
-                                          usualProductsRepository = usualProductsRepository,
-                                          productLocalPreferences = productLocalPreferences,
-                                          storesManager = storesManager)
+            resources = resources,
+            userProfile = userProfile,
+            userSession = userSession,
+            shoppingCart = shoppingCart,
+            productCategoryRepository = productCategoryRepository,
+            usualProductsRepository = usualProductsRepository,
+            productLocalPreferences = productLocalPreferences,
+            storesManager = storesManager)
 }

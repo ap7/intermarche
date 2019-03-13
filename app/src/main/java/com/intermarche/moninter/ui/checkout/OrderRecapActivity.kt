@@ -8,6 +8,9 @@ import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.transition.TransitionManager
+import com.contentsquare.android.ContentSquare
+import com.contentsquare.android.api.Currencies
+import com.contentsquare.android.api.model.Transaction
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.fullAddress
 import com.intermarche.moninter.databinding.OrderRecapActivityBinding
@@ -128,6 +131,12 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
             }
         }
         setupBenefitsCart()
+
+        //Sends Transaction
+        viewModel.paymentDetailsViewModel?.let {
+            ContentSquare.send(Transaction.builder(it.totalPriceWithoutLoyalty.toFloat(),
+                                                   Currencies.EUR).id(orderSummary.orderNumber).build())
+        }
 
     }
 

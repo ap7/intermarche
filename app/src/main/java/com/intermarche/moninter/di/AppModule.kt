@@ -425,9 +425,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideCheckoutAuthenticationViewModel(shoppingCart: ShoppingCart,
-                                               storesManager: UserStoresManager,
-                                               userSession: UserSession): CheckoutAuthenticationViewModel {
-        return CheckoutAuthenticationViewModel(shoppingCart, storesManager, userSession)
+                                               storesManager: UserStoresManager): CheckoutAuthenticationViewModel {
+        return CheckoutAuthenticationViewModel(shoppingCart, storesManager)
     }
 
     @Provides

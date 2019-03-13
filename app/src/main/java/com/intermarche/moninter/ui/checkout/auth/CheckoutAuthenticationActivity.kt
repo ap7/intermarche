@@ -87,7 +87,7 @@ class CheckoutAuthenticationActivity : BaseActivity(R.layout.account_not_connect
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == REQUEST_SIGNUP && viewModel.isUserSignedIn()) {
+        if (requestCode == REQUEST_SIGNUP) {
             finish()
         }
     }

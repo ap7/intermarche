@@ -192,37 +192,14 @@ class UsualProductViewModelTest {
         verify(listener, once()).onShoppingCartQuantityClick(productCellModel)
     }
 
-    @Test
-    fun should_quick_view_open_delegate_to_listener() {
-        //given
-        viewModel = UsualProductViewModel(cellModel = productCellModel,
-                                          listener = listener,
-                                          expandedViews = mutableSetOf())
-        //when
-        viewModel.onProductClicked(mock())
-        //then
-        verify(listener, once()).onQuickViewOpen(productCellModel.product)
-    }
-
-    @Test
-    fun should_quick_view_close_delegate_to_listener() {
-        //given
-        viewModel = UsualProductViewModel(cellModel = productCellModel,
-                                          listener = listener,
-                                          expandedViews = mutableSetOf())
-        //when
-        viewModel.onQuickViewClose()
-        //then
-        verify(listener, once()).onQuickViewClose(productCellModel.product.ean13)
-    }
 
     @Test
     fun should_quick_view_open_set_benefit_description_visibility_to_true_when_present() {
         //given
         val productCellModel = productCellModel.copy(benefitDescription = "description")
         viewModel = UsualProductViewModel(cellModel = productCellModel,
-                                          listener = listener,
-                                          expandedViews = mutableSetOf())
+                listener = listener,
+                expandedViews = mutableSetOf())
         //when
         viewModel.onProductClicked(mock())
         //then

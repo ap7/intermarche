@@ -179,16 +179,16 @@ internal fun processList(shoppingCart: UiCart,
     }
 }
 
-fun generateGlobalBenefitsList(it: UiCartBenefits, context: Context): List<BenefitItemView> {
+fun generateGlobalBenefitsList(uiCartBenefits: UiCartBenefits, context: Context): List<BenefitItemView> {
     val benefitsList: MutableList<BenefitItemView> = mutableListOf()
-    benefitsList.add(BenefitItemView(CARD_BENEFIT, it.totalLoyaltyCardBenefit,
+    benefitsList.add(BenefitItemView(CARD_BENEFIT, uiCartBenefits.totalLoyaltyCardBenefit,
                                      context.getString(R.string.shopping_cart_benefit_loyalty_text),
                                      R.drawable.ic_cart_loyalty,
-                                     it.userHasLoyaltyCard))
-    benefitsList.add(BenefitItemView(DISCOUNT, it.totalDiscount,
+                                     uiCartBenefits.userHasLoyaltyCard))
+    benefitsList.add(BenefitItemView(DISCOUNT, uiCartBenefits.totalDiscount,
                                      context.getString(R.string.shopping_cart_benefit_discount_text),
                                      R.drawable.ic_cart_wallet))
-    it.collectors.map {
+    uiCartBenefits.collectors.map {
         benefitsList.add(BenefitItemView(COLLECTOR, it.collectorNumber.toString(), it.collectorLibelle))
     }
     return benefitsList

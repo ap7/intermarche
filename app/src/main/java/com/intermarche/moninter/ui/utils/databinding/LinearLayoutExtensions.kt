@@ -28,7 +28,7 @@ fun <VIEWMODEL> setViewAndModels(linearLayout: LinearLayout, @LayoutRes contentV
     }
 }
 
-@BindingAdapter("linear_layout_width")
+@BindingAdapter("linearLayoutWidth")
 fun setLinearLayoutWidth(linearLayout: LinearLayout, @LayoutRes width: Int) {
     linearLayout.apply {
         this.layoutParams = this.layoutParams.apply {

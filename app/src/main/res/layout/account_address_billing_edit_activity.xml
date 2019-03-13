@@ -45,11 +45,13 @@
                     app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                     app:isRequired="true">
 
-                    <com.google.android.material.textfield.TextInputEditText
+                    <AutoCompleteTextView
+                        android:id="@+id/address_billing_auto_complete"
                         style="@style/AppTheme.TextAppearance.EditText"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:hint="@string/account_address_edit_main"
+                        android:onTextChanged="@{model.addressOnTextChanged}"
                         android:inputType="textPostalAddress"
                         android:text="@={model.mainAddress}"
                         />

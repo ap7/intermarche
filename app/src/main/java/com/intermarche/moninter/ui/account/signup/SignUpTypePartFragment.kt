@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.account.signup
 
 import android.app.Activity
 import android.content.Context
+import android.location.Address
 import android.location.Geocoder
 import android.os.Bundle
 import android.text.Editable
@@ -26,6 +27,8 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.FullFormLayoutBinding
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ui.BasePlacesFragment
+import com.intermarche.moninter.ui.OnAddressResolved
 import com.intermarche.moninter.ui.PlacesViewModel
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.signup.SignUpViewModel.Listener
@@ -46,7 +49,19 @@ import java.util.Locale
 import javax.inject.Inject
 
 
-class SignUpTypePartFragment : Fragment(), Listener, OnConnectionFailedListener {
+class SignUpTypePartFragment : BasePlacesFragment(), Listener, OnConnectionFailedListener, OnAddressResolved {
+
+
+    override fun onAddressResolved(address: Address) {
+        viewModel.form.postCode = address.postalCode ?: ""
+        viewModel.form.city = address.locality ?: ""
+    }
+
+    override val onAddressResolvedListener: OnAddressResolved
+        get() = this
+
+    override fun getAutoCompleteAddress() = binding.root.findViewById<AutoCompleteTextView>(R.id.address_auto_complete)
+
     override fun onConnectionFailed(p0: ConnectionResult) {
 
     }
@@ -59,20 +74,17 @@ class SignUpTypePartFragment : Fragment(), Listener, OnConnectionFailedListener 
         get() = requireActivity()
 
     @Inject lateinit var viewModel: SignUpViewModel
-    private lateinit var addressSearchViewModel: PlacesViewModel
 
     @Inject
     lateinit var tagManager: TagManager
 
     private lateinit var binding: FullFormLayoutBinding
-    private val compositeDisposable = CompositeDisposable()
     private var alertDialog: AlertDialog? = null
 
-    private var placesQueryList = mutableMapOf<String, PlaceQuery>()
-    private lateinit var placesAutoCompleteAdapter: ArrayAdapter<String>
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         binding = DataBindingUtil.inflate(inflater, R.layout.full_form_layout, container, true)
+        binding.model = viewModel
         tagManager.sendSecondViewCreateAccountParticular()
         return binding.root
     }
@@ -81,77 +93,6 @@ class SignUpTypePartFragment : Fragment(), Listener, OnConnectionFailedListener 
     override fun onAttach(context: Context?) {
         super.onAttach(context)
         activity.injector.signUpComponent().inject(this)
-    }
-
-
-    override fun onActivityCreated(savedInstanceState: Bundle?) {
-        super.onActivityCreated(savedInstanceState)
-        binding.model = viewModel
-        val placeSearch = GooglePlaceSearch(Places.GeoDataApi,
-                Builder(activity)
-                        .addApi(Places.GEO_DATA_API)
-                        .enableAutoManage(activity as FragmentActivity, this)
-                        .build(),
-                Geocoder(activity, Locale.getDefault()))
-
-        val localSource = AndroidLocationSource(activity,
-                AndroidLocationProvider(LocationServices.getFusedLocationProviderClient(activity)))
-
-        addressSearchViewModel = PlacesViewModel(placeSearch, localSource)
-        placesAutoCompleteAdapter = ArrayAdapter(activity, android.R.layout.simple_dropdown_item_1line)
-        val addressAutoComplete = binding.root.findViewById<AutoCompleteTextView>(R.id.address_auto_complete)
-        addressAutoComplete.setAdapter(placesAutoCompleteAdapter)
-        addressAutoComplete.addTextChangedListener(object : TextWatcher {
-
-            override fun afterTextChanged(s: Editable?) {
-                s?.toString()?.let {
-                    addressSearchViewModel.newAutoCompleteQuery(it)
-                }
-            }
-
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {
-            }
-
-
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-            }
-
-        })
-        addressAutoComplete.setOnItemClickListener { parent, view, position, id ->
-            placesAutoCompleteAdapter.getItem(position)?.let { textAddress ->
-                placesQueryList[textAddress]?.let {
-                    addressSearchViewModel.newPlaceQuery(it)
-                }
-            }
-        }
-
-
-        compositeDisposable += addressSearchViewModel.observePlaceQuerysResutl()
-                .doOnSubscribe {
-                    placesQueryList.clear()
-                    placesAutoCompleteAdapter.clear()
-                }
-                .subscribe({
-                    placesQueryList[it.text] = it
-                    placesAutoCompleteAdapter.add(it.text)
-                    placesAutoCompleteAdapter.notifyDataSetChanged()
-                }, {
-                    Timber.e(it.toString())
-                })
-
-
-        compositeDisposable += addressSearchViewModel.getFullAddressByLatLon()
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe {
-                    viewModel.form.postCode = it.postalCode ?: ""
-                    viewModel.form.city = it.locality ?: ""
-                }
-
-        compositeDisposable += addressSearchViewModel.observeErrors().subscribe { error ->
-            Timber.e(error, "error happened during communication with server ")
-            val message = error.toCommonErrorStringRes()
-            activity.displaySnackbar(message, R.string.search_snackbar_cta_ok, Snackbar.LENGTH_INDEFINITE) { snackbar -> snackbar.dismiss() }
-        }
     }
 
     override fun onResume() {
@@ -185,9 +126,6 @@ class SignUpTypePartFragment : Fragment(), Listener, OnConnectionFailedListener 
         }
     }
 
-    override fun onDestroy() {
-        super.onDestroy()
-        compositeDisposable.clear()
-    }
+
 }
 

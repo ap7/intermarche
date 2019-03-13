@@ -10,10 +10,12 @@ import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.account.Floor
 import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteractor
+import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.databinding.NonNullObservableField
 import com.intermarche.moninter.tools.databinding.ObservableString
+import com.intermarche.moninter.ui.PlacesViewModel
 import com.intermarche.moninter.ui.shared.views.form.Field.AddressField
 import com.intermarche.moninter.ui.shared.views.form.Field.BuildingField
 import com.intermarche.moninter.ui.shared.views.form.Field.CityField
@@ -21,20 +23,40 @@ import com.intermarche.moninter.ui.shared.views.form.Field.CountryField
 import com.intermarche.moninter.ui.shared.views.form.Field.PostCodeField
 import com.intermarche.moninter.ui.shared.views.form.Field.SublocalityField
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
+import com.intermarche.moninter.ui.store.PlaceSearch
 import io.reactivex.disposables.CompositeDisposable
+import timber.log.Timber
 
-class AccountEditBillingAddressViewModelFactory(private val countries: List<Country>, private val updateInteractor: UpdateUserBillingAddressInteractor) {
+class AccountEditBillingAddressViewModelFactory(private val countries: List<Country>, private val updateInteractor: UpdateUserBillingAddressInteractor, val placeSearch: PlaceSearch, val locationSource: LocationSource) {
 
-    fun supply(initialAddress: BillingAddress): AccountEditBillingAddressViewModel = AccountEditBillingAddressViewModel(countries, updateInteractor, initialAddress)
+    fun supply(initialAddress: BillingAddress): AccountEditBillingAddressViewModel = AccountEditBillingAddressViewModel(countries, updateInteractor, initialAddress, placeSearch = placeSearch, locationSource = locationSource)
 
 }
 
 class AccountEditBillingAddressViewModel(countries: List<Country>,
                                          private val updateInteractor: UpdateUserBillingAddressInteractor,
                                          initialAddress: BillingAddress,
-                                         @VisibleForTesting val validator: FormValidator = FormValidator()) : ViewModel() {
+                                         @VisibleForTesting val validator: FormValidator = FormValidator(),
+                                         placeSearch: PlaceSearch,
+                                         locationSource: LocationSource) : PlacesViewModel(placeSearch, locationSource) {
 
     private val compositeDisposable = CompositeDisposable()
+
+    override fun newAutoCompleteQuery(text: String): Boolean {
+        mainAddress.set(text)
+        return super.newAutoCompleteQuery(text)
+    }
+
+    init {
+        compositeDisposable += getFullAddressByLatLon()
+                .subscribe({
+                               zipCode.set(it.postalCode ?: "")
+                               city.set(it.locality ?: "")
+                           }, {
+                               Timber.e(it.toString())
+                           })
+    }
+
 
     /* *********************************************
      * Exposed form fields
@@ -56,10 +78,9 @@ class AccountEditBillingAddressViewModel(countries: List<Country>,
     fun getFloorValues(context: Context): List<Pair<Floor, String>> = Floor.values().zip(context.resources.getStringArray(R.array.address_floors))
 
     val countries = countries.map { it to it.label }
-
     /* *********************************************
-     * Validators
-     * *********************************************/
+    * Validators
+    * *********************************************/
     val addressValidator = AddressField
     val buildingValidator = BuildingField
     val cityValidator = CityField
@@ -106,6 +127,10 @@ class AccountEditBillingAddressViewModel(countries: List<Country>,
     interface Listener {
         fun onAddressSaved()
         fun onSaveError(throwable: Throwable)
+    }
+
+    fun onTextChanged(newText: CharSequence, start: Int, before: Int, count: Int) {
+        newAutoCompleteQuery(newText.toString())
     }
 
     /* *********************************************

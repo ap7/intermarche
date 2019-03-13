@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.account.signup
 
 import android.app.DatePickerDialog
+import android.location.Address
 import android.os.Bundle
 import android.text.Html
 import android.text.Spannable
@@ -11,6 +12,7 @@ import android.view.View
 import android.view.View.GONE
 import android.view.View.VISIBLE
 import android.view.ViewGroup
+import android.widget.AutoCompleteTextView
 import android.widget.ScrollView
 import android.widget.TextView
 import androidx.fragment.app.Fragment
@@ -19,7 +21,9 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.ui.BasePlacesFragment
 import com.intermarche.moninter.ui.ItmLinkSpan
+import com.intermarche.moninter.ui.OnAddressResolved
 import com.intermarche.moninter.ui.account.configureForPostalCode
 import com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
 import com.intermarche.moninter.ui.shared.views.DateInputView
@@ -42,7 +46,11 @@ import timber.log.Timber
 
 
 abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean = false,
-                                private val actionLabel: Int = R.string.signup_create_account_cta) : Fragment() {
+                                private val actionLabel: Int = R.string.signup_create_account_cta) : BasePlacesFragment(), OnAddressResolved {
+    override fun onAddressResolved(address: Address) {
+        form.postCode = address.postalCode ?: ""
+        form.city = address.locality ?: ""
+    }
 
     abstract val validationAction: () -> Completable
     abstract val validationCallback: () -> Unit
@@ -75,6 +83,9 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
     private val compositeDisposable = CompositeDisposable()
 
     private var dialog: DatePickerDialog? = null
+    override fun getAutoCompleteAddress() = findView<AutoCompleteTextView>(R.id.address_auto_complete)
+    override val onAddressResolvedListener: OnAddressResolved
+        get() = this
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         return inflater.inflate(R.layout.full_form_layout, container, false)

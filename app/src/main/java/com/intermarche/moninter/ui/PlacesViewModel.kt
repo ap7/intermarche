@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui
 
+import androidx.lifecycle.ViewModel
 import com.google.android.gms.location.places.AutocompleteFilter
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.LatLonBounds
@@ -15,11 +16,11 @@ import io.reactivex.Observable
 import io.reactivex.Scheduler
 import io.reactivex.functions.BiFunction
 
-open class PlacesViewModel(private val placeSearch: PlaceSearch, private val locationSource: LocationSource) {
+open class PlacesViewModel(private val placeSearch: PlaceSearch, private val locationSource: LocationSource) : ViewModel() {
 
 
     val DEFAULT_BOUNDARIES = LatLonBounds(northEast = LatLon(49.668785, 5.217207),
-            southWest = LatLon(43.322318, -1.588831))
+                                          southWest = LatLon(43.322318, -1.588831))
 
     val autocompleteQueryRelay = PublishRelay.create<String>()
     val geocodeQueryRelay = PublishRelay.create<PlaceQuery>()
@@ -35,10 +36,10 @@ open class PlacesViewModel(private val placeSearch: PlaceSearch, private val loc
                 .observeOn(scheduler)
                 .filter { it.isNotEmpty() }
                 .withLatestFrom(observeLastKnownLocation()
-                        .map { LatLonBounds.create(it, radiusInMeter = 100) }
-                        .defaultIfEmpty(DEFAULT_BOUNDARIES)
-                        .toObservable(),
-                        BiFunction<String, LatLonBounds, Pair<String, LatLonBounds>> { query, bounds -> query to bounds })
+                                        .map { LatLonBounds.create(it, radiusInMeter = 100) }
+                                        .defaultIfEmpty(DEFAULT_BOUNDARIES)
+                                        .toObservable(),
+                                BiFunction<String, LatLonBounds, Pair<String, LatLonBounds>> { query, bounds -> query to bounds })
                 .switchMap { (text, bounds) -> placeSearch.autocompleteSingle(text, bounds).toObservable() }
     }
 
@@ -53,7 +54,7 @@ open class PlacesViewModel(private val placeSearch: PlaceSearch, private val loc
                 .distinct()
     }
 
-    fun newAutoCompleteQuery(text: String): Boolean {
+    open fun newAutoCompleteQuery(text: String): Boolean {
         autocompleteQueryRelay.accept(text)
         return false
     }

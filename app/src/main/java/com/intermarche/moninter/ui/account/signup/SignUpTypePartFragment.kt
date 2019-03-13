@@ -6,12 +6,14 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.appcompat.app.AlertDialog
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.FullFormLayoutBinding
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.signup.SignUpViewModel.Listener
+import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
@@ -32,6 +34,7 @@ class SignUpTypePartFragment : Fragment(), Listener {
     lateinit var viewModel: SignUpViewModel
 
     private lateinit var binding: FullFormLayoutBinding
+    private var alertDialog: AlertDialog? = null
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         binding = DataBindingUtil.inflate(inflater, R.layout.full_form_layout, container, true)
@@ -58,6 +61,7 @@ class SignUpTypePartFragment : Fragment(), Listener {
         if (viewModel.listener === this) {
             viewModel.listener = null
         }
+        alertDialog?.dismiss()
     }
 
     override fun onAccountCreated() {
@@ -68,6 +72,14 @@ class SignUpTypePartFragment : Fragment(), Listener {
 
     override fun onError(error: Throwable) {
         activity.displaySnackbar(error.toCommonErrorStringRes(true))
+    }
+
+    override fun onMissingMandatoryInfoError() {
+        alertDialog = activity.showAlertDialog {
+            setTitle(R.string.signup_form_alert_title)
+            setMessage(R.string.signup_form_alert_body)
+            setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
+        }
     }
 
 }

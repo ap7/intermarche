@@ -95,6 +95,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="2dp"
+        android:importantForAccessibility="no"
         android:src="@drawable/ic_product_comment"
         android:visibility="gone"
         app:layout_constraintEnd_toStartOf="@id/more_menu_cart_item"
@@ -104,9 +105,10 @@
 
     <ImageView
         android:id="@+id/more_menu_cart_item"
-        android:layout_width="24dp"
-        android:layout_height="24dp"
-        android:layout_marginStart="4dp"
+        android:layout_width="@dimen/value_24dp"
+        android:layout_height="@dimen/value_24dp"
+        android:layout_marginStart="@dimen/value_4dp"
+        android:importantForAccessibility="no"
         android:src="@drawable/ic_more"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@id/product_comment_icon"

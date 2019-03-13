@@ -88,27 +88,32 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
 
 
     override fun forceSyncNow(valorisationNeeded: Boolean): Single<SynchronizedItems> {
+        val isUserConnected = onlinePreferences.getAuthProfile() != null
         return cartRepository.getElementsForSync()
                 .flatMap {
                     clearBasketIfNeeded(it)
                             .toSingleDefault(it)
                 }
                 .flatMap { (cartSnapshot, events) ->
-                    synchronizeAndWriteRepository(cartSnapshot, events, valorisationNeeded)
+                    synchronizeAndWriteRepository(cartSnapshot, events, valorisationNeeded, isUserConnected)
                             .doOnSuccess {
                                 cartRepository.setSnapshotAfterSync(
                                         validatedItems = events,
-                                        synchronizedItems = it.toSynchronizedItems())
+                                        synchronizedItems = it.toSynchronizedItems(),
+                                        isUserConnected = isUserConnected)
                             }
                 }
                 .map { it.toSynchronizedItems() }
     }
 
-    private fun synchronizeAndWriteRepository(cartSnapshot: CartSnapshot?, events: List<CartEvent>, valorisationNeeded: Boolean): Single<ShoppingCartJson> {
+    private fun synchronizeAndWriteRepository(cartSnapshot: CartSnapshot?, events: List<CartEvent>, valorisationNeeded: Boolean, isUserConnected: Boolean): Single<ShoppingCartJson> {
         val minimumEventDate = cartSnapshot?.lastSyncDate?.plusSeconds(1)
 
-        val keptEvents = events.takeLastWhile { it.type != CLEAR }.map { it.toJson(minimumEventDate) } // Keep only events that are posterior to CLEAR event
-        val shoppingCart = if (events.any { it.type == CLEAR }) null else cartSnapshot?.toJson() // If CLEAR event happened, snapshot should not be sent (it should be empty now)
+        val keptEvents = (
+                if (isUserConnected) events.takeLastWhile { it.type != CLEAR }
+                else events.filter { it.type != CLEAR } // Keep only events that are posterior to CLEAR event
+                ).map { it.toJson(minimumEventDate) }
+        val shoppingCart = if (events.any { it.type == CLEAR } || !isUserConnected) null else cartSnapshot?.toJson() // If CLEAR event happened, snapshot should not be sent (it should be empty now)
 
         return storeManager.getStoreOrError()
                 .flatMap {

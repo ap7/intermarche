@@ -13,6 +13,7 @@ import com.intermarche.moninter.ui.account.activation.Step.FirstStep
 import com.intermarche.moninter.ui.account.activation.Step.SecondStep
 import com.intermarche.moninter.ui.home.view.HomeActivity
 import com.intermarche.moninter.ui.splash.view.SignInDialog
+import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
@@ -23,7 +24,6 @@ import com.intermarche.moninter.utils.show
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import kotlinx.android.synthetic.main.email_activation_activity.*
-import timber.log.Timber
 import javax.inject.Inject
 import kotlin.properties.Delegates
 
@@ -48,7 +48,7 @@ class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity)
                 setTitle(R.string.email_activation_activity_lablel_step_1)
                 image.setImageResource(R.drawable.img_mail_step_1)
                 header.setText(R.string.signup_success_header)
-                body.text = getString(R.string.signup_success_body, email)
+                body.text = getString(R.string.signup_success_body, email).toHtmlSpanned()
                 with(principal_action) {
                     setText(R.string.go_to_mail_button_label)
                     setOnClickListener(showEmailClients)
@@ -61,8 +61,8 @@ class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity)
             is ErrorCase -> {
                 image.setImageResource(R.drawable.img_error_email)
                 setTitle(R.string.email_activation_activity_lablel_error)
-                header.text = getString(R.string.error_ws)
-                body.text = ""
+                header.text = getString(R.string.email_activation_error_header)
+                body.text = getString(R.string.email_activation_error_body)
                 with(principal_action) {
                     setText(R.string.email_error_rety)
                     setOnClickListener(retryActivation)

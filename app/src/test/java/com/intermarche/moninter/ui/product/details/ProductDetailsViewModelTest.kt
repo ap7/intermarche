@@ -33,9 +33,12 @@ import org.mockito.junit.MockitoJUnitRunner
 @RunWith(MockitoJUnitRunner::class)
 class ProductDetailsViewModelTest {
 
-    @Mock private lateinit var shoppingCart: ShoppingCart
-    @Mock private lateinit var productDetailsInteractor: GetProductDetailsInteractor
-    @Mock private lateinit var storesManager: UserStoresManager
+    @Mock
+    private lateinit var shoppingCart: ShoppingCart
+    @Mock
+    private lateinit var productDetailsInteractor: GetProductDetailsInteractor
+    @Mock
+    private lateinit var storesManager: UserStoresManager
 
     private val product = Data.Domain().product
     private val productDetails = Data.Domain().productDetails
@@ -126,7 +129,7 @@ class ProductDetailsViewModelTest {
         viewModel.addToCart()
 
         // Then
-        verify(shoppingCart).addOrUpdate(same(product), eq(1))
+        verify(shoppingCart).addProductIntoCart(same(product), eq(1), eq(true))
 
     }
 
@@ -134,7 +137,7 @@ class ProductDetailsViewModelTest {
     fun should_item_be_in_cart_when_it_was_added() {
         // Given
         val viewModel = viewModel()
-        val newCart = shoppingCart(items = listOf(ShoppingCart.Item(product, 1, product.isSubstitutable, true)))
+        val newCart = shoppingCart(items = listOf(ShoppingCart.Item(product, 1, product.isSubstitutable, true,comment = "")))
 
         // When
         mockCartObservable.onNext(newCart)
@@ -149,7 +152,7 @@ class ProductDetailsViewModelTest {
     fun should_item_not_be_in_cart_when_it_is_absent() {
         // Given
         val viewModel = viewModel()
-        val newCart = shoppingCart(items = listOf(ShoppingCart.Item(product.copy(ean13 = "somethingElse"), 1, product.isSubstitutable, true)))
+        val newCart = shoppingCart(items = listOf(ShoppingCart.Item(product.copy(ean13 = "somethingElse"), 1, product.isSubstitutable, true,comment = "")))
 
         // When
         mockCartObservable.onNext(newCart)
@@ -159,31 +162,6 @@ class ProductDetailsViewModelTest {
         assertThat(viewModel.currentQuantity.get()).isNull()
 
     }
-
-    @Test
-    fun should_delete_item_from_cart_when_set_quantity_0() {
-        // Given
-        val viewModel = viewModel()
-
-        // When
-        viewModel.setQuantity(0)
-
-        // Then
-        verify(shoppingCart).delete(eq(product))
-    }
-
-    @Test
-    fun should_update_item_in_cart_when_set_quantity_X() {
-        // Given
-        val viewModel = viewModel()
-
-        // When
-        viewModel.setQuantity(12)
-
-        // Then
-        verify(shoppingCart).addOrUpdate(eq(product), eq(12))
-    }
-
 
     @Test
     fun should_fetch_a_productInfo_when_interactor_was_successful() {
@@ -235,6 +213,8 @@ class ProductDetailsViewModelTest {
         //Then
         assertThat(viewModel.importantPictoViewModel).isNull()
     }
+
+
 
     /* ****************************************
      * Helpers

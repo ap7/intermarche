@@ -1,14 +1,13 @@
 package com.intermarche.moninter.ui.store.shop
 
-import com.intermarche.moninter.core.update
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.store.shop.GetShopUseCase
 import com.intermarche.moninter.domain.store.shop.Shop
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.mapStateWithRetry
+import com.intermarche.moninter.ui.shared.dialog.QuantityPickerViewModel
 import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.jakewharton.rxrelay2.PublishRelay
@@ -16,8 +15,8 @@ import io.reactivex.Observable
 import io.reactivex.Scheduler
 
 class ShopViewModel(private val getShopUseCase: GetShopUseCase,
-                    private val shoppingCart: ShoppingCart,
-                    private val storesManager: UserStoresManager) {
+                    override val shoppingCart: ShoppingCart,
+                    private val storesManager: UserStoresManager) : QuantityPickerViewModel(shoppingCart) {
 
     private val retry = PublishRelay.create<Unit>()
 
@@ -39,6 +38,4 @@ class ShopViewModel(private val getShopUseCase: GetShopUseCase,
     fun observeSearchAvailability() = observeSearchAvailability(storesManager)
 
     fun getShoppingCartItem(ean13: String): ShoppingCart.Item? = shoppingCart[ean13]
-
-    fun addOrUpdateShoppingCart(product: Product, quantity: Int): Unit = shoppingCart.update(product, quantity)
 }

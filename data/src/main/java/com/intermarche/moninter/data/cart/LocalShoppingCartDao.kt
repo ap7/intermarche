@@ -11,6 +11,7 @@ import androidx.room.Query
 import androidx.room.Transaction
 import androidx.room.TypeConverter
 import com.intermarche.moninter.data.cart.DaoCartEventType.CLEAR
+import com.intermarche.moninter.data.cart.DaoCartEventType.COMMENT
 import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY
 import com.intermarche.moninter.data.cart.DaoCartEventType.SNAPSHOT
 import com.intermarche.moninter.data.cart.DaoCartEventType.SUBSTITUTION
@@ -82,8 +83,10 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
                         newEvents: List<DaoCartEvent>,
                         lastSnapshotDate: ZonedDateTime?,
                         substitutionStatus: Boolean,
-                        snapshotPrice: Double?) = Completable.create { emitter ->
-        wrappedDao.replaceSnapshot(validatedEventIds, newEvents)
+                        snapshotPrice: Double?,
+                        isUserConnected: Boolean) = Completable.create { emitter ->
+
+        if (isUserConnected) wrappedDao.replaceSnapshot(validatedEventIds, newEvents)
         writeLastSnapshotDate(lastSnapshotDate)
         writeSubstitutable(substitutionStatus)
         writeSnapshotPrice(snapshotPrice)
@@ -200,7 +203,7 @@ data class DaoCartEvent(
          * The date of this event, expressed in milliseconds since Epoch
          */
         @ColumnInfo(name = "date") val date: Long,
-
+        @ColumnInfo(name = "comment") val comment: String?,
         /**
          * Auto-generated increment-only identifier.
          */
@@ -209,7 +212,7 @@ data class DaoCartEvent(
 /**
  * Create a quantity event.
  */
-fun quantityEvent(productId: String, privateData: String, productJson: String, quantityDiff: Int, date: Long) = DaoCartEvent(
+fun quantityEvent(productId: String, privateData: String, productJson: String, quantityDiff: Int, date: Long, comment: String = "") = DaoCartEvent(
         productId = productId,
         privateData = privateData,
         productJson = productJson,
@@ -217,13 +220,29 @@ fun quantityEvent(productId: String, privateData: String, productJson: String, q
         acceptsSubstitution = true,
         amount = null,
         type = QUANTITY,
+        comment = comment,
         date = date
 )
 
 /**
- * Create a quantity event.
+ * Create a comment event.
  */
-fun snapshotEvent(productId: String, privateData: String, productJson: String, quantityDiff: Int, acceptsSubstitution: Boolean, amount: Double, date: Long) = DaoCartEvent(
+fun commentEvent(productId: String, privateData: String, productJson: String, acceptsSubstitution: Boolean, date: Long, comment: String = "") = DaoCartEvent(
+        productId = productId,
+        privateData = privateData,
+        productJson = productJson,
+        quantityDiff = 0,
+        acceptsSubstitution = acceptsSubstitution,
+        amount = null,
+        type = COMMENT,
+        comment = comment,
+        date = date
+)
+
+/**
+ * Create a snapshot event.
+ */
+fun snapshotEvent(productId: String, privateData: String, productJson: String, quantityDiff: Int, acceptsSubstitution: Boolean, amount: Double, date: Long, comment: String = "") = DaoCartEvent(
         productId = productId,
         privateData = privateData,
         productJson = productJson,
@@ -231,13 +250,14 @@ fun snapshotEvent(productId: String, privateData: String, productJson: String, q
         acceptsSubstitution = acceptsSubstitution,
         amount = amount,
         type = SNAPSHOT,
-        date = date
+        date = date,
+        comment = comment
 )
 
 /**
  * Create a quantity event.
  */
-fun substitutionEvent(productId: String, privateData: String, productJson: String, acceptsSubstitution: Boolean, date: Long) = DaoCartEvent(
+fun substitutionEvent(productId: String, privateData: String, productJson: String, acceptsSubstitution: Boolean, date: Long, comment: String = "") = DaoCartEvent(
         productId = productId,
         privateData = privateData,
         productJson = productJson,
@@ -245,6 +265,7 @@ fun substitutionEvent(productId: String, privateData: String, productJson: Strin
         acceptsSubstitution = acceptsSubstitution,
         amount = null,
         type = SUBSTITUTION,
+        comment = comment,
         date = date
 )
 
@@ -259,6 +280,7 @@ fun clearEvent(date: Long) = DaoCartEvent(
         acceptsSubstitution = true,
         amount = null,
         type = CLEAR,
+        comment = "",
         date = date
 )
 
@@ -267,6 +289,7 @@ enum class DaoCartEventType {
     SNAPSHOT,
     QUANTITY,
     SUBSTITUTION,
+    COMMENT,
     CLEAR;
 }
 

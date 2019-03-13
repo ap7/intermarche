@@ -16,7 +16,6 @@ import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
-import com.intermarche.moninter.domain.cart.add
 import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
@@ -180,10 +179,10 @@ class ShoppingCartViewModelTest {
         shoppingCart.setupWith(product)
 
         //when
-        viewModel.addOrUpdateToShoppingCart(product, 2)
+        viewModel.updateItemQuantity(product, 2)
 
         //then
-        verify(shoppingCart).addOrUpdate(eq(product), eq(2))
+        verify(shoppingCart).addProductIntoCart(eq(product), eq(2), eq(true))
     }
 
     @Test
@@ -237,7 +236,7 @@ class ShoppingCartViewModelTest {
         given(deliveryMethodsRepository.getDeliveryMethods(any())).will {
             Single.create<DeliveryMethods> { emitter -> emitter.onSuccess(checkoutMethods) }
         }
-        shoppingCart.add(product(productPrice))
+        shoppingCart.addProductIntoCart(product(productPrice), 1, true)
         val observer = TestObserver<DeliveryMethods>()
         given(shoppingCart.observeItems()).willReturn(Observable.just(emptyList()))
 
@@ -260,7 +259,7 @@ class ShoppingCartViewModelTest {
         given(deliveryMethodsRepository.getDeliveryMethods(any())).will {
             Single.create<DeliveryMethods> { emitter -> emitter.onSuccess(checkoutMethods) }
         }
-        shoppingCart.add(product(productPrice))
+        shoppingCart.addProductIntoCart(product(productPrice), 1, true)
         given(shoppingCart.observeItems()).willReturn(Observable.just(emptyList()))
         val observer = TestObserver<DeliveryMethods>()
 
@@ -373,9 +372,9 @@ class ShoppingCartViewModelTest {
         given(shoppingCart.countUnique).willReturn(3)
 
         val expectedUiCart = UiCart(price = "22,29 €",
-                            itemCount = "3 produits",
-                            items = listOf(uiCart1, uiCart2, uiCart3),
-                            uiSubstitution = UiSubstitution(isAccepted = true, substitutableCount = 2))
+                                    itemCount = "3 produits",
+                                    items = listOf(uiCart1, uiCart2, uiCart3),
+                                    uiSubstitution = UiSubstitution(isAccepted = true, substitutableCount = 2))
 
         // When
         viewModel.observeShoppingCart().test()
@@ -407,8 +406,9 @@ class ShoppingCartViewModelTest {
         // When
         viewModel.observeShoppingCart().test()
                 // Then
-                .assertValue {(uiCart, universes, acceptsSubstitution, benefits) ->
-                    uiCart.uiSubstitution == null }
+                .assertValue { (uiCart, universes, acceptsSubstitution, benefits) ->
+                    uiCart.uiSubstitution == null
+                }
     }
 
 
@@ -430,8 +430,9 @@ class ShoppingCartViewModelTest {
         // When
         viewModel.observeShoppingCart().test()
                 // Then
-                .assertValue {(uiCart, universes, acceptsSubstitution, benefits) ->
-                    uiCart.uiSubstitution != null }
+                .assertValue { (uiCart, universes, acceptsSubstitution, benefits) ->
+                    uiCart.uiSubstitution != null
+                }
     }
 
 
@@ -461,8 +462,9 @@ class ShoppingCartViewModelTest {
         viewModel.observeShoppingCart().test()
 
                 // Then
-                .assertValue {(uiCart, universes, acceptsSubstitution, benefits) ->
-                    uiCart.uiSubstitution == expected.first.uiSubstitution }
+                .assertValue { (uiCart, universes, acceptsSubstitution, benefits) ->
+                    uiCart.uiSubstitution == expected.first.uiSubstitution
+                }
     }
 
 
@@ -493,7 +495,19 @@ class ShoppingCartViewModelTest {
 
                 // Then
                 .assertValue { (uiCart, universes, acceptsSubstitution, benefits) ->
-                    uiCart.uiSubstitution == expected.first.uiSubstitution }
+                    uiCart.uiSubstitution == expected.first.uiSubstitution
+                }
+    }
+
+    @Test
+    fun should_update_comment() {
+        //Given
+        val product = Data().domain.product.copy(ean13 = "newProductId", initialPrice = 5.0, type = Product.ProductType.PU)
+        shoppingCart.setupWith(product)
+        //When
+        viewModel.addOrUpdateComment(product, "test")
+        //Then
+        verify(shoppingCart).addOrUpdateComment(eq(product), comment = eq("test"))
     }
 
 }

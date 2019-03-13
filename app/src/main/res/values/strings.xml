@@ -119,7 +119,7 @@
     <string name="full_form_optin_body">Recevoir les communications de la part d\'Intermarché et de ses filiales (Netto, Bricomarché, Roady, etc.)</string>
     <string name="full_form_optin_email">Par email\u00a0:</string>
     <string name="full_form_optin_mail">Par courrier\u00a0:</string>
-    <string name="full_form_optin_share_details">Accepter que mes coordonnées soient transmises à des partenaires du Groupement des Mousquetaires pour bénéficier de promotions.</string>
+    <string name="full_form_optin_share_details">Accepter que mes coordonnées soient transmises à des partenaires du Groupement des Mousquetaires pour bénéficier de promotions.*</string>
     <string name="full_form_optin_sms">Par SMS\u00a0:</string>
     <string name="full_form_optin_spinner_hint">Sélectionner</string>
     <string name="full_form_optin_title">Recevoir les promotions et actualités</string>
@@ -129,6 +129,8 @@
     <string name="full_form_submit_error_retry">@string/retry</string>
     <string name="full_form_submit_success_message">Vos modifications ont bien été prises en compte</string>
     <string name="full_form_submit_long_terms_of_service"><![CDATA[
+        <b>Politique de données personnelles</b><br/>
+        «Les champs marquées d’un astérisque sont obligatoires. A défaut, votre demande d’inscription ne sera pas prise en compte.
         Les champs marqués d\'un astérisque sont obligatoires. À défaut, votre demande d\'inscription ne sera pas prise en compte.<br/>
         Le responsable de traitement est ITM ALIMENTAIRE INTERNATIONAL, dont le siège social est situé 24 rue Auguste Chabrières 75015 PARIS.<br/><br/>
         Vos données à caractère personnel sont traitées pour la création de votre compte, l\'exécution de vos commandes passées via l\'application mobile,
@@ -139,7 +141,7 @@
         d\'un droit d\'opposition, d\'un droit à la portabilité de vos données et du droit de définir des directives relatives à la conservation, à l\'effacement
         et à la communication de vos données à caractère personnel après votre décès.<br/>
         Pour en savoir plus sur les traitements de vos données et sur la gestion de vos droits, cliquez
-        <a href="https://www.intermarche.com/home/donnees-personnelles-et-cookies.html">ici</a>.
+        <a href="https://www.intermarche.com/home/donnees-personnelles-et-cookies.html">ici</a>».
         ]]></string>
 
     <string name="associate_loyalty_card_title">Associer ma carte</string>
@@ -261,6 +263,9 @@
     <string name="favourite_title">Mes produits habituels</string>
     <string name="favourite_deeplink_title">Mes produits habituels</string>
 
+    <string name="order_info">Mes infos commande</string>
+    <string name="see_more_order_details">Voir le détail</string>
+    <string name="recap_benefits_titles">Vous avez cumulé</string>
     <!-- Home -->
     <string name="home_hello_title">Bonjour %s</string>
     <string name="home_action_search">Rechercher</string>
@@ -408,7 +413,11 @@
     <!-- Order Placement -->
     <string name="order_recap_title">Félicitations\u00a0!</string>
     <string name="order_recap_msg">Votre commande est validée.</string>
+    <string name="order_recap_title_validation_bold">Votre commande a été validée,</string>
+    <string name="order_recap_title_validation_regular">vous allez recevoir un email de confirmation. Nos préparateurs sont dans les starting blocks !</string>
     <string name="order_recap_number">N°%s</string>
+    <string name="order_recap_footer">*La préparation des produits frais à la coupe ainsi que les substitutions (si vous les avez acceptées) peuvent faire varier le montant final de votre commande ainsi que le montant déduit de vos avantages fidélité.\n\nUn email récapitulatif avec le montant réellement débité vous sera envoyé dès la fin de la préparations par nos équipes.</string>
+    <string name="order_recap_total_commande">Total commande* : %s</string>
 
     <!-- Order Status-->
     <string name="order_status_pending_validation">En attente de validation</string>
@@ -577,6 +586,7 @@
 
     <string name="signup_account_creation_header">Créez votre compte en moins de 2 minutes\u00a0! Choisissez d’abord vos informations de connexion.</string>
     <string name="signup_action_later">Plus tard</string>
+    <string name="signup_rgpd_see_more">Voir plus de détails</string>
     <string name="signup_action_next">@string/next</string>
     <string name="signup_action_next_ime">@string/ok</string>
     <string name="signup_email_error_dialog_already_exist_action">Me connecter</string>
@@ -640,7 +650,7 @@
     <string name="signup_pro_optin_body">Accepter de recevoir les communications de la part d\’Intermarché et de ses filiales (Netto, Bricomarché, Roady, etc.)</string>
     <string name="signup_pro_optin_email">Par email\u00a0:</string>
     <string name="signup_pro_optin_mail">Par courrier\u00a0:</string>
-    <string name="signup_pro_optin_share_details">Accepter que mes coordonnées soient transmises à des partenaires du Groupement des Mousquetaires pour bénéficier de promotions.</string>
+    <string name="signup_pro_optin_share_details">Accepter que mes coordonnées soient transmises à des partenaires du Groupement des Mousquetaires pour bénéficier de promotions.*</string>
     <string name="signup_pro_optin_sms">Par SMS\u00a0:</string>
     <string name="signup_pro_optin_title">Recevoir les promotions et actualités</string>
     <string name="signup_pro_title">Créer mon compte</string>
@@ -1210,5 +1220,24 @@
     <string name="prospectus_filters_brands">Marques</string>
     <string name="prospectus_filters_universes">Rayons</string>
     <string name="prospectus_filter_cta">Filtrer</string>
+    <!--cart-->
+    <string name="add_comment_to_picker">Instructions au préparateur</string>
+    <string name="remove_cart_item">Supprimer le produit</string>
+    <string name="error_length_comment">128 caractères maximum</string>
+    <string name="hint_editext_comment">Laisser vos instructions au préparateur</string>
+    <string name="length_comment">%1s/%2s</string>
+    <string name="comment_activity">Instructions au préparateur</string>
+
+    <!--email-activation-->
+    <string name="email_activation_activity_lablel_step_1">Félicitation !</string>
+    <string name="email_activation_activity_lablel_step_2">C’est tout bon !</string>
+    <string name="email_activation_activity_lablel_error">Erreur d’activation</string>
+    <string name="go_to_mail_button_label">Accéder à ma boite mail</string>
+    <string name="email_activation_header_sucess">Votre email a été vérifié et votre compte a été activé.</string>
+    <string name="email_activation_body_sucess">Votre compte est bien activé. Profitez de votre application Intermarché en vous connectant avec vos identifiants tout juste créés.</string>
+    <string name="email_acitvation_siginup">Me connecter</string>
+    <string name="email_error_rety">Réesayer</string>
+    <string name="chose_email_client">Choisir un client mail</string>
+    <string name="dissmis">Plus Tard</string>
 
 </resources>

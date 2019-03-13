@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.product.shelves
 
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.cart.add
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.store.user.StorePresent

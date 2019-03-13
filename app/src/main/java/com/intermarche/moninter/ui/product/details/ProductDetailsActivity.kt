@@ -5,8 +5,8 @@ import android.app.ActivityOptions
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import androidx.appcompat.widget.Toolbar
 import android.view.View.VISIBLE
+import androidx.appcompat.widget.Toolbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.databinding.ProductDetailsActivityBinding
@@ -59,7 +59,8 @@ class ProductDetailsActivity : BaseActivity(R.layout.product_details_activity), 
         }
     }
 
-    @Inject lateinit var productDetailsViewModelFactory: ProductDetailsViewModelFactory
+    @Inject
+    lateinit var productDetailsViewModelFactory: ProductDetailsViewModelFactory
     private val bindings by bind<ProductDetailsActivityBinding>(R.id.product_details_activity)
     private lateinit var viewModel: ProductDetailsViewModel
 
@@ -111,6 +112,6 @@ class ProductDetailsActivity : BaseActivity(R.layout.product_details_activity), 
      * Quantity picker callbacks
      * ****************************************/
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
-        viewModel.setQuantity(newQuantity)
+        viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
     }
 }

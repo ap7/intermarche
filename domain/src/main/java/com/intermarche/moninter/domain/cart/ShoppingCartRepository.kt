@@ -48,19 +48,11 @@ interface UserShoppingCartRepository {
     fun delete(ean13: String)
 
     /**
-     * Add or update a quantity in the basket.
-     * @param units the quantity increments ; must be a positive value.
+     * Add products into cart.
      */
-    fun addOrUpdate(product: Product, units: Int, substitutable: Boolean): Item
+    fun addProductToCart(product: Product, units: Int, substitutable: Boolean): Item
 
-    /**
-     * Add the new product into cart when relaunching order.
-     *
-     * @param product the product.
-     * @param units the number of product items to add.
-     */
-    fun relaunchOrderCartUpdate(product: Product, units: Int, substitutable: Boolean): Item
-
+    fun addOrUpdateComment(product: Product,units: Int,substitutable: Boolean,comment: String): Item
     /**
      * Clear the basket.
      */
@@ -83,7 +75,7 @@ interface SyncingCartRepository {
      * @param validatedItems the items that were acknowledged by the server (and integrated into the snapshot)
      * @param synchronizedItems the contents of the snapshot
      */
-    fun setSnapshotAfterSync(validatedItems: List<CartEvent>, synchronizedItems: SynchronizedItems)
+    fun setSnapshotAfterSync(validatedItems: List<CartEvent>, synchronizedItems: SynchronizedItems, isUserConnected: Boolean)
 
     /**
      * Drop the contents of the basket (because account requested a disconnect).

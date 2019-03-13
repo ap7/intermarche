@@ -21,6 +21,7 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         tools:replace="android:label">
+
         <uses-library
             android:name="org.apache.http.legacy"
             android:required="false"/>
@@ -160,6 +161,7 @@
             android:windowSoftInputMode="adjustPan"/>
         <activity
             android:name=".ui.checkout.OrderRecapActivity"
+            android:label="@string/order_recap_title"
             android:theme="@style/AppTheme.Modal"/>
         <activity
             android:name=".ui.checkout.shipping.SelectShippingAddressActivity"
@@ -262,19 +264,23 @@
             android:name=".ui.account.loyalty.voucher.DownloadableVouchersActivity"
             android:label="@string/vouchers_activity"
             android:parentActivityName=".ui.account.loyalty.LoyaltyActivity"/>
+
         <activity android:name="com.CritizrSDK.CritizrActivity"/>
-        <activity
-            android:name=".ui.account.loyalty.voucher.VoucherDetailsActivity"
-            android:label="@string/vouchers_activity"
-            android:parentActivityName=".ui.account.loyalty.voucher.DownloadableVouchersActivity"/>
-        <activity
-            android:name=".ui.prospectus.view.ProspectusActivity"
-            android:parentActivityName=".ui.home.view.HomeActivity"/>
-        <activity
-            android:name=".system.LinkDispatcherActivity"
-            android:launchMode="singleInstance"
-            android:noHistory="true"
-            android:theme="@style/AppTheme.Transparent">
+
+        <activity android:name=".ui.account.loyalty.voucher.VoucherDetailsActivity"
+                  android:label="@string/vouchers_activity"
+                  android:parentActivityName=".ui.account.loyalty.voucher.DownloadableVouchersActivity"/>
+
+        <activity android:name=".ui.prospectus.view.ProspectusActivity"
+                  android:parentActivityName=".ui.home.view.HomeActivity"/>
+
+
+        <activity android:name=".system.LinkDispatcherActivity"
+                  android:launchMode="singleInstance"
+                  android:noHistory="true"
+                  android:windowSoftInputMode="stateHidden|adjustResize"
+                  android:theme="@style/AppTheme.DeepLink">
+
             <intent-filter android:label="@string/app_entry_deeplink_title">
                 <action android:name="android.intent.action.VIEW"/>
 
@@ -303,6 +309,22 @@
             </intent-filter>
         </activity>
         <activity
+            android:name=".ui.account.activation.EmailActivationActivity"
+            android:label="@string/email_activation_activity_lablel_step_1"
+            android:launchMode="singleTask">
+            <intent-filter android:label="Email Activation">
+                <action android:name="android.intent.action.VIEW"/>
+
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+
+                <data android:host="intermarche.com"
+                      android:pathPrefix="/activationcompte"
+                      android:scheme="monintermarche"/>
+            </intent-filter>
+        </activity>
+
+        <activity
             android:name=".ui.account.management.discount.AccountDiscountsActivity"
             android:label="@string/account_discounts_title"/>
 
@@ -313,9 +335,14 @@
             android:name="com.google.android.gms.vision.DEPENDENCIES"
             android:value="barcode"/>
 
-        <activity android:name=".ui.galleries.GalleriesActivity"
-                  android:label="@string/home_shop_promotions">
+        <activity
+            android:name=".ui.galleries.GalleriesActivity"
+            android:label="@string/home_shop_promotions">
         </activity>
+        <activity
+            android:name=".ui.cart.view.CartItemCommentActivity"
+            android:label="@string/comment_activity"
+            android:windowSoftInputMode="adjustResize"/>
     </application>
 
 </manifest>

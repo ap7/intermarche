@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.cart
 
 import com.intermarche.moninter.data.network.cart.EventJson
 import com.intermarche.moninter.data.network.cart.EventJson.CartSubstitutionEventJson
+import com.intermarche.moninter.data.network.cart.EventJson.ProductCommentEventJson
 import com.intermarche.moninter.data.network.cart.EventJson.ProductSubstitutionEventJson
 import com.intermarche.moninter.data.network.cart.EventJson.QuantityEventJson
 import com.intermarche.moninter.data.network.cart.LastSynchronizedShoppingCartJson
@@ -16,6 +17,7 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.CartEvent
 import com.intermarche.moninter.domain.cart.CartEventType.CART_SUBSTITUTION
 import com.intermarche.moninter.domain.cart.CartEventType.CLEAR
+import com.intermarche.moninter.domain.cart.CartEventType.COMMENT
 import com.intermarche.moninter.domain.cart.CartEventType.QUANTITY
 import com.intermarche.moninter.domain.cart.CartEventType.SUBSTITUTION
 import com.intermarche.moninter.domain.cart.CartSnapshot
@@ -86,27 +88,32 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
 
 
     override fun forceSyncNow(valorisationNeeded: Boolean): Single<SynchronizedItems> {
+        val isUserConnected = onlinePreferences.getAuthProfile() != null
         return cartRepository.getElementsForSync()
                 .flatMap {
                     clearBasketIfNeeded(it)
                             .toSingleDefault(it)
                 }
                 .flatMap { (cartSnapshot, events) ->
-                    synchronizeAndWriteRepository(cartSnapshot, events, valorisationNeeded)
+                    synchronizeAndWriteRepository(cartSnapshot, events, valorisationNeeded, isUserConnected)
                             .doOnSuccess {
                                 cartRepository.setSnapshotAfterSync(
                                         validatedItems = events,
-                                        synchronizedItems = it.toSynchronizedItems())
+                                        synchronizedItems = it.toSynchronizedItems(),
+                                        isUserConnected = isUserConnected)
                             }
                 }
                 .map { it.toSynchronizedItems() }
     }
 
-    private fun synchronizeAndWriteRepository(cartSnapshot: CartSnapshot?, events: List<CartEvent>, valorisationNeeded: Boolean): Single<ShoppingCartJson> {
+    private fun synchronizeAndWriteRepository(cartSnapshot: CartSnapshot?, events: List<CartEvent>, valorisationNeeded: Boolean, isUserConnected: Boolean): Single<ShoppingCartJson> {
         val minimumEventDate = cartSnapshot?.lastSyncDate?.plusSeconds(1)
 
-        val keptEvents = events.takeLastWhile { it.type != CLEAR }.map { it.toJson(minimumEventDate) } // Keep only events that are posterior to CLEAR event
-        val shoppingCart = if (events.any { it.type == CLEAR }) null else cartSnapshot?.toJson() // If CLEAR event happened, snapshot should not be sent (it should be empty now)
+        val keptEvents = (
+                if (isUserConnected) events.takeLastWhile { it.type != CLEAR }
+                else events.filter { it.type != CLEAR } // Keep only events that are posterior to CLEAR event
+                ).map { it.toJson(minimumEventDate) }
+        val shoppingCart = if (events.any { it.type == CLEAR } || !isUserConnected) null else cartSnapshot?.toJson() // If CLEAR event happened, snapshot should not be sent (it should be empty now)
 
         return storeManager.getStoreOrError()
                 .flatMap {
@@ -148,7 +155,7 @@ private fun CartSnapshot.toJson() = LastSynchronizedShoppingCartJson(
         products = this.syncedItems.map { it.toJson() }
 )
 
-private fun SnapshotItem.toJson() = ItemJson(ProductJson(productId, privateData), quantity, acceptSubstitution)
+private fun SnapshotItem.toJson() = ItemJson(ProductJson(productId, privateData), quantity, comment, acceptSubstitution)
 
 private fun CartEvent.toJson(minimumEventDate: ZonedDateTime?): EventJson {
 
@@ -175,6 +182,13 @@ private fun CartEvent.toJson(minimumEventDate: ZonedDateTime?): EventJson {
                 modificationDate = eventDate,
                 acceptsSubstitution = acceptsSubstitution
         )
+        COMMENT -> ProductCommentEventJson(
+                productId = this.productId,
+                privateData = this.productPrivateData,
+                modificationDate = eventDate,
+                comment = this.comment
+        )
+
         CLEAR -> throw IllegalStateException("CLEAR events should not be sent as events inside sync !")
     }
 }

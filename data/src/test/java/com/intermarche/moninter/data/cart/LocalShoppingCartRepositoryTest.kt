@@ -3,6 +3,7 @@ package com.intermarche.moninter.data.cart
 import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.data.cart.DaoCartEventType.CLEAR
+import com.intermarche.moninter.data.cart.DaoCartEventType.COMMENT
 import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY
 import com.intermarche.moninter.data.cart.DaoCartEventType.SNAPSHOT
 import com.intermarche.moninter.data.cart.DaoCartEventType.SUBSTITUTION
@@ -23,7 +24,6 @@ import com.intermarche.moninter.utils.check
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.inOrder
-import com.intermarche.moninter.utils.kapture
 import com.intermarche.moninter.utils.now
 import com.intermarche.moninter.utils.twice
 import com.intermarche.moninter.utils.withPredicates
@@ -32,7 +32,6 @@ import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.mockito.ArgumentCaptor
 import org.mockito.Mock
 import org.mockito.Mockito
 import org.mockito.Mockito.verify
@@ -60,7 +59,7 @@ class LocalShoppingCartRepositoryTest {
     fun init() {
         given(converter.toJson(any())).willReturn("____product____")
         given(dao.getAllEvents()).willReturn(Single.just(emptyList()))
-        given(dao.replaceSnapshot(any(), any(), any(), any(), any())).willReturn(Completable.complete())
+        given(dao.replaceSnapshot(any(), any(), any(), any(), any(), any())).willReturn(Completable.complete())
         given(dao.insert(any())).willReturn(Completable.complete())
         ItmSchedulers.initForTests()
     }
@@ -70,7 +69,7 @@ class LocalShoppingCartRepositoryTest {
         // Given
 
         // When
-        repository.addOrUpdate(defaultProduct, 1, true)
+        repository.addProductToCart(defaultProduct, 1, true)
 
         // Then
         Truth.assertThat(repository[defaultProduct.ean13]!!.product).isEqualTo(defaultProduct)
@@ -80,12 +79,23 @@ class LocalShoppingCartRepositoryTest {
     }
 
     @Test
+    fun should_add_comment_event_in_memory() {
+        //When
+        repository.addOrUpdateComment(defaultProduct, 1, true, "test")
+        //Then
+        Mockito.verify(dao).insert(argThat {
+            it.productId == defaultProduct.ean13 && it.type == COMMENT && it.comment == "test"
+        })
+
+    }
+
+    @Test
     fun should_update_product_in_memory_and_add_event_when_add_existing_product() {
         // Given
 
         // When
-        repository.addOrUpdate(defaultProduct, 1, true)
-        repository.addOrUpdate(defaultProduct, 3, true)
+        repository.addProductToCart(defaultProduct, 1, true)
+        repository.addProductToCart(defaultProduct, 2, true)
 
         // Then
         Truth.assertThat(repository[defaultProduct.ean13]!!.product).isEqualTo(defaultProduct)
@@ -136,10 +146,10 @@ class LocalShoppingCartRepositoryTest {
     fun should_have_list_of_all_items_when_get_all() {
         // Given
         given(dao.getAllEvents()).willReturn(Single.just(emptyList()))
-        repository.addOrUpdate(defaultProduct.copy(ean13 = "product1"), 1, true)
-        repository.addOrUpdate(defaultProduct.copy(ean13 = "product2"), 1, true)
-        repository.addOrUpdate(defaultProduct.copy(ean13 = "product3"), 2, true)
-        repository.addOrUpdate(defaultProduct.copy(ean13 = "product3"), 0, true)
+        repository.addProductToCart(defaultProduct.copy(ean13 = "product1"), 1, true)
+        repository.addProductToCart(defaultProduct.copy(ean13 = "product2"), 1, true)
+        repository.addProductToCart(defaultProduct.copy(ean13 = "product3"), 2, true)
+        repository.addProductToCart(defaultProduct.copy(ean13 = "product3"), -2, true)
 
         // When
         val items = repository.getAll()
@@ -203,6 +213,7 @@ class LocalShoppingCartRepositoryTest {
         // Given
         val lastSynchronizedDateTime = ZonedDateTime.now()
         val validatedEvent = CartEvent(12345L, "productId", "privateData", 1, true, true, now(), CartEventType.QUANTITY)
+        val isUserConnected = true
 
         val validatedItems = listOf(
                 validatedEvent
@@ -213,7 +224,7 @@ class LocalShoppingCartRepositoryTest {
         val synchronizedItems = FilledSynchronizedItems(lastSynchronizedDateTime, items, null, null, true, 127.5, emptyList())
 
         // When
-        repository.setSnapshotAfterSync(validatedItems, synchronizedItems)
+        repository.setSnapshotAfterSync(validatedItems, synchronizedItems, isUserConnected)
 
         // FIXME also verify that contents of repository are up to date, and change is notified
 
@@ -223,7 +234,8 @@ class LocalShoppingCartRepositoryTest {
                 argThat { it.size == 1 && it[0].productId == defaultProduct.ean13 && it[0].type == SNAPSHOT },
                 eq(lastSynchronizedDateTime),
                 eq(true),
-                eq(127.5)
+                eq(127.5),
+                eq(isUserConnected)
         )
 
     }
@@ -234,11 +246,20 @@ class LocalShoppingCartRepositoryTest {
 
         // When
         val test = repository.changes.test()
-        repository.addOrUpdate(defaultProduct, 1, false)
+        repository.addProductToCart(defaultProduct, 1, false)
 
         // Then
         test.assertValueCount(1)
 
+    }
+    @Test
+    fun should_publish_an_comment_event (){
+        //Given
+        //When
+        val test= repository.changes.test()
+        repository.addOrUpdateComment(defaultProduct,1,substitutable = defaultProduct.isSubstitutable,comment = "test")
+       //Then
+        test.assertValueCount(1)
     }
 
     @Test
@@ -273,6 +294,7 @@ class LocalShoppingCartRepositoryTest {
     fun should_reload_snapshot_when_data_was_written_from_server() {
         // Given
         val event = snapshotEvent(defaultProduct.ean13, "--private--data--", "________productGSON______", 1, true, 12.7, System.currentTimeMillis())
+        val isUserConnected = true
         given(dao.getAllEvents()).willReturn(
                 Single.just(listOf(event)), // Before
                 Single.just(emptyList()) // After
@@ -281,7 +303,28 @@ class LocalShoppingCartRepositoryTest {
 
         // When
         val test = repository.changes.test()
-        repository.setSnapshotAfterSync(emptyList(), Empty)
+        repository.setSnapshotAfterSync(emptyList(), Empty, isUserConnected)
+
+        // Then
+        assertThat(repository.getAll()).isEmpty()
+        test.assertValueCount(1)
+        verify(dao, twice()).getAllEvents()
+    }
+
+    @Test
+    fun should_not_save_snapshot_when_not_connected() {
+        // Given
+        val event = snapshotEvent(defaultProduct.ean13, "--private--data--", "________productGSON______", 1, true, 12.7, System.currentTimeMillis())
+        val isUserConnected = false
+        given(dao.getAllEvents()).willReturn(
+                Single.just(listOf(event)), // Before
+                Single.just(listOf(event)) // After
+        )
+        given(converter.fromJson(any())).willReturn(defaultProduct)
+
+        // When
+        val test = repository.changes.test()
+        repository.setSnapshotAfterSync(emptyList(), Empty, isUserConnected)
 
         // Then
         assertThat(repository.getAll()).isEmpty()
@@ -293,10 +336,10 @@ class LocalShoppingCartRepositoryTest {
     fun should_have_an_empty_basket_when_data_is_dropped() {
         // Given
         given(dao.getAllEvents()).willReturn(Single.just(emptyList()))
-        repository.addOrUpdate(defaultProduct.copy(ean13 = "product1"), 1, true)
-        repository.addOrUpdate(defaultProduct.copy(ean13 = "product2"), 1, true)
-        repository.addOrUpdate(defaultProduct.copy(ean13 = "product3"), 2, true)
-        repository.addOrUpdate(defaultProduct.copy(ean13 = "product3"), 0, true)
+        repository.addProductToCart(defaultProduct.copy(ean13 = "product1"), 1, true)
+        repository.addProductToCart(defaultProduct.copy(ean13 = "product2"), 1, true)
+        repository.addProductToCart(defaultProduct.copy(ean13 = "product3"), 2, true)
+        repository.addProductToCart(defaultProduct.copy(ean13 = "product3"), 0, true)
         given(dao.clear()).willReturn(Completable.complete())
 
         // When
@@ -315,10 +358,10 @@ class LocalShoppingCartRepositoryTest {
     fun should_append_a_clear_event_when_clear_is_called() {
         // Given
         given(dao.getAllEvents()).willReturn(Single.just(emptyList()))
-        repository.addOrUpdate(defaultProduct.copy(ean13 = "product1"), 1, true)
-        repository.addOrUpdate(defaultProduct.copy(ean13 = "product2"), 1, true)
-        repository.addOrUpdate(defaultProduct.copy(ean13 = "product3"), 2, true)
-        repository.addOrUpdate(defaultProduct.copy(ean13 = "product3"), 0, true)
+        repository.addProductToCart(defaultProduct.copy(ean13 = "product1"), 1, true)
+        repository.addProductToCart(defaultProduct.copy(ean13 = "product2"), 1, true)
+        repository.addProductToCart(defaultProduct.copy(ean13 = "product3"), 2, true)
+        repository.addProductToCart(defaultProduct.copy(ean13 = "product3"), 0, true)
 
         // When
         val test = repository.changes.test()
@@ -354,7 +397,7 @@ class LocalShoppingCartRepositoryTest {
     }
 
     @Test
-    fun should_publish_a_substitution_event_when_quantity_did_not_change() {
+    fun should_publish_a_quantity_and_substitution_event_when_quantity_did_not_change() {
         // Given
         val product = defaultProduct
         val event = snapshotEvent(defaultProduct.ean13, "--private--data--", "________productGSON______", 1, true, 12.7, System.currentTimeMillis())
@@ -362,18 +405,25 @@ class LocalShoppingCartRepositoryTest {
         given(converter.fromJson(eq(event.productJson))).willReturn(product)
 
         // When
-        repository.addOrUpdate(product, 1, false)
+        repository.addProductToCart(product, 0, false)
 
         // Then
         assertThat(repository[product.ean13]).isNotNull()
         assertThat(repository[product.ean13]!!.quantityIncrementCount).isEqualTo(1)
         assertThat(repository[product.ean13]!!.acceptsSubstitution).isFalse()
 
-        val captor = ArgumentCaptor.forClass(DaoCartEvent::class.java)
-        verify(dao).insert(captor.kapture())
-        assertThat(captor.value.acceptsSubstitution).isFalse()
-        assertThat(captor.value.type).isEqualTo(SUBSTITUTION)
-        assertThat(captor.value.quantityDiff).isEqualTo(0)
+
+        verify(dao).insert(argThat {
+            it.type == QUANTITY
+                    && it.productId == defaultProduct.ean13
+                    && it.quantityDiff == 0
+        })
+
+        verify(dao).insert(argThat {
+            (it.type == SUBSTITUTION
+                    && it.productId == defaultProduct.ean13)
+                    && !it.acceptsSubstitution
+        })
     }
 
     @Test
@@ -490,7 +540,7 @@ class LocalShoppingCartRepositoryTest {
     @Test
     fun should_add_product_from_order_recap_in_memory_and_add_event_when_add_product_and_empty_cart() {
         // When
-        repository.relaunchOrderCartUpdate(defaultProduct, 1, true)
+        repository.addProductToCart(defaultProduct, 1, true)
 
         // Then
         Truth.assertThat(repository[defaultProduct.ean13]!!.product).isEqualTo(defaultProduct)
@@ -502,8 +552,8 @@ class LocalShoppingCartRepositoryTest {
     @Test
     fun should_add_product_from_order_recap_in_memory_and_add_event_when_add_existing_product() {
         // When
-        repository.relaunchOrderCartUpdate(defaultProduct, 1, true)
-        repository.relaunchOrderCartUpdate(defaultProduct, 3, true)
+        repository.addProductToCart(defaultProduct, 1, true)
+        repository.addProductToCart(defaultProduct, 3, true)
 
         // Then
         Truth.assertThat(repository[defaultProduct.ean13]!!.product).isEqualTo(defaultProduct)
@@ -522,7 +572,7 @@ class LocalShoppingCartRepositoryTest {
     fun should_publish_an_event_when_data_was_added_from_recap() {
         // When
         val test = repository.changes.test()
-        repository.relaunchOrderCartUpdate(defaultProduct, 1, false)
+        repository.addProductToCart(defaultProduct, 1, false)
 
         // Then
         test.assertValueCount(1)

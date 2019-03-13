@@ -28,6 +28,8 @@
     <color name="home_prospectuses_validity">@color/grey_shade</color>
     <color name="optin_radio_button">@color/text_normal_shade</color>
     <color name="prospectus_header_background">#FFF0EFEF</color>
+    <color name="text_warning">#FFE65100</color>
+
 
     <!-- Benefits -->
     <color name="benefit_immediate_reduction">#e30613</color>
@@ -74,4 +76,7 @@
 
     <!-- Feedback -->
     <color name="feedback_button">#232323</color>
+
+    <!--signup-->
+    <color name="see_more_separator">#FFD8D8D8</color>
 </resources>

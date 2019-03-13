@@ -15,6 +15,9 @@ import com.intermarche.moninter.data.local.AndroidSharedPreferencesStorage
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
 import com.intermarche.moninter.data.network.IntermarcheOnlinePreferences
+import com.intermarche.moninter.data.network.account.activation.EmailActivationApi
+import com.intermarche.moninter.data.network.account.activation.EmailActivationRepositoryImp
+import com.intermarche.moninter.data.network.account.activation.EmailActivationService
 import com.intermarche.moninter.data.network.account.management.AccountApi
 import com.intermarche.moninter.data.network.account.management.CouponApi
 import com.intermarche.moninter.data.network.account.management.NetworkAccountService
@@ -35,6 +38,7 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.account.EmailActivationRepository
 import com.intermarche.moninter.domain.account.GetOptInsUseCase
 import com.intermarche.moninter.domain.account.SubmitSmsOptinAndPhoneInteractor
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
@@ -87,6 +91,7 @@ import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.tools.log.RemoteLogger
 import com.intermarche.moninter.tools.userfeedback.ApptentiveService
 import com.intermarche.moninter.tools.userfeedback.LocalApptentiveService
+import com.intermarche.moninter.ui.account.activation.EmailActivationViewModel
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.voucher.UserVouchersViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.voucher.VoucherDetailsViewModelFactory
@@ -223,8 +228,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideAccountService(accountApi: AccountApi, authStateManager: AuthStateManager, onlinePreferences: OnlinePreferences, genders: List<Gender>, countries: List<Country>, gson: Gson): AccountService {
-        return NetworkAccountService(accountApi, authStateManager, onlinePreferences, genders, countries, gson)
+    fun provideAccountService(accountApi: AccountApi, authStateManager: AuthStateManager, onlinePreferences: OnlinePreferences, userLoyaltyStoreInteractor: SaveUserLoyaltyStoreInteractor, genders: List<Gender>, countries: List<Country>, gson: Gson): AccountService {
+        return NetworkAccountService(accountApi, authStateManager, onlinePreferences, userLoyaltyStoreInteractor, genders, countries, gson)
     }
 
     @Provides
@@ -623,5 +628,10 @@ class AppModule(private val application: Application) {
                                          shoppingCart = shoppingCart,
                                          storesManager = storesManager,
                                          locale = locale)
+    }
+
+    @Provides
+    fun provideEmailActivationViewModel(emailActivationService: EmailActivationService): EmailActivationViewModel {
+        return EmailActivationViewModel(emailActivationService)
     }
 }

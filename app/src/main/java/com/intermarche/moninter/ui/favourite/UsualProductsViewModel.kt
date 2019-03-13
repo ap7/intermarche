@@ -9,12 +9,10 @@ import androidx.databinding.ObservableField
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.OnLifecycleEvent
-import androidx.lifecycle.ViewModel
 import androidx.recyclerview.widget.DividerItemDecoration
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.toVolumeLabel
-import com.intermarche.moninter.core.update
 import com.intermarche.moninter.data.analytics.data.favourites.UsualProductsStats
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
@@ -36,6 +34,7 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.cart.UiUniverse
 import com.intermarche.moninter.ui.cart.toUiUniverse
+import com.intermarche.moninter.ui.shared.dialog.QuantityPickerViewModel
 import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
@@ -63,11 +62,11 @@ class UsualProductsViewModel(
         private val resources: AndroidResources,
         private val userProfile: UserProfile,
         private val productLocalPreferences: ProductLocalPreferences,
-        private val shoppingCart: ShoppingCart,
+        override val shoppingCart: ShoppingCart,
         private val storesManager: UserStoresManager,
         private val usualProductsRepository: ProductSearchRepository,
         private val productCategoryRepository: ProductCategoryRepository,
-        private val locale: Locale = Locale.getDefault()) : ViewModel(), LifecycleObserver {
+        private val locale: Locale = Locale.getDefault()) : QuantityPickerViewModel(shoppingCart = shoppingCart), LifecycleObserver {
 
     //================================================
     // Listener
@@ -231,7 +230,7 @@ class UsualProductsViewModel(
         }
     }
 
-    fun updateShoppingCart(product: Product, newQuantity: Int) = shoppingCart.update(product, newQuantity)
+    // fun updateShoppingCart(product: Product, newQuantity: Int) = shoppingCart.update(product, newQuantity)
 
     fun getShoppingCartItem(ean13: String): ShoppingCart.Item? = shoppingCart[ean13]
 
@@ -348,17 +347,9 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
         listener?.onShoppingCartClick(cellModel)
     }
 
-    fun onQuickViewOpen(view: View) {
+    fun onProductClicked(view: View) {
         if (!isAvailable) return
-        val wasExpanded = isExpanded
-        if (wasExpanded) {
-            listener?.onShowDetails(cellModel.product, view as ProductCellLayout)
-        } else {
-            listener?.onQuickViewOpen(cellModel.product)
-            expandedViews += cellModel.product.ean13
-            notifyPropertyChanged(BR.expanded)
-        }
-        isBenefitDescriptionVisible.set(!cellModel.benefitDescription.isNullOrBlank())
+        listener?.onShowDetails(cellModel.product, view as ProductCellLayout)
     }
 
 

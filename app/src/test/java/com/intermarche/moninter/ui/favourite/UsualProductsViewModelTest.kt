@@ -51,12 +51,18 @@ import com.intermarche.moninter.ui.store.Data as StoreData
 @Config(application = TestApplication::class)
 class UsualProductsViewModelTest {
 
-    @Mock private lateinit var usualProductsRepository: ProductSearchRepository
-    @Mock private lateinit var userProfile: UserProfile
-    @Mock private lateinit var userSession: UserSession
-    @Mock private lateinit var productCategoryRepository: ProductCategoryRepository
-    @Mock private lateinit var productLocalPreferences: ProductLocalPreferences
-    @Mock private lateinit var storesManager: UserStoresManager
+    @Mock
+    private lateinit var usualProductsRepository: ProductSearchRepository
+    @Mock
+    private lateinit var userProfile: UserProfile
+    @Mock
+    private lateinit var userSession: UserSession
+    @Mock
+    private lateinit var productCategoryRepository: ProductCategoryRepository
+    @Mock
+    private lateinit var productLocalPreferences: ProductLocalPreferences
+    @Mock
+    private lateinit var storesManager: UserStoresManager
 
     private val resources = AndroidResources(RuntimeEnvironment.application)
     private val context = RuntimeEnvironment.application
@@ -235,10 +241,10 @@ class UsualProductsViewModelTest {
         //given
         val product = product.copy(ean13 = "newProductId", initialPrice = 5.0, type = PU)
         //when
-        viewModel.updateShoppingCart(product, 2)
+        viewModel.updateItemQuantity(product, 2)
 
         //then
-        verify(shoppingCart).addOrUpdate(eq(product), eq(2))
+        verify(shoppingCart).addProductIntoCart(eq(product), eq(2), eq(true))
     }
 
     @Test
@@ -264,7 +270,7 @@ class UsualProductsViewModelTest {
         viewModel.initContent()
 
         //when
-        (viewModel.productsViewModel[1] as UsualProductViewModel).onQuickViewOpen(mock())
+        (viewModel.productsViewModel[1] as UsualProductViewModel).onProductClicked(mock())
 
         //then
         assertThat((viewModel.productsViewModel[1] as UsualProductViewModel).isExpanded).isTrue()
@@ -279,7 +285,7 @@ class UsualProductsViewModelTest {
         viewModel.initContent()
 
         //when
-        (viewModel.productsViewModel[1] as UsualProductViewModel).onQuickViewOpen(mock())
+        (viewModel.productsViewModel[1] as UsualProductViewModel).onProductClicked(mock())
         (viewModel.productsViewModel[1] as UsualProductViewModel).onQuickViewClose(mock())
 
         //then
@@ -292,7 +298,7 @@ class UsualProductsViewModelTest {
         viewModel.initContent()
         //when
         viewModel.clearUsualProductsObserver()
-        viewModel.updateShoppingCart(product, 6)
+        viewModel.updateItemQuantity(product, 6)
         //then
         assertThat((viewModel.productsViewModel[1] as UsualProductViewModel).quantityLabel).isNotEqualTo("6")
     }

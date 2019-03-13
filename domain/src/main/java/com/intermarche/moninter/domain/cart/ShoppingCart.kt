@@ -76,15 +76,17 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                     .distinctUntilChanged()
                     .subscribeOn(ItmSchedulers.computation())
 
-    fun addOrUpdate(product: Product, units: Int): Item {
-        val substitutable = product.isSubstitutable // TODO update rule
-        val item = shoppingCartRepository.addOrUpdate(product, units, substitutable)//TODO Units
-        syncCart()
-        return item
+    fun addProductIntoCart(product: Product, units: Int, withSync: Boolean) {
+        shoppingCartRepository.addProductToCart(product, units, product.isSubstitutable)
+        if (withSync) {
+            syncCart()
+        }
     }
 
-    fun addProductIntoCart(product: Product, units: Int) {
-        shoppingCartRepository.relaunchOrderCartUpdate(product, units, product.isSubstitutable)
+    fun addOrUpdateComment(product: Product, comment: String): Item {
+        val item = shoppingCartRepository.addOrUpdateComment(product = product, comment = comment, substitutable = product.isSubstitutable, units = product.quantityIncrement)
+        syncer.notifyChange()
+        return item
     }
 
     fun delete(product: Product) {
@@ -99,7 +101,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
     fun updateSubstitutionStatus(productsIdToSubstitutionStatus: List<Pair<String, Boolean>>) {
         productsIdToSubstitutionStatus.forEach {
             shoppingCartRepository[it.first]?.let { item ->
-                shoppingCartRepository.addOrUpdate(item.product, item.quantityIncrementCount, it.second)
+                shoppingCartRepository.addProductToCart(item.product, item.quantityIncrementCount, it.second)
             }
         }
         syncCart()
@@ -131,7 +133,8 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                     val quantityIncrementCount: Int,
                     val acceptsSubstitution: Boolean,
                     val isSynced: Boolean,
-                    val price: Double = product.computePrice(quantityIncrementCount)
+                    val price: Double = product.computePrice(quantityIncrementCount),
+                    val comment: String? = ""
     ) : Parcelable
 
 }
@@ -146,12 +149,6 @@ private fun Collection<Item>.containsSnapshot(snapshotQuantitiesPerEans: Map<Str
     return snapshotQuantitiesPerEans.all { (key, value) ->
         itemsInBasket[key]?.let { it >= value } ?: false
     }
-}
-
-//FIXME
-fun ShoppingCart.add(product: Product): Item {
-    val existingUnits = get(product.ean13)?.quantityIncrementCount ?: 0
-    return addOrUpdate(product, existingUnits + 1)
 }
 
 //FIXME

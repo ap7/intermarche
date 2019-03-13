@@ -20,6 +20,7 @@ import com.intermarche.moninter.domain.account.france
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.ItmLinkSpan
+import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
 import com.intermarche.moninter.ui.shared.views.OptionalSpinner
 import com.intermarche.moninter.ui.shared.views.form.Field.FirstNameField
@@ -167,7 +168,7 @@ class SignUpTypePartMinimumFragment : Fragment() {
                     .doFinally { button.revertAnimation() }
                     .subscribe(
                             {
-                                activity.goTo(SignUpSuccessActivity.createIntent(activity, viewModel.form.email!!))
+                                activity.goTo(EmailActivationActivity.createFirstStepIntent(activity, viewModel.form.email!!))
                                 activity.injector.releaseSignUpComponent()
                             },
                             { t ->

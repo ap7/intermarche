@@ -37,17 +37,20 @@ class UiCartTest {
         val item1 = Item(product = product1,
                          quantityIncrementCount = 1,
                          acceptsSubstitution = true,
-                         isSynced = true)
+                         isSynced = true,
+                         comment = "")
 
         val item2 = Item(product = product2,
                          quantityIncrementCount = 1,
                          acceptsSubstitution = true,
-                         isSynced = true)
+                         isSynced = true,
+                         comment = "")
 
         val item3 = Item(product = product3,
                          quantityIncrementCount = 1,
                          acceptsSubstitution = false,
-                         isSynced = true)
+                         isSynced = true,
+                         comment = "")
 
         val expected = UiCart(
                 price = "8,34 €",
@@ -79,17 +82,20 @@ class UiCartTest {
         val item1 = Item(product = product1,
                          quantityIncrementCount = 1,
                          acceptsSubstitution = false,
-                         isSynced = true)
+                         isSynced = true,
+                         comment = "")
 
         val item2 = Item(product = product2,
                          quantityIncrementCount = 1,
                          acceptsSubstitution = false,
-                         isSynced = true)
+                         isSynced = true,
+                         comment = "")
 
         val item3 = Item(product = product3,
                          quantityIncrementCount = 1,
                          acceptsSubstitution = false,
-                         isSynced = true)
+                         isSynced = true,
+                         comment = "")
 
         val shoppingCart = mock<ShoppingCart>()
 
@@ -119,10 +125,10 @@ class UiCartTest {
 
         //when
         val uiCart = shoppingCart.getItems().toUiCart(locale = locale,
-                                           currency = currency,
-                                           resources = resources,
-                                           totalPrice = shoppingCart.totalPrice,
-                                           isUserSignedIn = false)
+                                                      currency = currency,
+                                                      resources = resources,
+                                                      totalPrice = shoppingCart.totalPrice,
+                                                      isUserSignedIn = false)
         //then
         Truth.assertThat(uiCart.uiSubstitution).isNull()
     }

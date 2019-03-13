@@ -347,17 +347,9 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
         listener?.onShoppingCartClick(cellModel)
     }
 
-    fun onQuickViewOpen(view: View) {
+    fun onProductClicked(view: View) {
         if (!isAvailable) return
-        val wasExpanded = isExpanded
-        if (wasExpanded) {
-            listener?.onShowDetails(cellModel.product, view as ProductCellLayout)
-        } else {
-            listener?.onQuickViewOpen(cellModel.product)
-            expandedViews += cellModel.product.ean13
-            notifyPropertyChanged(BR.expanded)
-        }
-        isBenefitDescriptionVisible.set(!cellModel.benefitDescription.isNullOrBlank())
+        listener?.onShowDetails(cellModel.product, view as ProductCellLayout)
     }
 
 

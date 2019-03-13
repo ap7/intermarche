@@ -192,39 +192,16 @@ class UsualProductViewModelTest {
         verify(listener, once()).onShoppingCartQuantityClick(productCellModel)
     }
 
-    @Test
-    fun should_quick_view_open_delegate_to_listener() {
-        //given
-        viewModel = UsualProductViewModel(cellModel = productCellModel,
-                                          listener = listener,
-                                          expandedViews = mutableSetOf())
-        //when
-        viewModel.onQuickViewOpen(mock())
-        //then
-        verify(listener, once()).onQuickViewOpen(productCellModel.product)
-    }
-
-    @Test
-    fun should_quick_view_close_delegate_to_listener() {
-        //given
-        viewModel = UsualProductViewModel(cellModel = productCellModel,
-                                          listener = listener,
-                                          expandedViews = mutableSetOf())
-        //when
-        viewModel.onQuickViewClose()
-        //then
-        verify(listener, once()).onQuickViewClose(productCellModel.product.ean13)
-    }
 
     @Test
     fun should_quick_view_open_set_benefit_description_visibility_to_true_when_present() {
         //given
         val productCellModel = productCellModel.copy(benefitDescription = "description")
         viewModel = UsualProductViewModel(cellModel = productCellModel,
-                                          listener = listener,
-                                          expandedViews = mutableSetOf())
+                listener = listener,
+                expandedViews = mutableSetOf())
         //when
-        viewModel.onQuickViewOpen(mock())
+        viewModel.onProductClicked(mock())
         //then
         assertThat(viewModel.isBenefitDescriptionVisible.get()).isTrue()
     }
@@ -237,7 +214,7 @@ class UsualProductViewModelTest {
                                           listener = listener,
                                           expandedViews = mutableSetOf())
         //when
-        viewModel.onQuickViewOpen(mock())
+        viewModel.onProductClicked(mock())
         //then
         assertThat(viewModel.isBenefitDescriptionVisible.get()).isFalse()
     }
@@ -261,7 +238,7 @@ class UsualProductViewModelTest {
                                           listener = listener,
                                           expandedViews = mutableSetOf())
         //when
-        viewModel.onQuickViewOpen(mock())
+        viewModel.onProductClicked(mock())
         //then
         assertThat(viewModel.isExpanded).isTrue()
     }
@@ -285,8 +262,8 @@ class UsualProductViewModelTest {
                                           listener = listener,
                                           expandedViews = mutableSetOf())
         //when
-        viewModel.onQuickViewOpen(mock<ProductCellLayout>())
-        viewModel.onQuickViewOpen(mock<ProductCellLayout>())
+        viewModel.onProductClicked(mock<ProductCellLayout>())
+        viewModel.onProductClicked(mock<ProductCellLayout>())
 
         //then
         assertThat(viewModel.isExpanded).isTrue()
@@ -302,7 +279,7 @@ class UsualProductViewModelTest {
                                           listener = listener,
                                           expandedViews = mutableSetOf(productCellModel.product.ean13))
         //when
-        viewModel.onQuickViewOpen(mock<ProductCellLayout>())
+        viewModel.onProductClicked(mock<ProductCellLayout>())
 
         //then
         assertThat(viewModel.urlPicto1).isEqualTo("")
@@ -342,7 +319,7 @@ class UsualProductViewModelTest {
                                           expandedViews = mutableSetOf(productWithPictoQuality.ean13))
 
         //when
-        viewModel.onQuickViewOpen(mock<ProductCellLayout>())
+        viewModel.onProductClicked(mock<ProductCellLayout>())
 
         //then
         assertThat(viewModel.urlPicto1).isEqualTo(qualityPictogram.imageUrl)

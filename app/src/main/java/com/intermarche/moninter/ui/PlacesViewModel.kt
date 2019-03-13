@@ -19,12 +19,11 @@ open class PlacesViewModel(private val placeSearch: PlaceSearch, private val loc
 
 
     val DEFAULT_BOUNDARIES = LatLonBounds(northEast = LatLon(49.668785, 5.217207),
-                                          southWest = LatLon(43.322318, -1.588831))
-    val filterCountry = AutocompleteFilter.Builder().setCountry("FR").build()
+            southWest = LatLon(43.322318, -1.588831))
+
     val autocompleteQueryRelay = PublishRelay.create<String>()
     val geocodeQueryRelay = PublishRelay.create<PlaceQuery>()
     val errorsRelay = PublishRelay.create<Throwable>()
-    var shouldFilterByCountry = false
 
 
     fun observeLastKnownLocation(): Maybe<LatLon> {
@@ -36,13 +35,23 @@ open class PlacesViewModel(private val placeSearch: PlaceSearch, private val loc
                 .observeOn(scheduler)
                 .filter { it.isNotEmpty() }
                 .withLatestFrom(observeLastKnownLocation()
-                                        .map { LatLonBounds.create(it, radiusInMeter = 100) }
-                                        .defaultIfEmpty(DEFAULT_BOUNDARIES)
-                                        .toObservable(),
-                                BiFunction<String, LatLonBounds, Pair<String, LatLonBounds>> { query, bounds -> query to bounds })
+                        .map { LatLonBounds.create(it, radiusInMeter = 100) }
+                        .defaultIfEmpty(DEFAULT_BOUNDARIES)
+                        .toObservable(),
+                        BiFunction<String, LatLonBounds, Pair<String, LatLonBounds>> { query, bounds -> query to bounds })
                 .switchMap { (text, bounds) -> placeSearch.autocompleteSingle(text, bounds).toObservable() }
     }
 
+    fun observePlaceQuerysResutl(scheduler: Scheduler = ItmSchedulers.io()): Observable<PlaceQuery> {
+        return observeAutoCompletePlaceResult(scheduler)
+                .flatMap {
+                    Observable.fromIterable(it)
+                }
+                .map {
+                    PlaceQuery(it.placeId, it.fullText.toString())
+                }
+                .distinct()
+    }
 
     fun newAutoCompleteQuery(text: String): Boolean {
         autocompleteQueryRelay.accept(text)

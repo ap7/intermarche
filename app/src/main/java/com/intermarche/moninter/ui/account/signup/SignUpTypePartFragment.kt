@@ -6,6 +6,7 @@ import android.location.Geocoder
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -67,7 +68,7 @@ class SignUpTypePartFragment : Fragment(), Listener, OnConnectionFailedListener 
     private val compositeDisposable = CompositeDisposable()
     private var alertDialog: AlertDialog? = null
 
-    private var placesQueryArrayList = ArrayList<PlaceQuery?>()
+    private var placesQueryList = mutableMapOf<String, PlaceQuery>()
     private lateinit var placesAutoCompleteAdapter: ArrayAdapter<String>
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
@@ -87,17 +88,16 @@ class SignUpTypePartFragment : Fragment(), Listener, OnConnectionFailedListener 
         super.onActivityCreated(savedInstanceState)
         binding.model = viewModel
         val placeSearch = GooglePlaceSearch(Places.GeoDataApi,
-                                            Builder(activity)
-                                                    .addApi(Places.GEO_DATA_API)
-                                                    .enableAutoManage(activity as FragmentActivity, this)
-                                                    .build(),
-                                            Geocoder(activity, Locale.getDefault()))
+                Builder(activity)
+                        .addApi(Places.GEO_DATA_API)
+                        .enableAutoManage(activity as FragmentActivity, this)
+                        .build(),
+                Geocoder(activity, Locale.getDefault()))
 
         val localSource = AndroidLocationSource(activity,
-                                                AndroidLocationProvider(LocationServices.getFusedLocationProviderClient(activity)))
+                AndroidLocationProvider(LocationServices.getFusedLocationProviderClient(activity)))
 
         addressSearchViewModel = PlacesViewModel(placeSearch, localSource)
-        addressSearchViewModel.shouldFilterByCountry = false
         placesAutoCompleteAdapter = ArrayAdapter(activity, android.R.layout.simple_dropdown_item_1line)
         val addressAutoComplete = binding.root.findViewById<AutoCompleteTextView>(R.id.address_auto_complete)
         addressAutoComplete.setAdapter(placesAutoCompleteAdapter)
@@ -118,35 +118,26 @@ class SignUpTypePartFragment : Fragment(), Listener, OnConnectionFailedListener 
 
         })
         addressAutoComplete.setOnItemClickListener { parent, view, position, id ->
-
-            placesAutoCompleteAdapter.getItem(position)?.let {
-                Timber.e("from adapter ", it)
-            }
-            placesQueryArrayList[position]?.let {
-                addressSearchViewModel.newPlaceQuery(it)
+            placesAutoCompleteAdapter.getItem(position)?.let { textAddress ->
+                placesQueryList[textAddress]?.let {
+                    addressSearchViewModel.newPlaceQuery(it)
+                }
             }
         }
 
 
-        compositeDisposable += addressSearchViewModel.observeAutoCompletePlaceResult()
-                .observeOn(ItmSchedulers.mainThread())
-                .flatMap {
-                    Observable.fromIterable(it)
-                }
-                .map {
-                    PlaceQuery(it.placeId, it.fullText.toString())
-                }
+        compositeDisposable += addressSearchViewModel.observePlaceQuerysResutl()
                 .doOnSubscribe {
-                    placesQueryArrayList.clear()
+                    placesQueryList.clear()
                     placesAutoCompleteAdapter.clear()
                 }
                 .subscribe({
-                               placesAutoCompleteAdapter.add(it.text)
-                               placesAutoCompleteAdapter.notifyDataSetChanged()
-                               placesQueryArrayList.add(it)
-                           }, {
-                               Timber.e(it.toString())
-                           })
+                    placesQueryList[it.text] = it
+                    placesAutoCompleteAdapter.add(it.text)
+                    placesAutoCompleteAdapter.notifyDataSetChanged()
+                }, {
+                    Timber.e(it.toString())
+                })
 
 
         compositeDisposable += addressSearchViewModel.getFullAddressByLatLon()
@@ -174,7 +165,6 @@ class SignUpTypePartFragment : Fragment(), Listener, OnConnectionFailedListener 
             viewModel.listener = null
         }
         alertDialog?.dismiss()
-        compositeDisposable.clear()
     }
 
     override fun onAccountCreated() {
@@ -195,6 +185,9 @@ class SignUpTypePartFragment : Fragment(), Listener, OnConnectionFailedListener 
         }
     }
 
+    override fun onDestroy() {
+        super.onDestroy()
+        compositeDisposable.clear()
+    }
 }
-
 

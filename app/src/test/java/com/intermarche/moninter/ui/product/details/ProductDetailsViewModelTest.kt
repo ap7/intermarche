@@ -4,7 +4,6 @@ import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.Product.Pictogram
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.domain.store.Store.ECommerceService
@@ -138,7 +137,7 @@ class ProductDetailsViewModelTest {
     fun should_item_be_in_cart_when_it_was_added() {
         // Given
         val viewModel = viewModel()
-        val newCart = shoppingCart(items = listOf(ShoppingCart.Item(product, 1, product.isSubstitutable, true)))
+        val newCart = shoppingCart(items = listOf(ShoppingCart.Item(product, 1, product.isSubstitutable, true,comment = "")))
 
         // When
         mockCartObservable.onNext(newCart)
@@ -153,7 +152,7 @@ class ProductDetailsViewModelTest {
     fun should_item_not_be_in_cart_when_it_is_absent() {
         // Given
         val viewModel = viewModel()
-        val newCart = shoppingCart(items = listOf(ShoppingCart.Item(product.copy(ean13 = "somethingElse"), 1, product.isSubstitutable, true)))
+        val newCart = shoppingCart(items = listOf(ShoppingCart.Item(product.copy(ean13 = "somethingElse"), 1, product.isSubstitutable, true,comment = "")))
 
         // When
         mockCartObservable.onNext(newCart)
@@ -215,31 +214,7 @@ class ProductDetailsViewModelTest {
         assertThat(viewModel.importantPictoViewModel).isNull()
     }
 
-    @Test
-    fun should_show_not_pictos_quality_when_not_has_quality_pictos() {
-        //Given
-        val productDetails = productDetails.copy(pictograms = emptyList())
-        given(productDetailsInteractor.get(product)).willReturn(Single.just(productDetails))
-        val viewModel = viewModel()
-        //When
 
-        //Then
-        assertThat(viewModel.qualityPictogramItemViewModel.size == 0).isTrue()
-    }
-
-    @Test
-    fun should_show_pictos_when_has_quality_pictos() {
-        //Given
-        val picto = Pictogram(id = 1, idCategory = 6, imageUrl = "test", idZone = 0, labelCategory = "test")
-        val productDetails = productDetails.copy(pictograms = listOf(picto))
-        given(productDetailsInteractor.get(product)).willReturn(Single.just(productDetails))
-        val viewModel = viewModel()
-        //When
-
-        //Then
-        assertThat(viewModel.qualityPictogramItemViewModel.size == 1).isTrue()
-
-    }
 
     /* ****************************************
      * Helpers

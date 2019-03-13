@@ -80,7 +80,8 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                                             ::onDeleteProduct,
                                             ::showLoyaltyDialog,
                                             ::replaceProduct,
-                                            ::onSubstitutionClicked),
+                                            ::onSubstitutionClicked,
+                                            ::onCommentClicked),
                              EmptyCartView(rootView) { goTo(FavouriteActivity.createIntent(this)) },
                              NoEcommerceCartView(rootView) { goTo(StoreLocatorActivity.createIntent(this)) },
                              FooterCartView(rootView.findViewById(R.id.shopping_cart_footer),
@@ -118,7 +119,8 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
                         when {
                             !hasToChangeStore && hasCartChanged -> showCartChangedDialog() // SOUNDS LIKE THERE IS A BUG WHEN CART HAS CHANGED, THIS IS NEVER CALLED
-                            !hasToChangeStore && !hasCartChanged -> {}// validateCart() DO NOTHING TO LET USER CHECK HIS CART AGAIN
+                            !hasToChangeStore && !hasCartChanged -> {
+                            }// validateCart() DO NOTHING TO LET USER CHECK HIS CART AGAIN
                         }
 
                     }
@@ -376,6 +378,14 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     private fun onSubstitutionClicked() {
         goTo(SubstitutionActivity.createIntent(this))
+    }
+
+    private fun onCommentClicked(shoppingCartItem: Item) {
+        if (viewModel.isUserSignedIn) {
+            startActivity(CartItemCommentActivity.createIntent(this, shoppingCartItem))
+        } else {
+
+        }
     }
 
     private fun startAccountCompletionFlow() {

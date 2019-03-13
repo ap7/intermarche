@@ -66,18 +66,12 @@ class ShoppingCartViewModelTest {
     private lateinit var userProfile: UserProfile
     private val locale = Locale.FRANCE
 
-    @Mock
-    private lateinit var sharedPreferencesStorage: PreferencesStorage
-    @Mock
-    private lateinit var userSession: UserSession
-    @Mock
-    private lateinit var appLifecycleSyncer: AppLifecycleSyncer
-    @Mock
-    private lateinit var universeRepository: ProductCategoryRepository
-    @Mock
-    private lateinit var storesManager: UserStoresManager
-    @Mock
-    private lateinit var deliveryMethodsRepository: DeliveryMethodsRepository
+    @Mock private lateinit var sharedPreferencesStorage: PreferencesStorage
+    @Mock private lateinit var userSession: UserSession
+    @Mock private lateinit var appLifecycleSyncer: AppLifecycleSyncer
+    @Mock private lateinit var universeRepository: ProductCategoryRepository
+    @Mock private lateinit var storesManager: UserStoresManager
+    @Mock private lateinit var deliveryMethodsRepository: DeliveryMethodsRepository
     private lateinit var resources: AndroidResources
 
     val productData = Data().domain
@@ -503,6 +497,17 @@ class ShoppingCartViewModelTest {
                 .assertValue { (uiCart, universes, acceptsSubstitution, benefits) ->
                     uiCart.uiSubstitution == expected.first.uiSubstitution
                 }
+    }
+
+    @Test
+    fun should_update_comment() {
+        //Given
+        val product = Data().domain.product.copy(ean13 = "newProductId", initialPrice = 5.0, type = Product.ProductType.PU)
+        shoppingCart.setupWith(product)
+        //When
+        viewModel.addOrUpdateComment(product, "test")
+        //Then
+        verify(shoppingCart).addOrUpdateComment(eq(product), comment = eq("test"))
     }
 
 }

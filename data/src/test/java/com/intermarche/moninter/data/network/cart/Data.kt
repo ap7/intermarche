@@ -84,7 +84,8 @@ class Data {
                             collectorPoint = 0),
                     quantity = 4,
                     acceptsSubstitution = true,
-                    price = 3.16
+                    price = 3.16,
+                    comment = ""
             )
         }
 
@@ -120,7 +121,8 @@ class Data {
                             collectorPoint = 0),
                     quantity = 1,
                     acceptsSubstitution = true,
-                    price = 2.0)
+                    price = 2.0,
+                    comment = "")
         }
 
         val requestShoppingCart1 by lazy {
@@ -131,7 +133,8 @@ class Data {
             LastSynchronizedShoppingCartJson.ItemJson(
                     ItemJson.ProductJson("3410280026190", "{\"nfProductId\": 2302}"),
                     3,
-                    acceptsSubstitution = true
+                    acceptsSubstitution = true,
+                    comment = ""
             )
         }
 

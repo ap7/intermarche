@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.cart
 
 import com.intermarche.moninter.data.network.cart.EventJson
 import com.intermarche.moninter.data.network.cart.EventJson.CartSubstitutionEventJson
+import com.intermarche.moninter.data.network.cart.EventJson.ProductCommentEventJson
 import com.intermarche.moninter.data.network.cart.EventJson.ProductSubstitutionEventJson
 import com.intermarche.moninter.data.network.cart.EventJson.QuantityEventJson
 import com.intermarche.moninter.data.network.cart.LastSynchronizedShoppingCartJson
@@ -16,6 +17,7 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.CartEvent
 import com.intermarche.moninter.domain.cart.CartEventType.CART_SUBSTITUTION
 import com.intermarche.moninter.domain.cart.CartEventType.CLEAR
+import com.intermarche.moninter.domain.cart.CartEventType.COMMENT
 import com.intermarche.moninter.domain.cart.CartEventType.QUANTITY
 import com.intermarche.moninter.domain.cart.CartEventType.SUBSTITUTION
 import com.intermarche.moninter.domain.cart.CartSnapshot
@@ -153,7 +155,7 @@ private fun CartSnapshot.toJson() = LastSynchronizedShoppingCartJson(
         products = this.syncedItems.map { it.toJson() }
 )
 
-private fun SnapshotItem.toJson() = ItemJson(ProductJson(productId, privateData), quantity, acceptSubstitution)
+private fun SnapshotItem.toJson() = ItemJson(ProductJson(productId, privateData), quantity, comment, acceptSubstitution)
 
 private fun CartEvent.toJson(minimumEventDate: ZonedDateTime?): EventJson {
 
@@ -180,6 +182,13 @@ private fun CartEvent.toJson(minimumEventDate: ZonedDateTime?): EventJson {
                 modificationDate = eventDate,
                 acceptsSubstitution = acceptsSubstitution
         )
+        COMMENT -> ProductCommentEventJson(
+                productId = this.productId,
+                privateData = this.productPrivateData,
+                modificationDate = eventDate,
+                comment = this.comment
+        )
+
         CLEAR -> throw IllegalStateException("CLEAR events should not be sent as events inside sync !")
     }
 }

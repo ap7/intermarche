@@ -339,6 +339,10 @@
             android:name=".ui.galleries.GalleriesActivity"
             android:label="@string/home_shop_promotions">
         </activity>
+        <activity
+            android:name=".ui.cart.view.CartItemCommentActivity"
+            android:label="@string/comment_activity"
+            android:windowSoftInputMode="adjustResize"/>
     </application>
 
 </manifest>

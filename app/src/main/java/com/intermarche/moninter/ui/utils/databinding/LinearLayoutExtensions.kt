@@ -28,6 +28,14 @@ fun <VIEWMODEL> setViewAndModels(linearLayout: LinearLayout, @LayoutRes contentV
     }
 }
 
+@BindingAdapter("linear_layout_width")
+fun setLinearLayoutWidth(linearLayout: LinearLayout, @LayoutRes width: Int) {
+    linearLayout.apply {
+        this.layoutParams = this.layoutParams.apply {
+            this.width = width
+        }
+    }
+}
 
 /**
  * Autobind a list of views inside a LinearLayout.

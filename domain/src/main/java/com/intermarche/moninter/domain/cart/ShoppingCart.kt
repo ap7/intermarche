@@ -116,7 +116,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                 .map { syncedItems ->
                     if (syncedItems is FilledSynchronizedItems) {
                         val filteredItems = syncedItems.items.keepRelevant(includeNoStock = true)
-                        PreOrderStatus(filteredItems, syncedItems.totalLoyaltyCardBenefit, syncedItems.totalDiscount, syncedItems.animations)
+                        PreOrderStatus(filteredItems, syncedItems.totalLoyaltyCardBenefit, syncedItems.totalDiscount, syncedItems.animations, syncedItems.collectors)
                     } else {
                         throw EmptyShoppingCartException()
                     }
@@ -136,6 +136,11 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                     val price: Double = product.computePrice(quantityIncrementCount),
                     val comment: String? = ""
     ) : Parcelable
+
+    @Parcelize
+    data class Collector(val collectorId: Int,
+                         val collectorLibelle: String,
+                         val collectorNumber: Int) : Parcelable
 
 }
 

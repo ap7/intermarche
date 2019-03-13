@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.cart.ShoppingCartBenefitViewModel"/>
+    </data>
+
+    <LinearLayout
+        android:id="@+id/cart_benefit_item_layout"
+        style="@style/AppTheme.Cart.Benefit"
+        enabled="@{model.isEnabled}"
+        linear_layout_width="@{model.itemLayoutWidth}"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/value_8dp"
+        android:gravity="center"
+        android:minWidth="@dimen/value_136dp"
+        android:orientation="vertical">
+
+        <TextView
+            style="@style/AppTheme.Cart.Benefit.Price"
+            drawableResourceStart="@{model.picto}"
+            drawableTint="@{model.pictoColor}"
+            textColorRes="@{model.benefitValueColor}"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@{model.benefitValue}"
+            tools:text="+25"/>
+
+        <TextView
+            style="@style/AppTheme.Benefit.Collector.Text"
+            android:layout_gravity="center"
+            android:text="@{model.benefitLibelle}"
+            tools:text="@string/shopping_cart_benefit_loyalty_text"/>
+
+
+    </LinearLayout>
+
+</layout>

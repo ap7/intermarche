@@ -266,6 +266,15 @@
         <item name="android:fontFamily">@font/intermarche_bold</item>
     </style>
 
+    <style name="AppTheme.Benefit.Collector.Text" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/black</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:fontFamily">@font/opensans_regular</item>
+    </style>
+
+
     <style name="AppTheme.Benefit.Text.Left">
         <item name="android:layout_width">36dp</item>
         <item name="android:layout_height">24dp</item>

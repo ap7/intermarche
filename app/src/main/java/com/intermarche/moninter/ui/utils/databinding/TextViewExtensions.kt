@@ -9,11 +9,14 @@ import android.widget.TextView
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
 import androidx.core.content.ContextCompat
+import androidx.core.graphics.drawable.DrawableCompat
 import androidx.databinding.BindingAdapter
 import androidx.databinding.BindingMethod
 import androidx.databinding.BindingMethods
 import com.intermarche.moninter.utils.android.toSpannable
 import com.intermarche.moninter.utils.android.withSpan
+import com.intermarche.moninter.utils.getColorCompat
+
 
 @BindingAdapter("bold")
 fun setBold(view: TextView, bold: Boolean) {
@@ -67,6 +70,17 @@ fun drawableRes(view: TextView, @DrawableRes start: Int?, @DrawableRes top: Int?
     view.setCompoundDrawablesRelativeWithIntrinsicBounds(start ?: 0, top ?: 0, end ?: 0, bottom ?: 0)
 }
 
+@BindingAdapter("drawableResourceStart", "drawableTint")
+fun startDrawableResWithColorTint(view: TextView, @DrawableRes start: Int?, @ColorRes colorRes: Int) {
+    start?.let { res ->
+        val drawable = view.context.getDrawable(res)
+        drawable?.let {
+            DrawableCompat.setTint(it, view.context.getColorCompat(colorRes))
+            view.setCompoundDrawablesRelativeWithIntrinsicBounds(it, null, null, null)
+        }
+    }
+}
+
 @BindingAdapter("drawableStart", "drawableTop", "drawableEnd", "drawableBottom", requireAll = false)
 fun drawable(view: TextView, start: Drawable?, @DrawableRes top: Drawable?, @DrawableRes end: Drawable?, @DrawableRes bottom: Drawable?) {
     view.setCompoundDrawablesRelativeWithIntrinsicBounds(start, top, end, bottom)
@@ -79,7 +93,7 @@ fun textColorRes(view: TextView, @ColorRes colorRes: Int) {
 
 // TODO everything that manages flags should be added to this adapter
 @BindingAdapter("strikeThrough")
-fun setTextViewFlags(view: TextView, strikeThrough:Boolean) {
+fun setTextViewFlags(view: TextView, strikeThrough: Boolean) {
     var flags = 0
     if (strikeThrough) {
         flags = flags or Paint.STRIKE_THRU_TEXT_FLAG

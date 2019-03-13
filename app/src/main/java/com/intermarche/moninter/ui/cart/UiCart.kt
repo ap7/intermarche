@@ -11,11 +11,15 @@ import com.intermarche.moninter.core.toPricePerUnitLabel
 import com.intermarche.moninter.core.toVolumeLabel
 import com.intermarche.moninter.domain.cart.PreOrderStatus
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.ShoppingCart.Collector
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.substitutables
 import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.cart.BenefitItemView.BenefitType.CARD_BENEFIT
+import com.intermarche.moninter.ui.cart.BenefitItemView.BenefitType.COLLECTOR
+import com.intermarche.moninter.ui.cart.BenefitItemView.BenefitType.DISCOUNT
 import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
 import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.ui.shared.views.benefit.toUiBenefit
@@ -49,11 +53,45 @@ data class UiCartItem(val cartItem: Item,
                       val isAvailable: Boolean) : MixedDelegate.Item {
     override val viewType = R.id.type_shopping_cart_item
 }
+
 @Parcelize
 data class UiCartBenefits(val totalLoyaltyCardBenefit: String?,
                           val totalDiscount: String?,
-                          val userHasLoyaltyCard: Boolean) : MixedDelegate.Item, Parcelable {
+                          val userHasLoyaltyCard: Boolean,
+                          val collectors: List<Collector> = emptyList()) : MixedDelegate.Item, Parcelable {
     override val viewType = R.id.type_shopping_cart_benefits
+}
+
+data class BenefitItemView(val benefitType: BenefitType = CARD_BENEFIT,
+                           val value: String? = null,
+                           val libelle: String? = null,
+                           val picto: Int? = null,
+                           val isCardEnabled: Boolean = true) : MixedDelegate.Item {
+
+    override val viewType = R.id.type_shopping_cart_benefits
+
+    enum class BenefitType {
+        CARD_BENEFIT,
+        DISCOUNT,
+        COLLECTOR
+    }
+}
+
+fun BenefitItemView.toValueColorRes() = when (this.benefitType) {
+    CARD_BENEFIT -> if (this.isCardEnabled) R.color.shopping_cart_benefit_loyalty else R.color.grey_shade
+    DISCOUNT -> R.color.shopping_cart_benefit_discount
+    COLLECTOR -> R.color.text_strong
+}
+
+fun BenefitItemView.toValueFormat() = when (this.benefitType) {
+    CARD_BENEFIT, DISCOUNT -> this.value
+    COLLECTOR -> "+${this.value}"
+}
+
+fun BenefitItemView.pictoTint() = when (this.benefitType) {
+    CARD_BENEFIT -> if (this.isCardEnabled) R.color.shopping_cart_benefit_loyalty else R.color.grey_shade
+    DISCOUNT -> R.color.shopping_cart_benefit_discount
+    COLLECTOR -> R.color.transparent
 }
 
 data class UiSubstitution(val isAccepted: Boolean, val substitutableCount: Int) : MixedDelegate.Item {
@@ -80,13 +118,13 @@ fun Collection<Item>.toUiCart(locale: Locale,
                   uiSubstitution = uiSubstitution)
 }
 
-
 fun PreOrderStatus.toUiCartBenefits(locale: Locale,
                                     currency: Currency,
-                                    userHasLoyalTyCard: Boolean) = if (totalDiscount == null && totalLoyaltyBenefit == null) null
+                                    userHasLoyalTyCard: Boolean) = if (totalDiscount == null && totalLoyaltyBenefit == null && collectors.isNotEmpty()) null
 else UiCartBenefits(totalLoyaltyCardBenefit = totalLoyaltyBenefit?.let { PriceFormatter.format(locale, currency, it, round = true) },
                     totalDiscount = totalDiscount?.let { PriceFormatter.format(locale, currency, it, round = true) },
-                    userHasLoyaltyCard = userHasLoyalTyCard)
+                    userHasLoyaltyCard = userHasLoyalTyCard,
+                    collectors = collectors)
 
 fun Item.toUiCartItem(locale: Locale,
                       currency: Currency,

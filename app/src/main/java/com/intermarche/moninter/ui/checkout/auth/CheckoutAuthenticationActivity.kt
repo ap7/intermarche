@@ -3,9 +3,9 @@ package com.intermarche.moninter.ui.checkout.auth
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
-import com.google.android.material.snackbar.Snackbar
 import android.widget.Button
 import android.widget.TextView
+import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
@@ -14,7 +14,6 @@ import com.intermarche.moninter.ui.checkout.signup.CheckoutSignUpCredentialsActi
 import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
-import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.launchSignInFragment
@@ -32,6 +31,7 @@ class CheckoutAuthenticationActivity : BaseActivity(R.layout.account_not_connect
 
         const val NEED_CART_CHANGED_NOTIFICATION = "NEED_CART_CONTENT_CHANGED_NOTIFICATION"
         const val NEED_STORE_CHANGED = "NEED_STORE_CHANGED"
+        const val REQUEST_SIGNUP = 1
 
         fun createIntent(source: Activity) = source.intentFor<CheckoutAuthenticationActivity>()
     }
@@ -81,7 +81,14 @@ class CheckoutAuthenticationActivity : BaseActivity(R.layout.account_not_connect
             launchSignInFragment()
         }
         signUpButton.setOnClickListener {
-            goTo(CheckoutSignUpCredentialsActivity.createIntent(this))
+            startActivityForResult(CheckoutSignUpCredentialsActivity.createIntent(this), REQUEST_SIGNUP)
+        }
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == REQUEST_SIGNUP) {
+            finish()
         }
     }
 

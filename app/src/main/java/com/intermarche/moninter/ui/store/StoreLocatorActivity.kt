@@ -68,6 +68,7 @@ import io.reactivex.subjects.BehaviorSubject
 import timber.log.Timber
 import java.util.Locale
 import javax.inject.Inject
+import kotlin.properties.Delegates
 
 
 class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnConnectionFailedListener, PrivateStorePasswordDialogFragment.Callbacks {
@@ -129,7 +130,11 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
 
     private val compositeDisposable = CompositeDisposable()
     private var locationPermissionGranted = false
-    private var shouldCollapseStoresBottomSheet = false
+    private var shouldCollapseStoresBottomSheet: Boolean by Delegates.observable(false) { _, _, _ ->
+
+        tagManager.sendStoreSelector()
+
+    }
     private var shouldCenterMap: Boolean = true
     private var minStoreResults = 20
 
@@ -149,7 +154,10 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         storeType = StoreType.fromInt(intent.getIntExtra(EXTRA_STORE_TYPE, StoreType.DRIVE.value))!!
 
         filterDrawerManager = FilterDrawerManager(findViewById((R.id.store_locator_drawer_layout))).apply {
-            onFilterChangedListener = { viewModel.filterStores(it) }
+            onFilterChangedListener = {
+                viewModel.filterStores(it)
+                tagManager.sendStoreSelector()
+            }
         }
 
         storeListLayoutManager = StoreListLayoutManager(coordinatorView).apply {
@@ -183,6 +191,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
             onFilterClickListener = object : OnFilterClickListener {
                 override fun onFilterClick() {
                     filterDrawerManager.openDrawer()
+                    tagManager.sendFilterStoreSelector()
                 }
             }
         }
@@ -202,6 +211,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 override fun onQuerySubmit(query: PlaceQuery): Boolean {
                     clearFocus()
                     filterDrawerManager.resetFilters()
+                    tagManager.sendStoreSelector()
                     return viewModel.newPlaceQuery(query)
                 }
 

@@ -78,6 +78,10 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         bindings.model = viewModel
 
         if (viewModel.shouldShowFullScreenCardOnCreate(isLandscape)) showFullScreen()
+
+        if (viewModel.emptyState.get()?.titleRes == R.string.loyalty_pro_not_available) {
+            tagManager.sendLoyaltyHomeScreenWhenUserIsPro()
+        }
     }
 
     override fun onNewIntent(intent: Intent?) {

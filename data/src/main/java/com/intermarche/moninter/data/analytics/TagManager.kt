@@ -447,6 +447,10 @@ class TagManager(private val tagLooper: TagLooper,
 
     fun sendAddressNotServedOnCheckoutSlots() = withAT { addressNotServedOnTimeSlots() }
 
+    fun sendCumbersomeNotAvailableForDrive24() = withAT { cumbersomeNotAvailableForDrive24() }
+
+    fun sendLoyaltyHomeScreenWhenUserIsPro() = withAT { loyaltyHomeWhenUserIsPro() }
+
     fun sendCheckoutDeliveryAndSlot(method: Store.AccessMode, timeSlot: DeliveryMethod.TimeSlot) = withAT {
         checkoutModeAndSlots(timeSlot.start.toLocalDate(), timeSlot.start.toLocalTime(), timeSlot.end.toLocalTime(), method)
     }
@@ -671,5 +675,44 @@ class TagManager(private val tagLooper: TagLooper,
     }
 
     fun sendDownloadInfo(adjustData: JSONObject) = withAT { downloadInfo(adjustData) }
+
+    /*
+    add recently
+     */
+    fun sendDelevrySlot() = withAT { hasOpenedDeleverySlots() }
+
+    fun sendDeleveryOrWithDrawalSlots() = withAT { hasOpenedDeleveryOrWithDrawalSlots() }
+
+    fun sendMyProductsViewWhenUserNotConnected() = withAT { myProductsViewWhenUserNotConnected() }
+
+    fun sendMyProductsViewWhenUserConnectedAndPdvWithoutEcommerce() = withAT { myProductsViewWhenUserConnectedAndPdvWithoutEcommerce() }
+
+    fun sendMyProductsViewWhenUserConnectedAndListEmpty() = withAT { myProductsViewWhenUserConnectedAndListEmpty() }
+
+    fun sendMyProductsViewWhenUserConnectedAndListNotEmpty() = withAT { myProductsViewWhenUserConnectedAndListNotEmpty() }
+
+    fun sendSecondViewCreateAccountParticular() = withAT { secondViewCreateAccountParticular() }
+
+    fun sendProductSheetOutOfAllPromotions() = withAT { productSheetOutOfAllPromotions() }
+
+    fun sendProductSheetFromSearch() = withAT { productSheetFromSearch() }
+
+    fun sendProductListOfFamilyInAllProduct() = withAT { productListOfFamilyInAllProduct() }
+
+    fun sendProductSheetFromProductsListInPromotion() = withAT { productSheetFromProductsListInPromotion() }
+
+    fun sendProductSheetFromProductsListOfStore(idPDV: String) = withAT { productSheetFromProductsListOfStore(idPDV) }
+
+    fun sendStoreSelector() = withAT { storeSelector() }
+
+    fun sendFilterStoreSelector() = withAT { FilterStoreSelector() }
+
+    fun sendStoreSelectorWithoutSearch() = withAT { storeSelectorWithoutSearch() }
+
+    fun sendQuickViewProductInPromotions() = withAT { quickViewProductInPromotions() }
+
+    fun sendListProductsOfStore(idPDV: String) = withAT { listProductsOfStore(idPDV) }
+
+    fun sendQuickViewProductInListProductsOfStore(idPDV: String) = withAT { quickViewProductInListProductsOfStore(idPDV) }
 
 }

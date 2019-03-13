@@ -9,11 +9,16 @@ import android.view.View.VISIBLE
 import androidx.appcompat.widget.Toolbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
+import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.ProductDetailsActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
+import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PRODUCT_FAMILY
+import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PROMOTION
+import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SEARCH
+import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SHOP
 import com.intermarche.moninter.ui.product.details.ProductDetailsViewModel.Listener
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
@@ -24,17 +29,22 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.into
+import kotlinx.android.parcel.Parcelize
 import javax.inject.Inject
 
 class ProductDetailsActivity : BaseActivity(R.layout.product_details_activity), Listener, QuantityPickerDialog.OnDialogInteractionListener {
 
+    @Inject lateinit var tagManager: TagManager
+
     companion object {
 
         private const val EXTRA_PRODUCT = "EXTRA_PRODUCT"
+        private const val OPENED_FROM = "OPENED_FROM"
 
-        fun createIntent(context: Context, product: Product): Intent =
+        fun createIntent(context: Context, product: Product, from: OpenedFrom): Intent =
                 context.intentFor<ProductDetailsActivity>()
                         .putExtra(EXTRA_PRODUCT, product)
+                        .putExtra(OPENED_FROM, from)
 
         fun makeTransitionAnimations(activity: Activity, view: ProductCellLayout, toolbar: Toolbar): ActivityOptions {
             return activity.run {
@@ -72,10 +82,17 @@ class ProductDetailsActivity : BaseActivity(R.layout.product_details_activity), 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
         val product: Product = intent.getParcelableExtra(EXTRA_PRODUCT)
+        val openedFrom: OpenedFrom = intent.getSerializableExtra(OPENED_FROM) as OpenedFrom
 
         viewModel = getViewModel { productDetailsViewModelFactory.supply(product) }
 
         bindings.model = viewModel
+
+        when (openedFrom) {
+            FROM_SEARCH -> tagManager.sendProductSheetFromSearch()
+            FROM_PRODUCT_FAMILY -> tagManager.sendProductListOfFamilyInAllProduct()
+            FROM_PROMOTION -> tagManager.sendProductSheetFromProductsListInPromotion()
+        }
     }
 
     override fun onResume() {
@@ -114,4 +131,13 @@ class ProductDetailsActivity : BaseActivity(R.layout.product_details_activity), 
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
     }
+}
+
+
+enum class OpenedFrom {
+    FROM_SEARCH,
+    FROM_PRODUCT_FAMILY,
+    FROM_SHOP,
+    FROM_PROMOTION,
+    FROM_FAVOURITE
 }

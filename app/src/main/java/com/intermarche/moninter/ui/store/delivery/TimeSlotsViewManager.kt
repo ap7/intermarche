@@ -40,6 +40,7 @@ class TimeSlotsViewManager(view: View,
                                         private val deliveryMethods: DeliveryMethods) : FragmentPagerAdapter(fm) {
 
         override fun getItem(position: Int): Fragment {
+
             return TimeSlotsFragment.newInstance(deliveryMethods.toSortedList()[position], deliveryMethods.isSingleMode)
         }
 

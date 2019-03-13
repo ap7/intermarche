@@ -2,7 +2,12 @@ package com.intermarche.moninter.ui.checkout.signup
 
 import android.content.Context
 import android.content.Intent
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.signup.FullFormFragment
 import com.intermarche.moninter.ui.account.signup.FullFormModel
@@ -13,6 +18,9 @@ import javax.inject.Inject
 
 
 class CheckoutSignUpTypePartFragment : FullFormFragment(isDisplayingTermsOfService = true, actionLabel = R.string.signup_create_account_cta) {
+
+    @Inject
+    lateinit var tagManager: TagManager
 
     companion object {
         fun newInstance() = CheckoutSignUpTypePartFragment()
@@ -33,6 +41,11 @@ class CheckoutSignUpTypePartFragment : FullFormFragment(isDisplayingTermsOfServi
             it.finish()
 
         }
+    }
+
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+        tagManager.sendSecondViewCreateAccountParticular()
+        return super.onCreateView(inflater, container, savedInstanceState)
     }
 
     override fun onAttach(context: Context?) {

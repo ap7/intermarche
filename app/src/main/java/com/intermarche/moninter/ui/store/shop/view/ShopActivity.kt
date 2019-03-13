@@ -19,6 +19,8 @@ import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.map
+import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PROMOTION
+import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SHOP
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
@@ -108,6 +110,7 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
             isPromotionsById(shopId) -> {
                 shopImageView.setImageResource(R.drawable.bg_shop_promotion)
                 shopImageView.show()
+                tagManager.sendProductListOfFamilyInAllProduct()
             }
             !shopImageUrl.isNullOrBlank() -> {
                 shopImageView.loadUrl(shopImageUrl)
@@ -229,6 +232,7 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
     override fun onShowDetails(product: Product, view: ProductCellLayout) {
         val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view, toolbar!!)
         this.window.applyDefaultTransitions()
-        startActivity(ProductDetailsActivity.createIntent(this, product), activityOptions.toBundle())
+        val openFrom = if (isPromotionsById(shopId)) FROM_PROMOTION else FROM_SHOP
+        startActivity(ProductDetailsActivity.createIntent(this, product, openFrom), activityOptions.toBundle())
     }
 }

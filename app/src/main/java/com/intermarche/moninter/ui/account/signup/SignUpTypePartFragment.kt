@@ -10,6 +10,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.FullFormLayoutBinding
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.signup.SignUpViewModel.Listener
@@ -33,11 +34,15 @@ class SignUpTypePartFragment : Fragment(), Listener {
     @Inject
     lateinit var viewModel: SignUpViewModel
 
+    @Inject
+    lateinit var tagManager: TagManager
+
     private lateinit var binding: FullFormLayoutBinding
     private var alertDialog: AlertDialog? = null
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         binding = DataBindingUtil.inflate(inflater, R.layout.full_form_layout, container, true)
+        tagManager.sendSecondViewCreateAccountParticular()
         return binding.root
     }
 

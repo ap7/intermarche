@@ -6,9 +6,13 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import javax.inject.Inject
 
 class TimeSlotsFragment : Fragment() {
+
+    @Inject lateinit var tagManager: TagManager
 
     companion object {
         private const val DELIVERY_METHOD_ARG = "DELIVERY_METHOD_ARG"
@@ -35,5 +39,6 @@ class TimeSlotsFragment : Fragment() {
                       isInSingleMode = isInSingleMode,
                       days = deliveryMethod.daysList
         )
+        tagManager.sendDeleveryOrWithDrawalSlots()
     }
 }

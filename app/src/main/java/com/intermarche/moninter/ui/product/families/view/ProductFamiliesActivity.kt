@@ -13,6 +13,7 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.map
+import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PRODUCT_FAMILY
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
 import com.intermarche.moninter.ui.search.view.SearchActivity
@@ -172,7 +173,7 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
     override fun onShowDetails(product: Product, view: ProductCellLayout) {
         val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view, toolbar!!)
         this.window.applyDefaultTransitions()
-        startActivity(ProductDetailsActivity.createIntent(this, product), activityOptions.toBundle())
+        startActivity(ProductDetailsActivity.createIntent(this, product, FROM_PRODUCT_FAMILY), activityOptions.toBundle())
     }
 
 

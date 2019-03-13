@@ -15,6 +15,12 @@ import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
+import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus
+import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus.USER_CONNECTED_WITHOUT_ECOMMERCE
+import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus.USER_CONNECTED_WITH_ECOMMERCE_LIST_EMPTY
+import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus.USER_CONNECTED_WITH_ECOMMERCE_LIST_NOT_EMPTY
+import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus.USER_NOT_CONNECTED
+import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_FAVOURITE
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
@@ -66,6 +72,8 @@ class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FA
         viewModel = getViewModel { vmFactory.supply() }
 
         bindings.model = viewModel
+
+
     }
 
     override fun onResume() {
@@ -111,6 +119,23 @@ class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FA
      * ViewModel Listeners
      * *********************************************/
     val listener = object : UsualProductsViewModel.UsualProductsListener {
+        override fun sendScreenStatus(status: ScreenStatus) {
+            when (status) {
+
+                USER_CONNECTED_WITHOUT_ECOMMERCE ->
+                    tagManager.sendMyProductsViewWhenUserConnectedAndPdvWithoutEcommerce()
+
+                USER_CONNECTED_WITH_ECOMMERCE_LIST_NOT_EMPTY ->
+                    tagManager.sendMyProductsViewWhenUserConnectedAndListNotEmpty()
+
+                USER_CONNECTED_WITH_ECOMMERCE_LIST_EMPTY ->
+                    tagManager.sendMyProductsViewWhenUserConnectedAndListEmpty()
+
+                USER_NOT_CONNECTED ->
+                    tagManager.sendMyProductsViewWhenUserNotConnected()
+            }
+        }
+
         override fun onStartShoppingClick() {
             goTo(ProductUniversesActivity.createIntent(this@FavouriteActivity))
         }
@@ -149,7 +174,7 @@ class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FA
         override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout) {
             val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this@FavouriteActivity, productCellLayout, toolbar!!)
             this@FavouriteActivity.window.applyDefaultTransitions()
-            startActivity(ProductDetailsActivity.createIntent(this@FavouriteActivity, product), activityOptions.toBundle())
+            startActivity(ProductDetailsActivity.createIntent(this@FavouriteActivity, product, FROM_FAVOURITE), activityOptions.toBundle())
         }
 
         override fun onStoreStatus(storeStatus: StoreStatus) {

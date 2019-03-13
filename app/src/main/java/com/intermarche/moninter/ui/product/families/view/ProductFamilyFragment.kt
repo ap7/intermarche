@@ -197,6 +197,7 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
 
     override fun onShowDetails(product: Product, view: ProductCellLayout) {
         delegate?.onShowDetails(product, view)
+        tagManager.sendProductSheetOutOfAllPromotions()
     }
 
     /* ***************** */

@@ -273,6 +273,7 @@ dependencies {
     implementation "com.adjust.sdk:adjust-android:$adjust_version"
     implementation "com.android.installreferrer:installreferrer:$installreferer_version"
 
+    implementation "com.contentsquare.android:library:$contentsquare_version"
 
     testImplementation "com.google.truth:truth:$truth_version"
     testImplementation "com.squareup.okhttp3:mockwebserver:$okhttp_version"
@@ -353,7 +354,7 @@ private boolean dynatraceEnabled() {
         }
         isDynatraceEnabled = properties.getProperty(dynatraceProperty, "true").toBoolean()
     }
-    return isDynatraceEnabled
+    return false
 }
 
 

@@ -52,10 +52,10 @@ class CartItemCommentActivity : BaseActivity(R.layout.activity_cart_item_comment
     }
 
     override fun onBackPressed() {
-        if (isModificationMode && isCommentChanged) {
+        if (isCommentChanged) {
             showAlertDialog {
-                setTitle(getString(string.dialog_modification_title))
-                setMessage(getString(string.dialog_modification_message))
+                setTitle(getString(R.string.dialog_modification_title))
+                setMessage(getString(R.string.dialog_modification_message))
                 setCancelable(true)
                 setNegativeButton(getString(R.string.no)) { dialog, _ ->
                     dialog.dismiss()

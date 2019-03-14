@@ -10,12 +10,14 @@ import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 
-class ShoppingCartBenefitViewModel(benefitItemView: BenefitItemView, val benefitsCount: Int,
+class ShoppingCartBenefitViewModel(benefitItemView: BenefitItemView, benefitsCount: Int,
                                    override val layout: Int = R.layout.shopping_cart_bennefit_item,
                                    override val variable: Int = BR.model) : AutobindedViewModel {
 
     val isEnabled = !benefitItemView.isCardEnabled
     val picto = benefitItemView.picto
+    val collectorImageUrl = benefitItemView.collectorPictoUrl
+    val collectorImageVisibility = benefitItemView.collectorImageVisibility()
     val pictoColor = benefitItemView.pictoTint()
     val benefitValueColor = benefitItemView.toValueColorRes()
     val benefitLibelle = benefitItemView.libelle

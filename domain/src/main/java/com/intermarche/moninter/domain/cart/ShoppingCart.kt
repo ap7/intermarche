@@ -140,7 +140,8 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
     @Parcelize
     data class Collector(val collectorId: Int,
                          val collectorLibelle: String,
-                         val collectorNumber: Int) : Parcelable
+                         val collectorNumber: Int,
+                         val collectorPictoUrl: String?) : Parcelable
 
 }
 

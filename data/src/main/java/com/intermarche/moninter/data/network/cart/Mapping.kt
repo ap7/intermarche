@@ -70,7 +70,7 @@ private fun ItemJson.toItem(): Item {
 }
 
 private fun CollectorJson.toCollector(): Collector {
-    return Collector(collectorId = collectorId, collectorLibelle = libelleCollector, collectorNumber = vignetteNumber)
+    return Collector(collectorId = collectorId, collectorLibelle = libelleCollector, collectorNumber = vignetteNumber, collectorPictoUrl = vignettePicto)
 }
 
 private const val VALORIZATION_STATUS_SUCCESS = "SUCCESS"

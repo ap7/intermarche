@@ -66,6 +66,7 @@ data class BenefitItemView(val benefitType: BenefitType = CARD_BENEFIT,
                            val value: String? = null,
                            val libelle: String? = null,
                            val picto: Int? = null,
+                           val collectorPictoUrl: String? = null,
                            val isCardEnabled: Boolean = true) : MixedDelegate.Item {
 
     override val viewType = R.id.type_shopping_cart_benefits
@@ -93,6 +94,13 @@ fun BenefitItemView.pictoTint() = when (this.benefitType) {
     DISCOUNT -> R.color.shopping_cart_benefit_discount
     COLLECTOR -> R.color.transparent
 }
+
+fun BenefitItemView.collectorImageVisibility() = this.collectorPictoUrl?.let {
+    when (this.benefitType) {
+        CARD_BENEFIT, DISCOUNT -> false
+        COLLECTOR -> true
+    }
+} ?: false
 
 data class UiSubstitution(val isAccepted: Boolean, val substitutableCount: Int) : MixedDelegate.Item {
     override val viewType = R.id.type_shopping_cart_substitution

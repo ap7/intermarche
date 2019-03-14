@@ -21,6 +21,7 @@ class ShoppingCartBenefitViewModel(benefitItemView: BenefitItemView, benefitsCou
     val pictoColor = benefitItemView.pictoTint()
     val benefitValueColor = benefitItemView.toValueColorRes()
     val benefitLibelle = benefitItemView.libelle
+    val benefitLibelleColor = benefitItemView.toLibelleColorRes()
     val benefitValue = benefitItemView.toValueFormat()
     val itemLayoutWidth = if (benefitsCount == 2) LayoutParams.MATCH_PARENT else LayoutParams.WRAP_CONTENT
 }

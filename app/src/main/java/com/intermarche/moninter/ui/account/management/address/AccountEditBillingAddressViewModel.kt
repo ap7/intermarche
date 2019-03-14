@@ -1,10 +1,11 @@
 package com.intermarche.moninter.ui.account.management.address
 
-import androidx.lifecycle.ViewModel
 import android.content.Context
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.annotation.VisibleForTesting
+import androidx.databinding.Observable
+import androidx.databinding.Observable.OnPropertyChangedCallback
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.BillingAddress
@@ -27,9 +28,10 @@ import com.intermarche.moninter.ui.store.PlaceSearch
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
 
-class AccountEditBillingAddressViewModelFactory(private val countries: List<Country>, private val updateInteractor: UpdateUserBillingAddressInteractor, val placeSearch: PlaceSearch, val locationSource: LocationSource) {
+data class EditBillingAddressViewModelAssets(val countries: List<Country>, val updateInteractor: UpdateUserBillingAddressInteractor)
 
-    fun supply(initialAddress: BillingAddress): AccountEditBillingAddressViewModel = AccountEditBillingAddressViewModel(countries, updateInteractor, initialAddress, placeSearch = placeSearch, locationSource = locationSource)
+class AccountEditBillingAddressViewModelPlacesFactory(private val editBillingAddressViewModelAssets: EditBillingAddressViewModelAssets, val placeSearch: PlaceSearch, val locationSource: LocationSource) {
+    fun supply(initialAddress: BillingAddress): AccountEditBillingAddressViewModel = AccountEditBillingAddressViewModel(editBillingAddressViewModelAssets.countries, editBillingAddressViewModelAssets.updateInteractor, initialAddress, placeSearch = placeSearch, locationSource = locationSource)
 
 }
 
@@ -47,16 +49,6 @@ class AccountEditBillingAddressViewModel(countries: List<Country>,
         return super.newAutoCompleteQuery(text)
     }
 
-    init {
-        compositeDisposable += getFullAddressByLatLon()
-                .subscribe({
-                               zipCode.set(it.postalCode ?: "")
-                               city.set(it.locality ?: "")
-                           }, {
-                               Timber.e(it.toString())
-                           })
-    }
-
 
     /* *********************************************
      * Exposed form fields
@@ -69,6 +61,28 @@ class AccountEditBillingAddressViewModel(countries: List<Country>,
     val mainAddress = ObservableString(initialAddress.address)
     val postBox = ObservableField<String>(initialAddress.sublocality)
     val zipCode = ObservableString(initialAddress.zipCode)
+
+
+    init {
+        compositeDisposable += getFullAddressByLatLon()
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({
+                               zipCode.set(it.postalCode ?: "")
+                               city.set(it.locality ?: "")
+                           }, {
+                               Timber.e(it.toString())
+                           })
+        mainAddress.addOnPropertyChangedCallback(object : OnPropertyChangedCallback() {
+            override fun onPropertyChanged(sender: Observable?, propertyId: Int) {
+                newAutoCompleteQuery(mainAddress.get().trim())
+            }
+        })
+        country.addOnPropertyChangedCallback(object : OnPropertyChangedCallback() {
+            override fun onPropertyChanged(sender: Observable?, propertyId: Int) {
+            }
+
+        })
+    }
 
     val isSubmitting = ObservableBoolean(false)
 
@@ -127,10 +141,6 @@ class AccountEditBillingAddressViewModel(countries: List<Country>,
     interface Listener {
         fun onAddressSaved()
         fun onSaveError(throwable: Throwable)
-    }
-
-    fun onTextChanged(newText: CharSequence, start: Int, before: Int, count: Int) {
-        newAutoCompleteQuery(newText.toString())
     }
 
     /* *********************************************

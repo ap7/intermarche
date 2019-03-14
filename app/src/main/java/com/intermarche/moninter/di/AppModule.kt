@@ -95,7 +95,7 @@ import com.intermarche.moninter.ui.account.loyalty.voucher.VoucherDetailsViewMod
 import com.intermarche.moninter.ui.account.management.AccountOrdersViewModelFactory
 import com.intermarche.moninter.ui.account.management.AccountViewModel
 import com.intermarche.moninter.ui.account.management.ItmConnectProvider
-import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressViewModelFactory
+import com.intermarche.moninter.ui.account.management.address.EditBillingAddressViewModelAssets
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressViewModelFactory
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsViewModelFactory
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsViewModelFactory
@@ -443,8 +443,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideEditBillingAddressViewModelFactory(countries: List<Country>, updateInteractor: UpdateUserBillingAddressInteractor): AccountEditBillingAddressViewModelFactory {
-        return AccountEditBillingAddressViewModelFactory(countries, updateInteractor)
+    fun provideEditBillingAddressViewModelFactory(countries: List<Country>, updateInteractor: UpdateUserBillingAddressInteractor): EditBillingAddressViewModelAssets {
+        return EditBillingAddressViewModelAssets(countries, updateInteractor)
     }
 
     @Provides

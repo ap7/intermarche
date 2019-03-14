@@ -51,7 +51,6 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:hint="@string/account_address_edit_main"
-                        android:onTextChanged="@{model.addressOnTextChanged}"
                         android:inputType="textPostalAddress"
                         android:text="@={model.mainAddress}"
                         />
@@ -66,8 +65,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/account_address_edit_floor"
-                    app:isRequired="false"
-                    app:isEmptyAllowed="true"/>
+                    app:isEmptyAllowed="true"
+                    app:isRequired="false"/>
 
                 <!-- Post Box -->
                 <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout

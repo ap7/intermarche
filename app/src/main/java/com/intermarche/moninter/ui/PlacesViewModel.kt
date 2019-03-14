@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import com.google.android.gms.location.places.AutocompleteFilter
 import com.intermarche.moninter.domain.store.LatLon
@@ -34,7 +35,10 @@ open class PlacesViewModel(private val placeSearch: PlaceSearch, private val loc
     fun observeAutoCompletePlaceResult(scheduler: Scheduler = ItmSchedulers.io()): Observable<List<AutocompletePrediction>> {
         return autocompleteQueryRelay
                 .observeOn(scheduler)
-                .filter { it.isNotEmpty() }
+                .filter {
+                    Log.e("PlaceResult", it)
+                    it.isNotEmpty()
+                }
                 .withLatestFrom(observeLastKnownLocation()
                                         .map { LatLonBounds.create(it, radiusInMeter = 100) }
                                         .defaultIfEmpty(DEFAULT_BOUNDARIES)
@@ -55,6 +59,7 @@ open class PlacesViewModel(private val placeSearch: PlaceSearch, private val loc
     }
 
     open fun newAutoCompleteQuery(text: String): Boolean {
+        Log.e("newAutoCompleteQuery", text)
         autocompleteQueryRelay.accept(text)
         return false
     }

@@ -39,6 +39,6 @@ class TimeSlotsFragment : Fragment() {
                       isInSingleMode = isInSingleMode,
                       days = deliveryMethod.daysList
         )
-        tagManager.sendDeleveryOrWithDrawalSlots()
+        tagManager.sendDeleveryOrWithdrawalSlots()
     }
 }

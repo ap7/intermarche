@@ -176,6 +176,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
                 }
 
+        viewModel.updateValorizationNeeds(true)
         refreshData()
 
         viewModel.listener = this
@@ -198,6 +199,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         dialog?.dismiss()
         disposables.clear()
         viewModel.listener = null
+        viewModel.updateValorizationNeeds(false)
         super.onPause()
     }
 

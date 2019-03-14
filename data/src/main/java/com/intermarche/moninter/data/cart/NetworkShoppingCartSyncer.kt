@@ -32,6 +32,7 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import io.reactivex.Completable
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.subjects.BehaviorSubject
 import io.reactivex.subjects.PublishSubject
 import org.threeten.bp.ZonedDateTime
 import java.util.concurrent.TimeUnit.MILLISECONDS
@@ -45,6 +46,8 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
 
     private val compositeDisposable = CompositeDisposable()
     private val needsUpdate = PublishSubject.create<Unit>()
+
+    override val valorizationNeeded: BehaviorSubject<Boolean> = BehaviorSubject.create<Boolean>().apply { onNext(false) }
 
     override fun initialize() {
         compositeDisposable.clear()
@@ -82,7 +85,7 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
      * *********************************************/
 
     // Use a Single<Unit> because RX does not support switchMapCompletable()
-    private fun processSync(): Single<Unit> = forceSyncNow(false)
+    private fun processSync(): Single<Unit> = forceSyncNow(valorizationNeeded.value)
             .map { Unit }
             .onErrorReturn { Unit }
 

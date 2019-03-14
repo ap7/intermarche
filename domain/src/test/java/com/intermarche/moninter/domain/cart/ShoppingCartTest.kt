@@ -19,6 +19,7 @@ import com.intermarche.moninter.utils.once
 import com.intermarche.moninter.utils.twice
 import com.intermarche.moninter.utils.withPredicates
 import io.reactivex.Single
+import io.reactivex.subjects.BehaviorSubject
 import io.reactivex.subjects.PublishSubject
 import org.junit.Before
 import org.junit.Test
@@ -47,6 +48,7 @@ class ShoppingCartTest {
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
+        given(syncer.valorizationNeeded).willReturn(BehaviorSubject.createDefault(false))
     }
 
     @Test
@@ -217,12 +219,15 @@ class ShoppingCartTest {
 
         //When
         val test = localShoppingCart.syncForCheckout().test()
+        val lastValorisationTest = localShoppingCart.lastValorisation.test()
 
         //Then
         verify(syncer).forceSyncNow(eq(true))
         test.assertNoErrors()
-                .assertValue { preOrderStatus -> preOrderStatus.totalDiscount == totalDiscount }
-                .assertValue { preOrderStatus -> preOrderStatus.totalLoyaltyBenefit == totalLoyaltyBenefit }
+                .assertComplete()
+        lastValorisationTest.assertValue { preOrderStatus -> preOrderStatus.isPresent }
+                            .assertValue { preOrderStatus -> preOrderStatus.get().totalDiscount == totalDiscount }
+                            .assertValue { preOrderStatus -> preOrderStatus.get().totalLoyaltyBenefit == totalLoyaltyBenefit }
 
     }
 
@@ -257,13 +262,14 @@ class ShoppingCartTest {
 
         //When
         val test = localShoppingCart.syncForCheckout().test()
+        val lastValorisationTest = localShoppingCart.lastValorisation.test()
 
         //Then
         verify(syncer).forceSyncNow(eq(true))
-        test.check(0) { status ->
-            assertThat(status.items).hasSize(2)
-            assertThat(status.items).withPredicates().contains { it is Item && it.product.ean13 == "ean3" }
-            assertThat(status.items).withPredicates().contains { it is Item && it.product.ean13 == "ean4" }
+        lastValorisationTest.check(0) { status ->
+            assertThat(status.get().items).hasSize(2)
+            assertThat(status.get().items).withPredicates().contains { it is Item && it.product.ean13 == "ean3" }
+            assertThat(status.get().items).withPredicates().contains { it is Item && it.product.ean13 == "ean4" }
         }
     }
 

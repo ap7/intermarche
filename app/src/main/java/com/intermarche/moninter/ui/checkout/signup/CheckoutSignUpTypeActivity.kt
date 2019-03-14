@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.checkout.signup
 
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
@@ -18,7 +19,9 @@ import javax.inject.Inject
 class CheckoutSignUpTypeActivity : SignUpFlowActivity(R.layout.signup_type_activity), OnTabSelectedListener {
 
     companion object {
-        fun createIntent(source: Context) = source.intentFor<CheckoutSignUpTypeActivity>()
+        fun createIntent(source: Context) = source.intentFor<CheckoutSignUpTypeActivity>().apply {
+            addFlags(Intent.FLAG_ACTIVITY_FORWARD_RESULT)
+        }
     }
 
     private val viewpager by bindView<ViewPager>(R.id.signup_identity_viewpager)

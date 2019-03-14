@@ -61,7 +61,7 @@ class Data {
                         starch = "12g",
                         sugar = "12g"
                 )
-        )
+                , emptyList())
 
         val itemsWithCumbersome = listOf(ShoppingCart.Item(product = product.copy(ean13 = "1", isCumbersome = false), quantityIncrementCount = 3, acceptsSubstitution = product.isSubstitutable, isSynced = true),
                                          ShoppingCart.Item(product = product.copy(ean13 = "2", isCumbersome = true), quantityIncrementCount = 2, acceptsSubstitution = product.isSubstitutable, isSynced = true),

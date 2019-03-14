@@ -57,10 +57,10 @@ data class Product(
     @Parcelize
     data class Pictogram(val id: Int,
                          val idCategory: Int,
-                         val labelCategory: String,
-                         val imageUrl: String,
+                         val labelCategory: String = "",
+                         val imageUrl: String = "",
                          val idZone: Int,
-                         val tooltip: String) : Parcelable {
+                         val tooltip: String = "") : Parcelable {
 
         enum class CategoryType(val id: Int) {
             QUALITY(6),

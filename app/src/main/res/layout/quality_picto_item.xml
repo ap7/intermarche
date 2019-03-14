@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <data>
+
+        <variable name="model" type="com.intermarche.moninter.ui.product.details.QualityPictogramItemViewModel"/>
+    </data>
+
+    <ImageView
+        imageUrl="@{model.imageUrl}"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/value_40dp"
+        android:layout_weight="0.25"
+        android:orientation="vertical">
+
+    </ImageView>
+</layout>

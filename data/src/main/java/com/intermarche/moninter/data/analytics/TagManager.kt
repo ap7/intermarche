@@ -5,6 +5,7 @@ import com.intermarche.moninter.data.analytics.trackers.adjust.AdjustTagManager
 import com.intermarche.moninter.data.analytics.trackers.apptentive.ApptentiveTagManager
 import com.intermarche.moninter.data.analytics.trackers.atinternet.AtTagManager
 import com.intermarche.moninter.data.analytics.trackers.batch.BatchTagManager
+import com.intermarche.moninter.data.analytics.trackers.contentsquare.ContentSquareTagManager
 import com.intermarche.moninter.data.analytics.trackers.dynatrace.DynatraceErrorName
 import com.intermarche.moninter.data.analytics.trackers.dynatrace.DynatraceTagManager
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
@@ -40,6 +41,7 @@ class TagManager(private val tagLooper: TagLooper,
                  private val dynatraceTagManager: DynatraceTagManager,
                  private val apptentiveTagManager: ApptentiveTagManager,
                  private val adjustTagManager: AdjustTagManager,
+                 private val contentSquareTagManager: ContentSquareTagManager,
                  private val isDynatraceEnabled: Boolean,
                  private val isApptentiveEnabled: Boolean) {
 
@@ -63,6 +65,10 @@ class TagManager(private val tagLooper: TagLooper,
 
     private fun withAdjust(closure: AdjustTagManager.() -> Unit) {
         tagLooper.sendTag { adjustTagManager.closure() }
+    }
+
+    private fun withContentSquare(closure: ContentSquareTagManager.() -> Unit) {
+        tagLooper.sendTag { contentSquareTagManager.closure() }
     }
 
     //================================================
@@ -199,6 +205,10 @@ class TagManager(private val tagLooper: TagLooper,
                               cartItems = cartItems,
                               cartId = cartId,
                               totalPrice = totalPrice)
+        }
+
+        withContentSquare {
+            orderRecap(totalPrice.toFloat(), orderId)
         }
     }
 
@@ -675,6 +685,8 @@ class TagManager(private val tagLooper: TagLooper,
     }
 
     fun sendDownloadInfo(adjustData: JSONObject) = withAT { downloadInfo(adjustData) }
+
+    fun sendOrderRecap(price: Float, orderNumber: String) = withContentSquare { orderRecap(price, orderNumber) }
 
     fun sendDelevrySlot() = withAT { hasOpenedDeleverySlots() }
 

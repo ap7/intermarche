@@ -128,12 +128,6 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
             }
         }
         setupBenefitsCart()
-
-        //Sends Transaction
-        viewModel.paymentDetailsViewModel?.let {
-            tagManager.sendOrderRecap(it.totalPriceWithoutLoyalty.toFloat(), orderSummary.orderNumber)
-        }
-
     }
 
     private fun setupBenefitsCart() {

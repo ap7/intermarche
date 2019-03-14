@@ -206,6 +206,10 @@ class TagManager(private val tagLooper: TagLooper,
                               cartId = cartId,
                               totalPrice = totalPrice)
         }
+
+        withContentSquare {
+            orderRecap(totalPrice.toFloat(), orderId)
+        }
     }
 
 

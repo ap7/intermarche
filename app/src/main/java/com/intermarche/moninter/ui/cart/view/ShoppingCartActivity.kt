@@ -383,11 +383,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     }
 
     private fun onCommentClicked(shoppingCartItem: Item) {
-        if (viewModel.isUserSignedIn) {
-            startActivity(CartItemCommentActivity.createIntent(this, shoppingCartItem))
-        } else {
-
-        }
+        startActivity(CartItemCommentActivity.createIntent(this, shoppingCartItem))
     }
 
     private fun startAccountCompletionFlow() {

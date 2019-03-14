@@ -37,12 +37,15 @@ class SaveUserDriveStoreInteractor(private val userProfile: UserProfile, private
 /**
  * Save the user's loyalty store.
  */
-class SaveUserLoyaltyStoreInteractor(private val userProfile: UserProfile) {
+class SaveUserLoyaltyStoreInteractor(private val userProfile: UserProfile, private val storeRepository: StoreRepository) {
 
     fun execute(loyaltyStore: Store): Completable {
         return Completable.fromAction { userProfile.saveLoyaltyStore(loyaltyStore) }
     }
 
+    fun execute(loyaltyStoreId: String): Completable {
+        return storeRepository.getStoreDetails(loyaltyStoreId).doOnSuccess { loyaltyStore -> userProfile.saveLoyaltyStore(loyaltyStore) }.toCompletable()
+    }
 }
 
 /**

@@ -152,7 +152,7 @@ class StoreDetailViewModelTest {
         // Given
         val viewModel = storeDetailViewModel(storeType = StoreType.LOYALTY)
         viewModel.listener = listener
-        given(saveUserLoyalty.execute(any())).willReturn(Completable.complete())
+        given(saveUserLoyalty.execute(any<Store>())).willReturn(Completable.complete())
 
         // When
         viewModel.onChoose(mock())

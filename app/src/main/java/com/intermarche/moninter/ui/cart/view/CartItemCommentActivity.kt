@@ -11,7 +11,6 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.showAlertDialog
-import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.show
@@ -69,12 +68,12 @@ class CartItemCommentActivity : BaseActivity(R.layout.activity_cart_item_comment
     }
 
     private fun init() {
-        editText.addTextChangedListener(this)
+        commentField.addTextChangedListener(this)
         setLengthCommentIndcator(0)
         cartItem?.let {
             initialComment = it.comment ?: ""
             isModificationMode = initialComment.isNotEmpty()
-            editText.setText(initialComment, TextView.BufferType.EDITABLE)
+            commentField.setText(initialComment, TextView.BufferType.EDITABLE)
         }
         validate.setOnClickListener {
             launchAddOrUpdateComment()
@@ -90,7 +89,7 @@ class CartItemCommentActivity : BaseActivity(R.layout.activity_cart_item_comment
 
     fun launchAddOrUpdateComment() {
         cartItem?.let {
-            viewModel.addOrUpdateComment(it.product, editText.text.toString())
+            viewModel.addOrUpdateComment(it.product, commentField.text.toString())
         }
         finish()
     }

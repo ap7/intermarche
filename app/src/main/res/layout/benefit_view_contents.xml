@@ -7,7 +7,7 @@
     <TextView
         android:id="@+id/benefit_left"
         style="@style/AppTheme.Benefit.Text.Left"
-        android:padding="@dimen/value_4dp"
+        android:padding="@dimen/value_2dp"
         tools:layout_width="@dimen/benefit_text_left_width_immediate_reduction"
         tools:text="3,50 €"/>
 

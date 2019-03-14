@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.checkout.signup
 
 import android.content.Context
+import android.content.Intent
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.signup.SignUpTypeProBaseActivity
 import com.intermarche.moninter.utils.goTo
@@ -13,7 +14,9 @@ class CheckoutSignUpTypeProActivity : SignUpTypeProBaseActivity() {
     }
 
     override val onSuccessValidation = {
-        goTo(EmailActivationActivity.createFirstStepIntent(this, viewModel.form.email!!))
+        goTo(EmailActivationActivity.createFirstStepIntent(this, viewModel.form.email!!).apply {
+            addFlags(Intent.FLAG_ACTIVITY_FORWARD_RESULT)
+        })
         finish()
     }
 

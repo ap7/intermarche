@@ -193,117 +193,7 @@ class UsualProductViewModelTest {
     }
 
 
-    @Test
-    fun should_quick_view_open_set_benefit_description_visibility_to_true_when_present() {
-        //given
-        val productCellModel = productCellModel.copy(benefitDescription = "description")
-        viewModel = UsualProductViewModel(cellModel = productCellModel,
-                listener = listener,
-                expandedViews = mutableSetOf())
-        //when
-        viewModel.onProductClicked(mock())
-        //then
-        assertThat(viewModel.isBenefitDescriptionVisible.get()).isTrue()
-    }
 
-    @Test
-    fun should_quick_view_open_set_benefit_description_visibility_to_false_when_empty() {
-        //given
-        val productCellModel = productCellModel.copy(benefitDescription = "")
-        viewModel = UsualProductViewModel(cellModel = productCellModel,
-                                          listener = listener,
-                                          expandedViews = mutableSetOf())
-        //when
-        viewModel.onProductClicked(mock())
-        //then
-        assertThat(viewModel.isBenefitDescriptionVisible.get()).isFalse()
-    }
-
-    @Test
-    fun should_quick_view_open_set_benefit_description_visibility_to_false() {
-        //given
-        viewModel = UsualProductViewModel(cellModel = productCellModel,
-                                          listener = listener,
-                                          expandedViews = mutableSetOf())
-        //when
-        viewModel.onQuickViewClose()
-        //then
-        assertThat(viewModel.isBenefitDescriptionVisible.get()).isFalse()
-    }
-
-    @Test
-    fun should_quick_view_open_set_is_expanded_to_true() {
-        //given
-        viewModel = UsualProductViewModel(cellModel = productCellModel,
-                                          listener = listener,
-                                          expandedViews = mutableSetOf())
-        //when
-        viewModel.onProductClicked(mock())
-        //then
-        assertThat(viewModel.isExpanded).isTrue()
-    }
-
-    @Test
-    fun should_quick_view_open_set_is_expanded_to_false() {
-        //given
-        viewModel = UsualProductViewModel(cellModel = productCellModel,
-                                          listener = listener,
-                                          expandedViews = mutableSetOf())
-        //when
-        viewModel.onQuickViewClose()
-        //then
-        assertThat(viewModel.isExpanded).isFalse()
-    }
-
-    @Test
-    fun should_show_details_when_quickView_was_already_open() {
-        // Given
-        viewModel = UsualProductViewModel(cellModel = productCellModel,
-                                          listener = listener,
-                                          expandedViews = mutableSetOf())
-        //when
-        viewModel.onProductClicked(mock<ProductCellLayout>())
-        viewModel.onProductClicked(mock<ProductCellLayout>())
-
-        //then
-        assertThat(viewModel.isExpanded).isTrue()
-        verify(listener, once()).onQuickViewOpen(any())
-        verify(listener, once()).onShowDetails(any(), any())
-    }
-
-    //Test if url are filled
-    @Test
-    fun should_not_shown_picto_because_none_on_expands() {
-        //given
-        viewModel = UsualProductViewModel(cellModel = productCellModel,
-                                          listener = listener,
-                                          expandedViews = mutableSetOf(productCellModel.product.ean13))
-        //when
-        viewModel.onProductClicked(mock<ProductCellLayout>())
-
-        //then
-        assertThat(viewModel.urlPicto1).isEqualTo("")
-        assertThat(viewModel.urlPicto2).isEqualTo("")
-        assertThat(viewModel.urlPicto3).isEqualTo("")
-        assertThat(viewModel.hasPictogramsShown).isEqualTo(false)
-    }
-
-    //Test if url are filled
-    @Test
-    fun should_not_fill_url_and_not_shown_picto() {
-        //given
-        viewModel = UsualProductViewModel(cellModel = productCellModel,
-                                          listener = listener,
-                                          expandedViews = mutableSetOf())
-        //when
-        viewModel.onQuickViewClose(mock<ProductCellLayout>())
-
-        //then
-        assertThat(viewModel.urlPicto1).isEqualTo("")
-        assertThat(viewModel.urlPicto2).isEqualTo("")
-        assertThat(viewModel.urlPicto3).isEqualTo("")
-        assertThat(viewModel.hasPictogramsShown).isEqualTo(false)
-    }
 
     @Test
     fun should_fill_url_and_shown_if_has_1picto_and_extends() {
@@ -329,29 +219,7 @@ class UsualProductViewModelTest {
         assertThat(viewModel.hasPictogramsShown).isEqualTo(true)
     }
 
-    @Test
-    fun should_fill_url_and_not_shown_if_has_1picto_and_not_extands() {
-        //given
-        val qualityPictogram = Product.Pictogram(10946, 6, "Qualité", "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/13525.png", 1, "100% Lait Français")
-        val notQualityPictogram = Product.Pictogram(11377, 26, "Capacité", "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png", 1, "")
-        val productWithPictoQuality = product.copy(pictograms = listOf(qualityPictogram, notQualityPictogram))
-        val productCellModelWithQuality: ProductCellLayout.Model = productWithPictoQuality.toCellModel(locale = Locale.FRANCE,
-                                                                                                       resources = AndroidResources(RuntimeEnvironment.application))
 
-        viewModel = UsualProductViewModel(cellModel = productCellModelWithQuality,
-                                          listener = listener,
-                                          expandedViews = mutableSetOf())
-
-        //when
-        viewModel.onQuickViewClose(mock<ProductCellLayout>())
-
-        //then
-        assertThat(viewModel.urlPicto1).isEqualTo(qualityPictogram.imageUrl)
-        assertThat(viewModel.urlPicto1).isNotEqualTo(notQualityPictogram.imageUrl)
-        assertThat(viewModel.urlPicto2).isEqualTo("")
-        assertThat(viewModel.urlPicto3).isEqualTo("")
-        assertThat(viewModel.hasPictogramsShown).isEqualTo(false)
-    }
 
     @Test
     fun should_fill_url_if_has_2picto_quantity() {

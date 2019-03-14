@@ -391,12 +391,12 @@
     <string name="order_reminder_event_title">Commande Drive Intermarché</string>
     <string name="order_display_invoice">Voir la facture</string>
 
-	<!-- Relaunch order -->
-	<string name="order_relaunch_order">Repasser cette commande</string>
-	<string name="order_relaunch_product_alert_message"><![CDATA[<font face="Open Sans"><b>%1$s produits disponibles sur %2$s</b><br/><b>pour un total de %3$s €</b><br/><br/>Les quantités sont identiques à celles de votre commande initiale, dans la limite des stocks disponibles. Souhaitez-vous continuer ?</font>]]></string>
-	<string name="order_relaunch_poduct_successfully_added">Super ! Les produits ont été ajoutés à votre panier.</string>
-	<string name="order_relaunch_poduct_add_all">Tout ajouter</string>
-	<string name="order_relaunch_poduct_not_available_message">Nous sommes désolés, aucun produit de cette commande n’est disponible dans votre magasin.</string>
+    <!-- Relaunch order -->
+    <string name="order_relaunch_order">Repasser cette commande</string>
+    <string name="order_relaunch_product_alert_message"><![CDATA[<font face="Open Sans"><b>%1$s produits disponibles sur %2$s</b><br/><b>pour un total de %3$s €</b><br/><br/>Les quantités sont identiques à celles de votre commande initiale, dans la limite des stocks disponibles. Souhaitez-vous continuer ?</font>]]></string>
+    <string name="order_relaunch_poduct_successfully_added">Super ! Les produits ont été ajoutés à votre panier.</string>
+    <string name="order_relaunch_poduct_add_all">Tout ajouter</string>
+    <string name="order_relaunch_poduct_not_available_message">Nous sommes désolés, aucun produit de cette commande n’est disponible dans votre magasin.</string>
     <string name="order_relaunch_poduct_not_available_title">Cette commande ne peut pas être repassée</string>
 
     <!-- Orders history -->
@@ -408,7 +408,7 @@
     <string name="order_details_cancellation_failed">Nous n\'avons pas pu annuler votre commande</string>
     <string name="order_details_non_cancelable_msg">Nous sommes déjà en train de préparer votre commande. Vous ne pouvez plus l\'annuler.</string>
     <string name="order_details_non_cancelable_title">@string/reminder</string>
-	<string name="order_details_see_cart">Voir mon panier</string>
+    <string name="order_details_see_cart">Voir mon panier</string>
 
     <!-- Order Placement -->
     <string name="order_recap_title">Félicitations\u00a0!</string>
@@ -661,10 +661,10 @@
     <string name="signup_select_a_store_message">Un autre magasin est associé à votre compte. Vous devez en sélectionner un pour faire vos courses. Changez-en à tout moment dans la rubrique \"Magasin\".</string>
     <string name="signup_store_selected_not_found">Aucun magasin n\'est sélectionné</string>
     <string name="signup_selectedstore_title">MAGASIN SÉLECTIONNÉ</string>
-    <string name="signup_success_body">Un email d\’activation vous a été envoyé à l\’adresse %1$s. Cliquez sur le lien contenu dans cet email pour finaliser la création de votre compte. Vous avez seulement 7 jours pour confirmer votre inscription. Passé ce délai, vos informations seront effacées.</string>
+    <string name="signup_success_body"><![CDATA[Votre compte a été créé, il ne reste plus qu\'à l\’activer.<br/><br/>Cliquez sur le lien qui vous a été envoyé par email à l\’adresse <b>%1s</b>. Ce lien est valable durant 7 jours. Passé ce délai, vos informations seront effacées.]]></string>
     <string name="signup_success_cta">Commencer mes courses</string>
     <string name="signup_success_loyalty_message">Bien entendu, une fois votre compte activé, vous pourrez associer ou créer une carte de fidélité.</string>
-    <string name="signup_success_header">La création de votre compte est en cours. Activez-le sans attendre\u00a0!</string>
+    <string name="signup_success_header">On y est presque !</string>
     <string name="signup_success_title">Félicitations\u00a0!</string>
 
     <string name="signup_type_title">Mon identité</string>
@@ -1227,14 +1227,18 @@
     <string name="hint_editext_comment">Laisser vos instructions au préparateur</string>
     <string name="length_comment">%1s/%2s</string>
     <string name="comment_activity">Instructions au préparateur</string>
+    <string name="dialog_modification_title">Pas si vite !</string>
+    <string name="dialog_modification_message">Votre commentaire a été modifié. Voulez-vous sauvegarder les modifications ?</string>
 
     <!--email-activation-->
     <string name="email_activation_activity_lablel_step_1">Félicitation !</string>
     <string name="email_activation_activity_lablel_step_2">C’est tout bon !</string>
     <string name="email_activation_activity_lablel_error">Erreur d’activation</string>
+    <string name="email_activation_error_header">Oups, un petit souci&#8230;</string>
+    <string name="email_activation_error_body">L’activation de votre compte n’a pas fonctionné. C’est peut-être lié à un problème de réseau ou à l’expiration de votre lien d’activation.</string>
     <string name="go_to_mail_button_label">Accéder à ma boite mail</string>
-    <string name="email_activation_header_sucess">Votre email a été vérifié et votre compte a été activé.</string>
-    <string name="email_activation_body_sucess">Votre compte est bien activé. Profitez de votre application Intermarché en vous connectant avec vos identifiants tout juste créés.</string>
+    <string name="email_activation_header_sucess">C’est tout bon !</string>
+    <string name="email_activation_body_sucess">Votre compte est bien activé.\n\nProfitez de votre application Intermarché en vous connectant avec vos identifiants tout juste créés.</string>
     <string name="email_acitvation_siginup">Me connecter</string>
     <string name="email_error_rety">Réesayer</string>
     <string name="chose_email_client">Choisir un client mail</string>

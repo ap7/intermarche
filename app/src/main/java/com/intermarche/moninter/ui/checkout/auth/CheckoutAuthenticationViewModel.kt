@@ -20,6 +20,5 @@ class CheckoutAuthenticationViewModel(private val shoppingCart: ShoppingCart,
             observeShoppingCartSyncChanges(),
             storesManager.observeStoreStatus()
     ) { hasCartChanged: Boolean, storeStatus: StoreStatus -> Pair(hasCartChanged, storeStatus is StorePresent) }
-
 }
 

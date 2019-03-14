@@ -96,7 +96,7 @@ import com.intermarche.moninter.ui.account.management.AccountOrdersViewModelFact
 import com.intermarche.moninter.ui.account.management.AccountViewModel
 import com.intermarche.moninter.ui.account.management.ItmConnectProvider
 import com.intermarche.moninter.ui.account.management.address.EditBillingAddressViewModelAssets
-import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressViewModelFactory
+import com.intermarche.moninter.ui.account.management.address.EditShippingAddressAssets
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsViewModelFactory
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsViewModelFactory
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneViewModelFactory
@@ -437,8 +437,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideEditShippingAddressViewModelFactory(countries: List<Country>, upsertShippingAddressInteractor: UpsertShippingAddressInteractor, userAddressesRepository: UserAddressesRepository): AccountEditShippingAddressViewModelFactory {
-        return AccountEditShippingAddressViewModelFactory(countries, upsertShippingAddressInteractor, userAddressesRepository)
+    fun provideEditShippingAddressViewModelFactory(countries: List<Country>, upsertShippingAddressInteractor: UpsertShippingAddressInteractor, userAddressesRepository: UserAddressesRepository): EditShippingAddressAssets {
+        return EditShippingAddressAssets(countries, upsertShippingAddressInteractor, userAddressesRepository)
     }
 
     @Provides

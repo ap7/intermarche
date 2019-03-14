@@ -187,7 +187,8 @@
             app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
             app:isRequired="true">
 
-            <com.google.android.material.textfield.TextInputEditText
+            <AutoCompleteTextView
+                android:id="@+id/auto_complete_shipping"
                 style="@style/AppTheme.TextAppearance.EditText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

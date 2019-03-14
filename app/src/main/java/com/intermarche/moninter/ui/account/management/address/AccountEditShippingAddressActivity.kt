@@ -6,6 +6,8 @@ import android.content.Intent
 import android.os.Bundle
 import com.google.android.material.snackbar.Snackbar
 import android.view.View
+import com.google.android.gms.common.ConnectionResult
+import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListener
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.account.UserAddress
@@ -21,7 +23,10 @@ import javax.inject.Inject
  * Edit an address.
  */
 class AccountEditShippingAddressActivity : BaseActivity(R.layout.account_address_edit_activity),
-        AccountEditShippingAddressMainFragment.Callbacks, AccountEditShippingAddressRestrictZipcodeFragment.Callbacks {
+        AccountEditShippingAddressMainFragment.Callbacks, AccountEditShippingAddressRestrictZipcodeFragment.Callbacks, OnConnectionFailedListener {
+    override fun onConnectionFailed(p0: ConnectionResult) {
+
+    }
 
     companion object {
         const val INITIAL_ADDRESS_EXTRA = "INITIAL_ADDRESS_EXTRA"

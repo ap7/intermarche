@@ -2,6 +2,8 @@ package com.intermarche.moninter.ui.account.management.address
 
 import androidx.lifecycle.ViewModel
 import android.content.Context
+import androidx.databinding.Observable
+import androidx.databinding.Observable.OnPropertyChangedCallback
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import com.intermarche.moninter.R
@@ -12,24 +14,28 @@ import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.account.UserAddressInfo
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.account.france
+import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.databinding.NonNullObservableField
 import com.intermarche.moninter.tools.databinding.ObservableString
+import com.intermarche.moninter.ui.PlacesViewModel
 import com.intermarche.moninter.ui.shared.views.form.Field.AddressField
 import com.intermarche.moninter.ui.shared.views.form.Field.BuildingField
 import com.intermarche.moninter.ui.shared.views.form.Field.ControlledLengthField
 import com.intermarche.moninter.ui.shared.views.form.Field.DelegatedField
 import com.intermarche.moninter.ui.shared.views.form.Field.PostCodeField
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
+import com.intermarche.moninter.ui.store.PlaceSearch
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.nullIfEmpty
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
 
-class AccountEditShippingAddressViewModelFactory(private val countries: List<Country>, private val upsertShippingAddressInteractor: UpsertShippingAddressInteractor, private val userAddressesRepository: UserAddressesRepository) {
-    fun supply(initialAddress: UserAddress?, forceFavorite: Boolean, restrictToStore: Boolean = false) =
-            AccountEditShippingAddressViewModel(countries, upsertShippingAddressInteractor, userAddressesRepository, initialAddress, forceFavorite, restrictToStore)
+data class EditShippingAddressAssets(val countries: List<Country>, val upsertShippingAddressInteractor: UpsertShippingAddressInteractor, val userAddressesRepository: UserAddressesRepository)
+
+class AccountEditShippingAddressViewModelPlacesFactory(val editShippingAddressAssets: EditShippingAddressAssets, val initialAddress: UserAddress?, val forceFavorite: Boolean, val restrictToStore: Boolean = false, val placeSearch: PlaceSearch, val locationSource: LocationSource) {
+    fun supply() = AccountEditShippingAddressViewModel(editShippingAddressAssets.countries, editShippingAddressAssets.upsertShippingAddressInteractor, editShippingAddressAssets.userAddressesRepository, initialAddress, forceFavorite, restrictToStore, locationSource = locationSource, placeSearch = placeSearch)
 }
 
 /**
@@ -41,7 +47,10 @@ class AccountEditShippingAddressViewModel(private val countries: List<Country>,
                                           private val initialAddress: UserAddress?,
                                           val forceFavorite: Boolean,
                                           val restrictToStore: Boolean,
-                                          val validator: FormValidator = FormValidator()) : ViewModel() {
+                                          val validator: FormValidator = FormValidator(),
+                                          placeSearch: PlaceSearch,
+                                          locationSource: LocationSource) : PlacesViewModel(placeSearch,
+                                                                                            locationSource) {
 
     private val disposables = CompositeDisposable()
 
@@ -66,6 +75,35 @@ class AccountEditShippingAddressViewModel(private val countries: List<Country>,
         zipCode.set(initialAddress?.addressInfo?.zipCode ?: "")
         city.set(initialAddress?.addressInfo?.cityName ?: "")
     }
+
+    override fun newAutoCompleteQuery(text: String): Boolean {
+        mainAddress.set(text)
+        return super.newAutoCompleteQuery(text)
+    }
+
+    init {
+        disposables += getFullAddressByLatLon()
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({
+                               cityViewModel.zipCode.set(it.postalCode ?: "")
+                           }, {
+                               Timber.e(it.toString())
+                           })
+        mainAddress.addOnPropertyChangedCallback(object : OnPropertyChangedCallback() {
+            override fun onPropertyChanged(sender: Observable?, propertyId: Int) {
+                mainAddress.get()?.let {
+                    newAutoCompleteQuery(it)
+                }
+            }
+        })
+        country.addOnPropertyChangedCallback(object : OnPropertyChangedCallback() {
+            override fun onPropertyChanged(sender: Observable?, propertyId: Int) {
+                countryFilterCode = country.get().code
+            }
+
+        })
+    }
+
 
     val isSubmitting = ObservableBoolean(false)
 

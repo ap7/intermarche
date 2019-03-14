@@ -26,30 +26,25 @@ import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.FullFormLayoutBinding
+import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.BasePlacesFragment
 import com.intermarche.moninter.ui.OnAddressResolved
-import com.intermarche.moninter.ui.PlacesViewModel
-import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
+ import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.signup.SignUpViewModel.Listener
 import com.intermarche.moninter.ui.showAlertDialog
-import com.intermarche.moninter.ui.store.AndroidLocationProvider
-import com.intermarche.moninter.ui.store.AndroidLocationSource
-import com.intermarche.moninter.ui.store.GooglePlaceSearch
-import com.intermarche.moninter.ui.store.SearchLayoutManager.PlaceQuery
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
-import io.reactivex.Observable
-import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.rxkotlin.plusAssign
-import timber.log.Timber
-import java.util.Locale
 import javax.inject.Inject
 
 
 class SignUpTypePartFragment : BasePlacesFragment(), Listener, OnConnectionFailedListener, OnAddressResolved {
+
+    override fun onCountryChanged(country: Country) {
+        addressSearchViewModel.countryFilterCode = country.code
+    }
 
 
     override fun onAddressResolved(address: Address) {

@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.account.signup
 
+import android.util.Log
 import androidx.databinding.BaseObservable
 import androidx.databinding.Bindable
 import com.intermarche.moninter.BR
@@ -18,6 +19,7 @@ import com.intermarche.moninter.ui.shared.views.form.Field.SmsOptinField
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.utils.bindable
 import org.threeten.bp.LocalDate
+import timber.log.Timber
 
 class FullFormModel(defaultCountry: Country?,
                     countries: List<Country>,
@@ -27,7 +29,6 @@ class FullFormModel(defaultCountry: Country?,
     val selectableGenders = genders.map { it to it.label }
     val selectableCountries = countries.map { it to it.label }
     val maxBirthDate = legalSubscriptionBirthDate
-
     @Bindable var isPro: Boolean = false
         set(value) {
             field = value
@@ -91,8 +92,11 @@ class FullFormModel(defaultCountry: Country?,
 
     val cityValidator = CityField
 
+    var onCountryChanged: ((Country?) -> Unit)? = null
     @get:Bindable
-    var country: Account.Country? by bindable(defaultCountry, BR.country)
+    var country: Account.Country? by bindable(defaultCountry, BR.country) {
+        onCountryChanged?.invoke(it)
+    }
 
     @get:Bindable
     var phone: String? by bindable(null, BR.phone)

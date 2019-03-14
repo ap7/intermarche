@@ -31,7 +31,7 @@ abstract class BasePlacesFragment : Fragment(), OnConnectionFailedListener {
 
     }
 
-    private lateinit var addressSearchViewModel: PlacesViewModel
+    lateinit var addressSearchViewModel: PlacesViewModel
     private var placesQueryList = mutableMapOf<String, PlaceQuery>()
     private lateinit var placesAutoCompleteAdapter: ArrayAdapter<String>
     private val compositeDisposable = CompositeDisposable()

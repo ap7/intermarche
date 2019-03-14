@@ -676,32 +676,29 @@ class TagManager(private val tagLooper: TagLooper,
 
     fun sendDownloadInfo(adjustData: JSONObject) = withAT { downloadInfo(adjustData) }
 
-    /*
-    add recently
-     */
     fun sendDelevrySlot() = withAT { hasOpenedDeleverySlots() }
 
-    fun sendDeleveryOrWithDrawalSlots() = withAT { hasOpenedDeleveryOrWithDrawalSlots() }
+    fun sendDeleveryOrWithdrawalSlots() = withAT { hasOpenedDeleveryOrWithdrawalSlots() }
 
-    fun sendMyProductsViewWhenUserNotConnected() = withAT { myProductsViewWhenUserNotConnected() }
+    fun sendFavouriteProductsViewWhenUserNotConnected() = withAT { favouriteProductsViewWhenUserNotConnected() }
 
-    fun sendMyProductsViewWhenUserConnectedAndPdvWithoutEcommerce() = withAT { myProductsViewWhenUserConnectedAndPdvWithoutEcommerce() }
+    fun sendFavouriteProductsViewWhenUserConnectedAndPdvWithoutEcommerce() = withAT { favouriteProductsViewWhenUserConnectedAndPdvWithoutEcommerce() }
 
-    fun sendMyProductsViewWhenUserConnectedAndListEmpty() = withAT { myProductsViewWhenUserConnectedAndListEmpty() }
+    fun sendFavouriteProductsViewWhenUserConnectedAndListEmpty() = withAT { favouriteProductsViewWhenUserConnectedAndListEmpty() }
 
-    fun sendMyProductsViewWhenUserConnectedAndListNotEmpty() = withAT { myProductsViewWhenUserConnectedAndListNotEmpty() }
+    fun sendFavouriteProductsViewWhenUserConnectedAndListNotEmpty() = withAT { favouriteProductsViewWhenUserConnectedAndListNotEmpty() }
 
     fun sendSecondViewCreateAccountParticular() = withAT { secondViewCreateAccountParticular() }
 
-    fun sendProductSheetOutOfAllPromotions() = withAT { productSheetOutOfAllPromotions() }
+    fun sendProductDetailsOutOfAllPromotions() = withAT { productDetailsOutOfAllPromotions() }
 
-    fun sendProductSheetFromSearch() = withAT { productSheetFromSearch() }
+    fun sendProductDetailsFromSearch() = withAT { productDetailsFromSearch() }
 
     fun sendProductListOfFamilyInAllProduct() = withAT { productListOfFamilyInAllProduct() }
 
-    fun sendProductSheetFromProductsListInPromotion() = withAT { productSheetFromProductsListInPromotion() }
+    fun sendProductDetailsFromProductsListInPromotion() = withAT { productDetailsFromProductsListInPromotion() }
 
-    fun sendProductSheetFromProductsListOfStore(idPDV: String) = withAT { productSheetFromProductsListOfStore(idPDV) }
+    fun sendProductDetailsFromProductsListOfStore(idPDV: String) = withAT { productDetailsFromProductsListOfStore(idPDV) }
 
     fun sendStoreSelector() = withAT { storeSelector() }
 
@@ -709,10 +706,6 @@ class TagManager(private val tagLooper: TagLooper,
 
     fun sendStoreSelectorWithoutSearch() = withAT { storeSelectorWithoutSearch() }
 
-    fun sendQuickViewProductInPromotions() = withAT { quickViewProductInPromotions() }
-
     fun sendListProductsOfStore(idPDV: String) = withAT { listProductsOfStore(idPDV) }
-
-    fun sendQuickViewProductInListProductsOfStore(idPDV: String) = withAT { quickViewProductInListProductsOfStore(idPDV) }
 
 }

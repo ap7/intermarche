@@ -263,7 +263,6 @@ class UsualProductsViewModel(
                                                                      ActionViewModel(actionRes = R.string.usual_products_not_signed_state_sign_up,
                                                                                      onClick = { listener?.onSignUpClick() },
                                                                                      isPrimary = false,
-
                                                                                      actionDescriptionRes = R.string.usual_products_not_signed_state_sign_up_desc))))
         listener?.sendScreenStatus(USER_NOT_CONNECTED)
     }

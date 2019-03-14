@@ -18,7 +18,6 @@ import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PRODUCT_FAMILY
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PROMOTION
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SEARCH
-import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SHOP
 import com.intermarche.moninter.ui.product.details.ProductDetailsViewModel.Listener
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
@@ -30,6 +29,7 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.into
 import kotlinx.android.parcel.Parcelize
+import timber.log.Timber
 import javax.inject.Inject
 
 class ProductDetailsActivity : BaseActivity(R.layout.product_details_activity), Listener, QuantityPickerDialog.OnDialogInteractionListener {
@@ -89,10 +89,18 @@ class ProductDetailsActivity : BaseActivity(R.layout.product_details_activity), 
         bindings.model = viewModel
 
         when (openedFrom) {
-            FROM_SEARCH -> tagManager.sendProductSheetFromSearch()
-            FROM_PRODUCT_FAMILY -> tagManager.sendProductListOfFamilyInAllProduct()
-            FROM_PROMOTION -> tagManager.sendProductSheetFromProductsListInPromotion()
+            FROM_SEARCH -> tagManager.sendProductDetailsFromSearch()
+            FROM_PRODUCT_FAMILY ->{
+                viewModel.storeId.
+                        subscribe({
+                                      tagManager.sendProductDetailsFromProductsListOfStore(it)
+                                  },{
+                                     Timber.e(it.toString())
+                                  })
+            }
+            FROM_PROMOTION -> tagManager.sendProductDetailsFromProductsListInPromotion()
         }
+
     }
 
     override fun onResume() {

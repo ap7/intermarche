@@ -762,7 +762,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
     /**
      * Ref#170
      */
-    fun hasOpenedDeleveryOrWithDrawalSlots() = screen(
+    fun hasOpenedDeleveryOrWithdrawalSlots() = screen(
             name = "creneaux_de_retrait_ou_livraison",
             level2 = 11
     )
@@ -771,7 +771,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
     /**
      * Ref#178
      */
-    fun myProductsViewWhenUserNotConnected() = screen(
+    fun favouriteProductsViewWhenUserNotConnected() = screen(
             name = "mode_deconnecte",
             level2 = 15,
             chapter1 = "liste_mes_produits"
@@ -781,7 +781,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
     /**
      * Ref#179
      */
-    fun myProductsViewWhenUserConnectedAndPdvWithoutEcommerce() = screen(
+    fun favouriteProductsViewWhenUserConnectedAndPdvWithoutEcommerce() = screen(
             name = "magasin_sans_ecommerce",
             level2 = 15,
             chapter1 = "liste_mes_produits"
@@ -790,7 +790,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
     /**
      * Ref#180
      */
-    fun myProductsViewWhenUserConnectedAndListEmpty() = screen(
+    fun favouriteProductsViewWhenUserConnectedAndListEmpty() = screen(
             name = "liste_vide",
             level2 = 15,
             chapter1 = "liste_mes_produits"
@@ -800,7 +800,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
     /**
      * Ref#181
      */
-    fun myProductsViewWhenUserConnectedAndListNotEmpty() = screen(
+    fun favouriteProductsViewWhenUserConnectedAndListNotEmpty() = screen(
             name = "liste",
             level2 = 15,
             chapter1 = "liste_mes_produits"
@@ -819,7 +819,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
     /**
      * Ref#234
      */
-    fun productSheetOutOfAllPromotions() = screen(
+    fun productDetailsOutOfAllPromotions() = screen(
             name = "fiche_produit",
             level2 = 12
     )
@@ -828,7 +828,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
     /**
      * Ref#239
      */
-    fun productSheetFromSearch() = screen(
+    fun productDetailsFromSearch() = screen(
             name = "fiche_produit",
             level2 = 10
     )
@@ -847,7 +847,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
     /**
      * Ref#256
      */
-    fun productSheetFromProductsListInPromotion() = screen(
+    fun productDetailsFromProductsListInPromotion() = screen(
             name = "fiche_produit",
             level2 = 12,
             chapter1 = "toutes_nos_promotions"
@@ -857,7 +857,7 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
     /**
      * Ref#274
      */
-    fun productSheetFromProductsListOfStore(idPDV: String) = screen(
+    fun productDetailsFromProductsListOfStore(idPDV: String) = screen(
             name = "fiche_produit",
             level2 = 4,
             chapter1 = "selections_produits",
@@ -903,25 +903,6 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
             level2 = 4,
             chapter1 = "selections_produits",
             chapter2 = idPDV
-    )
-
-    /**
-     * Ref#264
-     */
-    fun quickViewProductInListProductsOfStore(idPDV: String) = screen(
-            name = "quick_view_produit",
-            level2 = 4,
-            chapter1 = "selections_produits",
-            chapter2 = idPDV
-    )
-
-    /**
-     * Ref#246
-     */
-    fun quickViewProductInPromotions() = screen(
-            name = "quick_view_produit",
-            level2 = 12,
-            chapter1 = "toutes_nos_promotions"
     )
 
 

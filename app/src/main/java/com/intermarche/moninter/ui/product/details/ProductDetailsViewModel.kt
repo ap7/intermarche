@@ -35,6 +35,7 @@ import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model
 import com.intermarche.moninter.ui.shared.views.benefit.toUiBenefit
 import com.intermarche.moninter.ui.shared.views.product.chooseImportantPictoAsViewModel
 import com.intermarche.moninter.ui.shared.views.product.toDescription
+import io.reactivex.Observable
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
@@ -101,6 +102,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val currentQuantity = ObservableField<CharSequence>()
 
     val isLoading = ObservableBoolean()
+    val storeId = productDetailsInteractor.getStoreId()
 
     val importantPictoViewModel: ImportantPictoViewModel? = product.chooseImportantPictoAsViewModel()
 

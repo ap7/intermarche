@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.cart.view
 
+import android.content.Context
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -13,6 +14,7 @@ import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.show
 import kotlinx.android.synthetic.main.activity_cart_item_comment.*
 import javax.inject.Inject
@@ -22,10 +24,12 @@ class CartItemCommentActivity : BaseActivity(R.layout.activity_cart_item_comment
     companion object {
         const val MAX_LENGTH = 128
         const val CART_ITEM = "cart_item"
+        fun createIntent(source: Context, cartItem: ShoppingCart.Item) = source.intentFor<CartItemCommentActivity>().apply {
+            putExtra(CART_ITEM, cartItem)
+        }
     }
 
-    @Inject
-    lateinit var viewModel: ShoppingCartViewModel
+    @Inject lateinit var viewModel: ShoppingCartViewModel
     private var isErrorShowing = false
     private var isModificationMode = false
     private var isCommentChanged = false
@@ -69,7 +73,7 @@ class CartItemCommentActivity : BaseActivity(R.layout.activity_cart_item_comment
 
     private fun init() {
         commentField.addTextChangedListener(this)
-        setLengthCommentIndcator(0)
+        setLengthCommentIndicator(0)
         cartItem?.let {
             initialComment = it.comment ?: ""
             isModificationMode = initialComment.isNotEmpty()
@@ -96,7 +100,7 @@ class CartItemCommentActivity : BaseActivity(R.layout.activity_cart_item_comment
 
     override fun onTextChanged(comment: CharSequence?, start: Int, before: Int, count: Int) {
         comment?.let {
-            setLengthCommentIndcator(it.length)
+            setLengthCommentIndicator(it.length)
             length_message.text = getString(R.string.length_comment, it.length.toString(), MAX_LENGTH.toString())
             if (initialComment == it.toString()) {
                 isCommentChanged = false
@@ -129,7 +133,7 @@ class CartItemCommentActivity : BaseActivity(R.layout.activity_cart_item_comment
         isErrorShowing = false
     }
 
-    private fun setLengthCommentIndcator(length: Int) {
+    private fun setLengthCommentIndicator(length: Int) {
         length_message.text = getString(R.string.length_comment, length.toString(), MAX_LENGTH.toString())
     }
 

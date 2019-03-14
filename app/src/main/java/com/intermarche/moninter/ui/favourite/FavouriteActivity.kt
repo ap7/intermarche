@@ -123,16 +123,16 @@ class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FA
             when (status) {
 
                 USER_CONNECTED_WITHOUT_ECOMMERCE ->
-                    tagManager.sendMyProductsViewWhenUserConnectedAndPdvWithoutEcommerce()
+                    tagManager.sendFavouriteProductsViewWhenUserConnectedAndPdvWithoutEcommerce()
 
                 USER_CONNECTED_WITH_ECOMMERCE_LIST_NOT_EMPTY ->
-                    tagManager.sendMyProductsViewWhenUserConnectedAndListNotEmpty()
+                    tagManager.sendFavouriteProductsViewWhenUserConnectedAndListNotEmpty()
 
                 USER_CONNECTED_WITH_ECOMMERCE_LIST_EMPTY ->
-                    tagManager.sendMyProductsViewWhenUserConnectedAndListEmpty()
+                    tagManager.sendFavouriteProductsViewWhenUserConnectedAndListEmpty()
 
                 USER_NOT_CONNECTED ->
-                    tagManager.sendMyProductsViewWhenUserNotConnected()
+                    tagManager.sendFavouriteProductsViewWhenUserNotConnected()
             }
         }
 

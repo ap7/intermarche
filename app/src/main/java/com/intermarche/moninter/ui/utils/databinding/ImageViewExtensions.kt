@@ -1,13 +1,13 @@
 package com.intermarche.moninter.ui.utils.databinding
 
-import androidx.databinding.BindingAdapter
 import android.graphics.drawable.Drawable
+import android.view.View
+import android.widget.ImageView
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
 import androidx.core.content.ContextCompat
-import android.widget.ImageView
+import androidx.databinding.BindingAdapter
 import com.intermarche.moninter.ui.shared.views.ImageOption
-import com.intermarche.moninter.ui.shared.views.ImageOption.Companion
 import com.intermarche.moninter.ui.shared.views.loadUrl
 
 
@@ -23,11 +23,17 @@ fun tintRes(view: ImageView, @ColorRes tintRes: Int) {
     view.imageTintList = ContextCompat.getColorStateList(view.context, tintRes)
 }
 
+@BindingAdapter("imageVisibility")
+fun setImageViewVisibility(imageView: ImageView, isVisible: Boolean) {
+    imageView.visibility = if (isVisible) View.VISIBLE else View.GONE
+}
+
 @BindingAdapter("imageUrl", "placeholder", "onError", "placeholderRes", "onErrorRes", requireAll = false)
 fun loadImage(imageView: ImageView, url: String?, placeholder: Drawable?, onError: Drawable?, placeholderRes: Int?, onErrorRes: Int?) {
     val options = mutableListOf<ImageOption>()
 
-    placeholder?.let { options.add(ImageOption.placeholder(it)) } ?: placeholderRes?.let { options.add(ImageOption.placeholder(it)) }
+    placeholder?.let { options.add(ImageOption.placeholder(it)) }
+            ?: placeholderRes?.let { options.add(ImageOption.placeholder(it)) }
 
     onError?.let { options.add(ImageOption.error(it)) } ?: onErrorRes?.let { options.add(ImageOption.error(it)) }
 

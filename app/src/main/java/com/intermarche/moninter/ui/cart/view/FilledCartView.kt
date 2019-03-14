@@ -11,7 +11,12 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.ui.cart.BenefitItemView
+import com.intermarche.moninter.ui.cart.BenefitItemView.BenefitType.CARD_BENEFIT
+import com.intermarche.moninter.ui.cart.BenefitItemView.BenefitType.COLLECTOR
+import com.intermarche.moninter.ui.cart.BenefitItemView.BenefitType.DISCOUNT
 import com.intermarche.moninter.ui.cart.ShoppingCartAnimationsViewModel
+import com.intermarche.moninter.ui.cart.ShoppingCartBenefitsViewModel
 import com.intermarche.moninter.ui.cart.UiCart
 import com.intermarche.moninter.ui.cart.UiCartBenefits
 import com.intermarche.moninter.ui.cart.UiCartItem
@@ -25,12 +30,8 @@ import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate.Item
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
 import com.intermarche.moninter.ui.utils.SwipeDismissCallbacks
-import com.intermarche.moninter.utils.drawableLeft
-import com.intermarche.moninter.utils.getColorCompat
-import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.show
-import com.intermarche.moninter.utils.tint
 import com.intermarche.moninter.utils.unsafeLazy
 
 class FilledCartView(private val view: RecyclerView,
@@ -48,24 +49,24 @@ class FilledCartView(private val view: RecyclerView,
             override fun onDeleteClick(item: ShoppingCart.Item) = deleteItem(item)
             override fun onReplaceClick(item: ShoppingCart.Item) = replaceItem(item)
         }
-        ArrayAdapter<Item>(MixedDelegate(
-                Binder<Item, UiCartItem>(R.id.type_shopping_cart_item,
-                                         R.layout.shopping_cart_list_item,
-                                         { view -> CartItemView(view, itemViewCallbacks) }),
-                Binder<Item, Header>(R.id.type_shopping_cart_header,
-                                     R.layout.shopping_cart_list_header,
-                                     ::HeaderView),
-                Binder<Item, UiCartBenefits>(R.id.type_shopping_cart_benefits,
-                                             R.layout.shopping_cart_list_benefits,
-                                             { view -> BenefitsView(view, showLoyaltyDialog) }),
-                Binder<Item, UiSubstitution>(R.id.type_shopping_cart_substitution,
-                                             R.layout.shopping_cart_list_substitution,
-                                             { view -> SubstitutionView(view, onSubstitutionClicked) }),
+        ArrayAdapter(MixedDelegate(
+                Binder(R.id.type_shopping_cart_item,
+                       R.layout.shopping_cart_list_item
+                ) { view -> CartItemView(view, itemViewCallbacks) },
+                Binder(R.id.type_shopping_cart_header,
+                       R.layout.shopping_cart_list_header,
+                       ::HeaderView),
+                Binder(R.id.type_shopping_cart_substitution,
+                       R.layout.shopping_cart_list_substitution
+                ) { view -> SubstitutionView(view, onSubstitutionClicked) },
+                Binder<Item, DatabindingMixedDelegateItem>(
+                        R.layout.shopping_cart_benefits_recycler_layout,
+                        R.layout.shopping_cart_benefits_recycler_layout
+                ) { view -> DatabindingViewHolderDelegate(view) },
                 Binder<Item, DatabindingMixedDelegateItem>(
                         R.layout.shopping_cart_animations,
-                        R.layout.shopping_cart_animations,
-                        { view -> DatabindingViewHolderDelegate(view) }
-                )
+                        R.layout.shopping_cart_animations
+                ) { view -> DatabindingViewHolderDelegate(view) }
         )).also { view.adapter = it }
     }
 
@@ -145,7 +146,10 @@ internal fun processList(shoppingCart: UiCart,
         }
 
         // Benefit
-        uiBenefit?.let { result.add(it) }
+        uiBenefit?.let {
+            val globalBenefitsList = generateGlobalBenefitsList(it, context)
+            result.add(DatabindingMixedDelegateItem(ShoppingCartBenefitsViewModel(globalBenefitsList)))
+        }
 
         // Substitution
         shoppingCart.uiSubstitution?.let { result.add(it) }
@@ -173,6 +177,21 @@ internal fun processList(shoppingCart: UiCart,
         }
         return result
     }
+}
+
+fun generateGlobalBenefitsList(uiCartBenefits: UiCartBenefits, context: Context): List<BenefitItemView> {
+    val benefitsList: MutableList<BenefitItemView> = mutableListOf()
+    benefitsList.add(BenefitItemView(CARD_BENEFIT, uiCartBenefits.totalLoyaltyCardBenefit,
+                                     context.getString(R.string.shopping_cart_benefit_loyalty_text),
+                                     R.drawable.ic_cart_loyalty,
+                                     isCardEnabled = uiCartBenefits.userHasLoyaltyCard))
+    benefitsList.add(BenefitItemView(DISCOUNT, uiCartBenefits.totalDiscount,
+                                     context.getString(R.string.shopping_cart_benefit_discount_text),
+                                     R.drawable.ic_cart_wallet))
+    uiCartBenefits.collectors.map {
+        benefitsList.add(BenefitItemView(COLLECTOR, it.collectorNumber.toString(), it.collectorLibelle, collectorPictoUrl = it.collectorPictoUrl))
+    }
+    return benefitsList
 }
 
 private class DiffUtilCallback(private val oldItems: List<Item>,
@@ -223,55 +242,6 @@ class SubstitutionView(override val view: View,
         }
     }
 
-}
-
-/* ***************** */
-/*      Benefits     */
-/* ***************** */
-
-class BenefitsView(override val view: View,
-                   showLoyaltyDialog: () -> Unit) : ViewHolderDelegate<UiCartBenefits> {
-
-    private val loyaltyCardView = view.findViewById<View>(R.id.cart_benefit_loyalty_card) // .apply { setOnClickListener { showLoyaltyDialog() } }  TODO later
-    private val priceLoyaltyCardView = loyaltyCardView.findViewById<TextView>(R.id.cart_benefit_loyalty_card_price)
-    private val discountView = view.findViewById<View>(R.id.cart_benefit_discount).apply { isEnabled = false }
-    private val priceDiscountView = discountView.findViewById<TextView>(R.id.cart_benefit_discount_price)
-    private val spacerView = view.findViewById<View>(R.id.cart_benefit_spacer)
-
-    override fun bindItem(item: UiCartBenefits) {
-        item.totalLoyaltyCardBenefit?.let {
-            priceLoyaltyCardView.text = it
-            loyaltyCardView.show()
-        } ?: loyaltyCardView.go()
-
-        item.totalDiscount?.let {
-            priceDiscountView.text = it
-            discountView.show()
-        } ?: discountView.go()
-
-        if (item.userHasLoyaltyCard) {
-            loyaltyCardView.apply {
-                isEnabled = false
-                // isClickable = false  TODO later
-            }
-            priceLoyaltyCardView.apply {
-                drawableLeft = drawableLeft?.tint(context.getColorCompat(R.color.shopping_cart_benefit_loyalty))
-                // setDrawableRight(null)  TODO later
-            }
-        } else {
-            loyaltyCardView.apply {
-                isEnabled = true
-                // isClickable = true  TODO later
-            }
-
-            priceLoyaltyCardView.apply {
-                drawableLeft = drawableLeft?.tint(context.getColorCompat(R.color.grey_shade))
-                // setDrawableRight(R.drawable.ic_info_loyalty)  TODO later
-            }
-        }
-
-        spacerView.apply { if (item.totalLoyaltyCardBenefit == null || item.totalDiscount == null) go() else show() }
-    }
 }
 
 

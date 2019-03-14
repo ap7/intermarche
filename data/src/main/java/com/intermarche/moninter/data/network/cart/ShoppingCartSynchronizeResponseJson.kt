@@ -26,6 +26,13 @@ class ShoppingCartSynchronizeResponseJson {
                 @SerializedName("montantTotalBRI") val totalDiscount: Double,
                 @SerializedName("statutCalculBRI") val totalDiscountStatus: String,
                 @SerializedName("montantTotalFID") val totalLoyaltyCardBenefit: Double,
-                @SerializedName("statutCalculFID") val totalLoyaltyCardBenefitStatus: String)
+                @SerializedName("statutCalculFID") val totalLoyaltyCardBenefitStatus: String,
+                @SerializedName("collectors") val collectors: List<CollectorJson>)
+
+        data class CollectorJson(
+                @SerializedName("idCollector") val collectorId: Int,
+                @SerializedName("libelleVignette") val libelleCollector: String,
+                @SerializedName("nbVignette") val vignetteNumber: Int,
+                @SerializedName("pictoCollector") val vignettePicto: String?)
     }
 }

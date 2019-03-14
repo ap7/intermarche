@@ -104,10 +104,10 @@ class Data {
                                                            metadata = null,
                                                            filters = listOf(ProductSearchFilterJson(id = 10, type = 1, name = "Marque Repère", productCount = 1)))
 
-        val gallery = ShopGalleryJson(id = "HOME", title = "title", text = "text", imageUrl = "imageURL",
+        val gallery = ShopGalleryJson(id = "14422", title = "title", text = "text", imageUrl = "imageURL",
                                       shops = listOf(benefits, newProducts))
 
-        val promoGallery = ShopGalleryJson(id = "PROMOTIONS", title = "title", text = "text", imageUrl = "imageURL",
+        val promoGallery = ShopGalleryJson(id = "14421", title = "title", text = "text", imageUrl = "imageURL",
                                            shops = listOf(benefits))
 
         val galleries = ShopGaleriesJson(listOf(promoGallery, gallery))
@@ -180,11 +180,11 @@ class Data {
                                       listOf(product),
                                       listOf(Filter(id = 10, type = BRAND, name = "Marque Repère", productCount = 1)))
 
-        val gallery = Gallery(id = "HOME", title = "title", text = "text", imageUrl = "imageURL",
+        val gallery = Gallery(id = "14422", title = "title", text = "text", imageUrl = "imageURL",
                               shops = listOf(benefits, newProducts))
 
 
-        val promoGallery = Gallery(id = "PROMOTIONS", title = "title", text = "text", imageUrl = "imageURL",
+        val promoGallery = Gallery(id = "14421", title = "title", text = "text", imageUrl = "imageURL",
                                    shops = listOf(benefits))
 
         val galleries = HomeGalleries(

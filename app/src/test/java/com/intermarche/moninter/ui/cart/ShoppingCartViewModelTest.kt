@@ -36,6 +36,7 @@ import com.intermarche.moninter.ui.product.Data
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.check
+import com.intermarche.moninter.utils.empty
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
@@ -370,6 +371,7 @@ class ShoppingCartViewModelTest {
         shoppingCart.setupWith(product1, product2, product3)
         given(shoppingCart.totalPrice).willReturn(22.29)
         given(shoppingCart.countUnique).willReturn(3)
+        given(shoppingCart.lastValorisation).willReturn(BehaviorSubject.createDefault(empty()))
 
         val expectedUiCart = UiCart(price = "22,29 €",
                                     itemCount = "3 produits",
@@ -402,6 +404,7 @@ class ShoppingCartViewModelTest {
         val product3 = productData.product.copy(ean13 = "product3", isSubstitutable = true)
 
         shoppingCart.setupWith(product1, product2, product3)
+        given(shoppingCart.lastValorisation).willReturn(BehaviorSubject.createDefault(empty()))
 
         // When
         viewModel.observeShoppingCart().test()
@@ -426,6 +429,7 @@ class ShoppingCartViewModelTest {
         val product3 = productData.product.copy(ean13 = "product3", isSubstitutable = true)
 
         shoppingCart.setupWith(product1, product2, product3)
+        given(shoppingCart.lastValorisation).willReturn(BehaviorSubject.createDefault(empty()))
 
         // When
         viewModel.observeShoppingCart().test()
@@ -450,6 +454,7 @@ class ShoppingCartViewModelTest {
         val product3 = productData.product.copy(ean13 = "product3", isSubstitutable = false)
 
         shoppingCart.setupWith(product1, product2, product3)
+        given(shoppingCart.lastValorisation).willReturn(BehaviorSubject.createDefault(empty()))
 
         val uiCart = UiCart(price = "22,29 €",
                             itemCount = "3 produits",
@@ -477,11 +482,13 @@ class ShoppingCartViewModelTest {
                 .willReturn(BehaviorSubject.createDefault<List<ProductCategory>>(listOf()))
         given(userSession.isSignedIn()).willReturn(true)
 
+
         val product1 = productData.product.copy(ean13 = "product1", isSubstitutable = false)
         val product2 = productData.product.copy(ean13 = "product2", isSubstitutable = false)
         val product3 = productData.product.copy(ean13 = "product3", isSubstitutable = false)
 
         shoppingCart.setupWith(product1, product2, product3)
+        given(shoppingCart.lastValorisation).willReturn(BehaviorSubject.createDefault(empty()))
 
         val uiCart = UiCart(price = "22,29 €",
                             itemCount = "3 produits",

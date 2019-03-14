@@ -7,8 +7,12 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronized
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.computePrice
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.utils.Optional
+import com.intermarche.moninter.utils.empty
+import com.intermarche.moninter.utils.some
+import io.reactivex.Completable
 import io.reactivex.Observable
-import io.reactivex.Single
+import io.reactivex.subjects.BehaviorSubject
 import kotlinx.android.parcel.Parcelize
 
 /**
@@ -56,6 +60,8 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
 
     val cartId: String
         get() = shoppingCartRepository.cartId
+
+    val lastValorisation: BehaviorSubject<Optional<PreOrderStatus>> = BehaviorSubject.createDefault(empty())
 
     fun clear() {
         shoppingCartRepository.clearBasket()
@@ -108,19 +114,24 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
     }
 
     fun syncCart() {
-        syncer.notifyChange()
+        if (syncer.valorizationNeeded.value) syncForCheckout().subscribe()
+        else syncer.notifyChange()
     }
 
-    fun syncForCheckout(): Single<PreOrderStatus> {
+    fun updateValorizationNeed(needsValorization: Boolean) {
+        syncer.valorizationNeeded.onNext(needsValorization)
+    }
+
+    fun syncForCheckout(): Completable {
         return syncer.forceSyncNow(valorisationNeeded = true)
                 .map { syncedItems ->
                     if (syncedItems is FilledSynchronizedItems) {
                         val filteredItems = syncedItems.items.keepRelevant(includeNoStock = true)
-                        PreOrderStatus(filteredItems, syncedItems.totalLoyaltyCardBenefit, syncedItems.totalDiscount, syncedItems.animations)
+                        lastValorisation.onNext(some(PreOrderStatus(filteredItems, syncedItems.totalLoyaltyCardBenefit, syncedItems.totalDiscount, syncedItems.animations)))
                     } else {
                         throw EmptyShoppingCartException()
                     }
-                }
+                }.toCompletable()
     }
 
 

@@ -71,7 +71,6 @@
                 android:maxLines="2"
                 visible="@{!model.text.empty}"
                 android:text="@{model.text}"
-
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@+id/gallery_item_image"
                 app:layout_constraintTop_toBottomOf="@+id/gallery_item_title"

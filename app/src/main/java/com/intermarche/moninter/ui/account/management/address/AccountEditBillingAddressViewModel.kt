@@ -74,11 +74,12 @@ class AccountEditBillingAddressViewModel(countries: List<Country>,
                            })
         mainAddress.addOnPropertyChangedCallback(object : OnPropertyChangedCallback() {
             override fun onPropertyChanged(sender: Observable?, propertyId: Int) {
-                newAutoCompleteQuery(mainAddress.get().trim())
+                newAutoCompleteQuery(mainAddress.get())
             }
         })
         country.addOnPropertyChangedCallback(object : OnPropertyChangedCallback() {
             override fun onPropertyChanged(sender: Observable?, propertyId: Int) {
+                countryFilterCode = country.get().code
             }
 
         })

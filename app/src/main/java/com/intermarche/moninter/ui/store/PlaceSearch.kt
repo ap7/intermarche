@@ -34,10 +34,10 @@ interface PlaceSearch {
     fun getPlaceById(id: String): Place?
     fun getCityZipCodeByLatLng(latLong: LatLon): Pair<String, String>?
 
-    fun autocompleteSingle(query: String, bounds: LatLonBounds): Single<List<AutocompletePrediction>> {
+    fun autocompleteSingle(query: String, bounds: LatLonBounds,filter: AutocompleteFilter?=null): Single<List<AutocompletePrediction>> {
         return Single.create { emitter ->
             try {
-                emitter.onSuccess(autocomplete(query, bounds))
+                emitter.onSuccess(autocomplete(query, bounds,filter))
             } catch (e: Exception) {
                 emitter.onError(e)
             }

@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import com.google.android.gms.location.places.AutocompleteFilter
+import com.google.android.gms.location.places.Place
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.LatLonBounds
 import com.intermarche.moninter.domain.utils.LocationSource
@@ -16,6 +17,8 @@ import io.reactivex.Maybe
 import io.reactivex.Observable
 import io.reactivex.Scheduler
 import io.reactivex.functions.BiFunction
+import java.util.Locale
+import kotlin.properties.Delegates
 
 open class PlacesViewModel(private val placeSearch: PlaceSearch, private val locationSource: LocationSource) : ViewModel() {
 
@@ -26,7 +29,21 @@ open class PlacesViewModel(private val placeSearch: PlaceSearch, private val loc
     val autocompleteQueryRelay = PublishRelay.create<String>()
     val geocodeQueryRelay = PublishRelay.create<PlaceQuery>()
     val errorsRelay = PublishRelay.create<Throwable>()
+    var countryAutoCompleteFilter: AutocompleteFilter? = null
 
+    var countryFilterCode by Delegates.observable("") { property, oldValue, newValue ->
+        Locale.getISOCountries()
+                .map {
+                    return@map Locale("", it)
+                }.filter {
+                    it.isO3Country.toUpperCase() == newValue.toUpperCase()
+                }
+                .map { locale ->
+                    locale.country?.let {
+                        countryAutoCompleteFilter = AutocompleteFilter.Builder().setTypeFilter(Place.TYPE_COUNTRY).setCountry(it).build()                    }
+
+                }
+    }
 
     fun observeLastKnownLocation(): Maybe<LatLon> {
         return locationSource.observeCurrentLocation()
@@ -44,7 +61,7 @@ open class PlacesViewModel(private val placeSearch: PlaceSearch, private val loc
                                         .defaultIfEmpty(DEFAULT_BOUNDARIES)
                                         .toObservable(),
                                 BiFunction<String, LatLonBounds, Pair<String, LatLonBounds>> { query, bounds -> query to bounds })
-                .switchMap { (text, bounds) -> placeSearch.autocompleteSingle(text, bounds).toObservable() }
+                .switchMap { (text, bounds) -> placeSearch.autocompleteSingle(text, bounds, countryAutoCompleteFilter).toObservable() }
     }
 
     fun observePlaceQuerysResutl(scheduler: Scheduler = ItmSchedulers.io()): Observable<PlaceQuery> {

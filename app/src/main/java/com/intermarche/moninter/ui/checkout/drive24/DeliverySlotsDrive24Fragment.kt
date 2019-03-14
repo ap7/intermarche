@@ -65,6 +65,8 @@ class DeliverySlotsDrive24Fragment : DeliverySlotsFragment(), PagerAware {
                                                                       onDeleteProductsClicked = { showCumbersomeDeletionDialog() })
 
             viewManager.showCumbersomeView()
+            tagManager.sendCumbersomeNotAvailableForDrive24()
+
         } else {
             viewManager.hideCumbersomeView()
         }

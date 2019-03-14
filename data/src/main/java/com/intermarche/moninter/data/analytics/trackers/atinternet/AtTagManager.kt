@@ -424,6 +424,15 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
             level2 = 4
     )
 
+
+    /**
+     * Ref #169
+     */
+    fun loyaltyHomeWhenUserIsPro() = screen(
+            name = "accueil_fid_pas_pour_les_pro",
+            level2 = 2
+    )
+
     /**
      * Ref #172
      */
@@ -603,6 +612,16 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
             chapter2 = ATPickupMode.DELIVERY.paramValue
     )
 
+    /**
+     * Ref#219
+     */
+    fun cumbersomeNotAvailableForDrive24() = screen(
+            name = "message_avertissement_encombrants",
+            level2 = 6,
+            chapter1 = "mon_creneau",
+            chapter2 = ATPickupMode.DRIVE24.paramValue
+    )
+
 
     /**
      * Ref#221
@@ -730,6 +749,162 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
             chapter2 = "offres_disponibles",
             level2 = 2
     )
+
+
+    /**
+     * Ref#128
+     */
+    fun hasOpenedDeleverySlots() = screen(
+            name = "creneaux_de_livraison",
+            level2 = 11
+    )
+
+    /**
+     * Ref#170
+     */
+    fun hasOpenedDeleveryOrWithdrawalSlots() = screen(
+            name = "creneaux_de_retrait_ou_livraison",
+            level2 = 11
+    )
+
+
+    /**
+     * Ref#178
+     */
+    fun favouriteProductsViewWhenUserNotConnected() = screen(
+            name = "mode_deconnecte",
+            level2 = 15,
+            chapter1 = "liste_mes_produits"
+    )
+
+
+    /**
+     * Ref#179
+     */
+    fun favouriteProductsViewWhenUserConnectedAndPdvWithoutEcommerce() = screen(
+            name = "magasin_sans_ecommerce",
+            level2 = 15,
+            chapter1 = "liste_mes_produits"
+    )
+
+    /**
+     * Ref#180
+     */
+    fun favouriteProductsViewWhenUserConnectedAndListEmpty() = screen(
+            name = "liste_vide",
+            level2 = 15,
+            chapter1 = "liste_mes_produits"
+    )
+
+
+    /**
+     * Ref#181
+     */
+    fun favouriteProductsViewWhenUserConnectedAndListNotEmpty() = screen(
+            name = "liste",
+            level2 = 15,
+            chapter1 = "liste_mes_produits"
+    )
+
+
+    /**
+     * Ref#232
+     */
+    fun secondViewCreateAccountParticular() = screen(
+            name = "identite_de_particulier_2",
+            level2 = 5
+    )
+
+
+    /**
+     * Ref#234
+     */
+    fun productDetailsOutOfAllPromotions() = screen(
+            name = "fiche_produit",
+            level2 = 12
+    )
+
+
+    /**
+     * Ref#239
+     */
+    fun productDetailsFromSearch() = screen(
+            name = "fiche_produit",
+            level2 = 10
+    )
+
+
+    /**
+     * Ref#244
+     */
+    fun productListOfFamilyInAllProduct() = screen(
+            name = "liste_produits",
+            level2 = 12,
+            chapter1 = "toutes_nos_promotions"
+    )
+
+
+    /**
+     * Ref#256
+     */
+    fun productDetailsFromProductsListInPromotion() = screen(
+            name = "fiche_produit",
+            level2 = 12,
+            chapter1 = "toutes_nos_promotions"
+    )
+
+
+    /**
+     * Ref#274
+     */
+    fun productDetailsFromProductsListOfStore(idPDV: String) = screen(
+            name = "fiche_produit",
+            level2 = 4,
+            chapter1 = "selections_produits",
+            chapter2 = idPDV
+    )
+
+
+    /**
+     * Ref#61
+     */
+    fun storeSelector() = screen(
+            name = "store_selector_resultats_recherche",
+            level2 = 11,
+            chapter1 = "store_selector"
+    )
+
+
+    /**
+     * Ref#64
+     */
+    fun FilterStoreSelector() = screen(
+            name = "filtres_magasins",
+            level2 = 11,
+            chapter1 = "store_selector"
+    )
+
+
+    /**
+     * Ref#131
+     */
+    fun storeSelectorWithoutSearch() = screen(
+            name = "store_selector",
+            level2 = 11,
+            chapter1 = "store_selector"
+    )
+
+
+    /**
+     * Ref#262
+     */
+    fun listProductsOfStore(idPDV: String) = screen(
+            name = "liste_produits",
+            level2 = 4,
+            chapter1 = "selections_produits",
+            chapter2 = idPDV
+    )
+
 
     /**
      * Adjust

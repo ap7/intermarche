@@ -128,7 +128,6 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
             }
         }
         setupBenefitsCart()
-
     }
 
     private fun setupBenefitsCart() {

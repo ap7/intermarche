@@ -4,10 +4,11 @@ import android.content.Context
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
+import android.view.Menu
+import android.view.MenuItem
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.string
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
@@ -141,4 +142,43 @@ class CartItemCommentActivity : BaseActivity(R.layout.activity_cart_item_comment
         validate.isEnabled = enable
         validate.alpha = if (enable) 1f else 0.5f
     }
+
+    /* ******************* */
+    /*        Menu         */
+    /* ******************* */
+
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        menuInflater.inflate(R.menu.comment_item_menu, menu)
+        return super.onCreateOptionsMenu(menu)
+    }
+
+    override fun onPrepareOptionsMenu(menu: Menu): Boolean {
+        menu.findItem(R.id.empty_comment)?.isVisible = isModificationMode
+        return super.onPrepareOptionsMenu(menu)
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem) = when (item.itemId) {
+        R.id.empty_comment -> {
+
+            showAlertDialog {
+                setTitle(getString(R.string.dialog_modification_title))
+                setMessage(getString(R.string.dialog_modification_message))
+                setCancelable(true)
+                setNegativeButton(getString(R.string.no)) { dialog, _ ->
+                    dialog.dismiss()
+                    finish()
+                }
+                setPositiveButton(getString(R.string.yes)) { dialogInterface, _ ->
+                    dialogInterface.dismiss()
+                    commentField.text.clear()
+                    launchAddOrUpdateComment()
+                }
+            }
+
+            true
+        }
+        else -> super.onOptionsItemSelected(item)
+    }
+
+
 }

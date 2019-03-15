@@ -6,6 +6,7 @@ import androidx.databinding.ObservableField
 import androidx.annotation.VisibleForTesting
 import androidx.databinding.Observable
 import androidx.databinding.Observable.OnPropertyChangedCallback
+import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.BillingAddress

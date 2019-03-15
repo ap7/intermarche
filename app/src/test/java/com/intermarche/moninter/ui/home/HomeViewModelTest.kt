@@ -371,12 +371,12 @@ class HomeViewModelTest {
         given(storesManager.observeStoreStatus()).willReturn(storeStatusSubject)
         val shopAnimation = ShopAnimation(
                 title = "title",
-                text = "fullText",
+                text = "text",
                 footerText = "footer",
                 order = 1,
                 images = listOf(ShopAnimationImage(url = "urlBackground", type = BACKGROUND),
                                 ShopAnimationImage(url = "urlForeground", type = FOREGROUND)),
-                actions = listOf(ShopAnimationAction(type = URL, text = "fullText du lien", value = "URL CTA")))
+                actions = listOf(ShopAnimationAction(type = URL, text = "text du lien", value = "URL CTA")))
         val animations = listOf(shopAnimation)
         given(shopAnimationsRepository.getHomeShopAnimations(eq(store.id), any())).willReturn(Single.just(animations))
 
@@ -416,12 +416,12 @@ class HomeViewModelTest {
         given(storesManager.observeStoreStatus()).willReturn(storeStatusSubject)
         val shopAnimation = ShopAnimation(
                 title = "title",
-                text = "fullText",
+                text = "text",
                 footerText = "footer",
                 order = 1,
                 images = listOf(ShopAnimationImage(url = "urlBackground", type = BACKGROUND),
                                 ShopAnimationImage(url = "urlForeground", type = FOREGROUND)),
-                actions = listOf(ShopAnimationAction(type = URL, text = "fullText du lien", value = "URL CTA")))
+                actions = listOf(ShopAnimationAction(type = URL, text = "text du lien", value = "URL CTA")))
         val animations = listOf(shopAnimation)
         given(shopAnimationsRepository.getHomeShopAnimations(eq(store.id), any())).willReturn(Single.just(animations))
 

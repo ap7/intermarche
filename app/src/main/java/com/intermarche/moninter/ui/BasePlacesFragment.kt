@@ -26,7 +26,7 @@ import timber.log.Timber
 import java.util.Locale
 
 abstract class BasePlacesFragment : Fragment(), OnConnectionFailedListener {
-    override fun onConnectionFailed(p0: ConnectionResult) {
+    override fun onConnectionFailed(connectionResult: ConnectionResult) {
 
     }
 
@@ -60,7 +60,6 @@ abstract class BasePlacesFragment : Fragment(), OnConnectionFailedListener {
         super.onActivityCreated(savedInstanceState)
         val autoCompleteAddress = getAutoCompleteAddress()
         autoCompleteAddress?.setAdapter(placesAutoCompleteAdapter)
-        autoCompleteAddress?.setAdapter(placesAutoCompleteAdapter)
         autoCompleteAddress?.addTextChangedListener(object : TextWatcher {
 
             override fun afterTextChanged(s: Editable?) {
@@ -84,7 +83,7 @@ abstract class BasePlacesFragment : Fragment(), OnConnectionFailedListener {
             placesAutoCompleteAdapter.getItem(position)?.let { textAddress ->
                 placesQueryList[textAddress]?.let {
                     addressSearchViewModel.newPlaceQuery(it)
-                     autoCompleteAddress.setText(it.primaryText)
+                    autoCompleteAddress.setText(it.primaryText)
                     updateFromViewModelWithPrimaryAddress(it.primaryText)
 
                 }
@@ -119,11 +118,12 @@ abstract class BasePlacesFragment : Fragment(), OnConnectionFailedListener {
         }
 
     }
-    abstract fun updateFromViewModelWithPrimaryAddress (secondAddress:String)
+
+    abstract fun updateFromViewModelWithPrimaryAddress(secondAddress: String)
 
     override fun onDestroy() {
-        super.onDestroy()
         compositeDisposable.clear()
+        super.onDestroy()
     }
 }
 

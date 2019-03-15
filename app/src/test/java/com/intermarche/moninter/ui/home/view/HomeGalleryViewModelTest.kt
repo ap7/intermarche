@@ -126,7 +126,7 @@ class HomeGalleryViewModelTest {
 
     )
 
-    fun toGallery(id: String, shops: List<HomeShop> = emptyList()) = Gallery(id = id, title = "title", text = "fullText", imageUrl = "imageURL",
+    fun toGallery(id: String, shops: List<HomeShop> = emptyList()) = Gallery(id = id, title = "title", text = "text", imageUrl = "imageURL",
                                                                              shops = shops)
 
     fun toHomeShop() = HomeShop(shopId = "PROMOTIONS",

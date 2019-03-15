@@ -227,7 +227,7 @@ fun Context.shareText(text: String, shareTitle: String) {
     Intent()
             .apply {
                 action = Intent.ACTION_SEND
-                type = "fullText/plain"
+                type = "text/plain"
                 putExtra(Intent.EXTRA_TEXT, text)
             }.run {
                 startActivity(Intent.createChooser(this, shareTitle))

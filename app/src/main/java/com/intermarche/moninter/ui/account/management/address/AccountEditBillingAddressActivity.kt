@@ -39,7 +39,7 @@ import javax.inject.Inject
  * Edit user's billing address.
  */
 class AccountEditBillingAddressActivity : BaseActivity(R.layout.account_address_billing_edit_activity), OnConnectionFailedListener {
-    override fun onConnectionFailed(p0: ConnectionResult) {
+    override fun onConnectionFailed(connectionResult: ConnectionResult) {
 
     }
 

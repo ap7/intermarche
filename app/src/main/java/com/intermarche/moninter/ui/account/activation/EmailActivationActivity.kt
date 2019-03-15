@@ -173,9 +173,11 @@ class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity)
                 body.text = getString(R.string.signup_success_body, email)
                 step = FirstStep
             } else {
-                it.data?.lastPathSegment?.let { intentToken ->
-                    token = intentToken
-                    step = SecondStep
+                it.data?.let { uri ->
+                    uri.lastPathSegment?.let { intentToken ->
+                        token = intentToken
+                        step = SecondStep
+                    }
                 }
             }
         }

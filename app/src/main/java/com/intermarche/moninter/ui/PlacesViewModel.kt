@@ -29,7 +29,7 @@ open class PlacesViewModel(private val placeSearch: PlaceSearch, private val loc
     val autocompleteQueryRelay = PublishRelay.create<String>()
     val geocodeQueryRelay = PublishRelay.create<PlaceQuery>()
     val errorsRelay = PublishRelay.create<Throwable>()
-    var countryAutoCompleteFilter: AutocompleteFilter? = null
+    var countryAutoCompleteFilter: AutocompleteFilter? = AutocompleteFilter.Builder().setTypeFilter(Place.TYPE_COUNTRY).setCountry("FR").build()
 
     var countryFilterCode by Delegates.observable("") { property, oldValue, newValue ->
         Locale.getISOCountries()
@@ -40,7 +40,8 @@ open class PlacesViewModel(private val placeSearch: PlaceSearch, private val loc
                 }
                 .map { locale ->
                     locale.country?.let {
-                        countryAutoCompleteFilter = AutocompleteFilter.Builder().setTypeFilter(Place.TYPE_COUNTRY).setCountry(it).build()                    }
+                        countryAutoCompleteFilter = AutocompleteFilter.Builder().setTypeFilter(Place.TYPE_COUNTRY).setCountry(it).build()
+                    }
 
                 }
     }
@@ -64,13 +65,25 @@ open class PlacesViewModel(private val placeSearch: PlaceSearch, private val loc
                 .switchMap { (text, bounds) -> placeSearch.autocompleteSingle(text, bounds, countryAutoCompleteFilter).toObservable() }
     }
 
+    fun observeAutoCompletePlaceResultRestrictedByCity(scheduler: Scheduler = ItmSchedulers.io(), latLonBounds: LatLonBounds): Observable<List<AutocompletePrediction>> {
+        return autocompleteQueryRelay
+                .observeOn(scheduler)
+                .filter {
+                    Log.e("PlaceResult", it)
+                    it.isNotEmpty()
+                }
+                .switchMap {
+                    placeSearch.autocompleteSingle(it, latLonBounds, countryAutoCompleteFilter).toObservable()
+                }
+    }
+
     fun observePlaceQuerysResutl(scheduler: Scheduler = ItmSchedulers.io()): Observable<PlaceQuery> {
         return observeAutoCompletePlaceResult(scheduler)
                 .flatMap {
                     Observable.fromIterable(it)
                 }
                 .map {
-                    PlaceQuery(it.placeId, it.fullText.toString())
+                    PlaceQuery(it.placeId, it.fullText.toString(), it.primaryText.toString())
                 }
                 .distinct()
     }

@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.account.management.address
 
 import android.R.layout
 import android.content.Context
-import android.location.Geocoder
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -11,30 +10,19 @@ import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
-import com.google.android.gms.common.ConnectionResult
-import com.google.android.gms.common.api.GoogleApiClient.Builder
-import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListener
-import com.google.android.gms.location.LocationServices
-import com.google.android.gms.location.places.Places
+import androidx.lifecycle.ViewModelProviders
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountAddressEditMainFragmentBinding
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressViewModel.Listener
-import com.intermarche.moninter.ui.store.AndroidLocationProvider
-import com.intermarche.moninter.ui.store.AndroidLocationSource
-import com.intermarche.moninter.ui.store.GooglePlaceSearch
 import com.intermarche.moninter.ui.store.SearchLayoutManager.PlaceQuery
-import com.intermarche.moninter.ui.utils.requiredArguments
-import com.intermarche.moninter.utils.getActivityViewModel
-import com.intermarche.moninter.utils.injector
+import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.disposables.Disposable
 import io.reactivex.rxkotlin.plusAssign
-import kotlinx.android.synthetic.main.account_address_billing_edit_activity.*
 import kotlinx.android.synthetic.main.account_address_edit_main_fragment.view.*
 import timber.log.Timber
-import java.util.Locale
-import javax.inject.Inject
 
 class AccountEditShippingAddressMainFragment : Fragment(), Listener {
 
@@ -70,7 +58,6 @@ class AccountEditShippingAddressMainFragment : Fragment(), Listener {
      * *********************************************/
 
     lateinit var bindings: AccountAddressEditMainFragmentBinding
-    @Inject lateinit var vmFactory: EditShippingAddressAssets
     private val autoCompleteAddressAdapter by lazy {
         ArrayAdapter<String>(requireContext(), layout.simple_dropdown_item_1line)
     }
@@ -91,46 +78,69 @@ class AccountEditShippingAddressMainFragment : Fragment(), Listener {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        val placeSearch = GooglePlaceSearch(Places.GeoDataApi,
-                                            Builder(requireContext())
-                                                    .addApi(Places.GEO_DATA_API)
-                                                    .enableAutoManage(requireActivity(), requireActivity() as OnConnectionFailedListener)
-                                                    .build(),
-                                            Geocoder(requireContext(), Locale.getDefault()))
-        val locationSource = AndroidLocationSource(requireContext(),
-                                                   AndroidLocationProvider(LocationServices.getFusedLocationProviderClient(requireActivity())))
-        injector.appComponent().inject(this)
+        viewModel = ViewModelProviders.of(requireActivity()).get(AccountEditShippingAddressViewModel::class.java)
+        bindings.model = viewModel
 
-        // Depending on the situation, this viewModel may be shared with another fragment inside the same activity
-        // => that's why getActivityViewModel()
-        requiredArguments {
-            viewModel = AccountEditShippingAddressViewModelPlacesFactory(vmFactory, getParcelable(ARG_INITIAL_ADDRESS), getBoolean(ARG_FORCE_FAVORITE, false), getBoolean(ARG_RESTRICT_TO_STORE, false), placeSearch, locationSource).supply()
-            bindings.model = viewModel
-        }
         view.auto_complete_shipping.setAdapter(autoCompleteAddressAdapter)
         view.auto_complete_shipping.setOnItemClickListener { parent, view, position, id ->
             autoCompleteAddressAdapter.getItem(position)?.let { textAddress ->
                 placesQueryList[textAddress]?.let {
                     viewModel.newPlaceQuery(it)
+                    viewModel.setSecondAddressText(it.primaryText)
                 }
             }
         }
+        if (viewModel.restrictToStore) {
+            compositeDisposable += viewModel.cityBounds
+                    .observeOn(ItmSchedulers.mainThread())
+                    .subscribe({
+                                   compositeDisposable += viewModel.observeAutoCompletePlaceResultRestrictedByCity(latLonBounds = it)
+                                           .observeOn(ItmSchedulers.mainThread())
+                                           .flatMap {
+                                               Observable.fromIterable(it)
+                                           }
+                                           .map {
+                                               PlaceQuery(it.placeId, it.fullText.toString())
+                                           }
+                                           .distinct()
+                                           .doOnSubscribe {
+                                               autoCompleteAddressAdapter.clear()
+                                               placesQueryList.clear()
+                                           }
+                                           .subscribe({
+                                                          placesQueryList[it.fullText] = it
+                                                          autoCompleteAddressAdapter.add(it.fullText)
+                                                          Log.e("placeQuery", it.toString())
+                                                          autoCompleteAddressAdapter.notifyDataSetChanged()
+                                                      }, {
+                                                          Timber.e(it.toString())
+                                                      })
+                               }, {
+                                   compositeDisposable += notRestrictedStoreAutoComplete()
+                               })
+        } else {
+            compositeDisposable += notRestrictedStoreAutoComplete()
 
-        compositeDisposable += viewModel.observePlaceQuerysResutl()
+        }
+
+
+    }
+
+    private fun notRestrictedStoreAutoComplete(): Disposable {
+        return viewModel.observePlaceQuerysResutl()
                 .observeOn(ItmSchedulers.mainThread())
                 .doOnSubscribe {
                     autoCompleteAddressAdapter.clear()
                     placesQueryList.clear()
                 }
                 .subscribe({
-                               placesQueryList[it.text] = it
-                               autoCompleteAddressAdapter.add(it.text)
+                               placesQueryList[it.fullText] = it
+                               autoCompleteAddressAdapter.add(it.fullText)
                                Log.e("placeQuery", it.toString())
                                autoCompleteAddressAdapter.notifyDataSetChanged()
                            }, {
                                Timber.e(it.toString())
                            })
-
     }
 
     override fun onResume() {

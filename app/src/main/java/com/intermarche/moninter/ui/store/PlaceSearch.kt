@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.store
 
 import android.location.Address
 import android.location.Geocoder
+import android.util.Log
 import com.google.android.gms.common.api.GoogleApiClient
 import com.google.android.gms.location.places.AutocompleteFilter
 import com.google.android.gms.location.places.AutocompletePrediction
@@ -16,6 +17,10 @@ import io.reactivex.Observable
 import io.reactivex.Single
 import timber.log.Timber
 import java.io.IOException
+import com.google.android.gms.maps.model.LatLngBounds
+import com.google.maps.android.SphericalUtil
+import com.google.android.gms.maps.model.LatLng
+
 
 interface PlaceSearch {
 
@@ -33,12 +38,12 @@ interface PlaceSearch {
     fun getPlaceAddressById(id: String): PlaceSearch.Address
     fun getPlaceById(id: String): Place?
     fun getCityZipCodeByLatLng(latLong: LatLon): Pair<String, String>?
-
-    fun autocompleteSingle(query: String, bounds: LatLonBounds,filter: AutocompleteFilter?=null): Single<List<AutocompletePrediction>> {
+    fun getCityBounds(city: String): LatLonBounds?
+    fun autocompleteSingle(query: String, bounds: LatLonBounds, filter: AutocompleteFilter? = null): Single<List<AutocompletePrediction>> {
         return Single.create { emitter ->
             try {
-                emitter.onSuccess(autocomplete(query, bounds,filter))
-            } catch (e: Exception) {
+                emitter.onSuccess(autocomplete(query, bounds, filter))
+            } catch (e: Throwable) {
                 emitter.onError(e)
             }
         }
@@ -131,25 +136,50 @@ class GooglePlaceSearch(private val geoDataApi: GeoDataApi,
             "" to ""
         }
     }
-}
+
+    fun toBounds(center: LatLng?, radiusInMeters: Double): LatLonBounds? {
+        return if (center == null) {
+            null
+        } else {
+            val distanceFromCenterToCorner = radiusInMeters * Math.sqrt(2.0)
+            val southwestCorner = SphericalUtil.computeOffset(center, distanceFromCenterToCorner, 225.0)
+            val northeastCorner = SphericalUtil.computeOffset(center, distanceFromCenterToCorner, 45.0)
+            LatLngBounds(southwestCorner, northeastCorner).toLatLonBounds()
+        }
+
+    }
+
+    override fun getCityBounds(city: String): LatLonBounds? {
+
+        return geocoder.getFromLocationName(city, 1)
+                .map {
+                    Log.e("bounds", it.toString())
+                    toBounds(
+                            LatLng(it.latitude, it.longitude), radiusInMeters = 5000.0
+                    )
+                }.first()
 
 
-private fun <R> AutocompletePredictionBuffer.use(block: (AutocompletePredictionBuffer) -> R): R {
-    return let { block(it).apply { release() } }
-}
+    }
 
-private fun AutocompletePrediction.toAutoCompletePrediction() = PlaceSearch.AutocompletePrediction(placeId!!,
-                                                                                                   getFullText(null),
-                                                                                                   getPrimaryText(null),
-                                                                                                   getSecondaryText(null))
 
-private fun <R> PlaceBuffer.use(block: (PlaceBuffer) -> R): R {
-    return let { block(it).apply { release() } }
-}
+    private fun <R> AutocompletePredictionBuffer.use(block: (AutocompletePredictionBuffer) -> R): R {
+        return let { block(it).apply { release() } }
+    }
 
-private fun Address.toAddress(): PlaceSearch.Address {
-    val address = (0..maxAddressLineIndex).fold(arrayListOf<String>()) { sb, index ->
-        sb.apply { getAddressLine(index)?.let { if (it.isNotEmpty()) add(it) } }
-    }.joinToString(", ")
-    return PlaceSearch.Address(address, LatLon(latitude, longitude))
+    private fun AutocompletePrediction.toAutoCompletePrediction() = PlaceSearch.AutocompletePrediction(placeId!!,
+                                                                                                       getFullText(null),
+                                                                                                       getPrimaryText(null),
+                                                                                                       getSecondaryText(null))
+
+    private fun <R> PlaceBuffer.use(block: (PlaceBuffer) -> R): R {
+        return let { block(it).apply { release() } }
+    }
+
+    private fun Address.toAddress(): PlaceSearch.Address {
+        val address = (0..maxAddressLineIndex).fold(arrayListOf<String>()) { sb, index ->
+            sb.apply { getAddressLine(index)?.let { if (it.isNotEmpty()) add(it) } }
+        }.joinToString(", ")
+        return PlaceSearch.Address(address, LatLon(latitude, longitude))
+    }
 }

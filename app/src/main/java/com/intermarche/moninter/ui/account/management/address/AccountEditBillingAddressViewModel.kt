@@ -61,19 +61,23 @@ class AccountEditBillingAddressViewModel(countries: List<Country>,
     val mainAddress = ObservableString(initialAddress.address)
     val postBox = ObservableField<String>(initialAddress.sublocality)
     val zipCode = ObservableString(initialAddress.zipCode)
-
+    var getPlacesAutoComplete = true
 
     init {
         compositeDisposable += getFullAddressByLatLon()
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
-                                city.set(it.locality ?: "")
+                               city.set(it.locality ?: "")
                            }, {
                                Timber.e(it.toString())
                            })
         mainAddress.addOnPropertyChangedCallback(object : OnPropertyChangedCallback() {
             override fun onPropertyChanged(sender: Observable?, propertyId: Int) {
-                newAutoCompleteQuery(mainAddress.get())
+                if (!getPlacesAutoComplete) {
+                    getPlacesAutoComplete = true
+                } else {
+                    newAutoCompleteQuery(mainAddress.get())
+                }
             }
         })
         country.addOnPropertyChangedCallback(object : OnPropertyChangedCallback() {
@@ -82,6 +86,12 @@ class AccountEditBillingAddressViewModel(countries: List<Country>,
             }
 
         })
+    }
+
+    fun setSecondAddressText(secondeAddressText: String) {
+        getPlacesAutoComplete = false
+        mainAddress.set(secondeAddressText)
+
     }
 
     val isSubmitting = ObservableBoolean(false)

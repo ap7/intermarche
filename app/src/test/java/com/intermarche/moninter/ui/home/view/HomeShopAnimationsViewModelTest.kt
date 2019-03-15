@@ -25,7 +25,7 @@ class HomeShopAnimationsViewModelTest {
     @Test
     fun should_bind_horizontal_layout_when_1_animation() {
         //Given
-        val animation1 = shopAnimation(text = "My text animation")
+        val animation1 = shopAnimation(text = "My fullText animation")
         val animations = listOf(animation1)
         val layoutId = R.layout.home_shop_animations_item_horizontal
         //When
@@ -45,8 +45,8 @@ class HomeShopAnimationsViewModelTest {
     @Test
     fun should_bind_vertical_layout_when_2_animations() {
         //Given
-        val animation1 = shopAnimation(text = "My text animation")
-        val animation2 = shopAnimation(text = "My text animation 2 ")
+        val animation1 = shopAnimation(text = "My fullText animation")
+        val animation2 = shopAnimation(text = "My fullText animation 2 ")
         val animations = listOf(animation1, animation2)
         val layoutId = R.layout.home_shop_animations_item_vertical
         //When
@@ -70,9 +70,9 @@ class HomeShopAnimationsViewModelTest {
     @Test
     fun should_bind_vertical_layout_when_more_than_2_animations() {
         //Given
-        val animation1 = shopAnimation(text = "My text animation")
-        val animation2 = shopAnimation(text = "My text animation 2 ")
-        val animation3 = shopAnimation(text = "My text animation 2 ")
+        val animation1 = shopAnimation(text = "My fullText animation")
+        val animation2 = shopAnimation(text = "My fullText animation 2 ")
+        val animation3 = shopAnimation(text = "My fullText animation 2 ")
         val animations = listOf(animation1, animation2, animation3)
         val layoutId = R.layout.home_shop_animations_item_vertical
         //When
@@ -112,7 +112,7 @@ class HomeShopAnimationsViewModelTest {
         val urlBackground = "http://monimage.com"
         val urlForeground = "http://monimage.com"
         val urlCTA = "http://www.google.com"
-        val text = "text animation"
+        val text = "fullText animation"
         val actionType = URL
 
         val shopAnimation = ShopAnimation(
@@ -122,7 +122,7 @@ class HomeShopAnimationsViewModelTest {
                 order = 1,
                 images = listOf(ShopAnimationImage(url = urlBackground, type = BACKGROUND),
                                 ShopAnimationImage(url = urlForeground, type = FOREGROUND)),
-                actions = listOf(ShopAnimationAction(type = actionType, text = "text du lien", value = urlCTA)))
+                actions = listOf(ShopAnimationAction(type = actionType, text = "fullText du lien", value = urlCTA)))
         val animations = listOf(shopAnimation)
 
         //When
@@ -153,7 +153,7 @@ class HomeShopAnimationsViewModelTest {
         val urlBackground = "http://monimage.com"
         val urlForeground = "http://monimage.com"
         val valueCTA = "1130"
-        val text = "text animation"
+        val text = "fullText animation"
         val actionType = SHOP
 
         val shopAnimation = ShopAnimation(
@@ -163,7 +163,7 @@ class HomeShopAnimationsViewModelTest {
                 order = 1,
                 images = listOf(ShopAnimationImage(url = urlBackground, type = BACKGROUND),
                                 ShopAnimationImage(url = urlForeground, type = FOREGROUND)),
-                actions = listOf(ShopAnimationAction(type = actionType, text = "text du lien", value = valueCTA)))
+                actions = listOf(ShopAnimationAction(type = actionType, text = "fullText du lien", value = valueCTA)))
         val animations = listOf(shopAnimation)
 
         //When
@@ -194,7 +194,7 @@ class HomeShopAnimationsViewModelTest {
             footerText = "footer",
             order = position,
             images = listOf(ShopAnimationImage(url = "http://monimage.com", type = BACKGROUND)),
-            actions = listOf(ShopAnimationAction(type = SHOP, text = "text du lien", value = "54"))
+            actions = listOf(ShopAnimationAction(type = SHOP, text = "fullText du lien", value = "54"))
     )
 
 

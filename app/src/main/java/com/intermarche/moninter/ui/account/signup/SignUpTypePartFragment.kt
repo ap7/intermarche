@@ -30,7 +30,7 @@ import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.BasePlacesFragment
 import com.intermarche.moninter.ui.OnAddressResolved
- import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
+import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.signup.SignUpViewModel.Listener
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
@@ -41,6 +41,10 @@ import javax.inject.Inject
 
 
 class SignUpTypePartFragment : BasePlacesFragment(), Listener, OnConnectionFailedListener, OnAddressResolved {
+    override fun updateFromViewModelWithPrimaryAddress(secondAddress: String) {
+        viewModel.form.address = secondAddress
+        viewModel.form.addressValidator.validate(secondAddress,true)
+    }
 
     override fun onCountryChanged(country: Country) {
         addressSearchViewModel.countryFilterCode = country.code

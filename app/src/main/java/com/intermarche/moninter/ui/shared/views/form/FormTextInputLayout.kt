@@ -61,7 +61,7 @@ class FormTextInputLayout(context: Context, attrs: AttributeSet? = null) : TextI
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
             }
         })
-        // Workaround for hints that don't have correct font when edit text mode is newPassword
+        // Workaround for hints that don't have correct font when edit fullText mode is newPassword
         editText?.let { setTypeface(it.typeface) }
     }
 

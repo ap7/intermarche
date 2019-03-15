@@ -224,6 +224,10 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
         }
     }
 
+    override fun updateFromViewModelWithPrimaryAddress(secondAddress: String) {
+        form.address=secondAddress
+    }
+
     private fun updateAccount() {
         if (formValidator.validateForm()) {
             compositeDisposable += validationAction()

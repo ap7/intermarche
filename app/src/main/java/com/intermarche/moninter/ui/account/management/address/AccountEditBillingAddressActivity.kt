@@ -26,7 +26,6 @@ import com.intermarche.moninter.ui.store.GooglePlaceSearch
 import com.intermarche.moninter.ui.store.SearchLayoutManager.PlaceQuery
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.displaySnackbar
-import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
@@ -89,6 +88,8 @@ class AccountEditBillingAddressActivity : BaseActivity(R.layout.account_address_
             autoCompleteAddressAdapter.getItem(position)?.let { textAddress ->
                 placesQueryList[textAddress]?.let {
                     viewModel.newPlaceQuery(it)
+                    viewModel.setSecondAddressText(it.primaryText)
+
                 }
             }
         }
@@ -100,8 +101,8 @@ class AccountEditBillingAddressActivity : BaseActivity(R.layout.account_address_
                     placesQueryList.clear()
                 }
                 .subscribe({
-                               placesQueryList[it.text] = it
-                               autoCompleteAddressAdapter.add(it.text)
+                               placesQueryList[it.fullText] = it
+                               autoCompleteAddressAdapter.add(it.fullText)
                                Log.e("placeQuery", it.toString())
                                autoCompleteAddressAdapter.notifyDataSetChanged()
                            }, {

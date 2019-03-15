@@ -11,6 +11,8 @@ import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProviders
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.api.GoogleApiClient.Builder
 import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListener
@@ -37,7 +39,6 @@ import java.util.Locale
 import javax.inject.Inject
 
 class AccountEditShippingAddressRestrictZipcodeFragment : Fragment(), Listener {
-
 
     companion object {
         private const val ARG_FORCE_FAVORITE = "FORCE_FAVORITE"
@@ -66,7 +67,6 @@ class AccountEditShippingAddressRestrictZipcodeFragment : Fragment(), Listener {
     val compositeDisposable = CompositeDisposable()
 
     lateinit var binding: AccountAddressEditZipcodeFragmentBinding
-    @Inject lateinit var vmFactory: EditShippingAddressAssets
 
     lateinit var viewModel: AccountEditShippingAddressViewModel
 
@@ -80,58 +80,21 @@ class AccountEditShippingAddressRestrictZipcodeFragment : Fragment(), Listener {
         }
     }
 
-    private val autoCompleteAddressAdapter by lazy {
-        ArrayAdapter<String>(requireContext(), layout.simple_dropdown_item_1line)
-    }
-    private val placesQueryList = mutableMapOf<String, PlaceQuery>()
-
-
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
         injector.appComponent().inject(this)
-        val placeSearch = GooglePlaceSearch(Places.GeoDataApi,
-                                            Builder(requireContext())
-                                                    .addApi(Places.GEO_DATA_API)
-                                                    .enableAutoManage(requireActivity(), requireActivity() as OnConnectionFailedListener)
-                                                    .build(),
-                                            Geocoder(requireContext(), Locale.getDefault()))
-        val locationSource = AndroidLocationSource(requireContext(),
-                                                   AndroidLocationProvider(LocationServices.getFusedLocationProviderClient(requireActivity())))
+
         // Depending on the situation, this viewModel may be shared with another fragment inside the same activity
         // => that's why getActivityViewModel()
-        requiredArguments {
-            viewModel = AccountEditShippingAddressViewModelPlacesFactory(vmFactory, null, getBoolean(ARG_FORCE_FAVORITE, false), true, placeSearch, locationSource).supply()
-        }
-        view.auto_complete_shipping?.setOnItemClickListener { parent, _, position, id ->
-            autoCompleteAddressAdapter.getItem(position)?.let { textAddress ->
-                placesQueryList[textAddress]?.let {
-                    viewModel.newPlaceQuery(it)
-                }
-            }
-        }
+        viewModel = ViewModelProviders.of(requireActivity()).get(AccountEditShippingAddressViewModel::class.java)
 
-        compositeDisposable += viewModel.observePlaceQuerysResutl()
-                .observeOn(ItmSchedulers.mainThread())
-                .doOnSubscribe {
-                    autoCompleteAddressAdapter.clear()
-                    placesQueryList.clear()
-                }
-                .subscribe({
-                               placesQueryList[it.text] = it
-                               autoCompleteAddressAdapter.add(it.text)
-                               Log.e("placeQuery", it.toString())
-                               autoCompleteAddressAdapter.notifyDataSetChanged()
-                           }, {
-                               Timber.e(it.toString())
-                           })
         binding.cityViewModel = viewModel.cityViewModel
     }
 
     override fun onAttach(context: Context?) {
         super.onAttach(context)
         callbacks = context as Callbacks
-        compositeDisposable.clear()
     }
 
     override fun onDetach() {
@@ -147,7 +110,6 @@ class AccountEditShippingAddressRestrictZipcodeFragment : Fragment(), Listener {
     override fun onPause() {
         super.onPause()
         viewModel.cityViewModel.listener = null
-
     }
 
     override fun onAddressValidated() {

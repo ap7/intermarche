@@ -28,7 +28,7 @@ class ShoppingCartAnimationViewModelTest {
         val listener: ShoppingCartAnimationsListener = mock()
 
         val animation = ShopAnimation(title = "Title",
-                                      text = "text",
+                                      text = "fullText",
                                       footerText = "???",
                                       order = 0,
                                       actions = listOf(ShopAnimationAction(
@@ -47,7 +47,7 @@ class ShoppingCartAnimationViewModelTest {
         // Then
         assertThat(viewModel.imageUrl).isEqualTo("linkToForegroundImage")
         assertThat(viewModel.backgroundUrl).isEqualTo("linkToBackgroundImage")
-        assertThat(viewModel.text.toString()).isEqualTo("text")
+        assertThat(viewModel.text.toString()).isEqualTo("fullText")
         assertThat(viewModel.hasCta).isTrue()
         assertThat(viewModel.ctaText).isEqualTo("Do something")
 
@@ -62,7 +62,7 @@ class ShoppingCartAnimationViewModelTest {
         val listener: ShoppingCartAnimationsListener = mock()
 
         val animation = ShopAnimation(title = "Title",
-                                      text = "text",
+                                      text = "fullText",
                                       footerText = "???",
                                       order = 1,
                                       actions = listOf(ShopAnimationAction(
@@ -79,7 +79,7 @@ class ShoppingCartAnimationViewModelTest {
         // Then
         assertThat(viewModel.imageUrl).isNull()
         assertThat(viewModel.backgroundUrl).isNull()
-        assertThat(viewModel.text.toString()).isEqualTo("text")
+        assertThat(viewModel.text.toString()).isEqualTo("fullText")
         assertThat(viewModel.hasCta).isTrue()
         assertThat(viewModel.ctaText).isEqualTo("Do something")
 

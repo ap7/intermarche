@@ -10,7 +10,6 @@ import android.util.Log
 import android.widget.ArrayAdapter
 import android.widget.AutoCompleteTextView
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.FragmentActivity
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.api.GoogleApiClient.Builder
 import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListener
@@ -65,8 +64,10 @@ abstract class BasePlacesFragment : Fragment(), OnConnectionFailedListener {
         autoCompleteAddress?.addTextChangedListener(object : TextWatcher {
 
             override fun afterTextChanged(s: Editable?) {
-                s?.toString()?.trim()?.let {
-                    addressSearchViewModel.newAutoCompleteQuery(it)
+                if (activity?.currentFocus == autoCompleteAddress) {
+                    s?.toString()?.trim()?.let {
+                        addressSearchViewModel.newAutoCompleteQuery(it)
+                    }
                 }
             }
 
@@ -83,6 +84,9 @@ abstract class BasePlacesFragment : Fragment(), OnConnectionFailedListener {
             placesAutoCompleteAdapter.getItem(position)?.let { textAddress ->
                 placesQueryList[textAddress]?.let {
                     addressSearchViewModel.newPlaceQuery(it)
+                     autoCompleteAddress.setText(it.primaryText)
+                    updateFromViewModelWithPrimaryAddress(it.primaryText)
+
                 }
             }
         }
@@ -95,8 +99,8 @@ abstract class BasePlacesFragment : Fragment(), OnConnectionFailedListener {
                     placesAutoCompleteAdapter.clear()
                 }
                 .subscribe({
-                               placesQueryList[it.text] = it
-                               placesAutoCompleteAdapter.add(it.text)
+                               placesQueryList[it.fullText] = it
+                               placesAutoCompleteAdapter.add(it.fullText)
                                placesAutoCompleteAdapter.notifyDataSetChanged()
                            }, {
                                Timber.e(it.toString())
@@ -115,6 +119,7 @@ abstract class BasePlacesFragment : Fragment(), OnConnectionFailedListener {
         }
 
     }
+    abstract fun updateFromViewModelWithPrimaryAddress (secondAddress:String)
 
     override fun onDestroy() {
         super.onDestroy()

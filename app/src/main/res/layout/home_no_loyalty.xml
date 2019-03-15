@@ -38,7 +38,7 @@
               app:layout_constraintTop_toTopOf="parent"
               tools:text="Bonjour Karine"/>
 
-    <!-- Desc text -->
+    <!-- Desc fullText -->
     <TextView android:id="@+id/home_no_loyalty_desc"
               style="@style/AppTheme.TextAppearance.Title.H4.Regular"
               android:layout_width="0dp"

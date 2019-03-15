@@ -146,7 +146,7 @@ data class SearchSuggestionViewModel(
         override val variable: Int = BR.model) : AutobindedViewModel {
 
     /**
-     * The text to be shown, with search terms *not* in bold
+     * The fullText to be shown, with search terms *not* in bold
      */
     fun getText(context: Context): CharSequence {
         val firstOccurence = suggestion.indexOf(searchTerm, ignoreCase = true)
@@ -155,7 +155,7 @@ data class SearchSuggestionViewModel(
         // Bold everything
             firstOccurence < 0 -> suggestion.toSpannable().withSpan(boldSpan(context))
 
-        // Bold only the end of the text (excluding the beginning)
+        // Bold only the end of the fullText (excluding the beginning)
             firstOccurence == 0 -> suggestion.toSpannable()
                     .withSpan(
                             span = boldSpan(context),

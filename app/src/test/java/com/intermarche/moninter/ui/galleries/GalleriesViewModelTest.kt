@@ -56,7 +56,7 @@ class GalleriesViewModelTest {
     fun should_show_empty_state_when_galleries_empty() {
         //Given
 
-        val gallery = Gallery(id = "1234", title = "title", text = "text", imageUrl = "imageURL",
+        val gallery = Gallery(id = "1234", title = "title", text = "fullText", imageUrl = "imageURL",
                               shops = emptyList())
         given(interactor.execute(any(), any())).willReturn(Observable.just(gallery))
 
@@ -96,7 +96,7 @@ class GalleriesViewModelTest {
                                                                 "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/header12477.png"))
 
 
-    val gallery = Gallery(id = "1234", title = "title", text = "text", imageUrl = "imageURL",
+    val gallery = Gallery(id = "1234", title = "title", text = "fullText", imageUrl = "imageURL",
                           shops = listOf(benefits, organic))
 
 

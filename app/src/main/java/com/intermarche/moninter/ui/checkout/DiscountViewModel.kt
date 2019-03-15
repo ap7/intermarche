@@ -46,7 +46,7 @@ class DiscountViewModel(private val userProfile: UserProfile,
     val isTypingEnabled = ObservableBoolean(true)
 
     /**
-     * False when benefit code value is blank(user has not typed yet or cleared the text)
+     * False when benefit code value is blank(user has not typed yet or cleared the fullText)
      */
     val isAddDiscountButtonActive = ObservableBoolean(false)
 

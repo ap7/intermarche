@@ -192,7 +192,7 @@ private class RelayAdapterObserver(private val adapter: Adapter<*>, private val 
 
 
 /**
- * Loading holder that doew nothing but show a loader (or a text or anything)
+ * Loading holder that doew nothing but show a loader (or a fullText or anything)
  */
 class LoadingHolder(itemView: View) : RecyclerView.ViewHolder(itemView)
 

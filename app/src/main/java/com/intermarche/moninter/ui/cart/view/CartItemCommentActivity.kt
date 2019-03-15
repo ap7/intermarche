@@ -161,12 +161,12 @@ class CartItemCommentActivity : BaseActivity(R.layout.activity_cart_item_comment
         R.id.empty_comment -> {
 
             showAlertDialog {
-                setTitle(getString(R.string.dialog_modification_title))
-                setMessage(getString(R.string.dialog_modification_message))
+                setTitle(getString(R.string.dialog_delete_comment_title))
+                setIcon(R.drawable.bg_dialog_delete_comment)
+                setMessage(getString(R.string.dialog_delete_comment_message))
                 setCancelable(true)
                 setNegativeButton(getString(R.string.no)) { dialog, _ ->
                     dialog.dismiss()
-                    finish()
                 }
                 setPositiveButton(getString(R.string.yes)) { dialogInterface, _ ->
                     dialogInterface.dismiss()

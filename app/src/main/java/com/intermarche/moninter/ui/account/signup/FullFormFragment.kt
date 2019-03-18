@@ -47,10 +47,7 @@ import timber.log.Timber
 
 abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean = false,
                                 private val actionLabel: Int = R.string.signup_create_account_cta) : BasePlacesFragment(), OnAddressResolved {
-    override fun onAddressResolved(address: Address) {
-        form.postCode = address.postalCode ?: ""
-        form.city = address.locality ?: ""
-    }
+
 
     abstract val validationAction: () -> Completable
     abstract val validationCallback: () -> Unit
@@ -225,7 +222,7 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
     }
 
     override fun updateFromViewModelWithPrimaryAddress(secondAddress: String) {
-        form.address=secondAddress
+        form.address = secondAddress
     }
 
     private fun updateAccount() {
@@ -246,5 +243,10 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
                                                              SnackbarType.ERROR) { updateAccount() }
                                })
         }
+    }
+
+    override fun onAddressResolved(address: Address) {
+        form.postCode = address.postalCode ?: ""
+        form.city = address.locality ?: ""
     }
 }

@@ -93,6 +93,7 @@ class AccountEditShippingAddressMainFragment : Fragment(), Listener {
         if (viewModel.restrictToStore) {
             compositeDisposable += viewModel.cityBounds
                     .observeOn(ItmSchedulers.mainThread())
+                    .subscribeOn(ItmSchedulers.io())
                     .subscribe({
                                    compositeDisposable += viewModel.observeAutoCompletePlaceResultRestrictedByCity(latLonBounds = it)
                                            .observeOn(ItmSchedulers.mainThread())

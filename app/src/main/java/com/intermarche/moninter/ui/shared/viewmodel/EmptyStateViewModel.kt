@@ -9,7 +9,7 @@ import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
  * Autobinded empty state View Model. Displays an empty state (image, title, explanations).
  * @param titleRes the title of the empty state
  * @param imageRes the image resource of the empty state
- * @param infoRes an optional information fullText that explains why the state is empty
+ * @param infoRes an optional information text that explains why the state is empty
  * @param actions an optional list of actions to be suggested at the bottom of the state (as buttons)
  */
 class EmptyStateViewModel(val titleRes: Int,

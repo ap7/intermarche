@@ -17,6 +17,7 @@ import io.reactivex.Maybe
 import io.reactivex.Observable
 import io.reactivex.Scheduler
 import io.reactivex.functions.BiFunction
+import timber.log.Timber
 import java.util.Locale
 import kotlin.properties.Delegates
 
@@ -54,7 +55,6 @@ open class PlacesViewModel(private val placeSearch: PlaceSearch, private val loc
         return autocompleteQueryRelay
                 .observeOn(scheduler)
                 .filter {
-                    Log.e("PlaceResult", it)
                     it.isNotEmpty()
                 }
                 .withLatestFrom(observeLastKnownLocation()
@@ -69,7 +69,6 @@ open class PlacesViewModel(private val placeSearch: PlaceSearch, private val loc
         return autocompleteQueryRelay
                 .observeOn(scheduler)
                 .filter {
-                    Log.e("PlaceResult", it)
                     it.isNotEmpty()
                 }
                 .switchMap {
@@ -89,7 +88,6 @@ open class PlacesViewModel(private val placeSearch: PlaceSearch, private val loc
     }
 
     open fun newAutoCompleteQuery(text: String): Boolean {
-        Log.e("newAutoCompleteQuery", text)
         autocompleteQueryRelay.accept(text)
         return false
     }

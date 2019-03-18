@@ -142,7 +142,7 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
                 }
                 .doOnSuccess { loader.hide() }
                 .subscribe({ rawToS ->
-                               webView.loadDataWithBaseURL(null, rawToS.toHtmlSpanned().toString(), "fullText/html", "utf-8", null)
+                               webView.loadDataWithBaseURL(null, rawToS.toHtmlSpanned().toString(), "text/html", "utf-8", null)
                                webView.setOnScrollListener(this)
                            },
                            {

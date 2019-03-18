@@ -35,9 +35,7 @@ import javax.inject.Inject
  */
 class AccountEditShippingAddressActivity : BaseActivity(R.layout.account_address_edit_activity),
         AccountEditShippingAddressMainFragment.Callbacks, AccountEditShippingAddressRestrictZipcodeFragment.Callbacks, OnConnectionFailedListener {
-    override fun onConnectionFailed(p0: ConnectionResult) {
 
-    }
 
     companion object {
         const val INITIAL_ADDRESS_EXTRA = "INITIAL_ADDRESS_EXTRA"
@@ -78,9 +76,7 @@ class AccountEditShippingAddressActivity : BaseActivity(R.layout.account_address
         val locationSource = AndroidLocationSource(this,
                                                    AndroidLocationProvider(LocationServices.getFusedLocationProviderClient(this)))
 
-        sharedViewModel = ViewModelProviders.of(this, AccountEditShippingAddressViewModelPlacesFactory(vmFactory, intent?.getParcelableExtra(INITIAL_ADDRESS_EXTRA), intent?.getBooleanExtra(MARK_AS_FAVORITE_EXTRA, false)
-                ?: false, intent?.getBooleanExtra(RESTRICT_TO_STORE_EXTRA, false)
-                                                                                                               ?: false, placeSearch, locationSource))
+        sharedViewModel = ViewModelProviders.of(this, AccountEditShippingAddressViewModelPlacesFactory(vmFactory, intent?.getParcelableExtra(INITIAL_ADDRESS_EXTRA), intent?.getBooleanExtra(MARK_AS_FAVORITE_EXTRA, false) ?: false, intent?.getBooleanExtra(RESTRICT_TO_STORE_EXTRA, false) ?: false, placeSearch, locationSource))
                 .get(AccountEditShippingAddressViewModel::class.java)
 
 
@@ -137,5 +133,9 @@ class AccountEditShippingAddressActivity : BaseActivity(R.layout.account_address
         setResult(Activity.RESULT_CANCELED)
         finish()
         return true
+    }
+
+    override fun onConnectionFailed(connectionResult: ConnectionResult) {
+
     }
 }

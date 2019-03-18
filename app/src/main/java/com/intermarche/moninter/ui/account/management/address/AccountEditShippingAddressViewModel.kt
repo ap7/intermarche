@@ -97,10 +97,8 @@ class AccountEditShippingAddressViewModel(private val countries: List<Country>,
                                 .subscribeOn(ItmSchedulers.io())
                                 .observeOn(AndroidSchedulers.mainThread())
                                 .subscribe({
-                                               Log.e("bounds", it.toString())
                                                cityBounds.accept(it)
                                            }, {
-                                               Log.e("onError", it.toString())
                                            })
                     }
 

@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.account.signup
 
-import android.util.Log
 import androidx.databinding.BaseObservable
 import androidx.databinding.Bindable
 import com.intermarche.moninter.BR
@@ -19,7 +18,6 @@ import com.intermarche.moninter.ui.shared.views.form.Field.SmsOptinField
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.utils.bindable
 import org.threeten.bp.LocalDate
-import timber.log.Timber
 
 class FullFormModel(defaultCountry: Country?,
                     countries: List<Country>,

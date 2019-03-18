@@ -103,7 +103,6 @@ class AccountEditBillingAddressActivity : BaseActivity(R.layout.account_address_
                 .subscribe({
                                placesQueryList[it.fullText] = it
                                autoCompleteAddressAdapter.add(it.fullText)
-                               Log.e("placeQuery", it.toString())
                                autoCompleteAddressAdapter.notifyDataSetChanged()
                            }, {
                                Timber.e(it.toString())

@@ -31,6 +31,7 @@ import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import kotlinx.android.synthetic.main.account_address_billing_edit_activity.*
+import kotlinx.android.synthetic.main.full_form_layout.*
 import timber.log.Timber
 import java.util.Locale
 import javax.inject.Inject
@@ -88,8 +89,8 @@ class AccountEditBillingAddressActivity : BaseActivity(R.layout.account_address_
             autoCompleteAddressAdapter.getItem(position)?.let { textAddress ->
                 placesQueryList[textAddress]?.let {
                     viewModel.newPlaceQuery(it)
+                    address_auto_complete?.dismissDropDown()
                     viewModel.setSecondAddressText(it.primaryText)
-
                 }
             }
         }

@@ -69,6 +69,7 @@ class AccountEditBillingAddressViewModel(countries: List<Country>,
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
                                city.set(it.locality ?: "")
+                               zipCode.set(it.postalCode ?: "")
                            }, {
                                Timber.e(it.toString())
                            })

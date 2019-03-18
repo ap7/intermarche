@@ -65,7 +65,6 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
     private val postCodeInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_postcode)
     private val countryView by bindView<OptionalSpinner>(R.id.full_form_country_autocomplete)
     private val phoneInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_phone)
-
     private val optinSms by bindView<BooleanRadioGroup>(R.id.full_form_optin_sms)
     private val optinEmail by unsafeLazy { findView<BooleanRadioGroup>(R.id.full_form_optin_email) }
     private val optinMail by unsafeLazy { findView<BooleanRadioGroup>(R.id.full_form_optin_mail) }
@@ -248,5 +247,7 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
     override fun onAddressResolved(address: Address) {
         form.postCode = address.postalCode ?: ""
         form.city = address.locality ?: ""
+        cityInput.text=form.city
+        postCodeInput.text=form.postCode
     }
 }

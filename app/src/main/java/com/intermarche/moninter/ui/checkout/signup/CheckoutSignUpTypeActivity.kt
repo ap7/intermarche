@@ -19,9 +19,7 @@ import javax.inject.Inject
 class CheckoutSignUpTypeActivity : SignUpFlowActivity(R.layout.signup_type_activity), OnTabSelectedListener {
 
     companion object {
-        fun createIntent(source: Context) = source.intentFor<CheckoutSignUpTypeActivity>().apply {
-            addFlags(Intent.FLAG_ACTIVITY_FORWARD_RESULT)
-        }
+        fun createIntent(source: Context) = source.intentFor<CheckoutSignUpTypeActivity>()
     }
 
     private val viewpager by bindView<ViewPager>(R.id.signup_identity_viewpager)

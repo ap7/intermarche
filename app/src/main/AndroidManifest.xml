@@ -278,8 +278,8 @@
         <activity android:name=".system.LinkDispatcherActivity"
                   android:launchMode="singleInstance"
                   android:noHistory="true"
-                  android:windowSoftInputMode="stateHidden|adjustResize"
-                  android:theme="@style/AppTheme.DeepLink">
+                  android:theme="@style/AppTheme.DeepLink"
+                  android:windowSoftInputMode="stateHidden|adjustResize">
 
             <intent-filter android:label="@string/app_entry_deeplink_title">
                 <action android:name="android.intent.action.VIEW"/>
@@ -303,26 +303,17 @@
                 <data android:path="/fidelite"/>
                 <data android:path="/moncompte"/>
                 <data android:path="/monmagasin"/>
+                <data android:pathPattern="/.*"/>
                 <data android:pathPattern="/recherche/.*"/>
                 <data android:pathPattern="/boutique/.*"/>
                 <data android:pathPattern="/prospectus/.*"/>
+                <data android:pathPattern="/activationcompte/.*"/>
             </intent-filter>
         </activity>
         <activity
             android:name=".ui.account.activation.EmailActivationActivity"
             android:label="@string/email_activation_activity_lablel_step_1"
-            android:launchMode="singleTask">
-            <intent-filter android:label="Email Activation">
-                <action android:name="android.intent.action.VIEW"/>
-
-                <category android:name="android.intent.category.DEFAULT"/>
-                <category android:name="android.intent.category.BROWSABLE"/>
-
-                <data android:host="intermarche.com"
-                      android:pathPrefix="/activationcompte"
-                      android:scheme="monintermarche"/>
-            </intent-filter>
-        </activity>
+            android:launchMode="singleTask"/>
 
         <activity
             android:name=".ui.account.management.discount.AccountDiscountsActivity"

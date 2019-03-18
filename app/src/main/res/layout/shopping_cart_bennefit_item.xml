@@ -50,6 +50,7 @@
             style="@style/AppTheme.Benefit.Collector.Text"
             android:layout_gravity="center"
             android:text="@{model.benefitLibelle}"
+            textColorRes="@{model.benefitLibelleColor}"
             tools:text="@string/shopping_cart_benefit_loyalty_text"/>
 
 

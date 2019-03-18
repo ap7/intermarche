@@ -9,10 +9,13 @@ import com.intermarche.moninter.utils.intentFor
 class CheckoutSignUpCredentialsActivity : SignUpCredentialsBaseActivity() {
 
     companion object {
-         fun createIntent(source: Context) = source.intentFor<CheckoutSignUpCredentialsActivity>()
+        fun createIntent(source: Context) = source.intentFor<CheckoutSignUpCredentialsActivity>()
     }
 
-    override val onValidationCallback = { goTo(CheckoutSignUpTypeActivity.createIntent(this), REQUEST_SIGN_IN_TYPE) }
+    override val onValidationCallback = {
+        goTo(CheckoutSignUpTypeActivity.createIntent(this))
+        finish()
+    }
 
 
     override fun onBackPressed() {

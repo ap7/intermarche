@@ -18,5 +18,8 @@ class SignUpCredentialsActivity : SignUpCredentialsBaseActivity() {
     }
 
 
-    override val onValidationCallback = { goTo(SignUpTypeActivity.createIntent(this), REQUEST_SIGN_IN_TYPE) }
+    override val onValidationCallback = {
+        goTo(SignUpTypeActivity.createIntent(this))
+        finish()
+    }
 }

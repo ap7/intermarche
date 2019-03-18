@@ -84,6 +84,11 @@ fun BenefitItemView.toValueColorRes() = when (this.benefitType) {
     COLLECTOR -> R.color.text_strong
 }
 
+fun BenefitItemView.toLibelleColorRes() = when (this.benefitType) {
+    CARD_BENEFIT -> if (this.isCardEnabled) R.color.black else R.color.grey_shade
+    DISCOUNT, COLLECTOR -> R.color.black
+}
+
 fun BenefitItemView.toValueFormat() = when (this.benefitType) {
     CARD_BENEFIT, DISCOUNT -> this.value
     COLLECTOR -> "+${this.value}"

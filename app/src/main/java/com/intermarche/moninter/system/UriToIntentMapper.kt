@@ -71,6 +71,10 @@ class UriToIntentMapper(private val activity: Activity,
 
     private fun reachActivity(intent: Intent) {
         activity.startActivity(intent.apply {
+            //If account validation then don't apply flags.
+            if (this.data.encodedPath.matches(ACCOUNT_VALIDATION_PATH.toRegex())) {
+                return@apply
+            }
             addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         })

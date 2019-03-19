@@ -29,8 +29,10 @@ class ShoppingCartBenefitViewModel(benefitItemView: BenefitItemView, benefitsCou
 class ShoppingCartBenefitsViewModel(benefitsCumulated: List<BenefitItemView>, override val layout: Int = R.layout.shopping_cart_benefits_recycler_layout,
                                     override val variable: Int = BR.model) : AutobindedViewModel {
 
+    private val benefitsCount = benefitsCumulated.count()
+
     val benefitsCumulated = benefitsCumulated.map {
-        ShoppingCartBenefitViewModel(it, benefitsCumulated.count())
+        ShoppingCartBenefitViewModel(it, benefitsCount)
     }
 
     fun getAvailableLayoutManager(context: Context) = if (benefitsCumulated.count() == 2) GridLayoutManager(context, 2, RecyclerView.VERTICAL, false)

@@ -48,9 +48,8 @@ fun autobind(recycler: RecyclerView,
              firstPositionChangedEvent: InverseBindingListener?,
              lastPositionChangedEvent: InverseBindingListener?) {
 
-    if (recycler.layoutManager == null) {
-        recycler.layoutManager = layoutManager ?: LinearLayoutManager(recycler.context, VERTICAL, false)
-    }
+    recycler.layoutManager = layoutManager ?: LinearLayoutManager(recycler.context, VERTICAL, false)
+
     if (recycler.adapter == null || recycler.adapter !is AutobindedViewModelAdapter) {
         recycler.adapter = AutobindedViewModelAdapter(recycler.context)
     }

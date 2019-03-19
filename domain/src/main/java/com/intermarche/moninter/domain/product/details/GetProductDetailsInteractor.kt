@@ -17,4 +17,11 @@ class GetProductDetailsInteractor(private val productDetailsRepository: ProductD
                 }
     }
 
+    fun getStoreId ():Single<String>{
+        return storesManager.getStoreOrError()
+                .map {
+                    it.id
+                }
+    }
+
 }

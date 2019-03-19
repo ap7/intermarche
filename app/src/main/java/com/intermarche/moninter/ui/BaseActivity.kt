@@ -17,11 +17,8 @@ import com.intermarche.moninter.system.AppVersionManager
 import com.intermarche.moninter.system.createIntent
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.AT_DEBUGGER
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
-import com.intermarche.moninter.tools.userfeedback.USE_APPTENTIVE
-import com.intermarche.moninter.ui.feedback.ApptentiveViewDecorator
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.utils.requiredArguments
-import com.intermarche.moninter.utils.rootView
 import io.reactivex.disposables.Disposable
 import timber.log.Timber
 import javax.inject.Inject
@@ -63,9 +60,13 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         super.setContentView(layoutResID)
         initToolbar()
 
+        /**
+         *  feedback fab removed because it blocks the automation test
+
         if (USE_APPTENTIVE && !mustHideFeedbackButton) {
-            ApptentiveViewDecorator.injectApptentiveButton(rootView)
+        ApptentiveViewDecorator.injectApptentiveButton(rootView)
         }
+         */
     }
 
     /**

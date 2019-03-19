@@ -11,5 +11,6 @@ internal const val STORE_DETAIL_PATH = "/monmagasin"
 internal const val SEARCH_PATH_PATTERN = "/recherche/.*"
 internal const val SHOPS_PATH_PATTERN = "/boutique/.*"
 internal const val PROSPECTUS_PATH_PATTERN = "/prospectus/.*"
+internal const val ACCOUNT_VALIDATION_PATH = "/activationcompte/.*"
 
 internal const val FEEDBACK_CALLBACK_PATH = "/feedback"

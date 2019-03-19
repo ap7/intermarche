@@ -14,6 +14,7 @@ import com.intermarche.moninter.ui.checkout.signup.CheckoutSignUpCredentialsActi
 import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.launchSignInFragment
@@ -81,16 +82,11 @@ class CheckoutAuthenticationActivity : BaseActivity(R.layout.account_not_connect
             launchSignInFragment()
         }
         signUpButton.setOnClickListener {
-            startActivityForResult(CheckoutSignUpCredentialsActivity.createIntent(this), REQUEST_SIGNUP)
-        }
-    }
-
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == REQUEST_SIGNUP) {
+            goTo(CheckoutSignUpCredentialsActivity.createIntent(this))
             finish()
         }
     }
+
 
     private fun checkForStoreAndCartUpdates() {
         disposables += viewModel.observeShopOrCartUpdates()

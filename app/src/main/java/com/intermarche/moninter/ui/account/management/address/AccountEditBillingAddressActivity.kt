@@ -49,7 +49,6 @@ class AccountEditBillingAddressActivity : BaseActivity(R.layout.account_address_
         viewModel = getViewModel { vmFactory.supply(intent.getParcelableExtra(INITIAL_BILLING_ADDRESS_EXTRA)) }
 
         bindings.model = viewModel
-
         tagManager.sendEditBillingAddressView()
     }
 

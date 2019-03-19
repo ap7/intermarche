@@ -100,6 +100,21 @@
             app:layout_constraintTop_toBottomOf="@id/product_details_name"
             tools:text="La bouteille de 1 Litre"/>
 
+        <LinearLayout
+            autobind="@{model.qualityPictogramItemViewModel}"
+            visible="@{model.visibilityPictos}"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingBottom="@dimen/value_8dp"
+            android:paddingTop="@dimen/value_8dp"
+            android:weightSum="1"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/product_details_conditioning"></LinearLayout>
+
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </layout>

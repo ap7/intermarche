@@ -1,5 +1,7 @@
 package com.intermarche.moninter.data.network.product.details
 
+import com.intermarche.moninter.data.network.product.PICTOGRAM_CATEGORY_QUALITY
+import com.intermarche.moninter.data.network.product.toPictogram
 import com.intermarche.moninter.domain.product.details.NutritionFacts
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.details.ProductInfo
@@ -7,21 +9,22 @@ import com.intermarche.moninter.domain.product.details.ProductOrigin
 
 // N.B. Tested in NetworkProductsDetailsRepository
 
-fun ProductDetailsJson.toDomain() = with(categories) {
-    ProductDetails(
-            productInfo = ProductInfo(
-                    ingredients = ingredients?.ingredients,
-                    advantages = usefulInfo?.advantages,
-                    origin = origin?.toDomain(),
-                    notice = ingredients?.notice,
-                    legal = ingredients?.legal,
-                    allergens = ingredients?.allergens?.toAllergens(),
-                    producer = ingredients?.producer,
-                    packaging = usefulInfo?.packaging
-            ),
-            nutritionFacts = nutritionFacts?.toDomain()
-    )
-}
+fun ProductDetailsJson.toDomain() =
+        ProductDetails(
+                productInfo = ProductInfo(
+                        ingredients = categories.ingredients?.ingredients,
+                        advantages = categories.usefulInfo?.advantages,
+                        origin = categories.origin?.toDomain(),
+                        notice = categories.ingredients?.notice,
+                        legal = categories.ingredients?.legal,
+                        allergens = categories.ingredients?.allergens?.toAllergens(),
+                        producer = categories.ingredients?.producer,
+                        packaging = categories.usefulInfo?.packaging
+                ),
+                nutritionFacts = categories.nutritionFacts?.toDomain(),
+                pictograms = pictograms.map { it.toPictogram() }.filter { it.idCategory == PICTOGRAM_CATEGORY_QUALITY }
+        )
+
 
 private fun ProductNutritionFactsJson.toDomain() = NutritionFacts(
         energyKCal = energyKCal,

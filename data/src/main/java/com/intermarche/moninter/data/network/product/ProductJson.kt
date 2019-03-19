@@ -47,8 +47,8 @@ data class ProductJson(
     data class PictogramJson(
             @SerializedName("idPicto") val idPicto: Int,
             @SerializedName("idCategorie") val idCategory: Int,
-            @SerializedName("libelleCategorie") val labelCategory: String,
-            @SerializedName("image") val imageUrl: String,
+            @SerializedName("libelleCategorie") val labelCategory: String?,
+            @SerializedName("image") val imageUrl: String?,
             @SerializedName("idZone") val idZone: Int,
-            @SerializedName("infoBulle") val tooltip: String)
+            @SerializedName("infoBulle") val tooltip: String?)
 }

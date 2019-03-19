@@ -20,6 +20,8 @@
             android:layout_width="@dimen/value_232dp"
             android:layout_height="@dimen/value_232dp"
             imageUrl="@{model.imageUrl}"
+            onError="@{@drawable/ic_product_no_visual}"
+            placeholder="@{@drawable/bg_product_placeholder}"
             android:contentDescription="@null"/>
 
         <View

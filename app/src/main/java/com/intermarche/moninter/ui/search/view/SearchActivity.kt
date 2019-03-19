@@ -24,6 +24,7 @@ import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.map
+import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SEARCH
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModel
 import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModel.Listener
@@ -357,7 +358,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     override fun onShowDetails(product: Product, view: ProductCellLayout) {
         val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view, toolbar!!)
         this.window.applyDefaultTransitions()
-        startActivity(ProductDetailsActivity.createIntent(this, product), activityOptions.toBundle())
+        startActivity(ProductDetailsActivity.createIntent(this, product, FROM_SEARCH), activityOptions.toBundle())
     }
 
     private fun onFilterClosed() = tagManager.sendFilterButtonPressed()

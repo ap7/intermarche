@@ -4,12 +4,15 @@ import android.content.Context
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
+import android.view.Menu
+import android.view.MenuItem
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
+import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -30,8 +33,10 @@ class CartItemCommentActivity : BaseActivity(R.layout.activity_cart_item_comment
     @Inject lateinit var viewModel: ShoppingCartViewModel
     private var isErrorShowing = false
     private var isModificationMode = false
-    var cartItem: ShoppingCart.Item? = null
+    private var isCommentChanged = false
+    private var initialComment = ""
 
+    var cartItem: ShoppingCart.Item? = null
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
@@ -47,18 +52,36 @@ class CartItemCommentActivity : BaseActivity(R.layout.activity_cart_item_comment
         return true
     }
 
+    override fun onBackPressed() {
+        if (isCommentChanged) {
+            showAlertDialog {
+                setTitle(getString(R.string.dialog_modification_title))
+                setMessage(getString(R.string.dialog_modification_message))
+                setCancelable(true)
+                setNegativeButton(getString(R.string.no)) { dialog, _ ->
+                    dialog.dismiss()
+                    finish()
+                }
+                setPositiveButton(getString(R.string.yes)) { dialogInterface, _ ->
+                    dialogInterface.dismiss()
+                    launchAddOrUpdateComment()
+                }
+            }
+        } else {
+            super.onBackPressed()
+        }
+    }
+
     private fun init() {
         commentField.addTextChangedListener(this)
         setLengthCommentIndicator(0)
         cartItem?.let {
-            isModificationMode = it.comment.isNullOrEmpty()
-            commentField.setText(it.comment ?: "", TextView.BufferType.EDITABLE)
+            initialComment = it.comment ?: ""
+            isModificationMode = initialComment.isNotEmpty()
+            commentField.setText(initialComment, TextView.BufferType.EDITABLE)
         }
         validate.setOnClickListener {
-            cartItem?.let {
-                viewModel.addOrUpdateComment(it.product, commentField.text.toString())
-                finish()
-            }
+            launchAddOrUpdateComment()
         }
     }
 
@@ -69,19 +92,31 @@ class CartItemCommentActivity : BaseActivity(R.layout.activity_cart_item_comment
     override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {
     }
 
+    fun launchAddOrUpdateComment() {
+        cartItem?.let {
+            viewModel.addOrUpdateComment(it.product, commentField.text.toString())
+        }
+        finish()
+    }
 
     override fun onTextChanged(comment: CharSequence?, start: Int, before: Int, count: Int) {
         comment?.let {
             setLengthCommentIndicator(it.length)
             length_message.text = getString(R.string.length_comment, it.length.toString(), MAX_LENGTH.toString())
-            when (it.length) {
-                0 -> enableValidateButton(false)
-                in 1 until MAX_LENGTH -> {
-                    enableValidateButton(true)
-                    if (isErrorShowing)
-                        dismissError()
+            if (initialComment == it.toString()) {
+                isCommentChanged = false
+                enableValidateButton(false)
+            } else {
+                isCommentChanged = true
+                enableValidateButton(true)
+                when (it.length) {
+                    in 1 until MAX_LENGTH -> {
+                        enableValidateButton(true)
+                        if (isErrorShowing)
+                            dismissError()
+                    }
+                    MAX_LENGTH -> showError()
                 }
-                MAX_LENGTH -> showError()
             }
         }
 
@@ -101,11 +136,49 @@ class CartItemCommentActivity : BaseActivity(R.layout.activity_cart_item_comment
 
     private fun setLengthCommentIndicator(length: Int) {
         length_message.text = getString(R.string.length_comment, length.toString(), MAX_LENGTH.toString())
-
     }
 
     private fun enableValidateButton(enable: Boolean) {
         validate.isEnabled = enable
         validate.alpha = if (enable) 1f else 0.5f
     }
+
+    /* ******************* */
+    /*        Menu         */
+    /* ******************* */
+
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        menuInflater.inflate(R.menu.comment_item_menu, menu)
+        return super.onCreateOptionsMenu(menu)
+    }
+
+    override fun onPrepareOptionsMenu(menu: Menu): Boolean {
+        menu.findItem(R.id.empty_comment)?.isVisible = isModificationMode
+        return super.onPrepareOptionsMenu(menu)
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem) = when (item.itemId) {
+        R.id.empty_comment -> {
+
+            showAlertDialog {
+                setTitle(getString(R.string.dialog_delete_comment_title))
+                setIcon(R.drawable.bg_dialog_delete_comment)
+                setMessage(getString(R.string.dialog_delete_comment_message))
+                setCancelable(true)
+                setNegativeButton(getString(R.string.no)) { dialog, _ ->
+                    dialog.dismiss()
+                }
+                setPositiveButton(getString(R.string.yes)) { dialogInterface, _ ->
+                    dialogInterface.dismiss()
+                    commentField.text.clear()
+                    launchAddOrUpdateComment()
+                }
+            }
+
+            true
+        }
+        else -> super.onOptionsItemSelected(item)
+    }
+
+
 }

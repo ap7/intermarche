@@ -148,11 +148,11 @@ class NetworkShopRepositoryTest {
     @Test
     fun should_get_products_by_category() {
         // Given
-        given(api.shopProductsByCategory("storeId", "PROMOTIONS", "2875", Query(pageIndex = 1, shopCategory = Query.ShopCategory("PROMOTIONS", "2875")).toJson()))
+        given(api.shopProductsByCategory("storeId", "14421", "2875", Query(pageIndex = 1, shopCategory = Query.ShopCategory("PROMOTIONS", "2875")).toJson()))
                 .willReturn(Single.just(data.json.shopProductsByCategory))
 
         // Then
-        repository.getProductsByCategory("storeId", Query(pageIndex = 1, shopCategory = Query.ShopCategory("PROMOTIONS", "2875")))
+        repository.getProductsByCategory("storeId", Query(pageIndex = 1, shopCategory = Query.ShopCategory("14421", "2875")))
                 .test()
                 .assertValue(data.domain.productList)
                 .assertNoErrors()

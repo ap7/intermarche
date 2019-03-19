@@ -396,8 +396,8 @@
     <string name="order_relaunch_product_alert_message"><![CDATA[<font face="Open Sans"><b>%1$s produits disponibles sur %2$s</b><br/><b>pour un total de %3$s €</b><br/><br/>Les quantités sont identiques à celles de votre commande initiale, dans la limite des stocks disponibles. Souhaitez-vous continuer ?</font>]]></string>
     <string name="order_relaunch_poduct_successfully_added">Super ! Les produits ont été ajoutés à votre panier.</string>
     <string name="order_relaunch_poduct_add_all">Tout ajouter</string>
-    <string name="order_relaunch_poduct_not_available_message">Text</string>
-    <string name="order_relaunch_poduct_not_available_title">Title</string>
+    <string name="order_relaunch_poduct_not_available_message">Nous sommes désolés, aucun produit de cette commande n’est disponible dans votre magasin.</string>
+    <string name="order_relaunch_poduct_not_available_title">Cette commande ne peut pas être repassée</string>
 
     <!-- Orders history -->
     <string name="order_details_activity_title">Commande du %s</string>
@@ -1227,6 +1227,10 @@
     <string name="hint_editext_comment">Laisser vos instructions au préparateur</string>
     <string name="length_comment">%1s/%2s</string>
     <string name="comment_activity">Instructions au préparateur</string>
+    <string name="dialog_modification_title">Pas si vite !</string>
+    <string name="dialog_modification_message">Votre commentaire a été modifié. Voulez-vous sauvegarder les modifications ?</string>
+    <string name="dialog_delete_comment_message">Êtes-vous sûr de vouloir supprimer votre commentaire ? </string>
+    <string name="dialog_delete_comment_title">Confirmer la suppression</string>
 
     <!--email-activation-->
     <string name="email_activation_activity_lablel_step_1">Félicitation !</string>

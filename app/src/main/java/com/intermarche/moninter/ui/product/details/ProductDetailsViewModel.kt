@@ -1,11 +1,14 @@
 package com.intermarche.moninter.ui.product.details
 
 import android.content.Context
+import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.lifecycle.Lifecycle.Event.ON_RESUME
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.OnLifecycleEvent
+import com.intermarche.moninter.BR
+import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.decoratePrice
 import com.intermarche.moninter.core.decoratePriceBeforeDiscount
@@ -14,6 +17,7 @@ import com.intermarche.moninter.core.toPricePerUnitLabel
 import com.intermarche.moninter.core.toVolumeLabel
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.Product.Pictogram
 import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.details.ProductDetails
@@ -31,6 +35,8 @@ import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model
 import com.intermarche.moninter.ui.shared.views.benefit.toUiBenefit
 import com.intermarche.moninter.ui.shared.views.product.chooseImportantPictoAsViewModel
 import com.intermarche.moninter.ui.shared.views.product.toDescription
+import io.reactivex.Observable
+import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
 import java.util.Locale
@@ -68,6 +74,9 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val conditioning = product.conditioning
     val volume = product.toVolumeLabel()
 
+    val qualityPictogramItemViewModel = ObservableArrayList<QualityPictogramItemViewModel>()
+    val visibilityPictos = ObservableField<Boolean>(false)
+
     fun getPrice(context: Context) = product.decoratePrice(AndroidResources(context), Locale.getDefault())
     val originPrice = with(product) {
         if (hasUnitDiscount)
@@ -93,6 +102,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val currentQuantity = ObservableField<CharSequence>()
 
     val isLoading = ObservableBoolean()
+    val storeId = productDetailsInteractor.getStoreId()
 
     val importantPictoViewModel: ImportantPictoViewModel? = product.chooseImportantPictoAsViewModel()
 
@@ -163,6 +173,10 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     private fun setDetails(productDetails: ProductDetails) {
         productInfo.set(ProductInfoViewModel(productDetails.productInfo))
         nutritionFacts.set(productDetails.nutritionFacts?.let { ProductNutritionFactsViewModel(it) })
+        productDetails.pictograms.map {
+            qualityPictogramItemViewModel.add(QualityPictogramItemViewModel(picto = it))
+        }
+        visibilityPictos.set(qualityPictogramItemViewModel.size > 0)
     }
 
     override fun onCleared() {
@@ -171,3 +185,8 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     }
 
 }
+
+class QualityPictogramItemViewModel(picto: Pictogram, override val layout: Int = R.layout.quality_picto_item, override val variable: Int = BR.model) : AutobindedViewModel {
+    val imageUrl = picto.imageUrl
+}
+

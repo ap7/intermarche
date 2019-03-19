@@ -1,8 +1,9 @@
 package com.intermarche.moninter.data.network.product.details
 
 import com.google.gson.annotations.SerializedName
+import com.intermarche.moninter.data.network.product.ProductJson.PictogramJson
 
-data class ProductDetailsJson(@SerializedName("categories") val categories: ProductCategoriesJson)
+data class ProductDetailsJson(@SerializedName("categories") val categories: ProductCategoriesJson, @SerializedName("pictogrammes") val pictograms: List<PictogramJson>)
 
 data class ProductCategoriesJson(@SerializedName("renseignementsPratiques") val usefulInfo: ProductUsefulInfoJson?,
                                  @SerializedName("valeursNutritionnelles") val nutritionFacts: ProductNutritionFactsJson?,

@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.account.activation
 
 import android.app.Activity
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.View.OnClickListener
 import com.google.android.material.snackbar.Snackbar
@@ -33,6 +34,12 @@ class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity)
         const val EMAIL_EXTRAT = "email"
         fun createFirstStepIntent(source: Activity, email: String): Intent {
             return source.intentFor<EmailActivationActivity>().putExtra(EMAIL_EXTRAT, email).addFlags(Intent.FLAG_ACTIVITY_FORWARD_RESULT)
+        }
+
+        fun createIntentWithUri(source: Activity, uri: Uri): Intent {
+            return source.intentFor<EmailActivationActivity>().apply {
+                data = uri
+            }
         }
     }
 
@@ -165,7 +172,6 @@ class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity)
                 email = it.getStringExtra(EMAIL_EXTRAT)
                 body.text = getString(R.string.signup_success_body, email)
                 step = FirstStep
-
             } else {
                 it.data?.lastPathSegment?.let { intentToken ->
                     token = intentToken

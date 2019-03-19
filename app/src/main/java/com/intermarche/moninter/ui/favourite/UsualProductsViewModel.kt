@@ -34,6 +34,11 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.cart.UiUniverse
 import com.intermarche.moninter.ui.cart.toUiUniverse
+import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus
+import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus.USER_CONNECTED_WITHOUT_ECOMMERCE
+import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus.USER_CONNECTED_WITH_ECOMMERCE_LIST_EMPTY
+import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus.USER_CONNECTED_WITH_ECOMMERCE_LIST_NOT_EMPTY
+import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus.USER_NOT_CONNECTED
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerViewModel
 import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
@@ -84,6 +89,7 @@ class UsualProductsViewModel(
         fun onShowDetails(product: Product, productCellLayout: ProductCellLayout)
         fun onStoreStatus(storeStatus: StoreStatus)
         fun onSearch()
+        fun sendScreenStatus(status: ScreenStatus)
     }
 
     //================================================
@@ -174,6 +180,7 @@ class UsualProductsViewModel(
         } else {
             emptyStateViewModel.set(null)
             productsViewModel.replaceAll(computeItemList(pair.first, pair.second))
+            listener?.sendScreenStatus(USER_CONNECTED_WITH_ECOMMERCE_LIST_NOT_EMPTY)
         }
     }
 
@@ -242,6 +249,7 @@ class UsualProductsViewModel(
                                                     actions = listOf(ActionViewModel(actionRes = R.string.usual_products_empty_state_action,
                                                                                      onClick = { listener?.onStartShoppingClick() },
                                                                                      isPrimary = true))))
+        listener?.sendScreenStatus(USER_CONNECTED_WITH_ECOMMERCE_LIST_EMPTY)
     }
 
     private fun displayNotSignedInState() {
@@ -256,6 +264,7 @@ class UsualProductsViewModel(
                                                                                      onClick = { listener?.onSignUpClick() },
                                                                                      isPrimary = false,
                                                                                      actionDescriptionRes = R.string.usual_products_not_signed_state_sign_up_desc))))
+        listener?.sendScreenStatus(USER_NOT_CONNECTED)
     }
 
     private fun displayNoECommerceState() {
@@ -268,6 +277,7 @@ class UsualProductsViewModel(
                                                                             onClick = { listener?.onSelectStoreClick() },
                                                                             isPrimary = true)
                                                     )))
+        listener?.sendScreenStatus(USER_CONNECTED_WITHOUT_ECOMMERCE)
     }
 
     private fun dismissTutorial() {
@@ -361,6 +371,13 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
     }
 
     fun transitionName(baseName: String) = "${baseName}_${cellModel.product.ean13}"
+
+    enum class ScreenStatus {
+        USER_CONNECTED_WITHOUT_ECOMMERCE,
+        USER_CONNECTED_WITH_ECOMMERCE_LIST_EMPTY,
+        USER_CONNECTED_WITH_ECOMMERCE_LIST_NOT_EMPTY,
+        USER_NOT_CONNECTED
+    }
 }
 
 class UsualProductsViewModelFactory(private val resources: AndroidResources,

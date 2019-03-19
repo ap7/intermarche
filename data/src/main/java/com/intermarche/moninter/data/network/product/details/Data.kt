@@ -36,7 +36,6 @@ object Data {
                     "acide poiscaillique" to "25g",
                     "urinium" to "18g",
                     "Sel de mer" to "2g"
-            )
-    ))
+            )), pictograms = emptyList())
 
 }

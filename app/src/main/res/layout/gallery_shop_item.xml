@@ -34,6 +34,8 @@
                 android:layout_height="@dimen/value_112dp"
                 android:scaleType="fitXY"
                 app:imageUrl="@{model.imageUrl}"
+                onError="@{@drawable/ic_product_no_visual}"
+                placeholder="@{@drawable/bg_product_placeholder}"
                 app:layout_constraintStart_toStartOf="parent"
                 tools:src="@drawable/ic_product_no_visual"/>
 
@@ -45,15 +47,16 @@
 
             <TextView
                 android:id="@+id/gallery_item_title"
-                style="@style/AppTheme.TextAppearance.Title.H2"
+                style="@style/AppTheme.TextAppearance.Title.H3"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/value_8dp"
+                android:layout_marginBottom="@dimen/value_16dp"
                 android:layout_marginStart="@dimen/value_16dp"
-                android:layout_marginTop="@dimen/value_24dp"
+                android:layout_marginTop="@dimen/value_16dp"
                 android:text="@{model.title}"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@+id/gallery_item_image"
+                app:layout_constraintBottom_toTopOf="@id/gallery_item_text"
                 app:layout_constraintTop_toTopOf="parent"
                 tools:text="Toutes nos promotions"/>
 
@@ -65,12 +68,13 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/value_16dp"
                 android:layout_marginStart="@dimen/value_16dp"
-                android:layout_marginTop="@dimen/value_8dp"
                 android:maxLines="2"
+                visible="@{!model.text.empty}"
                 android:text="@{model.text}"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@+id/gallery_item_image"
                 app:layout_constraintTop_toBottomOf="@+id/gallery_item_title"
+                app:layout_constraintBottom_toBottomOf="parent"
                 tools:text="Lorem ipsum dolor sit amet conscteteur adipiscing elit uit in."
                 />
         </androidx.constraintlayout.widget.ConstraintLayout>

@@ -227,6 +227,6 @@ class AccountEditShippingAddressViewModelTest {
      * Helpers
      * ****************************************/
     private fun createViewModel(initialAddress: UserAddress? = null) =
-            AccountEditShippingAddressViewModel(countries = countries, initialAddress = initialAddress, validator = formValidator, upsertShippingAddressInteractor = upsertShippingAddressInteractor, userAddressesRepository = userAddressesRepository, forceFavorite = false, restrictToStore = false)
+            AccountEditShippingAddressViewModel(countries = countries, initialAddress = initialAddress, validator = formValidator, upsertShippingAddressInteractor = upsertShippingAddressInteractor, userAddressesRepository = userAddressesRepository, forceFavorite = false, restrictToStore = false, placeSearch = mock(), locationSource = mock())
 
 }

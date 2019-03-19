@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.account.management.address
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteractor
+import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.ui.shared.views.form.Field.AddressField
@@ -14,6 +15,7 @@ import com.intermarche.moninter.ui.shared.views.form.Field.SublocalityField
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.account.Data.onlineAccount
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressViewModel.Listener
+import com.intermarche.moninter.ui.store.PlaceSearch
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.eq
@@ -38,6 +40,10 @@ class AccountEditBillingAddressViewModelTest {
     private lateinit var validator: FormValidator
     @Mock
     private lateinit var updateInteractor: UpdateUserBillingAddressInteractor
+    @Mock
+    private lateinit var placeSearch: PlaceSearch
+    @Mock
+    private lateinit var locationSource: LocationSource
 
     @Before
     fun setUp() {
@@ -54,8 +60,9 @@ class AccountEditBillingAddressViewModelTest {
                 countries = countries,
                 updateInteractor = updateInteractor,
                 initialAddress = initialAddress,
-                validator = validator
-        )
+                validator = validator,
+                placeSearch = placeSearch,
+                locationSource = locationSource)
 
         // Then
         assertThat(viewModel.city.get()).isEqualTo(initialAddress.city)
@@ -82,7 +89,9 @@ class AccountEditBillingAddressViewModelTest {
                 countries = countries,
                 updateInteractor = updateInteractor,
                 initialAddress = initialAddress,
-                validator = validator
+                validator = validator,
+                placeSearch = placeSearch,
+                locationSource = locationSource
         )
         given(validator.validateForm()).willReturn(true)
         given(updateInteractor.forceUpdateAddress(any(), any(), any(), any(), any(), any(), any()))
@@ -112,7 +121,9 @@ class AccountEditBillingAddressViewModelTest {
                 countries = countries,
                 updateInteractor = updateInteractor,
                 initialAddress = initialAddress,
-                validator = validator
+                validator = validator,
+                placeSearch = placeSearch,
+                locationSource = locationSource
         )
         given(validator.validateForm()).willReturn(false)
 
@@ -132,7 +143,9 @@ class AccountEditBillingAddressViewModelTest {
                 countries = countries,
                 updateInteractor = updateInteractor,
                 initialAddress = initialAddress,
-                validator = validator
+                validator = validator,
+                placeSearch = placeSearch,
+                locationSource = locationSource
         )
         val listener = mock<Listener>()
         viewModel.listener = listener
@@ -158,7 +171,9 @@ class AccountEditBillingAddressViewModelTest {
                 countries = countries,
                 updateInteractor = updateInteractor,
                 initialAddress = initialAddress,
-                validator = validator
+                validator = validator,
+                placeSearch = placeSearch,
+                locationSource = locationSource
         )
         val listener = mock<Listener>()
         viewModel.listener = listener

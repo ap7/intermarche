@@ -53,7 +53,6 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
     private val lastNameInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_lastname)
     private val firstNameInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_firstname)
     private val emailInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_email)
-    private val addressInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_address)
     private val birthDate by bindView<DateInputView>(R.id.full_form_birthday)
     private val buildingInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_building)
     private val sublocalityInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_locality)
@@ -173,11 +172,7 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
             }
             validator = { value, required -> PhoneField(ANY, { viewModel.form.country }).validate(value, required) }
         }
-        addressInput.apply {
-            text = viewModel.form.address
-            textChangeListener = viewModel.form::address::set
-            validator = AddressField::validate
-        }
+
         buildingInput.apply {
             text = viewModel.form.building
             textChangeListener = viewModel.form::building::set

@@ -10,17 +10,14 @@ import androidx.appcompat.widget.SearchView
 import androidx.appcompat.widget.SearchView.OnQueryTextListener
 import android.view.View
 import android.view.View.OnFocusChangeListener
-import com.intermarche.moninter.R
-import com.intermarche.moninter.utils.findById
 import com.intermarche.moninter.utils.inputMethodManager
 import com.intermarche.moninter.utils.unsafeLazy
 
-class SearchLayoutManager(private val rootView: View) {
+class SearchLayoutManager(private val rootView: View, private val searchView: SearchView) {
 
-    private val searchView = rootView.findById<SearchView>(R.id.store_locator_toolbar_searchview)
 
     private val suggestionsAdapter: SimpleCursorAdapter by unsafeLazy {
-        val from = arrayOf("text")
+        val from = arrayOf("fullText")
         val to = intArrayOf(android.R.id.text1)
         SimpleCursorAdapter(rootView.context, layout.simple_spinner_dropdown_item, null, from, to, CursorAdapter.FLAG_REGISTER_CONTENT_OBSERVER)
     }
@@ -37,9 +34,9 @@ class SearchLayoutManager(private val rootView: View) {
                 val cursor = searchView.suggestionsAdapter.cursor.apply { moveToPosition(position) }
                 val query = cursor.use {
                     PlaceQuery(id = it.getString(it.getColumnIndex("id")),
-                               text = it.getString(it.getColumnIndex("text")))
+                               fullText = it.getString(it.getColumnIndex("fullText")))
                 }
-                setQuery(query.text)
+                setQuery(query.fullText)
                 return onQueryListener?.onQuerySubmit(query) ?: true
             }
 
@@ -52,10 +49,10 @@ class SearchLayoutManager(private val rootView: View) {
                 if (suggestionsAdapter.count <= 0) return false
                 val query = (suggestionsAdapter.getItem(0) as Cursor).let {
                     PlaceQuery(id = it.getString(it.getColumnIndex("id")),
-                               text = it.getString(it.getColumnIndex("text")))
+                               fullText = it.getString(it.getColumnIndex("fullText")))
                 }
 
-                setQuery(query.text)
+                setQuery(query.fullText)
                 return onQueryListener?.onQuerySubmit(query) ?: true
             }
 
@@ -64,7 +61,7 @@ class SearchLayoutManager(private val rootView: View) {
     }
 
     fun setPredictions(predictions: List<PlaceSearch.AutocompletePrediction>) {
-        val cursor = MatrixCursor(arrayOf(BaseColumns._ID, "id", "text")).apply {
+        val cursor = MatrixCursor(arrayOf(BaseColumns._ID, "id", "fullText")).apply {
             predictions.forEachIndexed { index, (placeId, fullText) -> addRow(arrayOf(index, placeId, fullText)) }
         }
         suggestionsAdapter.changeCursor(cursor)
@@ -89,5 +86,5 @@ class SearchLayoutManager(private val rootView: View) {
         fun onTextChange(text: String): Boolean
     }
 
-    data class PlaceQuery(val id: String?, val text: String)
+    data class PlaceQuery(val id: String?, val fullText: String, val primaryText: String = "")
 }

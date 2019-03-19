@@ -27,7 +27,6 @@ class FullFormModel(defaultCountry: Country?,
     val selectableGenders = genders.map { it to it.label }
     val selectableCountries = countries.map { it to it.label }
     val maxBirthDate = legalSubscriptionBirthDate
-
     @Bindable var isPro: Boolean = false
         set(value) {
             field = value
@@ -91,8 +90,11 @@ class FullFormModel(defaultCountry: Country?,
 
     val cityValidator = CityField
 
+    var onCountryChanged: ((Country?) -> Unit)? = null
     @get:Bindable
-    var country: Account.Country? by bindable(defaultCountry, BR.country)
+    var country: Account.Country? by bindable(defaultCountry, BR.country) {
+        onCountryChanged?.invoke(it)
+    }
 
     @get:Bindable
     var phone: String? by bindable(null, BR.phone)

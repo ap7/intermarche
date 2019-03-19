@@ -3,31 +3,44 @@ package com.intermarche.moninter.ui.account.management.address
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.location.Geocoder
 import android.os.Bundle
 import com.google.android.material.snackbar.Snackbar
 import android.view.View
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.ViewModelProviders
+import com.google.android.gms.common.ConnectionResult
+import com.google.android.gms.common.api.GoogleApiClient.Builder
+import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListener
+import com.google.android.gms.location.LocationServices
+import com.google.android.gms.location.places.Places
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressMainFragment.Companion
+import com.intermarche.moninter.ui.store.AndroidLocationProvider
+import com.intermarche.moninter.ui.store.AndroidLocationSource
+import com.intermarche.moninter.ui.store.GooglePlaceSearch
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import java.util.Locale
 import javax.inject.Inject
 
 /**
  * Edit an address.
  */
 class AccountEditShippingAddressActivity : BaseActivity(R.layout.account_address_edit_activity),
-        AccountEditShippingAddressMainFragment.Callbacks, AccountEditShippingAddressRestrictZipcodeFragment.Callbacks {
+        AccountEditShippingAddressMainFragment.Callbacks, AccountEditShippingAddressRestrictZipcodeFragment.Callbacks, OnConnectionFailedListener {
+
 
     companion object {
         const val INITIAL_ADDRESS_EXTRA = "INITIAL_ADDRESS_EXTRA"
         private const val MARK_AS_FAVORITE_EXTRA = "MARK_AS_FAVORITE_EXTRA"
         private const val RESTRICT_TO_STORE_EXTRA = "RESTRICT_TO_STORE_EXTRA"
-
         fun createIntent(source: Context, address: UserAddress? = null, markAsFavorite: Boolean = false, restrictToCurrentStore: Boolean = false): Intent =
                 source.intentFor<AccountEditShippingAddressActivity>().apply {
                     address?.let { putExtra(INITIAL_ADDRESS_EXTRA, address) }
@@ -37,7 +50,8 @@ class AccountEditShippingAddressActivity : BaseActivity(R.layout.account_address
     }
 
     @Inject lateinit var tagManager: TagManager
-
+    @Inject lateinit var vmFactory: EditShippingAddressAssets
+    lateinit var sharedViewModel: AccountEditShippingAddressViewModel
     private var initialAddress: UserAddress? = null
     private var forceFavorite: Boolean = false
 
@@ -51,6 +65,20 @@ class AccountEditShippingAddressActivity : BaseActivity(R.layout.account_address
         forceFavorite = intent.getBooleanExtra(MARK_AS_FAVORITE_EXTRA, false)
 
         val restrictToCurrentStore = intent.getBooleanExtra(RESTRICT_TO_STORE_EXTRA, false)
+
+
+        val placeSearch = GooglePlaceSearch(Places.GeoDataApi,
+                                            Builder(this)
+                                                    .addApi(Places.GEO_DATA_API)
+                                                    .enableAutoManage(this, this)
+                                                    .build(),
+                                            Geocoder(this, Locale.getDefault()))
+        val locationSource = AndroidLocationSource(this,
+                                                   AndroidLocationProvider(LocationServices.getFusedLocationProviderClient(this)))
+
+        sharedViewModel = ViewModelProviders.of(this, AccountEditShippingAddressViewModelPlacesFactory(vmFactory, intent?.getParcelableExtra(INITIAL_ADDRESS_EXTRA), intent?.getBooleanExtra(MARK_AS_FAVORITE_EXTRA, false) ?: false, intent?.getBooleanExtra(RESTRICT_TO_STORE_EXTRA, false) ?: false, placeSearch, locationSource))
+                .get(AccountEditShippingAddressViewModel::class.java)
+
 
         if (savedInstanceState == null) {
             if (restrictToCurrentStore && initialAddress == null) {
@@ -105,5 +133,9 @@ class AccountEditShippingAddressActivity : BaseActivity(R.layout.account_address
         setResult(Activity.RESULT_CANCELED)
         finish()
         return true
+    }
+
+    override fun onConnectionFailed(connectionResult: ConnectionResult) {
+
     }
 }

@@ -1,19 +1,23 @@
 package com.intermarche.moninter.ui.account.management.address
 
-import androidx.lifecycle.ViewModel
 import android.content.Context
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.annotation.VisibleForTesting
+import androidx.databinding.Observable
+import androidx.databinding.Observable.OnPropertyChangedCallback
+import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.account.Floor
 import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteractor
+import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.databinding.NonNullObservableField
 import com.intermarche.moninter.tools.databinding.ObservableString
+import com.intermarche.moninter.ui.PlacesViewModel
 import com.intermarche.moninter.ui.shared.views.form.Field.AddressField
 import com.intermarche.moninter.ui.shared.views.form.Field.BuildingField
 import com.intermarche.moninter.ui.shared.views.form.Field.CityField
@@ -21,20 +25,31 @@ import com.intermarche.moninter.ui.shared.views.form.Field.CountryField
 import com.intermarche.moninter.ui.shared.views.form.Field.PostCodeField
 import com.intermarche.moninter.ui.shared.views.form.Field.SublocalityField
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
+import com.intermarche.moninter.ui.store.PlaceSearch
 import io.reactivex.disposables.CompositeDisposable
+import timber.log.Timber
 
-class AccountEditBillingAddressViewModelFactory(private val countries: List<Country>, private val updateInteractor: UpdateUserBillingAddressInteractor) {
+data class EditBillingAddressViewModelAssets(val countries: List<Country>, val updateInteractor: UpdateUserBillingAddressInteractor)
 
-    fun supply(initialAddress: BillingAddress): AccountEditBillingAddressViewModel = AccountEditBillingAddressViewModel(countries, updateInteractor, initialAddress)
+class AccountEditBillingAddressViewModelPlacesFactory(private val editBillingAddressViewModelAssets: EditBillingAddressViewModelAssets, val placeSearch: PlaceSearch, val locationSource: LocationSource) {
+    fun supply(initialAddress: BillingAddress): AccountEditBillingAddressViewModel = AccountEditBillingAddressViewModel(editBillingAddressViewModelAssets.countries, editBillingAddressViewModelAssets.updateInteractor, initialAddress, placeSearch = placeSearch, locationSource = locationSource)
 
 }
 
 class AccountEditBillingAddressViewModel(countries: List<Country>,
                                          private val updateInteractor: UpdateUserBillingAddressInteractor,
                                          initialAddress: BillingAddress,
-                                         @VisibleForTesting val validator: FormValidator = FormValidator()) : ViewModel() {
+                                         @VisibleForTesting val validator: FormValidator = FormValidator(),
+                                         placeSearch: PlaceSearch,
+                                         locationSource: LocationSource) : PlacesViewModel(placeSearch, locationSource) {
 
     private val compositeDisposable = CompositeDisposable()
+
+    override fun newAutoCompleteQuery(text: String): Boolean {
+        mainAddress.set(text)
+        return super.newAutoCompleteQuery(text)
+    }
+
 
     /* *********************************************
      * Exposed form fields
@@ -47,6 +62,39 @@ class AccountEditBillingAddressViewModel(countries: List<Country>,
     val mainAddress = ObservableString(initialAddress.address)
     val postBox = ObservableField<String>(initialAddress.sublocality)
     val zipCode = ObservableString(initialAddress.zipCode)
+    var getPlacesAutoComplete = true
+
+    init {
+        compositeDisposable += getFullAddressByLatLon()
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({
+                               city.set(it.locality ?: "")
+                               zipCode.set(it.postalCode ?: "")
+                           }, {
+                               Timber.e(it.toString())
+                           })
+        mainAddress.addOnPropertyChangedCallback(object : OnPropertyChangedCallback() {
+            override fun onPropertyChanged(sender: Observable?, propertyId: Int) {
+                if (!getPlacesAutoComplete) {
+                    getPlacesAutoComplete = true
+                } else {
+                    newAutoCompleteQuery(mainAddress.get())
+                }
+            }
+        })
+        country.addOnPropertyChangedCallback(object : OnPropertyChangedCallback() {
+            override fun onPropertyChanged(sender: Observable?, propertyId: Int) {
+                countryFilterCode = country.get().code
+            }
+
+        })
+    }
+
+    fun setSecondAddressText(secondeAddressText: String) {
+        getPlacesAutoComplete = false
+        mainAddress.set(secondeAddressText)
+
+    }
 
     val isSubmitting = ObservableBoolean(false)
 
@@ -56,10 +104,9 @@ class AccountEditBillingAddressViewModel(countries: List<Country>,
     fun getFloorValues(context: Context): List<Pair<Floor, String>> = Floor.values().zip(context.resources.getStringArray(R.array.address_floors))
 
     val countries = countries.map { it to it.label }
-
     /* *********************************************
-     * Validators
-     * *********************************************/
+    * Validators
+    * *********************************************/
     val addressValidator = AddressField
     val buildingValidator = BuildingField
     val cityValidator = CityField

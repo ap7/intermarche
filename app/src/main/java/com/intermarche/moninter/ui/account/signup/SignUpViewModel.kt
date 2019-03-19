@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.account.signup
 
 import androidx.databinding.ObservableBoolean
 import com.intermarche.moninter.data.network.account.management.NetworkAccountService.FieldValidationException
+import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.isMobilePhone
@@ -24,7 +25,18 @@ class SignUpViewModel(private val accountService: AccountService,
         fun onAccountCreated()
         fun onError(error: Throwable)
         fun onMissingMandatoryInfoError()
+        fun onCountryChanged(country: Country)
     }
+
+    private val onChangeCountry: ((Country?) -> Unit)? = { country ->
+        country?.let {
+            listener?.onCountryChanged(it)
+        }
+    }
+
+    init {
+        form.onCountryChanged = onChangeCountry
+     }
 
     private val compositeDisposable = CompositeDisposable()
 

@@ -45,7 +45,8 @@
                     app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                     app:isRequired="true">
 
-                    <com.google.android.material.textfield.TextInputEditText
+                    <AutoCompleteTextView
+                        android:id="@+id/address_billing_auto_complete"
                         style="@style/AppTheme.TextAppearance.EditText"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -64,8 +65,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/account_address_edit_floor"
-                    app:isRequired="false"
-                    app:isEmptyAllowed="true"/>
+                    app:isEmptyAllowed="true"
+                    app:isRequired="false"/>
 
                 <!-- Post Box -->
                 <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout

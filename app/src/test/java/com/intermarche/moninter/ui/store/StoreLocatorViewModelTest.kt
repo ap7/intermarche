@@ -190,7 +190,7 @@ class StoreLocatorViewModelTest {
         // Given
         val viewModel = viewModel(StoreType.DRIVE)
         val observable = viewModel.observePlaceSearchResult().test()
-        val placeQuery = PlaceQuery("id", "text")
+        val placeQuery = PlaceQuery("id", "fullText")
         val address = PlaceSearch.Address("Address", LatLon(1.0, 2.0))
 
         given(placeSearch.getPlaceByIdSingle(eq("id"))).willReturn(Single.just(address))
@@ -211,7 +211,7 @@ class StoreLocatorViewModelTest {
         val viewModel = viewModel(StoreType.DRIVE)
         val observable = viewModel.observePlaceSearchResult().test()
         val errors = viewModel.observeErrors().test()
-        val placeQuery = PlaceQuery("id", "text")
+        val placeQuery = PlaceQuery("id", "fullText")
 
         given(placeSearch.getPlaceByIdSingle(eq("id"))).willReturn(Single.error(RuntimeException("For tests")))
 

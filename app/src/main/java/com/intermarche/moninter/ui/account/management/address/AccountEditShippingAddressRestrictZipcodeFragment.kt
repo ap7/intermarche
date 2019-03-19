@@ -1,20 +1,41 @@
 package com.intermarche.moninter.ui.account.management.address
 
+import android.R.layout
 import android.content.Context
+import android.location.Geocoder
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ArrayAdapter
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProviders
+import com.google.android.gms.common.ConnectionResult
+import com.google.android.gms.common.api.GoogleApiClient.Builder
+import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListener
+import com.google.android.gms.location.LocationServices
+import com.google.android.gms.location.places.Places
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountAddressEditZipcodeFragmentBinding
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressMainFragment.Companion
 import com.intermarche.moninter.ui.account.management.address.EditCityViewModel.Listener
+import com.intermarche.moninter.ui.store.AndroidLocationProvider
+import com.intermarche.moninter.ui.store.AndroidLocationSource
+import com.intermarche.moninter.ui.store.GooglePlaceSearch
+import com.intermarche.moninter.ui.store.SearchLayoutManager.PlaceQuery
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.getActivityViewModel
 import com.intermarche.moninter.utils.injector
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
+import kotlinx.android.synthetic.main.account_address_edit_main_fragment.view.*
 import kotlinx.android.synthetic.main.account_address_edit_zipcode_fragment.*
+import timber.log.Timber
+import java.util.Locale
 import javax.inject.Inject
 
 class AccountEditShippingAddressRestrictZipcodeFragment : Fragment(), Listener {
@@ -46,7 +67,6 @@ class AccountEditShippingAddressRestrictZipcodeFragment : Fragment(), Listener {
     val compositeDisposable = CompositeDisposable()
 
     lateinit var binding: AccountAddressEditZipcodeFragmentBinding
-    @Inject lateinit var vmFactory: AccountEditShippingAddressViewModelFactory
 
     lateinit var viewModel: AccountEditShippingAddressViewModel
 
@@ -67,9 +87,7 @@ class AccountEditShippingAddressRestrictZipcodeFragment : Fragment(), Listener {
 
         // Depending on the situation, this viewModel may be shared with another fragment inside the same activity
         // => that's why getActivityViewModel()
-        requiredArguments {
-            viewModel = getActivityViewModel { vmFactory.supply(null, getBoolean(ARG_FORCE_FAVORITE, false), restrictToStore = true) }
-        }
+        viewModel = ViewModelProviders.of(requireActivity()).get(AccountEditShippingAddressViewModel::class.java)
 
         binding.cityViewModel = viewModel.cityViewModel
     }

@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.account.signup
 
 import android.app.DatePickerDialog
+import android.location.Address
 import android.os.Bundle
 import android.text.Html
 import android.text.Spannable
@@ -11,6 +12,7 @@ import android.view.View
 import android.view.View.GONE
 import android.view.View.VISIBLE
 import android.view.ViewGroup
+import android.widget.AutoCompleteTextView
 import android.widget.ScrollView
 import android.widget.TextView
 import androidx.fragment.app.Fragment
@@ -19,7 +21,9 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.ui.BasePlacesFragment
 import com.intermarche.moninter.ui.ItmLinkSpan
+import com.intermarche.moninter.ui.OnAddressResolved
 import com.intermarche.moninter.ui.account.configureForPostalCode
 import com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
 import com.intermarche.moninter.ui.shared.views.DateInputView
@@ -42,7 +46,8 @@ import timber.log.Timber
 
 
 abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean = false,
-                                private val actionLabel: Int = R.string.signup_create_account_cta) : Fragment() {
+                                private val actionLabel: Int = R.string.signup_create_account_cta) : BasePlacesFragment(), OnAddressResolved {
+
 
     abstract val validationAction: () -> Completable
     abstract val validationCallback: () -> Unit
@@ -53,7 +58,6 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
     private val lastNameInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_lastname)
     private val firstNameInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_firstname)
     private val emailInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_email)
-    private val addressInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_address)
     private val birthDate by bindView<DateInputView>(R.id.full_form_birthday)
     private val buildingInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_building)
     private val sublocalityInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_locality)
@@ -61,7 +65,6 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
     private val postCodeInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_postcode)
     private val countryView by bindView<OptionalSpinner>(R.id.full_form_country_autocomplete)
     private val phoneInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_phone)
-
     private val optinSms by bindView<BooleanRadioGroup>(R.id.full_form_optin_sms)
     private val optinEmail by unsafeLazy { findView<BooleanRadioGroup>(R.id.full_form_optin_email) }
     private val optinMail by unsafeLazy { findView<BooleanRadioGroup>(R.id.full_form_optin_mail) }
@@ -76,6 +79,9 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
     private val compositeDisposable = CompositeDisposable()
 
     private var dialog: DatePickerDialog? = null
+    override fun getAutoCompleteAddress() = findView<AutoCompleteTextView>(R.id.address_auto_complete)
+    override val onAddressResolvedListener: OnAddressResolved
+        get() = this
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         return inflater.inflate(R.layout.full_form_layout, container, false)
@@ -169,11 +175,6 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
             }
             validator = { value, required -> Field.PhoneField(ANY, { form.country }).validate(value, required) }
         }
-        addressInput.apply {
-            text = form.address
-            textChangeListener = form::address::set
-            validator = Field.AddressField::validate
-        }
         buildingInput.apply {
             text = form.building
             textChangeListener = form::building::set
@@ -219,6 +220,10 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
         }
     }
 
+    override fun updateFromViewModelWithPrimaryAddress(secondAddress: String) {
+        form.address = secondAddress
+    }
+
     private fun updateAccount() {
         if (formValidator.validateForm()) {
             compositeDisposable += validationAction()
@@ -237,5 +242,12 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
                                                              SnackbarType.ERROR) { updateAccount() }
                                })
         }
+    }
+
+    override fun onAddressResolved(address: Address) {
+        form.postCode = address.postalCode ?: ""
+        form.city = address.locality ?: ""
+        cityInput.text=form.city
+        postCodeInput.text=form.postCode
     }
 }

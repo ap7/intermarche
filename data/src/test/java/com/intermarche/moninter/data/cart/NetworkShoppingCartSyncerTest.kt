@@ -128,7 +128,7 @@ class NetworkShoppingCartSyncerTest {
     fun should_send_event_to_API_when_notify_change_with_empty_snapshot_if_not_connected() {
         //Given
         val cartSnapshot = CartSnapshot(now().minusDays(1), listOf(productData.puProduct.toSnapshotItem()), 1.0)
-        val events = listOf(CartEvent(0, "productId", "privateData", 1, false, true, now(), QUANTITY))
+        val events = listOf(CartEvent(0, "productId", "privateData", 1, false, true, now(), QUANTITY,""))
         given(shoppingCartRepository.getElementsForSync()).willReturn(
                 Single.just(ElementsForSync(cartSnapshot, events))
         )
@@ -316,7 +316,7 @@ class NetworkShoppingCartSyncerTest {
                 Single.just(ElementsForSync(cartSnapshot, events))
         )
         given(shoppingCartAPI.synchronize(any(), any(), any())).willReturn(Single.just(shoppingCartData.json.responseCart1.copy(
-                valorization = ValorizationJson(totalDiscount, "SUCCESS", totalLoyaltyBenefit, "SUCCESS"))))
+                valorization = ValorizationJson(totalDiscount, "SUCCESS", totalLoyaltyBenefit, "SUCCESS", emptyList()))))
 
         //When
         val test = syncer.forceSyncNow(true).test()

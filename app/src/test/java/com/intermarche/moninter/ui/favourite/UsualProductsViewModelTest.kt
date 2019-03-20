@@ -262,37 +262,6 @@ class UsualProductsViewModelTest {
     }
 
     @Test
-    fun should_expand_view_keep_track_of_expanded_product() {
-        //given
-        val product = product.copy(ean13 = "newProductId", initialPrice = 5.0, type = PU)
-        given(usualProductsRepository.usualProducts(any()))
-                .willAnswer { Single.just(listOf(product)) }
-        viewModel.initContent()
-
-        //when
-        (viewModel.productsViewModel[1] as UsualProductViewModel).onProductClicked(mock())
-
-        //then
-        assertThat((viewModel.productsViewModel[1] as UsualProductViewModel).isExpanded).isTrue()
-    }
-
-    @Test
-    fun should_collapse_view_keep_track_of_collapsed_product() {
-        //given
-        val product = product.copy(ean13 = "newProductId", initialPrice = 5.0, type = PU)
-        given(usualProductsRepository.usualProducts(any()))
-                .willAnswer { Single.just(listOf(product)) }
-        viewModel.initContent()
-
-        //when
-        (viewModel.productsViewModel[1] as UsualProductViewModel).onProductClicked(mock())
-        (viewModel.productsViewModel[1] as UsualProductViewModel).onQuickViewClose(mock())
-
-        //then
-        assertThat((viewModel.productsViewModel[1] as UsualProductViewModel).isExpanded).isEqualTo(false)
-    }
-
-    @Test
     fun should_clearing_usual_products_disposable_stop_tracking_shopping_cart_changes() {
         //given
         viewModel.initContent()

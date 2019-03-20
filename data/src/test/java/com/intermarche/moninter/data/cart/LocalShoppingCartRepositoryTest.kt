@@ -212,7 +212,7 @@ class LocalShoppingCartRepositoryTest {
     fun should_squash_dao_contents_when_set_snapshot_after_sync() {
         // Given
         val lastSynchronizedDateTime = ZonedDateTime.now()
-        val validatedEvent = CartEvent(12345L, "productId", "privateData", 1, true, true, now(), CartEventType.QUANTITY)
+        val validatedEvent = CartEvent(12345L, "productId", "privateData", 1, true, true, now(), CartEventType.QUANTITY,"")
         val isUserConnected = true
 
         val validatedItems = listOf(

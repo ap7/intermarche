@@ -23,13 +23,12 @@ import com.intermarche.moninter.domain.cart.isSubstituteAll
 import com.intermarche.moninter.domain.cart.substitutables
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.benefit
+import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.hasUnitDiscount
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.ui.cart.UiUniverse
-import com.intermarche.moninter.ui.cart.toUiUniverse
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
@@ -78,7 +77,7 @@ class SubstitutionViewModel(
         compositeDisposable += Observables.combineLatest(shoppingCart.observeItems(),
                                                          productCategoryRepository.observeUniverses())
                 .map { (products, universes) ->
-                    products to universes.map { it.toUiUniverse() }
+                    products to universes
                 }
                 .subscribeOn(ItmSchedulers.io())
                 .subscribe(::updateContent, ::handleError)
@@ -87,7 +86,7 @@ class SubstitutionViewModel(
 
     private lateinit var substitutableItems: List<ShoppingCart.Item>
 
-    private fun updateContent(pair: Pair<Collection<Item>, List<UiUniverse>>) {
+    private fun updateContent(pair: Pair<Collection<Item>, List<ProductCategory>>) {
         clearContent()
         isSubstituteAll.set(pair.first.isSubstituteAll)
         substitutableItems = pair.first.substitutables
@@ -97,7 +96,7 @@ class SubstitutionViewModel(
     }
 
     private fun computeItemList(shoppingCart: Collection<Item>,
-                                universes: List<UiUniverse>): MutableList<AutobindedViewModel> {
+                                universes: List<ProductCategory>): MutableList<AutobindedViewModel> {
         val resultList = mutableListOf<AutobindedViewModel>()
         val cartItems = shoppingCart
         cartItems.partition { item -> universes.any { it.id == item.product.universeId } }.run {

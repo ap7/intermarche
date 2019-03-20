@@ -385,7 +385,7 @@ class ShoppingCartViewModelTest {
                 .check(0) { (uiCart, universes, acceptsSubstitution, benefits) ->
                     assertThat(uiCart.price).isEqualTo(expectedUiCart.price)
                     assertThat(uiCart.itemCount).isEqualTo(expectedUiCart.itemCount)
-                    assertThat(universes).isEqualTo(emptyList<UiUniverse>())
+                    assertThat(universes).isEqualTo(emptyList<ProductCategory>())
                     assertThat(acceptsSubstitution).isEqualTo(true)
                 }
     }
@@ -461,7 +461,7 @@ class ShoppingCartViewModelTest {
                             items = listOf(),
                             uiSubstitution = UiSubstitution(isAccepted = true, substitutableCount = 1))
 
-        val expected = Triple<UiCart, List<UiUniverse>, Boolean>(uiCart, listOf(), true)
+        val expected = Triple<UiCart, List<ProductCategory>, Boolean>(uiCart, listOf(), true)
 
         // When
         viewModel.observeShoppingCart().test()
@@ -495,7 +495,7 @@ class ShoppingCartViewModelTest {
                             items = listOf(),
                             uiSubstitution = UiSubstitution(isAccepted = false, substitutableCount = 0))
 
-        val expected = Triple<UiCart, List<UiUniverse>, Boolean>(uiCart, listOf(), true)
+        val expected = Triple<UiCart, List<ProductCategory>, Boolean>(uiCart, listOf(), true)
 
         // When
         viewModel.observeShoppingCart().test()

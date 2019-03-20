@@ -20,6 +20,7 @@ import com.intermarche.moninter.domain.account.isMinimal
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
@@ -34,6 +35,7 @@ import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.openCustomTab
+import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
 import com.intermarche.moninter.ui.shared.views.FooterCartView
@@ -78,7 +80,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
             ShoppingCartView(FilledCartView(rootView.findViewById(R.id.filled_view),
                                             { showQuantityPicker(it) },
                                             ::onDeleteProduct,
-                                            ::showLoyaltyDialog,
+                                            { showProductCategory(it) },
                                             ::replaceProduct,
                                             ::onSubstitutionClicked,
                                             ::onCommentClicked),
@@ -307,6 +309,10 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         }
     }
 
+    private fun showProductCategory(productCategory: ProductCategory) {
+        goTo(ProductShelvesActivity.createIntent(this, productCategory))
+
+    }
     /* ******************* */
     /*   Quantity Picker   */
     /* ******************* */

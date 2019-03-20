@@ -19,6 +19,7 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
+import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.hasBenefit
 import com.intermarche.moninter.domain.product.isAvailable
@@ -32,8 +33,6 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.ui.cart.UiUniverse
-import com.intermarche.moninter.ui.cart.toUiUniverse
 import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus
 import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus.USER_CONNECTED_WITHOUT_ECOMMERCE
 import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus.USER_CONNECTED_WITH_ECOMMERCE_LIST_EMPTY
@@ -161,7 +160,7 @@ class UsualProductsViewModel(
                         storeStatus is StorePresent && storeStatus.store.eCommerceIsAvailable() ->
                             Observables.combineLatest(fetchUsualProducts(), productCategoryRepository.observeUniverses())
                                     .map { (products, universes) ->
-                                        products to universes.map { it.toUiUniverse() }
+                                        products to universes
                                     }
                         storeStatus is StorePresent -> Observable.error(NotECommerceStoreException)
                         else -> Observable.error(StoreStatusException(storeStatus))
@@ -174,7 +173,7 @@ class UsualProductsViewModel(
 
     private fun observeStore() = storesManager.observeStoreStatus()
 
-    private fun updateContent(pair: Pair<List<ProductCellLayout.Model>, List<UiUniverse>>) {
+    private fun updateContent(pair: Pair<List<ProductCellLayout.Model>, List<ProductCategory>>) {
         if (pair.first.isEmpty()) {
             displayEmptyState()
         } else {
@@ -184,7 +183,7 @@ class UsualProductsViewModel(
         }
     }
 
-    private fun computeItemList(productCellModels: List<ProductCellLayout.Model>, universes: List<UiUniverse>): MutableList<AutobindedViewModel> {
+    private fun computeItemList(productCellModels: List<ProductCellLayout.Model>, universes: List<ProductCategory>): MutableList<AutobindedViewModel> {
         productCellModels.partition { cell -> universes.any { it.id == cell.product.universeId } }.run {
             val productsGrouped = first.groupBy { it.product.universeId }
             val productsWithoutUniverses = second

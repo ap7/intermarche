@@ -4,6 +4,7 @@ import android.content.Context
 import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ui.cart.view.Header
 import com.intermarche.moninter.ui.cart.view.processList
 import com.intermarche.moninter.ui.product.Data
@@ -52,19 +53,19 @@ class FilledCartViewTest {
                           itemCount = "12",
                           items = cartItems,
                           uiSubstitution = null)
-        val universes = listOf(UiUniverse(100, "nom1"),
-                               UiUniverse(101, "nom2"),
-                               UiUniverse(102, "nom3"))
-        val expectedItems = listOf(Header("nom1", "nom1 (2)"),
+        val universes = listOf(ProductCategory(100, "nom1", "", 1, false),
+                               ProductCategory(101, "nom2", "", 1, false),
+                               ProductCategory(102, "nom3", "", 1, false))
+        val expectedItems = listOf(Header(id = "nom1", text = "nom1 (2)", productCategory = universes[0]),
                                    item3,
                                    item7,
-                                   Header("nom2", "nom2 (1)"),
+                                   Header(id = "nom2", text = "nom2 (1)", productCategory = universes[1]),
                                    item8,
-                                   Header("nom3", "nom3 (3)"),
+                                   Header(id = "nom3", text = "nom3 (3)", productCategory = universes[2]),
                                    item1,
                                    item4,
                                    item6,
-                                   Header("x-unavailable_products", "Produits indisponibles (2)"),
+                                   Header(id = "x-unavailable_products", text = "Produits indisponibles (2)", productCategory = null),
                                    item2,
                                    item5)
         // When
@@ -98,18 +99,18 @@ class FilledCartViewTest {
                           uiSubstitution = null)
         val universes = listOf(
                 // =========!!! Universe 100 is missing !!! ==========
-                UiUniverse(101, "nom2"),
-                UiUniverse(102, "nom3"))
-        val expectedItems = listOf(Header("nom2", "nom2 (1)"),
+                ProductCategory(101, "nom2", "", 12, false),
+                ProductCategory(102, "nom3", "", 1, false))
+        val expectedItems = listOf(Header(id = "nom2", text = "nom2 (1)", productCategory = universes[0]),
                                    item8,
-                                   Header("nom3", "nom3 (3)"),
+                                   Header(id = "nom3", text = "nom3 (3)", productCategory = universes[1]),
                                    item1,
                                    item4,
                                    item6,
-                                   Header("Autres", "Autres (2)"),
+                                   Header(id = "Autres", text = "Autres (2)", productCategory = null),
                                    item3,
                                    item7,
-                                   Header("x-unavailable_products", "Produits indisponibles (2)"),
+                                   Header(id = "x-unavailable_products", text = "Produits indisponibles (2)", productCategory = null),
                                    item2,
                                    item5)
         // When

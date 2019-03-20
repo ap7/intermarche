@@ -86,7 +86,7 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
                         snapshotPrice: Double?,
                         isUserConnected: Boolean) = Completable.create { emitter ->
 
-        if (isUserConnected) wrappedDao.replaceSnapshot(validatedEventIds, newEvents)
+        wrappedDao.replaceSnapshot(validatedEventIds, newEvents, isUserConnected)
         writeLastSnapshotDate(lastSnapshotDate)
         writeSubstitutable(substitutionStatus)
         writeSnapshotPrice(snapshotPrice)
@@ -109,7 +109,7 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
         sharedPref.edit().putLong(LAST_SNAPSHOT_DATE, lastSnapshotDate?.toEpochMilli() ?: -1).apply()
     }
 
-    private fun writeSnapshotPrice(snapshotPrice: Double?) {
+    fun writeSnapshotPrice(snapshotPrice: Double?) {
         if (snapshotPrice == null) {
             sharedPref.edit().remove(SNAPSHOT_PRICE).apply()
         } else {
@@ -129,10 +129,14 @@ abstract class ShoppingCartItemsDao {
     abstract fun getAllEvents(): List<DaoCartEvent>
 
     @Transaction
-    open fun replaceSnapshot(validatedEventIds: List<Long>, newEvents: List<DaoCartEvent>) {
+    open fun replaceSnapshot(validatedEventIds: List<Long>, newEvents: List<DaoCartEvent>, isUserConnected: Boolean) {
+
+
         removeEntriesWithType(SNAPSHOT)
-        removeEntries(validatedEventIds)
+        if (isUserConnected)
+            removeEntries(validatedEventIds)
         insertAll(newEvents)
+
     }
 
     /* ****************************************

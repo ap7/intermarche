@@ -8,7 +8,8 @@
           "privateData": "{\"nfProductId\": 2302}"
         },
         "quantity": 3,
-        "accepteSubstitution": true
+        "accepteSubstitution": true,
+        "commentaire": ""
       }
     ]
   },

@@ -70,7 +70,8 @@ class MappingTest {
                 valorization = ShoppingCartJson.ValorizationJson(totalDiscount = 2.02,
                                                                  totalDiscountStatus = "SUCCESS",
                                                                  totalLoyaltyCardBenefit = 1.01,
-                                                                 totalLoyaltyCardBenefitStatus = "SUCCESS"),
+                                                                 totalLoyaltyCardBenefitStatus = "SUCCESS",
+                                                                 collectors = emptyList()),
                 acceptsSubstitution = true,
                 totalPrice = 7.43,
                 animations = emptyList())
@@ -148,7 +149,8 @@ class MappingTest {
                 valorization = ShoppingCartJson.ValorizationJson(totalDiscount = 2.02,
                                                                  totalDiscountStatus = "FAIL",
                                                                  totalLoyaltyCardBenefit = 1.01,
-                                                                 totalLoyaltyCardBenefitStatus = "FAIL"),
+                                                                 totalLoyaltyCardBenefitStatus = "FAIL"
+                                                                 , collectors = emptyList()),
                 acceptsSubstitution = true,
                 totalPrice = 7.43,
                 animations = null)

@@ -45,7 +45,8 @@ class Data {
                     valorization = ShoppingCartSynchronizeResponseJson.ShoppingCartJson.ValorizationJson(totalDiscount = 2.02,
                                                                                                          totalDiscountStatus = "SUCCESS",
                                                                                                          totalLoyaltyCardBenefit = 1.01,
-                                                                                                         totalLoyaltyCardBenefitStatus = "SUCCESS"),
+                                                                                                         totalLoyaltyCardBenefitStatus = "SUCCESS",
+                                                                                                         collectors = emptyList()),
                     acceptsSubstitution = null,
                     totalPrice = 349.55,
                     animations = emptyList()

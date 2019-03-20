@@ -38,7 +38,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
             }
 
             // Complex case : combine server global price with individual items in basket
-            val snapshotPrice = snapshot.price
+            val snapshotPrice = if (snapshot.syncedItems.isEmpty()) 0.0 else snapshot.price
             val additionalPrice = allItems.sumByDouble { item ->
                 val snapshotItem = snapshotItemsPerEans[item.product.ean13]
                 when {

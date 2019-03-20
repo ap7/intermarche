@@ -123,6 +123,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                 }
                                 CLEAR -> {
                                     cart.clear()
+                                    dao.writeSnapshotPrice(null)
                                 }
                             }
                         }

@@ -52,7 +52,7 @@ class LocalShoppingCartDaoTest {
                             isUserConnected = isUserConnected).test()
 
         //Then
-        verify(wrappedDao, once()).replaceSnapshot(eq(validateIds),eq(newEvents), eq(isUserConnected))
+        verify(wrappedDao, once()).replaceSnapshot(eq(validateIds),eq(newEvents), isUserConnected)
         Truth.assertThat(dao.lastSnapshotDate).isEqualTo(lastSnapShotDate)
         Truth.assertThat(dao.substitutable).isFalse()
         Truth.assertThat(dao.snapshotPrice).isEqualTo(27.3)

@@ -47,6 +47,7 @@
         ]
       },
       "quantity": 4,
+      "commentaire": "",
       "accepteSubstitution": true,
       "montant": 3.16
     },
@@ -97,7 +98,8 @@
       },
       "quantity": 1,
       "accepteSubstitution": true,
-      "montant":2.0
+      "montant": 2.0,
+      "commentaire": ""
     }
   ],
   "valorisation": {

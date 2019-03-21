@@ -42,7 +42,7 @@
         android:layout_width="@dimen/value_96dp"
         android:layout_height="@dimen/value_112dp"
         android:contentDescription="@null"
-        android:scaleType="center"
+        android:scaleType="fitCenter"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         tools:src="@drawable/ic_product_no_visual"/>

@@ -1,15 +1,15 @@
 package com.intermarche.moninter.ui.shared.views.product
 
 import android.os.Bundle
-import androidx.recyclerview.widget.DiffUtil
-import androidx.recyclerview.widget.DividerItemDecoration
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
+import androidx.recyclerview.widget.DiffUtil
+import androidx.recyclerview.widget.DividerItemDecoration
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
@@ -73,6 +73,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
                 lastPageIndex: Int) {
         progressBar.hide()
         productsAdapter.updateData(items, DiffUtil.calculateDiff(ProductListAdapter.DiffUtilCallback(productsAdapter.getItems(), items)))
+        if (lastPageIndex == 1) recyclerView.scrollToPosition(0)
         pagingAdapter.maxItems = totalItemCount
         if (items.isEmpty()) {
             headerViewManager.hide()
@@ -95,7 +96,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
     }
 
     fun onSaveInstanceState(outState: Bundle) {
-        recyclerView.layoutManager?.let{outState.putParcelable(STATE_RECYCLER_VIEW, it.onSaveInstanceState())}
+        recyclerView.layoutManager?.let { outState.putParcelable(STATE_RECYCLER_VIEW, it.onSaveInstanceState()) }
     }
 
     fun onRestoreInstanceState(savedInstanceState: Bundle) {

@@ -171,7 +171,7 @@
                         style="@style/AppTheme.BooleanRadioGroup.Subgroup"
                         enabled="@{model.form.optinEmail == true}"
                         value="@{model.form.optinFid}"
-                        visible='@{model.form.optinFidTitle!=""}'
+                        visible='@{model.form.optinFidTitle != ""}'
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         label="@{model.form.optinFidTitle}"

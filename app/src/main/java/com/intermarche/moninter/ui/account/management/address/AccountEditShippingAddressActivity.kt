@@ -85,7 +85,7 @@ class AccountEditShippingAddressActivity : BaseActivity(R.layout.account_address
                 supportFragmentManager.beginTransaction()
                         .replace(R.id.fragment_placeholder,
                                  AccountEditShippingAddressRestrictZipcodeFragment.newInstance(forceFavorite)
-                                         .applyDefaultTransitions(reenterStartOffset = 300)
+
                         )
                         .commit()
             } else {
@@ -115,12 +115,7 @@ class AccountEditShippingAddressActivity : BaseActivity(R.layout.account_address
         supportFragmentManager.beginTransaction()
                 .replace(R.id.fragment_placeholder,
                          AccountEditShippingAddressMainFragment
-                                 .newInstance(initialAddress, forceFavorite, true)
-                                 .applyDefaultTransitions(
-                                         sharedElementsReturnStartOffset = 300 // Animate zipcode/city fields after 300ms
-                                 ))
-                .addSharedElement(zipcodeView, getString(R.string.shared_elt_zipcode))
-                .addSharedElement(cityView, getString(R.string.shared_elt_city))
+                                 .newInstance(initialAddress, forceFavorite, true))
                 .addToBackStack(null)
                 .commit()
     }

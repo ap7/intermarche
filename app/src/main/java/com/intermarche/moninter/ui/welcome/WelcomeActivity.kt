@@ -8,6 +8,7 @@ import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.signin.SignInViewModel
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.home.view.HomeActivity
@@ -68,7 +69,7 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity), SignInDialog.Ca
         when (requestCode) {
             STORE_LOCATOR_REQUEST_CODE ->
                 if (resultCode == RESULT_OK) {
-                    goHomeAndFinish()
+                    goAccountAndFinish()
                 }
             else -> super.onActivityResult(requestCode, resultCode, data)
         }
@@ -95,6 +96,11 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity), SignInDialog.Ca
 
     private fun goHomeAndFinish() {
         goTo(HomeActivity.createIntent(this))
+        finish()
+    }
+
+    private fun goAccountAndFinish() {
+        goTo(AccountActivity.createIntent(this))
         finish()
     }
     //================================================

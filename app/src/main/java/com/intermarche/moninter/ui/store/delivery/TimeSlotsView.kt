@@ -46,7 +46,7 @@ class TimeSlotsView(private val view: RecyclerView,
                                      { view -> HeaderView(view) }
                 ),
                 Binder<Item, TimeSlotErrorMessage>(R.id.type_delivery_slot_bonus_expiration,
-                                                   R.layout.delivery_slots_error_message,
+                                                   R.layout.delivery_slot_ac_warrning,
                                                    { view -> DeliverySlotErrorView(view) }
                 )
         )).also { view.adapter = it }
@@ -72,13 +72,13 @@ class TimeSlotsView(private val view: RecyclerView,
         var isLoyaltyWarningAlreadyShown = false
         val listItems = items.fold(mutableListOf<Item>()) { acc, day ->
             acc.apply {
-                add(Header(day.format(), day.toSlotsAvailableCount(AndroidResources(view.context))))
                 benefitExpirationDate?.let {
                     if (!isLoyaltyWarningAlreadyShown && it.toLocalDate().isBefore(day.date) && day.availableSlots.isNotEmpty()) {
                         this.add(TimeSlotErrorMessage())
                         isLoyaltyWarningAlreadyShown = true
                     }
                 }
+                add(Header(day.format(), day.toSlotsAvailableCount(AndroidResources(view.context))))
                 day.availableSlots.takeIf { it.isNotEmpty() }?.let {
                     it.forEach { slot -> add(UiTimeSlotItem(slot)) }
                 }

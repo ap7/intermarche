@@ -29,8 +29,8 @@
     <color name="optin_radio_button">@color/text_normal_shade</color>
     <color name="prospectus_header_background">#FFF0EFEF</color>
     <color name="text_warning">#FFE65100</color>
-
-
+    <color name="ac_warrning_background">#FFFFFAE1</color>
+    <color name="ac_warrning_border">#FFFFFAE1</color>
     <!-- Benefits -->
     <color name="benefit_immediate_reduction">#e30613</color>
     <color name="benefit_loyalty_card">#56a559</color>

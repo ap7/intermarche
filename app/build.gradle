@@ -9,8 +9,8 @@ apply plugin: 'com.google.gms.google-services'
 apply from: "$rootDir/gradle/jacoco.gradle"
 
 ext.versionMajor = 1
-ext.versionMinor = 1
-ext.versionPatch = 2
+ext.versionMinor = 3
+ext.versionPatch = 0
 ext.versionClassifier = ""
 
 /* API KEYS */

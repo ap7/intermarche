@@ -221,7 +221,9 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
     }
 
     override fun updateFromViewModelWithPrimaryAddress(secondAddress: String) {
+        super.updateFromViewModelWithPrimaryAddress(secondAddress)
         form.address = secondAddress
+        form.addressValidator.validate(secondAddress, true)
     }
 
     private fun updateAccount() {
@@ -247,7 +249,7 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
     override fun onAddressResolved(address: Address) {
         form.postCode = address.postalCode ?: ""
         form.city = address.locality ?: ""
-        cityInput.text=form.city
-        postCodeInput.text=form.postCode
+        cityInput.text = form.city
+        postCodeInput.text = form.postCode
     }
 }

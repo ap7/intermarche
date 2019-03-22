@@ -57,7 +57,6 @@ class AccountEditBillingAddressActivity : BaseActivity(R.layout.account_address_
     @Inject lateinit var tagManager: TagManager
     @Inject lateinit var vmAssets: EditBillingAddressViewModelAssets
     lateinit var viewModel: AccountEditBillingAddressViewModel
-
     private val bindings by bind<AccountAddressBillingEditActivityBinding>(R.id.account_address_edit)
     private val autoCompleteAddressAdapter by lazy {
         ArrayAdapter<String>(this, layout.simple_dropdown_item_1line)
@@ -88,9 +87,10 @@ class AccountEditBillingAddressActivity : BaseActivity(R.layout.account_address_
         address_billing_auto_complete.setOnItemClickListener { parent, view, position, id ->
             autoCompleteAddressAdapter.getItem(position)?.let { textAddress ->
                 placesQueryList[textAddress]?.let {
-                    viewModel.newPlaceQuery(it)
-                    address_auto_complete?.dismissDropDown()
                     viewModel.setSecondAddressText(it.primaryText)
+                    viewModel.newPlaceQuery(it)
+                    address_billing_auto_complete?.dismissDropDown()
+                    autoCompleteAddressAdapter.clear()
                 }
             }
         }

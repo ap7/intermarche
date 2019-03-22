@@ -1231,6 +1231,7 @@
     <string name="dialog_modification_message">Votre commentaire a été modifié. Voulez-vous sauvegarder les modifications ?</string>
     <string name="dialog_delete_comment_message">Êtes-vous sûr de vouloir supprimer votre commentaire ? </string>
     <string name="dialog_delete_comment_title">Confirmer la suppression</string>
+    <string name="go_to_rayon">Voir le rayon</string>
 
     <!--email-activation-->
     <string name="email_activation_activity_lablel_step_1">Félicitation !</string>

@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ui.cart.BenefitItemView
 import com.intermarche.moninter.ui.cart.BenefitItemView.BenefitType.CARD_BENEFIT
 import com.intermarche.moninter.ui.cart.BenefitItemView.BenefitType.COLLECTOR
@@ -21,7 +22,6 @@ import com.intermarche.moninter.ui.cart.UiCart
 import com.intermarche.moninter.ui.cart.UiCartBenefits
 import com.intermarche.moninter.ui.cart.UiCartItem
 import com.intermarche.moninter.ui.cart.UiSubstitution
-import com.intermarche.moninter.ui.cart.UiUniverse
 import com.intermarche.moninter.ui.shared.widget.ArrayAdapter
 import com.intermarche.moninter.ui.shared.widget.Binder
 import com.intermarche.moninter.ui.shared.widget.DatabindingMixedDelegateItem
@@ -30,6 +30,7 @@ import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate.Item
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
 import com.intermarche.moninter.ui.utils.SwipeDismissCallbacks
+import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
@@ -37,7 +38,7 @@ import com.intermarche.moninter.utils.unsafeLazy
 class FilledCartView(private val view: RecyclerView,
                      modifyItemQuantity: (ShoppingCart.Item) -> Unit,
                      deleteItem: (ShoppingCart.Item) -> Unit,
-                     showLoyaltyDialog: () -> Unit,
+                     showProductCategory: (ProductCategory) -> Unit,
                      replaceItem: (ShoppingCart.Item) -> Unit,
                      onSubstitutionClicked: () -> Unit,
                      addCommentClicked: (ShoppingCart.Item) -> Unit) {
@@ -49,13 +50,20 @@ class FilledCartView(private val view: RecyclerView,
             override fun onDeleteClick(item: ShoppingCart.Item) = deleteItem(item)
             override fun onReplaceClick(item: ShoppingCart.Item) = replaceItem(item)
         }
+        val headerViewCallback = object : HeaderView.Callbacks {
+            override fun onShowProductCategory(productCategory: ProductCategory) {
+                showProductCategory(productCategory)
+            }
+
+        }
         ArrayAdapter(MixedDelegate(
                 Binder(R.id.type_shopping_cart_item,
                        R.layout.shopping_cart_list_item
                 ) { view -> CartItemView(view, itemViewCallbacks) },
                 Binder(R.id.type_shopping_cart_header,
-                       R.layout.shopping_cart_list_header,
-                       ::HeaderView),
+                       R.layout.shopping_cart_list_header) {
+                    HeaderView(it, headerViewCallback)
+                },
                 Binder(R.id.type_shopping_cart_substitution,
                        R.layout.shopping_cart_list_substitution
                 ) { view -> SubstitutionView(view, onSubstitutionClicked) },
@@ -96,7 +104,7 @@ class FilledCartView(private val view: RecyclerView,
     private var deferredScrollTo: String? = null
 
     fun setData(shoppingCart: UiCart,
-                universes: List<UiUniverse>,
+                universes: List<ProductCategory>,
                 uiBenefit: UiCartBenefits?,
                 animations: ShoppingCartAnimationsViewModel?) {
         processList(shoppingCart, universes, view.context, uiBenefit, animations).let { list ->
@@ -125,7 +133,7 @@ class FilledCartView(private val view: RecyclerView,
 }
 
 internal fun processList(shoppingCart: UiCart,
-                         universes: List<UiUniverse>,
+                         universes: List<ProductCategory>,
                          context: Context,
                          uiBenefit: UiCartBenefits?,
                          animations: ShoppingCartAnimationsViewModel?): List<Item> {
@@ -133,7 +141,7 @@ internal fun processList(shoppingCart: UiCart,
     shoppingCart.items.partition { it.isAvailable }.let { (available, notAvailable) ->
 
         val universeById = universes.associateBy { it.id }
-        val availableItems: Map<UiUniverse?, List<UiCartItem>> = available.groupBy {
+        val availableItems: Map<ProductCategory?, List<UiCartItem>> = available.groupBy {
             universeById[it.cartItem.product.universeId]
         }
 
@@ -157,7 +165,7 @@ internal fun processList(shoppingCart: UiCart,
         // Products per universe
         universes.forEach { universe ->
             availableItems[universe]?.let { universeItems ->
-                result.add(Header(universe.name, context.computeAvailableHeaderLabel(universe.name, universeItems.size)))
+                result.add(Header(id = universe.name, text = context.computeAvailableHeaderLabel(universe.name, universeItems.size), productCategory = universe))
                 result.addAll(universeItems)
             }
         }
@@ -165,13 +173,13 @@ internal fun processList(shoppingCart: UiCart,
         // Products without universe
         availableItems[null]?.let {
             val otherTitle = context.getString(R.string.universe_unclassified)
-            result.add(Header(otherTitle, context.computeAvailableHeaderLabel(otherTitle, it.size)))
+            result.add(Header(id = otherTitle, text = context.computeAvailableHeaderLabel(otherTitle, it.size), productCategory = null))
             result.addAll(it)
         }
 
         with(notAvailable.size) {
             if (this > 0) {
-                result.add(Header(HEADER_UNAVAILABLE_ID, context.computeUnavailableHeaderLabel(this)))
+                result.add(Header(id = HEADER_UNAVAILABLE_ID, text = context.computeUnavailableHeaderLabel(this), productCategory = null))
                 result.addAll(notAvailable)
             }
         }
@@ -254,14 +262,26 @@ internal fun Context.computeAvailableHeaderLabel(universe: String, count: Int) =
 internal fun Context.computeUnavailableHeaderLabel(count: Int) = getString(R.string.shopping_cart_list_header_unavailable, count)
 
 data class Header(val id: String,
+                  val productCategory: ProductCategory?,
                   val text: CharSequence) : Item {
     override val viewType = R.id.type_shopping_cart_header
 }
 
-class HeaderView(override val view: View) : ViewHolderDelegate<Header> {
-    private val textView = view as TextView
+class HeaderView(override val view: View, val callbacks: Callbacks?) : ViewHolderDelegate<Header> {
+    private val labelHeader = view.findViewById<TextView>(R.id.label_header)
+    private val goToRayon = view.findViewById<TextView>(R.id.go_to_rayon)
     override fun bindItem(item: Header) {
-        textView.text = item.text
+        labelHeader.text = item.text
+        item.productCategory?.let { productCategory ->
+            goToRayon.setOnClickListener {
+                callbacks?.onShowProductCategory(productCategory)
+            }
+        } ?: goToRayon.go()
+
+    }
+
+    interface Callbacks {
+        fun onShowProductCategory(productCategory: ProductCategory)
     }
 }
 

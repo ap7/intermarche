@@ -43,7 +43,7 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
 
     fun syncCart(): Completable = shoppingCart.syncForCheckout()
 
-    fun observeShoppingCart(): Observable<FiveUple<UiCart, List<UiUniverse>, Boolean, UiCartBenefits?, ShoppingCartAnimationsViewModel?>> {
+    fun observeShoppingCart(): Observable<FiveUple<UiCart, List<ProductCategory>, Boolean, UiCartBenefits?, ShoppingCartAnimationsViewModel?>> {
         return Observables.combineLatest(
                 shoppingCart.observeItems().distinctUntilChanged(),
                 productCategoryRepository.observeUniverses(),
@@ -54,7 +54,7 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
     }
 
     private fun mapToCartUi(items: Collection<Item>, universes: List<ProductCategory>, eCommerceStatus: Boolean, preOrderStatus: Optional<PreOrderStatus>):
-            FiveUple<UiCart, List<UiUniverse>, Boolean, UiCartBenefits?, ShoppingCartAnimationsViewModel?> {
+            FiveUple<UiCart, List<ProductCategory>, Boolean, UiCartBenefits?, ShoppingCartAnimationsViewModel?> {
 
         uiCartBenefits = getBenefitsFromStatus(preOrderStatus)
 
@@ -75,7 +75,7 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                                     androidResources,
                                     totalPrice = shoppingCart.totalPrice,
                                     isUserSignedIn = isUserSignedIn),
-                     universes.map { it.toUiUniverse() },
+                     universes,
                      eCommerceStatus,
                      uiCartBenefits,
                      animations)

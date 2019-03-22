@@ -62,7 +62,7 @@
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:contentDescription="@null"
-            android:scaleType="center"
+            android:scaleType="fitCenter"
             android:transitionName="@{model.transitionName(@string/shared_elt_product_image)}"
             app:layout_constraintBottom_toBottomOf="@id/search_result_cell_image_hor_guideline"
             app:layout_constraintEnd_toEndOf="@id/search_result_cell_image_ver_guideline"

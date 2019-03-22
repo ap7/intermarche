@@ -452,7 +452,7 @@ class NetworkShoppingCartSyncerTest {
 
         // Then
         inOrder(shoppingCartRepository, shoppingCartAPI) {
-            verify(shoppingCartAPI, once()).synchronize(eq(store.id), any(), argThat { it.events.size == 2 })
+            verify(shoppingCartAPI, once()).synchronize(eq(store.id), any(), argThat { it.events.size == 1 })
             verify(shoppingCartRepository, once()).setSnapshotAfterSync(any(), any<FilledSynchronizedItems>(), any())
             verify(shoppingCartAPI, never()).clear(any())
         }

@@ -1,12 +1,12 @@
 package com.intermarche.moninter.ui.home.view
 
 import android.content.Context
-import androidx.constraintlayout.widget.ConstraintLayout
-import androidx.constraintlayout.widget.Group
 import android.util.AttributeSet
 import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.constraintlayout.widget.Group
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.color
 import com.intermarche.moninter.core.computeOpenTillMessage
@@ -21,8 +21,8 @@ import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.showPopupMenu
-import java.lang.System.currentTimeMillis
 import org.threeten.bp.format.DateTimeFormatter
+import java.lang.System.currentTimeMillis
 import java.util.Locale
 
 class HomeStoreLayout(context: Context, attrs: AttributeSet? = null) : ConstraintLayout(context, attrs) {
@@ -31,6 +31,7 @@ class HomeStoreLayout(context: Context, attrs: AttributeSet? = null) : Constrain
     private val storeSchedulesView by bindView<TextView>(R.id.home_store_schedules)
     private val homeStoreMore by bindView<View>(R.id.home_store_more)
     private val nextTimeSlotGroup by bindView<Group>(R.id.next_time_slot_group)
+    private val nextTimeSlotTitle by bindView<TextView>(R.id.next_time_slot_title)
     private val nextTimeSlotView by bindView<TextView>(R.id.next_time_slot)
     private val nextTimeSlotImageView by bindView<ImageView>(R.id.next_time_slot_image)
 
@@ -70,10 +71,17 @@ class HomeStoreLayout(context: Context, attrs: AttributeSet? = null) : Constrain
         nextTimeSlotGroup.show(true)
     }
 
-    fun hideNextTImeSlot() {
+    fun hideNextTimeSlot() {
         nextTimeSlotGroup.go(true)
         nextTimeSlotView.text = ""
         nextTimeSlotImageView.setImageResource(0)
+    }
+
+    fun displayTimeSlotErrorValues() {
+        nextTimeSlotTitle.text = context.resources.getString(R.string.home_next_timeslot_error_title)
+        nextTimeSlotView.text = context.resources.getString(R.string.home_next_timeslot_error_message)
+        nextTimeSlotImageView.setImageResource(0)
+        nextTimeSlotGroup.show(true)
     }
 }
 

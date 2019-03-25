@@ -39,6 +39,10 @@ class TimeSlotsFragment : Fragment() {
                       isInSingleMode = isInSingleMode,
                       days = deliveryMethod.daysList
         )
+    }
+
+    override fun onResume() {
+        super.onResume()
         tagManager.sendDeleveryOrWithdrawalSlots()
     }
 }

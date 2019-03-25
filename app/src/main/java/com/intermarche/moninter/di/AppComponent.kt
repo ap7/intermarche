@@ -63,6 +63,7 @@ import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.store.StoreDetailActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsActivity
+import com.intermarche.moninter.ui.store.delivery.TimeSlotsFragment
 import com.intermarche.moninter.ui.store.restricted.PrivateStorePasswordDialogFragment
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.store.shop.view.ShopCategoryFragment
@@ -146,6 +147,7 @@ interface AppComponent {
     fun inject(activity: GalleriesActivity)
     fun inject(activity: CartItemCommentActivity)
     fun inject(activity: EmailActivationActivity)
+    fun inject(fragment: TimeSlotsFragment)
 
     fun inject(appInitializer: MonInterApplication.AppInitializer)
 }

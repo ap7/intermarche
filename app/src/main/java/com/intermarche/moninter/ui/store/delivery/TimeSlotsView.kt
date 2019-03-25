@@ -22,6 +22,7 @@ import com.intermarche.moninter.ui.shared.widget.MixedDelegate.Item
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
 import com.intermarche.moninter.ui.widget.TimeSlotDividerItemDecoration
 import com.intermarche.moninter.utils.unsafeLazy
+import kotlinx.android.synthetic.main.delivery_slots_error_message.view.*
 import org.threeten.bp.ZonedDateTime
 
 class TimeSlotsView(private val view: RecyclerView,
@@ -45,9 +46,9 @@ class TimeSlotsView(private val view: RecyclerView,
                                      R.layout.delivery_slot_list_header,
                                      { view -> HeaderView(view) }
                 ),
-                Binder<Item, TimeSlotErrorMessage>(R.id.type_delivery_slot_bonus_expiration,
-                                                   R.layout.delivery_slot_ac_warrning,
-                                                   { view -> DeliverySlotErrorView(view) }
+                Binder<Item, ClosedRayonErrorMessage>(R.id.type_delivery_slot_bonus_expiration,
+                                                      R.layout.delivery_slot_ac_warrning,
+                                                      { view -> DeliverySlotErrorView(view) }
                 )
         )).also { view.adapter = it }
     }
@@ -72,13 +73,18 @@ class TimeSlotsView(private val view: RecyclerView,
         var isLoyaltyWarningAlreadyShown = false
         val listItems = items.fold(mutableListOf<Item>()) { acc, day ->
             acc.apply {
+                add(Header(day.format(), day.toSlotsAvailableCount(AndroidResources(view.context))))
                 benefitExpirationDate?.let {
                     if (!isLoyaltyWarningAlreadyShown && it.toLocalDate().isBefore(day.date) && day.availableSlots.isNotEmpty()) {
-                        this.add(TimeSlotErrorMessage())
+                        this.add(ClosedRayonErrorMessage())
                         isLoyaltyWarningAlreadyShown = true
                     }
                 }
                 add(Header(day.format(), day.toSlotsAvailableCount(AndroidResources(view.context))))
+                val closedRayons = day.getClosedRayons()
+                if (!closedRayons.isEmpty()) {
+                    this.add(ClosedRayonErrorMessage())
+                }
                 day.availableSlots.takeIf { it.isNotEmpty() }?.let {
                     it.forEach { slot -> add(UiTimeSlotItem(slot)) }
                 }
@@ -105,12 +111,12 @@ class TimeSlotsView(private val view: RecyclerView,
         }
     }
 
-    class TimeSlotErrorMessage : Item {
+    class ClosedRayonErrorMessage : Item {
         override val viewType = R.id.type_delivery_slot_bonus_expiration
     }
 
-    class DeliverySlotErrorView(override val view: View) : ViewHolderDelegate<TimeSlotErrorMessage> {
-        override fun bindItem(item: TimeSlotErrorMessage) {
+    class DeliverySlotErrorView(override val view: View) : ViewHolderDelegate<ClosedRayonErrorMessage> {
+        override fun bindItem(item: ClosedRayonErrorMessage) {
         }
     }
 

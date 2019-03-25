@@ -209,7 +209,7 @@
     <string name="delivery_empty_state_msg">Veuillez compléter votre panier ou choisir un autre mode de retrait.</string>
     <string name="delivery_fragment_address_title">Adresse de livraison</string>
     <string name="delivery_fragment_full_title">%1$s - %2$s</string>
-
+    <string name="delivery_warning_ac_day">À partir de cette date, certains de vos avantages cartes ne seront plus disponibles</string>
     <string name="delivery_fragment_validation_err_address">Veuillez préciser votre adresse de livraison</string>
     <string name="delivery_fragment_validation_err_dialog_ok">@string/ok</string>
     <string name="delivery_fragment_validation_err_dialog_title">Pas si vite\u00a0!</string>

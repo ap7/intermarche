@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:background="@drawable/ac_warrning_background"
+          android:drawablePadding="@dimen/value_16dp"
+          android:drawableStart="@drawable/ic_ac_warning_date"
+          android:fontFamily="@font/opensans_regular"
+          android:orientation="vertical"
+          android:paddingBottom="@dimen/value_12dp"
+          android:paddingEnd="@dimen/value_16dp"
+          android:paddingStart="@dimen/value_16dp"
+          android:paddingTop="@dimen/value_12dp"
+          android:text="@string/delivery_warning_ac_day"
+          android:textSize="14sp"/>
+

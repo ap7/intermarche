@@ -73,7 +73,6 @@ class TimeSlotsView(private val view: RecyclerView,
         var isLoyaltyWarningAlreadyShown = false
         val listItems = items.fold(mutableListOf<Item>()) { acc, day ->
             acc.apply {
-                add(Header(day.format(), day.toSlotsAvailableCount(AndroidResources(view.context))))
                 benefitExpirationDate?.let {
                     if (!isLoyaltyWarningAlreadyShown && it.toLocalDate().isBefore(day.date) && day.availableSlots.isNotEmpty()) {
                         this.add(ClosedRayonErrorMessage())

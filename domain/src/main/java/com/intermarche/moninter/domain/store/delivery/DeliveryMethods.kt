@@ -81,7 +81,7 @@ data class DeliveryMethod(
                         val fees: Double,
                         val type: PeriodType,
                         val status: Status,
-                        val rayonTimeSlots: List<RayonTimeSlot>?,
+                        val rayonTimeSlots: List<RayonTimeSlot> = emptyList(),
                         val freeShipping: Boolean) : Parcelable {
         enum class PeriodType { NORMAL, INCREASED, PROMO }
         enum class Status { AVAILABLE, UNAVAILABLE, FULL, HOLIDAY }

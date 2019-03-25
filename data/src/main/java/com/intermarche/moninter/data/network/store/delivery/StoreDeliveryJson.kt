@@ -58,7 +58,17 @@ data class DeliveryMethodJson(
                             @SerializedName("frais") val fees: Double?,
                             @SerializedName("typePeriode") val type: String?,
                             @SerializedName("statut") val status: String?,
+                            @SerializedName("rayons") val rayonJson: List<RayonJson>?,
                             @SerializedName("fraisOfferts") val freeShipping: Boolean?)
+
+    data class RayonJson(@SerializedName("id") val id: Int,
+                         @SerializedName("libelle") val labelRayon: String?,
+                         @SerializedName("produits") val productsIds: List<String>?,
+                         @SerializedName("status") val status: String?)
+
+    enum class StatusRayonJson {
+        OUVERT, FERME
+    }
 }
 
 

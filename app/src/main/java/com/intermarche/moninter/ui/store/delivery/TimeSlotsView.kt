@@ -89,7 +89,7 @@ class TimeSlotsView(private val view: RecyclerView,
                     add(ClosedRayonErrorMessage())
                 }
                 day.availableSlots.takeIf { it.isNotEmpty() }?.let {
-                    it.forEach { slot -> add(UiTimeSlotItem(slot)) }
+                    it.forEach { slot -> add(UiTimeSlotItem(slot, closedRayons)) }
                 }
             }
         }

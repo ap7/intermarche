@@ -1,9 +1,9 @@
 package com.intermarche.moninter.di
 
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
+import com.intermarche.moninter.ui.checkout.BaseDeliveryAlertDialog
 import com.intermarche.moninter.ui.checkout.CheckoutRecapActivity
 import com.intermarche.moninter.ui.checkout.CheckoutRecapFragment
-import com.intermarche.moninter.ui.checkout.DeliveryAlertDialogFragment
 import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity
 import com.intermarche.moninter.ui.checkout.DeliverySlotsFragment
 import com.intermarche.moninter.ui.checkout.DeliverySlotsShippingFragment
@@ -28,7 +28,7 @@ interface CheckoutComponent {
     fun inject(fragment: CheckoutRecapFragment)
     fun inject(fragment: CheckoutRecapShippingFragment)
     fun inject(fragment: DeliverySlotsFragment)
-    fun inject(fragment: DeliveryAlertDialogFragment)
+    fun inject(fragment: BaseDeliveryAlertDialog)
     fun inject(fragment: DeliverySlotsShippingFragment)
 
     @dagger.Subcomponent.Builder

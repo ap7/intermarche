@@ -5,6 +5,7 @@ import android.os.Bundle
 import androidx.fragment.app.DialogFragment
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.ui.checkout.drive24.DeliverySlotsDrive24Fragment
@@ -18,7 +19,15 @@ import javax.inject.Inject
 class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_activity),
         DeliverySlotsDrive24Fragment.Callbacks,
         DeliverySlotsFragment.Callbacks,
-        DeliveryAlertDialogViewModel.OnDialogClickListener {
+        BaseDeliveryAlertDialogViewModel.OnDialogClickListener {
+    override fun onConfirm(timeSlot: TimeSlot, items: List<Item>, isClosedRyaon: Boolean) {
+        if (isClosedRyaon) {
+            if (!validateBenefitExpiration(UiTimeSlotItem(timeSlot, timeSlot.rayonTimeSlots))) return
+        } else {
+            updateTimeSlotAndGoNextStep(timeSlot)
+
+        }
+    }
 
 
     companion object {
@@ -40,6 +49,7 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
 
     private lateinit var viewManager: DeliveryMethodsViewManager
     private var benefitExpirationDialog: DialogFragment? = null
+    private var closedRayonAlertDialog: DialogFragment? = null
 
 
     /* ******************* */
@@ -95,15 +105,15 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     }
 
     override fun onTimeSlotPicked(item: UiTimeSlotItem) {
-
+        if (item.closedRayons.isNotEmpty()) {
+            showClosedRayonDialog(item)
+            return
+        }
         if (!validateBenefitExpiration(item)) return
         updateTimeSlotAndGoNextStep(item.slot)
 
     }
 
-    override fun onConfirm(timeSlot: TimeSlot) {
-        updateTimeSlotAndGoNextStep(timeSlot)
-    }
 
     override fun onCancel() {
         //NothingToDo
@@ -126,12 +136,20 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     }
 
     private fun showBenefitExpirationDialog(item: UiTimeSlotItem) {
-        benefitExpirationDialog = DeliveryAlertDialogFragment.newInstance(viewModel.loyaltyBenefitExpirationItemList(item.slot.start),
-                                                                          viewModel.loyaltyBenefitAmountExpired(item.slot.start),
-                                                                          item.slot)
+        benefitExpirationDialog = LoyaltyBenefitExpirationDialogFragment.newInstance(viewModel.loyaltyBenefitExpirationItemList(item.slot.start),
+                                                                                     viewModel.loyaltyBenefitAmountExpired(item.slot.start),
+                                                                                     item.slot)
                 .also { it.show(supportFragmentManager, "alert") }
 
     }
 
+    private fun showClosedRayonDialog(item: UiTimeSlotItem) {
+        val listOfEan = item.closedRayons.flatMap { it.productsIds ?: emptyList() }.distinct()
+        val listOfLabels = item.closedRayons.map { it.labelRayon ?: "" }.distinct()
+        closedRayonAlertDialog = ClosedRayonDialogAlert.newInstance(listOfLabels,
+                                                                    viewModel.closedRayonsItemList(listOfEan),
+                                                                    item.slot
+        ).also { it.show(supportFragmentManager, "alert") }
+    }
 
 }

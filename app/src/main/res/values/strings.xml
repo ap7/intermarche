@@ -827,7 +827,12 @@
     <string name="substitution_title">Substitution</string>
     <string name="substitution_tutorial_message">Par défaut, vous autorisez le remplacement de tous vos produits par des produits équivalents s\'ils ne sont pas disponibles au moment de la préparation de la commande.</string>
     <string name="substitution_tutorial_title">La substitution c\'est quoi\u00a0?</string>
-
+    <string name="closed_rayon_popup_message"><![CDATA[
+ Un produit(s) du rayon(s) <b>%1s</b> ne pourra(ont) pas être livré le <b>%2s</b>.
+<br /><br />Vous pouvez choisir un autre créneau ou supprimer ce produit et conserver le même créneau.
+]]></string>
+    <string name="closed_rayon_popu_title">Fermeture de rayon</string>
+    <string name="closed_rayon_popu_ok">Supprimer ce(s) produit(s)</string>
     <!-- Account -->
     <string name="account_login_title">Déjà enregistré\u00a0?</string>
     <string name="account_login_description">Connectez-vous à votre compte et accédez à l’ensemble des fonctionnalités de votre application !</string>

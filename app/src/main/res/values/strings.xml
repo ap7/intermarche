@@ -282,6 +282,8 @@
     <string name="home_shops_error">Nous sommes désolés, nous n\'avons pas pu afficher l\'information.</string>
     <string name="home_shops_error_retry">@string/retry</string>
     <string name="home_next_timeslot">Prochain créneau</string>
+    <string name="home_next_timeslot_error_title">Retrait courses en ligne</string>
+    <string name="home_next_timeslot_error_message">Temporairement indisponible</string>
 
     <string name="home_loyalty_title">Plus que %d visites</string>
 

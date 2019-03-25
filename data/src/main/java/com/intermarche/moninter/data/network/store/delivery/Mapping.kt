@@ -1,12 +1,15 @@
 package com.intermarche.moninter.data.network.store.delivery
 
 import com.intermarche.moninter.data.network.order.toAccessMode
+import com.intermarche.moninter.data.network.store.delivery.DeliveryMethodJson.RayonJson
+import com.intermarche.moninter.data.network.store.delivery.DeliveryMethodJson.StatusRayonJson
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
 import com.intermarche.moninter.domain.store.Store.AccessMode.PICKUP
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.RayonTimeSlot
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
@@ -81,6 +84,10 @@ internal fun DeliveryMethodJson.PaymentOptionJson.toPaymentOption() = DeliveryMe
 
 private var timeFormatter = DateTimeFormatter.ofPattern("HH:mm")
 
+internal fun RayonJson.toRayonTimeSlot(): RayonTimeSlot {
+    return RayonTimeSlot(id = id, labelRayon = labelRayon, productsIds = productsIds, open = status == StatusRayonJson.OUVERT.toString())
+}
+
 internal fun DeliveryMethodJson.TimeSlotJson.toTimeSlot(date: LocalDate): DeliveryMethod.TimeSlot {
     var startSlot = start
     var endSlot = end
@@ -97,7 +104,8 @@ internal fun DeliveryMethodJson.TimeSlotJson.toTimeSlot(date: LocalDate): Delive
             fees = fees ?: 0.0,
             type = type.toSlotType(),
             status = slotStatus,
-            freeShipping = freeShipping ?: false)
+            freeShipping = freeShipping ?: false,
+            rayonTimeSlots = rayonJson?.map { it.toRayonTimeSlot() } ?: emptyList())
 
 }
 

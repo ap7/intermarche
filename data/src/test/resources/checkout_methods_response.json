@@ -35,7 +35,8 @@
             "frais": 0,
             "typePeriode": "NORMALE",
             "statut": "INDISPONIBLE",
-            "fraisOfferts": true
+            "fraisOfferts": true,
+            "rayons":[]
           },
           {
             "heureDebut": "10:30",
@@ -44,7 +45,8 @@
             "frais": 0,
             "typePeriode": "NORMALE",
             "statut": "COMPLET",
-            "fraisOfferts": true
+            "fraisOfferts": true,
+            "rayons":[]
           },
           {
             "heureDebut": "12:30",
@@ -53,7 +55,8 @@
             "frais": 0,
             "typePeriode": "NORMALE",
             "statut": "DISPONIBLE",
-            "fraisOfferts": true
+            "fraisOfferts": true,
+            "rayons":[]
           }
         ]
       },
@@ -67,7 +70,8 @@
             "frais": 0,
             "typePeriode": "NORMALE",
             "statut": "DISPONIBLE",
-            "fraisOfferts": true
+            "fraisOfferts": true,
+            "rayons":[]
           },
           {
             "heureDebut": "10:30",
@@ -76,7 +80,8 @@
             "frais": 0,
             "typePeriode": "NORMALE",
             "statut": "DISPONIBLE",
-            "fraisOfferts": true
+            "fraisOfferts": true,
+            "rayons":[]
           },
           {
             "heureDebut": "12:30",
@@ -85,7 +90,8 @@
             "frais": 0,
             "typePeriode": "NORMALE",
             "statut": "DISPONIBLE",
-            "fraisOfferts": true
+            "fraisOfferts": true,
+            "rayons":[]
           }
         ]
       }
@@ -143,7 +149,8 @@
             "frais": 0,
             "typePeriode": "NORMALE",
             "statut": "INDISPONIBLE",
-            "fraisOfferts": false
+            "fraisOfferts": false,
+            "rayons":[]
           },
           {
             "heureDebut": "11:30",
@@ -152,7 +159,8 @@
             "frais": 0,
             "typePeriode": "NORMALE",
             "statut": "COMPLET",
-            "fraisOfferts": false
+            "fraisOfferts": false,
+            "rayons":[]
           },
           {
             "heureDebut": "13:30",
@@ -161,7 +169,8 @@
             "frais": 0,
             "typePeriode": "NORMALE",
             "statut": "COMPLET",
-            "fraisOfferts": false
+            "fraisOfferts": false,
+            "rayons":[]
           },
           {
             "heureDebut": "15:30",
@@ -170,7 +179,8 @@
             "frais": 0,
             "typePeriode": "NORMALE",
             "statut": "DISPONIBLE",
-            "fraisOfferts": false
+            "fraisOfferts": false,
+            "rayons":[]
           }
         ]
       },
@@ -184,7 +194,8 @@
             "frais": 0,
             "typePeriode": "NORMALE",
             "statut": "DISPONIBLE",
-            "fraisOfferts": false
+            "fraisOfferts": false,
+            "rayons":[]
           },
           {
             "heureDebut": "11:30",
@@ -193,7 +204,8 @@
             "frais": 0,
             "typePeriode": "NORMALE",
             "statut": "DISPONIBLE",
-            "fraisOfferts": false
+            "fraisOfferts": false,
+            "rayons":[]
           },
           {
             "heureDebut": "13:30",
@@ -202,7 +214,8 @@
             "frais": 0,
             "typePeriode": "NORMALE",
             "statut": "DISPONIBLE",
-            "fraisOfferts": false
+            "fraisOfferts": false,
+            "rayons":[]
           }
         ]
       }

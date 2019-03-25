@@ -346,7 +346,8 @@ class Data {
                                             fees = 0.0,
                                             type = "NORMALE",
                                             status = "INDISPONIBLE",
-                                            freeShipping = true)
+                                            freeShipping = true,
+                                            rayonJson = emptyList())
         }
 
         private val slot12 by lazy {

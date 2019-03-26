@@ -8,7 +8,7 @@
 
         <variable
             name="viewModel"
-            type="com.intermarche.moninter.ui.checkout.DeliveryAlertDialogViewModel"/>
+            type="com.intermarche.moninter.ui.checkout.BaseDeliveryAlertDialogViewModel"/>
     </data>
 
     <LinearLayout
@@ -22,13 +22,13 @@
             style="@style/AppTheme.TextAppearance.Title.H3"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:drawableLeft="@drawable/ic_card_warning"
+            android:drawableLeft="@{viewModel.drawableDialogAlert ? @drawable/ic_card_warning:@drawable/ic_warning_closed_rayon}"
             android:drawablePadding="@dimen/value_16dp"
-            android:paddingTop="@dimen/value_16dp"
             android:paddingBottom="@dimen/value_8dp"
             android:paddingLeft="@dimen/value_16dp"
             android:paddingRight="@dimen/value_16dp"
-            android:text="@string/delivery_slot_picker_loyalty_warning"
+            android:paddingTop="@dimen/value_16dp"
+            android:text="@{viewModel.titleDialogAlert}"
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintRight_toRightOf="parent"
             app:layout_constraintTop_toTopOf="parent"/>
@@ -41,7 +41,7 @@
             android:paddingBottom="@dimen/value_16dp"
             android:paddingLeft="@dimen/value_16dp"
             android:paddingRight="@dimen/value_16dp"
-            android:text="@{viewModel.loyaltyWarningMessage}"
+            android:text="@{viewModel.warningMessage}"
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintRight_toRightOf="parent"
             app:layout_constraintTop_toBottomOf="@id/dialog_title"
@@ -52,11 +52,11 @@
             style="@style/AppTheme.TextAppearance.Title.Divider"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@drawable/bg_section"
             android:paddingBottom="@dimen/value_8dp"
             android:paddingLeft="@dimen/value_16dp"
             android:paddingRight="@dimen/value_16dp"
             android:paddingTop="@dimen/value_8dp"
-            android:background="@drawable/bg_section"
             android:text="@{viewModel.productListTitle}"
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintRight_toRightOf="parent"
@@ -70,11 +70,11 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1.0"
+            app:layout_constraintBottom_toTopOf="@+id/dialog_confirm_btn"
+            app:layout_constraintHeight_default="wrap"
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintRight_toRightOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/dialog_products_title"
-            app:layout_constraintBottom_toTopOf="@+id/dialog_confirm_btn"
-            app:layout_constraintHeight_default="wrap"/>
+            app:layout_constraintTop_toBottomOf="@id/dialog_products_title"/>
 
         <Button
             android:id="@+id/dialog_confirm_btn"
@@ -83,11 +83,11 @@
             android:layout_height="wrap_content"
             android:gravity="right"
             android:onClick="@{() -> viewModel.onConfirm()}"
-            android:text="@string/delivery_slot_picker_warning_continue"
+            android:text="@{viewModel.dialogOkButon}"
+            app:layout_constraintBottom_toTopOf="@+id/dialog_cancel_btn"
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintRight_toRightOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/dialog_products"
-            app:layout_constraintBottom_toTopOf="@+id/dialog_cancel_btn"/>
+            app:layout_constraintTop_toBottomOf="@id/dialog_products"/>
 
         <Button
             android:id="@+id/dialog_cancel_btn"
@@ -97,10 +97,10 @@
             android:gravity="right"
             android:onClick="@{() -> viewModel.onCancel()}"
             android:text="@string/delivery_slot_picker_warning_cancel"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintRight_toRightOf="parent"
             app:layout_constraintTop_toBottomOf="@id/dialog_confirm_btn"
-            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintVertical_chainStyle="packed"/>
     </LinearLayout>
 

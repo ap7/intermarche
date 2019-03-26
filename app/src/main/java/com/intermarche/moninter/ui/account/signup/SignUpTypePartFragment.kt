@@ -92,6 +92,18 @@ class SignUpTypePartFragment : BasePlacesFragment(), Listener, OnConnectionFaile
         return binding.root
     }
 
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        val termsOfServiceView = view.findViewById<TextView>(R.id.full_form_part_terms_of_service)
+        termsOfServiceView.apply {
+            val termsOfServiceSpannable = resources.getString(R.string.signup_terms_of_service).toHtmlSpanned() as Spannable
+            for (urlSpan in termsOfServiceSpannable.getSpans(0, termsOfServiceSpannable.length, URLSpan::class.java)) {
+                termsOfServiceSpannable.setSpan(ItmLinkSpan(), termsOfServiceSpannable.getSpanStart(urlSpan), termsOfServiceSpannable.getSpanEnd(urlSpan), 0)
+            }
+            movementMethod = LinkMovementMethod.getInstance()
+            text = termsOfServiceSpannable
+            visibility = View.VISIBLE
+        }
+    }
 
     override fun onAttach(context: Context?) {
         super.onAttach(context)

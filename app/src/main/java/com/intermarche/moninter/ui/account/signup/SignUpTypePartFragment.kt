@@ -41,13 +41,17 @@ import javax.inject.Inject
 
 
 class SignUpTypePartFragment : BasePlacesFragment(), Listener, OnConnectionFailedListener, OnAddressResolved {
+
+
     override fun updateFromViewModelWithPrimaryAddress(secondAddress: String) {
+        super.updateFromViewModelWithPrimaryAddress(secondAddress)
         viewModel.form.address = secondAddress
         viewModel.form.addressValidator.validate(secondAddress,true)
     }
 
     override fun onCountryChanged(country: Country) {
         addressSearchViewModel.countryFilterCode = country.code
+
     }
 
 

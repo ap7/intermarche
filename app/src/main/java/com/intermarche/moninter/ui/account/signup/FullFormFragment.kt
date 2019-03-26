@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.account.signup
 import android.app.DatePickerDialog
 import android.location.Address
 import android.os.Bundle
-import android.text.Html
 import android.text.Spannable
 import android.text.method.LinkMovementMethod
 import android.text.style.URLSpan
@@ -35,6 +34,7 @@ import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.SnackbarType
+import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.findView
@@ -201,7 +201,7 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
 
         termsOfServiceView.apply {
             if (isDisplayingTermsOfService) {
-                val termsOfServiceSpannable = Html.fromHtml(resources.getString(R.string.signup_terms_of_service)) as Spannable
+                val termsOfServiceSpannable = resources.getString(R.string.signup_terms_of_service).toHtmlSpanned() as Spannable
                 for (urlSpan in termsOfServiceSpannable.getSpans(0, termsOfServiceSpannable.length, URLSpan::class.java)) {
                     termsOfServiceSpannable.setSpan(ItmLinkSpan(), termsOfServiceSpannable.getSpanStart(urlSpan), termsOfServiceSpannable.getSpanEnd(urlSpan), 0)
                 }

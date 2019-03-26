@@ -31,6 +31,7 @@ import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.show
 import javax.inject.Inject
 
 
@@ -95,7 +96,7 @@ class SignUpTypePartFragment : BasePlacesFragment(), Listener, OnConnectionFaile
             }
             movementMethod = LinkMovementMethod.getInstance()
             text = termsOfServiceSpannable
-            visibility = View.VISIBLE
+            this.show()
         }
     }
 

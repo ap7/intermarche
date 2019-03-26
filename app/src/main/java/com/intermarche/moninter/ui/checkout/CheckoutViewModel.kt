@@ -118,7 +118,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
     }.min()//TODO Test unitaire CF PR 694
 
     fun closedRayonsItemList(listEan: List<String>): List<ShoppingCart.Item> {
-        return if (listEan == emptyList<String>()) {
+        return if (listEan.isEmpty()) {
             emptyList()
         } else {
             shoppingCart.getItems()

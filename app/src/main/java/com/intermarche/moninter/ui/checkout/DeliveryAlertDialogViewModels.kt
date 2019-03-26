@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.recyclerview.widget.DividerItemDecoration
 import android.text.Spanned
 import android.util.Log
+import androidx.annotation.VisibleForTesting
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.plurals
@@ -67,14 +68,24 @@ class ClosedRayonAlertDialogViewModel(resources: AndroidResources,
     override val drawableDialogAlert: Boolean
         get() = false
     override val dialogOkButon: String
-        get() = resources.getString(R.string.closed_rayon_popu_ok)
+        get() = if (items.size == 1) resources.getString(R.string.closed_rayon_popu_ok_one) else resources.getString(R.string.closed_rayon_popu_ok_many)
 
     override val warningMessage: Spanned
         get() {
-            val title = resources.getString(R.string.closed_rayon_popup_message, rayonsLabel.joinToString(","), if (selectedSlot?.start?.toLocalDate() == null) "" else DateFormatter.format(selectedSlot.start.toLocalDate()))
-            return title.toHtmlSpanned()
+            return setupTitle().toHtmlSpanned()
         }
 
+    fun setupTitle() =
+            if (items.size == 1) {
+                resources.getString(R.string.closed_rayon_popup_message_one_product, rayonsLabel[0], if (selectedSlot?.start?.toLocalDate() == null) "" else DateFormatter.format(selectedSlot.start.toLocalDate()))
+            } else {
+                if (rayonsLabel.size == 1) {
+                    resources.getString(R.string.closed_rayon_popup_message_many_products_one_rayon, rayonsLabel[0], if (selectedSlot?.start?.toLocalDate() == null) "" else DateFormatter.format(selectedSlot.start.toLocalDate()))
+                } else {
+                    val rayonSize = rayonsLabel.size
+                    resources.getString(R.string.closed_rayon_popup_message_many_products_many_rayon, if (rayonsLabel.isEmpty()) "" else rayonsLabel.subList(0, rayonSize - 1).joinToString(" , ") + " et " + rayonsLabel[rayonSize - 1], if (selectedSlot?.start?.toLocalDate() == null) "" else DateFormatter.format(selectedSlot.start.toLocalDate()))
+                }
+            }
 
     override fun onConfirm() {
         selectedSlot?.let {

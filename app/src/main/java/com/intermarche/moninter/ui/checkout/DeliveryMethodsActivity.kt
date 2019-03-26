@@ -105,11 +105,12 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     }
 
     override fun onTimeSlotPicked(item: UiTimeSlotItem) {
+        if (!validateBenefitExpiration(item)) return
+
         if (item.closedRayons.isNotEmpty()) {
             showClosedRayonDialog(item)
             return
         }
-        if (!validateBenefitExpiration(item)) return
         updateTimeSlotAndGoNextStep(item.slot)
 
     }

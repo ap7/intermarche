@@ -47,7 +47,7 @@ abstract class BaseDeliveryAlertDialogViewModel(val resources: AndroidResources,
     abstract val titleDialogAlert: String
     abstract val drawableDialogAlert: Boolean
     abstract val dialogOkButon: String
-    abstract val warringMessage: Spanned
+    abstract val warningMessage: Spanned
     abstract fun onConfirm()
     abstract fun onCancel()
     interface OnDialogClickListener {
@@ -69,7 +69,7 @@ class ClosedRayonAlertDialogViewModel(resources: AndroidResources,
     override val dialogOkButon: String
         get() = resources.getString(R.string.closed_rayon_popu_ok)
 
-    override val warringMessage: Spanned
+    override val warningMessage: Spanned
         get() {
             val title = resources.getString(R.string.closed_rayon_popup_message, rayonsLabel.joinToString(","), if (selectedSlot?.start?.toLocalDate() == null) "" else DateFormatter.format(selectedSlot.start.toLocalDate()))
             return title.toHtmlSpanned()
@@ -105,7 +105,7 @@ class LoyaltyBenefitExpirationViewModel(resources: AndroidResources,
     //================================================
 
 
-    override val warringMessage: Spanned
+    override val warningMessage: Spanned
         get() {
             val loyaltyBenefitAmountExpired = PriceFormatter.format(Locale.getDefault(), currency, loyaltyBenefitAmountExpired, round = true)
             return resources.getPluralString(plurals.delivery_slot_picker_loyalty_warning_info, loyaltyBenefitExpirationItemList.size, loyaltyBenefitExpirationItemList.size, loyaltyBenefitAmountExpired, selectedSlot?.formatDayAndSlotHour()

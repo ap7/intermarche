@@ -16,6 +16,7 @@ import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListe
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.places.Places
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ui.account.signup.FullFormModel
 import com.intermarche.moninter.ui.store.AndroidLocationProvider
 import com.intermarche.moninter.ui.store.AndroidLocationSource
 import com.intermarche.moninter.ui.store.GooglePlaceSearch
@@ -35,8 +36,7 @@ abstract class BasePlacesFragment : Fragment(), OnConnectionFailedListener {
     private lateinit var placesAutoCompleteAdapter: ArrayAdapter<String>
     private val compositeDisposable = CompositeDisposable()
     abstract val onAddressResolvedListener: OnAddressResolved
-
-
+    var showAutoComplete = true
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val placeSearch = GooglePlaceSearch(Places.GeoDataApi,
@@ -64,6 +64,9 @@ abstract class BasePlacesFragment : Fragment(), OnConnectionFailedListener {
 
             override fun afterTextChanged(s: Editable?) {
                 if (activity?.currentFocus == autoCompleteAddress) {
+                    if (!showAutoComplete) {
+                        showAutoComplete = true
+                    }
                     s?.toString()?.trim()?.let {
                         addressSearchViewModel.newAutoCompleteQuery(it)
                     }
@@ -84,6 +87,8 @@ abstract class BasePlacesFragment : Fragment(), OnConnectionFailedListener {
                 placesQueryList[textAddress]?.let {
                     addressSearchViewModel.newPlaceQuery(it)
                     autoCompleteAddress.setText(it.primaryText)
+                    autoCompleteAddress.dismissDropDown()
+                    showAutoComplete = false
                     updateFromViewModelWithPrimaryAddress(it.primaryText)
 
                 }
@@ -98,11 +103,14 @@ abstract class BasePlacesFragment : Fragment(), OnConnectionFailedListener {
                     placesAutoCompleteAdapter.clear()
                 }
                 .subscribe({
-                               placesQueryList[it.fullText] = it
-                               placesAutoCompleteAdapter.add(it.fullText)
-                               placesAutoCompleteAdapter.notifyDataSetChanged()
+                               if (showAutoComplete) {
+                                   placesQueryList[it.fullText] = it
+                                   placesAutoCompleteAdapter.add(it.fullText)
+                                   placesAutoCompleteAdapter.notifyDataSetChanged()
+                               }
                            }, {
                                Timber.e(it.toString())
+                               showAutoComplete = true
                            })
 
 
@@ -119,7 +127,9 @@ abstract class BasePlacesFragment : Fragment(), OnConnectionFailedListener {
 
     }
 
-    abstract fun updateFromViewModelWithPrimaryAddress(secondAddress: String)
+    open fun updateFromViewModelWithPrimaryAddress(secondAddress: String) {
+        getAutoCompleteAddress()?.dismissDropDown()
+    }
 
     override fun onDestroy() {
         compositeDisposable.clear()

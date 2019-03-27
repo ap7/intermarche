@@ -82,11 +82,13 @@ class AccountEditShippingAddressMainFragment : Fragment(), Listener {
         bindings.model = viewModel
 
         view.auto_complete_shipping.setAdapter(autoCompleteAddressAdapter)
-        view.auto_complete_shipping.setOnItemClickListener { parent, view, position, id ->
+        view.auto_complete_shipping.setOnItemClickListener { parent, _, position, id ->
             autoCompleteAddressAdapter.getItem(position)?.let { textAddress ->
                 placesQueryList[textAddress]?.let {
                     viewModel.newPlaceQuery(it)
                     viewModel.setSecondAddressText(it.primaryText)
+                    view.auto_complete_shipping?.dismissDropDown()
+                    autoCompleteAddressAdapter.clear()
                 }
             }
         }
@@ -101,7 +103,7 @@ class AccountEditShippingAddressMainFragment : Fragment(), Listener {
                                                Observable.fromIterable(it)
                                            }
                                            .map {
-                                               PlaceQuery(it.placeId, it.fullText.toString())
+                                               PlaceQuery(id = it.placeId, fullText = it.fullText.toString(), primaryText = it.primaryText.toString())
                                            }
                                            .distinct()
                                            .doOnSubscribe {

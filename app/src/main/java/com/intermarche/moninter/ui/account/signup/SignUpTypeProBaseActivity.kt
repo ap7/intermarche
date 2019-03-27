@@ -1,9 +1,6 @@
 package com.intermarche.moninter.ui.account.signup
 
 import android.os.Bundle
-import android.text.Spannable
-import android.text.method.LinkMovementMethod
-import android.text.style.URLSpan
 import android.widget.ScrollView
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
@@ -12,8 +9,8 @@ import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.ui.ItmLinkSpan
 import com.intermarche.moninter.ui.account.configureForPostalCode
+import com.intermarche.moninter.ui.setTextUrlSpan
 import com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
 import com.intermarche.moninter.ui.shared.views.OptionalSpinner
 import com.intermarche.moninter.ui.shared.views.form.Field
@@ -33,7 +30,6 @@ import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.widget.LoadingButton
-import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.text
@@ -191,14 +187,7 @@ abstract class SignUpTypeProBaseActivity : SignUpFlowActivity(R.layout.signup_ty
             validator = CityField::validate
         }
 
-        termsOfServiceText.apply {
-            val termsOfServiceSpannable = resources.getString(R.string.signup_terms_of_service).toHtmlSpanned() as Spannable
-            for (urlSpan in termsOfServiceSpannable.getSpans(0, termsOfServiceSpannable.length, URLSpan::class.java)) {
-                termsOfServiceSpannable.setSpan(ItmLinkSpan(), termsOfServiceSpannable.getSpanStart(urlSpan), termsOfServiceSpannable.getSpanEnd(urlSpan), 0)
-            }
-            movementMethod = LinkMovementMethod.getInstance()
-            text = termsOfServiceSpannable
-        }
+        termsOfServiceText.setTextUrlSpan(R.string.signup_terms_of_service)
 
         formValidator.getNextEmptyField()?.requestFocus()
     }

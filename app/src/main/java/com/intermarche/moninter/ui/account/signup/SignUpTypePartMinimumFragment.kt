@@ -3,9 +3,6 @@ package com.intermarche.moninter.ui.account.signup
 import android.app.Activity
 import android.content.Context
 import android.os.Bundle
-import android.text.Spannable
-import android.text.method.LinkMovementMethod
-import android.text.style.URLSpan
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -18,8 +15,8 @@ import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.france
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.ui.ItmLinkSpan
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
+import com.intermarche.moninter.ui.setTextUrlSpan
 import com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
 import com.intermarche.moninter.ui.shared.views.OptionalSpinner
 import com.intermarche.moninter.ui.shared.views.form.Field.FirstNameField
@@ -31,7 +28,6 @@ import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.widget.LoadingButton
-import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.findView
 import com.intermarche.moninter.utils.goTo
@@ -92,12 +88,7 @@ class SignUpTypePartMinimumFragment : Fragment() {
 
         formValidator.setFormRootView(view as ViewGroup)
 
-        val termsOfServiceSpannable = resources.getString(R.string.signup_terms_of_service).toHtmlSpanned() as Spannable
-        for (urlSpan in termsOfServiceSpannable.getSpans(0, termsOfServiceSpannable.length, URLSpan::class.java)) {
-            termsOfServiceSpannable.setSpan(ItmLinkSpan(), termsOfServiceSpannable.getSpanStart(urlSpan), termsOfServiceSpannable.getSpanEnd(urlSpan), 0)
-        }
-        termsOfService.movementMethod = LinkMovementMethod.getInstance()
-        termsOfService.text = termsOfServiceSpannable
+        termsOfService.setTextUrlSpan(R.string.signup_terms_of_service)
 
         genderView.apply {
             values = viewModel.form.selectableGenders

@@ -4,9 +4,6 @@ import android.app.Activity
 import android.content.Context
 import android.location.Address
 import android.os.Bundle
-import android.text.Spannable
-import android.text.method.LinkMovementMethod
-import android.text.style.URLSpan
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -21,17 +18,15 @@ import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.FullFormLayoutBinding
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.ui.BasePlacesFragment
-import com.intermarche.moninter.ui.ItmLinkSpan
 import com.intermarche.moninter.ui.OnAddressResolved
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.signup.SignUpViewModel.Listener
+import com.intermarche.moninter.ui.setTextUrlSpan
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
-import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.show
 import javax.inject.Inject
 
 
@@ -89,15 +84,7 @@ class SignUpTypePartFragment : BasePlacesFragment(), Listener, OnConnectionFaile
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val termsOfServiceView = view.findViewById<TextView>(R.id.full_form_part_terms_of_service)
-        termsOfServiceView.apply {
-            val termsOfServiceSpannable = resources.getString(R.string.signup_terms_of_service).toHtmlSpanned() as Spannable
-            for (urlSpan in termsOfServiceSpannable.getSpans(0, termsOfServiceSpannable.length, URLSpan::class.java)) {
-                termsOfServiceSpannable.setSpan(ItmLinkSpan(), termsOfServiceSpannable.getSpanStart(urlSpan), termsOfServiceSpannable.getSpanEnd(urlSpan), 0)
-            }
-            movementMethod = LinkMovementMethod.getInstance()
-            text = termsOfServiceSpannable
-            this.show()
-        }
+        termsOfServiceView.setTextUrlSpan(R.string.signup_terms_of_service)
     }
 
     override fun onAttach(context: Context?) {

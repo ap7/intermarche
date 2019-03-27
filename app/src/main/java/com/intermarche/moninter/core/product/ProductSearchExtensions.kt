@@ -59,7 +59,7 @@ fun ProductList.addPage(newPage: ProductList,
 }
 
 enum class Sort(val value: Int, val criteria: Query.SortCriteria, val order: Query.SortOrder) {
-    DEFAULT(0, Query.SortCriteria.RELEVANCE, Query.SortOrder.ASCENDING),
+    DEFAULT(0, Query.SortCriteria.RELEVANCE, Query.SortOrder.DESCENDING),
     PRICE_ASCENDING(1, Query.SortCriteria.PRICE, Query.SortOrder.ASCENDING),
     PRICE_DESCENDING(2, Query.SortCriteria.PRICE, Query.SortOrder.DESCENDING),
     PRICE_PER_KILO_ASCENDING(3, Query.SortCriteria.PRICE_PER_KILO, Query.SortOrder.ASCENDING),

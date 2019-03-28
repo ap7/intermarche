@@ -33,7 +33,10 @@ class LoyaltyBenefitExpirationDialogFragment : BaseDeliveryAlertDialog() {
         val selectedSlot: TimeSlot = bundle.getParcelable(SELECTED_SLOT_ARG)
 
         return viewModelFactory.supplyLoyaltyBenefitExpirationViewModel(loyaltyBenefitExpirationItemList, loyaltyBenefitAmountExpired, selectedSlot, object : OnDialogClickListener {
-            override fun onConfirm(timeSlot: TimeSlot, items: List<Item>, isClosedRyaon: Boolean) = (activity as OnDialogClickListener).onConfirm(timeSlot, items, false)
+            override fun onConfirm(timeSlot: TimeSlot, items: List<Item>, isClosedRyaon: Boolean) {
+                (activity as OnDialogClickListener).onConfirm(timeSlot, items, false)
+            }
+
             override fun onCancel() = dismiss()
         })
 
@@ -73,6 +76,7 @@ private const val SELECTED_SLOT_ARG = "selectedSlot"
 
 class ClosedRayonDialogAlert : BaseDeliveryAlertDialog(), OnDialogClickListener {
     override fun onConfirm(timeSlot: TimeSlot, items: List<Item>, isClosedRyaon: Boolean) {
+        dismiss()
         (activity as OnDialogClickListener).onConfirm(timeSlot, items, true)
     }
 

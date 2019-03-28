@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.checkout
 
 import android.content.Context
 import android.os.Bundle
+import android.util.Log
 import com.google.android.material.snackbar.Snackbar
 import androidx.appcompat.app.AlertDialog
 import android.view.Menu
@@ -24,7 +25,10 @@ class CheckoutRecapActivity : CheckoutFlowActivity(R.layout.checkout_recap_activ
 
     companion object {
         const val PAYMENT_REQUEST_CODE = 1602
-        fun createIntent(source: Context) = source.intentFor<CheckoutRecapActivity>()
+        const val SHOW_DELETE_MESSAGE_SNACK_BAR = "show_delete_snack_bar"
+        fun createIntent(source: Context, showDeleteMessage: Boolean = true) = source.intentFor<CheckoutRecapActivity>().apply {
+            putExtra(SHOW_DELETE_MESSAGE_SNACK_BAR, showDeleteMessage)
+        }
     }
 
     private var dialog: AlertDialog? = null
@@ -41,6 +45,11 @@ class CheckoutRecapActivity : CheckoutFlowActivity(R.layout.checkout_recap_activ
 
     override fun injectAndInit(savedInstanceState: Bundle?) {
         injector.checkoutComponent().inject(this)
+        intent?.getBooleanExtra(SHOW_DELETE_MESSAGE_SNACK_BAR, false)?.let {
+            if (it) {
+                Log.e("CheckoutRecapActivity", "should have message")
+            }
+        }
         initCheckoutFooter(actionNameResource = R.string.delivery_cart_footer_next_action,
                            isDisplayingCartSummary = true,
                            footerAction = ::validateDeliveryMethod)

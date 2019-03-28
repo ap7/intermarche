@@ -20,7 +20,7 @@ import javax.inject.Inject
 open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
 
     interface Callbacks {
-        fun onTimeSlotPicked(item: UiTimeSlotItem)
+        fun onTimeSlotPicked(item: UiTimeSlotItem, showMessageDelete: Boolean = false)
     }
 
     @Inject lateinit var tagManager: TagManager

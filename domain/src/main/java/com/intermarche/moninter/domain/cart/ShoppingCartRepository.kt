@@ -52,7 +52,9 @@ interface UserShoppingCartRepository {
      */
     fun addProductToCart(product: Product, units: Int, substitutable: Boolean): Item
 
-    fun addOrUpdateComment(product: Product,units: Int,substitutable: Boolean,comment: String): Item
+    fun deleteListOfProductsToCart(products: List<Product>): Completable
+
+    fun addOrUpdateComment(product: Product, units: Int, substitutable: Boolean, comment: String): Item
     /**
      * Clear the basket.
      */
@@ -76,6 +78,8 @@ interface SyncingCartRepository {
      * @param synchronizedItems the contents of the snapshot
      */
     fun setSnapshotAfterSync(validatedItems: List<CartEvent>, synchronizedItems: SynchronizedItems, isUserConnected: Boolean)
+
+    fun setSnapshotAfterSyncBlocking(validatedItems: List<CartEvent>, synchronizedItems: SynchronizedItems, isUserConnected: Boolean): Completable
 
     /**
      * Drop the contents of the basket (because account requested a disconnect).

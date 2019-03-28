@@ -1,38 +1,49 @@
 package com.intermarche.moninter.ui.checkout
 
+import android.app.Activity
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
+import android.os.Handler
 import androidx.fragment.app.DialogFragment
+import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.cart.EmptyShoppingCartException
+import com.intermarche.moninter.data.network.BusinessException
+import com.intermarche.moninter.data.network.UnauthorizedException
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.ui.checkout.drive24.DeliverySlotsDrive24Fragment
 import com.intermarche.moninter.ui.store.delivery.UiTimeSlotItem
+import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import com.intermarche.moninter.utils.displaySnackbar
+import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.rootView
+import com.intermarche.moninter.utils.show
+import io.reactivex.Observable
+import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
+import kotlinx.android.synthetic.main.delivery_methods_activity.*
+import kotlinx.android.synthetic.main.shopping_cart_activity.*
+import timber.log.Timber
 import javax.inject.Inject
 
 class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_activity),
         DeliverySlotsDrive24Fragment.Callbacks,
         DeliverySlotsFragment.Callbacks,
         BaseDeliveryAlertDialogViewModel.OnDialogClickListener {
-    override fun onConfirm(timeSlot: TimeSlot, items: List<Item>, isClosedRyaon: Boolean) {
-        if (isClosedRyaon) {
-            if (!validateBenefitExpiration(UiTimeSlotItem(timeSlot, timeSlot.rayonTimeSlots))) return
-        } else {
-            updateTimeSlotAndGoNextStep(timeSlot)
-
-        }
-    }
 
 
     companion object {
         private const val INSTRUCTIONS_REQUEST_CODE = 1601
         const val CUMBERSOME_DELETION_RESULT_CODE = 600
+        const val DELETE_CLOSED_RAYON_RESULT_CODE = 1606
+        const val DELETE_CLOSED_RAYON_RESULT_PARAM = "Delete_closed_rayon_param"
         private const val DELIVERY_METHODS_PARAM = "DELIVERY_METHODS_PARAM"
         private const val CART_SUMMARY_PARAM = "CART_SUMMARY_PARAM"
 
@@ -51,17 +62,26 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     private var benefitExpirationDialog: DialogFragment? = null
     private var closedRayonAlertDialog: DialogFragment? = null
 
+    private val compositeDisposable = CompositeDisposable()
 
     /* ******************* */
     /*      Lifecycle      */
     /* ******************* */
 
+    private lateinit var checkoutResponse: DeliveryMethods
+
     override fun injectAndInit(savedInstanceState: Bundle?) {
-        val checkoutResponse = intent.getParcelableExtra<DeliveryMethods>(DELIVERY_METHODS_PARAM)
+        checkoutResponse = intent.getParcelableExtra<DeliveryMethods>(DELIVERY_METHODS_PARAM)
         val cartSummary = intent.getParcelableExtra<ShoppingCartSummary>(CART_SUMMARY_PARAM)
 
         injector.initializeCheckoutComponent(checkoutResponse, cartSummary).inject(this)
 
+        setData()
+
+        tagManager.sendEnterCheckout(cartSummary.price, cartSummary.itemCount, shoppingCart.cartId, shoppingCart.getItems().toList())
+    }
+
+    private fun setData() {
         viewManager = DeliveryMethodsViewManager(view = rootView,
                                                  supportFragmentManager = supportFragmentManager,
                                                  sortedDeliveryMethods = viewModel.sortedDeliveryMethodList,
@@ -70,8 +90,6 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
                                                  benefitExpirationDate = viewModel.loyaltyBenefitExpirationDate,
                                                  cumbersome = viewModel.cumbersomeProducts,
                                                  tagManager = tagManager)
-
-        tagManager.sendEnterCheckout(cartSummary.price, cartSummary.itemCount, shoppingCart.cartId, shoppingCart.getItems().toList())
     }
 
     override fun onPause() {
@@ -89,6 +107,11 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
         super.onBackPressed()
     }
 
+    override fun onStop() {
+        super.onStop()
+        compositeDisposable.dispose()
+    }
+
     fun clear() {
         viewModel.tearDown()
         injector.releaseCheckoutComponent()
@@ -104,14 +127,15 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
         leaveFlow(CUMBERSOME_DELETION_RESULT_CODE)
     }
 
-    override fun onTimeSlotPicked(item: UiTimeSlotItem) {
+    override fun onTimeSlotPicked(item: UiTimeSlotItem, showMessageDelete: Boolean) {
         if (!validateBenefitExpiration(item)) return
 
         if (item.closedRayons.isNotEmpty()) {
             showClosedRayonDialog(item)
             return
         }
-        updateTimeSlotAndGoNextStep(item.slot)
+        updateTimeSlotAndGoNextStep(item.slot, showMessageDelete)
+
 
     }
 
@@ -120,11 +144,11 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
         //NothingToDo
     }
 
-    private fun updateTimeSlotAndGoNextStep(slot: TimeSlot) {
+    private fun updateTimeSlotAndGoNextStep(slot: TimeSlot, showMessageDelete: Boolean = false) {
         val deliveryMethod = viewModel.sortedDeliveryMethodList[viewManager.activeTabIndex]
         viewModel.updateSlot(deliveryMethod, slot)
         tagManager.sendTimeSlotChosen()
-        goTo(CheckoutRecapActivity.createIntent(this@DeliveryMethodsActivity), INSTRUCTIONS_REQUEST_CODE)
+        goTo(CheckoutRecapActivity.createIntent(this@DeliveryMethodsActivity, showMessageDelete), INSTRUCTIONS_REQUEST_CODE)
     }
 
     private fun validateBenefitExpiration(item: UiTimeSlotItem): Boolean {
@@ -151,6 +175,54 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
                                                                     viewModel.closedRayonsItemList(listOfEan),
                                                                     item.slot
         ).also { it.show(supportFragmentManager, "alert") }
+    }
+
+    override fun onConfirm(timeSlot: TimeSlot, items: List<Item>, isClosedRyaon: Boolean) {
+        if (isClosedRyaon) {
+            if (!validateBenefitExpiration(UiTimeSlotItem(timeSlot, timeSlot.rayonTimeSlots)))
+                return
+            progress_deleting.show(true)
+            compositeDisposable += viewModel.retryStepOne(items)
+                    .map {
+                        checkoutResponse = it
+                        it.deliveryMethods.values.flatMap { it.daysList }.flatMap { it.timeSlots }
+                    }
+                    .flatMapObservable {
+                        return@flatMapObservable Observable.fromIterable(it)
+                    }
+                    .filter {
+                        it.id == timeSlot.id
+                    }
+                    .subscribe({
+                                   setData()
+                                   progress_deleting.go(true)
+                                   onTimeSlotPicked(UiTimeSlotItem(it, emptyList()), true)
+                               }, {
+                                   progress_deleting.go(true)
+                                   handelErrorRetryStepOne(it)
+                               })
+
+        } else {
+            updateTimeSlotAndGoNextStep(timeSlot)
+
+        }
+    }
+
+    private fun handelErrorRetryStepOne(throwable: Throwable) {
+        if (throwable is UnauthorizedException) {
+            Timber.d("Token initialize failed, user will be logged out")
+            return
+        }
+        if (throwable is EmptyShoppingCartException) {
+            setResult(Activity.RESULT_CANCELED)
+            finish()
+        } else {
+            val intent = Intent()
+            intent.putExtra(DELETE_CLOSED_RAYON_RESULT_PARAM, throwable)
+            setResult(DELETE_CLOSED_RAYON_RESULT_CODE, intent)
+            finish()
+        }
+
     }
 
 }

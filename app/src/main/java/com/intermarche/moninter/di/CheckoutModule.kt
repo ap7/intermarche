@@ -7,6 +7,7 @@ import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.account.france
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
 import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.shopAnimations.GetOrderRecapAnimationsInteractor
 import com.intermarche.moninter.domain.store.StoreRepository
@@ -35,7 +36,8 @@ class CheckoutModule {
                                  placeOrderService: PlaceOrderService,
                                  orderRecapAnimationsInteractor: GetOrderRecapAnimationsInteractor,
                                  storesManager: UserStoresManager,
-                                 androidResources: AndroidResources): CheckoutViewModel {
+                                 androidResources: AndroidResources,
+                                 deliveryMethodsRepository: DeliveryMethodsRepository): CheckoutViewModel {
 
         return CheckoutViewModel(checkoutMethods = deliveryMethods,
                                  couponRepository = couponRepository,
@@ -48,7 +50,8 @@ class CheckoutModule {
                                  userProfile = userProfile,
                                  storesManager = storesManager,
                                  androidResources = androidResources,
-                                 country = france)
+                                 country = france,
+                                 deliveryMethodsRepository = deliveryMethodsRepository)
     }
 
     @Provides

@@ -12,6 +12,10 @@ import com.intermarche.moninter.data.network.cart.ShoppingCartApi
 import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeRequestJson
 import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponseJson.ShoppingCartJson
 import com.intermarche.moninter.data.network.cart.toSynchronizedItems
+import com.intermarche.moninter.data.network.checkout.CheckoutApi
+import com.intermarche.moninter.data.network.checkout.CheckoutRequestJson
+import com.intermarche.moninter.data.network.store.delivery.OrderResponseJson
+import com.intermarche.moninter.data.network.store.delivery.toCheckoutMethods
 import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.CartEvent
@@ -26,6 +30,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.cart.SnapshotItem
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.cart.SyncingCartRepository
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
@@ -42,7 +47,9 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
                                 private val shoppingCartApi: ShoppingCartApi,
                                 private val networkInfoStream: NetworkInfoStream,
                                 private val onlinePreferences: OnlinePreferences,
+                                private val checkoutApi: CheckoutApi,
                                 private val debounceTimeMillis: Long = 1000) : ShoppingCartSyncer {
+
 
     private val compositeDisposable = CompositeDisposable()
     private val needsUpdate = PublishSubject.create<Unit>()
@@ -80,6 +87,20 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
         return cartRepository.drop()
     }
 
+
+    override fun retryStep1withBlockingCall(): Single<DeliveryMethods> {
+        return forceSyncBlocking(false)
+                .subscribeOn(ItmSchedulers.computation())
+                .observeOn(ItmSchedulers.computation())
+                .flatMap {
+                    storeManager.getStoreOrError()
+                            .flatMap { store ->
+                                checkoutApi.getDeliveryMethods(CheckoutRequestJson(shoppingCart = CheckoutRequestJson.buildShoppingCartJson(it), storeId = store.id))
+                            }
+                }.map {
+                    it.toCheckoutMethods()
+                }
+    }
     /* *********************************************
      * Core business
      * *********************************************/
@@ -99,14 +120,34 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
                 }
                 .flatMap { (cartSnapshot, events) ->
                     synchronizeAndWriteRepository(cartSnapshot, events, valorisationNeeded, isUserConnected)
-                            .doOnSuccess {
+                            .map {
                                 cartRepository.setSnapshotAfterSync(
                                         validatedItems = events,
                                         synchronizedItems = it.toSynchronizedItems(),
                                         isUserConnected = isUserConnected)
+                                it
                             }
                 }
                 .map { it.toSynchronizedItems() }
+    }
+
+    private fun forceSyncBlocking(valorisationNeeded: Boolean): Single<ShoppingCartJson> {
+        val isUserConnected = onlinePreferences.getAuthProfile() != null
+        return cartRepository.getElementsForSync()
+                .flatMap {
+                    clearBasketIfNeeded(it)
+                            .toSingleDefault(it)
+                }
+                .flatMap { (cartSnapshot, events) ->
+                    synchronizeAndWriteRepository(cartSnapshot, events, valorisationNeeded, isUserConnected)
+                            .map {
+                                cartRepository.setSnapshotAfterSync(
+                                        validatedItems = events,
+                                        synchronizedItems = it.toSynchronizedItems(),
+                                        isUserConnected = isUserConnected)
+                                it
+                            }
+                }
     }
 
     private fun synchronizeAndWriteRepository(cartSnapshot: CartSnapshot?, events: List<CartEvent>, valorisationNeeded: Boolean, isUserConnected: Boolean): Single<ShoppingCartJson> {

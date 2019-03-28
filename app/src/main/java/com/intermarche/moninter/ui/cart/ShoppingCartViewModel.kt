@@ -17,6 +17,8 @@ import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
+import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.NoDeliveryOptionsException
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerViewModel
 import com.intermarche.moninter.utils.FiveUple
@@ -32,14 +34,13 @@ import java.util.Locale
 class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                             private val userProfile: UserProfile,
                             private val userSession: UserSession,
-                            private val userStoresManager: UserStoresManager,
-                            private val locale: Locale,
-                            private val deliveryMethodsRepository: DeliveryMethodsRepository,
+                            userStoresManager: UserStoresManager,
+                            locale: Locale,
+                            deliveryMethodsRepository: DeliveryMethodsRepository,
                             private val productCategoryRepository: ProductCategoryRepository,
-                            private val androidResources: AndroidResources) : QuantityPickerViewModel(shoppingCart) {
+                            private val androidResources: AndroidResources) : BaseShoppingCartViewModel(shoppingCart = shoppingCart, userStoresManager = userStoresManager, deliveryMethodsRepository = deliveryMethodsRepository, locale = locale) {
 
     var listener: Listener? = null
-    var uiCartBenefits: UiCartBenefits? = null
 
     fun syncCart(): Completable = shoppingCart.syncForCheckout()
 
@@ -101,28 +102,12 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
         shoppingCart.updateValorizationNeed(needsValorization)
     }
 
-    fun observeDeliverySlots(): Single<DeliveryMethods> {
-        return userStoresManager.getStoreOrError()
-                .flatMap { deliveryMethodsRepository.getDeliveryMethods(it.id) }
-                .map { validateCart(it) }
-    }
 
     val isUserSignedIn: Boolean
         get() = userSession.isSignedIn()
 
     fun signOut() = userSession.signOut()
 
-    private fun validateCart(deliveryMethods: DeliveryMethods): DeliveryMethods {
-        val minAmount = deliveryMethods.deliveryMethods.values.minBy { it.minAmount }?.minAmount
-                ?: throw NoDeliveryOptionsException()
-        return if (minAmount <= shoppingCart.totalPrice) deliveryMethods else throw MinimumOrderAmountNotReachedException(PriceFormatter.format(locale, currency, minAmount))
-    }
-
-    fun getCartSummary(): ShoppingCartSummary {
-        return ShoppingCartSummary(shoppingCart.totalPrice,
-                                   shoppingCart.countUnique,
-                                   uiCartBenefits)
-    }
 
     private fun observeStoreEcommerceStatus() = userStoresManager.observeStoreStatus()
             .map { status ->
@@ -145,3 +130,23 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
     interface Listener : ShoppingCartAnimationsListener
 }
 
+abstract class BaseShoppingCartViewModel(override val shoppingCart: ShoppingCart, val locale: Locale, val userStoresManager: UserStoresManager, val deliveryMethodsRepository: DeliveryMethodsRepository) : QuantityPickerViewModel(shoppingCart) {
+    fun observeDeliverySlots(): Single<DeliveryMethods> {
+        return userStoresManager.getStoreOrError()
+                .flatMap { deliveryMethodsRepository.getDeliveryMethods(it.id) }
+                .map { validateCart(it) }
+    }
+
+    fun validateCart(deliveryMethods: DeliveryMethods): DeliveryMethods {
+        val minAmount = deliveryMethods.deliveryMethods.values.minBy { it.minAmount }?.minAmount
+                ?: throw NoDeliveryOptionsException()
+        return if (minAmount <= shoppingCart.totalPrice) deliveryMethods else throw MinimumOrderAmountNotReachedException(PriceFormatter.format(locale, currency, minAmount))
+    }
+
+    var uiCartBenefits: UiCartBenefits? = null
+    fun getCartSummary(): ShoppingCartSummary {
+        return ShoppingCartSummary(shoppingCart.totalPrice,
+                                   shoppingCart.countUnique,
+                                   uiCartBenefits)
+    }
+}

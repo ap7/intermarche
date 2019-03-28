@@ -23,11 +23,13 @@ import com.intermarche.moninter.utils.toEpochMilli
 import com.intermarche.moninter.utils.toZonedDateTime
 import com.intermarche.moninter.utils.tuple
 import io.reactivex.Completable
+import io.reactivex.Flowable
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.subjects.PublishSubject
 import org.threeten.bp.ZonedDateTime
+import java.util.concurrent.ArrayBlockingQueue
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicReference
 
@@ -84,12 +86,12 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                                  acceptsSubstitution = event.acceptsSubstitution,
                                                  price = serverPrice,
                                                  isSynced = true,
-                                             comment = event.comment ?: "")
-                                    } ?: Item(product = productConverter.fromJson(event.productJson),
-                                              quantityIncrementCount = event.quantityDiff,
-                                              acceptsSubstitution = event.acceptsSubstitution,
-                                              isSynced = true,
-                                              comment = event.comment ?: "")
+                                                 comment = event.comment ?: "")
+                                        } ?: Item(product = productConverter.fromJson(event.productJson),
+                                                  quantityIncrementCount = event.quantityDiff,
+                                                  acceptsSubstitution = event.acceptsSubstitution,
+                                                  isSynced = true,
+                                                  comment = event.comment ?: "")
                                         snapshotItems.add(event.toItem())
                                     }
                                 }
@@ -171,6 +173,24 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
         }
     }
 
+    override fun deleteListOfProductsToCart(products: List<Product>): Completable {
+        return Flowable.fromIterable(
+                products
+        ).flatMapCompletable {
+
+            val currentItem = cart[it.ean13]
+            val currentCartItemQuantity = currentItem?.quantityIncrementCount ?: 0
+            dao.insert(quantityEvent(productId = it.ean13,
+                                     privateData = it.privateData ?: "",
+                                     quantityDiff = 0 - currentCartItemQuantity,
+                                     comment = "",
+                                     productJson = productConverter.toJson(it),
+                                     date = System.currentTimeMillis()))
+        }
+                .subscribeOn(ItmSchedulers.computation())
+
+    }
+
     override fun addOrUpdateComment(product: Product, units: Int, substitutable: Boolean, comment: String): Item {
         val toComplete = mutableListOf<Completable>()
         toComplete += dao.insert(commentEvent(
@@ -188,6 +208,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
             return it
         }
     }
+
 
     override operator fun get(ean13: String): Item? = cart[ean13]?.let { if (it.quantityIncrementCount != 0) it else null }
 
@@ -240,6 +261,33 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                 .subscribeOn(ItmSchedulers.computation())
                 .subscribe()
     }
+
+    override fun setSnapshotAfterSyncBlocking(validatedItems: List<CartEvent>, synchronizedItems: SynchronizedItems, isUserConnected: Boolean): Completable {
+
+        val (newEvents, lastSnapshotDate, isSubstitutable, snapshotPrice) = when (synchronizedItems) {
+            is Empty -> tuple(emptyList<DaoCartEvent>(),
+                              null,
+                              false,
+                              null)
+            is FilledSynchronizedItems -> tuple(synchronizedItems.items.map { it.toSnapshotEvent(synchronizedItems.lastSynchronizedDateTime) },
+                                                synchronizedItems.lastSynchronizedDateTime,
+                                                synchronizedItems.acceptsSubstitution,
+                                                synchronizedItems.amount)
+        }
+
+        return dao
+                .replaceSnapshot(validatedEventIds = validatedItems.map { it.id },
+                                 newEvents = newEvents,
+                                 lastSnapshotDate = lastSnapshotDate,
+                                 substitutionStatus = isSubstitutable,
+                                 snapshotPrice = snapshotPrice,
+                                 isUserConnected = isUserConnected
+                )
+                .andThen(reloadDataCompletable(isUserConnected))
+                .doOnComplete { onChange.onNext(Unit) }
+                .subscribeOn(ItmSchedulers.computation())
+    }
+
 
     private fun Item.toSnapshotEvent(lastSynchronizedDateTime: ZonedDateTime) = snapshotEvent(
             productId = product.ean13,

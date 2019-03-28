@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.network.cart
 
 import com.google.gson.annotations.SerializedName
+import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponseJson.ShoppingCartJson.ItemJson
 import org.threeten.bp.ZonedDateTime
 
 data class ShoppingCartSynchronizeRequestJson(

@@ -13,6 +13,7 @@ import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NOT_CONNECTED
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.OK
+import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -143,30 +144,20 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe { storeStatus ->
                     when (storeStatus) {
-                        is StorePresent -> homeStoreLayout.bindStore(storeStatus.store,
-                                                                     onChangeStoreClickListener = { goTo(StoreLocatorActivity.createIntent(this), REQUEST_CODE_LOCATOR) },
-                                                                     onStoreDetailsClickListener = { goTo(StoreDetailActivity.createIntent(this, storeStatus.store, DRIVE)) },
-                                                                     onTimeSlotsClickListener = { goTo(TimeSlotsActivity.createIntent(this)) })
+                        is StorePresent -> {
+                            homeStoreLayout.bindStore(storeStatus.store,
+                                                      onChangeStoreClickListener = { goTo(StoreLocatorActivity.createIntent(this), REQUEST_CODE_LOCATOR) },
+                                                      onStoreDetailsClickListener = { goTo(StoreDetailActivity.createIntent(this, storeStatus.store, DRIVE)) },
+                                                      onTimeSlotsClickListener = { goTo(TimeSlotsActivity.createIntent(this)) })
+                            if (storeStatus.store.eCommerceIsAvailable()) {
+                                manageNextTimeSlot()
+                            } else {
+                                homeStoreLayout.hideNextTimeSlot()
+                            }
+                        }
                         else -> handleStoreStatus(storeStatus)
                     }
                 }
-
-        disposables += viewModel.observeStoreNextTimeSlot()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe(
-                        { (nextTimeSlot) ->
-                            if (nextTimeSlot != null) {
-                                homeStoreLayout.updateNextTimeSlot(nextTimeSlot)
-                            } else {
-                                homeStoreLayout.hideNextTImeSlot()
-                            }
-                        },
-                        {
-                            Timber.e(it)
-                            homeStoreLayout.hideNextTImeSlot()
-                        }
-                )
 
         disposables += viewModel.observeProspectuses()
                 .subscribeOn(ItmSchedulers.io())
@@ -234,6 +225,25 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
                     }
                 }
+    }
+
+    private fun manageNextTimeSlot() {
+        disposables += viewModel.observeStoreNextTimeSlot()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe(
+                        { (nextTimeSlot) ->
+                            if (nextTimeSlot != null) {
+                                homeStoreLayout.updateNextTimeSlot(nextTimeSlot)
+                            } else {
+                                homeStoreLayout.displayTimeSlotErrorValues()
+                            }
+                        },
+                        {
+                            Timber.e(it)
+                            homeStoreLayout.displayTimeSlotErrorValues()
+                        }
+                )
     }
 
     override fun onPause() {

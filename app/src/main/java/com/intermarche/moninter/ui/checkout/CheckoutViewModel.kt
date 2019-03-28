@@ -117,6 +117,17 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                 .map { (it as LoyaltyCardBenefit).expirationDate }.min()
     }.min()//TODO Test unitaire CF PR 694
 
+    fun closedRayonsItemList(listEan: List<String>): List<ShoppingCart.Item> {
+        return if (listEan.isEmpty()) {
+            emptyList()
+        } else {
+            shoppingCart.getItems()
+                    .filter {
+                        it.product.ean13 in listEan
+                    }
+        }
+    }
+
     fun loyaltyBenefitExpirationItemList(timeSlotStart: ZonedDateTime) = shoppingCart.getItems().filter {
         it.product.benefits.any { benefit -> benefit is LoyaltyCardBenefit && benefit.expirationDate.isBefore(timeSlotStart) }
     }

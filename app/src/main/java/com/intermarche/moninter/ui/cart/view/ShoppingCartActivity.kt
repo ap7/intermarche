@@ -25,7 +25,6 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.BaseActivity
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.Listener
@@ -36,6 +35,7 @@ import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
+import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
 import com.intermarche.moninter.ui.shared.views.FooterCartView
@@ -73,7 +73,10 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     @Inject lateinit var tagManager: TagManager
 
     private lateinit var androidResources: AndroidResources
+    private lateinit var menu: Menu
     private val swipeRefresh by bindView<SwipeRefreshLayout>(R.id.swipe_refresh_cart)
+
+    private var isEcommerceAvailable: Boolean = false
 
     private val view by unsafeLazy {
         rootView.let { rootView ->
@@ -176,6 +179,8 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                     else
                         tagManager.sendCartViewTag()
 
+                    isEcommerceAvailable = eCommerceAvailable
+
                 }
 
         viewModel.updateValorizationNeeds(true)
@@ -209,23 +214,40 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     /*        Menu         */
     /* ******************* */
 
-    override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        menuInflater.inflate(R.menu.shopping_cart_screen, menu)
+    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+        menuInflater.inflate(R.menu.shopping_cart_menu, menu)
+        menu?.let {
+            this.menu = it
+        }
+
         return super.onCreateOptionsMenu(menu)
     }
 
     override fun onPrepareOptionsMenu(menu: Menu): Boolean {
-        menu.findItem(R.id.empty_cart)?.isEnabled = view.state == FILLED
+        menu.findItem(R.id.empty_shop_cart)?.isEnabled = view.state == FILLED
+
+        isEcommerceAvailable?.let {
+            menu.findItem(R.id.empty_shop_cart)?.setVisible(it)
+            menu.findItem(R.id.shop_cart_search)?.setVisible(it)
+        }
+
         return super.onPrepareOptionsMenu(menu)
     }
 
-    override fun onOptionsItemSelected(item: MenuItem) = when (item.itemId) {
-        R.id.empty_cart -> {
-            showClearCartConfirmDialog()
-            true
+
+    override fun onOptionsItemSelected(item: MenuItem?): Boolean {
+        when (item?.itemId) {
+            R.id.empty_shop_cart -> {
+                showClearCartConfirmDialog()
+                true
+            }
+            R.id.shop_cart_search -> {
+                goTo(SearchActivity.createIntent(this@ShoppingCartActivity))
+            }
         }
-        else -> super.onOptionsItemSelected(item)
+        return super.onOptionsItemSelected(item)
     }
+
 
     /* ********************** */
     /*  Dialogs & SnackBars  */
@@ -250,14 +272,6 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
             setTitle(R.string.shopping_cart_validation_warning_dialog_title)
             setIcon(R.drawable.img_warning)
             setMessage(message)
-            setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
-        }
-    }
-
-    private fun showStoreChangedDialog() {
-        dialog = showAlertDialog {
-            setTitle(R.string.shopping_cart_authentication_store_changed_title)
-            setMessage(R.string.shopping_cart_authentication_store_changed_msg)
             setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
         }
     }
@@ -293,20 +307,6 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                         messageResId = R.string.shopping_cart_cumbersome_products_deleted,
                         duration = Snackbar.LENGTH_LONG)
 
-    }
-
-    private fun showLoyaltyDialog() {
-        dialog = showAlertDialog {
-            setTitle(R.string.shopping_cart_loyalty_dialog_title)
-            setMessage(R.string.shopping_cart_loyalty_dialog_message)
-            setPositiveButton(R.string.shopping_cart_loyalty_dialog_go) { dialog, _ ->
-                goTo(LoyaltyActivity.createIntent(this@ShoppingCartActivity))
-                dialog.dismiss()
-            }
-            setNegativeButton(R.string.shopping_cart_loyalty_dialog_cancel) { dialog, _ ->
-                dialog.dismiss()
-            }
-        }
     }
 
     private fun showProductCategory(productCategory: ProductCategory) {

@@ -48,7 +48,8 @@ class Data {
                                     fees = 0.0,
                                     type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
                                     status = DeliveryMethod.TimeSlot.Status.UNAVAILABLE,
-                                    freeShipping = true)
+                                    freeShipping = true,
+                                    rayonTimeSlots = emptyList())
         }
 
         private val slot12 by lazy {
@@ -58,7 +59,8 @@ class Data {
                                     fees = 0.0,
                                     type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
                                     status = DeliveryMethod.TimeSlot.Status.FULL,
-                                    freeShipping = true)
+                                    freeShipping = true,
+                                    rayonTimeSlots = emptyList())
         }
 
         private val slot13 by lazy {
@@ -68,7 +70,8 @@ class Data {
                                     fees = 0.0,
                                     type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
                                     status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
-                                    freeShipping = true)
+                                    freeShipping = true,
+                                    rayonTimeSlots = emptyList())
         }
 
         private val slot21 by lazy {
@@ -78,7 +81,8 @@ class Data {
                                     fees = 0.0,
                                     type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
                                     status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
-                                    freeShipping = true)
+                                    freeShipping = true,
+                                    rayonTimeSlots = emptyList())
         }
 
         private val slot22 by lazy {
@@ -88,7 +92,8 @@ class Data {
                                     fees = 0.0,
                                     type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
                                     status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
-                                    freeShipping = true)
+                                    freeShipping = true,
+                                    rayonTimeSlots = emptyList())
         }
 
         private val slot23 by lazy {
@@ -98,7 +103,8 @@ class Data {
                                     fees = 0.0,
                                     type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
                                     status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
-                                    freeShipping = true)
+                                    freeShipping = true,
+                                    rayonTimeSlots = emptyList())
         }
 
         private val day3 by lazy {
@@ -118,7 +124,8 @@ class Data {
                                     fees = 0.0,
                                     type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
                                     status = DeliveryMethod.TimeSlot.Status.UNAVAILABLE,
-                                    freeShipping = false)
+                                    freeShipping = false,
+                                    rayonTimeSlots = emptyList())
         }
         private val slot32 by lazy {
             DeliveryMethod.TimeSlot(start = ZonedDateTime.of(date1, LocalTime.of(11, 30), ZONE_ID_PARIS),
@@ -127,7 +134,8 @@ class Data {
                                     fees = 0.0,
                                     type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
                                     status = DeliveryMethod.TimeSlot.Status.FULL,
-                                    freeShipping = false)
+                                    freeShipping = false,
+                                    rayonTimeSlots = emptyList())
         }
         private val slot33 by lazy {
             DeliveryMethod.TimeSlot(start = ZonedDateTime.of(date1, LocalTime.of(13, 30), ZONE_ID_PARIS),
@@ -136,7 +144,8 @@ class Data {
                                     fees = 0.0,
                                     type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
                                     status = DeliveryMethod.TimeSlot.Status.FULL,
-                                    freeShipping = false)
+                                    freeShipping = false,
+                                    rayonTimeSlots = emptyList())
         }
 
         private val slot34 by lazy {
@@ -146,7 +155,8 @@ class Data {
                                     fees = 0.0,
                                     type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
                                     status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
-                                    freeShipping = false)
+                                    freeShipping = false,
+                                    rayonTimeSlots = emptyList())
         }
 
         private val slot41 by lazy {
@@ -156,7 +166,8 @@ class Data {
                                     fees = 0.0,
                                     type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
                                     status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
-                                    freeShipping = false)
+                                    freeShipping = false,
+                                    rayonTimeSlots = emptyList())
         }
         private val slot42 by lazy {
             DeliveryMethod.TimeSlot(start = ZonedDateTime.of(date2, LocalTime.of(11, 30), ZONE_ID_PARIS),
@@ -165,7 +176,8 @@ class Data {
                                     fees = 0.0,
                                     type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
                                     status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
-                                    freeShipping = false)
+                                    freeShipping = false,
+                                    rayonTimeSlots = emptyList())
         }
         private val slot43 by lazy {
             DeliveryMethod.TimeSlot(start = ZonedDateTime.of(date2, LocalTime.of(13, 30), ZONE_ID_PARIS),
@@ -174,7 +186,8 @@ class Data {
                                     fees = 0.0,
                                     type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
                                     status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
-                                    freeShipping = false)
+                                    freeShipping = false,
+                                    rayonTimeSlots = emptyList())
         }
 
         val drive24Option = DeliveryMethod(accessMode = DRIVE24,

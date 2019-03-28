@@ -1,7 +1,6 @@
 package com.intermarche.moninter.domain.store.delivery
 
 import android.os.Parcelable
-import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import kotlinx.android.parcel.Parcelize
 import org.threeten.bp.LocalDate
@@ -60,7 +59,20 @@ data class DeliveryMethod(
     }
 
     @Parcelize
-    data class Day(val date: LocalDate, val timeSlots: List<TimeSlot>) : Parcelable
+    data class Day(val date: LocalDate, val timeSlots: List<TimeSlot>) : Parcelable {
+
+        fun getClosedRayons(): List<RayonTimeSlot> {
+            return timeSlots.flatMap {
+                it.rayonTimeSlots ?: emptyList()
+            }.filter {
+                it.open == false
+            }.distinctBy {
+                it.id
+            }
+        }
+
+    }
+
 
     @Parcelize
     data class TimeSlot(val start: ZonedDateTime,
@@ -69,10 +81,18 @@ data class DeliveryMethod(
                         val fees: Double,
                         val type: PeriodType,
                         val status: Status,
+                        val rayonTimeSlots: List<RayonTimeSlot> = emptyList(),
                         val freeShipping: Boolean) : Parcelable {
         enum class PeriodType { NORMAL, INCREASED, PROMO }
         enum class Status { AVAILABLE, UNAVAILABLE, FULL, HOLIDAY }
     }
+
+    @Parcelize
+    data class RayonTimeSlot(val id: Int,
+                             val labelRayon: String?,
+                             val productsIds: List<String>?,
+                             val open: Boolean?) : Parcelable
+
 }
 
 @Parcelize

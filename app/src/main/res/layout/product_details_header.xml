@@ -25,7 +25,7 @@
         <ImageView
             android:id="@+id/product_details_image"
             imageUrl="@{model.imageUrl}"
-            onError="@{@drawable/ic_product_detail_no_visual}"
+            onError="@{@drawable/ic_product_error}"
             placeholder="@{@drawable/ic_product_detail_no_visual}"
             android:layout_width="0dp"
             android:layout_height="@dimen/value_168dp"
@@ -34,7 +34,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            tools:src="@drawable/ic_product_no_visual"
+            tools:src="@drawable/ic_product_error"
             />
 
         <!-- Important Picto -->

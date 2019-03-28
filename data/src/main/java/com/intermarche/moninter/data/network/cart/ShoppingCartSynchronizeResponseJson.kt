@@ -33,6 +33,6 @@ class ShoppingCartSynchronizeResponseJson {
                 @SerializedName("idCollector") val collectorId: Int,
                 @SerializedName("libelleVignette") val libelleCollector: String,
                 @SerializedName("nbVignette") val vignetteNumber: Int,
-                @SerializedName("Picto") val vignettePicto: String?)
+                @SerializedName("pictoCollector") val vignettePicto: String?)
     }
 }

@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsView
 import com.intermarche.moninter.ui.store.delivery.UiTimeSlotItem
@@ -20,7 +21,7 @@ import javax.inject.Inject
 open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
 
     interface Callbacks {
-        fun onTimeSlotPicked(item: UiTimeSlotItem, showMessageDelete: Boolean = false)
+        fun onTimeSlotPicked(item: UiTimeSlotItem, showMessageDelete: Boolean = false, accessMode:AccessMode?)
     }
 
     @Inject lateinit var tagManager: TagManager
@@ -90,7 +91,7 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
                                                                                 days = deliveryMethod.daysList,
                                                                                 benefitExpirationDate = benefitExpirationDate,
                                                                                 onDeliverySlotSelected = { timeSlot ->
-                                                                                    callbacks?.onTimeSlotPicked(timeSlot)
+                                                                                    callbacks?.onTimeSlotPicked(timeSlot, accessMode = deliveryMethod.accessMode)
                                                                                 },
                                                                                 isInSingleMode = isInSingleMode),
                                                    emptyView = EmptyDeliveryView(view.findViewById(R.id.delivery_empty_view),

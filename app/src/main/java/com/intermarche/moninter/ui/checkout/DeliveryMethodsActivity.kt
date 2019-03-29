@@ -4,21 +4,18 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.os.Handler
 import androidx.fragment.app.DialogFragment
-import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.cart.EmptyShoppingCartException
-import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.data.network.UnauthorizedException
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.store.Store.AccessMode
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.ui.checkout.drive24.DeliverySlotsDrive24Fragment
 import com.intermarche.moninter.ui.store.delivery.UiTimeSlotItem
-import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
-import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -29,7 +26,6 @@ import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import kotlinx.android.synthetic.main.delivery_methods_activity.*
-import kotlinx.android.synthetic.main.shopping_cart_activity.*
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -127,11 +123,11 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
         leaveFlow(CUMBERSOME_DELETION_RESULT_CODE)
     }
 
-    override fun onTimeSlotPicked(item: UiTimeSlotItem, showMessageDelete: Boolean) {
+    override fun onTimeSlotPicked(item: UiTimeSlotItem, showMessageDelete: Boolean, accessMode: AccessMode?) {
         if (!validateBenefitExpiration(item)) return
 
         if (item.closedRayons.isNotEmpty()) {
-            showClosedRayonDialog(item)
+            showClosedRayonDialog(item, accessMode)
             return
         }
         updateTimeSlotAndGoNextStep(item.slot, showMessageDelete)
@@ -168,24 +164,26 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
 
     }
 
-    private fun showClosedRayonDialog(item: UiTimeSlotItem) {
+    private fun showClosedRayonDialog(item: UiTimeSlotItem, accessMode: AccessMode?) {
         val listOfEan = item.closedRayons.flatMap { it.productsIds ?: emptyList() }.distinct()
         val listOfLabels = item.closedRayons.map { it.labelRayon ?: "" }.distinct()
         closedRayonAlertDialog = ClosedRayonDialogAlert.newInstance(listOfLabels,
                                                                     viewModel.closedRayonsItemList(listOfEan),
-                                                                    item.slot
+                                                                    item.slot,
+                                                                    accessMode
+
         ).also { it.show(supportFragmentManager, "alert") }
     }
 
-    override fun onConfirm(timeSlot: TimeSlot, items: List<Item>, isClosedRyaon: Boolean) {
+    override fun onConfirm(timeSlot: TimeSlot, items: List<Item>, isClosedRyaon: Boolean, accessMode: AccessMode?) {
         if (isClosedRyaon) {
             if (!validateBenefitExpiration(UiTimeSlotItem(timeSlot, timeSlot.rayonTimeSlots)))
                 return
             progress_deleting.show(true)
-            compositeDisposable += viewModel.retryStepOne(items)
-                    .map {
-                        checkoutResponse = it
-                        it.deliveryMethods.values.flatMap { it.daysList }.flatMap { it.timeSlots }
+            compositeDisposable += viewModel.retryStepOne(items, accessMode)
+                    .map { deliveryMethods ->
+                        checkoutResponse = deliveryMethods
+                        deliveryMethods.deliveryMethods.values.flatMap { it.daysList }.flatMap { it.timeSlots }
                     }
                     .flatMapObservable {
                         return@flatMapObservable Observable.fromIterable(it)
@@ -196,15 +194,18 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
                     .subscribe({
                                    setData()
                                    progress_deleting.go(true)
-                                   onTimeSlotPicked(UiTimeSlotItem(it, emptyList()), true)
+                                   onTimeSlotPicked(UiTimeSlotItem(it, emptyList()), true, accessMode)
                                }, {
                                    progress_deleting.go(true)
-                                   handelErrorRetryStepOne(it)
+                                   if (it is MinModeOrderAmountException) {
+                                       setData()
+                                   } else {
+                                       handelErrorRetryStepOne(it)
+                                   }
                                })
 
         } else {
             updateTimeSlotAndGoNextStep(timeSlot)
-
         }
     }
 

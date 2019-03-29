@@ -12,6 +12,7 @@ import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
+import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.StorePresent
@@ -19,6 +20,7 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.NoDeliveryOptionsException
+import com.intermarche.moninter.ui.checkout.MinModeOrderAmountException
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerViewModel
 import com.intermarche.moninter.utils.FiveUple
@@ -137,10 +139,22 @@ abstract class BaseShoppingCartViewModel(override val shoppingCart: ShoppingCart
                 .map { validateCart(it) }
     }
 
-    fun validateCart(deliveryMethods: DeliveryMethods): DeliveryMethods {
+    fun validateCart(deliveryMethods: DeliveryMethods, accessMode: AccessMode? = null): DeliveryMethods {
         val minAmount = deliveryMethods.deliveryMethods.values.minBy { it.minAmount }?.minAmount
                 ?: throw NoDeliveryOptionsException()
-        return if (minAmount <= shoppingCart.totalPrice) deliveryMethods else throw MinimumOrderAmountNotReachedException(PriceFormatter.format(locale, currency, minAmount))
+        if (minAmount > shoppingCart.totalPrice) {
+            throw MinimumOrderAmountNotReachedException(PriceFormatter.format(locale, currency, minAmount))
+        }
+        if (accessMode != null) {
+            if (deliveryMethods.deliveryMethods.containsKey(accessMode)) {
+                deliveryMethods.deliveryMethods[accessMode]?.minAmount?.let {
+                    if (it > shoppingCart.totalPrice) {
+                        throw MinModeOrderAmountException(PriceFormatter.format(locale, currency, it))
+                    }
+                }
+            }
+        }
+        return deliveryMethods
     }
 
     var uiCartBenefits: UiCartBenefits? = null

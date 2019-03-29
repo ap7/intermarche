@@ -9,6 +9,7 @@ import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.fullAddress
 import com.intermarche.moninter.core.toImageRes
 import com.intermarche.moninter.core.toLabel
+import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.data.order.PlaceOrderService
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
@@ -81,14 +82,14 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
      * Need to be a calculated val because [checkoutMethods]
      * can change after delivery address change
      */
-    val sortedDeliveryMethodList: List<DeliveryMethod>
-        get() = checkoutMethods.toSortedList()
+    var sortedDeliveryMethodList: List<DeliveryMethod> = checkoutMethods.toSortedList()
 
-    val productCount: Int = shoppingCartSummary.itemCount
 
-    val cumbersomeProducts = shoppingCart.getItems().extractCumbersome()
+    var productCount: Int = shoppingCartSummary.itemCount
 
-    val cartAmount = shoppingCartSummary.price
+    var cumbersomeProducts = shoppingCart.getItems().extractCumbersome()
+
+    var cartAmount = shoppingCartSummary.price
 
     var cashbackAmount: Double = 0.0
 
@@ -337,16 +338,24 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
             .onErrorComplete()
 
 
-    fun retryStepOne(items: List<ShoppingCart.Item>): Single<DeliveryMethods> {
+    fun retryStepOne(items: List<ShoppingCart.Item>, accessMode: AccessMode?): Single<DeliveryMethods> {
 
         return shoppingCart.retryStepOne(items)
                 .map {
                     checkoutMethods = it
                     shoppingCartSummary = getCartSummary()
-                    it
+                    reinitValues()
+                    validateCart(it, accessMode)
                 }
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
+
+    }
+
+    fun reinitValues() {
+        sortedDeliveryMethodList = checkoutMethods.toSortedList()
+        productCount = shoppingCartSummary.itemCount
+        cartAmount = shoppingCartSummary.price
 
     }
 
@@ -409,3 +418,5 @@ private fun ShopAnimation.toShopAnimationViewModel(onAnimationClick: (url: Strin
                                           imageUrl = images.firstOrNull { it.type == FOREGROUND }?.url,
                                           action = { onAnimationClick(action.value) })
 }
+
+class MinModeOrderAmountException(minDeliveryAmount: String) : BusinessException(minDeliveryAmount)

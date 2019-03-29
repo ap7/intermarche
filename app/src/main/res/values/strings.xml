@@ -1262,5 +1262,6 @@
     <string name="email_error_rety">Réesayer</string>
     <string name="chose_email_client">Choisir un client mail</string>
     <string name="dissmis">Plus Tard</string>
+    <string name="rayons_items_delet">Vos produits indisponibles ont été supprimés</string>
 
 </resources>

@@ -18,8 +18,8 @@ data class Store(
         val distance: Int?,
         val isPrivate: Boolean = false,
         val isEcommerceOnly: Boolean = false) : Parcelable {
-
-    enum class AccessMode(val value: String) {
+    @Parcelize
+    enum class AccessMode(val value: String) : Parcelable {
         DRIVE("drive"),
         DRIVE24("drive24"),
         PICKUP("pickup"),

@@ -30,6 +30,7 @@ import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.inOrder
 import com.intermarche.moninter.utils.kapture
+import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.never
 import com.intermarche.moninter.utils.now
 import com.intermarche.moninter.utils.once
@@ -43,6 +44,7 @@ import org.junit.runner.RunWith
 import org.mockito.ArgumentCaptor
 import org.mockito.Mock
 import org.mockito.Mockito.atMost
+import org.mockito.Mockito.mock
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.verifyZeroInteractions
 import org.mockito.junit.MockitoJUnitRunner
@@ -68,7 +70,7 @@ class NetworkShoppingCartSyncerTest {
     private val store = StoreData.Domain().store
 
     private val syncer by lazy {
-        NetworkShoppingCartSyncer(shoppingCartRepository, storesManager, shoppingCartAPI, networkInfoStream, onlinePreferences, debounceTimeMillis = 100)
+        NetworkShoppingCartSyncer(shoppingCartRepository, storesManager, shoppingCartAPI, networkInfoStream, onlinePreferences, debounceTimeMillis = 100, checkoutApi = mock())
     }
 
     private val networkState = PublishSubject.create<Boolean>()
@@ -128,7 +130,7 @@ class NetworkShoppingCartSyncerTest {
     fun should_send_event_to_API_when_notify_change_with_empty_snapshot_if_not_connected() {
         //Given
         val cartSnapshot = CartSnapshot(now().minusDays(1), listOf(productData.puProduct.toSnapshotItem()), 1.0)
-        val events = listOf(CartEvent(0, "productId", "privateData", 1, false, true, now(), QUANTITY,""))
+        val events = listOf(CartEvent(0, "productId", "privateData", 1, false, true, now(), QUANTITY, ""))
         given(shoppingCartRepository.getElementsForSync()).willReturn(
                 Single.just(ElementsForSync(cartSnapshot, events))
         )

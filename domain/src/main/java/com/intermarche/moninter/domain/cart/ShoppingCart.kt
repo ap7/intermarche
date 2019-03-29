@@ -6,12 +6,16 @@ import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.computePrice
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.empty
 import com.intermarche.moninter.utils.some
 import io.reactivex.Completable
+import io.reactivex.CompletableObserver
+import io.reactivex.Flowable
 import io.reactivex.Observable
+import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
 import kotlinx.android.parcel.Parcelize
 
@@ -95,13 +99,16 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
         return item
     }
 
-    fun delete(product: Product) {
+    fun delete(product: Product, withSync: Boolean = true) {
         shoppingCartRepository.delete(product.ean13)
-        syncCart()
+        if (withSync)
+            syncCart()
+
     }
 
-    fun delete(products: List<Product>) {
-        products.forEach { delete(it) }
+
+    fun delete(products: List<Product>, withSync: Boolean = true) {
+        products.forEach { delete(it, withSync) }
     }
 
     fun updateSubstitutionStatus(productsIdToSubstitutionStatus: List<Pair<String, Boolean>>) {
@@ -134,6 +141,22 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                 }.toCompletable()
     }
 
+    fun retryStepOne(items: List<ShoppingCart.Item>): Single<DeliveryMethods> {
+        val products = items.map { it.product }.distinctBy { it.ean13 }
+        if (products.size == getItems().size) {
+            return shoppingCartRepository.deleteListOfProductsToCart(products)
+                    .toSingleDefault(true)
+                    .flatMap {
+                        return@flatMap Single.error<DeliveryMethods>(EmptyShoppingCartException())
+                    }
+        } else {
+            return shoppingCartRepository.deleteListOfProductsToCart(products)
+                    .toSingleDefault(true)
+                    .flatMap {
+                        syncer.retryStep1withBlockingCall()
+                    }
+        }
+    }
 
     operator fun get(ean13: String): Item? = shoppingCartRepository[ean13]
 

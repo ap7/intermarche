@@ -1,5 +1,7 @@
 package com.intermarche.moninter.ui.checkout
 
+import android.os.Handler
+import android.util.Log
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
@@ -7,12 +9,14 @@ import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.fullAddress
 import com.intermarche.moninter.core.toImageRes
 import com.intermarche.moninter.core.toLabel
+import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.data.order.PlaceOrderService
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
 import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.checkout.OrderRecap
@@ -38,15 +42,20 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.cart.BaseShoppingCartViewModel
 import com.intermarche.moninter.ui.checkout.payment.PaymentDetailsViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import io.reactivex.Completable
+import io.reactivex.CompletableObserver
 import io.reactivex.Maybe
+import io.reactivex.Observable
 import io.reactivex.Single
+import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.disposables.Disposable
 import io.reactivex.functions.BiFunction
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
@@ -56,14 +65,15 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                         private val couponRepository: CouponRepository,
                         private val upsertShippingAddressInteractor: UpsertShippingAddressInteractor,
                         private val storeRepository: StoreRepository,
-                        val shoppingCartSummary: ShoppingCartSummary,
-                        private val shoppingCart: ShoppingCart,
+                        var shoppingCartSummary: ShoppingCartSummary,
+                        shoppingCart: ShoppingCart,
                         private val placeOrderService: PlaceOrderService,
                         private val orderAnimationsInteractor: GetOrderRecapAnimationsInteractor,
                         private val userProfile: UserProfile,
-                        private val storesManager: UserStoresManager,
+                        val storesManager: UserStoresManager,
                         private val androidResources: AndroidResources,
-                        country: Account.Country) {
+                        country: Account.Country,
+                        deliveryMethodsRepository: DeliveryMethodsRepository) : BaseShoppingCartViewModel(shoppingCart, deliveryMethodsRepository = deliveryMethodsRepository, locale = Locale.FRANCE, userStoresManager = storesManager) {
 
     val form = CheckoutFormModel(orderPhoneNumber = userProfile.getAccount()!!.cellPhone,
                                  country = country)
@@ -72,14 +82,14 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
      * Need to be a calculated val because [checkoutMethods]
      * can change after delivery address change
      */
-    val sortedDeliveryMethodList: List<DeliveryMethod>
-        get() = checkoutMethods.toSortedList()
+    var sortedDeliveryMethodList: List<DeliveryMethod> = checkoutMethods.toSortedList()
 
-    val productCount: Int = shoppingCartSummary.itemCount
 
-    val cumbersomeProducts = shoppingCart.getItems().extractCumbersome()
+    var productCount: Int = shoppingCartSummary.itemCount
 
-    val cartAmount = shoppingCartSummary.price
+    var cumbersomeProducts = shoppingCart.getItems().extractCumbersome()
+
+    var cartAmount = shoppingCartSummary.price
 
     var cashbackAmount: Double = 0.0
 
@@ -328,7 +338,30 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
             .onErrorComplete()
 
 
+    fun retryStepOne(items: List<ShoppingCart.Item>, accessMode: AccessMode?): Single<DeliveryMethods> {
+
+        return shoppingCart.retryStepOne(items)
+                .map {
+                    checkoutMethods = it
+                    shoppingCartSummary = getCartSummary()
+                    reinitValues()
+                    validateCart(it, accessMode)
+                }
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+
+    }
+
+    fun reinitValues() {
+        sortedDeliveryMethodList = checkoutMethods.toSortedList()
+        productCount = shoppingCartSummary.itemCount
+        cartAmount = shoppingCartSummary.price
+
+    }
+
 }
+
+class ShoppingCartEmpty : Throwable()
 
 //TODO : Test
 fun PaymentBenefit.reductionAmount() = if (isImmediate) (this as BenefitCode.DiscountBenefit).discountAmount else .0
@@ -385,3 +418,5 @@ private fun ShopAnimation.toShopAnimationViewModel(onAnimationClick: (url: Strin
                                           imageUrl = images.firstOrNull { it.type == FOREGROUND }?.url,
                                           action = { onAnimationClick(action.value) })
 }
+
+class MinModeOrderAmountException(minDeliveryAmount: String) : BusinessException(minDeliveryAmount)

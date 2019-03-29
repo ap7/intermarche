@@ -6,6 +6,7 @@ import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.system.AndroidResources
@@ -110,9 +111,9 @@ class LoyaltyBenefitExpirationViewModelTest {
                                                    freeShipping = true, rayonTimeSlots = emptyList())
 
     private val onDialogClickListener: OnDialogClickListener = object : OnDialogClickListener {
-        override fun onConfirm(timeSlot: TimeSlot, items: List<Item>, isClosedRyaon: Boolean) {
-
+        override fun onConfirm(timeSlot: TimeSlot, items: List<Item>, isClosedRyaon: Boolean, accessMode: AccessMode?) {
         }
+
 
         override fun onCancel() {}
     }

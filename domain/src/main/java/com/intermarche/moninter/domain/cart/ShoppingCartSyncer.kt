@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.cart
 
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import io.reactivex.Completable
 import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
@@ -32,4 +33,7 @@ interface ShoppingCartSyncer {
      * Request that distant account info should be cleared locally.
      */
     fun clearData(): Completable
+
+    fun retryStep1withBlockingCall(): Single<DeliveryMethods>
+
 }

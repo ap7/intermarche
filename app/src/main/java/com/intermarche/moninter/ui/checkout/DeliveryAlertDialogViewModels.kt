@@ -11,6 +11,7 @@ import com.intermarche.moninter.R.plurals
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.checkout.BaseDeliveryAlertDialogViewModel.OnDialogClickListener
@@ -52,7 +53,7 @@ abstract class BaseDeliveryAlertDialogViewModel(val resources: AndroidResources,
     abstract fun onConfirm()
     abstract fun onCancel()
     interface OnDialogClickListener {
-        fun onConfirm(timeSlot: TimeSlot, items: List<ShoppingCart.Item>, isClosedRyaon: Boolean = false)
+        fun onConfirm(timeSlot: TimeSlot, items: List<ShoppingCart.Item>, isClosedRyaon: Boolean = false, accessMode: AccessMode? = null)
         fun onCancel()
     }
 }

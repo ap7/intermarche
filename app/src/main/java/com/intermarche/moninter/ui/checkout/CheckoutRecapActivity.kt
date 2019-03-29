@@ -2,10 +2,12 @@ package com.intermarche.moninter.ui.checkout
 
 import android.content.Context
 import android.os.Bundle
+import android.util.Log
 import com.google.android.material.snackbar.Snackbar
 import androidx.appcompat.app.AlertDialog
 import android.view.Menu
 import com.intermarche.moninter.R
+import com.intermarche.moninter.R.string
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
@@ -18,13 +20,17 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
+import kotlinx.android.synthetic.main.checkout_recap_activity.*
 import javax.inject.Inject
 
 class CheckoutRecapActivity : CheckoutFlowActivity(R.layout.checkout_recap_activity) {
 
     companion object {
         const val PAYMENT_REQUEST_CODE = 1602
-        fun createIntent(source: Context) = source.intentFor<CheckoutRecapActivity>()
+        const val SHOW_DELETE_MESSAGE_SNACK_BAR = "show_delete_snack_bar"
+        fun createIntent(source: Context, showDeleteMessage: Boolean = true) = source.intentFor<CheckoutRecapActivity>().apply {
+            putExtra(SHOW_DELETE_MESSAGE_SNACK_BAR, showDeleteMessage)
+        }
     }
 
     private var dialog: AlertDialog? = null
@@ -41,6 +47,11 @@ class CheckoutRecapActivity : CheckoutFlowActivity(R.layout.checkout_recap_activ
 
     override fun injectAndInit(savedInstanceState: Bundle?) {
         injector.checkoutComponent().inject(this)
+        intent?.getBooleanExtra(SHOW_DELETE_MESSAGE_SNACK_BAR, false)?.let {
+            if (it) {
+                displaySnackbar(message = getString(R.string.rayons_items_delet), view = root_checkout_recap, duration = Snackbar.LENGTH_SHORT)
+            }
+        }
         initCheckoutFooter(actionNameResource = R.string.delivery_cart_footer_next_action,
                            isDisplayingCartSummary = true,
                            footerAction = ::validateDeliveryMethod)

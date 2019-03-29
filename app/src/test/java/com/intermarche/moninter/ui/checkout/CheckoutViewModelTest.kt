@@ -215,7 +215,7 @@ class CheckoutViewModelTest {
         //when
         viewModel.deleteCumbersomeProducts()
         //then
-        then(shoppingCart).should(never()).delete(listOf(any()))
+        then(shoppingCart).should(never()).delete(eq(listOf(any())))
     }
 
     @Test
@@ -920,7 +920,8 @@ class CheckoutViewModelTest {
                                  userProfile = userProfile,
                                  storesManager = storesManager,
                                  androidResources = stringResource,
-                                 country = franceCountry)
+                                 country = franceCountry,
+                                 deliveryMethodsRepository = mock())
     }
 
     private val amountImmediateReduction = ImmediateReduction(AMOUNT, 2.5, 2.5, 3, ZonedDateTime.now())

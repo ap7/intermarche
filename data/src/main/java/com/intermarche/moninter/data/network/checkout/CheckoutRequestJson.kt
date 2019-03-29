@@ -3,9 +3,31 @@ package com.intermarche.moninter.data.network.checkout
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.data.network.cart.EventJson
 import com.intermarche.moninter.data.network.cart.LastSynchronizedShoppingCartJson
+import com.intermarche.moninter.data.network.cart.LastSynchronizedShoppingCartJson.ItemJson
+import com.intermarche.moninter.data.network.cart.LastSynchronizedShoppingCartJson.ItemJson.ProductJson
+import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponseJson
+import com.intermarche.moninter.domain.cart.CartSnapshot
 
 data class CheckoutRequestJson(@SerializedName("panier") val shoppingCart: ShoppingCartJson,
-                               @SerializedName("pdv") val storeId: String)
+                               @SerializedName("pdv") val storeId: String) {
+    companion object {
+        fun buildShoppingCartJson(shoppingCart: ShoppingCartSynchronizeResponseJson.ShoppingCartJson): ShoppingCartJson {
+            val events = emptyList<EventJson>()
+            val products = ArrayList<ItemJson>()
+            shoppingCart.products.forEach {
+                products.add(ItemJson(acceptsSubstitution = it.acceptsSubstitution, product = ProductJson(it.product.productId
+                                                                                                                  ?: "", it.product.privateData), comment = it.comment
+                        ?: "", quantity = it.quantity))
+
+            }
+            val cartSnapshot = LastSynchronizedShoppingCartJson(lastSynchronizedDate = shoppingCart.lastSynchronizedDate, products = products)
+            return ShoppingCartJson(cartSnapshot, events)
+        }
+    }
+
+
+}
+
 
 data class ShoppingCartJson(
         @SerializedName("lastSynchronizedPanier") val cartSnapshot: LastSynchronizedShoppingCartJson?,
@@ -30,4 +52,3 @@ data class OrderRequestJson(@SerializedName("panier") val shoppingCart: Shopping
     data class SmsInfosJson(@SerializedName("optinSMS") val optin: Boolean,
                             @SerializedName("numeroTelephoneSms") val phoneNumber: String?)
 }
-

@@ -8,6 +8,8 @@ import androidx.fragment.app.FragmentPagerAdapter
 import androidx.viewpager.widget.ViewPager
 import androidx.viewpager.widget.ViewPager.OnPageChangeListener
 import android.view.View
+import androidx.fragment.app.FragmentStatePagerAdapter
+import androidx.viewpager.widget.PagerAdapter
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -19,6 +21,7 @@ import com.intermarche.moninter.ui.store.delivery.toTitle
 import com.intermarche.moninter.utils.PagerAware
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.go
+import com.intermarche.moninter.utils.toJavaArrayList
 import org.threeten.bp.ZonedDateTime
 import java.util.WeakHashMap
 
@@ -36,6 +39,7 @@ class DeliveryMethodsViewManager(view: View,
 
     init {
         if (isInSingleMode) tabLayout.go()
+        viewpager.removeAllViews()
         val adapter = DeliveryMethodsFragmentPagerAdapter(view.context,
                                                           supportFragmentManager,
                                                           sortedDeliveryMethods,
@@ -43,6 +47,7 @@ class DeliveryMethodsViewManager(view: View,
                                                           cartSummary,
                                                           cumbersome,
                                                           benefitExpirationDate)
+
         viewpager.addOnPageChangeListener(adapter)
         viewpager.adapter = adapter
 
@@ -60,7 +65,7 @@ class DeliveryMethodsViewManager(view: View,
                                               private val isInSingleMode: Boolean,
                                               private val cartSummary: ShoppingCartSummary,
                                               private val cumbersome: List<Item>,
-                                              private val benefitExpirationDate: ZonedDateTime?) : FragmentPagerAdapter(fm), OnPageChangeListener {
+                                              private val benefitExpirationDate: ZonedDateTime?) : FragmentStatePagerAdapter(fm), OnPageChangeListener {
 
         private val weakRefs = WeakHashMap<Int, PagerAware>()
 
@@ -95,6 +100,10 @@ class DeliveryMethodsViewManager(view: View,
 
         override fun onPageSelected(position: Int) {
             weakRefs[position]?.onPageSelected()
+        }
+
+        override fun getItemPosition(`object`: Any): Int {
+            return PagerAdapter.POSITION_NONE
         }
 
     }

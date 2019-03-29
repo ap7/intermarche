@@ -215,7 +215,7 @@ class CheckoutViewModelTest {
         //when
         viewModel.deleteCumbersomeProducts()
         //then
-        then(shoppingCart).should(never()).delete(listOf(any()))
+        then(shoppingCart).should(never()).delete(eq(listOf(any())))
     }
 
     @Test

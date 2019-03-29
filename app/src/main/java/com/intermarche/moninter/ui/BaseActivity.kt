@@ -29,6 +29,10 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
 
     @Inject lateinit var appVersionManager: AppVersionManager
 
+    companion object {
+        private const val SPLASH_DELAY: Long = 2
+    }
+
     var toolbar: Toolbar? = null
 
     private var dialog: AlertDialog? = null
@@ -100,7 +104,7 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
 
     protected fun checkApplicationStatus(appAvailableAction: () -> Unit, failureAction: () -> Unit = appAvailableAction): Disposable =
             appVersionManager.observeAppVersionInfo()
-                    .delay(2, SECONDS)
+                    .delay(SPLASH_DELAY, SECONDS)
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
                     .subscribe(

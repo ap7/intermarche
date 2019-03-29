@@ -219,6 +219,7 @@
             android:windowSoftInputMode="adjustPan"/>
         <activity
             android:name=".ui.splash.view.SplashScreenActivity"
+            android:theme="@style/AppTheme.Launcher"
             android:screenOrientation="userPortrait">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>

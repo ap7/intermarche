@@ -102,6 +102,7 @@ ext {
     adjust_version = '4.17.0'
     installreferer_version = '1.0'
     contentsquare_version = '1.6'
+    lottie_version = '2.7.0'
 }
 
 allprojects {

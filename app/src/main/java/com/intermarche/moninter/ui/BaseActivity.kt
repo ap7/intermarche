@@ -21,6 +21,7 @@ import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.utils.requiredArguments
 import io.reactivex.disposables.Disposable
 import timber.log.Timber
+import java.util.concurrent.TimeUnit.SECONDS
 import javax.inject.Inject
 
 
@@ -99,6 +100,7 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
 
     protected fun checkApplicationStatus(appAvailableAction: () -> Unit, failureAction: () -> Unit = appAvailableAction): Disposable =
             appVersionManager.observeAppVersionInfo()
+                    .delay(2, SECONDS)
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
                     .subscribe(

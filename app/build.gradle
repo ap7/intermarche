@@ -286,6 +286,7 @@ dependencies {
     implementation "com.google.firebase:firebase-core:$firebase_core_version"
     implementation "com.google.firebase:firebase-messaging:$firebase_messaging_version"
     implementation "com.google.zxing:core:$zxing_version"
+    implementation "com.airbnb.android:lottie:$lottie_version"
 
     implementation "me.relex:photodraweeview:$photodraweeview_version"
     implementation "com.facebook.fresco:fresco:$fresco_version"

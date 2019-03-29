@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:drawable="@color/white"/>
-    <item>
-        <bitmap android:gravity="center"
-                android:src="@drawable/splash_screen_intermarche"/>
-    </item>
+    <item android:width="360dp"
+          android:height="640dp"
+          android:drawable="@drawable/ic_splash_screen"/>
 </layer-list>

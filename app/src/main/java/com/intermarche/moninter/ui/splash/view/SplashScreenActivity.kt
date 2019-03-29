@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.splash.view
 
 import android.content.Intent
 import android.os.Bundle
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.system.createIntent
@@ -14,6 +15,7 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
+import kotlinx.android.synthetic.main.splash_screen_layout.*
 import javax.inject.Inject
 
 class SplashScreenActivity : BaseActivity(R.layout.splash_screen_layout), MandatoryUpdateDialog.Delegate {
@@ -37,8 +39,11 @@ class SplashScreenActivity : BaseActivity(R.layout.splash_screen_layout), Mandat
     /* ***************** */
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        setTheme(R.style.AppTheme)
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
+        splash_app_version_text.text = resources.getString(R.string.splash_app_version, BuildConfig.HEADER_VERSION)
+        splash_image.useHardwareAcceleration()
         if (savedInstanceState == null) {
             disposables += checkApplicationStatus(appAvailableAction = ::openApplication)
         }
@@ -61,6 +66,7 @@ class SplashScreenActivity : BaseActivity(R.layout.splash_screen_layout), Mandat
     /* ***************** */
 
     private fun openApplication() {
+        splash_image.pauseAnimation()
         if (viewModel.isFreshVisitor) {
             goTo(WelcomeActivity.createIntent(this))
         } else {

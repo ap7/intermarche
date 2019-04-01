@@ -202,6 +202,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                             .subscribeOn(ItmSchedulers.io())
                             .subscribe({ newCheckoutMethods ->
                                            checkoutMethods = newCheckoutMethods
+                                           reinitValues()
                                        },
                                        Timber::e)
         }

@@ -36,7 +36,7 @@ class BindableBenefitView @JvmOverloads constructor(context: Context, attrs: Att
 
     init {
         orientation = HORIZONTAL
-        inflate(context, R.layout.benefit_view_contents, this)
+        inflate(context, R.layout.benefit_view_contents_prospectus, this)
 
         if (isInEditMode) {
             setDummyBenefitForDebug()

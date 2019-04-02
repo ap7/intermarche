@@ -11,8 +11,10 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.checkout.CheckoutRecapActivity.OnValidationListener
 import com.intermarche.moninter.ui.shared.views.StoreInfoViewManager
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
+import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.injector
 import io.reactivex.disposables.CompositeDisposable
+import kotlinx.android.synthetic.main.store_description.view.*
 import javax.inject.Inject
 
 open class CheckoutRecapFragment : CheckoutFlowFragment(), OnValidationListener {
@@ -41,6 +43,7 @@ open class CheckoutRecapFragment : CheckoutFlowFragment(), OnValidationListener 
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        view.store_locator_store_cell_services.go()
         formValidator.setFormRootView(view as ViewGroup)
         viewManager = CheckoutRecapViewManager(view = view,
                                                accessMode = viewModel.form.pickedDeliveryMethod!!.accessMode,

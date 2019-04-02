@@ -13,6 +13,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
+import com.intermarche.moninter.domain.store.delivery.formatDay
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.checkout.BaseDeliveryAlertDialogViewModel.OnDialogClickListener
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
@@ -78,13 +79,13 @@ class ClosedRayonAlertDialogViewModel(resources: AndroidResources,
 
     fun setupTitle() =
             if (items.size == 1) {
-                resources.getString(R.string.closed_rayon_popup_message_one_product, rayonsLabel[0], if (selectedSlot?.start?.toLocalDate() == null) "" else DateFormatter.format(selectedSlot.start.toLocalDate()))
+                resources.getString(R.string.closed_rayon_popup_message_one_product, rayonsLabel[0], if (selectedSlot?.start?.toLocalDate() == null) "" else selectedSlot.start.formatDay(),true)
             } else {
                 if (rayonsLabel.size == 1) {
-                    resources.getString(R.string.closed_rayon_popup_message_many_products_one_rayon, rayonsLabel[0], if (selectedSlot?.start?.toLocalDate() == null) "" else DateFormatter.format(selectedSlot.start.toLocalDate()))
+                    resources.getString(R.string.closed_rayon_popup_message_many_products_one_rayon, rayonsLabel[0], if (selectedSlot?.start?.toLocalDate() == null) "" else  selectedSlot.start.formatDay())
                 } else {
                     val rayonSize = rayonsLabel.size
-                    resources.getString(R.string.closed_rayon_popup_message_many_products_many_rayon, if (rayonsLabel.isEmpty()) "" else rayonsLabel.subList(0, rayonSize - 1).joinToString(" , ") + " et " + rayonsLabel[rayonSize - 1], if (selectedSlot?.start?.toLocalDate() == null) "" else DateFormatter.format(selectedSlot.start.toLocalDate()))
+                    resources.getString(R.string.closed_rayon_popup_message_many_products_many_rayon, if (rayonsLabel.isEmpty()) "" else rayonsLabel.subList(0, rayonSize - 1).joinToString(" , ") + " et " + rayonsLabel[rayonSize - 1], if (selectedSlot?.start?.toLocalDate() == null) "" else selectedSlot.start.formatDay())
                 }
             }
 

@@ -10,15 +10,16 @@ import java.util.Locale
 object DateFormatter {
 
     private const val DATE_PATTERN = "dd/MM/yyyy"
-
+    private const val DATE_DAY_PATTERN = "E dd MMMM yyyy"
     private val formatter = DateTimeFormatter.ofPattern(DATE_PATTERN)
+    private val formatterDayName = DateTimeFormatter.ofPattern(DATE_DAY_PATTERN)
 
     fun format(year: Int, month: Month, dayOfMonth: Int, locale: Locale): String {
         return format(LocalDate.of(year, month, dayOfMonth))
     }
 
-    fun format(date: LocalDate): String {
-        return date.format(formatter)
+    fun format(date: LocalDate, showDayName: Boolean = false): String {
+        return if (showDayName) date.format(formatterDayName) else date.format(formatter)
     }
 
     fun format(dateTime: ZonedDateTime): String {

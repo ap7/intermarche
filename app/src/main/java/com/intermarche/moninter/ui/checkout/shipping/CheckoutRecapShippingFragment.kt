@@ -14,7 +14,9 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressActivity
 import com.intermarche.moninter.ui.checkout.CheckoutRecapFragment
 import com.intermarche.moninter.ui.checkout.shipping.CheckoutShippingAddressViewModel.Listener
+import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.injector
+import kotlinx.android.synthetic.main.store_description.view.*
 import javax.inject.Inject
 
 class CheckoutRecapShippingFragment : CheckoutRecapFragment() {

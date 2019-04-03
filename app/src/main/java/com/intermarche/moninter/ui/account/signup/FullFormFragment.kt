@@ -105,6 +105,7 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
     }
 
     private fun initFormFields() {
+        birthDate.maxDate = form.maxBirthDate
         birthDate.date = form.birthDate
         birthDate.onDateChanged = { form.birthDate = it }
 

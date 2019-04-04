@@ -179,7 +179,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
 
 }
 
-private fun Collection<Item>.keepRelevant(includeNoStock: Boolean): List<Item> = filter { it.product.isAvailableInStore && (includeNoStock || it.product.stock > 0) && it.quantityIncrementCount > 0 }
+private fun Collection<Item>.keepRelevant(includeNoStock: Boolean): List<Item> = filter { (includeNoStock || it.product.stock > 0) && it.quantityIncrementCount > 0 }
 
 /**
  * Tells if the collection of items contains all items in the snapshot (provided as argument)

@@ -1265,4 +1265,8 @@
     <string name="dissmis">Plus Tard</string>
     <string name="rayons_items_delet">Vos produits indisponibles ont été supprimés</string>
 
+    <!-- checkout conflict -->
+    +    <string name="checkout_conflict_dialog_title">Attention ! </string>
+    +    <string name="checkout_conflict_dialog_message">Des produits suivants ne sont pas disponibles et seront retirés de votre commande si vous ne remplacez pas.</string>
+
 </resources>

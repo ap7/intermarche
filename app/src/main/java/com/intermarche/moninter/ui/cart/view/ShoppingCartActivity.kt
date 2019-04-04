@@ -15,6 +15,7 @@ import com.intermarche.moninter.data.analytics.TagError.ERROR_TIME_SLOTS_REQUEST
 import com.intermarche.moninter.data.analytics.TagError.ERROR_UNKOWN
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.data.network.BusinessException
+import com.intermarche.moninter.data.network.CheckoutConflictFoundException
 import com.intermarche.moninter.data.network.UnauthorizedException
 import com.intermarche.moninter.domain.account.isMinimal
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -322,6 +323,31 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     }
 
+    private fun showLoyaltyDialog() {
+        dialog = showAlertDialog {
+            setTitle(R.string.shopping_cart_loyalty_dialog_title)
+            setMessage(R.string.shopping_cart_loyalty_dialog_message)
+            setPositiveButton(R.string.shopping_cart_loyalty_dialog_go) { dialog, _ ->
+                goTo(LoyaltyActivity.createIntent(this@ShoppingCartActivity))
+                dialog.dismiss()
+            }
+            setNegativeButton(R.string.shopping_cart_loyalty_dialog_cancel) { dialog, _ ->
+                dialog.dismiss()
+            }
+        }
+    }
+
+
+    private fun showCheckoutConflictsExceptionDialog() {
+        dialog = showAlertDialog {
+            setTitle(R.string.checkout_conflict_dialog_title)
+            setIcon(R.drawable.img_warning)
+            setMessage(R.string.checkout_conflict_dialog_message)
+            setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
+        }
+    }
+
+
     private fun showProductCategory(productCategory: ProductCategory) {
         goTo(ProductShelvesActivity.createIntent(this, productCategory))
 
@@ -432,6 +458,9 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                     }
                 }
                 showBusinessExceptionDialog(message)
+            }
+            is CheckoutConflictFoundException -> {
+                showCheckoutConflictsExceptionDialog()
             }
             else -> {
                 val message = throwable.toCommonErrorStringRes()

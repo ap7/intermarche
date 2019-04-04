@@ -1,7 +1,5 @@
 package com.intermarche.moninter.data.network
 
-import okhttp3.ResponseBody
-import retrofit2.HttpException
 
 class NetworkUnavailableException : Exception {
     constructor(t: Throwable) : super(t)
@@ -34,6 +32,8 @@ class ServiceUnavailableException : Exception {
 class BadRequestException(errorBody: String?, throwable: Throwable, message: String="") : ApiException(errorBody, throwable, message)
 
 class UnauthorizedException(errorBody: String?, throwable: Throwable, message: String="") : ApiException(errorBody, throwable, message)
+
+class CheckoutConflictFoundException(errorBody: String?, throwable: Throwable, message: String="") : ApiException(errorBody, throwable, message)
 
 class NotModifiedException : Exception()
 

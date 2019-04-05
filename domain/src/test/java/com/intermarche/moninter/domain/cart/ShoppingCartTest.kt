@@ -488,7 +488,7 @@ class ShoppingCartTest {
         // Given
         given(cartRepository.cartId).willReturn("myCartId")
 
-        // WhenF
+        // When
         val cartId = localShoppingCart.cartId
 
         // Then

@@ -39,6 +39,7 @@ import com.intermarche.moninter.ui.cart.view.CartItemCommentActivity
 import com.intermarche.moninter.ui.cart.view.ProductReplacementActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationActivity
+import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictActivity
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity
 import com.intermarche.moninter.ui.checkout.signup.CheckoutSignUpSuccessActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
@@ -144,6 +145,8 @@ interface AppComponent {
     fun inject(fragment: AccountDiscountCodeDetailsFragment)
     fun inject(fragment: ProspectusFiltersFragment)
     fun inject(fragment: ProspectusSubFiltersFragment)
+    fun inject(activity: CheckoutConflictActivity)
+
     fun inject(activity: GalleriesActivity)
     fun inject(activity: CartItemCommentActivity)
     fun inject(activity: EmailActivationActivity)

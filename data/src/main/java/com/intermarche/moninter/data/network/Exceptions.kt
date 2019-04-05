@@ -1,7 +1,6 @@
 package com.intermarche.moninter.data.network
 
-import okhttp3.ResponseBody
-import retrofit2.HttpException
+import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 
 class NetworkUnavailableException : Exception {
     constructor(t: Throwable) : super(t)
@@ -22,19 +21,22 @@ open class BusinessException : Exception {
     constructor() : super()
 }
 
-abstract class ApiException(val errorBody: String?, throwable: Throwable, message: String="") : Exception(message, throwable)
+abstract class ApiException(val errorBody: String?, throwable: Throwable, message: String = "") : Exception(message, throwable)
 
-class ServiceNotFoundException(errorBody: String?, throwable: Throwable, message: String="") : ApiException(errorBody, throwable, message)
+class ServiceNotFoundException(errorBody: String?, throwable: Throwable, message: String = "") : ApiException(errorBody, throwable, message)
 
 class ServiceUnavailableException : Exception {
     constructor(t: Throwable) : super(t)
     constructor() : super()
 }
 
-class BadRequestException(errorBody: String?, throwable: Throwable, message: String="") : ApiException(errorBody, throwable, message)
+class BadRequestException(errorBody: String?, throwable: Throwable, message: String = "") : ApiException(errorBody, throwable, message)
 
-class UnauthorizedException(errorBody: String?, throwable: Throwable, message: String="") : ApiException(errorBody, throwable, message)
+class UnauthorizedException(errorBody: String?, throwable: Throwable, message: String = "") : ApiException(errorBody, throwable, message)
+
+class CheckoutConflictFoundException(val synchronizedItems: FilledSynchronizedItems, errorBody: String?, throwable: Throwable, message: String = "") : ApiException(errorBody, throwable, message)
+
 
 class NotModifiedException : Exception()
 
-class UnexpectedHttpException(val errorBody: String?, throwable: Throwable, message: String="") : Exception(message, throwable)
+class UnexpectedHttpException(val errorBody: String?, throwable: Throwable, message: String = "") : Exception(message, throwable)

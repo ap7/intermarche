@@ -85,7 +85,7 @@ class TimeSlotsView(private val view: RecyclerView,
                 }
                 add(Header(day.format(), day.toSlotsAvailableCount(AndroidResources(view.context))))
                 val closedRayons = day.getClosedRayons()
-                if (!closedRayons.isEmpty()) {
+                if (!closedRayons.isEmpty()&& day.availableSlots.isNotEmpty()) {
                     add(ClosedRayonErrorMessage())
                 }
                 day.availableSlots.takeIf { it.isNotEmpty() }?.let {

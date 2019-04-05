@@ -267,7 +267,8 @@ class ShoppingCartTest {
         //Then
         verify(syncer).forceSyncNow(eq(true))
         lastValorisationTest.check(0) { status ->
-            assertThat(status.get().items).hasSize(2)
+            assertThat(status.get().items).hasSize(3)
+            assertThat(status.get().items).withPredicates().contains { it is Item && it.product.ean13 == "ean2" }
             assertThat(status.get().items).withPredicates().contains { it is Item && it.product.ean13 == "ean3" }
             assertThat(status.get().items).withPredicates().contains { it is Item && it.product.ean13 == "ean4" }
         }
@@ -481,30 +482,6 @@ class ShoppingCartTest {
 
     }
 
-    @Test
-    fun should_ignore_products_unavailable_in_this_store_when_counting_or_showing_items() {
-        // Given
-        given(cartRepository.snapshot).willReturn(null)
-        given(cartRepository.getAll()).willReturn(listOf(
-                defaultProduct.copy(ean13 = "ean1", isAvailableInStore = false).toItem(quantity = 1, price = 13.0),// No stock
-                defaultProduct.copy(ean13 = "ean2", isAvailableInStore = true).toItem(quantity = 2, price = 11.0),
-                defaultProduct.copy(ean13 = "ean3", isAvailableInStore = true).toItem(quantity = 3, price = 14.0)
-        ))
-
-        // When
-        val unique = localShoppingCart.countUnique
-        val total = localShoppingCart.countTotal
-        val totalPrice = localShoppingCart.totalPrice
-        val items = localShoppingCart.getItems()
-
-        // Then
-        assertThat(unique).isEqualTo(2)
-        assertThat(total).isEqualTo(5)
-        assertThat(totalPrice).isEqualTo(25.0)
-        assertThat(items).hasSize(2)
-        assertThat(items).withPredicates().doesNotContain { it is Item && it.product.ean13 == "ean1" }
-
-    }
 
     @Test
     fun should_get_basket_ID_from_repository_when_requested() {

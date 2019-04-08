@@ -9,4 +9,7 @@ interface LocalPreferences {
     fun grantAccessToStore(storeId: String)
     fun answeredBetaQuestion(feedbackType: FeedbackType)
     fun hasAnsweredBetaQuestion(feedbackType: FeedbackType): Boolean
+    fun saveTimeStartTunnel(startTime: Long)
+    fun getTimeStartTunnel ():Long
+    fun removeTimeStartTunnel ()
 }

@@ -22,7 +22,7 @@ import com.intermarche.moninter.utils.injector
 import timber.log.Timber
 import javax.inject.Inject
 
-abstract class CheckoutFlowActivity(layoutId: Int, needCounted: Boolean = true) : BaseActivity(layoutId) {
+abstract class CheckoutFlowActivity(layoutId: Int, val checkUserInActivity: Boolean = true) : BaseActivity(layoutId) {
 
     abstract var viewModel: CheckoutViewModel
 
@@ -32,7 +32,6 @@ abstract class CheckoutFlowActivity(layoutId: Int, needCounted: Boolean = true) 
 
     private var isOnForeground = true
     private var mustShowPopupInactivity = false
-    private var inActivityCountDownTime: CountDownTimer? = null
 
     companion object {
         const val LEAVE_FLOW_RESULT_CODE = 700
@@ -47,7 +46,6 @@ abstract class CheckoutFlowActivity(layoutId: Int, needCounted: Boolean = true) 
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setupCountDownInactivity()
         try {
             injectAndInit(savedInstanceState)
             supportActionBar?.setDisplayHomeAsUpEnabled(true)
@@ -59,25 +57,11 @@ abstract class CheckoutFlowActivity(layoutId: Int, needCounted: Boolean = true) 
         }
     }
 
-    override fun onStop() {
-        super.onStop()
-        inActivityCountDownTime?.cancel()
-    }
-
     override fun onPause() {
         super.onPause()
         isOnForeground = false
     }
 
-    override fun onRestart() {
-        super.onRestart()
-        setupCountDownInactivity()
-    }
-
-    override fun onBackPressed() {
-        super.onBackPressed()
-        inActivityCountDownTime?.cancel()
-    }
 
     override fun onResume() {
         super.onResume()
@@ -86,6 +70,21 @@ abstract class CheckoutFlowActivity(layoutId: Int, needCounted: Boolean = true) 
             viewModel.cartFooter().apply {
                 footerView!!.update(viewModel.totalPayableLabel(), itemCountLabel)
             }
+        mustShowPopupInactivity = viewModel.didUserSpendAnHourInTunnel()
+        Timber.e(mustShowPopupInactivity.toString())
+        if (checkUserInActivity && mustShowPopupInactivity) {
+            showPopupInActivity()
+        }
+    }
+
+    override fun onUserInteraction() {
+        super.onUserInteraction()
+        mustShowPopupInactivity = viewModel.didUserSpendAnHourInTunnel()
+        Timber.e(mustShowPopupInactivity.toString())
+        if (mustShowPopupInactivity && isOnForeground && checkUserInActivity) {
+            showPopupInActivity()
+        }
+
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
@@ -119,31 +118,16 @@ abstract class CheckoutFlowActivity(layoutId: Int, needCounted: Boolean = true) 
         }
     }
 
-    private fun setupCountDownInactivity() {
-        inActivityCountDownTime = object : CountDownTimer(60 * 60 * 1000, 1000) {
-            override fun onFinish() {
-                if (isOnForeground) {
-                    showPopupInActivity()
-                } else {
-                    mustShowPopupInactivity = true
-                }
-            }
-
-            override fun onTick(millisUntilFinished: Long) {
-                Log.e("CountDown", "onTick")
-            }
-        }
-        inActivityCountDownTime?.start()
-    }
     private fun showPopupInActivity() {
         showAlertDialog {
             setTitle(getString(R.string.title_inactivity_tunel_popup))
             setMessage(getString(string.message_inactivity_tunel_popup))
+            setCancelable(false)
             setPositiveButton("OK") { dialogInterface, _ ->
                 dialogInterface.dismiss()
             }
             setOnDismissListener(DialogInterface.OnDismissListener {
-                leaveFlow()
+                leaveFlow(LEAVE_FLOW_RESULT_CODE)
             })
 
         }

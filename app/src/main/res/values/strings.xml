@@ -1272,5 +1272,12 @@
     <string name="checkout_conflict_dialog_message">Des produits suivants ne sont pas disponibles et seront retirés de votre commande si vous ne remplacez pas.</string>
 
     <!--send message sav-->
+    <string name="object_patteren"><![CDATA[
+      <b>objet : </b>%s
+    ]]></string>
+    <string name="message_sav_label">Message</string>
     <string name="your_message">Votre message</string>
+    <string name="send_message_sav_button">Envoyer</string>
+    <string name="pop_up_title_message_sent">Votre message a bien été envoyé</string>
+    <string name="pop_up_message_sent_message">Vous allez recevoir une confirmation par email.Le service concerné vous répondra dans les meilleurs délais.</string>
 </resources>

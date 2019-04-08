@@ -21,8 +21,11 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         tools:replace="android:label">
-        <activity android:name=".ui.account.sav.SendMessageSavActivity">
-        </activity>
+        <activity
+            android:name=".ui.account.sav.SendMessageSavActivity"
+            android:label="@string/message_sav_label"
+            android:windowSoftInputMode="adjustResize"
+            />
 
         <uses-library
             android:name="org.apache.http.legacy"

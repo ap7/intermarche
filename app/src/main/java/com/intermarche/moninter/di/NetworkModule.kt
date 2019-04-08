@@ -14,6 +14,7 @@ import com.intermarche.moninter.data.network.account.management.AccountApi
 import com.intermarche.moninter.data.network.account.management.CouponApi
 import com.intermarche.moninter.data.network.account.newsletter.NewsletterApi
 import com.intermarche.moninter.data.network.account.newsletter.NewsletterPostApi
+import com.intermarche.moninter.data.network.account.sav.SavApi
 import com.intermarche.moninter.data.network.account.signin.SignInApi
 import com.intermarche.moninter.data.network.account.util.GeolocationApi
 import com.intermarche.moninter.data.network.cart.ShoppingCartApi
@@ -289,5 +290,12 @@ class NetworkModule {
     fun provideAccountActivationApi(okHttpClient: OkHttpClient, urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory): EmailActivationApi {
         return buildRetrofit(okHttpClient, urlEnvConfig.accountApiBaseUrl, gsonConverterFactory)
                 .create(EmailActivationApi::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideSavApi(okHttpClient: OkHttpClient, urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory):SavApi{
+        return buildRetrofit(okHttpClient, urlEnvConfig.accountApiBaseUrl, gsonConverterFactory)
+                .create(SavApi::class.java)
     }
 }

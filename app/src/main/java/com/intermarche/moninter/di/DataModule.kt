@@ -48,6 +48,9 @@ import com.intermarche.moninter.data.network.account.newsletter.LocalNewsletterO
 import com.intermarche.moninter.data.network.account.newsletter.NetworkNewsletterService
 import com.intermarche.moninter.data.network.account.newsletter.NewsletterApi
 import com.intermarche.moninter.data.network.account.newsletter.NewsletterPostApi
+import com.intermarche.moninter.data.network.account.sav.NetworkSavRepository
+import com.intermarche.moninter.data.network.account.sav.NetworkSavService
+import com.intermarche.moninter.data.network.account.sav.SavApi
 import com.intermarche.moninter.data.network.cart.ShoppingCartApi
 import com.intermarche.moninter.data.network.checkout.CheckoutApi
 import com.intermarche.moninter.data.network.checkout.NetworkDeliveryMethodsRepository
@@ -102,6 +105,8 @@ import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.ProductDetailsRepository
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
+import com.intermarche.moninter.domain.sav.SavRepository
+import com.intermarche.moninter.domain.sav.SavService
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
 import com.intermarche.moninter.domain.store.Store
@@ -244,8 +249,8 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideShoppingCartSyncer(cartRepository: ShoppingCartRepository,checkoutApi: CheckoutApi, storesManager: UserStoresManager, shoppingCartApi: ShoppingCartApi, networkInfoStream: NetworkInfoStream, onlinePreferences: OnlinePreferences): ShoppingCartSyncer {
-        return NetworkShoppingCartSyncer(cartRepository, storesManager, shoppingCartApi, networkInfoStream, onlinePreferences,checkoutApi)
+    fun provideShoppingCartSyncer(cartRepository: ShoppingCartRepository, checkoutApi: CheckoutApi, storesManager: UserStoresManager, shoppingCartApi: ShoppingCartApi, networkInfoStream: NetworkInfoStream, onlinePreferences: OnlinePreferences): ShoppingCartSyncer {
+        return NetworkShoppingCartSyncer(cartRepository, storesManager, shoppingCartApi, networkInfoStream, onlinePreferences, checkoutApi)
     }
 
     @Provides
@@ -428,6 +433,17 @@ class DataModule {
                                         catalinaEncrypter = catalinaEncrypter)
     }
 
+    @Provides
+    @Singleton
+    fun provideSavRepository(savApi: SavApi): SavRepository {
+        return NetworkSavRepository(savApi)
+    }
+
+    @Provides
+    @Singleton
+    fun provideSavService(savRepository: SavRepository, onlinePreferences: OnlinePreferences): SavService {
+        return NetworkSavService(savRepository, onlinePreferences)
+    }
 
     @Provides
     @Singleton

@@ -62,6 +62,7 @@ import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
+import com.intermarche.moninter.domain.sav.SavService
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
@@ -100,6 +101,7 @@ import com.intermarche.moninter.ui.account.management.address.EditShippingAddres
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsViewModelFactory
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsViewModelFactory
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneViewModelFactory
+import com.intermarche.moninter.ui.account.sav.SendMessageViewModelFactory
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationViewModel
 import com.intermarche.moninter.ui.checkout.payment.PaymentViewModelFactory
@@ -632,4 +634,8 @@ class AppModule(private val application: Application) {
         return EmailActivationViewModel(emailActivationService)
     }
 
+    @Provides
+    fun provideSendMessageViewModelFactory(savService: SavService):SendMessageViewModelFactory{
+        return SendMessageViewModelFactory(savService)
+    }
 }

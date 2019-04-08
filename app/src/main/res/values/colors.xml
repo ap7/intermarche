@@ -79,4 +79,6 @@
 
     <!--signup-->
     <color name="see_more_separator">#FFD8D8D8</color>
+    <!--comment-->
+    <color name="comment_separator">#FFD8D8D8</color>
 </resources>

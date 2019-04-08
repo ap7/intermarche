@@ -6,6 +6,7 @@ import android.content.res.TypedArray
 import android.graphics.Point
 import android.graphics.drawable.Drawable
 import android.text.Editable
+import android.text.InputFilter
 import android.util.Pair
 import android.view.LayoutInflater
 import android.view.MenuItem
@@ -17,6 +18,7 @@ import android.view.animation.Animation
 import android.view.animation.Animation.AnimationListener
 import android.view.animation.Transformation
 import android.view.inputmethod.InputMethodManager
+import android.widget.EditText
 import android.widget.RadioButton
 import android.widget.RadioGroup
 import android.widget.TextView
@@ -371,4 +373,9 @@ fun View.deepEnable(enable: Boolean) {
         }
     }
     this.isEnabled = enable
+}
+fun EditText.setMaxLength(maxLength: Int) {
+    val filterArray = arrayOfNulls<InputFilter>(1)
+    filterArray[0] = InputFilter.LengthFilter(maxLength)
+    this.filters = filterArray
 }

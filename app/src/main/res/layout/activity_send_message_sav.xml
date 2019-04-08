@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context="com.intermarche.moninter.ui.account.sav.SendMessageSavActivity">
+
+    <include android:id="@+id/toolbar"
+             layout="@layout/toolbar"/>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/value_1dp"
+        android:background="@color/comment_separator"/>
+
+    <TextView
+        android:id="@+id/objet_field"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="@dimen/value_8dp"
+        android:paddingEnd="@dimen/value_16dp"
+        android:paddingStart="@dimen/value_16dp"
+        android:paddingTop="@dimen/value_8dp"/>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/value_1dp"
+        android:background="@color/comment_separator"/>
+
+    <include layout="@layout/layout_editext_field"/>
+</LinearLayout>

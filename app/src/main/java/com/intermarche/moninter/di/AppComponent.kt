@@ -2,6 +2,7 @@ package com.intermarche.moninter.di
 
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.system.LinkDispatcherActivity
+import com.intermarche.moninter.ui.account.sav.SendMessageSavActivity
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
@@ -147,6 +148,7 @@ interface AppComponent {
     fun inject(activity: GalleriesActivity)
     fun inject(activity: CartItemCommentActivity)
     fun inject(activity: EmailActivationActivity)
-    fun inject (fragment: TimeSlotsFragment)
+    fun inject(fragment: TimeSlotsFragment)
+    fun inject(activity: SendMessageSavActivity)
     fun inject(appInitializer: MonInterApplication.AppInitializer)
 }

@@ -21,6 +21,8 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         tools:replace="android:label">
+        <activity android:name=".ui.account.sav.SendMessageSavActivity">
+        </activity>
 
         <uses-library
             android:name="org.apache.http.legacy"
@@ -219,8 +221,8 @@
             android:windowSoftInputMode="adjustPan"/>
         <activity
             android:name=".ui.splash.view.SplashScreenActivity"
-            android:theme="@style/AppTheme.Launcher"
-            android:screenOrientation="userPortrait">
+            android:screenOrientation="userPortrait"
+            android:theme="@style/AppTheme.Launcher">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
 
@@ -265,23 +267,20 @@
             android:name=".ui.account.loyalty.voucher.DownloadableVouchersActivity"
             android:label="@string/vouchers_activity"
             android:parentActivityName=".ui.account.loyalty.LoyaltyActivity"/>
-
         <activity android:name="com.CritizrSDK.CritizrActivity"/>
-
-        <activity android:name=".ui.account.loyalty.voucher.VoucherDetailsActivity"
-                  android:label="@string/vouchers_activity"
-                  android:parentActivityName=".ui.account.loyalty.voucher.DownloadableVouchersActivity"/>
-
-        <activity android:name=".ui.prospectus.view.ProspectusActivity"
-                  android:parentActivityName=".ui.home.view.HomeActivity"/>
-
-
-        <activity android:name=".system.LinkDispatcherActivity"
-                  android:launchMode="singleInstance"
-                  android:noHistory="true"
-                  android:theme="@style/AppTheme.DeepLink"
-                  android:windowSoftInputMode="stateHidden|adjustResize">
-
+        <activity
+            android:name=".ui.account.loyalty.voucher.VoucherDetailsActivity"
+            android:label="@string/vouchers_activity"
+            android:parentActivityName=".ui.account.loyalty.voucher.DownloadableVouchersActivity"/>
+        <activity
+            android:name=".ui.prospectus.view.ProspectusActivity"
+            android:parentActivityName=".ui.home.view.HomeActivity"/>
+        <activity
+            android:name=".system.LinkDispatcherActivity"
+            android:launchMode="singleInstance"
+            android:noHistory="true"
+            android:theme="@style/AppTheme.DeepLink"
+            android:windowSoftInputMode="stateHidden|adjustResize">
             <intent-filter android:label="@string/app_entry_deeplink_title">
                 <action android:name="android.intent.action.VIEW"/>
 
@@ -315,7 +314,6 @@
             android:name=".ui.account.activation.EmailActivationActivity"
             android:label="@string/email_activation_activity_lablel_step_1"
             android:launchMode="singleTask"/>
-
         <activity
             android:name=".ui.account.management.discount.AccountDiscountsActivity"
             android:label="@string/account_discounts_title"/>

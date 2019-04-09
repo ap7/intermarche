@@ -131,6 +131,9 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
                 }
             }
             replaceView.apply {
+                if (!isAvailable) {
+                    show()
+                }
                 setOnClickListener { callbacks.onReplaceClick(cartItem) }
             }
             moreMenuCartPictoIcon.setOnClickListener { view ->

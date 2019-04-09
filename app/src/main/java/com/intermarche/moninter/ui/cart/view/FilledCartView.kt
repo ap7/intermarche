@@ -41,16 +41,21 @@ class FilledCartView(private val view: RecyclerView,
                      showProductCategory: (ProductCategory) -> Unit,
                      replaceItem: (ShoppingCart.Item) -> Unit,
                      onSubstitutionClicked: () -> Unit,
-                     addCommentClicked: (ShoppingCart.Item) -> Unit) {
+                     addCommentClicked: (ShoppingCart.Item) -> Unit,
+                     deleteUnavailableItems: () -> Unit) {
 
     private val cartAdapter by unsafeLazy {
         val itemViewCallbacks = object : CartItemView.Callbacks {
-            override fun onAddCommentClick(item: ShoppingCart.Item) = addCommentClicked(item)
+             override fun onAddCommentClick(item: ShoppingCart.Item) = addCommentClicked(item)
             override fun onQuantityClick(item: ShoppingCart.Item) = modifyItemQuantity(item)
             override fun onDeleteClick(item: ShoppingCart.Item) = deleteItem(item)
             override fun onReplaceClick(item: ShoppingCart.Item) = replaceItem(item)
         }
         val headerViewCallback = object : HeaderView.Callbacks {
+            override fun deleteAllUnavailableItems() {
+                deleteUnavailableItems()
+            }
+
             override fun onShowProductCategory(productCategory: ProductCategory) {
                 showProductCategory(productCategory)
             }
@@ -165,7 +170,7 @@ internal fun processList(shoppingCart: UiCart,
         // Products per universe
         universes.forEach { universe ->
             availableItems[universe]?.let { universeItems ->
-                result.add(Header(id = universe.name, text = context.computeAvailableHeaderLabel(universe.name, universeItems.size), productCategory = universe))
+                result.add(Header(id = universe.name, text = context.computeAvailableHeaderLabel(universe.name, universeItems.size), productCategory = universe, isAvailable = true, actionLabel =context.getString(R.string.go_to_rayon)))
                 result.addAll(universeItems)
             }
         }
@@ -173,13 +178,13 @@ internal fun processList(shoppingCart: UiCart,
         // Products without universe
         availableItems[null]?.let {
             val otherTitle = context.getString(R.string.universe_unclassified)
-            result.add(Header(id = otherTitle, text = context.computeAvailableHeaderLabel(otherTitle, it.size), productCategory = null))
+            result.add(Header(id = otherTitle, text = context.computeAvailableHeaderLabel(otherTitle, it.size), productCategory = null, isAvailable = true, actionLabel = ""))
             result.addAll(it)
         }
 
         with(notAvailable.size) {
             if (this > 0) {
-                result.add(Header(id = HEADER_UNAVAILABLE_ID, text = context.computeUnavailableHeaderLabel(this), productCategory = null))
+                result.add(Header(id = HEADER_UNAVAILABLE_ID, text = context.computeUnavailableHeaderLabel(this), productCategory = null, isAvailable = false, actionLabel = context.getString(R.string.delete_all)))
                 result.addAll(notAvailable)
             }
         }
@@ -263,25 +268,36 @@ internal fun Context.computeUnavailableHeaderLabel(count: Int) = getString(R.str
 
 data class Header(val id: String,
                   val productCategory: ProductCategory?,
-                  val text: CharSequence) : Item {
+                  val text: CharSequence,
+                  val isAvailable: Boolean,
+                  val actionLabel: String?) : Item {
     override val viewType = R.id.type_shopping_cart_header
 }
 
 class HeaderView(override val view: View, val callbacks: Callbacks?) : ViewHolderDelegate<Header> {
     private val labelHeader = view.findViewById<TextView>(R.id.label_header)
-    private val goToRayon = view.findViewById<TextView>(R.id.go_to_rayon)
+    private val action = view.findViewById<TextView>(R.id.action_header)
     override fun bindItem(item: Header) {
         labelHeader.text = item.text
-        item.productCategory?.let { productCategory ->
-            goToRayon.setOnClickListener {
-                callbacks?.onShowProductCategory(productCategory)
+        action.text = item.actionLabel
+        if (!item.isAvailable) {
+            action.setOnClickListener {
+                callbacks?.deleteAllUnavailableItems()
             }
-        } ?: goToRayon.go()
+        } else {
+            item.productCategory?.let { productCategory ->
+                action.setOnClickListener {
+                    callbacks?.onShowProductCategory(productCategory)
+                }
+            } ?: action.go()
+        }
+
 
     }
 
     interface Callbacks {
         fun onShowProductCategory(productCategory: ProductCategory)
+        fun deleteAllUnavailableItems()
     }
 }
 

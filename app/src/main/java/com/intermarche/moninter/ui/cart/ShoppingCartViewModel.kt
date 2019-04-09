@@ -12,6 +12,7 @@ import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
+import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
@@ -82,6 +83,20 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                      eCommerceStatus,
                      uiCartBenefits,
                      animations)
+    }
+
+    fun deleteUnavailableItems(): List<Pair<Product, Int>> {
+        val unAvailable = shoppingCart.getItems().filter { !it.product.isAvailable }
+        val undoRemove = unAvailable
+                .map {
+                    Pair(it.product, it.quantityIncrementCount)
+                }
+        deleteListItems(items = unAvailable)
+        return undoRemove
+    }
+
+    fun deleteListItems(items: List<ShoppingCart.Item>) {
+        shoppingCart.delete(items.map { it.product }, true)
     }
 
     private fun getBenefitsFromStatus(optPreOrder: Optional<PreOrderStatus>): UiCartBenefits? {

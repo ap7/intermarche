@@ -387,9 +387,6 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         }
     }
 
-    /*
-     ADA_Comment here parsing of 409
-     */
     private fun validateCart() {
         tagManager.sendClickOnValidateCart()
         disposables += viewModel.observeDeliverySlots()

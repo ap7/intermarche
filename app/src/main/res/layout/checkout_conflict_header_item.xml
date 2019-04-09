@@ -13,15 +13,28 @@
         android:weightSum="1">
 
         <TextView
-            textRes="@{model.nameValue}"
+            android:text="@{model.nameValue}"
             android:layout_width="0dp"
-            android:layout_weight="0.6"
+            android:layout_weight="0.5"
             style="@style/AppTheme.TextAppearance.Title.H5"
             android:layout_height="@dimen/value_40dp"
-            android:paddingStart="@dimen/value_16dp"
-            android:paddingEnd="@dimen/value_16dp"
+            android:paddingStart="@dimen/value_12dp"
+            android:paddingEnd="@dimen/value_12dp"
             android:gravity="start|center_vertical"
             tools:text="Non disponibles"/>
+
+
+        <Button
+            style="@style/AppTheme.Button.Borderless"
+            visible="@{model.showDeleteAll}"
+            android:text="@string/checkout_conflict_no_stock_delete"
+            android:layout_width="0dp"
+            android:layout_weight="0.5"
+            android:onClick="@{model::deleteAll}"
+            android:layout_height="@dimen/value_40dp"
+            android:paddingStart="@dimen/value_8dp"
+            android:paddingEnd="@dimen/value_8dp"
+            android:gravity="end|center_vertical"/>
 
     </LinearLayout>
 </layout>

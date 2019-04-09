@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.checkout.conflicts
 
 import android.content.Context
+import android.view.View
 import androidx.databinding.ObservableArrayList
 import androidx.lifecycle.Lifecycle.Event.ON_RESUME
 import androidx.lifecycle.LifecycleObserver
@@ -18,6 +19,7 @@ import com.intermarche.moninter.core.toVolumeLabel
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
+import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.hasUnitDiscount
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -25,6 +27,7 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
 import com.intermarche.moninter.ui.checkout.UiCartFooter
 import com.intermarche.moninter.ui.checkout.toUiShoppingCartSummary
+import com.intermarche.moninter.ui.shared.dialog.QuantityPickerViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
 import com.intermarche.moninter.ui.shared.views.FooterCartView
 import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
@@ -38,12 +41,14 @@ import timber.log.Timber
 import java.util.Currency
 import java.util.Locale
 
-class CheckoutConflictViewModel(private val shoppingCart: ShoppingCart,
+class CheckoutConflictViewModel(shoppingCart: ShoppingCart,
                                 private val resources: AndroidResources,
                                 private val locale: Locale = Locale.getDefault(),
                                 private val filledSynchronizedItems: FilledSynchronizedItems,
                                 private val footerCartView: FooterCartView,
-                                private val finishActivity: () -> Unit) : ViewModel(), LifecycleObserver {
+                                val replaceItem: (Product) -> Unit,
+                                val showQuantitypicker: (ShoppingCart.Item) -> Unit,
+                                private val finishActivity: () -> Unit) : QuantityPickerViewModel(shoppingCart), LifecycleObserver {
 
 
     var itemsToDelete = mutableListOf<Item>()
@@ -81,7 +86,7 @@ class CheckoutConflictViewModel(private val shoppingCart: ShoppingCart,
 
             views.clear()
             if (!invalid.invalidAdvantagesProducts.isNullOrEmpty()) {
-                views.add(CheckoutConflictHeaderViewModel(R.string.checkout_conflict_advantage_header))
+                views.add(CheckoutConflictHeaderViewModel(resources.getString(R.string.checkout_conflict_advantage_header), false, callback = {}))
                 views.add(CheckoutConflictInfoItemViewModel(R.string.checkout_conflict_advantage_info))
                 filledSynchronizedItems.invalid.invalidAdvantagesProducts.mapNotNull { ean ->
                     items.firstOrNull { item ->
@@ -90,14 +95,23 @@ class CheckoutConflictViewModel(private val shoppingCart: ShoppingCart,
                         ConflictProductViewModel(cartItem = it,
                                                  locale = locale,
                                                  currency = currency,
-                                                 resources = resources
+                                                 resources = resources,
+                                                 replaceItem = replaceItem,
+                                                 isAvailable = true,
+                                                 showQuantitypicker = {
+                                                     showQuantitypicker.invoke(it)
+                                                 }
+
+
                         )
                     }
                 }.let { views.addAll(it) }
             }
 
             if (!invalid.noStockProducts.isNullOrEmpty()) {
-                views.add(CheckoutConflictHeaderViewModel(R.string.checkout_conflict_no_stock_header))
+                views.add(CheckoutConflictHeaderViewModel(resources.getString(R.string.checkout_conflict_no_stock_header) + "(" + invalid.noStockProducts.size + ")", true, callback = {
+                    deleteNoStock()
+                }))
                 views.add(CheckoutConflictInfoItemViewModel(R.string.checkout_conflict_no_stock_info))
                 invalid.noStockProducts.mapNotNull { ean ->
                     items.firstOrNull { item ->
@@ -107,7 +121,12 @@ class CheckoutConflictViewModel(private val shoppingCart: ShoppingCart,
                         ConflictProductViewModel(cartItem = it,
                                                  locale = locale,
                                                  currency = currency,
-                                                 resources = resources
+                                                 resources = resources,
+                                                 replaceItem = replaceItem,
+                                                 isAvailable = false,
+                                                 showQuantitypicker = {
+
+                                                 }
                         )
                     }
                 }.let { views.addAll(it) }
@@ -143,6 +162,9 @@ class ConflictProductViewModel(private val cartItem: ShoppingCart.Item,
                                locale: Locale,
                                currency: Currency,
                                resources: AndroidResources,
+                               val replaceItem: (Product) -> Unit,
+                               val isAvailable: Boolean,
+                               val showQuantitypicker: (ShoppingCart.Item) -> Unit,
                                override val layout: Int = R.layout.checkout_conflict_product_item,
                                override val variable: Int = BR.model) : AutobindedViewModel {
 
@@ -167,6 +189,15 @@ class ConflictProductViewModel(private val cartItem: ShoppingCart.Item,
     val conditioning: CharSequence = product.conditioning
     val importantPictoViewModel: ImportantPictoViewModel? = product.chooseImportantPictoAsViewModel()
 
+    val quantity = cartItem.quantityIncrementCount.toString()
+
+    fun onClickReplaceItem(view: View) {
+        replaceItem.invoke(cartItem.product)
+    }
+
+    fun onQuantityClick(view: View) {
+        showQuantitypicker.invoke(cartItem)
+    }
 }
 
 /* *****************************************************
@@ -176,12 +207,14 @@ class CheckoutConflictViewModelFactory(private val shoppingCart: ShoppingCart,
                                        private val resources: AndroidResources,
                                        private val locale: Locale = Locale.getDefault()) {
 
-    fun supply(filledSynchronizedItems: FilledSynchronizedItems, footerCartView: FooterCartView, finishActivity: () -> Unit) = CheckoutConflictViewModel(
+    fun supply(filledSynchronizedItems: FilledSynchronizedItems, footerCartView: FooterCartView, finishActivity: () -> Unit, replaceItem: (Product) -> Unit, showQuantitypicker: (ShoppingCart.Item) -> Unit) = CheckoutConflictViewModel(
             shoppingCart = shoppingCart,
             resources = resources,
             locale = locale,
             footerCartView = footerCartView,
             filledSynchronizedItems = filledSynchronizedItems,
-            finishActivity = finishActivity
+            finishActivity = finishActivity,
+            showQuantitypicker = showQuantitypicker,
+            replaceItem = replaceItem
     )
 }

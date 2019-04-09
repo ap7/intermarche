@@ -20,7 +20,7 @@ sealed class SynchronizedItems {
             val acceptsSubstitution: Boolean,
             val amount: Double,
             val animations: List<ShopAnimation>?,
-            val collectors: List<Collector> = emptyList()) : SynchronizedItems(),
+            val collectors: List<Collector> = emptyList(),
             val invalid: CheckoutConflicts) : SynchronizedItems(), Parcelable
 
 }

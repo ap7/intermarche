@@ -35,6 +35,7 @@ import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity
 import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity.Companion
 import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity.Companion.DELETE_CLOSED_RAYON_RESULT_CODE
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationActivity
+import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
@@ -386,6 +387,9 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         }
     }
 
+    /*
+     ADA_Comment here parsing of 409
+     */
     private fun validateCart() {
         tagManager.sendClickOnValidateCart()
         disposables += viewModel.observeDeliverySlots()
@@ -444,18 +448,18 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
             }
             is CheckoutConflictFoundException -> {
 
-                dialog = showAlertDialog {
-                    setTitle(R.string.checkout_conflict_dialog_no_stock_title)
-                    setMessage(R.string.checkout_conflict_dialog_no_stock_info)
-                    setPositiveButton(R.string.checkout_conflict_dialog_no_stock_action_continue) { dialog, _ ->
-                        dialog.dismiss()
-                        throwable.synchronizedItems.items.filter { it.product.stock < 1 && it.quantityIncrementCount > 0 }
-                                .forEach { viewModel.deleteFromShoppingCart(it.product) }
-                        validateCart()
-                    }
-                    setNegativeButton(R.string.checkout_conflict_dialog_no_stock_action_cancel) { dialog, _ -> dialog.dismiss() }
-                }
-                // goTo(CheckoutConflictActivity.createIntent(this@ShoppingCartActivity, throwable.synchronizedItems), COMPLETE_CONFLICT_DELETION_CODE)
+                /* dialog = showAlertDialog {
+                     setTitle(R.string.checkout_conflict_dialog_no_stock_title)
+                     setMessage(R.string.checkout_conflict_dialog_no_stock_info)
+                     setPositiveButton(R.string.checkout_conflict_dialog_no_stock_action_continue) { dialog, _ ->
+                         dialog.dismiss()
+                         throwable.synchronizedItems.items.filter { it.product.stock < 1 && it.quantityIncrementCount > 0 }
+                                 .forEach { viewModel.deleteFromShoppingCart(it.product) }
+                         validateCart()
+                     }
+                     setNegativeButton(R.string.checkout_conflict_dialog_no_stock_action_cancel) { dialog, _ -> dialog.dismiss() }
+                 }*/
+                goTo(CheckoutConflictActivity.createIntent(this@ShoppingCartActivity, throwable.synchronizedItems), COMPLETE_CONFLICT_DELETION_CODE)
             }
 
             else -> {

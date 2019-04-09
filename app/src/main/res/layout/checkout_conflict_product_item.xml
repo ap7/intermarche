@@ -43,7 +43,9 @@
             android:scaleType="center"
             app:layout_constraintStart_toEndOf="@id/cart_item_substitution_check"
             app:layout_constraintTop_toTopOf="parent"
-            tools:src="@drawable/ic_product_no_visual"/>
+            tools:src="@drawable/bg_shop_promotion"
+            android:tint="@color/grey_shade"
+            android:tintMode="screen"/>
 
         <TextView
             android:id="@+id/cart_item_volume"
@@ -97,22 +99,52 @@
             bind:model="@{model.importantPictoViewModel}"
             tools:visibility="visible"/>
 
-        <!-- Benefit -->
 
-        <include
-            android:id="@+id/cart_item_benefit"
-            style="@style/AppTheme.Benefit"
-            layout="@layout/benefit_view"
-            android:layout_width="@dimen/value_96dp"
+        <!-- Quantity -->
+        <TextView
+            android:id="@+id/cart_item_quantity"
+            style="@style/AppTheme.TextAppearence.ProductCell.Quantity"
+            android:layout_width="44dp"
+            android:layout_height="40dp"
+            android:clickable="true"
+            android:drawableEnd="@drawable/ic_up_down"
+            android:text="@{model.quantity}"
+            android:focusable="true"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:gravity="center"
+            android:padding="@dimen/value_4dp"
+            android:layout_marginTop="@dimen/value_8dp"
+            app:layout_goneMarginTop="@dimen/value_24dp"
+            app:layout_constraintTop_toBottomOf="@id/cart_item_important_picto"
+            app:layout_constraintEnd_toEndOf="parent"
+            visible="@{model.isAvailable}"
+            android:onClick="@{model::onQuantityClick}"
+            tools:text="10"/>
+
+
+        <!-- Unavailable Product -->
+        <TextView
+            android:id="@+id/cart_item_quantity_unavailable"
+            style="@style/AppTheme.TextAppearence.ProductCell.Quantity.ReadOnly"
+            android:layout_width="44dp"
+            android:layout_height="40dp"
+            android:text="@{model.quantity}"
+            app:layout_constraintBottom_toBottomOf="@id/cart_item_unavailable_replace"
+            app:layout_constraintEnd_toEndOf="parent"
+            visible="@{!model.isAvailable}"
+            tools:text="10"/>
+        <Button
+            android:id="@+id/cart_item_unavailable_replace"
+            style="@style/AppTheme.Button.Primary.Small"
             android:layout_height="@dimen/value_40dp"
             android:layout_marginTop="@dimen/value_8dp"
-            android:visibility="visible"
+            android:minWidth="110dp"
+            android:text="@string/shopping_cart_list_unavailable_replace"
             app:layout_constraintStart_toStartOf="@id/cart_item_description"
             app:layout_constraintTop_toBottomOf="@id/cart_item_important_picto"
             app:layout_goneMarginTop="@dimen/value_24dp"
-            bind:benefitView="@{model.benefit}"
-            bind:hasBenefit="@{model.hasBenefit}"
-            />
+            visible="@{!model.isAvailable}"
+            android:onClick="@{model::onClickReplaceItem}"/>
 
         <!-- Initial price -->
         <TextView
@@ -121,6 +153,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@{model.priceOrigin}"
+            visible="@{model.isAvailable}"
             app:layout_constraintBottom_toBottomOf="@id/origin_price_space"
             app:layout_constraintEnd_toEndOf="@id/cart_item_total_price"
             tools:text="5,45 €"/>
@@ -133,6 +166,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/value_8dp"
             android:text="@{model.price}"
+            visible="@{model.isAvailable}"
             app:layout_constraintBottom_toTopOf="@id/cart_item_product_price"
             app:layout_constraintEnd_toEndOf="@id/cart_item_product_price"
             tools:text="3,60 €"/>
@@ -145,10 +179,11 @@
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/value_8dp"
             android:layout_marginStart="@dimen/value_8dp"
+            visible="@{model.isAvailable}"
             android:gravity="end"
             android:text="@{model.pricePerUnit}"
-            app:layout_constraintBottom_toBottomOf="@id/cart_item_image"
-            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="@id/cart_item_quantity"
+            app:layout_constraintEnd_toStartOf="@id/cart_item_quantity"
             tools:text="36,00 €/Kg"/>
 
     </androidx.constraintlayout.widget.ConstraintLayout>

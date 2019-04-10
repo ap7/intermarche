@@ -78,7 +78,7 @@ class AccountOrdersViewModel(val resources: AndroidResources, context: Context, 
                                                     withProductDetails = true,
                                                     withStoreDetails = true,
                                                     withBillingAddress = false,
-                                                    resultCount = 20)
+                                                    resultCount = 999)
                         .subscribeOn(ItmSchedulers.io())
                         .doOnSubscribe { isLoading.set(true) }
                         .doFinally { isLoading.set(false) }

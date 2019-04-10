@@ -632,4 +632,5 @@ class AppModule(private val application: Application) {
         return EmailActivationViewModel(emailActivationService)
     }
 
+
 }

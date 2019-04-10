@@ -34,6 +34,7 @@ import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsM
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
 import com.intermarche.moninter.ui.account.management.preferences.PreferencesActivity
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneDialogFragment
+import com.intermarche.moninter.ui.account.order.OrdersListActivity
 import com.intermarche.moninter.ui.account.signup.SignUpSuccessActivity
 import com.intermarche.moninter.ui.cart.view.CartItemCommentActivity
 import com.intermarche.moninter.ui.cart.view.ProductReplacementActivity
@@ -149,4 +150,5 @@ interface AppComponent {
     fun inject(activity: EmailActivationActivity)
     fun inject (fragment: TimeSlotsFragment)
     fun inject(appInitializer: MonInterApplication.AppInitializer)
+    fun inject(activity: OrdersListActivity)
 }

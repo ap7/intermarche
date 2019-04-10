@@ -21,6 +21,7 @@ import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.ui.account.management.AccountInfoActivity
 import com.intermarche.moninter.ui.account.management.AccountNotConnectedFragment
 import com.intermarche.moninter.ui.account.management.AccountOrdersActivity
+import com.intermarche.moninter.ui.account.management.AccountSavThemesActivity
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressActivity
@@ -90,6 +91,7 @@ interface AppComponent {
     fun inject(activity: AccountActivity)
     fun inject(activity: AccountNotConnectedFragment)
     fun inject(activity: AccountDeletionActivity)
+    fun inject(activity: AccountSavThemesActivity)
     fun inject(activity: AccountHelpActivity)
     fun inject(activity: AccountInfoActivity)
     fun inject(activity: AccountOrdersActivity)

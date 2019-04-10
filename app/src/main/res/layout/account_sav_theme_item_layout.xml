@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.account.management.AccountSavThemeViewModel"/>
+    </data>
+
+    <LinearLayout
+        android:layout_width="@dimen/value_176dp"
+        android:layout_height="@dimen/value_112dp"
+        android:layout_margin="@dimen/value_8dp"
+        android:background="@drawable/bg_sav_theme_placeholder"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:onClick="@{model::onSavThemeClick}"
+        android:orientation="vertical">
+
+        <ImageView
+            drawableRes="@{model.picto}"
+            android:layout_width="@dimen/value_40dp"
+            android:layout_height="@dimen/value_40dp"
+            android:layout_marginTop="@dimen/value_8dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_sav_empty_state"/>
+
+        <TextView
+            android:layout_width="@dimen/value_160dp"
+            android:layout_height="@dimen/value_40dp"
+            android:layout_margin="@dimen/value_8dp"
+            android:layout_marginTop="@dimen/value_8dp"
+            android:fontFamily="@font/opensans_regular"
+            android:gravity="center"
+            android:text="@{model.label}"
+            tools:text="Réclamation/remarque sur ma commande"/>
+
+    </LinearLayout>
+</layout>

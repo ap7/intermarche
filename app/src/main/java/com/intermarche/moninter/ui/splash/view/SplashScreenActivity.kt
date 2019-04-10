@@ -9,6 +9,7 @@ import com.intermarche.moninter.system.createIntent
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.MandatoryUpdateDialog
 import com.intermarche.moninter.ui.home.view.HomeActivity
+import com.intermarche.moninter.ui.onboarding.OnboardingActivity
 import com.intermarche.moninter.ui.splash.SplashViewModel
 import com.intermarche.moninter.ui.welcome.WelcomeActivity
 import com.intermarche.moninter.utils.goTo
@@ -57,6 +58,10 @@ class SplashScreenActivity : BaseActivity(R.layout.splash_screen_layout), Mandat
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) = when (requestCode) {
         OPTIONAL_UPDATE_REQUEST_CODE -> openApplication()
+        OnboardingActivity.SHOW_ON_BOARDING_REQUEST -> {
+            viewModel.dontShowOnBoardingNextTime()
+            redirectToApp()
+        }
         else -> super.onActivityResult(requestCode, resultCode, data)
     }
 
@@ -67,6 +72,14 @@ class SplashScreenActivity : BaseActivity(R.layout.splash_screen_layout), Mandat
 
     private fun openApplication() {
         splash_image.pauseAnimation()
+        if (viewModel.shouldShowOnBoarding()) {
+            goTo(OnboardingActivity.createIntent(this), OnboardingActivity.SHOW_ON_BOARDING_REQUEST)
+        } else {
+            redirectToApp()
+        }
+    }
+
+    private fun redirectToApp() {
         if (viewModel.isFreshVisitor) {
             goTo(WelcomeActivity.createIntent(this))
         } else {

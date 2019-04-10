@@ -24,6 +24,7 @@ class OnboardingActivity : BaseActivity(R.layout.onboarding_activity) {
 
     companion object {
         fun createIntent(source: Activity) = source.intentFor<OnboardingActivity>()
+        const val SHOW_ON_BOARDING_REQUEST = 1300
     }
 
     //================================================
@@ -43,7 +44,6 @@ class OnboardingActivity : BaseActivity(R.layout.onboarding_activity) {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
         injector.appComponent().inject(this)
         pager.apply {
             adapter = OnboardingFragmentPagerAdapter(this@OnboardingActivity, supportFragmentManager)
@@ -61,7 +61,6 @@ class OnboardingActivity : BaseActivity(R.layout.onboarding_activity) {
                             text = getString(R.string.onboarding_cta_done)
                             setOnClickListener {
                                 finish()
-                                viewModel.updateShouldShowOnboardingNextTime(false)
                             }
                         }
                     } else {
@@ -71,14 +70,12 @@ class OnboardingActivity : BaseActivity(R.layout.onboarding_activity) {
                             setOnClickListener { pager.currentItem++ }
                         }
                     }
-                    title = pager.adapter!!.getPageTitle(position)
                 }
             })
         }
         actionButton.setOnClickListener { pager.currentItem++ }
         skipButton.setOnClickListener { finish() }
         pagerIndicator.setViewPager(pager)
-        title = pager.adapter!!.getPageTitle(pager.currentItem)
     }
 
     private fun isLastElement(position: Int) = position == pager.adapter!!.count - 1
@@ -86,12 +83,13 @@ class OnboardingActivity : BaseActivity(R.layout.onboarding_activity) {
 
 class OnboardingFragmentPagerAdapter(val context: Context, fragmentManager: FragmentManager) : FragmentPagerAdapter(fragmentManager) {
 
-    private val steps = intArrayOf(R.string.onboarding_step2_toolbar_title, R.string.onboarding_step3_toolbar_title, R.string.onboarding_step4_toolbar_title)
-
-    override fun getItem(position: Int): Fragment = OnboardingFragment.newInstance(position)
+    val step1 = OnBoardingFragmentViewModel(R.drawable.img_onboarding_step1, R.string.onboarding_step1_title, R.string.onboarding_step1_text)
+    val step2 = OnBoardingFragmentViewModel(R.drawable.img_onboarding_step2, R.string.onboarding_step2_title, R.string.onboarding_step2_text)
+    val step3 = OnBoardingFragmentViewModel(R.drawable.img_onboarding_step3, R.string.onboarding_step3_title, R.string.onboarding_step3_text)
+    private val steps = listOf(step1, step2, step3)
+    override fun getItem(position: Int): Fragment = OnboardingFragment.newInstance(steps[position])
 
     override fun getCount() = steps.size
 
-    override fun getPageTitle(position: Int): String = context.getString(steps[position])
 
 }

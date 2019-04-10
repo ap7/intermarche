@@ -103,7 +103,7 @@ import com.intermarche.moninter.ui.account.management.address.EditShippingAddres
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsViewModelFactory
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsViewModelFactory
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneViewModelFactory
-import com.intermarche.moninter.ui.account.sav.SendMessageViewModelFactory
+ import com.intermarche.moninter.ui.account.sav.SendMessageViewModelFactory
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationViewModel
 import com.intermarche.moninter.ui.checkout.payment.PaymentViewModelFactory
@@ -411,10 +411,12 @@ class AppModule(private val application: Application) {
     @Provides
     fun provideSplashViewModel(appVersionManager: AppVersionManager,
                                localStoreRepository: UserLocalStoreRepository,
-                               userSession: UserSession): SplashViewModel {
+                               userSession: UserSession,
+                               userProfile: UserProfile): SplashViewModel {
         return SplashViewModel(userLocalStoreRepository = localStoreRepository,
                                userSession = userSession,
-                               appVersionManager = appVersionManager)
+                               appVersionManager = appVersionManager,
+                               userProfile = userProfile )
     }
 
     @Provides

@@ -341,6 +341,11 @@
             android:name=".ui.cart.view.CartItemCommentActivity"
             android:label="@string/comment_activity"
             android:windowSoftInputMode="adjustResize"/>
+        <activity
+            android:name=".ui.account.order.OrdersListActivity"
+            android:label="@string/account_title"
+            android:launchMode="singleTask"
+            android:theme="@style/AppTheme.NavigableActivity"/>
     </application>
 
 </manifest>

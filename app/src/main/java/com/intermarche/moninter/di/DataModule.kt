@@ -107,6 +107,7 @@ import com.intermarche.moninter.domain.product.details.ProductDetailsRepository
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.sav.SavRepository
 import com.intermarche.moninter.domain.sav.SavService
+import com.intermarche.moninter.domain.sav.SavTheme
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
 import com.intermarche.moninter.domain.store.Store
@@ -263,6 +264,12 @@ class DataModule {
     @Singleton
     fun provideHomeProspectusCache(gson: Gson, diskLruCache: DiskLruCache): Cache<Array<HomeProspectus>> {
         return LRUPersistentCache(gson, Array<HomeProspectus>::class.java, diskLruCache, TTL.expiringTomorrow())
+    }
+
+    @Provides
+    @Singleton
+    fun provideSavThemesCache(gson: Gson, diskLruCache: DiskLruCache): Cache<Array<SavTheme>> {
+        return LRUPersistentCache(gson, Array<SavTheme>::class.java, diskLruCache, TTL.expiringTomorrow())
     }
 
     @Provides
@@ -435,8 +442,8 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideSavRepository(savApi: SavApi): SavRepository {
-        return NetworkSavRepository(savApi)
+    fun provideSavRepository(savApi: SavApi, cache: Cache<Array<SavTheme>>): SavRepository {
+        return NetworkSavRepository(savApi, cache)
     }
 
     @Provides

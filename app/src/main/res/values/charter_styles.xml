@@ -36,6 +36,11 @@
         <item name="android:fontFamily">@font/opensans_bold</item>
     </style>
 
+    <style name="AppTheme.TextAppearance.Red">
+        <item name="android:textColor">@color/soft_red</item>
+        <item name="android:fontFamily">@font/opensans_bold</item>
+    </style>
+
     <style name="AppTheme.TextAppearance.EditText">
         <item name="android:textColor">@color/text_strong</item>
         <item name="android:importantForAutofill" tools:targetApi="26">noExcludeDescendants</item>

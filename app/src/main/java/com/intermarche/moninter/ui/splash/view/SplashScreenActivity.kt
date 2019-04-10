@@ -42,7 +42,7 @@ class SplashScreenActivity : BaseActivity(R.layout.splash_screen_layout), Mandat
         setTheme(R.style.AppTheme)
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        splash_app_version_text.text = resources.getString(R.string.splash_app_version, BuildConfig.HEADER_VERSION)
+        splash_app_version_text.text = resources.getString(R.string.app_version, BuildConfig.HEADER_VERSION)
         splash_image.useHardwareAcceleration()
         if (savedInstanceState == null) {
             disposables += checkApplicationStatus(appAvailableAction = ::openApplication)

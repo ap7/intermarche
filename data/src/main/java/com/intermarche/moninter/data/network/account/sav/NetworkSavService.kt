@@ -26,4 +26,4 @@ class NetworkSavService(val savRepository: SavRepository, val onlinePreferences:
 
 }
 
-class UserNotLogOnException() : Throwable()
+class UserNotLogOnException : Throwable()

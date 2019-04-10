@@ -294,7 +294,7 @@ class NetworkModule {
 
     @Provides
     @Singleton
-    fun provideSavApi(okHttpClient: OkHttpClient, urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory):SavApi{
+    fun provideSavApi(okHttpClient: OkHttpClient, urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory): SavApi {
         return buildRetrofit(okHttpClient, urlEnvConfig.accountApiBaseUrl, gsonConverterFactory)
                 .create(SavApi::class.java)
     }

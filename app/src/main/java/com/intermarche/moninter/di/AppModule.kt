@@ -95,7 +95,7 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.voucher.UserVouchersViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.voucher.VoucherDetailsViewModelFactory
 import com.intermarche.moninter.ui.account.management.AccountOrdersViewModelFactory
-import com.intermarche.moninter.ui.account.management.AccountSavThemesViewModelFactory
+import com.intermarche.moninter.ui.account.sav.AccountSavThemesViewModelFactory
 import com.intermarche.moninter.ui.account.management.AccountViewModel
 import com.intermarche.moninter.ui.account.management.ItmConnectProvider
 import com.intermarche.moninter.ui.account.management.address.EditBillingAddressViewModelAssets

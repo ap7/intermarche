@@ -85,7 +85,7 @@
             android:parentActivityName=".ui.account.management.AccountActivity"
             android:theme="@style/AppTheme.NavigableActivity"/>
         <activity
-            android:name=".ui.account.management.AccountSavThemesActivity"
+            android:name=".ui.account.sav.AccountSavThemesActivity"
             android:label="@string/account_help_message_us"
             android:parentActivityName=".ui.account.management.AccountActivity"
             android:theme="@style/AppTheme.NavigableActivity"/>

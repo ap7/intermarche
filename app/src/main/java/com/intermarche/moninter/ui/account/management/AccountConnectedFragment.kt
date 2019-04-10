@@ -22,7 +22,6 @@ import androidx.browser.customtabs.CustomTabsSession
 import androidx.fragment.app.Fragment
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.string
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.account.fullName
 import com.intermarche.moninter.domain.store.user.StoreStatus
@@ -30,7 +29,6 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsActivity
 import com.intermarche.moninter.ui.account.management.preferences.PreferencesActivity
-import com.intermarche.moninter.ui.account.sav.SendMessageSavActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.hide
@@ -114,9 +112,6 @@ class AccountConnectedFragment : Fragment() {
         if (requestCode == ACCOUNT_DELETION_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
             // finish() // FIXME check what to do
         }
-        if (requestCode == SendMessageSavActivity.REQUEST_SHOW_POP_UP_SUCCEED && resultCode == Activity.RESULT_OK) {
-            showPopUpSucceedMessageSent()
-        }
     }
 
     override fun onResume() {
@@ -168,15 +163,16 @@ class AccountConnectedFragment : Fragment() {
         profileView.setOnClickListener { startActivity(AccountInfoActivity.createIntent(it.context)) }
         ordersView.setOnClickListener { startActivity(AccountOrdersActivity.createIntent(it.context)) }
         preferencesView.setOnClickListener { startActivity(PreferencesActivity.createIntent(it.context)) }
-        discountView.setOnClickListener { startActivity(AccountDiscountsActivity.createIntent(it.context)) }
+        discountView.setOnClickListener { startActivity(AccountDiscountsActivity.createIntent(it.context))}
         helpView.apply {
-            show()
-            setOnClickListener {
-                startActivityForResult(Intent(activity, SendMessageSavActivity::class.java), SendMessageSavActivity.REQUEST_SHOW_POP_UP_SUCCEED)
+            if (BuildConfig.SHOW_HELP_CENTER) {
+                show()
+                setOnClickListener { startActivity(AccountHelpActivity.createIntent(it.context)) }
+            } else {
+                hide()
             }
         }
     }
-
 
     private fun initCustomTabsForLogout() {
         val activity = requireActivity()
@@ -217,16 +213,6 @@ class AccountConnectedFragment : Fragment() {
                            { error ->
                                Timber.w(error)
                            })
-    }
-
-    private fun showPopUpSucceedMessageSent() {
-        alertDialog = context?.showAlertDialog {
-            setTitle(getString(string.pop_up_title_message_sent))
-            setMessage(getString(string.pop_up_message_sent_message))
-            setPositiveButton("OK") { _, _ ->
-                alertDialog?.dismiss()
-            }
-        }
     }
 }
 

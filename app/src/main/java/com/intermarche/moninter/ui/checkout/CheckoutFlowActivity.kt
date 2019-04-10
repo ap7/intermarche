@@ -1,29 +1,37 @@
 package com.intermarche.moninter.ui.checkout
 
+import android.content.DialogInterface
 import android.content.Intent
 import android.os.Bundle
+import android.os.CountDownTimer
+import android.util.Log
 import android.view.MenuItem
 import android.view.ViewGroup
 import com.intermarche.moninter.R
+import com.intermarche.moninter.R.string
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.di.DaggerComponentInjector
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.shared.views.FooterCartView
+import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import timber.log.Timber
 import javax.inject.Inject
 
-abstract class CheckoutFlowActivity(layoutId: Int) : BaseActivity(layoutId) {
+abstract class CheckoutFlowActivity(layoutId: Int, val checkUserInActivity: Boolean = true) : BaseActivity(layoutId) {
 
     abstract var viewModel: CheckoutViewModel
 
     protected var footerView: FooterCartView? = null
 
     @Inject lateinit var tagManager: TagManager
+
+    private var isOnForeground = true
+    private var mustShowPopupInactivity = false
 
     companion object {
         const val LEAVE_FLOW_RESULT_CODE = 700
@@ -49,12 +57,34 @@ abstract class CheckoutFlowActivity(layoutId: Int) : BaseActivity(layoutId) {
         }
     }
 
+    override fun onPause() {
+        super.onPause()
+        isOnForeground = false
+    }
+
+
     override fun onResume() {
         super.onResume()
+        isOnForeground = true
         if (footerView?.isDisplayingCartSummary == true)
             viewModel.cartFooter().apply {
                 footerView!!.update(viewModel.totalPayableLabel(), itemCountLabel)
             }
+        mustShowPopupInactivity = viewModel.didUserSpendAnHourInTunnel()
+        Timber.e(mustShowPopupInactivity.toString())
+        if (checkUserInActivity && mustShowPopupInactivity) {
+            showPopupInActivity()
+        }
+    }
+
+    override fun onUserInteraction() {
+        super.onUserInteraction()
+        mustShowPopupInactivity = viewModel.didUserSpendAnHourInTunnel()
+        Timber.e(mustShowPopupInactivity.toString())
+        if (mustShowPopupInactivity && isOnForeground && checkUserInActivity) {
+            showPopupInActivity()
+        }
+
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
@@ -87,4 +117,20 @@ abstract class CheckoutFlowActivity(layoutId: Int) : BaseActivity(layoutId) {
                                         actionCart = footerAction)
         }
     }
+
+    private fun showPopupInActivity() {
+        showAlertDialog {
+            setTitle(getString(R.string.title_inactivity_tunel_popup))
+            setMessage(getString(string.message_inactivity_tunel_popup))
+            setCancelable(false)
+            setPositiveButton("OK") { dialogInterface, _ ->
+                dialogInterface.dismiss()
+            }
+            setOnDismissListener(DialogInterface.OnDismissListener {
+                leaveFlow(LEAVE_FLOW_RESULT_CODE)
+            })
+
+        }
+    }
+
 }

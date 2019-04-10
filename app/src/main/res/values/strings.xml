@@ -266,6 +266,9 @@
     <string name="order_info">Mes infos commande</string>
     <string name="see_more_order_details">Voir le détail</string>
     <string name="recap_benefits_titles">Vous avez cumulé</string>
+
+    <string name="message_inactivity_tunel_popup">Un temps trop long s\'est écoulé depuis la validation de votre panier. Votre panier est susceptible d\'avoir changé et/ou votre créneau n\'est peut être plus disponible. Vous allez redirigé vers votre panier</string>
+    <string name="title_inactivity_tunel_popup">Temps de tunnel trop long</string>
     <!-- Home -->
     <string name="home_hello_title">Bonjour %s</string>
     <string name="home_action_search">Rechercher</string>

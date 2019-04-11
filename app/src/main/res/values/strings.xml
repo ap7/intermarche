@@ -773,6 +773,7 @@
     <string name="shopping_cart_authentication_store_changed_title">@string/information</string>
     <string name="shopping_cart_cancel_deletion_action">@string/cancel</string>
     <string name="shopping_cart_cancel_deletion_message">Le produit a été supprimé de votre Panier</string>
+    <string name="shopping_cart_cancel_deletion_message_list">Les produits ont été supprimé de votre Panier</string>
     <string name="shopping_cart_cumbersome_products_deleted">Vos produits volumineux ont été retirés. Nous vous invitons à vérifier votre panier.</string>
     <string name="shopping_cart_deeplink_title">Panier</string>
     <string name="shopping_cart_dialog_empty_title">@string/shopping_cart_menu_empty</string>
@@ -1247,6 +1248,7 @@
     <string name="dialog_delete_comment_message">Êtes-vous sûr de vouloir supprimer votre commentaire ? </string>
     <string name="dialog_delete_comment_title">Confirmer la suppression</string>
     <string name="go_to_rayon">Voir le rayon</string>
+    <string name="delete_all">Tout supprimer</string>
 
     <!--email-activation-->
     <string name="email_activation_activity_lablel_step_1">Félicitation !</string>

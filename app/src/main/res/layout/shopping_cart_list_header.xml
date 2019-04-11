@@ -18,7 +18,7 @@
 
     <TextView
         style="@style/AppTheme.TextAppearance.Link"
-        android:id="@+id/go_to_rayon"
+        android:id="@+id/action_header"
         android:layout_width="wrap_content"
         android:layout_height="match_parent"
         android:layout_alignParentEnd="true"

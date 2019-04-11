@@ -3,5 +3,6 @@
     <item android:drawable="@color/white"/>
     <item android:width="360dp"
           android:height="640dp"
-          android:drawable="@drawable/ic_splash_screen"/>
+          android:drawable="@drawable/ic_splash_screen"
+          android:gravity="center"/>
 </layer-list>

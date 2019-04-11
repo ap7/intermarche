@@ -10,13 +10,14 @@
     </data>
 
     <LinearLayout
-        android:layout_width="@dimen/value_176dp"
+        android:layout_width="wrap_content"
         android:layout_height="@dimen/value_112dp"
         android:layout_margin="@dimen/value_8dp"
         android:background="@drawable/bg_sav_theme_placeholder"
         android:clickable="true"
         android:focusable="true"
         android:gravity="center"
+        android:minWidth="@dimen/value_176dp"
         android:onClick="@{model::onSavThemeClick}"
         android:orientation="vertical">
 

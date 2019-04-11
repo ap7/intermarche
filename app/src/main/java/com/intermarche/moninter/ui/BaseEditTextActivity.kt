@@ -81,21 +81,10 @@ abstract class BaseEditTextActivity(layoutId: Int) : BaseActivity(layoutId), Tex
         isErrorShowing = true
     }
 
+    abstract fun actionBack()
     override fun onBackPressed() {
         if (isCommentChanged) {
-            showAlertDialog {
-                setTitle(getString(R.string.dialog_modification_title))
-                setMessage(getString(R.string.dialog_modification_message))
-                setCancelable(true)
-                setNegativeButton(getString(R.string.no)) { dialog, _ ->
-                    dialog.dismiss()
-                    finish()
-                }
-                setPositiveButton(getString(R.string.yes)) { dialogInterface, _ ->
-                    dialogInterface.dismiss()
-                    actionValidate()
-                }
-            }
+            actionBack()
         } else {
             super.onBackPressed()
         }

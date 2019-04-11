@@ -258,6 +258,9 @@
     <string name="error_unexpected">Nous sommes désolés, nous n\'avons pas pu afficher l\'information.</string>
     <string name="error_operation_failed">Nous sommes désolés, nous n\'avons pas pu effectuer l\'opération</string>
     <string name="error_no_network">Connexion perdue !\nPas de panique, vous allez la retrouver…</string>
+    <string name="error_no_network_title">Connexion perdue !</string>
+    <string name="error_no_network_message">Pas de panique, vous allez la retrouver…</string>
+    <string name="error_operation_failed_title">Aie !Aie !Aie !</string>
     <string name="error_not_authorized">Oups! Il semblerait que vous soyez déconnecté, essayez de vous reconnecter</string>
 
     <string name="favourite_title">Mes produits habituels</string>
@@ -1267,12 +1270,17 @@
     <string name="checkout_conflict_dialog_message">Des produits suivants ne sont pas disponibles et seront retirés de votre commande si vous ne remplacez pas.</string>
 
     <!--send message sav-->
-    <string name="object_patteren"><![CDATA[
+    <string name="object_patteren_without_commend"><![CDATA[
       <b>objet : </b>%s
+    ]]></string>
+    <string name="object_patteren_with_commend"><![CDATA[
+      <b>objet : </b>%s - %s
     ]]></string>
     <string name="message_sav_label">Message</string>
     <string name="your_message">Votre message</string>
     <string name="send_message_sav_button">Envoyer</string>
     <string name="pop_up_title_message_sent">Votre message a bien été envoyé</string>
     <string name="pop_up_message_sent_message">Vous allez recevoir une confirmation par email.Le service concerné vous répondra dans les meilleurs délais.</string>
+    <string name="dialog_modification_title_sav">Pas si vite !</string>
+    <string name="dialog_modification_message_sav">Vous voulez supprimer votre message ?</string>
 </resources>

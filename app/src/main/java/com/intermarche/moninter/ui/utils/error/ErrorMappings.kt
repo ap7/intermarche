@@ -18,3 +18,19 @@ fun Throwable.toCommonErrorStringRes(isWriteOperation: Boolean = false) = when (
     is UnauthorizedException -> R.string.error_not_authorized
     else -> if (isWriteOperation) R.string.error_operation_failed else R.string.error_unexpected
 }
+
+fun Throwable.toTitleErrorDialog(): Int {
+    return when (this) {
+        is NetworkUnavailableException -> R.string.error_no_network_title
+        is ServiceUnavailableException -> R.string.error_no_network_title
+        else -> R.string.error_operation_failed_title
+    }
+}
+
+fun Throwable.toMessageErrorDialog(): Int {
+    return when (this) {
+        is NetworkUnavailableException -> R.string.error_no_network_message
+        is ServiceUnavailableException -> R.string.error_no_network_message
+        else -> R.string.error_operation_failed
+    }
+}

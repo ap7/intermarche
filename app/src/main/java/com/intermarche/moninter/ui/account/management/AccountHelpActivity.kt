@@ -77,7 +77,7 @@ class AccountHelpActivity : NavigableActivity(R.layout.account_help_activity, Ty
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if ((resultCode == AccountSavThemesActivity.REQUEST_SHOW_SAV) && (resultCode == Activity.RESULT_OK)) {
+        if ((requestCode == AccountSavThemesActivity.REQUEST_SHOW_SAV) && (resultCode == Activity.RESULT_OK)) {
             showPopUpSucceedMessageSent()
         }
 

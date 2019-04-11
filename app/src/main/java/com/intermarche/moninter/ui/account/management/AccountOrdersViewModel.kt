@@ -38,10 +38,11 @@ import java.util.Locale
 
 
 class AccountOrdersViewModelFactory(val resources: AndroidResources, val context: Context, val userProfile: UserProfile, private val ordersPlacedRepository: OrdersPlacedRepository) {
-    fun supply() = AccountOrdersViewModel(resources, context, userProfile, ordersPlacedRepository)
+    fun supply(isSav: Boolean = false) = if (!isSav) AccountOrdersViewModel(resources, context, userProfile, ordersPlacedRepository) else SavOrdersViewModel(resources, context, userProfile, ordersPlacedRepository)
+
 }
 
-class AccountOrdersViewModel(val resources: AndroidResources, context: Context, val userProfile: UserProfile, private val ordersPlacedRepository: OrdersPlacedRepository) : ViewModel(), LifecycleObserver {
+open class AccountOrdersViewModel(val resources: AndroidResources, context: Context, val userProfile: UserProfile, private val ordersPlacedRepository: OrdersPlacedRepository) : ViewModel(), LifecycleObserver {
 
     //================================================
     // Listener
@@ -87,7 +88,7 @@ class AccountOrdersViewModel(val resources: AndroidResources, context: Context, 
 
     }
 
-    fun onOrdersLoaded(orders: List<OrderPlaced>) {
+    open fun onOrdersLoaded(orders: List<OrderPlaced>) {
         ordersViewModel.clear()
         if (orders.isEmpty()) {
             listener?.onDisplayEmptyState()
@@ -126,6 +127,27 @@ class AccountOrdersViewModel(val resources: AndroidResources, context: Context, 
     override fun onCleared() {
         super.onCleared()
         compositeDisposable.clear()
+    }
+}
+
+class SavOrdersViewModel(resources: AndroidResources, context: Context, userProfile: UserProfile, ordersPlacedRepository: OrdersPlacedRepository) : AccountOrdersViewModel(resources, context, userProfile, ordersPlacedRepository) {
+    override fun onOrdersLoaded(orders: List<OrderPlaced>) {
+        ordersViewModel.clear()
+        if (orders.isEmpty()) {
+            listener?.onDisplayEmptyState()
+            emptyStateViewModel.set(EmptyStateViewModel(R.string.account_orders_no_history_main_text,
+                                                        R.drawable.img_order,
+                                                        R.string.account_orders_no_history_secondary_text))
+        } else {
+            listener?.onDisplayOrders()
+            ordersViewModel.addAll(
+                    orders.map {
+                        AccountOrderViewModel(it, resources, listener)
+                    })
+            emptyStateViewModel.set(null)
+
+        }
+        isLoading.set(false)
     }
 }
 

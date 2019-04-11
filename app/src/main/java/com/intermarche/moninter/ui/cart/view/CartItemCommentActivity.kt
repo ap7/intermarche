@@ -27,6 +27,22 @@ import com.intermarche.moninter.utils.setMaxLength
 
 
 class CartItemCommentActivity : BaseEditTextActivity(R.layout.activity_cart_item_comment) {
+    override fun actionBack() {
+        showAlertDialog {
+            setTitle(getString(R.string.dialog_modification_title))
+            setMessage(getString(R.string.dialog_modification_message))
+            setCancelable(true)
+            setNegativeButton(getString(R.string.no)) { dialog, _ ->
+                dialog.dismiss()
+                finish()
+            }
+            setPositiveButton(getString(R.string.yes)) { dialogInterface, _ ->
+                dialogInterface.dismiss()
+                actionValidate()
+            }
+        }
+    }
+
     override val hint: Int
         get() = R.string.hint_editext_comment
 

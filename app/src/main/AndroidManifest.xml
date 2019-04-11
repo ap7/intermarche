@@ -342,7 +342,7 @@
             android:label="@string/comment_activity"
             android:windowSoftInputMode="adjustResize"/>
         <activity
-            android:name=".ui.account.order.OrdersListActivity"
+            android:name=".ui.account.sav.OrdersListSavActivity"
             android:label="@string/account_title"
             android:launchMode="singleTask"
             android:theme="@style/AppTheme.NavigableActivity"/>

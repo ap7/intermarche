@@ -37,7 +37,7 @@ class AccountSavThemesActivity : NavigableActivity(R.layout.account_sav_themes_a
         viewModel = getViewModel {
             factory.supply { savTheme ->
                 if (savTheme.commande) {
-
+                    goTo(OrdersListSavActivity.createIntent(this, savTheme), OrdersListSavActivity.REQUEST_SEND_SAV_COMMEND)
                 } else {
                     goTo(SendMessageSavActivity.createIntent(this, savTheme = savTheme), SendMessageSavActivity.REQUEST_SEND_MESSAGE_SAV_WITHOUT_COMMENT)
                 }
@@ -48,7 +48,8 @@ class AccountSavThemesActivity : NavigableActivity(R.layout.account_sav_themes_a
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if ((requestCode == SendMessageSavActivity.REQUEST_SEND_MESSAGE_SAV_WITHOUT_COMMENT) && (resultCode == Activity.RESULT_OK)) {
+
+        if ((requestCode == SendMessageSavActivity.REQUEST_SEND_MESSAGE_SAV_WITHOUT_COMMENT || requestCode == OrdersListSavActivity.REQUEST_SEND_SAV_COMMEND) && (resultCode == Activity.RESULT_OK)) {
             setResult(Activity.RESULT_OK)
             finish()
         }

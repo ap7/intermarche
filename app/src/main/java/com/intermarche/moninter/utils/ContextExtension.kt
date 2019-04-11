@@ -187,7 +187,7 @@ fun Context.addEventToCalendar(title: String, startDate: ZonedDateTime, endDate:
 fun Context.showLegalBirthDatePicker(listener: DatePickerDialog.OnDateSetListener, birthDate: LocalDate? = null): DatePickerDialog {
     return (birthDate ?: legalSubscriptionBirthDate).let { date ->
         DatePickerDialog(this,
-                         R.style.AppTheme_DatePickerDialog_Spinners,
+                         R.style.MyDatePickerSpinnerStyle,
                          listener,
                          date.year,
                          date.monthValue.minus(1),

@@ -31,7 +31,7 @@ class SplashViewModelTest {
 
     @Before
     fun before() {
-        viewModel = SplashViewModel(appVersionManager, userLocalStoreRepository, userSession)
+        viewModel = SplashViewModel(appVersionManager, userLocalStoreRepository, userSession, mock())
     }
 
     @Test

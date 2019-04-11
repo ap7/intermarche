@@ -91,17 +91,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                                             ::replaceProduct,
                                             ::onSubstitutionClicked,
                                             ::onCommentClicked,
-                                            deleteUnavailableItems = {
-                                                val undoRemove = viewModel.deleteUnavailableItems()
-                                                displaySnackbar(view = shopping_cart_snackbar_container,
-                                                                messageResId = if (undoRemove.size > 1) R.string.shopping_cart_cancel_deletion_message_list else R.string.shopping_cart_cancel_deletion_message,
-                                                                actionResId = R.string.shopping_cart_cancel_deletion_action,
-                                                                duration = Snackbar.LENGTH_LONG) {
-                                                    undoRemove.forEach {
-                                                        viewModel.updateItemQuantity(product = it.first, newQuantity = it.second)
-                                                    }
-                                                }
-                                            }),
+                                            deleteUnavailableItems = ::onDeleteUnavailableItems),
                              EmptyCartView(rootView) { goTo(FavouriteActivity.createIntent(this)) },
                              NoEcommerceCartView(rootView) { goTo(StoreLocatorActivity.createIntent(this)) },
                              FooterCartView(rootView.findViewById(R.id.shopping_cart_footer),
@@ -442,6 +432,17 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     private fun onCommentClicked(shoppingCartItem: Item) {
         startActivity(CartItemCommentActivity.createIntent(this, shoppingCartItem))
+    }
+    private fun onDeleteUnavailableItems(){
+        val undoRemove = viewModel.deleteUnavailableItems()
+        displaySnackbar(view = shopping_cart_snackbar_container,
+                        messageResId = if (undoRemove.size > 1) R.string.shopping_cart_cancel_deletion_message_list else R.string.shopping_cart_cancel_deletion_message,
+                        actionResId = R.string.shopping_cart_cancel_deletion_action,
+                        duration = Snackbar.LENGTH_LONG) {
+            undoRemove.forEach {
+                viewModel.updateItemQuantity(product = it.first, newQuantity = it.second)
+            }
+        }
     }
 
     private fun startAccountCompletionFlow() {

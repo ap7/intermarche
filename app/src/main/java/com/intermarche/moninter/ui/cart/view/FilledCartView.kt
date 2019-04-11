@@ -46,7 +46,7 @@ class FilledCartView(private val view: RecyclerView,
 
     private val cartAdapter by unsafeLazy {
         val itemViewCallbacks = object : CartItemView.Callbacks {
-             override fun onAddCommentClick(item: ShoppingCart.Item) = addCommentClicked(item)
+            override fun onAddCommentClick(item: ShoppingCart.Item) = addCommentClicked(item)
             override fun onQuantityClick(item: ShoppingCart.Item) = modifyItemQuantity(item)
             override fun onDeleteClick(item: ShoppingCart.Item) = deleteItem(item)
             override fun onReplaceClick(item: ShoppingCart.Item) = replaceItem(item)
@@ -170,7 +170,7 @@ internal fun processList(shoppingCart: UiCart,
         // Products per universe
         universes.forEach { universe ->
             availableItems[universe]?.let { universeItems ->
-                result.add(Header(id = universe.name, text = context.computeAvailableHeaderLabel(universe.name, universeItems.size), productCategory = universe, isAvailable = true, actionLabel =context.getString(R.string.go_to_rayon)))
+                result.add(Header(id = universe.name, text = context.computeAvailableHeaderLabel(universe.name, universeItems.size), productCategory = universe, isAvailable = true, actionLabel = context.getString(R.string.go_to_rayon)))
                 result.addAll(universeItems)
             }
         }

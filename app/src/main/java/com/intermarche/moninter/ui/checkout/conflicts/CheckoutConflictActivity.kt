@@ -69,21 +69,27 @@ class CheckoutConflictActivity : BaseActivity(R.layout.checkout_conflict_activit
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val filledSynchronizedItems = (intent.extras[CHECKOUT_CONFLICT] as FilledSynchronizedItems)
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        title = getString(R.string.checkout_conflict_activity)
-        injector.appComponent().inject(this)
-        viewModel = getViewModel {
-            vmFactory.supply(filledSynchronizedItems = filledSynchronizedItems,
-                             footerCartView = FooterCartView(findViewById(id.shopping_cart_footer),
-                                                             actionNameResource = string.checkout_conflict_delete_action,
-                                                             actionCart = ::onNextButtonClick),
-                             finishActivity = ::finishActivity,
-                             showQuantitypicker = { item -> showQuantityPicker(item) },
-                             replaceItem = { product -> replaceProduct(product) })
+        val filledSynchronizedItems = intent.extras[CHECKOUT_CONFLICT]
+        if(filledSynchronizedItems is  FilledSynchronizedItems)
+        {
+            supportActionBar?.setDisplayHomeAsUpEnabled(true)
+            title = getString(R.string.checkout_conflict_activity)
+            injector.appComponent().inject(this)
+            viewModel = getViewModel {
+                vmFactory.supply(filledSynchronizedItems = filledSynchronizedItems,
+                                 footerCartView = FooterCartView(findViewById(id.shopping_cart_footer),
+                                                                 actionNameResource = string.checkout_conflict_delete_action,
+                                                                 actionCart = ::onNextButtonClick),
+                                 finishActivity = ::finishActivity,
+                                 showQuantitypicker = { item -> showQuantityPicker(item) },
+                                 replaceItem = { product -> replaceProduct(product) })
+            }
+            bindings.model = viewModel
+            viewModel.setData()
         }
-        bindings.model = viewModel
-        viewModel.setData()
+        else
+            finish()
+
     }
 
     private fun onNextButtonClick() {

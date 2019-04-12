@@ -85,20 +85,20 @@ class SubstitutionViewModelTest {
                 locale = locale)
         //then
         assertThat(viewModel.productsViewModel).hasSize(5)
-        assertThat(viewModel.productsViewModel[2]).isInstanceOf(ProductViewModel::class.java)
-        assertThat((viewModel.productsViewModel[2] as ProductViewModel).isSubstitutable).isTrue()
-        assertThat((viewModel.productsViewModel[2] as ProductViewModel).description.toString()).isEqualTo("labeyrie - Saumon fumé BIO")
-        assertThat((viewModel.productsViewModel[2] as ProductViewModel).price.toString()).isEqualTo("7,43 €")
-        assertThat((viewModel.productsViewModel[2] as ProductViewModel).priceOrigin).isNull()
-        assertThat((viewModel.productsViewModel[2] as ProductViewModel).pricePerUnit).isEqualTo("2,20 €/Kilo")
-        assertThat((viewModel.productsViewModel[2] as ProductViewModel).benefit).isNull()
-        assertThat((viewModel.productsViewModel[2] as ProductViewModel).hasBenefit).isFalse()
-        assertThat((viewModel.productsViewModel[2] as ProductViewModel).imageUrl).isEqualTo("url1")
-        assertThat((viewModel.productsViewModel[2] as ProductViewModel).volume).isNull()
-        assertThat((viewModel.productsViewModel[2] as ProductViewModel).hasVolume).isFalse()
-        assertThat((viewModel.productsViewModel[2] as ProductViewModel).conditioning).isEqualTo("La barquette de 4 tranches ")
-        assertThat((viewModel.productsViewModel[2] as ProductViewModel).importantPictoViewModel).isNull()
-        assertThat((viewModel.productsViewModel[2] as ProductViewModel).isChecked.get()).isTrue()
+        assertThat(viewModel.productsViewModel[2]).isInstanceOf(SubstituableProductViewModel::class.java)
+        assertThat((viewModel.productsViewModel[2] as SubstituableProductViewModel).isSubstitutable).isTrue()
+        assertThat((viewModel.productsViewModel[2] as SubstituableProductViewModel).description.toString()).isEqualTo("labeyrie - Saumon fumé BIO")
+        assertThat((viewModel.productsViewModel[2] as SubstituableProductViewModel).price.toString()).isEqualTo("7,43 €")
+        assertThat((viewModel.productsViewModel[2] as SubstituableProductViewModel).priceOrigin).isNull()
+        assertThat((viewModel.productsViewModel[2] as SubstituableProductViewModel).pricePerUnit).isEqualTo("2,20 €/Kilo")
+        assertThat((viewModel.productsViewModel[2] as SubstituableProductViewModel).benefit).isNull()
+        assertThat((viewModel.productsViewModel[2] as SubstituableProductViewModel).hasBenefit).isFalse()
+        assertThat((viewModel.productsViewModel[2] as SubstituableProductViewModel).imageUrl).isEqualTo("url1")
+        assertThat((viewModel.productsViewModel[2] as SubstituableProductViewModel).volume).isNull()
+        assertThat((viewModel.productsViewModel[2] as SubstituableProductViewModel).hasVolume).isFalse()
+        assertThat((viewModel.productsViewModel[2] as SubstituableProductViewModel).conditioning).isEqualTo("La barquette de 4 tranches ")
+        assertThat((viewModel.productsViewModel[2] as SubstituableProductViewModel).importantPictoViewModel).isNull()
+        assertThat((viewModel.productsViewModel[2] as SubstituableProductViewModel).isChecked.get()).isTrue()
         assertThat(viewModel.emptyStateViewModel.get()).isNull()
     }
 
@@ -317,19 +317,19 @@ class SubstitutionViewModelTest {
                 productCategoryRepository = productCategoryRepository,
                 locale = locale)
         val substitutionHeader = viewModel.productsViewModel[0] as SubstitutionHeaderViewModel
-        assertThat((viewModel.productsViewModel[2] as ProductViewModel).isChecked.get()).isFalse()
-        assertThat((viewModel.productsViewModel[3] as ProductViewModel).isChecked.get()).isFalse()
-        assertThat((viewModel.productsViewModel[4] as ProductViewModel).isChecked.get()).isFalse()
-        assertThat((viewModel.productsViewModel[5] as ProductViewModel).isChecked.get()).isFalse()
+        assertThat((viewModel.productsViewModel[2] as SubstituableProductViewModel).isChecked.get()).isFalse()
+        assertThat((viewModel.productsViewModel[3] as SubstituableProductViewModel).isChecked.get()).isFalse()
+        assertThat((viewModel.productsViewModel[4] as SubstituableProductViewModel).isChecked.get()).isFalse()
+        assertThat((viewModel.productsViewModel[5] as SubstituableProductViewModel).isChecked.get()).isFalse()
 
         val checkBox = AppCompatCheckBox(context).apply { isChecked = true }
         //when
         substitutionHeader.onSubstitutionClick(checkBox)
         //then
-        assertThat((viewModel.productsViewModel[2] as ProductViewModel).isChecked.get()).isTrue()
-        assertThat((viewModel.productsViewModel[3] as ProductViewModel).isChecked.get()).isTrue()
-        assertThat((viewModel.productsViewModel[4] as ProductViewModel).isChecked.get()).isTrue()
-        assertThat((viewModel.productsViewModel[5] as ProductViewModel).isChecked.get()).isTrue()
+        assertThat((viewModel.productsViewModel[2] as SubstituableProductViewModel).isChecked.get()).isTrue()
+        assertThat((viewModel.productsViewModel[3] as SubstituableProductViewModel).isChecked.get()).isTrue()
+        assertThat((viewModel.productsViewModel[4] as SubstituableProductViewModel).isChecked.get()).isTrue()
+        assertThat((viewModel.productsViewModel[5] as SubstituableProductViewModel).isChecked.get()).isTrue()
     }
 
     @Test
@@ -354,19 +354,19 @@ class SubstitutionViewModelTest {
                 productCategoryRepository = productCategoryRepository,
                 locale = locale)
         val substitutionHeader = viewModel.productsViewModel[0] as SubstitutionHeaderViewModel
-        assertThat((viewModel.productsViewModel[2] as ProductViewModel).isChecked.get()).isTrue()
-        assertThat((viewModel.productsViewModel[3] as ProductViewModel).isChecked.get()).isTrue()
-        assertThat((viewModel.productsViewModel[4] as ProductViewModel).isChecked.get()).isTrue()
-        assertThat((viewModel.productsViewModel[5] as ProductViewModel).isChecked.get()).isTrue()
+        assertThat((viewModel.productsViewModel[2] as SubstituableProductViewModel).isChecked.get()).isTrue()
+        assertThat((viewModel.productsViewModel[3] as SubstituableProductViewModel).isChecked.get()).isTrue()
+        assertThat((viewModel.productsViewModel[4] as SubstituableProductViewModel).isChecked.get()).isTrue()
+        assertThat((viewModel.productsViewModel[5] as SubstituableProductViewModel).isChecked.get()).isTrue()
 
         val checkBox = AppCompatCheckBox(context).apply { isChecked = false }
         //when
         substitutionHeader.onSubstitutionClick(checkBox)
         //then
-        assertThat((viewModel.productsViewModel[2] as ProductViewModel).isChecked.get()).isFalse()
-        assertThat((viewModel.productsViewModel[3] as ProductViewModel).isChecked.get()).isFalse()
-        assertThat((viewModel.productsViewModel[4] as ProductViewModel).isChecked.get()).isFalse()
-        assertThat((viewModel.productsViewModel[5] as ProductViewModel).isChecked.get()).isFalse()
+        assertThat((viewModel.productsViewModel[2] as SubstituableProductViewModel).isChecked.get()).isFalse()
+        assertThat((viewModel.productsViewModel[3] as SubstituableProductViewModel).isChecked.get()).isFalse()
+        assertThat((viewModel.productsViewModel[4] as SubstituableProductViewModel).isChecked.get()).isFalse()
+        assertThat((viewModel.productsViewModel[5] as SubstituableProductViewModel).isChecked.get()).isFalse()
     }
 
     @Test
@@ -386,7 +386,7 @@ class SubstitutionViewModelTest {
                 productCategoryRepository = productCategoryRepository,
                 locale = locale)
         //then
-        assertThat((viewModel.productsViewModel[2] as ProductViewModel).isChecked.get()).isTrue()
+        assertThat((viewModel.productsViewModel[2] as SubstituableProductViewModel).isChecked.get()).isTrue()
     }
 
     @Test
@@ -407,7 +407,7 @@ class SubstitutionViewModelTest {
                 locale = locale)
 
         //then
-        assertThat((viewModel.productsViewModel[2] as ProductViewModel).isChecked.get()).isFalse()
+        assertThat((viewModel.productsViewModel[2] as SubstituableProductViewModel).isChecked.get()).isFalse()
     }
 
     @Test
@@ -425,14 +425,14 @@ class SubstitutionViewModelTest {
                 shoppingCart = shoppingCart,
                 productCategoryRepository = productCategoryRepository,
                 locale = locale)
-        val productViewModel = viewModel.productsViewModel[2] as ProductViewModel
-        assertThat(productViewModel.isChecked.get()).isFalse()
+        val substituableProductViewModel = viewModel.productsViewModel[2] as SubstituableProductViewModel
+        assertThat(substituableProductViewModel.isChecked.get()).isFalse()
 
         //when
-        productViewModel.onProductClick()
+        substituableProductViewModel.onProductClick()
 
         //then
-        assertThat(productViewModel.isChecked.get()).isTrue()
+        assertThat(substituableProductViewModel.isChecked.get()).isTrue()
     }
 
     @Test
@@ -450,14 +450,14 @@ class SubstitutionViewModelTest {
                 shoppingCart = shoppingCart,
                 productCategoryRepository = productCategoryRepository,
                 locale = locale)
-        val productViewModel = viewModel.productsViewModel[2] as ProductViewModel
-        assertThat(productViewModel.isChecked.get()).isTrue()
+        val substituableProductViewModel = viewModel.productsViewModel[2] as SubstituableProductViewModel
+        assertThat(substituableProductViewModel.isChecked.get()).isTrue()
 
         //when
-        productViewModel.onProductClick()
+        substituableProductViewModel.onProductClick()
 
         //then
-        assertThat(productViewModel.isChecked.get()).isFalse()
+        assertThat(substituableProductViewModel.isChecked.get()).isFalse()
     }
 
     @Test
@@ -475,14 +475,14 @@ class SubstitutionViewModelTest {
                 shoppingCart = shoppingCart,
                 productCategoryRepository = productCategoryRepository,
                 locale = locale)
-        val productViewModel = viewModel.productsViewModel[2] as ProductViewModel
-        assertThat(productViewModel.isChecked.get()).isFalse()
+        val substituableProductViewModel = viewModel.productsViewModel[2] as SubstituableProductViewModel
+        assertThat(substituableProductViewModel.isChecked.get()).isFalse()
 
         //when
-        productViewModel.onProductClick()
+        substituableProductViewModel.onProductClick()
 
         //then
-        assertThat(productViewModel.isChecked.get()).isFalse()
+        assertThat(substituableProductViewModel.isChecked.get()).isFalse()
     }
 
     @Test
@@ -503,7 +503,7 @@ class SubstitutionViewModelTest {
                 locale = locale)
 
         //then
-        assertThat((viewModel.productsViewModel[2] as ProductViewModel).isSubstitutable).isFalse()
+        assertThat((viewModel.productsViewModel[2] as SubstituableProductViewModel).isSubstitutable).isFalse()
     }
 
     @Test
@@ -528,12 +528,12 @@ class SubstitutionViewModelTest {
                 productCategoryRepository = productCategoryRepository,
                 locale = locale)
         val substitutionHeader = viewModel.productsViewModel[0] as SubstitutionHeaderViewModel
-        val productViewModel4 = viewModel.productsViewModel[5] as ProductViewModel
+        val substituableProductViewModel4 = viewModel.productsViewModel[5] as SubstituableProductViewModel
         assertThat(substitutionHeader.isSubstituteAll.get()).isFalse()
-        assertThat(productViewModel4.isChecked.get()).isFalse()
+        assertThat(substituableProductViewModel4.isChecked.get()).isFalse()
 
         //when
-        productViewModel4.onProductClick()
+        substituableProductViewModel4.onProductClick()
 
         //then
         assertThat(substitutionHeader.isSubstituteAll.get()).isTrue()
@@ -561,12 +561,12 @@ class SubstitutionViewModelTest {
                 productCategoryRepository = productCategoryRepository,
                 locale = locale)
         val substitutionHeader = viewModel.productsViewModel[0] as SubstitutionHeaderViewModel
-        val productViewModel4 = viewModel.productsViewModel[5] as ProductViewModel
+        val substituableProductViewModel4 = viewModel.productsViewModel[5] as SubstituableProductViewModel
         assertThat(substitutionHeader.isSubstituteAll.get()).isTrue()
-        assertThat(productViewModel4.isChecked.get()).isTrue()
+        assertThat(substituableProductViewModel4.isChecked.get()).isTrue()
 
         //when
-        productViewModel4.onProductClick()
+        substituableProductViewModel4.onProductClick()
 
         //then
         assertThat(substitutionHeader.isSubstituteAll.get()).isFalse()
@@ -593,8 +593,8 @@ class SubstitutionViewModelTest {
                 shoppingCart = shoppingCart,
                 productCategoryRepository = productCategoryRepository,
                 locale = locale)
-        (viewModel.productsViewModel[4] as ProductViewModel).onProductClick()
-        (viewModel.productsViewModel[3] as ProductViewModel).onProductClick()
+        (viewModel.productsViewModel[4] as SubstituableProductViewModel).onProductClick()
+        (viewModel.productsViewModel[3] as SubstituableProductViewModel).onProductClick()
 
         val expected = listOf(product1.ean13 to true, product2.ean13 to false, product3.ean13 to false, product4.ean13 to true)
 

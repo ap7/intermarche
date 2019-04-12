@@ -31,7 +31,7 @@ import java.util.Currency
 import java.util.Locale
 import javax.inject.Inject
 
-class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
+class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity, false) {
     @Inject override lateinit var viewModel: CheckoutViewModel
 
     companion object {

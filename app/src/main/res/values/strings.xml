@@ -24,6 +24,7 @@
     <string name="search">Rechercher</string>
     <string name="validate">Valider</string>
     <string name="yes">Oui</string>
+    <string name="app_version">Version %s</string>
 
     <string name="error_ws">Une erreur est survenue</string>
 
@@ -265,6 +266,9 @@
     <string name="order_info">Mes infos commande</string>
     <string name="see_more_order_details">Voir le détail</string>
     <string name="recap_benefits_titles">Vous avez cumulé</string>
+
+    <string name="message_inactivity_tunel_popup">Un temps trop long s\'est écoulé depuis la validation de votre panier. Votre panier est susceptible d\'avoir changé et/ou votre créneau n\'est peut être plus disponible. Vous allez redirigé vers votre panier.</string>
+    <string name="title_inactivity_tunel_popup">Temps de tunnel trop long</string>
     <!-- Home -->
     <string name="home_hello_title">Bonjour %s</string>
     <string name="home_action_search">Rechercher</string>
@@ -674,7 +678,6 @@
     <!-- Splash -->
     <string name="splash_dialog_update_ok">Ouvrir</string>
     <string name="splash_dialog_update_later">Plus tard</string>
-    <string name="splash_app_version">Version %s</string>
 
     <!-- Store -->
     <string name="store_access_mode_drive">Drive</string>
@@ -770,6 +773,7 @@
     <string name="shopping_cart_authentication_store_changed_title">@string/information</string>
     <string name="shopping_cart_cancel_deletion_action">@string/cancel</string>
     <string name="shopping_cart_cancel_deletion_message">Le produit a été supprimé de votre Panier</string>
+    <string name="shopping_cart_cancel_deletion_message_list">Les produits ont été supprimé de votre Panier</string>
     <string name="shopping_cart_cumbersome_products_deleted">Vos produits volumineux ont été retirés. Nous vous invitons à vérifier votre panier.</string>
     <string name="shopping_cart_deeplink_title">Panier</string>
     <string name="shopping_cart_dialog_empty_title">@string/shopping_cart_menu_empty</string>
@@ -931,11 +935,14 @@
 
     <string name="account_help_title">Aide et contact</string>
     <string name="account_help_need_help">Besoin d\'aide ou de conseils\u00a0?</string>
-    <string name="account_help_contact_us">Écrivez-nous ou contactez-nous par téléphone (du lundi au samedi, de 8h à 21h).</string>
+    <string name="account_help_contact_us">Écrivez-nous ou contactez-nous par téléphone\n(du lundi au samedi, de 8h à 21h)</string>
     <string name="account_help_call">Appeler</string>
     <string name="account_help_write">Écrire</string>
     <string name="account_help_call_back">Retour</string>
     <string name="account_help_call_phone_number">0810610630</string>
+    <string name="account_help_call_us">Nous appeler</string>
+    <string name="account_help_message_us">Nous écrire</string>
+    <string name="account_sav_choose_theme">Choisissez une thématique</string>
 
     <string name="account_credentials_title">Changer mes identifiants</string>
     <string name="account_credentials_modify_email">Modifier mon email</string>
@@ -1040,28 +1047,20 @@
 
     <!-- Onboarding -->
     <string name="onboarding_cta_next">Lire la suite</string>
-    <string name="onboarding_cta_skip">Passer le tutoriel</string>
-    <string name="onboarding_cta_done">J\'ai compris, c\'est parti !</string>
+    <string name="onboarding_cta_skip">Passer </string>
+    <string name="onboarding_cta_done">c\'est parti !</string>
 
-    <string name="onboarding_step2_toolbar_title">Bienvenue dans la version bêta</string>
-    <string name="onboarding_step2_title">Faites vos courses et laissez-vous guider !</string>
-    <string name="onboarding_step2_text"><![CDATA[<br/>
-        <b>1.</b> Utilisez l\'appli comme vous en avez l\'habitude,<br/>
-        <b>2.</b> Répondez simplement aux questions qui vous seront posées,<br/>
-        <b>3.</b> Et poursuivez votre visite.<br/>
-    ]]></string>
+    <string name="onboarding_step1_toolbar_title">Bienvenue dans la version bêta</string>
+    <string name="onboarding_step1_title">Bienvenue chez Intermarché</string>
+    <string name="onboarding_step1_text">Courses en magasin, Drive, Livraison à domicile… Découvrez le magasin le plus proche de chez vous qui correspond à votre façon de faire les courses.</string>
 
     <string name="onboarding_step3_toolbar_title">Votre avis compte ! </string>
-    <string name="onboarding_step3_title">Vous avez un commentaire à nous faire ?</string>
-    <string name="onboarding_step3_text"><![CDATA[
-        Un problème, un avis, une bonne surprise… Vous pouvez à tout moment nous envoyer vos remarques.<br/><br/>
-        <b>1.</b> Faites une capture de l’écran concerné,<br/>
-        <b>2.</b> Utilisez le bouton situé en bas à droite,<br/>
-        <b>3.</b> Remplissez le formulaire et joignez votre capture.]]></string>
+    <string name="onboarding_step3_title">Votre fidélité connectée</string>
+    <string name="onboarding_step3_text">Profitez d’offres personnalisées et cumulez des avantages en euros à chaque achat. Vous verrez, on y prend goût très vite. </string>
 
-    <string name="onboarding_step4_toolbar_title">Comment faire une capture d\’écran ?</string>
-    <string name="onboarding_step4_title">Utilisez la fonction de votre téléphone</string>
-    <string name="onboarding_step4_text"><![CDATA[En général, il vous suffit d\’appuyer simultanément : <br/>sur le bouton Marche/Arrêt et sur Volume moins ou le bouton principal.]]></string>
+    <string name="onboarding_step2_toolbar_title">Comment faire une capture d\’écran ?</string>
+    <string name="onboarding_step2_title">Vos prospectus en ligne</string>
+    <string name="onboarding_step2_text">Consultez les prospectus de votre magasin pour profiter des offres et promotions du moment lors de vos courses en ligne ou en magasin.</string>
 
 
     <string name="account_address_zipcode_not_found">Ce code postal n\'existe pas, veuillez vérifier votre saisie.</string>
@@ -1267,6 +1266,7 @@
     <string name="dialog_delete_comment_message">Êtes-vous sûr de vouloir supprimer votre commentaire ? </string>
     <string name="dialog_delete_comment_title">Confirmer la suppression</string>
     <string name="go_to_rayon">Voir le rayon</string>
+    <string name="delete_all">Tout supprimer</string>
 
     <!--email-activation-->
     <string name="email_activation_activity_lablel_step_1">Félicitation !</string>

@@ -62,6 +62,7 @@ import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
+import com.intermarche.moninter.domain.sav.SavRepository
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
@@ -93,6 +94,7 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.voucher.UserVouchersViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.voucher.VoucherDetailsViewModelFactory
 import com.intermarche.moninter.ui.account.management.AccountOrdersViewModelFactory
+import com.intermarche.moninter.ui.account.management.AccountSavThemesViewModelFactory
 import com.intermarche.moninter.ui.account.management.AccountViewModel
 import com.intermarche.moninter.ui.account.management.ItmConnectProvider
 import com.intermarche.moninter.ui.account.management.address.EditBillingAddressViewModelAssets
@@ -100,7 +102,7 @@ import com.intermarche.moninter.ui.account.management.address.EditShippingAddres
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsViewModelFactory
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsViewModelFactory
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneViewModelFactory
-import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
+ import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationViewModel
 import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictViewModelFactory
 import com.intermarche.moninter.ui.checkout.payment.PaymentViewModelFactory
@@ -326,6 +328,10 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
+    @Singleton
+    fun provideAccountSavThemesViewModelFactory(savRepository: SavRepository): AccountSavThemesViewModelFactory = AccountSavThemesViewModelFactory(savRepository)
+
+    @Provides
     fun provideSignInService(onlinePreferences: OnlinePreferences,
                              gson: Gson,
                              signInApi: SignInApi,
@@ -404,10 +410,12 @@ class AppModule(private val application: Application) {
     @Provides
     fun provideSplashViewModel(appVersionManager: AppVersionManager,
                                localStoreRepository: UserLocalStoreRepository,
-                               userSession: UserSession): SplashViewModel {
+                               userSession: UserSession,
+                               userProfile: UserProfile): SplashViewModel {
         return SplashViewModel(userLocalStoreRepository = localStoreRepository,
                                userSession = userSession,
-                               appVersionManager = appVersionManager)
+                               appVersionManager = appVersionManager,
+                               userProfile = userProfile )
     }
 
     @Provides

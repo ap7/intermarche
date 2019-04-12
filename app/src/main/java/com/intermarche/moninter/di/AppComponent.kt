@@ -21,6 +21,7 @@ import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.ui.account.management.AccountInfoActivity
 import com.intermarche.moninter.ui.account.management.AccountNotConnectedFragment
 import com.intermarche.moninter.ui.account.management.AccountOrdersActivity
+import com.intermarche.moninter.ui.account.management.AccountSavThemesActivity
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressActivity
@@ -34,6 +35,7 @@ import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsM
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
 import com.intermarche.moninter.ui.account.management.preferences.PreferencesActivity
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneDialogFragment
+import com.intermarche.moninter.ui.account.order.OrdersListActivity
 import com.intermarche.moninter.ui.account.signup.SignUpSuccessActivity
 import com.intermarche.moninter.ui.cart.view.CartItemCommentActivity
 import com.intermarche.moninter.ui.cart.view.ProductReplacementActivity
@@ -91,6 +93,7 @@ interface AppComponent {
     fun inject(activity: AccountActivity)
     fun inject(activity: AccountNotConnectedFragment)
     fun inject(activity: AccountDeletionActivity)
+    fun inject(activity: AccountSavThemesActivity)
     fun inject(activity: AccountHelpActivity)
     fun inject(activity: AccountInfoActivity)
     fun inject(activity: AccountOrdersActivity)
@@ -152,4 +155,5 @@ interface AppComponent {
     fun inject(activity: EmailActivationActivity)
     fun inject (fragment: TimeSlotsFragment)
     fun inject(appInitializer: MonInterApplication.AppInitializer)
+    fun inject(activity: OrdersListActivity)
 }

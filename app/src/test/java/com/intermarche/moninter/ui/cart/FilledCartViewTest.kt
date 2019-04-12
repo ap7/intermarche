@@ -10,6 +10,7 @@ import com.intermarche.moninter.ui.cart.view.processList
 import com.intermarche.moninter.ui.product.Data
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.utils.mock
+import com.intermarche.moninter.utils.toJavaArrayList
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -56,16 +57,16 @@ class FilledCartViewTest {
         val universes = listOf(ProductCategory(100, "nom1", "", 1, false),
                                ProductCategory(101, "nom2", "", 1, false),
                                ProductCategory(102, "nom3", "", 1, false))
-        val expectedItems = listOf(Header(id = "nom1", text = "nom1 (2)", productCategory = universes[0]),
+        val expectedItems = listOf(Header(id = "nom1", text = "nom1 (2)", productCategory = universes[0], isAvailable = true, actionLabel = "Voir le rayon"),
                                    item3,
                                    item7,
-                                   Header(id = "nom2", text = "nom2 (1)", productCategory = universes[1]),
+                                   Header(id = "nom2", text = "nom2 (1)", productCategory = universes[1], isAvailable = true, actionLabel = "Voir le rayon"),
                                    item8,
-                                   Header(id = "nom3", text = "nom3 (3)", productCategory = universes[2]),
+                                   Header(id = "nom3", text = "nom3 (3)", productCategory = universes[2], isAvailable = true, actionLabel = "Voir le rayon"),
                                    item1,
                                    item4,
                                    item6,
-                                   Header(id = "x-unavailable_products", text = "Produits indisponibles (2)", productCategory = null),
+                                   Header(id = "x-unavailable_products", text = "Produits indisponibles (2)", productCategory = null, isAvailable = false, actionLabel = "Tout supprimer"),
                                    item2,
                                    item5)
         // When
@@ -101,22 +102,22 @@ class FilledCartViewTest {
                 // =========!!! Universe 100 is missing !!! ==========
                 ProductCategory(101, "nom2", "", 12, false),
                 ProductCategory(102, "nom3", "", 1, false))
-        val expectedItems = listOf(Header(id = "nom2", text = "nom2 (1)", productCategory = universes[0]),
+        val expectedItems = listOf(Header(id = "nom2", text = "nom2 (1)", productCategory = universes[0], isAvailable = true, actionLabel = "Voir le rayon"),
                                    item8,
-                                   Header(id = "nom3", text = "nom3 (3)", productCategory = universes[1]),
+                                   Header(id = "nom3", text = "nom3 (3)", productCategory = universes[1], isAvailable = true, actionLabel = "Voir le rayon"),
                                    item1,
                                    item4,
                                    item6,
-                                   Header(id = "Autres", text = "Autres (2)", productCategory = null),
+                                   Header(id = "Autres", text = "Autres (2)", productCategory = null, isAvailable = true, actionLabel = ""),
                                    item3,
                                    item7,
-                                   Header(id = "x-unavailable_products", text = "Produits indisponibles (2)", productCategory = null),
+                                   Header(id = "x-unavailable_products", text = "Produits indisponibles (2)", productCategory = null, isAvailable = false, actionLabel = "Tout supprimer"),
                                    item2,
                                    item5)
         // When
         val processedItems = processList(cart, universes, context, null, null)
         // Then
-        Truth.assertThat(processedItems).isEqualTo(expectedItems)
+        Truth.assertThat(processedItems.toTypedArray() contentEquals expectedItems.toTypedArray()).isEqualTo(true)
     }
 
     @Test

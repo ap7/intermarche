@@ -80,6 +80,11 @@
             android:parentActivityName=".ui.account.management.AccountActivity"
             android:theme="@style/AppTheme.NavigableActivity"/>
         <activity
+            android:name=".ui.account.management.AccountSavThemesActivity"
+            android:label="@string/account_help_message_us"
+            android:parentActivityName=".ui.account.management.AccountActivity"
+            android:theme="@style/AppTheme.NavigableActivity"/>
+        <activity
             android:name=".ui.account.management.AccountCredentialsActivity"
             android:label="@string/account_credentials_title"
             android:parentActivityName=".ui.account.management.AccountInfoActivity"
@@ -335,6 +340,11 @@
             android:name=".ui.cart.view.CartItemCommentActivity"
             android:label="@string/comment_activity"
             android:windowSoftInputMode="adjustResize"/>
+        <activity
+            android:name=".ui.account.order.OrdersListActivity"
+            android:label="@string/account_title"
+            android:launchMode="singleTask"
+            android:theme="@style/AppTheme.NavigableActivity"/>
     </application>
 
 </manifest>

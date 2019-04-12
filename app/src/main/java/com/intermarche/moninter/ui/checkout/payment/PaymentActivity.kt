@@ -189,9 +189,9 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
         if(throwable is CheckoutConflictFoundException)
         {
             dialog = showAlertDialog {
-                setTitle(R.string.checkout_conflict_dialog_no_stock_title)
-                setMessage(R.string.checkout_conflict_dialog_no_stock_info)
-                setPositiveButton(R.string.checkout_conflict_dialog_no_stock_action_continue) { dialog, _ ->
+                setTitle(R.string.checkout_conflict_dialog_tunel2_title)
+                setMessage(R.string.checkout_conflict_dialog_tunel2_msg)
+                setPositiveButton(R.string.checkout_conflict_dialog_tunel2_cta) { dialog, _ ->
                     dialog.dismiss()
                     leaveFlow(LEAVE_FLOW_RESULT_CODE)
                 }

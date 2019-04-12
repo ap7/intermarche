@@ -863,6 +863,9 @@
     <string name="checkout_conflict_dialog_no_stock_info">Des produits ne sont pas disponibles et seront retirés de votre commande si vous ne les remplacez pas.</string>
     <string name="checkout_conflict_dialog_no_stock_action_continue">Continuer</string>
     <string name="checkout_conflict_dialog_no_stock_action_cancel">Remplacer</string>
+    <string name="checkout_conflict_dialog_tunel2_title">Petit changement dans votre panier</string>
+    <string name="checkout_conflict_dialog_tunel2_msg">Certains produits de votre panier ne sont plus disponibles ou leur prix a changé. Veuillez vérifier votre panier pour passer commande.</string>
+    <string name="checkout_conflict_dialog_tunel2_cta">Vérifier mon panier</string>
 
 
     <!-- Account -->

@@ -296,7 +296,8 @@ class AppModule(private val application: Application) {
                              getUserVouchersInteractor: GetUserVouchersInteractor,
                              userSession: UserSession,
                              syncAccountInteractor: SyncAccountInteractor,
-                             androidResources: AndroidResources): HomeViewModel {
+                             androidResources: AndroidResources,
+                             userLocalStoreRepo: UserLocalStoreRepository): HomeViewModel {
         return HomeViewModel(shoppingCart = shoppingCart,
                              userProfile = userProfile,
                              storesManager = storesManager,
@@ -309,7 +310,8 @@ class AppModule(private val application: Application) {
                              userSession = userSession,
                              getUserVoucherInteractor = getUserVouchersInteractor,
                              syncAccountInteractor = syncAccountInteractor,
-                             androidResources = androidResources)
+                             androidResources = androidResources,
+                             userLocalStoreRepository = userLocalStoreRepo)
     }
 
     @Provides
@@ -472,8 +474,9 @@ class AppModule(private val application: Application) {
     @Provides
     fun provideAccountOrdersViewModelFactory(resources: AndroidResources, context: Context,
                                              ordersPlacedRepository: OrdersPlacedRepository,
-                                             userProfile: UserProfile) =
-            AccountOrdersViewModelFactory(resources, context, userProfile, ordersPlacedRepository)
+                                             userProfile: UserProfile,
+                                             userLocalStoreRepository: UserLocalStoreRepository) =
+            AccountOrdersViewModelFactory(resources, context, userProfile, ordersPlacedRepository, userLocalStoreRepository)
 
 
     @Provides

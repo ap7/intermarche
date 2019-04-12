@@ -19,6 +19,7 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.order.isActive
+import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
@@ -37,12 +38,12 @@ import java.util.Currency
 import java.util.Locale
 
 
-class AccountOrdersViewModelFactory(val resources: AndroidResources, val context: Context, val userProfile: UserProfile, private val ordersPlacedRepository: OrdersPlacedRepository) {
-    fun supply(isSav: Boolean = false) = if (!isSav) AccountOrdersViewModel(resources, context, userProfile, ordersPlacedRepository) else SavOrdersViewModel(resources, context, userProfile, ordersPlacedRepository)
+class AccountOrdersViewModelFactory(val resources: AndroidResources, val context: Context, val userProfile: UserProfile, private val ordersPlacedRepository: OrdersPlacedRepository, private val userLocalStoreRepository: UserLocalStoreRepository) {
+    fun supply(isSav: Boolean = false) = if (!isSav) AccountOrdersViewModel(resources, context, userProfile, ordersPlacedRepository, userLocalStoreRepository) else SavOrdersViewModel(resources, context, userProfile, ordersPlacedRepository)
 
 }
 
-open class AccountOrdersViewModel(val resources: AndroidResources, context: Context, val userProfile: UserProfile, private val ordersPlacedRepository: OrdersPlacedRepository) : ViewModel(), LifecycleObserver {
+open class AccountOrdersViewModel(val resources: AndroidResources, context: Context, val userProfile: UserProfile, private val ordersPlacedRepository: OrdersPlacedRepository, private val userLocalStoreRepository: UserLocalStoreRepository) : ViewModel(), LifecycleObserver {
 
     //================================================
     // Listener
@@ -79,7 +80,8 @@ open class AccountOrdersViewModel(val resources: AndroidResources, context: Cont
                                                     withProductDetails = true,
                                                     withStoreDetails = true,
                                                     withBillingAddress = false,
-                                                    resultCount = 999)
+                                                    resultCount = 999,
+                                                    storeId = userLocalStoreRepository.getLocalStore()?.id ?: "")
                         .subscribeOn(ItmSchedulers.io())
                         .doOnSubscribe { isLoading.set(true) }
                         .doFinally { isLoading.set(false) }

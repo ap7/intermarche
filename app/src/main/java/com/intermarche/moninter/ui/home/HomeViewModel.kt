@@ -23,6 +23,7 @@ import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.StoreStatusException
+import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.store.user.toStoreOrException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -41,7 +42,6 @@ import com.intermarche.moninter.utils.Optional
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
-import io.reactivex.internal.operators.observable.ObservableAll
 import io.reactivex.subjects.BehaviorSubject
 import io.reactivex.subjects.PublishSubject
 import org.threeten.bp.ZonedDateTime
@@ -58,7 +58,8 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
                     private val getUserVoucherInteractor: GetUserVouchersInteractor,
                     private val userSession: UserSession,
                     private val syncAccountInteractor: SyncAccountInteractor,
-                    private val androidResources: AndroidResources) {
+                    private val androidResources: AndroidResources,
+                    private val userLocalStoreRepository: UserLocalStoreRepository) {
 
     private val prospectusesRetry = PublishSubject.create<Unit>()
     private val nextSlotsRetry = PublishSubject.create<Unit>()
@@ -105,7 +106,8 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
                                                    withOnGoing = true,
                                                    withProductDetails = true,
                                                    withStoreDetails = true,
-                                                   resultCount = 10)
+                                                   resultCount = 10,
+                                                   storeId = userLocalStoreRepository.getLocalStore()?.id ?: "")
                         .subscribeOn(ItmSchedulers.io())
                         .flatMap { orderList ->
                             orderList.nearestPickupTimeOrder()?.let { order ->
@@ -160,12 +162,12 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
                 .switchMap { (storeStatus, retry) ->
                     when (storeStatus) {
                         is StorePresent ->
-                            if(storeStatus.store.eCommerceIsAvailable()) {
+                            if (storeStatus.store.eCommerceIsAvailable()) {
                                 shopAnimationsRepository.getHomeShopAnimations(storeStatus.toStoreOrException().id, retry)
                                         .subscribeOn(ItmSchedulers.io())
                                         .toObservable()
                                         .onErrorReturn { emptyList() }
-                            }else{
+                            } else {
                                 Observable.just(emptyList())
                             }
                         else -> Observable.just(emptyList())

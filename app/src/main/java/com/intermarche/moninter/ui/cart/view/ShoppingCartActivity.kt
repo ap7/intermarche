@@ -444,18 +444,6 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                 showBusinessExceptionDialog(message)
             }
             is CheckoutConflictFoundException -> {
-
-                /* dialog = showAlertDialog {
-                     setTitle(R.string.checkout_conflict_dialog_no_stock_title)
-                     setMessage(R.string.checkout_conflict_dialog_no_stock_info)
-                     setPositiveButton(R.string.checkout_conflict_dialog_no_stock_action_continue) { dialog, _ ->
-                         dialog.dismiss()
-                         throwable.synchronizedItems.items.filter { it.product.stock < 1 && it.quantityIncrementCount > 0 }
-                                 .forEach { viewModel.deleteFromShoppingCart(it.product) }
-                         validateCart()
-                     }
-                     setNegativeButton(R.string.checkout_conflict_dialog_no_stock_action_cancel) { dialog, _ -> dialog.dismiss() }
-                 }*/
                 goTo(CheckoutConflictActivity.createIntent(this@ShoppingCartActivity, throwable.synchronizedItems), COMPLETE_CONFLICT_DELETION_CODE)
             }
 

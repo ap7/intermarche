@@ -14,7 +14,7 @@ sealed class SynchronizedItems {
     @Parcelize
     data class FilledSynchronizedItems(
             val lastSynchronizedDateTime: ZonedDateTime,
-            val items: List<Item>,
+            val items: ArrayList<Item>,
             val totalLoyaltyCardBenefit: Double?,
             val totalDiscount: Double?,
             val acceptsSubstitution: Boolean,

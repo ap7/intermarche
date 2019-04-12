@@ -27,7 +27,7 @@
         <Space
             android:id="@+id/origin_price_space"
             android:layout_width="@dimen/value_24dp"
-            android:layout_height="7dp"
+            android:layout_height="@dimen/value_8dp"
             app:layout_constraintStart_toStartOf="@id/cart_item_total_price"
             app:layout_constraintTop_toTopOf="@id/cart_item_total_price"/>
 

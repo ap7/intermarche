@@ -13,6 +13,7 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronized
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.computePrice
+import com.intermarche.moninter.utils.toJavaArrayList
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 
@@ -48,12 +49,12 @@ internal fun ZonedDateTime.toJson(): String = format(DateTimeFormatter.ISO_OFFSE
 // SynchronizedItems
 internal fun ShoppingCartSynchronizeResponseJson.ShoppingCartJson.toSynchronizedItems() = SynchronizedItems.FilledSynchronizedItems(
         lastSynchronizedDateTime = lastSynchronizedDate,
-        items = products.map { it.toItem() },
+        items = products.map { it.toItem() }.toJavaArrayList(),
         totalLoyaltyCardBenefit = if (valorization?.totalLoyaltyCardBenefitStatus == VALORIZATION_STATUS_SUCCESS) valorization.totalLoyaltyCardBenefit else null,
         totalDiscount = if (valorization?.totalDiscountStatus == VALORIZATION_STATUS_SUCCESS) valorization.totalDiscount else null,
         acceptsSubstitution = acceptsSubstitution ?: true,
         amount = totalPrice ?: 0.0,
-        invalid = metaData?.invalid?.toCheckoutConflicts() ?: CheckoutConflicts(emptyList(), emptyList(), emptyList()),
+        invalid = metaData?.invalid?.toCheckoutConflicts() ?: CheckoutConflicts(ArrayList(), ArrayList(),ArrayList()),
         animations = animations?.map { it.toShopAnimation() },
         collectors = valorization?.collectors?.map {
             it.toCollector()
@@ -77,8 +78,8 @@ private fun CollectorJson.toCollector(): Collector {
 }
 
 
-private fun CheckoutConflictsJson.toCheckoutConflicts(): CheckoutConflicts = CheckoutConflicts(invalidAdvantagesProducts = invalidAdvantagesProducts,
-                                                                                               unavailableProducts = unavailableProducts,
-                                                                                               noStockProducts = noStockProducts)
+private fun CheckoutConflictsJson.toCheckoutConflicts(): CheckoutConflicts = CheckoutConflicts(invalidAdvantagesProducts = invalidAdvantagesProducts.toJavaArrayList(),
+                                                                                               unavailableProducts = unavailableProducts.toJavaArrayList(),
+                                                                                               noStockProducts = noStockProducts.toJavaArrayList())
 
 private const val VALORIZATION_STATUS_SUCCESS = "SUCCESS"

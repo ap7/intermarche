@@ -8,6 +8,12 @@ import android.view.Menu
 import androidx.appcompat.app.AlertDialog
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.analytics.TagError.ERROR_CHECKOUT_MIN_CART
+import com.intermarche.moninter.data.analytics.TagError.ERROR_TIME_SLOTS_REQUEST
+import com.intermarche.moninter.data.analytics.TagError.ERROR_UNKOWN
+import com.intermarche.moninter.data.network.BusinessException
+import com.intermarche.moninter.data.network.CheckoutConflictFoundException
+import com.intermarche.moninter.data.network.UnauthorizedException
 import com.intermarche.moninter.databinding.PaymentActivityBinding
 import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus
@@ -21,6 +27,8 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.AlertDialogHelper
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
+import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
+import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity.Companion
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
@@ -38,6 +46,7 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.rootView
 import io.reactivex.disposables.CompositeDisposable
+import kotlinx.android.synthetic.main.shopping_cart_activity.*
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -167,21 +176,38 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
                             goTo(OrderRecapActivity.createIntent(this))
                         },
                         { throwable ->
-
-                            dialog = showAlertDialog {
-                                setTitle(R.string.checkout_conflict_dialog_no_stock_title)
-                                setMessage(R.string.checkout_conflict_dialog_no_stock_info)
-                                setPositiveButton(R.string.checkout_conflict_dialog_no_stock_action_continue) { dialog, _ ->
-                                    dialog.dismiss()
-                                    leaveFlow(LEAVE_FLOW_RESULT_CODE)
-                                }
-                                setNegativeButton(R.string.checkout_conflict_dialog_no_stock_action_cancel) { dialog, _ -> dialog.dismiss() }
-                            }
-
+                            handleError(throwable)
                         }
                 )
         tagManager.sendPlaceOrder()
     }
+
+
+
+    private fun handleError(throwable: Throwable) {
+
+        if(throwable is CheckoutConflictFoundException)
+        {
+            dialog = showAlertDialog {
+                setTitle(R.string.checkout_conflict_dialog_no_stock_title)
+                setMessage(R.string.checkout_conflict_dialog_no_stock_info)
+                setPositiveButton(R.string.checkout_conflict_dialog_no_stock_action_continue) { dialog, _ ->
+                    dialog.dismiss()
+                    leaveFlow(LEAVE_FLOW_RESULT_CODE)
+                }
+                setNegativeButton(R.string.checkout_conflict_dialog_no_stock_action_cancel) { dialog, _ -> dialog.dismiss() }
+            }
+        }
+        else
+        {
+            val message = throwable.toCommonErrorStringRes()
+            displaySnackbar(view = rootView.findViewById(R.id.payment_snackbar_container),
+                            messageResId = message,
+                            duration = Snackbar.LENGTH_SHORT)
+        }
+
+    }
+
 
     private fun placeOrderWithPayment() {
         disposables += viewModel.observePlacingOrderWithPayment()
@@ -194,10 +220,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
                             goTo(PaymentWebViewActivity.createIntent(this, viewModel.orderPaymentRedirection!!.url, viewModel.useCashback, viewModel.orderPaymentRedirection!!.cartItemsSnap, viewModel.orderPaymentRedirection!!.cartId), ONLINE_PAYMENT_REQUEST_CODE)
                         },
                         { throwable ->
-                            val message = throwable.toCommonErrorStringRes()
-                            displaySnackbar(view = rootView.findViewById(R.id.payment_snackbar_container),
-                                            messageResId = message,
-                                            duration = Snackbar.LENGTH_SHORT)
+                            handleError(throwable)
                         }
                 )
         tagManager.sendPlaceOrderWithPayment()

@@ -14,6 +14,8 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.cart.view.ProductReplacementActivity
+import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
+import com.intermarche.moninter.ui.checkout.UiCartFooter
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
 import com.intermarche.moninter.ui.shared.views.FooterCartView
@@ -80,15 +82,18 @@ class CheckoutConflictActivity : BaseActivity(R.layout.checkout_conflict_activit
                              showQuantitypicker = { item -> showQuantityPicker(item) },
                              replaceItem = { product -> replaceProduct(product) })
         }
-        this.lifecycle.addObserver(viewModel)
         bindings.model = viewModel
-
+        viewModel.setData()
     }
 
     private fun onNextButtonClick() {
         viewModel.deleteNoStock()
     }
 
+    override fun onResume() {
+        super.onResume()
+        viewModel.setData()
+    }
 
     private fun finishActivity() {
         setResult(Activity.RESULT_OK, Intent())

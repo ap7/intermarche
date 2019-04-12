@@ -5,6 +5,7 @@ import android.view.View
 import androidx.databinding.ObservableArrayList
 import androidx.lifecycle.Lifecycle.Event.ON_RESUME
 import androidx.lifecycle.LifecycleObserver
+import androidx.lifecycle.LiveData
 import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ViewModel
 import androidx.recyclerview.widget.DividerItemDecoration
@@ -35,6 +36,7 @@ import com.intermarche.moninter.ui.shared.views.benefit.toUiBenefit
 import com.intermarche.moninter.ui.shared.views.product.chooseImportantPictoAsViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.isNullOrEmpty
+import com.jakewharton.rxrelay2.BehaviorRelay
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
@@ -53,13 +55,12 @@ class CheckoutConflictViewModel(shoppingCart: ShoppingCart,
 
     var itemsToDelete = mutableListOf<Item>()
     var deleteNoStock = false
-
     val compositeDisposable: CompositeDisposable = CompositeDisposable()
 
-    @OnLifecycleEvent(ON_RESUME)
     fun setData() {
         compositeDisposable += shoppingCart.observeItems()
                 .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
                 .subscribe(::onSuccess, ::handleError)
 
     }
@@ -69,6 +70,7 @@ class CheckoutConflictViewModel(shoppingCart: ShoppingCart,
         super.onCleared()
     }
 
+    var productToRemove: Product? = null
     /* *****************************************************
      * views
      * *****************************************************/
@@ -78,9 +80,18 @@ class CheckoutConflictViewModel(shoppingCart: ShoppingCart,
     fun getDecorations(context: Context) = listOf(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
 
     private fun onSuccess(products: Collection<Item>) {
+
         if (deleteNoStock) {
             finishActivity.invoke()
         } else {
+
+            filledSynchronizedItems.invalid.noStockProducts.remove(productToRemove?.ean13)
+            val itemToremove = filledSynchronizedItems.items.firstOrNull {
+                it.product.ean13 == productToRemove?.ean13
+            }
+            if (itemToremove != null) {
+                filledSynchronizedItems.items.remove(itemToremove)
+            }
             val invalid = filledSynchronizedItems.invalid
             val items = filledSynchronizedItems.items
 
@@ -122,7 +133,10 @@ class CheckoutConflictViewModel(shoppingCart: ShoppingCart,
                                                  locale = locale,
                                                  currency = currency,
                                                  resources = resources,
-                                                 replaceItem = replaceItem,
+                                                 replaceItem = {
+                                                     productToRemove = it
+                                                     replaceItem.invoke(it)
+                                                 },
                                                  isAvailable = false,
                                                  showQuantitypicker = {
 
@@ -134,10 +148,10 @@ class CheckoutConflictViewModel(shoppingCart: ShoppingCart,
 
             val shoppingCartSummary = ShoppingCartSummary(filledSynchronizedItems.amount, shoppingCart.countUnique)
             val uiCartFooter: UiCartFooter = shoppingCartSummary.toUiShoppingCartSummary(resources, locale)
+
             footerCartView.update(uiCartFooter.priceLabel, uiCartFooter.itemCountLabel)
         }
     }
-
 
     private fun handleError(t: Throwable) {
         Timber.e(t)

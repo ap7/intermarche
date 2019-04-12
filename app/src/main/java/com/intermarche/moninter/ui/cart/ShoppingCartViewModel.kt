@@ -96,10 +96,6 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
         shoppingCart.delete(product)
     }
 
-//    fun addOrUpdateToShoppingCart(product: Product, quantity: Int) {
-//        shoppingCart.addOrUpdate(product, quantity)
-//    }
-
     fun clearShoppingCart() {
         shoppingCart.clear()
     }

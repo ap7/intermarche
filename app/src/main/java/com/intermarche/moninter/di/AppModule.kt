@@ -633,7 +633,6 @@ class AppModule(private val application: Application) {
         return EmailActivationViewModel(emailActivationService)
     }
 
-
     @Provides
     @Singleton
     fun provideCheckoutConflictViewModelFactory(shoppingCart: ShoppingCart, resources: AndroidResources, locale: Locale): CheckoutConflictViewModelFactory {

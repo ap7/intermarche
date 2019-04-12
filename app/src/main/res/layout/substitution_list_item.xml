@@ -9,7 +9,7 @@
 
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.substitution.ProductViewModel"/>
+            type="com.intermarche.moninter.ui.substitution.SubstituableProductViewModel"/>
 
     </data>
 

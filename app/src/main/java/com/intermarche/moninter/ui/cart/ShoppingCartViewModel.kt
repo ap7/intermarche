@@ -107,6 +107,10 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
         return null
     }
 
+    fun deleteFromShoppingCart(product: Product) {
+        shoppingCart.delete(product)
+    }
+
     fun clearShoppingCart() {
         shoppingCart.clear()
     }

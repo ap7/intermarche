@@ -104,6 +104,7 @@ import com.intermarche.moninter.ui.account.management.preferences.NotificationsV
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneViewModelFactory
  import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationViewModel
+import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictViewModelFactory
 import com.intermarche.moninter.ui.checkout.payment.PaymentViewModelFactory
 import com.intermarche.moninter.ui.checkout.shipping.DeliveryShippingViewModelFactory
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressViewModelFactory
@@ -640,5 +641,13 @@ class AppModule(private val application: Application) {
         return EmailActivationViewModel(emailActivationService)
     }
 
-
+    @Provides
+    @Singleton
+    fun provideCheckoutConflictViewModelFactory(shoppingCart: ShoppingCart, resources: AndroidResources, locale: Locale): CheckoutConflictViewModelFactory {
+        return CheckoutConflictViewModelFactory(
+                shoppingCart = shoppingCart,
+                resources = resources,
+                locale = locale
+        )
+    }
 }

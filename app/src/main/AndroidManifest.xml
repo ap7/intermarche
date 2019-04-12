@@ -21,12 +21,12 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         tools:replace="android:label">
-
         <uses-library
             android:name="org.apache.http.legacy"
             android:required="false"/>
 
         <activity
+
             android:name=".ui.account.management.AccountActivity"
             android:label="@string/account_title"
             android:launchMode="singleTask"
@@ -45,8 +45,8 @@
             android:name=".ui.account.management.AccountInfoActivity"
             android:label="@string/account_info_title"
             android:parentActivityName=".ui.account.management.AccountActivity"
-            android:theme="@style/AppTheme.NavigableActivity"/>
-        <activity
+            android:theme="@style/AppTheme.NavigableActivity"/><activity
+
             android:name=".ui.account.management.AccountDeletionActivity"
             android:label="@string/account_deletion_title"/>
         <activity
@@ -54,8 +54,8 @@
             android:label="@string/account_profile_title"
             android:parentActivityName=".ui.account.management.AccountInfoActivity"
             android:theme="@style/AppTheme.NavigableActivity"
-            android:windowSoftInputMode="adjustResize"/>
-        <activity
+            android:windowSoftInputMode="adjustResize"/><activity
+
             android:name=".ui.account.management.address.AccountAddressesActivity"
             android:label="@string/account_info_addresses_title"
             android:parentActivityName=".ui.account.management.AccountInfoActivity"
@@ -73,8 +73,8 @@
         <activity
             android:name=".ui.account.management.AccountCompletionActivity"
             android:label="@string/full_form_title"
-            android:parentActivityName=".ui.account.management.address.AccountAddressesActivity"/>
-        <activity
+            android:parentActivityName=".ui.account.management.address.AccountAddressesActivity"/><activity
+
             android:name=".ui.account.management.AccountHelpActivity"
             android:label="@string/account_help_title"
             android:parentActivityName=".ui.account.management.AccountActivity"
@@ -104,8 +104,8 @@
             android:name=".ui.account.loyalty.LoyaltyActivity"
             android:label="@string/loyalty_title"
             android:launchMode="singleTask"
-            android:theme="@style/AppTheme.NavigableActivity"/>
-        <activity
+            android:theme="@style/AppTheme.NavigableActivity"/><activity
+
             android:name=".ui.account.loyalty.LoyaltyAuthenticationActivity"
             android:label="@string/loyalty_title"
             android:launchMode="singleTask"
@@ -141,8 +141,8 @@
         <activity
             android:name=".ui.account.signup.SignUpCredentialsActivity"
             android:label="@string/signup_email_title"
-            android:launchMode="singleTop"/>
-        <activity
+            android:launchMode="singleTop"/><activity
+
             android:name=".ui.account.signup.SignUpSuccessActivity"
             android:label="@string/signup_success_title"/>
         <activity
@@ -195,8 +195,8 @@
             android:name=".ui.favourite.FavouriteActivity"
             android:label="@string/favourite_title"
             android:launchMode="singleTask"
-            android:theme="@style/AppTheme.NavigableActivity"/>
-        <activity
+            android:theme="@style/AppTheme.NavigableActivity"/><activity
+
             android:name=".ui.home.view.HomeActivity"
             android:launchMode="singleTask"
             android:theme="@style/AppTheme.NavigableActivity.Home"/>
@@ -270,23 +270,23 @@
             android:name=".ui.account.loyalty.voucher.DownloadableVouchersActivity"
             android:label="@string/vouchers_activity"
             android:parentActivityName=".ui.account.loyalty.LoyaltyActivity"/>
-
         <activity android:name="com.CritizrSDK.CritizrActivity"/>
-
-        <activity android:name=".ui.account.loyalty.voucher.VoucherDetailsActivity"
-                  android:label="@string/vouchers_activity"
-                  android:parentActivityName=".ui.account.loyalty.voucher.DownloadableVouchersActivity"/>
-
-        <activity android:name=".ui.prospectus.view.ProspectusActivity"
-                  android:parentActivityName=".ui.home.view.HomeActivity"/>
-
-
-        <activity android:name=".system.LinkDispatcherActivity"
-                  android:launchMode="singleInstance"
-                  android:noHistory="true"
-                  android:theme="@style/AppTheme.DeepLink"
+        <activity
+            android:name=".ui.account.loyalty.voucher.VoucherDetailsActivity"
+            android:label="@string/vouchers_activity"
+            android:parentActivityName=".ui.account.loyalty.voucher.DownloadableVouchersActivity"/>
+        <activity
+            android:name=".ui.prospectus.view.ProspectusActivity"
+            android:parentActivityName=".ui.home.view.HomeActivity"/>
+        <activity android:name=".ui.checkout.conflicts.CheckoutConflictActivity"
+                  android:label="@string/checkout_conflict_activity"
+                  android:parentActivityName=".ui.cart.view.ShoppingCartActivity"/>
+        <activity
+            android:name=".system.LinkDispatcherActivity"
+            android:launchMode="singleInstance"
+            android:noHistory="true"
+            android:theme="@style/AppTheme.DeepLink"
                   android:windowSoftInputMode="stateHidden|adjustResize">
-
             <intent-filter android:label="@string/app_entry_deeplink_title">
                 <action android:name="android.intent.action.VIEW"/>
 

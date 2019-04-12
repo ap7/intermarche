@@ -149,14 +149,14 @@ class SubstitutionViewModel(
         isSubstituteAll.set(updatedSubstitutions.all { it.value })
     }
 
-    private fun List<ShoppingCart.Item>.toProductViewModel(): List<ProductViewModel> {
+    private fun List<ShoppingCart.Item>.toProductViewModel(): List<SubstituableProductViewModel> {
         return this.map {
-            ProductViewModel(cartItem = it,
-                             substituteAllFeed = isSubstituteAllLiveSubject,
-                             locale = locale,
-                             currency = currency,
-                             resources = resources,
-                             onCartItemClick = ::onCartItemClick)
+            SubstituableProductViewModel(cartItem = it,
+                                         substituteAllFeed = isSubstituteAllLiveSubject,
+                                         locale = locale,
+                                         currency = currency,
+                                         resources = resources,
+                                         onCartItemClick = ::onCartItemClick)
         }
     }
 
@@ -206,14 +206,14 @@ class SubstitutionHeaderViewModel(val isSubstituteAll: ObservableBoolean,
     fun onSubstitutionClick(checkBox: View) = onSubstituteAllClicked((checkBox as AppCompatCheckBox).isChecked)
 }
 
-class ProductViewModel(private val cartItem: ShoppingCart.Item,
-                       val onCartItemClick: (ShoppingCart.Item, Boolean) -> Unit,
-                       val substituteAllFeed: PublishSubject<Boolean>,
-                       locale: Locale,
-                       currency: Currency,
-                       resources: AndroidResources,
-                       override val layout: Int = R.layout.substitution_list_item,
-                       override val variable: Int = BR.model) : AutobindedViewModel {
+class SubstituableProductViewModel(private val cartItem: ShoppingCart.Item,
+                                   val onCartItemClick: (ShoppingCart.Item, Boolean) -> Unit,
+                                   val substituteAllFeed: PublishSubject<Boolean>,
+                                   locale: Locale,
+                                   currency: Currency,
+                                   resources: AndroidResources,
+                                   override val layout: Int = R.layout.substitution_list_item,
+                                   override val variable: Int = BR.model) : AutobindedViewModel {
 
     init {
         substituteAllFeed.subscribe { isChecked.set(it) }

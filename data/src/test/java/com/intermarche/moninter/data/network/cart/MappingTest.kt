@@ -6,7 +6,10 @@ import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeRespons
 import com.intermarche.moninter.data.network.product.Data
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
+import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
+import com.intermarche.moninter.utils.mock
+import com.intermarche.moninter.utils.toJavaArrayList
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.threeten.bp.ZoneId
@@ -45,12 +48,14 @@ class MappingTest {
     fun should_convert_items_to_json() {
         // Given
         val items = FilledSynchronizedItems(lastSynchronizedDateTime = dateTime,
-                                            items = listOf(cartItem),
+                                            items = listOf(cartItem).toJavaArrayList(),
                                             totalLoyaltyCardBenefit = 1.01,
                                             totalDiscount = 2.02,
                                             acceptsSubstitution = true,
                                             amount = 7.43,
-                                            animations = emptyList())
+                                            animations = emptyList(),
+                                            collectors = emptyList(),
+                                            invalid = mock())
         val expected = LastSynchronizedShoppingCartJson(dateTime, listOf(expectedItem))
         // Then
         Truth.assertThat(items.toJson()).isEqualTo(expected)
@@ -74,7 +79,8 @@ class MappingTest {
                                                                  collectors = emptyList()),
                 acceptsSubstitution = true,
                 totalPrice = 7.43,
-                animations = emptyList())
+                animations = emptyList(),
+                metaData = null)
         val expected = FilledSynchronizedItems(lastSynchronizedDateTime = ZonedDateTime.of(2017,
                                                                                            8,
                                                                                            31,
@@ -83,12 +89,13 @@ class MappingTest {
                                                                                            53,
                                                                                            0,
                                                                                            ZoneId.of("+01:00")),
-                                               items = emptyList(),
+                                               items = ArrayList(),
                                                totalLoyaltyCardBenefit = 1.01,
                                                totalDiscount = 2.02,
                                                acceptsSubstitution = true,
                                                amount = 7.43,
-                                               animations = emptyList())
+                                               animations = emptyList(),
+                                               invalid = CheckoutConflicts(ArrayList(), ArrayList(),ArrayList()))
         // When
         val synchronizedItems = response.toSynchronizedItems()
         // Then
@@ -107,7 +114,8 @@ class MappingTest {
                 valorization = null,
                 acceptsSubstitution = true,
                 totalPrice = 7.43,
-                animations = emptyList())
+                animations = emptyList(),
+                metaData = null)
 
         // When
         val synchronizedItems = response.toSynchronizedItems()
@@ -130,7 +138,8 @@ class MappingTest {
                 valorization = null,
                 acceptsSubstitution = true,
                 totalPrice = 7.19,
-                animations = emptyList())
+                animations = emptyList(),
+                metaData = null)
 
         // When
         val synchronizedItems = response.toSynchronizedItems()
@@ -153,7 +162,8 @@ class MappingTest {
                                                                  , collectors = emptyList()),
                 acceptsSubstitution = true,
                 totalPrice = 7.43,
-                animations = null)
+                animations = null,
+                metaData = null)
         val expected = FilledSynchronizedItems(lastSynchronizedDateTime = ZonedDateTime.of(2017,
                                                                                            8,
                                                                                            31,
@@ -162,12 +172,13 @@ class MappingTest {
                                                                                            53,
                                                                                            0,
                                                                                            ZoneId.of("+01:00")),
-                                               items = emptyList(),
+                                               items = ArrayList(),
                                                totalLoyaltyCardBenefit = null,
                                                totalDiscount = null,
                                                acceptsSubstitution = true,
                                                amount = 7.43,
-                                               animations = null)
+                                               animations = null,
+                                               invalid = CheckoutConflicts(ArrayList(), ArrayList(),ArrayList()))
         // When
         val synchronizedItems = response.toSynchronizedItems()
         // Then

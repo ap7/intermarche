@@ -47,41 +47,7 @@ class CheckoutConflictViewModelTest {
 
     private val product = Data().domain.product
 
-    @Test
-    fun should_update_to_verifies_view() {
-        //Given
 
-        //given
-        val product1 = product.copy(ean13 = "1", isSubstitutable = true, pricePerUnit = 2.20, imageUrl = "url1")
-        val product2 = product.copy(ean13 = "2", isSubstitutable = true, pricePerUnit = 3.66)
-        val product3 = product.copy(ean13 = "3", isSubstitutable = false, pricePerUnit = 2.48)
-
-        val item1 = Item(product = product1,
-                         quantityIncrementCount = 1,
-                         acceptsSubstitution = true,
-                         isSynced = true)
-
-        val item2 = Item(product = product2,
-                         quantityIncrementCount = 1,
-                         acceptsSubstitution = false,
-                         isSynced = true)
-
-        val item3 = Item(product = product3,
-                         quantityIncrementCount = 1,
-                         acceptsSubstitution = false,
-                         isSynced = true)
-
-        givenCart((listOf(item1, item2, item3)))
-
-
-        //When
-        model.setData()
-
-        //Then
-
-        Truth.assertThat(model.views.size == 6).isTrue()
-
-    }
 
     val checkoutConflicts = CheckoutConflicts(invalidAdvantagesProducts = listOf("1").toJavaArrayList(),
                                               unavailableProducts = (listOf("2").toJavaArrayList()),

@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui
 
-import android.content.Intent
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
@@ -22,8 +21,6 @@ import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.tools.featureflipping.Feature
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
-import com.intermarche.moninter.ui.account.sav.SendMessageSavActivity
-import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.inflate
 
 
@@ -56,16 +53,9 @@ abstract class BuildTypeActivity : AppCompatActivity() {
     private fun initializeFeatureToggleSection(debugContainerView: View) {
         var i = 0
         val debugNavigationView = debugContainerView.findViewById<NavigationView>(R.id.debug_drawer_navigation)
-
         while (i < debugNavigationView.menu.size()) {
             val menuItem = debugNavigationView.menu.getItem(i)
-            if (menuItem.groupId == R.id.send_message) {
-                menuItem
-                        .setOnMenuItemClickListener {
-                            goTo(Intent(this, SendMessageSavActivity::class.java))
-                            return@setOnMenuItemClickListener true
-                        }
-            }
+
             if (menuItem.groupId == R.id.feature_flipping_group) {
 
                 // Add a toggle button to each feature menu item

@@ -33,9 +33,5 @@
             android:checkable="true"
             android:title="@string/env_prod"/>
     </group>
-    <group android:id="@+id/send_message">
-        <item
-            android:id="@+id/send"
-            android:title="envoie message sav"/>
-    </group>
+
 </menu>

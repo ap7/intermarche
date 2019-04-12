@@ -10,7 +10,7 @@
     </data>
 
     <LinearLayout
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="@dimen/value_112dp"
         android:layout_margin="@dimen/value_8dp"
         android:background="@drawable/bg_sav_theme_placeholder"

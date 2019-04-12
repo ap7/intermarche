@@ -9,6 +9,8 @@ import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
+import com.intermarche.moninter.utils.mock
+import com.intermarche.moninter.utils.toJavaArrayList
 import org.threeten.bp.ZonedDateTime
 
 class Data {
@@ -25,12 +27,14 @@ class Data {
                                       isSynced = false)
         val cartFilled = SynchronizedItems.FilledSynchronizedItems(
                 lastSynchronizedDateTime = "2017-08-31T15:00:53+01:00".toDate(),
-                items = listOf(item1),
+                items = listOf(item1).toJavaArrayList(),
                 totalLoyaltyCardBenefit = 3.00,
                 totalDiscount = 2.00,
                 acceptsSubstitution = true,
                 amount = 7.43,
-                animations = emptyList()
+                animations = emptyList(),
+                collectors = emptyList(),
+                invalid = mock()
         )
 
 
@@ -49,7 +53,10 @@ class Data {
                                                                                                          collectors = emptyList()),
                     acceptsSubstitution = null,
                     totalPrice = 349.55,
-                    animations = emptyList()
+                    animations = emptyList(),
+                    metaData = null
+
+
             )
         }
 

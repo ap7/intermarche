@@ -2,6 +2,7 @@ package com.intermarche.moninter.di
 
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.system.LinkDispatcherActivity
+import com.intermarche.moninter.ui.account.sav.SendMessageSavActivity
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
@@ -21,7 +22,7 @@ import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.ui.account.management.AccountInfoActivity
 import com.intermarche.moninter.ui.account.management.AccountNotConnectedFragment
 import com.intermarche.moninter.ui.account.management.AccountOrdersActivity
-import com.intermarche.moninter.ui.account.management.AccountSavThemesActivity
+import com.intermarche.moninter.ui.account.sav.AccountSavThemesActivity
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressActivity
@@ -35,7 +36,7 @@ import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsM
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
 import com.intermarche.moninter.ui.account.management.preferences.PreferencesActivity
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneDialogFragment
-import com.intermarche.moninter.ui.account.order.OrdersListActivity
+import com.intermarche.moninter.ui.account.sav.OrdersListSavActivity
 import com.intermarche.moninter.ui.account.signup.SignUpSuccessActivity
 import com.intermarche.moninter.ui.cart.view.CartItemCommentActivity
 import com.intermarche.moninter.ui.cart.view.ProductReplacementActivity
@@ -153,7 +154,8 @@ interface AppComponent {
     fun inject(activity: GalleriesActivity)
     fun inject(activity: CartItemCommentActivity)
     fun inject(activity: EmailActivationActivity)
-    fun inject (fragment: TimeSlotsFragment)
+    fun inject(fragment: TimeSlotsFragment)
+    fun inject(activity: SendMessageSavActivity)
     fun inject(appInitializer: MonInterApplication.AppInitializer)
-    fun inject(activity: OrdersListActivity)
+    fun inject(activity: OrdersListSavActivity)
 }

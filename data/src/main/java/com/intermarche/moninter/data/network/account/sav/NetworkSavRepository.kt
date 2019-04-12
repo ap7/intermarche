@@ -21,7 +21,7 @@ class NetworkSavRepository(val savApi: SavApi, val cache: Cache<Array<SavTheme>>
             Single.just(savThemes.toList())
         } else savApi.getThemesForSav()
                 .map {
-                    it.map { savTheme ->
+                    it.listSavThemeJson.map { savTheme ->
                         savTheme.toSavTheme()
                     }
                 }.doOnSubscribe {

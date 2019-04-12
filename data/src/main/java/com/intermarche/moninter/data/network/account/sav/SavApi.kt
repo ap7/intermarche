@@ -10,10 +10,10 @@ import retrofit2.http.Path
 
 interface SavApi {
 
-    @POST("/contact/v1/client/{clientId}/messages")
+    @POST("/relation-client/v1/client/{clientId}/messages")
     fun sendMessageToSav(@Path("clientId") clientId: String,
                          @Body sendMessageRequestJson: SendMessageRequestJson): Completable
 
     @GET("/relation-client/v1/thematiques")
-    fun getThemesForSav(): Single<List<SavThemeJson>>
+    fun getThemesForSav(): Single<SavThemesListJson>
 }

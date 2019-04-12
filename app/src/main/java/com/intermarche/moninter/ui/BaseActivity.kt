@@ -87,6 +87,14 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         }
     }
 
+    fun setTitleInToolbar(title: String) {
+        super.setTitle(title)
+        supportActionBar?.apply {
+            setTitle(title)
+            setDisplayShowTitleEnabled(true)
+        }
+    }
+
     fun initToolbar() {
         findViewById<Toolbar>(id.toolbar)?.let {
             toolbar = it

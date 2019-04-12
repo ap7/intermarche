@@ -1,12 +1,18 @@
 package com.intermarche.moninter.ui.account.management
 
+import android.app.Activity
+import android.app.AlertDialog
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
+import com.intermarche.moninter.R.string
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.system.createDialerIntent
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.account.sav.AccountSavThemesActivity
+import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -19,6 +25,8 @@ class AccountHelpActivity : NavigableActivity(R.layout.account_help_activity, Ty
     companion object {
         fun createIntent(source: Context) = source.intentFor<AccountHelpActivity>()
     }
+
+    var alertDialog: androidx.appcompat.app.AlertDialog? = null
 
     //================================================
     // Field
@@ -55,6 +63,34 @@ class AccountHelpActivity : NavigableActivity(R.layout.account_help_activity, Ty
     }
 
     private fun launchContactSavActivity() {
-        goTo(AccountSavThemesActivity.createIntent(this))
+        goTo(AccountSavThemesActivity.createIntent(this), AccountSavThemesActivity.REQUEST_SHOW_SAV)
+    }
+
+    override fun onPause() {
+        super.onPause()
+        alertDialog?.let {
+            if (it.isShowing) {
+                it.dismiss()
+            }
+        }
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if ((requestCode == AccountSavThemesActivity.REQUEST_SHOW_SAV) && (resultCode == Activity.RESULT_OK)) {
+            showPopUpSucceedMessageSent()
+        }
+
+    }
+
+
+    private fun showPopUpSucceedMessageSent() {
+        alertDialog = showAlertDialog {
+            setTitle(getString(string.pop_up_title_message_sent))
+            setMessage(getString(string.pop_up_message_sent_message))
+            setPositiveButton("OK") { _, _ ->
+                alertDialog?.dismiss()
+            }
+        }
     }
 }

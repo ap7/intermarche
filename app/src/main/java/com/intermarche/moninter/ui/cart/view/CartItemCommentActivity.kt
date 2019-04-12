@@ -6,37 +6,69 @@ import android.text.Editable
 import android.text.TextWatcher
 import android.view.Menu
 import android.view.MenuItem
+import android.widget.EditText
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.BaseEditTextActivity
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
+import com.intermarche.moninter.ui.cart.view.CartItemCommentActivity.Companion
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.show
 import kotlinx.android.synthetic.main.activity_cart_item_comment.*
+import kotlinx.android.synthetic.main.layout_editext_field.*
 import javax.inject.Inject
+import com.intermarche.moninter.utils.setMaxLength
 
-class CartItemCommentActivity : BaseActivity(R.layout.activity_cart_item_comment), TextWatcher {
+
+class CartItemCommentActivity : BaseEditTextActivity(R.layout.activity_cart_item_comment) {
+    override fun actionBack() {
+        showAlertDialog {
+            setTitle(getString(R.string.dialog_modification_title))
+            setMessage(getString(R.string.dialog_modification_message))
+            setCancelable(true)
+            setNegativeButton(getString(R.string.no)) { dialog, _ ->
+                dialog.dismiss()
+                finish()
+            }
+            setPositiveButton(getString(R.string.yes)) { dialogInterface, _ ->
+                dialogInterface.dismiss()
+                actionValidate()
+            }
+        }
+    }
+
+    override val hint: Int
+        get() = R.string.hint_editext_comment
+
+    override val maxLength: Int
+        get() = 128
 
     companion object {
-        const val MAX_LENGTH = 128
         const val CART_ITEM = "cart_item"
         fun createIntent(source: Context, cartItem: ShoppingCart.Item) = source.intentFor<CartItemCommentActivity>().apply {
             putExtra(CART_ITEM, cartItem)
         }
     }
 
+    override fun init() {
+        super.init()
+        cartItem?.let {
+            initialComment = it.comment ?: ""
+            isModificationMode = initialComment.isNotEmpty()
+            commentField.setText(initialComment, TextView.BufferType.EDITABLE)
+        }
+    }
+
     @Inject lateinit var viewModel: ShoppingCartViewModel
-    private var isErrorShowing = false
-    private var isModificationMode = false
-    private var isCommentChanged = false
-    private var initialComment = ""
 
     var cartItem: ShoppingCart.Item? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
@@ -52,96 +84,14 @@ class CartItemCommentActivity : BaseActivity(R.layout.activity_cart_item_comment
         return true
     }
 
-    override fun onBackPressed() {
-        if (isCommentChanged) {
-            showAlertDialog {
-                setTitle(getString(R.string.dialog_modification_title))
-                setMessage(getString(R.string.dialog_modification_message))
-                setCancelable(true)
-                setNegativeButton(getString(R.string.no)) { dialog, _ ->
-                    dialog.dismiss()
-                    finish()
-                }
-                setPositiveButton(getString(R.string.yes)) { dialogInterface, _ ->
-                    dialogInterface.dismiss()
-                    launchAddOrUpdateComment()
-                }
-            }
-        } else {
-            super.onBackPressed()
-        }
-    }
 
-    private fun init() {
-        commentField.addTextChangedListener(this)
-        setLengthCommentIndicator(0)
-        cartItem?.let {
-            initialComment = it.comment ?: ""
-            isModificationMode = initialComment.isNotEmpty()
-            commentField.setText(initialComment, TextView.BufferType.EDITABLE)
-        }
-        validate.setOnClickListener {
-            launchAddOrUpdateComment()
-        }
-    }
-
-    override fun afterTextChanged(s: Editable?) {
-    }
-
-
-    override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {
-    }
-
-    fun launchAddOrUpdateComment() {
+    override fun actionValidate() {
         cartItem?.let {
             viewModel.addOrUpdateComment(it.product, commentField.text.toString())
         }
         finish()
     }
 
-    override fun onTextChanged(comment: CharSequence?, start: Int, before: Int, count: Int) {
-        comment?.let {
-            setLengthCommentIndicator(it.length)
-            length_message.text = getString(R.string.length_comment, it.length.toString(), MAX_LENGTH.toString())
-            if (initialComment == it.toString()) {
-                isCommentChanged = false
-                enableValidateButton(false)
-            } else {
-                isCommentChanged = true
-                enableValidateButton(true)
-                when (it.length) {
-                    in 1 until MAX_LENGTH -> {
-                        enableValidateButton(true)
-                        if (isErrorShowing)
-                            dismissError()
-                    }
-                    MAX_LENGTH -> showError()
-                }
-            }
-        }
-
-    }
-
-    private fun showError() {
-        error_length.show(true)
-        length_message.setTextColor(ContextCompat.getColor(this, R.color.text_warning))
-        isErrorShowing = true
-    }
-
-    private fun dismissError() {
-        error_length.hide(true)
-        length_message.setTextColor(ContextCompat.getColor(this, R.color.black))
-        isErrorShowing = false
-    }
-
-    private fun setLengthCommentIndicator(length: Int) {
-        length_message.text = getString(R.string.length_comment, length.toString(), MAX_LENGTH.toString())
-    }
-
-    private fun enableValidateButton(enable: Boolean) {
-        validate.isEnabled = enable
-        validate.alpha = if (enable) 1f else 0.5f
-    }
 
     /* ******************* */
     /*        Menu         */
@@ -171,7 +121,7 @@ class CartItemCommentActivity : BaseActivity(R.layout.activity_cart_item_comment
                 setPositiveButton(getString(R.string.yes)) { dialogInterface, _ ->
                     dialogInterface.dismiss()
                     commentField.text.clear()
-                    launchAddOrUpdateComment()
+                    actionValidate()
                 }
             }
 
@@ -182,3 +132,4 @@ class CartItemCommentActivity : BaseActivity(R.layout.activity_cart_item_comment
 
 
 }
+

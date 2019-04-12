@@ -140,6 +140,13 @@ class IntermarcheOnlinePreferencesTest {
 
 
     open class MemoryPreferenceStorage : PreferencesStorage {
+        override fun getLong(key: String): Long {
+            TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+
+        }
+
+        override fun save(key: String, value: Long) {
+        }
 
         private var memoryStorageMap: MutableMap<String, String> = mutableMapOf()
 

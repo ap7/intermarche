@@ -69,9 +69,8 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     override fun injectAndInit(savedInstanceState: Bundle?) {
         checkoutResponse = intent.getParcelableExtra<DeliveryMethods>(DELIVERY_METHODS_PARAM)
         val cartSummary = intent.getParcelableExtra<ShoppingCartSummary>(CART_SUMMARY_PARAM)
-
         injector.initializeCheckoutComponent(checkoutResponse, cartSummary).inject(this)
-
+        viewModel.saveStartTime()
         setData()
 
         tagManager.sendEnterCheckout(cartSummary.price, cartSummary.itemCount, shoppingCart.cartId, shoppingCart.getItems().toList())

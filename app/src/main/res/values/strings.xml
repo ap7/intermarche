@@ -269,6 +269,9 @@
     <string name="order_info">Mes infos commande</string>
     <string name="see_more_order_details">Voir le détail</string>
     <string name="recap_benefits_titles">Vous avez cumulé</string>
+
+    <string name="message_inactivity_tunel_popup">Un temps trop long s\'est écoulé depuis la validation de votre panier. Votre panier est susceptible d\'avoir changé et/ou votre créneau n\'est peut être plus disponible. Vous allez redirigé vers votre panier.</string>
+    <string name="title_inactivity_tunel_popup">Temps de tunnel trop long</string>
     <!-- Home -->
     <string name="home_hello_title">Bonjour %s</string>
     <string name="home_action_search">Rechercher</string>
@@ -773,6 +776,7 @@
     <string name="shopping_cart_authentication_store_changed_title">@string/information</string>
     <string name="shopping_cart_cancel_deletion_action">@string/cancel</string>
     <string name="shopping_cart_cancel_deletion_message">Le produit a été supprimé de votre Panier</string>
+    <string name="shopping_cart_cancel_deletion_message_list">Les produits ont été supprimé de votre Panier</string>
     <string name="shopping_cart_cumbersome_products_deleted">Vos produits volumineux ont été retirés. Nous vous invitons à vérifier votre panier.</string>
     <string name="shopping_cart_deeplink_title">Panier</string>
     <string name="shopping_cart_dialog_empty_title">@string/shopping_cart_menu_empty</string>
@@ -846,6 +850,27 @@
     <string name="closed_rayon_popu_title">Fermeture de rayon</string>
     <string name="closed_rayon_popu_ok_one">Supprimer ce produit</string>
     <string name="closed_rayon_popu_ok_many">Supprimer ces produits</string>
+
+    <!-- checkout conflict -->
+    <string name="checkout_conflict_cancel_action">ANNULER</string>
+    <string name="checkout_conflict_delete_action">CONTINUER</string>
+    <string name="checkout_conflict_activity">Vérifier mon panier</string>
+    <string name="checkout_conflict_next_button">Continuer\n sans remplacer</string>
+    <string name="checkout_conflict_advantage_header">Promotions Expirées</string>
+    <string name="checkout_conflict_no_stock_header">Produit Indisponibles</string>
+    <string name="checkout_conflict_no_stock_delete">Tout supprimer</string>
+    <string name="checkout_conflict_attention">Attention ! </string>
+    <string name="checkout_conflict_advantage_info">Votre panier à été mis à jour: les promotions suivantes ne sont plus disponibles</string>
+    <string name="checkout_conflict_no_stock_info">Les produits suivants ne sont pas disponibles et seront retirés de votre commande si vous ne les remplacez pas.</string>
+    <string name="checkout_conflict_dialog_no_stock_title">Vérifier mon panier</string>
+    <string name="checkout_conflict_dialog_no_stock_info">Des produits ne sont pas disponibles et seront retirés de votre commande si vous ne les remplacez pas.</string>
+    <string name="checkout_conflict_dialog_no_stock_action_continue">Continuer</string>
+    <string name="checkout_conflict_dialog_no_stock_action_cancel">Remplacer</string>
+    <string name="checkout_conflict_dialog_tunel2_title">Petit changement dans votre panier</string>
+    <string name="checkout_conflict_dialog_tunel2_msg">Certains produits de votre panier ne sont plus disponibles ou leur prix a changé. Veuillez vérifier votre panier pour passer commande.</string>
+    <string name="checkout_conflict_dialog_tunel2_cta">Vérifier mon panier</string>
+
+
     <!-- Account -->
     <string name="account_login_title">Déjà enregistré\u00a0?</string>
     <string name="account_login_description">Connectez-vous à votre compte et accédez à l’ensemble des fonctionnalités de votre application !</string>
@@ -1247,6 +1272,7 @@
     <string name="dialog_delete_comment_message">Êtes-vous sûr de vouloir supprimer votre commentaire ? </string>
     <string name="dialog_delete_comment_title">Confirmer la suppression</string>
     <string name="go_to_rayon">Voir le rayon</string>
+    <string name="delete_all">Tout supprimer</string>
 
     <!--email-activation-->
     <string name="email_activation_activity_lablel_step_1">Félicitation !</string>

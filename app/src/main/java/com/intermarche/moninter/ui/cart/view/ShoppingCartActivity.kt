@@ -26,7 +26,6 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.BaseActivity
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.Listener
@@ -36,6 +35,7 @@ import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity
 import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity.Companion
 import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity.Companion.DELETE_CLOSED_RAYON_RESULT_CODE
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationActivity
+import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
@@ -69,6 +69,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         private const val CHECKOUT_REQUEST_CODE = 160
         private const val REPLACE_REQUEST_CODE = 170
         private const val COMPLETE_FORM_REQUEST_CODE = 15
+        private const val COMPLETE_CONFLICT_DELETION_CODE = 140
         fun createIntent(source: Context) = source.intentFor<ShoppingCartActivity>()
     }
 
@@ -90,7 +91,8 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                                             { showProductCategory(it) },
                                             ::replaceProduct,
                                             ::onSubstitutionClicked,
-                                            ::onCommentClicked),
+                                            ::onCommentClicked,
+                                            deleteUnavailableItems = ::onDeleteUnavailableItems),
                              EmptyCartView(rootView) { goTo(FavouriteActivity.createIntent(this)) },
                              NoEcommerceCartView(rootView) { goTo(StoreLocatorActivity.createIntent(this)) },
                              FooterCartView(rootView.findViewById(R.id.shopping_cart_footer),
@@ -154,6 +156,14 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                     showAccountCompletionFailedSnackBar()
                 }
             }
+            COMPLETE_CONFLICT_DELETION_CODE -> {
+                if (resultCode == Activity.RESULT_OK) {
+                    validateCart()
+                } else {
+                    showAccountCompletionFailedSnackBar()
+                }
+            }
+
             CHECKOUT_REQUEST_CODE -> {
                 if (resultCode == DeliveryMethodsActivity.CUMBERSOME_DELETION_RESULT_CODE) {
                     showCumbersomeSnackbar()
@@ -166,7 +176,6 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                         }
                     }
                 }
-
             }
         }
     }
@@ -324,31 +333,6 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     }
 
-    private fun showLoyaltyDialog() {
-        dialog = showAlertDialog {
-            setTitle(R.string.shopping_cart_loyalty_dialog_title)
-            setMessage(R.string.shopping_cart_loyalty_dialog_message)
-            setPositiveButton(R.string.shopping_cart_loyalty_dialog_go) { dialog, _ ->
-                goTo(LoyaltyActivity.createIntent(this@ShoppingCartActivity))
-                dialog.dismiss()
-            }
-            setNegativeButton(R.string.shopping_cart_loyalty_dialog_cancel) { dialog, _ ->
-                dialog.dismiss()
-            }
-        }
-    }
-
-
-    private fun showCheckoutConflictsExceptionDialog() {
-        dialog = showAlertDialog {
-            setTitle(R.string.checkout_conflict_dialog_title)
-            setIcon(R.drawable.img_warning)
-            setMessage(R.string.checkout_conflict_dialog_message)
-            setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
-        }
-    }
-
-
     private fun showProductCategory(productCategory: ProductCategory) {
         goTo(ProductShelvesActivity.createIntent(this, productCategory))
 
@@ -375,6 +359,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
             viewModel.updateItemQuantity(product, oldQuantity)
         }
     }
+
 
     /* *********************************************
      * Callbacks on delete
@@ -431,6 +416,17 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     private fun onCommentClicked(shoppingCartItem: Item) {
         startActivity(CartItemCommentActivity.createIntent(this, shoppingCartItem))
     }
+    private fun onDeleteUnavailableItems(){
+        val undoRemove = viewModel.deleteUnavailableItems()
+        displaySnackbar(view = shopping_cart_snackbar_container,
+                        messageResId = if (undoRemove.size > 1) R.string.shopping_cart_cancel_deletion_message_list else R.string.shopping_cart_cancel_deletion_message,
+                        actionResId = R.string.shopping_cart_cancel_deletion_action,
+                        duration = Snackbar.LENGTH_LONG) {
+            undoRemove.forEach {
+                viewModel.updateItemQuantity(product = it.first, newQuantity = it.second)
+            }
+        }
+    }
 
     private fun startAccountCompletionFlow() {
         goTo(AccountCompletionActivity.createIntent(this), COMPLETE_FORM_REQUEST_CODE)
@@ -461,8 +457,9 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                 showBusinessExceptionDialog(message)
             }
             is CheckoutConflictFoundException -> {
-                showCheckoutConflictsExceptionDialog()
+                goTo(CheckoutConflictActivity.createIntent(this@ShoppingCartActivity, throwable.synchronizedItems), COMPLETE_CONFLICT_DELETION_CODE)
             }
+
             else -> {
                 val message = throwable.toCommonErrorStringRes()
                 displaySnackbar(view = shopping_cart_snackbar_container,

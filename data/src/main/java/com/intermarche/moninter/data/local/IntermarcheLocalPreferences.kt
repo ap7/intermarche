@@ -10,6 +10,7 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
         private const val ONBOARDING_KEY = "should_display_onboarding"
         private const val USER_PRIVATE_STORES = "user_private_stores"
         private const val USER_BETA_QUESTIONS_ANSWERED = "user_beta_questions_answered"
+        private const val START_TIME_TUNNEL = "start_time_tunnel"
     }
 
     override fun shouldShowOnboarding(): Boolean {
@@ -48,4 +49,21 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
         }
     }
 
+    override fun saveTimeStartTunnel(startTime: Long) {
+        synchronized(this) {
+            preferencesStorage.save(START_TIME_TUNNEL, startTime)
+        }
+    }
+
+    override fun getTimeStartTunnel(): Long {
+        synchronized(this) {
+            return preferencesStorage.getLong(START_TIME_TUNNEL)
+        }
+    }
+
+    override fun removeTimeStartTunnel() {
+        synchronized(this){
+            preferencesStorage.remove(START_TIME_TUNNEL)
+        }
+    }
 }

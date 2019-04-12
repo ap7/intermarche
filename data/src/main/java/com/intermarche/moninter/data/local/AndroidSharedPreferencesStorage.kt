@@ -13,8 +13,16 @@ class AndroidSharedPreferencesStorage(context: Context) : PreferencesStorage {
         return sharedPref.getString(key, null)
     }
 
+    override fun getLong(key: String): Long {
+        return sharedPref.getLong(key, 0)
+    }
+
     override fun save(key: String, value: String) {
         sharedPref.edit().putString(key, value).apply()
+    }
+
+    override fun save(key: String, value: Long) {
+        sharedPref.edit().putLong(key, value).apply()
     }
 
     override fun contains(key: String): Boolean {

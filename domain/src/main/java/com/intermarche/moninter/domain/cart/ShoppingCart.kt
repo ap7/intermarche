@@ -108,7 +108,10 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
 
 
     fun delete(products: List<Product>, withSync: Boolean = true) {
-        products.forEach { delete(it, withSync) }
+        products.forEach { delete(it, false) }
+        if (withSync) {
+            syncCart()
+        }
     }
 
     fun updateSubstitutionStatus(productsIdToSubstitutionStatus: List<Pair<String, Boolean>>) {

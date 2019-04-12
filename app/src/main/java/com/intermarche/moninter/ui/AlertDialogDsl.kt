@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui
 
 import android.content.Context
 import android.content.DialogInterface
+import android.content.DialogInterface.OnDismissListener
 import android.graphics.Typeface
 import android.view.ViewGroup
 import android.widget.ImageView
@@ -68,6 +69,11 @@ class AlertDialogHelper(private val context: Context) {
 
     fun setCancelable(isCancelable: Boolean): AlertDialogHelper {
         builder.setCancelable(isCancelable)
+        return this
+    }
+
+    fun setOnDismissListener(dismissListener: OnDismissListener): AlertDialogHelper {
+        builder.setOnDismissListener(dismissListener)
         return this
     }
 

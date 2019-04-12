@@ -360,6 +360,21 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
 
     }
 
+    fun saveStartTime() {
+        userProfile.saveTimeStartTunnel(System.currentTimeMillis())
+    }
+
+    fun didUserSpendAnHourInTunnel(): Boolean {
+        val now = System.currentTimeMillis()
+        val startTime = userProfile.getTimeStartTunnel()
+        val diffInHours = (now - startTime) / (60 * 60 * 1000)
+        return diffInHours >= 1
+    }
+
+    fun removeStartTime() {
+        userProfile.removeTimeStartTunnel()
+    }
+
 }
 
 class ShoppingCartEmpty : Throwable()

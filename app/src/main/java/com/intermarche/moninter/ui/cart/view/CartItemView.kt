@@ -115,7 +115,7 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
                 unavailableView.show()
             }
             benefitView.apply {
-                if (benefit == null) {
+                if (benefit == null || !isAvailable) {
                     hide()
                 } else {
                     bindBenefit(benefit)

@@ -1,15 +1,15 @@
 package com.intermarche.moninter.ui.account.management
 
+import android.content.Context
+import android.view.View
+import androidx.databinding.ObservableArrayList
+import androidx.databinding.ObservableBoolean
+import androidx.databinding.ObservableField
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ViewModel
-import android.content.Context
-import androidx.databinding.ObservableArrayList
-import androidx.databinding.ObservableBoolean
-import androidx.databinding.ObservableField
 import androidx.recyclerview.widget.DividerItemDecoration
-import android.view.View
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.toImageRes
@@ -39,8 +39,7 @@ import java.util.Locale
 
 
 class AccountOrdersViewModelFactory(val resources: AndroidResources, val context: Context, val userProfile: UserProfile, private val ordersPlacedRepository: OrdersPlacedRepository, private val userLocalStoreRepository: UserLocalStoreRepository) {
-    fun supply(isSav: Boolean = false) = if (!isSav) AccountOrdersViewModel(resources, context, userProfile, ordersPlacedRepository, userLocalStoreRepository) else SavOrdersViewModel(resources, context, userProfile, ordersPlacedRepository)
-
+    fun supply(isSav: Boolean = false) = if (!isSav) AccountOrdersViewModel(resources, context, userProfile, ordersPlacedRepository, userLocalStoreRepository) else SavOrdersViewModel(resources, context, userProfile, ordersPlacedRepository, userLocalStoreRepository)
 }
 
 open class AccountOrdersViewModel(val resources: AndroidResources, context: Context, val userProfile: UserProfile, private val ordersPlacedRepository: OrdersPlacedRepository, private val userLocalStoreRepository: UserLocalStoreRepository) : ViewModel(), LifecycleObserver {
@@ -132,7 +131,7 @@ open class AccountOrdersViewModel(val resources: AndroidResources, context: Cont
     }
 }
 
-class SavOrdersViewModel(resources: AndroidResources, context: Context, userProfile: UserProfile, ordersPlacedRepository: OrdersPlacedRepository) : AccountOrdersViewModel(resources, context, userProfile, ordersPlacedRepository) {
+class SavOrdersViewModel(resources: AndroidResources, context: Context, userProfile: UserProfile, ordersPlacedRepository: OrdersPlacedRepository, userLocalStoreRepository: UserLocalStoreRepository) : AccountOrdersViewModel(resources, context, userProfile, ordersPlacedRepository, userLocalStoreRepository) {
     override fun onOrdersLoaded(orders: List<OrderPlaced>) {
         ordersViewModel.clear()
         if (orders.isEmpty()) {

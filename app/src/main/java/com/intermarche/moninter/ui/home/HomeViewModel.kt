@@ -106,7 +106,7 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
                                                    withOnGoing = true,
                                                    withProductDetails = true,
                                                    withStoreDetails = true,
-                                                   resultCount = 10,
+                                                   resultCount = 999,
                                                    storeId = userLocalStoreRepository.getLocalStore()?.id ?: "")
                         .subscribeOn(ItmSchedulers.io())
                         .flatMap { orderList ->

@@ -11,12 +11,12 @@ interface OrdersPlacedApi {
 
     @GET("/commandes/v2/consommateurs/{idConsommateur}/commandes")
     fun ordersPlaced(@Path("idConsommateur") accountId: String,
-                     @Query("enCours") withOnGoing: Boolean = true,
-                     @Query("historique") withFulfilled: Boolean = false,
+                     @Query("enCours") withOnGoing: Boolean,
+                     @Query("historique") withFulfilled: Boolean,
                      @Query("articles") withProductDetails: Boolean,
                      @Query("withPdv") withStoreDetails: Boolean,
                      @Query("adresses") withBillingAddress: Boolean,
-                     @Query("nombre") resultsNumber: Int = 10,
+                     @Query("nombre") resultsNumber: Int,
                      @Query("numeroPDV") pdvId: String): Single<OrdersPlacedResponse>
 
     @DELETE("/commandes/v2/consommateurs/{idConsommateur}/commandes/{numeroCommande}")

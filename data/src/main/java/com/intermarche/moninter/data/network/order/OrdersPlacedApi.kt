@@ -9,17 +9,18 @@ import retrofit2.http.Query
 
 interface OrdersPlacedApi {
 
-    @GET("/commandes/v1/consommateurs/{rcId}/commandes")
-    fun ordersPlaced(@Path("rcId") accountId: String,
+    @GET("/commandes/v2/consommateurs/{idConsommateur}/commandes")
+    fun ordersPlaced(@Path("idConsommateur") accountId: String,
                      @Query("enCours") withOnGoing: Boolean,
                      @Query("historique") withFulfilled: Boolean,
                      @Query("articles") withProductDetails: Boolean,
                      @Query("withPdv") withStoreDetails: Boolean,
                      @Query("adresses") withBillingAddress: Boolean,
-                     @Query("nombre") resultsNumber: Int): Single<OrdersPlacedResponse>
+                     @Query("nombre") resultsNumber: Int,
+                     @Query("numeroPDV") pdvId: String): Single<OrdersPlacedResponse>
 
-    @DELETE("/commandes/v1/consommateurs/{rcId}/commandes/{orderNumber}")
-    fun cancelOrder(@Path("rcId") accountId: String,
-                    @Path("orderNumber") orderNumber: String): Completable
+    @DELETE("/commandes/v2/consommateurs/{idConsommateur}/commandes/{numeroCommande}")
+    fun cancelOrder(@Path("idConsommateur") accountId: String,
+                    @Path("numeroCommande") orderNumber: String): Completable
 
 }

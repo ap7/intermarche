@@ -9,6 +9,7 @@ import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrderPlaced.Status
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
+import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.system.AndroidResources
@@ -34,6 +35,7 @@ class AccountOrdersViewModelTest {
     @Mock private lateinit var context: Context
     @Mock lateinit var userProfile: UserProfile
     @Mock private lateinit var ordersPlacedRepository: OrdersPlacedRepository
+    @Mock private lateinit var userLocalStoreRepository: UserLocalStoreRepository
     lateinit var viewModel: AccountOrdersViewModel
     private val order = Data().domain.orders[0]
 
@@ -50,9 +52,9 @@ class AccountOrdersViewModelTest {
 
     @Test
     fun should_have_only_one_order_history() {
-        given(ordersPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any()))
+        given(ordersPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any(), any()))
                 .willAnswer { Single.just(listOf(order.copy(status = Status.DELIVERED))) }
-        viewModel = AccountOrdersViewModel(resources, context, userProfile, ordersPlacedRepository)
+        viewModel = AccountOrdersViewModel(resources, context, userProfile, ordersPlacedRepository, userLocalStoreRepository)
         viewModel.refresh()
         assertThat(viewModel.ordersViewModel).hasSize(2)
 
@@ -62,9 +64,9 @@ class AccountOrdersViewModelTest {
 
     @Test
     fun should_have_only_one_ongoing_order() {
-        given(ordersPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any()))
+        given(ordersPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any(), any()))
                 .willAnswer { Single.just(listOf(order.copy(status = Status.READY))) }
-        viewModel = AccountOrdersViewModel(resources, context, userProfile, ordersPlacedRepository)
+        viewModel = AccountOrdersViewModel(resources, context, userProfile, ordersPlacedRepository, userLocalStoreRepository)
         viewModel.refresh()
         assertThat(viewModel.ordersViewModel).hasSize(2)
         assertThat(viewModel.ordersViewModel[0]).isInstanceOf(ListHeaderViewModel::class.java)
@@ -78,9 +80,9 @@ class AccountOrdersViewModelTest {
         orders.add(order.copy(status = Status.READY))
         orders.add(order.copy(status = Status.DELIVERED))
 
-        given(ordersPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any()))
+        given(ordersPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any(), any()))
                 .willAnswer { Single.just(orders) }
-        viewModel = AccountOrdersViewModel(resources, context, userProfile, ordersPlacedRepository)
+        viewModel = AccountOrdersViewModel(resources, context, userProfile, ordersPlacedRepository, userLocalStoreRepository)
         viewModel.refresh()
         assertThat(viewModel.ordersViewModel).hasSize(5)
         assertThat(viewModel.ordersViewModel[0]).isInstanceOf(ListHeaderViewModel::class.java)
@@ -99,9 +101,9 @@ class AccountOrdersViewModelTest {
     @Test
     fun should_have_no_order_history() {
 
-        given(ordersPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any()))
+        given(ordersPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any(), any()))
                 .willAnswer { Single.just<List<OrderPlaced>>(emptyList()) }
-        viewModel = AccountOrdersViewModel(resources, context, userProfile, ordersPlacedRepository)
+        viewModel = AccountOrdersViewModel(resources, context, userProfile, ordersPlacedRepository, userLocalStoreRepository)
         viewModel.refresh()
         assertThat(viewModel.ordersViewModel).hasSize(0)
         assertThat(viewModel.emptyStateViewModel.get()).isNotNull()

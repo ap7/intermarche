@@ -31,6 +31,7 @@ import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
+import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.store.user.UserShouldChoose
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -83,6 +84,7 @@ class HomeViewModelTest {
     @Mock private lateinit var getVouchersInteractor: GetUserVouchersInteractor
     @Mock private lateinit var shopAnimationsRepository: ShopAnimationsRepository
     @Mock private lateinit var homeGalleriesInteractor: GetHomeGalleriesInteractor
+    @Mock private lateinit var userLocalStoreRepository: UserLocalStoreRepository
 
     @Before
     fun before() {
@@ -105,7 +107,8 @@ class HomeViewModelTest {
                                   getUserVoucherInteractor = getVouchersInteractor,
                                   userSession = userSession,
                                   syncAccountInteractor = syncInteractor,
-                                  androidResources = AndroidResources(RuntimeEnvironment.application))
+                                  androidResources = AndroidResources(RuntimeEnvironment.application),
+                                  userLocalStoreRepository = userLocalStoreRepository)
     }
 
     @Test
@@ -222,7 +225,7 @@ class HomeViewModelTest {
         // Given
         given(userSession.isSignedIn()).willReturn(true)
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("token", "accountId"))
-        given(orderPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any()))
+        given(orderPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any(), any()))
                 .willReturn(Single.just(orderData.domain.orders))
         // Then
         viewModel.observePendingOrders()
@@ -236,7 +239,7 @@ class HomeViewModelTest {
         // Given
         given(userSession.isSignedIn()).willReturn(false)
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("token", "accountId"))
-        given(orderPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any())).willReturn(Single.create<List<OrderPlaced>> { it.onSuccess(orderData.domain.orders) })
+        given(orderPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any(), any())).willReturn(Single.create<List<OrderPlaced>> { it.onSuccess(orderData.domain.orders) })
         // When
         viewModel.observePendingOrders()
                 .test()
@@ -249,7 +252,7 @@ class HomeViewModelTest {
         // Given
         given(userSession.isSignedIn()).willReturn(true)
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("token", "accountId"))
-        given(orderPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any())).willReturn(Single.create<List<OrderPlaced>> { it.onSuccess(listOf()) })
+        given(orderPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any(), any())).willReturn(Single.create<List<OrderPlaced>> { it.onSuccess(listOf()) })
         // When
         viewModel.observePendingOrders()
                 .test()
@@ -262,7 +265,7 @@ class HomeViewModelTest {
         // Given
         given(userSession.isSignedIn()).willReturn(true)
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("token", "accountId"))
-        given(orderPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any()))
+        given(orderPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any(), any()))
                 .willReturn(Single.just(orderData.domain.orders))
 
         // When

@@ -12,7 +12,8 @@ interface OrdersPlacedRepository {
                      withProductDetails: Boolean = false,
                      withStoreDetails: Boolean = false,
                      withBillingAddress: Boolean = false,
-                     resultCount: Int): Single<List<OrderPlaced>>
+                     resultCount: Int,
+                     storeId: String): Single<List<OrderPlaced>>
 
     fun cancelOrder(accountId: String, orderNumber: String): Completable
 }

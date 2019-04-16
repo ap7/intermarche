@@ -95,6 +95,10 @@ class CheckoutConflictViewModel(shoppingCart: ShoppingCart,
             val invalid = filledSynchronizedItems.invalid
             val items = filledSynchronizedItems.items
 
+            val toReplaceItems = ArrayList<String>()
+            toReplaceItems.addAll(invalid.noStockProducts)
+            toReplaceItems.addAll(invalid.unavailableProducts)
+
             views.clear()
             if (!invalid.invalidAdvantagesProducts.isNullOrEmpty()) {
                 views.add(CheckoutConflictHeaderViewModel(resources.getString(R.string.checkout_conflict_advantage_header), false, callback = {}))
@@ -119,12 +123,12 @@ class CheckoutConflictViewModel(shoppingCart: ShoppingCart,
                 }.let { views.addAll(it) }
             }
 
-            if (!invalid.noStockProducts.isNullOrEmpty()) {
-                views.add(CheckoutConflictHeaderViewModel(resources.getString(R.string.checkout_conflict_no_stock_header) + "(" + invalid.noStockProducts.size + ")", true, callback = {
+            if (!toReplaceItems.isNullOrEmpty()) {
+                views.add(CheckoutConflictHeaderViewModel(resources.getString(R.string.checkout_conflict_no_stock_header) + "(" + toReplaceItems.size + ")", true, callback = {
                     deleteNoStock()
                 }))
                 views.add(CheckoutConflictInfoItemViewModel(R.string.checkout_conflict_no_stock_info))
-                invalid.noStockProducts.mapNotNull { ean ->
+                toReplaceItems.mapNotNull { ean ->
                     items.firstOrNull { item ->
                         item.product.ean13 == ean
                     }?.let {

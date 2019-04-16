@@ -47,6 +47,7 @@ class CheckoutConflictViewModelTest {
 
     private val product = Data().domain.product
 
+
     @Test
     fun should_update_to_verifies_view() {
         //Given
@@ -82,6 +83,7 @@ class CheckoutConflictViewModelTest {
         Truth.assertThat(model.views.size == 6).isTrue()
 
     }
+
 
     val checkoutConflicts = CheckoutConflicts(invalidAdvantagesProducts = listOf("1").toJavaArrayList(),
                                               unavailableProducts = (listOf("2").toJavaArrayList()),

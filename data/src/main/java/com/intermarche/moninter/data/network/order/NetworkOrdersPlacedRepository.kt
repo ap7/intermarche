@@ -12,14 +12,16 @@ class NetworkOrdersPlacedRepository(private val ordersPlacedApi: OrdersPlacedApi
                               withProductDetails: Boolean,
                               withStoreDetails: Boolean,
                               withBillingAddress: Boolean,
-                              resultCount: Int): Single<List<OrderPlaced>> {
+                              resultCount: Int,
+                              storeId: String): Single<List<OrderPlaced>> {
         return ordersPlacedApi.ordersPlaced(accountId,
                                             withOnGoing,
                                             withFulfilled,
                                             withProductDetails,
                                             withStoreDetails,
                                             withBillingAddress,
-                                            resultCount)
+                                            resultCount,
+                                            pdvId = storeId)
                 .map { orderPlacedResponse -> orderPlacedResponse.toOrders() }
     }
 

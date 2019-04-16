@@ -258,6 +258,9 @@
     <string name="error_unexpected">Nous sommes désolés, nous n\'avons pas pu afficher l\'information.</string>
     <string name="error_operation_failed">Nous sommes désolés, nous n\'avons pas pu effectuer l\'opération</string>
     <string name="error_no_network">Connexion perdue !\nPas de panique, vous allez la retrouver…</string>
+    <string name="error_no_network_title">Connexion perdue !</string>
+    <string name="error_no_network_message">Pas de panique, vous allez la retrouver…</string>
+    <string name="error_operation_failed_title">Aie !Aie !Aie !</string>
     <string name="error_not_authorized">Oups! Il semblerait que vous soyez déconnecté, essayez de vous reconnecter</string>
 
     <string name="favourite_title">Mes produits habituels</string>
@@ -398,8 +401,8 @@
 
     <!-- Relaunch order -->
     <string name="order_relaunch_order">Repasser cette commande</string>
-    <string name="order_relaunch_product_alert_message"><![CDATA[<font face="Open Sans"><b>%1$s produits disponibles sur %2$s</b><br/><b>pour un total de %3$s €</b><br/><br/>Les quantités sont identiques à celles de votre commande initiale, dans la limite des stocks disponibles. Souhaitez-vous continuer ?</font>]]></string>
-    <string name="order_relaunch_poduct_successfully_added">Super ! Les produits ont été ajoutés à votre panier.</string>
+    <string name="order_relaunch_product_alert_message"><![CDATA[<font face="Open Sans"><b>%1$s produits disponibles sur %2$s</b><br/><b>pour un total de %3$s €</b><br/><br/>Les quantités sont identiques à celles de votre commande initiale, dans la limite des stocks disponibles de votre magasin.<br/>Souhaitez-vous continuer ?</font>]]></string>
+    <string name="order_relaunch_poduct_successfully_added">Votre panier a été mis a jour</string>
     <string name="order_relaunch_poduct_add_all">Tout ajouter</string>
     <string name="order_relaunch_poduct_not_available_message">Nous sommes désolés, aucun produit de cette commande n’est disponible dans votre magasin.</string>
     <string name="order_relaunch_poduct_not_available_title">Cette commande ne peut pas être repassée</string>
@@ -413,7 +416,7 @@
     <string name="order_details_cancellation_failed">Nous n\'avons pas pu annuler votre commande</string>
     <string name="order_details_non_cancelable_msg">Nous sommes déjà en train de préparer votre commande. Vous ne pouvez plus l\'annuler.</string>
     <string name="order_details_non_cancelable_title">@string/reminder</string>
-    <string name="order_details_see_cart">Voir mon panier</string>
+    <string name="order_details_see_cart">Voir panier</string>
 
     <!-- Order Placement -->
     <string name="order_recap_title">Félicitations\u00a0!</string>
@@ -1287,7 +1290,23 @@
     <string name="rayons_items_delet">Vos produits indisponibles ont été supprimés</string>
 
     <!-- checkout conflict -->
-    +    <string name="checkout_conflict_dialog_title">Attention ! </string>
-    +    <string name="checkout_conflict_dialog_message">Des produits suivants ne sont pas disponibles et seront retirés de votre commande si vous ne remplacez pas.</string>
+    +
+    <string name="checkout_conflict_dialog_title">Attention ! </string>
+    +
+    <string name="checkout_conflict_dialog_message">Des produits suivants ne sont pas disponibles et seront retirés de votre commande si vous ne remplacez pas.</string>
 
+    <!--send message sav-->
+    <string name="object_patteren_without_commend"><![CDATA[
+      <b>objet : </b>%s
+    ]]></string>
+    <string name="object_patteren_with_commend"><![CDATA[
+      <b>objet : </b>%s - %s
+    ]]></string>
+    <string name="message_sav_label">Message</string>
+    <string name="your_message">Votre message</string>
+    <string name="send_message_sav_button">Envoyer</string>
+    <string name="pop_up_title_message_sent">Votre message a bien été envoyé</string>
+    <string name="pop_up_message_sent_message">Vous allez recevoir une confirmation par email.Le service concerné vous répondra dans les meilleurs délais.</string>
+    <string name="dialog_modification_title_sav">Pas si vite !</string>
+    <string name="dialog_modification_message_sav">Vous voulez supprimer votre message ?</string>
 </resources>

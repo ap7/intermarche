@@ -1,17 +1,17 @@
-package com.intermarche.moninter.ui.account.management
+package com.intermarche.moninter.ui.account.sav
 
 import android.view.View
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.sav.SavTheme
-import com.intermarche.moninter.ui.account.management.SavThemeType.APPLICATION
-import com.intermarche.moninter.ui.account.management.SavThemeType.AUTRE
-import com.intermarche.moninter.ui.account.management.SavThemeType.LIVRAISON
-import com.intermarche.moninter.ui.account.management.SavThemeType.PAIEMENT_COMMANDE
-import com.intermarche.moninter.ui.account.management.SavThemeType.PROBLEME_TECHNIQUE
-import com.intermarche.moninter.ui.account.management.SavThemeType.RECLAMATION_COMMANDE
-import com.intermarche.moninter.ui.account.management.SavThemeType.SERVICE
-import com.intermarche.moninter.ui.account.management.SavThemeType.SUIVI_COMMANDE
+import com.intermarche.moninter.ui.account.sav.SavThemeType.APPLICATION
+import com.intermarche.moninter.ui.account.sav.SavThemeType.AUTRE
+import com.intermarche.moninter.ui.account.sav.SavThemeType.LIVRAISON
+import com.intermarche.moninter.ui.account.sav.SavThemeType.PAIEMENT_COMMANDE
+import com.intermarche.moninter.ui.account.sav.SavThemeType.PROBLEME_TECHNIQUE
+import com.intermarche.moninter.ui.account.sav.SavThemeType.RECLAMATION_COMMANDE
+import com.intermarche.moninter.ui.account.sav.SavThemeType.SERVICE
+import com.intermarche.moninter.ui.account.sav.SavThemeType.SUIVI_COMMANDE
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 
 class AccountSavThemeViewModel(val savTheme: SavTheme,

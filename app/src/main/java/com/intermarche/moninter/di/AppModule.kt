@@ -63,6 +63,7 @@ import com.intermarche.moninter.domain.product.category.ProductCategoryRepositor
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.sav.SavRepository
+import com.intermarche.moninter.domain.sav.SavService
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
@@ -94,7 +95,6 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.voucher.UserVouchersViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.voucher.VoucherDetailsViewModelFactory
 import com.intermarche.moninter.ui.account.management.AccountOrdersViewModelFactory
-import com.intermarche.moninter.ui.account.management.AccountSavThemesViewModelFactory
 import com.intermarche.moninter.ui.account.management.AccountViewModel
 import com.intermarche.moninter.ui.account.management.ItmConnectProvider
 import com.intermarche.moninter.ui.account.management.address.EditBillingAddressViewModelAssets
@@ -102,7 +102,9 @@ import com.intermarche.moninter.ui.account.management.address.EditShippingAddres
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsViewModelFactory
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsViewModelFactory
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneViewModelFactory
- import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
+import com.intermarche.moninter.ui.account.sav.AccountSavThemesViewModelFactory
+import com.intermarche.moninter.ui.account.sav.SendMessageViewModelFactory
+import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationViewModel
 import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictViewModelFactory
 import com.intermarche.moninter.ui.checkout.payment.PaymentViewModelFactory
@@ -294,7 +296,8 @@ class AppModule(private val application: Application) {
                              getUserVouchersInteractor: GetUserVouchersInteractor,
                              userSession: UserSession,
                              syncAccountInteractor: SyncAccountInteractor,
-                             androidResources: AndroidResources): HomeViewModel {
+                             androidResources: AndroidResources,
+                             userLocalStoreRepo: UserLocalStoreRepository): HomeViewModel {
         return HomeViewModel(shoppingCart = shoppingCart,
                              userProfile = userProfile,
                              storesManager = storesManager,
@@ -307,7 +310,8 @@ class AppModule(private val application: Application) {
                              userSession = userSession,
                              getUserVoucherInteractor = getUserVouchersInteractor,
                              syncAccountInteractor = syncAccountInteractor,
-                             androidResources = androidResources)
+                             androidResources = androidResources,
+                             userLocalStoreRepository = userLocalStoreRepo)
     }
 
     @Provides
@@ -415,7 +419,7 @@ class AppModule(private val application: Application) {
         return SplashViewModel(userLocalStoreRepository = localStoreRepository,
                                userSession = userSession,
                                appVersionManager = appVersionManager,
-                               userProfile = userProfile )
+                               userProfile = userProfile)
     }
 
     @Provides
@@ -470,8 +474,9 @@ class AppModule(private val application: Application) {
     @Provides
     fun provideAccountOrdersViewModelFactory(resources: AndroidResources, context: Context,
                                              ordersPlacedRepository: OrdersPlacedRepository,
-                                             userProfile: UserProfile) =
-            AccountOrdersViewModelFactory(resources, context, userProfile, ordersPlacedRepository)
+                                             userProfile: UserProfile,
+                                             userLocalStoreRepository: UserLocalStoreRepository) =
+            AccountOrdersViewModelFactory(resources, context, userProfile, ordersPlacedRepository, userLocalStoreRepository)
 
 
     @Provides
@@ -639,6 +644,11 @@ class AppModule(private val application: Application) {
     @Provides
     fun provideEmailActivationViewModel(emailActivationService: EmailActivationService): EmailActivationViewModel {
         return EmailActivationViewModel(emailActivationService)
+    }
+
+    @Provides
+    fun provideSendMessageViewModelFactory(savService: SavService): SendMessageViewModelFactory {
+        return SendMessageViewModelFactory(savService)
     }
 
     @Provides

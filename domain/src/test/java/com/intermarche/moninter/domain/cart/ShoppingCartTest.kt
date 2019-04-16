@@ -14,8 +14,10 @@ import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.check
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.now
 import com.intermarche.moninter.utils.once
+import com.intermarche.moninter.utils.toJavaArrayList
 import com.intermarche.moninter.utils.twice
 import com.intermarche.moninter.utils.withPredicates
 import io.reactivex.Single
@@ -103,7 +105,7 @@ class ShoppingCartTest {
         //Then
         verify(cartRepository).delete(eq(product1.ean13))
         verify(cartRepository).delete(eq(product2.ean13))
-        verify(syncer, twice()).notifyChange()
+        verify(syncer, once()).notifyChange()
     }
 
     @Test
@@ -208,12 +210,14 @@ class ShoppingCartTest {
         val newListItems = listOf(item1)
         given(syncer.forceSyncNow(eq(true)))
                 .willReturn(Single.just(FilledSynchronizedItems(lastSynchronizedDateTime = now(),
-                                                                items = newListItems,
+                                                                items = newListItems.toJavaArrayList(),
                                                                 totalLoyaltyCardBenefit = totalLoyaltyBenefit,
                                                                 totalDiscount = totalDiscount,
                                                                 acceptsSubstitution = true,
                                                                 amount = 10.2,
-                                                                animations = emptyList()
+                                                                animations = emptyList(),
+                                                                collectors = emptyList(),
+                                                                invalid = mock()
                 )))
 
 
@@ -252,12 +256,14 @@ class ShoppingCartTest {
         val item4 = defaultProduct.copy(ean13 = "ean4", stock = 0).toItem(quantity = 1) // No stock, will be kept
 
         val filledSynchronizedItems = FilledSynchronizedItems(lastSynchronizedDateTime = now(),
-                                                              items = listOf(item1, item2, item3, item4),
+                                                              items = listOf(item1, item2, item3, item4).toJavaArrayList(),
                                                               totalLoyaltyCardBenefit = 1.0,
                                                               acceptsSubstitution = true,
                                                               totalDiscount = 2.0,
                                                               amount = 3.0,
-                                                              animations = emptyList())
+                                                              animations = emptyList(),
+                                                              collectors = emptyList(),
+                                                              invalid = mock())
         given(syncer.forceSyncNow(eq(true))).willReturn(Single.just(filledSynchronizedItems))
 
         //When

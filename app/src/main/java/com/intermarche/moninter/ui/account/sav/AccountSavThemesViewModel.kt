@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.account.management
+package com.intermarche.moninter.ui.account.sav
 
 import android.content.Context
 import androidx.databinding.ObservableArrayList
@@ -23,10 +23,10 @@ import io.reactivex.disposables.Disposable
 import timber.log.Timber
 
 class AccountSavThemesViewModelFactory(private val savRepository: SavRepository) {
-    fun supply() = AccountSavThemesViewModel(savRepository)
+    fun supply(onSavThemeClick: (SavTheme) -> Unit) = AccountSavThemesViewModel(savRepository, onSavThemeClick)
 }
 
-class AccountSavThemesViewModel(private val savRepository: SavRepository) : ViewModel(), LifecycleObserver {
+class AccountSavThemesViewModel(private val savRepository: SavRepository, private val onSavThemeClick: (SavTheme) -> Unit) : ViewModel(), LifecycleObserver {
 
     val savThemesList = ObservableArrayList<AutobindedViewModel>()
 
@@ -60,10 +60,7 @@ class AccountSavThemesViewModel(private val savRepository: SavRepository) : View
     }
 
     private fun onThemeClick(savTheme: SavTheme) {
-        //  when (savTheme.type) {
-        //    SavThemeType.SUIVI_COMMANDE.toString(), RECLAMATION_COMMANDE.toString(), PAIEMENT_COMMANDE.toString() -> //TODO Go to commande list
-        //    else -> //TODO go to message
-        // }
+        onSavThemeClick.invoke(savTheme)
     }
 
     private fun onErrorResponse(throwable: Throwable) {

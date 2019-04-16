@@ -62,16 +62,26 @@ class SendMessageSavActivity : BaseEditTextActivity(R.layout.activity_send_messa
     var savTheme: SavTheme? = null
     var command: String? = null
     var alertDialogError: AlertDialog? = null
+    var shouldLoadingButtonPrincipal = true
     override fun actionValidate() {
         validate?.isEnabled = false
+        if (shouldLoadingButtonPrincipal) {
+            validate.setLoading(true)
+        }
         savTheme?.let { savThemeSafe ->
             compositeDisposable.add(viewModel.sendMessage(objet = savThemeSafe.type, message = commentField.text.toString(), commandNumber = command)
                                             .subscribe({
+                                                           if (shouldLoadingButtonPrincipal) {
+                                                               validate.setLoading(false)
+                                                           }
                                                            dismissPopUp()
                                                            setResult(Activity.RESULT_OK)
                                                            finish()
                                                        },
                                                        { throwable ->
+                                                           if (shouldLoadingButtonPrincipal) {
+                                                               validate.setLoading(false)
+                                                           }
                                                            dismissPopUp()
                                                            validate?.isEnabled = true
                                                            Timber.e(throwable.toString())
@@ -102,6 +112,7 @@ class SendMessageSavActivity : BaseEditTextActivity(R.layout.activity_send_messa
         } ?: kotlin.run {
             objet_field.text = getString(R.string.object_patteren_without_commend, savTheme?.label).toHtmlSpanned()
         }
+        error_length.text = getString(R.string.limit_caracters)
         validate.text = getString(R.string.send_message_sav_button)
         initToolbar()
         displayUpAsBack(true)
@@ -121,6 +132,7 @@ class SendMessageSavActivity : BaseEditTextActivity(R.layout.activity_send_messa
         }
         view?.retry?.setOnClickListener { buttonRetry ->
             alertDialogError?.setCancelable(false)
+            shouldLoadingButtonPrincipal = false
             if (buttonRetry is LoadingButton) {
                 buttonRetry.setLoading(true)
             }
@@ -129,7 +141,7 @@ class SendMessageSavActivity : BaseEditTextActivity(R.layout.activity_send_messa
                 compositeDisposable.add(viewModel.sendMessage(objet = savThemeLocal.type, message = commentField.text.toString(), commandNumber = command)
                                                 .subscribe({
                                                                alertDialogError?.setCancelable(true)
-
+                                                               shouldLoadingButtonPrincipal = true
                                                                if (buttonRetry is LoadingButton) {
                                                                    buttonRetry.setLoading(false)
                                                                }
@@ -138,6 +150,7 @@ class SendMessageSavActivity : BaseEditTextActivity(R.layout.activity_send_messa
                                                                finish()
                                                            },
                                                            {
+                                                               shouldLoadingButtonPrincipal = true
                                                                alertDialogError?.setCancelable(true)
                                                                if (buttonRetry is LoadingButton) {
                                                                    buttonRetry.setLoading(false)

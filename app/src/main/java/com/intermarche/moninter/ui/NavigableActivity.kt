@@ -73,7 +73,7 @@ abstract class NavigableActivity(private val layoutId: Int,
         }
     }
 
-    private fun initBottomBar() {
+    fun initBottomBar() {
         bottomNavigationTab.apply {
             addOnTabSelectedListener(this@NavigableActivity)
         }
@@ -103,6 +103,10 @@ abstract class NavigableActivity(private val layoutId: Int,
     private fun Tab.updateView(colorResId: Int) {
         val color = getColorCompat(colorResId)
         icon?.tint(color)
+    }
+
+    fun updateType(newType: Type) {
+        type = newType
     }
 
     private fun sendNavigationTag(position: Int) = when (position) {

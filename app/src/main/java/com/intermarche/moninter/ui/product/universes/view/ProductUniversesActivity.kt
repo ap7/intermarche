@@ -12,13 +12,13 @@ import com.intermarche.moninter.domain.store.user.StoreStatusException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.galleries.GalleriesActivity
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
 import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.handleStoreStatus
-import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.go
@@ -65,9 +65,8 @@ class ProductUniversesActivity : NavigableActivity(R.layout.product_universes_ac
                                                       goTo(ProductShelvesActivity.createIntent(this, uiCategory.category))
                                                   },
                                                   onPromotionsClick = { uiShop ->
-                                                      goTo(ShopActivity.createIntent(this@ProductUniversesActivity,
-                                                                                     uiShop.shop.shopId,
-                                                                                     uiShop.shop.images.headerImageUrl))
+                                                      goTo(GalleriesActivity.createIntent(this,isFromUniverses = true))
+
                                                   },
                                                   onChangeStore = { goTo(StoreLocatorActivity.createIntent(this)) })
 

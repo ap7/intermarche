@@ -86,8 +86,9 @@ class AccountHelpActivity : NavigableActivity(R.layout.account_help_activity, Ty
 
     private fun showPopUpSucceedMessageSent() {
         alertDialog = showAlertDialog {
-            setTitle(getString(string.pop_up_title_message_sent))
-            setMessage(getString(string.pop_up_message_sent_message))
+            setIcon(R.drawable.ic_message_sent_sav)
+            setTitle(getString(R.string.pop_up_title_message_sent))
+            setMessage(getString(R.string.pop_up_message_sent_message))
             setPositiveButton("OK") { _, _ ->
                 alertDialog?.dismiss()
             }

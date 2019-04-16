@@ -99,6 +99,13 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
         shoppingCart.delete(items.map { it.product }, true)
     }
 
+    fun addListOfProductToCart(productsQuantity: List<Pair<Product, Int>>) {
+        productsQuantity.forEach {
+            updateItemQuantity(product = it.first, newQuantity = it.second, withSync = false)
+        }
+        syncCart()
+    }
+
     private fun getBenefitsFromStatus(optPreOrder: Optional<PreOrderStatus>): UiCartBenefits? {
         if (optPreOrder.isPresent) {
             val preOrderStatus = optPreOrder.get()

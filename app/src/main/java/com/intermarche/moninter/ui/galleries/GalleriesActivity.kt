@@ -23,11 +23,13 @@ class GalleriesActivity : NavigableActivity(layoutId = R.layout.galleries_activi
 
     @Inject lateinit var viewModelFactory: GalleriesViewModelFactory
     lateinit var viewModel: GalleriesViewModel
-
     private val binding by bind<GalleriesActivityBinding>(R.id.galleries_activity)
 
     companion object {
-        fun createIntent(context: Context): Intent = context.intentFor<GalleriesActivity>()
+        const val EXTRAS_IS_FROM_UNIVERSES = "extra_is_from_universes"
+        fun createIntent(context: Context, isFromUniverses: Boolean = false): Intent = context.intentFor<GalleriesActivity>().apply {
+            putExtra(EXTRAS_IS_FROM_UNIVERSES, isFromUniverses)
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -36,7 +38,14 @@ class GalleriesActivity : NavigableActivity(layoutId = R.layout.galleries_activi
         injector.appComponent().inject(this)
         viewModel = getViewModel { viewModelFactory.supply() }
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        intent?.extras?.let {
+            val isFromUniverses = it.getBoolean(EXTRAS_IS_FROM_UNIVERSES, false)
+            if (isFromUniverses) {
+                updateType(NavigableActivity.Type.SHELVES)
+                initBottomBar()
+            }
 
+        }
         binding.model = viewModel
 
 

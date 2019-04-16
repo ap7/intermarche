@@ -6,6 +6,7 @@ import com.intermarche.moninter.core.toStatusColorRes
 import com.intermarche.moninter.core.toStatusLabel
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.pickupDateTime
+import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.system.AndroidResources
 import org.threeten.bp.format.DateTimeFormatter
 import java.util.Locale
@@ -30,5 +31,8 @@ fun OrderPlaced.toUiPendingOrder(androidResources: AndroidResources,
 
 
 private fun OrderPlaced.toPickUpDateTimeLabel(androidResources: AndroidResources, locale: Locale = Locale.getDefault()): String {
-    return androidResources.getString(R.string.home_pending_order_info, pickupDateTime.format(dateTimeFormatter.withLocale(locale)).capitalize())
+    return when (this.deliveryMethod) {
+        SHIPPING -> androidResources.getString(R.string.home_pending_order_info_livraison, pickupDateTime.format(dateTimeFormatter.withLocale(locale)).capitalize())
+        else -> androidResources.getString(R.string.home_pending_order_info_drive, pickupDateTime.format(dateTimeFormatter.withLocale(locale)).capitalize())
+    }
 }

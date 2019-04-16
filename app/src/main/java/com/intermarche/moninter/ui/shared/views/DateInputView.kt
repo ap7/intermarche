@@ -125,7 +125,7 @@ class DateInputView @JvmOverloads constructor(context: Context, attrs: Attribute
         val date = this.date ?: LocalDate.now()
 
         dialog = DatePickerDialog(context,
-                                  style.AppTheme_DatePickerDialog_Spinners,
+                                  style.custom_datepicker_spinner_style,
                                   this,
                                   date.year,
                                   date.monthValue.minus(1),

@@ -345,8 +345,13 @@
     </style>
 
     <!-- Special theme to apply to DatePickerDialogs in order to obtain spinners instead of calendars for date selection -->
-    <style name="AppTheme.DatePickerDialog.Spinners" parent="@android:style/Theme.Holo.Light.Dialog">
-        <item name="android:windowBackground">@color/transparent</item>
+    <style name="custom_datepicker_spinner_style" parent="AppTheme.Dialog.Alert">
+        <item name="android:datePickerStyle">@style/custom_datepicker</item>
+        <item name="colorControlNormal">@color/intermarche_red</item>
+    </style>
+
+    <style name="custom_datepicker" parent="android:Widget.Material.DatePicker">
+        <item name="android:datePickerMode">spinner</item>
     </style>
 
     <style name="AppTheme.Liftable">

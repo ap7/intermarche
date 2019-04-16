@@ -11,7 +11,6 @@ import com.intermarche.moninter.data.network.UnauthorizedException
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.store.Store.AccessMode
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.ui.checkout.drive24.DeliverySlotsDrive24Fragment
@@ -175,6 +174,7 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     }
 
     override fun onConfirm(timeSlot: TimeSlot, items: List<Item>, isClosedRyaon: Boolean, accessMode: AccessMode?) {
+        val currentPositionViewPager = delivery_methods_viewpager?.currentItem
         if (isClosedRyaon) {
             if (!validateBenefitExpiration(UiTimeSlotItem(timeSlot, timeSlot.rayonTimeSlots)))
                 return
@@ -192,12 +192,14 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
                     }
                     .subscribe({
                                    setData()
+                                   stayInSamePosition(currentPositionViewPager)
                                    progress_deleting.go(true)
                                    onTimeSlotPicked(UiTimeSlotItem(it, emptyList()), true, accessMode)
                                }, {
                                    progress_deleting.go(true)
                                    if (it is MinModeOrderAmountException) {
                                        setData()
+                                       stayInSamePosition(currentPositionViewPager)
                                    } else {
                                        handelErrorRetryStepOne(it)
                                    }
@@ -206,6 +208,15 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
         } else {
             updateTimeSlotAndGoNextStep(timeSlot)
         }
+    }
+
+    private fun stayInSamePosition(position: Int?) {
+        position?.let {
+            if (it < viewModel.sortedDeliveryMethodList.size) {
+                delivery_methods_viewpager.currentItem = it
+            }
+        }
+
     }
 
     private fun handelErrorRetryStepOne(throwable: Throwable) {

@@ -42,8 +42,6 @@ class SignUpViewModel(private val accountService: AccountService,
 
     var listener: Listener? = null
 
-    override val shouldShowTOS = true
-
     override val isLoading = ObservableBoolean()
 
     override fun validateForm() {

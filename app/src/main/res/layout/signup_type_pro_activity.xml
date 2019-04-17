@@ -373,6 +373,16 @@
                 android:paddingTop="@dimen/value_24dp"
                 app:isRequired="true"/>
 
+            <TextView
+                android:id="@+id/full_form_part_terms_of_service"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/value_24dp"
+                android:paddingEnd="@dimen/form_horizontal_margin"
+                android:paddingStart="@dimen/form_horizontal_margin"
+                tools:text="@string/full_form_terms_of_service"
+                />
+
             <com.intermarche.moninter.ui.widget.LoadingButton
                 android:id="@+id/signup_pro_next_button"
                 android:layout_width="match_parent"

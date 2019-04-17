@@ -3,35 +3,25 @@ package com.intermarche.moninter.ui.account.signup
 import android.app.Activity
 import android.content.Context
 import android.location.Address
-import android.location.Geocoder
 import android.os.Bundle
-import android.text.Editable
-import android.text.TextWatcher
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ArrayAdapter
 import android.widget.AutoCompleteTextView
+import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.databinding.DataBindingUtil
-import androidx.fragment.app.Fragment
-import androidx.fragment.app.FragmentActivity
 import com.google.android.gms.common.ConnectionResult
-import com.google.android.gms.common.api.GoogleApiClient.Builder
 import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListener
-import com.google.android.gms.location.LocationServices
-import com.google.android.gms.location.places.Places
-import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.FullFormLayoutBinding
 import com.intermarche.moninter.domain.account.Account.Country
-import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.BasePlacesFragment
 import com.intermarche.moninter.ui.OnAddressResolved
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.signup.SignUpViewModel.Listener
+import com.intermarche.moninter.ui.setTextUrlSpan
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.displaySnackbar
@@ -46,7 +36,7 @@ class SignUpTypePartFragment : BasePlacesFragment(), Listener, OnConnectionFaile
     override fun updateFromViewModelWithPrimaryAddress(secondAddress: String) {
         super.updateFromViewModelWithPrimaryAddress(secondAddress)
         viewModel.form.address = secondAddress
-        viewModel.form.addressValidator.validate(secondAddress,true)
+        viewModel.form.addressValidator.validate(secondAddress, true)
     }
 
     override fun onCountryChanged(country: Country) {
@@ -92,6 +82,10 @@ class SignUpTypePartFragment : BasePlacesFragment(), Listener, OnConnectionFaile
         return binding.root
     }
 
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        val termsOfServiceView = view.findViewById<TextView>(R.id.full_form_part_terms_of_service)
+        termsOfServiceView.setTextUrlSpan(R.string.signup_terms_of_service)
+    }
 
     override fun onAttach(context: Context?) {
         super.onAttach(context)

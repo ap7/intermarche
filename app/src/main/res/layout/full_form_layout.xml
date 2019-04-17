@@ -314,15 +314,14 @@
 				android:layout_width="match_parent"
 				android:layout_height="wrap_content" />
 
-			<!-- TOS -->
-			<TextView
-				android:id="@+id/full_form_part_terms_of_service"
-				visible="@{model.shouldShowTOS}"
-				android:layout_width="match_parent"
-				android:layout_height="wrap_content"
-				android:layout_marginTop="@dimen/value_24dp"
-				android:visibility="gone"
-				tools:text="@string/full_form_terms_of_service" />
+            <!-- TOS -->
+            <TextView
+                android:id="@+id/full_form_part_terms_of_service"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/value_24dp"
+                tools:text="@string/full_form_terms_of_service"
+                />
 
 			<com.intermarche.moninter.ui.widget.LoadingButton
 				android:id="@+id/full_form_next_button"

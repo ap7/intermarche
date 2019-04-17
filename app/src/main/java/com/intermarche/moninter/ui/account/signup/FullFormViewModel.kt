@@ -6,8 +6,6 @@ interface FullFormViewModel {
 
     val form: FullFormModel
 
-    val shouldShowTOS: Boolean
-
     fun validateForm()
 
     val isCreation: Boolean

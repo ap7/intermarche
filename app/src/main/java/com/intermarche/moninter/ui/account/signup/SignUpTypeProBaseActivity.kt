@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.account.signup
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.ScrollView
 import android.widget.TextView
@@ -71,6 +72,11 @@ abstract class SignUpTypeProBaseActivity : SignUpFlowActivity(R.layout.signup_ty
 
     @Inject override lateinit var viewModel: SignUpViewModel
     @Inject lateinit var tagManager: TagManager
+
+    companion object {
+        const val SHOW_PRO_ACTIVITY_EXTRA=1249
+        const val SHOW_EMAIL_ACTIVATION_PRO = 1350
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.signUpComponent().inject(this)
@@ -252,6 +258,13 @@ abstract class SignUpTypeProBaseActivity : SignUpFlowActivity(R.layout.signup_ty
     override fun onDestroy() {
         super.onDestroy()
         button.dispose()
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode== SHOW_EMAIL_ACTIVATION_PRO){
+            finish()
+        }
     }
 
     override fun onSupportNavigateUp() = finish().let { true }

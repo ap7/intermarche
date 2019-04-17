@@ -33,7 +33,7 @@ class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity)
     companion object {
         const val EMAIL_EXTRAT = "email"
         fun createFirstStepIntent(source: Activity, email: String): Intent {
-            return source.intentFor<EmailActivationActivity>().putExtra(EMAIL_EXTRAT, email).addFlags(Intent.FLAG_ACTIVITY_FORWARD_RESULT)
+            return source.intentFor<EmailActivationActivity>().putExtra(EMAIL_EXTRAT, email)
         }
 
         fun createIntentWithUri(source: Activity, uri: Uri): Intent {
@@ -84,7 +84,7 @@ class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity)
         injector.appComponent().inject(this)
         handleIntent(intent)
         later.setOnClickListener {
-            setResult(Activity.RESULT_CANCELED)
+            setResult(Activity.RESULT_OK)
             handleBack()
         }
 
@@ -107,7 +107,7 @@ class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity)
     }
 
     override fun onBackPressed() {
-        setResult(Activity.RESULT_CANCELED)
+        setResult(Activity.RESULT_OK)
         handleBack()
     }
 

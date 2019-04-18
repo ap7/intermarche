@@ -132,10 +132,11 @@ abstract class ShoppingCartItemsDao {
     open fun replaceSnapshot(validatedEventIds: List<Long>, newEvents: List<DaoCartEvent>, isUserConnected: Boolean) {
 
 
-        removeEntriesWithType(SNAPSHOT)
-        if (isUserConnected)
+        if (isUserConnected) {
+            removeEntriesWithType(SNAPSHOT)
             removeEntries(validatedEventIds)
-        insertAll(newEvents)
+            insertAll(newEvents)
+        }
 
     }
 

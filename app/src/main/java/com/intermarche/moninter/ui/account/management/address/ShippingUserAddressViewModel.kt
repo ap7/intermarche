@@ -9,6 +9,7 @@ import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 class ShippingUserAddressViewModel(private val rawAddress: UserAddress, private val onEditAddress: (UserAddress) -> Unit,
                                    override val layout: Int = R.layout.account_address_shipping, override val variable: Int = BR.model) : AutobindedViewModel {
     val address: UserAddressViewModel = UserAddressViewModel(rawAddress)
+    val isFavouriteStarVisible = rawAddress.isMainAddress
 
     fun onEditAddress() = onEditAddress(rawAddress)
 }

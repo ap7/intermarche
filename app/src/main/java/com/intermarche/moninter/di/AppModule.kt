@@ -64,6 +64,7 @@ import com.intermarche.moninter.domain.product.details.GetProductDetailsInteract
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.sav.SavRepository
 import com.intermarche.moninter.domain.sav.SavService
+import com.intermarche.moninter.domain.search.UserLastSearchQueriesRepository
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
@@ -584,8 +585,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideProductSearchAutocompleteViewModelFactory(productSearchRepository: ProductSearchRepository, storesManager: UserStoresManager): ProductSearchAutocompleteViewModelFactory {
-        return ProductSearchAutocompleteViewModelFactory(productSearchRepository, storesManager)
+    fun provideProductSearchAutocompleteViewModelFactory(productSearchRepository: ProductSearchRepository, storesManager: UserStoresManager, lastSearchQueriesRepository: UserLastSearchQueriesRepository, onlinePreferences: OnlinePreferences): ProductSearchAutocompleteViewModelFactory {
+        return ProductSearchAutocompleteViewModelFactory(productSearchRepository, storesManager, lastSearchQueriesRepository,onlinePreferences)
     }
 
     @Provides

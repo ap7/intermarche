@@ -6,6 +6,9 @@ import android.os.Bundle
 import android.os.Parcelable
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.SearchView.OnQueryTextListener
+import androidx.recyclerview.widget.DefaultItemAnimator
+import androidx.recyclerview.widget.RecyclerView.ItemAnimator
+import androidx.recyclerview.widget.SimpleItemAnimator
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.product.ProductListResult
@@ -43,6 +46,7 @@ import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.addView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
+import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.inputMethodManager
 import com.intermarche.moninter.utils.intentFor
@@ -51,6 +55,7 @@ import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import kotlinx.android.parcel.Parcelize
+import kotlinx.android.synthetic.main.search_activity.*
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -107,16 +112,18 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         autocompleteViewModel = getViewModel { autocompleteViewModelFactory.supply() }
 
         bindings.autocomplete = autocompleteViewModel
-
+        search_last_layout.itemAnimator = DefaultItemAnimator()
         searchViewManager.setOnQueryTextListener(object : OnQueryTextListener {
             override fun onQueryTextSubmit(text: String): Boolean {
                 tagManager.sendProductSearch()
+                autocompleteViewModel.saveLastQuery(text)
                 setResultsMode(text)
                 return true
             }
 
             override fun onQueryTextChange(text: String): Boolean {
                 autocompleteViewModel.terms = text
+                search_last_layout.go(true)
                 return true
             }
         })
@@ -136,6 +143,15 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         setUpDisplayMode(savedInstanceState)
 
         tagManager.sendStartDisplayProductsBySearch()
+        disposables += autocompleteViewModel.onClickLastQueryBehaviorSubject.subscribe({
+                                                                                           search_last_layout.go(true)
+                                                                                           setResultsMode(it)
+
+                                                                                       },
+                                                                                       {
+                                                                                           search_last_layout.go(true)
+                                                                                           Timber.e(it.toString())
+                                                                                       })
     }
 
     private fun setUpDisplayMode(savedInstanceState: Bundle?) {

@@ -31,6 +31,9 @@ import javax.inject.Inject
 
 
 class SignUpTypePartFragment : BasePlacesFragment(), Listener, OnConnectionFailedListener, OnAddressResolved {
+    override fun updateAddressFieldInViewModel(text: String) {
+        viewModel.form.address = text
+    }
 
 
     override fun updateFromViewModelWithPrimaryAddress(secondAddress: String) {

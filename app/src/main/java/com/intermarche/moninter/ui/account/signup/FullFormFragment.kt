@@ -241,4 +241,9 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
         cityInput.text = form.city
         postCodeInput.text = form.postCode
     }
+
+    override fun updateAddressFieldInViewModel(text: String) {
+        form.address = text
+    }
+
 }

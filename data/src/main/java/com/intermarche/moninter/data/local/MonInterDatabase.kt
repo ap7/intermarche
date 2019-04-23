@@ -11,6 +11,8 @@ import com.intermarche.moninter.data.local.config.ConfigDao
 import com.intermarche.moninter.data.local.config.ConfigEntity
 import com.intermarche.moninter.data.local.product.category.ProductCategoryDao
 import com.intermarche.moninter.data.local.product.category.ProductCategoryEntity
+import com.intermarche.moninter.data.search.UserQuery
+import com.intermarche.moninter.data.search.UserQueryDao
 import org.threeten.bp.LocalDateTime
 import org.threeten.bp.format.DateTimeFormatter
 
@@ -19,13 +21,14 @@ import org.threeten.bp.format.DateTimeFormatter
 @Database(entities = [
     ProductCategoryEntity::class,
     ConfigEntity::class,
+    UserQuery::class,
     DaoCartEvent::class
 ],
           version = MonInterDatabase.VERSION)
 
 abstract class MonInterDatabase : RoomDatabase(), DaoProvider {
     companion object {
-        const val VERSION = 13
+        const val VERSION = 14
     }
 }
 
@@ -33,6 +36,7 @@ interface DaoProvider {
     fun productCategoryDao(): ProductCategoryDao
     fun configDao(): ConfigDao
     fun shoppingCartItemsDao(): ShoppingCartItemsDao
+    fun userQueryDao(): UserQueryDao
 }
 
 class Converters {

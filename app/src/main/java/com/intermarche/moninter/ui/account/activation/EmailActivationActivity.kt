@@ -138,7 +138,6 @@ class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity)
         launchActivation()
     }
 
-
     private fun launchActivation() {
         progress.show()
         root.go()

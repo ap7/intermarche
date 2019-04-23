@@ -136,6 +136,15 @@
                 android:layout_height="match_parent"
                 android:background="@color/semi_transparent_shadow"/>
 
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/search_last_layout"
+                autobind="@{autocomplete.lastUserSearchQueryViewModels}"
+                itemDecoration="@{autocomplete.getDecorations(context)}"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/white"
+                android:visibility="visible"/>
             <!-- Progress Bar -->
             <me.zhanghai.android.materialprogressbar.MaterialProgressBar
                 style="@style/AppTheme.Progress.Horizontal"

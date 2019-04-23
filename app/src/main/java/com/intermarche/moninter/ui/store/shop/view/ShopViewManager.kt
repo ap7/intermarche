@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.store.shop.view
 
+import android.content.Context
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
@@ -13,7 +14,7 @@ import com.intermarche.moninter.domain.store.shop.Shop
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.unsafeLazy
 
-class ShopViewManager(view: View,
+class ShopViewManager(private val view: View,
                       private val supportFragmentManager: FragmentManager,
                       private val tagManager: TagManager) {
 
@@ -25,7 +26,7 @@ class ShopViewManager(view: View,
 
     fun setShop(shop: Shop) {
         tagManager.sendShopVisited(shop.title)
-        PagerAdapter(supportFragmentManager, shop).let {
+        PagerAdapter(view.context, supportFragmentManager, shop).let {
             adapter = it
             viewPager.adapter = it
         }
@@ -37,6 +38,7 @@ class ShopViewManager(view: View,
     /* ***************** */
 
     private class PagerAdapter(
+            val context: Context,
             fragmentManager: FragmentManager,
             private val shop: Shop) : FragmentPagerAdapter(fragmentManager) {
 
@@ -47,7 +49,7 @@ class ShopViewManager(view: View,
 
         override fun getCount() = shop.categories.size
 
-        override fun getPageTitle(position: Int) = shop.categories[position].title
+        override fun getPageTitle(position: Int): String = context.resources.getString(R.string.product_list_families_title, shop.categories[position].title, shop.categories[position].productsCount)
 
         override fun setPrimaryItem(container: ViewGroup, position: Int, any: Any) {
             currentFragment = any as ShopCategoryFragment

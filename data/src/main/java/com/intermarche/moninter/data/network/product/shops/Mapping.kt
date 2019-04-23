@@ -31,7 +31,7 @@ fun ShopJson.toShop(imageUrl: String?) = Shop(shopId = shopId,
                                               defaultCategoryProducts = defaultCategoryProducts.toShopProducts())
 
 
-fun ShopJson.CategoryLightJson.toCategory() = Shop.Category(id = id, title = title)
+fun ShopJson.CategoryLightJson.toCategory() = Shop.Category(id = id, title = title, productsCount = productsCount)
 
 fun ShopJson.CategoryJson.toProductList(newTotalCountProduct: Int, currentPage: Int) =
         ProductList(totalCount = metadata?.totalProductCount ?: newTotalCountProduct,

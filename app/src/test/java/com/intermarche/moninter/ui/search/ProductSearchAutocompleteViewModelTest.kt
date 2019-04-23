@@ -12,6 +12,7 @@ import com.intermarche.moninter.ui.account.Data.store
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.once
 import io.reactivex.Observable
 import io.reactivex.Single
@@ -33,7 +34,7 @@ class ProductSearchAutocompleteViewModelTest {
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
-        viewModel = ProductSearchAutocompleteViewModel(productSearchRepository, storesManager)
+        viewModel = ProductSearchAutocompleteViewModel(productSearchRepository, storesManager, mock(), mock())
     }
 
     @Test

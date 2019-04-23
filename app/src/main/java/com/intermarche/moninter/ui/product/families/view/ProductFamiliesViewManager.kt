@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.product.families.view
 
+import android.content.Context
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
@@ -15,7 +16,7 @@ import com.intermarche.moninter.ui.product.UiCategory
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.unsafeLazy
 
-class ProductFamiliesViewManager(view: View,
+class ProductFamiliesViewManager(private val view: View,
                                  private val supportFragmentManager: FragmentManager,
                                  private val tagManager: TagManager,
                                  private val shelf: ProductCategory,
@@ -40,14 +41,14 @@ class ProductFamiliesViewManager(view: View,
                 }
     }
 
-    private var familiesAdapter = PagerAdapter(supportFragmentManager, shelf = shelf, universe = universe)
+    private var familiesAdapter = PagerAdapter(view.context, supportFragmentManager, shelf = shelf, universe = universe)
     val currentFragment: ProductFamilyFragment?
         get() = familiesAdapter.currentFragment
 
     fun setFamilies(items: List<UiCategory>) {
         if (items == familiesAdapter.families) return // Do not reload pager when nothing changed
 
-        PagerAdapter(supportFragmentManager, items, shelf, universe).let {
+        PagerAdapter(view.context, supportFragmentManager, items, shelf, universe).let {
             familiesAdapter = it
             viewPager.adapter = it
         }
@@ -61,6 +62,7 @@ class ProductFamiliesViewManager(view: View,
     /* ***************** */
 
     private class PagerAdapter(
+            val context: Context,
             fragmentManager: FragmentManager,
             val families: List<UiCategory> = listOf(),
             private val shelf: ProductCategory,
@@ -73,7 +75,7 @@ class ProductFamiliesViewManager(view: View,
 
         override fun getCount() = families.size
 
-        override fun getPageTitle(position: Int) = families[position].name
+        override fun getPageTitle(position: Int): String = context.resources.getString(R.string.product_list_families_title, families[position].name, families[position].category.productCount)
 
         override fun setPrimaryItem(container: ViewGroup, position: Int, any: Any) {
             currentFragment = any as ProductFamilyFragment

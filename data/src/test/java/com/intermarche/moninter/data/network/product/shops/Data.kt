@@ -161,11 +161,11 @@ class Data {
 
         val homeShops = HomeShops(shops = listOf(benefits, newProducts, organic))
 
-        private val categoryAll = Shop.Category(id = "-1", title = "Tous")
-        val categoryBeauty = Shop.Category(id = "2875", title = "Beauté & hygiène")
-        private val categoryDrinks = Shop.Category(id = "159", title = "Boissons")
-        private val categoryMaintenance = Shop.Category(id = "2215", title = "Entretien")
-        private val categoryFresh = Shop.Category(id = "2217", title = "Mon marché frais")
+        private val categoryAll = Shop.Category(id = "-1", title = "Tous", productsCount = 0)
+        val categoryBeauty = Shop.Category(id = "2875", title = "Beauté & hygiène", productsCount = 0)
+        private val categoryDrinks = Shop.Category(id = "159", title = "Boissons", productsCount = 0)
+        private val categoryMaintenance = Shop.Category(id = "2215", title = "Entretien", productsCount = 0)
+        private val categoryFresh = Shop.Category(id = "2217", title = "Mon marché frais", productsCount = 0)
 
         val categories = listOf(categoryAll, categoryBeauty, categoryDrinks, categoryMaintenance, categoryFresh)
         val shop = Shop(shopId = "PROMOTIONS",

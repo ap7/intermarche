@@ -138,8 +138,8 @@ class GetProductsByCategoryUseCaseTest {
     private val query = Query(shopCategory = shopCategoryMain, pageIndex = 1)
 
 
-    private val categoryAll = Shop.Category(id = "-1", title = "Tous")
-    private val categoryDrinks = Shop.Category(id = "159", title = "Boissons")
+    private val categoryAll = Shop.Category(id = "-1", title = "Tous", productsCount = 0)
+    private val categoryDrinks = Shop.Category(id = "159", title = "Boissons", productsCount = 0)
 
     val categories = listOf(categoryAll, categoryDrinks)
     val shop = Shop(shopId = "PROMOTIONS",

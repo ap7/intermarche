@@ -7,6 +7,7 @@ import android.text.method.LinkMovementMethod
 import android.view.MenuItem
 import android.view.View
 import android.widget.Button
+import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import com.intermarche.moninter.R
@@ -18,7 +19,6 @@ import com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
 import com.intermarche.moninter.ui.shared.views.DateInputView
 import com.intermarche.moninter.ui.shared.views.OptionalSpinner
 import com.intermarche.moninter.ui.shared.views.form.Field
-import com.intermarche.moninter.ui.shared.views.form.Field.AddressField
 import com.intermarche.moninter.ui.shared.views.form.Field.BuildingField
 import com.intermarche.moninter.ui.shared.views.form.Field.CityField
 import com.intermarche.moninter.ui.shared.views.form.Field.EmailField
@@ -32,9 +32,11 @@ import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.text
 import com.intermarche.moninter.utils.unsafeLazy
 import javax.inject.Inject
@@ -60,13 +62,17 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
     private val postCodeInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_postcode)
     private val countryView by bindView<OptionalSpinner>(R.id.full_form_country_autocomplete)
     private val phoneInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_phone)
-
     private val optinSms by bindView<BooleanRadioGroup>(R.id.full_form_optin_sms)
     private val optinEmail by unsafeLazy { findViewById<BooleanRadioGroup>(R.id.full_form_optin_email) }
     private val optinMail by unsafeLazy { findViewById<BooleanRadioGroup>(R.id.full_form_optin_mail) }
     private val optinShareDetails by unsafeLazy { findViewById<BooleanRadioGroup>(R.id.full_form_optin_share_details) }
 
-    private val tosTextView by bindView<TextView>(R.id.full_form_part_terms_of_service)
+    private val seeMore by bindView<LinearLayout>(R.id.see_more)
+    private val tosTextViewForeground by bindView<View>(R.id.signup_terms_of_service_foreground)
+    private val tosLayout by bindView<LinearLayout>(R.id.full_form_tos_layout)
+    private val tosAgeTextView by bindView<TextView>(R.id.full_form_part_terms_of_service)
+    private val tosTextView by bindView<TextView>(R.id.signup_terms_of_service)
+
 
     private val button by bindView<Button>(R.id.full_form_next_button)
 
@@ -198,10 +204,17 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
 
         formValidator.getNextEmptyField()?.requestFocus()
 
+        tosAgeTextView.go()
+        tosLayout.show()
         tosTextView.apply {
-            visibility = View.VISIBLE
             text = getString(R.string.full_form_submit_long_terms_of_service).toHtmlSpanned()
             movementMethod = LinkMovementMethod.getInstance()
+        }
+
+        seeMore.setOnClickListener {
+            tosTextViewForeground.go(true)
+            tosTextView.maxLines = Int.MAX_VALUE
+            seeMore.go(true)
         }
 
         button.setOnClickListener { attemptNext() }

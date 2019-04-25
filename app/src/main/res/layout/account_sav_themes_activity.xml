@@ -25,29 +25,35 @@
 
         <include layout="@layout/toolbar"/>
 
-        <LinearLayout
+        <androidx.core.widget.NestedScrollView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_below="@+id/toolbar"
-            android:orientation="vertical">
+            android:layout_below="@+id/toolbar">
 
-            <TextView
-                visible="@{!model.savThemesList.isEmpty()}"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:layout_marginBottom="@dimen/value_16dp"
-                android:layout_marginTop="@dimen/value_16dp"
-                android:fontFamily="@font/opensans_bold"
-                android:text="@string/account_sav_choose_theme"/>
-
-            <androidx.recyclerview.widget.RecyclerView
-                autobind="@{model.savThemesList}"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                app:layoutManager="@{model.getLayoutManager(context)}"/>
+                android:orientation="vertical">
 
-        </LinearLayout>
+                <TextView
+                    visible="@{!model.savThemesList.isEmpty()}"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginBottom="@dimen/value_16dp"
+                    android:layout_marginTop="@dimen/value_16dp"
+                    android:fontFamily="@font/opensans_bold"
+                    android:text="@string/account_sav_choose_theme"/>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    autobind="@{model.savThemesList}"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    app:layoutManager="@{model.getLayoutManager(context)}"/>
+
+            </LinearLayout>
+
+        </androidx.core.widget.NestedScrollView>
 
         <include
             android:id="@+id/sav_empty_state"

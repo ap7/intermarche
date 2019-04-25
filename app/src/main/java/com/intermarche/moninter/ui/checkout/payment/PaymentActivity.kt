@@ -183,11 +183,9 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
     }
 
 
-
     private fun handleError(throwable: Throwable) {
 
-        if(throwable is CheckoutConflictFoundException)
-        {
+        if (throwable is CheckoutConflictFoundException) {
             dialog = showAlertDialog {
                 setTitle(R.string.checkout_conflict_dialog_tunel2_title)
                 setMessage(R.string.checkout_conflict_dialog_tunel2_msg)
@@ -195,11 +193,8 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
                     dialog.dismiss()
                     leaveFlow(LEAVE_FLOW_RESULT_CODE)
                 }
-                setNegativeButton(R.string.checkout_conflict_dialog_no_stock_action_cancel) { dialog, _ -> dialog.dismiss() }
             }
-        }
-        else
-        {
+        } else {
             val message = throwable.toCommonErrorStringRes()
             displaySnackbar(view = rootView.findViewById(R.id.payment_snackbar_container),
                             messageResId = message,

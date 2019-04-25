@@ -122,7 +122,7 @@ class FilledCartView(private val view: RecyclerView,
         deferredScrollTo?.let { ean13 ->
             scrollToProduct(ean13)
             deferredScrollTo = null
-        } ?: uiBenefit?.let { view.smoothScrollToPosition(0) }
+        }
     }
 
     fun scrollToProduct(ean13: String) {

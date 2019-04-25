@@ -8,6 +8,8 @@ import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.cart.PreOrderStatus
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
+import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
@@ -27,6 +29,8 @@ import com.intermarche.moninter.ui.shared.dialog.QuantityPickerViewModel
 import com.intermarche.moninter.utils.FiveUple
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.utils.now
+import com.intermarche.moninter.utils.toJavaArrayList
 import com.intermarche.moninter.utils.tuple
 import io.reactivex.Completable
 import io.reactivex.Observable
@@ -104,6 +108,28 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
             updateItemQuantity(product = it.first, newQuantity = it.second, withSync = false)
         }
         syncCart()
+    }
+
+    fun shouldShowCheckoutConflictScreen(): Boolean {
+        return shoppingCart.getItems().any { !it.product.isAvailable }
+    }
+
+    fun buildFilledSynchronizedItems(): FilledSynchronizedItems {
+        val checkoutConflicts = CheckoutConflicts(invalidAdvantagesProducts = ArrayList(), noStockProducts = ArrayList(), unavailableProducts = shoppingCart.getItems().filter {
+            !it.product.isAvailable
+        }.map {
+            it.product.ean13
+        }.toJavaArrayList()
+        )
+        var amount = 0.0
+        shoppingCart.getItems().filter {
+            !it.product.isAvailable
+        }.map {
+            amount += it.price
+        }
+        return FilledSynchronizedItems(lastSynchronizedDateTime = now(), acceptsSubstitution = true, amount = amount, animations = null, invalid = checkoutConflicts, items = shoppingCart.getItems().filter {
+            !it.product.isAvailable
+        }.toJavaArrayList(), totalDiscount = null, totalLoyaltyCardBenefit = null)
     }
 
     private fun getBenefitsFromStatus(optPreOrder: Optional<PreOrderStatus>): UiCartBenefits? {

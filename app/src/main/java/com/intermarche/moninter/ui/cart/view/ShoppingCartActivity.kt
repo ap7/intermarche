@@ -22,6 +22,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
@@ -57,6 +58,8 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.rootView
 import com.intermarche.moninter.utils.toast
 import com.intermarche.moninter.utils.unsafeLazy
+import io.reactivex.Observable
+import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import kotlinx.android.synthetic.main.shopping_cart_activity.*
 import timber.log.Timber
@@ -380,6 +383,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     private fun validateUserStatus() {
         if (viewModel.isUserSignedIn) {
+
             disposables += viewModel.observeAccount()
                     .subscribe { account ->
                         if (account.isMinimal) showAccountCompletionDialog() else validateCart()
@@ -394,6 +398,13 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         disposables += viewModel.observeDeliverySlots()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
+                .flatMap {
+                    if (viewModel.shouldShowCheckoutConflictScreen()) {
+                        return@flatMap Single.error<DeliveryMethods>(CheckoutConflictFoundException(viewModel.buildFilledSynchronizedItems(), null, Throwable()))
+                    } else {
+                        return@flatMap Single.just(it)
+                    }
+                }
                 .doOnSubscribe { view.startLoading() }
                 .doFinally { view.stopLoading() }
                 .subscribe(

@@ -51,6 +51,7 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.inputMethodManager
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.rootView
+import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
@@ -64,8 +65,13 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                                          useNavigableCoordinatorLayout = false),
         ProductListViewManager.Callbacks, OnDialogInteractionListener, Listener {
 
+
     companion object {
-        fun createIntent(source: Activity) = source.intentFor<SearchActivity>()
+        fun createIntent(source: Activity, query: String? = null) = source.intentFor<SearchActivity>().apply {
+            if (query != null) {
+                putExtra(ARG_QUERY, query)
+            }
+        }
 
         fun createIntent(source: Activity, options: DeepLinkOptions): Intent {
             return createIntent(source).apply {
@@ -77,6 +83,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
         const val ARG_IS_SEARCH_MODE = "ARG_IS_SEARCH_MODE"
         const val ARG_CURRENT_TERMS = "ARG_CURRENT_TERMS"
+        const val ARG_QUERY = "arg_query"
     }
 
     @Parcelize
@@ -94,10 +101,8 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     private val disposables = CompositeDisposable()
 
     private val snackbars = arrayListOf<Snackbar>()
+    lateinit var searchViewManager: SearchViewManager
 
-    private val searchViewManager by unsafeLazy {
-        SearchViewManager(rootView, this)
-    }
     private var dialog: AlertDialog? = null
 
     /* ***************** */
@@ -108,6 +113,11 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        var initialQuery = ""
+        if (intent.hasExtra(ARG_QUERY)) {
+            initialQuery = intent.getStringExtra(ARG_QUERY)
+        }
+        searchViewManager = SearchViewManager(rootView, this, initialQuery)
 
         autocompleteViewModel = getViewModel { autocompleteViewModelFactory.supply() }
 
@@ -123,7 +133,12 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
             override fun onQueryTextChange(text: String): Boolean {
                 autocompleteViewModel.terms = text
-                search_last_layout.go(true)
+                if (text.isNotEmpty()) {
+                    search_last_layout.go(true)
+                } else {
+                    search_last_layout.show(true)
+
+                }
                 return true
             }
         })

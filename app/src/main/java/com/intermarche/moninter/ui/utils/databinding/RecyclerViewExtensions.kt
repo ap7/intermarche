@@ -176,6 +176,10 @@ class AutobindedViewModelAdapter(context: Context) : RecyclerView.Adapter<Generi
         viewModels.addAll(contentModels)
         notifyDataSetChanged()
     }
+
+    override fun getItemId(position: Int): Long {
+        return position.toLong()
+    }
 }
 
 class GenericAutobindedViewHolder(private val binding: ViewDataBinding) : ViewHolder(binding.root) {

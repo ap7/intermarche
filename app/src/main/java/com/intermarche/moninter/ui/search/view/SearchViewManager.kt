@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.search.view
 
+import android.content.Context
 import android.os.Bundle
 import androidx.recyclerview.widget.RecyclerView
 import androidx.appcompat.widget.SearchView
@@ -29,9 +30,15 @@ import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.showKeyboard
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.subjects.BehaviorSubject
+import android.content.Context.INPUT_METHOD_SERVICE
+import android.view.inputmethod.InputMethodManager
+import androidx.core.content.ContextCompat.getSystemService
+import timber.log.Timber
+
 
 class SearchViewManager(rootView: View,
-                        callbacks: ProductListViewManager.Callbacks) {
+                        callbacks: ProductListViewManager.Callbacks,
+                        initalQuery: String = "") {
 
     private val searchView by rootView.bindView<SearchView>(R.id.search_toolbar_searchview)
     private val shoppingCartView by rootView.bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
@@ -70,6 +77,9 @@ class SearchViewManager(rootView: View,
 
     init {
         searchButton.setOnClickListener { setSearchMode() }
+        if (initalQuery.isNotEmpty()) {
+            searchView.setQuery(initalQuery, true)
+        }
     }
 
     fun shouldRunSearch(currentTerms: String, forceReload: Boolean) = forceReload || currentTerms != searchTerms
@@ -85,8 +95,7 @@ class SearchViewManager(rootView: View,
     fun setSearchMode() {
         isSearchMode = true
         searchView.show()
-        searchView.requestFocus()
-        searchView.post { searchView.showKeyboard() }
+        searchView.setQuery(searchTerms, false)
         searchTermsView.go()
         shoppingCartView.go()
         searchButton.go()

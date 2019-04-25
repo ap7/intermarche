@@ -74,10 +74,39 @@ class ProductSearchAutocompleteViewModel(private val productSearchRepository: Pr
      * *********************************************/
     @OnLifecycleEvent(Lifecycle.Event.ON_CREATE)
     fun init() {
+        loadUserQueries()
+        compositeDisposable += storesManager.observeStoreStatus()
+                .subscribeOn(ItmSchedulers.io())
+                .filter { it is StorePresent }
+                .cast(StorePresent::class.java)
+                .map { it.store }
+                .subscribe { currentStore.onNext(it) }
+
+        completeOnTermsChange()
+    }
+
+    @OnLifecycleEvent(Lifecycle.Event.ON_STOP)
+    fun clearDataBase() {
+        if (idsToRemove.isNotEmpty()) {
+            lastSearchQueriesRepository.removeQueries(idsToRemove)
+        }
+    }
+
+    @OnLifecycleEvent(Lifecycle.Event.ON_DESTROY)
+    fun clear() = onCleared()
+
+    private fun loadUserQueries() {
         val accountId = onlinePreferences.getAuthProfile()?.accountId
         if (accountId != null) {
             compositeDisposable += lastSearchQueriesRepository.getLastUserQueries(accountId)
-                    .subscribe({ lastSearchQuery ->
+                    .doOnSubscribe {
+                        Timber.e("clear viewModels")
+                        lastUserSearchQueryViewModels.clear()
+                    }
+                    .subscribe(
+                            { lastSearchQuery ->
+                                   Timber.e(lastSearchQuery.query)
+
                                    if (lastUserSearchQueryViewModels.isEmpty()) {
                                        lastUserSearchQueryViewModels.add(
                                                LastQueryHeaderViewModel(
@@ -114,25 +143,7 @@ class ProductSearchAutocompleteViewModel(private val productSearchRepository: Pr
                                })
         }
 
-        compositeDisposable += storesManager.observeStoreStatus()
-                .subscribeOn(ItmSchedulers.io())
-                .filter { it is StorePresent }
-                .cast(StorePresent::class.java)
-                .map { it.store }
-                .subscribe { currentStore.onNext(it) }
-
-        completeOnTermsChange()
     }
-
-    @OnLifecycleEvent(Lifecycle.Event.ON_STOP)
-    fun clearDataBase() {
-        if (idsToRemove.isNotEmpty()) {
-            lastSearchQueriesRepository.removeQueries(idsToRemove)
-        }
-    }
-
-    @OnLifecycleEvent(Lifecycle.Event.ON_DESTROY)
-    fun clear() = onCleared()
 
     override fun onCleared() {
         super.onCleared()
@@ -188,7 +199,8 @@ class ProductSearchAutocompleteViewModel(private val productSearchRepository: Pr
         if (accountId != null) {
             lastSearchQueriesRepository.addToLastUserQueries(accountId = accountId, query = query)
                     .subscribe({
-                                   Timber.e("add to data base ")
+                                   Timber.e("data added to data base")
+                                   loadUserQueries()
                                }, {
                                    Timber.e(it.toString())
                                })

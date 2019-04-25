@@ -17,39 +17,47 @@ import java.util.TooManyListenersException
 class LocalUserQueryRepository(private val userQueryDao: UserQueryDao) : UserLastSearchQueriesRepository {
     override fun addToLastUserQueries(accountId: String, query: String): Completable {
         return userQueryDao.findUserQueryByQuery(query = query, accountId = accountId)
+                .subscribeOn(ItmSchedulers.io())
                 .flatMap {
                     if (it.isEmpty()) {
                         return@flatMap Observable.error<UserQuery>(ThrowableEmptyList())
                     }
                     return@flatMap Observable.fromIterable(it)
+                            .subscribeOn(ItmSchedulers.io())
+
                 }
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.io())
                 .firstOrError()
                 .flatMapCompletable {
                     return@flatMapCompletable userQueryDao.updateUserQueryTimeStamp(it.copy(timestamp = System.currentTimeMillis()))
+                            .subscribeOn(ItmSchedulers.io())
                             .toCompletable()
 
                 }.onErrorResumeNext {
                     Timber.e(it.toString())
                     val userQuery = UserQuery(accountId = accountId, query = query, id = 0, timestamp = System.currentTimeMillis())
-                    removeExtrasLastUserQueries(accountId).flatMapCompletable {
-                        userQueryDao.insertRecentQuery(userQuery = userQuery)
+                    removeExtrasLastUserQueries(accountId)
+                            .subscribeOn(ItmSchedulers.io())
+                            .flatMapCompletable {
+                                userQueryDao.insertRecentQuery(userQuery = userQuery)
+                                        .subscribeOn(ItmSchedulers.io())
 
-                    }
+
+                            }
                 }
+                .observeOn(AndroidSchedulers.mainThread())
 
     }
 
-    override fun getLastUserQueries(accountId: String): Flowable<LastSearchQuery> {
+    override fun getLastUserQueries(accountId: String): Observable<LastSearchQuery> {
         return userQueryDao.loadFiveUserQueryByUser(accountId)
-                .flatMap {
-                    Flowable.fromIterable(it)
+                .subscribeOn(ItmSchedulers.io())
+                .flatMapObservable {
+                    Timber.e("getLastUserQueries ${it.size}")
+                    Observable.fromIterable(it)
                 }
                 .map {
                     it.toLastSearchQuery()
                 }
-                .subscribeOn(ItmSchedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
     }
 
@@ -57,17 +65,19 @@ class LocalUserQueryRepository(private val userQueryDao: UserQueryDao) : UserLas
     override fun removeExtrasLastUserQueries(accountId: String): Single<Int> {
         return userQueryDao
                 .loadAllUserQueryByUser(accountId)
+                .subscribeOn(ItmSchedulers.io())
                 .flatMapSingle {
                     Timber.e(it.toString())
                     if (it.size < 5) {
                         return@flatMapSingle Single.just(0)
+                                .subscribeOn(ItmSchedulers.io())
+
                     } else {
                         userQueryDao.deleteUserQueries(it.subList(4, it.size - 1))
+                                .subscribeOn(ItmSchedulers.io())
                     }
 
                 }.first(0)
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.io())
 
     }
 
@@ -75,9 +85,11 @@ class LocalUserQueryRepository(private val userQueryDao: UserQueryDao) : UserLas
     override fun removeQueries(ids: List<Long>) {
         userQueryDao.findUserQueryById(ids)
                 .subscribeOn(Schedulers.computation())
-                 .flatMapSingle {
+                .flatMapSingle {
                     return@flatMapSingle userQueryDao.deleteUserQueries(it)
-                 }
+                            .subscribeOn(ItmSchedulers.io())
+
+                }
                 .first(0)
                 .observeOn(ItmSchedulers.io())
                 .subscribe({

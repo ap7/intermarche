@@ -27,7 +27,7 @@ interface UserQueryDao {
     fun insertRecentQuery(userQuery: UserQuery): Completable
 
     @Query("SELECT * from user_query where accountId = :accountId ORDER BY timestamp DESC LIMIT 5 ")
-    fun loadFiveUserQueryByUser(accountId: String): Flowable<List<UserQuery>>
+    fun loadFiveUserQueryByUser(accountId: String): Single<List<UserQuery>>
 
     @Query("SELECT * from user_query where accountId = :accountId ORDER BY timestamp DESC")
     fun loadAllUserQueryByUser(accountId: String): Flowable<List<UserQuery>>

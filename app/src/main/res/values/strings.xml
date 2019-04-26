@@ -1318,5 +1318,8 @@
     <!--Store Selector Filter-->
     <string name="btn_show_pdv_filtred_part1">Voir les</string>
     <string name="btn_show_pdv_filtred_part2">magasins</string>
+    <string name="btn_show_one_pdv_filtred_part1">Voir le</string>
+    <string name="btn_show_one_pdv_filtred_part2">magasin</string>
+    <string name="btn_show_pdv_no_result">Pas de magasin</string>
 
 </resources>

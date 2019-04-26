@@ -68,6 +68,7 @@ abstract class BasePlacesFragment : Fragment(), OnConnectionFailedListener {
                         showAutoComplete = true
                     }
                     s?.toString()?.trim()?.let {
+                        updateAddressFieldInViewModel(it)
                         addressSearchViewModel.newAutoCompleteQuery(it)
                     }
                 }
@@ -135,6 +136,8 @@ abstract class BasePlacesFragment : Fragment(), OnConnectionFailedListener {
         compositeDisposable.clear()
         super.onDestroy()
     }
+
+    abstract fun updateAddressFieldInViewModel(text: String)
 }
 
 interface OnAddressResolved {

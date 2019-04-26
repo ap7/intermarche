@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.account.signup
 
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -85,6 +86,12 @@ abstract class SignUpTypeProBaseFragment : Fragment() {
         }
     }
 
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == SignUpTypeProBaseActivity.SHOW_PRO_ACTIVITY_EXTRA)
+            requireActivity().finish()
+    }
+
 
     private fun attemptSubmit() {
         if (formValidator.validateForm()) {
@@ -97,6 +104,7 @@ abstract class SignUpTypeProBaseFragment : Fragment() {
             }
         }
     }
+
 
     override fun onPause() {
         super.onPause()

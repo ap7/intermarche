@@ -3,28 +3,22 @@ package com.intermarche.moninter.ui.account.signup
 import android.app.DatePickerDialog
 import android.location.Address
 import android.os.Bundle
-import android.text.Html
-import android.text.Spannable
-import android.text.method.LinkMovementMethod
-import android.text.style.URLSpan
 import android.view.LayoutInflater
 import android.view.View
 import android.view.View.GONE
-import android.view.View.VISIBLE
 import android.view.ViewGroup
 import android.widget.AutoCompleteTextView
 import android.widget.ScrollView
 import android.widget.TextView
-import androidx.fragment.app.Fragment
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.BasePlacesFragment
-import com.intermarche.moninter.ui.ItmLinkSpan
 import com.intermarche.moninter.ui.OnAddressResolved
 import com.intermarche.moninter.ui.account.configureForPostalCode
+import com.intermarche.moninter.ui.setTextUrlSpan
 import com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
 import com.intermarche.moninter.ui.shared.views.DateInputView
 import com.intermarche.moninter.ui.shared.views.OptionalSpinner
@@ -201,13 +195,7 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
 
         termsOfServiceView.apply {
             if (isDisplayingTermsOfService) {
-                val termsOfServiceSpannable = Html.fromHtml(resources.getString(R.string.signup_terms_of_service)) as Spannable
-                for (urlSpan in termsOfServiceSpannable.getSpans(0, termsOfServiceSpannable.length, URLSpan::class.java)) {
-                    termsOfServiceSpannable.setSpan(ItmLinkSpan(), termsOfServiceSpannable.getSpanStart(urlSpan), termsOfServiceSpannable.getSpanEnd(urlSpan), 0)
-                }
-                movementMethod = LinkMovementMethod.getInstance()
-                text = termsOfServiceSpannable
-                visibility = VISIBLE
+                this.setTextUrlSpan(R.string.signup_terms_of_service)
             } else {
                 visibility = GONE
             }
@@ -253,4 +241,9 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
         cityInput.text = form.city
         postCodeInput.text = form.postCode
     }
+
+    override fun updateAddressFieldInViewModel(text: String) {
+        form.address = text
+    }
+
 }

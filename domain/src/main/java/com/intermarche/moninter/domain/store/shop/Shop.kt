@@ -30,7 +30,8 @@ data class Shop(val shopId: String,
 
     @Parcelize
     data class Category(val id: String,
-                        val title: String) : Parcelable
+                        val title: String,
+                        val productsCount: Int) : Parcelable
 }
 
 const val PROMOTION_SHOP_ID = "PROMOTIONS"

@@ -139,7 +139,6 @@ abstract class ShoppingCartItemsDao {
             insertAll(newEvents)
         }
 
-
     }
 
     /* ****************************************

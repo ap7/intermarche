@@ -15,7 +15,10 @@ import android.text.Spannable
 import android.text.style.TextAppearanceSpan
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
+import com.intermarche.moninter.domain.search.LastSearchQuery
+import com.intermarche.moninter.domain.search.UserLastSearchQueriesRepository
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -24,6 +27,7 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.android.toSpannable
 import com.intermarche.moninter.utils.android.withSpan
+import com.jakewharton.rxrelay2.BehaviorRelay
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.subjects.BehaviorSubject
@@ -34,7 +38,9 @@ import java.util.concurrent.TimeUnit.MILLISECONDS
  * A view model that will provide list of product autocompletions.
  */
 class ProductSearchAutocompleteViewModel(private val productSearchRepository: ProductSearchRepository,
-                                         private val storesManager: UserStoresManager) : ViewModel(), LifecycleObserver {
+                                         private val storesManager: UserStoresManager,
+                                         private val lastSearchQueriesRepository: UserLastSearchQueriesRepository,
+                                         private val onlinePreferences: OnlinePreferences) : ViewModel(), LifecycleObserver {
 
     /* *********************************************
      * Exposed
@@ -42,13 +48,14 @@ class ProductSearchAutocompleteViewModel(private val productSearchRepository: Pr
     val isLoading = ObservableBoolean(false)
 
     val suggestions = ObservableArrayList<AutobindedViewModel>()
+    val lastUserSearchQueryViewModels = ObservableArrayList<AutobindedViewModel>()
 
     var terms: String = ""
         set(value) {
             field = value
             currentTermsBehavior.onNext(value)
         }
-
+    val onClickLastQueryBehaviorSubject = BehaviorRelay.create<String>()
     fun getDecorations(context: Context): Collection<ItemDecoration> = listOf(
             DividerItemDecoration(context, VERTICAL).apply {
                 setDrawable(context.getDrawable(R.drawable.recyclerview_horizontal_divider))
@@ -61,12 +68,13 @@ class ProductSearchAutocompleteViewModel(private val productSearchRepository: Pr
     private val compositeDisposable = CompositeDisposable()
 
     private val currentStore = BehaviorSubject.create<Store>()
-
+    val idsToRemove = ArrayList<Long>()
     /* *********************************************
      * Lifecycle
      * *********************************************/
     @OnLifecycleEvent(Lifecycle.Event.ON_CREATE)
     fun init() {
+        loadUserQueries()
         compositeDisposable += storesManager.observeStoreStatus()
                 .subscribeOn(ItmSchedulers.io())
                 .filter { it is StorePresent }
@@ -77,8 +85,65 @@ class ProductSearchAutocompleteViewModel(private val productSearchRepository: Pr
         completeOnTermsChange()
     }
 
+    @OnLifecycleEvent(Lifecycle.Event.ON_STOP)
+    fun clearDataBase() {
+        if (idsToRemove.isNotEmpty()) {
+            lastSearchQueriesRepository.removeQueries(idsToRemove)
+        }
+    }
+
     @OnLifecycleEvent(Lifecycle.Event.ON_DESTROY)
     fun clear() = onCleared()
+
+    private fun loadUserQueries() {
+        val accountId = onlinePreferences.getAuthProfile()?.accountId
+        if (accountId != null) {
+            compositeDisposable += lastSearchQueriesRepository.getLastUserQueries(accountId)
+                    .doOnSubscribe {
+                        Timber.e("clear viewModels")
+                        lastUserSearchQueryViewModels.clear()
+                    }
+                    .subscribe(
+                            { lastSearchQuery ->
+                                   Timber.e(lastSearchQuery.query)
+
+                                   if (lastUserSearchQueryViewModels.isEmpty()) {
+                                       lastUserSearchQueryViewModels.add(
+                                               LastQueryHeaderViewModel(
+                                                       allRemoveUserQueriesClicked = {
+                                                           lastUserSearchQueryViewModels.clear()
+                                                           lastSearchQueriesRepository.removeAllUserQueries(accountId)
+
+                                                       }
+                                               )
+                                       )
+                                   }
+                                   lastUserSearchQueryViewModels.add(LastQueryViewModel(lastSearchQuery = lastSearchQuery,
+                                                                                        accountId = accountId,
+                                                                                        queryClicked = { query ->
+                                                                                            onClickLastQueryBehaviorSubject.accept(query)
+                                                                                        },
+                                                                                        queryRemoveClicked = { id ->
+                                                                                            idsToRemove.add(id)
+                                                                                            val indexToRemove = lastUserSearchQueryViewModels
+                                                                                                    .indexOfFirst {
+                                                                                                        it is LastQueryViewModel && it.lastSearchQuery.id == id
+                                                                                                    }
+                                                                                            if (indexToRemove != -1) {
+                                                                                                lastUserSearchQueryViewModels.removeAt(indexToRemove)
+                                                                                                if (lastUserSearchQueryViewModels.size == 1) {
+                                                                                                    lastUserSearchQueryViewModels.clear()
+                                                                                                }
+                                                                                            }
+
+                                                                                        }))
+                               },
+                               {
+                                   Timber.e(it.toString())
+                               })
+        }
+
+    }
 
     override fun onCleared() {
         super.onCleared()
@@ -129,6 +194,20 @@ class ProductSearchAutocompleteViewModel(private val productSearchRepository: Pr
                 }
     }
 
+    fun saveLastQuery(query: String) {
+        val accountId = onlinePreferences.getAuthProfile()?.accountId
+        if (accountId != null) {
+            lastSearchQueriesRepository.addToLastUserQueries(accountId = accountId, query = query)
+                    .subscribe({
+                                   Timber.e("data added to data base")
+                                   loadUserQueries()
+                               }, {
+                                   Timber.e(it.toString())
+                               })
+
+        }
+    }
+
     private fun onChoose(suggestion: String) {
         listener?.onSuggestionChosen(suggestion)
     }
@@ -152,10 +231,10 @@ data class SearchSuggestionViewModel(
         val firstOccurence = suggestion.indexOf(searchTerm, ignoreCase = true)
 
         return when {
-        // Bold everything
+            // Bold everything
             firstOccurence < 0 -> suggestion.toSpannable().withSpan(boldSpan(context))
 
-        // Bold only the end of the text (excluding the beginning)
+            // Bold only the end of the text (excluding the beginning)
             firstOccurence == 0 -> suggestion.toSpannable()
                     .withSpan(
                             span = boldSpan(context),
@@ -164,7 +243,7 @@ data class SearchSuggestionViewModel(
                             flags = Spannable.SPAN_INCLUSIVE_EXCLUSIVE
                     )
 
-        // Bold everything but the searchTerm (beginning before the term + end after the term)
+            // Bold everything but the searchTerm (beginning before the term + end after the term)
             else -> suggestion.toSpannable()
                     .withSpan(
                             span = boldSpan(context),
@@ -190,11 +269,39 @@ data class SearchSuggestionViewModel(
     val drawable: Int = 0
 }
 
+class LastQueryViewModel(val lastSearchQuery: LastSearchQuery, val accountId: String, private val queryClicked: (String) -> Unit, private val queryRemoveClicked: (Long) -> Unit) : AutobindedViewModel {
+    override val layout: Int
+        get() = R.layout.last_query_layout
+    override val variable: Int
+        get() = BR.model
+
+    fun onQueryClicked() {
+        queryClicked.invoke(lastSearchQuery.query)
+    }
+
+    fun onQueryRemoveClicked() {
+        queryRemoveClicked.invoke(lastSearchQuery.id)
+    }
+}
+
+class LastQueryHeaderViewModel(private val allRemoveUserQueriesClicked: () -> Unit) : AutobindedViewModel {
+    override val layout: Int
+        get() = R.layout.last_query_user_header
+    override val variable: Int
+        get() = BR.model
+
+    fun onAllRemoveUserQueriesClicked() {
+        allRemoveUserQueriesClicked.invoke()
+    }
+}
+
 /* *********************************************
  * Factory
  * *********************************************/
 
 class ProductSearchAutocompleteViewModelFactory(private val productSearchRepository: ProductSearchRepository,
-                                                private val storesManager: UserStoresManager) {
-    fun supply() = ProductSearchAutocompleteViewModel(productSearchRepository, storesManager)
+                                                private val storesManager: UserStoresManager,
+                                                private val lastSearchQueriesRepository: UserLastSearchQueriesRepository,
+                                                private val onlinePreferences: OnlinePreferences) {
+    fun supply() = ProductSearchAutocompleteViewModel(productSearchRepository, storesManager, lastSearchQueriesRepository, onlinePreferences)
 }

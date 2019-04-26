@@ -13,47 +13,62 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="@dimen/value_16dp"
+        android:background="?selectableItemBackground"
         android:onClick="@{() -> model.onEditAddress()}"
-        android:background="?selectableItemBackground">
+        android:padding="@dimen/value_16dp">
+
+        <ImageView
+            android:id="@+id/account_favourite_address_pic"
+            visible="@{model.isFavouriteStarVisible}"
+            whenNotVisible='@{"invisible"}'
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/value_16dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_favourite_star"
+            app:layout_constraintEnd_toStartOf="@id/account_address_title"
+            app:layout_constraintHorizontal_chainStyle="spread_inside"
+            app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent"/>
 
         <TextView
             android:id="@+id/account_address_title"
             style="@style/AppTheme.TextAppearance.Title.H4"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
             android:ellipsize="end"
             android:maxLines="1"
             android:text="@{model.address.title}"
-            app:layout_constraintLeft_toLeftOf="parent"
-            app:layout_constraintRight_toLeftOf="@+id/account_address_modify"
+            app:layout_constraintEnd_toStartOf="@+id/account_address_modify"
+            app:layout_constraintStart_toEndOf="@id/account_favourite_address_pic"
+            app:layout_constraintTop_toTopOf="parent"
             tools:text="Domicile"/>
 
         <TextView
             android:id="@+id/account_address"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
             android:ellipsize="end"
             android:maxLines="1"
             android:text="@{model.address.address}"
-            app:layout_constraintLeft_toLeftOf="parent"
-            app:layout_constraintRight_toLeftOf="@+id/account_address_modify"
+            app:layout_constraintEnd_toStartOf="@+id/account_address_modify"
+            app:layout_constraintStart_toStartOf="@+id/account_address_title"
             app:layout_constraintTop_toBottomOf="@+id/account_address_title"
-            tools:text="33 rue du Chemin Vert"
-            />
+            tools:text="33 rue du Chemin Vert"/>
 
         <TextView
             android:id="@+id/account_address_zip_city"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
             android:ellipsize="end"
             android:maxLines="1"
             android:text="@{model.address.city}"
-            app:layout_constraintLeft_toLeftOf="parent"
-            app:layout_constraintRight_toLeftOf="@+id/account_address_modify"
+            app:layout_constraintEnd_toStartOf="@+id/account_address_modify"
+            app:layout_constraintStart_toStartOf="@+id/account_address_title"
             app:layout_constraintTop_toBottomOf="@id/account_address"
-            tools:text="75011 PARIS"
-            />
+            tools:text="75011 PARIS"/>
 
         <ImageView
             android:id="@+id/account_address_modify"

@@ -73,7 +73,7 @@ class ProductDetailsActivity : BaseActivity(R.layout.product_details_activity), 
     lateinit var productDetailsViewModelFactory: ProductDetailsViewModelFactory
     private val bindings by bind<ProductDetailsActivityBinding>(R.id.product_details_activity)
     private lateinit var viewModel: ProductDetailsViewModel
-
+    lateinit var product: Product
     override fun onCreate(savedInstanceState: Bundle?) {
         this.window.applyDefaultTransitions()
         super.onCreate(savedInstanceState)
@@ -81,7 +81,7 @@ class ProductDetailsActivity : BaseActivity(R.layout.product_details_activity), 
         injector.appComponent().inject(this)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
-        val product: Product = intent.getParcelableExtra(EXTRA_PRODUCT)
+        product = intent.getParcelableExtra(EXTRA_PRODUCT)
         val openedFrom: OpenedFrom = intent.getSerializableExtra(OPENED_FROM) as OpenedFrom
 
         viewModel = getViewModel { productDetailsViewModelFactory.supply(product) }
@@ -90,13 +90,12 @@ class ProductDetailsActivity : BaseActivity(R.layout.product_details_activity), 
 
         when (openedFrom) {
             FROM_SEARCH -> tagManager.sendProductDetailsFromSearch()
-            FROM_PRODUCT_FAMILY ->{
-                viewModel.storeId.
-                        subscribe({
-                                      tagManager.sendProductDetailsFromProductsListOfStore(it)
-                                  },{
-                                     Timber.e(it.toString())
-                                  })
+            FROM_PRODUCT_FAMILY -> {
+                viewModel.storeId.subscribe({
+                                                tagManager.sendProductDetailsFromProductsListOfStore(it)
+                                            }, {
+                                                Timber.e(it.toString())
+                                            })
             }
             FROM_PROMOTION -> tagManager.sendProductDetailsFromProductsListInPromotion()
         }
@@ -126,7 +125,7 @@ class ProductDetailsActivity : BaseActivity(R.layout.product_details_activity), 
     }
 
     override fun onSearchProduct() {
-        goTo(SearchActivity.createIntent(this))
+        goTo(SearchActivity.createIntent(this, query = if (::product.isInitialized) product.label else ""))
     }
 
     override fun onOpenQuantityPicker(product: Product, quantityIncrementCount: Int) {

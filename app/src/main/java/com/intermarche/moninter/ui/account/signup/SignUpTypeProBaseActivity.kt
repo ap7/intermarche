@@ -1,14 +1,17 @@
 package com.intermarche.moninter.ui.account.signup
 
+import android.content.Intent
 import android.os.Bundle
-import androidx.appcompat.app.AlertDialog
 import android.widget.ScrollView
+import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.account.configureForPostalCode
+import com.intermarche.moninter.ui.setTextUrlSpan
 import com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
 import com.intermarche.moninter.ui.shared.views.OptionalSpinner
 import com.intermarche.moninter.ui.shared.views.form.Field
@@ -53,6 +56,7 @@ abstract class SignUpTypeProBaseActivity : SignUpFlowActivity(R.layout.signup_ty
     private val postCodeInput by bindView<FormTextInputLayout>(R.id.signup_pro_textinput_postcode)
     private val countryView by bindView<OptionalSpinner>(R.id.signup_pro_country_autocomplete)
     private val phoneInput by bindView<FormTextInputLayout>(R.id.signup_pro_textinput_phone)
+    private val termsOfServiceText by bindView<TextView>(R.id.full_form_part_terms_of_service)
 
     private val optinSms by bindView<BooleanRadioGroup>(R.id.signup_pro_optin_sms)
     private val optinEmail by unsafeLazy { findViewById<BooleanRadioGroup>(R.id.signup_pro_optin_email) }
@@ -68,6 +72,11 @@ abstract class SignUpTypeProBaseActivity : SignUpFlowActivity(R.layout.signup_ty
 
     @Inject override lateinit var viewModel: SignUpViewModel
     @Inject lateinit var tagManager: TagManager
+
+    companion object {
+        const val SHOW_PRO_ACTIVITY_EXTRA=1249
+        const val SHOW_EMAIL_ACTIVATION_PRO = 1350
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.signUpComponent().inject(this)
@@ -184,6 +193,8 @@ abstract class SignUpTypeProBaseActivity : SignUpFlowActivity(R.layout.signup_ty
             validator = CityField::validate
         }
 
+        termsOfServiceText.setTextUrlSpan(R.string.signup_terms_of_service)
+
         formValidator.getNextEmptyField()?.requestFocus()
     }
 
@@ -247,6 +258,13 @@ abstract class SignUpTypeProBaseActivity : SignUpFlowActivity(R.layout.signup_ty
     override fun onDestroy() {
         super.onDestroy()
         button.dispose()
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode== SHOW_EMAIL_ACTIVATION_PRO){
+            finish()
+        }
     }
 
     override fun onSupportNavigateUp() = finish().let { true }

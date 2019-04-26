@@ -60,7 +60,9 @@
             android:id="@+id/store_locator_recyclerview"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingTop="?attr/actionBarSize"
+            android:background="@android:color/white"
+            android:layout_marginTop="?attr/actionBarSize"
+            android:paddingBottom="@dimen/value_8dp"
             app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior"
             />
 

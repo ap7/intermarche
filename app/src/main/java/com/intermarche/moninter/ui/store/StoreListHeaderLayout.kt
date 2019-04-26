@@ -14,7 +14,9 @@ class StoreListHeaderLayout(context: Context, attrs: AttributeSet? = null) : Lin
 
     private val nbResultsTextView by bindView<TextView>(R.id.store_list_header_nb_results)
     private val filterTextView by bindView<TextView>(R.id.store_list_header_filters)
+    private val numberFilterTextView by bindView<TextView>(R.id.store_list_header_filtersNumbers)
     private val displayFavoritesButton by bindView<LoadingButton>(R.id.store_list_header_favorites)
+    var nbrSelectedFilter: Int = 0
 
 
     var onFilterClickListener: OnFilterClickListener? = null
@@ -73,7 +75,12 @@ class StoreListHeaderLayout(context: Context, attrs: AttributeSet? = null) : Lin
         } else {
             filterTextView.visibility = View.INVISIBLE
         }
-
+        if (nbrSelectedFilter == 0) {
+            numberFilterTextView.visibility = View.INVISIBLE
+        } else {
+            numberFilterTextView.visibility = View.VISIBLE
+            numberFilterTextView.text = nbrSelectedFilter.toString()
+        }
     }
 
 

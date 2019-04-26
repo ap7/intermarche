@@ -125,8 +125,12 @@ fun Collection<Item>.toUiCart(locale: Locale,
     val uiSubstitution = if (isUserSignedIn) UiSubstitution(hasASubstitutableItem,
                                                             substitutables.count { it.acceptsSubstitution }
     ) else null
+    val sizeUnavailableItems = this.filter {
+        !it.product.isAvailable
+    }.size
+    val countItem = if ((size - sizeUnavailableItems) < 0) 0 else size - sizeUnavailableItems
     return UiCart(price = PriceFormatter.format(locale, currency, totalPrice),
-                  itemCount = resources.getPluralString(R.plurals.shopping_cart_item_count, size, size),
+                  itemCount = resources.getPluralString(R.plurals.shopping_cart_item_count, countItem, countItem),
                   items = map { it.toUiCartItem(locale, currency, resources) },
                   uiSubstitution = uiSubstitution)
 }

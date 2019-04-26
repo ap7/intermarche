@@ -1312,4 +1312,9 @@
     <string name="pop_up_message_sent_message">Vous allez recevoir une confirmation par email.\nLe service concerné vous répondra dans les meilleurs délais.</string>
     <string name="dialog_modification_title_sav">Pas si vite !</string>
     <string name="dialog_modification_message_sav">Votre message n’a pas été envoyé au service client.\nSouhaitez-vous poursuivre ?</string>
+
+    <!--Store Selector Filter-->
+    <string name="btn_show_pdv_filtred_part1">Voir les</string>
+    <string name="btn_show_pdv_filtred_part2">magasins</string>
+
 </resources>

@@ -5,13 +5,15 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context="com.intermarche.moninter.ui.store.StoreLocatorActivity">
+    tools:context="com.intermarche.moninter.ui.store.StoreLocatorActivity"
+    >
 
     <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:id="@+id/store_locator_coordinator"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:focusableInTouchMode="true">
+
 
         <com.google.android.material.appbar.AppBarLayout
             android:id="@+id/store_locator_appbar"
@@ -80,17 +82,20 @@
             />
 
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
-    <!-- The navigation drawer -->
+
+
     <com.google.android.material.navigation.NavigationView
         android:id="@+id/store_locator_filter_navigation_view"
-        android:layout_width="240dp"
+        android:layout_width="270dp"
         android:layout_height="match_parent"
-        android:layout_gravity="end"
-        android:background="?attr/colorPrimary"
-        android:choiceMode="multipleChoiceModal"
-        android:dividerHeight="2dp"
-        app:headerLayout="@layout/store_locator_filter_header"
-        app:itemTextAppearance="@style/AppTheme.TextAppearance.StoreFilter"
-        app:menu="@menu/store_locator_filter_drawer"/>
+        android:layout_gravity="end"/>
 
 </androidx.drawerlayout.widget.DrawerLayout>
+
+
+
+
+
+
+
+

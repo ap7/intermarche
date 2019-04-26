@@ -294,7 +294,13 @@ class FilterStoreLocatorFragment : Fragment(), OnClickListener {
             icnFilterFuel.setColorFilter(resources.getColor(R.color.filter_item))
         }
 
-        btnShowPDVList.setText(getString(R.string.btn_show_pdv_filtred_part1) + " " + nbrPDV + " " + getString(R.string.btn_show_pdv_filtred_part2))
+
+        if (nbrPDV == 0)
+            btnShowPDVList.setText(getString(R.string.btn_show_pdv_no_result))
+        else if (nbrPDV == 1)
+            btnShowPDVList.setText(getString(R.string.btn_show_one_pdv_filtred_part1) + " " + nbrPDV + " " + getString(R.string.btn_show_one_pdv_filtred_part2))
+        else
+            btnShowPDVList.setText(getString(R.string.btn_show_pdv_filtred_part1) + " " + nbrPDV + " " + getString(R.string.btn_show_pdv_filtred_part2))
     }
 
 

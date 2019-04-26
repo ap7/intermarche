@@ -16,7 +16,7 @@ import com.intermarche.moninter.utils.bindView
 class StoreLocatorBottomStatusLayout(context: Context, attrs: AttributeSet? = null) : LinearLayout(context, attrs) {
 
     private val progressbar by bindView<ProgressBar>(R.id.store_locator_bottom_progressbar)
-    private val storeHeaderBottom by bindView<StoreListHeaderLayout>(R.id.store_locator_bottom_status)
+    val storeHeaderBottom by bindView<StoreListHeaderLayout>(R.id.store_locator_bottom_status)
     private val loadingView by bindView<TextView>(R.id.store_locator_bottom_loading_text)
 
     private var isShowing = true

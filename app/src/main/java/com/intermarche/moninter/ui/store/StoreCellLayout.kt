@@ -2,8 +2,10 @@ package com.intermarche.moninter.ui.store
 
 import android.content.Context
 import android.util.AttributeSet
+import android.view.View
 import android.widget.Button
 import android.widget.TextView
+import androidx.cardview.widget.CardView
 import androidx.constraintlayout.widget.ConstraintLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.computeOpenTillMessage
@@ -11,20 +13,24 @@ import com.intermarche.moninter.core.toImageRes
 import com.intermarche.moninter.core.toLabel
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
+import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.drawableTop
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.hide
+import com.intermarche.moninter.utils.setDrawableBottom
 import com.intermarche.moninter.utils.setDrawableTop
 import com.intermarche.moninter.utils.setDrawableTopAlpha
 import com.intermarche.moninter.utils.show
 import java.lang.System.currentTimeMillis
 import java.util.LinkedList
 
-class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : ConstraintLayout(context, attrs) {
+class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : CardView(context, attrs) {
     private val storeNameTextView by bindView<TextView>(R.id.store_locator_store_cell_name)
     private val storeDetail by bindView<TextView>(R.id.store_locator_store_cell_detail)
+    private val storeAdress by bindView<TextView>(R.id.store_locator_store_cell_adress)
+    private val online_course by bindView<TextView>(R.id.online_course)
     private val storeChoose by bindView<Button>(R.id.store_locator_store_cell_choose)
     private lateinit var accessModeViews: LinkedList<TextView>
 
@@ -44,13 +50,28 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : Constrain
                 context.getString(R.string.store_locator_cell_detail, model.storeDetail, it)
             }
         }
+        storeAdress.text = model.store.address.toString()
+
+        if(model.store.isEcommerceOnly)
+        {
+            online_course.text = resources.getString(R.string.store_locator_ecommerce_only)
+        }
+        else if(!model.store.eCommerceIsAvailable())
+        {
+            online_course.text = resources.getString(R.string.store_locator_ecommerce_not_available)
+        }
+        else
+        {
+            online_course.visibility =  View.GONE
+        }
+
         setOnClickListener { onStoreClickListener?.onStoreClick(model) }
         if (!model.isUserStore) {
             storeChoose.setTextColor(context.getColorCompat(R.color.accent))
             storeChoose.setText(R.string.store_locator_cell_choose_label)
             storeChoose.setOnClickListener { onStoreClickListener?.onStoreChosen(model.store) }
             if (model.store.isPrivate) {
-                storeChoose.setDrawableTop(R.drawable.ic_lock)
+                storeChoose.setDrawableBottom(R.drawable.ic_lock)
             } else {
                 storeChoose.drawableTop = null
             }

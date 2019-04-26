@@ -6,118 +6,163 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@android:color/white"
-    android:minHeight="@dimen/store_locator_cell_min_height"
-    android:padding="@dimen/value_16dp"
-    >
+    android:layout_margin="4dp"
+    app:cardCornerRadius="6dp"
+    app:cardElevation="6dp">
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@android:color/white"
+        android:minHeight="@dimen/store_locator_cell_min_height"
+        >
+
+        <TextView
+            android:id="@+id/store_locator_store_cell_name"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:paddingStart="@dimen/value_8dp"
+            android:maxLines="1"
+            android:textSize="13sp"
+            android:textAppearance="@style/AppTheme.TextAppearance.Black.Bold"
+            app:layout_constraintBottom_toTopOf="@+id/store_locator_store_cell_detail"
+            app:layout_constraintEnd_toStartOf="@+id/store_cell_name_guideline"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_chainStyle="packed"
+            tools:text="Intermarché Asnières sur Seine"/>
+
+        <TextView
+            android:id="@+id/store_locator_store_cell_adress"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="0dp"
+            android:ellipsize="end"
+            android:paddingStart="@dimen/value_8dp"
+            android:maxLines="1"
+            android:textSize="12sp"
+            android:textAppearance="@style/AppTheme.TextAppearance.grey"
+            app:layout_constraintEnd_toEndOf="@+id/store_locator_store_cell_name"
+            app:layout_constraintStart_toStartOf="@+id/store_locator_store_cell_name"
+            app:layout_constraintTop_toBottomOf="@+id/store_locator_store_cell_name"
+            tools:text="116 avenue daumnesil paris 15 "/>
+
+        <TextView
+            android:id="@+id/store_locator_store_cell_detail"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="0dp"
+            android:lineSpacingExtra="6sp"
+            android:paddingStart="@dimen/value_8dp"
+            android:textSize="12sp"
+            android:textAppearance="@style/AppTheme.TextAppearance.Black"
+            app:layout_constraintBottom_toTopOf="@+id/store_locator_store_cell_services"
+            app:layout_constraintEnd_toEndOf="@+id/store_locator_store_cell_name"
+            app:layout_constraintStart_toStartOf="@+id/store_locator_store_cell_name"
+            app:layout_constraintTop_toBottomOf="@+id/store_locator_store_cell_adress"
+            tools:text="1.8 km • Ouvert jusqu’à 20:00 "/>
+
+        <LinearLayout
+            android:id="@+id/store_locator_store_cell_services"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/value_16dp"
+            android:paddingTop="@dimen/value_8dp"
+            android:paddingBottom="@dimen/value_8dp"
+            android:gravity="bottom"
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toStartOf="@+id/store_cell_name_guideline"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/store_locator_store_cell_detail">
+
+            <TextView
+                android:id="@+id/store_locator_store_cell_mode1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:textAppearance="@style/AppTheme.TextAppearance.Subtitle"
+                android:visibility="invisible"
+                tools:drawableTop="@drawable/ic_drive"
+                tools:text="@string/store_access_mode_drive"
+                tools:visibility="visible"/>
+
+            <TextView
+                android:id="@+id/store_locator_store_cell_mode2"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:textAppearance="@style/AppTheme.TextAppearance.Subtitle"
+                android:visibility="invisible"
+                tools:drawableTop="@drawable/ic_pickup"
+                tools:text="@string/store_access_mode_pickup"
+                tools:visibility="visible"/>
+
+            <TextView
+                android:id="@+id/store_locator_store_cell_mode3"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:textAppearance="@style/AppTheme.TextAppearance.Subtitle"
+                android:visibility="invisible"
+                tools:drawableTop="@drawable/ic_drive_24"
+                tools:text="@string/store_access_mode_drive24"
+                tools:visibility="visible"/>
+
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/store_locator_store_cell_choose"
+            style="@style/AppTheme.Button.Borderless"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:background="?selectableItemBackgroundBorderless"
+            app:layout_constraintBottom_toTopOf="@+id/online_course"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/horizantalSeparator"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Choisir"
+            />
 
     <TextView
-        android:id="@+id/store_locator_store_cell_name"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:ellipsize="end"
-        android:maxLines="2"
-        android:textAppearance="@style/AppTheme.TextAppearance.Black.Bold"
-        app:layout_constraintBottom_toTopOf="@+id/store_locator_store_cell_detail"
+        android:id="@+id/online_course"
+        android:layout_width="match_parent"
+        android:layout_height="32dp"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/store_cell_name_guideline"
-        app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_chainStyle="packed"
-        tools:text="Intermarché Asnières sur Seine"/>
-
-    <TextView
-        android:id="@+id/store_locator_store_cell_detail"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="0dp"
-        android:lineSpacingExtra="6sp"
+        app:layout_constraintTop_toBottomOf="@+id/store_locator_store_cell_services"
         android:textAppearance="@style/AppTheme.TextAppearance.Black"
-        app:layout_constraintBottom_toTopOf="@+id/store_locator_store_cell_services"
-        app:layout_constraintEnd_toEndOf="@+id/store_locator_store_cell_name"
-        app:layout_constraintStart_toStartOf="@+id/store_locator_store_cell_name"
-        app:layout_constraintTop_toBottomOf="@+id/store_locator_store_cell_name"
-        tools:text="1.8 km • Ouvert jusqu’à 20:00 "/>
+        android:textSize="10sp"
+        android:background="@color/online_course_background"
+        android:drawableStart="@drawable/ic_consigne_store_selector_filter"
+        android:drawablePadding="@dimen/value_8dp"
+        android:paddingStart="@dimen/value_8dp"
+        android:text="Courses en ligne uniquement"
+        android:gravity="center_vertical"/>
 
-    <LinearLayout
-        android:id="@+id/store_locator_store_cell_services"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="9dp"
-        android:gravity="bottom"
-        android:orientation="horizontal"
-        android:layout_marginEnd="@dimen/value_16dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/store_cell_name_guideline"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/store_locator_store_cell_detail">
+        <View
+            android:id="@+id/horizantalSeparator"
+            android:layout_width="1dp"
+            android:layout_height="0dp"
+            android:layout_marginBottom="@dimen/value_4dp"
+            android:layout_marginTop="@dimen/value_4dp"
+            android:background="@color/grey_border"
+            app:layout_constraintBottom_toTopOf="@+id/online_course"
+            app:layout_constraintStart_toEndOf="@id/store_cell_name_guideline"
+            app:layout_constraintTop_toTopOf="parent"/>
 
-        <TextView
-            android:id="@+id/store_locator_store_cell_mode1"
-            android:layout_width="0dp"
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/store_cell_name_guideline"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:textAppearance="@style/AppTheme.TextAppearance.Subtitle"
-            android:visibility="invisible"
-            tools:drawableTop="@drawable/ic_drive"
-            tools:text="@string/store_access_mode_drive"
-            tools:visibility="visible"/>
+            android:orientation="vertical"
+            app:layout_constraintGuide_end="@dimen/value_88dp"/>
 
-        <TextView
-            android:id="@+id/store_locator_store_cell_mode2"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:textAppearance="@style/AppTheme.TextAppearance.Subtitle"
-            android:visibility="invisible"
-            tools:drawableTop="@drawable/ic_pickup"
-            tools:text="@string/store_access_mode_pickup"
-            tools:visibility="visible"/>
-
-        <TextView
-            android:id="@+id/store_locator_store_cell_mode3"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:textAppearance="@style/AppTheme.TextAppearance.Subtitle"
-            android:visibility="invisible"
-            tools:drawableTop="@drawable/ic_drive_24"
-            tools:text="@string/store_access_mode_drive24"
-            tools:visibility="visible"/>
-
-    </LinearLayout>
-
-    <Button
-        android:id="@+id/store_locator_store_cell_choose"
-        style="@style/AppTheme.Button.Borderless"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/value_16dp"
-        android:background="?selectableItemBackgroundBorderless"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@id/store_cell_name_guideline"
-        app:layout_constraintTop_toTopOf="parent"
-        tools:text="Choisir"
-        />
-
-    <View
-        android:layout_width="1dp"
-        android:layout_height="0dp"
-        android:layout_marginBottom="@dimen/value_4dp"
-        android:layout_marginTop="@dimen/value_4dp"
-        android:background="@color/grey_border"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toEndOf="@id/store_cell_name_guideline"
-        app:layout_constraintTop_toTopOf="parent"/>
-
-    <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/store_cell_name_guideline"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        app:layout_constraintGuide_end="@dimen/value_88dp"/>
-
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </com.intermarche.moninter.ui.store.StoreCellLayout>

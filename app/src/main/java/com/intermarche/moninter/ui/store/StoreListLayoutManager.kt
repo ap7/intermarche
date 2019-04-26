@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.store
 import android.view.View
 import android.view.ViewTreeObserver.OnGlobalLayoutListener
 import android.view.animation.AnimationUtils
+import androidx.lifecycle.LiveData
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -18,15 +19,17 @@ import com.intermarche.moninter.ui.store.StoreListHeaderLayout.OnFilterClickList
 import com.intermarche.moninter.utils.findById
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.show
+import kotlin.properties.Delegates
 
 class StoreListLayoutManager(private val rootView: View) {
 
     private val storesRecyclerView = rootView.findById<RecyclerView>(R.id.store_locator_recyclerview)
     private val bottomSheetBehavior = BottomSheetBehavior.from(storesRecyclerView)
-    private val storeHeaderBottom = rootView.findById<StoreLocatorBottomStatusLayout>(R.id.store_locator_header_bottom)
-    private val storeHeaderTop = rootView.findById<StoreListHeaderLayout>(R.id.store_locator_header_top)
+    val storeHeaderBottom = rootView.findById<StoreLocatorBottomStatusLayout>(R.id.store_locator_header_bottom)
+    val storeHeaderTop = rootView.findById<StoreListHeaderLayout>(R.id.store_locator_header_top)
     private val storeCell = rootView.findById<StoreCellLayout>(R.id.store_locator_selected_store_cell)
-    private val storeAdapter = StoreListAdapter(rootView.context)
+    val storeAdapter = StoreListAdapter(rootView.context)
+
 
     var isStoreSelected = false
 
@@ -132,9 +135,9 @@ class StoreListLayoutManager(private val rootView: View) {
         storesRecyclerView.apply {
             layoutManager = LinearLayoutManager(rootView.context, LinearLayoutManager.VERTICAL, false)
             adapter = storeAdapter
-            addItemDecoration(DividerItemDecoration(rootView.context, DividerItemDecoration.VERTICAL).apply {
-                setDrawable(rootView.context.getDrawable(R.drawable.recyclerview_horizontal_divider))
-            })
+//            addItemDecoration(DividerItemDecoration(rootView.context, DividerItemDecoration.VERTICAL).apply {
+//                setDrawable(rootView.context.getDrawable(R.drawable.recyclerview_horizontal_divider))
+//            })
         }
 
         storeHeaderBottom.setOnClickListener {

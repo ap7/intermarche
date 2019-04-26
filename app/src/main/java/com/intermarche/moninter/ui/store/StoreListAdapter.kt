@@ -19,6 +19,7 @@ class StoreListAdapter(private val context: Context) : RecyclerView.Adapter<View
     var onFavoriteClickListener: OnFavoriteClickListener? = null
     var favoritesAreDisplayed: Boolean = false
     var userIsLoggedIn: Boolean = false
+    var nbrStoreFilterSelected = 0
     var favoriteIsLoading: Boolean = false
         set(value) {
             field = value
@@ -57,6 +58,7 @@ class StoreListAdapter(private val context: Context) : RecyclerView.Adapter<View
                 onStoreClickListener = this@StoreListAdapter.onStoreClickListener
             }
             is HeaderViewHolder -> holder.view.apply {
+                this.nbrSelectedFilter = nbrStoreFilterSelected
                 bind(stores.size)
                 onFilterClickListener = this@StoreListAdapter.onFilterClickListener
                 userIsLoggedIn = this@StoreListAdapter.userIsLoggedIn

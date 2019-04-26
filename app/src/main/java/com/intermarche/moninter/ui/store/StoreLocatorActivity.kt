@@ -149,6 +149,8 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
 
     private val retrySearchOrFavorite = BehaviorSubject.createDefault<Boolean>(true)// True if search, false if favorite
 
+    var storeListHeaderLayout: StoreListHeaderLayout? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
@@ -159,7 +161,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         storeType = StoreType.fromInt(intent.getIntExtra(EXTRA_STORE_TYPE, StoreType.DRIVE.value))!!
 
         storeListLayoutManager = StoreListLayoutManager(coordinatorView).apply {
-
+            storeListHeaderLayout = this.storeHeaderTop
             onStoreClickListener = object : OnStoreClickListener {
                 override fun onStoreChosen(store: Store) {
                     compositeDisposable += viewModel.saveStore(store, storeType)
@@ -190,7 +192,6 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 override fun onFilterClick() {
                     drawerLayoutFilter.openDrawer(GravityCompat.END)
                     tagManager.sendFilterStoreSelector()
-
                 }
             }
         }
@@ -251,8 +252,11 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
 
         filterFragment.apply {
             onFilterChangedListener = {
+                storeListLayoutManager.storeAdapter.nbrStoreFilterSelected = it.size
                 viewModel.filterStores(it)
                 tagManager.sendStoreSelector()
+                storeListLayoutManager.storeHeaderTop.nbrSelectedFilter = it.size
+                storeListLayoutManager.storeHeaderBottom.storeHeaderBottom.nbrSelectedFilter = it.size
             }
         }
         supportFragmentManager.beginTransaction().add(R.id.store_locator_filter_navigation_view, filterFragment).commit()
@@ -331,6 +335,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe { (result, isStoreSearch) ->
                     if (result.filteredStores.isNotEmpty()) snackbars.forEach { it.dismiss() }
+
                     storeListLayoutManager.bind(result.filteredStores)
                     storeMapManager.setMarkers(result.filteredStores)
                     filterFragment.setActivatedFilters(result.activatedFilters, result.filteredStores.size)
@@ -408,7 +413,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         }
 
         when {
-           drawerLayoutFilter.isDrawerOpen(GravityCompat.END) -> drawerLayoutFilter.closeDrawer(GravityCompat.END)
+            drawerLayoutFilter.isDrawerOpen(GravityCompat.END) -> drawerLayoutFilter.closeDrawer(GravityCompat.END)
             storeListLayoutManager.state == STATE_COLLAPSED -> {
                 tagManager.sendStoreSelectorQuit()
                 super.onBackPressed()

@@ -154,11 +154,8 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
         val minimumEventDate = cartSnapshot?.lastSyncDate?.plusSeconds(1)
 
         val keptEvents = (
-                /*if (isUserConnected) events.takeLastWhile { it.type != CLEAR }
+                if (isUserConnected) events.takeLastWhile { it.type != CLEAR }
                 else events.filter { it.type != CLEAR } // Keep only events that are posterior to CLEAR event
-                */
-                events.takeLastWhile { it.type != CLEAR }
-
                 ).map { it.toJson(minimumEventDate) }
         val shoppingCart = if (events.any { it.type == CLEAR } || !isUserConnected) null else cartSnapshot?.toJson() // If CLEAR event happened, snapshot should not be sent (it should be empty now)
 

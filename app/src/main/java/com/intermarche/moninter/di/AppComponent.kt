@@ -64,6 +64,7 @@ import com.intermarche.moninter.ui.prospectus.view.ProspectusSortedListFragment
 import com.intermarche.moninter.ui.prospectus.view.ProspectusSubFiltersFragment
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
+import com.intermarche.moninter.ui.store.FilterStoreLocatorFragment
 import com.intermarche.moninter.ui.store.StoreDetailActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsActivity
@@ -158,4 +159,6 @@ interface AppComponent {
     fun inject(activity: SendMessageSavActivity)
     fun inject(appInitializer: MonInterApplication.AppInitializer)
     fun inject(activity: OrdersListSavActivity)
+
+    fun inject(fragment: FilterStoreLocatorFragment)
 }

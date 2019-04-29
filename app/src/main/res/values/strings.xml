@@ -743,6 +743,7 @@
 
     <string name="universe_products_list_header_other_categories">Autres (%1$d)</string>
     <string name="universe_products_list_header">%1$s (%2$d)</string>
+    <string name="label_to_remove_from_store_name">Intermarche</string>
 
     <!-- Usual products -->
     <string name="usual_products_empty_state_action">Commencer mes courses</string>

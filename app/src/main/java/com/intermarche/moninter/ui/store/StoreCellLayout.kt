@@ -41,7 +41,12 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : CardView(
                                                    findViewById<TextView>(R.id.store_locator_store_cell_mode2).apply { hide() },
                                                    findViewById<TextView>(R.id.store_locator_store_cell_mode3).apply { hide() }))
 
-        storeNameTextView.text = model.storeLabel
+
+        model?.storeLabel.let {
+            var storeName = it.toString().replace(resources.getString(R.string.label_to_remove_from_store_name), "")
+            storeNameTextView.text = storeName
+        }
+
 
         storeDetail.text = model.store.computeOpenTillMessage(context, currentTimeMillis()).let {
             if (it == null) {
@@ -52,17 +57,12 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : CardView(
         }
         storeAdress.text = model.store.address.toString()
 
-        if(model.store.isEcommerceOnly)
-        {
+        if (model.store.isEcommerceOnly) {
             online_course.text = resources.getString(R.string.store_locator_ecommerce_only)
-        }
-        else if(!model.store.eCommerceIsAvailable())
-        {
+        } else if (!model.store.eCommerceIsAvailable()) {
             online_course.text = resources.getString(R.string.store_locator_ecommerce_not_available)
-        }
-        else
-        {
-            online_course.visibility =  View.GONE
+        } else {
+            online_course.visibility = View.GONE
         }
 
         setOnClickListener { onStoreClickListener?.onStoreClick(model) }

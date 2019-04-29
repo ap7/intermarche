@@ -3,8 +3,6 @@ package com.intermarche.moninter.ui.store
 import android.view.View
 import android.view.ViewTreeObserver.OnGlobalLayoutListener
 import android.view.animation.AnimationUtils
-import androidx.lifecycle.LiveData
-import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.bottomsheet.BottomSheetBehavior
@@ -19,7 +17,6 @@ import com.intermarche.moninter.ui.store.StoreListHeaderLayout.OnFilterClickList
 import com.intermarche.moninter.utils.findById
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.show
-import kotlin.properties.Delegates
 
 class StoreListLayoutManager(private val rootView: View) {
 

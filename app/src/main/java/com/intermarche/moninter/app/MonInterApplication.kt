@@ -121,9 +121,9 @@ class MonInterApplication : BuildTypeApplication() {
         private fun initAdjust() {
             val appToken = BuildConfig.ADJUST_TOKEN
             val environment = if (BuildConfig.ADJUST_PRODUCTION_ENABLED) AdjustConfig.ENVIRONMENT_PRODUCTION
-                              else AdjustConfig.ENVIRONMENT_SANDBOX
+            else AdjustConfig.ENVIRONMENT_SANDBOX
             val config = AdjustConfig(this@MonInterApplication, appToken, environment)
-
+            config.setAppSecret(2, 2039976000, 1029375303, 636017650, 2059854561)
             config.setOnAttributionChangedListener { attribution ->
 
                 // Get Adjust properties

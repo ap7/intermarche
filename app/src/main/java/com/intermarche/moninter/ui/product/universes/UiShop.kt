@@ -14,5 +14,5 @@ data class UiShop(val labelResId: Int,
 
 fun Gallery.toUiShop() = UiShop(
         imageUrl = imageUrl,
-                labelResId = R . string . home_shop_promotions,
+        labelResId = R.string.home_shop_promotions,
         imageResIdPlaceHolder = R.drawable.bg_universe_promotions)

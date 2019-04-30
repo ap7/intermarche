@@ -1,10 +1,7 @@
 package com.intermarche.moninter.ui.product.universes
 
-import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
-import com.intermarche.moninter.domain.store.shop.Gallery
-import com.intermarche.moninter.domain.store.shop.GetGalleryInteractor
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.product.universes.view.UiCategory
@@ -39,6 +36,4 @@ class ProductUniversesViewModel(private val getUniverses: GetUniversesUseCase,
 
     fun observeSearchAvailability() = observeSearchAvailability(storesManager)
 }
-
-
 

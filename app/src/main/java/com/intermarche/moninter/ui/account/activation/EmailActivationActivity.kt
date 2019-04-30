@@ -8,6 +8,7 @@ import android.view.View.OnClickListener
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
+import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.activation.Step.ErrorCase
 import com.intermarche.moninter.ui.account.activation.Step.FirstStep
@@ -43,8 +44,9 @@ class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity)
         }
     }
 
-    @Inject
-    lateinit var viewModel: EmailActivationViewModel
+    @Inject lateinit var viewModel: EmailActivationViewModel
+    @Inject lateinit var tagManager: TagManager
+
     var email: String = ""
     var token: String = ""
     val compositeDisposable = CompositeDisposable()
@@ -88,6 +90,13 @@ class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity)
             handleBack()
         }
 
+    }
+
+    override fun onStart() {
+        super.onStart()
+        if (step is FirstStep) {
+            tagManager.sendSignupSuccessFromAccountCompletion()
+        }
     }
 
 

@@ -19,8 +19,8 @@ class GetGalleryInteractor(private val shopRepository: ShopRepository,
     }
 
     enum class GalleryType(val idName: String) {
-        PROMOTIONS("14908"),
-        HOME("14910")
+        PROMOTIONS("PROMOTIONS"),
+        HOME("HOME")
     }
 }
 

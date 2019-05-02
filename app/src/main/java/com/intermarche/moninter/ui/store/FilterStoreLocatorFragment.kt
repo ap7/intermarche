@@ -71,18 +71,12 @@ class FilterStoreLocatorFragment : Fragment(), OnClickListener {
     var onFilterChangedListener: ((List<StoreService>) -> Unit)? = null
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        var view = inflater.inflate(R.layout.store_locator_filter_view, container, false)
-        return view
+        return inflater.inflate(R.layout.store_locator_filter_view, container, false)
     }
 
     override fun onAttach(context: Context?) {
         super.onAttach(context)
-
         injector.appComponent().inject(this)
-    }
-
-    override fun onDetach() {
-        super.onDetach()
     }
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
@@ -149,16 +143,16 @@ class FilterStoreLocatorFragment : Fragment(), OnClickListener {
         icnFilterFuel = fuelFilterItem.findViewById(R.id.icono_filter)
 
         txtDrive.text = resources.getString(R.string.store_locator_drive)
-        icnFilterDrive.setImageResource(R.drawable.ic_drive_auto_store_selector_filter)
+        icnFilterDrive.setImageResource(R.drawable.ic_drive)
 
         txtDrivePieton.text = resources.getString(R.string.store_locator_pickup)
-        icnFilterDrivePieton.setImageResource(R.drawable.ic_drive_pieton_store_selector_filter)
+        icnFilterDrivePieton.setImageResource(R.drawable.ic_pickup)
 
-        txtdrive24.text = resources.getString(R.string.store_locator_drive_24)
-        icnFilterDrive24.setImageResource(R.drawable.ic_livraison_store_selector_filter)
+        txtdrive24.text = resources.getString(R.string.store_locator_shipping)
+        icnFilterDrive24.setImageResource(R.drawable.ic_shipping)
 
-        txtDelivrey.text = resources.getString(R.string.store_locator_shipping)
-        icnFilterDelivrey.setImageResource(R.drawable.ic_consigne_store_selector_filter)
+        txtDelivrey.text = resources.getString(R.string.store_locator_drive_24)
+        icnFilterDelivrey.setImageResource(R.drawable.ic_drive_24)
 
         txtFuel.text = resources.getString(R.string.store_locator_fuel)
         icnFilterFuel.setImageResource(R.drawable.ic_essence_store_selector_filter)
@@ -298,7 +292,7 @@ class FilterStoreLocatorFragment : Fragment(), OnClickListener {
         if (nbrPDV == 0)
             btnShowPDVList.setText(getString(R.string.btn_show_pdv_no_result))
         else if (nbrPDV == 1)
-            btnShowPDVList.setText(getString(R.string.btn_show_one_pdv_filtred_part1) + " " + nbrPDV + " " + getString(R.string.btn_show_one_pdv_filtred_part2))
+            btnShowPDVList.setText(getString(R.string.btn_show_one_pdv_filtred_part1) + " " + getString(R.string.btn_show_one_pdv_filtred_part2))
         else
             btnShowPDVList.setText(getString(R.string.btn_show_pdv_filtred_part1) + " " + nbrPDV + " " + getString(R.string.btn_show_pdv_filtred_part2))
     }

@@ -16,10 +16,12 @@ import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.drawableBottom
 import com.intermarche.moninter.utils.drawableTop
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.setDrawableBottom
+import com.intermarche.moninter.utils.setDrawableLeft
 import com.intermarche.moninter.utils.setDrawableTop
 import com.intermarche.moninter.utils.setDrawableTopAlpha
 import com.intermarche.moninter.utils.show
@@ -43,7 +45,7 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : CardView(
 
 
         model?.storeLabel.let {
-            var storeName = it.toString().replace(resources.getString(R.string.label_to_remove_from_store_name), "")
+            var storeName = it.toString().replace(resources.getString(R.string.label_to_remove_from_store_name), "").trim()
             storeNameTextView.text = storeName
         }
 
@@ -55,12 +57,15 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : CardView(
                 context.getString(R.string.store_locator_cell_detail, model.storeDetail, it)
             }
         }
-        storeAdress.text = model.store.address.toString()
+        var pdvAdress = model.store.address.address + " " + model.store.address.postCode + " " +  model.store.address.townLabel
+        storeAdress.text = pdvAdress
 
         if (model.store.isEcommerceOnly) {
             online_course.text = resources.getString(R.string.store_locator_ecommerce_only)
+            online_course.setDrawableLeft(R.drawable.ic_course_enligne)
         } else if (!model.store.eCommerceIsAvailable()) {
             online_course.text = resources.getString(R.string.store_locator_ecommerce_not_available)
+            online_course.setDrawableLeft(R.drawable.ic_course_magasin)
         } else {
             online_course.visibility = View.GONE
         }
@@ -73,7 +78,7 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : CardView(
             if (model.store.isPrivate) {
                 storeChoose.setDrawableBottom(R.drawable.ic_lock)
             } else {
-                storeChoose.drawableTop = null
+                storeChoose.drawableBottom = null
             }
         } else storeSelected()
         model.store.eCommerceServices.displayAccessModeViews(accessModeViews, model.canBeDelivered)
@@ -83,6 +88,7 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : CardView(
         storeChoose.setTextColor(context.getColorCompat(R.color.grey_border))
         storeChoose.setText(R.string.store_locator_cell_chosen_label)
         storeChoose.setDrawableTop(R.drawable.ic_check_checked)
+        storeChoose.drawableBottom = null
         storeChoose.setOnClickListener(null)
     }
 

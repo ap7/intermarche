@@ -9,15 +9,15 @@
         android:layout_width="match_parent"
         android:layout_height="@dimen/value_1dp"
         app:layout_constraintBottom_toBottomOf="parent"
-        android:background="@color/grey_shade"/>
+        android:background="@color/filter_item_divider"/>
 
 
     <ImageView
         android:id="@+id/icono_filter"
-        android:layout_width="20dp"
-        android:layout_height="20dp"
-        android:layout_marginStart="16dp"
-        android:src="@drawable/ic_consigne_store_selector_filter"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/value_12dp"
+        android:src="@drawable/ic_livraison_store_selector_filter"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toTopOf="parent"/>

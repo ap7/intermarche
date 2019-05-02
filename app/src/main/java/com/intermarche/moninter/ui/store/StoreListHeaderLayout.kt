@@ -72,10 +72,12 @@ class StoreListHeaderLayout(context: Context, attrs: AttributeSet? = null) : Lin
                 text = context.resources.getQuantityString(R.plurals.store_locator_filters_nb, 1)
                 setOnClickListener { onFilterClickListener?.onFilterClick() }
             }
+
         } else {
             filterTextView.visibility = View.INVISIBLE
+            numberFilterTextView.visibility = View.INVISIBLE
         }
-        if (nbrSelectedFilter == 0) {
+        if (nbrSelectedFilter == 0 || resultsCount == 0) {
             numberFilterTextView.visibility = View.INVISIBLE
         } else {
             numberFilterTextView.visibility = View.VISIBLE

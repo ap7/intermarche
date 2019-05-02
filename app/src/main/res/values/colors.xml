@@ -66,6 +66,7 @@
     <color name="filter_promo">#FFED7F7F</color>
     <color name="filter_group">#FF4B4B4B</color>
     <color name="filter_item">#FF000000</color>
+    <color name="filter_item_divider">#FFD8D8D8</color>
 
     <!-- Onboarding -->
     <color name="page_indicator">#d8d8d8</color>

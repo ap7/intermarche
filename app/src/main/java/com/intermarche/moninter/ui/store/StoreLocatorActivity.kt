@@ -45,6 +45,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.createAlertDialog
+import com.intermarche.moninter.ui.loadingDialog
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.SearchLayoutManager.OnQueryListener
 import com.intermarche.moninter.ui.store.SearchLayoutManager.PlaceQuery
@@ -164,6 +165,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
             storeListHeaderLayout = this.storeHeaderTop
             onStoreClickListener = object : OnStoreClickListener {
                 override fun onStoreChosen(store: Store) {
+                    loadingDialog().show()
                     compositeDisposable += viewModel.saveStore(store, storeType)
                             .subscribeOn(ItmSchedulers.io())
                             .observeOn(ItmSchedulers.mainThread())

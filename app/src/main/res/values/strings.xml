@@ -688,7 +688,7 @@
     <string name="store_access_mode_drive">Drive</string>
     <string name="store_access_mode_drive24">Drive 24/24</string>
     <string name="store_access_mode_pickup">Drive Piéton</string>
-    <string name="store_access_mode_shipping">Livraison</string>
+    <string name="store_access_mode_shipping">Livraison à domicile</string>
 
     <string name="store_detail_access_mode_title">Mode(s) d\'accès</string>
     <string name="store_detail_choose_title">Choisir mon magasin</string>
@@ -708,7 +708,7 @@
     <string name="store_detail_services_title">Services</string>
     <string name="store_detail_store_title">Mon magasin</string>
 
-    <string name="store_locator_access_mode">Mode(s) d\'accès</string>
+    <string name="store_locator_access_mode">MODE(S) D\'ACCÈS</string>
     <string name="store_locator_cell_choose_label">Choisir</string>
     <string name="store_locator_cell_chosen_label">Mon magasin</string>
     <string name="store_locator_cell_closed_msg">Fermé</string>
@@ -735,7 +735,7 @@
     <string name="store_locator_menu_my_location">Ma position</string>
     <string name="store_locator_permission_rationale_msg">L\'application a besoin d\'accéder à votre position</string>
     <string name="store_locator_search_hint">Recherchez une adresse, un lieu</string>
-    <string name="store_locator_services">Services</string>
+    <string name="store_locator_services">SERVICES</string>
     <string name="store_locator_store_update_toast">Vous avez bien changé de magasin</string>
     <string name="store_locator_header_favorite">Mes magasins</string>
     <string name="store_locator_ecommerce_only">Courses en ligne uniquement</string>

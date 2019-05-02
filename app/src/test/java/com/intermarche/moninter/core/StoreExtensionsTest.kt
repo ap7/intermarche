@@ -299,7 +299,7 @@ class StoreExtensionsTest {
 
     @Test
     fun should_map_shipping_delivery_mode_label() {
-        Truth.assertThat(Store.AccessMode.SHIPPING.toLabel(stringResource)).isEqualTo("Livraison")
+        Truth.assertThat(Store.AccessMode.SHIPPING.toLabel(stringResource)).isEqualTo("Livraison à domicile")
     }
 
     @Test

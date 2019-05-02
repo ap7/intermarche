@@ -66,7 +66,7 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
                     text = it
                 } ?: go()
             }
-            if (importantPicto == null) {
+            if (importantPicto == null || !isAvailable) {
                 importantPictoContainer.go()
             } else {
                 importantPictoIcon.apply {

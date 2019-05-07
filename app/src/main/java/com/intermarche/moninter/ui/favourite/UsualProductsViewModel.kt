@@ -347,11 +347,10 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
     val deliveryVisibility = cellModel.marketPlaceDelivery != null
 
     val soldByText =
-            if (cellModel.marketPlaceSeller != null) {
+            cellModel.marketPlaceSeller?.let {
                 resources.getString(R.string.solde_by, cellModel.marketPlaceSeller).toHtmlSpanned()
-            } else {
-                ""
-            }
+            } ?: ""
+
     @get:Bindable
     val isExpanded: Boolean
         get() = expandedViews.contains(cellModel.product.ean13)

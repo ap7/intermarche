@@ -88,11 +88,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     fun bind(model: Model, isExpanded: Boolean) {
         model.apply {
             marketPlaceSeller?.let {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                    marketPlaceSellerView.setText(Html.fromHtml(resources?.getString(R.string.solde_by, marketPlaceSeller), Html.FROM_HTML_MODE_LEGACY), TextView.BufferType.SPANNABLE);
-                } else {
-                    marketPlaceSellerView.setText(Html.fromHtml(resources?.getString(R.string.solde_by, marketPlaceSeller)), TextView.BufferType.SPANNABLE);
-                }
+                marketPlaceSellerView.text = resources?.getString(R.string.solde_by, marketPlaceSeller)?.toHtmlSpanned();
                 marketPlaceSellerView.show()
             } ?: run {
                 marketPlaceSellerView.go()

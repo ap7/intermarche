@@ -34,7 +34,7 @@ data class ProductJson(
         @SerializedName("origine") val productOrigin: String? = null,
         @SerializedName("idUnivers") val universeId: Int,
         @SerializedName("dispoCataloguePdv") val isAvailableInStore: Boolean,
-        @SerializedName("marketplace") val marketPlace: ProductMarketPlace) {
+        @SerializedName("marketplace") val marketPlace: ProductMarketPlace? = null) {
 
     data class ProductTypeJson(val code: String, val value: String)
     data class UnitSalesPriceTypeJson(val code: String? = null, val value: String)

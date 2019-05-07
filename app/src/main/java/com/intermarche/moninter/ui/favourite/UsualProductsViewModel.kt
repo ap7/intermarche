@@ -1,7 +1,10 @@
 package com.intermarche.moninter.ui.favourite
 
 import android.content.Context
+import android.os.Build
+import android.text.Html
 import android.view.View
+import android.widget.TextView
 import androidx.databinding.BaseObservable
 import androidx.databinding.Bindable
 import androidx.databinding.ObservableBoolean
@@ -52,6 +55,7 @@ import com.intermarche.moninter.ui.shared.views.product.combineWithShoppingCart
 import com.intermarche.moninter.ui.utils.ObservableTransactionalList
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.deleteIf
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
@@ -217,7 +221,8 @@ class UsualProductsViewModel(
         return this.map {
             UsualProductViewModel(cellModel = it,
                                   expandedViews = viewsExpanded,
-                                  listener = listener)
+                                  listener = listener,
+                                  resources = resources)
         }
     }
 
@@ -310,6 +315,7 @@ class UsualProductsViewModel(
 }
 
 class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
+                            val resources: AndroidResources,
                             val listener: UsualProductsViewModel.UsualProductsListener?,
                             val expandedViews: MutableSet<String>,
                             override val layout: Int = R.layout.binded_product_list_item,
@@ -337,7 +343,15 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
     val urlPicto1 = if (cellModel.pictogramsToQuickView.size > 0) cellModel.pictogramsToQuickView[0].imageUrl else ""
     val urlPicto2 = if (cellModel.pictogramsToQuickView.size > 1) cellModel.pictogramsToQuickView[1].imageUrl else ""
     val urlPicto3 = if (cellModel.pictogramsToQuickView.size > 2) cellModel.pictogramsToQuickView[2].imageUrl else ""
+    val soldByVisibility = cellModel.marketPlaceSeller != null
+    val deliveryVisibility = cellModel.marketPlaceDelivery != null
 
+    val soldByText =
+            if (cellModel.marketPlaceSeller != null) {
+                resources.getString(R.string.solde_by, cellModel.marketPlaceSeller).toHtmlSpanned()
+            } else {
+                ""
+            }
     @get:Bindable
     val isExpanded: Boolean
         get() = expandedViews.contains(cellModel.product.ean13)

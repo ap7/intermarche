@@ -40,13 +40,13 @@
         android:id="@+id/search_result_cell_image"
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:layout_marginTop="8dp"
         android:contentDescription="@null"
         app:layout_constraintBottom_toBottomOf="@id/search_result_cell_image_hor_guideline"
         app:layout_constraintEnd_toEndOf="@id/search_result_cell_image_ver_guideline"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/search_result_cell_quickview_close"
-        app:layout_goneMarginTop="10dp"
-        tools:src="@drawable/ic_product_error"/>
+        app:layout_constraintTop_toBottomOf="@+id/search_result_cell_picto_group"
+        app:layout_goneMarginTop="10dp" tools:src="@drawable/ic_product_error"/>
 
     <!-- Product origin -->
     <TextView
@@ -103,6 +103,28 @@
         app:layout_constraintTop_toBottomOf="@id/search_result_cell_description"
         tools:text="La barquette de 100g"/>
 
+    <TextView
+        android:id="@+id/market_place_seller"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textSize="12sp"
+        android:visibility="gone"
+        android:textColor="@color/text_color_cell_market_place"
+        app:layout_constraintEnd_toEndOf="@id/search_result_cell_description"
+        app:layout_constraintStart_toStartOf="@id/search_result_cell_description"
+        app:layout_constraintTop_toBottomOf="@id/search_result_cell_conditioning"/>
+
+    <TextView
+        android:id="@+id/market_place_delivery"
+        android:layout_width="0dp" android:layout_height="wrap_content"
+        android:textColor="@color/text_color_cell_market_place"
+        android:textSize="12sp"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="@id/search_result_cell_description"
+        app:layout_constraintStart_toStartOf="@id/search_result_cell_description"
+        app:layout_constraintTop_toBottomOf="@id/market_place_seller"/>
+
+
     <!-- important_picto -->
     <include
         android:id="@+id/search_result_cell_important_picto"
@@ -112,7 +134,7 @@
         android:layout_marginTop="@dimen/value_8dp"
         android:visibility="visible"
         app:layout_constraintStart_toStartOf="@id/search_result_cell_conditioning"
-        app:layout_constraintTop_toBottomOf="@id/search_result_cell_conditioning"/>
+        app:layout_constraintTop_toBottomOf="@id/market_place_delivery"/>
 
     <androidx.constraintlayout.widget.Group
         android:id="@+id/search_result_cell_picto_group"
@@ -278,7 +300,8 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        tools:layout_constraintGuide_begin="@dimen/product_cell_image_normal_width"/>
+        app:layout_constraintGuide_begin="100dp"
+        />
 
     <!-- Used to align product Image & Volume on bottom -->
     <androidx.constraintlayout.widget.Guideline
@@ -286,7 +309,8 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        tools:layout_constraintGuide_begin="@dimen/product_cell_image_normal_height"/>
+        app:layout_constraintGuide_begin="100dp"
+        />
 
     <!-- Used to position initial price -->
     <Space

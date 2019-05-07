@@ -17,6 +17,7 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.Collector
 import com.intermarche.moninter.domain.product.Product.Pictogram
 import com.intermarche.moninter.domain.product.Product.ProductType
+import com.intermarche.moninter.domain.product.ProductMarketPlace
 import com.intermarche.moninter.domain.product.ProspectusBenefit
 import org.threeten.bp.ZonedDateTime
 
@@ -51,7 +52,8 @@ private fun ProductEntity.asDomain() = Product(
         stock = stock,
         universeId = universeId,
         volume = volume,
-        productOrigin = productOrigin
+        productOrigin = productOrigin,
+        marketPlace =marketPlace
 )
 
 private fun Product.asEntity() = ProductEntity(
@@ -79,7 +81,8 @@ private fun Product.asEntity() = ProductEntity(
         stock = stock,
         universeId = universeId,
         volume = volume,
-        productOrigin = productOrigin
+        productOrigin = productOrigin,
+        marketPlace =marketPlace
 )
 
 private fun Pictogram.toPictogramEntity() = PictogramEntity(
@@ -208,7 +211,8 @@ data class ProductEntity(
         @SerializedName("universeId") val universeId: Int,
         @SerializedName("isAvailableInStore") val isAvailableInStore: Boolean,
         @SerializedName("collector") val collector: CollectorEntity?,
-        @SerializedName("productOrigin") val productOrigin: String?)
+        @SerializedName("productOrigin") val productOrigin: String?,
+        @SerializedName("marketplace")val marketPlace: ProductMarketPlace?)
 
 data class CollectorEntity(
         @SerializedName("collectorLabel") val collectorLabel: String,

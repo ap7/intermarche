@@ -1322,5 +1322,8 @@
     <string name="btn_show_one_pdv_filtred_part1">Voir le</string>
     <string name="btn_show_one_pdv_filtred_part2">magasin</string>
     <string name="btn_show_pdv_no_result">Pas de magasin</string>
-
+    <!--marketPlace-->
+    <string name="solde_by"><![CDATA[
+       <font color="#1A171B">Vendu par </font><font color="#EF1033">%s</font>
+    ]]></string>
 </resources>

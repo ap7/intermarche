@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.network.product
 
 import com.google.gson.annotations.SerializedName
+import com.intermarche.moninter.domain.product.ProductMarketPlace
 
 data class ProductJson(
         @SerializedName("idProduit") val productId: String?,
@@ -29,10 +30,11 @@ data class ProductJson(
         @SerializedName("collectorPartenaire") val isCollectorPartners: Boolean,
         @SerializedName("libelleVignette") val collectorLabel: String? = null,
         @SerializedName("vignetteCollector") val collectorPoint: Int,
-        @SerializedName("pictoCollector") val collectorIcon : String? = null,
-        @SerializedName("origine") val productOrigin : String? = null,
+        @SerializedName("pictoCollector") val collectorIcon: String? = null,
+        @SerializedName("origine") val productOrigin: String? = null,
         @SerializedName("idUnivers") val universeId: Int,
-        @SerializedName("dispoCataloguePdv") val isAvailableInStore: Boolean) {
+        @SerializedName("dispoCataloguePdv") val isAvailableInStore: Boolean,
+        @SerializedName("marketplace") val marketPlace: ProductMarketPlace? = null) {
 
     data class ProductTypeJson(val code: String, val value: String)
     data class UnitSalesPriceTypeJson(val code: String? = null, val value: String)

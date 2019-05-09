@@ -11,6 +11,7 @@
     <string name="confirm">Confirmer</string>
     <string name="delete">Supprimer</string>
     <string name="free">Offerts</string>
+    <string name="gratuit">Gratuit</string>
     <string name="information">Information</string>
     <string name="leave">Quitter</string>
     <string name="modify">Modifier</string>
@@ -1170,7 +1171,7 @@
     <string name="voucher_filters_delete">Effacer</string>
     <plurals name="voucher_filters_validate_button">
         <item quantity="zero">Pas d\'offre</item>
-        <item quantity="one">Voir l\'offre</item>
+        <item quantity="one" tools:ignore="ImpliedQuantity">Voir l\'offre</item>
         <item quantity="other">Voir les %1$d offres</item>
     </plurals>
 
@@ -1326,4 +1327,6 @@
     <string name="solde_by"><![CDATA[
        <font color="#1A171B">Vendu par </font><font color="#EF1033">%s</font>
     ]]></string>
+    <string name="about_seller_title">A propos du vendeur</string>
+    <string name="from_price">À partir de</string>
 </resources>

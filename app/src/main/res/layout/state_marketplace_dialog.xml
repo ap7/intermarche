@@ -4,7 +4,7 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical" android:padding="16dp">
+                android:padding="@dimen/value_16dp">
 
     <TextView
         android:id="@+id/title"
@@ -15,12 +15,10 @@
         android:text="@string/states_popup_title"/>
 
     <ImageButton android:id="@+id/close"
-                 style="@style/Apptentive.Widget.Button.Borderless"
-                 android:layout_width="20dp"
-                 android:layout_height="20dp"
+                 style="@style/AppTheme.Button.Borderless.small"
                  android:layout_alignParentEnd="true"
-                 android:src="@drawable/ic_close"
-                 android:contentDescription="@null"/>
+                 android:contentDescription="@null"
+                 android:src="@drawable/ic_close"/>
 
     <ScrollView android:layout_width="match_parent"
                 android:layout_height="wrap_content"

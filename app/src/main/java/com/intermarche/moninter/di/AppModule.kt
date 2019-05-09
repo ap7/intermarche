@@ -586,7 +586,7 @@ class AppModule(private val application: Application) {
     @Provides
     @Singleton
     fun provideProductSearchAutocompleteViewModelFactory(productSearchRepository: ProductSearchRepository, storesManager: UserStoresManager, lastSearchQueriesRepository: UserLastSearchQueriesRepository, onlinePreferences: OnlinePreferences): ProductSearchAutocompleteViewModelFactory {
-        return ProductSearchAutocompleteViewModelFactory(productSearchRepository, storesManager, lastSearchQueriesRepository,onlinePreferences)
+        return ProductSearchAutocompleteViewModelFactory(productSearchRepository, storesManager, lastSearchQueriesRepository, onlinePreferences)
     }
 
     @Provides
@@ -659,6 +659,8 @@ class AppModule(private val application: Application) {
                 shoppingCart = shoppingCart,
                 resources = resources,
                 locale = locale
+
+
         )
     }
 }

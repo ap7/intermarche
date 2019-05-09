@@ -37,6 +37,7 @@ import com.intermarche.moninter.ui.shared.views.product.chooseImportantPictoAsVi
 import com.intermarche.moninter.ui.shared.views.product.toDescription
 import io.reactivex.Observable
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
+import com.intermarche.moninter.utils.android.toHtmlSpanned
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
 import java.util.Locale
@@ -44,13 +45,14 @@ import java.util.Locale
 class ProductDetailsViewModelFactory(private val storesManager: UserStoresManager,
                                      private val shoppingCart: ShoppingCart,
                                      private val productDetailsInteractor: GetProductDetailsInteractor) {
-    fun supply(product: Product) = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product)
+    fun supply(product: Product, resources: AndroidResources) = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, resources)
 }
 
 class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                               override val shoppingCart: ShoppingCart,
                               productDetailsInteractor: GetProductDetailsInteractor,
-                              private val product: Product) : QuantityPickerViewModel(shoppingCart), LifecycleObserver {
+                              private val product: Product,
+                              private val resources: AndroidResources) : QuantityPickerViewModel(shoppingCart), LifecycleObserver {
 
     /* ****************************************
      * Listener
@@ -58,6 +60,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     interface Listener {
         fun onGotoShoppingCart()
         fun onSearchProduct()
+        fun onShowStatePopup()
         fun onOpenQuantityPicker(product: Product, quantityIncrementCount: Int)
     }
 
@@ -72,6 +75,10 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val brand = product.brand
     val description = product.label
     val conditioning = product.conditioning
+    val isMarketPlace = product.marketPlace != null
+    val state = product.marketPlace?.state?.value?.let {
+        resources.getString(R.string.marketplace_state,it).toHtmlSpanned()
+    } ?: ""
     val volume = product.toVolumeLabel()
 
     val qualityPictogramItemViewModel = ObservableArrayList<QualityPictogramItemViewModel>()
@@ -129,7 +136,9 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
             product = product,
             quantityIncrementCount = shoppingCart[product.ean13]?.quantityIncrementCount ?: 0
     )
-
+    fun onShowStatePopupClicked(){
+        listener?.onShowStatePopup()
+    }
     /* ****************************************
      * Async fetched productInfo
      * ****************************************/

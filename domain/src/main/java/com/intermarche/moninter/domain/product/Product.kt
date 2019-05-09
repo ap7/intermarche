@@ -130,6 +130,6 @@ data class State(
 
 @Parcelize
 data class States(
-        val description: List<Description>,
-        val title: String
+        val description: List<Description>?,
+        val title: String?
 ) : Parcelable

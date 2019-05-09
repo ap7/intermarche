@@ -1326,4 +1326,10 @@
     <string name="solde_by"><![CDATA[
        <font color="#1A171B">Vendu par </font><font color="#EF1033">%s</font>
     ]]></string>
-</resources>
+    <string name="marketplace_state">
+        <![CDATA[
+Etat du produit : <b>%s</b>
+        ]]>
+    </string>
+    <string name="states_popup_title">Guide des états</string>
+ </resources>

@@ -152,7 +152,6 @@ class ProductDetailsActivity : BaseActivity(R.layout.product_details_activity), 
             }
             stringBuilder.append("<br/><br/>")
         }
-        Timber.e("message Popup", stringBuilder.toString())
         val alertDialogBuilder = AlertDialog.Builder(this)
         val inflater = this.layoutInflater
         val dialogView = inflater.inflate(R.layout.state_marketplace_dialog, null, false)

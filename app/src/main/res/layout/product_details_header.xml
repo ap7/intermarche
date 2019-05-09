@@ -113,13 +113,12 @@
         <ImageButton
             android:id="@+id/market_place_states_info"
             visible="@{model.isMarketPlace}"
+            style="@style/Apptentive.Widget.Button.Borderless"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/value_8dp"
-            android:background="@drawable/ic_info_state_marketplace"
+             android:src="@drawable/ic_info_state_marketplace"
             android:contentDescription="@null"
             android:onClick="@{() -> model.onShowStatePopupClicked()}"
-            android:textAlignment="center"
             app:layout_constraintBottom_toBottomOf="@+id/market_place_state"
             app:layout_constraintStart_toEndOf="@id/market_place_state"
             app:layout_constraintTop_toTopOf="@+id/market_place_state"/>

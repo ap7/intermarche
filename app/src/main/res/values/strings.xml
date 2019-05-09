@@ -1333,7 +1333,7 @@ Etat du produit : <b>%s</b>
         ]]>
     </string>
     <string name="states_popup_title">Guide des états</string>
- </resources>
     <string name="about_seller_title">A propos du vendeur</string>
     <string name="from_price">À partir de</string>
+    <string name="count_reviews">(%s avis)</string>
 </resources>

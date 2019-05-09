@@ -79,10 +79,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val brand = product.brand
     val description = product.label
     val conditioning = product.conditioning
-    val isMarketPlace = product.marketPlace != null
-    val state = product.marketPlace?.state?.value?.let {
-        resources.getString(R.string.marketplace_state,it).toHtmlSpanned()
-    } ?: ""
+
     val volume = product.toVolumeLabel()
 
     val qualityPictogramItemViewModel = ObservableArrayList<QualityPictogramItemViewModel>()
@@ -104,16 +101,21 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
     // Shopping cart (for toolbar)
     val shoppingCartInfo = ObservableField<ToolbarShoppingCartSummary.Model>()
-/* ****************************************
-     * marketPlace
-     * ****************************************/
-
+    /* ****************************************
+         * marketPlace
+         * ****************************************/
+    val isMarketPlace = product.marketPlace != null
+    val state = product.marketPlace?.state?.value?.let {
+        resources.getString(R.string.marketplace_state, it).toHtmlSpanned()
+    } ?: ""
     val hasMarketPlaceSeller = product.marketPlace?.let {
         it.vendeur != null
     } ?: false
     val sellerName = product.marketPlace?.vendeur?.name ?: ""
     val sellerRate: Float = product.marketPlace?.vendeur?.ratings?.rate ?: 0.0F
-    val sellerReviewCount = "(${product.marketPlace?.vendeur?.ratings?.reviewsCount ?: 0} avis)"
+
+    val sellerReviewCount = resources.getString(R.string.count_reviews, product.marketPlace?.vendeur?.ratings?.reviewsCount
+            ?: 0)
     val deliveryModesMarketPlaceViewModel = ObservableArrayList<AutobindedViewModel>()
     val hasModesDelivery = product.marketPlace?.delivery?.let {
         !it.modes.isNullOrEmpty()
@@ -122,7 +124,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     init {
         deliveryModesMarketPlaceViewModel.add(DeliveryModeSeparatorItemView())
         product.marketPlace?.delivery?.modes?.map {
-            deliveryModesMarketPlaceViewModel.add(DeliveryModeItemViewModel(it))
+            deliveryModesMarketPlaceViewModel.add(DeliveryModeItemViewModel(it, resources.getString(R.string.gratuit)))
         }
     }
     /* ****************************************
@@ -160,9 +162,11 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
             product = product,
             quantityIncrementCount = shoppingCart[product.ean13]?.quantityIncrementCount ?: 0
     )
-    fun onShowStatePopupClicked(){
+
+    fun onShowStatePopupClicked() {
         listener?.onShowStatePopup()
     }
+
     /* ****************************************
      * Async fetched productInfo
      * ****************************************/
@@ -223,9 +227,9 @@ class QualityPictogramItemViewModel(picto: Pictogram, override val layout: Int =
     val imageUrl = picto.imageUrl
 }
 
-class DeliveryModeItemViewModel(val mode: Mode, override val layout: Int = R.layout.delivery_mode_item_layout, override val variable: Int = BR.model) : AutobindedViewModel {
+class DeliveryModeItemViewModel(val mode: Mode,freeTextResources: String, override val layout: Int = R.layout.delivery_mode_item_layout, override val variable: Int = BR.model) : AutobindedViewModel {
     val isFree = mode.price == 0.0
-    val freeText = if (isFree) "Gratuit" else ""
+    val freeText = if (isFree) freeTextResources else ""
     val price = mode.price.formatPrice()
 
 

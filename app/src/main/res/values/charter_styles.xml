@@ -257,4 +257,8 @@
         <item name="android:textStyle">bold</item>
     </style>
 
+    <style name="AppTheme.Button.Borderless.small" parent="Apptentive.Widget.Button.Borderless">
+        <item name="android:layout_height">20dp</item>
+        <item name="android:layout_width">20dp</item>
+    </style>
 </resources>

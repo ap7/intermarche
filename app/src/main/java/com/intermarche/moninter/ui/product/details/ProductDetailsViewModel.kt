@@ -101,9 +101,11 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
     // Shopping cart (for toolbar)
     val shoppingCartInfo = ObservableField<ToolbarShoppingCartSummary.Model>()
+
     /* ****************************************
-         * marketPlace
-         * ****************************************/
+     * marketPlace
+     * ****************************************/
+    
     val isMarketPlace = product.marketPlace != null
     val state = product.marketPlace?.state?.value?.let {
         resources.getString(R.string.marketplace_state, it).toHtmlSpanned()
@@ -227,7 +229,7 @@ class QualityPictogramItemViewModel(picto: Pictogram, override val layout: Int =
     val imageUrl = picto.imageUrl
 }
 
-class DeliveryModeItemViewModel(val mode: Mode,freeTextResources: String, override val layout: Int = R.layout.delivery_mode_item_layout, override val variable: Int = BR.model) : AutobindedViewModel {
+class DeliveryModeItemViewModel(val mode: Mode, freeTextResources: String, override val layout: Int = R.layout.delivery_mode_item_layout, override val variable: Int = BR.model) : AutobindedViewModel {
     val isFree = mode.price == 0.0
     val freeText = if (isFree) freeTextResources else ""
     val price = mode.price.formatPrice()

@@ -22,15 +22,15 @@
         <com.google.android.material.appbar.AppBarLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:layout_behavior="@string/appbar_scrolling_view_behavior"
-            android:transitionGroup="false">
+            android:transitionGroup="false"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
             <androidx.appcompat.widget.Toolbar
                 android:id="@+id/toolbar"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:transitionName="@string/shared_elt_toolbar"
-                android:transitionGroup="true">
+                android:transitionGroup="true"
+                android:transitionName="@string/shared_elt_toolbar">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -66,17 +66,17 @@
         <androidx.core.widget.NestedScrollView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            app:layout_behavior="@string/appbar_scrolling_view_behavior"
+            android:clipChildren="false"
             android:transitionGroup="false"
-            android:clipChildren="false">
+            app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:clipChildren="false"
                 android:divider="@drawable/divider_grey"
                 android:orientation="vertical"
                 android:showDividers="middle"
-                android:clipChildren="false"
                 android:transitionGroup="false">
 
                 <include
@@ -108,6 +108,7 @@
                 <Button
                     style="@style/AppTheme.Button.Borderless.Toggler"
                     toggleView="@{productDetailsInfoContainer}"
+                    visible="@{model.productInfo != null}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:drawableStart="@drawable/ic_help"
@@ -116,7 +117,6 @@
                     android:paddingStart="@dimen/value_16dp"
                     android:paddingTop="@dimen/value_8dp"
                     android:text="@string/information"
-                    visible="@{model.productInfo != null}"
                     />
 
                 <FrameLayout
@@ -135,6 +135,7 @@
                 <Button
                     style="@style/AppTheme.Button.Borderless.Toggler"
                     toggleView="@{productDetailsNutritionContainer}"
+                    visible="@{model.nutritionFacts != null}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:drawableStart="@drawable/ic_restaurant"
@@ -143,16 +144,20 @@
                     android:paddingStart="@dimen/value_16dp"
                     android:paddingTop="@dimen/value_8dp"
                     android:text="@string/product_details_nutrition_facts"
-                    visible="@{model.nutritionFacts != null}"
                     />
 
                 <LinearLayout
                     android:id="@+id/product_details_nutrition_container"
+                    autobind="@{model.nutritionFacts.facts}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:visibility="gone"
-                    autobind="@{model.nutritionFacts.facts}"/>
+                    android:visibility="gone"/>
+
+                <LinearLayout android:layout_width="match_parent"
+                              android:layout_height="wrap_content"
+                              autobind="@{model.similarOfferViewModels}"
+                              android:orientation="vertical"></LinearLayout>
 
             </LinearLayout>
 

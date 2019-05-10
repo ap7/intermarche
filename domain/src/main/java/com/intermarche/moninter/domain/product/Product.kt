@@ -110,16 +110,16 @@ data class Vendeur(
 
 @Parcelize
 data class Ratings(
-        val rate: Int,
-        val reviewsCount: Int
+        val rate: Float?,
+        val reviewsCount: Int?
 ) : Parcelable
 
 @Parcelize
 data class SimilarOffer(
-        val delivery: Delivery,
+        val delivery: Delivery?,
         val offerId: String,
-        val price: Double,
-        val vendeur: Vendeur
+        val price: Double?,
+        val vendeur: Vendeur?
 ) : Parcelable
 
 @Parcelize

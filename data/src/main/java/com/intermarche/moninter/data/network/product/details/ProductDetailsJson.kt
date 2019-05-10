@@ -15,8 +15,8 @@ data class ProductCategoriesJson(@SerializedName("renseignementsPratiques") val 
 data class ProductUsefulInfoJson(@SerializedName("emballage") val packaging: String?,
                                  @SerializedName("infoAvantages") val advantages: String?)
 
-data class ProductNutritionFactsJson(@SerializedName("valEnergieKcal") val energyKCal: Int?,
-                                     @SerializedName("valEnergieKj") val energyKJ: Int?,
+data class ProductNutritionFactsJson(@SerializedName("valEnergieKcal") val energyKCal: Double?,
+                                     @SerializedName("valEnergieKj") val energyKJ: Double?,
                                      @SerializedName("glucidesDontAmidon") val starch: String?,
                                      @SerializedName("glucidesDontSucre") val sugar: String?,
                                      @SerializedName("glucides") val carbohydrates: String?,

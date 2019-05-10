@@ -27,7 +27,7 @@ fun ProductDetailsJson.toDomain() =
 
 
 private fun ProductNutritionFactsJson.toDomain() = NutritionFacts(
-        energyKCal = energyKCal,
+        energyKCal = energyKCal?.toInt(),
         sugar = sugar,
         starch = starch,
         salt = salt,
@@ -35,7 +35,7 @@ private fun ProductNutritionFactsJson.toDomain() = NutritionFacts(
         polyols = polyols,
         fibers = fibers,
         fat = fat,
-        energyKJ = energyKJ,
+        energyKJ = energyKJ?.toInt(),
         carbohydrates = carbohydrates
 )
 

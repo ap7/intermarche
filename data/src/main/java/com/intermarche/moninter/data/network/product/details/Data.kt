@@ -8,9 +8,9 @@ object Data {
                     advantages = "Tipiak revisite pour vous la cuisine authentique avec sa recette Brandade de Morue Parmentier à l'huile d'olive (5%) et aux fines herbes en format individuel.<br>Une petite spécialité gourmande à déguster en solo.<br>De la morue finement cuisinée avec de l'huile d'olive et de l'ail.<br>Une purée de pommes de terre fondante assaisonnée aux fines herbes."
             ),
             nutritionFacts = ProductNutritionFactsJson(
-                    energyKCal = 27,
+                    energyKCal = 27.0,
                     carbohydrates = "3,7g",
-                    energyKJ = 5476,
+                    energyKJ = 5476.0,
                     fat = "7,5g",
                     fibers = "0,7g",
                     polyols = "27g",

@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.product.details
 
 import android.content.Context
+import androidx.databinding.Observable
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
@@ -18,6 +19,7 @@ import com.intermarche.moninter.core.toVolumeLabel
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.Pictogram
+import com.intermarche.moninter.domain.product.SimilarOffer
 import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.details.ProductDetails
@@ -35,9 +37,10 @@ import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model
 import com.intermarche.moninter.ui.shared.views.benefit.toUiBenefit
 import com.intermarche.moninter.ui.shared.views.product.chooseImportantPictoAsViewModel
 import com.intermarche.moninter.ui.shared.views.product.toDescription
-import io.reactivex.Observable
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.android.toHtmlSpanned
+import com.intermarche.moninter.utils.formatPrice
+import com.intermarche.moninter.utils.isNullOrEmpty
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
 import java.util.Locale
@@ -77,8 +80,19 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val conditioning = product.conditioning
     val isMarketPlace = product.marketPlace != null
     val state = product.marketPlace?.state?.value?.let {
-        resources.getString(R.string.marketplace_state,it).toHtmlSpanned()
+        resources.getString(R.string.marketplace_state, it).toHtmlSpanned()
     } ?: ""
+    val hasSimilarOffer = product.marketPlace?.similarOffers?.isNotEmpty()?.let {
+        it
+    } ?: false
+    val similarOfferViewModels = ObservableArrayList<SimilarOffersItemViewModel>()
+
+    init {
+        product.marketPlace?.similarOffers?.forEach { similarOffer ->
+            similarOfferViewModels.add(SimilarOffersItemViewModel(androidResources = resources, similarOffer = similarOffer))
+        }
+    }
+
     val volume = product.toVolumeLabel()
 
     val qualityPictogramItemViewModel = ObservableArrayList<QualityPictogramItemViewModel>()
@@ -136,9 +150,11 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
             product = product,
             quantityIncrementCount = shoppingCart[product.ean13]?.quantityIncrementCount ?: 0
     )
-    fun onShowStatePopupClicked(){
+
+    fun onShowStatePopupClicked() {
         listener?.onShowStatePopup()
     }
+
     /* ****************************************
      * Async fetched productInfo
      * ****************************************/
@@ -197,5 +213,26 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
 class QualityPictogramItemViewModel(picto: Pictogram, override val layout: Int = R.layout.quality_picto_item, override val variable: Int = BR.model) : AutobindedViewModel {
     val imageUrl = picto.imageUrl
+}
+
+class SimilarOffersItemViewModel(androidResources: AndroidResources, similarOffer: SimilarOffer, override val layout: Int = R.layout.similar_offer_market_place_item_view, override val variable: Int = BR.model) : AutobindedViewModel {
+    val nameSeller = similarOffer.vendeur?.name?.let {
+        it
+    } ?: ""
+    val ratingSeller = similarOffer.vendeur?.ratings?.rate?.let {
+        it
+    } ?: 0.0F
+    val reviewsCountSeller = similarOffer.vendeur?.ratings?.reviewsCount?.let {
+        "($it avis)"
+    } ?: ""
+    val price = similarOffer.price?.formatPrice()?.let {
+        it
+    } ?: ""
+
+    var deliveryMention = similarOffer.delivery?.label?.let {
+        it
+    } ?: ""
+
+
 }
 

@@ -22,15 +22,15 @@
         <com.google.android.material.appbar.AppBarLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:layout_behavior="@string/appbar_scrolling_view_behavior"
-            android:transitionGroup="false">
+            android:transitionGroup="false"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
             <androidx.appcompat.widget.Toolbar
                 android:id="@+id/toolbar"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:transitionName="@string/shared_elt_toolbar"
-                android:transitionGroup="true">
+                android:transitionGroup="true"
+                android:transitionName="@string/shared_elt_toolbar">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -66,17 +66,17 @@
         <androidx.core.widget.NestedScrollView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            app:layout_behavior="@string/appbar_scrolling_view_behavior"
+            android:clipChildren="false"
             android:transitionGroup="false"
-            android:clipChildren="false">
+            app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:clipChildren="false"
                 android:divider="@drawable/divider_grey"
                 android:orientation="vertical"
                 android:showDividers="middle"
-                android:clipChildren="false"
                 android:transitionGroup="false">
 
                 <include
@@ -105,9 +105,85 @@
                     android:indeterminate="true"
                     android:transitionGroup="false"/>
 
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    visible="@{model.hasMarketPlaceSeller}"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingBottom="@dimen/value_16dp">
+
+                    <TextView android:id="@+id/about_seller_title"
+                              style="@style/AppTheme.TextAppearance.grey.Bold"
+                              android:layout_width="match_parent"
+                              android:layout_height="wrap_content"
+                              android:background="@drawable/background_about_seller"
+                              android:paddingBottom="@dimen/value_8dp"
+                              android:paddingEnd="@dimen/value_16dp"
+                              android:paddingStart="@dimen/value_16dp"
+                              android:paddingTop="@dimen/value_8dp"
+                              android:text="@string/about_seller_title"
+                              app:layout_constraintEnd_toEndOf="parent"
+                              app:layout_constraintStart_toStartOf="parent"
+                              app:layout_constraintTop_toTopOf="parent"/>
+
+                    <TextView
+                        android:id="@+id/seller_name"
+                        style="@style/AppTheme.TextAppearance.Red"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:layout_marginStart="@dimen/value_16dp"
+                        android:layout_marginTop="@dimen/value_16dp"
+                        android:text="@{model.sellerName}"
+                        android:textSize="14sp"
+                        app:layout_constraintEnd_toStartOf="@+id/seller_rating"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/about_seller_title"
+                        tools:text="Amino Shop"/>
+
+                    <TextView
+                        android:id="@+id/seller_count_review"
+                        style="@style/AppTheme.TextAppearance.black"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/value_16dp"
+                        android:layout_marginTop="@dimen/value_16dp"
+                        android:text="@{model.sellerReviewCount}"
+                        android:textSize="12sp"
+                        app:layout_constraintBottom_toBottomOf="@+id/seller_rating"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/about_seller_title" tools:text="(14 avis)"/>
+
+                    <RatingBar android:id="@+id/seller_rating"
+                               style="?android:attr/ratingBarStyleSmall"
+                               android:layout_width="wrap_content"
+                               android:layout_height="wrap_content"
+                               android:layout_marginEnd="@dimen/value_4dp"
+                               android:layout_marginTop="@dimen/value_16dp"
+                               android:isIndicator="true"
+                               android:numStars="5"
+                               android:rating="@{model.sellerRate}"
+                               app:layout_constraintEnd_toStartOf="@id/seller_count_review"
+                               app:layout_constraintTop_toBottomOf="@+id/about_seller_title"
+                               tools:rating="2.4"/>
+
+
+                    <LinearLayout android:layout_width="match_parent"
+                                  android:layout_height="match_parent"
+                                  android:orientation="vertical"
+                                  android:paddingEnd="@dimen/value_16dp"
+                                  android:paddingStart="@dimen/value_16dp"
+                                  visible="@{model.hasModesDelivery}"
+                                  android:paddingTop="@dimen/value_16dp"
+                                  autobind="@{model.deliveryModesMarketPlaceViewModel}"
+                                  app:layout_constraintTop_toBottomOf="@id/seller_name">
+                    </LinearLayout>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+
                 <Button
                     style="@style/AppTheme.Button.Borderless.Toggler"
                     toggleView="@{productDetailsInfoContainer}"
+                    visible="@{model.productInfo != null}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:drawableStart="@drawable/ic_help"
@@ -116,7 +192,6 @@
                     android:paddingStart="@dimen/value_16dp"
                     android:paddingTop="@dimen/value_8dp"
                     android:text="@string/information"
-                    visible="@{model.productInfo != null}"
                     />
 
                 <FrameLayout
@@ -135,6 +210,7 @@
                 <Button
                     style="@style/AppTheme.Button.Borderless.Toggler"
                     toggleView="@{productDetailsNutritionContainer}"
+                    visible="@{model.nutritionFacts != null}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:drawableStart="@drawable/ic_restaurant"
@@ -143,16 +219,15 @@
                     android:paddingStart="@dimen/value_16dp"
                     android:paddingTop="@dimen/value_8dp"
                     android:text="@string/product_details_nutrition_facts"
-                    visible="@{model.nutritionFacts != null}"
                     />
 
                 <LinearLayout
                     android:id="@+id/product_details_nutrition_container"
+                    autobind="@{model.nutritionFacts.facts}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:visibility="gone"
-                    autobind="@{model.nutritionFacts.facts}"/>
+                    android:visibility="gone"/>
 
             </LinearLayout>
 

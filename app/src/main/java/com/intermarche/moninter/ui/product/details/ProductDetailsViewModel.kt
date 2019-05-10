@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.product.details
 
 import android.content.Context
+import android.view.View
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
@@ -16,6 +17,7 @@ import com.intermarche.moninter.core.getQuantityLabel
 import com.intermarche.moninter.core.toPricePerUnitLabel
 import com.intermarche.moninter.core.toVolumeLabel
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.product.Mode
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.Pictogram
 import com.intermarche.moninter.domain.product.benefit
@@ -37,6 +39,8 @@ import com.intermarche.moninter.ui.shared.views.product.chooseImportantPictoAsVi
 import com.intermarche.moninter.ui.shared.views.product.toDescription
 import io.reactivex.Observable
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
+import com.intermarche.moninter.utils.formatPrice
+import com.intermarche.moninter.utils.isNullOrEmpty
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
@@ -75,10 +79,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val brand = product.brand
     val description = product.label
     val conditioning = product.conditioning
-    val isMarketPlace = product.marketPlace != null
-    val state = product.marketPlace?.state?.value?.let {
-        resources.getString(R.string.marketplace_state,it).toHtmlSpanned()
-    } ?: ""
+
     val volume = product.toVolumeLabel()
 
     val qualityPictogramItemViewModel = ObservableArrayList<QualityPictogramItemViewModel>()
@@ -101,6 +102,33 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     // Shopping cart (for toolbar)
     val shoppingCartInfo = ObservableField<ToolbarShoppingCartSummary.Model>()
 
+    /* ****************************************
+     * marketPlace
+     * ****************************************/
+    
+    val isMarketPlace = product.marketPlace != null
+    val state = product.marketPlace?.state?.value?.let {
+        resources.getString(R.string.marketplace_state, it).toHtmlSpanned()
+    } ?: ""
+    val hasMarketPlaceSeller = product.marketPlace?.let {
+        it.vendeur != null
+    } ?: false
+    val sellerName = product.marketPlace?.vendeur?.name ?: ""
+    val sellerRate: Float = product.marketPlace?.vendeur?.ratings?.rate ?: 0.0F
+
+    val sellerReviewCount = resources.getString(R.string.count_reviews, product.marketPlace?.vendeur?.ratings?.reviewsCount
+            ?: 0)
+    val deliveryModesMarketPlaceViewModel = ObservableArrayList<AutobindedViewModel>()
+    val hasModesDelivery = product.marketPlace?.delivery?.let {
+        !it.modes.isNullOrEmpty()
+    } ?: false
+
+    init {
+        deliveryModesMarketPlaceViewModel.add(DeliveryModeSeparatorItemView())
+        product.marketPlace?.delivery?.modes?.map {
+            deliveryModesMarketPlaceViewModel.add(DeliveryModeItemViewModel(it, resources.getString(R.string.gratuit)))
+        }
+    }
     /* ****************************************
      * Exposed dynamic vals
      * ****************************************/
@@ -136,9 +164,11 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
             product = product,
             quantityIncrementCount = shoppingCart[product.ean13]?.quantityIncrementCount ?: 0
     )
-    fun onShowStatePopupClicked(){
+
+    fun onShowStatePopupClicked() {
         listener?.onShowStatePopup()
     }
+
     /* ****************************************
      * Async fetched productInfo
      * ****************************************/
@@ -199,3 +229,12 @@ class QualityPictogramItemViewModel(picto: Pictogram, override val layout: Int =
     val imageUrl = picto.imageUrl
 }
 
+class DeliveryModeItemViewModel(val mode: Mode, freeTextResources: String, override val layout: Int = R.layout.delivery_mode_item_layout, override val variable: Int = BR.model) : AutobindedViewModel {
+    val isFree = mode.price == 0.0
+    val freeText = if (isFree) freeTextResources else ""
+    val price = mode.price.formatPrice()
+
+
+}
+
+class DeliveryModeSeparatorItemView(override val layout: Int = R.layout.delivery_methodes_separtor_layout, override val variable: Int = BR.model) : AutobindedViewModel

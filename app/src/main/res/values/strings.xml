@@ -11,6 +11,7 @@
     <string name="confirm">Confirmer</string>
     <string name="delete">Supprimer</string>
     <string name="free">Offerts</string>
+    <string name="gratuit">Gratuit</string>
     <string name="information">Information</string>
     <string name="leave">Quitter</string>
     <string name="modify">Modifier</string>
@@ -1332,4 +1333,7 @@ Etat du produit : <b>%s</b>
         ]]>
     </string>
     <string name="states_popup_title">Guide des états</string>
- </resources>
+    <string name="about_seller_title">A propos du vendeur</string>
+    <string name="from_price">À partir de</string>
+    <string name="count_reviews">(%s avis)</string>
+</resources>

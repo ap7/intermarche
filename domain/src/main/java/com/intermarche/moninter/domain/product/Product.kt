@@ -32,7 +32,7 @@ data class Product(
         val universeId: Int,
         val isAvailableInStore: Boolean,
         val collector: Collector?,
-        val marketPlace: ProductMarketPlace?=null) : Parcelable {
+        val marketPlace: ProductMarketPlace? = null) : Parcelable {
 
     @IgnoredOnParcel
     @Transient
@@ -72,13 +72,14 @@ data class Product(
     @Parcelize
     data class Collector(val collectorLabel: String, val collectorIcon: String, val collectorPoint: Int) : Parcelable
 }
+
 @Parcelize
 data class ProductMarketPlace(
         val delivery: Delivery,
         val offerId: String,
         val similarOffers: List<SimilarOffer>,
         val state: State,
-        val vendeur: Vendeur
+        val vendeur: Vendeur?
 ) : Parcelable
 
 @Parcelize
@@ -124,8 +125,8 @@ data class SimilarOffer(
 
 @Parcelize
 data class State(
-        val states: List<States>,
-        val value: String
+        val states: List<States>?,
+        val value: String?
 ) : Parcelable
 
 @Parcelize

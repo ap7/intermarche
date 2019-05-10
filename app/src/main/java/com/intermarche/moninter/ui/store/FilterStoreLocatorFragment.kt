@@ -156,7 +156,7 @@ class FilterStoreLocatorFragment : Fragment(), OnClickListener {
         icnDrive24.setImageResource(R.drawable.ic_drive_24)
 
         txtFuel.text = resources.getString(R.string.store_locator_fuel)
-        icnFilterFuel.setImageResource(R.drawable.ic_essence_store_selector_filter)
+        icnFilterFuel.setImageResource(R.drawable.ic_service_station)
 
         checkBoxDrive.visibility = View.GONE
         checkBoxDrivePieton.visibility = View.GONE

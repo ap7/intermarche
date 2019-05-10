@@ -36,9 +36,10 @@ class FilterStoreLocatorFragment : Fragment(), OnClickListener {
 
     private val driveFilterItem by bindView<ConstraintLayout>(R.id.store_locator_filter_drive)
     private val drivePietonFilterItem by bindView<ConstraintLayout>(R.id.store_locator_filter_drive_pedestrian)
-    private val drive24FilterItem by bindView<ConstraintLayout>(R.id.store_locator_filter_drive_24)
-    private val delivreyFilterItem by bindView<ConstraintLayout>(R.id.store_locator_filter_delivery)
+    private val drive24FilterItem by bindView<ConstraintLayout>(R.id.store_locator_filter_delivery)
+    private val delivreyFilterItem by bindView<ConstraintLayout>(R.id.store_locator_filter_drive_24)
     private val fuelFilterItem by bindView<ConstraintLayout>(R.id.store_locator_filter_fuel)
+
     private val headerFilterItem by bindView<ConstraintLayout>(R.id.store_locator_header_top)
 
     private val btnShowPDVList by bindView<Button>(R.id.btnShowPDVList)
@@ -52,13 +53,13 @@ class FilterStoreLocatorFragment : Fragment(), OnClickListener {
     private lateinit var checkBoxDrivePieton: ImageView
     private lateinit var icnFilterDrivePieton: ImageView
 
-    private lateinit var txtdrive24: TextView
-    private lateinit var checkBoxdrive24: ImageView
-    private lateinit var icnFilterDrive24: ImageView
-
-    private lateinit var txtDelivrey: TextView
+    private lateinit var labelDelivrey: TextView
     private lateinit var checkBoxDelivrey: ImageView
     private lateinit var icnFilterDelivrey: ImageView
+
+    private lateinit var labelDrive24: TextView
+    private lateinit var checkBoxDrive24: ImageView
+    private lateinit var icnDrive24: ImageView
 
     private lateinit var txtFuel: TextView
     private lateinit var checkBoxFuel: ImageView
@@ -105,9 +106,9 @@ class FilterStoreLocatorFragment : Fragment(), OnClickListener {
             remove(DRIVE24)
             checkBoxDrivePieton.visibility = View.GONE
             remove(PICKUP)
-            checkBoxdrive24.visibility = View.GONE
-            remove(DELIVERY)
             checkBoxDelivrey.visibility = View.GONE
+            remove(DELIVERY)
+            checkBoxDrive24.visibility = View.GONE
             remove(FUEL)
             checkBoxFuel.visibility = View.GONE
         }
@@ -130,13 +131,13 @@ class FilterStoreLocatorFragment : Fragment(), OnClickListener {
         checkBoxDrivePieton = drivePietonFilterItem.findViewById(R.id.checkboxFilter)
         icnFilterDrivePieton = drivePietonFilterItem.findViewById(R.id.icono_filter)
 
-        txtdrive24 = drive24FilterItem.findViewById(R.id.store_locator_filter_name)
-        checkBoxdrive24 = drive24FilterItem.findViewById(R.id.checkboxFilter)
-        icnFilterDrive24 = drive24FilterItem.findViewById(R.id.icono_filter)
-
-        txtDelivrey = delivreyFilterItem.findViewById(R.id.store_locator_filter_name)
+        labelDelivrey = delivreyFilterItem.findViewById(R.id.store_locator_filter_name)
         checkBoxDelivrey = delivreyFilterItem.findViewById(R.id.checkboxFilter)
         icnFilterDelivrey = delivreyFilterItem.findViewById(R.id.icono_filter)
+
+        labelDrive24 = drive24FilterItem.findViewById(R.id.store_locator_filter_name)
+        checkBoxDrive24 = drive24FilterItem.findViewById(R.id.checkboxFilter)
+        icnDrive24 = drive24FilterItem.findViewById(R.id.icono_filter)
 
         txtFuel = fuelFilterItem.findViewById(R.id.store_locator_filter_name)
         checkBoxFuel = fuelFilterItem.findViewById(R.id.checkboxFilter)
@@ -148,25 +149,25 @@ class FilterStoreLocatorFragment : Fragment(), OnClickListener {
         txtDrivePieton.text = resources.getString(R.string.store_locator_pickup)
         icnFilterDrivePieton.setImageResource(R.drawable.ic_pickup)
 
-        txtdrive24.text = resources.getString(R.string.store_locator_shipping)
-        icnFilterDrive24.setImageResource(R.drawable.ic_shipping)
+        labelDelivrey.text = resources.getString(R.string.store_locator_shipping)
+        icnFilterDelivrey.setImageResource(R.drawable.ic_shipping)
 
-        txtDelivrey.text = resources.getString(R.string.store_locator_drive_24)
-        icnFilterDelivrey.setImageResource(R.drawable.ic_drive_24)
+        labelDrive24.text = resources.getString(R.string.store_locator_drive_24)
+        icnDrive24.setImageResource(R.drawable.ic_drive_24)
 
         txtFuel.text = resources.getString(R.string.store_locator_fuel)
         icnFilterFuel.setImageResource(R.drawable.ic_essence_store_selector_filter)
 
         checkBoxDrive.visibility = View.GONE
         checkBoxDrivePieton.visibility = View.GONE
-        checkBoxdrive24.visibility = View.GONE
         checkBoxDelivrey.visibility = View.GONE
+        checkBoxDrive24.visibility = View.GONE
         checkBoxFuel.visibility = View.GONE
 
         driveFilterItem.setOnClickListener(this)
         drivePietonFilterItem.setOnClickListener(this)
-        drive24FilterItem.setOnClickListener(this)
         delivreyFilterItem.setOnClickListener(this)
+        drive24FilterItem.setOnClickListener(this)
         fuelFilterItem.setOnClickListener(this)
         btnShowPDVList.setOnClickListener(this)
 
@@ -186,21 +187,11 @@ class FilterStoreLocatorFragment : Fragment(), OnClickListener {
             }
             drivePietonFilterItem -> activeFilters.apply {
                 if (checkBoxDrivePieton.visibility == View.VISIBLE) {
-                    remove(DRIVE24)
+                    remove(PICKUP)
                     checkBoxDrivePieton.visibility = View.GONE
                 } else {
-                    add(DRIVE24)
-                    checkBoxDrivePieton.visibility = View.VISIBLE
-                }
-                if (invokeListener) onFilterChangedListener?.invoke(activeFilters)
-            }
-            drive24FilterItem -> activeFilters.apply {
-                if (checkBoxdrive24.visibility == View.VISIBLE) {
-                    remove(PICKUP)
-                    checkBoxdrive24.visibility = View.GONE
-                } else {
                     add(PICKUP)
-                    checkBoxdrive24.visibility = View.VISIBLE
+                    checkBoxDrivePieton.visibility = View.VISIBLE
                 }
                 if (invokeListener) onFilterChangedListener?.invoke(activeFilters)
             }
@@ -211,6 +202,16 @@ class FilterStoreLocatorFragment : Fragment(), OnClickListener {
                 } else {
                     add(DELIVERY)
                     checkBoxDelivrey.visibility = View.VISIBLE
+                }
+                if (invokeListener) onFilterChangedListener?.invoke(activeFilters)
+            }
+            drive24FilterItem -> activeFilters.apply {
+                if (checkBoxDrive24.visibility == View.VISIBLE) {
+                    remove(DRIVE24)
+                    checkBoxDrive24.visibility = View.GONE
+                } else {
+                    add(DRIVE24)
+                    checkBoxDrive24.visibility = View.VISIBLE
                 }
                 if (invokeListener) onFilterChangedListener?.invoke(activeFilters)
             }
@@ -255,26 +256,26 @@ class FilterStoreLocatorFragment : Fragment(), OnClickListener {
             icnFilterDrivePieton.setColorFilter(resources.getColor(R.color.filter_item))
         }
 
-        drive24FilterItem.isEnabled = StoreService.DRIVE24.isAvailable(activatedFilters)
-        if (!drive24FilterItem.isEnabled) {
-            txtdrive24.setTextColor(resources.getColor(R.color.grey_shade))
-            checkBoxdrive24.setColorFilter(resources.getColor(R.color.grey_shade))
-            icnFilterDrive24.setColorFilter(resources.getColor(R.color.grey_shade))
-        } else {
-            txtdrive24.setTextColor(resources.getColor(R.color.filter_item))
-            checkBoxdrive24.setColorFilter(resources.getColor(R.color.filter_item))
-            icnFilterDrive24.setColorFilter(resources.getColor(R.color.filter_item))
-        }
-
         delivreyFilterItem.isEnabled = StoreService.DELIVERY.isAvailable(activatedFilters)
         if (!delivreyFilterItem.isEnabled) {
-            txtDelivrey.setTextColor(resources.getColor(R.color.grey_shade))
+            labelDelivrey.setTextColor(resources.getColor(R.color.grey_shade))
             checkBoxDelivrey.setColorFilter(resources.getColor(R.color.grey_shade))
             icnFilterDelivrey.setColorFilter(resources.getColor(R.color.grey_shade))
         } else {
-            txtDelivrey.setTextColor(resources.getColor(R.color.filter_item))
+            labelDelivrey.setTextColor(resources.getColor(R.color.filter_item))
             checkBoxDelivrey.setColorFilter(resources.getColor(R.color.filter_item))
             icnFilterDelivrey.setColorFilter(resources.getColor(R.color.filter_item))
+        }
+
+        drive24FilterItem.isEnabled = StoreService.DRIVE24.isAvailable(activatedFilters)
+        if (!drive24FilterItem.isEnabled) {
+            labelDrive24.setTextColor(resources.getColor(R.color.grey_shade))
+            checkBoxDrive24.setColorFilter(resources.getColor(R.color.grey_shade))
+            icnDrive24.setColorFilter(resources.getColor(R.color.grey_shade))
+        } else {
+            labelDrive24.setTextColor(resources.getColor(R.color.filter_item))
+            checkBoxDrive24.setColorFilter(resources.getColor(R.color.filter_item))
+            icnDrive24.setColorFilter(resources.getColor(R.color.filter_item))
         }
 
         fuelFilterItem.isEnabled = StoreService.FUEL.isAvailable(activatedFilters)

@@ -1,73 +1,52 @@
 package com.intermarche.moninter.ui.product.details
 
 import androidx.annotation.ColorRes
-import androidx.annotation.StringRes
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.product.details.NutritionFacts
+import com.intermarche.moninter.domain.product.details.ProductNutrition
+import com.intermarche.moninter.domain.product.details.ProductNutritionSection
+import com.intermarche.moninter.domain.product.details.ProductNutritionSectionValue
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 
-class ProductNutritionFactsViewModel(nutritionFacts: NutritionFacts) {
-    val facts: List<AutobindedViewModel> = nutritionFacts.run {
+class ProductNutritionFactsViewModel(productNutrition: ProductNutrition) {
+    var currentLine = 0
+    val sections: List<AutobindedViewModel> = productNutrition.run {
         val data = ArrayList<AutobindedViewModel>()
-        var currentLine = 0
-
-        if (energyKJ != null && energyKCal != null) {
-            data.add(NutritionFact(backgroundColor = currentLine++.toColor(),
-                                   title = R.string.product_nutrition_energy,
-                                   value = "$energyKJ KJ ($energyKCal kCal)"))
+        this.sections?.map {
+            currentLine = 0
+            data.add(NutritionGroup(it.label, generateNutritionList(it)))
         }
-        fat?.let {
-            data.add(NutritionFact(backgroundColor = currentLine++.toColor(),
-                                   title = R.string.product_nutrition_fat,
-                                   value = it))
-        }
-        carbohydrates?.let {
-            val color = currentLine++.toColor()
-            data.add(NutritionFact(backgroundColor = color,
-                                   title = R.string.product_nutrition_carbohydrates,
-                                   value = it))
-            sugar?.let {
-                data.add(NutritionFact(backgroundColor = color,
-                                       title = R.string.product_nutrition_carbohydrates_sugar,
-                                       value = it))
-
-            }
-            starch?.let {
-                data.add(NutritionFact(backgroundColor = color,
-                                       title = R.string.product_nutrition_carbohydrates_starch,
-                                       value = it))
-            }
-            polyols?.let {
-                data.add(NutritionFact(backgroundColor = color,
-                                       title = R.string.product_nutrition_carbohydrates_polyols,
-                                       value = it))
-            }
-
-        }
-
-        fibers?.let {
-            data.add(NutritionFact(backgroundColor = currentLine++.toColor(),
-                                   title = R.string.product_nutrition_fibers,
-                                   value = it))
-
-        }
-
-        protein?.let {
-            data.add(NutritionFact(backgroundColor = currentLine++.toColor(),
-                                   title = R.string.product_nutrition_proteins,
-                                   value = it))
-
-        }
-
-        salt?.let {
-            data.add(NutritionFact(backgroundColor = currentLine++.toColor(),
-                                   title = R.string.product_nutrition_salt,
-                                   value = it))
-
-        }
-
         data
+    }
+
+    private fun generateNutritionList(it: ProductNutritionSection): List<AutobindedViewModel> {
+        val data = ArrayList<AutobindedViewModel>()
+        val energyGroup = it.groups.filter { listElement -> listElement.first().label == "Energie" }
+        if (energyGroup.isNotEmpty()) {
+            val energyKJ = energyGroup.first().first()
+            val energyKCal = energyGroup.first().last()
+            currentLine++
+            data.add(NutritionFact(backgroundColor = currentLine.toColor(),
+                                   title = energyKJ.label,
+                                   value = "${energyKJ.value} (${energyKCal.value})"))
+        }
+
+        it.groups.filterNot {
+            it.first().label == "Energie"
+        }.map {
+            currentLine++
+            addLine(it, data)
+        }
+
+        return data
+    }
+
+    private fun addLine(list: List<ProductNutritionSectionValue>, data: ArrayList<AutobindedViewModel>) {
+        list.map { item ->
+            data.add(NutritionFact(backgroundColor = currentLine.toColor(),
+                                   title = item.label,
+                                   value = item.value))
+        }
     }
 
     private fun Int.toColor(): Int = if (this % 2 == 0) R.color.transparent else R.color.off_white
@@ -76,8 +55,13 @@ class ProductNutritionFactsViewModel(nutritionFacts: NutritionFacts) {
 
 
 class NutritionFact(@ColorRes val backgroundColor: Int,
-                    @StringRes val title: Int,
+                    val title: String,
                     val value: CharSequence,
                     override val layout: Int = R.layout.product_detail_nutrition_fact_line,
                     override val variable: Int = BR.model
 ) : AutobindedViewModel
+
+class NutritionGroup(val title: String,
+                     val list: List<AutobindedViewModel>,
+                     override val layout: Int = R.layout.product_details_nutrition,
+                     override val variable: Int = BR.model) : AutobindedViewModel

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.product.details.ProductNutriscoreViewModel"/>
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/product_details_nutriscore_table_layout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/product_details_nutriscore_tab_shape"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:id="@+id/product_details_nutriscore_tab_quantity_ml"
+                android:layout_width="@dimen/value_56dp"
+                android:layout_height="wrap_content"
+                android:background="@drawable/product_details_nutriscore_left_tab_shape"
+                android:fontFamily="@font/intermarche_bold"
+                android:gravity="center"
+                android:paddingBottom="@dimen/value_12dp"
+                android:paddingEnd="@dimen/value_8dp"
+                android:paddingStart="@dimen/value_8dp"
+                android:paddingTop="@dimen/value_12dp"
+                android:text="@{model.nutriScoreSecondTabUnitRefText}"
+                android:textSize="10sp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="Pour 100mL"
+                />
+
+            <TextView
+                android:id="@+id/product_details_nutriscore_tab_quantity_kcal"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="@dimen/value_8dp"
+                android:layout_marginStart="@dimen/value_8dp"
+                android:fontFamily="@font/intermarche_bold"
+                android:gravity="center"
+                android:text="@{model.nutriScoreSecondTabKcalValue}"
+                android:textSize="10sp"
+                app:layout_constraintBottom_toTopOf="@+id/view_separator"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/product_details_nutriscore_tab_quantity_ml"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="34 kcal"/>
+
+            <View
+                android:id="@+id/view_separator"
+                android:layout_width="@dimen/value_56dp"
+                android:layout_height="1dp"
+                android:background="#FF9F9F9F"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/product_details_nutriscore_tab_quantity_ml"
+                app:layout_constraintTop_toTopOf="parent"/>
+
+            <TextView
+                android:id="@+id/product_details_nutriscore_tab_quantity_percent"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="@dimen/value_8dp"
+                android:layout_marginStart="@dimen/value_8dp"
+                android:fontFamily="@font/intermarche_bold"
+                android:gravity="center"
+                android:text="@{model.getNutriScoreSecondTabPercentage(context)}"
+                android:textSize="10sp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/product_details_nutriscore_tab_quantity_ml"
+                app:layout_constraintTop_toBottomOf="@+id/view_separator"
+                tools:text="1%"/>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:layout_marginStart="@dimen/value_8dp"
+            android:ellipsize="end"
+            android:fontFamily="@font/opensans_regular"
+            android:maxLines="2"
+            android:text="@{model.nutriScoreSecondTabValuesDescription}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/product_details_nutriscore_table_layout"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Apport de référence pour un adulte type : 8400 Kj/2000 KI"/>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

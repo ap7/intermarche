@@ -25,6 +25,7 @@
     <string name="validate">Valider</string>
     <string name="yes">Oui</string>
     <string name="app_version">Version %s</string>
+    <string name="percent">%s%%</string>
 
     <string name="error_ws">Une erreur est survenue</string>
 
@@ -1117,6 +1118,8 @@
     <string name="product_details_origin_country">Pays d\'origine : %1$s</string>
     <string name="product_details_origin_killed_at">Abattu en %1$s</string>
     <string name="product_details_origin_raised_at">Élevé en %1$s</string>
+    <string name="product_details_benefits_header_title">DÉTAILS PROMOTION</string>
+    <string name="product_details_header_title">DÉTAILS PRODUIT</string>
     <string name="product_nutrition_energy">Énergie</string>
     <string name="product_nutrition_fat">Matières grasses</string>
     <string name="product_nutrition_carbohydrates">Glucides</string>

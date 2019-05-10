@@ -5,6 +5,7 @@ import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.lifecycle.Lifecycle.Event.ON_RESUME
+import androidx.lifecycle.Lifecycle.Event.ON_STOP
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.OnLifecycleEvent
 import com.intermarche.moninter.BR
@@ -15,6 +16,7 @@ import com.intermarche.moninter.core.decoratePriceBeforeDiscount
 import com.intermarche.moninter.core.getQuantityLabel
 import com.intermarche.moninter.core.toPricePerUnitLabel
 import com.intermarche.moninter.core.toVolumeLabel
+import com.intermarche.moninter.data.network.product.PICTOGRAM_CATEGORY_QUALITY
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.Pictogram
@@ -35,7 +37,6 @@ import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model
 import com.intermarche.moninter.ui.shared.views.benefit.toUiBenefit
 import com.intermarche.moninter.ui.shared.views.product.chooseImportantPictoAsViewModel
 import com.intermarche.moninter.ui.shared.views.product.toDescription
-import io.reactivex.Observable
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
@@ -49,7 +50,7 @@ class ProductDetailsViewModelFactory(private val storesManager: UserStoresManage
 
 class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                               override val shoppingCart: ShoppingCart,
-                              productDetailsInteractor: GetProductDetailsInteractor,
+                              private val productDetailsInteractor: GetProductDetailsInteractor,
                               private val product: Product) : QuantityPickerViewModel(shoppingCart), LifecycleObserver {
 
     /* ****************************************
@@ -100,10 +101,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
     val isInCart = ObservableBoolean()
     val currentQuantity = ObservableField<CharSequence>()
-
-    val isLoading = ObservableBoolean()
     val storeId = productDetailsInteractor.getStoreId()
-
     val importantPictoViewModel: ImportantPictoViewModel? = product.chooseImportantPictoAsViewModel()
 
     /* ****************************************
@@ -133,8 +131,13 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     /* ****************************************
      * Async fetched productInfo
      * ****************************************/
+    val isLoading = ObservableBoolean(false)
     val productInfo = ObservableField<ProductInfoViewModel>()
     val nutritionFacts = ObservableField<ProductNutritionFactsViewModel>()
+    val productNutriscore = ObservableField<ProductNutriscoreViewModel>()
+    val nutritionGroupPicto = ObservableField<String>()
+    val nutritionGroupLabel = ObservableField<String>()
+
 
     /* ****************************************
      * Lifecycle
@@ -171,18 +174,20 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     }
 
     private fun setDetails(productDetails: ProductDetails) {
-        productInfo.set(ProductInfoViewModel(productDetails.productInfo))
-        nutritionFacts.set(productDetails.nutritionFacts?.let { ProductNutritionFactsViewModel(it) })
-        productDetails.pictograms.map {
+        nutritionGroupLabel.set(productDetails.nutrition?.label)
+        nutritionGroupPicto.set(productDetails.nutrition?.pictoUrl)
+        productNutriscore.set(ProductNutriscoreViewModel(productDetails.nutriscore, productDetails.nutrition))
+        productInfo.set(productDetails.informations?.let { ProductInfoViewModel(it, productDetails.origin) })
+        nutritionFacts.set(productDetails.nutrition?.let { ProductNutritionFactsViewModel(it) })
+        product.pictograms.filter { it.idCategory == PICTOGRAM_CATEGORY_QUALITY }.map {
             qualityPictogramItemViewModel.add(QualityPictogramItemViewModel(picto = it))
         }
         visibilityPictos.set(qualityPictogramItemViewModel.size > 0)
     }
 
-    override fun onCleared() {
-        super.onCleared()
-        compositeDisposable.clear()
-    }
+    @OnLifecycleEvent(ON_STOP)
+    fun onStop() = compositeDisposable.clear()
+
 
 }
 

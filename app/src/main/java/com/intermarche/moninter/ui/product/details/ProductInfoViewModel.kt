@@ -1,39 +1,77 @@
 package com.intermarche.moninter.ui.product.details
 
-import android.content.Context
+import android.text.Spanned
+import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.product.details.ProductInfo
+import com.intermarche.moninter.domain.product.details.ProductInformations
+import com.intermarche.moninter.domain.product.details.ProductOrigin
+import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 
-class ProductInfoViewModel(private val productInfo: ProductInfo) {
-    val hasOrigin = productInfo.origin != null
+class ProductInfoViewModel(productInfo: ProductInformations, private val origin: List<ProductOrigin>?) {
+    val leftDrawableUrl = productInfo.pictoUrl
+    val sectionLabel = productInfo.label
 
-    fun getOrigin(context: Context) = StringBuilder().run {
-        productInfo.origin?.origin?.let {
-            append(context.getString(R.string.product_details_origin_country, it))
+    val data = ArrayList<AutobindedViewModel>()
+    val informationsList: List<AutobindedViewModel> = productInfo.run {
+
+        //set origin section if not null
+        origin?.let {
+            data.add(InformationLine("Origine", getOrigin().toHtmlSpanned()))
         }
-        productInfo.origin?.raisedAt?.let {
-            append(context.getString(R.string.product_details_origin_raised_at, it))
+
+        this.sections?.map {
+            data.add(InformationLine(it.label, it.value.toHtmlSpanned()))
         }
-        productInfo.origin?.killedAt?.let {
-            append(context.getString(R.string.product_details_origin_killed_at, it))
+
+        data
+    }
+
+    private fun getOrigin() = StringBuilder().run {
+
+        val origins = StringBuilder().run {
+            origin?.map {
+                it.origin
+            }?.map {
+                it?.let { append(it, " ") }
+            }
+            toString()
+        }
+
+        if (origins.isNotEmpty()) {
+            append("Pays d'origine : $origins <br/>")
+        }
+
+        val raisedAt =StringBuilder().run {
+            origin?.map {
+                it.raisedAt
+            }?.map {
+                it?.let { append(it, " ") }
+            }
+            toString()
+        }
+        if (raisedAt.isNotEmpty()) {
+            append("Élevé en : $raisedAt <br/>")
+        }
+
+        val killedAt =StringBuilder().run {
+            origin?.map {
+                it.killedAt
+            }?.map {
+                it?.let { append(it, " ") }
+            }
+            toString()
+        }
+        if (killedAt.isNotEmpty()) {
+            append("Abattu en : $killedAt")
         }
         toString()
     }
 
-    val specie = productInfo.origin?.specie
-
-    val advantages = productInfo.advantages?.toHtmlSpanned()
-
-    val ingredients = productInfo.ingredients?.toHtmlSpanned()
-
-    val allergens = productInfo.allergens?.joinToString(separator = ", ")?.toUpperCase()
-
-    val producer = productInfo.producer?.toHtmlSpanned()
-
-    val useful = when {
-        productInfo.notice == null -> productInfo.legal?.toHtmlSpanned()
-        productInfo.legal == null -> productInfo.notice?.toHtmlSpanned()
-        else -> (productInfo.notice + "<br>" + productInfo.legal).toHtmlSpanned()
-    }
 }
+
+class InformationLine(val title: String,
+                      val value: Spanned,
+                      override val layout: Int = R.layout.product_detail_informations_info_line,
+                      override val variable: Int = BR.model
+) : AutobindedViewModel

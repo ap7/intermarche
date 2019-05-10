@@ -40,6 +40,7 @@ import android.widget.Scroller
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import android.view.LayoutInflater
+import kotlinx.android.synthetic.main.product_details_activity.*
 import kotlinx.android.synthetic.main.state_marketplace_dialog.view.*
 
 
@@ -163,6 +164,10 @@ class ProductDetailsActivity : BaseActivity(R.layout.product_details_activity), 
         dialogView.close.setOnClickListener {
             alertDialogState.dismiss()
         }
+    }
+
+    override fun onSimilarOfferUpdated() {
+        scroll_view?.smoothScrollTo(0,0)
     }
 
     /* ****************************************

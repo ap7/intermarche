@@ -64,6 +64,7 @@
         </com.google.android.material.appbar.AppBarLayout>
 
         <androidx.core.widget.NestedScrollView
+            android:id="@+id/scroll_view"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:clipChildren="false"
@@ -221,6 +222,7 @@
                     android:text="@string/product_details_nutrition_facts"
                     />
 
+
                 <LinearLayout
                     android:id="@+id/product_details_nutrition_container"
                     autobind="@{model.nutritionFacts.facts}"
@@ -229,8 +231,24 @@
                     android:orientation="vertical"
                     android:visibility="gone"/>
 
+                <TextView android:id="@+id/similar_offer_title"
+                          style="@style/AppTheme.TextAppearance.grey.Bold"
+                          visible="@{model.hasSimilarOffer}"
+                          android:layout_width="match_parent"
+                          android:layout_height="wrap_content"
+                          android:background="@drawable/background_about_seller"
+                          android:paddingBottom="@dimen/value_8dp"
+                          android:paddingEnd="@dimen/value_16dp"
+                          android:paddingStart="@dimen/value_16dp"
+                          android:paddingTop="@dimen/value_8dp"
+                          android:text="@{model.similarOfferCountTitle}"
+                          app:layout_constraintEnd_toEndOf="parent"
+                          app:layout_constraintStart_toStartOf="parent"
+                          app:layout_constraintTop_toTopOf="parent"/>
+
                 <LinearLayout autobind="@{model.similarOfferViewModels}"
                               android:layout_width="match_parent"
+                              android:background="#FFD8D8D8"
                               android:layout_height="wrap_content"
                               android:orientation="vertical"></LinearLayout>
 

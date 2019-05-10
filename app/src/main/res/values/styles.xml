@@ -554,6 +554,5 @@
     <style name="AppTheme.TextAppearance.StoreVocation" parent="AppTheme.TextAppearance.Title.H4">
         <item name="android:textColor">?colorAccent</item>
     </style>
-
-
+    
 </resources>

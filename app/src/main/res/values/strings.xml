@@ -1334,6 +1334,8 @@ Etat du produit : <b>%s</b>
     </string>
     <string name="states_popup_title">Guide des états</string>
     <string name="about_seller_title">A propos du vendeur</string>
+    <string name="similar_offer_title_plural">%s offres disponibles</string>
+    <string name="similar_offer_title_one">1 offre disponible</string>
     <string name="from_price">À partir de</string>
     <string name="count_reviews">(%s avis)</string>
 </resources>

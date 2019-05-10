@@ -47,7 +47,7 @@ fun Product.decoratePrice(resources: AndroidResources, locale: Locale, currency:
     return decoratePrice(price, locale, currency, resources, this)
 }
 
-internal fun decoratePrice(price: Double, locale: Locale, currency: Currency, resources: AndroidResources, product: Product?): Spannable {
+fun decoratePrice(price: Double, locale: Locale, currency: Currency=defaultCurrency, resources: AndroidResources, product: Product?): Spannable {
     return PriceFormatter.format(locale, currency, price).let {
         val floatIndex = it.indexOf(DecimalFormatSymbols(locale).decimalSeparator)
         SpannableStringBuilder(it).apply {
@@ -81,4 +81,4 @@ fun Product.importantPictos(): List<Product.Pictogram> =
         pictograms.filter { it.idCategory == Product.Pictogram.CategoryType.FIFTY_YEARS.id }
 
 fun Product.pictosToQuickView(): List<Product.Pictogram> =
-        pictograms.filter { it.idCategory ==  Product.Pictogram.CategoryType.QUALITY.id }.take(NBR_PICTO_SHOWN)// Can display Only 3 images (layout
+        pictograms.filter { it.idCategory == Product.Pictogram.CategoryType.QUALITY.id }.take(NBR_PICTO_SHOWN)// Can display Only 3 images (layout

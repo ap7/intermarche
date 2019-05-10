@@ -57,7 +57,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="0dp"
             android:lineSpacingExtra="6sp"
-            android:paddingStart="@dimen/value_8dp"
+            android:paddingStart="@dimen/value_12dp"
             android:textAppearance="@style/AppTheme.TextAppearance.Black"
             android:textSize="12sp"
             app:layout_constraintBottom_toTopOf="@+id/store_locator_store_cell_services"

@@ -39,7 +39,7 @@
                       visible="@{!model.mode.isPriceFixed}"
                       android:layout_width="wrap_content"
                       android:layout_height="wrap_content"
-                      android:text="@string/from_price"/>
+                      android:text="@{model.fromText}"/>
 
             <TextView style="@style/AppTheme.TextAppearance.black"
                       android:layout_width="match_parent"

@@ -146,7 +146,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         deliveryModesMarketPlaceViewModel.clear()
         deliveryModesMarketPlaceViewModel.add(DeliveryModeSeparatorItemView())
         delivery?.modes?.map {
-            deliveryModesMarketPlaceViewModel.add(DeliveryModeItemViewModel(it, resources.getString(R.string.gratuit)))
+            deliveryModesMarketPlaceViewModel.add(DeliveryModeItemViewModel(it, resources))
         }
     }
 
@@ -299,9 +299,10 @@ class QualityPictogramItemViewModel(picto: Pictogram, override val layout: Int =
     val imageUrl = picto.imageUrl
 }
 
-class DeliveryModeItemViewModel(val mode: Mode, freeTextResources: String, override val layout: Int = R.layout.delivery_mode_item_layout, override val variable: Int = BR.model) : AutobindedViewModel {
+class DeliveryModeItemViewModel(val mode: Mode, androidResources: AndroidResources, override val layout: Int = R.layout.delivery_mode_item_layout, override val variable: Int = BR.model) : AutobindedViewModel {
     val isFree = mode.price == 0.0
-    val freeText = if (isFree) freeTextResources else ""
+    val freeText = if (isFree) androidResources.getString(R.string.gratuit) else ""
+    val fromText = if (!mode.isPriceFixed) androidResources.getString(R.string.from_price) else ""
     val price = mode.price.formatPrice()
 }
 

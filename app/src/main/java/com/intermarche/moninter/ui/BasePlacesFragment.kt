@@ -117,9 +117,11 @@ abstract class BasePlacesFragment : Fragment(), OnConnectionFailedListener {
 
         compositeDisposable += addressSearchViewModel.getFullAddressByLatLon()
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe {
-                    onAddressResolvedListener.onAddressResolved(it)
-                }
+                .subscribe({
+                               onAddressResolvedListener.onAddressResolved(it)
+                           }, {
+                               Timber.e(it.toString())
+                           })
 
         compositeDisposable += addressSearchViewModel.observeErrors().subscribe { error ->
             Log.e("placeQuery", error.toString())

@@ -22,15 +22,17 @@ class ShoppingCartView(private val filledView: FilledCartView,
                 universes: List<ProductCategory>,
                 eCommerceAvailable: Boolean,
                 uiBenefit: UiCartBenefits?,
-                animations: ShoppingCartAnimationsViewModel?) {
-        updateViews(shoppingCart, universes, eCommerceAvailable, uiBenefit, animations)
+                animations: ShoppingCartAnimationsViewModel?,
+                totalPrice : String) {
+        updateViews(shoppingCart, universes, eCommerceAvailable, uiBenefit, animations, totalPrice)
     }
 
     private fun updateViews(shoppingCart: UiCart,
                             universes: List<ProductCategory>,
                             eCommerceAvailable: Boolean,
                             uiBenefit: UiCartBenefits?,
-                            animations: ShoppingCartAnimationsViewModel?) {
+                            animations: ShoppingCartAnimationsViewModel?,
+                            totalPrice : String) {
 
         if (!eCommerceAvailable) changeState(NO_ECOMMERCE)
         else if (shoppingCart.items.isEmpty()) changeState(EMPTY)
@@ -44,7 +46,7 @@ class ShoppingCartView(private val filledView: FilledCartView,
         }
 
         filledView.setData(shoppingCart, universes, uiBenefit, animations)
-        footerView.update(shoppingCart.price, shoppingCart.itemCount)
+        footerView.update(totalPrice, shoppingCart.itemCount)
     }
 
     private fun showShoppingCartContent() {

@@ -1265,6 +1265,8 @@
     <string name="prospectus_filters_brands">Marques</string>
     <string name="prospectus_filters_universes">Rayons</string>
     <string name="prospectus_filter_cta">Filtrer</string>
+    <string name="products_list_empty_list">Nous sommes désolé il n\'y a pas de\n produit dans ce rayon</string>
+
     <!--cart-->
     <string name="add_comment_to_picker">Instructions au préparateur</string>
     <string name="remove_cart_item">Supprimer le produit</string>

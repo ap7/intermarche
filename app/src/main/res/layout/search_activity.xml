@@ -21,6 +21,7 @@
             android:id="@id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="@dimen/toolbar_shopping_cart_summary_height"
+            android:elevation="2dp"
             android:transitionName="@string/shared_elt_toolbar">
 
             <LinearLayout
@@ -136,15 +137,69 @@
                 android:layout_height="match_parent"
                 android:background="@color/semi_transparent_shadow"/>
 
+            <LinearLayout android:layout_width="match_parent"
+                          android:layout_height="wrap_content"
+                          android:background="@color/white"
+                          android:orientation="vertical">
 
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/search_last_layout"
-                autobind="@{autocomplete.lastUserSearchQueryViewModels}"
-                itemDecoration="@{autocomplete.getDecorations(context)}"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@color/white"
-                android:visibility="visible"/>
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/scan"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:paddingBottom="@dimen/value_8dp"
+                    android:paddingEnd="@dimen/value_16dp"
+                    android:paddingStart="@dimen/value_16dp"
+                    android:paddingTop="@dimen/value_8dp">
+
+                    <ImageView
+                        android:id="@+id/scan_icon"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:src="@drawable/ic_scan_product"
+                        compat:layout_constraintBottom_toBottomOf="parent"
+                        compat:layout_constraintStart_toStartOf="parent"
+                        compat:layout_constraintTop_toTopOf="parent"/>
+
+                    <TextView
+                        android:id="@+id/scan_title"
+                        style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/value_16dp"
+                        android:text="@string/scan_title_search"
+                        android:textSize="13sp"
+                        compat:layout_constraintStart_toEndOf="@id/scan_icon"
+                        compat:layout_constraintTop_toTopOf="parent"/>
+
+                    <TextView
+                        style="@style/AppTheme.TextAppearance.Title.H4.Regular.grey"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/scan_title"
+                        android:text="@string/scan_sub_title"
+                        compat:layout_constraintStart_toStartOf="@+id/scan_title"
+                        compat:layout_constraintTop_toBottomOf="@id/scan_title"/>
+
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <View
+                    android:id="@+id/scan_divider"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/divider_white"/>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/search_last_layout"
+                    autobind="@{autocomplete.lastUserSearchQueryViewModels}"
+                    itemDecoration="@{autocomplete.getDecorations(context)}"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@color/white"
+                    android:visibility="visible"/>
+            </LinearLayout>
             <!-- Progress Bar -->
             <me.zhanghai.android.materialprogressbar.MaterialProgressBar
                 style="@style/AppTheme.Progress.Horizontal"

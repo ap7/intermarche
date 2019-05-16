@@ -538,6 +538,7 @@
     <string name="scan_loyalty_card_title">Scanner ma carte</string>
 
     <!-- Search -->
+    <string name="scan_bar_title">Scan de code-barre</string>
     <string name="search_filter_apply">@string/apply</string>
     <string name="search_filter_deselect">Effacer</string>
     <string name="search_filter_deselect_all">Tout effacer</string>
@@ -1322,5 +1323,7 @@
     <string name="btn_show_one_pdv_filtred_part1">Voir le</string>
     <string name="btn_show_one_pdv_filtred_part2">magasin</string>
     <string name="btn_show_pdv_no_result">Pas de magasin</string>
+    <string name="scan_title_search">Scanner de code-barre</string>
+    <string name="scan_sub_title">Scannez le code-barre d’un produit</string>
 
 </resources>

@@ -490,7 +490,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
 
     /* *********************************************
-     * Interactions with viewModel
+     * Interactions with barCodeviewModel
      * *********************************************/
     override fun onGotoShop(shopId: String) {
         startActivity(ShopActivity.createIntent(this, shopId, null))

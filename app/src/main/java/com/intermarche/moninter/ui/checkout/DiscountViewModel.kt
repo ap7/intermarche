@@ -78,12 +78,12 @@ class DiscountViewModel(private val userProfile: UserProfile,
     val isLoading = ObservableBoolean(false)
 
     /**
-     * Current validated payment benefit amount (as Double subject). Used by the wrapping viewModel.
+     * Current validated payment benefit amount (as Double subject). Used by the wrapping barCodeviewModel.
      */
     val validatedAmount: BehaviorSubject<Double> = BehaviorSubject.createDefault<Double>(.0)
 
     /**
-     * Current validated payment benefit. Used by the wrapping viewModel.
+     * Current validated payment benefit. Used by the wrapping barCodeviewModel.
      */
     val benefitCode: BehaviorSubject<Optional<PaymentBenefit>> = BehaviorSubject.create<Optional<PaymentBenefit>>()
 

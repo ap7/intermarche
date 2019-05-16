@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network.product.details
 
 import com.intermarche.moninter.data.network.product.PICTOGRAM_CATEGORY_QUALITY
 import com.intermarche.moninter.data.network.product.toPictogram
+import com.intermarche.moninter.data.network.product.toProduct
 import com.intermarche.moninter.domain.product.details.NutritionFacts
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.details.ProductInfo
@@ -21,13 +22,14 @@ fun ProductDetailsJson.toDomain() =
                         producer = categories.ingredients?.producer,
                         packaging = categories.usefulInfo?.packaging
                 ),
+                product = toProductJson().toProduct(),
                 nutritionFacts = categories.nutritionFacts?.toDomain(),
-                pictograms = pictograms.map { it.toPictogram() }.filter { it.idCategory == PICTOGRAM_CATEGORY_QUALITY }
+                pictograms = pictograms?.map { it.toPictogram() }?.filter { it.idCategory == PICTOGRAM_CATEGORY_QUALITY }
         )
 
 
 private fun ProductNutritionFactsJson.toDomain() = NutritionFacts(
-        energyKCal = energyKCal,
+        energyKCal = energyKCal?.toInt(),
         sugar = sugar,
         starch = starch,
         salt = salt,
@@ -35,7 +37,7 @@ private fun ProductNutritionFactsJson.toDomain() = NutritionFacts(
         polyols = polyols,
         fibers = fibers,
         fat = fat,
-        energyKJ = energyKJ,
+        energyKJ = energyKJ?.toInt(),
         carbohydrates = carbohydrates
 )
 

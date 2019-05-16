@@ -31,7 +31,7 @@ import timber.log.Timber
 
 
 /**
- * This viewModel is shared across :
+ * This barCodeviewModel is shared across :
  * - [DownloadableVouchersActivity]
  * - [AvailableVouchersFragment]
  * - [LoadedVouchersFragment]

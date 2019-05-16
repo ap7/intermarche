@@ -40,18 +40,18 @@ class NetworkProductDetailsRepositoryTest {
                 .assertComplete()
                 .assertValueCount(1)
                 .assertValueAt(0) {
-                    it.productInfo.producer == detailsJson.categories.ingredients!!.producer &&
-                            it.productInfo.advantages == detailsJson.categories.usefulInfo!!.advantages &&
-                            it.productInfo.allergens == listOf("poisson", "lait", "œuf") &&
-                            it.productInfo.ingredients == detailsJson.categories.ingredients!!.ingredients &&
-                            it.productInfo.legal == detailsJson.categories.ingredients!!.legal &&
-                            it.productInfo.notice == detailsJson.categories.ingredients!!.notice &&
-                            it.productInfo.packaging == detailsJson.categories.usefulInfo!!.packaging &&
-                            with(it.nutritionFacts) {
+                    it.value?.productInfo?.producer == detailsJson.categories.ingredients!!.producer &&
+                            it.value?.productInfo?.advantages == detailsJson.categories.usefulInfo!!.advantages &&
+                            it.value?.productInfo?.allergens == listOf("poisson", "lait", "œuf") &&
+                            it.value?.productInfo?.ingredients == detailsJson.categories.ingredients!!.ingredients &&
+                            it.value?.productInfo?.legal == detailsJson.categories.ingredients!!.legal &&
+                            it.value?.productInfo?.notice == detailsJson.categories.ingredients!!.notice &&
+                            it.value?.productInfo?.packaging == detailsJson.categories.usefulInfo!!.packaging &&
+                            with(it.value?.nutritionFacts) {
                                 this != null &&
                                         salt == detailsJson.categories.nutritionFacts!!.salt &&
                                         carbohydrates == detailsJson.categories.nutritionFacts!!.carbohydrates &&
-                                        energyKJ == detailsJson.categories.nutritionFacts!!.energyKJ
+                                        energyKJ == detailsJson.categories.nutritionFacts!!.energyKJ?.toInt()
                             }
                 }
 

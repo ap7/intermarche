@@ -14,11 +14,15 @@ import androidx.core.content.ContextCompat
 import com.google.android.gms.vision.CameraSource
 import com.google.android.gms.vision.barcode.Barcode
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
+import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.bindView
 import io.reactivex.Observable
 import io.reactivex.Scheduler
+import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.subjects.PublishSubject
 import javax.inject.Inject
@@ -32,10 +36,11 @@ abstract class BaseBarCodeScannerActivity : BaseActivity(R.layout.loyalty_associ
     private val camera by bindView<SurfaceView>(R.id.camera_view)
     private var rationaleDialog: AlertDialog? = null
 
-    abstract var BarCodeviewModel: BarCodeViewModeSearch
+    abstract var barCodeviewModel: BarCodeViewModeSearch
     @Inject lateinit var cameraSource: CameraSource
-    private val compositeDisposable = CompositeDisposable()
+    protected val compositeDisposable = CompositeDisposable()
 
+    abstract val actionDetector: () -> Unit
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injectViewModel()
@@ -64,12 +69,8 @@ abstract class BaseBarCodeScannerActivity : BaseActivity(R.layout.loyalty_associ
 
     override fun onResume() {
         super.onResume()
-        compositeDisposable += BarCodeviewModel.observeBarcode()
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe { barcodeNotification ->
-                    setResult(Activity.RESULT_OK, Intent().apply { putExtra(EXTRA_BARCODE, barcodeNotification.displayValue) })
-                    finish()
-                }
+        actionDetector.invoke()
+
     }
 
     @SuppressLint("MissingPermission")
@@ -118,11 +119,16 @@ abstract class BaseBarCodeScannerActivity : BaseActivity(R.layout.loyalty_associ
 
 }
 
-class BarCodeViewModeSearch(val barcodeEmitter: PublishSubject<Barcode>) {
+class BarCodeViewModeSearch(val barcodeEmitter: PublishSubject<Barcode>, val getProductDetailsInteractor: GetProductDetailsInteractor) {
     fun observeBarcode(scheduler: Scheduler = ItmSchedulers.io()): Observable<Barcode> {
         return barcodeEmitter
                 .distinctUntilChanged()
                 .subscribeOn(scheduler)
                 .onErrorResumeNext(Observable.empty<Barcode>())
+    }
+
+    fun getProductByEan(ean13: String): Single<Optional<ProductDetails>> {
+        return getProductDetailsInteractor.getProductById(ean13)
+                .subscribeOn(ItmSchedulers.io())
     }
 }

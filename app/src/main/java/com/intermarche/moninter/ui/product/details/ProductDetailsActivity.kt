@@ -12,6 +12,7 @@ import com.intermarche.moninter.R.string
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.ProductDetailsActivityBinding
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
@@ -39,12 +40,20 @@ class ProductDetailsActivity : BaseActivity(R.layout.product_details_activity), 
     companion object {
 
         private const val EXTRA_PRODUCT = "EXTRA_PRODUCT"
+        private const val EXTRA_PRODUCTDETAILS = "EXTRA_PRODUCTDETAILS"
         private const val OPENED_FROM = "OPENED_FROM"
 
         fun createIntent(context: Context, product: Product, from: OpenedFrom): Intent =
                 context.intentFor<ProductDetailsActivity>()
                         .putExtra(EXTRA_PRODUCT, product)
                         .putExtra(OPENED_FROM, from)
+
+        fun createIntent(context: Context, productDetails: ProductDetails): Intent =
+                context.intentFor<ProductDetailsActivity>()
+                        .putExtra(EXTRA_PRODUCTDETAILS, productDetails)
+                        .putExtra(EXTRA_PRODUCT, productDetails.product)
+                        .putExtra(OPENED_FROM, FROM_SEARCH)
+
 
         fun makeTransitionAnimations(activity: Activity, view: ProductCellLayout, toolbar: Toolbar): ActivityOptions {
             return activity.run {
@@ -74,17 +83,22 @@ class ProductDetailsActivity : BaseActivity(R.layout.product_details_activity), 
     private val bindings by bind<ProductDetailsActivityBinding>(R.id.product_details_activity)
     private lateinit var viewModel: ProductDetailsViewModel
     lateinit var product: Product
+    var productDetails: ProductDetails? = null
     override fun onCreate(savedInstanceState: Bundle?) {
         this.window.applyDefaultTransitions()
         super.onCreate(savedInstanceState)
 
         injector.appComponent().inject(this)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        if (intent.hasExtra(EXTRA_PRODUCTDETAILS)) {
+            productDetails = intent.getParcelableExtra(EXTRA_PRODUCTDETAILS)
 
+        }
         product = intent.getParcelableExtra(EXTRA_PRODUCT)
+
         val openedFrom: OpenedFrom = intent.getSerializableExtra(OPENED_FROM) as OpenedFrom
 
-        viewModel = getViewModel { productDetailsViewModelFactory.supply(product) }
+        viewModel = getViewModel { productDetailsViewModelFactory.supply(product, productDetails) }
 
         bindings.model = viewModel
 

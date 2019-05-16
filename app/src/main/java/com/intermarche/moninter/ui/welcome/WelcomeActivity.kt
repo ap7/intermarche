@@ -61,7 +61,7 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity), SignInDialog.Ca
         }
         startShoppingButton.setOnClickListener { startShopping() }
 
-//        if (savedInstanceState == null && viewModel.shouldShowOnboarding() && BuildConfig.DEBUG)
+//        if (savedInstanceState == null && barCodeviewModel.shouldShowOnboarding() && BuildConfig.DEBUG)
 //            goTo(OnboardingActivity.createIntent(this@WelcomeActivity))
     }
 

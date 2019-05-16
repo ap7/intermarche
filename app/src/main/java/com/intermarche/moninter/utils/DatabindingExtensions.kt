@@ -12,7 +12,7 @@ import kotlin.reflect.KProperty
 /**
  * ViewModel with ability to be dataBinded without using Observable* fields. Instead use [notifyChange] or
  * [notifyPropertyChanged] to tell the view that some data has to be refreshed on screen.
- * Simply extend this viewModel to obtain those capabilities.
+ * Simply extend this barCodeviewModel to obtain those capabilities.
  */
 abstract class ObservableViewModel : ViewModel(), Observable {
 

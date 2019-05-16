@@ -39,7 +39,8 @@ class Data {
                               collector = null)
 
         val productDetails = ProductDetails(
-                ProductInfo(
+                product = product,
+                productInfo = ProductInfo(
                         ingredients = "Du lait, des oeufs, du boeuf",
                         origin = ProductOrigin("Paris", "Nantes", "Boeuf", "France"),
                         packaging = "Cellophane",
@@ -49,7 +50,7 @@ class Data {
                         notice = "Ouvrir la barquette. Manger.",
                         advantages = "C'est bon le boeuf."
                 ),
-                NutritionFacts(
+                nutritionFacts = NutritionFacts(
                         energyKCal = 12,
                         carbohydrates = "12g",
                         fat = "12g",
@@ -61,7 +62,7 @@ class Data {
                         starch = "12g",
                         sugar = "12g"
                 )
-                , emptyList())
+                , pictograms = emptyList())
 
         val itemsWithCumbersome = listOf(ShoppingCart.Item(product = product.copy(ean13 = "1", isCumbersome = false), quantityIncrementCount = 3, acceptsSubstitution = product.isSubstitutable, isSynced = true),
                                          ShoppingCart.Item(product = product.copy(ean13 = "2", isCumbersome = true), quantityIncrementCount = 2, acceptsSubstitution = product.isSubstitutable, isSynced = true),

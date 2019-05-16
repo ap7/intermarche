@@ -237,7 +237,7 @@ class ProspectusViewModel(val title: String,
 
 
 /**
- * Thumbnail viewModel
+ * Thumbnail barCodeviewModel
  */
 class ProspectusThumbnailViewModel(private val item: ProspectusPage,
                                    private val onItemClick: ((ProspectusPage) -> Unit),

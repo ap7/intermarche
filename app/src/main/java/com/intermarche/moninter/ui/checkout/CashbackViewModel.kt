@@ -107,7 +107,7 @@ class CashbackViewModel(private val userProfile: UserProfile,
     val error = ObservableInt()
 
     /**
-     * Current validated amount (as Double subject). Used by the wrapping viewModel.
+     * Current validated amount (as Double subject). Used by the wrapping barCodeviewModel.
      */
     val validatedAmount = BehaviorSubject.createDefault<Double>(.0)
 

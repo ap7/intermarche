@@ -157,7 +157,7 @@ fun Activity.displaySnackbar(message: String,
             }
 }
 
-fun Activity.displaySnackbar(messageResId: Int, duration: Int = Snackbar.LENGTH_SHORT, view: View = rootView): Snackbar {
+fun Activity.   displaySnackbar(messageResId: Int, duration: Int = Snackbar.LENGTH_SHORT, view: View = rootView): Snackbar {
     return makeSnackbar(messageResId, duration, view).apply { show() }
 }
 

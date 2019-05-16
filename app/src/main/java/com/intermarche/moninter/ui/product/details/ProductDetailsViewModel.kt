@@ -44,13 +44,14 @@ import java.util.Locale
 class ProductDetailsViewModelFactory(private val storesManager: UserStoresManager,
                                      private val shoppingCart: ShoppingCart,
                                      private val productDetailsInteractor: GetProductDetailsInteractor) {
-    fun supply(product: Product) = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product)
+    fun supply(product: Product, productDetails: ProductDetails?) = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, productDetails)
 }
 
 class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                               override val shoppingCart: ShoppingCart,
                               productDetailsInteractor: GetProductDetailsInteractor,
-                              private val product: Product) : QuantityPickerViewModel(shoppingCart), LifecycleObserver {
+                              private val product: Product,
+                              private val productDetails: ProductDetails?) : QuantityPickerViewModel(shoppingCart), LifecycleObserver {
 
     /* ****************************************
      * Listener
@@ -163,17 +164,22 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                     }
                 }
 
-        compositeDisposable += productDetailsInteractor.get(product)
-                .subscribeOn(ItmSchedulers.io())
-                .doOnSubscribe { isLoading.set(true) }
-                .doFinally { isLoading.set(false) }
-                .subscribe(::setDetails, Timber::w)
+        if (productDetails != null) {
+            setDetails(productDetails)
+        } else {
+            compositeDisposable += productDetailsInteractor.get(product)
+                    .subscribeOn(ItmSchedulers.io())
+                    .doOnSubscribe { isLoading.set(true) }
+                    .doFinally { isLoading.set(false) }
+                    .subscribe(::setDetails, Timber::w)
+        }
+
     }
 
     private fun setDetails(productDetails: ProductDetails) {
         productInfo.set(ProductInfoViewModel(productDetails.productInfo))
         nutritionFacts.set(productDetails.nutritionFacts?.let { ProductNutritionFactsViewModel(it) })
-        productDetails.pictograms.map {
+        productDetails.pictograms?.map {
             qualityPictogramItemViewModel.add(QualityPictogramItemViewModel(picto = it))
         }
         visibilityPictos.set(qualityPictogramItemViewModel.size > 0)

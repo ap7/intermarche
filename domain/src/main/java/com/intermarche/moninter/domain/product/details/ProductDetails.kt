@@ -1,11 +1,16 @@
 package com.intermarche.moninter.domain.product.details
 
+import android.os.Parcelable
+import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.Pictogram
+import kotlinx.android.parcel.Parcelize
 
-data class ProductDetails(val productInfo: ProductInfo,
-                          val nutritionFacts: NutritionFacts?,val pictograms: List<Pictogram>)
+@Parcelize
+data class ProductDetails(val productInfo: ProductInfo?,
+                          val product: Product? = null,
+                          val nutritionFacts: NutritionFacts?, val pictograms: List<Pictogram>? = emptyList()) : Parcelable
 
-
+@Parcelize
 data class ProductInfo(val ingredients: String?,
                        val origin: ProductOrigin?,
                        val packaging: String?,
@@ -13,10 +18,12 @@ data class ProductInfo(val ingredients: String?,
                        val notice: String?,
                        val producer: String?,
                        val legal: String?,
-                       val allergens: List<String>?)
+                       val allergens: List<String>?) : Parcelable
 
-data class ProductOrigin(val raisedAt: String?, val killedAt: String?, val specie: String?, val origin: String?)
+@Parcelize
+data class ProductOrigin(val raisedAt: String?, val killedAt: String?, val specie: String?, val origin: String?) : Parcelable
 
+@Parcelize
 data class NutritionFacts(val energyKCal: Int?,
                           val energyKJ: Int?,
                           val starch: String?,
@@ -26,4 +33,4 @@ data class NutritionFacts(val energyKCal: Int?,
                           val protein: String?,
                           val fibers: String?,
                           val polyols: String?,
-                          val fat: String?)
+                          val fat: String?) : Parcelable

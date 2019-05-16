@@ -41,7 +41,7 @@ class LoyaltyDownloadableVouchersViewModel(private val userVouchersInteractor: G
     private val compositeDisposable = CompositeDisposable()
 
     /**
-     * Invoked when parent viewModel calls it.
+     * Invoked when parent barCodeviewModel calls it.
      */
     fun load(force: Boolean) {
         compositeDisposable += userVouchersInteractor.getUserVouchers(force)
@@ -54,7 +54,7 @@ class LoyaltyDownloadableVouchersViewModel(private val userVouchersInteractor: G
     }
 
     /**
-     * Invoked when viewModel is not used anymore
+     * Invoked when barCodeviewModel is not used anymore
      */
     fun tearDown() = compositeDisposable.clear()
 

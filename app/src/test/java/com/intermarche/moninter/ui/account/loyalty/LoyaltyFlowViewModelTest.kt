@@ -15,6 +15,7 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
+import com.intermarche.moninter.ui.BarCodeViewModeSearch
 import com.intermarche.moninter.ui.account.Data.onlineAccount
 import com.intermarche.moninter.ui.account.Data.store
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LINKING
@@ -65,6 +66,7 @@ class LoyaltyFlowViewModelTest {
     val mockitoRule: MockitoRule = MockitoJUnit.rule()
 
     private lateinit var viewModel: LoyaltyFlowViewModel
+    private lateinit var barcodeViewModel: BarCodeViewModeSearch
     private lateinit var verifyLoyaltyCardUseCase: VerifyLoyaltyCardUseCase
     private lateinit var form: FullFormModel
 
@@ -74,6 +76,7 @@ class LoyaltyFlowViewModelTest {
     fun before() {
         ItmSchedulers.initForTests()
         userProfile = IntermarcheUserProfile(localPreferences, onlinePreferences)
+        barcodeViewModel = BarCodeViewModeSearch(barcodeEmitter, mock())
         verifyLoyaltyCardUseCase = mock()
         form = FullFormModel(null, listOf(), listOf())
         given(userProfile.getAccount()).willReturn(account)
@@ -83,7 +86,6 @@ class LoyaltyFlowViewModelTest {
                                          termsOfServiceApi,
                                          urlEnvConfig,
                                          form = form,
-                                         barcodeEmitter = barcodeEmitter,
                                          storesManager = storesManager,
                                          shouldResetLoyaltyFlow = true)
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
@@ -116,7 +118,7 @@ class LoyaltyFlowViewModelTest {
 
         // When
         val viewModel = LoyaltyFlowViewModel(mockedAccountService, verifyLoyaltyCardUseCase, userProfile, termsOfServiceApi,
-                                             urlEnvConfig, formModel, barcodeEmitter, storesManager, false)
+                                             urlEnvConfig, formModel, storesManager, false)
 
         // Then
         assertThat(formModel.lastName, equalTo(onlineAccount.lastName))
@@ -144,7 +146,7 @@ class LoyaltyFlowViewModelTest {
     @Test
     fun should_obtain_new_barcode_when_changed() {
         // Given
-        val observer = viewModel.observeBarcode().test()
+        val observer = barcodeViewModel .observeBarcode().test()
         val barcode = Barcode()
 
         // When
@@ -215,7 +217,7 @@ class LoyaltyFlowViewModelTest {
     @Test
     fun should_not_update_information_when_it_is_same_as_account_data() {
         // Given
-        // -> viewModel is initialized with account data
+        // -> barCodeviewModel is initialized with account data
         given(mockedAccountService.updateAccount(any(), any())).willReturn(Completable.complete())
         viewModel.form.loyaltyCardNumber = "cardNumber"
         viewModel.form.loyaltyStoreId = "storeId"

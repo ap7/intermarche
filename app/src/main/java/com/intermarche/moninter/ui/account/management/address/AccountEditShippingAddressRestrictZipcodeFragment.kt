@@ -85,7 +85,7 @@ class AccountEditShippingAddressRestrictZipcodeFragment : Fragment(), Listener {
 
         injector.appComponent().inject(this)
 
-        // Depending on the situation, this viewModel may be shared with another fragment inside the same activity
+        // Depending on the situation, this barCodeviewModel may be shared with another fragment inside the same activity
         // => that's why getActivityViewModel()
         viewModel = ViewModelProviders.of(requireActivity()).get(AccountEditShippingAddressViewModel::class.java)
 

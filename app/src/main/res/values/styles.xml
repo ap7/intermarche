@@ -212,6 +212,24 @@
         <item name="android:textSize">14sp</item>
     </style>
 
+    <style name="AppTheme.TextAppearance.productDetailsSectionsHeader" parent="AppTheme.TextAppearance.Title.H5">
+        <item name="android:textColor">@color/black_header_title</item>
+        <item name="android:background">@color/grey_header</item>
+        <item name="android:padding">@dimen/value_16dp</item>
+    </style>
+
+    <style name="AppTheme.TextAppearance.productDetailsNutriscoreTabTextStyle">
+        <item name="android:textSize">10sp</item>
+        <item name="android:fontFamily">@font/intermarche_bold</item>
+        <item name="android:gravity">center</item>
+    </style>
+
+    <style name="AppTheme.TextAppearance.productDetailsNutriscoreTextDesciptionStyle">
+        <item name="android:maxLines">2</item>
+        <item name="android:fontFamily">@font/opensans_regular</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
     <style name="AppTheme.Progress.Horizontal" parent="Widget.MaterialProgressBar.ProgressBar.Horizontal">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">3dp</item>

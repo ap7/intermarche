@@ -14,7 +14,6 @@ import com.intermarche.moninter.utils.android.toHtmlSpanned
 
 class ProductInfoViewModel(productInfo: ProductInformations, val origin: ProductOrigin?) {
     val hasOrigin = origin?.origin != null || origin?.killedAt != null || origin?.raisedAt != null
-    val leftDrawableUrl = productInfo.pictoUrl
     val sectionLabel = productInfo.label
 
     fun getOrigin(context: Context) = StringBuilder().run {
@@ -42,7 +41,7 @@ class ProductInfoViewModel(productInfo: ProductInformations, val origin: Product
 
     val allergens = productInfo.sections?.firstOrNull {
         it.id == ALLERGENES
-    }?.value?.replace(";", ", ")
+    }?.value?.replace(";", ", ")?.toUpperCase()
 
     val producer = productInfo.sections?.firstOrNull {
         it.id == INFORMATION_FABRICANT

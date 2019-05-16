@@ -135,7 +135,6 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val productInfo = ObservableField<ProductInfoViewModel>()
     val nutritionFacts = ObservableField<ProductNutritionFactsViewModel>()
     val productNutriscore = ObservableField<ProductNutriscoreViewModel>()
-    val nutritionGroupPicto = ObservableField<String>()
     val nutritionGroupLabel = ObservableField<String>()
 
 
@@ -175,7 +174,6 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
     private fun setDetails(productDetails: ProductDetails) {
         nutritionGroupLabel.set(productDetails.nutrition?.label)
-        nutritionGroupPicto.set(productDetails.nutrition?.pictoUrl)
         productNutriscore.set(ProductNutriscoreViewModel(productDetails.nutriscore, productDetails.nutrition))
         productInfo.set(productDetails.informations?.let { ProductInfoViewModel(it, productDetails.origin) })
         nutritionFacts.set(productDetails.nutrition?.let { ProductNutritionFactsViewModel(it) })

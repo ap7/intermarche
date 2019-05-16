@@ -98,11 +98,8 @@
                     visible="@{model.hasBenefit}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@color/grey_header"
-                    android:padding="@dimen/value_16dp"
-                    android:text="@string/product_details_benefits_header_title"
-                    android:textAppearance="@style/AppTheme.TextAppearance.Title.H5"
-                    android:textColor="@color/black_header_title"/>
+                    style="@style/AppTheme.TextAppearance.productDetailsSectionsHeader"
+                    android:text="@string/product_details_benefits_header_title"/>
 
                 <TextView
                     visible="@{model.hasBenefit}"
@@ -120,11 +117,8 @@
                     visible="@{model.productNutriscore.hasNutriscore}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@color/grey_header"
-                    android:padding="@dimen/value_16dp"
-                    android:text="@string/product_details_header_title"
-                    android:textAppearance="@style/AppTheme.TextAppearance.Title.H5"
-                    android:textColor="@color/black_header_title"/>
+                    style="@style/AppTheme.TextAppearance.productDetailsSectionsHeader"
+                    android:text="@string/product_details_header_title"/>
 
                 <include
                     layout="@layout/product_details_nutriscore"
@@ -132,11 +126,11 @@
 
                 <Button
                     style="@style/AppTheme.Button.Borderless.Toggler"
-                    buttonToggleDrawableLeftUrl="@{model.productInfo.leftDrawableUrl}"
                     toggleView="@{productDetailsInfoContainer}"
                     visible="@{model.productInfo != null}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:drawableStart="@drawable/ic_help"
                     android:paddingBottom="@dimen/value_8dp"
                     android:paddingEnd="@dimen/value_16dp"
                     android:paddingStart="@dimen/value_16dp"
@@ -159,11 +153,11 @@
 
                 <Button
                     style="@style/AppTheme.Button.Borderless.Toggler"
-                    buttonToggleDrawableLeftUrl="@{model.nutritionGroupPicto}"
                     toggleView="@{productDetailsNutritionContainer}"
                     visible="@{model.nutritionFacts != null}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:drawableStart="@drawable/ic_restaurant"
                     android:paddingBottom="@dimen/value_8dp"
                     android:paddingEnd="@dimen/value_16dp"
                     android:paddingStart="@dimen/value_16dp"

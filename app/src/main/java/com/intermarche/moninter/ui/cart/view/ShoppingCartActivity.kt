@@ -157,14 +157,6 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                     showAccountCompletionFailedSnackBar()
                 }
             }
-            COMPLETE_CONFLICT_DELETION_CODE -> {
-                if (resultCode == Activity.RESULT_OK) {
-                    validateCart()
-                } else {
-                    showAccountCompletionFailedSnackBar()
-                }
-            }
-
             CHECKOUT_REQUEST_CODE -> {
                 if (resultCode == DeliveryMethodsActivity.CUMBERSOME_DELETION_RESULT_CODE) {
                     showCumbersomeSnackbar()

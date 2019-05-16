@@ -152,7 +152,7 @@
             android:id="@+id/cart_item_quantity"
             style="@style/AppTheme.TextAppearence.ProductCell.Quantity"
             android:layout_width="44dp"
-            android:layout_height="40dp"
+            android:layout_height="@dimen/value_40dp"
             android:clickable="true"
             android:drawableEnd="@drawable/ic_up_down"
             android:focusable="true"
@@ -169,7 +169,7 @@
             android:id="@+id/cart_item_quantity_unavailable"
             style="@style/AppTheme.TextAppearence.ProductCell.Quantity.ReadOnly"
             android:layout_width="44dp"
-            android:layout_height="40dp"
+            android:layout_height="@dimen/value_40dp"
             app:layout_constraintBottom_toBottomOf="@id/cart_item_quantity"
             app:layout_constraintEnd_toEndOf="parent"
             tools:text="10"/>
@@ -185,21 +185,4 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-
-    <!--<include-->
-        <!--android:id="@+id/labelInfoContainer"-->
-        <!--layout="@layout/checkout_conflict_information_item"-->
-        <!--android:layout_width="match_parent"-->
-        <!--android:layout_height="wrap_content"-->
-        <!--app:layout_constraintBottom_toTopOf="@+id/contentContainer"-->
-        <!--/>-->
-
-
-    <!--<include-->
-        <!--android:id="@+id/nbrUnavailableContainer"-->
-        <!--layout="@layout/checkout_conflict_header_item"-->
-        <!--android:layout_width="match_parent"-->
-        <!--android:layout_height="wrap_content"-->
-        <!--app:layout_constraintBottom_toTopOf="@+id/labelInfoContainer"-->
-        <!--/>-->
 </androidx.constraintlayout.widget.ConstraintLayout>

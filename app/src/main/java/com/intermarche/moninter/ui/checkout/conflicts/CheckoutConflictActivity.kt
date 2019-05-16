@@ -140,8 +140,7 @@ class CheckoutConflictActivity : BaseActivity(R.layout.checkout_conflict_activit
     }
 
     private fun onNextButtonClick() {
-        onDeleteUnavailableItems()
-      //  finishActivity()
+        finish()
     }
 
     private fun finishActivity() {
@@ -154,7 +153,7 @@ class CheckoutConflictActivity : BaseActivity(R.layout.checkout_conflict_activit
 
             REPLACE_REQUEST_CODE -> {
                 if (resultCode != Activity.RESULT_OK) return
-                data!!.let {
+                data?.let {
                     val newProduct = it.getParcelableExtra<Product>(ProductReplacementActivity.ARG_NEW_PRODUCT)
                 }
                 displaySnackbar(messageResId = R.string.product_replace_success,

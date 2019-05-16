@@ -659,8 +659,6 @@ class AppModule(private val application: Application) {
                 shoppingCart = shoppingCart,
                 resources = resources,
                 locale = locale
-
-
         )
     }
 }

@@ -10,7 +10,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModelProviders
 
 /**
- * Get a barCodeviewModel that is bound to the Activity's lifecycle (meaning that it will survive config changes).
+ * Get a viewModel that is bound to the Activity's lifecycle (meaning that it will survive config changes).
  * @param f the factory closure that will instantiate the ViewModel when it does not exist already.
  */
 internal inline fun <reified T : ViewModel> AppCompatActivity.getViewModel(crossinline f: () -> T): T {
@@ -22,7 +22,7 @@ internal inline fun <reified T : ViewModel> AppCompatActivity.getViewModel(cross
 }
 
 /**
- * Get a barCodeviewModel that is bound to the Fragment's lifecycle (meaning that it will survive config changes).
+ * Get a viewModel that is bound to the Fragment's lifecycle (meaning that it will survive config changes).
  * @param f the factory closure that will instantiate the ViewModel when it does not exist already.
  */
 internal inline fun <reified T : ViewModel> Fragment.getViewModel(crossinline f: () -> T): T {

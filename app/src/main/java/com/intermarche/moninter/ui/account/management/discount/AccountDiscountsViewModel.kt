@@ -11,7 +11,7 @@ import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 
 /**
- * This barCodeviewModel is a simple aggregator and lifecycle-aware container. All business is inside sub-viewModels.
+ * This viewModel is a simple aggregator and lifecycle-aware container. All business is inside sub-viewModels.
  */
 class AccountDiscountsViewModel(val coupons: AccountCouponsViewModel, val codes: AccountDiscountCodesViewModel) : ViewModel(), LifecycleObserver {
 

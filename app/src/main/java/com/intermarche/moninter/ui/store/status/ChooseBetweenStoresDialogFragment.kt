@@ -72,7 +72,7 @@ class ChooseBetweenStoresDialogFragment : DialogFragment(), Listener {
     }
 
     /* ****************************************
-     * Handling barCodeviewModel callbacks
+     * Handling viewModel callbacks
      * ****************************************/
 
     override fun onStoreChosen() {

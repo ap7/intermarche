@@ -14,7 +14,7 @@ import com.intermarche.moninter.BR
  * @param contentViewLayout is the reference of the layout that will be inflated into the LinearLayout. It must be
  * databinding-enabled.
  * @param contentModels is the list of `ViewModel` that will be bound to the inflated layouts.
- * @param VIEWMODEL was kept generic, so no limitation is set for the implementation of the barCodeviewModel (a POJO will do)
+ * @param VIEWMODEL was kept generic, so no limitation is set for the implementation of the viewModel (a POJO will do)
  */
 @BindingAdapter("contentViewLayout", "contentModels", requireAll = true)
 fun <VIEWMODEL> setViewAndModels(linearLayout: LinearLayout, @LayoutRes contentViewLayout: Int, contentModels: List<VIEWMODEL>?) {

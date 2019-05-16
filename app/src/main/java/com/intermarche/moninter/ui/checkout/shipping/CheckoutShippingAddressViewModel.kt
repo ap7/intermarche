@@ -120,7 +120,7 @@ class CheckoutShippingAddressViewModel(private val userAddressesRepository: User
      * *********************************************/
 
     /**
-     * Force fetch default address. This is done at barCodeviewModel init time, but for some reason this could be re-processed
+     * Force fetch default address. This is done at viewModel init time, but for some reason this could be re-processed
      * if necessary (network error, etc...)
      */
     fun refreshData() {

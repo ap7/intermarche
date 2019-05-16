@@ -157,7 +157,7 @@
                     visible="@{model.nutritionFacts != null}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:drawableStart="@drawable/ic_restaurant"
+                    android:drawableStart="@drawable/ic_nutrition"
                     android:paddingBottom="@dimen/value_8dp"
                     android:paddingEnd="@dimen/value_16dp"
                     android:paddingStart="@dimen/value_16dp"

@@ -12,8 +12,8 @@
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/product_details_nutriscore_table"
+        visible="@{model.firstSectionVisibility}"
         android:layout_width="match_parent"
-
         android:layout_height="wrap_content"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -22,12 +22,15 @@
 
         <ImageView
             android:id="@+id/product_details_nutrition_level_image"
+            drawableRes="@{model.nutriScoreFirstTabImage}"
+            android:scaleType="centerCrop"
             android:layout_width="@dimen/value_112dp"
-            android:layout_height="@dimen/value_40dp"
+            android:layout_height="@dimen/value_56dp"
             android:contentDescription="@null"
-            imageUrl="@{model.nutriScoreFirstTabImageUrl}"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"/>
+            app:layout_constraintTop_toTopOf="parent"
+            tools:src="@drawable/ic_nutri_score_a"
+            />
 
         <TextView
             android:id="@+id/product_details_nutrition_level_description"
@@ -36,10 +39,10 @@
             android:layout_marginStart="@dimen/value_8dp"
             android:ellipsize="end"
             android:maxLines="2"
+            android:text="@{model.nutriScoreFirstTabDescription}"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@+id/product_details_nutrition_level_image"
             app:layout_constraintTop_toTopOf="parent"
-            android:text="@{model.nutriScoreFirstTabDescription}"
             tools:text="Lorem ipsum dolor sit amet, consectetur adipiscing elit."/>
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

@@ -1,77 +1,64 @@
 package com.intermarche.moninter.ui.product.details
 
-import android.text.Spanned
-import com.intermarche.moninter.BR
+import android.content.Context
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.ALLERGENES
+import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.INFORAMTIONS_AVANTAGES
+import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.INFORMATIONS_INGREDIENTS
+import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.INFORMATIONS_LEGALES
+import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.INFORMATIONS_PRATIQUES
+import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.INFORMATION_FABRICANT
 import com.intermarche.moninter.domain.product.details.ProductInformations
 import com.intermarche.moninter.domain.product.details.ProductOrigin
-import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 
-class ProductInfoViewModel(productInfo: ProductInformations, private val origin: List<ProductOrigin>?) {
+class ProductInfoViewModel(productInfo: ProductInformations, val origin: ProductOrigin?) {
+    val hasOrigin = origin?.origin != null || origin?.killedAt != null || origin?.raisedAt != null
     val leftDrawableUrl = productInfo.pictoUrl
     val sectionLabel = productInfo.label
 
-    val data = ArrayList<AutobindedViewModel>()
-    val informationsList: List<AutobindedViewModel> = productInfo.run {
-
-        //set origin section if not null
-        origin?.let {
-            data.add(InformationLine("Origine", getOrigin().toHtmlSpanned()))
+    fun getOrigin(context: Context) = StringBuilder().run {
+        origin?.origin?.let {
+            append(context.getString(R.string.product_details_origin_country, it))
         }
-
-        this.sections?.map {
-            data.add(InformationLine(it.label, it.value.toHtmlSpanned()))
+        origin?.raisedAt?.let {
+            append(context.getString(R.string.product_details_origin_raised_at, it))
         }
-
-        data
-    }
-
-    private fun getOrigin() = StringBuilder().run {
-
-        val origins = StringBuilder().run {
-            origin?.map {
-                it.origin
-            }?.map {
-                it?.let { append(it, " ") }
-            }
-            toString()
-        }
-
-        if (origins.isNotEmpty()) {
-            append("Pays d'origine : $origins <br/>")
-        }
-
-        val raisedAt =StringBuilder().run {
-            origin?.map {
-                it.raisedAt
-            }?.map {
-                it?.let { append(it, " ") }
-            }
-            toString()
-        }
-        if (raisedAt.isNotEmpty()) {
-            append("Élevé en : $raisedAt <br/>")
-        }
-
-        val killedAt =StringBuilder().run {
-            origin?.map {
-                it.killedAt
-            }?.map {
-                it?.let { append(it, " ") }
-            }
-            toString()
-        }
-        if (killedAt.isNotEmpty()) {
-            append("Abattu en : $killedAt")
+        origin?.killedAt?.let {
+            append(context.getString(R.string.product_details_origin_killed_at, it))
         }
         toString()
     }
 
-}
+    val specie = origin?.specie
 
-class InformationLine(val title: String,
-                      val value: Spanned,
-                      override val layout: Int = R.layout.product_detail_informations_info_line,
-                      override val variable: Int = BR.model
-) : AutobindedViewModel
+    val advantages = productInfo.sections?.firstOrNull {
+        it.id == INFORAMTIONS_AVANTAGES
+    }?.value?.toHtmlSpanned()
+
+    val ingredients = productInfo.sections?.firstOrNull {
+        it.id == INFORMATIONS_INGREDIENTS
+    }?.value?.toHtmlSpanned()
+
+    val allergens = productInfo.sections?.firstOrNull {
+        it.id == ALLERGENES
+    }?.value?.replace(";", ", ")
+
+    val producer = productInfo.sections?.firstOrNull {
+        it.id == INFORMATION_FABRICANT
+    }?.value?.toHtmlSpanned()
+
+    private val notice = productInfo.sections?.firstOrNull {
+        it.id == INFORMATIONS_PRATIQUES
+    }?.value
+
+    private val legal = productInfo.sections?.firstOrNull {
+        it.id == INFORMATIONS_LEGALES
+    }?.value
+
+    val useful = when {
+        notice == null -> legal?.toHtmlSpanned()
+        legal == null -> notice?.toHtmlSpanned()
+        else -> ("$notice<br>$legal").toHtmlSpanned()
+    }
+}

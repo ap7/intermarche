@@ -9,6 +9,11 @@ import com.intermarche.moninter.domain.product.details.ProductNutritionSectionVa
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 
 class ProductNutritionFactsViewModel(productNutrition: ProductNutrition) {
+
+    companion object {
+        const val NUTRITION_ENERGY_Label = "Energie"
+    }
+
     var currentLine = 0
     val sections: List<AutobindedViewModel> = productNutrition.run {
         val data = ArrayList<AutobindedViewModel>()
@@ -21,8 +26,8 @@ class ProductNutritionFactsViewModel(productNutrition: ProductNutrition) {
 
     private fun generateNutritionList(it: ProductNutritionSection): List<AutobindedViewModel> {
         val data = ArrayList<AutobindedViewModel>()
-        val energyGroup = it.groups.filter { listElement -> listElement.first().label == "Energie" }
-        if (energyGroup.isNotEmpty()) {
+        val energyGroup = it.groups?.filter { listElement -> listElement.first().label == NUTRITION_ENERGY_Label }
+        if (energyGroup?.isNotEmpty() == true) {
             val energyKJ = energyGroup.first().first()
             val energyKCal = energyGroup.first().last()
             currentLine++
@@ -30,10 +35,9 @@ class ProductNutritionFactsViewModel(productNutrition: ProductNutrition) {
                                    title = energyKJ.label,
                                    value = "${energyKJ.value} (${energyKCal.value})"))
         }
-
-        it.groups.filterNot {
-            it.first().label == "Energie"
-        }.map {
+        it.groups?.filterNot {
+            it.first().label == NUTRITION_ENERGY_Label
+        }?.map {
             currentLine++
             addLine(it, data)
         }

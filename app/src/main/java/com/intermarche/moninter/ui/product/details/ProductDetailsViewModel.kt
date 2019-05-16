@@ -150,6 +150,12 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         compositeDisposable += observeShoppingCartForToolbar(storesManager, shoppingCart)
                 .subscribeOn(ItmSchedulers.computation())
                 .subscribe { shoppingCartInfo.set(it) }
+
+        compositeDisposable += productDetailsInteractor.get(product)
+                .subscribeOn(ItmSchedulers.io())
+                .doOnSubscribe { isLoading.set(true) }
+                .doFinally { isLoading.set(false) }
+                .subscribe(::setDetails, Timber::w)
     }
 
     init {
@@ -165,12 +171,6 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                         currentQuantity.set(myProductInCart.getQuantityLabel())
                     }
                 }
-
-        compositeDisposable += productDetailsInteractor.get(product)
-                .subscribeOn(ItmSchedulers.io())
-                .doOnSubscribe { isLoading.set(true) }
-                .doFinally { isLoading.set(false) }
-                .subscribe(::setDetails, Timber::w)
     }
 
     private fun setDetails(productDetails: ProductDetails) {

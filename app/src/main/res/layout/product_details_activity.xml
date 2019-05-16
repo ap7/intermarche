@@ -144,12 +144,18 @@
                     android:text="@{model.productInfo.sectionLabel}"
                     />
 
-                <LinearLayout
+                <FrameLayout
                     android:id="@+id/product_details_info_container"
-                    autobind="@{model.productInfo.informationsList}"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"/>
+                    android:layout_height="wrap_content">
+                    <!-- Wrapper to enable toggle on/off -->
+                    <include
+                        layout="@layout/product_details_info"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        bind:model="@{model.productInfo}"
+                        />
+                </FrameLayout>
 
                 <Button
                     style="@style/AppTheme.Button.Borderless.Toggler"

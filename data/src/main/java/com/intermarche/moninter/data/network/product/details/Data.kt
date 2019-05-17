@@ -1,7 +1,5 @@
 package com.intermarche.moninter.data.network.product.details
 
-import android.webkit.WebStorage.Origin
-
 
 object Data {
 

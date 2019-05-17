@@ -48,6 +48,7 @@ import com.intermarche.moninter.ui.checkout.signup.CheckoutSignUpSuccessActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.feedback.FeedbackActivity
 import com.intermarche.moninter.ui.galleries.GalleriesActivity
+import com.intermarche.moninter.ui.home.v2.AcceuilActivity
 import com.intermarche.moninter.ui.home.view.HomeActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingActivity
 import com.intermarche.moninter.ui.order.OrderDetailActivity
@@ -161,4 +162,6 @@ interface AppComponent {
     fun inject(activity: OrdersListSavActivity)
 
     fun inject(fragment: FilterStoreLocatorFragment)
+
+    fun inject(activity: AcceuilActivity)
 }

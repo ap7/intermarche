@@ -8,6 +8,7 @@ import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.system.createIntent
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.MandatoryUpdateDialog
+import com.intermarche.moninter.ui.home.v2.AcceuilActivity
 import com.intermarche.moninter.ui.home.view.HomeActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingActivity
 import com.intermarche.moninter.ui.splash.SplashViewModel
@@ -83,7 +84,8 @@ class SplashScreenActivity : BaseActivity(R.layout.splash_screen_layout), Mandat
         if (viewModel.isFreshVisitor) {
             goTo(WelcomeActivity.createIntent(this))
         } else {
-            goTo(HomeActivity.createIntent(this))
+//            goTo(HomeActivity.createIntent(this))
+            goTo(AcceuilActivity.createIntent(this))
         }
         finish()
     }

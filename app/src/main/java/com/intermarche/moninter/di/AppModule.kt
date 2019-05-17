@@ -114,6 +114,7 @@ import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressViewMo
 import com.intermarche.moninter.ui.favourite.UsualProductsViewModelFactory
 import com.intermarche.moninter.ui.galleries.GalleriesViewModel.GalleriesViewModelFactory
 import com.intermarche.moninter.ui.home.HomeViewModel
+import com.intermarche.moninter.ui.home.v2.AcceuilViewModel
 import com.intermarche.moninter.ui.onboarding.OnboardingViewModel
 import com.intermarche.moninter.ui.order.OrderDetailViewModel
 import com.intermarche.moninter.ui.product.details.ProductDetailsViewModelFactory
@@ -661,4 +662,37 @@ class AppModule(private val application: Application) {
                 locale = locale
         )
     }
+
+    @Provides
+    fun provideAcceuilViewModel(shoppingCart: ShoppingCart,
+                             userProfile: UserProfile,
+                             storesManager: UserStoresManager,
+                             prospectusRepository: ProspectusRepository,
+                             shopAnimations: ShopAnimationsRepository,
+                             ordersPlacedRepository: OrdersPlacedRepository,
+                             loyaltyRepository: LoyaltyRepository,
+                             storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
+                             getHomeGalleriesInteractor: GetHomeGalleriesInteractor,
+                             getUserVouchersInteractor: GetUserVouchersInteractor,
+                             userSession: UserSession,
+                             syncAccountInteractor: SyncAccountInteractor,
+                             androidResources: AndroidResources,
+                             userLocalStoreRepo: UserLocalStoreRepository): AcceuilViewModel {
+        return AcceuilViewModel(shoppingCart = shoppingCart,
+                             userProfile = userProfile,
+                             storesManager = storesManager,
+                             prospectusRepository = prospectusRepository,
+                             shopAnimationsRepository = shopAnimations,
+                             orderPlacedRepository = ordersPlacedRepository,
+                             loyaltyRepository = loyaltyRepository,
+                             storeNextTimeSlotInteractor = storeNextTimeSlotInteractor,
+                             getHomeGalleriesInteractor = getHomeGalleriesInteractor,
+                             userSession = userSession,
+                             getUserVoucherInteractor = getUserVouchersInteractor,
+                             syncAccountInteractor = syncAccountInteractor,
+                             androidResources = androidResources,
+                             userLocalStoreRepository = userLocalStoreRepo)
+    }
+
+
 }

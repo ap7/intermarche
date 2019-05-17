@@ -11,6 +11,7 @@ import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.signin.SignInViewModel
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
+import com.intermarche.moninter.ui.home.v2.AcceuilActivity
 import com.intermarche.moninter.ui.home.view.HomeActivity
 import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
@@ -95,7 +96,8 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity), SignInDialog.Ca
     }
 
     private fun goHomeAndFinish() {
-        goTo(HomeActivity.createIntent(this))
+        //goTo(HomeActivity.createIntent(this))
+        goTo(AcceuilActivity.createIntent(this))
         finish()
     }
 

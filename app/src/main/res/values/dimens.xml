@@ -47,10 +47,21 @@
     <dimen name="benefit_text_left_width_bundle_discount_unit">42dp</dimen>
     <dimen name="benefit_text_left_width_prospectus">29dp</dimen>
 
+    <!-- Home V2 -->
+    <dimen name="top_head_height">280dp</dimen>
+    <dimen name="top_head_background_height">220dp</dimen>
+    <dimen name="default_collapsed_padding">200dp</dimen>
+    <dimen name="default_expanded_padding">0dp</dimen>
+    <dimen name="default_collapsed_image_size">55dp</dimen>
+    <dimen name="default_expanded_image_size">120dp</dimen>
+    <dimen name="default_collapsed_text_size">4dp</dimen>
+    <dimen name="default_expanded_text_size">11dp</dimen>
+
     <!-- Swipe dismiss -->
     <dimen name="swipe_dismiss_trash_icon_height">29dp</dimen>
     <dimen name="swipe_dismiss_trash_icon_width">23dp</dimen>
     <dimen name="swipe_dismiss_trash_icon_hmargins">28dp</dimen>
+
 
     <dimen name="zero">0dp</dimen>
 </resources>

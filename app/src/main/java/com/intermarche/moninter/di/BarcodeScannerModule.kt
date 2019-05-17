@@ -39,7 +39,7 @@ class BarcodeScannerModule {
     @Provides
     @Singleton
     fun provideBarcodeDetector(context: Context, processor: Detector.Processor<Barcode>): BarcodeDetector {
-        return BarcodeDetector.Builder(context).setBarcodeFormats(Barcode.EAN_13 or Barcode.CODE_128)
+        return BarcodeDetector.Builder(context).setBarcodeFormats(Barcode.EAN_13 or Barcode.CODE_128 or Barcode.EAN_8)
                 .build().apply { setProcessor(processor) }
     }
 

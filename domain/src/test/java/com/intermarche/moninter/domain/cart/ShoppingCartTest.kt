@@ -26,7 +26,10 @@ import io.reactivex.subjects.PublishSubject
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.ArgumentMatchers
 import org.mockito.Mock
+import org.mockito.Mockito.isNotNull
+import org.mockito.Mockito.isNull
 import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
 
@@ -35,12 +38,13 @@ class ShoppingCartTest {
 
     @Mock lateinit var cartRepository: ShoppingCartRepository
     @Mock lateinit var syncer: ShoppingCartSyncer
-
     private val localShoppingCart by lazy {
         ShoppingCart(shoppingCartRepository = cartRepository,
                      syncer = syncer)
     }
-
+    val syncCartAction = {
+        localShoppingCart.syncCart()
+    }
     private val defaultProduct = Data().puProduct
 
     /* *****************************************************
@@ -53,31 +57,7 @@ class ShoppingCartTest {
         given(syncer.valorizationNeeded).willReturn(BehaviorSubject.createDefault(false))
     }
 
-    @Test
-    fun should_persist_and_add_event_when_item_is_added() {
-        //Given
-        val product = defaultProduct
 
-        //When
-        localShoppingCart.addProductIntoCart(product, 1, true)
-
-        //Then
-        verify(cartRepository).addProductToCart(eq(product), eq(1), any())
-        verify(syncer).notifyChange()
-    }
-
-    @Test
-    fun should_update_an_item_with_quantity_difference_when_it_is_already_present() {
-        //Given
-        val product = defaultProduct
-
-        //When
-        localShoppingCart.addProductIntoCart(product, 3, true)
-
-        //Then
-        verify(cartRepository).addProductToCart(eq(product), eq(3), any())
-        verify(syncer).notifyChange()
-    }
 
     @Test
     fun should_send_negative_quantity_event_when_delete_item() {
@@ -130,8 +110,8 @@ class ShoppingCartTest {
         localShoppingCart.updateSubstitutionStatus(listOf(product1.ean13 to false, product2.ean13 to true))
 
         //Then
-        verify(cartRepository).addProductToCart(eq(product1), eq(3), eq(false))
-        verify(cartRepository).addProductToCart(eq(product2), eq(3), eq(true))
+        verify(cartRepository).addProductToCart(eq(product1), eq(3), eq(false), ArgumentMatchers.isNull())
+        verify(cartRepository).addProductToCart(eq(product2), eq(3), eq(true), ArgumentMatchers.isNull())
 
         verify(syncer, once()).notifyChange()
     }
@@ -230,8 +210,8 @@ class ShoppingCartTest {
         test.assertNoErrors()
                 .assertComplete()
         lastValorisationTest.assertValue { preOrderStatus -> preOrderStatus.isPresent }
-                            .assertValue { preOrderStatus -> preOrderStatus.get().totalDiscount == totalDiscount }
-                            .assertValue { preOrderStatus -> preOrderStatus.get().totalLoyaltyBenefit == totalLoyaltyBenefit }
+                .assertValue { preOrderStatus -> preOrderStatus.get().totalDiscount == totalDiscount }
+                .assertValue { preOrderStatus -> preOrderStatus.get().totalLoyaltyBenefit == totalLoyaltyBenefit }
 
     }
 
@@ -352,8 +332,8 @@ class ShoppingCartTest {
         given(cartRepository.snapshot).willReturn(CartSnapshot(
                 lastSyncDate = now(),
                 syncedItems = listOf(
-                        SnapshotItem("ean1", "privateData", true, 2, 3.0,comment = ""),
-                        SnapshotItem("ean2", "privateData", true, 1, 2.0,comment = "")
+                        SnapshotItem("ean1", "privateData", true, 2, 3.0, comment = ""),
+                        SnapshotItem("ean2", "privateData", true, 1, 2.0, comment = "")
                 ),
                 price = 175.0))
         given(cartRepository.getAll()).willReturn(
@@ -382,8 +362,8 @@ class ShoppingCartTest {
         given(cartRepository.snapshot).willReturn(CartSnapshot(
                 lastSyncDate = now(),
                 syncedItems = listOf(
-                        SnapshotItem("ean1", "privateData", true, 2, 2.0,comment = ""),
-                        SnapshotItem("ean2", "privateData", true, 1, 1.0,comment = "")
+                        SnapshotItem("ean1", "privateData", true, 2, 2.0, comment = ""),
+                        SnapshotItem("ean2", "privateData", true, 1, 1.0, comment = "")
                 ),
                 price = 175.0))
 
@@ -404,8 +384,8 @@ class ShoppingCartTest {
         given(cartRepository.snapshot).willReturn(CartSnapshot(
                 lastSyncDate = now(),
                 syncedItems = listOf(
-                        SnapshotItem("ean1", "privateData", true, 1, 100.0,comment = ""),// This price is important
-                        SnapshotItem("ean2", "privateData", true, 1, 75.0,comment = "")
+                        SnapshotItem("ean1", "privateData", true, 1, 100.0, comment = ""),// This price is important
+                        SnapshotItem("ean2", "privateData", true, 1, 75.0, comment = "")
                 ),
                 price = 175.0))
 
@@ -424,8 +404,8 @@ class ShoppingCartTest {
         given(cartRepository.snapshot).willReturn(CartSnapshot(
                 lastSyncDate = now(),
                 syncedItems = listOf(
-                        SnapshotItem("ean1", "privateData", true, 2, 100.0,comment = ""),
-                        SnapshotItem("ean2", "privateData", true, 1, 75.0,comment = "")
+                        SnapshotItem("ean1", "privateData", true, 2, 100.0, comment = ""),
+                        SnapshotItem("ean2", "privateData", true, 1, 75.0, comment = "")
                 ),
                 price = 175.0))
 
@@ -442,9 +422,9 @@ class ShoppingCartTest {
         given(cartRepository.snapshot).willReturn(CartSnapshot(
                 lastSyncDate = now(),
                 syncedItems = listOf(
-                        SnapshotItem("ean1", "privateData", true, 2, 1.0,comment = ""),
-                        SnapshotItem("ean2", "privateData", true, 1, 1.0,comment = ""),
-                        SnapshotItem("ean3", "privateData", true, 1, 1.0,comment = "")
+                        SnapshotItem("ean1", "privateData", true, 2, 1.0, comment = ""),
+                        SnapshotItem("ean2", "privateData", true, 1, 1.0, comment = ""),
+                        SnapshotItem("ean3", "privateData", true, 1, 1.0, comment = "")
                 ),
                 price = 175.0))
 

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.coordinatorlayout.widget.CoordinatorLayout
+    android:id="@id/navigable_coordinator_layout"
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@id/navigable_coordinator_layout"
     android:layout_width="match_parent"
     android:layout_height="0dp"
     android:layout_weight="1.0">
@@ -27,17 +27,35 @@
         android:id="@+id/product_list_recyclerview"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        app:layout_behavior="@string/appbar_scrolling_view_behavior"
-        android:clipChildren="false"/>
+        android:clipChildren="false"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior"/>
 
     <!-- Empty View -->
-    <TextView
-        android:id="@+id/product_list_emptyview"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:gravity="center"
-        android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
-        android:visibility="gone"/>
+    <LinearLayout android:id="@+id/product_list_emptyview"
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:layout_gravity="center"
+                  android:orientation="vertical"
+                  android:visibility="gone"
+                  app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <ImageView android:id="@+id/empty_image"
+                   android:layout_width="match_parent"
+                   android:layout_height="wrap_content"
+                   android:layout_marginBottom="@dimen/value_16dp"
+                   android:layout_marginEnd="@dimen/shopping_cart_empty_margin_horizontal"
+                   android:layout_marginStart="@dimen/shopping_cart_empty_margin_horizontal"
+                   android:contentDescription="@null"
+                   android:src="@drawable/img_cart"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/products_list_empty_list"
+            android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"/>
+    </LinearLayout>
+
 
     <!-- Progress Bar -->
     <me.zhanghai.android.materialprogressbar.MaterialProgressBar

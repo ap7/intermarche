@@ -36,7 +36,7 @@ class SignUpViewModel(private val accountService: AccountService,
 
     init {
         form.onCountryChanged = onChangeCountry
-     }
+      }
 
     private val compositeDisposable = CompositeDisposable()
 

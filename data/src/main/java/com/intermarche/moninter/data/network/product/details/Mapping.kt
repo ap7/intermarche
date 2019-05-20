@@ -22,7 +22,8 @@ fun ProductDetailsJson.toDomain() =
                         packaging = categories.usefulInfo?.packaging
                 ),
                 nutritionFacts = categories.nutritionFacts?.toDomain(),
-                pictograms = pictograms.map { it.toPictogram() }.filter { it.idCategory == PICTOGRAM_CATEGORY_QUALITY }
+                pictograms = pictograms.map { it.toPictogram() }.filter { it.idCategory == PICTOGRAM_CATEGORY_QUALITY },
+                ecoparticipationDeee = categories.global?.ecoparticipationDeee
         )
 
 

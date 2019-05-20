@@ -47,6 +47,7 @@ class NetworkProductDetailsRepositoryTest {
                             it.productInfo.legal == detailsJson.categories.ingredients!!.legal &&
                             it.productInfo.notice == detailsJson.categories.ingredients!!.notice &&
                             it.productInfo.packaging == detailsJson.categories.usefulInfo!!.packaging &&
+                            it.ecoparticipationDeee == 3.9 &&
                             with(it.nutritionFacts) {
                                 this != null &&
                                         salt == detailsJson.categories.nutritionFacts!!.salt &&

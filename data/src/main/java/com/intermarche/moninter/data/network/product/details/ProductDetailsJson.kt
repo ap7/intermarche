@@ -9,7 +9,10 @@ data class ProductCategoriesJson(@SerializedName("renseignementsPratiques") val 
                                  @SerializedName("valeursNutritionnelles") val nutritionFacts: ProductNutritionFactsJson?,
                                  @SerializedName("vitaminesEtSelsMineraux") val vitaminsAndSalts: Map<String, String?>?,
                                  @SerializedName("ingredients") val ingredients: ProductIngredientsJson?,
-                                 @SerializedName("origine") val origin: ProductOriginJson?)
+                                 @SerializedName("origine") val origin: ProductOriginJson?,
+                                 @SerializedName("global") val global: ProductGlobalJson?)
+
+data class ProductGlobalJson(@SerializedName("ecoparticipationDeee") val ecoparticipationDeee: Double?)
 
 
 data class ProductUsefulInfoJson(@SerializedName("emballage") val packaging: String?,

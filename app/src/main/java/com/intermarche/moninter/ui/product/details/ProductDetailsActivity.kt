@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.View.VISIBLE
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.Toolbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
@@ -22,13 +23,13 @@ import com.intermarche.moninter.ui.product.details.ProductDetailsViewModel.Liste
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
+import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.into
-import kotlinx.android.parcel.Parcelize
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -73,6 +74,7 @@ class ProductDetailsActivity : BaseActivity(R.layout.product_details_activity), 
     lateinit var productDetailsViewModelFactory: ProductDetailsViewModelFactory
     private val bindings by bind<ProductDetailsActivityBinding>(R.id.product_details_activity)
     private lateinit var viewModel: ProductDetailsViewModel
+    private var dialog: AlertDialog? = null
     lateinit var product: Product
     override fun onCreate(savedInstanceState: Bundle?) {
         this.window.applyDefaultTransitions()
@@ -110,6 +112,7 @@ class ProductDetailsActivity : BaseActivity(R.layout.product_details_activity), 
     override fun onPause() {
         super.onPause()
         viewModel.listener = null
+        dialog?.dismiss()
     }
 
     override fun onSupportNavigateUp(): Boolean {
@@ -130,6 +133,14 @@ class ProductDetailsActivity : BaseActivity(R.layout.product_details_activity), 
 
     override fun onOpenQuantityPicker(product: Product, quantityIncrementCount: Int) {
         QuantityPickerDialog.show(this, product, quantityIncrementCount)
+    }
+
+    override fun onEcoTaxClick() {
+        dialog = showAlertDialog {
+            setTitle(this@ProductDetailsActivity.resources.getString(R.string.product_details_eco_participaiton_title))
+            setMessage(this@ProductDetailsActivity.resources.getString(R.string.product_details_eco_participaiton_message))
+            setPositiveButton(R.string.close_dialog) { dialog, _ -> dialog.dismiss() }
+        }
     }
 
     /* ****************************************

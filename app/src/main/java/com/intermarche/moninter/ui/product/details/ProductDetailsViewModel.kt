@@ -35,7 +35,6 @@ import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model
 import com.intermarche.moninter.ui.shared.views.benefit.toUiBenefit
 import com.intermarche.moninter.ui.shared.views.product.chooseImportantPictoAsViewModel
 import com.intermarche.moninter.ui.shared.views.product.toDescription
-import io.reactivex.Observable
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
@@ -52,6 +51,10 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                               productDetailsInteractor: GetProductDetailsInteractor,
                               private val product: Product) : QuantityPickerViewModel(shoppingCart), LifecycleObserver {
 
+    companion object {
+        const val ECOPART_TEXT = "Dont %s€ d'éco-part.(DEEE)"
+    }
+
     /* ****************************************
      * Listener
      * ****************************************/
@@ -59,6 +62,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         fun onGotoShoppingCart()
         fun onSearchProduct()
         fun onOpenQuantityPicker(product: Product, quantityIncrementCount: Int)
+        fun onEcoTaxClick()
     }
 
     var listener: Listener? = null
@@ -85,6 +89,10 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
             null
     }
     val pricePerUnit = product.toPricePerUnitLabel(Locale.getDefault())
+
+    fun openEcoTaxInfoPopup() {
+        listener?.onEcoTaxClick()
+    }
 
     private val benefit = product.benefit
     val hasBenefit = product.hasBenefit
@@ -135,6 +143,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
      * ****************************************/
     val productInfo = ObservableField<ProductInfoViewModel>()
     val nutritionFacts = ObservableField<ProductNutritionFactsViewModel>()
+    val ecoTaxPrice = ObservableField<String>()
 
     /* ****************************************
      * Lifecycle
@@ -171,6 +180,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     }
 
     private fun setDetails(productDetails: ProductDetails) {
+        ecoTaxPrice.set(ECOPART_TEXT.format(productDetails.ecoparticipationDeee))
         productInfo.set(ProductInfoViewModel(productDetails.productInfo))
         nutritionFacts.set(productDetails.nutritionFacts?.let { ProductNutritionFactsViewModel(it) })
         productDetails.pictograms.map {

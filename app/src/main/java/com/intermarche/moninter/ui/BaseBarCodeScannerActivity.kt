@@ -2,8 +2,6 @@ package com.intermarche.moninter.ui
 
 import android.Manifest.permission
 import android.annotation.SuppressLint
-import android.app.Activity
-import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.view.SurfaceHolder
@@ -17,7 +15,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.bindView
 import io.reactivex.Observable
@@ -127,8 +124,8 @@ class BarCodeViewModeSearch(val barcodeEmitter: PublishSubject<Barcode>, val get
                 .onErrorResumeNext(Observable.empty<Barcode>())
     }
 
-    fun getProductByEan(ean13: String): Single<Optional<ProductDetails>> {
-        return getProductDetailsInteractor.getProductById(ean13)
+    fun getProductByEan(ean: String): Single<Optional<ProductDetails>> {
+        return getProductDetailsInteractor.getProductById(ean)
                 .subscribeOn(ItmSchedulers.io())
     }
 }

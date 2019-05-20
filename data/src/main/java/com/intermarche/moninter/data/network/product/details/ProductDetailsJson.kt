@@ -2,7 +2,12 @@ package com.intermarche.moninter.data.network.product.details
 
 import com.google.gson.annotations.SerializedName
 
-data class ProductDetailsJson(@SerializedName("extension") val extension: ProductDetailsExtensionJson?)
+data class ProductDetailsJson(@SerializedName("categories") val categories: ProductCategoriesJson?,
+                              @SerializedName("extension") val extension: ProductDetailsExtensionJson?)
+
+data class ProductCategoriesJson(@SerializedName("global") val global: ProductGlobalJson?)
+
+data class ProductGlobalJson(@SerializedName("ecoparticipationDeee") val ecoparticipationDeee: Double?)
 
 data class ProductDetailsExtensionJson(@SerializedName("informations") val informations: ProductInformationsJson?,
                                        @SerializedName("nutrition") val nutrition: ProductNutritionJson?,

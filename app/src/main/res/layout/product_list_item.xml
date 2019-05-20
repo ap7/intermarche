@@ -61,7 +61,7 @@
         app:layout_constraintBottom_toBottomOf="@id/search_result_cell_image_hor_guideline"
         app:layout_constraintEnd_toEndOf="@id/search_result_cell_image"
         app:layout_constraintStart_toStartOf="@id/search_result_cell_image"
-        tools:text="Origine : UNION EUROPENNE"/>
+        tools:text="Origine : UNION EUROPEENNE"/>
 
     <!-- Volume -->
     <TextView

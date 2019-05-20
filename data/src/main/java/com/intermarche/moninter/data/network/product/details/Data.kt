@@ -9,7 +9,8 @@ object Data {
                                                        ProductNutriscoreDetailsJson("ref", 5, "label")),
                     origin = listOf(ProductOriginJson(" - ", "-", "specie", "espagne")),
                     nutrition = ProductNutritionJson("label", "url", emptyList()),
-                    informations = ProductInformationsJson("label", "pictoUrl", emptyList()))
+                    informations = ProductInformationsJson("label", "pictoUrl", emptyList())),
+            categories = ProductCategoriesJson(ProductGlobalJson(ecoparticipationDeee = 3.9))
     )
 
 }

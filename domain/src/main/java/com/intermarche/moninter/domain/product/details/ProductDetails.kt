@@ -3,7 +3,8 @@ package com.intermarche.moninter.domain.product.details
 data class ProductDetails(val informations: ProductInformations?,
                           val nutrition: ProductNutrition?,
                           val nutriscore: ProductNutriscore?,
-                          val origin: ProductOrigin?)
+                          val origin: ProductOrigin?,
+                          val ecoparticipationDeee: Double?)
 
 data class ProductNutriscore(val id: String?,
                              val label: String?,

@@ -37,12 +37,12 @@ class NetworkProductDetailsRepositoryTest {
         // Given
         val detailsJson = Data.productDetailsJson
         given(api.productDetails(eq("storeId"), eq("productId"), eq(listOf(CATEGORISATION.toString(),
-                                                                        INFORMATIONS.toString(),
-                                                                        MARKETPLACE.toString(),
-                                                                        NUTRISCORE.toString(),
-                                                                        NUTRITION.toString(),
-                                                                        PRIX.toString(),
-                                                                        ORIGINE.toString()))))
+                                                                           INFORMATIONS.toString(),
+                                                                           MARKETPLACE.toString(),
+                                                                           NUTRISCORE.toString(),
+                                                                           NUTRITION.toString(),
+                                                                           PRIX.toString(),
+                                                                           ORIGINE.toString()))))
                 .willReturn(Single.just(detailsJson))
 
         // When
@@ -53,8 +53,10 @@ class NetworkProductDetailsRepositoryTest {
                 .assertComplete()
                 .assertValueCount(1)
                 .assertValueAt(0) {
-                    //Nutriscore values assert
-                    it.nutriscore!!.id == detailsJson.extension!!.nutriscore!!.id &&
+                    //Ecotax assert
+                    it.ecoparticipationDeee == 3.9 &&
+                            //Nutriscore values assert
+                            it.nutriscore!!.id == detailsJson.extension!!.nutriscore!!.id &&
                             it.nutriscore!!.label == detailsJson.extension!!.nutriscore!!.label &&
                             it.nutriscore!!.details!!.referenceUnit == detailsJson.extension!!.nutriscore!!.details!!.referenceUnit &&
                             it.nutriscore!!.details!!.label == detailsJson.extension!!.nutriscore!!.details!!.label &&

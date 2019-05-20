@@ -46,7 +46,7 @@
         app:layout_constraintBottom_toBottomOf="@id/order_product_image"
         app:layout_constraintEnd_toEndOf="@id/order_product_image"
         app:layout_constraintStart_toStartOf="@id/order_product_image"
-        tools:text="Origine : UNION EUROPENNE"/>
+        tools:text="Origine : UNION EUROPEENNE"/>
 
     <!-- Description -->
     <TextView

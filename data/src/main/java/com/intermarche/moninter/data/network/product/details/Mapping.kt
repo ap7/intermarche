@@ -23,7 +23,8 @@ fun ProductDetailsJson.toDomain() =
                 informations = extension?.informations?.toDomain(),
                 nutrition = extension?.nutrition?.toDomain(),
                 nutriscore = extension?.nutriscore?.toDomain(),
-                origin = extension?.origin?.firstOrNull()?.toDomain())
+                origin = extension?.origin?.firstOrNull()?.toDomain(),
+                ecoparticipationDeee = categories?.global?.ecoparticipationDeee)
 
 private fun ProductNutriscoreJson?.toDomain() = ProductNutriscore(id = this?.id,
                                                                   label = this?.label,

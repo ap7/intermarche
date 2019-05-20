@@ -53,6 +53,10 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                               private val productDetailsInteractor: GetProductDetailsInteractor,
                               private val product: Product) : QuantityPickerViewModel(shoppingCart), LifecycleObserver {
 
+    companion object {
+        const val ECOPART_TEXT = "Dont %s€ d'éco-part.(DEEE)"
+    }
+
     /* ****************************************
      * Listener
      * ****************************************/
@@ -60,6 +64,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         fun onGotoShoppingCart()
         fun onSearchProduct()
         fun onOpenQuantityPicker(product: Product, quantityIncrementCount: Int)
+        fun onEcoTaxClick()
     }
 
     var listener: Listener? = null
@@ -86,6 +91,10 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
             null
     }
     val pricePerUnit = product.toPricePerUnitLabel(Locale.getDefault())
+
+    fun openEcoTaxInfoPopup() {
+        listener?.onEcoTaxClick()
+    }
 
     private val benefit = product.benefit
     val hasBenefit = product.hasBenefit
@@ -137,6 +146,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val productNutriscore = ObservableField<ProductNutriscoreViewModel>()
     val nutritionGroupLabel = ObservableField<String>()
     val productDetailsInfoVisibility = ObservableBoolean(false)
+    val ecoTaxPrice = ObservableField<String>()
 
 
     /* ****************************************
@@ -174,6 +184,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     }
 
     private fun setDetails(productDetails: ProductDetails) {
+        productDetails.ecoparticipationDeee?.let { ecoTaxPrice.set(ECOPART_TEXT.format(it)) }
         productDetailsInfoVisibility.set(productDetails.informations != null || productDetails.nutrition != null || productDetails.nutriscore != null)
         nutritionGroupLabel.set(productDetails.nutrition?.label)
         productNutriscore.set(ProductNutriscoreViewModel(productDetails.nutriscore, productDetails.nutrition))

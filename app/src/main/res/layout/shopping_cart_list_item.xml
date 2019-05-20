@@ -60,7 +60,7 @@
         app:layout_constraintBottom_toBottomOf="@id/cart_item_image"
         app:layout_constraintEnd_toEndOf="@id/cart_item_image"
         app:layout_constraintStart_toStartOf="@id/cart_item_image"
-        tools:text="Origine : UNION EUROPENNE"/>
+        tools:text="Origine : UNION EUROPEENNE"/>
 
     <TextView
         android:id="@+id/cart_item_volume"

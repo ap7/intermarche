@@ -16,7 +16,6 @@ import com.intermarche.moninter.R
 class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(context, attrs), AppBarLayout.OnOffsetChangedListener {
 
     private lateinit var avatarContainerView: ImageView
-    //private lateinit var avatar: ImageView
 
     private val expandedImageSize: Float
     private val collapsedImageSize: Float
@@ -53,11 +52,11 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
         val resources = resources
         collapsedImageSize = resources.getDimension(R.dimen.default_collapsed_image_size)
         expandedImageSize = resources.getDimension(R.dimen.default_expanded_image_size)
-        activityMargin = resources.getDimension(R.dimen.value_8dp)
+        activityMargin = resources.getDimension(R.dimen.value_200dp)
     }
 
     private fun init() {
-        //sdo nothing
+
     }
 
     private fun findParentAppBarLayout(): AppBarLayout {

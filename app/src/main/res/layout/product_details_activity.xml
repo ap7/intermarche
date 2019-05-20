@@ -95,10 +95,10 @@
                     android:visibility="gone"/>
 
                 <TextView
+                    style="@style/AppTheme.TextAppearance.productDetailsSectionsHeader"
                     visible="@{model.hasBenefit}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    style="@style/AppTheme.TextAppearance.productDetailsSectionsHeader"
                     android:text="@string/product_details_benefits_header_title"/>
 
                 <TextView
@@ -114,10 +114,10 @@
                     />
 
                 <TextView
+                    style="@style/AppTheme.TextAppearance.productDetailsSectionsHeader"
                     visible="@{model.productNutriscore.hasNutriscore}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    style="@style/AppTheme.TextAppearance.productDetailsSectionsHeader"
                     android:text="@string/product_details_header_title"/>
 
                 <include

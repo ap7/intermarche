@@ -573,5 +573,42 @@
         <item name="android:textColor">?colorAccent</item>
     </style>
 
+    <style name="AppTheme.TextAppearance.productDetailsNutriscoreTabTextStyle.leftTabStyle">
+        <item name="android:layout_width">@dimen/value_56dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/product_details_nutriscore_left_tab_shape</item>
+        <item name="android:paddingBottom">@dimen/value_12dp</item>
+        <item name="android:paddingEnd">@dimen/value_8dp</item>
+        <item name="android:paddingStart">@dimen/value_8dp</item>
+        <item name="android:paddingTop">@dimen/value_12dp</item>
+    </style>
+
+    <style name="AppTheme.TextAppearance.productDetailsNutriscoreTabTextStyle.rightTopTabStyle">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_marginEnd">@dimen/value_8dp</item>
+        <item name="android:layout_marginStart">@dimen/value_8dp</item>
+    </style>
+
+    <style name="AppTheme.TextAppearance.productDetailsNutriscoreTabTextStyle.rightBottomTabStyle">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_marginEnd">@dimen/value_8dp</item>
+        <item name="android:layout_marginStart">@dimen/value_8dp</item>
+    </style>
+
+    <style name="AppTheme.TextAppearance.productDetailsNutriscoreTextDesciptionStyle.tabDescStyle">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginEnd">8dp</item>
+        <item name="android:layout_marginStart">@dimen/value_8dp</item>
+    </style>
+
+    <style name="AppTheme.TextAppearance.productDetailsNutriscoreTextDesciptionStyle.imageDescStyle">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">@dimen/value_8dp</item>
+    </style>
+
 
 </resources>

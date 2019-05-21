@@ -54,24 +54,24 @@ class NetworkProductDetailsRepositoryTest {
                 .assertValueCount(1)
                 .assertValueAt(0) {
                     //Nutriscore values assert
-                    it.nutriscore!!.id == detailsJson.extension!!.nutriscore!!.id &&
-                            it.nutriscore!!.label == detailsJson.extension!!.nutriscore!!.label &&
-                            it.nutriscore!!.details!!.referenceUnit == detailsJson.extension!!.nutriscore!!.details!!.referenceUnit &&
-                            it.nutriscore!!.details!!.label == detailsJson.extension!!.nutriscore!!.details!!.label &&
-                            it.nutriscore!!.details!!.percentage == detailsJson.extension!!.nutriscore!!.details!!.percentage &&
+                    it.get().nutriscore!!.id == detailsJson.extension!!.nutriscore!!.id &&
+                            it.get().nutriscore!!.label == detailsJson.extension!!.nutriscore!!.label &&
+                            it.get().nutriscore!!.details!!.referenceUnit == detailsJson.extension!!.nutriscore!!.details!!.referenceUnit &&
+                            it.get().nutriscore!!.details!!.label == detailsJson.extension!!.nutriscore!!.details!!.label &&
+                            it.get().nutriscore!!.details!!.percentage == detailsJson.extension!!.nutriscore!!.details!!.percentage &&
                             //origin values assert
-                            it.origin!!.origin == detailsJson.extension!!.origin!!.first().origin &&
-                            it.origin!!.raisedAt == null &&
-                            it.origin!!.killedAt == null &&
-                            it.origin!!.specie == detailsJson.extension!!.origin!!.first().specie &&
+                            it.get().origin!!.origin == detailsJson.extension!!.origin!!.first().origin &&
+                            it.get().origin!!.raisedAt == null &&
+                            it.get().origin!!.killedAt == null &&
+                            it.get().origin!!.specie == detailsJson.extension!!.origin!!.first().specie &&
                             //nutrition values assert
-                            it.nutrition!!.label == detailsJson.extension!!.nutrition!!.label &&
-                            it.nutrition!!.pictoUrl == detailsJson.extension!!.nutrition!!.pictoUrl &&
-                            it.nutrition!!.sections == detailsJson.extension!!.nutrition!!.sections &&
+                            it.get().nutrition!!.label == detailsJson.extension!!.nutrition!!.label &&
+                            it.get().nutrition!!.pictoUrl == detailsJson.extension!!.nutrition!!.pictoUrl &&
+                            it.get().nutrition!!.sections == detailsJson.extension!!.nutrition!!.sections &&
                             //informations values assert
-                            it.informations!!.label == detailsJson.extension!!.informations!!.label &&
-                            it.informations!!.pictoUrl == detailsJson.extension!!.informations!!.pictoUrl &&
-                            it.informations!!.sections == detailsJson.extension!!.informations!!.sections
+                            it.get().informations!!.label == detailsJson.extension!!.informations!!.label &&
+                            it.get().informations!!.pictoUrl == detailsJson.extension!!.informations!!.pictoUrl &&
+                            it.get().informations!!.sections == detailsJson.extension!!.informations!!.sections
                 }
 
     }

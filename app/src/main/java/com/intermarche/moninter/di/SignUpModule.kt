@@ -45,13 +45,12 @@ class SignUpModule {
                                 userProfile: UserProfile,
                                 termsOfServiceApi: TermsOfServiceApi,
                                 urlEnvConfig: UrlEnvConfig,
-                                barCodeEmitter: PublishSubject<Barcode>,
                                 countries: List<Country>,
                                 storesManager: UserStoresManager,
                                 genders: List<Gender>,
                                 tagManager: TagManager): LoyaltyFlowViewModel {
         val form = FullFormModel(defaultCountry = france, countries = countries, genders = genders)
-        return LoyaltyFlowViewModel(accountService, verifyLoyaltyCardUseCase, userProfile, termsOfServiceApi, urlEnvConfig, form, barCodeEmitter, storesManager, true)
+        return LoyaltyFlowViewModel(accountService, verifyLoyaltyCardUseCase, userProfile, termsOfServiceApi, urlEnvConfig, form, storesManager, true)
     }
 
 

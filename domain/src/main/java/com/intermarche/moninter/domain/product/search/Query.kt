@@ -1,5 +1,8 @@
 package com.intermarche.moninter.domain.product.search
 
+import android.os.Parcelable
+import kotlinx.android.parcel.Parcelize
+
 const val DEFAULT_PAGE_SIZE = 20
 data class Query(val text: String? = null,
                  val categoryId: Int? = null,
@@ -23,11 +26,12 @@ data class Query(val text: String? = null,
         DESCENDING("descending")
     }
 
+    @Parcelize
     data class Filter(val id: Int,
                       val type: Type,
                       val name: String,
                       val productCount: Int,
-                      var lastUpdateTimeStamp: Long = 0) {
+                      var lastUpdateTimeStamp: Long = 0) : Parcelable {
 
         enum class Type(val value: String) {
             BRAND("brand"),

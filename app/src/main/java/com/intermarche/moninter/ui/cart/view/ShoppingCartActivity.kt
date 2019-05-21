@@ -34,7 +34,6 @@ import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.Listener
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
 import com.intermarche.moninter.ui.cart.view.ShoppingCartView.State.FILLED
 import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity
-import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity.Companion
 import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity.Companion.DELETE_CLOSED_RAYON_RESULT_CODE
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationActivity
 import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictActivity
@@ -60,7 +59,6 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.rootView
 import com.intermarche.moninter.utils.toast
 import com.intermarche.moninter.utils.unsafeLazy
-import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import kotlinx.android.synthetic.main.shopping_cart_activity.*
@@ -161,14 +159,6 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                     showAccountCompletionFailedSnackBar()
                 }
             }
-            COMPLETE_CONFLICT_DELETION_CODE -> {
-                if (resultCode == Activity.RESULT_OK) {
-                    validateCart()
-                } else {
-                    showAccountCompletionFailedSnackBar()
-                }
-            }
-
             CHECKOUT_REQUEST_CODE -> {
                 if (resultCode == DeliveryMethodsActivity.CUMBERSOME_DELETION_RESULT_CODE) {
                     showCumbersomeSnackbar()

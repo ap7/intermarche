@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    style="@style/AppTheme.Liftable"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="@dimen/product_cell_min_height">
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/contentContainer"
+        style="@style/AppTheme.Liftable"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="@dimen/product_cell_min_height"
+        android:padding="@dimen/value_8dp"
+        android:paddingBottom="@dimen/value_4dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+
+        <!-- Groups -->
+        <androidx.constraintlayout.widget.Group
+            android:id="@+id/cart_item_available"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:constraint_referenced_ids="cart_item_total_price, cart_item_product_price,
+        cart_item_quantity, cart_item_quantity, cart_item_total_initial_price"/>
+
+        <androidx.constraintlayout.widget.Group
+            android:id="@+id/cart_item_unavailable"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            app:constraint_referenced_ids="cart_item_unavailable_replace,
+         cart_item_quantity_unavailable"
+            tools:visibility="invisible"/>
+
+
+        <!-- Used to position initial price -->
+        <Space
+            android:id="@+id/origin_price_space"
+            android:layout_width="@dimen/width_space_beetwen_product_prices_conflict"
+            android:layout_height="@dimen/height_space_beetwen_product_prices_conflict"
+            app:layout_constraintStart_toStartOf="@id/cart_item_total_price"
+            app:layout_constraintTop_toTopOf="@id/cart_item_total_price"/>
+
+        <!-- Image -->
+        <ImageView
+            android:id="@+id/cart_item_image"
+            android:layout_width="@dimen/value_96dp"
+            android:layout_height="@dimen/value_112dp"
+            android:contentDescription="@null"
+            android:scaleType="fitCenter"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:src="@drawable/ic_product_no_visual"/>
+
+        <!-- Product origin -->
+        <TextView
+            android:id="@+id/cart_item_product_origin"
+            style="@style/AppTheme.TextAppearence.ProductCell.ProductOrigin.conflict"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:paddingTop="@dimen/value_4dp"
+            app:layout_constraintBottom_toBottomOf="@id/cart_item_image"
+            app:layout_constraintEnd_toEndOf="@id/cart_item_image"
+            app:layout_constraintStart_toStartOf="@id/cart_item_image"
+            tools:text="Mexique"/>
+
+        <TextView
+            android:id="@+id/cart_item_volume"
+            style="@style/AppTheme.TextAppearence.ProductCell.Volume"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/value_4dp"
+            android:background="@drawable/volume_textview_shape"
+            app:layout_constraintBottom_toTopOf="@id/cart_item_product_origin"
+            app:layout_constraintStart_toStartOf="@id/cart_item_image"
+            tools:text="6x50cl"/>
+
+        <!-- Description -->
+        <TextView
+            android:id="@+id/cart_item_description"
+            style="@style/AppTheme.TextAppearence.Cart.Item.Description"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/value_8dp"
+            android:layout_marginStart="@dimen/value_8dp"
+            app:layout_constraintBottom_toTopOf="@id/cart_item_conditioning"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_chainStyle="spread"
+            app:layout_constraintHorizontal_weight="1"
+            app:layout_constraintStart_toEndOf="@id/cart_item_image"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_chainStyle="spread_inside"
+            tools:text="Boursin Roulé de jambon fumé échalotte &amp; ciboulette"/>
+
+
+        <TextView
+            android:id="@+id/cart_item_conditioning"
+            style="@style/AppTheme.TextAppearence.Cart.Item.Conditioning"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toTopOf="@id/cart_item_important_picto"
+            app:layout_constraintEnd_toEndOf="@id/cart_item_description"
+            app:layout_constraintStart_toStartOf="@id/cart_item_description"
+            app:layout_constraintTop_toBottomOf="@id/cart_item_description"
+            tools:text="La barquette de 100g"/>
+
+
+        <!-- Price -->
+        <TextView
+            android:id="@+id/cart_item_total_initial_price"
+            style="@style/AppTheme.TextAppearence.ProductCell.OriginPrice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="@id/origin_price_space"
+            app:layout_constraintEnd_toEndOf="@id/cart_item_total_price"
+            tools:text="5,45 €"/>
+
+        <TextView
+            android:id="@+id/cart_item_total_price"
+            style="@style/AppTheme.TextAppearence.ProductCell.Price"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/value_8dp"
+            android:layout_marginStart="@dimen/value_8dp"
+            app:layout_constraintBottom_toTopOf="@id/cart_item_product_price"
+            app:layout_constraintEnd_toStartOf="@id/cart_item_quantity"
+            tools:text="3,60 €"/>
+
+        <TextView
+            android:id="@+id/cart_item_product_price"
+            style="@style/AppTheme.TextAppearence.ProductCell.VolumePrice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/value_8dp"
+            android:layout_marginStart="@dimen/value_8dp"
+            android:gravity="end"
+            app:layout_constraintBottom_toBottomOf="@id/cart_item_quantity"
+            app:layout_constraintEnd_toStartOf="@id/cart_item_quantity"
+            tools:text="36,00 €/Kg"/>
+
+        <!-- Quantity -->
+        <TextView
+            android:id="@+id/cart_item_quantity"
+            style="@style/AppTheme.TextAppearence.ProductCell.Quantity"
+            android:layout_width="44dp"
+            android:layout_height="@dimen/value_40dp"
+            android:clickable="true"
+            android:drawableEnd="@drawable/ic_up_down"
+            android:focusable="true"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:gravity="center"
+            android:padding="@dimen/value_4dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            tools:text="10"/>
+
+
+        <!-- Unavailable Product -->
+        <TextView
+            android:id="@+id/cart_item_quantity_unavailable"
+            style="@style/AppTheme.TextAppearence.ProductCell.Quantity.ReadOnly"
+            android:layout_width="@dimen/cart_item_quantity_unavailable_conflict"
+            android:layout_height="@dimen/value_40dp"
+            app:layout_constraintBottom_toBottomOf="@id/cart_item_quantity"
+            app:layout_constraintEnd_toEndOf="parent"
+            tools:text="10"/>
+
+        <Button
+            android:id="@+id/cart_item_unavailable_replace"
+            style="@style/AppTheme.Button.Primary.Small"
+            android:minWidth="@dimen/cart_item_unavailable_replace_conflict"
+            android:text="@string/shopping_cart_list_unavailable_replace"
+            app:layout_constraintBottom_toBottomOf="@id/cart_item_image"
+            app:layout_constraintStart_toStartOf="@id/cart_item_description"
+            tools:visibility="gone"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

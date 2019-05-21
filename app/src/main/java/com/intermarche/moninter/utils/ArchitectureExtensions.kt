@@ -34,7 +34,7 @@ internal inline fun <reified T : ViewModel> Fragment.getViewModel(crossinline f:
 }
 
 /**
- * Get a barCodeviewModel that is bound to the Fragment's parent activity's lifecycle.
+ * Get a viewModel that is bound to the Fragment's parent activity's lifecycle.
  * @param f the factory closure that will instantiate the ViewModel when it does not exist already.
  */
 internal inline fun <reified T : ViewModel> Fragment.getActivityViewModel(crossinline f: () -> T): T {

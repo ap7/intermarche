@@ -34,6 +34,7 @@ import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.subjects.BehaviorSubject
+import timber.log.Timber
 import javax.inject.Inject
 
 class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
@@ -115,21 +116,23 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
         super.onResume()
         disposables += viewModel.productList
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { state ->
-                    filterData.onNext(state.map { products -> Pair(products.filters, products.totalProductCount) })
-                    when {
-                        state.success -> state.asSuccess().data.let { productList ->
-                            val selectedFilters = productList.filters.toSelectedFilters()
-                            tagSelectedFilters(selectedFilters)
-                            productListViewManager.setData(totalItemCount = productList.totalProductCount,
-                                                           filterCount = productList.filters.size,
-                                                           selectedFilters = selectedFilters,
-                                                           items = productList.products,
-                                                           lastPageIndex = productList.lastPageIndex)
-                        }
-                        state.error -> state.asError().throwable.let { error -> productListViewManager.onError(getString(error.toCommonErrorStringRes())) }
-                    }
-                }
+                .subscribe({ state ->
+                               filterData.onNext(state.map { products -> Pair(products.filters, products.totalProductCount) })
+                               when {
+                                   state.success -> state.asSuccess().data.let { productList ->
+                                       val selectedFilters = productList.filters.toSelectedFilters()
+                                       tagSelectedFilters(selectedFilters)
+                                       productListViewManager.setData(totalItemCount = productList.totalProductCount,
+                                                                      filterCount = productList.filters.size,
+                                                                      selectedFilters = selectedFilters,
+                                                                      items = productList.products,
+                                                                      lastPageIndex = productList.lastPageIndex)
+                                   }
+                                   state.error -> state.asError().throwable.let { error -> productListViewManager.onError(getString(error.toCommonErrorStringRes())) }
+                               }
+                           }, {
+                               Timber.e(it.toString())
+                           })
         viewModel.setCategory(family.id)
     }
 

@@ -25,6 +25,7 @@
     <string name="validate">Valider</string>
     <string name="yes">Oui</string>
     <string name="app_version">Version %s</string>
+    <string name="percent">%s%%</string>
 
     <string name="error_ws">Une erreur est survenue</string>
 
@@ -863,7 +864,7 @@
     <string name="checkout_conflict_activity">Vérifier mon panier</string>
     <string name="checkout_conflict_next_button">Continuer\n sans remplacer</string>
     <string name="checkout_conflict_advantage_header">Promotions Expirées</string>
-    <string name="checkout_conflict_no_stock_header">Produit Indisponibles</string>
+    <string name="checkout_conflict_no_stock_header">Produit(s) Indisponible(s)</string>
     <string name="checkout_conflict_no_stock_delete">Tout supprimer</string>
     <string name="checkout_conflict_attention">Attention ! </string>
     <string name="checkout_conflict_advantage_info">Votre panier à été mis à jour: les promotions suivantes ne sont plus disponibles</string>
@@ -1118,6 +1119,8 @@
     <string name="product_details_origin_country">Pays d\'origine : %1$s</string>
     <string name="product_details_origin_killed_at">Abattu en %1$s</string>
     <string name="product_details_origin_raised_at">Élevé en %1$s</string>
+    <string name="product_details_benefits_header_title">DÉTAILS PROMOTION</string>
+    <string name="product_details_header_title">DÉTAILS PRODUIT</string>
     <string name="product_nutrition_energy">Énergie</string>
     <string name="product_nutrition_fat">Matières grasses</string>
     <string name="product_nutrition_carbohydrates">Glucides</string>
@@ -1266,6 +1269,8 @@
     <string name="prospectus_filters_brands">Marques</string>
     <string name="prospectus_filters_universes">Rayons</string>
     <string name="prospectus_filter_cta">Filtrer</string>
+    <string name="products_list_empty_list">Nous sommes désolé il n\'y a pas de\n produit dans ce rayon</string>
+
     <!--cart-->
     <string name="add_comment_to_picker">Instructions au préparateur</string>
     <string name="remove_cart_item">Supprimer le produit</string>

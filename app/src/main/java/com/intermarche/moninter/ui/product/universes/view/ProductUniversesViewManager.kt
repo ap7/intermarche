@@ -6,6 +6,7 @@ import android.view.ViewGroup
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
+import com.bumptech.glide.Glide
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.product.universes.UiShop
 import com.intermarche.moninter.ui.shared.views.ImageOption
@@ -93,8 +94,16 @@ class ProductUniversesViewManager(view: View,
         override fun bindItem(item: UiShop) {
             item.apply {
                 nameView.setText(labelResId)
-                imageView.loadResource(imageResId,
-                                       ImageOption.placeholder(R.drawable.bg_universe_placeholder))
+                val context = imageView.context
+                if (imageUrl != null && context != null) {
+                    Glide.with(context).load(imageUrl).into(imageView)
+                            .onLoadFailed(context.getDrawable(R.drawable.bg_universe_placeholder))
+
+                } else {
+                    imageView.loadResource(imageResIdPlaceHolder,
+                                           ImageOption.placeholder(R.drawable.bg_universe_placeholder))
+                }
+
                 view.setOnClickListener { onClick(this) }
             }
         }

@@ -22,30 +22,29 @@ import java.util.Locale
 fun Benefit.toUiBenefit(resources: AndroidResources,
                         locale: Locale,
                         currency: Currency): UiBenefit = when (this) {
-    is ImmediateReduction -> UiBenefit(backgroundTint = resources.getColor(R.color.benefit_immediate_reduction).toColorStateList(),
+    is ImmediateReduction -> UiBenefit(backgroundTint = resources.getColor(R.color.benefit_immediate_reduction),
                                        leftText = toLeftText(resources, locale, currency).toSpannable(),
                                        rightText = resources.getString(R.string.benefit_immediate_reduction_text).toSpannable(),
                                        leftTextWidth = resources.getDimension(R.dimen.benefit_text_left_width_immediate_reduction))
 
-    is LoyaltyCardBenefit -> UiBenefit(backgroundTint = resources.getColor(R.color.benefit_loyalty_card).toColorStateList(),
+    is LoyaltyCardBenefit -> UiBenefit(backgroundTint = resources.getColor(R.color.benefit_loyalty_card),
                                        leftText = toLeftText(resources, locale, currency).toSpannable(),
                                        rightText = resources.getPluralString(R.plurals.benefit_loyalty_card_text, amount.toInt()).toSpannable(),
                                        leftTextWidth = resources.getDimension(R.dimen.benefit_text_left_width_loyalty_card))
 
-    is BundleDiscount -> UiBenefit(backgroundTint = resources.getColor(R.color.benefit_bundle_discount).toColorStateList(),
+    is BundleDiscount -> UiBenefit(backgroundTint = resources.getColor(R.color.benefit_bundle_discount),
                                    leftText = toLeftText(resources, locale, currency).toSpannable(),
                                    rightText = toRightText(resources),
                                    leftTextWidth = resources.getDimension(if (type == BundleDiscount.Type.UNIT) R.dimen.benefit_text_left_width_bundle_discount_unit else R.dimen.benefit_text_left_width_bundle_discount))
 
-    is ProspectusBenefit -> UiBenefit(backgroundTint = resources.getColor(R.color.benefit_prospectus).toColorStateList(),
+    is ProspectusBenefit -> UiBenefit(backgroundTint = resources.getColor(R.color.benefit_prospectus),
                                       leftText = resources.getString(R.string.benefit_prospectus_text_left).toHtmlSpanned(),
                                       rightText = resources.getString(R.string.benefit_prospectus_text_right).toHtmlSpanned(),
                                       leftTextWidth = resources.getDimension(R.dimen.benefit_text_left_width_prospectus))
     else -> throw IllegalArgumentException("Unknown benefit $this")
 }
 
-fun BundleDiscount.toText(resources: AndroidResources, locale: Locale, currency: Currency)
-        = "${toLeftText(resources, locale, currency)} ${toRightText(resources)}".replace("\n", " ")
+fun BundleDiscount.toText(resources: AndroidResources, locale: Locale, currency: Currency) = "${toLeftText(resources, locale, currency)} ${toRightText(resources)}".replace("\n", " ")
 
 private fun ImmediateReduction.toLeftText(resources: AndroidResources, locale: Locale, currency: Currency) = toLeftText(type, value, resources, locale, currency)
 private fun LoyaltyCardBenefit.toLeftText(resources: AndroidResources, locale: Locale, currency: Currency) = toLeftText(type, value, resources, locale, currency)

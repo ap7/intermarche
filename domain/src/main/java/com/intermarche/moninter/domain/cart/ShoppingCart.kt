@@ -87,9 +87,11 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                     .subscribeOn(ItmSchedulers.computation())
 
     fun addProductIntoCart(product: Product, units: Int, withSync: Boolean) {
-        shoppingCartRepository.addProductToCart(product, units, product.isSubstitutable)
         if (withSync) {
-            syncCart()
+            shoppingCartRepository.addProductToCart(product, units, product.isSubstitutable) { syncCart() }
+        } else {
+            shoppingCartRepository.addProductToCart(product, units, product.isSubstitutable)
+
         }
     }
 

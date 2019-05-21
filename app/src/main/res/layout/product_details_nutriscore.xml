@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:bind="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.product.details.ProductNutriscoreViewModel"/>
+    </data>
+
+    <LinearLayout
+        visible="@{model.hasNutriscore}"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <include
+            layout="@layout/product_details_nutriscore_image_section"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/value_16dp"
+            bind:model="@{model}"/>
+
+        <include
+            layout="@layout/product_details_nutriscore_tab"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/value_16dp"
+            bind:model="@{model}"/>
+
+    </LinearLayout>
+</layout>

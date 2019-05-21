@@ -163,20 +163,6 @@ class ProductDetailsViewModelTest {
 
     }
 
-    @Test
-    fun should_fetch_a_productInfo_when_interactor_was_successful() {
-        // Given
-        given(productDetailsInteractor.get(eq(product))).willReturn(Single.just(productDetails))
-        val viewModel = viewModel()
-
-        // When
-        val productInfo = viewModel.productInfo.get()
-        val nutritionFacts = viewModel.nutritionFacts.get()
-
-        // Then
-        assertThat(productInfo).isNotNull()
-        assertThat(nutritionFacts).isNotNull()
-    }
 
     @Test
     fun should_fail_silently_when_interactor_was_in_failure() {

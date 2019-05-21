@@ -115,7 +115,7 @@
 
                 <TextView
                     style="@style/AppTheme.TextAppearance.productDetailsSectionsHeader"
-                    visible="@{model.productNutriscore.hasNutriscore}"
+                    visible="@{model.productDetailsInfoVisibility}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/product_details_header_title"/>

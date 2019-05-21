@@ -26,7 +26,6 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
                            private val termsOfServiceApi: TermsOfServiceApi,
                            val urlEnvConfig: UrlEnvConfig,
                            val form: FullFormModel,
-                           val barcodeEmitter: PublishSubject<Barcode>,
                            val storesManager: UserStoresManager,
                            var shouldResetLoyaltyFlow: Boolean) {
 
@@ -63,12 +62,6 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
 
     }
 
-    fun observeBarcode(scheduler: Scheduler = ItmSchedulers.io()): Observable<Barcode> {
-        return barcodeEmitter
-                .distinctUntilChanged()
-                .subscribeOn(scheduler)
-                .onErrorResumeNext(Observable.empty<Barcode>())
-    }
 
     fun observeLoyaltyStore(): Single<Store> = getOrCreateLoyaltyStore()
 
@@ -161,3 +154,5 @@ internal fun quadruplet(form: FullFormModel) = Quadruplet(form.loyaltyCardNumber
                                                           form.firstName!!,
                                                           form.lastName!!,
                                                           form.birthDate!!)
+
+

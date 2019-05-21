@@ -5,9 +5,7 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.details.ProductInformations
 import com.intermarche.moninter.domain.product.details.ProductNutriscore
-import com.intermarche.moninter.domain.product.details.ProductNutriscoreDetails
 import com.intermarche.moninter.domain.product.details.ProductNutrition
-import com.intermarche.moninter.domain.product.details.ProductOrigin
 
 class Data {
 
@@ -41,12 +39,13 @@ class Data {
                               collector = null)
 
         val productDetails = ProductDetails(
-                nutriscore = ProductNutriscore("0", "label",
-                                               ProductNutriscoreDetails("ref", 5, "label")),
-                origin = ProductOrigin(" - ", "-", "specie", "espagne"),
-                nutrition = ProductNutrition("label", "url", emptyList()),
-                informations = ProductInformations("label", "pictoUrl", emptyList()),
-                ecoparticipationDeee = 3.9)
+                product = product,
+                nutriscore = ProductNutriscore(id = "1", label = "E", details = null),
+                informations = ProductInformations("ProductInformations", "", emptyList()),
+                nutrition = ProductNutrition(label = "ProductNutrition", pictoUrl = "", sections = emptyList()),
+                origin = null,
+                ecoparticipationDeee = 3.9
+        )
 
         val itemsWithCumbersome = listOf(ShoppingCart.Item(product = product.copy(ean13 = "1", isCumbersome = false), quantityIncrementCount = 3, acceptsSubstitution = product.isSubstitutable, isSynced = true),
                                          ShoppingCart.Item(product = product.copy(ean13 = "2", isCumbersome = true), quantityIncrementCount = 2, acceptsSubstitution = product.isSubstitutable, isSynced = true),

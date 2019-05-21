@@ -5,6 +5,7 @@ import android.content.Context
 import com.crashlytics.android.answers.Answers
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
+import com.google.android.gms.vision.barcode.Barcode
 import com.google.gson.Gson
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.AndroidNetworkInfoSource
@@ -91,6 +92,7 @@ import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.tools.log.RemoteLogger
 import com.intermarche.moninter.tools.userfeedback.ApptentiveService
 import com.intermarche.moninter.tools.userfeedback.LocalApptentiveService
+import com.intermarche.moninter.ui.BarCodeViewModeSearch
 import com.intermarche.moninter.ui.account.activation.EmailActivationViewModel
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.voucher.UserVouchersViewModelFactory
@@ -137,6 +139,7 @@ import com.intermarche.moninter.ui.substitution.SubstitutionViewModelFactory
 import com.intermarche.moninter.utils.connectivityManager
 import dagger.Module
 import dagger.Provides
+import io.reactivex.subjects.PublishSubject
 import net.openid.appauth.AppAuthConfiguration
 import net.openid.appauth.AuthorizationService
 import java.util.Locale
@@ -660,5 +663,10 @@ class AppModule(private val application: Application) {
                 resources = resources,
                 locale = locale
         )
+    }
+
+    @Provides
+    fun provideBarCodeViewModeSearch(barcodeEmitter: PublishSubject<Barcode>, getProductDetailsInteractor: GetProductDetailsInteractor): BarCodeViewModeSearch {
+        return BarCodeViewModeSearch(barcodeEmitter, getProductDetailsInteractor)
     }
 }

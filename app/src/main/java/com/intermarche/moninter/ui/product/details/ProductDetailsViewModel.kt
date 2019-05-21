@@ -45,13 +45,14 @@ import java.util.Locale
 class ProductDetailsViewModelFactory(private val storesManager: UserStoresManager,
                                      private val shoppingCart: ShoppingCart,
                                      private val productDetailsInteractor: GetProductDetailsInteractor) {
-    fun supply(product: Product) = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product)
+    fun supply(product: Product, productDetails: ProductDetails?) = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, productDetails)
 }
 
 class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                               override val shoppingCart: ShoppingCart,
                               private val productDetailsInteractor: GetProductDetailsInteractor,
-                              private val product: Product) : QuantityPickerViewModel(shoppingCart), LifecycleObserver {
+                              private val product: Product,
+                              private val productDetails: ProductDetails?) : QuantityPickerViewModel(shoppingCart), LifecycleObserver {
 
     companion object {
         const val ECOPART_TEXT = "Dont %s€ d'éco-part.(DEEE)"
@@ -181,6 +182,10 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                 .doOnSubscribe { isLoading.set(true) }
                 .doFinally { isLoading.set(false) }
                 .subscribe(::setDetails, Timber::w)
+
+        if (productDetails != null) {
+            setDetails(productDetails)
+        }
     }
 
     private fun setDetails(productDetails: ProductDetails) {

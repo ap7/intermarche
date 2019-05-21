@@ -1,13 +1,14 @@
 package com.intermarche.moninter.data.network.product.search
 
+import android.os.Parcelable
 import com.google.gson.annotations.SerializedName
+import kotlinx.android.parcel.Parcelize
 
+@Parcelize
 data class ProductSearchFilterJson(@SerializedName("id") val id: Int,
                                    @SerializedName("type") val type: Int,
                                    @SerializedName("libelle") val name: String,
-                                   @SerializedName("nbProduits") val productCount: Int) {
-
-
+                                   @SerializedName("nbProduits") val productCount: Int) : Parcelable {
 
 
     fun isEqualsTo(other: Any?): Boolean {

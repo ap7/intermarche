@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.product.details
 
+import com.intermarche.moninter.data.network.product.toProduct
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.details.ProductInfoSection
 import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.ALLERGENES
@@ -24,6 +25,7 @@ fun ProductDetailsJson.toDomain() =
                 nutrition = extension?.nutrition?.toDomain(),
                 nutriscore = extension?.nutriscore?.toDomain(),
                 origin = extension?.origin?.firstOrNull()?.toDomain(),
+                product = toProductJson().toProduct(),
                 ecoparticipationDeee = categories?.global?.ecoparticipationDeee)
 
 private fun ProductNutriscoreJson?.toDomain() = ProductNutriscore(id = this?.id,

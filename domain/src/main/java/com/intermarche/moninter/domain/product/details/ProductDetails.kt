@@ -1,44 +1,57 @@
 package com.intermarche.moninter.domain.product.details
 
+import android.os.Parcelable
+import com.intermarche.moninter.domain.product.Product
+import kotlinx.android.parcel.Parcelize
+
+@Parcelize
 data class ProductDetails(val informations: ProductInformations?,
                           val nutrition: ProductNutrition?,
                           val nutriscore: ProductNutriscore?,
                           val origin: ProductOrigin?,
-                          val ecoparticipationDeee: Double?)
+                          val product: Product,
+                          val ecoparticipationDeee: Double?) : Parcelable
 
+@Parcelize
 data class ProductNutriscore(val id: String?,
                              val label: String?,
-                             val details: ProductNutriscoreDetails?)
+                             val details: ProductNutriscoreDetails?) : Parcelable
 
+@Parcelize
 data class ProductNutriscoreDetails(val referenceUnit: String,
                                     val percentage: Int,
-                                    val label: String)
+                                    val label: String) : Parcelable
 
-
+@Parcelize
 data class ProductInformations(val label: String?,
                                val pictoUrl: String?,
-                               val sections: List<ProductInfoSection>?)
+                               val sections: List<ProductInfoSection>?) : Parcelable
 
+@Parcelize
 data class ProductInfoSection(val id: ProductInfoSectionIdValues,
                               val type: String,
                               val label: String,
-                              val value: String)
+                              val value: String) : Parcelable
 
+@Parcelize
 data class ProductNutrition(val label: String?,
                             val pictoUrl: String?,
-                            val sections: List<ProductNutritionSection>?)
+                            val sections: List<ProductNutritionSection>?) : Parcelable
 
+@Parcelize
 data class ProductNutritionSection(val type: String,
                                    val label: String,
-                                   val groups: List<List<ProductNutritionSectionValue>>?)
+                                   val groups: List<List<ProductNutritionSectionValue>>?) : Parcelable
 
+@Parcelize
 data class ProductNutritionSectionValue(val label: String,
-                                        val value: String)
+                                        val value: String) : Parcelable
 
+@Parcelize
 data class ProductOrigin(val raisedAt: String?,
                          val killedAt: String?,
                          val specie: String?,
-                         val origin: String?)
+                         val origin: String?) : Parcelable
 
 enum class ProductInfoSectionIdValues {
     INFORMATIONS_PRATIQUES,

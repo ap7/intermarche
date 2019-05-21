@@ -25,6 +25,7 @@ import com.intermarche.moninter.ui.shared.views.ImageOption
 import com.intermarche.moninter.ui.shared.views.benefit.BenefitView
 import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.ui.shared.views.loadUrl
+import com.intermarche.moninter.utils.android.toOriginFormat
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.go
@@ -114,7 +115,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             volumeTextView.transitionName = transitionName(model, R.string.shared_elt_volume)
             productOriginTextView.apply {
                 productOrigin?.let {
-                    text = it
+                    text = it.toOriginFormat(this.context)
                     show()
                 } ?: go()
             }

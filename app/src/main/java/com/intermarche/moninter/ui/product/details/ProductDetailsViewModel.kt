@@ -4,8 +4,8 @@ import android.content.Context
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
+import androidx.lifecycle.Lifecycle.Event.ON_PAUSE
 import androidx.lifecycle.Lifecycle.Event.ON_RESUME
-import androidx.lifecycle.Lifecycle.Event.ON_STOP
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.OnLifecycleEvent
 import com.intermarche.moninter.BR
@@ -54,6 +54,10 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                               private val product: Product,
                               private val productDetails: ProductDetails?) : QuantityPickerViewModel(shoppingCart), LifecycleObserver {
 
+    companion object {
+        const val ECOPART_TEXT = "Dont %s€ d'éco-part.(DEEE)"
+    }
+
     /* ****************************************
      * Listener
      * ****************************************/
@@ -61,6 +65,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         fun onGotoShoppingCart()
         fun onSearchProduct()
         fun onOpenQuantityPicker(product: Product, quantityIncrementCount: Int)
+        fun onEcoTaxClick()
     }
 
     var listener: Listener? = null
@@ -87,6 +92,10 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
             null
     }
     val pricePerUnit = product.toPricePerUnitLabel(Locale.getDefault())
+
+    fun openEcoTaxInfoPopup() {
+        listener?.onEcoTaxClick()
+    }
 
     private val benefit = product.benefit
     val hasBenefit = product.hasBenefit
@@ -138,6 +147,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val productNutriscore = ObservableField<ProductNutriscoreViewModel>()
     val nutritionGroupLabel = ObservableField<String>()
     val productDetailsInfoVisibility = ObservableBoolean(false)
+    val ecoTaxPrice = ObservableField<String>()
 
 
     /* ****************************************
@@ -151,12 +161,6 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         compositeDisposable += observeShoppingCartForToolbar(storesManager, shoppingCart)
                 .subscribeOn(ItmSchedulers.computation())
                 .subscribe { shoppingCartInfo.set(it) }
-
-        compositeDisposable += productDetailsInteractor.get(product)
-                .subscribeOn(ItmSchedulers.io())
-                .doOnSubscribe { isLoading.set(true) }
-                .doFinally { isLoading.set(false) }
-                .subscribe(::setDetails, Timber::w)
     }
 
     init {
@@ -173,6 +177,11 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                     }
                 }
 
+        compositeDisposable += productDetailsInteractor.get(product)
+                .subscribeOn(ItmSchedulers.io())
+                .doOnSubscribe { isLoading.set(true) }
+                .doFinally { isLoading.set(false) }
+                .subscribe(::setDetails, Timber::w)
 
         if (productDetails != null) {
             setDetails(productDetails)
@@ -180,6 +189,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     }
 
     private fun setDetails(productDetails: ProductDetails) {
+        productDetails.ecoparticipationDeee?.let { ecoTaxPrice.set(ECOPART_TEXT.format(it)) }
         productDetailsInfoVisibility.set(productDetails.informations != null || productDetails.nutrition != null || productDetails.nutriscore != null)
         nutritionGroupLabel.set(productDetails.nutrition?.label)
         productNutriscore.set(ProductNutriscoreViewModel(productDetails.nutriscore, productDetails.nutrition))
@@ -191,7 +201,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         visibilityPictos.set(qualityPictogramItemViewModel.size > 0)
     }
 
-    @OnLifecycleEvent(ON_STOP)
+    @OnLifecycleEvent(ON_PAUSE)
     fun onStop() = compositeDisposable.clear()
 
 

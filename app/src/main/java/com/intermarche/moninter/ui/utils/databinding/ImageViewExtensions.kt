@@ -37,6 +37,6 @@ fun loadImage(imageView: ImageView, url: String?, placeholder: Drawable?, onErro
 
     onError?.let { options.add(ImageOption.error(it)) } ?: onErrorRes?.let { options.add(ImageOption.error(it)) }
 
-    imageView.loadUrl(url, *options.toTypedArray())
+    url?.let { imageView.loadUrl(url, *options.toTypedArray()) }
 }
 

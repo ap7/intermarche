@@ -10,6 +10,7 @@ import android.text.Spanned
 import android.text.style.ForegroundColorSpan
 import android.text.style.StrikethroughSpan
 import android.text.style.TextAppearanceSpan
+import com.intermarche.moninter.R
 
 fun CharSequence.toSpannable(): Spannable = SpannableString(this)
 fun Spannable.withColor(color: Int) = this.apply { setSpan(ForegroundColorSpan(color)) }
@@ -23,3 +24,9 @@ fun String.toHtmlSpanned(): Spanned = if (Build.VERSION.SDK_INT >= Build.VERSION
     Html.fromHtml(this)
 } ?: SpannableString("")
 fun String.withAppearance(context: Context, @StyleRes appearance: Int) = toSpannable().withSpan(TextAppearanceSpan(context, appearance))
+
+fun String.toOriginFormat(context: Context): String = if (this.split(' ').size == 1) {
+    context.resources.getString(R.string.product_cell_origine, "\n", this.toUpperCase())
+} else {
+    context.resources.getString(R.string.product_cell_origine, " ", this.toUpperCase())
+}

@@ -6,7 +6,6 @@ import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.details.ProductInformations
 import com.intermarche.moninter.domain.product.details.ProductNutriscore
 import com.intermarche.moninter.domain.product.details.ProductNutrition
-import com.intermarche.moninter.domain.product.details.ProductOrigin
 
 class Data {
 
@@ -44,7 +43,8 @@ class Data {
                 nutriscore = ProductNutriscore(id = "1", label = "E", details = null),
                 informations = ProductInformations("ProductInformations", "", emptyList()),
                 nutrition = ProductNutrition(label = "ProductNutrition", pictoUrl = "", sections = emptyList()),
-                origin = null
+                origin = null,
+                ecoparticipationDeee = 3.9
         )
 
         val itemsWithCumbersome = listOf(ShoppingCart.Item(product = product.copy(ean13 = "1", isCumbersome = false), quantityIncrementCount = 3, acceptsSubstitution = product.isSubstitutable, isSynced = true),

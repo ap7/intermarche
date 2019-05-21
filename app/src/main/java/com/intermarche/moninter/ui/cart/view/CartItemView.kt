@@ -11,6 +11,7 @@ import com.intermarche.moninter.ui.shared.views.ImageOption
 import com.intermarche.moninter.ui.shared.views.benefit.BenefitView
 import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
+import com.intermarche.moninter.utils.android.toOriginFormat
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.removeOnClickListener
@@ -62,8 +63,8 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
             }
             productOriginView.apply {
                 productOrigin?.let {
+                    text = it.toOriginFormat(this.context)
                     show()
-                    text = it
                 } ?: go()
             }
             if (importantPicto == null || !isAvailable) {

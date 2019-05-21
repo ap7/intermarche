@@ -25,7 +25,8 @@ fun ProductDetailsJson.toDomain() =
                 nutrition = extension?.nutrition?.toDomain(),
                 nutriscore = extension?.nutriscore?.toDomain(),
                 origin = extension?.origin?.firstOrNull()?.toDomain(),
-                product = toProductJson().toProduct())
+                product = toProductJson().toProduct(),
+                ecoparticipationDeee = categories?.global?.ecoparticipationDeee)
 
 private fun ProductNutriscoreJson?.toDomain() = ProductNutriscore(id = this?.id,
                                                                   label = this?.label,
@@ -45,10 +46,10 @@ private fun ProductInformationsJson?.toDomain() = ProductInformations(label = th
                                                                       }
 )
 
-private fun ProductOriginJson.toDomain() = ProductOrigin(origin = origin.checkOriginEmptyVal(),
-                                                         raisedAt = raisedAt.checkOriginEmptyVal(),
-                                                         killedAt = killedAt.checkOriginEmptyVal(),
-                                                         specie = specie.checkOriginEmptyVal())
+private fun ProductOriginJson.toDomain() = ProductOrigin(origin = origin?.checkOriginEmptyVal(),
+                                                         raisedAt = raisedAt?.checkOriginEmptyVal(),
+                                                         killedAt = killedAt?.checkOriginEmptyVal(),
+                                                         specie = specie?.checkOriginEmptyVal())
 
 private fun String.checkOriginEmptyVal() = if (this.trim() == "-") {
     null
@@ -74,7 +75,7 @@ fun ProductNutritionSectionsJson.toDomain() = ProductNutritionSection(type = typ
 
 
 fun ProductNutritionSectionsValuesJson.toDomain() = ProductNutritionSectionValue(label = label,
-                                                                                 value = value.checkVal())
+                                                                                 value = value?.checkVal())
 
 private fun String.checkVal(): String {
     return if (this.isEmpty()) {

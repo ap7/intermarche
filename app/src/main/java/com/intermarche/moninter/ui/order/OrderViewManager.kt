@@ -113,7 +113,7 @@ fun OrderPlaced.toProductList(locale: Locale = Locale.getDefault(),
                               resources: AndroidResources): List<UiReadOnlyProduct> = items.map { it.toProduct(locale, currency, resources) }
 
 fun OrderPlaced.Item.toProduct(locale: Locale, currency: Currency, resources: AndroidResources): UiReadOnlyProduct {
-    return UiReadOnlyProduct(product = null,
+    return UiReadOnlyProduct(product = product,
                              description = decorateLabel,
                              imageUrl = imageUrl,
                              totalPriceLabel = decorateTotalPrice(resources, locale, currency),

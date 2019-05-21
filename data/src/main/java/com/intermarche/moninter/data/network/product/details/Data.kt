@@ -7,6 +7,7 @@ object Data {
     val productType2 by lazy { ProductJson.ProductTypeJson("PUP", "Pièce avec poids") }
 
     val productDetailsJson = ProductDetailsJson(
+            categories = ProductCategoriesJson(ProductGlobalJson(ecoparticipationDeee = 3.9)),
             extension = ProductDetailsExtensionJson(
                     nutriscore = ProductNutriscoreJson("0", "label",
                                                        ProductNutriscoreDetailsJson("ref", 5, "label")),
@@ -43,7 +44,5 @@ object Data {
             pictograms = emptyList(),
             collectorIcon = "",
             collectorLabel = "",
-            productOrigin = ""
-    )
-
+            productOrigin = "")
 }

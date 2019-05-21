@@ -7,6 +7,8 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.shared.views.benefit.BenefitView
 import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
+import com.intermarche.moninter.utils.android.toOriginFormat
+import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.show
 
@@ -15,6 +17,7 @@ class ReadOnlyProductView(override val view: View) : ViewHolderDelegate<UiReadOn
     private val conditioningView = view.findViewById<TextView>(R.id.order_product_conditioning)
     private val benefitView = view.findViewById<BenefitView>(R.id.order_product_benefit)
     private val imageView = view.findViewById<ImageView>(R.id.order_product_image)
+    private val productOriginView = view.findViewById<TextView>(R.id.search_result_product_origin)
     private val volumeView = view.findViewById<TextView>(R.id.order_product_volume)
     private val productPriceView = view.findViewById<TextView>(R.id.order_product_product_price)
     private val totalPriceView = view.findViewById<TextView>(R.id.order_product_total_price)
@@ -43,6 +46,13 @@ class ReadOnlyProductView(override val view: View) : ViewHolderDelegate<UiReadOn
                     bindBenefit(benefit)
                     show()
                 }
+            }
+
+            productOriginView.apply {
+                product?.productOrigin?.let {
+                    text = it.toOriginFormat(this.context)
+                    show()
+                } ?: go()
             }
 
         }

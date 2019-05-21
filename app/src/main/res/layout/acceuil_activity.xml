@@ -31,47 +31,69 @@
             <androidx.appcompat.widget.Toolbar
                 android:id="@+id/home_toolbar"
                 android:layout_width="match_parent"
-                android:layout_height="?attr/actionBarSize"
+                android:layout_height="@dimen/value_80dp"
+                android:layout_gravity="top"
+                android:background="@color/transparent"
+                android:gravity="top"
                 android:paddingLeft="@dimen/value_16dp"
                 app:layout_collapseMode="pin"
-                app:navigationIcon="@drawable/ic_logo_intermarche"
-                app:popupTheme="@style/ThemeOverlay.AppCompat.Light">
+                app:navigationIcon="@drawable/ic_logo_intermarche">
 
                 <RelativeLayout
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent">
+                    android:layout_height="match_parent"
+                    >
 
-                    <include
-                        android:id="@+id/panierContainer"
-                        layout="@layout/toolbar_shopping_cart_summary"
-                        android:layout_width="76dp"
-                        android:layout_height="@dimen/value_56dp"
-                        android:layout_alignParentEnd="true"/>
+                    <RelativeLayout
+                        android:id="@+id/whiteBlocToolbar"
+                        android:layout_width="match_parent"
+                        android:layout_height="?attr/actionBarSize"
+                        android:background="@color/white"
+                        >
+
+                        <include
+                            android:id="@+id/panierContainer"
+                            layout="@layout/toolbar_shopping_cart_summary"
+                            android:layout_width="76dp"
+                            android:layout_height="@dimen/value_56dp"
+                            android:layout_alignParentEnd="true"/>
 
 
-                    <TextView
-                        android:id="@+id/labelSearch"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_centerVertical="true"
-                        android:layout_marginEnd="@dimen/value_16dp"
-                        android:layout_toStartOf="@+id/panierContainer"
-                        android:text="Rechercher Produit"
-                        android:textAppearance="@style/AppTheme.TextAppearance.hintSearchHome"
-                        app:layout_collapseMode="pin"/>
+                        <TextView
+                            android:id="@+id/labelSearch"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerVertical="true"
+                            android:layout_marginEnd="@dimen/value_16dp"
+                            android:layout_toStartOf="@+id/panierContainer"
+                            android:text="Rechercher Produit"
+                            android:textAppearance="@style/AppTheme.TextAppearance.hintSearchHome"
+                            app:layout_collapseMode="pin"/>
 
-                    <ImageButton
-                        android:id="@id/toolbar_search"
-                        android:layout_width="@dimen/value_40dp"
-                        android:layout_height="@dimen/value_40dp"
-                        android:layout_centerVertical="true"
-                        android:layout_toStartOf="@+id/labelSearch"
-                        android:background="?attr/actionBarItemBackground"
-                        android:contentDescription="@string/search"
-                        android:padding="8dp"
-                        android:src="@drawable/ic_search"/>
+                        <ImageButton
+                            android:id="@id/toolbar_search"
+                            android:layout_width="@dimen/value_40dp"
+                            android:layout_height="@dimen/value_40dp"
+                            android:layout_centerVertical="true"
+                            android:layout_toStartOf="@+id/labelSearch"
+                            android:background="?attr/actionBarItemBackground"
+                            android:contentDescription="@string/search"
+                            android:padding="8dp"
+                            android:src="@drawable/ic_search"/>
+
+                    </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/whiteBlocToolbar"
+                    android:layout_alignParentBottom="true"
+                    android:background="@color/transparent"
+                    />
+
 
                 </RelativeLayout>
+
 
             </androidx.appcompat.widget.Toolbar>
 
@@ -80,7 +102,8 @@
                 android:id="@+id/stuff_container"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:animateLayoutChanges="true">
+                android:animateLayoutChanges="true"
+                android:background="@color/transparent">
 
                 <RelativeLayout
                     android:layout_width="match_parent"
@@ -218,7 +241,7 @@
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginTop="-30dp"
+        android:layout_marginTop="-24dp"
         android:scrollbars="none"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 

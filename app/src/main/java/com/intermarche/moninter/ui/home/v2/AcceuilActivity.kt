@@ -5,15 +5,12 @@ import android.os.Bundle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.ui.NavigableActivity
-import com.intermarche.moninter.ui.home.view.HomeActivity
-import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
 
-class AcceuilActivity  : NavigableActivity(R.layout.acceuil_activity, Type.STORE, true)
-{
+class AcceuilActivity : NavigableActivity(R.layout.acceuil_activity, Type.STORE, true) {
 
 
     companion object {
@@ -30,7 +27,7 @@ class AcceuilActivity  : NavigableActivity(R.layout.acceuil_activity, Type.STORE
         injector.appComponent().inject(this)
         setSupportActionBar(findViewById(R.id.home_toolbar))
         supportActionBar?.setDisplayShowTitleEnabled(false)
-        //goTo(HomeActivity.createIntent(this))
+
     }
 
 }

@@ -44,10 +44,10 @@ private fun ProductInformationsJson?.toDomain() = ProductInformations(label = th
                                                                       }
 )
 
-private fun ProductOriginJson.toDomain() = ProductOrigin(origin = origin.checkOriginEmptyVal(),
-                                                         raisedAt = raisedAt.checkOriginEmptyVal(),
-                                                         killedAt = killedAt.checkOriginEmptyVal(),
-                                                         specie = specie.checkOriginEmptyVal())
+private fun ProductOriginJson.toDomain() = ProductOrigin(origin = origin?.checkOriginEmptyVal(),
+                                                         raisedAt = raisedAt?.checkOriginEmptyVal(),
+                                                         killedAt = killedAt?.checkOriginEmptyVal(),
+                                                         specie = specie?.checkOriginEmptyVal())
 
 private fun String.checkOriginEmptyVal() = if (this.trim() == "-") {
     null
@@ -73,7 +73,7 @@ fun ProductNutritionSectionsJson.toDomain() = ProductNutritionSection(type = typ
 
 
 fun ProductNutritionSectionsValuesJson.toDomain() = ProductNutritionSectionValue(label = label,
-                                                                                 value = value.checkVal())
+                                                                                 value = value?.checkVal())
 
 private fun String.checkVal(): String {
     return if (this.isEmpty()) {

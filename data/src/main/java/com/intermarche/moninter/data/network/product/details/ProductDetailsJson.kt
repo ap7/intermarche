@@ -15,7 +15,7 @@ data class ProductDetailsExtensionJson(@SerializedName("informations") val infor
                                        @SerializedName("origine") val origin: List<ProductOriginJson>?)
 
 data class ProductInformationsJson(@SerializedName("label") val label: String,
-                                   @SerializedName("picto") val pictoUrl: String,
+                                   @SerializedName("picto") val pictoUrl: String?,
                                    @SerializedName("section") val sections: List<ProductInfoSectionsJson>?)
 
 data class ProductInfoSectionsJson(@SerializedName("id") val id: String,
@@ -24,7 +24,7 @@ data class ProductInfoSectionsJson(@SerializedName("id") val id: String,
                                    @SerializedName("value") val value: String)
 
 data class ProductNutritionJson(@SerializedName("label") val label: String,
-                                @SerializedName("picto") val pictoUrl: String,
+                                @SerializedName("picto") val pictoUrl: String?,
                                 @SerializedName("section") val sections: List<ProductNutritionSectionsJson>?)
 
 data class ProductNutriscoreJson(@SerializedName("id") val id: String,
@@ -43,7 +43,7 @@ data class ProductNutritionSectionsJson(@SerializedName("type") val type: String
 data class ProductNutritionSectionsValuesJson(@SerializedName("label") val label: String,
                                               @SerializedName("value") val value: String)
 
-data class ProductOriginJson(@SerializedName("eleveEn") val raisedAt: String,
-                             @SerializedName("abattuEn") val killedAt: String,
-                             @SerializedName("variete") val specie: String,
-                             @SerializedName("origine") val origin: String)
+data class ProductOriginJson(@SerializedName("eleveEn") val raisedAt: String?,
+                             @SerializedName("abattuEn") val killedAt: String?,
+                             @SerializedName("variete") val specie: String?,
+                             @SerializedName("origine") val origin: String?)

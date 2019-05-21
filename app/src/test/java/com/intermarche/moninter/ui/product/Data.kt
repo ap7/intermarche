@@ -2,9 +2,11 @@ package com.intermarche.moninter.ui.product
 
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.details.NutritionFacts
 import com.intermarche.moninter.domain.product.details.ProductDetails
-import com.intermarche.moninter.domain.product.details.ProductInfo
+import com.intermarche.moninter.domain.product.details.ProductInformations
+import com.intermarche.moninter.domain.product.details.ProductNutriscore
+import com.intermarche.moninter.domain.product.details.ProductNutriscoreDetails
+import com.intermarche.moninter.domain.product.details.ProductNutrition
 import com.intermarche.moninter.domain.product.details.ProductOrigin
 
 class Data {
@@ -39,29 +41,12 @@ class Data {
                               collector = null)
 
         val productDetails = ProductDetails(
-                ProductInfo(
-                        ingredients = "Du lait, des oeufs, du boeuf",
-                        origin = ProductOrigin("Paris", "Nantes", "Boeuf", "France"),
-                        packaging = "Cellophane",
-                        producer = "M. Michu",
-                        allergens = listOf("oeufs", "lait"),
-                        legal = "Attention, peut contenir des traces de cornes.",
-                        notice = "Ouvrir la barquette. Manger.",
-                        advantages = "C'est bon le boeuf."
-                ),
-                NutritionFacts(
-                        energyKCal = 12,
-                        carbohydrates = "12g",
-                        fat = "12g",
-                        fibers = "12g",
-                        polyols = "12g",
-                        salt = "12g",
-                        protein = "12g",
-                        energyKJ = 34,
-                        starch = "12g",
-                        sugar = "12g"
-                )
-                , emptyList())
+                nutriscore = ProductNutriscore("0", "label",
+                                               ProductNutriscoreDetails("ref", 5, "label")),
+                origin = ProductOrigin(" - ", "-", "specie", "espagne"),
+                nutrition = ProductNutrition("label", "url", emptyList()),
+                informations = ProductInformations("label", "pictoUrl", emptyList()),
+                ecoparticipationDeee = 3.9)
 
         val itemsWithCumbersome = listOf(ShoppingCart.Item(product = product.copy(ean13 = "1", isCumbersome = false), quantityIncrementCount = 3, acceptsSubstitution = product.isSubstitutable, isSynced = true),
                                          ShoppingCart.Item(product = product.copy(ean13 = "2", isCumbersome = true), quantityIncrementCount = 2, acceptsSubstitution = product.isSubstitutable, isSynced = true),

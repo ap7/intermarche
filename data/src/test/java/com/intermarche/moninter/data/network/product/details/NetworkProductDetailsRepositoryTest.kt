@@ -1,5 +1,12 @@
 package com.intermarche.moninter.data.network.product.details
 
+import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.CATEGORISATION
+import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.INFORMATIONS
+import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.MARKETPLACE
+import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.NUTRISCORE
+import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.NUTRITION
+import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.ORIGINE
+import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.PRIX
 import com.intermarche.moninter.data.network.product.search.ProductSearchApi
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
@@ -29,7 +36,13 @@ class NetworkProductDetailsRepositoryTest {
     fun should_get_success_response_when_api_call_succeeded() {
         // Given
         val detailsJson = Data.productDetailsJson
-        given(api.productDetails(eq("storeId"), eq("productId")))
+        given(api.productDetails(eq("storeId"), eq("productId"), eq(listOf(CATEGORISATION.toString(),
+                                                                        INFORMATIONS.toString(),
+                                                                        MARKETPLACE.toString(),
+                                                                        NUTRISCORE.toString(),
+                                                                        NUTRITION.toString(),
+                                                                        PRIX.toString(),
+                                                                        ORIGINE.toString()))))
                 .willReturn(Single.just(detailsJson))
 
         // When
@@ -40,20 +53,25 @@ class NetworkProductDetailsRepositoryTest {
                 .assertComplete()
                 .assertValueCount(1)
                 .assertValueAt(0) {
-                    it.productInfo.producer == detailsJson.categories.ingredients!!.producer &&
-                            it.productInfo.advantages == detailsJson.categories.usefulInfo!!.advantages &&
-                            it.productInfo.allergens == listOf("poisson", "lait", "œuf") &&
-                            it.productInfo.ingredients == detailsJson.categories.ingredients!!.ingredients &&
-                            it.productInfo.legal == detailsJson.categories.ingredients!!.legal &&
-                            it.productInfo.notice == detailsJson.categories.ingredients!!.notice &&
-                            it.productInfo.packaging == detailsJson.categories.usefulInfo!!.packaging &&
-                            it.ecoparticipationDeee == 3.9 &&
-                            with(it.nutritionFacts) {
-                                this != null &&
-                                        salt == detailsJson.categories.nutritionFacts!!.salt &&
-                                        carbohydrates == detailsJson.categories.nutritionFacts!!.carbohydrates &&
-                                        energyKJ == detailsJson.categories.nutritionFacts!!.energyKJ
-                            }
+                    //Nutriscore values assert
+                    it.nutriscore!!.id == detailsJson.extension!!.nutriscore!!.id &&
+                            it.nutriscore!!.label == detailsJson.extension!!.nutriscore!!.label &&
+                            it.nutriscore!!.details!!.referenceUnit == detailsJson.extension!!.nutriscore!!.details!!.referenceUnit &&
+                            it.nutriscore!!.details!!.label == detailsJson.extension!!.nutriscore!!.details!!.label &&
+                            it.nutriscore!!.details!!.percentage == detailsJson.extension!!.nutriscore!!.details!!.percentage &&
+                            //origin values assert
+                            it.origin!!.origin == detailsJson.extension!!.origin!!.first().origin &&
+                            it.origin!!.raisedAt == null &&
+                            it.origin!!.killedAt == null &&
+                            it.origin!!.specie == detailsJson.extension!!.origin!!.first().specie &&
+                            //nutrition values assert
+                            it.nutrition!!.label == detailsJson.extension!!.nutrition!!.label &&
+                            it.nutrition!!.pictoUrl == detailsJson.extension!!.nutrition!!.pictoUrl &&
+                            it.nutrition!!.sections == detailsJson.extension!!.nutrition!!.sections &&
+                            //informations values assert
+                            it.informations!!.label == detailsJson.extension!!.informations!!.label &&
+                            it.informations!!.pictoUrl == detailsJson.extension!!.informations!!.pictoUrl &&
+                            it.informations!!.sections == detailsJson.extension!!.informations!!.sections
                 }
 
     }
@@ -61,7 +79,7 @@ class NetworkProductDetailsRepositoryTest {
     @Test
     fun should_transfer_error_response_when_error_on_WS() {
         // Given
-        given(api.productDetails(any(), any())).willReturn(Single.error(RuntimeException("Test error.")))
+        given(api.productDetails(any(), any(), any())).willReturn(Single.error(RuntimeException("Test error.")))
 
         // When
         val test = repository.getProductDetails("storeId", "productId").test()

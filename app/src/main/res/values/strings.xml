@@ -25,6 +25,7 @@
     <string name="validate">Valider</string>
     <string name="yes">Oui</string>
     <string name="app_version">Version %s</string>
+    <string name="percent">%s%%</string>
 
     <string name="error_ws">Une erreur est survenue</string>
 
@@ -862,7 +863,7 @@
     <string name="checkout_conflict_activity">Vérifier mon panier</string>
     <string name="checkout_conflict_next_button">Continuer\n sans remplacer</string>
     <string name="checkout_conflict_advantage_header">Promotions Expirées</string>
-    <string name="checkout_conflict_no_stock_header">Produit Indisponibles</string>
+    <string name="checkout_conflict_no_stock_header">Produit(s) Indisponible(s)</string>
     <string name="checkout_conflict_no_stock_delete">Tout supprimer</string>
     <string name="checkout_conflict_attention">Attention ! </string>
     <string name="checkout_conflict_advantage_info">Votre panier à été mis à jour: les promotions suivantes ne sont plus disponibles</string>
@@ -1118,10 +1119,11 @@
     <string name="product_details_origin_country">Pays d\'origine : %1$s</string>
     <string name="product_details_origin_killed_at">Abattu en %1$s</string>
     <string name="product_details_origin_raised_at">Élevé en %1$s</string>
+    <string name="product_details_benefits_header_title">DÉTAILS PROMOTION</string>
+    <string name="product_details_header_title">DÉTAILS PRODUIT</string>
     <!-- ecoParticipation-->
     <string name="product_details_eco_participaiton_title">Eco participation</string>
     <string name="product_details_eco_participaiton_message">Conformément à l’Article 17 du décret du 20 juillet 2005 dit décret DEEE, les consommateurs participent au financement de la filière de recyclage grâce à une éco participation. L’éco participation est applicable à tout produit électroménager et électrique.\n\nLes prix des Produits indiqué sur le Site Marchand comprennent, le cas échéant, le coût de l’éco participation à la charge du Client.</string>
-
     <string name="product_nutrition_energy">Énergie</string>
     <string name="product_nutrition_fat">Matières grasses</string>
     <string name="product_nutrition_carbohydrates">Glucides</string>

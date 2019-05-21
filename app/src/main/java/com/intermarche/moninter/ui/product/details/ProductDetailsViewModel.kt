@@ -5,6 +5,7 @@ import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.lifecycle.Lifecycle.Event.ON_RESUME
+import androidx.lifecycle.Lifecycle.Event.ON_STOP
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.OnLifecycleEvent
 import com.intermarche.moninter.BR
@@ -15,6 +16,7 @@ import com.intermarche.moninter.core.decoratePriceBeforeDiscount
 import com.intermarche.moninter.core.getQuantityLabel
 import com.intermarche.moninter.core.toPricePerUnitLabel
 import com.intermarche.moninter.core.toVolumeLabel
+import com.intermarche.moninter.data.network.product.PICTOGRAM_CATEGORY_QUALITY
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.Pictogram
@@ -48,12 +50,8 @@ class ProductDetailsViewModelFactory(private val storesManager: UserStoresManage
 
 class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                               override val shoppingCart: ShoppingCart,
-                              productDetailsInteractor: GetProductDetailsInteractor,
+                              private val productDetailsInteractor: GetProductDetailsInteractor,
                               private val product: Product) : QuantityPickerViewModel(shoppingCart), LifecycleObserver {
-
-    companion object {
-        const val ECOPART_TEXT = "Dont %s€ d'éco-part.(DEEE)"
-    }
 
     /* ****************************************
      * Listener
@@ -62,7 +60,6 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         fun onGotoShoppingCart()
         fun onSearchProduct()
         fun onOpenQuantityPicker(product: Product, quantityIncrementCount: Int)
-        fun onEcoTaxClick()
     }
 
     var listener: Listener? = null
@@ -90,10 +87,6 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     }
     val pricePerUnit = product.toPricePerUnitLabel(Locale.getDefault())
 
-    fun openEcoTaxInfoPopup() {
-        listener?.onEcoTaxClick()
-    }
-
     private val benefit = product.benefit
     val hasBenefit = product.hasBenefit
     fun getBenefit(context: Context) = benefit?.toUiBenefit(AndroidResources(context), Locale.getDefault(), currency)
@@ -108,10 +101,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
     val isInCart = ObservableBoolean()
     val currentQuantity = ObservableField<CharSequence>()
-
-    val isLoading = ObservableBoolean()
     val storeId = productDetailsInteractor.getStoreId()
-
     val importantPictoViewModel: ImportantPictoViewModel? = product.chooseImportantPictoAsViewModel()
 
     /* ****************************************
@@ -141,9 +131,13 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     /* ****************************************
      * Async fetched productInfo
      * ****************************************/
+    val isLoading = ObservableBoolean(false)
     val productInfo = ObservableField<ProductInfoViewModel>()
     val nutritionFacts = ObservableField<ProductNutritionFactsViewModel>()
-    val ecoTaxPrice = ObservableField<String>()
+    val productNutriscore = ObservableField<ProductNutriscoreViewModel>()
+    val nutritionGroupLabel = ObservableField<String>()
+    val productDetailsInfoVisibility = ObservableBoolean(false)
+
 
     /* ****************************************
      * Lifecycle
@@ -156,6 +150,12 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         compositeDisposable += observeShoppingCartForToolbar(storesManager, shoppingCart)
                 .subscribeOn(ItmSchedulers.computation())
                 .subscribe { shoppingCartInfo.set(it) }
+
+        compositeDisposable += productDetailsInteractor.get(product)
+                .subscribeOn(ItmSchedulers.io())
+                .doOnSubscribe { isLoading.set(true) }
+                .doFinally { isLoading.set(false) }
+                .subscribe(::setDetails, Timber::w)
     }
 
     init {
@@ -171,28 +171,23 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                         currentQuantity.set(myProductInCart.getQuantityLabel())
                     }
                 }
-
-        compositeDisposable += productDetailsInteractor.get(product)
-                .subscribeOn(ItmSchedulers.io())
-                .doOnSubscribe { isLoading.set(true) }
-                .doFinally { isLoading.set(false) }
-                .subscribe(::setDetails, Timber::w)
     }
 
     private fun setDetails(productDetails: ProductDetails) {
-        ecoTaxPrice.set(ECOPART_TEXT.format(productDetails.ecoparticipationDeee))
-        productInfo.set(ProductInfoViewModel(productDetails.productInfo))
-        nutritionFacts.set(productDetails.nutritionFacts?.let { ProductNutritionFactsViewModel(it) })
-        productDetails.pictograms.map {
+        productDetailsInfoVisibility.set(productDetails.informations != null || productDetails.nutrition != null || productDetails.nutriscore != null)
+        nutritionGroupLabel.set(productDetails.nutrition?.label)
+        productNutriscore.set(ProductNutriscoreViewModel(productDetails.nutriscore, productDetails.nutrition))
+        productInfo.set(productDetails.informations?.let { ProductInfoViewModel(it, productDetails.origin) })
+        nutritionFacts.set(productDetails.nutrition?.let { ProductNutritionFactsViewModel(it) })
+        product.pictograms.filter { it.idCategory == PICTOGRAM_CATEGORY_QUALITY }.map {
             qualityPictogramItemViewModel.add(QualityPictogramItemViewModel(picto = it))
         }
         visibilityPictos.set(qualityPictogramItemViewModel.size > 0)
     }
 
-    override fun onCleared() {
-        super.onCleared()
-        compositeDisposable.clear()
-    }
+    @OnLifecycleEvent(ON_STOP)
+    fun onStop() = compositeDisposable.clear()
+
 
 }
 

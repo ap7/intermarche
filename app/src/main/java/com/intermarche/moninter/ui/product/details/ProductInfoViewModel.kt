@@ -2,38 +2,62 @@ package com.intermarche.moninter.ui.product.details
 
 import android.content.Context
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.product.details.ProductInfo
+import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.ALLERGENES
+import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.INFORAMTIONS_AVANTAGES
+import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.INFORMATIONS_INGREDIENTS
+import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.INFORMATIONS_LEGALES
+import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.INFORMATIONS_PRATIQUES
+import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.INFORMATION_FABRICANT
+import com.intermarche.moninter.domain.product.details.ProductInformations
+import com.intermarche.moninter.domain.product.details.ProductOrigin
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 
-class ProductInfoViewModel(private val productInfo: ProductInfo) {
-    val hasOrigin = productInfo.origin != null
+class ProductInfoViewModel(productInfo: ProductInformations, val origin: ProductOrigin?) {
+    val hasOrigin = origin?.origin != null || origin?.killedAt != null || origin?.raisedAt != null
+    val sectionLabel = productInfo.label
 
     fun getOrigin(context: Context) = StringBuilder().run {
-        productInfo.origin?.origin?.let {
+        origin?.origin?.let {
             append(context.getString(R.string.product_details_origin_country, it))
         }
-        productInfo.origin?.raisedAt?.let {
+        origin?.raisedAt?.let {
             append(context.getString(R.string.product_details_origin_raised_at, it))
         }
-        productInfo.origin?.killedAt?.let {
+        origin?.killedAt?.let {
             append(context.getString(R.string.product_details_origin_killed_at, it))
         }
         toString()
     }
 
-    val specie = productInfo.origin?.specie
+    val specie = origin?.specie
 
-    val advantages = productInfo.advantages?.toHtmlSpanned()
+    val advantages = productInfo.sections?.firstOrNull {
+        it.id == INFORAMTIONS_AVANTAGES
+    }?.value?.toHtmlSpanned()
 
-    val ingredients = productInfo.ingredients?.toHtmlSpanned()
+    val ingredients = productInfo.sections?.firstOrNull {
+        it.id == INFORMATIONS_INGREDIENTS
+    }?.value?.toHtmlSpanned()
 
-    val allergens = productInfo.allergens?.joinToString(separator = ", ")?.toUpperCase()
+    val allergens = productInfo.sections?.firstOrNull {
+        it.id == ALLERGENES
+    }?.value?.replace(";", ", ")?.toUpperCase()
 
-    val producer = productInfo.producer?.toHtmlSpanned()
+    val producer = productInfo.sections?.firstOrNull {
+        it.id == INFORMATION_FABRICANT
+    }?.value?.toHtmlSpanned()
+
+    private val notice = productInfo.sections?.firstOrNull {
+        it.id == INFORMATIONS_PRATIQUES
+    }?.value
+
+    private val legal = productInfo.sections?.firstOrNull {
+        it.id == INFORMATIONS_LEGALES
+    }?.value
 
     val useful = when {
-        productInfo.notice == null -> productInfo.legal?.toHtmlSpanned()
-        productInfo.legal == null -> productInfo.notice?.toHtmlSpanned()
-        else -> (productInfo.notice + "<br>" + productInfo.legal).toHtmlSpanned()
+        notice == null -> legal?.toHtmlSpanned()
+        legal == null -> notice?.toHtmlSpanned()
+        else -> ("$notice<br>$legal").toHtmlSpanned()
     }
 }

@@ -1,11 +1,16 @@
 package com.intermarche.moninter.ui.utils.databinding
 
-import androidx.databinding.BindingAdapter
 import android.graphics.Rect
+import android.graphics.drawable.Drawable
 import android.view.View
 import android.widget.Button
+import androidx.databinding.BindingAdapter
+import com.bumptech.glide.Glide
+import com.bumptech.glide.request.target.SimpleTarget
+import com.bumptech.glide.request.transition.Transition
 import com.intermarche.moninter.R
 import com.intermarche.moninter.utils.collapse
+import com.intermarche.moninter.utils.drawableLeft
 import com.intermarche.moninter.utils.expand
 import com.intermarche.moninter.utils.setDrawableRight
 
@@ -18,10 +23,14 @@ import com.intermarche.moninter.utils.setDrawableRight
  * ...where `refOfMyView` is the R.id name of the referenced view in camelCase. In case of doubt, use AndroidStudio
  * completion.
  */
-@BindingAdapter("toggleView")
-fun addToggleFeature(button: Button, targetView: View) {
+@BindingAdapter("toggleView", "buttonToggleDrawableLeftUrl", requireAll = false)
+fun addToggleFeature(button: Button, targetView: View, leftDrawableUrl: String?) {
     button.apply {
         setDrawableRight(if (targetView.visibility == View.VISIBLE) R.drawable.ic_keyboard_arrow_up else R.drawable.ic_keyboard_arrow_down)
+
+        leftDrawableUrl?.let {
+            loadLeftDrawable(button, it)
+        }
 
         setOnClickListener {
             when (targetView.visibility) {
@@ -43,4 +52,16 @@ fun addToggleFeature(button: Button, targetView: View) {
         }
     }
 
+}
+
+fun loadLeftDrawable(button: Button, url: String) {
+    Glide.with(button.context)
+            .load(url)
+            .into(LeftDrawableTarget(button))
+}
+
+private class LeftDrawableTarget(private val button: Button) : SimpleTarget<Drawable>() {
+    override fun onResourceReady(resource: Drawable?, transition: Transition<in Drawable>?) {
+        button.drawableLeft = resource
+    }
 }

@@ -1,38 +1,44 @@
 package com.intermarche.moninter.data.network.product.details
 
 import com.google.gson.annotations.SerializedName
-import com.intermarche.moninter.data.network.product.ProductJson.PictogramJson
 
-data class ProductDetailsJson(@SerializedName("categories") val categories: ProductCategoriesJson, @SerializedName("pictogrammes") val pictograms: List<PictogramJson>)
+data class ProductDetailsJson(@SerializedName("extension") val extension: ProductDetailsExtensionJson?)
 
-data class ProductCategoriesJson(@SerializedName("renseignementsPratiques") val usefulInfo: ProductUsefulInfoJson?,
-                                 @SerializedName("valeursNutritionnelles") val nutritionFacts: ProductNutritionFactsJson?,
-                                 @SerializedName("vitaminesEtSelsMineraux") val vitaminsAndSalts: Map<String, String?>?,
-                                 @SerializedName("ingredients") val ingredients: ProductIngredientsJson?,
-                                 @SerializedName("origine") val origin: ProductOriginJson?)
+data class ProductDetailsExtensionJson(@SerializedName("informations") val informations: ProductInformationsJson?,
+                                       @SerializedName("nutrition") val nutrition: ProductNutritionJson?,
+                                       @SerializedName("nutriscore") val nutriscore: ProductNutriscoreJson?,
+                                       @SerializedName("origine") val origin: List<ProductOriginJson>?)
+
+data class ProductInformationsJson(@SerializedName("label") val label: String,
+                                   @SerializedName("picto") val pictoUrl: String,
+                                   @SerializedName("section") val sections: List<ProductInfoSectionsJson>?)
+
+data class ProductInfoSectionsJson(@SerializedName("id") val id: String,
+                                   @SerializedName("type") val type: String,
+                                   @SerializedName("label") val label: String,
+                                   @SerializedName("value") val value: String)
+
+data class ProductNutritionJson(@SerializedName("label") val label: String,
+                                @SerializedName("picto") val pictoUrl: String,
+                                @SerializedName("section") val sections: List<ProductNutritionSectionsJson>?)
+
+data class ProductNutriscoreJson(@SerializedName("id") val id: String,
+                                 @SerializedName("label") val label: String,
+                                 @SerializedName("detail") val details: ProductNutriscoreDetailsJson?)
+
+data class ProductNutriscoreDetailsJson(@SerializedName("referenceUnit") val referenceUnit: String,
+                                        @SerializedName("percentage") val percentage: Int,
+                                        @SerializedName("label") val label: String)
+
+data class ProductNutritionSectionsJson(@SerializedName("type") val type: String,
+                                        @SerializedName("label") val label: String,
+                                        @SerializedName("groups") val groups: Map<String, List<ProductNutritionSectionsValuesJson>>?)
 
 
-data class ProductUsefulInfoJson(@SerializedName("emballage") val packaging: String?,
-                                 @SerializedName("infoAvantages") val advantages: String?)
+data class ProductNutritionSectionsValuesJson(@SerializedName("label") val label: String,
+                                              @SerializedName("value") val value: String)
 
-data class ProductNutritionFactsJson(@SerializedName("valEnergieKcal") val energyKCal: Int?,
-                                     @SerializedName("valEnergieKj") val energyKJ: Int?,
-                                     @SerializedName("glucidesDontAmidon") val starch: String?,
-                                     @SerializedName("glucidesDontSucre") val sugar: String?,
-                                     @SerializedName("glucides") val carbohydrates: String?,
-                                     @SerializedName("sel") val salt: String?,
-                                     @SerializedName("proteines") val protein: String?,
-                                     @SerializedName("fibre") val fibers: String?,
-                                     @SerializedName("glucidesDontPolyols") val polyols: String?,
-                                     @SerializedName("matiereGrasse") val fat: String?)
-
-data class ProductIngredientsJson(@SerializedName("fabricant") val producer: String?,
-                                  @SerializedName("infoPratiques") val notice: String?,
-                                  @SerializedName("infoLegales") val legal: String?,
-                                  @SerializedName("allergene") val allergens: String?,
-                                  @SerializedName("infoIngredients") val ingredients: String?)
-
-data class ProductOriginJson(@SerializedName("eleveEn") val raisedAt: String?,
-                             @SerializedName("abbatuEn") val killedAt: String?,
-                             @SerializedName("variete") val specie: String?,
-                             @SerializedName("origine") val origin: String?)
+data class ProductOriginJson(@SerializedName("eleveEn") val raisedAt: String,
+                             @SerializedName("abattuEn") val killedAt: String,
+                             @SerializedName("variete") val specie: String,
+                             @SerializedName("origine") val origin: String)

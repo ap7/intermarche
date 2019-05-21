@@ -22,15 +22,15 @@
         <com.google.android.material.appbar.AppBarLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:layout_behavior="@string/appbar_scrolling_view_behavior"
-            android:transitionGroup="false">
+            android:transitionGroup="false"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
             <androidx.appcompat.widget.Toolbar
                 android:id="@+id/toolbar"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:transitionName="@string/shared_elt_toolbar"
-                android:transitionGroup="true">
+                android:transitionGroup="true"
+                android:transitionName="@string/shared_elt_toolbar">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -66,17 +66,17 @@
         <androidx.core.widget.NestedScrollView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            app:layout_behavior="@string/appbar_scrolling_view_behavior"
+            android:clipChildren="false"
             android:transitionGroup="false"
-            android:clipChildren="false">
+            app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:clipChildren="false"
                 android:divider="@drawable/divider_grey"
                 android:orientation="vertical"
                 android:showDividers="middle"
-                android:clipChildren="false"
                 android:transitionGroup="false">
 
                 <include
@@ -86,6 +86,20 @@
                 <include
                     layout="@layout/product_details_price_and_add"
                     bind:model="@{model}"/>
+
+                <me.zhanghai.android.materialprogressbar.MaterialProgressBar
+                    style="@style/AppTheme.Progress.Horizontal"
+                    visible="@{model.isLoading}"
+                    android:indeterminate="true"
+                    android:transitionGroup="false"
+                    android:visibility="gone"/>
+
+                <TextView
+                    style="@style/AppTheme.TextAppearance.productDetailsSectionsHeader"
+                    visible="@{model.hasBenefit}"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/product_details_benefits_header_title"/>
 
                 <TextView
                     visible="@{model.hasBenefit}"
@@ -99,15 +113,21 @@
                     tools:text="-60% sur le 2ème : pour la livraison d'un produit avant le 1 janvier 1970"
                     />
 
-                <me.zhanghai.android.materialprogressbar.MaterialProgressBar
-                    style="@style/AppTheme.Progress.Horizontal"
-                    visible="@{model.isLoading}"
-                    android:indeterminate="true"
-                    android:transitionGroup="false"/>
+                <TextView
+                    style="@style/AppTheme.TextAppearance.productDetailsSectionsHeader"
+                    visible="@{model.productNutriscore.hasNutriscore}"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/product_details_header_title"/>
+
+                <include
+                    layout="@layout/product_details_nutriscore"
+                    bind:model="@{model.productNutriscore}"/>
 
                 <Button
                     style="@style/AppTheme.Button.Borderless.Toggler"
                     toggleView="@{productDetailsInfoContainer}"
+                    visible="@{model.productInfo != null}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:drawableStart="@drawable/ic_help"
@@ -115,8 +135,7 @@
                     android:paddingEnd="@dimen/value_16dp"
                     android:paddingStart="@dimen/value_16dp"
                     android:paddingTop="@dimen/value_8dp"
-                    android:text="@string/information"
-                    visible="@{model.productInfo != null}"
+                    android:text="@{model.productInfo.sectionLabel}"
                     />
 
                 <FrameLayout
@@ -135,24 +154,24 @@
                 <Button
                     style="@style/AppTheme.Button.Borderless.Toggler"
                     toggleView="@{productDetailsNutritionContainer}"
+                    visible="@{model.nutritionFacts != null}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:drawableStart="@drawable/ic_restaurant"
+                    android:drawableStart="@drawable/ic_nutrition"
                     android:paddingBottom="@dimen/value_8dp"
                     android:paddingEnd="@dimen/value_16dp"
                     android:paddingStart="@dimen/value_16dp"
                     android:paddingTop="@dimen/value_8dp"
-                    android:text="@string/product_details_nutrition_facts"
-                    visible="@{model.nutritionFacts != null}"
+                    android:text="@{model.nutritionGroupLabel}"
                     />
 
                 <LinearLayout
                     android:id="@+id/product_details_nutrition_container"
+                    autobind="@{model.nutritionFacts.sections}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:visibility="gone"
-                    autobind="@{model.nutritionFacts.facts}"/>
+                    android:visibility="gone"/>
 
             </LinearLayout>
 

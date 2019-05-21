@@ -73,17 +73,17 @@ class CheckoutConflictViewModel(shoppingCart: ShoppingCart,
         }
 
         /*
-          Add section header if list of No_STOCK or UNAVAILABLE not emty
+          Add section header if list of NO_STOCK or UNAVAILABLE not emty
          */
         if (!filledSynchronizedItems.invalid.noStockProducts.isNullOrEmpty() ||
                 !filledSynchronizedItems.invalid.unavailableProducts.isNullOrEmpty()) {
-            productsList?.add(UiConflictCartHeaderItem(ConflictItemType.No_STOCK, true))
+            productsList?.add(UiConflictCartHeaderItem(ConflictItemType.NO_STOCK, true))
         }
 
 
         filledSynchronizedItems.invalid.noStockProducts.forEach {
             shoppingCart.get(it)?.let {
-                productsList?.add(it.toUiConflictCartItem(ConflictItemType.No_STOCK, false, locale, currency, androidResources))
+                productsList?.add(it.toUiConflictCartItem(ConflictItemType.NO_STOCK, false, locale, currency, androidResources))
             }
         }
         filledSynchronizedItems.invalid.unavailableProducts.forEach {

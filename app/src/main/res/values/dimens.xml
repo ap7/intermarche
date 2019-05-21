@@ -52,5 +52,9 @@
     <dimen name="swipe_dismiss_trash_icon_width">23dp</dimen>
     <dimen name="swipe_dismiss_trash_icon_hmargins">28dp</dimen>
 
+
+    <dimen name="cart_item_quantity_unavailable_conflict">44dp</dimen>
+    <dimen name="cart_item_unavailable_replace_conflict">110dp</dimen>
+
     <dimen name="zero">0dp</dimen>
 </resources>

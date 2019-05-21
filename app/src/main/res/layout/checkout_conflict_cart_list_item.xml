@@ -61,12 +61,9 @@
         <!-- Product origin -->
         <TextView
             android:id="@+id/cart_item_product_origin"
-            style="@style/AppTheme.TextAppearence.ProductCell.ProductOrigin"
+            style="@style/AppTheme.TextAppearence.ProductCell.ProductOrigin.conflict"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:background="@color/white_eighty"
-            android:ellipsize="end"
-            android:maxLines="2"
             android:paddingTop="@dimen/value_4dp"
             app:layout_constraintBottom_toBottomOf="@id/cart_item_image"
             app:layout_constraintEnd_toEndOf="@id/cart_item_image"
@@ -168,7 +165,7 @@
         <TextView
             android:id="@+id/cart_item_quantity_unavailable"
             style="@style/AppTheme.TextAppearence.ProductCell.Quantity.ReadOnly"
-            android:layout_width="44dp"
+            android:layout_width="@dimen/cart_item_quantity_unavailable_conflict"
             android:layout_height="@dimen/value_40dp"
             app:layout_constraintBottom_toBottomOf="@id/cart_item_quantity"
             app:layout_constraintEnd_toEndOf="parent"
@@ -177,7 +174,7 @@
         <Button
             android:id="@+id/cart_item_unavailable_replace"
             style="@style/AppTheme.Button.Primary.Small"
-            android:minWidth="110dp"
+            android:minWidth="@dimen/cart_item_unavailable_replace_conflict"
             android:text="@string/shopping_cart_list_unavailable_replace"
             app:layout_constraintBottom_toBottomOf="@id/cart_item_image"
             app:layout_constraintStart_toStartOf="@id/cart_item_description"

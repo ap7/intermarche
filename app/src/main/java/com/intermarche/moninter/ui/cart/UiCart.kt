@@ -109,7 +109,7 @@ open class UiConflictCartHeaderItem(
 
 
 enum class ConflictItemType {
-    No_STOCK,
+    NO_STOCK,
     UNAVAILABLE,
     INVALID_ADVANTAGE
 }

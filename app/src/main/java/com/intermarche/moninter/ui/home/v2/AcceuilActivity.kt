@@ -51,6 +51,7 @@ class AcceuilActivity : NavigableActivity(R.layout.acceuil_activity, Type.STORE,
         injector.appComponent().inject(this)
         setSupportActionBar(findViewById(R.id.home_toolbar))
         supportActionBar?.setDisplayShowTitleEnabled(false)
+       // goTo(HomeActivity.createIntent(this))
 
     }
 
@@ -70,7 +71,6 @@ class AcceuilActivity : NavigableActivity(R.layout.acceuil_activity, Type.STORE,
                 .subscribe({
                                shoppingCartInfos -> shoppingCartView.update(shoppingCartInfos) },
                            { error -> Timber.w(error) })
-
 
         disposables += viewModel.observeStore()
                 .subscribeOn(ItmSchedulers.io())

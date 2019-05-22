@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.home.v2.customView
 import android.animation.ValueAnimator
 import android.content.Context
+import android.opengl.Visibility
 import android.util.AttributeSet
 import android.view.View
 import android.view.ViewGroup
@@ -10,6 +11,7 @@ import android.widget.ImageView
 import androidx.appcompat.widget.AppCompatTextView
 import androidx.appcompat.widget.Toolbar
 import com.google.android.material.appbar.AppBarLayout
+import com.google.android.material.appbar.CollapsingToolbarLayout
 import com.intermarche.moninter.R
 
 
@@ -17,23 +19,24 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
 
     private lateinit var avatarContainerView: ImageView
 
-//    private val expandedImageSize: Float
-//    private val collapsedImageSize: Float
+    private val expandedImageSize: Float
+    private val collapsedImageSize: Float
 
-   // private val activityMargin: Float
+    private val activityMargin: Float
 
-//    private var valuesCalculatedAlready = false
-//    private lateinit var toolbar: Toolbar
-//    private lateinit var appBarLayout: AppBarLayout
+    private var valuesCalculatedAlready = false
+    private lateinit var toolbar: Toolbar
+    private lateinit var appBarLayout: AppBarLayout
     private var collapsedHeight: Float = 0.toFloat()
- //   private var expandedHeight: Float = 0.toFloat()
-//    private var maxOffset: Float = 0.toFloat()
-//    private var lastOffset = -1
+    private var expandedHeight: Float = 0.toFloat()
+    private var maxOffset: Float = 0.toFloat()
+    private var lastOffset = -1
     private var cashCollapseState: kotlin.Pair<Int, Int>? = null
 
     //profile title
     private var titleToolbarText: AppCompatTextView? = null
     private var titleTolbarTextSingle: AppCompatTextView? = null
+    private var parallexImg: ImageView? = null
 
     companion object {
         const val ABROAD = 0.95f
@@ -50,9 +53,9 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
     init {
         init()
         val resources = resources
-//        collapsedImageSize = resources.getDimension(R.dimen.default_collapsed_image_size)
-//        expandedImageSize = resources.getDimension(R.dimen.default_expanded_image_size)
-  //      activityMargin = resources.getDimension(R.dimen.value_200dp)
+        collapsedImageSize = resources.getDimension(R.dimen.default_collapsed_image_size)
+        expandedImageSize = resources.getDimension(R.dimen.default_expanded_image_size)
+        activityMargin = resources.getDimension(R.dimen.value_200dp)
     }
 
     private fun init() {
@@ -71,19 +74,23 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
         findViews()
-     //   appBarLayout.addOnOffsetChangedListener(this)
+        appBarLayout.addOnOffsetChangedListener(this)
     }
 
     private fun findViews() {
-//        appBarLayout = findParentAppBarLayout()
-//        toolbar = findSiblingToolbar()
-//        avatarContainerView = findAvatarContainer()
-//
-//        titleToolbarText = findTextView(appBarLayout, R.id.tv_profile_name)
-//
-//        if (titleToolbarText != null) {
-//            titleTolbarTextSingle = findTextView(appBarLayout, R.id.tv_profile_name_single, true)
-//        }
+        appBarLayout = findParentAppBarLayout()
+        toolbar = findSiblingToolbar()
+        avatarContainerView = findAvatarContainer()
+
+
+        var collapsingViewHeader = appBarLayout.findViewById<CollapsingToolbarLayout>(R.id.collapsing_toolbar)
+        parallexImg = collapsingViewHeader.findViewById(R.id.placeholderParallax)
+        parallexImg?.setBackgroundResource(R.drawable.bg_collapsed_header_home)
+        titleToolbarText = findTextView(appBarLayout, R.id.tv_profile_name)
+
+        if (titleToolbarText != null) {
+            titleTolbarTextSingle = findTextView(appBarLayout, R.id.tv_profile_name_single, true)
+        }
     }
 
     private fun findTextView(appBarLayout: AppBarLayout, id: Int, getItAnuWay: Boolean = false): AppCompatTextView? {
@@ -116,22 +123,22 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
     }
 
     override fun onOffsetChanged(appBarLayout: AppBarLayout, offset: Int) {
-//        if (lastOffset == offset) {
-//            return
-//        }
-//        lastOffset = offset
-//        if (!valuesCalculatedAlready) {
-//            calculateValues()
-//            valuesCalculatedAlready = true
-//        }
-//        val expandedPercentage = 1 - -offset / maxOffset
-//        updateViews(expandedPercentage)
+        if (lastOffset == offset) {
+            return
+        }
+        lastOffset = offset
+        if (!valuesCalculatedAlready) {
+            calculateValues()
+            valuesCalculatedAlready = true
+        }
+        val expandedPercentage = 1 - -offset / maxOffset
+        updateViews(expandedPercentage)
     }
 
     private fun calculateValues() {
-//        collapsedHeight = toolbar.height.toFloat()
-//        expandedHeight = (appBarLayout.height - toolbar.height).toFloat()
-//        maxOffset = expandedHeight
+        collapsedHeight = toolbar.height.toFloat()
+        expandedHeight = (appBarLayout.height - toolbar.height).toFloat()
+        maxOffset = expandedHeight
     }
 
 
@@ -142,25 +149,44 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
         var state = kotlin.Pair(0, 0)
         var translationX = 0f
         var currentImageSize = 0
+        System.out.println("CollapsedADA_inversePercentage : " + inversePercentage)
+        System.out.println("CollapsedADA_updatePercentage : " + updatePercentage)
 
-     /*   //PUT collapsing avatar transparent
+        if(inversePercentage > 0.72)
+        {
+            //parallexImg?.visibility = View.INVISIBLE
+           // parallexImg?.setBackgroundResource(R.drawable.bg_transparent_rectangle)
+            toolbar.setNavigationIcon(R.drawable.ic_logo_intermarche)
+
+        }
+        else
+        {
+           //parallexImg?.visibility = View.VISIBLE
+            //parallexImg?.setBackgroundResource(R.drawable.bg_collapsed_header_home)
+            toolbar.setNavigationIcon(R.drawable.ic_logo_intermarche_signle_ligne)
+        }
+
+        //PUT collapsing avatar transparent
         when {
             inversePercentage > ABROAD * 0.47 && inversePercentage < ABROAD * 0.77 -> {
                 if (avatarContainerView.alpha != updatePercentage) {
                     avatarContainerView.alpha = updatePercentage
                     avatarContainerView.invalidate()
+                    System.out.println("CollapsedADA 01")
                 }
             }
 
             inversePercentage > ABROAD * 0.77 && inversePercentage < ABROAD -> {
                 avatarContainerView.alpha = 0.0f
                 avatarContainerView.invalidate()
+                System.out.println("CollapsedADA 02")
             }
 
             else -> handler.post {
                 if (avatarContainerView.alpha != 1f) {
                     avatarContainerView.alpha = 1f
                     avatarContainerView.invalidate()
+                    System.out.println("CollapsedADA 03")
                 }
             }
         }
@@ -169,6 +195,7 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
         when {
 
             inversePercentage < ABROAD -> {
+                System.out.println("CollapsedADA 1")
                 state = kotlin.Pair(TO_EXPANDED_STATE, cashCollapseState?.second ?: WAIT_FOR_SWITCH)
                 titleToolbarText?.visibility = View.VISIBLE
                 titleTolbarTextSingle?.visibility = View.INVISIBLE
@@ -177,11 +204,9 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
             inversePercentage > ABROAD -> {
                 state = kotlin.Pair(TO_COLLAPSED_STATE, cashCollapseState?.second
                         ?: WAIT_FOR_SWITCH)
-
+                System.out.println("CollapsedADA 2")
                 titleToolbarText?.visibility = View.INVISIBLE
                 titleTolbarTextSingle?.visibility = View.VISIBLE
-
-
                 titleTolbarTextSingle?.let {
                     animateShowText(it)
                 }
@@ -199,6 +224,7 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
                         currentImageSize = expandedImageSize.toInt()
                     }
                     TO_COLLAPSED_STATE -> {
+                        System.out.println("CollapsedADA 5")
                         currentImageSize = collapsedImageSize.toInt()
                         translationY = (appBarLayout.height - toolbar.height).toFloat()
                         currHeight = collapsedHeight
@@ -228,11 +254,13 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
 
                 //SWITCH STATE CASE
                 cashCollapseState = kotlin.Pair(state.first, SWITCHED)
+                System.out.println("CollapsedADA 3")
             }
             else -> {
                 cashCollapseState = kotlin.Pair(state.first, WAIT_FOR_SWITCH)
+                System.out.println("CollapsedADA 4")
             }
-        }*/
+        }
     }
 
     private fun animateShowText(appCompatTextView: AppCompatTextView) {

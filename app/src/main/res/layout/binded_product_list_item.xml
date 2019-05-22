@@ -71,6 +71,16 @@
             app:layout_goneMarginTop="10dp"
             tools:src="@drawable/ic_product_no_visual"/>
 
+        <!-- regulationPicto -->
+        <ImageView
+            android:id="@+id/cart_item_product_quality_picto"
+            style="@style/productCellQualityPictoStyle"
+            imageUrl="@{model.regulationPictoUrl}"
+            visible="@{model.regulationPictoVisibility}"
+            android:contentDescription="@null"
+            app:layout_constraintBottom_toTopOf="@id/search_result_cell_volume"
+            app:layout_constraintStart_toStartOf="@id/search_result_cell_image"/>
+
         <!-- Volume -->
         <TextView
             android:id="@+id/search_result_cell_volume"
@@ -114,10 +124,10 @@
             android:layout_marginEnd="@dimen/value_8dp"
             android:layout_marginStart="@dimen/value_8dp"
             android:text="@{model.description}"
+            app:layout_constraintBottom_toTopOf="@id/search_result_cell_conditioning"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/search_result_cell_image"
             app:layout_constraintTop_toTopOf="@id/search_result_cell_image"
-            app:layout_constraintBottom_toTopOf="@id/search_result_cell_conditioning"
             app:layout_constraintVertical_chainStyle="packed"
             tools:text="Boursin Roulé de jambon fumé échalotte &amp; ciboulette"/>
 
@@ -130,10 +140,10 @@
             android:layout_marginBottom="8dp"
             android:text="@{model.conditioning}"
             android:transitionName="@{model.transitionName(@string/shared_elt_packaging)}"
+            app:layout_constraintBottom_toTopOf="@+id/search_result_cell_important_picto"
             app:layout_constraintEnd_toEndOf="@+id/search_result_cell_description"
             app:layout_constraintStart_toStartOf="@+id/search_result_cell_description"
             app:layout_constraintTop_toBottomOf="@+id/search_result_cell_description"
-            app:layout_constraintBottom_toTopOf="@+id/search_result_cell_important_picto"
             tools:text="La barquette de 100g"/>
 
         <!-- important_picto -->
@@ -143,10 +153,10 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/value_8dp"
-            bind:model="@{model.cellModel.importantPictoViewModel}"
-            app:layout_constraintTop_toBottomOf="@+id/search_result_cell_description"
-            app:layout_constraintStart_toStartOf="@+id/search_result_cell_description"
             app:layout_constraintBottom_toTopOf="@+id/search_result_cell_picto1"
+            app:layout_constraintStart_toStartOf="@+id/search_result_cell_description"
+            app:layout_constraintTop_toBottomOf="@+id/search_result_cell_description"
+            bind:model="@{model.cellModel.importantPictoViewModel}"
             bind:transitionName="@{model.transitionName(@string/shared_elt_important_picto)}"/>
 
 
@@ -169,10 +179,10 @@
             android:layout_marginTop="@dimen/value_8dp"
             android:contentDescription="@null"
             android:visibility="gone"
+            app:layout_constraintBottom_toTopOf="@+id/search_result_cell_benefit"
             app:layout_constraintHorizontal_chainStyle="packed"
             app:layout_constraintStart_toStartOf="@id/search_result_cell_conditioning"
             app:layout_constraintTop_toBottomOf="@id/search_result_cell_important_picto"
-            app:layout_constraintBottom_toTopOf="@+id/search_result_cell_benefit"
             tools:src="@android:drawable/ic_menu_gallery"
             tools:visibility="visible"/>
 
@@ -210,9 +220,9 @@
             style="@style/AppTheme.Benefit"
             layout="@layout/benefit_view"
             android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="@id/search_result_cell_important_picto"
             app:layout_constraintTop_toBottomOf="@id/search_result_cell_picto1"
-            app:layout_constraintBottom_toBottomOf="parent"
             bind:benefitView="@{model.cellModel.benefit}"
             bind:hasBenefit="@{model.hasBenefit}"
             bind:transitionName="@{model.transitionName(@string/shared_elt_benefit)}"
@@ -292,10 +302,10 @@
             android:onClick="@{model::onShoppingCartQuantityClick}"
             android:padding="@dimen/value_4dp"
             android:text="@{model.quantityLabel}"
-            app:layout_constraintTop_toTopOf="@+id/search_result_cell_cart_button"
             app:layout_constraintBottom_toBottomOf="@+id/search_result_cell_cart_button"
-            app:layout_constraintStart_toStartOf="@+id/search_result_cell_cart_button"
             app:layout_constraintEnd_toEndOf="@+id/search_result_cell_cart_button"
+            app:layout_constraintStart_toStartOf="@+id/search_result_cell_cart_button"
+            app:layout_constraintTop_toTopOf="@+id/search_result_cell_cart_button"
             tools:text="10"
             tools:visibility="visible"/>
 

@@ -49,6 +49,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     val quantityTextView by bindView<Button>(R.id.search_result_cell_quantity)
     val volumeTextView by bindView<TextView>(R.id.search_result_cell_volume)
     val productOriginTextView by bindView<TextView>(R.id.search_result_product_origin)
+    val pictogramView by bindView<ImageView>(R.id.cart_item_product_quality_picto)
     val unavailableProductTextView by bindView<TextView>(R.id.search_result_cell_unavailable_product)
     val closeQuickView by bindView<ImageView>(R.id.search_result_cell_quickview_close)
     val benefitView by bindView<BenefitView>(R.id.search_result_cell_benefit)
@@ -111,11 +112,17 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                     text = it
                     show()
                 }
-            } ?: volumeTextView.hide()
+            } ?: volumeTextView.go()
             volumeTextView.transitionName = transitionName(model, R.string.shared_elt_volume)
             productOriginTextView.apply {
                 productOrigin?.let {
                     text = it.toOriginFormat(this.context)
+                    show()
+                } ?: go()
+            }
+            pictogramView.apply {
+                model.product.pictograms.firstOrNull { it.idCategory == Product.Pictogram.CategoryType.QUALITY.id }?.let {
+                    loadUrl(it.imageUrl)
                     show()
                 } ?: go()
             }

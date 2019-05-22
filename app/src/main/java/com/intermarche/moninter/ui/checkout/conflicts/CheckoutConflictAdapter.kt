@@ -11,12 +11,13 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
-import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ui.cart.ConflictItemType.INVALID_ADVANTAGE
 import com.intermarche.moninter.ui.cart.UiConflictCartHeaderItem
 import com.intermarche.moninter.ui.cart.UiConflictCartItem
 import com.intermarche.moninter.ui.shared.views.ImageOption
 import com.intermarche.moninter.ui.shared.views.loadUrl
+import com.intermarche.moninter.utils.android.toOriginFormat
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.show
@@ -117,11 +118,13 @@ class CheckoutConflictViewHolder(inflater: LayoutInflater, parent: ViewGroup) :
     private var unavailableProductsView: View? = null
     private var availableProductsView: View? = null
     private var replaceView: View? = null
+    private var regulationPictogram: ImageView? = null
 
     init {
         descriptionView = itemView.findViewById(R.id.cart_item_description)
         conditioningView = itemView.findViewById(R.id.cart_item_conditioning)
         imageView = itemView.findViewById(R.id.cart_item_image)
+        regulationPictogram = itemView.findViewById(R.id.cart_item_product_quality_picto)
         productOriginView = itemView.findViewById(R.id.cart_item_product_origin)
         volumeView = itemView.findViewById(R.id.cart_item_volume)
         productPriceView = itemView.findViewById(R.id.cart_item_product_price)
@@ -157,6 +160,14 @@ class CheckoutConflictViewHolder(inflater: LayoutInflater, parent: ViewGroup) :
                     loadUrl(it, ImageOption.placeholder(R.drawable.bg_product_placeholder), ImageOption.error(R.drawable.ic_product_no_visual))
                 }
             }
+
+            regulationPictogram?.apply {
+                item.cartItem.product.pictograms.firstOrNull { it.idCategory == Product.Pictogram.CategoryType.QUALITY.id }?.let {
+                    loadUrl(it.imageUrl)
+                    show()
+                } ?: go()
+            }
+
             isInvalidAdvantage = true
             availableProductsView?.show()
             unavailableProductsView?.hide()
@@ -185,15 +196,15 @@ class CheckoutConflictViewHolder(inflater: LayoutInflater, parent: ViewGroup) :
         volumeView?.apply {
             text = item.volume
             if (item.volume == null) {
-                hide()
+                go()
             } else {
                 show()
             }
         }
         productOriginView?.apply {
             item.productOrigin?.let {
+                text = it.toOriginFormat(this.context)
                 show()
-                text = it
             } ?: go()
         }
 

@@ -322,6 +322,9 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
     var isAvailable = cellModel.product.isAvailable
     var isProductInCart = ObservableBoolean(cellModel.quantity != 0)
     var quantityLabel: String = cellModel.quantityLabel
+    val regulationPictoUrl = cellModel.product.pictograms.firstOrNull { it.idCategory == Product.Pictogram.CategoryType.QUALITY.id }?.imageUrl
+            ?: ""
+    val regulationPictoVisibility = cellModel.product.pictograms.firstOrNull { it.idCategory == Product.Pictogram.CategoryType.QUALITY.id } != null
     val description: CharSequence = cellModel.description
     val price: CharSequence = cellModel.price
     val priceOrigin: CharSequence? = cellModel.priceOrigin

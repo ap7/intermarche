@@ -58,6 +58,14 @@
             app:layout_constraintTop_toTopOf="parent"
             tools:src="@drawable/ic_product_no_visual"/>
 
+        <!-- regulationPicto -->
+        <ImageView
+            android:id="@+id/cart_item_product_quality_picto"
+            style="@style/productCellQualityPictoStyle"
+            android:contentDescription="@null"
+            app:layout_constraintBottom_toTopOf="@id/cart_item_volume"
+            app:layout_constraintStart_toStartOf="@id/cart_item_image"/>
+
         <!-- Product origin -->
         <TextView
             android:id="@+id/cart_item_product_origin"

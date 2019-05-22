@@ -1116,8 +1116,8 @@
     <string name="product_details_producer">Produit par :</string>
     <string name="product_details_useful">Renseignements pratiques</string>
     <string name="product_details_origin_country">Pays d\'origine : %1$s</string>
-    <string name="product_details_origin_killed_at">Abattu en %1$s</string>
-    <string name="product_details_origin_raised_at">Élevé en %1$s</string>
+    <string name="product_details_origin_killed_at">\nAbattu en %1$s</string>
+    <string name="product_details_origin_raised_at">\nÉlevé en %1$s</string>
     <string name="product_details_benefits_header_title">DÉTAILS PROMOTION</string>
     <string name="product_details_header_title">DÉTAILS PRODUIT</string>
     <string name="product_nutrition_energy">Énergie</string>

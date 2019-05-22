@@ -66,7 +66,7 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : CardView(
         } else if (!model.store.eCommerceIsAvailable()) {
             online_course.text = resources.getString(R.string.store_locator_ecommerce_not_available)
             online_course.setDrawableLeft(R.drawable.ic_course_magasin)
-        } else {
+        }  else {
             online_course.visibility = View.GONE
         }
 

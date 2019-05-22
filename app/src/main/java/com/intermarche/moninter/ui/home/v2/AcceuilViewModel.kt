@@ -62,4 +62,17 @@ class AcceuilViewModel(private val shoppingCart: ShoppingCart,
                        private val userLocalStoreRepository: UserLocalStoreRepository) {
 
 
+    private val nextSlotsRetry = PublishSubject.create<Unit>()
+
+    fun observeShoppingCart() = observeShoppingCartForToolbar(storesManager, shoppingCart)
+
+    fun observeSearchAvailability() = observeSearchAvailability(storesManager)
+
+    fun observeStore(): Observable<StoreStatus> = storesManager.observeStoreStatus()
+
+    fun observeStoreNextTimeSlot(): Observable<Optional<NextTimeSlot>> {
+        return storeNextTimeSlotInteractor.execute(nextSlotsRetry)
+    }
+
+    fun requestAccountSync(): Completable = syncAccountInteractor.doSync()
 }

@@ -1,4 +1,5 @@
 package com.intermarche.moninter.ui.home.v2.customView
+
 import android.content.Context
 import android.graphics.Point
 import android.util.AttributeSet
@@ -129,23 +130,18 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
     private fun updateViews(updatePercentage: Float) {
         val inversePercentage = 1 - updatePercentage
 
-        if(inversePercentage > 0.72)
-        {
+        if (inversePercentage > 0.72) {
             showToolBarSearch(toolbarSearchContainer)
-        }
-        else
-        {
+        } else {
             hideToolBarSearch(toolbarSearchContainer)
         }
 
     }
 
-    fun hideToolBarSearch(toolbarSearchContainer: ConstraintLayout)
-    {
-        if(searchIsVisible)
-        {
+    fun hideToolBarSearch(toolbarSearchContainer: ConstraintLayout) {
+        if (searchIsVisible) {
 
-            val animate = TranslateAnimation(0f, screenWidth,   0f, 0f)
+            val animate = TranslateAnimation(0f, screenWidth, 0f, 0f)
             animate.duration = 500
             animate.fillAfter = true
             toolbarSearchContainer.startAnimation(animate)
@@ -157,11 +153,9 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
 
     }
 
-    fun showToolBarSearch(toolbarSearchContainer: ConstraintLayout)
-    {
-        if(!searchIsVisible)
-        {
-            val animate = TranslateAnimation(screenWidth,  0f, 0f, 0f)
+    fun showToolBarSearch(toolbarSearchContainer: ConstraintLayout) {
+        if (!searchIsVisible) {
+            val animate = TranslateAnimation(screenWidth, 0f, 0f, 0f)
             animate.duration = 500
             animate.fillAfter = true
             toolbarSearchContainer.startAnimation(animate)
@@ -173,22 +167,21 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
     }
 
 
-    fun changeNavigationIconWithAnimation(drawableID : Int)
-    {
+    fun changeNavigationIconWithAnimation(drawableID: Int) {
         val fadeOut = AnimationUtils.loadAnimation(context, R.anim.fade_out)
         fadeOut.duration = 500
-            icnNavigationToolbar.startAnimation(fadeOut)
+        icnNavigationToolbar.startAnimation(fadeOut)
 
         fadeOut.setAnimationListener(object : Animation.AnimationListener {
-                override fun onAnimationStart(animation: Animation) {}
-                override fun onAnimationEnd(animation: Animation) {
-                    icnNavigationToolbar.setBackgroundResource(drawableID)
-                    val fadeIn = AnimationUtils.loadAnimation(context, R.anim.fade_in)
-                    icnNavigationToolbar.startAnimation(fadeIn)
-                }
+            override fun onAnimationStart(animation: Animation) {}
+            override fun onAnimationEnd(animation: Animation) {
+                icnNavigationToolbar.setBackgroundResource(drawableID)
+                val fadeIn = AnimationUtils.loadAnimation(context, R.anim.fade_in)
+                icnNavigationToolbar.startAnimation(fadeIn)
+            }
 
-                override fun onAnimationRepeat(animation: Animation) {}
-            })
+            override fun onAnimationRepeat(animation: Animation) {}
+        })
 
     }
 

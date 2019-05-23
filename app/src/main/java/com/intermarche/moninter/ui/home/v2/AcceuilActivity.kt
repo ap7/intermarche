@@ -6,6 +6,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+import androidx.transition.TransitionManager
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.id
 import com.intermarche.moninter.data.analytics.TagManager
@@ -60,6 +61,7 @@ import com.intermarche.moninter.utils.intentFor
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.functions.BiFunction
+import kotlinx.android.synthetic.main.acceuil_activity.*
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -124,6 +126,7 @@ class AcceuilActivity : NavigableActivity(R.layout.acceuil_activity, Type.STORE,
 
         }
 
+        TransitionManager.beginDelayedTransition(cl_root_content)
         productUniversesViewModel.setHomeUniverse()
 
         var welcomeMsg = getString(R.string.bonjour_home_screen)

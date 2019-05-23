@@ -1,12 +1,15 @@
 package com.intermarche.moninter.ui.product.universes
 
+import android.annotation.SuppressLint
 import androidx.databinding.ObservableArrayList
+import androidx.databinding.ObservableBoolean
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.store.shop.Gallery
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.home.view.HomePromoGalleryItemViewModel
 import com.intermarche.moninter.ui.home.view.HomeUniverseItemViewModel
 import com.intermarche.moninter.ui.product.universes.view.UiCategory
@@ -26,6 +29,7 @@ open class ProductUniversesViewModel(private val getUniverses: GetUniversesUseCa
     val compositeSubscription = CompositeDisposable()
     val universesReload = BehaviorSubject.create<Boolean>()
     var listener: HomeCategoryListener? = null
+    var visibilityInHome = ObservableBoolean(false)
 
     fun observeCategories(): Observable<Pair<List<MixedDelegate.Item>, Boolean>> {
         return universesReload.switchMap { forceLoad ->
@@ -54,6 +58,9 @@ open class ProductUniversesViewModel(private val getUniverses: GetUniversesUseCa
                     homeUniverseItemViewModels.clear()
                 }
                 .first(Triple(null, emptyList(), false))
+                .doOnSubscribe {
+                    visibilityInHome.set(true)
+                }
                 .subscribe({ triple ->
                                triple.first?.let { gallery ->
                                    homeUniverseItemViewModels.add(HomePromoGalleryItemViewModel(gallery = gallery, listener = listener))
@@ -69,14 +76,18 @@ open class ProductUniversesViewModel(private val getUniverses: GetUniversesUseCa
                 )
     }
 
-        fun reloadUniverses(): Unit = universesReload.onNext(true)
+    fun reloadUniverses(): Unit = universesReload.onNext(true)
 
-        fun observeShoppingCart() = observeShoppingCartForToolbar(storesManager, shoppingCart)
+    fun observeShoppingCart() = observeShoppingCartForToolbar(storesManager, shoppingCart)
 
-        fun observeSearchAvailability() = observeSearchAvailability(storesManager)
+    fun observeSearchAvailability() = observeSearchAvailability(storesManager)
 
-        val homeUniverseItemViewModels = ObservableArrayList<AutobindedViewModel>()
+    val homeUniverseItemViewModels = ObservableArrayList<AutobindedViewModel>()
 
+    fun dropHomeUniverseSubscription (){
+        compositeSubscription.clear()
     }
+
+}
 
 

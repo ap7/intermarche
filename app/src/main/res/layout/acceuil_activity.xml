@@ -6,6 +6,8 @@
 
     <data>
 
+        <import type="android.view.View"/>
+
         <variable
             name="vouchersViewModel"
             type="com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel"/>
@@ -74,7 +76,6 @@
                         android:background="@color/white"
                         android:animateLayoutChanges="true"
                         android:gravity="center_vertical">
-
 
                         <!--Shopping Cart -->
                         <include
@@ -300,7 +301,8 @@
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
                         android:paddingBottom="@dimen/value_16dp"
-                        android:paddingTop="16dp">
+                        android:paddingTop="16dp"
+                        android:visibility="@{productUniversesViewModel.visibilityInHome ? View.VISIBLE: View.GONE}">
 
                         <TextView style="@style/AppTheme.TextAppearance.Title.H3"
                                   android:layout_width="match_parent"
@@ -328,7 +330,8 @@
                     <LinearLayout
                         android:layout_width="match_parent" android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/value_16dp"
-                        android:orientation="vertical">
+                        android:orientation="vertical"
+                        android:visibility="@{shopAnimationsViewModel.animations.isEmpty()?View.GONE:View.VISIBLE}">
 
                         <TextView style="@style/AppTheme.TextAppearance.Title.H3"
                                   android:layout_width="wrap_content"

@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import com.google.android.material.snackbar.Snackbar
+import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.BarCodeViewModeSearch
@@ -51,21 +52,23 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity() {
                 .flatMapSingle {
                     barCodeviewModel.getProductByEan(it)
                             .onErrorResumeNext {
-                                displaySnackbar(it.toCommonErrorStringRes(), duration = Snackbar.LENGTH_SHORT)
+                                displaySnackbar(it.toCommonErrorStringRes(specificMessageRes = R.string.product_scan_not_found), duration = Snackbar.LENGTH_SHORT)
                                 Single.just(Optional(null))
 
                             }
 
                 }
                 .observeOn(AndroidSchedulers.mainThread())
-                .subscribe {
-                    val productDetails = it.value
-                    if (productDetails != null) {
-                        goTo(ProductDetailsActivity.createIntent(this, productDetails = productDetails))
-                        finish()
-                    }
+                .subscribe({
+                               val productDetails = it.value
+                               if (productDetails != null) {
+                                   goTo(ProductDetailsActivity.createIntent(this, productDetails = productDetails))
+                                   finish()
+                               }
 
-                }
+                           }, {
+                               Timber.e(it.toString())
+                           })
 
     }
 

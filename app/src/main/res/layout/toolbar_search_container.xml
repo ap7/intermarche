@@ -22,7 +22,6 @@
 
         <ImageButton
             android:id="@id/toolbar_search"
-            visible="@{visible}"
             android:layout_width="@dimen/value_40dp"
             android:layout_height="@dimen/value_40dp"
             android:layout_gravity="center"

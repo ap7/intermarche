@@ -67,7 +67,7 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity() {
                                }
 
                            }, {
-
+                               Timber.e(it.toString())
                            })
 
     }

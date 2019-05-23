@@ -47,12 +47,9 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
         const val SWITCHED = 1
     }
 
-    constructor(context: Context) : this(context, null) {
-        init()
-    }
+    constructor(context: Context) : this(context, null) {}
 
     init {
-        init()
         val resources = resources
         collapsedImageSize = resources.getDimension(R.dimen.default_collapsed_image_size)
         expandedImageSize = resources.getDimension(R.dimen.default_expanded_image_size)
@@ -65,9 +62,6 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
         screenWidth = (size.x).toFloat()
     }
 
-    private fun init() {
-
-    }
 
     private fun findParentAppBarLayout(): AppBarLayout {
         val parent = this.parent

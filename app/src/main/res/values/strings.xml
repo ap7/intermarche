@@ -1330,11 +1330,9 @@
     <string name="txt_label_commandes_home">Toutes vos courses commencent ici</string>
 
 
-    <string name="home_text_test">Votre compte est bien activé.\n\nProfitez de votre application Intermarché en vous connectant avec vos identifiants tout juste créés.\n
-    Votre compte est bien activé.\n\nProfitez de votre application Intermarché en vous connectant avec vos identifiants tout juste créés.\n
-    Votre compte est bien activé.\n\nProfitez de votre application Intermarché en vous connectant avec vos identifiants tout juste créés.\n
-    Votre compte est bien activé.\n\nProfitez de votre application Intermarché en vous connectant avec vos identifiants tout juste créés.\n
-    Votre compte est bien activé.\n\nProfitez de votre application Intermarché en vous connectant avec vos identifiants tout juste créés.\n</string>
+
+    <string name="bonjour_home_screen">Bonjour</string>
+    <string name="bonsoir_home_screen">Bonsoir</string>
     <string name="shop_animation_title">Les 50 ans d’Intermarché</string>
 
 </resources>

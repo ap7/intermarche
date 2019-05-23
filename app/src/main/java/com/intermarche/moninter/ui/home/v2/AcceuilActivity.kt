@@ -123,7 +123,12 @@ class AcceuilActivity : NavigableActivity(R.layout.acceuil_activity, Type.STORE,
             }
 
         }
+
         productUniversesViewModel.setHomeUniverse()
+
+        var welcomeMsg = getString(R.string.bonjour_home_screen)
+        viewModel.userFirstName?.let { welcomeMsg = welcomeMsg + " " + viewModel.userFirstName }
+        binding.txtUserName.text = welcomeMsg
 
     }
 

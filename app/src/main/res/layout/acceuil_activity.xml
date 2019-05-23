@@ -235,7 +235,7 @@
                     <androidx.cardview.widget.CardView
                         style="@style/AppTheme.CardView"
                         android:layout_width="match_parent"
-                        android:layout_height="@dimen/value_104dp"
+                        android:layout_height="wrap_content"
                         android:layout_marginBottom="@dimen/value_4dp"
                         android:layout_marginEnd="@dimen/value_8dp"
                         android:layout_marginStart="@dimen/value_8dp"

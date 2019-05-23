@@ -1,38 +1,52 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-              xmlns:app="http://schemas.android.com/apk/res-auto"
-              xmlns:tools="http://schemas.android.com/tools"
-              android:layout_width="@dimen/value_168dp"
-              android:layout_height="wrap_content"
-              android:gravity="center_horizontal"
-              android:orientation="vertical"
-              android:paddingEnd="@dimen/value_8dp"
-              android:paddingStart="@dimen/value_8dp">
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="@dimen/value_168dp"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="@dimen/value_4dp"
+    android:layout_marginStart="@dimen/value_4dp"
+    app:cardBackgroundColor="@color/white"
+    app:cardCornerRadius="@dimen/value_4dp"
+    app:cardElevation="@dimen/value_2dp"
+    app:cardUseCompatPadding="true"
+    app:contentPaddingBottom="@dimen/value_8dp">
 
-    <ImageView android:id="@+id/home_prospectuses_item_thumbnail"
-               android:layout_width="match_parent"
-               android:layout_height="@dimen/value_128dp"
-               android:contentDescription="@null"/>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
 
-    <TextView android:id="@+id/home_prospectuses_item_validity"
-              android:layout_width="wrap_content"
-              android:layout_height="wrap_content"
-              android:layout_marginTop="@dimen/value_12dp"
-              android:maxLines="1"
-              android:textColor="@color/grey_shade"
-              android:textSize="11sp"
-              tools:text="Du 30/09 au 06/04/2018"/>
+        <ImageView android:id="@+id/home_prospectuses_item_thumbnail"
+                   android:layout_width="match_parent"
+                   android:layout_height="@dimen/value_128dp"
+                    android:adjustViewBounds="true"
+                   android:contentDescription="@null"/>
 
-    <TextView android:id="@+id/home_prospectuses_item_name"
-              android:layout_width="match_parent"
-              android:layout_height="40dp"
-              android:layout_marginTop="@dimen/value_4dp"
-              android:gravity="center_horizontal"
-              android:textColor="@color/text_strong_shade"
-              app:autoSizeTextType="uniform"
-              app:autoSizeMaxTextSize="13sp"
-              app:autoSizeMinTextSize="10sp"
-              android:maxLines="2"
-              android:ellipsize="end"
-              tools:text="Les 4 semaines les moins chères de France"/>
-</LinearLayout>
+        <TextView android:id="@+id/home_prospectuses_item_validity"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:layout_marginTop="@dimen/value_12dp"
+                  android:maxLines="1"
+                  android:textColor="@color/grey_shade"
+                  android:textSize="11sp"
+                  tools:text="Du 30/09 au 06/04/2018"/>
+
+        <TextView android:id="@+id/home_prospectuses_item_name"
+                  android:layout_width="match_parent"
+                  android:layout_height="40dp"
+                  android:layout_marginEnd="@dimen/value_4dp"
+                  android:layout_marginStart="@dimen/value_4dp"
+                  android:layout_marginTop="@dimen/value_4dp"
+                  android:ellipsize="end"
+                  android:gravity="center_horizontal"
+                  android:maxLines="2"
+                  android:textColor="@color/text_strong_shade"
+                  app:autoSizeMaxTextSize="13sp"
+                  app:autoSizeMinTextSize="10sp"
+                  app:autoSizeTextType="uniform"
+                  tools:text="Les 4 semaines les moins chères de France"/>
+    </LinearLayout>
+</androidx.cardview.widget.CardView>

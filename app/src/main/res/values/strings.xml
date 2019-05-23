@@ -283,7 +283,8 @@
     <string name="home_prospectus_error">Nous sommes désolés, les prospectus n\'ont pas pu être affichés.</string>
     <string name="home_prospectus_error_retry">@string/retry</string>
     <string name="home_prospectus_list_item_validity">Du %1$s au %2$s</string>
-    <string name="home_prospectus_title">Prospectus</string>
+    <string name="home_prospectus_title">Les prospectus de votre magasin</string>
+    <string name="home_univers_title">Nos rayons</string>
     <string name="home_store_selected_not_found">Aucun magasin n\'est sélectionné</string>
     <string name="home_store_menu_change">Changer de magasin</string>
     <string name="home_store_menu_time_slots">Voir les créneaux</string>
@@ -1030,7 +1031,7 @@
     <string name="benefit_prospectus_text_right"><![CDATA[<font color="#000000">EN<br/>PROSPECTUS</font>]]></string>
     <string name="benefit_prospectus_description">"Offre valable jusqu'au %s."</string>
 
-    <string name="home_shop_title">Offres du moment</string>
+    <string name="home_shop_title">En ce moment</string>
     <string name="home_shop_promotions">Toutes nos promos</string>
 
     <string name="shop_no_product">Il n\'y a pas de produits correspondant à cette opération commerciale dans ce magasin</string>
@@ -1334,5 +1335,6 @@
     Votre compte est bien activé.\n\nProfitez de votre application Intermarché en vous connectant avec vos identifiants tout juste créés.\n
     Votre compte est bien activé.\n\nProfitez de votre application Intermarché en vous connectant avec vos identifiants tout juste créés.\n
     Votre compte est bien activé.\n\nProfitez de votre application Intermarché en vous connectant avec vos identifiants tout juste créés.\n</string>
+    <string name="shop_animation_title">Les 50 ans d’Intermarché</string>
 
 </resources>

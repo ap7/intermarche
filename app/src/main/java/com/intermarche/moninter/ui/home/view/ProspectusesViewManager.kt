@@ -4,6 +4,8 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
+import com.bumptech.glide.Glide
+import com.bumptech.glide.request.RequestOptions
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.home.UiHomeProspectus
 import com.intermarche.moninter.ui.shared.views.loadUrl
@@ -87,6 +89,9 @@ private class ProspectusViewManager(val view: View,
     private val nameView by view.bindView<TextView>(R.id.home_prospectuses_item_name)
 
     fun initialize(position: Int) {
+        thumbnailView.post {
+            Glide.with(thumbnailView.context).load(uiHomeProspectus.thumbnailUrl).apply(RequestOptions().override(thumbnailView.width, thumbnailView.height)).into(thumbnailView)
+        }
         thumbnailView.apply {
             loadUrl(uiHomeProspectus.thumbnailUrl).let { cancel -> onDetached { cancel() } }
         }

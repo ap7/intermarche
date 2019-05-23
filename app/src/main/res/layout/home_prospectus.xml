@@ -3,34 +3,36 @@
               xmlns:app="http://schemas.android.com/apk/res-auto"
               xmlns:tools="http://schemas.android.com/tools"
               android:layout_width="match_parent"
-              android:layout_height="@dimen/value_304dp"
+              android:layout_height="wrap_content"
               android:background="?selectableItemBackground"
               android:gravity="top|center_horizontal"
               android:orientation="vertical"
-              android:paddingBottom="@dimen/value_24dp"
-              android:paddingEnd="@dimen/value_16dp"
-              android:paddingStart="@dimen/value_16dp"
-              android:paddingTop="@dimen/value_24dp"
-              tools:context=".ui.home.view.HomeActivity">
+              android:paddingBottom="@dimen/value_16dp"
+              android:paddingTop="@dimen/value_16dp"
+              tools:context=".ui.home.v2.AcceuilActivity">
 
     <!-- Title -->
     <TextView style="@style/AppTheme.TextAppearance.Title.H3"
               android:layout_width="match_parent"
               android:layout_height="wrap_content"
               android:gravity="start"
+              android:paddingEnd="@dimen/value_8dp"
+              android:paddingStart="@dimen/value_8dp"
               android:text="@string/home_prospectus_title"/>
 
     <!-- Prospectus List -->
     <HorizontalScrollView android:id="@+id/home_prospectuses_list_container"
                           android:layout_width="match_parent"
                           android:layout_height="wrap_content"
-                          android:layout_marginTop="@dimen/value_32dp"
+                          android:layout_marginTop="@dimen/value_8dp"
+                          android:scrollbars="none"
                           android:visibility="gone"
                           tools:visibility="visible">
 
         <LinearLayout android:id="@+id/home_prospectuses_list"
                       android:layout_width="wrap_content"
                       android:layout_height="wrap_content"
+                      android:clipToPadding="false"
                       android:orientation="horizontal"/>
     </HorizontalScrollView>
 
@@ -38,7 +40,7 @@
     <ImageView android:id="@+id/home_prospectuses_empty_image"
                android:layout_width="wrap_content"
                android:layout_height="wrap_content"
-               android:layout_marginTop="@dimen/value_56dp"
+               android:layout_marginTop="@dimen/value_16dp"
                android:contentDescription="@null"
                android:visibility="gone"
                app:srcCompat="@drawable/img_prospectus_empty"/>
@@ -56,7 +58,7 @@
     <ImageView android:id="@+id/home_prospectuses_error_image"
                android:layout_width="@dimen/value_40dp"
                android:layout_height="@dimen/value_40dp"
-               android:layout_marginTop="@dimen/value_56dp"
+               android:layout_marginTop="@dimen/value_16dp"
                android:contentDescription="@null"
                android:visibility="gone"
                app:srcCompat="@drawable/ic_retry"/>
@@ -87,7 +89,7 @@
                  android:layout_width="wrap_content"
                  android:layout_height="wrap_content"
                  android:layout_gravity="center"
-                 android:layout_marginTop="@dimen/value_96dp"
+                 android:layout_marginTop="@dimen/value_16dp"
                  android:indeterminate="true"
                  android:visibility="gone"/>
 </LinearLayout>

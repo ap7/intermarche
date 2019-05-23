@@ -86,7 +86,7 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
 
         var toolbarLayout = toolbar.findViewById<LinearLayout>(R.id.toolbarLayout)
         toolbarSearchContainer = toolbarLayout.findViewById(R.id.toolbarSearchContainer)
-        toolbarSearchContainer.visibility = View.GONE
+        toolbarSearchContainer.visibility = View.INVISIBLE
 
     }
 
@@ -154,7 +154,7 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
             animate.duration = 500
             animate.fillAfter = true
             toolbarSearchContainer.startAnimation(animate)
-            toolbarSearchContainer.visibility = View.GONE
+            toolbarSearchContainer.visibility = View.INVISIBLE
             searchIsVisible = false
         }
 

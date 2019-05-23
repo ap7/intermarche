@@ -4,15 +4,18 @@ import android.view.View
 import androidx.databinding.BaseObservable
 import androidx.databinding.Bindable
 import androidx.databinding.ObservableArrayList
+import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.Lifecycle.Event.ON_CREATE
 import androidx.lifecycle.Lifecycle.Event.ON_DESTROY
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.OnLifecycleEvent
 import com.intermarche.moninter.BR
+import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
 import com.intermarche.moninter.domain.store.shop.HomeGalleries
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ui.home.view.HomeGalleryViewModel.Listener
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.bindable
 import io.reactivex.disposables.CompositeDisposable
@@ -24,6 +27,7 @@ class HomeGalleryViewModel(
 ) : BaseObservable(), LifecycleObserver {
 
     var listener: Listener? = null
+    val error = ObservableBoolean(false)
 
     interface Listener {
         fun onGallerySelected(galleryTitle: String)
@@ -38,8 +42,9 @@ class HomeGalleryViewModel(
         disposables += interactor.execute(true)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .doOnSubscribe { loading = true }
-                .doOnNext { loading = false }
+                .doOnSubscribe {
+                    homeGalleryList.clear()
+                }
                 .subscribe(::onSuccess, ::onError)
 
     }
@@ -50,24 +55,14 @@ class HomeGalleryViewModel(
     }
 
     fun onError(t: Throwable) {
-        error = true
+        error.set(true)
         Timber.e(t)
     }
 
     fun onSuccess(galleries: HomeGalleries) {
-        // this.galleries = galleries
-        //Set Promo
-        galleries?.promoGallery?.let {
-            promoTitle = it.title
-            promoImage = it.imageUrl
-            displayPromoGallery = true
-        } ?: let {
-            displayPromoGallery = false
-        }
 
         //Set list Home
-        homeGalleryList.clear()
-        galleries?.homeGallery?.let {
+         galleries?.homeGallery?.let {
             displayHomeGallery = true
             homeGalleryList.addAll(it.shops.map {
                 HomeGalleryItemViewModel(gallery = it, onItemClick = ::onShopSelected)
@@ -76,44 +71,9 @@ class HomeGalleryViewModel(
             displayHomeGallery = false
         }
 
-        error = !displayHomeGallery && !displayPromoGallery
         notifyChange()
     }
 
-    /* *****************************************************
-     * All
-     * *****************************************************/
-    @get:Bindable
-    var loading: Boolean by bindable(false, BR.loading)
-        private set
-
-    @get:Bindable
-    var error: Boolean? by bindable(false, BR.error)
-        private set
-
-    /* *****************************************************
-     * PROMO Gallery
-     * *****************************************************/
-    @get:Bindable
-    var promoImage: String  by bindable("", BR.promoImage)
-        private set
-
-    @get:Bindable
-    var displayPromoGallery: Boolean by bindable(false, BR.displayPromoGallery)
-        private set
-
-    @get:Bindable
-    var promoTitle: String by bindable("", BR.promoTitle)
-
-
-    fun onPromoClick(v: View) {
-        listener?.onGallerySelected(promoTitle)
-    }
-
-
-    /* *****************************************************
-     * HomeGallery
-     * *****************************************************/
 
     val homeGalleryList = ObservableArrayList<AutobindedViewModel>()
 
@@ -124,4 +84,13 @@ class HomeGalleryViewModel(
     @get:Bindable
     var displayHomeGallery: Boolean by bindable(false, BR.displayHomeGallery)
         private set
+}
+
+class HomeShopGalleriesViewModel(val promoTitle: String, val promoImage: String, val listener: Listener?) : AutobindedViewModel {
+    override val layout = R.layout.home_shop_galleries_item
+    override val variable = BR.model
+    fun onPromoClick(v: View) {
+        listener?.onGallerySelected(promoTitle)
+    }
+
 }

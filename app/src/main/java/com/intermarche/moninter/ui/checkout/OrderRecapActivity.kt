@@ -14,7 +14,6 @@ import com.intermarche.moninter.databinding.OrderRecapActivityBinding
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.home.v2.AcceuilActivity
-import com.intermarche.moninter.ui.home.view.HomeActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.addEventToCalendar
@@ -151,7 +150,7 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity, f
         viewModel.tearDown()
         injector.releaseCheckoutComponent()
         tagManager.closeOrderSummary()
-        //goTo(HomeActivity.createIntent(this).apply { addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP) })
+        //goTo(AcceuilActivity.createIntent(this).apply { addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP) })
         goTo(AcceuilActivity.createIntent(this).apply { addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP) })
     }
 }

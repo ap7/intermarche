@@ -6,7 +6,6 @@ import android.os.Bundle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.ui.home.v2.AcceuilActivity
-import com.intermarche.moninter.ui.home.view.HomeActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -34,7 +33,7 @@ class SignUpSuccessActivity : SignUpSuccessBaseActivity(signUpMessageRes = R.str
     }
 
     override val onAction = {
-//        goTo(HomeActivity.createIntent(this).apply {
+//        goTo(AcceuilActivity.createIntent(this).apply {
 //            addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
 //        })
         goTo(AcceuilActivity.createIntent(this).apply {

@@ -22,7 +22,6 @@ import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.feedback.FeedbackActivity
 import com.intermarche.moninter.ui.home.v2.AcceuilActivity
-import com.intermarche.moninter.ui.home.view.HomeActivity
 import com.intermarche.moninter.ui.prospectus.view.ProspectusActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
@@ -84,7 +83,7 @@ class UriToIntentMapper(private val activity: Activity,
     private fun observeDestinationIntent(uri: Uri): Single<Intent> {
         return Single.create { emitter ->
             when {
-                //uri.encodedPath.startsWith(HOME_PATH, ignoreCase = true) -> emitter.onSuccess(HomeActivity.createIntent(activity))
+                //uri.encodedPath.startsWith(HOME_PATH, ignoreCase = true) -> emitter.onSuccess(AcceuilActivity.createIntent(activity))
                 uri.encodedPath.startsWith(HOME_PATH, ignoreCase = true) -> emitter.onSuccess(AcceuilActivity.createIntent(activity))
                 uri.encodedPath.startsWith(STORE_LOCATOR_PATH, ignoreCase = true) -> emitter.onSuccess(StoreLocatorActivity.createIntent(activity))
                 uri.encodedPath.startsWith(FEEDBACK_PATH, ignoreCase = true) -> emitter.onSuccess(FeedbackActivity.createIntent(activity))

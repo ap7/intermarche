@@ -14,7 +14,6 @@ import com.intermarche.moninter.ui.account.activation.Step.ErrorCase
 import com.intermarche.moninter.ui.account.activation.Step.FirstStep
 import com.intermarche.moninter.ui.account.activation.Step.SecondStep
 import com.intermarche.moninter.ui.home.v2.AcceuilActivity
-import com.intermarche.moninter.ui.home.view.HomeActivity
 import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.displaySnackbar
@@ -128,7 +127,7 @@ class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity)
 
     private fun handleBack() {
         if (isTaskRoot) {
-            //goTo(HomeActivity.createIntent(this))
+            //goTo(AcceuilActivity.createIntent(this))
             goTo(AcceuilActivity.createIntent(this))
             finish()
         } else {

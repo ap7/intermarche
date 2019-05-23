@@ -19,7 +19,7 @@ class HomeShopAnimationsViewModel(shopAnimations: List<ShopAnimation>,
                                         layout = layout)
     }
 
-    val orientation = if (shopAnimations.size >= 2) LinearLayout.HORIZONTAL else LinearLayout.VERTICAL
+    val orientation = LinearLayout.HORIZONTAL
 
     /* *****************************************************
      * Listener

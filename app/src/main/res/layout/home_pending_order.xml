@@ -9,7 +9,7 @@
     android:background="?selectableItemBackground"
     android:orientation="vertical"
     android:visibility="gone"
-    tools:context=".ui.home.view.HomeActivity"
+    tools:context=".ui.home.v2.AcceuilActivity"
     tools:showIn="@layout/home_activity"
     tools:visibility="visible">
 

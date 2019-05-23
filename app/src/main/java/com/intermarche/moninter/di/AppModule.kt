@@ -587,7 +587,7 @@ class AppModule(private val application: Application) {
     @Provides
     @Singleton
     fun provideProductSearchAutocompleteViewModelFactory(productSearchRepository: ProductSearchRepository, storesManager: UserStoresManager, lastSearchQueriesRepository: UserLastSearchQueriesRepository, onlinePreferences: OnlinePreferences): ProductSearchAutocompleteViewModelFactory {
-        return ProductSearchAutocompleteViewModelFactory(productSearchRepository, storesManager, lastSearchQueriesRepository,onlinePreferences)
+        return ProductSearchAutocompleteViewModelFactory(productSearchRepository, storesManager, lastSearchQueriesRepository, onlinePreferences)
     }
 
     @Provides
@@ -665,33 +665,33 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideAcceuilViewModel(shoppingCart: ShoppingCart,
-                             userProfile: UserProfile,
-                             storesManager: UserStoresManager,
-                             prospectusRepository: ProspectusRepository,
-                             shopAnimations: ShopAnimationsRepository,
-                             ordersPlacedRepository: OrdersPlacedRepository,
-                             loyaltyRepository: LoyaltyRepository,
-                             storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
-                             getHomeGalleriesInteractor: GetHomeGalleriesInteractor,
-                             getUserVouchersInteractor: GetUserVouchersInteractor,
-                             userSession: UserSession,
-                             syncAccountInteractor: SyncAccountInteractor,
-                             androidResources: AndroidResources,
-                             userLocalStoreRepo: UserLocalStoreRepository): AcceuilViewModel {
+                                userProfile: UserProfile,
+                                storesManager: UserStoresManager,
+                                prospectusRepository: ProspectusRepository,
+                                shopAnimations: ShopAnimationsRepository,
+                                ordersPlacedRepository: OrdersPlacedRepository,
+                                loyaltyRepository: LoyaltyRepository,
+                                storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
+                                getHomeGalleriesInteractor: GetHomeGalleriesInteractor,
+                                getUserVouchersInteractor: GetUserVouchersInteractor,
+                                userSession: UserSession,
+                                syncAccountInteractor: SyncAccountInteractor,
+                                androidResources: AndroidResources,
+                                userLocalStoreRepo: UserLocalStoreRepository): AcceuilViewModel {
         return AcceuilViewModel(shoppingCart = shoppingCart,
-                             userProfile = userProfile,
-                             storesManager = storesManager,
-                             prospectusRepository = prospectusRepository,
-                             shopAnimationsRepository = shopAnimations,
-                             orderPlacedRepository = ordersPlacedRepository,
-                             loyaltyRepository = loyaltyRepository,
-                             storeNextTimeSlotInteractor = storeNextTimeSlotInteractor,
-                             getHomeGalleriesInteractor = getHomeGalleriesInteractor,
-                             userSession = userSession,
-                             getUserVoucherInteractor = getUserVouchersInteractor,
-                             syncAccountInteractor = syncAccountInteractor,
-                             androidResources = androidResources,
-                             userLocalStoreRepository = userLocalStoreRepo)
+                                userProfile = userProfile,
+                                storesManager = storesManager,
+                                prospectusRepository = prospectusRepository,
+                                shopAnimationsRepository = shopAnimations,
+                                orderPlacedRepository = ordersPlacedRepository,
+                                loyaltyRepository = loyaltyRepository,
+                                storeNextTimeSlotInteractor = storeNextTimeSlotInteractor,
+                                getHomeGalleriesInteractor = getHomeGalleriesInteractor,
+                                userSession = userSession,
+                                getUserVoucherInteractor = getUserVouchersInteractor,
+                                syncAccountInteractor = syncAccountInteractor,
+                                androidResources = androidResources,
+                                userLocalStoreRepository = userLocalStoreRepo)
     }
 
 

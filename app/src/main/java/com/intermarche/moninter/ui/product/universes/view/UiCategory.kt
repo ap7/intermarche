@@ -10,7 +10,7 @@ data class UiCategory(val category: ProductCategory) : MixedDelegate.Item {
     override val viewType = R.id.type_universe_regular
 }
 
-private val ProductCategory.localImageResId: Int?
+val ProductCategory.localImageResId: Int?
     get() = when (id) {
         3516 -> R.drawable.bg_universe_bio
         288 -> R.drawable.bg_universe_baby

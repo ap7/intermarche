@@ -16,7 +16,6 @@ import com.intermarche.moninter.core.decoratePriceBeforeDiscount
 import com.intermarche.moninter.core.getQuantityLabel
 import com.intermarche.moninter.core.toPricePerUnitLabel
 import com.intermarche.moninter.core.toVolumeLabel
-import com.intermarche.moninter.data.network.product.PICTOGRAM_CATEGORY_QUALITY
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.Pictogram
@@ -50,12 +49,13 @@ class ProductDetailsViewModelFactory(private val storesManager: UserStoresManage
 
 class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                               override val shoppingCart: ShoppingCart,
-                              private val productDetailsInteractor: GetProductDetailsInteractor,
+                              productDetailsInteractor: GetProductDetailsInteractor,
                               private val product: Product,
-                              private val productDetails: ProductDetails?) : QuantityPickerViewModel(shoppingCart), LifecycleObserver {
+                              productDetails: ProductDetails?) : QuantityPickerViewModel(shoppingCart), LifecycleObserver {
 
     companion object {
         const val ECOPART_TEXT = "Dont %s€ d'éco-part.(DEEE)"
+        const val NUMBER_OF_PICTOGRAM_TO_SHOW = 6
     }
 
     /* ****************************************
@@ -148,6 +148,11 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val nutritionGroupLabel = ObservableField<String>()
     val productDetailsInfoVisibility = ObservableBoolean(false)
     val ecoTaxPrice = ObservableField<String>()
+    //Brand Section
+    val brandImageUrl = ObservableField<String>()
+    val brandImageVisibility = ObservableBoolean(false)
+    //Picto Section
+    val layoutWeightSum = ObservableField<Float>()
 
 
     /* ****************************************
@@ -189,16 +194,36 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     }
 
     private fun setDetails(productDetails: ProductDetails) {
+        productDetails.productBrandImage?.let {
+            brandImageVisibility.set(true)
+            brandImageUrl.set(it)
+        }
         productDetails.ecoparticipationDeee?.let { ecoTaxPrice.set(ECOPART_TEXT.format(it)) }
         productDetailsInfoVisibility.set(productDetails.informations != null || productDetails.nutrition != null || productDetails.nutriscore != null)
         nutritionGroupLabel.set(productDetails.nutrition?.label)
         productNutriscore.set(ProductNutriscoreViewModel(productDetails.nutriscore, productDetails.nutrition))
         productInfo.set(productDetails.informations?.let { ProductInfoViewModel(it, productDetails.origin) })
         nutritionFacts.set(productDetails.nutrition?.let { ProductNutritionFactsViewModel(it) })
-        product.pictograms.filter { it.idCategory == PICTOGRAM_CATEGORY_QUALITY }.map {
-            qualityPictogramItemViewModel.add(QualityPictogramItemViewModel(picto = it))
+        showPictograms()
+    }
+
+    private fun showPictograms() {
+        val pictoList = product.pictograms.take(NUMBER_OF_PICTOGRAM_TO_SHOW)
+        val weight = calculateWeightForPictos(pictoList)
+        pictoList.map {
+            qualityPictogramItemViewModel.add(QualityPictogramItemViewModel(picto = it, layoutWeight = weight))
         }
         visibilityPictos.set(qualityPictogramItemViewModel.size > 0)
+    }
+
+    private fun calculateWeightForPictos(pictoList: List<Pictogram>): Float {
+        val listSize = pictoList.size
+        return if (listSize >= 4) {
+            1F
+        } else {
+            layoutWeightSum.set(1.0F)
+            0.25F
+        }
     }
 
     @OnLifecycleEvent(ON_PAUSE)
@@ -207,7 +232,8 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
 }
 
-class QualityPictogramItemViewModel(picto: Pictogram, override val layout: Int = R.layout.quality_picto_item, override val variable: Int = BR.model) : AutobindedViewModel {
+class QualityPictogramItemViewModel(layoutWeight: Float, picto: Pictogram, override val layout: Int = R.layout.quality_picto_item, override val variable: Int = BR.model) : AutobindedViewModel {
     val imageUrl = picto.imageUrl
+    val pictogramWeightValue = layoutWeight
 }
 

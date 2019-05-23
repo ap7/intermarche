@@ -43,7 +43,8 @@ data class ProductDetailsJson(
 
 data class ProductCategoriesJson(@SerializedName("global") val global: ProductGlobalJson?)
 
-data class ProductGlobalJson(@SerializedName("ecoparticipationDeee") val ecoparticipationDeee: Double?)
+data class ProductGlobalJson(@SerializedName("ecoparticipationDeee") val ecoparticipationDeee: Double?,
+                             @SerializedName("imageMarque") val imageMarque: String?)
 
 data class ProductDetailsExtensionJson(@SerializedName("informations") val informations: ProductInformationsJson?,
                                        @SerializedName("nutrition") val nutrition: ProductNutritionJson?,

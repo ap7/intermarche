@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.utils.databinding
 import android.graphics.drawable.Drawable
 import android.view.View
 import android.view.View.OnLayoutChangeListener
+import android.widget.LinearLayout
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
 import androidx.core.content.res.ResourcesCompat
@@ -41,6 +42,15 @@ fun setBackgroundColor(view: View, @ColorRes color: Int?, @DrawableRes drawableR
         color == null && drawableRes == null -> view.background = null
         drawableRes != null -> view.setBackgroundResource(drawableRes)
         color != null -> view.setBackgroundColor(ResourcesCompat.getColor(view.resources, color, null))
+    }
+}
+
+@BindingAdapter("viewLayoutWeight")
+fun setLayoutWeight(view: View, weight: Float) {
+    val layoutParams = view.layoutParams as? LinearLayout.LayoutParams
+    layoutParams?.let {
+        it.weight = weight
+        view.layoutParams = it
     }
 }
 

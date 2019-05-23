@@ -37,6 +37,15 @@ fun setLinearLayoutWidth(linearLayout: LinearLayout, @LayoutRes width: Int) {
     }
 }
 
+@BindingAdapter("layoutWeightSum")
+fun setWeightSum(linearLayout: LinearLayout, sum: Float?) {
+    sum?.let {
+        linearLayout.apply {
+            weightSum = sum
+        }
+    }
+}
+
 /**
  * Autobind a list of views inside a LinearLayout.
  */

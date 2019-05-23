@@ -44,7 +44,8 @@ class Data {
                 informations = ProductInformations("ProductInformations", "", emptyList()),
                 nutrition = ProductNutrition(label = "ProductNutrition", pictoUrl = "", sections = emptyList()),
                 origin = null,
-                ecoparticipationDeee = 3.9
+                ecoparticipationDeee = 3.9,
+                productBrandImage = "brandImageUrl"
         )
 
         val itemsWithCumbersome = listOf(ShoppingCart.Item(product = product.copy(ean13 = "1", isCumbersome = false), quantityIncrementCount = 3, acceptsSubstitution = product.isSubstitutable, isSynced = true),

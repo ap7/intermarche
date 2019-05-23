@@ -13,6 +13,9 @@ import com.google.android.material.appbar.AppBarLayout
 import com.intermarche.moninter.R
 import android.view.animation.TranslateAnimation
 import android.view.WindowManager
+import android.view.animation.Animation
+import android.view.animation.AnimationUtils
+import android.widget.RelativeLayout
 
 
 class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(context, attrs), AppBarLayout.OnOffsetChangedListener {
@@ -26,6 +29,7 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
     private var valuesCalculatedAlready = false
     private lateinit var toolbar: Toolbar
     private lateinit var toolbarSearchContainer: ConstraintLayout
+    private lateinit var icnNavigationToolbar: ImageView
     private var searchIsVisible = false
 
     private lateinit var appBarLayout: AppBarLayout
@@ -84,9 +88,13 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
         appBarLayout = findParentAppBarLayout()
         toolbar = findSiblingToolbar()
 
-        var toolbarLayout = toolbar.findViewById<LinearLayout>(R.id.toolbarLayout)
+        var toolbarLayout = toolbar.findViewById<RelativeLayout>(R.id.toolbarLayout)
         toolbarSearchContainer = toolbarLayout.findViewById(R.id.toolbarSearchContainer)
         toolbarSearchContainer.visibility = View.INVISIBLE
+
+        icnNavigationToolbar = toolbar.findViewById(R.id.icnNavigationToolbar)
+        icnNavigationToolbar.setBackgroundResource(R.drawable.ic_logo_intermarche)
+
 
     }
 
@@ -127,20 +135,12 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
     private fun updateViews(updatePercentage: Float) {
         val inversePercentage = 1 - updatePercentage
 
-        System.out.println("CollapsedADA_inversePercentage : " + inversePercentage)
-        System.out.println("CollapsedADA_updatePercentage : " + updatePercentage)
-
         if(inversePercentage > 0.72)
         {
-            System.out.println("ADA_Open")
-            toolbar.setNavigationIcon(R.drawable.ic_logo_intermarche)
             showToolBarSearch(toolbarSearchContainer)
-
         }
         else
         {
-            System.out.println("ADA_Close")
-            toolbar.setNavigationIcon(R.drawable.ic_logo_intermarche_signle_ligne)
             hideToolBarSearch(toolbarSearchContainer)
         }
 
@@ -150,11 +150,14 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
     {
         if(searchIsVisible)
         {
+
             val animate = TranslateAnimation(0f, screenWidth,   0f, 0f)
             animate.duration = 500
             animate.fillAfter = true
             toolbarSearchContainer.startAnimation(animate)
             toolbarSearchContainer.visibility = View.INVISIBLE
+            changeNavigationIconWithAnimation(R.drawable.ic_logo_intermarche_signle_ligne)
+
             searchIsVisible = false
         }
 
@@ -169,10 +172,31 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
             animate.fillAfter = true
             toolbarSearchContainer.startAnimation(animate)
             toolbarSearchContainer.visibility = View.VISIBLE
+            changeNavigationIconWithAnimation(R.drawable.ic_logo_intermarche)
             searchIsVisible = true
 
         }
+    }
+
+
+    fun changeNavigationIconWithAnimation(drawableID : Int)
+    {
+        val fadeOut = AnimationUtils.loadAnimation(context, R.anim.fade_out)
+        fadeOut.duration = 500
+            icnNavigationToolbar.startAnimation(fadeOut)
+
+        fadeOut.setAnimationListener(object : Animation.AnimationListener {
+                override fun onAnimationStart(animation: Animation) {}
+                override fun onAnimationEnd(animation: Animation) {
+                    icnNavigationToolbar.setBackgroundResource(drawableID)
+                    val fadeIn = AnimationUtils.loadAnimation(context, R.anim.fade_in)
+                    icnNavigationToolbar.startAnimation(fadeIn)
+                }
+
+                override fun onAnimationRepeat(animation: Animation) {}
+            })
 
     }
+
 
 }

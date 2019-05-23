@@ -1,42 +1,39 @@
 package com.intermarche.moninter.ui.home.v2.customView
-import android.animation.ValueAnimator
 import android.content.Context
-import android.opengl.Visibility
+import android.graphics.Point
 import android.util.AttributeSet
 import android.view.View
 import android.view.ViewGroup
-import android.view.animation.LinearInterpolator
 import android.widget.FrameLayout
 import android.widget.ImageView
-import androidx.appcompat.widget.AppCompatTextView
+import android.widget.LinearLayout
 import androidx.appcompat.widget.Toolbar
+import androidx.constraintlayout.widget.ConstraintLayout
 import com.google.android.material.appbar.AppBarLayout
-import com.google.android.material.appbar.CollapsingToolbarLayout
 import com.intermarche.moninter.R
+import android.view.animation.TranslateAnimation
+import android.view.WindowManager
 
 
 class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(context, attrs), AppBarLayout.OnOffsetChangedListener {
 
-    private lateinit var avatarContainerView: ImageView
-
     private val expandedImageSize: Float
     private val collapsedImageSize: Float
+    private val screenWidth: Float
 
     private val activityMargin: Float
 
     private var valuesCalculatedAlready = false
     private lateinit var toolbar: Toolbar
+    private lateinit var toolbarSearchContainer: ConstraintLayout
+    private var searchIsVisible = false
+
     private lateinit var appBarLayout: AppBarLayout
+
     private var collapsedHeight: Float = 0.toFloat()
     private var expandedHeight: Float = 0.toFloat()
     private var maxOffset: Float = 0.toFloat()
     private var lastOffset = -1
-    private var cashCollapseState: kotlin.Pair<Int, Int>? = null
-
-    //profile title
-    private var titleToolbarText: AppCompatTextView? = null
-    private var titleTolbarTextSingle: AppCompatTextView? = null
-    private var parallexImg: ImageView? = null
 
     companion object {
         const val ABROAD = 0.95f
@@ -56,6 +53,12 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
         collapsedImageSize = resources.getDimension(R.dimen.default_collapsed_image_size)
         expandedImageSize = resources.getDimension(R.dimen.default_expanded_image_size)
         activityMargin = resources.getDimension(R.dimen.value_200dp)
+
+        val wm = context.getSystemService(Context.WINDOW_SERVICE) as WindowManager
+        val display = wm.defaultDisplay
+        val size = Point()
+        display.getSize(size)
+        screenWidth = (size.x).toFloat()
     }
 
     private fun init() {
@@ -80,32 +83,11 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
     private fun findViews() {
         appBarLayout = findParentAppBarLayout()
         toolbar = findSiblingToolbar()
-        avatarContainerView = findAvatarContainer()
 
+        var toolbarLayout = toolbar.findViewById<LinearLayout>(R.id.toolbarLayout)
+        toolbarSearchContainer = toolbarLayout.findViewById(R.id.toolbarSearchContainer)
+        toolbarSearchContainer.visibility = View.GONE
 
-        var collapsingViewHeader = appBarLayout.findViewById<CollapsingToolbarLayout>(R.id.collapsing_toolbar)
-        parallexImg = collapsingViewHeader.findViewById(R.id.placeholderParallax)
-        parallexImg?.setBackgroundResource(R.drawable.bg_collapsed_header_home)
-        titleToolbarText = findTextView(appBarLayout, R.id.tv_profile_name)
-
-        if (titleToolbarText != null) {
-            titleTolbarTextSingle = findTextView(appBarLayout, R.id.tv_profile_name_single, true)
-        }
-    }
-
-    private fun findTextView(appBarLayout: AppBarLayout, id: Int, getItAnuWay: Boolean = false): AppCompatTextView? {
-        return appBarLayout.findViewById<AppCompatTextView>(id).run {
-            when {
-                visibility == View.VISIBLE -> this
-                getItAnuWay.not() -> null
-                else -> this
-            }
-        }
-    }
-
-    private fun findAvatarContainer(): ImageView {
-        return findViewById(R.id.imgb_avatar_wrap)
-                ?: throw IllegalStateException("View with id imgb_avatar_wrap not found")
     }
 
     private fun findSiblingToolbar(): Toolbar {
@@ -144,135 +126,53 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
 
     private fun updateViews(updatePercentage: Float) {
         val inversePercentage = 1 - updatePercentage
-        var translationY = 0f //\* expandedPercentage
-        var currHeight = 0f
-        var state = kotlin.Pair(0, 0)
-        var translationX = 0f
-        var currentImageSize = 0
+
         System.out.println("CollapsedADA_inversePercentage : " + inversePercentage)
         System.out.println("CollapsedADA_updatePercentage : " + updatePercentage)
 
         if(inversePercentage > 0.72)
         {
-            //parallexImg?.visibility = View.INVISIBLE
-           // parallexImg?.setBackgroundResource(R.drawable.bg_transparent_rectangle)
+            System.out.println("ADA_Open")
             toolbar.setNavigationIcon(R.drawable.ic_logo_intermarche)
+            showToolBarSearch(toolbarSearchContainer)
 
         }
         else
         {
-           //parallexImg?.visibility = View.VISIBLE
-            //parallexImg?.setBackgroundResource(R.drawable.bg_collapsed_header_home)
+            System.out.println("ADA_Close")
             toolbar.setNavigationIcon(R.drawable.ic_logo_intermarche_signle_ligne)
+            hideToolBarSearch(toolbarSearchContainer)
         }
 
-        //PUT collapsing avatar transparent
-        when {
-            inversePercentage > ABROAD * 0.47 && inversePercentage < ABROAD * 0.77 -> {
-                if (avatarContainerView.alpha != updatePercentage) {
-                    avatarContainerView.alpha = updatePercentage
-                    avatarContainerView.invalidate()
-                    System.out.println("CollapsedADA 01")
-                }
-            }
-
-            inversePercentage > ABROAD * 0.77 && inversePercentage < ABROAD -> {
-                avatarContainerView.alpha = 0.0f
-                avatarContainerView.invalidate()
-                System.out.println("CollapsedADA 02")
-            }
-
-            else -> handler.post {
-                if (avatarContainerView.alpha != 1f) {
-                    avatarContainerView.alpha = 1f
-                    avatarContainerView.invalidate()
-                    System.out.println("CollapsedADA 03")
-                }
-            }
-        }
-
-        //PUT TOOLBAR title
-        when {
-
-            inversePercentage < ABROAD -> {
-                System.out.println("CollapsedADA 1")
-                state = kotlin.Pair(TO_EXPANDED_STATE, cashCollapseState?.second ?: WAIT_FOR_SWITCH)
-                titleToolbarText?.visibility = View.VISIBLE
-                titleTolbarTextSingle?.visibility = View.INVISIBLE
-            }
-
-            inversePercentage > ABROAD -> {
-                state = kotlin.Pair(TO_COLLAPSED_STATE, cashCollapseState?.second
-                        ?: WAIT_FOR_SWITCH)
-                System.out.println("CollapsedADA 2")
-                titleToolbarText?.visibility = View.INVISIBLE
-                titleTolbarTextSingle?.visibility = View.VISIBLE
-                titleTolbarTextSingle?.let {
-                    animateShowText(it)
-                }
-            }
-        }
-
-        //PUT collapsed/expended sizes for views
-        when {
-            cashCollapseState != null && cashCollapseState != state -> {
-                when (state.first) {
-                    TO_EXPANDED_STATE -> {
-                        translationY = toolbar.height.toFloat()
-                        currHeight = expandedHeight
-                        translationX = 0f
-                        currentImageSize = expandedImageSize.toInt()
-                    }
-                    TO_COLLAPSED_STATE -> {
-                        System.out.println("CollapsedADA 5")
-                        currentImageSize = collapsedImageSize.toInt()
-                        translationY = (appBarLayout.height - toolbar.height).toFloat()
-                        currHeight = collapsedHeight
-                        translationX = appBarLayout.width / 2f - collapsedImageSize / 2 - activityMargin * 2
-                    }
-                }
-                this.translationY = translationY
-
-                this.layoutParams.height = currHeight.toInt()
-
-                ValueAnimator.ofFloat(avatarContainerView.translationX, translationX).apply {
-                    addUpdateListener {
-                        avatarContainerView.translationX = it.animatedValue as Float
-                    }
-
-                    duration = 350
-                    (state.first == TO_COLLAPSED_STATE).apply {
-                        if (this) interpolator = LinearInterpolator()
-                    }
-                    start()
-                }
-
-                avatarContainerView.layoutParams.height = currentImageSize
-                avatarContainerView.layoutParams.width = currentImageSize
-
-                this.requestLayout()
-
-                //SWITCH STATE CASE
-                cashCollapseState = kotlin.Pair(state.first, SWITCHED)
-                System.out.println("CollapsedADA 3")
-            }
-            else -> {
-                cashCollapseState = kotlin.Pair(state.first, WAIT_FOR_SWITCH)
-                System.out.println("CollapsedADA 4")
-            }
-        }
     }
 
-    private fun animateShowText(appCompatTextView: AppCompatTextView) {
-        appCompatTextView.apply {
-            alpha = 0.0f
-            this.translationX = width.toFloat() / 2
-            animate()
-                    .translationX(0f)
-                    .alpha(1.0f)
-                    .setDuration(500)
-                    .setListener(null)
+    fun hideToolBarSearch(toolbarSearchContainer: ConstraintLayout)
+    {
+        if(searchIsVisible)
+        {
+            val animate = TranslateAnimation(0f, screenWidth,   0f, 0f)
+            animate.duration = 500
+            animate.fillAfter = true
+            toolbarSearchContainer.startAnimation(animate)
+            toolbarSearchContainer.visibility = View.GONE
+            searchIsVisible = false
         }
+
+    }
+
+    fun showToolBarSearch(toolbarSearchContainer: ConstraintLayout)
+    {
+        if(!searchIsVisible)
+        {
+            val animate = TranslateAnimation(screenWidth,  0f, 0f, 0f)
+            animate.duration = 500
+            animate.fillAfter = true
+            toolbarSearchContainer.startAnimation(animate)
+            toolbarSearchContainer.visibility = View.VISIBLE
+            searchIsVisible = true
+
+        }
+
     }
 
 }

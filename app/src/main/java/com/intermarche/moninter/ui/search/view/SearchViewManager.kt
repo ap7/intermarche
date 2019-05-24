@@ -45,7 +45,6 @@ class SearchViewManager(rootView: View,
     private val searchTermsView by rootView.bindView<TextView>(R.id.search_terms)
     private val completionLayout by rootView.bindView<ViewGroup>(R.id.search_completion_layout)
     private val searchButton by rootView.bindView<ImageButton>(R.id.search_toggle_button)
-
     private val recyclerView by rootView.bindView<RecyclerView>(R.id.search_recyclerview)
     private val emptyView by rootView.bindView<View>(R.id.search_emptyview)
     private val headerView by rootView.bindView<View>(R.id.product_list_header)

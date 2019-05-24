@@ -10,6 +10,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.home.UiHomeProspectus
 import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.expand
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.inflate
 import com.intermarche.moninter.utils.onDetached
@@ -36,7 +37,6 @@ class ProspectusesViewManager(private val view: View,
             emptyImageView.show()
             emptyTextView.show()
         } else {
-            listViewContainer.show()
 
             // Fill views
             listView.removeAllViews()
@@ -50,6 +50,8 @@ class ProspectusesViewManager(private val view: View,
                 listView.addView(prospectusViewManager.view)
                 prospectusViewManager.initialize(index)
             }
+            listViewContainer.expand()
+
         }
     }
 

@@ -6,11 +6,13 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ui.cart.UiCartItem
 import com.intermarche.moninter.ui.shared.views.ImageOption
 import com.intermarche.moninter.ui.shared.views.benefit.BenefitView
 import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
+import com.intermarche.moninter.utils.android.toOriginFormat
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.removeOnClickListener
@@ -24,6 +26,7 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
     private val benefitView = view.findViewById<BenefitView>(R.id.cart_item_benefit)
     private val imageView = view.findViewById<ImageView>(R.id.cart_item_image)
     private val productOriginView = view.findViewById<TextView>(R.id.cart_item_product_origin)
+    private val productRegulationPicto = view.findViewById<ImageView>(R.id.cart_item_product_quality_picto)
     private val volumeView = view.findViewById<TextView>(R.id.cart_item_volume)
     private val productPriceView = view.findViewById<TextView>(R.id.cart_item_product_price)
     private val totalPriceView = view.findViewById<TextView>(R.id.cart_item_total_price)
@@ -50,7 +53,7 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
             conditioningView.text = conditioning
             volumeView.apply {
                 text = volume
-                if (volume == null) hide() else show()
+                if (volume == null) go() else show()
             }
             imageView.apply {
                 imageUrl.let {
@@ -62,8 +65,14 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
             }
             productOriginView.apply {
                 productOrigin?.let {
+                    text = it.toOriginFormat(this.context)
                     show()
-                    text = it
+                } ?: go()
+            }
+            productRegulationPicto.apply {
+                cartItem.product.pictograms.firstOrNull { it.idCategory == Product.Pictogram.CategoryType.QUALITY.id }?.let {
+                    loadUrl(it.imageUrl)
+                    show()
                 } ?: go()
             }
             if (importantPicto == null || !isAvailable) {

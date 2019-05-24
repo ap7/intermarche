@@ -8,6 +8,7 @@ import com.intermarche.moninter.domain.store.user.UserShouldChoose
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.deepMock
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
@@ -74,7 +75,7 @@ class GetProductDetailsInteractorTest {
         val myProduct = product.copy(ean13 = "myProductId")
         given(storesManager.getStoreOrError()).willReturn(Single.just(store.copy(id = "myStoreId")))
         given(repository.getProductDetails(eq("myStoreId"), eq("myProductId")))
-                .willReturn(Single.just(productDetails))
+                .willReturn(Single.just(Optional(productDetails)))
 
         // When
         val test = interactor.get(myProduct).test()

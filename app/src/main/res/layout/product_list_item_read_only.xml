@@ -29,15 +29,32 @@
         app:layout_constraintTop_toTopOf="parent"
         tools:src="@android:drawable/ic_menu_gallery"/>
 
+    <!-- regulationPicto -->
+    <ImageView
+        android:id="@+id/cart_item_product_quality_picto"
+        style="@style/productCellQualityPictoStyle"
+        android:contentDescription="@null"
+        app:layout_constraintBottom_toTopOf="@id/order_product_volume"
+        app:layout_constraintStart_toStartOf="@id/order_product_image"/>
+
     <TextView
         android:id="@+id/order_product_volume"
         style="@style/AppTheme.TextAppearence.ProductCell.Volume"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:background="@drawable/volume_textview_shape"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="@+id/order_product_image"
+        app:layout_constraintBottom_toTopOf="@+id/search_result_product_origin"
+        app:layout_constraintStart_toStartOf="@+id/order_product_image"
         tools:text="6x50cl"/>
+
+    <!-- Product origin -->
+    <TextView
+        android:id="@+id/search_result_product_origin"
+        style="@style/AppTheme.TextAppearence.ProductCell.ProductOrigin.cartCellOriginStyle"
+        app:layout_constraintBottom_toBottomOf="@id/order_product_image"
+        app:layout_constraintEnd_toEndOf="@id/order_product_image"
+        app:layout_constraintStart_toStartOf="@id/order_product_image"
+        tools:text="Origine : UNION EUROPEENNE"/>
 
     <!-- Description -->
     <TextView
@@ -45,8 +62,8 @@
         style="@style/AppTheme.TextAppearence.Cart.Item.Description"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/value_8dp"
         android:layout_marginEnd="@dimen/value_8dp"
+        android:layout_marginStart="@dimen/value_8dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@id/order_product_image"
         app:layout_constraintTop_toTopOf="parent"

@@ -61,7 +61,15 @@
         app:layout_constraintBottom_toBottomOf="@id/search_result_cell_image_hor_guideline"
         app:layout_constraintEnd_toEndOf="@id/search_result_cell_image"
         app:layout_constraintStart_toStartOf="@id/search_result_cell_image"
-        tools:text="Mexique"/>
+        tools:text="Origine : UNION EUROPEENNE"/>
+
+    <!-- regulationPicto -->
+    <ImageView
+        android:id="@+id/cart_item_product_quality_picto"
+        style="@style/productCellQualityPictoStyle"
+        android:contentDescription="@null"
+        app:layout_constraintBottom_toTopOf="@id/search_result_cell_volume"
+        app:layout_constraintStart_toStartOf="@id/search_result_cell_image"/>
 
     <!-- Volume -->
     <TextView

@@ -9,6 +9,8 @@ import android.os.Bundle
 import android.transition.Visibility
 import android.view.View
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+import androidx.transition.Explode
+import androidx.transition.Slide
 import androidx.transition.TransitionManager
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.id
@@ -49,6 +51,7 @@ import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel
 import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel.HomeCategoryClickListener
 import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel.VisibilityInHomeListener
 import com.intermarche.moninter.ui.prospectus.view.ProspectusActivity
+import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.store.StoreDetailActivity
@@ -60,6 +63,7 @@ import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.empty
+import com.intermarche.moninter.utils.expand
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -69,6 +73,8 @@ import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.functions.BiFunction
 import kotlinx.android.synthetic.main.acceuil_activity.*
+import kotlinx.android.synthetic.main.home_activity.*
+import kotlinx.android.synthetic.main.home_prospectus.*
 import timber.log.Timber
 import javax.inject.Inject
 import java.util.Calendar
@@ -141,6 +147,7 @@ class AcceuilActivity : NavigableActivity(R.layout.acceuil_activity, Type.STORE,
             override fun hide() {
                 products_categories.go(true)
 
+
             }
 
         }
@@ -148,6 +155,9 @@ class AcceuilActivity : NavigableActivity(R.layout.acceuil_activity, Type.STORE,
         var welcomeMsg = getWelcomeMsg()
         viewModel.userFirstName?.let { welcomeMsg = welcomeMsg + " " + viewModel.userFirstName }
         binding.txtUserName.text = welcomeMsg
+        icnSearchWithScan.setOnClickListener {
+            goTo(Intent(this,SearchBarCodeScannerActivity::class.java))
+        }
 
     }
 

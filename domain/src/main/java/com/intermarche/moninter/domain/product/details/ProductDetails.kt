@@ -10,7 +10,8 @@ data class ProductDetails(val informations: ProductInformations?,
                           val nutriscore: ProductNutriscore?,
                           val origin: ProductOrigin?,
                           val product: Product,
-                          val ecoparticipationDeee: Double?) : Parcelable
+                          val ecoparticipationDeee: Double?,
+                          val productBrandImage: String?) : Parcelable
 
 @Parcelize
 data class ProductNutriscore(val id: String?,

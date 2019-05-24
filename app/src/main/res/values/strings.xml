@@ -1124,8 +1124,13 @@
     <string name="product_details_header_title">DÉTAILS PRODUIT</string>
     <string name="product_scan_not_found">Aucun produit ne correspond à votre recherche</string>
     <!-- ecoParticipation-->
+    <string name="product_details_eco_participation_amount_information">Dont %s€ d\'éco-part.(DEEE)</string>
     <string name="product_details_eco_participaiton_title">Eco participation</string>
     <string name="product_details_eco_participaiton_message">Conformément à l’Article 17 du décret du 20 juillet 2005 dit décret DEEE, les consommateurs participent au financement de la filière de recyclage grâce à une éco participation. L’éco participation est applicable à tout produit électroménager et électrique.\n\nLes prix des Produits indiqué sur le Site Marchand comprennent, le cas échéant, le coût de l’éco participation à la charge du Client.</string>
+    <!-- product details image views content desctription-->
+    <string name="product_details_brand_image_content_description">image de la marque dans la fiche produit</string>
+    <string name="product_details_picto_image_content_description">image du pictogramme dans la fiche produit</string>
+
     <string name="product_nutrition_energy">Énergie</string>
     <string name="product_nutrition_fat">Matières grasses</string>
     <string name="product_nutrition_carbohydrates">Glucides</string>

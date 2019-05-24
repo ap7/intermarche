@@ -68,4 +68,7 @@
     <dimen name="height_home_category">110dp</dimen>
     <dimen name="width_home_gallery">287dp</dimen>
     <dimen name="height_home_gallery">200dp</dimen>
+
+
+    <dimen name="width_shooping_cart_toolbar">76dp</dimen>
 </resources>

@@ -17,7 +17,8 @@
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:onClick="@{onClick}">
 
 
         <ImageButton
@@ -27,8 +28,8 @@
             android:layout_gravity="center"
             android:background="?attr/actionBarItemBackground"
             android:contentDescription="@string/search"
-            android:onClick="@{onClick}"
             android:padding="@dimen/value_8dp"
+            android:onClick="@{onClick}"
             android:src="@drawable/ic_search"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -39,7 +40,7 @@
             android:layout_width="140dp"
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
-            android:text="Rechercher Produit"
+            android:text="@string/label_search_product"
             android:textAppearance="@style/AppTheme.TextAppearance.hintSearchHome"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toEndOf="@id/toolbar_search"

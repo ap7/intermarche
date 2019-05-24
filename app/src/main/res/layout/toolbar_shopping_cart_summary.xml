@@ -18,7 +18,7 @@
     <com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
         android:id="@id/toolbar_shopping_cart_summary"
         shoppingCartInfo="@{shoppingCartInfo}"
-        android:layout_width="76dp"
+        android:layout_width="@dimen/width_shooping_cart_toolbar"
         android:layout_height="@dimen/value_56dp"
         android:background="?colorAccent"
         android:foreground="?selectableItemBackground"

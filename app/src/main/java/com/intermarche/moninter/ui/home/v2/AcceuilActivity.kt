@@ -3,13 +3,17 @@ package com.intermarche.moninter.ui.home.v2
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.os.Build.VERSION
+import android.os.Build.VERSION_CODES
 import android.os.Bundle
+import android.transition.Visibility
 import android.view.View
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import androidx.transition.TransitionManager
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.id
 import com.intermarche.moninter.data.analytics.TagManager
+import com.intermarche.moninter.databinding.AcceuilActivityBinding
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NOT_CONNECTED
@@ -67,6 +71,7 @@ import io.reactivex.functions.BiFunction
 import kotlinx.android.synthetic.main.acceuil_activity.*
 import timber.log.Timber
 import javax.inject.Inject
+import java.util.Calendar
 
 
 class AcceuilActivity : NavigableActivity(R.layout.acceuil_activity, Type.STORE, true), Listener, HomeShopAnimationsListener, HomeGalleryViewModel.Listener {
@@ -108,7 +113,7 @@ class AcceuilActivity : NavigableActivity(R.layout.acceuil_activity, Type.STORE,
     @Inject lateinit var exceptionReporter: ExceptionReporter
     @Inject lateinit var syncAccountInteractor: SyncAccountInteractor
 
-    private val binding by bind<com.intermarche.moninter.databinding.AcceuilActivityBinding>(R.id.cl_root_content)
+    private val binding by bind<AcceuilActivityBinding>(R.id.cl_root_content)
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -139,8 +144,8 @@ class AcceuilActivity : NavigableActivity(R.layout.acceuil_activity, Type.STORE,
             }
 
         }
-        
-        var welcomeMsg = getString(R.string.bonjour_home_screen)
+
+        var welcomeMsg = getWelcomeMsg()
         viewModel.userFirstName?.let { welcomeMsg = welcomeMsg + " " + viewModel.userFirstName }
         binding.txtUserName.text = welcomeMsg
 
@@ -179,6 +184,11 @@ class AcceuilActivity : NavigableActivity(R.layout.acceuil_activity, Type.STORE,
                 .subscribe({
                                binding.searchAvailable = it
                                binding.setOnSearch { goTo(SearchActivity.createIntent(this@AcceuilActivity)) }
+                               binding.icnSearchExpanded.apply {
+                                   if(!it)
+                                   visibility = View.INVISIBLE
+                                   setOnClickListener { v -> goTo(SearchActivity.createIntent(this@AcceuilActivity)) }
+                               }
                            },
                            { error -> Timber.w(error) })
 
@@ -347,6 +357,19 @@ class AcceuilActivity : NavigableActivity(R.layout.acceuil_activity, Type.STORE,
             retryGalleries()
         }
         swipeRefresh.isRefreshing = false
+    }
+
+    fun getWelcomeMsg(): String {
+        val rightNow = Calendar.getInstance()
+        val currentHourIn24Format = rightNow.get(Calendar.HOUR_OF_DAY)
+        if(currentHourIn24Format in 3..18)
+        {
+            return getString(R.string.bonjour_home_screen)
+        }
+        else
+        {
+            return getString(R.string.bonsoir_home_screen)
+        }
     }
 
 

@@ -77,12 +77,6 @@
                         android:background="@color/white"
                         android:gravity="center_vertical">
 
-                        <!--Shopping Cart -->
-                        <include
-                            layout="@layout/toolbar_shopping_cart_summary"
-                            android:layout_width="76dp"
-                            android:layout_height="@dimen/value_56dp"
-                            android:layout_alignParentEnd="true"/>
 
                         <ImageView
                             android:id="@+id/icnNavigationToolbar"
@@ -101,7 +95,17 @@
                             android:layout_centerVertical="true"
                             android:layout_marginEnd="@dimen/value_16dp"
                             android:layout_toStartOf="@+id/toolbar_shopping_cart_summary"
+                            bind:onClick="@{onSearch}"
+                            bind:visible="@{searchAvailable}"
                             />
+
+                        <!--Shopping Cart -->
+                        <include
+                            layout="@layout/toolbar_shopping_cart_summary"
+                            android:layout_width="76dp"
+                            android:layout_height="@dimen/value_56dp"
+                            android:layout_alignParentEnd="true"/>
+
 
                     </RelativeLayout>
 
@@ -164,7 +168,8 @@
                             <RelativeLayout
                                 android:id="@+id/searchContainerExpanded"
                                 android:layout_width="match_parent"
-                                android:layout_height="match_parent">
+                                android:layout_height="match_parent"
+                                bind:visible="@{searchAvailable}">
 
                                 <ImageButton
                                     android:id="@+id/icnSearchExpanded"
@@ -183,7 +188,7 @@
                                     android:layout_centerVertical="true"
                                     android:layout_marginEnd="@dimen/value_16dp"
                                     android:layout_toEndOf="@+id/icnSearchExpanded"
-                                    android:text="Rechercher Produit"
+                                    android:text="@string/label_search_product"
                                     android:textAppearance="@style/AppTheme.TextAppearance.hintSearchHome"/>
 
 

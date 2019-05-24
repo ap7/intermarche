@@ -17,6 +17,7 @@ import android.view.WindowManager
 import android.view.animation.Animation
 import android.view.animation.AnimationUtils
 import android.widget.RelativeLayout
+import com.intermarche.moninter.utils.convertDpToPixel
 
 
 class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(context, attrs), AppBarLayout.OnOffsetChangedListener {
@@ -24,6 +25,7 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
     private val expandedImageSize: Float
     private val collapsedImageSize: Float
     private val screenWidth: Float
+   // private var startPositionAnimationSearch: Float = 0.0f
 
     private val activityMargin: Float
 
@@ -61,6 +63,12 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
         val size = Point()
         display.getSize(size)
         screenWidth = (size.x).toFloat()
+
+//        startPositionAnimationSearch = screenWidth - context.convertDpToPixel(76)
+//        System.out.println("toolbarShoppingCartSummary.width  :  " + startPositionAnimationSearch + "  R.dimen.width_shooping_cart_toolbar  : " +76
+//                               + "  in DP  :  " + context.convertDpToPixel(76))
+
+
     }
 
 
@@ -85,6 +93,7 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
 
         var toolbarLayout = toolbar.findViewById<RelativeLayout>(R.id.toolbarLayout)
         toolbarSearchContainer = toolbarLayout.findViewById(R.id.toolbarSearchContainer)
+
         toolbarSearchContainer.visibility = View.INVISIBLE
 
         icnNavigationToolbar = toolbar.findViewById(R.id.icnNavigationToolbar)
@@ -177,6 +186,7 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
             override fun onAnimationEnd(animation: Animation) {
                 icnNavigationToolbar.setBackgroundResource(drawableID)
                 val fadeIn = AnimationUtils.loadAnimation(context, R.anim.fade_in)
+                fadeIn.duration = 500
                 icnNavigationToolbar.startAnimation(fadeIn)
             }
 

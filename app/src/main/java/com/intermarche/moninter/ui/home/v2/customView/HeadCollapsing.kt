@@ -25,7 +25,6 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
     private val expandedImageSize: Float
     private val collapsedImageSize: Float
     private val screenWidth: Float
-   // private var startPositionAnimationSearch: Float = 0.0f
 
     private val activityMargin: Float
 
@@ -44,10 +43,6 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
 
     companion object {
         const val ABROAD = 0.95f
-        const val TO_EXPANDED_STATE = 0
-        const val TO_COLLAPSED_STATE = 1
-        const val WAIT_FOR_SWITCH = 0
-        const val SWITCHED = 1
     }
 
     constructor(context: Context) : this(context, null) {}
@@ -63,11 +58,6 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
         val size = Point()
         display.getSize(size)
         screenWidth = (size.x).toFloat()
-
-//        startPositionAnimationSearch = screenWidth - context.convertDpToPixel(76)
-//        System.out.println("toolbarShoppingCartSummary.width  :  " + startPositionAnimationSearch + "  R.dimen.width_shooping_cart_toolbar  : " +76
-//                               + "  in DP  :  " + context.convertDpToPixel(76))
-
 
     }
 

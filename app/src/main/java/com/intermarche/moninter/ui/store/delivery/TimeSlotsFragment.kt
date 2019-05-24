@@ -9,7 +9,7 @@ import androidx.fragment.app.Fragment
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
-import com.intermarche.moninter.ui.home.v2.AcceuilActivity
+import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
@@ -35,8 +35,7 @@ class TimeSlotsFragment : Fragment() {
         try {
             activity.injector.appComponent().inject(this)
         } catch (e: UninitializedPropertyAccessException) {
-            //activity.goTo(AcceuilActivity.createIntent(activity))
-            activity.goTo(AcceuilActivity.createIntent(activity))
+            activity.goTo(HomeActivity.createIntent(activity))
         }
     }
 

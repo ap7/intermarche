@@ -10,7 +10,7 @@
     android:paddingEnd="@dimen/value_16dp"
     android:paddingStart="@dimen/value_16dp"
     android:paddingTop="@dimen/value_24dp"
-    tools:context=".ui.home.v2.AcceuilActivity">
+    tools:context=".ui.home.v2.HomeActivity">
 
     <!-- Title -->
     <TextView

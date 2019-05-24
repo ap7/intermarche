@@ -3,19 +3,12 @@ package com.intermarche.moninter.ui.home.v2
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
-import android.os.Build.VERSION
-import android.os.Build.VERSION_CODES
 import android.os.Bundle
-import android.transition.Visibility
 import android.view.View
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
-import androidx.transition.Explode
-import androidx.transition.Slide
-import androidx.transition.TransitionManager
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.id
 import com.intermarche.moninter.data.analytics.TagManager
-import com.intermarche.moninter.databinding.AcceuilActivityBinding
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NOT_CONNECTED
@@ -63,7 +56,6 @@ import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.empty
-import com.intermarche.moninter.utils.expand
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -72,21 +64,19 @@ import com.intermarche.moninter.utils.show
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.functions.BiFunction
-import kotlinx.android.synthetic.main.acceuil_activity.*
 import kotlinx.android.synthetic.main.home_activity.*
-import kotlinx.android.synthetic.main.home_prospectus.*
 import timber.log.Timber
 import javax.inject.Inject
 import java.util.Calendar
 
 
-class AcceuilActivity : NavigableActivity(R.layout.acceuil_activity, Type.STORE, true), Listener, HomeShopAnimationsListener, HomeGalleryViewModel.Listener {
+class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true), Listener, HomeShopAnimationsListener, HomeGalleryViewModel.Listener {
 
 
     companion object {
         private const val REQUEST_CODE_LOCATOR = 3
 
-        fun createIntent(source: Context) = source.intentFor<AcceuilActivity>()
+        fun createIntent(source: Context) = source.intentFor<HomeActivity>()
     }
 
     @Inject
@@ -110,7 +100,7 @@ class AcceuilActivity : NavigableActivity(R.layout.acceuil_activity, Type.STORE,
     private val loyaltyViewManager by lazy {
         LoyaltyViewManager(findViewById(id.home_loyalty),
                            findViewById(id.home_no_loyalty),
-                           { goTo(LoyaltyActivity.createIntent(this@AcceuilActivity)) })
+                           { goTo(LoyaltyActivity.createIntent(this@HomeActivity)) })
     }
 
     private val disposables = CompositeDisposable()
@@ -119,7 +109,7 @@ class AcceuilActivity : NavigableActivity(R.layout.acceuil_activity, Type.STORE,
     @Inject lateinit var exceptionReporter: ExceptionReporter
     @Inject lateinit var syncAccountInteractor: SyncAccountInteractor
 
-    private val binding by bind<AcceuilActivityBinding>(R.id.cl_root_content)
+    private val binding by bind<com.intermarche.moninter.databinding.HomeActivityBinding>(R.id.cl_root_content)
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -131,11 +121,11 @@ class AcceuilActivity : NavigableActivity(R.layout.acceuil_activity, Type.STORE,
         binding.productUniversesViewModel = productUniversesViewModel
         productUniversesViewModel.listener = object : HomeCategoryClickListener {
             override fun onPromoGalleryClicked(gallery: Gallery) {
-                goTo(GalleriesActivity.createIntent(this@AcceuilActivity, isFromUniverses = false))
+                goTo(GalleriesActivity.createIntent(this@HomeActivity, isFromUniverses = false))
             }
 
             override fun onCategoryClicked(productCategory: ProductCategory) {
-                goTo(ProductShelvesActivity.createIntent(this@AcceuilActivity, productCategory))
+                goTo(ProductShelvesActivity.createIntent(this@HomeActivity, productCategory))
             }
 
         }
@@ -146,14 +136,11 @@ class AcceuilActivity : NavigableActivity(R.layout.acceuil_activity, Type.STORE,
 
             override fun hide() {
                 products_categories.go(true)
-
-
             }
 
         }
 
-        var welcomeMsg = getWelcomeMsg()
-        viewModel.userFirstName?.let { welcomeMsg = welcomeMsg + " " + viewModel.userFirstName }
+        var welcomeMsg = getWelcomeMsg(viewModel.userFirstName)
         binding.txtUserName.text = welcomeMsg
         icnSearchWithScan.setOnClickListener {
             goTo(Intent(this,SearchBarCodeScannerActivity::class.java))
@@ -193,11 +180,11 @@ class AcceuilActivity : NavigableActivity(R.layout.acceuil_activity, Type.STORE,
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
                                binding.searchAvailable = it
-                               binding.setOnSearch { goTo(SearchActivity.createIntent(this@AcceuilActivity)) }
+                               binding.setOnSearch { goTo(SearchActivity.createIntent(this@HomeActivity)) }
                                binding.icnSearchExpanded.apply {
                                    if(!it)
                                    visibility = View.INVISIBLE
-                                   setOnClickListener { v -> goTo(SearchActivity.createIntent(this@AcceuilActivity)) }
+                                   setOnClickListener { v -> goTo(SearchActivity.createIntent(this@HomeActivity)) }
                                }
                            },
                            { error -> Timber.w(error) })
@@ -262,7 +249,7 @@ class AcceuilActivity : NavigableActivity(R.layout.acceuil_activity, Type.STORE,
                                           // FIXME refacto the whole activity+VM to use proper MVVM and avoid this vvv
                                           if (loyaltyState?.status == OK) {
                                               binding.vouchersViewModel = viewModel.vouchers.apply {
-                                                  listener = this@AcceuilActivity
+                                                  listener = this@HomeActivity
                                               }
                                           } else {
                                               binding.vouchersViewModel = null
@@ -274,8 +261,8 @@ class AcceuilActivity : NavigableActivity(R.layout.acceuil_activity, Type.STORE,
 
         // Gallery (previously shop)
         binding.homeGalleriesViewModel = viewModel.homeGalleries.apply {
-            listener = this@AcceuilActivity
-            this@AcceuilActivity.lifecycle.addObserver(this)
+            listener = this@HomeActivity
+            this@HomeActivity.lifecycle.addObserver(this)
         }
 
         disposables += viewModel.observeHomeShopAnimations()
@@ -286,7 +273,7 @@ class AcceuilActivity : NavigableActivity(R.layout.acceuil_activity, Type.STORE,
                                    binding.shopAnimationsViewModel = null
                                    shop_animations.go(true)
                                } else {
-                                   binding.shopAnimationsViewModel = viewModel.shopAnimations(animations, this@AcceuilActivity)
+                                   binding.shopAnimationsViewModel = viewModel.shopAnimations(animations, this@HomeActivity)
                                    shop_animations.show(true)
 
                                }
@@ -335,11 +322,11 @@ class AcceuilActivity : NavigableActivity(R.layout.acceuil_activity, Type.STORE,
     }
 
     override fun onGallerySelected(galleryTitle: String) {
-        goTo(GalleriesActivity.createIntent(this@AcceuilActivity))
+        goTo(GalleriesActivity.createIntent(this@HomeActivity))
     }
 
     override fun onShopSelected(homeShop: HomeShop) {
-        goTo(ShopActivity.createIntent(this@AcceuilActivity, homeShop.shopId, homeShop.images.headerImageUrl))
+        goTo(ShopActivity.createIntent(this@HomeActivity, homeShop.shopId, homeShop.images.headerImageUrl))
     }
 
     override fun onGotoShop(shopId: String) {
@@ -369,17 +356,20 @@ class AcceuilActivity : NavigableActivity(R.layout.acceuil_activity, Type.STORE,
         swipeRefresh.isRefreshing = false
     }
 
-    fun getWelcomeMsg(): String {
+    fun getWelcomeMsg(userName :String?): String {
+        var msgTime = ""
         val rightNow = Calendar.getInstance()
         val currentHourIn24Format = rightNow.get(Calendar.HOUR_OF_DAY)
         if(currentHourIn24Format in 3..18)
         {
-            return getString(R.string.bonjour_home_screen)
+            msgTime = getString(R.string.bonjour_home_screen)
         }
         else
         {
-            return getString(R.string.bonsoir_home_screen)
+            msgTime = getString(R.string.bonsoir_home_screen)
         }
+        userName?.let {return msgTime + " " + viewModel.userFirstName }
+        return msgTime
     }
 
 

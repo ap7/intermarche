@@ -209,7 +209,7 @@
             android:theme="@style/AppTheme.NavigableActivity"/>
         <activity
 
-            android:name=".ui.home.v2.AcceuilActivity"
+            android:name=".ui.home.v2.HomeActivity"
             android:launchMode="singleTask"
             android:theme="@style/AppTheme.NavigableActivity.Home"/>
         <activity
@@ -250,7 +250,7 @@
         <activity
             android:name=".ui.store.shop.view.ShopActivity"
             android:label=""
-            android:parentActivityName=".ui.home.v2.AcceuilActivity"
+            android:parentActivityName=".ui.home.v2.HomeActivity"
             android:theme="@style/AppTheme.NavigableActivity"/>
         <activity android:name=".ui.store.StoreDetailActivity"/>
         <activity android:name=".ui.store.StoreLocatorActivity"/>
@@ -290,7 +290,7 @@
         <activity
 
             android:name=".ui.prospectus.view.ProspectusActivity"
-            android:parentActivityName=".ui.home.v2.AcceuilActivity"/>
+            android:parentActivityName=".ui.home.v2.HomeActivity"/>
         <activity android:name=".ui.checkout.conflicts.CheckoutConflictActivity"
                   android:label="@string/checkout_conflict_activity"
                   android:parentActivityName=".ui.cart.view.ShoppingCartActivity"/>
@@ -359,7 +359,7 @@
             android:theme="@style/AppTheme.NavigableActivity"/>
 
         <activity
-            android:name=".ui.home.v2.AcceuilActivity"
+            android:name=".ui.home.v2.HomeActivity"
             android:launchMode="singleTask"
             android:theme="@style/AppTheme.NavigableActivity.Home"/>
 

@@ -10,7 +10,7 @@
               android:paddingBottom="@dimen/value_16dp"
               android:paddingTop="@dimen/value_16dp"
               android:id="@+id/home_prospectuses_root"
-              tools:context=".ui.home.v2.AcceuilActivity">
+              tools:context=".ui.home.v2.HomeActivity">
 
     <!-- Title -->
     <TextView style="@style/AppTheme.TextAppearance.Title.H3"

@@ -49,7 +49,7 @@ import com.intermarche.moninter.ui.checkout.signup.CheckoutSignUpSuccessActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.feedback.FeedbackActivity
 import com.intermarche.moninter.ui.galleries.GalleriesActivity
-import com.intermarche.moninter.ui.home.v2.AcceuilActivity
+import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingActivity
 import com.intermarche.moninter.ui.order.OrderDetailActivity
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
@@ -103,7 +103,7 @@ interface AppComponent {
     fun inject(activity: AccountOrdersActivity)
     fun inject(activity: ItmConnectActivity)
     fun inject(activity: ShoppingCartActivity)
-    fun inject(activity: AcceuilActivity)
+    fun inject(activity: HomeActivity)
     fun inject(activity: ProductUniversesActivity)
     fun inject(activity: ProductShelvesActivity)
     fun inject(activity: ProductFamiliesActivity)

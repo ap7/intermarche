@@ -23,7 +23,7 @@
         android:background="?colorAccent"
         android:foreground="?selectableItemBackground"
         overrideOnClick="@{onClick}"
-        tools:context=".ui.home.v2.AcceuilActivity">
+        tools:context=".ui.home.v2.HomeActivity">
 
         <TextView
             android:id="@+id/cart_summary_price"

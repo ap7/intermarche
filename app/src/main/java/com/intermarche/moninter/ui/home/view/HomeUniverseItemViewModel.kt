@@ -11,10 +11,10 @@ import com.intermarche.moninter.ui.product.universes.view.localImageResId
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import androidx.databinding.BindingAdapter
 import com.bumptech.glide.request.RequestOptions
-import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel.HomeCategoryListener
+import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel.HomeCategoryClickListener
 
 
-class HomeUniverseItemViewModel(val productCategory: ProductCategory, val listener: HomeCategoryListener?) : AutobindedViewModel {
+class HomeUniverseItemViewModel(val productCategory: ProductCategory, val listener: HomeCategoryClickListener?) : AutobindedViewModel {
     override val layout = R.layout.home_universe_item_view
     override val variable = BR.model
     val title = productCategory.name
@@ -24,7 +24,7 @@ class HomeUniverseItemViewModel(val productCategory: ProductCategory, val listen
     }
 }
 
-class HomePromoGalleryItemViewModel(val gallery: Gallery, val listener: HomeCategoryListener?) : AutobindedViewModel {
+class HomePromoGalleryItemViewModel(val gallery: Gallery, val listener: HomeCategoryClickListener?) : AutobindedViewModel {
     override val layout = R.layout.home_promo_gallery_item_view
     override val variable = BR.model
     val title = gallery.title

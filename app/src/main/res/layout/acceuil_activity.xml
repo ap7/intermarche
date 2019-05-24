@@ -227,6 +227,7 @@
                 app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
                 <LinearLayout
+                    android:id="@+id/root_scroll"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="-24dp"
@@ -297,12 +298,13 @@
                         layout="@layout/home_prospectus"/>
 
                     <LinearLayout
+                        android:id="@+id/products_categories"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
                         android:paddingBottom="@dimen/value_16dp"
                         android:paddingTop="16dp"
-                        android:visibility="@{productUniversesViewModel.visibilityInHome ? View.VISIBLE: View.GONE}">
+                        android:visibility="gone">
 
                         <TextView style="@style/AppTheme.TextAppearance.Title.H3"
                                   android:layout_width="match_parent"
@@ -328,10 +330,12 @@
                              bind:model="@{homeGalleriesViewModel}"/>
 
                     <LinearLayout
-                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:id="@+id/shop_animations"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/value_16dp"
                         android:orientation="vertical"
-                        android:visibility="@{shopAnimationsViewModel.animations.isEmpty()?View.GONE:View.VISIBLE}">
+                        android:visibility="gone">
 
                         <TextView style="@style/AppTheme.TextAppearance.Title.H3"
                                   android:layout_width="wrap_content"

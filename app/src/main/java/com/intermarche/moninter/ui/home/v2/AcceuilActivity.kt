@@ -42,7 +42,8 @@ import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.order.OrderDetailActivity
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
 import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel
-import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel.HomeCategoryListener
+import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel.HomeCategoryClickListener
+import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel.VisibilityInHomeListener
 import com.intermarche.moninter.ui.prospectus.view.ProspectusActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
@@ -55,9 +56,11 @@ import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.empty
+import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.show
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.functions.BiFunction
@@ -115,7 +118,7 @@ class AcceuilActivity : NavigableActivity(R.layout.acceuil_activity, Type.STORE,
         supportActionBar?.setDisplayShowTitleEnabled(false)
         swipeRefresh.setOnRefreshListener(::onRefreshAll)
         binding.productUniversesViewModel = productUniversesViewModel
-        productUniversesViewModel.listener = object : HomeCategoryListener {
+        productUniversesViewModel.listener = object : HomeCategoryClickListener {
             override fun onPromoGalleryClicked(gallery: Gallery) {
                 goTo(GalleriesActivity.createIntent(this@AcceuilActivity, isFromUniverses = false))
             }
@@ -125,10 +128,18 @@ class AcceuilActivity : NavigableActivity(R.layout.acceuil_activity, Type.STORE,
             }
 
         }
+        productUniversesViewModel.visibilityInHomeListener = object : VisibilityInHomeListener {
+            override fun show() {
+                products_categories.show(true)
+            }
 
-        TransitionManager.beginDelayedTransition(cl_root_content)
-        productUniversesViewModel.setHomeUniverse()
+            override fun hide() {
+                products_categories.go(true)
 
+            }
+
+        }
+        
         var welcomeMsg = getString(R.string.bonjour_home_screen)
         viewModel.userFirstName?.let { welcomeMsg = welcomeMsg + " " + viewModel.userFirstName }
         binding.txtUserName.text = welcomeMsg
@@ -238,6 +249,8 @@ class AcceuilActivity : NavigableActivity(R.layout.acceuil_activity, Type.STORE,
                                           }
                                       }
         ).subscribe()
+        productUniversesViewModel.setHomeUniverse()
+
 
         // Gallery (previously shop)
         binding.homeGalleriesViewModel = viewModel.homeGalleries.apply {
@@ -248,14 +261,19 @@ class AcceuilActivity : NavigableActivity(R.layout.acceuil_activity, Type.STORE,
         disposables += viewModel.observeHomeShopAnimations()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { animations ->
-                    if (animations.isEmpty()) {
-                        binding.shopAnimationsViewModel = null
-                    } else {
-                        binding.shopAnimationsViewModel = viewModel.shopAnimations(animations, this@AcceuilActivity)
+                .subscribe({ animations ->
+                               if (animations.isEmpty()) {
+                                   binding.shopAnimationsViewModel = null
+                                   shop_animations.go(true)
+                               } else {
+                                   binding.shopAnimationsViewModel = viewModel.shopAnimations(animations, this@AcceuilActivity)
+                                   shop_animations.show(true)
 
-                    }
-                }
+                               }
+                           }, {
+                               shop_animations.go(true)
+
+                           })
     }
 
     private fun manageNextTimeSlot() {

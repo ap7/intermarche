@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.product.universes
 
-import android.annotation.SuppressLint
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -9,7 +8,6 @@ import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.store.shop.Gallery
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.home.view.HomePromoGalleryItemViewModel
 import com.intermarche.moninter.ui.home.view.HomeUniverseItemViewModel
 import com.intermarche.moninter.ui.product.universes.view.UiCategory
@@ -19,7 +17,6 @@ import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.disposables.Disposable
 import io.reactivex.subjects.BehaviorSubject
 import timber.log.Timber
 
@@ -28,8 +25,8 @@ open class ProductUniversesViewModel(private val getUniverses: GetUniversesUseCa
                                      private val shoppingCart: ShoppingCart) {
     val compositeSubscription = CompositeDisposable()
     val universesReload = BehaviorSubject.create<Boolean>()
-    var listener: HomeCategoryListener? = null
-    var visibilityInHome = ObservableBoolean(false)
+    var listener: HomeCategoryClickListener? = null
+    var visibilityInHomeListener: VisibilityInHomeListener? = null
 
     fun observeCategories(): Observable<Pair<List<MixedDelegate.Item>, Boolean>> {
         return universesReload.switchMap { forceLoad ->
@@ -44,9 +41,14 @@ open class ProductUniversesViewModel(private val getUniverses: GetUniversesUseCa
         }.doOnSubscribe { universesReload.onNext(false) }
     }
 
-    interface HomeCategoryListener {
+    interface HomeCategoryClickListener {
         fun onCategoryClicked(productCategory: ProductCategory)
         fun onPromoGalleryClicked(gallery: Gallery)
+    }
+
+    interface VisibilityInHomeListener {
+        fun show()
+        fun hide()
     }
 
     fun setHomeUniverse() {
@@ -58,9 +60,6 @@ open class ProductUniversesViewModel(private val getUniverses: GetUniversesUseCa
                     homeUniverseItemViewModels.clear()
                 }
                 .first(Triple(null, emptyList(), false))
-                .doOnSubscribe {
-                    visibilityInHome.set(true)
-                }
                 .subscribe({ triple ->
                                triple.first?.let { gallery ->
                                    homeUniverseItemViewModels.add(HomePromoGalleryItemViewModel(gallery = gallery, listener = listener))
@@ -68,9 +67,17 @@ open class ProductUniversesViewModel(private val getUniverses: GetUniversesUseCa
                                homeUniverseItemViewModels.addAll(triple.second.map {
                                    HomeUniverseItemViewModel(productCategory = it, listener = listener)
                                })
+                               if (homeUniverseItemViewModels.isNotEmpty()) {
+                                   visibilityInHomeListener?.show()
+                               } else {
+                                   visibilityInHomeListener?.hide()
+                               }
+
 
                            }, {
                                Timber.e(it.toString())
+                               visibilityInHomeListener?.hide()
+
                            }
 
                 )
@@ -84,7 +91,7 @@ open class ProductUniversesViewModel(private val getUniverses: GetUniversesUseCa
 
     val homeUniverseItemViewModels = ObservableArrayList<AutobindedViewModel>()
 
-    fun dropHomeUniverseSubscription (){
+    fun dropHomeUniverseSubscription() {
         compositeSubscription.clear()
     }
 

@@ -274,7 +274,8 @@
     <string name="title_inactivity_tunel_popup">Temps de tunnel trop long</string>
     <!-- Home -->
     <string name="home_hello_title">Bonjour %s</string>
-    <string name="home_action_search">Rechercher</string>
+    <string name="home_loyltiy_title">Mon solde fidélité</string>
+     <string name="home_action_search">Rechercher</string>
     <string name="home_change_store">Changer de magasin</string>
     <string name="home_pick_store">Sélectionner un magasin</string>
     <string name="home_pending_order_info_drive">Vous avez une commande à retirer le %s</string>
@@ -1334,5 +1335,6 @@
     <string name="bonjour_home_screen">Bonjour</string>
     <string name="bonsoir_home_screen">Bonsoir</string>
     <string name="shop_animation_title">Les 50 ans d’Intermarché</string>
+    <string name="my_order_home_title">Ma commande</string>
 
 </resources>

@@ -54,7 +54,6 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                               productDetails: ProductDetails?) : QuantityPickerViewModel(shoppingCart), LifecycleObserver {
 
     companion object {
-        const val ECOPART_TEXT = "Dont %s€ d'éco-part.(DEEE)"
         const val NUMBER_OF_PICTOGRAM_TO_SHOW = 6
     }
 
@@ -147,7 +146,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val productNutriscore = ObservableField<ProductNutriscoreViewModel>()
     val nutritionGroupLabel = ObservableField<String>()
     val productDetailsInfoVisibility = ObservableBoolean(false)
-    val ecoTaxPrice = ObservableField<String>()
+    val ecoTaxPrice = ObservableField<Double>()
     //Brand Section
     val brandImageUrl = ObservableField<String>()
     val brandImageVisibility = ObservableBoolean(false)
@@ -198,7 +197,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
             brandImageVisibility.set(true)
             brandImageUrl.set(it)
         }
-        productDetails.ecoparticipationDeee?.let { ecoTaxPrice.set(ECOPART_TEXT.format(it)) }
+        productDetails.ecoparticipationDeee?.let { ecoTaxPrice.set(it) }
         productDetailsInfoVisibility.set(productDetails.informations != null || productDetails.nutrition != null || productDetails.nutriscore != null)
         nutritionGroupLabel.set(productDetails.nutrition?.label)
         productNutriscore.set(ProductNutriscoreViewModel(productDetails.nutriscore, productDetails.nutrition))
@@ -209,9 +208,9 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
     private fun showPictograms() {
         val pictoList = product.pictograms.take(NUMBER_OF_PICTOGRAM_TO_SHOW)
-        val weight = calculateWeightForPictos(pictoList)
+        val pictoElementViewWeight = calculateWeightForPictos(pictoList)
         pictoList.map {
-            qualityPictogramItemViewModel.add(QualityPictogramItemViewModel(picto = it, layoutWeight = weight))
+            qualityPictogramItemViewModel.add(QualityPictogramItemViewModel(picto = it, layoutWeight = pictoElementViewWeight))
         }
         visibilityPictos.set(qualityPictogramItemViewModel.size > 0)
     }

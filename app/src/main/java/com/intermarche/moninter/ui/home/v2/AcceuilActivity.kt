@@ -47,6 +47,7 @@ import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel
 import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel.HomeCategoryClickListener
 import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel.VisibilityInHomeListener
 import com.intermarche.moninter.ui.prospectus.view.ProspectusActivity
+import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.store.StoreDetailActivity
@@ -149,6 +150,9 @@ class AcceuilActivity : NavigableActivity(R.layout.acceuil_activity, Type.STORE,
         var welcomeMsg = getString(R.string.bonjour_home_screen)
         viewModel.userFirstName?.let { welcomeMsg = welcomeMsg + " " + viewModel.userFirstName }
         binding.txtUserName.text = welcomeMsg
+        icnSearchWithScan.setOnClickListener {
+            goTo(Intent(this,SearchBarCodeScannerActivity::class.java))
+        }
 
     }
 

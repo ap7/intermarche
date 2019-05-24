@@ -7,6 +7,7 @@ import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyAuthenticationActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyBarCodeScannerActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDeleteActivity
 import com.intermarche.moninter.ui.account.loyalty.voucher.AvailableVouchersFragment
 import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
@@ -62,6 +63,7 @@ import com.intermarche.moninter.ui.prospectus.view.ProspectusGridFragment
 import com.intermarche.moninter.ui.prospectus.view.ProspectusPagesFragment
 import com.intermarche.moninter.ui.prospectus.view.ProspectusSortedListFragment
 import com.intermarche.moninter.ui.prospectus.view.ProspectusSubFiltersFragment
+import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.store.FilterStoreLocatorFragment
@@ -159,6 +161,8 @@ interface AppComponent {
     fun inject(activity: SendMessageSavActivity)
     fun inject(appInitializer: MonInterApplication.AppInitializer)
     fun inject(activity: OrdersListSavActivity)
+    fun inject(activity: SearchBarCodeScannerActivity)
+    fun inject(activity: LoyaltyBarCodeScannerActivity)
 
     fun inject(fragment: FilterStoreLocatorFragment)
 

@@ -2,6 +2,7 @@ package com.intermarche.moninter.domain.product.details
 
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.utils.Optional
 import io.reactivex.Single
 
 class GetProductDetailsInteractor(private val productDetailsRepository: ProductDetailsRepository,
@@ -14,10 +15,22 @@ class GetProductDetailsInteractor(private val productDetailsRepository: ProductD
                             storeId = store.id,
                             productId = product.ean13
                     )
+                }.map {
+                    it.get()
                 }
     }
 
-    fun getStoreId ():Single<String>{
+    fun getProductById(productId: String): Single<Optional<ProductDetails>> {
+        return storesManager.getStoreOrError()
+                .flatMap {
+                    productDetailsRepository.getProductDetails(
+                            storeId = it.id,
+                            productId = productId
+                    )
+                }
+    }
+
+    fun getStoreId(): Single<String> {
         return storesManager.getStoreOrError()
                 .map {
                     it.id

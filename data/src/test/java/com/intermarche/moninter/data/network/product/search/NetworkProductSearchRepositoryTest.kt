@@ -16,7 +16,7 @@ class NetworkProductSearchRepositoryTest {
     @Before
     fun before() {
         api = mock()
-        repository = NetworkProductSearchRepository(api)
+        repository = NetworkProductSearchRepository(api, mock())
         data = Data()
     }
 

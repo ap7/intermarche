@@ -37,6 +37,7 @@ data class UiCart(val price: String,
                   val items: Collection<UiCartItem>,
                   val uiSubstitution: UiSubstitution?)
 
+
 data class UiCartItem(val cartItem: Item,
                       val id: String,
                       val description: CharSequence,
@@ -77,6 +78,42 @@ data class BenefitItemView(val benefitType: BenefitType = CARD_BENEFIT,
         COLLECTOR
     }
 }
+
+data class UiConflictCart(var invalidAdvantageItemsList: Collection<UiConflictCartItem>,
+                          var unavailableItemsList: Collection<UiConflictCartItem>,
+                          var noStockItemsList: Collection<UiConflictCartItem>)
+
+
+class UiConflictCartItem(val cartItem: Item,
+                         val id: String,
+                         val description: CharSequence,
+                         val conditioning: String,
+                         val imageUrl: String?,
+                         val quantity: String,
+                         val productPrice: String,
+                         val totalPrice: Spannable,
+                         val totalInitialPrice: Spannable?,
+                         val volume: String?,
+                         val productOrigin: String?,
+                         val benefit: UiBenefit?,
+                         val importantPicto: ImportantPictoViewModel?,
+                         val isAvailable: Boolean, typeConflict: ConflictItemType, isHeaderView: Boolean) : UiConflictCartHeaderItem(typeConflict, isHeaderView) {
+    override val viewType = R.id.type_shopping_cart_item
+}
+
+open class UiConflictCartHeaderItem(
+        val typeConflict: ConflictItemType,
+        val isHeaderView: Boolean) : MixedDelegate.Item {
+    override val viewType = R.id.type_shopping_cart_item
+}
+
+
+enum class ConflictItemType {
+    NO_STOCK,
+    UNAVAILABLE,
+    INVALID_ADVANTAGE
+}
+
 
 fun BenefitItemView.toValueColorRes() = when (this.benefitType) {
     CARD_BENEFIT -> if (this.isCardEnabled) R.color.shopping_cart_benefit_loyalty else R.color.grey_shade
@@ -162,6 +199,7 @@ fun Item.toUiCartItem(locale: Locale,
                                                                                importantPicto = product.chooseImportantPictoAsViewModel()
 )
 
+
 fun ShoppingCart.Item.decoratePrice(resources: AndroidResources, locale: Locale, currency: Currency): Spannable {
     return decoratePrice(price, locale, currency, resources, product)
 }
@@ -169,3 +207,28 @@ fun ShoppingCart.Item.decoratePrice(resources: AndroidResources, locale: Locale,
 fun ShoppingCart.Item.decoratePriceBeforeDiscount(locale: Locale, currency: Currency): Spannable? {
     return product.decoratePriceBeforeDiscount(locale, currency, quantityIncrementCount)
 }
+
+fun Item.toUiConflictCartItem(type: ConflictItemType,
+                              isHeader: Boolean,
+                              locale: Locale,
+                              currency: Currency,
+                              resources: AndroidResources,
+                              isAvailable: Boolean = product.isAvailable) = UiConflictCartItem(cartItem = this,
+                                                                                               id = product.ean13,
+                                                                                               description = product.decorateLabel,
+                                                                                               conditioning = product.conditioning,
+                                                                                               imageUrl = product.imageUrl,
+                                                                                               quantity = getQuantityLabel(locale),
+                                                                                               productPrice = product.toPricePerUnitLabel(locale),
+                                                                                               totalPrice = decoratePrice(resources, locale, currency),
+                                                                                               totalInitialPrice = decoratePriceBeforeDiscount(locale, currency),
+                                                                                               volume = product.toVolumeLabel(locale),
+                                                                                               productOrigin = product.productOrigin,
+                                                                                               benefit = product.benefit?.toUiBenefit(resources, locale, currency),
+                                                                                               isAvailable = isAvailable, //don't have Stock
+                                                                                               importantPicto = product.chooseImportantPictoAsViewModel(),
+                                                                                               typeConflict = type,
+                                                                                               isHeaderView = isHeader
+)
+
+

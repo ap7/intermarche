@@ -56,16 +56,22 @@
     <dimen name="default_expanded_image_size">120dp</dimen>
     <dimen name="default_collapsed_text_size">4dp</dimen>
     <dimen name="default_expanded_text_size">11dp</dimen>
-
+    <dimen name="width_home_category">120dp</dimen>
+    <dimen name="height_home_category">110dp</dimen>
+    <dimen name="width_home_gallery">287dp</dimen>
+    <dimen name="height_home_gallery">200dp</dimen>
     <!-- Swipe dismiss -->
     <dimen name="swipe_dismiss_trash_icon_height">29dp</dimen>
     <dimen name="swipe_dismiss_trash_icon_width">23dp</dimen>
     <dimen name="swipe_dismiss_trash_icon_hmargins">28dp</dimen>
 
 
+    <dimen name="cart_item_quantity_unavailable_conflict">44dp</dimen>
+    <dimen name="cart_item_unavailable_replace_conflict">110dp</dimen>
+    <dimen name="width_space_beetwen_product_prices_conflict">60dp</dimen>
+    <dimen name="height_space_beetwen_product_prices_conflict">7dp</dimen>
+
     <dimen name="zero">0dp</dimen>
-    <dimen name="width_home_category">120dp</dimen>
-    <dimen name="height_home_category">110dp</dimen>
-    <dimen name="width_home_gallery">287dp</dimen>
-    <dimen name="height_home_gallery">200dp</dimen>
+    <dimen name="divider_height">1dp</dimen>
+
 </resources>

@@ -52,6 +52,7 @@ import com.intermarche.moninter.ui.shared.views.product.combineWithShoppingCart
 import com.intermarche.moninter.ui.utils.ObservableTransactionalList
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import com.intermarche.moninter.utils.android.toOriginFormat
 import com.intermarche.moninter.utils.deleteIf
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
@@ -321,6 +322,9 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
     var isAvailable = cellModel.product.isAvailable
     var isProductInCart = ObservableBoolean(cellModel.quantity != 0)
     var quantityLabel: String = cellModel.quantityLabel
+    val regulationPictoUrl = cellModel.product.pictograms.firstOrNull { it.idCategory == Product.Pictogram.CategoryType.QUALITY.id }?.imageUrl
+            ?: ""
+    val regulationPictoVisibility = cellModel.product.pictograms.firstOrNull { it.idCategory == Product.Pictogram.CategoryType.QUALITY.id } != null
     val description: CharSequence = cellModel.description
     val price: CharSequence = cellModel.price
     val priceOrigin: CharSequence? = cellModel.priceOrigin
@@ -337,6 +341,8 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
     val urlPicto1 = if (cellModel.pictogramsToQuickView.size > 0) cellModel.pictogramsToQuickView[0].imageUrl else ""
     val urlPicto2 = if (cellModel.pictogramsToQuickView.size > 1) cellModel.pictogramsToQuickView[1].imageUrl else ""
     val urlPicto3 = if (cellModel.pictogramsToQuickView.size > 2) cellModel.pictogramsToQuickView[2].imageUrl else ""
+
+    fun getOrigin(context: Context): String = cellModel.productOrigin?.toOriginFormat(context) ?: ""
 
     @get:Bindable
     val isExpanded: Boolean

@@ -42,7 +42,7 @@
             style="@style/productBrandImageStyle"
             imageUrl="@{model.brandImageUrl}"
             visible="@{model.brandImageVisibility}"
-            android:contentDescription="@null"
+            android:contentDescription="@string/product_details_brand_image_content_description"
             app:layout_constraintStart_toStartOf="@+id/product_details_image"
             app:layout_constraintTop_toTopOf="@+id/product_details_image"/>
 

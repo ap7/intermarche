@@ -12,7 +12,7 @@
         viewLayoutWeight="@{model.pictogramWeightValue}"
         android:layout_width="0dp"
         android:layout_height="@dimen/value_40dp"
-        android:contentDescription="@null"
+        android:contentDescription="@string/product_details_picto_image_content_description"
         android:orientation="vertical">
 
     </ImageView>

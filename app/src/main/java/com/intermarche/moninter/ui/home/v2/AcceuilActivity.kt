@@ -6,6 +6,8 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+import androidx.transition.Explode
+import androidx.transition.Slide
 import androidx.transition.TransitionManager
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.id
@@ -56,6 +58,7 @@ import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.empty
+import com.intermarche.moninter.utils.expand
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -65,6 +68,8 @@ import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.functions.BiFunction
 import kotlinx.android.synthetic.main.acceuil_activity.*
+import kotlinx.android.synthetic.main.home_activity.*
+import kotlinx.android.synthetic.main.home_prospectus.*
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -136,10 +141,11 @@ class AcceuilActivity : NavigableActivity(R.layout.acceuil_activity, Type.STORE,
             override fun hide() {
                 products_categories.go(true)
 
+
             }
 
         }
-        
+
         var welcomeMsg = getString(R.string.bonjour_home_screen)
         viewModel.userFirstName?.let { welcomeMsg = welcomeMsg + " " + viewModel.userFirstName }
         binding.txtUserName.text = welcomeMsg

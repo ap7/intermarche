@@ -306,16 +306,18 @@
                         android:paddingTop="16dp"
                         android:visibility="gone">
 
-                        <TextView style="@style/AppTheme.TextAppearance.Title.H3"
-                                  android:layout_width="match_parent"
-                                  android:layout_height="wrap_content"
-                                  android:layout_marginStart="@dimen/value_8dp"
-                                  android:gravity="start"
-                                  android:text="@string/home_univers_title"/>
+                        <TextView
+                            style="@style/AppTheme.TextAppearance.Title.H3"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/value_8dp"
+                            android:gravity="start"
+                            android:text="@string/home_univers_title"/>
 
-                        <HorizontalScrollView android:layout_width="match_parent"
-                                              android:layout_height="wrap_content"
-                                              android:scrollbars="none">
+                        <HorizontalScrollView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:scrollbars="none">
 
                             <LinearLayout
                                 android:id="@+id/list_univers"

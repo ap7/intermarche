@@ -9,6 +9,7 @@
               android:orientation="vertical"
               android:paddingBottom="@dimen/value_16dp"
               android:paddingTop="@dimen/value_16dp"
+              android:id="@+id/home_prospectuses_root"
               tools:context=".ui.home.v2.AcceuilActivity">
 
     <!-- Title -->

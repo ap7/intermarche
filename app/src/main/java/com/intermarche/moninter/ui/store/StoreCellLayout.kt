@@ -73,7 +73,7 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : CardView(
         model.store.eCommerceServices.displayAccessModeViews(accessModeViews, model.canBeDelivered)
 
 
-        if (model.store.eCommerceServices.size ==0 || !model.store.eCommerceIsAvailable()) {
+        if (!model.store.eCommerceIsAvailable()) {
             online_course.text = resources.getString(R.string.store_locator_ecommerce_not_available)
             online_course.setDrawableLeft(R.drawable.ic_course_magasin)
             online_course.visibility = View.VISIBLE

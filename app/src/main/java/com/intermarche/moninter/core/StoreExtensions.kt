@@ -35,10 +35,10 @@ val Store.fullAddress
 fun fullAddress(longAddress: String?, postCodeCity: String?) = "$longAddress, $postCodeCity"
 
 val Store.fullStoreName
-    get() = fullStoreName(modelLabel, tradeNameLabel, address.townLabel)
+    get() = fullStoreName(modelLabel, address.townLabel)
 
-fun fullStoreName(modelLabel: String, tradeNameLabel: String, town: String?) =
-        "$tradeNameLabel $modelLabel ${town ?: ""}"
+fun fullStoreName(modelLabel: String, town: String?) =
+        "$modelLabel ${town ?: ""}"
 
 private val outTimePattern = DateTimeFormatter.ofPattern("HH:mm")
 

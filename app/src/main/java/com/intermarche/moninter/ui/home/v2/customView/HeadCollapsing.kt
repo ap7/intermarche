@@ -42,7 +42,7 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
     private var lastOffset = -1
 
     companion object {
-        const val ABROAD = 0.95f
+        const val ANIMATION_DELAY : Long = 700
     }
 
     constructor(context: Context) : this(context, null) {}
@@ -141,7 +141,7 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
         if (searchIsVisible) {
 
             val animate = TranslateAnimation(0f, screenWidth, 0f, 0f)
-            animate.duration = 500
+            animate.duration = ANIMATION_DELAY
             animate.fillAfter = true
             toolbarSearchContainer.startAnimation(animate)
             toolbarSearchContainer.visibility = View.INVISIBLE
@@ -155,7 +155,7 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
     fun showToolBarSearch(toolbarSearchContainer: ConstraintLayout) {
         if (!searchIsVisible) {
             val animate = TranslateAnimation(screenWidth, 0f, 0f, 0f)
-            animate.duration = 500
+            animate.duration = ANIMATION_DELAY
             animate.fillAfter = true
             toolbarSearchContainer.startAnimation(animate)
             toolbarSearchContainer.visibility = View.VISIBLE
@@ -168,7 +168,7 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
 
     fun changeNavigationIconWithAnimation(drawableID: Int) {
         val fadeOut = AnimationUtils.loadAnimation(context, R.anim.fade_out)
-        fadeOut.duration = 500
+        fadeOut.duration = ANIMATION_DELAY
         icnNavigationToolbar.startAnimation(fadeOut)
 
         fadeOut.setAnimationListener(object : Animation.AnimationListener {
@@ -176,7 +176,7 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
             override fun onAnimationEnd(animation: Animation) {
                 icnNavigationToolbar.setBackgroundResource(drawableID)
                 val fadeIn = AnimationUtils.loadAnimation(context, R.anim.fade_in)
-                fadeIn.duration = 500
+                fadeIn.duration = ANIMATION_DELAY
                 icnNavigationToolbar.startAnimation(fadeIn)
             }
 

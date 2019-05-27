@@ -203,11 +203,11 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         productNutriscore.set(ProductNutriscoreViewModel(productDetails.nutriscore, productDetails.nutrition))
         productInfo.set(productDetails.informations?.let { ProductInfoViewModel(it, productDetails.origin) })
         nutritionFacts.set(productDetails.nutrition?.let { ProductNutritionFactsViewModel(it) })
-        showPictograms()
+        showPictograms(productDetails.product.pictograms)
     }
 
-    private fun showPictograms() {
-        val pictoList = product.pictograms.take(NUMBER_OF_PICTOGRAM_TO_SHOW)
+    private fun showPictograms(productPictos: List<Pictogram>) {
+        val pictoList = productPictos.take(NUMBER_OF_PICTOGRAM_TO_SHOW)
         val pictoElementViewWeight = calculateWeightForPictos(pictoList)
         pictoList.map {
             qualityPictogramItemViewModel.add(QualityPictogramItemViewModel(picto = it, layoutWeight = pictoElementViewWeight))

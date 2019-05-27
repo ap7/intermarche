@@ -1350,7 +1350,7 @@
 
     <string name="bonjour_home_screen">Bonjour</string>
     <string name="bonsoir_home_screen">Bonsoir</string>
-    <string name="label_search_product">Rechercher Produit</string>
+    <string name="label_search_product">Rechercher un Produit...</string>
     <string name="shop_animation_title">Les 50 ans d’Intermarché</string>
     <string name="my_order_home_title">Ma commande</string>
     <string name="promo_gallery_title">Toutes nos promotions</string>

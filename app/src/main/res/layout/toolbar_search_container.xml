@@ -37,9 +37,11 @@
 
         <TextView
             android:id="@+id/labelSearch"
-            android:layout_width="140dp"
+            android:layout_width="160dp"
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
+            android:maxLines="1"
+            android:ellipsize="end"
             android:text="@string/label_search_product"
             android:textAppearance="@style/AppTheme.TextAppearance.hintSearchHome"
             app:layout_constraintBottom_toBottomOf="parent"

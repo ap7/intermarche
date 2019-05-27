@@ -6,7 +6,6 @@ import android.view.View
 import android.widget.Button
 import android.widget.TextView
 import androidx.cardview.widget.CardView
-import androidx.constraintlayout.widget.ConstraintLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.computeOpenTillMessage
 import com.intermarche.moninter.core.toImageRes
@@ -17,7 +16,6 @@ import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.drawableBottom
-import com.intermarche.moninter.utils.drawableTop
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.setDrawableBottom
@@ -43,6 +41,7 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : CardView(
                                                    findViewById<TextView>(R.id.store_locator_store_cell_mode2).apply { hide() },
                                                    findViewById<TextView>(R.id.store_locator_store_cell_mode3).apply { hide() }))
 
+        online_course.visibility = View.GONE
 
         model?.storeLabel.let {
             var storeName = it.toString().replace(resources.getString(R.string.label_to_remove_from_store_name), "").trim()
@@ -60,16 +59,6 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : CardView(
         var pdvAdress = model.store.address.address + " " + model.store.address.postCode + " " +  model.store.address.townLabel
         storeAdress.text = pdvAdress
 
-        if (model.store.isEcommerceOnly) {
-            online_course.text = resources.getString(R.string.store_locator_ecommerce_only)
-            online_course.setDrawableLeft(R.drawable.ic_course_enligne)
-        } else if (!model.store.eCommerceIsAvailable()) {
-            online_course.text = resources.getString(R.string.store_locator_ecommerce_not_available)
-            online_course.setDrawableLeft(R.drawable.ic_course_magasin)
-        }  else {
-            online_course.visibility = View.GONE
-        }
-
         setOnClickListener { onStoreClickListener?.onStoreClick(model) }
         if (!model.isUserStore) {
             storeChoose.setTextColor(context.getColorCompat(R.color.accent))
@@ -82,6 +71,18 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : CardView(
             }
         } else storeSelected()
         model.store.eCommerceServices.displayAccessModeViews(accessModeViews, model.canBeDelivered)
+
+
+        if (model.store.eCommerceServices.size ==0 || !model.store.eCommerceIsAvailable()) {
+            online_course.text = resources.getString(R.string.store_locator_ecommerce_not_available)
+            online_course.setDrawableLeft(R.drawable.ic_course_magasin)
+            online_course.visibility = View.VISIBLE
+        } else if (model.store.isEcommerceOnly) {
+            online_course.text = resources.getString(R.string.store_locator_ecommerce_only)
+            online_course.setDrawableLeft(R.drawable.ic_course_enligne)
+            online_course.visibility = View.VISIBLE
+        }
+
     }
 
     private fun storeSelected() {

@@ -53,8 +53,8 @@ class NetworkProductDetailsRepositoryTest {
                 .assertComplete()
                 .assertValueCount(1)
                 .assertValueAt(0) {
-                    //Ecotax assert
-                    it.get().ecoparticipationDeee == 3.9 &&
+                    it.get().ecoparticipationDeee == detailsJson.categories!!.global!!.ecoparticipationDeee &&
+                            it.get().productBrandImage == detailsJson.categories!!.global!!.imageMarque &&
                             //Nutriscore values assert
                             it.get().nutriscore!!.id == detailsJson.extension!!.nutriscore!!.id &&
                             it.get().nutriscore!!.label == detailsJson.extension!!.nutriscore!!.label &&

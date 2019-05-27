@@ -16,6 +16,7 @@ import com.intermarche.moninter.domain.product.details.ProductNutrition
 import com.intermarche.moninter.domain.product.details.ProductNutritionSection
 import com.intermarche.moninter.domain.product.details.ProductNutritionSectionValue
 import com.intermarche.moninter.domain.product.details.ProductOrigin
+import com.intermarche.moninter.utils.nullIfEmpty
 
 // N.B. Tested in NetworkProductsDetailsRepository
 
@@ -26,7 +27,8 @@ fun ProductDetailsJson.toDomain() =
                 nutriscore = extension?.nutriscore?.toDomain(),
                 origin = extension?.origin?.firstOrNull()?.toDomain(),
                 product = toProductJson().toProduct(),
-                ecoparticipationDeee = categories?.global?.ecoparticipationDeee)
+                ecoparticipationDeee = categories?.global?.ecoparticipationDeee,
+                productBrandImage = categories?.global?.imageMarque.nullIfEmpty())
 
 private fun ProductNutriscoreJson?.toDomain() = ProductNutriscore(id = this?.id,
                                                                   label = this?.label,

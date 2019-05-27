@@ -140,8 +140,6 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
         }
 
-        var welcomeMsg = getWelcomeMsg(viewModel.userFirstName)
-        binding.txtUserName.text = welcomeMsg
         icnSearchWithScan.setOnClickListener {
             goTo(Intent(this,SearchBarCodeScannerActivity::class.java))
         }
@@ -163,10 +161,14 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     override fun onResume() {
         super.onResume()
 
+
         disposables += viewModel.requestAccountSync()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe({},
+                .subscribe({
+                               var welcomeMsg = getWelcomeMsg(viewModel.userFirstName)
+                               binding.txtUserName.text = welcomeMsg
+                           },
                            { Timber.e(it, "Account sync failed") })
 
         disposables += viewModel.observeShoppingCart()
@@ -281,6 +283,9 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                                shop_animations.go(true)
 
                            })
+
+        var welcomeMsg = getWelcomeMsg(viewModel.userFirstName)
+        binding.txtUserName.text = welcomeMsg
     }
 
     private fun manageNextTimeSlot() {

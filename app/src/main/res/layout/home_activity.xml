@@ -170,13 +170,13 @@
                                 android:layout_marginStart="@dimen/value_8dp"
                                 android:background="@color/white"
                                 app:cardCornerRadius="@dimen/value_8dp"
-                                app:cardElevation="@dimen/value_4dp">
+                                app:cardElevation="@dimen/value_4dp"
+                                bind:visible="@{searchAvailable}">
 
                                 <RelativeLayout
                                     android:id="@+id/searchContainerExpanded"
                                     android:layout_width="match_parent"
-                                    android:layout_height="match_parent"
-                                    bind:visible="@{searchAvailable}">
+                                    android:layout_height="match_parent">
 
                                     <ImageButton
                                         android:id="@+id/icnSearchExpanded"

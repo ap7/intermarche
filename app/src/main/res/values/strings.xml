@@ -1353,5 +1353,6 @@
     <string name="label_search_product">Rechercher Produit</string>
     <string name="shop_animation_title">Les 50 ans d’Intermarché</string>
     <string name="my_order_home_title">Ma commande</string>
+    <string name="promo_gallery_title">Toutes nos promotions</string>
 
 </resources>

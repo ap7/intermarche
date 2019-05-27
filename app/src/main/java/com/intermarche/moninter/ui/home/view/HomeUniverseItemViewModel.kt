@@ -12,13 +12,14 @@ import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import androidx.databinding.BindingAdapter
 import com.bumptech.glide.request.RequestOptions
 import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel.HomeCategoryClickListener
+import com.intermarche.moninter.ui.product.universes.view.localSmallImageResId
 
 
 class HomeUniverseItemViewModel(val productCategory: ProductCategory, val listener: HomeCategoryClickListener?) : AutobindedViewModel {
     override val layout = R.layout.home_universe_item_view
     override val variable = BR.model
     val title = productCategory.name
-    val image = productCategory.localImageResId
+    val image = productCategory.localSmallImageResId
     fun onCategoryClicked(v: View) {
         listener?.onCategoryClicked(productCategory = productCategory)
     }

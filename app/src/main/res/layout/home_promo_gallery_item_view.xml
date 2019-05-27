@@ -13,8 +13,8 @@
         android:layout_width="@dimen/width_home_category"
         android:layout_height="@dimen/height_home_category"
         android:layout_marginEnd="@dimen/value_4dp"
-        android:onClick="@{model::onPromoGalleryClicked}"
         android:layout_marginStart="@dimen/value_4dp"
+        android:onClick="@{model::onPromoGalleryClicked}"
         android:orientation="vertical"
 
         app:cardCornerRadius="@dimen/value_4dp"
@@ -25,15 +25,16 @@
             <ImageView android:layout_width="match_parent"
                        android:layout_height="match_parent"
                        android:adjustViewBounds="true"
-                        bind:imageCategoryHomeUrl="@{model.image}"
-                       tools:src="@drawable/bg_universe_bio"/>
+                       android:src="@drawable/bg_promo_home_gallery"/>
 
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                      android:layout_gravity="center"
+                      android:layout_gravity="bottom"
                       android:layout_marginEnd="@dimen/value_2dp"
                       android:layout_marginStart="@dimen/value_2dp"
+                      android:layout_marginBottom="@dimen/value_8dp"
                       android:fontFamily="@font/intermarche_bold"
-                      android:text="@{model.title}"
+                      android:text="@string/promo_gallery_title"
+                      android:gravity="center"
                       android:textColor="@color/white"
                       android:textSize="13sp"/>
         </FrameLayout>

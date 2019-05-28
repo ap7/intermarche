@@ -55,7 +55,7 @@ fun getTimeSlotsMsg(slots: List<TimeSlot>): String {
 }
 
 fun Store.decorateStoreNameWithColor(colorRes: Int): SpannableString = SpannableString(fullStoreName)
-        .apply { setSpan(ForegroundColorSpan(colorRes), modelLabel.length + tradeNameLabel.length + 1, fullStoreName.length, Spannable.SPAN_INCLUSIVE_EXCLUSIVE) }
+        .apply { setSpan(ForegroundColorSpan(colorRes), modelLabel.length , fullStoreName.length, Spannable.SPAN_INCLUSIVE_EXCLUSIVE) }
 
 val Store.decorateStoreNameWithBold: Spannable
     get() = SpannableStringBuilder(fullStoreName)

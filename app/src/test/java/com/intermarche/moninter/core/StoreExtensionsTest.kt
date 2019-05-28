@@ -151,15 +151,13 @@ class StoreExtensionsTest {
         // Given
         val store = deepMock<Store>()
         val modelLablel = "Express"
-        val tradeNameLabel = "Intermarché"
         val townLabel = "Paris"
         given(store.modelLabel).willAnswer { modelLablel }
-        given(store.tradeNameLabel).willAnswer { tradeNameLabel }
         given(store.address.townLabel).willAnswer { townLabel }
         // When
         val postCodeCity = store.fullStoreName
         // Then
-        Truth.assertThat(postCodeCity).isEqualTo("$tradeNameLabel $modelLablel $townLabel")
+        Truth.assertThat(postCodeCity).isEqualTo("$modelLablel $townLabel")
     }
 
     @Test
@@ -167,7 +165,7 @@ class StoreExtensionsTest {
         // When
         val postCodeCity = fullStoreName("Express", "Paris")
         // Then
-        Truth.assertThat(postCodeCity).isEqualTo("Intermarché Express Paris")
+        Truth.assertThat(postCodeCity).isEqualTo("Express Paris")
     }
 
     @Test
@@ -350,7 +348,7 @@ class StoreExtensionsTest {
     fun should_apply_color_to_town_in_store_name() {
         //given
         val store = data.domain.store
-        val townFirstChar = store.tradeNameLabel.length + store.modelLabel.length + 1
+        val townFirstChar = store.modelLabel.length + 1
         val colorRes = 12345
         //when
         val decorateName = store.decorateStoreNameWithColor(colorRes)
@@ -363,7 +361,7 @@ class StoreExtensionsTest {
     fun should_not_apply_color_to_store_name_after_town() {
         //given
         val store = data.domain.store
-        val townFirstChar = store.tradeNameLabel.length + store.modelLabel.length + 1
+        val townFirstChar = store.modelLabel.length + 1
         val colorRes = 12345
         //when
         val decorateName = store.decorateStoreNameWithColor(colorRes)

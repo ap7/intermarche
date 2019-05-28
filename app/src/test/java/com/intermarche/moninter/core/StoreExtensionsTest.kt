@@ -165,7 +165,7 @@ class StoreExtensionsTest {
     @Test
     fun should_format_store_name() {
         // When
-        val postCodeCity = fullStoreName("Express", "Intermarché", "Paris")
+        val postCodeCity = fullStoreName("Express", "Paris")
         // Then
         Truth.assertThat(postCodeCity).isEqualTo("Intermarché Express Paris")
     }

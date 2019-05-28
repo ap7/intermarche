@@ -1,8 +1,11 @@
 package com.intermarche.moninter.data.network.product
 
+import android.os.Parcelable
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.product.ProductMarketPlace
+import kotlinx.android.parcel.Parcelize
 
+@Parcelize
 data class ProductJson(
         @SerializedName("idProduit") val productId: String?,
         @SerializedName("produitEan13") val ean13: String,
@@ -34,23 +37,29 @@ data class ProductJson(
         @SerializedName("origine") val productOrigin: String? = null,
         @SerializedName("idUnivers") val universeId: Int,
         @SerializedName("dispoCataloguePdv") val isAvailableInStore: Boolean,
-        @SerializedName("marketplace") val marketPlace: ProductMarketPlace? = null) {
+        @SerializedName("marketplace") val marketPlace: ProductMarketPlace? = null) : Parcelable {
 
-    data class ProductTypeJson(val code: String, val value: String)
-    data class UnitSalesPriceTypeJson(val code: String? = null, val value: String)
+    @Parcelize
+    data class ProductTypeJson(val code: String, val value: String) : Parcelable
+
+    @Parcelize
+    data class UnitSalesPriceTypeJson(val code: String? = null, val value: String) : Parcelable
+
+    @Parcelize
     data class BenefitJson(@SerializedName("categorie") val category: String,
                            @SerializedName("type") val type: String,
                            @SerializedName("valeur") val value: Double?,
                            @SerializedName("remise") val discount: Double,
                            @SerializedName("dateFin") val endDate: String,
                            @SerializedName("quantiteLot") val bundleSize: Int?,
-                           @SerializedName("maxDeclenchement") val maxAllowedCount: Int?)
+                           @SerializedName("maxDeclenchement") val maxAllowedCount: Int?) : Parcelable
 
+    @Parcelize
     data class PictogramJson(
             @SerializedName("idPicto") val idPicto: Int,
             @SerializedName("idCategorie") val idCategory: Int,
             @SerializedName("libelleCategorie") val labelCategory: String?,
             @SerializedName("image") val imageUrl: String?,
             @SerializedName("idZone") val idZone: Int,
-            @SerializedName("infoBulle") val tooltip: String?)
+            @SerializedName("infoBulle") val tooltip: String?) : Parcelable
 }

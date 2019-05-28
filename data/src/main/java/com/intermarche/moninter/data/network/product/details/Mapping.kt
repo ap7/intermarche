@@ -1,49 +1,96 @@
 package com.intermarche.moninter.data.network.product.details
 
-import com.intermarche.moninter.data.network.product.PICTOGRAM_CATEGORY_QUALITY
-import com.intermarche.moninter.data.network.product.toPictogram
-import com.intermarche.moninter.domain.product.details.NutritionFacts
+import com.intermarche.moninter.data.network.product.toProduct
 import com.intermarche.moninter.domain.product.details.ProductDetails
-import com.intermarche.moninter.domain.product.details.ProductInfo
+import com.intermarche.moninter.domain.product.details.ProductInfoSection
+import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.ALLERGENES
+import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.INFORAMTIONS_AVANTAGES
+import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.INFORMATIONS_INGREDIENTS
+import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.INFORMATIONS_LEGALES
+import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.INFORMATIONS_PRATIQUES
+import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.INFORMATION_FABRICANT
+import com.intermarche.moninter.domain.product.details.ProductInformations
+import com.intermarche.moninter.domain.product.details.ProductNutriscore
+import com.intermarche.moninter.domain.product.details.ProductNutriscoreDetails
+import com.intermarche.moninter.domain.product.details.ProductNutrition
+import com.intermarche.moninter.domain.product.details.ProductNutritionSection
+import com.intermarche.moninter.domain.product.details.ProductNutritionSectionValue
 import com.intermarche.moninter.domain.product.details.ProductOrigin
+import com.intermarche.moninter.utils.nullIfEmpty
 
 // N.B. Tested in NetworkProductsDetailsRepository
 
 fun ProductDetailsJson.toDomain() =
         ProductDetails(
-                productInfo = ProductInfo(
-                        ingredients = categories.ingredients?.ingredients,
-                        advantages = categories.usefulInfo?.advantages,
-                        origin = categories.origin?.toDomain(),
-                        notice = categories.ingredients?.notice,
-                        legal = categories.ingredients?.legal,
-                        allergens = categories.ingredients?.allergens?.toAllergens(),
-                        producer = categories.ingredients?.producer,
-                        packaging = categories.usefulInfo?.packaging
-                ),
-                nutritionFacts = categories.nutritionFacts?.toDomain(),
-                pictograms = pictograms.map { it.toPictogram() }.filter { it.idCategory == PICTOGRAM_CATEGORY_QUALITY }
-        )
+                informations = extension?.informations?.toDomain(),
+                nutrition = extension?.nutrition?.toDomain(),
+                nutriscore = extension?.nutriscore?.toDomain(),
+                origin = extension?.origin?.firstOrNull()?.toDomain(),
+                product = toProductJson().toProduct(),
+                ecoparticipationDeee = categories?.global?.ecoparticipationDeee,
+                productBrandImage = categories?.global?.imageMarque.nullIfEmpty())
 
+private fun ProductNutriscoreJson?.toDomain() = ProductNutriscore(id = this?.id,
+                                                                  label = this?.label,
+                                                                  details = this?.details?.toDomain())
 
-private fun ProductNutritionFactsJson.toDomain() = NutritionFacts(
-        energyKCal = energyKCal?.toInt(),
-        sugar = sugar,
-        starch = starch,
-        salt = salt,
-        protein = protein,
-        polyols = polyols,
-        fibers = fibers,
-        fat = fat,
-        energyKJ = energyKJ?.toInt(),
-        carbohydrates = carbohydrates
+private fun ProductNutritionJson?.toDomain() = ProductNutrition(label = this?.label,
+                                                                pictoUrl = this?.pictoUrl,
+                                                                sections = this?.sections?.map {
+                                                                    it.toDomain()
+                                                                }
 )
 
-private fun String.toAllergens(): List<String> = split(";")
-
-private fun ProductOriginJson.toDomain() = ProductOrigin(
-        raisedAt = raisedAt,
-        origin = origin,
-        specie = specie,
-        killedAt = killedAt
+private fun ProductInformationsJson?.toDomain() = ProductInformations(label = this?.label,
+                                                                      pictoUrl = this?.pictoUrl,
+                                                                      sections = this?.sections?.map {
+                                                                          it.toDomain()
+                                                                      }
 )
+
+private fun ProductOriginJson.toDomain() = ProductOrigin(origin = origin?.checkOriginEmptyVal(),
+                                                         raisedAt = raisedAt?.checkOriginEmptyVal(),
+                                                         killedAt = killedAt?.checkOriginEmptyVal(),
+                                                         specie = specie?.checkOriginEmptyVal())
+
+private fun String.checkOriginEmptyVal() = if (this.trim() == "-") {
+    null
+} else this
+
+fun ProductNutriscoreDetailsJson.toDomain() = ProductNutriscoreDetails(referenceUnit = referenceUnit,
+                                                                       label = label,
+                                                                       percentage = percentage)
+
+fun ProductInfoSectionsJson.toDomain() = ProductInfoSection(id = id.toIdType(),
+                                                            type = type,
+                                                            label = label,
+                                                            value = value
+)
+
+fun ProductNutritionSectionsJson.toDomain() = ProductNutritionSection(type = type,
+                                                                      label = label,
+                                                                      groups = groups?.values?.map {
+                                                                          it.map { element ->
+                                                                              element.toDomain()
+                                                                          }
+                                                                      })
+
+
+fun ProductNutritionSectionsValuesJson.toDomain() = ProductNutritionSectionValue(label = label,
+                                                                                 value = value?.checkVal())
+
+private fun String.checkVal(): String {
+    return if (this.isEmpty()) {
+        "-"
+    } else this
+}
+
+private fun String.toIdType() = when (this) {
+    "informations_pratiques" -> INFORMATIONS_PRATIQUES
+    "allergenes" -> ALLERGENES
+    "informations_fabricant" -> INFORMATION_FABRICANT
+    "informations_ingredients" -> INFORMATIONS_INGREDIENTS
+    "informations_legales" -> INFORMATIONS_LEGALES
+    "informations_avantages" -> INFORAMTIONS_AVANTAGES
+    else -> throw IllegalArgumentException("Product type code not known $this")
+}

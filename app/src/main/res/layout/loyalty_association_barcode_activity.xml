@@ -19,5 +19,37 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             />
+
+        <ImageView android:layout_width="wrap_content"
+                   android:layout_height="wrap_content"
+                   android:layout_gravity="center_vertical"
+                   android:layout_marginBottom="@dimen/value_56dp"
+                   android:layout_marginStart="@dimen/value_40dp"
+                   android:rotationY="180"
+                   android:src="@drawable/ic_rect_camera"/>
+
+        <ImageView android:layout_width="wrap_content"
+                   android:layout_height="wrap_content"
+                   android:layout_gravity="center_vertical|end"
+                   android:layout_marginBottom="@dimen/value_56dp"
+                   android:layout_marginEnd="@dimen/value_40dp"
+                   android:src="@drawable/ic_rect_camera"/>
+
+        <ImageView android:layout_width="wrap_content"
+                   android:layout_height="wrap_content"
+                   android:layout_gravity="center_vertical|end"
+                   android:layout_marginEnd="@dimen/value_40dp"
+                   android:layout_marginTop="@dimen/value_56dp"
+                   android:rotationX="180"
+                   android:src="@drawable/ic_rect_camera"/>
+
+        <ImageView android:layout_width="wrap_content"
+                   android:layout_height="wrap_content"
+                   android:layout_gravity="center_vertical"
+                   android:layout_marginStart="@dimen/value_40dp"
+                   android:layout_marginTop="@dimen/value_56dp"
+                   android:rotationX="180"
+                   android:rotationY="180"
+                   android:src="@drawable/ic_rect_camera"/>
     </FrameLayout>
 </LinearLayout>

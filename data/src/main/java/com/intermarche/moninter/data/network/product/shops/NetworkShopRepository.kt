@@ -20,7 +20,6 @@ class NetworkShopRepository(private val productApi: ProductSearchApi,
                             private val shopCache: Cache<Shop>,
                             private val galleryCache: Cache<Gallery>) : ShopRepository {
 
-
     override fun getHomeShops(storeId: String, forceLoad: Boolean): Single<HomeShops> {
         if (!forceLoad) {
             homeShopsCache.get(storeId)?.let {

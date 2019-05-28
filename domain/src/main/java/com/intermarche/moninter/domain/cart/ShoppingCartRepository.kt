@@ -50,7 +50,7 @@ interface UserShoppingCartRepository {
     /**
      * Add products into cart.
      */
-    fun addProductToCart(product: Product, units: Int, substitutable: Boolean): Item
+    fun addProductToCart(product: Product, units: Int, substitutable: Boolean, onSuccess: (() -> Unit)? = null): Item
 
     fun deleteListOfProductsToCart(products: List<Product>): Completable
 

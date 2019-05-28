@@ -71,6 +71,16 @@
             app:layout_goneMarginTop="10dp"
             tools:src="@drawable/ic_product_no_visual"/>
 
+        <!-- regulationPicto -->
+        <ImageView
+            android:id="@+id/cart_item_product_quality_picto"
+            style="@style/productCellQualityPictoStyle"
+            imageUrl="@{model.regulationPictoUrl}"
+            visible="@{model.regulationPictoVisibility}"
+            android:contentDescription="@null"
+            app:layout_constraintBottom_toTopOf="@id/search_result_cell_volume"
+            app:layout_constraintStart_toStartOf="@id/search_result_cell_image"/>
+
         <!-- Volume -->
         <TextView
             android:id="@+id/search_result_cell_volume"
@@ -97,11 +107,11 @@
             android:ellipsize="end"
             android:maxLines="2"
             android:paddingTop="@dimen/value_4dp"
-            android:text="@{model.productOrigin}"
+            android:text="@{model.getOrigin(context)}"
             app:layout_constraintBottom_toBottomOf="@id/search_result_cell_image_hor_guideline"
             app:layout_constraintEnd_toEndOf="@id/search_result_cell_image"
             app:layout_constraintStart_toStartOf="@id/search_result_cell_image"
-            tools:text="Mexique"/>
+            tools:text="Origine : UNION EUROPEENE"/>
 
         <!-- DESCRIPTION -->
 

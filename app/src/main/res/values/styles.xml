@@ -142,8 +142,18 @@
     <style name="AppTheme.TextAppearence.ProductCell.ProductOrigin" parent="AppTheme">
         <item name="android:textColor">@android:color/black</item>
         <item name="android:fontFamily">@font/opensans_regular</item>
-        <item name="android:textSize">16sp</item>
+        <item name="android:textSize">12sp</item>
         <item name="android:gravity">left</item>
+    </style>
+
+    <style name="AppTheme.TextAppearence.ProductCell.ProductOrigin.conflict" parent="AppTheme">
+        <item name="android:textColor">@android:color/black</item>
+        <item name="android:fontFamily">@font/opensans_regular</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:gravity">left</item>
+        <item name="android:background">@color/white_eighty</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:maxLines">2</item>
     </style>
 
     <style name="AppTheme.TextAppearence.ProductCell.Volume" parent="AppTheme">
@@ -197,6 +207,15 @@
         <item name="android:textColor">@color/text_normal_shade</item>
     </style>
 
+    <style name="AppTheme.TextAppearance.EcoPartStyle">
+        <item name="android:textSize">8sp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:drawableStart">@drawable/ic_information</item>
+        <item name="android:drawablePadding">@dimen/value_4dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
     <style name="AppTheme.TextAppearance.Checkout.Slot.Alert" parent="AppTheme.TextAppearance.Link">
         <item name="android:fontFamily">@font/opensans_regular</item>
         <item name="android:textSize">11sp</item>
@@ -210,6 +229,24 @@
         <item name="android:fontFamily">sans-serif</item>
         <item name="android:textStyle">normal</item>
         <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="AppTheme.TextAppearance.productDetailsSectionsHeader" parent="AppTheme.TextAppearance.Title.H5">
+        <item name="android:textColor">@color/black_header_title</item>
+        <item name="android:background">@color/grey_header</item>
+        <item name="android:padding">@dimen/value_16dp</item>
+    </style>
+
+    <style name="AppTheme.TextAppearance.productDetailsNutriscoreTabTextStyle">
+        <item name="android:textSize">10sp</item>
+        <item name="android:fontFamily">@font/intermarche_bold</item>
+        <item name="android:gravity">center</item>
+    </style>
+
+    <style name="AppTheme.TextAppearance.productDetailsNutriscoreTextDesciptionStyle">
+        <item name="android:maxLines">2</item>
+        <item name="android:fontFamily">@font/opensans_regular</item>
+        <item name="android:ellipsize">end</item>
     </style>
 
     <style name="AppTheme.Progress.Horizontal" parent="Widget.MaterialProgressBar.ProgressBar.Horizontal">
@@ -554,5 +591,67 @@
     <style name="AppTheme.TextAppearance.StoreVocation" parent="AppTheme.TextAppearance.Title.H4">
         <item name="android:textColor">?colorAccent</item>
     </style>
-    
+
+    <style name="AppTheme.TextAppearance.productDetailsNutriscoreTabTextStyle.leftTabStyle">
+        <item name="android:layout_width">@dimen/value_56dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/product_details_nutriscore_left_tab_shape</item>
+        <item name="android:paddingBottom">@dimen/value_12dp</item>
+        <item name="android:paddingEnd">@dimen/value_8dp</item>
+        <item name="android:paddingStart">@dimen/value_8dp</item>
+        <item name="android:paddingTop">@dimen/value_12dp</item>
+    </style>
+
+    <style name="AppTheme.TextAppearance.productDetailsNutriscoreTabTextStyle.rightTopTabStyle">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_marginEnd">@dimen/value_8dp</item>
+        <item name="android:layout_marginStart">@dimen/value_8dp</item>
+    </style>
+
+    <style name="AppTheme.TextAppearance.productDetailsNutriscoreTabTextStyle.rightBottomTabStyle">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_marginEnd">@dimen/value_8dp</item>
+        <item name="android:layout_marginStart">@dimen/value_8dp</item>
+    </style>
+
+    <style name="AppTheme.TextAppearance.productDetailsNutriscoreTextDesciptionStyle.tabDescStyle">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginEnd">8dp</item>
+        <item name="android:layout_marginStart">@dimen/value_8dp</item>
+    </style>
+
+    <style name="AppTheme.TextAppearance.productDetailsNutriscoreTextDesciptionStyle.imageDescStyle">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">@dimen/value_8dp</item>
+    </style>
+
+
+    <style name="AppTheme.TextAppearence.ProductCell.ProductOrigin.cartCellOriginStyle">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@color/white_eighty</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:paddingTop">@dimen/value_4dp</item>
+    </style>
+
+    <style name="productCellQualityPictoStyle">
+        <item name="android:layout_width">@dimen/value_32dp</item>
+        <item name="android:layout_height">@dimen/value_24dp</item>
+        <item name="android:layout_marginBottom">@dimen/value_4dp</item>
+        <item name="android:scaleType">centerCrop</item>
+    </style>
+
+    <style name="productBrandImageStyle">
+        <item name="android:layout_width">@dimen/value_80dp</item>
+        <item name="android:layout_height">@dimen/value_32dp</item>
+        <item name="android:layout_marginStart">@dimen/value_8dp</item>
+        <item name="android:layout_marginTop">@dimen/value_8dp</item>
+        <item name="android:scaleType">fitStart</item>
+    </style>
+
 </resources>

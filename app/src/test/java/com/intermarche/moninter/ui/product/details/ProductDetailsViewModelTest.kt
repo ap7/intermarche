@@ -52,7 +52,7 @@ class ProductDetailsViewModelTest {
         given(productDetailsInteractor.get(any())).willReturn(Single.error(RuntimeException("test error")))
     }
 
-    fun viewModel() = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product)
+    fun viewModel() = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, null)
 
 
     /* ****************************************
@@ -137,7 +137,7 @@ class ProductDetailsViewModelTest {
     fun should_item_be_in_cart_when_it_was_added() {
         // Given
         val viewModel = viewModel()
-        val newCart = shoppingCart(items = listOf(ShoppingCart.Item(product, 1, product.isSubstitutable, true,comment = "")))
+        val newCart = shoppingCart(items = listOf(ShoppingCart.Item(product, 1, product.isSubstitutable, true, comment = "")))
 
         // When
         mockCartObservable.onNext(newCart)
@@ -152,7 +152,7 @@ class ProductDetailsViewModelTest {
     fun should_item_not_be_in_cart_when_it_is_absent() {
         // Given
         val viewModel = viewModel()
-        val newCart = shoppingCart(items = listOf(ShoppingCart.Item(product.copy(ean13 = "somethingElse"), 1, product.isSubstitutable, true,comment = "")))
+        val newCart = shoppingCart(items = listOf(ShoppingCart.Item(product.copy(ean13 = "somethingElse"), 1, product.isSubstitutable, true, comment = "")))
 
         // When
         mockCartObservable.onNext(newCart)
@@ -163,20 +163,6 @@ class ProductDetailsViewModelTest {
 
     }
 
-    @Test
-    fun should_fetch_a_productInfo_when_interactor_was_successful() {
-        // Given
-        given(productDetailsInteractor.get(eq(product))).willReturn(Single.just(productDetails))
-        val viewModel = viewModel()
-
-        // When
-        val productInfo = viewModel.productInfo.get()
-        val nutritionFacts = viewModel.nutritionFacts.get()
-
-        // Then
-        assertThat(productInfo).isNotNull()
-        assertThat(nutritionFacts).isNotNull()
-    }
 
     @Test
     fun should_fail_silently_when_interactor_was_in_failure() {
@@ -200,7 +186,7 @@ class ProductDetailsViewModelTest {
         val collector = Product.Collector("label", "url", 2)
 
         val product = product.copy(collector = collector)
-        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product)
+        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, productDetails)
         //Then
         assertThat(viewModel.importantPictoViewModel).isNotNull()
     }
@@ -209,11 +195,10 @@ class ProductDetailsViewModelTest {
     fun should_not_have_collector() {
         //given
         val product = product.copy(collector = null)
-        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product)
+        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, productDetails)
         //Then
         assertThat(viewModel.importantPictoViewModel).isNull()
     }
-
 
 
     /* ****************************************

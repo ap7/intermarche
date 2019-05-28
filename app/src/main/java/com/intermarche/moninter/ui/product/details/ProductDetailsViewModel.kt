@@ -5,6 +5,8 @@ import android.text.Spannable
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.Lifecycle.Event.ON_PAUSE
 import androidx.lifecycle.Lifecycle.Event.ON_RESUME
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.OnLifecycleEvent
@@ -51,15 +53,21 @@ import java.util.Locale
 
 class ProductDetailsViewModelFactory(private val storesManager: UserStoresManager,
                                      private val shoppingCart: ShoppingCart,
+                                     private val resources: AndroidResources,
                                      private val productDetailsInteractor: GetProductDetailsInteractor) {
-    fun supply(product: Product, resources: AndroidResources) = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, resources)
+    fun supply(product: Product, productDetails: ProductDetails?) = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, resources, productDetails)
 }
 
 class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                               override val shoppingCart: ShoppingCart,
                               productDetailsInteractor: GetProductDetailsInteractor,
                               private val product: Product,
-                              private val resources: AndroidResources) : QuantityPickerViewModel(shoppingCart), LifecycleObserver {
+                              private val resources: AndroidResources,
+                              productDetails: ProductDetails?) : QuantityPickerViewModel(shoppingCart), LifecycleObserver {
+
+    companion object {
+        const val NUMBER_OF_PICTOGRAM_TO_SHOW = 6
+    }
 
     /* ****************************************
      * Listener
@@ -70,6 +78,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         fun onShowStatePopup()
         fun onOpenQuantityPicker(product: Product, quantityIncrementCount: Int)
         fun onSimilarOfferUpdated()
+        fun onEcoTaxClick()
     }
 
     var listener: Listener? = null
@@ -97,6 +106,10 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
             null
     }
     val pricePerUnit = product.toPricePerUnitLabel(Locale.getDefault())
+
+    fun openEcoTaxInfoPopup() {
+        listener?.onEcoTaxClick()
+    }
 
     private val benefit = product.benefit
     val hasBenefit = product.hasBenefit
@@ -205,10 +218,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
     val isInCart = ObservableBoolean()
     val currentQuantity = ObservableField<CharSequence>()
-
-    val isLoading = ObservableBoolean()
     val storeId = productDetailsInteractor.getStoreId()
-
     val importantPictoViewModel: ImportantPictoViewModel? = product.chooseImportantPictoAsViewModel()
 
     /* ****************************************
@@ -242,8 +252,19 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     /* ****************************************
      * Async fetched productInfo
      * ****************************************/
+    val isLoading = ObservableBoolean(false)
     val productInfo = ObservableField<ProductInfoViewModel>()
     val nutritionFacts = ObservableField<ProductNutritionFactsViewModel>()
+    val productNutriscore = ObservableField<ProductNutriscoreViewModel>()
+    val nutritionGroupLabel = ObservableField<String>()
+    val productDetailsInfoVisibility = ObservableBoolean(false)
+    val ecoTaxPrice = ObservableField<Double>()
+    //Brand Section
+    val brandImageUrl = ObservableField<String>()
+    val brandImageVisibility = ObservableBoolean(false)
+    //Picto Section
+    val layoutWeightSum = ObservableField<Float>()
+
 
     /* ****************************************
      * Lifecycle
@@ -277,26 +298,54 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                 .doOnSubscribe { isLoading.set(true) }
                 .doFinally { isLoading.set(false) }
                 .subscribe(::setDetails, Timber::w)
+
+        if (productDetails != null) {
+            setDetails(productDetails)
+        }
     }
 
     private fun setDetails(productDetails: ProductDetails) {
-        productInfo.set(ProductInfoViewModel(productDetails.productInfo))
-        nutritionFacts.set(productDetails.nutritionFacts?.let { ProductNutritionFactsViewModel(it) })
-        productDetails.pictograms.map {
-            qualityPictogramItemViewModel.add(QualityPictogramItemViewModel(picto = it))
+        productDetails.productBrandImage?.let {
+            brandImageVisibility.set(true)
+            brandImageUrl.set(it)
+        }
+        productDetails.ecoparticipationDeee?.let { ecoTaxPrice.set(it) }
+        productDetailsInfoVisibility.set(productDetails.informations != null || productDetails.nutrition != null || productDetails.nutriscore != null)
+        nutritionGroupLabel.set(productDetails.nutrition?.label)
+        productNutriscore.set(ProductNutriscoreViewModel(productDetails.nutriscore, productDetails.nutrition))
+        productInfo.set(productDetails.informations?.let { ProductInfoViewModel(it, productDetails.origin) })
+        nutritionFacts.set(productDetails.nutrition?.let { ProductNutritionFactsViewModel(it) })
+        showPictograms(productDetails.product.pictograms)
+    }
+
+    private fun showPictograms(productPictos: List<Pictogram>) {
+        val pictoList = productPictos.take(NUMBER_OF_PICTOGRAM_TO_SHOW)
+        val pictoElementViewWeight = calculateWeightForPictos(pictoList)
+        pictoList.map {
+            qualityPictogramItemViewModel.add(QualityPictogramItemViewModel(picto = it, layoutWeight = pictoElementViewWeight))
         }
         visibilityPictos.set(qualityPictogramItemViewModel.size > 0)
     }
 
-    override fun onCleared() {
-        super.onCleared()
-        compositeDisposable.clear()
+    private fun calculateWeightForPictos(pictoList: List<Pictogram>): Float {
+        val listSize = pictoList.size
+        return if (listSize >= 4) {
+            1F
+        } else {
+            layoutWeightSum.set(1.0F)
+            0.25F
+        }
     }
+
+    @OnLifecycleEvent(ON_PAUSE)
+    fun onStop() = compositeDisposable.clear()
+
 
 }
 
-class QualityPictogramItemViewModel(picto: Pictogram, override val layout: Int = R.layout.quality_picto_item, override val variable: Int = BR.model) : AutobindedViewModel {
+class QualityPictogramItemViewModel(layoutWeight: Float, picto: Pictogram, override val layout: Int = R.layout.quality_picto_item, override val variable: Int = BR.model) : AutobindedViewModel {
     val imageUrl = picto.imageUrl
+    val pictogramWeightValue = layoutWeight
 }
 
 class DeliveryModeItemViewModel(val mode: Mode, androidResources: AndroidResources, override val layout: Int = R.layout.delivery_mode_item_layout, override val variable: Int = BR.model) : AutobindedViewModel {

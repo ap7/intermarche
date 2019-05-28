@@ -95,6 +95,13 @@
         <item name="android:fontFamily">@font/opensans_regular</item>
         <item name="android:textStyle">normal</item>
     </style>
+    <style name="AppTheme.TextAppearance.Title.H4.Regular.grey">
+        <item name="android:fontFamily">@font/opensans_regular</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/text_disabled</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+
 
 
 

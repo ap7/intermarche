@@ -119,6 +119,17 @@
             tools:text="36,00 €/Kg"
             />
 
+        <!-- EcoTaxe Price -->
+        <TextView
+            style="@style/AppTheme.TextAppearance.EcoPartStyle"
+            visible="@{model.ecoTaxPrice != null}"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:onClick="@{() -> model.openEcoTaxInfoPopup()}"
+            android:text="@{@string/product_details_eco_participation_amount_information(model.ecoTaxPrice)}"
+            app:layout_constraintEnd_toEndOf="@+id/product_details_price"
+            app:layout_constraintTop_toBottomOf="@+id/product_details_quantity_price"
+            tools:text="Dont 1,43€ d'éco-part.(DEEE)"/>
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </layout>

@@ -51,7 +51,8 @@
             android:name=".ui.account.management.AccountInfoActivity"
             android:label="@string/account_info_title"
             android:parentActivityName=".ui.account.management.AccountActivity"
-            android:theme="@style/AppTheme.NavigableActivity"/><activity
+            android:theme="@style/AppTheme.NavigableActivity"/>
+        <activity
 
             android:name=".ui.account.management.AccountDeletionActivity"
             android:label="@string/account_deletion_title"/>
@@ -60,7 +61,8 @@
             android:label="@string/account_profile_title"
             android:parentActivityName=".ui.account.management.AccountInfoActivity"
             android:theme="@style/AppTheme.NavigableActivity"
-            android:windowSoftInputMode="adjustResize"/><activity
+            android:windowSoftInputMode="adjustResize"/>
+        <activity
 
             android:name=".ui.account.management.address.AccountAddressesActivity"
             android:label="@string/account_info_addresses_title"
@@ -79,7 +81,8 @@
         <activity
             android:name=".ui.account.management.AccountCompletionActivity"
             android:label="@string/full_form_title"
-            android:parentActivityName=".ui.account.management.address.AccountAddressesActivity"/><activity
+            android:parentActivityName=".ui.account.management.address.AccountAddressesActivity"/>
+        <activity
 
             android:name=".ui.account.management.AccountHelpActivity"
             android:label="@string/account_help_title"
@@ -110,7 +113,8 @@
             android:name=".ui.account.loyalty.LoyaltyActivity"
             android:label="@string/loyalty_title"
             android:launchMode="singleTask"
-            android:theme="@style/AppTheme.NavigableActivity"/><activity
+            android:theme="@style/AppTheme.NavigableActivity"/>
+        <activity
 
             android:name=".ui.account.loyalty.LoyaltyAuthenticationActivity"
             android:label="@string/loyalty_title"
@@ -147,7 +151,8 @@
         <activity
             android:name=".ui.account.signup.SignUpCredentialsActivity"
             android:label="@string/signup_email_title"
-            android:launchMode="singleTop"/><activity
+            android:launchMode="singleTop"/>
+        <activity
 
             android:name=".ui.account.signup.SignUpSuccessActivity"
             android:label="@string/signup_success_title"/>
@@ -201,7 +206,8 @@
             android:name=".ui.favourite.FavouriteActivity"
             android:label="@string/favourite_title"
             android:launchMode="singleTask"
-            android:theme="@style/AppTheme.NavigableActivity"/><activity
+            android:theme="@style/AppTheme.NavigableActivity"/>
+        <activity
 
             android:name=".ui.home.view.HomeActivity"
             android:launchMode="singleTask"
@@ -280,10 +286,12 @@
         <activity
             android:name=".ui.account.loyalty.voucher.VoucherDetailsActivity"
             android:label="@string/vouchers_activity"
-            android:parentActivityName=".ui.account.loyalty.voucher.DownloadableVouchersActivity"/><activity
+            android:parentActivityName=".ui.account.loyalty.voucher.DownloadableVouchersActivity"/>
+        <activity
 
             android:name=".ui.prospectus.view.ProspectusActivity"
-            android:parentActivityName=".ui.home.view.HomeActivity"/><activity android:name=".ui.checkout.conflicts.CheckoutConflictActivity"
+            android:parentActivityName=".ui.home.view.HomeActivity"/>
+        <activity android:name=".ui.checkout.conflicts.CheckoutConflictActivity"
                   android:label="@string/checkout_conflict_activity"
                   android:parentActivityName=".ui.cart.view.ShoppingCartActivity"/>
         <activity
@@ -349,6 +357,10 @@
             android:label="@string/account_title"
             android:launchMode="singleTask"
             android:theme="@style/AppTheme.NavigableActivity"/>
+        <activity
+            android:name=".ui.search.SearchBarCodeScannerActivity"
+            android:label="@string/scan_bar_title"
+            android:parentActivityName=".ui.search.view.SearchActivity"/>
     </application>
 
 </manifest>

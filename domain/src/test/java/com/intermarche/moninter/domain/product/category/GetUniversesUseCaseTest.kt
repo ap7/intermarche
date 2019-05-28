@@ -46,7 +46,7 @@ class GetUniversesUseCaseTest {
         // Given
         val observable = PublishSubject.create<List<ProductCategory>>()
         given(categoryRepository.observeUniverses()).willReturn(observable)
-        given(shopRepository.getHomeShops(any(), any())).willReturn(Single.just(mock()))
+        given(shopRepository.getShopGalleries(any(), any())).willReturn(Single.just(mock()))
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(eCommerceStore)))
         val observer = useCase.execute().test()
         // When
@@ -63,7 +63,7 @@ class GetUniversesUseCaseTest {
         // Given
         val observable = PublishSubject.create<List<ProductCategory>>()
         given(categoryRepository.observeUniverses()).willReturn(observable)
-        given(shopRepository.getHomeShops(any(), any())).willReturn(Single.just(mock()))
+        given(shopRepository.getShopGalleries(any(), any())).willReturn(Single.error(StoreStatusException(UserShouldChoose)))
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(UserShouldChoose))
         val observer = useCase.execute().test()
         // When
@@ -79,7 +79,7 @@ class GetUniversesUseCaseTest {
         val observable = PublishSubject.create<List<ProductCategory>>()
         given(categoryRepository.observeUniverses()).willReturn(observable)
         given(categoryRepository.refresh(any(), any())).willReturn(Completable.complete())
-        given(shopRepository.getHomeShops(any(), any())).willReturn(Single.just(mock()))
+        given(shopRepository.getShopGalleries(any(), any())).willReturn(Single.just(mock()))
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(eCommerceStore)))
         val observer = useCase.execute().test()
         // When
@@ -99,7 +99,7 @@ class GetUniversesUseCaseTest {
         val observable = PublishSubject.create<List<ProductCategory>>()
         given(categoryRepository.observeUniverses()).willReturn(observable)
         given(categoryRepository.refresh(any(), any())).willReturn(Completable.error(Exception()))
-        given(shopRepository.getHomeShops(any(), any())).willReturn(Single.just(mock()))
+        given(shopRepository.getShopGalleries(any(), any())).willReturn(Single.just(mock()))
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(eCommerceStore)))
         val observer = useCase.execute().test()
         // When
@@ -118,7 +118,7 @@ class GetUniversesUseCaseTest {
         val observable = PublishSubject.create<List<ProductCategory>>()
         given(categoryRepository.observeUniverses()).willReturn(observable)
         given(categoryRepository.refresh(any(), any())).willReturn(Completable.complete())
-        given(shopRepository.getHomeShops(any(), any())).willReturn(Single.just(mock()))
+        given(shopRepository.getShopGalleries(any(), any())).willReturn(Single.just(mock()))
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(eCommerceStore)))
 
 
@@ -132,7 +132,7 @@ class GetUniversesUseCaseTest {
                     assertThat(failedToRefresh).isFalse()
                 }
         then(categoryRepository).should(once()).refresh(any(), eq(true))
-        then(shopRepository).should(once()).getHomeShops(any(), eq(true))
+        then(shopRepository).should(once()).getShopGalleries(any(), eq(true))
     }
 
     @Test
@@ -141,7 +141,7 @@ class GetUniversesUseCaseTest {
         val observable = PublishSubject.create<List<ProductCategory>>()
         given(categoryRepository.observeUniverses()).willReturn(observable)
         given(categoryRepository.refresh(any(), any())).willReturn(Completable.error(Exception()))
-        given(shopRepository.getHomeShops(any(), any())).willReturn(Single.just(mock()))
+        given(shopRepository.getShopGalleries(any(), any())).willReturn(Single.just(mock()))
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(eCommerceStore)))
 
 
@@ -156,7 +156,7 @@ class GetUniversesUseCaseTest {
                     assertThat(failedToRefresh).isTrue()
                 }
         then(categoryRepository).should(once()).refresh(any(), eq(true))
-        then(shopRepository).should(once()).getHomeShops(any(), eq(true))
+        then(shopRepository).should(once()).getShopGalleries(any(), eq(true))
     }
 
 

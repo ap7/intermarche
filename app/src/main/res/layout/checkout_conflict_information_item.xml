@@ -3,7 +3,7 @@
 
     <data>
 
-        <variable name="model" type="com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictInfoItemViewModel"/>
+        <variable name="model" type="com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictViewHolder"/>
 
     </data>
 
@@ -20,12 +20,13 @@
                   style="@style/AppTheme.TextAppearance.Warning"
                   android:text="@string/checkout_conflict_attention"/>
 
-        <TextView android:layout_width="match_parent"
-                  android:layout_height="wrap_content"
-                  tools:text="@string/checkout_conflict_advantage_info"
-                  android:layout_margin="@dimen/value_8dp"
-                  style="@style/AppTheme.TextAppearance"
-                  android:text="@{model.text}"/>
+        <TextView
+            android:id="@+id/labelInfo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            tools:text="@string/checkout_conflict_advantage_info"
+            android:layout_margin="@dimen/value_8dp"
+            style="@style/AppTheme.TextAppearance"/>
 
     </LinearLayout>
 </layout>

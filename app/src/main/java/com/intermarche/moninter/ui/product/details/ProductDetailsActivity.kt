@@ -6,12 +6,13 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.View.VISIBLE
-import androidx.appcompat.widget.Toolbar
+ import androidx.appcompat.widget.Toolbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.ProductDetailsActivityBinding
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
@@ -51,12 +52,20 @@ class ProductDetailsActivity : BaseActivity(R.layout.product_details_activity), 
     companion object {
 
         private const val EXTRA_PRODUCT = "EXTRA_PRODUCT"
+        private const val EXTRA_PRODUCTDETAILS = "EXTRA_PRODUCTDETAILS"
         private const val OPENED_FROM = "OPENED_FROM"
 
         fun createIntent(context: Context, product: Product, from: OpenedFrom): Intent =
                 context.intentFor<ProductDetailsActivity>()
                         .putExtra(EXTRA_PRODUCT, product)
                         .putExtra(OPENED_FROM, from)
+
+        fun createIntent(context: Context, productDetails: ProductDetails): Intent =
+                context.intentFor<ProductDetailsActivity>()
+                        .putExtra(EXTRA_PRODUCTDETAILS, productDetails)
+                        .putExtra(EXTRA_PRODUCT, productDetails.product)
+                        .putExtra(OPENED_FROM, FROM_SEARCH)
+
 
         fun makeTransitionAnimations(activity: Activity, view: ProductCellLayout, toolbar: Toolbar): ActivityOptions {
             return activity.run {
@@ -85,18 +94,24 @@ class ProductDetailsActivity : BaseActivity(R.layout.product_details_activity), 
     lateinit var productDetailsViewModelFactory: ProductDetailsViewModelFactory
     private val bindings by bind<ProductDetailsActivityBinding>(R.id.product_details_activity)
     private lateinit var viewModel: ProductDetailsViewModel
+    private var dialog: AlertDialog? = null
     lateinit var product: Product
+    var productDetails: ProductDetails? = null
     override fun onCreate(savedInstanceState: Bundle?) {
         this.window.applyDefaultTransitions()
         super.onCreate(savedInstanceState)
 
         injector.appComponent().inject(this)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        if (intent.hasExtra(EXTRA_PRODUCTDETAILS)) {
+            productDetails = intent.getParcelableExtra(EXTRA_PRODUCTDETAILS)
 
+        }
         product = intent.getParcelableExtra(EXTRA_PRODUCT)
+
         val openedFrom: OpenedFrom = intent.getSerializableExtra(OPENED_FROM) as OpenedFrom
 
-        viewModel = getViewModel { productDetailsViewModelFactory.supply(product, resources = AndroidResources(this)) }
+        viewModel = getViewModel { productDetailsViewModelFactory.supply(product, productDetails) }
 
         bindings.model = viewModel
 
@@ -122,6 +137,7 @@ class ProductDetailsActivity : BaseActivity(R.layout.product_details_activity), 
     override fun onPause() {
         super.onPause()
         viewModel.listener = null
+        dialog?.dismiss()
     }
 
     override fun onSupportNavigateUp(): Boolean {
@@ -142,6 +158,14 @@ class ProductDetailsActivity : BaseActivity(R.layout.product_details_activity), 
 
     override fun onOpenQuantityPicker(product: Product, quantityIncrementCount: Int) {
         QuantityPickerDialog.show(this, product, quantityIncrementCount)
+    }
+
+    override fun onEcoTaxClick() {
+        dialog = showAlertDialog {
+            setTitle(this@ProductDetailsActivity.resources.getString(R.string.product_details_eco_participaiton_title))
+            setMessage(this@ProductDetailsActivity.resources.getString(R.string.product_details_eco_participaiton_message))
+            setPositiveButton(R.string.close_dialog) { dialog, _ -> dialog.dismiss() }
+        }
     }
 
     override fun onShowStatePopup() {

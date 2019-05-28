@@ -41,7 +41,8 @@ class ShoppingCartViewTest {
                          emptyList(),
                          true,
                          null,
-                         null)
+                         null,
+                         "0")
 
         // Then
         then(emptyView).should(once()).show()
@@ -65,7 +66,8 @@ class ShoppingCartViewTest {
                          emptyList(),
                          false,
                          null,
-                         null)
+                         null,
+                         "0")
 
         // Then
         then(noEcommerceView).should(never()).hide()
@@ -88,7 +90,8 @@ class ShoppingCartViewTest {
                          emptyList(),
                          true,
                          null,
-                         null)
+                         null,
+                         "3.14")
 
         // Then
         then(filledView).should(once()).show()

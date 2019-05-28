@@ -22,6 +22,7 @@ import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.domain.store.NotECommerceStoreException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.bind
+import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.asError
@@ -32,6 +33,7 @@ import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModel
 import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModel.Listener
 import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModelFactory
+import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
 import com.intermarche.moninter.ui.search.SearchViewModel
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
@@ -47,12 +49,12 @@ import com.intermarche.moninter.utils.addView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.go
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.inputMethodManager
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.rootView
 import com.intermarche.moninter.utils.show
-import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import kotlinx.android.parcel.Parcelize
@@ -84,6 +86,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         const val ARG_IS_SEARCH_MODE = "ARG_IS_SEARCH_MODE"
         const val ARG_CURRENT_TERMS = "ARG_CURRENT_TERMS"
         const val ARG_QUERY = "arg_query"
+        const val REQUEST_CODE_BARCODE_SCAN = 2019
     }
 
     @Parcelize
@@ -134,8 +137,12 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
             override fun onQueryTextChange(text: String): Boolean {
                 autocompleteViewModel.terms = text
                 if (text.isNotEmpty()) {
+                    scan.go(true)
                     search_last_layout.go(true)
+                    scan_divider.go(true)
                 } else {
+                    scan.show(true)
+                    scan_divider.show(false)
                     search_last_layout.show(true)
 
                 }
@@ -167,6 +174,9 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                                                                                            search_last_layout.go(true)
                                                                                            Timber.e(it.toString())
                                                                                        })
+        scan.setOnClickListener {
+            goTo(Intent(this, SearchBarCodeScannerActivity::class.java))
+        }
     }
 
     private fun setUpDisplayMode(savedInstanceState: Bundle?) {
@@ -264,6 +274,12 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         }
     }
 
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if ((requestCode == REQUEST_CODE_BARCODE_SCAN) && (resultCode == Activity.RESULT_OK)) {
+            Timber.e(data?.extras?.getString(BaseBarCodeScannerActivity.EXTRA_BARCODE) ?: "")
+        }
+    }
 
     private fun tagFilters(selectedFilters: List<Filter>) {
         val usedFilters = selectedFilters.toSet()

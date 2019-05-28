@@ -28,29 +28,6 @@
         android:transitionGroup="false">
 
 
-        <!-- Close Quick View -->
-        <ImageView
-            android:id="@+id/search_result_cell_quickview_close"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
-            android:layout_marginEnd="3dp"
-            android:background="?android:attr/actionBarItemBackground"
-            android:clickable="true"
-            android:contentDescription="@null"
-            android:focusable="true"
-            android:onClick="@{model::onQuickViewClose}"
-            android:paddingEnd="8dp"
-            android:paddingStart="8dp"
-            android:paddingTop="8dp"
-            android:scaleType="center"
-            android:visibility="gone"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:srcCompat="@drawable/ic_close"
-            tools:visibility="visible"
-            />
-
-
         <!-- IMAGE -->
 
         <!-- Product Image-->
@@ -124,7 +101,6 @@
             android:layout_marginEnd="@dimen/value_8dp"
             android:layout_marginStart="@dimen/value_8dp"
             android:text="@{model.description}"
-            app:layout_constraintBottom_toTopOf="@id/search_result_cell_conditioning"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/search_result_cell_image"
             app:layout_constraintTop_toTopOf="@id/search_result_cell_image"
@@ -137,10 +113,8 @@
             style="@style/AppTheme.TextAppearence.ProductCell.Conditioning"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
             android:text="@{model.conditioning}"
             android:transitionName="@{model.transitionName(@string/shared_elt_packaging)}"
-            app:layout_constraintBottom_toTopOf="@+id/search_result_cell_important_picto"
             app:layout_constraintEnd_toEndOf="@+id/search_result_cell_description"
             app:layout_constraintStart_toStartOf="@+id/search_result_cell_description"
             app:layout_constraintTop_toBottomOf="@+id/search_result_cell_description"
@@ -149,24 +123,30 @@
         <TextView
             android:id="@+id/market_place_seller"
             visible="@{model.soldByVisibility}"
-            android:layout_width="0dp" android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/value_8dp"
             android:text="@{model.cellModel.marketPlaceSeller}"
             android:textColor="@color/text_color_cell_market_place"
+            android:visibility="gone"
             app:layout_constraintEnd_toEndOf="@id/search_result_cell_description"
             app:layout_constraintStart_toStartOf="@id/search_result_cell_description"
-            app:layout_constraintTop_toBottomOf="@id/search_result_cell_conditioning"/>
+            app:layout_constraintTop_toBottomOf="@id/search_result_cell_conditioning"
+            tools:Text="Amino Shop"/>
 
         <TextView
             android:id="@+id/market_place_delivery"
             visible="@{model.deliveryVisibility}"
+
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:text="@{model.soldByText}"
             android:textColor="@color/text_color_cell_market_place"
+            android:visibility="gone"
             app:layout_constraintEnd_toEndOf="@id/search_result_cell_description"
             app:layout_constraintStart_toStartOf="@id/search_result_cell_description"
-            app:layout_constraintTop_toBottomOf="@id/market_place_seller"/>
+            app:layout_constraintTop_toBottomOf="@id/market_place_seller"
+            tools:Text="En magazin"/>
 
         <!-- important_picto -->
         <include
@@ -177,7 +157,7 @@
             android:layout_marginTop="@dimen/value_8dp"
             app:layout_constraintBottom_toTopOf="@+id/search_result_cell_picto1"
             app:layout_constraintStart_toStartOf="@+id/search_result_cell_description"
-            app:layout_constraintTop_toBottomOf="@+id/search_result_cell_description"
+            app:layout_constraintTop_toBottomOf="@+id/market_place_delivery"
             bind:model="@{model.cellModel.importantPictoViewModel}"
             bind:transitionName="@{model.transitionName(@string/shared_elt_important_picto)}"/>
 

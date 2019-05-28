@@ -390,6 +390,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
+        tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
     }
 
     private fun showQuantityPicker(product: Product) {
@@ -406,6 +407,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
             viewModel.updateItemQuantity(model.product, quantity)
         }
         tagManager.sendAddToCartFromSearch(model.product)
+        tagManager.sendAdjustAddToCartEvent()
     }
 
     override fun onShoppingCartQuantityClick(model: ProductCellLayout.Model) {

@@ -205,6 +205,7 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
 
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
+        tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
     }
 
     override fun showQuantityPicker(product: Product) {

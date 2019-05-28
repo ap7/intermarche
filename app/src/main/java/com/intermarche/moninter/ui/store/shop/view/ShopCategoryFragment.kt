@@ -159,6 +159,7 @@ class ShopCategoryFragment : Fragment(), ProductListViewManager.Callbacks {
             viewModel.updateItemQuantity(model.product, quantity)
         }
         tagManager.sendAddToCartFromShop(model.product)
+        tagManager.sendAdjustAddToCartEvent()
     }
 
     override fun onShoppingCartQuantityClick(model: ProductCellLayout.Model) {

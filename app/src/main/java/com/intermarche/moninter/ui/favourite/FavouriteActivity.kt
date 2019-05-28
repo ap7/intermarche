@@ -95,6 +95,7 @@ class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FA
 
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
+        tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
     }
 
     override fun onTabSelected(tab: Tab) {
@@ -160,6 +161,7 @@ class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FA
                 viewModel.updateItemQuantity(model.product, quantity)
             }
             tagManager.sendAddToCartFromFavourites(model.product)
+            tagManager.sendAdjustAddToCartEvent()
         }
 
         override fun onShoppingCartQuantityClick(model: ProductCellLayout.Model) {

@@ -347,6 +347,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
         tagManager.sendUsedQuantityPickerOnShoppingCart()
+        tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
         if (newQuantity == 0) {
             cancellableRemoveFromShoppingCart(product, oldQuantity)
         } else viewModel.updateItemQuantity(product, newQuantity, oldQuantity)

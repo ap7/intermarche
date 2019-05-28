@@ -39,13 +39,11 @@
         android:layout_height="match_parent"
         android:background="@color/transparent">
 
-
         <androidx.coordinatorlayout.widget.CoordinatorLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:clipChildren="false"
             android:fitsSystemWindows="true">
-
 
             <com.google.android.material.appbar.AppBarLayout
                 android:id="@+id/app_bar_layout"
@@ -75,7 +73,6 @@
                         app:layout_collapseMode="pin"
                         >
 
-
                         <RelativeLayout
                             android:id="@+id/toolbarLayout"
                             android:layout_width="match_parent"
@@ -84,14 +81,9 @@
                             android:background="@color/white"
                             android:gravity="center_vertical">
 
-
                             <ImageView
                                 android:id="@+id/icnNavigationToolbar"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_alignParentStart="true"
-                                android:layout_centerVertical="true"
-                                android:paddingStart="@dimen/value_16dp"/>
+                                style="@style/placeholder_parallax_home"/>
 
                             <!-- Search View -->
                             <include
@@ -109,13 +101,12 @@
                             <!--Shopping Cart -->
                             <include
                                 layout="@layout/toolbar_shopping_cart_summary"
-                                android:layout_width="76dp"
+                                android:layout_width="@dimen/toolbar_shopping_cart_summary"
                                 android:layout_height="@dimen/value_56dp"
                                 android:layout_alignParentEnd="true"/>
 
 
                         </RelativeLayout>
-
 
                     </androidx.appcompat.widget.Toolbar>
 
@@ -135,17 +126,11 @@
                             <TextView
                                 android:id="@+id/txtUserName"
                                 style="@style/AppTheme.TextAppearance.userNameHome"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="@dimen/value_16dp"
-                                android:layout_marginTop="@dimen/value_72dp"
                                 android:text="@string/home_hello_title"/>
 
                             <TextView
                                 android:id="@+id/txtLabelCommande"
                                 style="@style/AppTheme.TextAppearance.labelCommandeHome"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
                                 android:layout_below="@+id/txtUserName"
                                 android:layout_marginStart="@dimen/value_16dp"
                                 android:layout_marginTop="@dimen/value_12dp"
@@ -162,13 +147,8 @@
                                 android:visibility="invisible"/>
 
                             <androidx.cardview.widget.CardView
-                                android:layout_width="match_parent"
-                                android:layout_height="@dimen/value_40dp"
+                                style="@style/card_view_search_app_bar_home"
                                 android:layout_alignParentBottom="true"
-                                android:layout_marginBottom="@dimen/value_56dp"
-                                android:layout_marginEnd="@dimen/value_8dp"
-                                android:layout_marginStart="@dimen/value_8dp"
-                                android:background="@color/white"
                                 app:cardCornerRadius="@dimen/value_8dp"
                                 app:cardElevation="@dimen/value_4dp"
                                 bind:visible="@{searchAvailable}">
@@ -180,12 +160,7 @@
 
                                     <ImageButton
                                         android:id="@+id/icnSearchExpanded"
-                                        android:layout_width="@dimen/value_40dp"
-                                        android:layout_height="@dimen/value_40dp"
-                                        android:layout_centerVertical="true"
-                                        android:layout_marginStart="@dimen/value_16dp"
-                                        android:background="?attr/actionBarItemBackground"
-                                        android:contentDescription="@string/search"
+                                        style="@style/icon_search_appbar_home"
                                         android:src="@drawable/ic_search"/>
 
                                     <TextView
@@ -198,31 +173,17 @@
                                         android:text="@string/label_search_product"
                                         android:textAppearance="@style/AppTheme.TextAppearance.hintSearchHome"/>
 
-
                                     <ImageButton
                                         android:id="@+id/icnSearchWithScan"
-                                        android:layout_width="@dimen/value_40dp"
-                                        android:layout_height="@dimen/value_40dp"
-                                        android:layout_alignParentEnd="true"
-                                        android:layout_centerVertical="true"
-                                        android:layout_marginEnd="@dimen/value_16dp"
-                                        android:background="?attr/actionBarItemBackground"
-                                        android:contentDescription="@string/search"
+                                        style="@style/scan_icon_home"
                                         android:src="@drawable/ic_scan_search"/>
 
-
                                 </RelativeLayout>
-
-
                             </androidx.cardview.widget.CardView>
-
                         </RelativeLayout>
-
                     </com.intermarche.moninter.ui.home.v2.customView.HeadCollapsing>
-
                 </com.google.android.material.appbar.CollapsingToolbarLayout>
             </com.google.android.material.appbar.AppBarLayout>
-
 
             <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
                 android:id="@+id/swipe_refresh_home"
@@ -247,13 +208,7 @@
 
                         <!-- Store -->
                         <androidx.cardview.widget.CardView
-                            style="@style/AppTheme.CardView"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginBottom="@dimen/value_4dp"
-                            android:layout_marginEnd="@dimen/value_8dp"
-                            android:layout_marginStart="@dimen/value_8dp"
-                            android:layout_marginTop="@dimen/value_4dp"
+                            style="@style/AppTheme.CardView.storeCardHome"
                             app:cardElevation="@dimen/value_8dp">
 
                             <include layout="@layout/home_store_section"/>
@@ -262,13 +217,7 @@
                         </androidx.cardview.widget.CardView>
                         <!-- Pending order -->
                         <androidx.cardview.widget.CardView
-                            style="@style/AppTheme.CardView"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginBottom="@dimen/value_4dp"
-                            android:layout_marginEnd="@dimen/value_8dp"
-                            android:layout_marginStart="@dimen/value_8dp"
-                            android:layout_marginTop="@dimen/value_4dp">
+                            style="@style/AppTheme.CardView.commandeHome">
 
                             <include layout="@layout/home_pending_order"/>
                         </androidx.cardview.widget.CardView>
@@ -276,14 +225,7 @@
                         <!-- Loyalty -->
                         <androidx.cardview.widget.CardView
                             android:id="@+id/home_loyalty"
-                            style="@style/AppTheme.CardView"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginBottom="@dimen/value_4dp"
-                            android:layout_marginEnd="@dimen/value_8dp"
-                            android:layout_marginStart="@dimen/value_8dp"
-                            android:layout_marginTop="@dimen/value_4dp"
-                            android:visibility="gone"
+                            style="@style/AppTheme.CardView.LoyalityCard"
                             tools:visibility="visible">
 
                             <include layout="@layout/home_loyalty"/>
@@ -291,14 +233,7 @@
 
                         <androidx.cardview.widget.CardView
                             android:id="@+id/home_no_loyalty"
-                            style="@style/AppTheme.CardView"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginBottom="@dimen/value_4dp"
-                            android:layout_marginEnd="@dimen/value_8dp"
-                            android:layout_marginStart="@dimen/value_8dp"
-                            android:layout_marginTop="@dimen/value_4dp"
-                            android:visibility="gone"
+                            style="@style/AppTheme.CardView.welcomeCardHome"
                             tools:visibility="visible">
 
                             <include layout="@layout/home_no_loyalty"/>
@@ -315,7 +250,7 @@
                             android:layout_height="wrap_content"
                             android:orientation="vertical"
                             android:paddingBottom="@dimen/value_16dp"
-                            android:paddingTop="16dp"
+                            android:paddingTop="@dimen/value_16dp"
                             android:visibility="gone">
 
                             <TextView
@@ -340,8 +275,9 @@
                             </HorizontalScrollView>
                         </LinearLayout>
 
-                        <include layout="@layout/home_galleries"
-                                 bind:model="@{homeGalleriesViewModel}"/>
+                        <include
+                            layout="@layout/home_galleries"
+                            bind:model="@{homeGalleriesViewModel}"/>
 
                         <LinearLayout
                             android:id="@+id/shop_animations"
@@ -351,16 +287,18 @@
                             android:orientation="vertical"
                             android:visibility="gone">
 
-                            <TextView style="@style/AppTheme.TextAppearance.Title.H3"
-                                      android:layout_width="wrap_content"
-                                      android:layout_height="wrap_content"
-                                      android:layout_marginStart="@dimen/value_8dp"
-                                      android:text="@string/shop_animation_title"/>
+                            <TextView
+                                style="@style/AppTheme.TextAppearance.Title.H3"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/value_8dp"
+                                android:text="@string/shop_animation_title"/>
 
-                            <HorizontalScrollView android:layout_width="match_parent"
-                                                  android:layout_height="wrap_content"
-                                                  android:layout_marginTop="@dimen/value_8dp"
-                                                  android:scrollbars="none">
+                            <HorizontalScrollView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/value_8dp"
+                                android:scrollbars="none">
 
                                 <LinearLayout
                                     autobind="@{shopAnimationsViewModel.animations}"

@@ -359,11 +359,6 @@
             android:theme="@style/AppTheme.NavigableActivity"/>
 
         <activity
-            android:name=".ui.home.v2.HomeActivity"
-            android:launchMode="singleTask"
-            android:theme="@style/AppTheme.NavigableActivity.Home"/>
-
-        <activity
             android:name=".ui.search.SearchBarCodeScannerActivity"
             android:label="@string/scan_bar_title"
             android:parentActivityName=".ui.search.view.SearchActivity"/>

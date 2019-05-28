@@ -38,7 +38,7 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
 
     private var collapsedHeight: Float = 0f
     private var expandedHeight: Float = 0f
-    private var maxOffset: Float = 0.toFloat()
+    private var maxOffset: Float = 0f
     private var lastOffset = -1
 
     companion object {

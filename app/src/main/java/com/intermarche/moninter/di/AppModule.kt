@@ -640,7 +640,7 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideAcceuilViewModel(shoppingCart: ShoppingCart,
+    fun provideHomeViewModel(shoppingCart: ShoppingCart,
                                 userProfile: UserProfile,
                                 storesManager: UserStoresManager,
                                 prospectusRepository: ProspectusRepository,

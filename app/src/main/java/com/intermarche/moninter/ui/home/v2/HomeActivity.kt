@@ -54,6 +54,7 @@ import com.intermarche.moninter.ui.store.delivery.TimeSlotsActivity
 import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.Optional
+import com.intermarche.moninter.utils.activityContext
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.empty
 import com.intermarche.moninter.utils.go
@@ -166,7 +167,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
-                               var welcomeMsg = getWelcomeMsg(viewModel.userFirstName)
+                               var welcomeMsg = viewModel.getWelcomeMsg(viewModel.userFirstName, this.applicationContext, Calendar.getInstance())
                                binding.txtUserName.text = welcomeMsg
                            },
                            { Timber.e(it, "Account sync failed") })
@@ -184,9 +185,10 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                                binding.searchAvailable = it
                                binding.setOnSearch { goTo(SearchActivity.createIntent(this@HomeActivity)) }
                                binding.icnSearchExpanded.apply {
-                                   if(!it)
-                                   visibility = View.INVISIBLE
-                                   setOnClickListener { v -> goTo(SearchActivity.createIntent(this@HomeActivity)) }
+                                   if(!it){
+                                       visibility = View.INVISIBLE
+                                       setOnClickListener { v -> goTo(SearchActivity.createIntent(this@HomeActivity)) }
+                                   }
                                }
                            },
                            { error -> Timber.w(error) })
@@ -284,7 +286,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
                            })
 
-        var welcomeMsg = getWelcomeMsg(viewModel.userFirstName)
+        var welcomeMsg = viewModel.getWelcomeMsg(viewModel.userFirstName, this.applicationContext, Calendar.getInstance())
         binding.txtUserName.text = welcomeMsg
     }
 
@@ -360,22 +362,4 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         }
         swipeRefresh.isRefreshing = false
     }
-
-    fun getWelcomeMsg(userName :String?): String {
-        var msgTime = ""
-        val rightNow = Calendar.getInstance()
-        val currentHourIn24Format = rightNow.get(Calendar.HOUR_OF_DAY)
-        if(currentHourIn24Format in 3..18)
-        {
-            msgTime = getString(R.string.bonjour_home_screen)
-        }
-        else
-        {
-            msgTime = getString(R.string.bonsoir_home_screen)
-        }
-        userName?.let {return msgTime + " " + viewModel.userFirstName }
-        return msgTime
-    }
-
-
 }

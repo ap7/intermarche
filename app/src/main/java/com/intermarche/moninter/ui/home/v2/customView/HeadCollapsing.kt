@@ -36,8 +36,8 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
 
     private lateinit var appBarLayout: AppBarLayout
 
-    private var collapsedHeight: Float = 0.toFloat()
-    private var expandedHeight: Float = 0.toFloat()
+    private var collapsedHeight: Float = 0f
+    private var expandedHeight: Float = 0f
     private var maxOffset: Float = 0.toFloat()
     private var lastOffset = -1
 

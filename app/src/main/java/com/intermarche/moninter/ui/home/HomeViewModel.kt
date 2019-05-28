@@ -1,5 +1,7 @@
 package com.intermarche.moninter.ui.home
 
+import android.content.Context
+import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
@@ -45,6 +47,7 @@ import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
 import io.reactivex.subjects.PublishSubject
 import org.threeten.bp.ZonedDateTime
+import java.util.Calendar
 
 class HomeViewModel(private val shoppingCart: ShoppingCart,
                     private val userProfile: UserProfile,
@@ -174,6 +177,22 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
                     }
                 }
     }
+
+    fun getWelcomeMsg(userName :String?, context : Context, currentTime : Calendar): String {
+        var msgTime = ""
+        val currentHourIn24Format = currentTime.get(Calendar.HOUR_OF_DAY)
+        if(currentHourIn24Format in 3..18)
+        {
+            msgTime = context.getString(R.string.bonjour_home_screen)
+        }
+        else
+        {
+            msgTime = context.getString(R.string.bonsoir_home_screen)
+        }
+        userName?.let {return "$msgTime $it" }
+        return msgTime
+    }
+
 
     val userFirstName: String?
         get() = userProfile.getAccount()?.firstName

@@ -31,7 +31,7 @@ class OrderViewManagerTest {
                                            pickUpDateTime = "Lundi 06/03 à 10:00",
                                            accessModeLabel = "Drive",
                                            accessModeImageRes = R.drawable.ic_drive,
-                                           storeLabel = "Intermarché Express Bastille",
+                                           storeLabel = "Express Bastille",
                                            storeAddress = "34 rue du chemin pourpre, 75011 Bastille",
                                            paymentLabel = "Paiement à la borne",
                                            cartDetails = "10 produits - 35,95 €",

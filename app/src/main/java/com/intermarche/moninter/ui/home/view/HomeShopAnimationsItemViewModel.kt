@@ -7,11 +7,13 @@ import com.intermarche.moninter.domain.shopAnimations.ShopAnimationActionType.SH
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationActionType.URL
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImageType.BACKGROUND
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImageType.FOREGROUND
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.HOME_V2
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 
 class HomeShopAnimationsItemViewModel(val animation: ShopAnimation,
                                       private val listener: HomeShopAnimationsListener,
-                                      override val layout: Int = R.layout.home_shop_animations_item_horizontal,
+                                      override val layout: Int = if (LocalFeatureFlipping.isFeatureActivated(HOME_V2)) R.layout.home_shop_animations_item_horizontal else R.layout.home_shop_animations_item_horizontal_legacy,
                                       override val variable: Int = BR.model) : AutobindedViewModel {
 
 

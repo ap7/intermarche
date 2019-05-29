@@ -22,10 +22,7 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 
-class HomeGalleryViewModel(
-        private val interactor: GetHomeGalleriesInteractor
-) : BaseObservable(), LifecycleObserver {
-
+abstract class HomeGalleryViewModel(private val interactor: GetHomeGalleriesInteractor) : BaseObservable(), LifecycleObserver {
     var listener: Listener? = null
     val error = ObservableBoolean(false)
 
@@ -33,6 +30,8 @@ class HomeGalleryViewModel(
         fun onGallerySelected(galleryTitle: String)
         fun onShopSelected(homeShop: HomeShop)
     }
+
+    val homeGalleryList = ObservableArrayList<AutobindedViewModel>()
 
     private val disposables = CompositeDisposable()
 
@@ -59,10 +58,47 @@ class HomeGalleryViewModel(
         Timber.e(t)
     }
 
-    fun onSuccess(galleries: HomeGalleries) {
+    abstract fun onSuccess(galleries: HomeGalleries)
+    fun onShopSelected(homeShop: HomeShop) {
+        listener?.onShopSelected(homeShop)
+    }
+
+    /* *****************************************************
+     * PROMO Gallery
+     * *****************************************************/
+    @get:Bindable
+    var promoImage: String  by bindable("", BR.promoImage)
+        protected set
+
+    @get:Bindable
+    var displayPromoGallery: Boolean by bindable(false, BR.displayPromoGallery)
+        protected set
+
+    @get:Bindable
+    var promoTitle: String by bindable("", BR.promoTitle)
+
+
+
+
+    /* *****************************************************
+     * HomeGallery
+     * *****************************************************/
+
+
+    @get:Bindable
+    var displayHomeGallery: Boolean by bindable(false, BR.displayHomeGallery)
+        set
+}
+
+class HomeGalleryViewModelV2(
+        val interactor: GetHomeGalleriesInteractor
+) : HomeGalleryViewModel(interactor) {
+
+
+    override fun onSuccess(galleries: HomeGalleries) {
 
         //Set list Home
-         galleries?.homeGallery?.let {
+        galleries.homeGallery?.let {
             displayHomeGallery = true
             homeGalleryList.addAll(it.shops.map {
                 HomeGalleryItemViewModel(gallery = it, onItemClick = ::onShopSelected)
@@ -75,15 +111,6 @@ class HomeGalleryViewModel(
     }
 
 
-    val homeGalleryList = ObservableArrayList<AutobindedViewModel>()
-
-    fun onShopSelected(homeShop: HomeShop) {
-        listener?.onShopSelected(homeShop)
-    }
-
-    @get:Bindable
-    var displayHomeGallery: Boolean by bindable(false, BR.displayHomeGallery)
-        private set
 }
 
 class HomeShopGalleriesViewModel(val promoTitle: String, val promoImage: String, val listener: Listener?) : AutobindedViewModel {

@@ -21,6 +21,8 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.databinding.bind
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.HOME_V2
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
@@ -28,10 +30,12 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersVi
 import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.galleries.GalleriesActivity
+import com.intermarche.moninter.ui.home.HomeActivityLegacy
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.home.UiHomeProspectus
 import com.intermarche.moninter.ui.home.UiPendingOrder
 import com.intermarche.moninter.ui.home.view.HomeGalleryViewModel
+import com.intermarche.moninter.ui.home.view.HomeGalleryViewModelV2
 import com.intermarche.moninter.ui.home.view.HomeShopAnimationsListener
 import com.intermarche.moninter.ui.home.view.HomeStoreLayout
 import com.intermarche.moninter.ui.home.view.LoyaltyViewManager
@@ -77,7 +81,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     companion object {
         private const val REQUEST_CODE_LOCATOR = 3
 
-        fun createIntent(source: Context) = source.intentFor<HomeActivity>()
+        fun createIntent(source: Context) = if (LocalFeatureFlipping.isFeatureActivated(HOME_V2)) source.intentFor<HomeActivity>() else source.intentFor<HomeActivityLegacy>()
     }
 
     @Inject
@@ -142,7 +146,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         }
 
         icnSearchWithScan.setOnClickListener {
-            goTo(Intent(this,SearchBarCodeScannerActivity::class.java))
+            goTo(Intent(this, SearchBarCodeScannerActivity::class.java))
         }
 
     }
@@ -185,7 +189,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                                binding.searchAvailable = it
                                binding.setOnSearch { goTo(SearchActivity.createIntent(this@HomeActivity)) }
                                binding.icnSearchExpanded.apply {
-                                   if(!it){
+                                   if (!it) {
                                        visibility = View.INVISIBLE
                                        setOnClickListener { v -> goTo(SearchActivity.createIntent(this@HomeActivity)) }
                                    }
@@ -264,10 +268,14 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
 
         // Gallery (previously shop)
-        binding.homeGalleriesViewModel = viewModel.homeGalleries.apply {
-            listener = this@HomeActivity
-            this@HomeActivity.lifecycle.addObserver(this)
+        val homeGalleries = viewModel.homeGalleries
+        if (homeGalleries is HomeGalleryViewModelV2) {
+            binding.homeGalleriesViewModel = homeGalleries.apply {
+                listener = this@HomeActivity
+                this@HomeActivity.lifecycle.addObserver(this)
+            }
         }
+
 
         disposables += viewModel.observeHomeShopAnimations()
                 .subscribeOn(ItmSchedulers.io())

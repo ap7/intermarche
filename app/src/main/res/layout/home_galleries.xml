@@ -13,7 +13,7 @@
         android:background="?selectableItemBackground"
         android:orientation="vertical"
         android:visibility="@{!model.homeGalleryList.isEmpty() ? View.VISIBLE: View.GONE}"
-        tools:context=".ui.home.v2.HomeActivity">
+        tools:context=".ui.home.HomeActivity">
 
         <!-- Title -->
         <TextView

@@ -14,7 +14,7 @@
 
         <variable
             name="homeGalleriesViewModel"
-            type="com.intermarche.moninter.ui.home.view.HomeGalleryViewModel"/>
+            type="com.intermarche.moninter.ui.home.view.HomeGalleryViewModelV2"/>
 
         <variable
             name="searchAvailable"

@@ -165,6 +165,8 @@ android {
             buildConfigField "Integer", "AT_SITE_ID", "591721"
             buildConfigField "String", "AT_LOG", "\"logc187\""
             buildConfigField "String", "AT_SECURED_LOG", "\"logs1187\""
+            buildConfigField "Boolean", "HOME_V2_DEFAULT", "true"
+
         }
 
         latest {
@@ -178,6 +180,7 @@ android {
             buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "true"
             buildConfigField "String", "BATCH_API_KEY", "\"${batch_dev_api_key}\""
             buildConfigField "Boolean", "OKHTTP_LOGS_DEFAULT", "false"
+            buildConfigField "Boolean", "HOME_V2_DEFAULT", "true"
         }
 
         release {
@@ -198,6 +201,8 @@ android {
             buildConfigField "Integer", "AT_SITE_ID", "599091"
             buildConfigField "String", "AT_LOG", "\"logc410\""
             buildConfigField "String", "AT_SECURED_LOG", "\"logs1409\""
+            buildConfigField "Boolean", "HOME_V2_DEFAULT", "true"
+
         }
     }
 

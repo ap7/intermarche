@@ -357,6 +357,13 @@
         <item name="cardElevation">@dimen/card_elevation_gallery</item>
     </style>
 
+    <style name="AppTheme.CardViewHome">
+        <item name="cardCornerRadius">@dimen/card_corner_radius</item>
+        <item name="cardElevation">@dimen/value_2dp</item>
+        <item name="cardUseCompatPadding">true</item>
+    </style>
+
+
     <style name="AppTheme.CardView.Shop">
         <item name="cardCornerRadius">@dimen/card_corner_radius</item>
         <item name="cardElevation">1dp</item>
@@ -747,6 +754,45 @@
         <item name="android:layout_marginEnd">@dimen/value_4dp</item>
         <item name="android:layout_marginStart">@dimen/value_4dp</item>
         <item name="android:orientation">vertical</item>
+    </style>
+
+    <style name="cardview_prospectues_item" parent="AppTheme.CardViewHome">
+        <item name="android:layout_width">@dimen/value_168dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginEnd">@dimen/value_4dp</item>
+        <item name="android:layout_marginStart">@dimen/value_4dp</item>
+        <item name="cardBackgroundColor">@color/white</item>
+        <item name="contentPaddingBottom">@dimen/value_8dp</item>
+    </style>
+
+    <style name="prospectuese_itm_validity_style">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/value_12dp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">@color/grey_shade</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+
+    <style name="home_prospectuses_item_name_style">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/home_prospectuses_item_height</item>
+        <item name="android:layout_marginEnd">@dimen/value_4dp</item>
+        <item name="android:layout_marginStart">@dimen/value_4dp</item>
+        <item name="android:layout_marginTop">@dimen/value_4dp</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:gravity">center_horizontal</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:textColor">@color/text_strong_shade</item>
+    </style>
+
+    <style name="store_title_style" parent="AppTheme.TextAppearance.Title.H4">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">@dimen/value_4dp</item>
+        <item name="android:layout_marginTop">@dimen/value_8dp</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:maxLines">1</item>
     </style>
 
 </resources>

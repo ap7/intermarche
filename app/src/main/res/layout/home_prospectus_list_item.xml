@@ -1,17 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.cardview.widget.CardView
+    style="@style/cardview_prospectues_item"
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="@dimen/value_168dp"
-    android:layout_height="wrap_content"
-    android:layout_marginEnd="@dimen/value_4dp"
-    android:layout_marginStart="@dimen/value_4dp"
-    app:cardBackgroundColor="@color/white"
-    app:cardCornerRadius="@dimen/value_4dp"
-    app:cardElevation="@dimen/value_2dp"
-    app:cardUseCompatPadding="true"
-    app:contentPaddingBottom="@dimen/value_8dp">
+    xmlns:tools="http://schemas.android.com/tools">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -28,24 +20,11 @@
 
         <TextView
             android:id="@+id/home_prospectuses_item_validity"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/value_12dp"
-            android:maxLines="1"
-            android:textColor="@color/grey_shade"
-            android:textSize="11sp"
+            style="@style/prospectuese_itm_validity_style"
             tools:text="Du 30/09 au 06/04/2018"/>
 
         <TextView android:id="@+id/home_prospectuses_item_name"
-                  android:layout_width="match_parent"
-                  android:layout_height="@dimen/home_prospectuses_item_height"
-                  android:layout_marginEnd="@dimen/value_4dp"
-                  android:layout_marginStart="@dimen/value_4dp"
-                  android:layout_marginTop="@dimen/value_4dp"
-                  android:ellipsize="end"
-                  android:gravity="center_horizontal"
-                  android:maxLines="2"
-                  android:textColor="@color/text_strong_shade"
+                  style="@style/home_prospectuses_item_name_style"
                   app:autoSizeMaxTextSize="13sp"
                   app:autoSizeMinTextSize="10sp"
                   app:autoSizeTextType="uniform"

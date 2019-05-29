@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.intermarche.moninter.ui.home.view.HomeStoreLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/home_store_layout"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="?attr/selectableItemBackground"
@@ -75,13 +75,7 @@
 
     <TextView
         android:id="@+id/next_time_slot_title"
-        style="@style/AppTheme.TextAppearance.Title.H4"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/value_4dp"
-        android:layout_marginTop="@dimen/value_8dp"
-        android:ellipsize="end"
-        android:maxLines="1"
+        style="@style/store_title_style"
         android:text="@string/home_next_timeslot"
         app:layout_constraintEnd_toEndOf="@+id/home_store_name"
         app:layout_constraintStart_toStartOf="@+id/home_store_name"

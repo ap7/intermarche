@@ -2,8 +2,11 @@
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:app="http://schemas.android.com/apk/res-auto"
         xmlns:tools="http://schemas.android.com/tools">
+
     <data>
+
         <import type="android.view.View"/>
+
         <variable name="model" type="com.intermarche.moninter.ui.home.view.HomeGalleryViewModel"/>
     </data>
 

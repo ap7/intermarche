@@ -125,9 +125,9 @@
 
                             <TextView
                                 android:id="@+id/txtUserName"
+                                style="@style/AppTheme.TextAppearance.userNameHome"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                style="@style/AppTheme.TextAppearance.userNameHome"
                                 android:text="@string/home_hello_title"/>
 
                             <TextView
@@ -273,7 +273,8 @@
                                     autobind="@{productUniversesViewModel.homeUniverseItemViewModels}"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:layout_marginTop="@dimen/value_16dp" android:orientation="horizontal"/>
+                                    android:layout_marginTop="@dimen/value_16dp"
+                                    android:orientation="horizontal"/>
                             </HorizontalScrollView>
                         </LinearLayout>
 

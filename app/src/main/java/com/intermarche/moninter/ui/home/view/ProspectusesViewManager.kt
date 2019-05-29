@@ -95,7 +95,7 @@ private class ProspectusViewManager(val view: View,
 
     private val thumbnailView by view.bindView<ImageView>(if (LocalFeatureFlipping.isFeatureActivated(HOME_V2)) R.id.home_prospectuses_item_thumbnail else R.id.home_prospectuses_item_thumbnail_legacy)
     private val validityView by view.bindView<TextView>(if (LocalFeatureFlipping.isFeatureActivated(HOME_V2)) R.id.home_prospectuses_item_validity else R.id.home_prospectuses_item_validity_legacy)
-    private val nameView by view.bindView<TextView>(if (LocalFeatureFlipping.isFeatureActivated(HOME_V2))  R.id.home_prospectuses_item_name else R.id.home_prospectuses_item_name_legacy)
+    private val nameView by view.bindView<TextView>(if (LocalFeatureFlipping.isFeatureActivated(HOME_V2)) R.id.home_prospectuses_item_name else R.id.home_prospectuses_item_name_legacy)
 
     fun initialize(position: Int) {
         if (LocalFeatureFlipping.isFeatureActivated(HOME_V2)) {

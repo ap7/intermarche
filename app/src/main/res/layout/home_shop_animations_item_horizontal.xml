@@ -14,7 +14,7 @@
     <androidx.cardview.widget.CardView
         style="@style/AppTheme.CardView"
         android:layout_width="match_parent"
-        android:layout_height="90dp"
+        android:layout_height="@dimen/home_shop_height_shop"
         android:layout_margin="@dimen/value_8dp"
         android:contentDescription="@{model.text}"
         android:foreground="?attr/selectableItemBackground"
@@ -45,7 +45,7 @@
             <ImageView
                 android:id="@+id/imageView"
                 imageUrl="@{model.foregroundUrl}"
-                android:layout_width="78dp"
+                android:layout_width="@dimen/home_shop_animation_image_width"
                 android:layout_height="match_parent"
                 android:importantForAccessibility="no"
                 tools:src="@drawable/bg_product_placeholder"/>

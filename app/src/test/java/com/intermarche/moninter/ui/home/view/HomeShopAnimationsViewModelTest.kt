@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.home.view
 import android.widget.LinearLayout
 import com.google.common.truth.Truth
 import com.intermarche.moninter.R
+import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationAction
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationActionType.SHOP
@@ -10,13 +11,22 @@ import com.intermarche.moninter.domain.shopAnimations.ShopAnimationActionType.UR
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImage
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImageType.BACKGROUND
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImageType.FOREGROUND
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.withPredicates
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.junit.MockitoJUnitRunner
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import com.facebook.common.soloader.SoLoaderShim.setInTestMode
+import org.junit.BeforeClass
 
-@RunWith(MockitoJUnitRunner::class)
+
+@RunWith(RobolectricTestRunner::class)
+@Config(application = TestApplication::class)
 class HomeShopAnimationsViewModelTest {
     val listener: HomeShopAnimationsListener = mock()
     private fun model(animations: List<ShopAnimation>) = HomeShopAnimationsViewModel(animations, listener)
@@ -25,6 +35,7 @@ class HomeShopAnimationsViewModelTest {
     @Test
     fun should_bind_horizontal_layout_when_1_animation() {
         //Given
+        LocalFeatureFlipping.init(RuntimeEnvironment.application)
         val animation1 = shopAnimation(text = "My text animation")
         val animations = listOf(animation1)
         val layoutId = R.layout.home_shop_animations_item_horizontal
@@ -38,13 +49,14 @@ class HomeShopAnimationsViewModelTest {
                     && viewModel.animation == animation1
                     && viewModel.layout == layoutId
         }
-        Truth.assertThat(model.orientation).isEqualTo(LinearLayout.VERTICAL)
+        Truth.assertThat(model.orientation).isEqualTo(LinearLayout.HORIZONTAL)
 
     }
 
     @Test
     fun should_bind_vertical_layout_when_2_animations() {
         //Given
+        LocalFeatureFlipping.init(RuntimeEnvironment.application)
         val animation1 = shopAnimation(text = "My text animation")
         val animation2 = shopAnimation(text = "My text animation 2 ")
         val animations = listOf(animation1, animation2)
@@ -75,6 +87,7 @@ class HomeShopAnimationsViewModelTest {
         val animation3 = shopAnimation(text = "My text animation 2 ")
         val animations = listOf(animation1, animation2, animation3)
         val layoutId = R.layout.home_shop_animations_item_vertical
+        LocalFeatureFlipping.init(RuntimeEnvironment.application)
         //When
         val model = model(animations)
 
@@ -97,6 +110,7 @@ class HomeShopAnimationsViewModelTest {
     fun should_have_empty_view_when_animation_is_empty() {
         //When
         val model = model(emptyList())
+        LocalFeatureFlipping.init(RuntimeEnvironment.application)
 
         //Then
         Truth.assertThat(model.animations).hasSize(0)
@@ -114,6 +128,8 @@ class HomeShopAnimationsViewModelTest {
         val urlCTA = "http://www.google.com"
         val text = "text animation"
         val actionType = URL
+        LocalFeatureFlipping.init(RuntimeEnvironment.application)
+
 
         val shopAnimation = ShopAnimation(
                 title = "title",
@@ -155,6 +171,8 @@ class HomeShopAnimationsViewModelTest {
         val valueCTA = "1130"
         val text = "text animation"
         val actionType = SHOP
+        LocalFeatureFlipping.init(RuntimeEnvironment.application)
+
 
         val shopAnimation = ShopAnimation(
                 title = "title",

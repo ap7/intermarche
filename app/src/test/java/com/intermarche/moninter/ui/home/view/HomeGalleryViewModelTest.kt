@@ -22,7 +22,7 @@ class HomeGalleryViewModelTest {
 
     @Mock private lateinit var interactor: GetHomeGalleriesInteractor
     private val viewModel by lazy {
-        HomeGalleryViewModel(interactor = interactor)
+        HomeGalleryViewModelLegacy(interactor = interactor)
     }
 
     @Before
@@ -47,7 +47,7 @@ class HomeGalleryViewModelTest {
         assertThat(viewModel.homeGalleryList.size).isEqualTo(galleries.homeGallery!!.shops.size)
 
         assertThat(viewModel.loading).isFalse()
-        assertThat(viewModel.error).isFalse()
+        assertThat(viewModel.error.get()).isFalse()
     }
 
     @Test
@@ -70,7 +70,7 @@ class HomeGalleryViewModelTest {
         assertThat(viewModel.displayHomeGallery).isFalse()
 
         assertThat(viewModel.loading).isFalse()
-        assertThat(viewModel.error).isFalse()
+        assertThat(viewModel.error.get()).isFalse()
     }
 
     @Test
@@ -93,7 +93,7 @@ class HomeGalleryViewModelTest {
 
 
         assertThat(viewModel.loading).isFalse()
-        assertThat(viewModel.error).isFalse()
+        assertThat(viewModel.error.get()).isFalse()
     }
 
 
@@ -116,7 +116,7 @@ class HomeGalleryViewModelTest {
 
 
         assertThat(viewModel.loading).isFalse()
-        assertThat(viewModel.error).isTrue()
+        assertThat(viewModel.error.get()).isTrue()
     }
 
 

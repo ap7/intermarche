@@ -1,7 +1,10 @@
 package com.intermarche.moninter.system
 
+import android.app.Application
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
@@ -14,12 +17,15 @@ import com.intermarche.moninter.domain.store.user.UserShouldChoose
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.HOME_V2
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.CallbackActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
-import com.intermarche.moninter.ui.home.HomeActivity
+import com.intermarche.moninter.ui.home.HomeActivityLegacy
+import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.prospectus.view.ProspectusActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
@@ -37,9 +43,14 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
+import org.mockito.Mockito
+import org.mockito.Mockito.doReturn
+import org.mockito.Mockito.spy
 import org.mockito.Mockito.verify
 import org.mockito.MockitoAnnotations
+import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 
@@ -76,6 +87,7 @@ internal class UriToIntentMapperTest {
     fun before() {
         ItmSchedulers.initForTests()
         MockitoAnnotations.initMocks(this)
+        LocalFeatureFlipping.init(application = RuntimeEnvironment.application)
         intentMapper = UriToIntentMapper(linkDispatcherActivity, userStoreManager, shopRepository, prospectusRepository)
     }
 
@@ -88,6 +100,7 @@ internal class UriToIntentMapperTest {
         //then
         verify(linkDispatcherActivity).startActivity(argThat { it.component.className == HomeActivity::class.java.canonicalName })
     }
+
 
     @Test
     fun should_dispatch_link_to_cart() {

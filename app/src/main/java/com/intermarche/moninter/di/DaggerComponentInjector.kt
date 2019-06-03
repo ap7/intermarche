@@ -12,7 +12,7 @@ class DaggerComponentInjector(private val application: MonInterApplication) {
 
     fun appComponent(): AppComponent = application.component
 
-    fun signUpComponent(): SignUpComponent {
+        fun signUpComponent(): SignUpComponent {
         return signUpComponent ?: application.component.signUpComponentBuilder()
                 .signUpModule(SignUpModule())
                 .build().apply { signUpComponent = this }

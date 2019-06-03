@@ -25,6 +25,10 @@ import javax.inject.Inject
 class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity() {
     @Inject override lateinit var barCodeviewModel: BarCodeViewModeSearch
 
+    companion object {
+        const val RESULT_PRODUCT_NOT_FOUND = 4
+    }
+
     override fun injectViewModel() {
         injector.appComponent().inject(this)
     }
@@ -49,27 +53,39 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity() {
                     it.displayValue
                 }
                 .distinct()
-                .flatMapSingle {
-                    barCodeviewModel.getProductByEan(it)
+                .flatMapSingle { barCode ->
+                    barCodeviewModel.getProductByEan(barCode)
+                            .map { Pair(barCode, it) }
                             .onErrorResumeNext {
-                                displaySnackbar(it.toCommonErrorStringRes(specificMessageRes = R.string.product_scan_not_found), duration = Snackbar.LENGTH_SHORT)
-                                Single.just(Optional(null))
+                                Single.just(Pair(barCode, Optional(null)))
 
                             }
 
                 }
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
-                               val productDetails = it.value
+                               val productDetails = it.second.value
                                if (productDetails != null) {
                                    goTo(ProductDetailsActivity.createIntent(this, productDetails = productDetails))
                                    finish()
+                               } else {
+                                   gotoEmptyState(it.first)
                                }
 
                            }, {
+
+                               displaySnackbar(it.toCommonErrorStringRes(), duration = Snackbar.LENGTH_SHORT)
                                Timber.e(it.toString())
+
                            })
 
+    }
+
+    fun gotoEmptyState(barCodeText: String) {
+        val dataIntent = Intent()
+        dataIntent.putExtra(EXTRA_BARCODE, barCodeText)
+        setResult(RESULT_PRODUCT_NOT_FOUND,dataIntent)
+        finish()
     }
 
 }

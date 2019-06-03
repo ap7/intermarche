@@ -175,7 +175,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                                                                                            Timber.e(it.toString())
                                                                                        })
         scan.setOnClickListener {
-            goTo(Intent(this, SearchBarCodeScannerActivity::class.java))
+            goTo(Intent(this, SearchBarCodeScannerActivity::class.java), REQUEST_CODE_BARCODE_SCAN)
         }
     }
 
@@ -276,8 +276,12 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if ((requestCode == REQUEST_CODE_BARCODE_SCAN) && (resultCode == Activity.RESULT_OK)) {
-            Timber.e(data?.extras?.getString(BaseBarCodeScannerActivity.EXTRA_BARCODE) ?: "")
+        if ((requestCode == REQUEST_CODE_BARCODE_SCAN) && (resultCode == SearchBarCodeScannerActivity.RESULT_PRODUCT_NOT_FOUND)) {
+            val barCodeText = data?.extras?.getString(BaseBarCodeScannerActivity.EXTRA_BARCODE, "") ?: ""
+            scan.go(true)
+            search_last_layout.go(true)
+            scan_divider.go(true)
+            searchViewManager.showEmptyStateScan(barCodeText)
         }
     }
 

@@ -16,23 +16,13 @@ import javax.inject.Inject
 class LoyaltyBarCodeScannerActivity : BaseBarCodeScannerActivity() {
 
     @Inject override lateinit var barCodeviewModel: BarCodeViewModeSearch
-    lateinit var loyaltyFlowViewModel: LoyaltyFlowViewModel
     override fun injectViewModel() {
-        injector.signUpComponent().inject(this)
         injector.appComponent().inject(this)
 
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        try {
-            if (loyaltyFlowViewModel.shouldResetLoyaltyFlow) {
-                goTo(LoyaltyActivity.createIntent(this))
-                finish()
-            }
-        } catch (e: UninitializedPropertyAccessException) {
-            throw DaggerInjectionException("You must make injection before calling super.onCreate()").initCause(e)
-        }
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
     }

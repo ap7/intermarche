@@ -10,7 +10,7 @@ enum class FeatureEnum(val featureId: Int, val isActivatedByDefault: Boolean = f
     SYNC_CART(R.id.feature_cart),
     AT_DEBUGGER(R.id.feature_at_debugger),
     OKHTTP_LOGS(R.id.feature_okhttp_logs, isActivatedByDefault = BuildConfig.OKHTTP_LOGS_DEFAULT),
-    HOME_V2(R.id.feature_home_v_2, isActivatedByDefault = BuildConfig.HOME_V2_DEFAULT);
+    HOME_V2(R.id.feature_home_v_2, isActivatedByDefault = FeatureFlippingDefaultValues.HOME_V2_DEFAULT_VALUE);
 
 
     companion object {

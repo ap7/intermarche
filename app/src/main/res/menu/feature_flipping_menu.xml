@@ -36,7 +36,6 @@
     <group android:id="@+id/feature_flipping_group">
         <item
             android:id="@+id/feature_home_v_2"
-            android:actionLayout="@layout/feature_flipping_layout"
             android:checkable="true"
             android:title="@string/feature_home_v_2"/>
     </group>

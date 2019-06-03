@@ -137,6 +137,11 @@ class SearchViewManager(rootView: View,
                                        lastPageIndex = lastPageIndex)
     }
 
+    fun showEmptyStateScan(barCodeText: String) {
+        updateResultMode(barCodeText)
+        setData(0, 0, emptyList(), emptyList(), 0)
+    }
+
     fun onLoading() = productListViewManager.onLoading()
 
     fun updateCartView(shoppingCartInfo: ToolbarShoppingCartSummary.Model) = shoppingCartView.update(shoppingCartInfo)

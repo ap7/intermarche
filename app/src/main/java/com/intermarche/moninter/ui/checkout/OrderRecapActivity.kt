@@ -10,6 +10,7 @@ import android.widget.TextView
 import androidx.transition.TransitionManager
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.fullAddress
+import com.intermarche.moninter.core.fullStoreName
 import com.intermarche.moninter.databinding.OrderRecapActivityBinding
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.bind
@@ -85,7 +86,7 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity, f
         slotLabelView.text = orderSummary.slotLabel
         accessModeView.text = orderSummary.accessModeLabel
         accessModeImageView.setImageResource(orderSummary.accesModeImageRes)
-        storeLabelView.text = orderSummary.storeLabel
+        storeLabelView.text = orderSummary.store.fullStoreName
         storeAddressView.text = orderSummary.storeAddressLabel
         paymentMethodView.text = orderSummary.paymentOptionLabel
         addReminderButton.setOnClickListener {

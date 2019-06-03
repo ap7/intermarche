@@ -545,8 +545,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideProductDetailsViewModelFactory(storesManager: UserStoresManager, shoppingCart: ShoppingCart, productDetailsInteractor: GetProductDetailsInteractor): ProductDetailsViewModelFactory {
-        return ProductDetailsViewModelFactory(storesManager, shoppingCart, productDetailsInteractor)
+    fun provideProductDetailsViewModelFactory(storesManager: UserStoresManager, shoppingCart: ShoppingCart, productDetailsInteractor: GetProductDetailsInteractor,androidResources: AndroidResources): ProductDetailsViewModelFactory {
+        return ProductDetailsViewModelFactory(storesManager, shoppingCart,androidResources, productDetailsInteractor)
     }
 
     @Provides

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable name="model" type="com.intermarche.moninter.ui.product.details.DeliveryModeItemViewModel"/>
+    </data>
+
+    <LinearLayout android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:layout_marginTop="@dimen/value_16dp"
+                  android:orientation="horizontal">
+
+        <ImageView
+            imageUrl="@{model.mode.picto}"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <TextView android:layout_width="0dp"
+                  android:layout_height="wrap_content"
+                  android:layout_weight="1"
+                  android:text="@{model.mode.label}"
+                  tools:text="Retrait en magazine"/>
+
+        <TextView style="@style/AppTheme.TextAppearance.Bold"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:text="@{model.freeText}"/>
+
+        <LinearLayout
+            visible="@{!model.isFree}"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView style="@style/AppTheme.TextAppearance.opensans_small"
+                      visible="@{!model.mode.isPriceFixed}"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:text="@{model.fromText}"/>
+
+            <TextView style="@style/AppTheme.TextAppearance.black"
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:gravity="end"
+                      android:text="@{model.price}"
+                      tools:text="7.99$"/>
+        </LinearLayout>
+
+
+    </LinearLayout>
+</layout>

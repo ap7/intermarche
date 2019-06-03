@@ -11,6 +11,7 @@
     <string name="confirm">Confirmer</string>
     <string name="delete">Supprimer</string>
     <string name="free">Offerts</string>
+    <string name="gratuit">Gratuit</string>
     <string name="information">Information</string>
     <string name="leave">Quitter</string>
     <string name="modify">Modifier</string>
@@ -955,7 +956,7 @@
     <string name="account_help_call">Appeler</string>
     <string name="account_help_write">Écrire</string>
     <string name="account_help_call_back">Retour</string>
-    <string name="account_help_call_phone_number">0810610630</string>
+    <string name="account_help_call_phone_number">0805101115</string>
     <string name="account_help_call_us">Nous appeler</string>
     <string name="account_help_message_us">Nous écrire</string>
     <string name="account_sav_choose_theme">Choisissez une thématique</string>
@@ -1344,6 +1345,21 @@
     <string name="scan_title_search">Scanner de code-barre</string>
     <string name="scan_sub_title">Scannez le code-barre d’un produit</string>
 
+    <!--marketPlace-->
+    <string name="solde_by"><![CDATA[
+       <font color="#1A171B">Vendu par </font><font color="#EF1033">%s</font>
+    ]]></string>
+    <string name="marketplace_state">
+        <![CDATA[
+Etat du produit : <b>%s</b>
+        ]]>
+    </string>
+    <string name="states_popup_title">Guide des états</string>
+    <string name="about_seller_title">A propos du vendeur</string>
+    <string name="similar_offer_title_plural">%s offres disponibles</string>
+    <string name="similar_offer_title_one">1 offre disponible</string>
+    <string name="from_price">À partir de</string>
+    <string name="count_reviews">(%s avis)</string>
 
     <string name="txt_label_commandes_home">Toutes vos courses commencent ici</string>
 

@@ -19,6 +19,7 @@ import com.intermarche.moninter.ui.account.signup.SignUpTypeProBaseActivity
 import com.intermarche.moninter.ui.account.signup.SignUpTypeProBaseFragment
 import com.intermarche.moninter.ui.checkout.signup.CheckoutSignUpTypeActivity
 import com.intermarche.moninter.ui.checkout.signup.CheckoutSignUpTypePartFragment
+import dagger.Component
 import dagger.Subcomponent
 
 @SignUpScope
@@ -38,7 +39,6 @@ interface SignUpComponent {
     fun inject(activity: LoyaltyFormActivity)
     fun inject(activity: LoyaltyTosActivity)
     fun inject(activity: LoyaltySuccessActivity)
-    fun inject(activity: LoyaltyBarCodeScannerActivity)
 
     fun inject(activity: AccountProfileActivity)
     fun inject(activity: AccountAddressesActivity)

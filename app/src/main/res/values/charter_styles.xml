@@ -104,6 +104,7 @@
 
 
 
+
     <style name="AppTheme.TextAppearance.Title.H5">
         <item name="android:fontFamily">@font/opensans_bold</item>
         <item name="android:textSize">11sp</item>
@@ -248,5 +249,23 @@
         <item name="android:textSize">12sp</item>
         <item name="android:fontFamily">@font/opensans_regular</item>
     </style>
+    <style name="AppTheme.TextAppearance.opensans_small">
+        <item name="android:fontFamily">@font/opensans_regular</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+    <style name="AppTheme.TextAppearance.black">
+        <item name="android:fontFamily">@font/opensans_regular</item>
+        <item name="android:textColor">@color/black</item>
+    </style>
+    <style name="AppTheme.TextAppearance.grey.Bold">
+        <item name="android:fontFamily">@font/opensans_bold</item>
+        <item name="android:textColor">@color/text_normal_shade</item>
+        <item name="android:textStyle">bold</item>
+    </style>
 
+    <style name="AppTheme.Button.Borderless.small" parent="Apptentive.Widget.Button.Borderless">
+        <item name="android:layout_height">20dp</item>
+        <item name="android:layout_width">20dp</item>
+    </style>
 </resources>

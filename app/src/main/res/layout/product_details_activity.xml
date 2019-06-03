@@ -64,6 +64,7 @@
         </com.google.android.material.appbar.AppBarLayout>
 
         <androidx.core.widget.NestedScrollView
+            android:id="@+id/scroll_view"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:clipChildren="false"
@@ -112,6 +113,81 @@
                     android:text="@{model.getBenefitConditions(context)}"
                     tools:text="-60% sur le 2ème : pour la livraison d'un produit avant le 1 janvier 1970"
                     />
+
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    visible="@{model.hasMarketPlaceSeller}"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingBottom="@dimen/value_16dp">
+
+                    <TextView android:id="@+id/about_seller_title"
+                              style="@style/AppTheme.TextAppearance.grey.Bold"
+                              android:layout_width="match_parent"
+                              android:layout_height="wrap_content"
+                              android:background="@drawable/background_about_seller"
+                              android:paddingBottom="@dimen/value_8dp"
+                              android:paddingEnd="@dimen/value_16dp"
+                              android:paddingStart="@dimen/value_16dp"
+                              android:paddingTop="@dimen/value_8dp"
+                              android:text="@string/about_seller_title"
+                              app:layout_constraintEnd_toEndOf="parent"
+                              app:layout_constraintStart_toStartOf="parent"
+                              app:layout_constraintTop_toTopOf="parent"/>
+
+                    <TextView
+                        android:id="@+id/seller_name"
+                        style="@style/AppTheme.TextAppearance.Red"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:layout_marginStart="@dimen/value_16dp"
+                        android:layout_marginTop="@dimen/value_16dp"
+                        android:text="@{model.sellerName}"
+                        android:textSize="14sp"
+                        app:layout_constraintEnd_toStartOf="@+id/seller_rating"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/about_seller_title"
+                        tools:text="Amino Shop"/>
+
+                    <TextView
+                        android:id="@+id/seller_count_review"
+                        style="@style/AppTheme.TextAppearance.black"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/value_16dp"
+                        android:layout_marginTop="@dimen/value_16dp"
+                        android:text="@{model.sellerReviewCount}"
+                        android:textSize="12sp"
+                        app:layout_constraintBottom_toBottomOf="@+id/seller_rating"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/about_seller_title" tools:text="(14 avis)"/>
+
+                    <RatingBar android:id="@+id/seller_rating"
+                               style="?android:attr/ratingBarStyleSmall"
+                               android:layout_width="wrap_content"
+                               android:layout_height="wrap_content"
+                               android:layout_marginEnd="@dimen/value_4dp"
+                               android:layout_marginTop="@dimen/value_16dp"
+                               android:isIndicator="true"
+                               android:numStars="5"
+                               android:rating="@{model.sellerRate}"
+                               app:layout_constraintEnd_toStartOf="@id/seller_count_review"
+                               app:layout_constraintTop_toBottomOf="@+id/about_seller_title"
+                               tools:rating="2.4"/>
+
+
+                    <LinearLayout autobind="@{model.deliveryModesMarketPlaceViewModel}"
+                                  visible="@{model.hasModesDelivery}"
+                                  android:layout_width="match_parent"
+                                  android:layout_height="match_parent"
+                                  android:orientation="vertical"
+                                  android:paddingEnd="@dimen/value_16dp"
+                                  android:paddingStart="@dimen/value_16dp"
+                                  android:paddingTop="@dimen/value_16dp"
+                                  app:layout_constraintTop_toBottomOf="@id/seller_name">
+                    </LinearLayout>
+                </androidx.constraintlayout.widget.ConstraintLayout>
 
                 <TextView
                     style="@style/AppTheme.TextAppearance.productDetailsSectionsHeader"
@@ -165,6 +241,7 @@
                     android:text="@{model.nutritionGroupLabel}"
                     />
 
+
                 <LinearLayout
                     android:id="@+id/product_details_nutrition_container"
                     autobind="@{model.nutritionFacts.sections}"
@@ -172,6 +249,27 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:visibility="gone"/>
+
+                <TextView android:id="@+id/similar_offer_title"
+                          style="@style/AppTheme.TextAppearance.grey.Bold"
+                          visible="@{model.hasSimilarOffer}"
+                          android:layout_width="match_parent"
+                          android:layout_height="wrap_content"
+                          android:background="@drawable/background_about_seller"
+                          android:paddingBottom="@dimen/value_8dp"
+                          android:paddingEnd="@dimen/value_16dp"
+                          android:paddingStart="@dimen/value_16dp"
+                          android:paddingTop="@dimen/value_8dp"
+                          android:text="@{model.similarOfferCountTitle}"
+                          app:layout_constraintEnd_toEndOf="parent"
+                          app:layout_constraintStart_toStartOf="parent"
+                          app:layout_constraintTop_toTopOf="parent"/>
+
+                <LinearLayout autobind="@{model.similarOfferViewModels}"
+                              android:layout_width="match_parent"
+                              android:layout_height="wrap_content"
+                              android:background="#FFD8D8D8"
+                              android:orientation="vertical"></LinearLayout>
 
             </LinearLayout>
 

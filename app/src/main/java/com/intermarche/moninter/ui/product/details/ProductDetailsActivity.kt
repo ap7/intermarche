@@ -6,14 +6,14 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.View.VISIBLE
-import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.widget.Toolbar
+ import androidx.appcompat.widget.Toolbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.ProductDetailsActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.ProductDetails
+import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
@@ -26,13 +26,24 @@ import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
+import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.into
+import kotlinx.android.parcel.Parcelize
+import kotlinx.android.synthetic.main.error_send_message_dialog.*
 import timber.log.Timber
 import javax.inject.Inject
+import android.text.method.ScrollingMovementMethod
+import android.widget.Scroller
+import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
+import android.view.LayoutInflater
+import kotlinx.android.synthetic.main.product_details_activity.*
+import kotlinx.android.synthetic.main.state_marketplace_dialog.view.*
+
 
 class ProductDetailsActivity : BaseActivity(R.layout.product_details_activity), Listener, QuantityPickerDialog.OnDialogInteractionListener {
 
@@ -61,16 +72,16 @@ class ProductDetailsActivity : BaseActivity(R.layout.product_details_activity), 
 
                 val transitions = listOf(
                         view.descriptionTextView into getString(R.string.shared_elt_description),
-                        view.benefitView into getString(string.shared_elt_benefit),
-                        view.imageView into getString(string.shared_elt_product_image),
-                        view.priceTextView into getString(string.shared_elt_price),
-                        view.originPriceTextView into getString(string.shared_elt_origin_price),
-                        view.volumePriceTextView into getString(string.shared_elt_volume_price),
-                        view.quantityTextView into getString(string.shared_elt_picker_button),
-                        view.shoppingCartView into getString(string.shared_elt_cart_button),
-                        view.volumeTextView into getString(string.shared_elt_volume),
-                        view.importantPictoContainer into getString(string.shared_elt_important_picto),
-                        toolbar into getString(string.shared_elt_toolbar)
+                        view.benefitView into getString(R.string.shared_elt_benefit),
+                        view.imageView into getString(R.string.shared_elt_product_image),
+                        view.priceTextView into getString(R.string.shared_elt_price),
+                        view.originPriceTextView into getString(R.string.shared_elt_origin_price),
+                        view.volumePriceTextView into getString(R.string.shared_elt_volume_price),
+                        view.quantityTextView into getString(R.string.shared_elt_picker_button),
+                        view.shoppingCartView into getString(R.string.shared_elt_cart_button),
+                        view.volumeTextView into getString(R.string.shared_elt_volume),
+                        view.importantPictoContainer into getString(R.string.shared_elt_important_picto),
+                        toolbar into getString(R.string.shared_elt_toolbar)
                 ).filter { it.first.visibility == VISIBLE }
                         .toTypedArray()
 
@@ -155,6 +166,32 @@ class ProductDetailsActivity : BaseActivity(R.layout.product_details_activity), 
             setMessage(this@ProductDetailsActivity.resources.getString(R.string.product_details_eco_participaiton_message))
             setPositiveButton(R.string.close_dialog) { dialog, _ -> dialog.dismiss() }
         }
+    }
+
+    override fun onShowStatePopup() {
+        val stringBuilder = StringBuilder("")
+        product.marketPlace?.state?.states?.forEach { state ->
+            stringBuilder.append("<b>${state.title ?: ""}</b><br/>")
+            state.description?.forEach {
+                stringBuilder.append("<b>${it.subtitle}: </b>${it.text}<br/>")
+            }
+            stringBuilder.append("<br/><br/>")
+        }
+        val alertDialogBuilder = AlertDialog.Builder(this)
+        val inflater = this.layoutInflater
+        val dialogView = inflater.inflate(R.layout.state_marketplace_dialog, null, false)
+        alertDialogBuilder.setView(dialogView)
+        dialogView.message.text = stringBuilder.toString().toHtmlSpanned()
+
+        alertDialogBuilder.setCancelable(true)
+        val alertDialogState = alertDialogBuilder.show()
+        dialogView.close.setOnClickListener {
+            alertDialogState.dismiss()
+        }
+    }
+
+    override fun onSimilarOfferUpdated() {
+        scroll_view?.smoothScrollTo(0,0)
     }
 
     /* ****************************************

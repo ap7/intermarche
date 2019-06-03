@@ -9,6 +9,7 @@
     <color name="grey_header">#FFF7F7F7</color>
     <color name="black_header_title">#FF4B4B4B</color>
     <color name="light_grey">#F0EFEF</color>
+    <color name="light_separtor">#FFE2E2E2</color>
     <color name="off_white">#F7F7F7</color>
     <color name="white">#ffffff</color>
     <color name="white_eighty">#ccffffff</color>
@@ -21,6 +22,7 @@
     <color name="purple_promo">#7a0d9b</color>
     <color name="blue_new_top">#473ce7</color>
     <color name="soft_red">#FFEF1033</color>
+    <color name="golden">#F48A3A</color>
 
     <color name="text_strong_shade">@color/black</color>
     <color name="text_normal_shade">#4B4B4B</color>

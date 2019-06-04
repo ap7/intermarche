@@ -11,6 +11,7 @@ import com.intermarche.moninter.databinding.AccountOrdersActivityBinding
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.account.ordersListMarketPlace.AccountOrdersListWithMarketPlaceActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.order.OrderDetailActivity
 import com.intermarche.moninter.utils.SnackbarType.ERROR
@@ -24,9 +25,9 @@ import javax.inject.Inject
 class AccountOrdersActivity : NavigableActivity(R.layout.account_orders_activity, Type.ACCOUNT) {
 
     companion object {
-        private const val DETAIL_REQUEST_CODE = 1001
+        const val DETAIL_REQUEST_CODE = 1001
 
-        fun createIntent(source: Context) = source.intentFor<AccountOrdersActivity>()
+        fun createIntent(source: Context) = source.intentFor<AccountOrdersListWithMarketPlaceActivity>()
     }
 
     //================================================

@@ -9,7 +9,8 @@ import com.intermarche.moninter.R
 enum class FeatureEnum(val featureId: Int, val isActivatedByDefault: Boolean = false) {
     SYNC_CART(R.id.feature_cart),
     AT_DEBUGGER(R.id.feature_at_debugger),
-    OKHTTP_LOGS(R.id.feature_okhttp_logs, isActivatedByDefault = BuildConfig.OKHTTP_LOGS_DEFAULT);
+    OKHTTP_LOGS(R.id.feature_okhttp_logs, isActivatedByDefault = BuildConfig.OKHTTP_LOGS_DEFAULT),
+    MARKET_PLACE(R.id.feature_market_place, isActivatedByDefault = FeatureFlippingDefaultsValues.MARKET_PLACE_DEFAULT_VALUE);
 
 
     companion object {

@@ -52,7 +52,7 @@ class ProductDetailsViewModelTest {
         given(productDetailsInteractor.get(any())).willReturn(Single.error(RuntimeException("test error")))
     }
 
-    fun viewModel() = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, null)
+    fun viewModel() = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), null)
 
 
     /* ****************************************
@@ -186,7 +186,7 @@ class ProductDetailsViewModelTest {
         val collector = Product.Collector("label", "url", 2)
 
         val product = product.copy(collector = collector)
-        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, productDetails)
+        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails)
         //Then
         assertThat(viewModel.importantPictoViewModel).isNotNull()
     }
@@ -195,7 +195,7 @@ class ProductDetailsViewModelTest {
     fun should_not_have_collector() {
         //given
         val product = product.copy(collector = null)
-        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, productDetails)
+        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails)
         //Then
         assertThat(viewModel.importantPictoViewModel).isNull()
     }

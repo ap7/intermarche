@@ -475,5 +475,19 @@ class HomeViewModelTest {
 
     }
 
+    @Test
+    fun should_get_good_evening_message() {
+        //Given
+        given(context.getString(eq(R.string.bonsoir_home_screen))).willReturn("Bonsoir")
+        given(currentTime.get(Calendar.HOUR_OF_DAY)).willReturn(20)
+
+        //when
+        val result = viewModel.getWelcomeMsg("Atef", context, currentTime)
+
+        //then
+        Truth.assertThat(result).isEqualTo("Bonsoir Atef")
+
+    }
+
 
 }

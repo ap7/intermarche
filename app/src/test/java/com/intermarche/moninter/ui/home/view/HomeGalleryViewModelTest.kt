@@ -7,8 +7,11 @@ import com.intermarche.moninter.domain.store.shop.HomeGalleries
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.HOME_V2
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.mock
 import io.reactivex.Observable
 import org.junit.Before
 import org.junit.Test
@@ -42,10 +45,7 @@ class HomeGalleryViewModelTest {
         assertThat(viewModel.promoImage).isEqualTo(galleries.promoGallery!!.imageUrl)
         assertThat(viewModel.promoTitle).isEqualTo(galleries.promoGallery!!.title)
         assertThat(viewModel.displayPromoGallery).isTrue()
-
         assertThat(viewModel.displayHomeGallery).isTrue()
-        assertThat(viewModel.homeGalleryList.size).isEqualTo(galleries.homeGallery!!.shops.size)
-
         assertThat(viewModel.loading).isFalse()
         assertThat(viewModel.error.get()).isFalse()
     }
@@ -78,7 +78,7 @@ class HomeGalleryViewModelTest {
         //Given
         val galleries = HomeGalleries(
                 promoGallery = null,
-                homeGallery = toGallery(id = "HOME", shops = listOf(toHomeShop())))
+                homeGallery = toGallery(id = "HOME", shops = emptyList()))
 
         given(interactor.execute(any())).willReturn(Observable.just(galleries))
 
@@ -89,8 +89,6 @@ class HomeGalleryViewModelTest {
         assertThat(viewModel.displayPromoGallery).isFalse()
 
         assertThat(viewModel.displayHomeGallery).isTrue()
-        assertThat(viewModel.homeGalleryList.size).isEqualTo(galleries.homeGallery!!.shops.size)
-
 
         assertThat(viewModel.loading).isFalse()
         assertThat(viewModel.error.get()).isFalse()

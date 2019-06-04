@@ -196,7 +196,7 @@ class ProductDetailsViewModelTest {
     fun should_not_have_collector() {
         //given
         val product = product.copy(collector = null)
-        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(),productDetails)
+        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails)
         //Then
         assertThat(viewModel.importantPictoViewModel).isNull()
     }

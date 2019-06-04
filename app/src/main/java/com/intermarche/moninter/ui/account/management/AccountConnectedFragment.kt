@@ -27,8 +27,12 @@ import com.intermarche.moninter.domain.account.fullName
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MARKET_PLACE
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsActivity
 import com.intermarche.moninter.ui.account.management.preferences.PreferencesActivity
+import com.intermarche.moninter.ui.account.ordersListMarketPlace.AccountOrdersListWithMarketPlaceActivity
+import com.intermarche.moninter.ui.account.ordersListMarketPlace.AccountOrdersListWithMarketPlaceActivity.Companion
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.hide
@@ -161,9 +165,17 @@ class AccountConnectedFragment : Fragment() {
 
     private fun initViews() {
         profileView.setOnClickListener { startActivity(AccountInfoActivity.createIntent(it.context)) }
-        ordersView.setOnClickListener { startActivity(AccountOrdersActivity.createIntent(it.context)) }
+        ordersView.setOnClickListener {
+            val intent =
+                    if (LocalFeatureFlipping.isFeatureActivated(MARKET_PLACE)) {
+                        AccountOrdersListWithMarketPlaceActivity.createIntent(it.context)
+                    } else {
+                        AccountOrdersActivity.createIntent(it.context)
+                    }
+            startActivity(intent)
+        }
         preferencesView.setOnClickListener { startActivity(PreferencesActivity.createIntent(it.context)) }
-        discountView.setOnClickListener { startActivity(AccountDiscountsActivity.createIntent(it.context))}
+        discountView.setOnClickListener { startActivity(AccountDiscountsActivity.createIntent(it.context)) }
         helpView.apply {
             if (BuildConfig.SHOW_HELP_CENTER) {
                 show()

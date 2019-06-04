@@ -22,17 +22,20 @@
         android:theme="@style/AppTheme"
         tools:replace="android:label">
         <activity
+            android:name=".ui.account.ordersListMarketPlace.AccountOrdersListWithMarketPlaceActivity"
+            android:label="@string/account_orders"
+            android:parentActivityName=".ui.account.management.AccountActivity">
+        </activity>
+        <activity
             android:name=".ui.account.sav.SendMessageSavActivity"
             android:label="@string/message_sav_label"
-            android:windowSoftInputMode="adjustResize"
-            />
+            android:windowSoftInputMode="adjustResize"/>
 
         <uses-library
             android:name="org.apache.http.legacy"
             android:required="false"/>
 
         <activity
-
             android:name=".ui.account.management.AccountActivity"
             android:label="@string/account_title"
             android:launchMode="singleTask"

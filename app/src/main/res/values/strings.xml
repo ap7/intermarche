@@ -1373,4 +1373,13 @@ Etat du produit : <b>%s</b>
     <string name="promo_gallery_title">Toutes nos promotions</string>
     <string name="feature_home_v_2">Home v2</string>
 
+    <string name="title_activity_account_orderds_list_with_market_place">AccountOrderdsListWithMarketPlaceActivity
+    </string>
+    <string name="orders_list_intermarcher">Intermarché</string>
+    <string name="orders_list_marketPlace">Partenaires</string>
+
+    <string name="subtitle_order_list_marketplace">Retrouver l’ensemble de vos commandes marketplace sur notre plateforme dédiée</string>
+    <string name="title_orders_list_marketplace">Vos commandes partenaires</string>
+    <string name="start_shopping">Je commence mes courses</string>
+    <string name="goto_partners_orders_cta">Voir mes commandes partenaires</string>
 </resources>

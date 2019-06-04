@@ -37,6 +37,8 @@ import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsM
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
 import com.intermarche.moninter.ui.account.management.preferences.PreferencesActivity
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneDialogFragment
+import com.intermarche.moninter.ui.account.ordersListMarketPlace.AccountOrdersListWithMarketPlaceActivity
+import com.intermarche.moninter.ui.account.ordersListMarketPlace.InterMarcheOrderListFragment
 import com.intermarche.moninter.ui.account.sav.OrdersListSavActivity
 import com.intermarche.moninter.ui.account.signup.SignUpSuccessActivity
 import com.intermarche.moninter.ui.cart.view.CartItemCommentActivity
@@ -168,4 +170,6 @@ interface AppComponent {
 
     fun inject(fragment: FilterStoreLocatorFragment)
 
- }
+    fun inject(fragment: InterMarcheOrderListFragment)
+    fun inject(activity: AccountOrdersListWithMarketPlaceActivity)
+}

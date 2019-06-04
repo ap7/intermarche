@@ -45,17 +45,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/title"/>
 
-        <Button
-            android:id="@+id/start_shopping"
-            style="@style/AppTheme.Button.Borderless"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/value_32dp"
-            android:text="@string/start_shopping"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"/>
-
+         
         <Button
             android:id="@+id/goto_partners_orders"
             style="@style/AppTheme.Button"
@@ -64,7 +54,6 @@
             android:layout_marginBottom="@dimen/value_32dp"
             android:text="@string/goto_partners_orders_cta"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintBottom_toTopOf="@id/start_shopping"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"/>
 

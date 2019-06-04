@@ -8,7 +8,7 @@
     android:layout_height="wrap_content"
     android:background="?selectableItemBackground"
     android:orientation="vertical"
-    tools:context=".ui.home.view.HomeActivity"
+    tools:context=".ui.home.v2.HomeActivity"
     tools:visibility="visible">
 
     <ImageView
@@ -17,10 +17,10 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/value_16dp"
         android:contentDescription="@null"
+        android:tint="@color/black"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        android:tint="@color/black"
         app:srcCompat="@drawable/ic_cadis"/>
 
     <!-- Title -->
@@ -33,16 +33,16 @@
               app:layout_constraintBottom_toTopOf="@+id/home_loyalty_desc"
               app:layout_constraintEnd_toStartOf="@+id/home_loyalty_status"
               app:layout_constraintStart_toEndOf="@+id/home_loyalty_image"
-              tools:text="Bonjour Karine"
-              app:layout_constraintTop_toTopOf="parent"/>
+              app:layout_constraintTop_toTopOf="parent"
+              tools:text="Bonjour Karine"/>
 
     <TextView android:id="@+id/home_loyalty_desc"
               android:layout_width="0dp"
               android:layout_height="wrap_content"
               android:layout_marginBottom="@dimen/value_8dp"
+              android:layout_marginEnd="@dimen/value_16dp"
               android:layout_marginTop="@dimen/value_4dp"
               android:textColor="@color/text_strong_shade"
-              android:layout_marginEnd="@dimen/value_16dp"
               app:layout_constraintBottom_toBottomOf="parent"
               app:layout_constraintEnd_toStartOf="@+id/home_loyalty_status"
               app:layout_constraintStart_toStartOf="@+id/home_loyalty_title"
@@ -51,17 +51,17 @@
 
     <!-- Status -->
     <TextView android:id="@+id/home_loyalty_status"
-              android:layout_height="0dp"
               android:layout_width="@dimen/value_96dp"
+              android:layout_height="0dp"
+              android:background="@color/home_loyalty"
+              android:gravity="center"
+              android:padding="@dimen/value_8dp"
+              android:textColor="@color/white"
+              android:textSize="32sp"
+              android:textStyle="bold"
               app:layout_constraintBottom_toBottomOf="parent"
               app:layout_constraintEnd_toEndOf="parent"
               app:layout_constraintTop_toTopOf="parent"
-              android:background="@color/home_loyalty"
-              android:padding="@dimen/value_8dp"
-              android:gravity="center"
-              android:textSize="32sp"
-              android:textStyle="bold"
-              android:textColor="@color/white"
               tools:text="10%"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

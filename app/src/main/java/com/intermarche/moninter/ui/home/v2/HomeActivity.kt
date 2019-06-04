@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.home.view
+package com.intermarche.moninter.ui.home.v2
 
 import android.app.Activity
 import android.content.Context
@@ -7,18 +7,22 @@ import android.os.Bundle
 import android.view.View
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.intermarche.moninter.R
+import com.intermarche.moninter.R.id
 import com.intermarche.moninter.data.analytics.TagManager
-import com.intermarche.moninter.databinding.HomeActivityBinding
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NOT_CONNECTED
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.OK
+import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
+import com.intermarche.moninter.domain.store.shop.Gallery
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.databinding.bind
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.HOME_V2
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
@@ -26,12 +30,25 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersVi
 import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.galleries.GalleriesActivity
+import com.intermarche.moninter.ui.home.HomeActivityLegacy
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.home.UiHomeProspectus
 import com.intermarche.moninter.ui.home.UiPendingOrder
+import com.intermarche.moninter.ui.home.view.HomeGalleryViewModel
+import com.intermarche.moninter.ui.home.view.HomeGalleryViewModelV2
+import com.intermarche.moninter.ui.home.view.HomeShopAnimationsListener
+import com.intermarche.moninter.ui.home.view.HomeStoreLayout
+import com.intermarche.moninter.ui.home.view.LoyaltyViewManager
+import com.intermarche.moninter.ui.home.view.PendingOrderViewManager
+import com.intermarche.moninter.ui.home.view.ProspectusesViewManager
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.order.OrderDetailActivity
+import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
+import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel
+import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel.HomeCategoryClickListener
+import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel.VisibilityInHomeListener
 import com.intermarche.moninter.ui.prospectus.view.ProspectusActivity
+import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.store.StoreDetailActivity
@@ -41,16 +58,21 @@ import com.intermarche.moninter.ui.store.delivery.TimeSlotsActivity
 import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.Optional
+import com.intermarche.moninter.utils.activityContext
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.empty
+import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.show
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.functions.BiFunction
+import kotlinx.android.synthetic.main.home_activity.*
 import timber.log.Timber
 import javax.inject.Inject
+import java.util.Calendar
 
 
 class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true), Listener, HomeShopAnimationsListener, HomeGalleryViewModel.Listener {
@@ -59,7 +81,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     companion object {
         private const val REQUEST_CODE_LOCATOR = 3
 
-        fun createIntent(source: Context) = source.intentFor<HomeActivity>()
+        fun createIntent(source: Context) = if (LocalFeatureFlipping.isFeatureActivated(HOME_V2)) source.intentFor<HomeActivity>() else source.intentFor<HomeActivityLegacy>()
     }
 
     @Inject
@@ -70,29 +92,29 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
     private val homeStoreLayout by bindView<HomeStoreLayout>(R.id.home_store_layout)
     private val prospectusesViewManager by lazy {
-        ProspectusesViewManager(findViewById<View>(R.id.home_prospectuses),
+        ProspectusesViewManager(findViewById<View>(id.home_prospectuses),
                                 ::showProspectus,
                                 { viewModel.retryProspectusesLoad() })
     }
 
     private val pendingOrderViewManager by lazy {
-        PendingOrderViewManager(findViewById<View>(R.id.home_pending_order),
+        PendingOrderViewManager(findViewById<View>(id.home_pending_order),
                                 { goTo(OrderDetailActivity.createIntent(this, it)) })
     }
 
     private val loyaltyViewManager by lazy {
-        LoyaltyViewManager(findViewById(R.id.home_loyalty),
-                           findViewById(R.id.home_no_loyalty),
+        LoyaltyViewManager(findViewById(id.home_loyalty),
+                           findViewById(id.home_no_loyalty),
                            { goTo(LoyaltyActivity.createIntent(this@HomeActivity)) })
     }
 
     private val disposables = CompositeDisposable()
-
     @Inject lateinit var viewModel: HomeViewModel
+    @Inject lateinit var productUniversesViewModel: ProductUniversesViewModel
     @Inject lateinit var exceptionReporter: ExceptionReporter
     @Inject lateinit var syncAccountInteractor: SyncAccountInteractor
 
-    private val binding by bind<HomeActivityBinding>(R.id.home_activity)
+    private val binding by bind<com.intermarche.moninter.databinding.HomeActivityBinding>(R.id.cl_root_content)
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -101,6 +123,32 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         setSupportActionBar(findViewById(R.id.home_toolbar))
         supportActionBar?.setDisplayShowTitleEnabled(false)
         swipeRefresh.setOnRefreshListener(::onRefreshAll)
+        binding.productUniversesViewModel = productUniversesViewModel
+        productUniversesViewModel.listener = object : HomeCategoryClickListener {
+            override fun onPromoGalleryClicked(gallery: Gallery) {
+                goTo(GalleriesActivity.createIntent(this@HomeActivity, isFromUniverses = false))
+            }
+
+            override fun onCategoryClicked(productCategory: ProductCategory) {
+                goTo(ProductShelvesActivity.createIntent(this@HomeActivity, productCategory))
+            }
+
+        }
+        productUniversesViewModel.visibilityInHomeListener = object : VisibilityInHomeListener {
+            override fun show() {
+                products_categories.show(true)
+            }
+
+            override fun hide() {
+                products_categories.go(true)
+            }
+
+        }
+
+        icnSearchWithScan.setOnClickListener {
+            goTo(Intent(this, SearchBarCodeScannerActivity::class.java))
+        }
+
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -118,10 +166,14 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     override fun onResume() {
         super.onResume()
 
+
         disposables += viewModel.requestAccountSync()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe({},
+                .subscribe({
+                               var welcomeMsg = viewModel.getWelcomeMsg(viewModel.userFirstName, this.applicationContext, Calendar.getInstance())
+                               binding.txtUserName.text = welcomeMsg
+                           },
                            { Timber.e(it, "Account sync failed") })
 
         disposables += viewModel.observeShoppingCart()
@@ -136,6 +188,12 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                 .subscribe({
                                binding.searchAvailable = it
                                binding.setOnSearch { goTo(SearchActivity.createIntent(this@HomeActivity)) }
+                               binding.icnSearchExpanded.apply {
+                                   if (!it) {
+                                       visibility = View.INVISIBLE
+                                       setOnClickListener { v -> goTo(SearchActivity.createIntent(this@HomeActivity)) }
+                                   }
+                               }
                            },
                            { error -> Timber.w(error) })
 
@@ -206,25 +264,38 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                                           }
                                       }
         ).subscribe()
+        productUniversesViewModel.setHomeUniverse()
+
 
         // Gallery (previously shop)
-        binding.homeGalleriesViewModel = viewModel.homeGalleries.apply {
-            listener = this@HomeActivity
-            this@HomeActivity.lifecycle.addObserver(this)
+        val homeGalleries = viewModel.homeGalleries
+        if (homeGalleries is HomeGalleryViewModelV2) {
+            binding.homeGalleriesViewModel = homeGalleries.apply {
+                listener = this@HomeActivity
+                this@HomeActivity.lifecycle.addObserver(this)
+            }
         }
 
 
         disposables += viewModel.observeHomeShopAnimations()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { animations ->
-                    if (animations.isEmpty()) {
-                        binding.shopAnimationsViewModel = null
-                    } else {
-                        binding.shopAnimationsViewModel = viewModel.shopAnimations(animations, this@HomeActivity)
+                .subscribe({ animations ->
+                               if (animations.isEmpty()) {
+                                   binding.shopAnimationsViewModel = null
+                                   shop_animations.go(true)
+                               } else {
+                                   binding.shopAnimationsViewModel = viewModel.shopAnimations(animations, this@HomeActivity)
+                                   shop_animations.show(true)
 
-                    }
-                }
+                               }
+                           }, {
+                               shop_animations.go(true)
+
+                           })
+
+        var welcomeMsg = viewModel.getWelcomeMsg(viewModel.userFirstName, this.applicationContext, Calendar.getInstance())
+        binding.txtUserName.text = welcomeMsg
     }
 
     private fun manageNextTimeSlot() {
@@ -299,6 +370,4 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         }
         swipeRefresh.isRefreshing = false
     }
-
-
 }

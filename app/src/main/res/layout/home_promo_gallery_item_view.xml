@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:bind="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable name="model" type="com.intermarche.moninter.ui.home.view.HomePromoGalleryItemViewModel"/>
+    </data>
+
+    <androidx.cardview.widget.CardView
+        style="@style/promo_gallery_title_card"
+        android:onClick="@{model::onPromoGalleryClicked}"
+        app:cardCornerRadius="@dimen/value_4dp"
+        app:cardUseCompatPadding="true">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:adjustViewBounds="true"
+                android:src="@drawable/bg_promo_home_gallery"/>
+
+            <TextView
+                style="@style/promo_gallery_title"
+                android:text="@string/promo_gallery_title"/>
+        </FrameLayout>
+
+    </androidx.cardview.widget.CardView>
+</layout>

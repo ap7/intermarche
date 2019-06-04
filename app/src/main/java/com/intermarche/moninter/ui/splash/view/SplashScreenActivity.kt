@@ -8,7 +8,7 @@ import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.system.createIntent
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.MandatoryUpdateDialog
-import com.intermarche.moninter.ui.home.view.HomeActivity
+import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingActivity
 import com.intermarche.moninter.ui.splash.SplashViewModel
 import com.intermarche.moninter.ui.welcome.WelcomeActivity

@@ -5,141 +5,50 @@
 
     <data>
 
+        <import type="android.view.View"/>
+
         <variable name="model" type="com.intermarche.moninter.ui.home.view.HomeGalleryViewModel"/>
     </data>
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="?selectableItemBackground"
-        android:paddingBottom="@dimen/value_24dp"
-        android:paddingEnd="@dimen/value_16dp"
-        android:paddingStart="@dimen/value_16dp"
-        android:paddingTop="@dimen/value_24dp"
-        tools:context=".ui.home.view.HomeActivity">
+        android:orientation="vertical"
+        android:visibility="@{!model.homeGalleryList.isEmpty() ? View.VISIBLE: View.GONE}"
+        tools:context=".ui.home.HomeActivity">
 
         <!-- Title -->
         <TextView
             android:id="@+id/home_shop_title"
             style="@style/AppTheme.TextAppearance.Title.H3"
             android:layout_width="match_parent"
-            android:layout_height="32dp"
-            android:text="@string/home_shop_title"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"/>
-
-        <!-- Shop Promotion -->
-        <ImageView
-            android:id="@+id/home_shop_promotion"
-            imageUrl="@{model.promoImage}"
-            onError="@{@drawable/ic_product_no_visual}"
-            placeholder="@{@drawable/bg_product_placeholder}"
-            visible="@{model.displayPromoGallery}"
-            android:layout_width="0dp"
-            android:layout_height="96dp"
-            android:layout_marginTop="@dimen/value_16dp"
-            android:contentDescription="@{model.promoTitle}"
-            android:onClick="@{model::onPromoClick}"
-            android:scaleType="fitXY"
-            app:layout_constraintLeft_toLeftOf="parent"
-            app:layout_constraintRight_toRightOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/home_shop_title"
-            tools:src="@drawable/img_home_shop_promotion"
-            />
-
-        <TextView
-            style="@style/AppTheme.TextAppearance.Title.H3"
-            visible="@{model.displayPromoGallery}"
-            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/value_16dp"
-            android:gravity="center_vertical"
-            android:lines="2"
-            android:text="@{model.promoTitle}"
-            android:textColor="@color/white"
-            app:layout_constraintBottom_toBottomOf="@+id/home_shop_promotion"
-            app:layout_constraintEnd_toEndOf="@+id/home_shop_promotion"
-            app:layout_constraintHorizontal_bias="0"
-            app:layout_constraintStart_toStartOf="@+id/home_shop_promotion"
-            app:layout_constraintTop_toTopOf="@+id/home_shop_promotion"
-            app:layout_constraintWidth_percent=".48"
-            tools:text="@string/home_shop_promotions"
-            />
+            android:layout_marginEnd="@dimen/value_8dp"
+            android:layout_marginStart="@dimen/value_8dp"
+            android:text="@string/home_shop_title"/>
 
         <!-- Shop List -->
         <HorizontalScrollView android:id="@+id/home_shop_list_container"
-                              visible="@{model.displayHomeGallery}"
                               android:layout_width="match_parent"
                               android:layout_height="wrap_content"
-                              android:layout_marginTop="@dimen/value_32dp"
+                              android:layout_marginTop="@dimen/value_8dp"
+                              android:scrollbars="none"
                               app:layout_constraintLeft_toLeftOf="parent"
                               app:layout_constraintRight_toRightOf="parent"
                               app:layout_constraintTop_toBottomOf="@id/home_shop_promotion"
                               tools:visibility="visible">
 
+
             <LinearLayout android:id="@+id/home_shop_list"
                           autobind="@{model.homeGalleryList}"
                           android:layout_width="wrap_content"
                           android:layout_height="wrap_content"
-                          android:orientation="horizontal"/>
+                          android:orientation="horizontal"></LinearLayout>
+
+
         </HorizontalScrollView>
 
-        <!-- Error -->
-        <ImageView android:id="@+id/home_shops_error_image"
-                   visible="@{model.error}"
-                   android:layout_width="@dimen/value_40dp"
-                   android:layout_height="@dimen/value_40dp"
-                   android:layout_marginTop="@dimen/value_56dp"
-                   android:contentDescription="@null"
-                   app:layout_constraintLeft_toLeftOf="parent"
-                   app:layout_constraintRight_toRightOf="parent"
-                   app:layout_constraintTop_toBottomOf="@id/home_shop_promotion"
-                   app:srcCompat="@drawable/ic_retry"
-                   tools:visibility="visible"/>
 
-        <TextView android:id="@+id/home_shops_error_text"
-                  visible="@{model.error}"
-                  android:layout_width="wrap_content"
-                  android:layout_height="wrap_content"
-                  android:layout_marginTop="@dimen/value_16dp"
-                  android:gravity="center_horizontal"
-                  android:text="@string/home_shops_error"
-                  android:textColor="@color/text_strong_shade"
-                  app:layout_constraintLeft_toLeftOf="parent"
-                  app:layout_constraintRight_toRightOf="parent"
-                  app:layout_constraintTop_toBottomOf="@id/home_shops_error_image"
-                  tools:visibility="visible"/>
-
-        <TextView android:id="@+id/home_shops_error_retry"
-                  style="@style/AppTheme.Button.Borderless"
-                  visible="@{model.error}"
-                  android:layout_width="wrap_content"
-                  android:layout_height="wrap_content"
-                  android:layout_marginTop="@dimen/value_16dp"
-                  android:background="@null"
-                  android:clickable="false"
-                  android:focusable="false"
-                  android:text="@string/home_shops_error_retry"
-                  app:layout_constraintLeft_toLeftOf="parent"
-                  app:layout_constraintRight_toRightOf="parent"
-                  app:layout_constraintTop_toBottomOf="@id/home_shops_error_text"
-                  tools:visibility="visible"/>
-
-        <!-- Loading -->
-        <ProgressBar android:id="@+id/home_shops_loading"
-                     visible="@{model.loading}"
-                     android:layout_width="wrap_content"
-                     android:layout_height="wrap_content"
-                     android:layout_gravity="center"
-                     android:layout_marginBottom="@dimen/value_80dp"
-                     android:layout_marginTop="@dimen/value_80dp"
-                     android:indeterminate="true"
-                     app:layout_constraintBottom_toBottomOf="parent"
-                     app:layout_constraintLeft_toLeftOf="parent"
-                     app:layout_constraintRight_toRightOf="parent"
-                     app:layout_constraintTop_toBottomOf="@id/home_shop_promotion"
-                     tools:visibility="visible"/>
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
+    </LinearLayout>
 </layout>

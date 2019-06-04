@@ -264,6 +264,34 @@
         <item name="android:textStyle">bold</item>
     </style>
 
+
+    <style name="AppTheme.TextAppearance.hintSearchHome">
+        <item name="android:textColor">@color/hint_search</item>
+        <item name="android:fontFamily">@font/opensans_regular</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+    </style>
+
+
+    <style name="AppTheme.TextAppearance.userNameHome" >
+        <item name="android:textColor">@color/white</item>
+        <item name="android:fontFamily">@font/intermarche_bold</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:layout_marginStart">@dimen/value_16dp</item>
+        <item name="android:layout_marginTop">@dimen/value_72dp</item>
+    </style>
+
+    <style name="AppTheme.TextAppearance.labelCommandeHome" >
+        <item name="android:textColor">@color/white</item>
+        <item name="android:fontFamily">@font/opensans_bold</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:layout_marginStart">@dimen/value_16dp</item>
+        <item name="android:layout_marginTop">@dimen/value_12dp</item>
+    </style>
+
+
     <style name="AppTheme.Button.Borderless.small" parent="Apptentive.Widget.Button.Borderless">
         <item name="android:layout_height">20dp</item>
         <item name="android:layout_width">20dp</item>

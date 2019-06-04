@@ -5,7 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
-import com.intermarche.moninter.ui.home.view.HomeActivity
+import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor

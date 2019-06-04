@@ -1,5 +1,8 @@
 package com.intermarche.moninter.ui.home
 
+import android.content.Context
+import com.google.common.truth.Truth
+import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
@@ -60,6 +63,7 @@ import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import java.util.Calendar
 import com.intermarche.moninter.ui.order.Data as orderData
 import com.intermarche.moninter.ui.product.Data as productData
 import com.intermarche.moninter.ui.store.Data as storeData
@@ -85,6 +89,8 @@ class HomeViewModelTest {
     @Mock private lateinit var shopAnimationsRepository: ShopAnimationsRepository
     @Mock private lateinit var homeGalleriesInteractor: GetHomeGalleriesInteractor
     @Mock private lateinit var userLocalStoreRepository: UserLocalStoreRepository
+    @Mock private lateinit var context: Context
+    @Mock private lateinit var currentTime: Calendar
 
     @Before
     fun before() {
@@ -453,5 +459,35 @@ class HomeViewModelTest {
                 .assertValueAt(0) { it == emptyList<ShopAnimation>() }
         verify(shopAnimationsRepository, never()).getHomeShopAnimations(any(), any())
     }
+
+    @Test
+    fun should_get_welcome_message() {
+        //Given
+        given(context.getString(eq(R.string.bonjour_home_screen))).willReturn("Bonjour")
+        given(context.getString(eq(R.string.bonsoir_home_screen))).willReturn("Bonsoir")
+        given(currentTime.get(Calendar.HOUR_OF_DAY)).willReturn(5)
+
+        //when
+        val result = viewModel.getWelcomeMsg("Atef", context, currentTime)
+
+        //then
+        Truth.assertThat(result).isEqualTo("Bonjour Atef")
+
+    }
+
+    @Test
+    fun should_get_good_evening_message() {
+        //Given
+        given(context.getString(eq(R.string.bonsoir_home_screen))).willReturn("Bonsoir")
+        given(currentTime.get(Calendar.HOUR_OF_DAY)).willReturn(20)
+
+        //when
+        val result = viewModel.getWelcomeMsg("Atef", context, currentTime)
+
+        //then
+        Truth.assertThat(result).isEqualTo("Bonsoir Atef")
+
+    }
+
 
 }

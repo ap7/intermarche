@@ -12,6 +12,7 @@ import androidx.databinding.ViewDataBinding
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import androidx.recyclerview.widget.RecyclerView.HORIZONTAL
 import androidx.recyclerview.widget.RecyclerView.ItemDecoration
 import androidx.recyclerview.widget.RecyclerView.LayoutManager
 import androidx.recyclerview.widget.RecyclerView.OnScrollListener
@@ -47,7 +48,6 @@ fun autobind(recycler: RecyclerView,
              lastPosition: Int?,
              firstPositionChangedEvent: InverseBindingListener?,
              lastPositionChangedEvent: InverseBindingListener?) {
-
     recycler.layoutManager = layoutManager ?: LinearLayoutManager(recycler.context, VERTICAL, false)
 
     if (recycler.adapter == null || recycler.adapter !is AutobindedViewModelAdapter) {

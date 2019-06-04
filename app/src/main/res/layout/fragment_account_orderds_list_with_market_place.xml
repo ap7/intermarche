@@ -14,6 +14,7 @@
             android:id="@+id/image"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/value_16dp"
             android:src="@drawable/ic_order_marketplace_list_empty"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -45,7 +46,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/title"/>
 
-         
+
         <Button
             android:id="@+id/goto_partners_orders"
             style="@style/AppTheme.Button"

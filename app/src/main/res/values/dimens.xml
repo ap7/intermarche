@@ -80,7 +80,4 @@
     <dimen name="home_shop_animation_image_width">78dp</dimen>
     <dimen name="home_shop_animation_vertical_width">288dp</dimen>
     <dimen name="home_shop_animation_vertical_height">90dp</dimen>
-    <dimen name="appbar_padding">16dp</dimen>
-    <dimen name="fab_margin">16dp</dimen>
-    <dimen name="appbar_padding_top">8dp</dimen>
 </resources>

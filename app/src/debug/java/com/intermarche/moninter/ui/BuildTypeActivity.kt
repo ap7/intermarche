@@ -74,7 +74,7 @@ abstract class BuildTypeActivity : AppCompatActivity() {
 
                 // Display selected environment
                 menuItemSwitchView.isChecked = LocalEnvironmentSwitch.selectedEnvironment() == menuItem.itemId.environment()
-            } else if (menuItem.groupId == R.id.feature_flipping_group){
+            } else if (menuItem.groupId == R.id.features_flipping_group){
                 val menuItemSwitchView = Switch(this)
                 menuItemSwitchView.setOnClickListener { _ -> toggleFeature(menuItem) }
                 MenuItemCompat.setActionView(menuItem, menuItemSwitchView)

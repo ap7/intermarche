@@ -32,7 +32,7 @@ data class Product(
         val universeId: Int,
         val isAvailableInStore: Boolean,
         val collector: Collector?,
-        val marketPlace: ProductMarketPlace? = null) : Parcelable {
+        var marketPlace: ProductMarketPlace? = null) : Parcelable {
 
     @IgnoredOnParcel
     @Transient

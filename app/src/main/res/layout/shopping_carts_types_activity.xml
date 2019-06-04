@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_grey_darker"
+    tools:context=".ui.cart.view.ShoppingCartActivity">
+
+    <!-- TOOLBAR -->
+    <include layout="@layout/toolbar"/>
+
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/swipe_refresh_cart"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior"
+        app:layout_constraintBottom_toTopOf="@+id/shopping_cart_footer"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbar">
+
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.core.widget.NestedScrollView
+                android:id="@+id/twoShopCartContainer"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:paddingBottom="@dimen/value_16dp">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <TextView
+                        android:id="@+id/labelChooseShoopingCart"
+                        style="@style/labelChooseShoopingCart"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/value_24dp"
+                        android:text="@string/label_choose_shooping_cart"/>
+
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/intermarcheCard"
+                        style="@style/AppTheme.CardView"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/labelChooseShoopingCart"
+                        android:layout_marginEnd="@dimen/value_16dp"
+                        android:layout_marginStart="@dimen/value_16dp"
+                        android:layout_marginTop="@dimen/value_24dp">
+
+                        <include layout="@layout/shooping_cart_type_item"/>
+
+                    </androidx.cardview.widget.CardView>
+
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/MarketPlaceCard"
+                        style="@style/AppTheme.CardView"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/intermarcheCard"
+                        android:layout_marginEnd="@dimen/value_16dp"
+                        android:layout_marginStart="@dimen/value_16dp"
+                        android:layout_marginTop="@dimen/value_24dp"
+                        android:layout_marginBottom="@dimen/value_16dp">
+
+                        <include layout="@layout/shooping_cart_type_item"/>
+
+                    </androidx.cardview.widget.CardView>
+
+                </RelativeLayout>
+
+            </androidx.core.widget.NestedScrollView>
+
+            <!-- InterMarche Panier -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/intermarchePanier"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="invisible"
+                />
+
+            <!-- MarketPlace Panier -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/marketPlacePanier"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="invisible"
+                />
+
+        </FrameLayout>
+
+
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+    <!-- EMPTY VIEW -->
+    <include
+        layout="@layout/shopping_cart_empty"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@+id/shopping_cart_footer"
+        app:layout_constraintTop_toBottomOf="@id/toolbar"
+        />
+
+    <!-- NO E-COMMERCE VIEW -->
+    <include layout="@layout/shopping_cart_no_ecommerce"
+             android:layout_width="match_parent"
+             android:layout_height="0dp"
+             app:layout_constraintBottom_toTopOf="@+id/shopping_cart_footer"
+             app:layout_constraintTop_toBottomOf="@id/toolbar"/>
+
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:id="@+id/shopping_cart_snackbar_container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:elevation="@dimen/snackbar_elevation"
+        app:layout_constraintBottom_toTopOf="@+id/shopping_cart_footer"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:visibility="invisible"/>
+
+    <!-- FOOTER VIEW-->
+    <include android:id="@+id/shopping_cart_footer"
+             layout="@layout/shopping_cart_footer"
+             android:layout_width="0dp"
+             android:layout_height="@dimen/value_56dp"
+             android:visibility="invisible"
+             app:layout_constraintBottom_toBottomOf="parent"
+             app:layout_constraintEnd_toEndOf="parent"
+             app:layout_constraintStart_toStartOf="parent"
+             app:layout_constraintTop_toBottomOf="@id/swipe_refresh_cart"
+             tools:visibility="invisible"/>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

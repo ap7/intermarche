@@ -14,6 +14,11 @@
             android:id="@+id/feature_okhttp_logs"
             android:checkable="true"
             android:title="@string/feature_flipping_okhttp_logs"/>
+
+        <!--<item-->
+            <!--android:id="@+id/shopping_cart_V2"-->
+            <!--android:checkable="true"-->
+            <!--android:title="@string/feature_flipping_shopping_cart"/>-->
     </group>
     <group android:id="@+id/env_group">
         <item

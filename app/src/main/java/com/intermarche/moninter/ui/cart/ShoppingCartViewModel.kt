@@ -1,6 +1,12 @@
 package com.intermarche.moninter.ui.cart
 
+import android.content.Context
+import android.graphics.drawable.Drawable
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
+import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
+import com.intermarche.moninter.core.toImageRes
 import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
@@ -15,9 +21,13 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.isAvailable
+import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
+import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
+import com.intermarche.moninter.domain.store.Store.ECommerceService
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
+import com.intermarche.moninter.domain.store.isPhysical
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.system.AndroidResources
@@ -26,6 +36,9 @@ import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.NoDeliveryOptionsE
 import com.intermarche.moninter.ui.checkout.MinModeOrderAmountException
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerViewModel
+import com.intermarche.moninter.ui.store.UIStoreType.BOTH
+import com.intermarche.moninter.ui.store.UIStoreType.ECOMMERCE
+import com.intermarche.moninter.ui.store.UIStoreType.PHYSICAL
 import com.intermarche.moninter.utils.FiveUple
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.PriceFormatter
@@ -215,4 +228,30 @@ abstract class BaseShoppingCartViewModel(override val shoppingCart: ShoppingCart
                                    shoppingCart.countUnique,
                                    uiCartBenefits)
     }
+
+    fun getStoreModeAccessLabel(store: Store, ctx: Context): String {
+        var label: String = ctx.getString(R.string.shopping_cart_partenair_access_mode_label)
+
+        for (item: ECommerceService in store.eCommerceServices) {
+            if (label.equals(ctx.getString(R.string.shopping_cart_partenair_access_mode_label)))
+                label = label + item.accessMode.value
+            else
+                label = label + ", " + item.accessMode.value
+        }
+        return label
+    }
+
+    fun getStoreModeAccessDrawable(store: Store): Int {
+
+        for (item: ECommerceService in store.eCommerceServices) {
+            if (item.accessMode.value == SHIPPING.value)
+                return R.drawable.ic_shipping
+        }
+        return store.eCommerceServices.get(0).accessMode.toImageRes()
+    }
+}
+
+
+enum class ShoppingCartType {
+    TWO_PANIER, INTERMARCHE, PARTENAIRES, EMPTY
 }

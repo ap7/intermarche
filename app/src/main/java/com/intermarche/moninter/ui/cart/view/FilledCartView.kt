@@ -207,7 +207,7 @@ fun generateGlobalBenefitsList(uiCartBenefits: UiCartBenefits, context: Context)
     return benefitsList
 }
 
-private class DiffUtilCallback(private val oldItems: List<Item>,
+class DiffUtilCallback(private val oldItems: List<Item>,
                                private val newItems: List<Item>) : DiffUtil.Callback() {
 
     override fun areItemsTheSame(oldItemPosition: Int, newItemPosition: Int): Boolean {

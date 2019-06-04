@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shop Promotion -->
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable name="model" type="com.intermarche.moninter.ui.home.view.HomeShopGalleriesViewModel"/>
+    </data>
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="@dimen/width_home_gallery"
+        android:layout_height="@dimen/height_home_gallery"
+        android:layout_marginTop="@dimen/value_8dp"
+        app:cardCornerRadius="@dimen/value_4dp"
+        app:cardElevation="@dimen/value_2dp" app:cardUseCompatPadding="true">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:onClick="@{model::onPromoClick}">
+
+            <ImageView
+                android:id="@+id/home_shop_promotion"
+                imageUrl="@{model.promoImage}"
+                onError="@{@drawable/ic_product_no_visual}"
+                placeholder="@{@drawable/bg_product_placeholder}"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:adjustViewBounds="true"
+                android:contentDescription="@{model.promoTitle}"
+                android:scaleType="fitXY"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/home_shop_title"
+                tools:src="@drawable/bg_universe_bio"
+                />
+
+            <TextView
+                style="@style/AppTheme.TextAppearance.Title.H3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginEnd="@dimen/value_8dp"
+                android:layout_marginStart="@dimen/value_8dp"
+                android:lines="2"
+                android:text="@{model.promoTitle}"
+                android:textColor="@color/white"
+                tools:text="@string/home_shop_promotions"
+                />
+        </FrameLayout>
+
+    </androidx.cardview.widget.CardView>
+</layout>

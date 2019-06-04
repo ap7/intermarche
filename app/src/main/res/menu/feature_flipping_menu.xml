@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
-    <group android:id="@+id/feature_flipping_group">
+    <group android:id="@+id/technicals_feature_flipping_group">
         <item
             android:id="@+id/feature_cart"
             android:checkable="true"
@@ -32,6 +32,12 @@
             android:id="@+id/env_prod"
             android:checkable="true"
             android:title="@string/env_prod"/>
+    </group>
+    <group android:id="@+id/feature_flipping_group">
+        <item
+            android:id="@+id/feature_home_v_2"
+            android:checkable="true"
+            android:title="@string/feature_home_v_2"/>
     </group>
 
 </menu>

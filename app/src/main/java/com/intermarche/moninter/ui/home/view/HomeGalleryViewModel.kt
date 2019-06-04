@@ -34,7 +34,7 @@ abstract class HomeGalleryViewModel(private val interactor: GetHomeGalleriesInte
     val homeGalleryList = ObservableArrayList<AutobindedViewModel>()
 
     private val disposables = CompositeDisposable()
-
+    abstract val onSubscribeAction: () -> Unit
     @OnLifecycleEvent(ON_CREATE)
     fun loadGalleries() {
         disposables.clear()
@@ -42,7 +42,7 @@ abstract class HomeGalleryViewModel(private val interactor: GetHomeGalleriesInte
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .doOnSubscribe {
-                    homeGalleryList.clear()
+                    onSubscribeAction.invoke()
                 }
                 .subscribe(::onSuccess, ::onError)
 
@@ -78,8 +78,6 @@ abstract class HomeGalleryViewModel(private val interactor: GetHomeGalleriesInte
     var promoTitle: String by bindable("", BR.promoTitle)
 
 
-
-
     /* *****************************************************
      * HomeGallery
      * *****************************************************/
@@ -93,6 +91,10 @@ abstract class HomeGalleryViewModel(private val interactor: GetHomeGalleriesInte
 class HomeGalleryViewModelV2(
         val interactor: GetHomeGalleriesInteractor
 ) : HomeGalleryViewModel(interactor) {
+    override val onSubscribeAction: () -> Unit
+        get() = {
+
+        }
 
 
     override fun onSuccess(galleries: HomeGalleries) {
@@ -101,7 +103,7 @@ class HomeGalleryViewModelV2(
         galleries.homeGallery?.let {
             displayHomeGallery = true
             homeGalleryList.addAll(it.shops.map {
-                HomeGalleryItemViewModel(gallery = it, onItemClick = ::onShopSelected)
+                HomeGalleryItemViewModel(gallery = it,layout = R.layout.home_galleries_item, onItemClick = ::onShopSelected)
             })
         } ?: let {
             displayHomeGallery = false

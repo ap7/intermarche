@@ -8,8 +8,8 @@ import com.intermarche.moninter.tools.featureflipping.FeatureEnum.HOME_V2
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 
-class HomeGalleryItemViewModel(private val gallery: HomeShop,
-                               override val layout: Int = if (LocalFeatureFlipping.isFeatureActivated(HOME_V2)) R.layout.home_galleries_item else R.layout.home_galleries_item_legacy,
+open class HomeGalleryItemViewModel(private val gallery: HomeShop,
+                               override val layout:Int,
                                override val variable: Int = BR.model,
                                val onItemClick: ((HomeShop) -> Unit)? = null) : AutobindedViewModel {
     val imageUrl: String

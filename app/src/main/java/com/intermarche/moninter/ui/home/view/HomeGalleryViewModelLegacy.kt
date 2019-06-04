@@ -9,6 +9,7 @@ import androidx.lifecycle.Lifecycle.Event.ON_DESTROY
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.OnLifecycleEvent
 import com.intermarche.moninter.BR
+import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
 import com.intermarche.moninter.domain.store.shop.HomeGalleries
 import com.intermarche.moninter.domain.store.shop.HomeShop
@@ -23,10 +24,15 @@ class HomeGalleryViewModelLegacy(
         val interactor: GetHomeGalleriesInteractor
 ) : HomeGalleryViewModel(interactor) {
 
+    override val onSubscribeAction: () -> Unit
+        get() = {
+            loading = true
+        }
 
     override fun onSuccess(galleries: HomeGalleries) {
         // this.galleries = galleries
         //Set Promo
+        loading = false
         galleries?.promoGallery?.let {
             promoTitle = it.title
             promoImage = it.imageUrl
@@ -40,7 +46,7 @@ class HomeGalleryViewModelLegacy(
         galleries?.homeGallery?.let {
             displayHomeGallery = true
             homeGalleryList.addAll(it.shops.map {
-                HomeGalleryItemViewModel(gallery = it, onItemClick = ::onShopSelected)
+                HomeGalleryItemViewModel(gallery = it, layout = R.layout.home_galleries_item_legacy, onItemClick = ::onShopSelected)
             })
         } ?: let {
             displayHomeGallery = false

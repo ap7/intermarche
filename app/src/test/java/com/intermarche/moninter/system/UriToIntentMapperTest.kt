@@ -94,6 +94,7 @@ internal class UriToIntentMapperTest {
     @Test
     fun should_dispatch_link_to_home() {
         //given
+        LocalFeatureFlipping.init(RuntimeEnvironment.application)
         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(homeLink))
         //when
         intentMapper.dispatchIntent(intent)

@@ -82,6 +82,7 @@ class HomeShopAnimationsViewModelTest {
     @Test
     fun should_bind_vertical_layout_when_more_than_2_animations() {
         //Given
+        LocalFeatureFlipping.init(RuntimeEnvironment.application)
         val animation1 = shopAnimation(text = "My text animation")
         val animation2 = shopAnimation(text = "My text animation 2 ")
         val animation3 = shopAnimation(text = "My text animation 2 ")

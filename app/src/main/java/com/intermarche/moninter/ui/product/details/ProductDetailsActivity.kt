@@ -6,14 +6,12 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.View.VISIBLE
- import androidx.appcompat.widget.Toolbar
+import androidx.appcompat.widget.Toolbar
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.string
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.ProductDetailsActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.ProductDetails
-import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
@@ -32,16 +30,10 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.into
-import kotlinx.android.parcel.Parcelize
-import kotlinx.android.synthetic.main.error_send_message_dialog.*
 import timber.log.Timber
 import javax.inject.Inject
-import android.text.method.ScrollingMovementMethod
-import android.widget.Scroller
-import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
-import android.view.LayoutInflater
-import com.intermarche.moninter.ui.home.view.HomeActivity
+import com.intermarche.moninter.ui.home.v2.HomeActivity
 import kotlinx.android.synthetic.main.product_details_activity.*
 import kotlinx.android.synthetic.main.state_marketplace_dialog.view.*
 
@@ -128,12 +120,9 @@ class ProductDetailsActivity : BaseActivity(R.layout.product_details_activity), 
             FROM_PROMOTION -> tagManager.sendProductDetailsFromProductsListInPromotion()
         }
 
-        toolbar?.setNavigationOnClickListener {   if (isTaskRoot) {
-            goTo(HomeActivity.createIntent(this))
-            finish()
-        } else {
-            finish()
-        } }
+        toolbar?.setNavigationOnClickListener {
+            onBackPressed()
+        }
 
     }
 
@@ -208,7 +197,7 @@ class ProductDetailsActivity : BaseActivity(R.layout.product_details_activity), 
     }
 
     override fun onSimilarOfferUpdated() {
-        scroll_view?.smoothScrollTo(0,0)
+        scroll_view?.smoothScrollTo(0, 0)
     }
 
     /* ****************************************

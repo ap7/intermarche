@@ -23,6 +23,8 @@ import com.intermarche.moninter.core.toVolumeLabel
 import com.intermarche.moninter.domain.product.Delivery
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.isAvailable
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MARKET_PLACE
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
 import com.intermarche.moninter.ui.shared.views.ImageOption
 import com.intermarche.moninter.ui.shared.views.benefit.BenefitView
@@ -89,17 +91,22 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
 
     fun bind(model: Model, isExpanded: Boolean) {
         model.apply {
-            marketPlaceSeller?.let {
-                marketPlaceSellerView.text = resources?.getString(R.string.solde_by, marketPlaceSeller)?.toHtmlSpanned();
-                marketPlaceSellerView.show()
-            } ?: run {
-                marketPlaceSellerView.go()
+            if (LocalFeatureFlipping.isFeatureActivated(MARKET_PLACE)) {
+                marketPlaceSeller?.let {
+                    marketPlaceSellerView.text = resources?.getString(R.string.solde_by, marketPlaceSeller)?.toHtmlSpanned();
+                    marketPlaceSellerView.show()
+                } ?: run {
+                    marketPlaceSellerView.go()
 
-            }
-            marketPlaceDelivery?.let {
-                marketPlaceDeliveryView.text = it
-                marketPlaceDeliveryView.show()
-            } ?: run {
+                }
+                marketPlaceDelivery?.let {
+                    marketPlaceDeliveryView.text = it
+                    marketPlaceDeliveryView.show()
+                } ?: run {
+                    marketPlaceDeliveryView.go()
+                }
+            } else {
+                marketPlaceSellerView.go()
                 marketPlaceDeliveryView.go()
             }
             tag = this

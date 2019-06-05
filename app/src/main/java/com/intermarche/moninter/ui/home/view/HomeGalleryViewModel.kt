@@ -4,42 +4,46 @@ import android.view.View
 import androidx.databinding.BaseObservable
 import androidx.databinding.Bindable
 import androidx.databinding.ObservableArrayList
+import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.Lifecycle.Event.ON_CREATE
 import androidx.lifecycle.Lifecycle.Event.ON_DESTROY
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.OnLifecycleEvent
 import com.intermarche.moninter.BR
+import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
 import com.intermarche.moninter.domain.store.shop.HomeGalleries
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ui.home.view.HomeGalleryViewModel.Listener
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.bindable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 
-class HomeGalleryViewModel(
-        private val interactor: GetHomeGalleriesInteractor
-) : BaseObservable(), LifecycleObserver {
-
+abstract class HomeGalleryViewModel(private val interactor: GetHomeGalleriesInteractor) : BaseObservable(), LifecycleObserver {
     var listener: Listener? = null
+    val error = ObservableBoolean(false)
 
     interface Listener {
         fun onGallerySelected(galleryTitle: String)
         fun onShopSelected(homeShop: HomeShop)
     }
 
-    private val disposables = CompositeDisposable()
+    val homeGalleryList = ObservableArrayList<AutobindedViewModel>()
 
+    private val disposables = CompositeDisposable()
+    abstract val onSubscribeAction: () -> Unit
     @OnLifecycleEvent(ON_CREATE)
     fun loadGalleries() {
         disposables.clear()
         disposables += interactor.execute(true)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .doOnSubscribe { loading = true }
-                .doOnNext { loading = false }
+                .doOnSubscribe {
+                    onSubscribeAction.invoke()
+                }
                 .subscribe(::onSuccess, ::onError)
 
     }
@@ -50,78 +54,72 @@ class HomeGalleryViewModel(
     }
 
     fun onError(t: Throwable) {
-        error = true
+        error.set(true)
         Timber.e(t)
     }
 
-    fun onSuccess(galleries: HomeGalleries) {
-        // this.galleries = galleries
-        //Set Promo
-        galleries?.promoGallery?.let {
-            promoTitle = it.title
-            promoImage = it.imageUrl
-            displayPromoGallery = true
-        } ?: let {
-            displayPromoGallery = false
-        }
-
-        //Set list Home
-        homeGalleryList.clear()
-        galleries?.homeGallery?.let {
-            displayHomeGallery = true
-            homeGalleryList.addAll(it.shops.map {
-                HomeGalleryItemViewModel(gallery = it, onItemClick = ::onShopSelected)
-            })
-        } ?: let {
-            displayHomeGallery = false
-        }
-
-        error = !displayHomeGallery && !displayPromoGallery
-        notifyChange()
+    abstract fun onSuccess(galleries: HomeGalleries)
+    fun onShopSelected(homeShop: HomeShop) {
+        listener?.onShopSelected(homeShop)
     }
-
-    /* *****************************************************
-     * All
-     * *****************************************************/
-    @get:Bindable
-    var loading: Boolean by bindable(false, BR.loading)
-        private set
-
-    @get:Bindable
-    var error: Boolean? by bindable(false, BR.error)
-        private set
 
     /* *****************************************************
      * PROMO Gallery
      * *****************************************************/
     @get:Bindable
     var promoImage: String  by bindable("", BR.promoImage)
-        private set
+        protected set
 
     @get:Bindable
     var displayPromoGallery: Boolean by bindable(false, BR.displayPromoGallery)
-        private set
+        protected set
 
     @get:Bindable
     var promoTitle: String by bindable("", BR.promoTitle)
-
-
-    fun onPromoClick(v: View) {
-        listener?.onGallerySelected(promoTitle)
-    }
 
 
     /* *****************************************************
      * HomeGallery
      * *****************************************************/
 
-    val homeGalleryList = ObservableArrayList<AutobindedViewModel>()
-
-    fun onShopSelected(homeShop: HomeShop) {
-        listener?.onShopSelected(homeShop)
-    }
 
     @get:Bindable
     var displayHomeGallery: Boolean by bindable(false, BR.displayHomeGallery)
-        private set
+        set
+}
+
+class HomeGalleryViewModelV2(
+        val interactor: GetHomeGalleriesInteractor
+) : HomeGalleryViewModel(interactor) {
+    override val onSubscribeAction: () -> Unit
+        get() = {
+
+        }
+
+
+    override fun onSuccess(galleries: HomeGalleries) {
+
+        //Set list Home
+        galleries.homeGallery?.let {
+            displayHomeGallery = true
+            homeGalleryList.addAll(it.shops.map {
+                HomeGalleryItemViewModel(gallery = it,layout = R.layout.home_galleries_item, onItemClick = ::onShopSelected)
+            })
+        } ?: let {
+            displayHomeGallery = false
+        }
+
+        notifyChange()
+    }
+
+
+}
+
+class HomeShopGalleriesViewModel(val promoTitle: String, val promoImage: String, val listener: Listener?) : AutobindedViewModel {
+    override val layout = R.layout.home_shop_galleries_item
+    override val variable = BR.model
+    fun onPromoClick(v: View) {
+        listener?.onGallerySelected(promoTitle)
+    }
+
 }

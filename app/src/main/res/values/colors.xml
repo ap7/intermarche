@@ -76,6 +76,7 @@
 
     <!-- Home -->
     <color name="home_loyalty">#FF1F9849</color>
+    <color name="hint_search">#FF999999</color>
 
     <!-- Feedback -->
     <color name="feedback_button">#232323</color>

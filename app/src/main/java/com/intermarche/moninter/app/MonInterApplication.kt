@@ -32,6 +32,7 @@ import io.reactivex.android.schedulers.AndroidSchedulers
 import org.json.JSONObject
 import timber.log.Timber
 import timber.log.Timber.DebugTree
+import java.lang.Exception
 import javax.inject.Inject
 
 class MonInterApplication : BuildTypeApplication() {
@@ -55,8 +56,14 @@ class MonInterApplication : BuildTypeApplication() {
 
         appInitializer = AppInitializer()
         appInitializer.init()
-        initGlide()
-        Fresco.initialize(this)
+        // for tests
+        try {
+            initGlide()
+            Fresco.initialize(this)
+
+        }catch (e:Exception){
+            Timber.e(e.toString())
+        }
     }
 
 

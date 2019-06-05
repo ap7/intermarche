@@ -35,6 +35,8 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MARKET_PLACE
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerViewModel
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
@@ -55,7 +57,14 @@ class ProductDetailsViewModelFactory(private val storesManager: UserStoresManage
                                      private val shoppingCart: ShoppingCart,
                                      private val resources: AndroidResources,
                                      private val productDetailsInteractor: GetProductDetailsInteractor) {
-    fun supply(product: Product, productDetails: ProductDetails?) = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, resources, productDetails)
+    fun supply(product: Product, productDetails: ProductDetails?): ProductDetailsViewModel {
+
+        if (!LocalFeatureFlipping.isFeatureActivated(MARKET_PLACE)) {
+            product.marketPlace = null
+        }
+
+        return ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, resources, productDetails)
+    }
 }
 
 class ProductDetailsViewModel(private val storesManager: UserStoresManager,
@@ -212,6 +221,8 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
 
     }
+
+
     /* ****************************************
      * Exposed dynamic vals
      * ****************************************/

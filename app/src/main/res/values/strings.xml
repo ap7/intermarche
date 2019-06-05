@@ -276,7 +276,8 @@
     <string name="title_inactivity_tunel_popup">Temps de tunnel trop long</string>
     <!-- Home -->
     <string name="home_hello_title">Bonjour %s</string>
-    <string name="home_action_search">Rechercher</string>
+    <string name="home_loyltiy_title">Mon solde fidélité</string>
+     <string name="home_action_search">Rechercher</string>
     <string name="home_change_store">Changer de magasin</string>
     <string name="home_pick_store">Sélectionner un magasin</string>
     <string name="home_pending_order_info_drive">Vous avez une commande à retirer le %s</string>
@@ -285,7 +286,9 @@
     <string name="home_prospectus_error">Nous sommes désolés, les prospectus n\'ont pas pu être affichés.</string>
     <string name="home_prospectus_error_retry">@string/retry</string>
     <string name="home_prospectus_list_item_validity">Du %1$s au %2$s</string>
-    <string name="home_prospectus_title">Prospectus</string>
+    <string name="home_prospectus_title_legacy">Prospectus</string>
+    <string name="home_prospectus_title">Les prospectus de votre magasin</string>
+    <string name="home_univers_title">Nos rayons</string>
     <string name="home_store_selected_not_found">Aucun magasin n\'est sélectionné</string>
     <string name="home_store_menu_change">Changer de magasin</string>
     <string name="home_store_menu_time_slots">Voir les créneaux</string>
@@ -1032,8 +1035,8 @@
     <string name="benefit_prospectus_text_left"><![CDATA[<font color="#ef1033">VU</font>]]></string>
     <string name="benefit_prospectus_text_right"><![CDATA[<font color="#000000">EN<br/>PROSPECTUS</font>]]></string>
     <string name="benefit_prospectus_description">"Offre valable jusqu'au %s."</string>
-
-    <string name="home_shop_title">Offres du moment</string>
+    <string name="home_shop_title_legacy">Offres du moment</string>
+    <string name="home_shop_title">En ce moment</string>
     <string name="home_shop_promotions">Toutes nos promos</string>
 
     <string name="shop_no_product">Il n\'y a pas de produits correspondant à cette opération commerciale dans ce magasin</string>
@@ -1357,4 +1360,26 @@ Etat du produit : <b>%s</b>
     <string name="similar_offer_title_one">1 offre disponible</string>
     <string name="from_price">À partir de</string>
     <string name="count_reviews">(%s avis)</string>
+
+    <string name="txt_label_commandes_home">Toutes vos courses commencent ici</string>
+
+
+
+    <string name="bonjour_home_screen">Bonjour</string>
+    <string name="bonsoir_home_screen">Bonsoir</string>
+    <string name="label_search_product">Rechercher un Produit...</string>
+    <string name="shop_animation_title">Les 50 ans d’Intermarché</string>
+    <string name="my_order_home_title">Ma commande</string>
+    <string name="promo_gallery_title">Toutes nos promotions</string>
+    <string name="feature_home_v_2">Home v2</string>
+
+    <string name="title_activity_account_orderds_list_with_market_place">AccountOrderdsListWithMarketPlaceActivity
+    </string>
+    <string name="orders_list_intermarcher">Intermarché</string>
+    <string name="orders_list_marketPlace">Partenaires</string>
+
+    <string name="subtitle_order_list_marketplace">Retrouver l’ensemble de vos commandes marketplace sur notre plateforme dédiée</string>
+    <string name="title_orders_list_marketplace">Vos commandes partenaires</string>
+    <string name="start_shopping">Je commence mes courses</string>
+    <string name="goto_partners_orders_cta">Voir mes commandes partenaires</string>
 </resources>

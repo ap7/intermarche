@@ -357,6 +357,13 @@
         <item name="cardElevation">@dimen/card_elevation_gallery</item>
     </style>
 
+    <style name="AppTheme.CardViewHome">
+        <item name="cardCornerRadius">@dimen/card_corner_radius</item>
+        <item name="cardElevation">@dimen/value_2dp</item>
+        <item name="cardUseCompatPadding">true</item>
+    </style>
+
+
     <style name="AppTheme.CardView.Shop">
         <item name="cardCornerRadius">@dimen/card_corner_radius</item>
         <item name="cardElevation">1dp</item>
@@ -652,6 +659,140 @@
         <item name="android:layout_marginStart">@dimen/value_8dp</item>
         <item name="android:layout_marginTop">@dimen/value_8dp</item>
         <item name="android:scaleType">fitStart</item>
+    </style>
+
+    <style name="placeholder_parallax_home">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_alignParentStart">true</item>
+        <item name="android:layout_centerVertical">true</item>
+        <item name="android:paddingStart">@dimen/value_16dp</item>
+    </style>
+
+    <style name="card_view_search_app_bar_home">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/value_40dp</item>
+        <item name="android:layout_marginBottom">@dimen/value_56dp</item>
+        <item name="android:layout_marginEnd">@dimen/value_8dp</item>
+        <item name="android:layout_marginStart">@dimen/value_8dp</item>
+        <item name="android:background">@color/white</item>
+    </style>
+
+    <style name="icon_search_appbar_home">
+        <item name="android:layout_width">@dimen/value_40dp</item>
+        <item name="android:layout_height">@dimen/value_40dp</item>
+        <item name="android:layout_centerVertical">true</item>
+        <item name="android:layout_marginStart">@dimen/value_16dp</item>
+        <item name="android:background">?attr/actionBarItemBackground</item>
+        <item name="android:contentDescription">@string/search</item>
+    </style>
+
+    <style name="scan_icon_home">
+        <item name="android:layout_width">@dimen/value_40dp</item>
+        <item name="android:layout_height">@dimen/value_40dp</item>
+        <item name="android:layout_alignParentEnd">true</item>
+        <item name="android:layout_centerVertical">true</item>
+        <item name="android:layout_marginEnd">@dimen/value_16dp</item>
+        <item name="android:background">?attr/actionBarItemBackground</item>
+        <item name="android:contentDescription">@string/search</item>
+    </style>
+
+    <style name="AppTheme.CardView.storeCardHome">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">@dimen/value_4dp</item>
+        <item name="android:layout_marginEnd">@dimen/value_8dp</item>
+        <item name="android:layout_marginStart">@dimen/value_8dp</item>
+        <item name="android:layout_marginTop">@dimen/value_4dp</item>
+    </style>
+
+    <style name="AppTheme.CardView.commandeHome">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">@dimen/value_4dp</item>
+        <item name="android:layout_marginEnd">@dimen/value_8dp</item>
+        <item name="android:layout_marginStart">@dimen/value_8dp</item>
+        <item name="android:layout_marginTop">@dimen/value_4dp</item>
+    </style>
+
+    <style name="AppTheme.CardView.LoyalityCard">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">@dimen/value_4dp</item>
+        <item name="android:layout_marginEnd">@dimen/value_8dp</item>
+        <item name="android:layout_marginStart">@dimen/value_8dp</item>
+        <item name="android:layout_marginTop">@dimen/value_4dp</item>
+        <item name="android:visibility">gone</item>
+    </style>
+
+    <style name="AppTheme.CardView.welcomeCardHome">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">@dimen/value_4dp</item>
+        <item name="android:layout_marginEnd">@dimen/value_8dp</item>
+        <item name="android:layout_marginStart">@dimen/value_8dp</item>
+        <item name="android:layout_marginTop">@dimen/value_4dp</item>
+        <item name="android:visibility">gone</item>
+    </style>
+
+    <style name="promo_gallery_title">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_gravity">bottom</item>
+        <item name="android:layout_marginBottom">@dimen/value_8dp</item>
+        <item name="android:layout_marginEnd">@dimen/value_2dp</item>
+        <item name="android:layout_marginStart">@dimen/value_2dp</item>
+        <item name="android:fontFamily">@font/intermarche_bold</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <style name="promo_gallery_title_card">
+        <item name="android:layout_width">@dimen/width_home_category</item>
+        <item name="android:layout_height">@dimen/height_home_category</item>
+        <item name="android:layout_marginEnd">@dimen/value_4dp</item>
+        <item name="android:layout_marginStart">@dimen/value_4dp</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <style name="cardview_prospectues_item" parent="AppTheme.CardViewHome">
+        <item name="android:layout_width">@dimen/value_168dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginEnd">@dimen/value_4dp</item>
+        <item name="android:layout_marginStart">@dimen/value_4dp</item>
+        <item name="cardBackgroundColor">@color/white</item>
+        <item name="contentPaddingBottom">@dimen/value_8dp</item>
+    </style>
+
+    <style name="prospectuese_itm_validity_style">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/value_12dp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">@color/grey_shade</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+
+    <style name="home_prospectuses_item_name_style">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/home_prospectuses_item_height</item>
+        <item name="android:layout_marginEnd">@dimen/value_4dp</item>
+        <item name="android:layout_marginStart">@dimen/value_4dp</item>
+        <item name="android:layout_marginTop">@dimen/value_4dp</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:gravity">center_horizontal</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:textColor">@color/text_strong_shade</item>
+    </style>
+
+    <style name="store_title_style" parent="AppTheme.TextAppearance.Title.H4">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">@dimen/value_4dp</item>
+        <item name="android:layout_marginTop">@dimen/value_8dp</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:maxLines">1</item>
     </style>
 
 </resources>

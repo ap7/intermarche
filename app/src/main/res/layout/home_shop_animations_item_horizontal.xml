@@ -14,52 +14,54 @@
     <androidx.cardview.widget.CardView
         style="@style/AppTheme.CardView"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="@dimen/home_shop_height_shop"
+        android:layout_margin="@dimen/value_8dp"
         android:contentDescription="@{model.text}"
+        android:foreground="?attr/selectableItemBackground"
         android:onClick="@{() -> model.onLaunchAction()}"
         app:cardBackgroundColor="@color/background_grey_darker"
-        android:foreground="?attr/selectableItemBackground"
-        android:layout_margin="@dimen/value_8dp">
+        app:cardCornerRadius="@dimen/value_4dp"
+        app:cardElevation="@dimen/value_2dp">
 
         <ImageView
+            imageUrl="@{model.backgroundUrl}"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:scaleType="centerCrop"
             android:adjustViewBounds="true"
-            imageUrl="@{model.backgroundUrl}"
             android:importantForAccessibility="no"
-            />
+            android:scaleType="centerCrop"/>
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:importantForAccessibility="noHideDescendants"
-            android:weightSum="2"
             android:orientation="horizontal"
-            android:paddingTop="@dimen/value_8dp"
             android:paddingBottom="@dimen/value_8dp"
+            android:paddingEnd="@dimen/value_16dp"
             android:paddingStart="@dimen/value_16dp"
-            android:paddingEnd="@dimen/value_16dp">
+            android:paddingTop="@dimen/value_8dp"
+            android:weightSum="2">
 
             <ImageView
                 android:id="@+id/imageView"
                 imageUrl="@{model.foregroundUrl}"
-                android:layout_width="0dp"
-                android:layout_height="@dimen/value_128dp"
-                android:layout_weight="1"
+                android:layout_width="@dimen/home_shop_animation_image_width"
+                android:layout_height="match_parent"
                 android:importantForAccessibility="no"
                 tools:src="@drawable/bg_product_placeholder"/>
 
             <TextView
                 android:id="@+id/textView"
                 style="@style/AppTheme.TextAppearance.Black.Bold"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
+                android:layout_gravity="center_vertical"
+                android:layout_marginEnd="@dimen/value_8dp"
                 android:layout_marginStart="@dimen/value_8dp"
+                android:ellipsize="end"
+                android:lines="3"
                 android:text="@{model.text}"
-                tools:text="Un ticket de caisse c'est nul sauf quand ça vous fait gagner des milliers de cadeaux"
-                android:layout_gravity="center_vertical"/>
+                tools:text="Un ticket de caisse c'est nul sauf quand ça vous fait gagner des milliers de cadeaux"/>
         </LinearLayout>
 
     </androidx.cardview.widget.CardView>

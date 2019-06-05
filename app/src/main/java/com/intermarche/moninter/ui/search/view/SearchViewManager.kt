@@ -82,7 +82,6 @@ class SearchViewManager(rootView: View,
     }
 
     fun shouldRunSearch(currentTerms: String, forceReload: Boolean) = forceReload || currentTerms != searchTerms
-
     fun setOnQueryTextListener(onQueryTextListener: SearchView.OnQueryTextListener) {
         searchView.setOnQueryTextListener(onQueryTextListener)
     }

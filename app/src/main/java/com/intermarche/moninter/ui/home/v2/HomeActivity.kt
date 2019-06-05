@@ -22,6 +22,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.HOME_V2
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.SEARCH_WITH_SCAN
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.NavigableActivity
@@ -63,6 +64,7 @@ import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.empty
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.show
@@ -144,11 +146,23 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
             }
 
         }
+        handelFeatureFlippingScan()
+    }
 
-        icnSearchWithScan.setOnClickListener {
-            goTo(Intent(this, SearchBarCodeScannerActivity::class.java))
+    override fun onNewIntent(intent: Intent?) {
+        super.onNewIntent(intent)
+        handelFeatureFlippingScan()
+    }
+
+    private fun handelFeatureFlippingScan() {
+        if (LocalFeatureFlipping.isFeatureActivated(SEARCH_WITH_SCAN)) {
+            icnSearchWithScan.show()
+            icnSearchWithScan.setOnClickListener {
+                goTo(Intent(this, SearchBarCodeScannerActivity::class.java))
+            }
+        } else {
+            icnSearchWithScan.hide()
         }
-
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -165,8 +179,6 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
     override fun onResume() {
         super.onResume()
-
-
         disposables += viewModel.requestAccountSync()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())

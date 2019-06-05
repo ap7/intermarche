@@ -14,3 +14,6 @@ internal const val PROSPECTUS_PATH_PATTERN = "/prospectus/.*"
 internal const val ACCOUNT_VALIDATION_PATH = "/activationcompte/.*"
 
 internal const val FEEDBACK_CALLBACK_PATH = "/feedback"
+
+internal const val COMMANDES_PATH = "/commandes"
+internal const val DETAILS_PRODUCTS_PATH = "/produits/.*"

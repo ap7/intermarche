@@ -5,6 +5,8 @@ import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import com.intermarche.moninter.BuildConfig
+import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.store.shop.HomeShops
@@ -17,11 +19,14 @@ import com.intermarche.moninter.ui.CallbackActivity
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
+import com.intermarche.moninter.ui.account.management.AccountOrdersActivity
 import com.intermarche.moninter.ui.account.signup.StoreNotSelectedException
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
+import com.intermarche.moninter.ui.checkout.OrderRecapActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.feedback.FeedbackActivity
 import com.intermarche.moninter.ui.home.view.HomeActivity
+import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.prospectus.view.ProspectusActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
@@ -29,6 +34,7 @@ import com.intermarche.moninter.ui.store.StoreDetailActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.Single
 import io.reactivex.SingleEmitter
@@ -38,7 +44,9 @@ import timber.log.Timber
 class UriToIntentMapper(private val activity: Activity,
                         private val userStoresManager: UserStoresManager,
                         private val shopRepository: ShopRepository,
-                        private val prospectusRepository: ProspectusRepository) {
+                        private val prospectusRepository: ProspectusRepository,
+                        private val userSession: UserSession,
+                        private var getProductDetailsInteractor: GetProductDetailsInteractor) {
 
     companion object {
         private const val HTTP_SCHEME = "http"
@@ -91,6 +99,8 @@ class UriToIntentMapper(private val activity: Activity,
                 uri.encodedPath.startsWith(LOYALTY_PATH, ignoreCase = true) -> emitter.onSuccess(LoyaltyActivity.createIntent(activity))
                 uri.encodedPath.startsWith(ACCOUNT_PATH, ignoreCase = true) -> emitter.onSuccess(AccountActivity.createIntent(activity))
                 uri.encodedPath.startsWith(STORE_DETAIL_PATH, ignoreCase = true) -> storeDetailIntent(emitter)
+                uri.encodedPath.startsWith(COMMANDES_PATH, ignoreCase = true) -> ordersIntent(emitter)
+                uri.encodedPath.matches(DETAILS_PRODUCTS_PATH.toRegex()) -> productDetailsIntent(uri, emitter)
                 uri.encodedPath.matches(SEARCH_PATH_PATTERN.toRegex()) -> emitter.onSuccess(searchIntent(uri))
                 uri.encodedPath.matches(SHOPS_PATH_PATTERN.toRegex()) -> shopIntent(uri, emitter)
                 uri.encodedPath.matches(PROSPECTUS_PATH_PATTERN.toRegex()) -> prospectusIntent(uri, emitter)
@@ -107,6 +117,38 @@ class UriToIntentMapper(private val activity: Activity,
                 .subscribeOn(ItmSchedulers.io())
                 .subscribe({ handleShops(it, uri, emitter) },
                            { it.handleStoreNotFoundException(emitter) })
+    }
+
+
+    @SuppressLint("CheckResult")
+    private fun ordersIntent(emitter: SingleEmitter<Intent>) {
+        if(userSession.isSignedIn())
+        {
+            emitter.onSuccess(AccountOrdersActivity.createIntent(activity))
+        }
+        else
+        {
+            emitter.onSuccess(AccountActivity.createIntent(activity))
+        }
+    }
+
+
+    @SuppressLint("CheckResult")
+    private fun productDetailsIntent(uri: Uri, emitter: SingleEmitter<Intent>) {
+        val idProduct = uri.lastPathSegment
+
+        getProductDetailsInteractor.getProductById(idProduct)
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({
+                               val productDetails = it.value
+                               if (productDetails != null) {
+                                   emitter.onSuccess(ProductDetailsActivity.createIntent(activity, productDetails = productDetails))
+                               }
+                           },
+                           { Timber.e(it, "get details products by ID failed") })
+
+
     }
 
     private fun handleShops(it: HomeShops, uri: Uri, emitter: SingleEmitter<Intent>) {

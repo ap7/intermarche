@@ -41,6 +41,7 @@ import android.widget.Scroller
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import android.view.LayoutInflater
+import com.intermarche.moninter.ui.home.view.HomeActivity
 import kotlinx.android.synthetic.main.product_details_activity.*
 import kotlinx.android.synthetic.main.state_marketplace_dialog.view.*
 
@@ -127,6 +128,13 @@ class ProductDetailsActivity : BaseActivity(R.layout.product_details_activity), 
             FROM_PROMOTION -> tagManager.sendProductDetailsFromProductsListInPromotion()
         }
 
+        toolbar?.setNavigationOnClickListener {   if (isTaskRoot) {
+            goTo(HomeActivity.createIntent(this))
+            finish()
+        } else {
+            finish()
+        } }
+
     }
 
     override fun onResume() {
@@ -143,6 +151,15 @@ class ProductDetailsActivity : BaseActivity(R.layout.product_details_activity), 
     override fun onSupportNavigateUp(): Boolean {
         finishAfterTransition()
         return true
+    }
+
+    override fun onBackPressed() {
+        if (isTaskRoot) {
+            goTo(HomeActivity.createIntent(this))
+            finish()
+        } else {
+            finish()
+        }
     }
 
     /* ****************************************

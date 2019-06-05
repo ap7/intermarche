@@ -322,6 +322,8 @@
                 <data android:path="/fidelite"/>
                 <data android:path="/moncompte"/>
                 <data android:path="/monmagasin"/>
+                <data android:path="/commandes"/>
+                <data android:pathPattern="/produits/.*"/>
                 <data android:pathPattern="/.*"/>
                 <data android:pathPattern="/recherche/.*"/>
                 <data android:pathPattern="/boutique/.*"/>

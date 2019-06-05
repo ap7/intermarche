@@ -24,6 +24,7 @@ import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.HOME_V2
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.log.ExceptionReporter
+import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel.Listener
@@ -80,7 +81,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
     companion object {
         private const val REQUEST_CODE_LOCATOR = 3
-
+        private const val REQUEST_CODE_BAR_SEARCH = 4
         fun createIntent(source: Context) = if (LocalFeatureFlipping.isFeatureActivated(HOME_V2)) source.intentFor<HomeActivity>() else source.intentFor<HomeActivityLegacy>()
     }
 
@@ -146,7 +147,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         }
 
         icnSearchWithScan.setOnClickListener {
-            goTo(Intent(this, SearchBarCodeScannerActivity::class.java))
+            goTo(Intent(this, SearchBarCodeScannerActivity::class.java), REQUEST_CODE_BAR_SEARCH)
         }
 
     }
@@ -155,6 +156,10 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         super.onActivityResult(requestCode, resultCode, data)
         when (requestCode) {
             REQUEST_CODE_LOCATOR -> if (resultCode == Activity.RESULT_OK) tagManager.sendUserChoseAStore()
+            REQUEST_CODE_BAR_SEARCH -> if (resultCode == SearchBarCodeScannerActivity.RESULT_PRODUCT_NOT_FOUND) {
+                val barCodeText = data?.extras?.getString(BaseBarCodeScannerActivity.EXTRA_BARCODE, "") ?: ""
+                goTo(SearchActivity.createIntent(this,barCodeText,true))
+            }
         }
     }
 

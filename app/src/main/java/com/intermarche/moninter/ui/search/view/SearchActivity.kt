@@ -69,9 +69,12 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
 
     companion object {
-        fun createIntent(source: Activity, query: String? = null) = source.intentFor<SearchActivity>().apply {
+        fun createIntent(source: Activity, query: String? = null, showEmptyState: Boolean = false) = source.intentFor<SearchActivity>().apply {
             if (query != null) {
                 putExtra(ARG_QUERY, query)
+            }
+            if (showEmptyState) {
+                putExtra(ARG_EMPTY_STATE, showEmptyState)
             }
         }
 
@@ -81,11 +84,13 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
             }
         }
 
+
         private const val PARAM_SEARCH_DEEP_LINK_OPTIONS = "PARAM_SEARCH_DEEP_LINK_OPTIONS"
 
         const val ARG_IS_SEARCH_MODE = "ARG_IS_SEARCH_MODE"
         const val ARG_CURRENT_TERMS = "ARG_CURRENT_TERMS"
         const val ARG_QUERY = "arg_query"
+        const val ARG_EMPTY_STATE = "arg_empty_state"
         const val REQUEST_CODE_BARCODE_SCAN = 2019
     }
 
@@ -119,8 +124,15 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         var initialQuery = ""
         if (intent.hasExtra(ARG_QUERY)) {
             initialQuery = intent.getStringExtra(ARG_QUERY)
+
         }
-        searchViewManager = SearchViewManager(rootView, this, initialQuery)
+        if (intent.hasExtra(ARG_EMPTY_STATE)) {
+            searchViewManager = SearchViewManager(rootView, this, initialQuery, false)
+            showBarCodeEmptyState(initialQuery)
+        } else {
+            searchViewManager = SearchViewManager(rootView, this, initialQuery)
+
+        }
 
         autocompleteViewModel = getViewModel { autocompleteViewModelFactory.supply() }
 
@@ -278,11 +290,15 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         super.onActivityResult(requestCode, resultCode, data)
         if ((requestCode == REQUEST_CODE_BARCODE_SCAN) && (resultCode == SearchBarCodeScannerActivity.RESULT_PRODUCT_NOT_FOUND)) {
             val barCodeText = data?.extras?.getString(BaseBarCodeScannerActivity.EXTRA_BARCODE, "") ?: ""
-            scan.go(true)
-            search_last_layout.go(true)
-            scan_divider.go(true)
-            searchViewManager.showEmptyStateScan(barCodeText)
+            showBarCodeEmptyState(barCodeText)
         }
+    }
+
+    fun showBarCodeEmptyState(barCodeText: String) {
+        scan.go(true)
+        search_last_layout.go(true)
+        scan_divider.go(true)
+        searchViewManager.showEmptyStateScan(barCodeText)
     }
 
     private fun tagFilters(selectedFilters: List<Filter>) {

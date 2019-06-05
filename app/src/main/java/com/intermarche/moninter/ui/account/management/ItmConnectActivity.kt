@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
+import com.crashlytics.android.core.CrashlyticsCore
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
@@ -51,6 +52,7 @@ class ItmConnectActivity : AppCompatActivity() {
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ intent -> startActivityForResult(intent, AUTH_REQUEST_CODE) },
                            {
+                               CrashlyticsCore.getInstance().logException(ItmConnectNotFatalException())
                                finishWithResult(FAIL_RESULT_CODE)
                            })
 

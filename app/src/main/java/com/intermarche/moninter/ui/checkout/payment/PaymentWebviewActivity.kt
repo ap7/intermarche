@@ -8,6 +8,7 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.appcompat.app.AlertDialog
+import com.crashlytics.android.core.CrashlyticsCore
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
@@ -62,14 +63,14 @@ class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_act
              * For API < 24(not included) the deprecated override is called.
              */
             override fun shouldOverrideUrlLoading(view: WebView?, url: String?): Boolean {
-                return url?.let{shouldOverrideUrl(Uri.parse(url))}?:false
+                return url?.let { shouldOverrideUrl(Uri.parse(url)) } ?: false
             }
 
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                 return shouldOverrideUrl(request.url)
             }
 
-            private fun shouldOverrideUrl(url: Uri):Boolean{
+            private fun shouldOverrideUrl(url: Uri): Boolean {
                 when {
                     url.isPaymentUrl() -> {
                         viewModel.orderRecap = OrderRecap(url.getQueryParameter(ORDER_ID_QUERY_PARAM), cartItemsSnap.toList(), cartId)
@@ -88,17 +89,20 @@ class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_act
                         finish()
                     }
                     url.isPaymentFailSecurityUrl() -> {
+                        sendNotFatalException()
                         tagManager.sendPaymentCBFail(FAIL_SECURITY)
                         setResult(Activity.RESULT_OK, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, FAIL_SECURITY) })
                         finish()
                     }
                     url.isPaymentTimeoutUrl() -> {
                         tagManager.sendPaymentCBFail(TIMEOUT)
+                        sendNotFatalException()
                         setResult(Activity.RESULT_OK, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, TIMEOUT) })
                         finish()
                     }
                     url.isPaymentErrorUrl() -> {
                         tagManager.sendPaymentCBFail(ERROR)
+                        sendNotFatalException()
                         setResult(Activity.RESULT_OK, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, ERROR) })
                         finish()
                     }
@@ -122,6 +126,10 @@ class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_act
                 dialog.dismiss()
             }
         }
+    }
+
+    private fun sendNotFatalException() {
+        CrashlyticsCore.getInstance().logException(PayBoxNotFatalException())
     }
 
     private fun Uri.isPaymentUrl() = this.toString().contains(BuildConfig.PAYMENT_SUCCESS_PATH, true)

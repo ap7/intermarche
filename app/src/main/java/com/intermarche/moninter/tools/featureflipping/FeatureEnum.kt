@@ -12,7 +12,7 @@ enum class FeatureEnum(val featureId: Int, val isActivatedByDefault: Boolean = f
     OKHTTP_LOGS(R.id.feature_okhttp_logs, isActivatedByDefault = BuildConfig.OKHTTP_LOGS_DEFAULT),
     HOME_V2(R.id.feature_home_v_2, isActivatedByDefault = FeatureFlippingDefaultsValues.HOME_V2_DEFAULT_VALUE),
     MARKET_PLACE(R.id.feature_market_place, isActivatedByDefault = FeatureFlippingDefaultsValues.MARKET_PLACE_DEFAULT_VALUE),
-    PRODUCT_DETAILS_V2(R.id.feature_product_details_V2,isActivatedByDefault = FeatureFlippingDefaultsValues.PRODUCT_DETAILS_V2_DEFAULT_VALUE);
+    PRODUCT_DETAILS_V3(R.id.feature_product_details_V2, isActivatedByDefault = FeatureFlippingDefaultsValues.PRODUCT_DETAILS_V3_DEFAULT_VALUE);
 
 
     companion object {

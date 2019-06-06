@@ -33,16 +33,14 @@ import com.intermarche.moninter.utils.into
 import timber.log.Timber
 import javax.inject.Inject
 import androidx.appcompat.app.AlertDialog
-import com.intermarche.moninter.tools.featureflipping.FeatureEnum.PRODUCT_DETAILS_V2
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isProductDetailsV2
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isProductDetailsV3
 import kotlinx.android.synthetic.main.product_details_activity.*
 import kotlinx.android.synthetic.main.state_marketplace_dialog.view.*
 
 
 class ProductDetailsActivity : BaseActivity(
-        layoutId = if (isProductDetailsV2()) {
-            R.layout.product_details_v2_activity
+        layoutId = if (isProductDetailsV3()) {
+            R.layout.product_details_activity_v_3
         } else {
             R.layout.product_details_activity
         }), Listener, QuantityPickerDialog.OnDialogInteractionListener {
@@ -93,7 +91,7 @@ class ProductDetailsActivity : BaseActivity(
     @Inject
     lateinit var productDetailsViewModelFactory: ProductDetailsViewModelFactory
     private val bindingsLegacy by bind<ProductDetailsActivityBinding>(R.id.product_details_activity_legacy)
-    private val bindingsV2 by bind<com.intermarche.moninter.databinding.ProductDetailsV2ActivityBinding>(R.id.product_details_activity)
+    private val bindingsV3 by bind<com.intermarche.moninter.databinding.ProductDetailsActivityV3Binding>(R.id.product_details_activity)
     private lateinit var viewModel: ProductDetailsViewModel
     private var dialog: AlertDialog? = null
     lateinit var product: Product
@@ -113,8 +111,8 @@ class ProductDetailsActivity : BaseActivity(
         val openedFrom: OpenedFrom = intent.getSerializableExtra(OPENED_FROM) as OpenedFrom
 
         viewModel = getViewModel { productDetailsViewModelFactory.supply(product, productDetails) }
-        if (isProductDetailsV2()) {
-            bindingsV2.model = viewModel
+        if (isProductDetailsV3()) {
+            bindingsV3.model = viewModel
 
         } else {
             bindingsLegacy.model = viewModel

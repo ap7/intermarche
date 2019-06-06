@@ -3,7 +3,7 @@ package com.intermarche.moninter.tools.featureflipping
 import android.app.Application
 import android.content.Context
 import android.content.SharedPreferences
-import com.intermarche.moninter.tools.featureflipping.FeatureEnum.PRODUCT_DETAILS_V2
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.PRODUCT_DETAILS_V3
 
 object LocalFeatureFlipping : FeatureFlipping {
 
@@ -18,7 +18,7 @@ object LocalFeatureFlipping : FeatureFlipping {
     override fun isFeatureActivated(feature: FeatureEnum): Boolean = sharedPreferences.getBoolean(feature.name, feature.isActivatedByDefault)
 
     private fun saveFeatureInSharedPref(feature: Feature) = sharedPreferences.edit().putBoolean(feature.feature.name, feature.isActivated).apply()
-    fun isProductDetailsV2() = isFeatureActivated(PRODUCT_DETAILS_V2)
+    fun isProductDetailsV3() = isFeatureActivated(PRODUCT_DETAILS_V3)
 }
 
 private const val FEATURE_FLIPPING_KEY = "FEATURE_FLIPPING"

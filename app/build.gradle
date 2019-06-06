@@ -107,19 +107,10 @@ android {
         beta {
             dimension "features"
 
-            /** Help center (in account screen) -> phone number + email address */
-            buildConfigField "boolean", "SHOW_HELP_CENTER", "false"
-
-            /** Apptentive configuration in java classes */
         }
 
         prod {
             dimension "features"
-
-            /** Help center (in account screen) -> phone number + email address */
-            buildConfigField "boolean", "SHOW_HELP_CENTER", "true"
-
-            /** No Apptentive configuration in java classes */
         }
 
         // Target dimensions

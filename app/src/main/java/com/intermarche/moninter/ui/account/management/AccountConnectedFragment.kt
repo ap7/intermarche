@@ -176,14 +176,7 @@ class AccountConnectedFragment : Fragment() {
         }
         preferencesView.setOnClickListener { startActivity(PreferencesActivity.createIntent(it.context)) }
         discountView.setOnClickListener { startActivity(AccountDiscountsActivity.createIntent(it.context)) }
-        helpView.apply {
-            if (BuildConfig.SHOW_HELP_CENTER) {
-                show()
-                setOnClickListener { startActivity(AccountHelpActivity.createIntent(it.context)) }
-            } else {
-                hide()
-            }
-        }
+        helpView.setOnClickListener { startActivity(AccountHelpActivity.createIntent(it.context)) }
     }
 
     private fun initCustomTabsForLogout() {

@@ -125,7 +125,7 @@
             visible="@{model.soldByVisibility}"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/value_8dp"
+            android:layout_marginTop="@dimen/value_16dp"
             android:text="@{model.cellModel.marketPlaceSeller}"
             android:textColor="@color/text_color_cell_market_place"
             android:visibility="gone"
@@ -137,7 +137,6 @@
         <TextView
             android:id="@+id/market_place_delivery"
             visible="@{model.deliveryVisibility}"
-
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:text="@{model.soldByText}"

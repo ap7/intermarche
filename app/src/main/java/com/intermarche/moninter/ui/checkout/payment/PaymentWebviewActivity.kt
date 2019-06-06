@@ -8,7 +8,6 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.appcompat.app.AlertDialog
-import com.crashlytics.android.core.CrashlyticsCore
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
@@ -19,6 +18,7 @@ import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL_SECURITY
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.SUCCESS
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.TIMEOUT
 import com.intermarche.moninter.domain.checkout.OrderRecap
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
 import com.intermarche.moninter.ui.showAlertDialog
@@ -26,7 +26,6 @@ import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.toJavaArrayList
-import java.net.URI
 import javax.inject.Inject
 
 
@@ -48,6 +47,7 @@ class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_act
     private var dialog: AlertDialog? = null
 
     @Inject override lateinit var viewModel: CheckoutViewModel
+    @Inject lateinit var crashlyticsExceptionReporter: CrashlyticsExceptionReporter
 
     override fun injectAndInit(savedInstanceState: Bundle?) {
         injector.checkoutComponent().inject(this)
@@ -89,20 +89,20 @@ class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_act
                         finish()
                     }
                     url.isPaymentFailSecurityUrl() -> {
-                        sendNotFatalException()
+                        logPayBoxException()
                         tagManager.sendPaymentCBFail(FAIL_SECURITY)
                         setResult(Activity.RESULT_OK, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, FAIL_SECURITY) })
                         finish()
                     }
                     url.isPaymentTimeoutUrl() -> {
                         tagManager.sendPaymentCBFail(TIMEOUT)
-                        sendNotFatalException()
+                        logPayBoxException()
                         setResult(Activity.RESULT_OK, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, TIMEOUT) })
                         finish()
                     }
                     url.isPaymentErrorUrl() -> {
                         tagManager.sendPaymentCBFail(ERROR)
-                        sendNotFatalException()
+                        logPayBoxException()
                         setResult(Activity.RESULT_OK, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, ERROR) })
                         finish()
                     }
@@ -128,8 +128,8 @@ class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_act
         }
     }
 
-    private fun sendNotFatalException() {
-        CrashlyticsCore.getInstance().logException(PayBoxNotFatalException())
+    private fun logPayBoxException() {
+        crashlyticsExceptionReporter.reportException(PayBoxNotFatalException())
     }
 
     private fun Uri.isPaymentUrl() = this.toString().contains(BuildConfig.PAYMENT_SUCCESS_PATH, true)

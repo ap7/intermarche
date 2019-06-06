@@ -160,6 +160,7 @@ class AppModule(private val application: Application) {
     fun provideLocale(): Locale = Locale.getDefault()
 
     @Provides
+    @Singleton
     fun provideProdErrorReporter(): ExceptionReporter {
         return CrashlyticsExceptionReporter()
     }

@@ -19,6 +19,7 @@ import com.intermarche.moninter.domain.checkout.CBPaymentStatus.SUCCESS
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.TIMEOUT
 import com.intermarche.moninter.domain.checkout.OrderRecap
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
+import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
 import com.intermarche.moninter.ui.showAlertDialog
@@ -47,7 +48,7 @@ class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_act
     private var dialog: AlertDialog? = null
 
     @Inject override lateinit var viewModel: CheckoutViewModel
-    @Inject lateinit var crashlyticsExceptionReporter: CrashlyticsExceptionReporter
+    @Inject lateinit var crashlyticsExceptionReporter: ExceptionReporter
 
     override fun injectAndInit(savedInstanceState: Bundle?) {
         injector.checkoutComponent().inject(this)

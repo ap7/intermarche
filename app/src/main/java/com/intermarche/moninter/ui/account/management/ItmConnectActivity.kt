@@ -9,6 +9,7 @@ import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
+import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
@@ -36,7 +37,7 @@ class ItmConnectActivity : AppCompatActivity() {
 
     @Inject lateinit var itmConnectProvider: ItmConnectProvider
     @Inject lateinit var tagManager: TagManager
-    @Inject lateinit var crashlyticsExceptionReporter: CrashlyticsExceptionReporter
+    @Inject lateinit var crashlyticsExceptionReporter: ExceptionReporter
 
 
     private val disposable = CompositeDisposable()

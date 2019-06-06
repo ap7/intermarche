@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.network.BadRequestException
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.BarCodeViewModeSearch
@@ -19,6 +20,7 @@ import com.intermarche.moninter.utils.injector
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers
+import retrofit2.http.OPTIONS
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -47,33 +49,47 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity() {
     }
 
     override val actionDetector: () -> Unit = {
+        var intialBarCode = ""
         barCodeviewModel.observeBarcode()
                 .retry()
                 .map {
                     it.displayValue
                 }
-                .distinct()
+                .filter {
+                    it != intialBarCode
+                }
                 .flatMapSingle { barCode ->
                     barCodeviewModel.getProductByEan(barCode)
-                            .map { Pair(barCode, it) }
+                            .map {
+                                Triple<String, Optional<ProductDetails?>, Throwable?>(barCode, it, null)
+                            }
                             .onErrorResumeNext {
-                                Single.just(Pair(barCode, Optional(null)))
-
+                                Single.just(Triple(barCode, Optional(null), it))
                             }
 
                 }
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
+                               intialBarCode = it.first
                                val productDetails = it.second.value
                                if (productDetails != null) {
                                    goTo(ProductDetailsActivity.createIntent(this, productDetails = productDetails))
                                    finish()
                                } else {
-                                   gotoEmptyState(it.first)
+                                   val throwable = it.third
+                                   if (throwable != null) {
+                                       if (throwable is BadRequestException) {
+                                           gotoEmptyState(it.first)
+                                       } else {
+                                           displaySnackbar(throwable.toCommonErrorStringRes(), R.string.retry, duration = Snackbar.LENGTH_LONG) {
+                                               intialBarCode = ""
+                                           }
+
+                                       }
+                                   }
                                }
 
                            }, {
-
                                displaySnackbar(it.toCommonErrorStringRes(), duration = Snackbar.LENGTH_SHORT)
                                Timber.e(it.toString())
 
@@ -84,7 +100,7 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity() {
     fun gotoEmptyState(barCodeText: String) {
         val dataIntent = Intent()
         dataIntent.putExtra(EXTRA_BARCODE, barCodeText)
-        setResult(RESULT_PRODUCT_NOT_FOUND,dataIntent)
+        setResult(RESULT_PRODUCT_NOT_FOUND, dataIntent)
         finish()
     }
 

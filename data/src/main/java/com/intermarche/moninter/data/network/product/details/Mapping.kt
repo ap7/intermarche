@@ -1,7 +1,9 @@
 package com.intermarche.moninter.data.network.product.details
 
 import com.intermarche.moninter.data.network.product.toProduct
+import com.intermarche.moninter.domain.product.details.NutritionFacts
 import com.intermarche.moninter.domain.product.details.ProductDetails
+import com.intermarche.moninter.domain.product.details.ProductInfo
 import com.intermarche.moninter.domain.product.details.ProductInfoSection
 import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.ALLERGENES
 import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.INFORAMTIONS_AVANTAGES
@@ -28,8 +30,32 @@ fun ProductDetailsJson.toDomain() =
                 origin = extension?.origin?.firstOrNull()?.toDomain(),
                 product = toProductJson().toProduct(),
                 ecoparticipationDeee = categories?.global?.ecoparticipationDeee,
-                productBrandImage = categories?.global?.imageMarque.nullIfEmpty())
+                productBrandImage = categories?.global?.imageMarque.nullIfEmpty(),
+                productInfo = ProductInfo(
+                        ingredients = categories?.ingredients?.ingredients,
+                        advantages = categories?.usefulInfo?.advantages,
+                        origin = categories?.origin?.toDomain(),
+                        notice = categories?.ingredients?.notice,
+                        legal = categories?.ingredients?.legal,
+                        allergens = categories?.ingredients?.allergens?.toAllergens(),
+                        producer = categories?.ingredients?.producer,
+                        packaging = categories?.usefulInfo?.packaging
+                ),
+                nutritionFacts = categories?.nutritionFacts?.toDomain()
+                )
 
+private fun ProductNutritionFactsJson.toDomain() = NutritionFacts(
+        energyKCal = energyKCal?.toInt(),
+        sugar = sugar,
+        starch = starch,
+        salt = salt,
+        protein = protein,
+        polyols = polyols,
+        fibers = fibers,
+        fat = fat,
+        energyKJ = energyKJ?.toInt(),
+        carbohydrates = carbohydrates
+)
 private fun ProductNutriscoreJson?.toDomain() = ProductNutriscore(id = this?.id,
                                                                   label = this?.label,
                                                                   details = this?.details?.toDomain())
@@ -78,6 +104,8 @@ fun ProductNutritionSectionsJson.toDomain() = ProductNutritionSection(type = typ
 
 fun ProductNutritionSectionsValuesJson.toDomain() = ProductNutritionSectionValue(label = label,
                                                                                  value = value?.checkVal())
+private fun String.toAllergens(): List<String> = split(";")
+
 
 private fun String.checkVal(): String {
     return if (this.isEmpty()) {

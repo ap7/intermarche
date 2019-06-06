@@ -6,14 +6,12 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.View.VISIBLE
- import androidx.appcompat.widget.Toolbar
+import androidx.appcompat.widget.Toolbar
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.string
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.ProductDetailsActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.ProductDetails
-import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
@@ -32,20 +30,22 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.into
-import kotlinx.android.parcel.Parcelize
-import kotlinx.android.synthetic.main.error_send_message_dialog.*
 import timber.log.Timber
 import javax.inject.Inject
-import android.text.method.ScrollingMovementMethod
-import android.widget.Scroller
-import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
-import android.view.LayoutInflater
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.PRODUCT_DETAILS_V2
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isProductDetailsV2
 import kotlinx.android.synthetic.main.product_details_activity.*
 import kotlinx.android.synthetic.main.state_marketplace_dialog.view.*
 
 
-class ProductDetailsActivity : BaseActivity(R.layout.product_details_activity), Listener, QuantityPickerDialog.OnDialogInteractionListener {
+class ProductDetailsActivity : BaseActivity(
+        layoutId = if (isProductDetailsV2()) {
+            R.layout.product_details_v2_activity
+        } else {
+            R.layout.product_details_activity
+        }), Listener, QuantityPickerDialog.OnDialogInteractionListener {
 
     @Inject lateinit var tagManager: TagManager
 
@@ -92,7 +92,8 @@ class ProductDetailsActivity : BaseActivity(R.layout.product_details_activity), 
 
     @Inject
     lateinit var productDetailsViewModelFactory: ProductDetailsViewModelFactory
-    private val bindings by bind<ProductDetailsActivityBinding>(R.id.product_details_activity)
+    private val bindingsLegacy by bind<ProductDetailsActivityBinding>(R.id.product_details_activity_legacy)
+    private val bindingsV2 by bind<com.intermarche.moninter.databinding.ProductDetailsV2ActivityBinding>(R.id.product_details_activity)
     private lateinit var viewModel: ProductDetailsViewModel
     private var dialog: AlertDialog? = null
     lateinit var product: Product
@@ -112,9 +113,13 @@ class ProductDetailsActivity : BaseActivity(R.layout.product_details_activity), 
         val openedFrom: OpenedFrom = intent.getSerializableExtra(OPENED_FROM) as OpenedFrom
 
         viewModel = getViewModel { productDetailsViewModelFactory.supply(product, productDetails) }
+        if (isProductDetailsV2()) {
+            bindingsV2.model = viewModel
 
-        bindings.model = viewModel
+        } else {
+            bindingsLegacy.model = viewModel
 
+        }
         when (openedFrom) {
             FROM_SEARCH -> tagManager.sendProductDetailsFromSearch()
             FROM_PRODUCT_FAMILY -> {
@@ -191,7 +196,7 @@ class ProductDetailsActivity : BaseActivity(R.layout.product_details_activity), 
     }
 
     override fun onSimilarOfferUpdated() {
-        scroll_view?.smoothScrollTo(0,0)
+        scroll_view?.smoothScrollTo(0, 0)
     }
 
     /* ****************************************

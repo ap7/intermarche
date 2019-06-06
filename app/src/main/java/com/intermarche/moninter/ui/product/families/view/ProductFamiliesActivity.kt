@@ -171,9 +171,8 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
      * Details
      * ****************************************/
     override fun onShowDetails(product: Product, view: ProductCellLayout) {
-        val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view, toolbar!!)
-        this.window.applyDefaultTransitions()
-        startActivity(ProductDetailsActivity.createIntent(this, product, FROM_PRODUCT_FAMILY), activityOptions.toBundle())
+
+        startActivity(ProductDetailsActivity.createIntent(this, product, FROM_PRODUCT_FAMILY))
     }
 
 

@@ -121,7 +121,7 @@ class ProductDetailsActivity : BaseActivity(R.layout.product_details_activity), 
         }
 
         toolbar?.setNavigationOnClickListener {
-            onBackPressed()
+            handleBack()
         }
 
     }
@@ -143,12 +143,7 @@ class ProductDetailsActivity : BaseActivity(R.layout.product_details_activity), 
     }
 
     override fun onBackPressed() {
-        if (isTaskRoot) {
-            goTo(HomeActivity.createIntent(this))
-            finish()
-        } else {
-            finish()
-        }
+        handleBack()
     }
 
     /* ****************************************

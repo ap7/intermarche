@@ -15,5 +15,5 @@ internal const val ACCOUNT_VALIDATION_PATH = "/activationcompte/.*"
 
 internal const val FEEDBACK_CALLBACK_PATH = "/feedback"
 
-internal const val COMMANDES_PATH = "/commandes"
-internal const val DETAILS_PRODUCTS_PATH = "/produits/.*"
+internal const val ORDER_HISTORY_PATH = "/commandes"
+internal const val DETAILS_PRODUCT_PATH = "/produits/.*"

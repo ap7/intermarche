@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="marketplace">Marketplace</string>
+    <string name="search_historic">Historique de recherche</string>
+    <string name="search_with_scan">recherche avec scan</string>
 </resources>

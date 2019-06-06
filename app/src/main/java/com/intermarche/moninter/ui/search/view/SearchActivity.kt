@@ -22,6 +22,9 @@ import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.domain.store.NotECommerceStoreException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.bind
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.HISTORIC_SEARCH
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.SEARCH_WITH_SCAN
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.State
@@ -50,6 +53,7 @@ import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.inputMethodManager
 import com.intermarche.moninter.utils.intentFor
@@ -138,6 +142,15 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
         bindings.autocomplete = autocompleteViewModel
         search_last_layout.itemAnimator = DefaultItemAnimator()
+
+        if (LocalFeatureFlipping.isFeatureActivated(SEARCH_WITH_SCAN)) {
+            scan.show()
+            scan_divider.show()
+        }else{
+            scan.go()
+            scan_divider.go()
+        }
+
         searchViewManager.setOnQueryTextListener(object : OnQueryTextListener {
             override fun onQueryTextSubmit(text: String): Boolean {
                 tagManager.sendProductSearch()
@@ -153,10 +166,13 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                     search_last_layout.go(true)
                     scan_divider.go(true)
                 } else {
-                    scan.show(true)
-                    scan_divider.show(false)
-                    search_last_layout.show(true)
-
+                    if (LocalFeatureFlipping.isFeatureActivated(SEARCH_WITH_SCAN)) {
+                        scan.show(true)
+                        scan_divider.show(false)
+                    }
+                    if (LocalFeatureFlipping.isFeatureActivated(HISTORIC_SEARCH)) {
+                        search_last_layout.show(true)
+                    }
                 }
                 return true
             }

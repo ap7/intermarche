@@ -177,6 +177,7 @@
                                     <ImageButton
                                         android:id="@+id/icnSearchWithScan"
                                         style="@style/scan_icon_home"
+                                        android:visibility="invisible"
                                         android:src="@drawable/ic_scan_search"/>
 
                                 </RelativeLayout>

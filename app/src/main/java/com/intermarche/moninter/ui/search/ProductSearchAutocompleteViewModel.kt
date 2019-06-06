@@ -24,6 +24,8 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.HISTORIC_SEARCH
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.android.toSpannable
 import com.intermarche.moninter.utils.android.withSpan
@@ -96,53 +98,55 @@ class ProductSearchAutocompleteViewModel(private val productSearchRepository: Pr
     fun clear() = onCleared()
 
     private fun loadUserQueries() {
-        val accountId = onlinePreferences.getAuthProfile()?.accountId
-        if (accountId != null) {
-            compositeDisposable += lastSearchQueriesRepository.getLastUserQueries(accountId)
-                    .doOnSubscribe {
-                        Timber.e("clear viewModels")
-                        lastUserSearchQueryViewModels.clear()
-                    }
-                    .subscribe(
-                            { lastSearchQuery ->
-                                   Timber.e(lastSearchQuery.query)
+        if (LocalFeatureFlipping.isFeatureActivated(HISTORIC_SEARCH)) {
+            val accountId = onlinePreferences.getAuthProfile()?.accountId
+            if (accountId != null) {
+                compositeDisposable += lastSearchQueriesRepository.getLastUserQueries(accountId)
+                        .doOnSubscribe {
+                            Timber.e("clear viewModels")
+                            lastUserSearchQueryViewModels.clear()
+                        }
+                        .subscribe(
+                                { lastSearchQuery ->
+                                    Timber.e(lastSearchQuery.query)
 
-                                   if (lastUserSearchQueryViewModels.isEmpty()) {
-                                       lastUserSearchQueryViewModels.add(
-                                               LastQueryHeaderViewModel(
-                                                       allRemoveUserQueriesClicked = {
-                                                           lastUserSearchQueryViewModels.clear()
-                                                           lastSearchQueriesRepository.removeAllUserQueries(accountId)
+                                    if (lastUserSearchQueryViewModels.isEmpty()) {
+                                        lastUserSearchQueryViewModels.add(
+                                                LastQueryHeaderViewModel(
+                                                        allRemoveUserQueriesClicked = {
+                                                            lastUserSearchQueryViewModels.clear()
+                                                            lastSearchQueriesRepository.removeAllUserQueries(accountId)
 
-                                                       }
-                                               )
-                                       )
-                                   }
-                                   lastUserSearchQueryViewModels.add(LastQueryViewModel(lastSearchQuery = lastSearchQuery,
-                                                                                        accountId = accountId,
-                                                                                        queryClicked = { query ->
-                                                                                            onClickLastQueryBehaviorSubject.accept(query)
-                                                                                        },
-                                                                                        queryRemoveClicked = { id ->
-                                                                                            idsToRemove.add(id)
-                                                                                            val indexToRemove = lastUserSearchQueryViewModels
-                                                                                                    .indexOfFirst {
-                                                                                                        it is LastQueryViewModel && it.lastSearchQuery.id == id
-                                                                                                    }
-                                                                                            if (indexToRemove != -1) {
-                                                                                                lastUserSearchQueryViewModels.removeAt(indexToRemove)
-                                                                                                if (lastUserSearchQueryViewModels.size == 1) {
-                                                                                                    lastUserSearchQueryViewModels.clear()
-                                                                                                }
-                                                                                            }
+                                                        }
+                                                )
+                                        )
+                                    }
+                                    lastUserSearchQueryViewModels.add(LastQueryViewModel(lastSearchQuery = lastSearchQuery,
+                                                                                         accountId = accountId,
+                                                                                         queryClicked = { query ->
+                                                                                             onClickLastQueryBehaviorSubject.accept(query)
+                                                                                         },
+                                                                                         queryRemoveClicked = { id ->
+                                                                                             idsToRemove.add(id)
+                                                                                             val indexToRemove = lastUserSearchQueryViewModels
+                                                                                                     .indexOfFirst {
+                                                                                                         it is LastQueryViewModel && it.lastSearchQuery.id == id
+                                                                                                     }
+                                                                                             if (indexToRemove != -1) {
+                                                                                                 lastUserSearchQueryViewModels.removeAt(indexToRemove)
+                                                                                                 if (lastUserSearchQueryViewModels.size == 1) {
+                                                                                                     lastUserSearchQueryViewModels.clear()
+                                                                                                 }
+                                                                                             }
 
-                                                                                        }))
-                               },
-                               {
-                                   Timber.e(it.toString())
-                               })
+                                                                                         }))
+                                },
+                                {
+                                    Timber.e(it.toString())
+                                })
+            }
+
         }
-
     }
 
     override fun onCleared() {

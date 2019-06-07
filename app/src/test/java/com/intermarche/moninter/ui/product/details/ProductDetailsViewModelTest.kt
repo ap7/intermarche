@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.product.details
 
 import com.google.common.truth.Truth.assertThat
+import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
@@ -12,6 +13,7 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.account.Data.store
 import com.intermarche.moninter.ui.product.Data
 import com.intermarche.moninter.ui.product.details.ProductDetailsViewModel.Listener
@@ -29,9 +31,14 @@ import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.Mockito.never
 import org.mockito.Mockito.verify
+import org.mockito.MockitoAnnotations
 import org.mockito.junit.MockitoJUnitRunner
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
 
-@RunWith(MockitoJUnitRunner::class)
+@RunWith(RobolectricTestRunner::class)
+@Config(application = TestApplication::class)
 class ProductDetailsViewModelTest {
 
     @Mock
@@ -49,6 +56,7 @@ class ProductDetailsViewModelTest {
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
+        MockitoAnnotations.initMocks(this)
         given(shoppingCart.observeItems()).willReturn(mockCartObservable)
         given(productDetailsInteractor.get(any())).willReturn(Single.error(RuntimeException("test error")))
     }
@@ -184,6 +192,7 @@ class ProductDetailsViewModelTest {
     @Test
     fun should_product_have_important_picto() {
         //given
+        LocalFeatureFlipping.init(application = RuntimeEnvironment.application)
         val collector = Product.Collector("label", "url", 2)
 
         val product = product.copy(collector = collector)
@@ -195,6 +204,7 @@ class ProductDetailsViewModelTest {
     @Test
     fun should_not_have_collector() {
         //given
+        LocalFeatureFlipping.init(application = RuntimeEnvironment.application)
         val product = product.copy(collector = null)
         val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails)
         //Then

@@ -5,7 +5,6 @@ import android.text.Spannable
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
-import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.Lifecycle.Event.ON_PAUSE
 import androidx.lifecycle.Lifecycle.Event.ON_RESUME
 import androidx.lifecycle.LifecycleObserver
@@ -37,6 +36,7 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MARKET_PLACE
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isProductDetailsV3
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerViewModel
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
@@ -265,7 +265,9 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
      * ****************************************/
     val isLoading = ObservableBoolean(false)
     val productInfo = ObservableField<ProductInfoViewModel>()
+    val productInfoLegacy = ObservableField<ProductInfoViewModelLegacy>()
     val nutritionFacts = ObservableField<ProductNutritionFactsViewModel>()
+    val nutritionFactsLegacy = ObservableField<ProductNutritionFactsViewModelLegacy>()
     val productNutriscore = ObservableField<ProductNutriscoreViewModel>()
     val nutritionGroupLabel = ObservableField<String>()
     val productDetailsInfoVisibility = ObservableBoolean(false)
@@ -316,16 +318,27 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     }
 
     private fun setDetails(productDetails: ProductDetails) {
+        if (!isProductDetailsV3()) {
+            productDetails.productInfo?.let {
+                productInfoLegacy.set(ProductInfoViewModelLegacy(it))
+            }
+            nutritionFactsLegacy.set(productDetails.nutritionFacts?.let { ProductNutritionFactsViewModelLegacy(it) })
+        } else {
+            productDetails.ecoparticipationDeee?.let { ecoTaxPrice.set(it) }
+            productDetailsInfoVisibility.set(productDetails.informations != null || productDetails.nutrition != null || productDetails.nutriscore != null)
+            nutritionGroupLabel.set(productDetails.nutrition?.label)
+            productNutriscore.set(ProductNutriscoreViewModel(productDetails.nutriscore, productDetails.nutrition))
+            productInfo.set(productDetails.informations?.let { ProductInfoViewModel(it, productDetails.origin) })
+            nutritionFacts.set(productDetails.nutrition?.let { ProductNutritionFactsViewModel(it) })
+        }
+
+
+        visibilityPictos.set(qualityPictogramItemViewModel.size > 0)
         productDetails.productBrandImage?.let {
             brandImageVisibility.set(true)
             brandImageUrl.set(it)
         }
-        productDetails.ecoparticipationDeee?.let { ecoTaxPrice.set(it) }
-        productDetailsInfoVisibility.set(productDetails.informations != null || productDetails.nutrition != null || productDetails.nutriscore != null)
-        nutritionGroupLabel.set(productDetails.nutrition?.label)
-        productNutriscore.set(ProductNutriscoreViewModel(productDetails.nutriscore, productDetails.nutrition))
-        productInfo.set(productDetails.informations?.let { ProductInfoViewModel(it, productDetails.origin) })
-        nutritionFacts.set(productDetails.nutrition?.let { ProductNutritionFactsViewModel(it) })
+
         showPictograms(productDetails.product.pictograms)
     }
 

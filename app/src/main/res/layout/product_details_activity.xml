@@ -14,7 +14,7 @@
 
 
     <androidx.coordinatorlayout.widget.CoordinatorLayout
-        android:id="@+id/product_details_activity"
+        android:id="@+id/product_details_activity_legacy"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:transitionGroup="false">
@@ -88,20 +88,6 @@
                     layout="@layout/product_details_price_and_add"
                     bind:model="@{model}"/>
 
-                <me.zhanghai.android.materialprogressbar.MaterialProgressBar
-                    style="@style/AppTheme.Progress.Horizontal"
-                    visible="@{model.isLoading}"
-                    android:indeterminate="true"
-                    android:transitionGroup="false"
-                    android:visibility="gone"/>
-
-                <TextView
-                    style="@style/AppTheme.TextAppearance.productDetailsSectionsHeader"
-                    visible="@{model.hasBenefit}"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/product_details_benefits_header_title"/>
-
                 <TextView
                     visible="@{model.hasBenefit}"
                     android:layout_width="match_parent"
@@ -114,6 +100,11 @@
                     tools:text="-60% sur le 2ème : pour la livraison d'un produit avant le 1 janvier 1970"
                     />
 
+                <me.zhanghai.android.materialprogressbar.MaterialProgressBar
+                    style="@style/AppTheme.Progress.Horizontal"
+                    visible="@{model.isLoading}"
+                    android:indeterminate="true"
+                    android:transitionGroup="false"/>
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     visible="@{model.hasMarketPlaceSeller}"
@@ -189,21 +180,11 @@
                     </LinearLayout>
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
-                <TextView
-                    style="@style/AppTheme.TextAppearance.productDetailsSectionsHeader"
-                    visible="@{model.productDetailsInfoVisibility}"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/product_details_header_title"/>
-
-                <include
-                    layout="@layout/product_details_nutriscore"
-                    bind:model="@{model.productNutriscore}"/>
 
                 <Button
                     style="@style/AppTheme.Button.Borderless.Toggler"
                     toggleView="@{productDetailsInfoContainer}"
-                    visible="@{model.productInfo != null}"
+                    visible="@{model.productInfoLegacy != null}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:drawableStart="@drawable/ic_help"
@@ -211,7 +192,7 @@
                     android:paddingEnd="@dimen/value_16dp"
                     android:paddingStart="@dimen/value_16dp"
                     android:paddingTop="@dimen/value_8dp"
-                    android:text="@{model.productInfo.sectionLabel}"
+                    android:text="@string/information"
                     />
 
                 <FrameLayout
@@ -220,31 +201,31 @@
                     android:layout_height="wrap_content">
                     <!-- Wrapper to enable toggle on/off -->
                     <include
-                        layout="@layout/product_details_info"
+                        layout="@layout/product_details_info_legacy"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        bind:model="@{model.productInfo}"
+                        bind:model="@{model.productInfoLegacy}"
                         />
                 </FrameLayout>
 
                 <Button
                     style="@style/AppTheme.Button.Borderless.Toggler"
                     toggleView="@{productDetailsNutritionContainer}"
-                    visible="@{model.nutritionFacts != null}"
+                    visible="@{model.nutritionFactsLegacy != null}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:drawableStart="@drawable/ic_nutrition"
+                    android:drawableStart="@drawable/ic_restaurant"
                     android:paddingBottom="@dimen/value_8dp"
                     android:paddingEnd="@dimen/value_16dp"
                     android:paddingStart="@dimen/value_16dp"
                     android:paddingTop="@dimen/value_8dp"
-                    android:text="@{model.nutritionGroupLabel}"
+                    android:text="@string/product_details_nutrition_facts"
                     />
 
 
                 <LinearLayout
                     android:id="@+id/product_details_nutrition_container"
-                    autobind="@{model.nutritionFacts.sections}"
+                    autobind="@{model.nutritionFactsLegacy.facts}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
@@ -268,7 +249,7 @@
                 <LinearLayout autobind="@{model.similarOfferViewModels}"
                               android:layout_width="match_parent"
                               android:layout_height="wrap_content"
-                              android:background="#FFD8D8D8"
+                              android:background="@color/background_similar_offer"
                               android:orientation="vertical"></LinearLayout>
 
             </LinearLayout>

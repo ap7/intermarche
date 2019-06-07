@@ -10,6 +10,7 @@ import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.product.toSelectedFilters
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.getQuantity
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -148,6 +149,9 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
          * Quantity picker callbacks
          * *********************************************/
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
+
+        if (newQuantity == oldQuantity) return
+
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
         viewModel.updateItemQuantity(replacedProduct, 0, replacedProduct.quantityIncrement)
         setResult(Activity.RESULT_OK, Intent().apply {

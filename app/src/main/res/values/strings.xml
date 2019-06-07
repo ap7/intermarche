@@ -1311,14 +1311,14 @@
     <string name="email_acitvation_siginup">Me connecter</string>
     <string name="email_error_rety">Réesayer</string>
     <string name="chose_email_client">Choisir un client mail</string>
-    <string name="dissmis">Plus Tard</string>
+    <string name="dissmis">Plus tard</string>
     <string name="rayons_items_delet">Vos produits indisponibles ont été supprimés</string>
 
     <!-- checkout conflict -->
     +
     <string name="checkout_conflict_dialog_title">Attention ! </string>
     +
-    <string name="checkout_conflict_dialog_message">Des produits suivants ne sont pas disponibles et seront retirés de votre commande si vous ne remplacez pas.</string>
+    <string name="checkout_conflict_dialog_message">Des produits ne sont plus disponibles et doivent être remplacés ou retirés de votre panier pour pouvoir continuer.</string>
 
     <!--send message sav-->
     <string name="object_patteren_without_commend"><![CDATA[

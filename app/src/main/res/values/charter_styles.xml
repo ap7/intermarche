@@ -280,7 +280,7 @@
         <item name="android:fontFamily">@font/intermarche_bold</item>
         <item name="android:textSize">20sp</item>
         <item name="android:layout_marginStart">@dimen/value_16dp</item>
-        <item name="android:layout_marginTop">@dimen/value_72dp</item>
+        <item name="android:layout_marginTop">@dimen/value_64dp</item>
     </style>
 
     <style name="AppTheme.TextAppearance.labelCommandeHome" >
@@ -288,7 +288,7 @@
         <item name="android:fontFamily">@font/opensans_bold</item>
         <item name="android:textSize">14sp</item>
         <item name="android:layout_marginStart">@dimen/value_16dp</item>
-        <item name="android:layout_marginTop">@dimen/value_12dp</item>
+        <item name="android:layout_marginTop">@dimen/value_8dp</item>
     </style>
 
 

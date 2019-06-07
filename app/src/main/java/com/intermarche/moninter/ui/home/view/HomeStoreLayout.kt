@@ -41,7 +41,7 @@ class HomeStoreLayout(context: Context, attrs: AttributeSet? = null) : Constrain
                   onStoreDetailsClickListener: () -> Unit,
                   onTimeSlotsClickListener: () -> Unit) {
 
-        storeNameView.text = store.decorateStoreNameWithColor(context.getColorCompat(color.accent))
+        storeNameView.text = store.decorateStoreNameWithColor(context.getColorCompat(color.black))
 
         store.computeOpenTillMessage(context, currentTimeMillis()).let {
             if (it == null) {

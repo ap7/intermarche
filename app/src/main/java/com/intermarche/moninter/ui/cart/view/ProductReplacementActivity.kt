@@ -149,9 +149,6 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
          * Quantity picker callbacks
          * *********************************************/
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
-
-        if (newQuantity == oldQuantity) return
-
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
         viewModel.updateItemQuantity(replacedProduct, 0, replacedProduct.quantityIncrement)
         setResult(Activity.RESULT_OK, Intent().apply {

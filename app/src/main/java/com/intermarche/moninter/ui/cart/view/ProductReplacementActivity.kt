@@ -148,7 +148,7 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
          * *********************************************/
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
-        viewModel.updateItemQuantity(replacedProduct, 0, oldQuantity)
+        viewModel.updateItemQuantity(replacedProduct, 0, replacedProduct.quantityIncrement)
         setResult(Activity.RESULT_OK, Intent().apply {
             putExtra(ARG_NEW_PRODUCT, product)
         })

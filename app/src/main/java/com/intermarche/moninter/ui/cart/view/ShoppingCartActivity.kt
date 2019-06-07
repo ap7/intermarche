@@ -124,6 +124,12 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         when (requestCode) {
+
+            COMPLETE_CONFLICT_DELETION_CODE ->
+                if (resultCode == Activity.RESULT_OK) {
+                    validateCart()
+                }
+
             AUTH_REQUEST_CODE ->
                 if (resultCode == Activity.RESULT_OK) {
 

@@ -129,6 +129,8 @@ class CheckoutConflictActivity : BaseActivity(R.layout.checkout_conflict_activit
                         duration = Snackbar.LENGTH_LONG) {
             viewModel.addListOfProductToCart(undoRemove)
         }
+
+        finishActivity()
     }
 
     private fun replaceProduct(shoppingCartItem: ShoppingCart.Item) {

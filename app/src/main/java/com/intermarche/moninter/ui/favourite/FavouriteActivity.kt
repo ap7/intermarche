@@ -109,6 +109,7 @@ class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FA
 
     override fun onSignInSuccess() {
         retrieveSignInFragment?.dismiss()
+        tagManager.sendSignInSuccess()
     }
 
     override fun onSignInFailure() {

@@ -110,7 +110,7 @@ class ProductDetailsActivity : BaseActivity(
 
         val openedFrom: OpenedFrom = intent.getSerializableExtra(OPENED_FROM) as OpenedFrom
 
-        viewModel = getViewModel { productDetailsViewModelFactory.supply(product, productDetails) }
+        viewModel = getViewModel { productDetailsViewModelFactory.supply(product, productDetails,tagManager) }
         if (isProductDetailsV3()) {
             bindingsV3.model = viewModel
 

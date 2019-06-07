@@ -132,7 +132,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
             AUTH_REQUEST_CODE ->
                 if (resultCode == Activity.RESULT_OK) {
-
+                    tagManager.sendSignInSuccess()
                     data!!.let {
                         val hasCartChanged = it.getBooleanExtra(CheckoutAuthenticationActivity.NEED_CART_CHANGED_NOTIFICATION, false)
                         val hasToChangeStore = it.getBooleanExtra(CheckoutAuthenticationActivity.NEED_STORE_CHANGED, false)

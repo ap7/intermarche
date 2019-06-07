@@ -17,6 +17,7 @@ import com.intermarche.moninter.core.decoratePriceBeforeDiscount
 import com.intermarche.moninter.core.getQuantityLabel
 import com.intermarche.moninter.core.toPricePerUnitLabel
 import com.intermarche.moninter.core.toVolumeLabel
+import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Delivery
 import com.intermarche.moninter.domain.product.Mode
@@ -52,18 +53,19 @@ import com.intermarche.moninter.utils.android.toHtmlSpanned
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
 import java.util.Locale
+import javax.inject.Inject
 
 class ProductDetailsViewModelFactory(private val storesManager: UserStoresManager,
                                      private val shoppingCart: ShoppingCart,
                                      private val resources: AndroidResources,
                                      private val productDetailsInteractor: GetProductDetailsInteractor) {
-    fun supply(product: Product, productDetails: ProductDetails?): ProductDetailsViewModel {
+    fun supply(product: Product, productDetails: ProductDetails?, tagManager: TagManager): ProductDetailsViewModel {
 
         if (!LocalFeatureFlipping.isFeatureActivated(MARKET_PLACE)) {
             product.marketPlace = null
         }
 
-        return ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, resources, productDetails)
+        return ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, resources, productDetails, tagManager)
     }
 }
 
@@ -72,7 +74,8 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                               productDetailsInteractor: GetProductDetailsInteractor,
                               private val product: Product,
                               private val resources: AndroidResources,
-                              productDetails: ProductDetails?) : QuantityPickerViewModel(shoppingCart), LifecycleObserver {
+                              productDetails: ProductDetails?,
+                              var tagManager: TagManager) : QuantityPickerViewModel(shoppingCart), LifecycleObserver {
 
     companion object {
         const val NUMBER_OF_PICTOGRAM_TO_SHOW = 6
@@ -89,6 +92,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         fun onSimilarOfferUpdated()
         fun onEcoTaxClick()
     }
+
 
     var listener: Listener? = null
 
@@ -236,7 +240,10 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
      * Exposed events (user interactions)
      * ****************************************/
 
-    fun addToCart() = updateItemQuantity(product, 1)
+    fun addToCart() {
+        updateItemQuantity(product, 1)
+        tagManager.sendAdjustAddToCartEvent(0, 1)
+    }
 
     fun onSearch() {
         listener?.onSearchProduct()

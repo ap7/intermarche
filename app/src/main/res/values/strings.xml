@@ -1065,11 +1065,11 @@
     <!-- Onboarding -->
     <string name="onboarding_cta_next">Lire la suite</string>
     <string name="onboarding_cta_skip">Passer </string>
-    <string name="onboarding_cta_done">c\'est parti !</string>
+    <string name="onboarding_cta_done">C\'est parti !</string>
 
     <string name="onboarding_step1_toolbar_title">Bienvenue dans la version bêta</string>
     <string name="onboarding_step1_title">Bienvenue chez Intermarché</string>
-    <string name="onboarding_step1_text">Courses en magasin, Drive, Livraison à domicile… Découvrez le magasin le plus proche de chez vous qui correspond à votre façon de faire les courses.</string>
+    <string name="onboarding_step1_text">Courses en magasin, Drive, Livraison à domicile…\nDécouvrez le magasin le plus proche de chez vous qui correspond à votre façon de faire les courses.</string>
 
     <string name="onboarding_step3_toolbar_title">Votre avis compte ! </string>
     <string name="onboarding_step3_title">Votre fidélité connectée</string>

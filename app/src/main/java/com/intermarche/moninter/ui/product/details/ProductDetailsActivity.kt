@@ -33,12 +33,18 @@ import com.intermarche.moninter.utils.into
 import timber.log.Timber
 import javax.inject.Inject
 import androidx.appcompat.app.AlertDialog
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isProductDetailsV3
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import kotlinx.android.synthetic.main.product_details_activity.*
 import kotlinx.android.synthetic.main.state_marketplace_dialog.view.*
 
 
-class ProductDetailsActivity : BaseActivity(R.layout.product_details_activity), Listener, QuantityPickerDialog.OnDialogInteractionListener {
+class ProductDetailsActivity : BaseActivity(
+        layoutId = if (isProductDetailsV3()) {
+            R.layout.product_details_activity_v_3
+        } else {
+            R.layout.product_details_activity
+        }), Listener, QuantityPickerDialog.OnDialogInteractionListener {
 
     @Inject lateinit var tagManager: TagManager
 
@@ -85,7 +91,8 @@ class ProductDetailsActivity : BaseActivity(R.layout.product_details_activity), 
 
     @Inject
     lateinit var productDetailsViewModelFactory: ProductDetailsViewModelFactory
-    private val bindings by bind<ProductDetailsActivityBinding>(R.id.product_details_activity)
+    private val bindingsLegacy by bind<ProductDetailsActivityBinding>(R.id.product_details_activity_legacy)
+    private val bindingsV3 by bind<com.intermarche.moninter.databinding.ProductDetailsActivityV3Binding>(R.id.product_details_activity)
     private lateinit var viewModel: ProductDetailsViewModel
     private var dialog: AlertDialog? = null
     lateinit var product: Product
@@ -93,7 +100,7 @@ class ProductDetailsActivity : BaseActivity(R.layout.product_details_activity), 
     override fun onCreate(savedInstanceState: Bundle?) {
         this.window.applyDefaultTransitions()
         super.onCreate(savedInstanceState)
-
+        supportPostponeEnterTransition()
         injector.appComponent().inject(this)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         if (intent.hasExtra(EXTRA_PRODUCTDETAILS)) {
@@ -105,9 +112,13 @@ class ProductDetailsActivity : BaseActivity(R.layout.product_details_activity), 
         val openedFrom: OpenedFrom = intent.getSerializableExtra(OPENED_FROM) as OpenedFrom
 
         viewModel = getViewModel { productDetailsViewModelFactory.supply(product, productDetails) }
+        if (isProductDetailsV3()) {
+            bindingsV3.model = viewModel
 
-        bindings.model = viewModel
+        } else {
+            bindingsLegacy.model = viewModel
 
+        }
         when (openedFrom) {
             FROM_SEARCH -> tagManager.sendProductDetailsFromSearch()
             FROM_PRODUCT_FAMILY -> {

@@ -42,6 +42,18 @@
             android:id="@+id/feature_market_place"
             android:checkable="true"
             android:title="@string/marketplace"/>
+        <item
+            android:id="@+id/feature_search_historic"
+            android:checkable="true"
+            android:title="@string/search_historic"/>
+        <item
+            android:id="@+id/feature_search_with_scan"
+            android:checkable="true"
+            android:title="@string/search_with_scan"/>
+        <item
+            android:id="@+id/feature_product_details_V2"
+            android:checkable="true"
+            android:title="@string/product_details_V3"/>
     </group>
 
 </menu>

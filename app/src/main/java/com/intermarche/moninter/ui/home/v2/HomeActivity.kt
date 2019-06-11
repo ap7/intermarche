@@ -22,8 +22,10 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.HOME_V2
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.SEARCH_WITH_SCAN
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.log.ExceptionReporter
+import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel.Listener
@@ -63,6 +65,7 @@ import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.empty
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.show
@@ -80,7 +83,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
     companion object {
         private const val REQUEST_CODE_LOCATOR = 3
-
+        private const val REQUEST_CODE_BAR_SEARCH = 4
         fun createIntent(source: Context) = if (LocalFeatureFlipping.isFeatureActivated(HOME_V2)) source.intentFor<HomeActivity>() else source.intentFor<HomeActivityLegacy>()
     }
 
@@ -144,17 +147,33 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
             }
 
         }
+        handelFeatureFlippingScan()
+    }
 
-        icnSearchWithScan.setOnClickListener {
-            goTo(Intent(this, SearchBarCodeScannerActivity::class.java))
+    override fun onNewIntent(intent: Intent?) {
+        super.onNewIntent(intent)
+        handelFeatureFlippingScan()
+    }
+
+    private fun handelFeatureFlippingScan() {
+        if (LocalFeatureFlipping.isFeatureActivated(SEARCH_WITH_SCAN)) {
+            icnSearchWithScan.show()
+            icnSearchWithScan.setOnClickListener {
+                goTo(Intent(this, SearchBarCodeScannerActivity::class.java), REQUEST_CODE_BAR_SEARCH)
+            }
+        } else {
+            icnSearchWithScan.hide()
         }
-
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         when (requestCode) {
             REQUEST_CODE_LOCATOR -> if (resultCode == Activity.RESULT_OK) tagManager.sendUserChoseAStore()
+            REQUEST_CODE_BAR_SEARCH -> if (resultCode == SearchBarCodeScannerActivity.RESULT_PRODUCT_NOT_FOUND) {
+                val barCodeText = data?.extras?.getString(BaseBarCodeScannerActivity.EXTRA_BARCODE, "") ?: ""
+                goTo(SearchActivity.createIntent(this,barCodeText,true))
+            }
         }
     }
 
@@ -165,8 +184,6 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
     override fun onResume() {
         super.onResume()
-
-
         disposables += viewModel.requestAccountSync()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())

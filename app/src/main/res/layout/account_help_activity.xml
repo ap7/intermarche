@@ -52,7 +52,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/value_24dp"
             android:contentDescription="@null"
-            android:src="@drawable/ic_img_phone_number_help"/>
+            android:src="@drawable/icn_num_sav"/>
 
     </LinearLayout>
 

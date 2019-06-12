@@ -154,14 +154,14 @@
     <string name="cashback_balance">%1$s disponibles</string>
     <string name="cashback_error_not_a_valid_amount">Veuillez renseigner un montant valide</string>
     <string name="cashback_error_not_enough_balance">Veuillez saisir un montant inférieur à votre solde</string>
-    <string name="cashback_maximum_value">Il doit rester minimum 1€ à payer sur votre commande après utilisation de votre solde Fidélité</string>
+    <string name="cashback_maximum_value">Il doit rester minimum 1€ à payer sur votre commande après utilisation de votre solde fidélité</string>
     <string name="cashback_no_balance">Pas de solde disponible</string>
     <string name="cashback_not_my_fid_store">Rappel : vous ne pouvez utiliser votre carte de fidélité que dans votre magasin %1$s</string>
     <string name="cashback_update_amount">Modifier le montant à utiliser</string>
 
     <!-- Checkout -->
     <string name="checkout_authentication_title">Connexion</string>
-    <string name="checkout_authentication_sign_in_description">Connectez-vous à votre compte pour retrouver vos adresses favorites, utiliser votre solde Fidélité et vos bons d\'achat.</string>
+    <string name="checkout_authentication_sign_in_description">Connectez-vous à votre compte pour retrouver vos adresses favorites, utiliser votre solde fidélité et vos bons d\'achat.</string>
     <string name="checkout_authentication_sign_up_description">Enregistrez-vous pour poursuivre votre commande. Et avec notre fonction «produits habituels», gagnez du temps sur vos prochains paniers.</string>
     <string name="checkout_delivery_address_empty">Sélectionnez votre adresse de livraison</string>
     <string name="checkout_delivery_methods_title">Retrait &amp; créneau</string>
@@ -235,7 +235,7 @@
     <string name="delivery_shipping_address_selected">Sélectionnée</string>
     <string name="delivery_shipping_empty_state_msg">@string/delivery_empty_state_msg</string>
     <string name="delivery_shipping_empty_state_title">@string/delivery_empty_state_title</string>
-    <string name="delivery_shipping_fragment_desc">Vous courses quand vous voulez, où vous voulez. Et même au 5ème étage.</string>
+    <string name="delivery_shipping_fragment_desc">Vos courses quand vous voulez, où vous voulez. Et même au 5ème étage.</string>
     <string name="delivery_shipping_fragment_subtitle">Confort\u00a0!</string>
     <string name="delivery_shipping_fragment_title">@string/delivery_access_mode_shipping</string>
 
@@ -337,7 +337,7 @@
     <string name="loyalty_deeplink_title">Ma fidélité</string>
     <string name="loyalty_delete_warning">Attention</string>
     <string name="loyalty_delete_1">Vous êtes sur le point de dissocier votre carte de fidélité de votre compte Intermarché. Elle ne sera donc plus utilisable en ligne.</string>
-    <string name="loyalty_delete_2">Vous pourrez néanmoins continuer à profiter des avantages en magasin et à recevoir les offres et informations Fidélité.</string>
+    <string name="loyalty_delete_2">Vous pourrez néanmoins continuer à profiter des avantages en magasin et à recevoir les offres et informations fidélité.</string>
     <string name="loyalty_delete_4">Êtes vous sûr de vouloir dissocier votre carte de fidélité\u00a0? Elle ne sera plus liée à votre compte.</string>
     <string name="loyalty_delete_action">Dissocier la carte</string>
     <string name="loyalty_delete_title">Dissocier la carte</string>
@@ -349,8 +349,8 @@
     <string name="loyalty_form_error_dialog_verify_msg">La vérification de la carte a échoué</string>
     <string name="loyalty_form_error_dialog_verify_msg_unavailable">Cette opération est momentanément indisponible. Veuillez réessayer ultérieurement.</string>
     <string name="loyalty_form_error_dialog_verify_msg_bad_matching">Les informations concernant le titulaire et le numéro de carte ne correspondent pas. Vérifiez attentivement ou contactez le service client.</string>
-    <string name="loyalty_form_error_dialog_verify_msg_canceled">Votre carte de Fidélité est résiliée. Pour plus d\'informations, rendez-vous à l\'accueil de votre magasin.</string>
-    <string name="loyalty_form_error_dialog_verify_msg_wrong_car_number">Veuillez saisir les 19 chiffres de votre carte de Fidélité, associée à un compte particulier, créée en ligne ou dans un magasin Intermarché en France.</string>
+    <string name="loyalty_form_error_dialog_verify_msg_canceled">Votre carte de fidélité est résiliée. Pour plus d\'informations, rendez-vous à l\'accueil de votre magasin.</string>
+    <string name="loyalty_form_error_dialog_verify_msg_wrong_car_number">Veuillez saisir les 19 chiffres de votre carte de fidélité, associée à un compte particulier, créée en ligne ou dans un magasin Intermarché en France.</string>
     <string name="loyalty_form_error_dialog_unkown_msg">La création de carte a échoué</string>
     <string name="loyalty_form_error_dialog_unkown_title">@string/error_ws</string>
     <string name="loyalty_form_title">Nouvelle carte</string>
@@ -369,14 +369,14 @@
     <string name="loyalty_setup_linking_cta">Associer ma carte</string>
     <string name="loyalty_setup_text">Bénéficiez sans plus attendre des avantages exclusifs fidélité en associant votre carte à votre compte. Ou créez-la en quelques secondes seulement.</string>
     <string name="loyalty_setup_title">À vous les avantages fidélité\u00a0!</string>
-    <string name="loyalty_signup_desc">Avant de créer ou d\'associer votre carte de Fidélité, vous devez vous enregistrer. À vous les avantages Intermarché.</string>
+    <string name="loyalty_signup_desc">Avant de créer ou d\'associer votre carte de fidélité, vous devez vous enregistrer. À vous les avantages Intermarché.</string>
     <string name="loyalty_signin_desc">Connectez-vous à votre compte pour accéder à votre espace fidélité, associer ou créer une carte.</string>
     <string name="loyalty_store_button">@string/next</string>
     <string name="loyalty_store_selected_change">Changer</string>
     <string name="loyalty_store_selected_postcode_town">%1$s %2$s</string>
     <string name="loyalty_store_selected_title">MON MAGASIN FIDÉLITÉ</string>
-    <string name="loyalty_store_text">Choisissez votre magasin fidélité, dans lequel vous pourrez utiliser votre solde d\'euros disponibles sur votre carte de Fidélité.</string>
-    <string name="loyalty_store_title">Mon magasin Fidélité</string>
+    <string name="loyalty_store_text">Choisissez votre magasin fidélité, dans lequel vous pourrez utiliser votre solde d\'euros disponibles sur votre carte de fidélité.</string>
+    <string name="loyalty_store_title">Mon magasin fidélité</string>
     <string name="loyalty_success_button">Voir la carte</string>
     <string name="loyalty_success_creation_msg">Vous recevrez un email de confirmation à l\'adresse %1$s dès qu\'elle sera créée. Il contient votre numéro de carte. Conservez-le précieusement\u00a0!</string>
     <string name="loyalty_success_creation_title">Votre carte a été bien créée</string>

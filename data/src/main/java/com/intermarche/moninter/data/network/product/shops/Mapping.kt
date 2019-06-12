@@ -16,6 +16,7 @@ import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.shop.HomeShop.ShopImages
 import com.intermarche.moninter.domain.store.shop.HomeShops
 import com.intermarche.moninter.domain.store.shop.Shop
+import com.intermarche.moninter.domain.store.shop.Shop.ShopImg
 
 fun ShopsLightJson.toHomeShops() = HomeShops(shops = shops.map { it.toHomeShop() })
 
@@ -28,7 +29,8 @@ fun ShopJson.toShop(imageUrl: String?) = Shop(shopId = shopId,
                                               title = title,
                                               imageUrl = imageUrl,
                                               categories = categories.map { it.toCategory() },
-                                              defaultCategoryProducts = defaultCategoryProducts.toShopProducts())
+                                              defaultCategoryProducts = defaultCategoryProducts.toShopProducts(),
+                                              images = ShopImg(imageUrls?.shopMain, imageUrls?.shopHeader))
 
 
 fun ShopJson.CategoryLightJson.toCategory() = Shop.Category(id = id, title = title, productsCount = productsCount)

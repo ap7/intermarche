@@ -141,6 +141,9 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
                                 viewManager.setShop(shop)
                                 binding.emptyStateViewModel = null
                             }
+
+                            shopImageView.loadUrl(shop.images.headerImageUrl)
+                            shopImageView.show()
                         }
                         state.error -> {
                             val error = state.asError()

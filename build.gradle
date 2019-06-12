@@ -1,5 +1,6 @@
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
 
+
 buildscript {
     apply from: 'gradle/itm-nexus.gradle' // Load user (or CI) config for nexus
 
@@ -24,7 +25,6 @@ buildscript {
     }
 
 }
-
 
 
 ext.set("forceVersions", {

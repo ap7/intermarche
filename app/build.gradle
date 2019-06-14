@@ -3,7 +3,7 @@ apply plugin: 'kotlin-android'
 apply plugin: 'kotlin-android-extensions'
 apply plugin: 'kotlin-kapt'
 apply plugin: 'io.fabric'
-apply plugin: 'appaloosa-deploy'
+//apply plugin: 'appaloosa-deploy'
 apply plugin: 'com.google.gms.google-services'
 
 apply from: "$rootDir/gradle/jacoco.gradle"
@@ -17,6 +17,14 @@ ext.versionClassifier = ""
 def batch_dev_api_key = "DEV5A1EDD91B80E843DB02FADD7E0F"
 def batch_live_api_key = "5A1EDD91B7CF4C03F63AEE97057CDB"
 /* ======== */
+
+def buildNumber = project.properties['build_number'] ?: "XX"
+def sprintNumber = project.properties['sprint_number'] ?: "XX"
+def releaseCandidate = project.properties['rc_number'] ?: 1
+
+def app_scheme_V1 = "monintermarcheV1"
+def app_scheme_V2 = "monintermarche"
+def app_host = "intermarche.com"
 
 
 kapt {
@@ -47,13 +55,12 @@ android {
         versionName generateVersion()
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
-        def app_scheme = "monintermarche"
-        def app_host = "intermarche.com"
+
 
         buildConfigField "String", "PLATFORM_ID", "\"red_app_android\""
         buildConfigField "String", "PLATFORM_TAB_ID", "\"red_app_tablet_android\""
         buildConfigField "boolean", "DYNATRACE_ENABLED", "${dynatraceEnabled()}"
-        buildConfigField "String", "APP_SCHEME", "\"${app_scheme}\""
+        buildConfigField "String", "APP_SCHEME", "\"${app_scheme_V1}\""
         buildConfigField "String", "APP_HOST", "\"${app_host}\""
 
         buildConfigField "String", "PAYMENT_SUCCESS_PATH", "\"/paiement/actionmobile/ok\""
@@ -82,7 +89,7 @@ android {
         ext.betaDistributionGroupAliases = "RED"
 
         manifestPlaceholders = [appAuthRedirectScheme: "com.intermarche.moninter",
-                                appScheme            : "${app_scheme}",
+                                appScheme            : "${app_scheme_V1}",
                                 hostName             : "${app_host}"]
 
         multiDexEnabled true
@@ -107,48 +114,75 @@ android {
     flavorDimensions "features", "target"
     productFlavors {
 
-        // Features dimensions
-
-        beta {
-            dimension "features"
-
-        }
-
         prod {
             dimension "features"
+
+            /** Help center (in account screen) -> phone number + email address */
+            // buildConfigField "boolean", "SHOW_HELP_CENTER", "true"
+
+            /** No Apptentive configuration in java classes */
         }
 
-        // Target dimensions
-
-        appaloosaInternal {
+        storeV1 {
             dimension "target"
-            versionNameSuffix "-i"
+            applicationId "com.intermarche.moninter"
+            buildConfigField "String", "ADJUST_TOKEN", "\"zfmu3g7ap7gg\""
+
+            buildConfigField "long", "ADJUST_ID", "2"
+            buildConfigField "long", "ADJUST_INFO_1", "2039976000"
+            buildConfigField "long", "ADJUST_INFO_2", "1029375303"
+            buildConfigField "long", "ADJUST_INFO_3", "636017650"
+            buildConfigField "long", "ADJUST_INFO_4", "2059854561"
+
+            buildConfigField "String", "APP_SCHEME", "\"${app_scheme_V1}\""
+            manifestPlaceholders = [appAuthRedirectScheme: "com.intermarche.moninter",
+                                    appScheme            : "${app_scheme_V1}",
+                                    hostName             : "${app_host}"]
+
+            buildConfigField "String", "ADJUST_ORDER_RECAP_EVENT", "\"bj8gxy\""
+            buildConfigField "String", "ADJUST_REVENUE_EVENT", "\"dicgac\""
+            buildConfigField "String", "ADJUST_SIGN_UP_EVENT", "\"esf1ij\""
+            buildConfigField "String", "ADJUST_SIGN_IN_EVENT", "\"75cbjq\""
+            buildConfigField "String", "ADJUST_ADD_TO_CART_EVENT", "\"mqtddc\""
+
         }
 
-        appaloosaPublic {
+        storeV2 {
             dimension "target"
+            applicationId "fr.stime.mcommerce"
+            buildConfigField "String", "ADJUST_TOKEN", "\"c9b3thpi11xc\""
+
+            buildConfigField "long", "ADJUST_ID", "4"
+            buildConfigField "long", "ADJUST_INFO_1", "1424649648"
+            buildConfigField "long", "ADJUST_INFO_2", "1959160578"
+            buildConfigField "long", "ADJUST_INFO_3", "454965508"
+            buildConfigField "long", "ADJUST_INFO_4", "929331269"
+
+
+            buildConfigField "String", "APP_SCHEME", "\"${app_scheme_V2}\""
+            manifestPlaceholders = [appAuthRedirectScheme: "com.intermarche.moninter",
+                                    appScheme            : "${app_scheme_V2}",
+                                    hostName             : "${app_host}"]
+
+            buildConfigField "String", "ADJUST_ORDER_RECAP_EVENT", "\"op9k3a\""
+            buildConfigField "String", "ADJUST_REVENUE_EVENT", "\"n8xs0u\""
+            buildConfigField "String", "ADJUST_SIGN_UP_EVENT", "\"dyb474\""
+            buildConfigField "String", "ADJUST_SIGN_IN_EVENT", "\"rrifgb\""
+            buildConfigField "String", "ADJUST_ADD_TO_CART_EVENT", "\"coad3r\""
+
         }
 
-        store {
-            dimension "target"
-        }
-
-        crashlytics {
-            dimension "target"
-            versionName = generateVersionName()
-        }
     }
 
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"
             versionClassifier = "debug"
-            versionNameSuffix = "-debug"
             minifyEnabled false
             signingConfig signingConfigs.debug
             matchingFallbacks = ['debug']
 
-            buildConfigField "String", "DEFAULT_ENVIRONMENT", "\"${getDefaultEnvironmentOr("INT")}\""
+            buildConfigField "String", "DEFAULT_ENVIRONMENT", "\"${getDefaultEnvironmentOr("PREPROD")}\""
             buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "false"
             buildConfigField "String", "BATCH_API_KEY", "\"${batch_dev_api_key}\""
             buildConfigField "Boolean", "OKHTTP_LOGS_DEFAULT", "true"
@@ -164,18 +198,20 @@ android {
 
         }
 
-        latest {
+        auto {
             initWith(buildTypes.debug)
-            applicationIdSuffix = ".latest"
-            versionClassifier = "latest"
-            versionNameSuffix = "-latest"
-
-//            buildConfigField "String", "DEFAULT_ENVIRONMENT", "\"${getDefaultEnvironmentOr("QA")}\""
-            buildConfigField "String", "DEFAULT_ENVIRONMENT", "\"${getDefaultEnvironmentOr("PREPROD")}\""
-            buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "true"
-            buildConfigField "String", "BATCH_API_KEY", "\"${batch_dev_api_key}\""
-            buildConfigField "Boolean", "OKHTTP_LOGS_DEFAULT", "false"
+            versionNameSuffix = checkVersionNumber("", buildNumber);
         }
+        sprint {
+            initWith(buildTypes.debug)
+            versionNameSuffix = checkVersionNumber("SP", sprintNumber);
+        }
+
+        rc {
+            initWith(buildTypes.debug)
+            versionNameSuffix = checkVersionNumber("RC", releaseCandidate);
+        }
+
 
         release {
             signingConfig signingConfigs.debug
@@ -184,19 +220,20 @@ android {
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
 
             buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "true"
-            buildConfigField "String", "BATCH_API_KEY", "\"${batch_live_api_key}\""
             buildConfigField "Boolean", "OKHTTP_LOGS_DEFAULT", "false"
             buildConfigField "Boolean", "ADJUST_PRODUCTION_ENABLED", "true"
-
-            buildConfigField "String", "APPTENTIVE_KEY", "\"ANDROID-ANDROID-TEST-2604\""
-            buildConfigField "String", "APPTENTIVE_SIGNATURE", "\"671218847cf55823d8b4514026541ae7\""
-            buildConfigField "String", "APPTENTIVE_JWT_SECRET", "\"c8d6d30c3a0e62021a57b4157f21d9cd\""
 
             buildConfigField "Integer", "AT_SITE_ID", "599091"
             buildConfigField "String", "AT_LOG", "\"logc410\""
             buildConfigField "String", "AT_SECURED_LOG", "\"logs1409\""
+            buildConfigField "String", "BATCH_API_KEY", "\"${batch_live_api_key}\""
+            buildConfigField "String", "CRITIZR_KEY", "\"b0838318040e151e2bf189b12a86c7c5\""
+
+
 
         }
+
+
     }
 
     lintOptions {
@@ -204,8 +241,15 @@ android {
     }
 
     sourceSets {
-        latest.java.srcDirs += "src/debug/java"
-        latest.res.srcDirs += "src/debug/res"
+        auto.java.srcDirs += "src/debug/java"
+        auto.res.srcDirs += "src/debug/res"
+
+        sprint.java.srcDirs += "src/debug/java"
+        sprint.res.srcDirs += "src/debug/res"
+
+        rc.java.srcDirs += "src/debug/java"
+        rc.res.srcDirs += "src/debug/res"
+
     }
 
     testOptions {
@@ -260,7 +304,7 @@ dependencies {
     implementation "com.squareup.okhttp3:logging-interceptor:$okhttp_version"
     implementation "com.squareup.retrofit2:retrofit:$retrofit_version"
     implementation "com.squareup.retrofit2:adapter-rxjava2:$retrofit_version"
-    implementation 'androidx.room:room-rxjava2:2.1.0-alpha06'
+    implementation 'androidx.room:room-rxjava2:2.1.0'
     implementation "com.squareup.retrofit2:converter-gson:$retrofit_version"
     implementation "io.reactivex.rxjava2:rxandroid:$rxandroid_version"
     implementation "io.reactivex.rxjava2:rxkotlin:$rxjava_version"
@@ -291,39 +335,11 @@ dependencies {
     implementation "com.facebook.fresco:fresco:$fresco_version"
 }
 
-appaloosaDeploy {
-    storeToken 'u6kvsglkezf0d9ohw08qcaklhcr2bpai'
-    apks {
-        latest {
-            buildName 'latest'
-            apkName 'betaAppaloosaPublic/debug/app-beta-appaloosaPublic-debug.apk'
-            descriptionVersion 'Application pour la validation/recette'
-            groupsName 'red.mobile.dev'
-        }
-        beta {
-            buildName 'beta'
-            apkName 'betaAppaloosaPublic/release/app-beta-appaloosaPublic-release.apk'
-            descriptionVersion 'Intermarché Beta'
-            groupsName 'red.mobile.beta'
-        }
-        betai {
-            buildName 'beta-interne'
-            apkName 'betaAppaloosaInternal/release/app-beta-appaloosaInternal-release.apk'
-            descriptionVersion 'Intermarché Beta'
-            groupsName 'red.mobile.beta.internal'
-        }
-    }
-}
 
-private String generateVersionName() {
-    def date = new Date()
-    def formattedDate = date.format('MMddHHmm')
-    String versionName = generateVersion() + "-" + formattedDate
-    return versionName
-}
 
 private String generateVersion() {
-    String version = "${ext.versionMajor}.${ext.versionMinor}.${ext.versionPatch}"
+    String version = "${ext.versionMajor}.${ext.versionMinor}.${ext.versionPatch}";
+
     return version
 }
 
@@ -365,5 +381,16 @@ if (dynatraceEnabled()) {
             agentProperties 'DTXAutoStart': 'false'
             agentProperties 'DTXSecondaryDexLimit': '64996'
         }
+    }
+}
+
+def checkVersionNumber(prefix, versionNumber) {
+    if (versionNumber == null) {
+        throw new GradleScriptException("version number is mandatory", null)
+    }else if (prefix == null){
+        throw new GradleScriptException("prefix is mandatory", null)
+    } else {
+        return "#" + prefix + versionNumber
+        // return generateVersionName() + "#" + prefix + versionNumber
     }
 }

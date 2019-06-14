@@ -4,31 +4,33 @@ import com.adjust.sdk.AdjustEvent
 import com.adjust.sdk.Adjust
 
 
+class AdjustTagManager(val configuration: AdjustTagManagerConfig) {
 
-class AdjustTagManager {
 
     fun orderRecap(amount: Double, orderId: String) {
-        val orderRecapEvent = AdjustEvent("bj8gxy")
+        val orderRecapEvent = AdjustEvent(configuration.orderRecapEventValue)
         Adjust.trackEvent(orderRecapEvent)
 
-        val revenueEvent = AdjustEvent("dicgac")
+        val revenueEvent = AdjustEvent(configuration.revenueEventValue)
         revenueEvent.setRevenue(amount, "EUR")
         revenueEvent.setOrderId(orderId)
         Adjust.trackEvent(revenueEvent)
     }
 
     fun signUpSuccess() {
-        val event = AdjustEvent("esf1ij")
+        val event = AdjustEvent(configuration.signUpEventValue)
         Adjust.trackEvent(event)
     }
 
     fun signInSuccess() {
-        val event = AdjustEvent("75cbjq")
+        val event = AdjustEvent(configuration.signInEventValue)
         Adjust.trackEvent(event)
     }
 
     fun addToCart() {
-        val event = AdjustEvent("mqtddc")
+        val event = AdjustEvent(configuration.addToCartEventValue)
         Adjust.trackEvent(event)
     }
 }
+
+data class AdjustTagManagerConfig(val orderRecapEventValue: String, val revenueEventValue: String, val signUpEventValue: String, val signInEventValue: String, val addToCartEventValue: String)

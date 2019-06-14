@@ -112,6 +112,7 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity), SignInDialog.Ca
     //================================================
 
     override fun onSignInSuccess() {
+        tagManager.sendSignInSuccess()
         goHomeAndFinish()
     }
 

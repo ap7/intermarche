@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.account.signup
 
 import android.content.Context
 import android.content.Intent
+import com.intermarche.moninter.ui.home.view.HomeActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.intentFor
 
@@ -20,6 +21,9 @@ class SignUpCredentialsActivity : SignUpCredentialsBaseActivity() {
 
     override val onValidationCallback = {
         goTo(SignUpTypeActivity.createIntent(this))
-        finish()
+        if (!isFirstStartup) {
+            finish()
+        }
     }
+
 }

@@ -69,7 +69,7 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
     override lateinit var viewModel: SignUpViewModel
     @Inject
     lateinit var tagManager: TagManager
-    private var isFirstStartup = false
+    protected var isFirstStartup = false
 
     //================================================
     // Lifecycle
@@ -196,7 +196,12 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
 
     private fun goHomeAndFinish() {
         injector.releaseSignUpComponent()
-        finish()
+        if (isTaskRoot) {
+            goTo(HomeActivity.createIntent(this))
+            finish()
+        } else {
+            finish()
+        }
     }
 
     private fun handleError(t: Throwable) {

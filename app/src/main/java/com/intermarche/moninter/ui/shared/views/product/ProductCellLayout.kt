@@ -269,6 +269,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             shoppingCartView.isEnabled = false
             quantityTextView.isEnabled = false
             this.setOnClickListener(null)
+            priceTextView.go()
         }
     }
 

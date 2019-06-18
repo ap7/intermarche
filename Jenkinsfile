@@ -11,6 +11,7 @@ pipeline {
                         image 'registry-red.mousquetaires.com/red/app-android-moninter-builder'
                         registryUrl 'https://registry-red.mousquetaires.com'
                         registryCredentialsId 'docker-stime-registry-credentials'
+                        args '-u root'
                     }
             }
             stages {

@@ -22,7 +22,8 @@ def buildNumber = project.properties['build_number'] ?: "XX"
 def sprintNumber = project.properties['sprint_number'] ?: "XX"
 def releaseCandidate = project.properties['rc_number'] ?: 1
 
-def app_scheme_V1 = "monintermarcheV1"
+//def app_scheme_V1 = "monintermarcheV1"
+def app_scheme_V1 = "monintermarche"
 def app_scheme_V2 = "monintermarche"
 def app_host = "intermarche.com"
 
@@ -271,6 +272,7 @@ android {
 
 configurations.all rootProject.ext.get("forceVersions")
 
+
 dependencies {
     implementation(project(':domain'))
     implementation(project(':data'))
@@ -313,7 +315,6 @@ dependencies {
     implementation "com.pacioianu.david:ink-page-indicator:$inkpagerindicator_version"
     implementation "com.dynatrace.agent:agent-android:$dynatrace_version@aar"
 
-    implementation "com.adjust.sdk:adjust-android:$adjust_version"
     implementation "com.android.installreferrer:installreferrer:$installreferer_version"
 
     implementation "com.contentsquare.android:library:$contentsquare_version"
@@ -333,6 +334,10 @@ dependencies {
 
     implementation "me.relex:photodraweeview:$photodraweeview_version"
     implementation "com.facebook.fresco:fresco:$fresco_version"
+
+    storeV1Implementation(name: 'comintermarchemoninter-adjust-android-signaturev2-v0.3.13-s4', ext: 'aar')
+    storeV2Implementation(name: 'frstimemcommerce-adjust-android-signaturev2-v0.3.13-s3', ext: 'aar')
+
 }
 
 

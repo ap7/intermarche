@@ -8,7 +8,7 @@ pipeline {
         stage('Build') {
             agent {
                     docker {
-                        image 'registry-red.mousquetaires.com/app-android-moninter-builder'
+                        image 'registry-red.mousquetaires.com/red/app-android-moninter-builder'
                         registryUrl 'https://registry-red.mousquetaires.com'
                         registryCredentialsId 'docker-stime-registry-credentials'
                     }

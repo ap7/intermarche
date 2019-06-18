@@ -1307,6 +1307,8 @@
     <string name="email_activation_error_body">L’activation de votre compte n’a pas fonctionné. C’est peut-être lié à un problème de réseau ou à l’expiration de votre lien d’activation.</string>
     <string name="go_to_mail_button_label">Accéder à ma boite mail</string>
     <string name="email_activation_header_sucess">C’est tout bon !</string>
+    <string name="email_activation_header_account_already_activated">Votre compte est déjà activé</string>
+    <string name="email_activation_body_already_activated">Profitez de votre nouvelle application Intermarché en vous connectant avec vos identifiants tout juste créés.</string>
     <string name="email_activation_body_sucess">Votre compte est bien activé.\n\nProfitez de votre application Intermarché en vous connectant avec vos identifiants tout juste créés.</string>
     <string name="email_acitvation_siginup">Me connecter</string>
     <string name="email_error_rety">Réesayer</string>

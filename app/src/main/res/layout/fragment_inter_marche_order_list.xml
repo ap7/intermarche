@@ -11,37 +11,42 @@
             type="com.intermarche.moninter.ui.account.management.AccountOrdersViewModel"/>
     </data>
 
-    <LinearLayout
-        android:id="@+id/account_orders"
-        android:orientation="vertical"
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
+        <LinearLayout
+            android:id="@+id/account_orders"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
 
-        <me.zhanghai.android.materialprogressbar.MaterialProgressBar
-            style="@style/AppTheme.Progress.Horizontal"
-            visible="@{model.isLoading}"
-            android:indeterminate="true"
-            app:layout_anchor="@id/toolbar"
-            app:layout_anchorGravity="bottom"/>
 
-        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
-            android:id="@+id/swipe_refresh_orders"
-            onRefreshListener="@{() -> model.refreshData()}"
-            refreshing="@{model.isLoading}"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            app:layout_behavior="@string/appbar_scrolling_view_behavior">
+            <me.zhanghai.android.materialprogressbar.MaterialProgressBar
+                style="@style/AppTheme.Progress.Horizontal"
+                visible="@{model.isLoading}"
+                android:indeterminate="true"
+                app:layout_anchor="@id/toolbar"
+                app:layout_anchorGravity="bottom"/>
 
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/account_orders_lists"
-                autobind="@{model.ordersViewModel}"
-                itemDecoration="@{model.itemDecoration}"
-                android:layout_width="match_parent"
+            <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+                android:id="@+id/swipe_refresh_orders"
+                onRefreshListener="@{() -> model.refreshData()}"
+                refreshing="@{model.isLoading}"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                app:layout_behavior="@string/appbar_scrolling_view_behavior"/>
-        </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+                app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/account_orders_lists"
+                    autobind="@{model.ordersViewModel}"
+                    itemDecoration="@{model.itemDecoration}"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:layout_behavior="@string/appbar_scrolling_view_behavior"/>
+            </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+        </LinearLayout>
 
         <include
             layout="@layout/commons_empty_state"
@@ -51,5 +56,5 @@
             app:layout_behavior="@string/appbar_scrolling_view_behavior"
             bind:model="@{model.emptyStateViewModel}"/>
 
-    </LinearLayout>
+    </FrameLayout>
 </layout>

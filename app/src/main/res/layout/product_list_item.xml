@@ -115,9 +115,10 @@
         android:id="@+id/market_place_seller"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/value_16dp"
+        android:textColor="@color/text_color_cell_market_place"
         android:textSize="12sp"
         android:visibility="gone"
-        android:textColor="@color/text_color_cell_market_place"
         app:layout_constraintEnd_toEndOf="@id/search_result_cell_description"
         app:layout_constraintStart_toStartOf="@id/search_result_cell_description"
         app:layout_constraintTop_toBottomOf="@id/search_result_cell_conditioning"/>

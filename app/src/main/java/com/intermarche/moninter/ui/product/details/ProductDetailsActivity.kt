@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.View.VISIBLE
+import androidx.appcompat.widget.LinearLayoutCompat.SHOW_DIVIDER_NONE
 import androidx.appcompat.widget.Toolbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
@@ -148,6 +149,7 @@ class ProductDetailsActivity : BaseActivity(
     }
 
     override fun onSupportNavigateUp(): Boolean {
+        bindings.infoContainer.showDividers = SHOW_DIVIDER_NONE
         finishAfterTransition()
         return true
     }

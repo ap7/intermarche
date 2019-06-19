@@ -78,7 +78,6 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
     }
     private val shopImageView by bindView<ImageView>(R.id.shop_image)
 
-    private val viewPager by unsafeLazy { findViewById<ViewPager>(R.id.families_pager) }
     private val filterDrawerManager by unsafeLazy {
         FilterDrawerManager(drawerLayout,
                             navigationDrawerContentView,
@@ -121,10 +120,7 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
             }
         }
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-    }
 
-    override fun onResume() {
-        super.onResume()
         disposables += viewModel.observeShop(shopId, shopImageUrl)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
@@ -173,6 +169,11 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
 
                     }
                 }
+    }
+
+    override fun onResume() {
+        super.onResume()
+
 
         disposables += viewModel.observeShoppingCart()
                 .subscribeOn(ItmSchedulers.io())

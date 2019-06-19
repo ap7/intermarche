@@ -86,7 +86,7 @@
             <com.google.android.material.tabs.TabLayout
                 android:id="@+id/families_tabs"
                 style="@style/AppTheme.TabLayout"
-                visible="@{emptyStateViewModel == null &amp;&amp; !isGlobalLoading}"
+                visible="@{emptyStateViewModel == null}"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/min_touch"
                 android:layout_gravity="bottom"

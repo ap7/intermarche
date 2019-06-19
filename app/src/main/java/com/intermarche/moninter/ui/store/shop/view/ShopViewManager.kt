@@ -26,6 +26,7 @@ class ShopViewManager(private val view: View,
 
     fun setShop(shop: Shop) {
         tagManager.sendShopVisited(shop.title)
+        if (shop == adapter?.shop) return // Do not reload pager when nothing changed
         PagerAdapter(view.context, supportFragmentManager, shop).let {
             adapter = it
             viewPager.adapter = it
@@ -40,7 +41,7 @@ class ShopViewManager(private val view: View,
     private class PagerAdapter(
             val context: Context,
             fragmentManager: FragmentManager,
-            private val shop: Shop) : FragmentPagerAdapter(fragmentManager) {
+            val shop: Shop) : FragmentPagerAdapter(fragmentManager) {
 
         var currentFragment: ShopCategoryFragment? = null
             private set

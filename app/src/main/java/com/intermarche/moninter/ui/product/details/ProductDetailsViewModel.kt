@@ -28,6 +28,7 @@ import com.intermarche.moninter.domain.product.Vendeur
 import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.details.ProductDetails
+import com.intermarche.moninter.domain.product.details.isNull
 import com.intermarche.moninter.domain.product.hasBenefit
 import com.intermarche.moninter.domain.product.hasUnitDiscount
 import com.intermarche.moninter.domain.product.price
@@ -53,7 +54,6 @@ import com.intermarche.moninter.utils.android.toHtmlSpanned
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
 import java.util.Locale
-import javax.inject.Inject
 
 class ProductDetailsViewModelFactory(private val storesManager: UserStoresManager,
                                      private val shoppingCart: ShoppingCart,
@@ -274,6 +274,8 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val productInfo = ObservableField<ProductInfoViewModel>()
     val productInfoLegacy = ObservableField<ProductInfoViewModelLegacy>()
     val nutritionFacts = ObservableField<ProductNutritionFactsViewModel>()
+    val productInfoSectionVisibility = ObservableBoolean(false)
+    val productNutritionSectionVisibility = ObservableBoolean(false)
     val nutritionFactsLegacy = ObservableField<ProductNutritionFactsViewModelLegacy>()
     val productNutriscore = ObservableField<ProductNutriscoreViewModel>()
     val nutritionGroupLabel = ObservableField<String>()
@@ -325,6 +327,9 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     }
 
     private fun setDetails(productDetails: ProductDetails) {
+        productInfoSectionVisibility.set(productDetails.productInfo?.isNull() ?: false)
+        productNutritionSectionVisibility.set(productDetails.nutritionFacts != null)
+
         if (!isProductDetailsV3()) {
             productDetails.productInfo?.let {
                 productInfoLegacy.set(ProductInfoViewModelLegacy(it))

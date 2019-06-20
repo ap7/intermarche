@@ -86,3 +86,15 @@ enum class ProductInfoSectionIdValues {
     INFORMATIONS_LEGALES,
     INFORAMTIONS_AVANTAGES
 }
+
+
+fun ProductInfo.isNull(): Boolean {
+    return origin == null &&
+            ingredients == null &&
+            packaging == null &&
+            advantages == null &&
+            notice == null &&
+            producer == null &&
+            legal == null &&
+            allergens == null
+}

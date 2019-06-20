@@ -7,12 +7,10 @@
     android:layout_height="match_parent"
     tools:context="com.intermarche.moninter.ui.account.activation.EmailActivationActivity">
 
-    <RelativeLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/root"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_gravity="center"
-        android:orientation="vertical"
         android:visibility="visible">
 
         <ImageView
@@ -21,7 +19,11 @@
             android:layout_height="wrap_content"
             android:layout_alignParentTop="true"
             android:layout_centerHorizontal="true"
-            android:layout_marginTop="@dimen/value_24dp"
+            app:layout_constraintBottom_toTopOf="@+id/principal_action"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.3"
             tools:src="@drawable/img_mail_step_2"/>
 
 
@@ -33,23 +35,31 @@
             android:layout_below="@+id/image"
             android:layout_centerHorizontal="true"
             android:layout_marginBottom="@dimen/value_16dp"
-            android:layout_marginEnd="@dimen/value_40dp"
-            android:layout_marginStart="@dimen/value_40dp"
             android:layout_marginTop="@dimen/value_32dp"
             android:fontFamily="@font/intermarche_bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/image"
             tools:text="@string/email_activation_header_sucess"/>
 
         <TextView
             android:id="@+id/body"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_below="@+id/header"
+            android:layout_marginBottom="@dimen/value_8dp"
             android:layout_marginEnd="@dimen/value_32dp"
             android:layout_marginStart="@dimen/value_32dp"
             android:layout_marginTop="@dimen/value_8dp"
             android:fontFamily="@font/opensans_regular"
             android:textAlignment="center"
             android:textSize="14sp"
+            app:layout_constraintBottom_toTopOf="@+id/principal_action"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/header"
+            app:layout_constraintVertical_bias="0.1"
             tools:text="@string/email_activation_body_sucess"/>
 
 
@@ -61,20 +71,24 @@
             android:layout_marginBottom="@dimen/value_16dp"
             android:layout_marginEnd="@dimen/value_32dp"
             android:layout_marginStart="@dimen/value_32dp"
-            android:text="@string/email_acitvation_siginup"/>
+            android:text="@string/email_acitvation_siginup"
+            app:layout_constraintBottom_toTopOf="@id/later"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"/>
 
         <Button
             android:id="@+id/later"
             style="@style/AppTheme.Button.Borderless"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_alignParentBottom="true"
-            android:layout_centerHorizontal="true"
             android:layout_marginBottom="@dimen/value_24dp"
             android:layout_marginTop="@dimen/value_16dp"
-            android:text="@string/dissmis"/>
+            android:text="@string/dissmis"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"/>
 
-    </RelativeLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
     <ProgressBar
         android:id="@+id/progress"

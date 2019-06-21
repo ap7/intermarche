@@ -14,9 +14,8 @@ class ShoppingCartSynchronizeResponseJson {
             @SerializedName("animations") val animations: List<ShopAnimationJson>?,
             @SerializedName("accepteSubstitution") val acceptsSubstitution: Boolean?,
             @SerializedName("montantPanierTotal") val totalPrice: Double?,
+            @SerializedName("detailPaniers") val detailPaniers: DetailsPaniersJson?,
             @SerializedName("metaData") val metaData: MetaDataJson?) {
-
-
 
         data class ItemJson(
                 @SerializedName("product") val product: ProductJson,
@@ -47,5 +46,25 @@ class ShoppingCartSynchronizeResponseJson {
                 @SerializedName("avantage") val invalidAdvantagesProducts: List<String>,
                 @SerializedName("indisponible") val unavailableProducts: List<String>,
                 @SerializedName("stock") val noStockProducts: List<String>)
+
+        data class DetailsPaniersJson(
+                @SerializedName("mkp") val markertPlaceCart: CartInfoJson,
+                @SerializedName("pdv") val pdvCartJson: CartInfoJson
+        )
+
+        data class CartInfoJson(
+                @SerializedName("montantTotalPanier") val montantTotalPanier: Double,
+                @SerializedName("nombreArticles") val nombreArticles: Int,
+                @SerializedName("valorisation") val valorisation: CartValorizationJson
+        )
+
+        data class CartValorizationJson(
+                @SerializedName("collectors") val collectors: List<CollectorJson>,
+                @SerializedName("montantTotalBRI") val montantTotalBRI: Double,
+                @SerializedName("montantTotalFID") val montantTotalFID: Double,
+                @SerializedName("statutCalculBRI") val statutCalculBRI: String,
+                @SerializedName("statutCalculCollectors") val statutCalculCollectors: String,
+                @SerializedName("statutCalculFID") val statutCalculFID: String
+        )
     }
 }

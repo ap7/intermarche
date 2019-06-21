@@ -139,23 +139,27 @@ class UriToIntentMapper(private val activity: Activity,
       /*
         case when the deeplink dont contains only the idProduct
        */
-        if(idProduct.contains("/"))
-        {
-            Timber.e("wrong IdProduct")
+        idProduct?.let {
+            if(idProduct.contains("/"))
+            {
+                Timber.e("wrong IdProduct")
+            }
+            else
+            {
+                getProductDetailsInteractor.getProductById(idProduct)
+                        .subscribeOn(ItmSchedulers.io())
+                        .observeOn(ItmSchedulers.mainThread())
+                        .subscribe({
+                                       val productDetails = it.value
+                                       if (productDetails != null) {
+                                           emitter.onSuccess(ProductDetailsActivity.createIntent(activity, productDetails = productDetails))
+                                       }
+                                   },
+                                   { Timber.e(it, "get details products by ID failed") })
+            }
+
         }
-        else
-        {
-            getProductDetailsInteractor.getProductById(idProduct)
-                    .subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.mainThread())
-                    .subscribe({
-                                   val productDetails = it.value
-                                   if (productDetails != null) {
-                                       emitter.onSuccess(ProductDetailsActivity.createIntent(activity, productDetails = productDetails))
-                                   }
-                               },
-                               { Timber.e(it, "get details products by ID failed") })
-        }
+
     }
 
     private fun handleShops(it: HomeShops, uri: Uri, emitter: SingleEmitter<Intent>) {

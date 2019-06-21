@@ -1,31 +1,34 @@
 package com.intermarche.moninter.ui.search
 
-import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import com.google.android.material.snackbar.Snackbar
+import com.google.android.material.snackbar.Snackbar.Callback
+import com.google.android.material.snackbar.Snackbar.LENGTH_LONG
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.network.BadRequestException
 import com.intermarche.moninter.domain.product.details.ProductDetails
-import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.BarCodeViewModeSearch
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
-import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SEARCH
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.Optional
+import com.intermarche.moninter.utils.SnackbarType
 import com.intermarche.moninter.utils.displaySnackbar
+import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
-import io.reactivex.Observable
+import com.intermarche.moninter.utils.rootView
 import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers
-import retrofit2.http.OPTIONS
+import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.disposables.Disposable
 import timber.log.Timber
 import javax.inject.Inject
 
 class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity() {
     @Inject override lateinit var barCodeviewModel: BarCodeViewModeSearch
+    val disposables: CompositeDisposable = CompositeDisposable()
 
     companion object {
         const val RESULT_PRODUCT_NOT_FOUND = 4
@@ -48,15 +51,19 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity() {
         return true
     }
 
-    override val actionDetector: () -> Unit = {
-        var intialBarCode = ""
-        barCodeviewModel.observeBarcode()
+    private fun getProductDetailsFromBarCode(): Disposable {
+        return barCodeviewModel.observeBarcode()
                 .retry()
+                .distinctUntilChanged()
                 .map {
-                    it.displayValue
+                    if (it.displayValue == null)
+                        return@map ""
+                    else
+                        it.displayValue
                 }
+                .distinctUntilChanged()
                 .filter {
-                    it != intialBarCode
+                    it.isNotEmpty()
                 }
                 .flatMapSingle { barCode ->
                     barCodeviewModel.getProductByEan(barCode)
@@ -70,7 +77,6 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity() {
                 }
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
-                               intialBarCode = it.first
                                val productDetails = it.second.value
                                if (productDetails != null) {
                                    goTo(ProductDetailsActivity.createIntent(this, productDetails = productDetails))
@@ -81,8 +87,20 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity() {
                                        if (throwable is BadRequestException) {
                                            gotoEmptyState(it.first)
                                        } else {
-                                           displaySnackbar(throwable.toCommonErrorStringRes(), R.string.retry, duration = Snackbar.LENGTH_LONG) {
-                                               intialBarCode = ""
+                                           Snackbar.make(rootView, throwable.toCommonErrorStringRes(), LENGTH_LONG).apply {
+                                               addCallback(object : Callback() {
+                                                   override fun onDismissed(transientBottomBar: Snackbar?, event: Int) {
+                                                       super.onDismissed(transientBottomBar, event)
+                                                       barCodeviewModel.onErrorRetry()
+                                                   }
+                                               })
+                                               setAction(R.string.retry) {
+                                                   this.dismiss()
+
+                                               }
+                                               setActionTextColor(getColorCompat(SnackbarType.NORMAL.actionColorResId))
+                                               show()
+
                                            }
 
                                        }
@@ -94,6 +112,12 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity() {
                                Timber.e(it.toString())
 
                            })
+
+    }
+    
+
+    override val actionDetector: () -> Unit = {
+        getProductDetailsFromBarCode()
 
     }
 

@@ -26,7 +26,7 @@ class ProductNutritionFactsViewModel(productNutrition: ProductNutrition) {
 
     private fun generateNutritionList(it: ProductNutritionSection): List<AutobindedViewModel> {
         val data = ArrayList<AutobindedViewModel>()
-        val energyGroup = it.groups?.filter { listElement -> listElement.first().label == NUTRITION_ENERGY_Label }
+        val energyGroup = it.groups?.filter { listElement -> listElement.firstOrNull()?.label == NUTRITION_ENERGY_Label }
         if (energyGroup?.isNotEmpty() == true) {
             val energyKJ = energyGroup.first().first()
             val energyKCal = energyGroup.first().last()
@@ -36,7 +36,7 @@ class ProductNutritionFactsViewModel(productNutrition: ProductNutrition) {
                                    value = "${energyKJ.value} (${energyKCal.value})"))
         }
         it.groups?.filterNot {
-            it.first().label == NUTRITION_ENERGY_Label
+            it.firstOrNull()?.label == NUTRITION_ENERGY_Label
         }?.map {
             currentLine++
             addLine(it, data)

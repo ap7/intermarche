@@ -99,7 +99,6 @@ class ProductDetailsActivity : BaseActivity(
     override fun onCreate(savedInstanceState: Bundle?) {
         this.window.applyDefaultTransitions()
         super.onCreate(savedInstanceState)
-        supportPostponeEnterTransition()
         injector.appComponent().inject(this)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         if (intent.hasExtra(EXTRA_PRODUCTDETAILS)) {

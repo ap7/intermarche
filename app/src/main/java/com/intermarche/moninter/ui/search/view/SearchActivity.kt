@@ -146,7 +146,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         if (LocalFeatureFlipping.isFeatureActivated(SEARCH_WITH_SCAN)) {
             scan.show()
             scan_divider.show()
-        }else{
+        } else {
             scan.go()
             scan_divider.go()
         }
@@ -253,9 +253,9 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                     snackbars += displaySnackbar(view = contentView,
                                                  messageResId = R.string.search_snackbar_no_network,
                                                  actionResId = R.string.search_snackbar_cta_ok,
-                                                 duration = Snackbar.LENGTH_INDEFINITE) { snackbar ->
+                                                 duration = Snackbar.LENGTH_INDEFINITE, action = { snackbar ->
                         snackbar.dismiss()
-                    }
+                    })
                 }
 
         disposables += viewModel.searchResults

@@ -22,6 +22,9 @@ import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.domain.store.NotECommerceStoreException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.bind
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.HISTORIC_SEARCH
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.SEARCH_WITH_SCAN
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.State
@@ -50,6 +53,7 @@ import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.inputMethodManager
 import com.intermarche.moninter.utils.intentFor
@@ -69,9 +73,12 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
 
     companion object {
-        fun createIntent(source: Activity, query: String? = null) = source.intentFor<SearchActivity>().apply {
+        fun createIntent(source: Activity, query: String? = null, showEmptyState: Boolean = false) = source.intentFor<SearchActivity>().apply {
             if (query != null) {
                 putExtra(ARG_QUERY, query)
+            }
+            if (showEmptyState) {
+                putExtra(ARG_EMPTY_STATE, showEmptyState)
             }
         }
 
@@ -81,11 +88,13 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
             }
         }
 
+
         private const val PARAM_SEARCH_DEEP_LINK_OPTIONS = "PARAM_SEARCH_DEEP_LINK_OPTIONS"
 
         const val ARG_IS_SEARCH_MODE = "ARG_IS_SEARCH_MODE"
         const val ARG_CURRENT_TERMS = "ARG_CURRENT_TERMS"
         const val ARG_QUERY = "arg_query"
+        const val ARG_EMPTY_STATE = "arg_empty_state"
         const val REQUEST_CODE_BARCODE_SCAN = 2019
     }
 
@@ -119,13 +128,29 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         var initialQuery = ""
         if (intent.hasExtra(ARG_QUERY)) {
             initialQuery = intent.getStringExtra(ARG_QUERY)
+
         }
-        searchViewManager = SearchViewManager(rootView, this, initialQuery)
+        if (intent.hasExtra(ARG_EMPTY_STATE)) {
+            searchViewManager = SearchViewManager(rootView, this, initialQuery, false)
+            showBarCodeEmptyState(initialQuery)
+        } else {
+            searchViewManager = SearchViewManager(rootView, this, initialQuery)
+
+        }
 
         autocompleteViewModel = getViewModel { autocompleteViewModelFactory.supply() }
 
         bindings.autocomplete = autocompleteViewModel
         search_last_layout.itemAnimator = DefaultItemAnimator()
+
+        if (LocalFeatureFlipping.isFeatureActivated(SEARCH_WITH_SCAN)) {
+            scan.show()
+            scan_divider.show()
+        }else{
+            scan.go()
+            scan_divider.go()
+        }
+
         searchViewManager.setOnQueryTextListener(object : OnQueryTextListener {
             override fun onQueryTextSubmit(text: String): Boolean {
                 tagManager.sendProductSearch()
@@ -141,10 +166,13 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                     search_last_layout.go(true)
                     scan_divider.go(true)
                 } else {
-                    scan.show(true)
-                    scan_divider.show(false)
-                    search_last_layout.show(true)
-
+                    if (LocalFeatureFlipping.isFeatureActivated(SEARCH_WITH_SCAN)) {
+                        scan.show(true)
+                        scan_divider.show(false)
+                    }
+                    if (LocalFeatureFlipping.isFeatureActivated(HISTORIC_SEARCH)) {
+                        search_last_layout.show(true)
+                    }
                 }
                 return true
             }
@@ -175,7 +203,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                                                                                            Timber.e(it.toString())
                                                                                        })
         scan.setOnClickListener {
-            goTo(Intent(this, SearchBarCodeScannerActivity::class.java))
+            goTo(Intent(this, SearchBarCodeScannerActivity::class.java), REQUEST_CODE_BARCODE_SCAN)
         }
     }
 
@@ -276,9 +304,17 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if ((requestCode == REQUEST_CODE_BARCODE_SCAN) && (resultCode == Activity.RESULT_OK)) {
-            Timber.e(data?.extras?.getString(BaseBarCodeScannerActivity.EXTRA_BARCODE) ?: "")
+        if ((requestCode == REQUEST_CODE_BARCODE_SCAN) && (resultCode == SearchBarCodeScannerActivity.RESULT_PRODUCT_NOT_FOUND)) {
+            val barCodeText = data?.extras?.getString(BaseBarCodeScannerActivity.EXTRA_BARCODE, "") ?: ""
+            showBarCodeEmptyState(barCodeText)
         }
+    }
+
+    fun showBarCodeEmptyState(barCodeText: String) {
+        scan.go(true)
+        search_last_layout.go(true)
+        scan_divider.go(true)
+        searchViewManager.showEmptyStateScan(barCodeText)
     }
 
     private fun tagFilters(selectedFilters: List<Filter>) {

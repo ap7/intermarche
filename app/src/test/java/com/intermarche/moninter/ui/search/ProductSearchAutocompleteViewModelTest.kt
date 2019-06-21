@@ -2,12 +2,14 @@ package com.intermarche.moninter.ui.search
 
 import android.accounts.NetworkErrorException
 import com.google.common.truth.Truth.assertThat
+import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatusUnknown
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.account.Data.store
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
@@ -22,9 +24,14 @@ import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.verifyZeroInteractions
+import org.mockito.MockitoAnnotations
 import org.mockito.junit.MockitoJUnitRunner
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
 
-@RunWith(MockitoJUnitRunner::class)
+@RunWith(RobolectricTestRunner::class)
+@Config(application = TestApplication::class)
 class ProductSearchAutocompleteViewModelTest {
 
     @Mock private lateinit var productSearchRepository: ProductSearchRepository
@@ -34,6 +41,7 @@ class ProductSearchAutocompleteViewModelTest {
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
+        MockitoAnnotations.initMocks(this)
         viewModel = ProductSearchAutocompleteViewModel(productSearchRepository, storesManager, mock(), mock())
     }
 
@@ -54,6 +62,7 @@ class ProductSearchAutocompleteViewModelTest {
     fun should_get_suggestion_list_when_more_than_2_chars() {
         // Given
         val terms = "poi"
+        LocalFeatureFlipping.init(RuntimeEnvironment.application)
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(id = "storeId"))))
         given(productSearchRepository.autocomplete(eq("storeId"), eq("poi"))).willReturn(Single.just(listOf("poisson", "pois", "point")))
         viewModel.init()
@@ -79,6 +88,7 @@ class ProductSearchAutocompleteViewModelTest {
     @Test
     fun should_invoke_service_only_once_when_terms_are_typed_fast() {
         // Given
+        LocalFeatureFlipping.init(RuntimeEnvironment.application)
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(id = "storeId"))))
         given(productSearchRepository.autocomplete(eq("storeId"), eq("poisson frais"))).willReturn(Single.just(listOf("poisson frais", "sushi")))
         viewModel.init()
@@ -107,6 +117,7 @@ class ProductSearchAutocompleteViewModelTest {
     @Test
     fun should_not_search_on_WS_but_return_empty_list_when_store_is_absent_for_any_reason() {
         // Given
+        LocalFeatureFlipping.init(RuntimeEnvironment.application)
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StoreStatusUnknown(RuntimeException("Test error"))))
         viewModel.init()
 
@@ -124,6 +135,7 @@ class ProductSearchAutocompleteViewModelTest {
     @Test
     fun should_not_crash_and_not_break_feature_when_an_unexpected_error_happens() {
         // Given
+        LocalFeatureFlipping.init(RuntimeEnvironment.application)
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store)))
         given(productSearchRepository.autocomplete(any(), eq("Oups"))).willReturn(
                 Single.error(NetworkErrorException("Test error"))

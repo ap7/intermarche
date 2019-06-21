@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.home.view.HomeShopAnimationsItemViewModel"/>
+    </data>
+
+    <androidx.cardview.widget.CardView
+        style="@style/AppTheme.CardView"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_margin="@dimen/value_4dp"
+        android:layout_weight="1"
+        android:contentDescription="@{model.text}"
+        android:foreground="?attr/selectableItemBackground"
+        android:onClick="@{() -> model.onLaunchAction() }"
+        app:cardBackgroundColor="@color/background_grey_darker"
+        tools:layout_width="match_parent">
+
+        <!-- Background image -->
+        <ImageView
+            imageUrl="@{model.backgroundUrl}"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:adjustViewBounds="true"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            tools:src="@drawable/bg_shop_promotion"
+            />
+
+        <!-- Contents -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="noHideDescendants"
+            android:orientation="vertical"
+            android:paddingBottom="@dimen/value_16dp"
+            android:paddingEnd="@dimen/value_8dp"
+            android:paddingStart="@dimen/value_8dp"
+            android:paddingTop="@dimen/value_16dp"
+            tools:layout_width="match_parent">
+
+            <ImageView
+                android:id="@+id/imageView"
+                imageUrl="@{model.foregroundUrl}"
+                placeholder="@{@drawable/ic_product_no_visual}"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/value_128dp"
+                android:importantForAccessibility="no"
+                tools:src="@drawable/ic_product_no_visual"/>
+
+            <TextView
+                android:id="@+id/textView"
+                style="@style/AppTheme.TextAppearance.Black.Bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/value_8dp"
+                android:layout_marginTop="@dimen/value_8dp"
+                android:layout_weight="1"
+                android:gravity="top"
+                android:text="@{model.text}"
+                tools:text="Un ticket de caisse c'est nul sauf quand ça vous fait gagner des milliers de cadeaux"/>
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+</layout>

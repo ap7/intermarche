@@ -144,6 +144,7 @@
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/scan"
+                    android:visibility="gone"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:background="?android:attr/selectableItemBackground"
@@ -186,6 +187,7 @@
 
                 <View
                     android:id="@+id/scan_divider"
+                    android:visibility="gone"
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/divider_height"
                     android:background="@color/divider_white"/>

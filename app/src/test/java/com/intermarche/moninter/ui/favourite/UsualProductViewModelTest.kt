@@ -31,13 +31,15 @@ class UsualProductViewModelTest {
     private val productCellModel: ProductCellLayout.Model = product.toCellModel(locale = Locale.FRANCE,
                                                                                 resources = AndroidResources(RuntimeEnvironment.application))
     private lateinit var viewModel: UsualProductViewModel
-
+    private lateinit var resources: AndroidResources
     @Before
     fun before() {
         MockitoAnnotations.initMocks(this)
+        resources = AndroidResources(RuntimeEnvironment.application)
         viewModel = UsualProductViewModel(cellModel = productCellModel,
                                           listener = listener,
-                                          expandedViews = mutableSetOf())
+                                          expandedViews = mutableSetOf(),
+                                          resources = resources)
 
     }
 
@@ -48,7 +50,8 @@ class UsualProductViewModelTest {
         //when
         viewModel = UsualProductViewModel(cellModel = productCellModel,
                                           listener = listener,
-                                          expandedViews = mutableSetOf())
+                                          expandedViews = mutableSetOf(),
+                                          resources = resources)
         //then
         assertThat(viewModel.isProductInCart.get()).isTrue()
     }
@@ -61,7 +64,8 @@ class UsualProductViewModelTest {
         //when
         viewModel = UsualProductViewModel(cellModel = productCellModel,
                                           listener = listener,
-                                          expandedViews = mutableSetOf())
+                                          expandedViews = mutableSetOf(),
+                                          resources = resources)
         //then
         assertThat(viewModel.isProductInCart.get()).isFalse()
     }
@@ -74,7 +78,7 @@ class UsualProductViewModelTest {
         //when
         viewModel = UsualProductViewModel(cellModel = productCellModel,
                                           listener = listener,
-                                          expandedViews = mutableSetOf(productCellModel.product.ean13))
+                                          expandedViews = mutableSetOf(productCellModel.product.ean13), resources = resources)
         //then
         assertThat(viewModel.isBenefitDescriptionVisible.get()).isTrue()
     }
@@ -87,7 +91,8 @@ class UsualProductViewModelTest {
         //when
         viewModel = UsualProductViewModel(cellModel = productCellModel,
                                           listener = listener,
-                                          expandedViews = mutableSetOf())
+                                          expandedViews = mutableSetOf(),
+                                          resources = resources)
         //then
         assertThat(viewModel.isBenefitDescriptionVisible.get()).isFalse()
     }
@@ -100,7 +105,8 @@ class UsualProductViewModelTest {
         //when
         viewModel = UsualProductViewModel(cellModel = productCellModel,
                                           listener = listener,
-                                          expandedViews = mutableSetOf())
+                                          expandedViews = mutableSetOf(),
+                                          resources = resources)
         //then
         assertThat(viewModel.isBenefitDescriptionVisible.get()).isFalse()
     }
@@ -113,7 +119,8 @@ class UsualProductViewModelTest {
         //when
         viewModel = UsualProductViewModel(cellModel = productCellModel,
                                           listener = listener,
-                                          expandedViews = mutableSetOf(productCellModel.product.ean13))
+                                          expandedViews = mutableSetOf(productCellModel.product.ean13),
+                                          resources = resources)
         //then
         assertThat(viewModel.isBenefitDescriptionVisible.get()).isFalse()
     }
@@ -126,7 +133,8 @@ class UsualProductViewModelTest {
         //when
         viewModel = UsualProductViewModel(cellModel = productCellModel,
                                           listener = listener,
-                                          expandedViews = mutableSetOf(productCellModel.product.ean13))
+                                          expandedViews = mutableSetOf(productCellModel.product.ean13),
+                                          resources = resources)
         //then
         assertThat(viewModel.isBenefitDescriptionVisible.get()).isFalse()
     }
@@ -139,7 +147,8 @@ class UsualProductViewModelTest {
         //when
         viewModel = UsualProductViewModel(cellModel = productCellModel,
                                           listener = listener,
-                                          expandedViews = mutableSetOf(productCellModel.product.ean13))
+                                          expandedViews = mutableSetOf(productCellModel.product.ean13),
+                                          resources = resources)
         //then
         assertThat(viewModel.isBenefitDescriptionVisible.get()).isFalse()
     }
@@ -151,7 +160,8 @@ class UsualProductViewModelTest {
         //when
         viewModel = UsualProductViewModel(cellModel = productCellModel,
                                           listener = listener,
-                                          expandedViews = mutableSetOf(productCellModel.product.ean13))
+                                          expandedViews = mutableSetOf(productCellModel.product.ean13),
+                                          resources = resources)
         //then
         assertThat(viewModel.hasVolume).isTrue()
     }
@@ -163,7 +173,8 @@ class UsualProductViewModelTest {
         //when
         viewModel = UsualProductViewModel(cellModel = productCellModel,
                                           listener = listener,
-                                          expandedViews = mutableSetOf(productCellModel.product.ean13))
+                                          expandedViews = mutableSetOf(productCellModel.product.ean13),
+                                          resources = resources)
         //then
         assertThat(viewModel.hasVolume).isFalse()
     }
@@ -173,7 +184,8 @@ class UsualProductViewModelTest {
         //given
         viewModel = UsualProductViewModel(cellModel = productCellModel,
                                           listener = listener,
-                                          expandedViews = mutableSetOf())
+                                          expandedViews = mutableSetOf(),
+                                          resources = resources)
         //when
         viewModel.onShoppingCartClick()
         //then
@@ -185,14 +197,13 @@ class UsualProductViewModelTest {
         //given
         viewModel = UsualProductViewModel(cellModel = productCellModel,
                                           listener = listener,
-                                          expandedViews = mutableSetOf())
+                                          expandedViews = mutableSetOf(),
+                                          resources = resources)
         //when
         viewModel.onShoppingCartQuantityClick()
         //then
         verify(listener, once()).onShoppingCartQuantityClick(productCellModel)
     }
-
-
 
 
     @Test
@@ -206,7 +217,8 @@ class UsualProductViewModelTest {
 
         viewModel = UsualProductViewModel(cellModel = productCellModelWithQuality,
                                           listener = listener,
-                                          expandedViews = mutableSetOf(productWithPictoQuality.ean13))
+                                          expandedViews = mutableSetOf(productWithPictoQuality.ean13),
+                                          resources = resources)
 
         //when
         viewModel.onProductClicked(mock<ProductCellLayout>())
@@ -218,7 +230,6 @@ class UsualProductViewModelTest {
         assertThat(viewModel.urlPicto3).isEqualTo("")
         assertThat(viewModel.hasPictogramsShown).isEqualTo(true)
     }
-
 
 
     @Test
@@ -234,7 +245,8 @@ class UsualProductViewModelTest {
 
         viewModel = UsualProductViewModel(cellModel = productCellModelWithQuality,
                                           listener = listener,
-                                          expandedViews = mutableSetOf(productWithPictoQuality.ean13))
+                                          expandedViews = mutableSetOf(productWithPictoQuality.ean13),
+                                          resources = resources)
 
         //when
 
@@ -261,7 +273,8 @@ class UsualProductViewModelTest {
 
         viewModel = UsualProductViewModel(cellModel = productCellModelWithQuality,
                                           listener = listener,
-                                          expandedViews = mutableSetOf(productWithPictoQuality.ean13))
+                                          expandedViews = mutableSetOf(productWithPictoQuality.ean13),
+                                          resources = resources)
 
         //when
 
@@ -287,7 +300,8 @@ class UsualProductViewModelTest {
 
         viewModel = UsualProductViewModel(cellModel = productCellModelWithQuality,
                                           listener = listener,
-                                          expandedViews = mutableSetOf(productWithPictoQuality.ean13))
+                                          expandedViews = mutableSetOf(productWithPictoQuality.ean13),
+                                          resources = resources)
 
         //when
 

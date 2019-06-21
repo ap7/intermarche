@@ -56,7 +56,8 @@ internal fun ProductJson.toProduct(): Product {
                    isCumbersome = isDrive24Compatible?.let { !isDrive24Compatible } ?: false,
                    pictograms = pictogram,
                    isAvailableInStore = isAvailableInStore,
-                   collector = toCollector(isCollectorPartners, collectorLabel, collectorPoint, collectorIcon))
+                   collector = toCollector(isCollectorPartners, collectorLabel, collectorPoint, collectorIcon),
+                   marketPlace = marketPlace)
 
 }
 

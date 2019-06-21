@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable name="model" type="com.intermarche.moninter.ui.home.view.HomeGalleryItemViewModel"/>
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:paddingEnd="@dimen/value_8dp"
+        android:paddingStart="@dimen/value_8dp"
+        android:onClick="@{model::onItemClick}">
+
+        <ImageView
+            android:id="@+id/home_shop_image"
+            android:layout_width="@dimen/value_232dp"
+            android:layout_height="@dimen/value_232dp"
+            imageUrl="@{model.imageUrl}"
+            onError="@{@drawable/ic_product_no_visual}"
+            placeholder="@{@drawable/bg_product_placeholder}"
+            android:contentDescription="@null"/>
+
+        <View
+            android:id="@+id/home_shop_opacity_view"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/value_56dp"
+            android:background="#4B4B4B"
+            app:layout_constraintBottom_toBottomOf="@id/home_shop_image"
+            app:layout_constraintLeft_toLeftOf="@id/home_shop_image"
+            app:layout_constraintRight_toRightOf="@id/home_shop_image"/>
+
+        <TextView
+            android:id="@+id/home_shop_title"
+            style="@style/AppTheme.TextAppearance.Title.H4"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:ellipsize="end"
+            android:gravity="center_vertical"
+            android:lines="2"
+            android:textAlignment="center"
+            android:paddingLeft="@dimen/value_16dp"
+            android:paddingRight="@dimen/value_16dp"
+            android:textColor="@color/white"
+            app:layout_constraintBottom_toBottomOf="@id/home_shop_opacity_view"
+            app:layout_constraintLeft_toLeftOf="@id/home_shop_opacity_view"
+            app:layout_constraintRight_toRightOf="@id/home_shop_opacity_view"
+            app:layout_constraintTop_toTopOf="@id/home_shop_opacity_view"
+            android:text="@{model.text}"
+            tools:text="Le mois de la beauté"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

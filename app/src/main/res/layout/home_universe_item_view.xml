@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:bind="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable name="model" type="com.intermarche.moninter.ui.home.view.HomeUniverseItemViewModel"/>
+    </data>
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="@dimen/width_home_category"
+        android:layout_height="@dimen/height_home_category"
+        android:layout_marginEnd="@dimen/value_4dp"
+        android:layout_marginStart="@dimen/value_4dp"
+        android:orientation="vertical"
+        app:cardCornerRadius="@dimen/value_4dp"
+        android:onClick="@{model::onCategoryClicked}"
+        app:cardUseCompatPadding="true">
+
+        <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+
+            <ImageView android:layout_width="match_parent"
+                       android:layout_height="match_parent"
+                       android:adjustViewBounds="true"
+                       android:scaleType="centerCrop"
+                       bind:imageCategoryHomeRes="@{model.image}"
+                       tools:src="@drawable/bg_universe_bio"/>
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                      android:layout_gravity="center"
+                      android:layout_marginEnd="@dimen/value_2dp"
+                      android:layout_marginStart="@dimen/value_2dp"
+                      android:fontFamily="@font/intermarche_bold"
+                      android:text="@{model.title}"
+                      android:textColor="@color/white"
+                      android:textSize="13sp"/>
+        </FrameLayout>
+
+    </androidx.cardview.widget.CardView>
+</layout>

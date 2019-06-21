@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              xmlns:app="http://schemas.android.com/apk/res-auto"
+              xmlns:tools="http://schemas.android.com/tools"
+              android:layout_width="@dimen/value_168dp"
+              android:layout_height="wrap_content"
+              android:gravity="center_horizontal"
+              android:orientation="vertical"
+              android:paddingEnd="@dimen/value_8dp"
+              android:paddingStart="@dimen/value_8dp">
+
+    <ImageView android:id="@+id/home_prospectuses_item_thumbnail_legacy"
+               android:layout_width="match_parent"
+               android:layout_height="@dimen/value_128dp"
+               android:contentDescription="@null"/>
+
+    <TextView android:id="@+id/home_prospectuses_item_validity_legacy"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_marginTop="@dimen/value_12dp"
+              android:maxLines="1"
+              android:textColor="@color/grey_shade"
+              android:textSize="11sp"
+              tools:text="Du 30/09 au 06/04/2018"/>
+
+    <TextView android:id="@+id/home_prospectuses_item_name_legacy"
+              android:layout_width="match_parent"
+              android:layout_height="40dp"
+              android:layout_marginTop="@dimen/value_4dp"
+              android:gravity="center_horizontal"
+              android:textColor="@color/text_strong_shade"
+              app:autoSizeTextType="uniform"
+              app:autoSizeMaxTextSize="13sp"
+              app:autoSizeMinTextSize="10sp"
+              android:maxLines="2"
+              android:ellipsize="end"
+              tools:text="Les 4 semaines les moins chères de France"/>
+</LinearLayout>

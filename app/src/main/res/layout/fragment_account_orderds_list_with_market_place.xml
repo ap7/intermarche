@@ -14,7 +14,7 @@
             android:id="@+id/image"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/value_16dp"
+            android:layout_marginTop="@dimen/value_32dp"
             android:src="@drawable/ic_order_marketplace_list_empty"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -26,7 +26,7 @@
             style="@style/AppTheme.TextAppearance.Title.H4"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/value_16dp"
+            android:layout_marginTop="@dimen/value_24dp"
             android:text="@string/title_orders_list_marketplace"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -52,11 +52,15 @@
             style="@style/AppTheme.Button"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/value_32dp"
+            android:layout_marginTop="@dimen/value_8dp"
+            android:paddingEnd="@dimen/value_16dp"
+            android:paddingStart="@dimen/value_16dp"
             android:text="@string/goto_partners_orders_cta"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"/>
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/subtitle"
+            app:layout_constraintVertical_bias="0.55"/>
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>

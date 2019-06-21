@@ -23,8 +23,8 @@ def buildNumber = project.properties['build_number'] ?: "XX"
 def sprintNumber = project.properties['sprint_number'] ?: "XX"
 def releaseCandidate = project.properties['rc_number'] ?: 1
 
-def app_scheme_V1 = app_scheme_V1
-def app_scheme_V2 = app_scheme_V2
+def app_scheme_V1 = "monintermarchev1"
+def app_scheme_V2 = "monintermarche"
 def app_host = "intermarche.com"
 
 kapt {
@@ -134,7 +134,7 @@ android {
             buildConfigField "long", "ADJUST_INFO_3", "636017650"
             buildConfigField "long", "ADJUST_INFO_4", "2059854561"
 
-            buildConfigField "String", "APP_SCHEME", " \"${app_scheme_V1}\""
+            buildConfigField "String", "APP_SCHEME", "\"${app_scheme_V1}\""
             manifestPlaceholders = [appAuthRedirectScheme: "com.intermarche.moninter",
                                     appScheme            : "${app_scheme_V1}",
                                     hostName             : "${app_host}",
@@ -169,7 +169,7 @@ android {
             buildConfigField "String", "ADJUST_SIGN_UP_EVENT", "\"dyb474\""
             buildConfigField "String", "ADJUST_SIGN_IN_EVENT", "\"rrifgb\""
             buildConfigField "String", "ADJUST_ADD_TO_CART_EVENT", "\"coad3r\""
-            buildConfigField "String", "APP_SCHEME", " \"${app_scheme_V2}\""
+            buildConfigField "String", "APP_SCHEME", "\"${app_scheme_V2}\""
 
 
         }

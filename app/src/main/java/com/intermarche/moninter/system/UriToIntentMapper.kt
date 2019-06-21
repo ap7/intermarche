@@ -37,7 +37,6 @@ import com.intermarche.moninter.utils.intentFor
 import io.reactivex.Single
 import io.reactivex.SingleEmitter
 import timber.log.Timber
-import java.lang.Double.parseDouble
 
 
 class UriToIntentMapper(private val activity: Activity,
@@ -45,7 +44,7 @@ class UriToIntentMapper(private val activity: Activity,
                         private val shopRepository: ShopRepository,
                         private val prospectusRepository: ProspectusRepository,
                         private val userSession: UserSession,
-                        private var getProductDetailsInteractor: GetProductDetailsInteractor) {
+                        private val getProductDetailsInteractor: GetProductDetailsInteractor) {
 
     companion object {
         private const val HTTP_SCHEME = "http"
@@ -135,27 +134,31 @@ class UriToIntentMapper(private val activity: Activity,
     @SuppressLint("CheckResult")
     private fun productDetailsIntent(uri: Uri, emitter: SingleEmitter<Intent>) {
 
-        var idProduct = uri.lastPathSegment
+        val idProduct = uri.lastPathSegment
       /*
         case when the deeplink dont contains only the idProduct
        */
-        if(idProduct.contains("/"))
-        {
-            Timber.e("wrong IdProduct")
+        idProduct?.let {
+            if(idProduct.contains("/"))
+            {
+                Timber.e("wrong IdProduct")
+            }
+            else
+            {
+                getProductDetailsInteractor.getProductById(idProduct)
+                        .subscribeOn(ItmSchedulers.io())
+                        .observeOn(ItmSchedulers.mainThread())
+                        .subscribe({
+                                       val productDetails = it.value
+                                       if (productDetails != null) {
+                                           emitter.onSuccess(ProductDetailsActivity.createIntent(activity, productDetails = productDetails))
+                                       }
+                                   },
+                                   { Timber.e(it, "get details products by ID failed") })
+            }
+
         }
-        else
-        {
-            getProductDetailsInteractor.getProductById(idProduct)
-                    .subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.mainThread())
-                    .subscribe({
-                                   val productDetails = it.value
-                                   if (productDetails != null) {
-                                       emitter.onSuccess(ProductDetailsActivity.createIntent(activity, productDetails = productDetails))
-                                   }
-                               },
-                               { Timber.e(it, "get details products by ID failed") })
-        }
+
     }
 
     private fun handleShops(it: HomeShops, uri: Uri, emitter: SingleEmitter<Intent>) {

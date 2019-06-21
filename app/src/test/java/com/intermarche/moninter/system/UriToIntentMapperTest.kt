@@ -1,11 +1,11 @@
 package com.intermarche.moninter.system
 
-import android.app.Application
-import android.content.Context
+import android.app.Activity
 import android.content.Intent
 import android.net.Uri
-import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.app.TestApplication
+import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.store.shop.HomeShop
@@ -17,14 +17,12 @@ import com.intermarche.moninter.domain.store.user.UserShouldChoose
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
-import com.intermarche.moninter.tools.featureflipping.FeatureEnum.HOME_V2
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.CallbackActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
-import com.intermarche.moninter.ui.home.HomeActivityLegacy
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.prospectus.view.ProspectusActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
@@ -43,12 +41,8 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
-import org.mockito.Mockito
-import org.mockito.Mockito.doReturn
-import org.mockito.Mockito.spy
 import org.mockito.Mockito.verify
 import org.mockito.MockitoAnnotations
-import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
@@ -62,6 +56,9 @@ internal class UriToIntentMapperTest {
     @Mock private lateinit var userStoreManager: UserStoresManager
     @Mock private lateinit var shopRepository: ShopRepository
     @Mock private lateinit var prospectusRepository: ProspectusRepository
+    @Mock private lateinit var getProductDetailsInteractor: GetProductDetailsInteractor
+    @Mock private lateinit var activity: Activity
+    @Mock private lateinit var userSession: UserSession
 
     private val store = Data().domain.store
 
@@ -88,7 +85,7 @@ internal class UriToIntentMapperTest {
         ItmSchedulers.initForTests()
         MockitoAnnotations.initMocks(this)
         LocalFeatureFlipping.init(application = RuntimeEnvironment.application)
-        intentMapper = UriToIntentMapper(linkDispatcherActivity, userStoreManager, shopRepository, prospectusRepository)
+        intentMapper = UriToIntentMapper(activity, userStoreManager, shopRepository, prospectusRepository, userSession, getProductDetailsInteractor)
     }
 
     @Test
@@ -99,7 +96,7 @@ internal class UriToIntentMapperTest {
         //when
         intentMapper.dispatchIntent(intent)
         //then
-        verify(linkDispatcherActivity).startActivity(argThat { it.component.className == HomeActivity::class.java.canonicalName })
+        verify(activity).startActivity(argThat { it.component.className == HomeActivity::class.java.canonicalName })
     }
 
 
@@ -110,7 +107,7 @@ internal class UriToIntentMapperTest {
         //when
         intentMapper.dispatchIntent(intent)
         //then
-        verify(linkDispatcherActivity).startActivity(argThat { it.component.className == ShoppingCartActivity::class.java.canonicalName })
+        verify(activity).startActivity(argThat { it.component.className == ShoppingCartActivity::class.java.canonicalName })
     }
 
     @Test
@@ -120,7 +117,7 @@ internal class UriToIntentMapperTest {
         //when
         intentMapper.dispatchIntent(intent)
         //then
-        verify(linkDispatcherActivity).startActivity(argThat { it.component.className == LoyaltyActivity::class.java.canonicalName })
+        verify(activity).startActivity(argThat { it.component.className == LoyaltyActivity::class.java.canonicalName })
     }
 
     @Test
@@ -130,7 +127,7 @@ internal class UriToIntentMapperTest {
         //when
         intentMapper.dispatchIntent(intent)
         //then
-        verify(linkDispatcherActivity).startActivity(argThat { it.component.className == FavouriteActivity::class.java.canonicalName })
+        verify(activity).startActivity(argThat { it.component.className == FavouriteActivity::class.java.canonicalName })
     }
 
     @Test
@@ -140,7 +137,7 @@ internal class UriToIntentMapperTest {
         //when
         intentMapper.dispatchIntent(intent)
         //then
-        verify(linkDispatcherActivity).startActivity(argThat { it.component.className == AccountActivity::class.java.canonicalName })
+        verify(activity).startActivity(argThat { it.component.className == AccountActivity::class.java.canonicalName })
     }
 
     @Test
@@ -150,7 +147,7 @@ internal class UriToIntentMapperTest {
         //when
         intentMapper.dispatchIntent(intent)
         //then
-        verify(linkDispatcherActivity).startActivity(argThat { it.component.className == StoreLocatorActivity::class.java.canonicalName })
+        verify(activity).startActivity(argThat { it.component.className == StoreLocatorActivity::class.java.canonicalName })
     }
 
     @Test
@@ -161,7 +158,7 @@ internal class UriToIntentMapperTest {
         //when
         intentMapper.dispatchIntent(intent)
         //then
-        verify(linkDispatcherActivity).startActivity(argThat {
+        verify(activity).startActivity(argThat {
             it.component.className == SearchActivity::class.java.canonicalName
                     && it.extras.get("PARAM_SEARCH_DEEP_LINK_OPTIONS") == expectedOptions
         })
@@ -174,7 +171,7 @@ internal class UriToIntentMapperTest {
         //when
         intentMapper.dispatchIntent(intent)
         //then
-        verify(linkDispatcherActivity).startActivity(argThat { it.component.className == SearchActivity::class.java.canonicalName })
+        verify(activity).startActivity(argThat { it.component.className == SearchActivity::class.java.canonicalName })
     }
 
     @Test
@@ -185,7 +182,7 @@ internal class UriToIntentMapperTest {
         //when
         intentMapper.dispatchIntent(intent)
         //then
-        verify(linkDispatcherActivity).startActivity(argThat {
+        verify(activity).startActivity(argThat {
             it.component.className == StoreDetailActivity::class.java.canonicalName
                     && it.extras.get("EXTRA_STORE") == storeStatusPresent.store
                     && it.extras.get("EXTRA_STORE_TYPE") == StoreLocatorViewModel.StoreType.DRIVE.value
@@ -200,7 +197,7 @@ internal class UriToIntentMapperTest {
         //when
         intentMapper.dispatchIntent(intent)
         //then
-        verify(linkDispatcherActivity).startActivity(argThat { it.component.className == SplashScreenActivity::class.java.canonicalName })
+        verify(activity).startActivity(argThat { it.component.className == SplashScreenActivity::class.java.canonicalName })
     }
 
     @Test
@@ -222,7 +219,7 @@ internal class UriToIntentMapperTest {
         //when
         intentMapper.dispatchIntent(intent)
         //then
-        verify(linkDispatcherActivity).startActivity(argThat {
+        verify(activity).startActivity(argThat {
             it.component.className == ShopActivity::class.java.canonicalName
                     && it.extras.get("x-shop_id") == "222"
                     && it.extras.get("x-image_url") == "http://image222h.jpg"
@@ -248,7 +245,7 @@ internal class UriToIntentMapperTest {
         //when
         intentMapper.dispatchIntent(intent)
         //then
-        verify(linkDispatcherActivity).startActivity(argThat {
+        verify(activity).startActivity(argThat {
             it.component.className == SplashScreenActivity::class.java.canonicalName
         })
     }
@@ -262,7 +259,7 @@ internal class UriToIntentMapperTest {
         //when
         intentMapper.dispatchIntent(intent)
         //then
-        verify(linkDispatcherActivity).startActivity(argThat {
+        verify(activity).startActivity(argThat {
             it.component.className == SplashScreenActivity::class.java.canonicalName
         })
     }
@@ -282,7 +279,7 @@ internal class UriToIntentMapperTest {
         //when
         intentMapper.dispatchIntent(intent)
 
-        verify(linkDispatcherActivity).startActivity(argThat { it.component.className == SplashScreenActivity::class.java.canonicalName })
+        verify(activity).startActivity(argThat { it.component.className == SplashScreenActivity::class.java.canonicalName })
     }
 
     @Test
@@ -292,7 +289,7 @@ internal class UriToIntentMapperTest {
         //when
         intentMapper.dispatchIntent(intent)
         //then
-        verify(linkDispatcherActivity).startActivity(argThat {
+        verify(activity).startActivity(argThat {
             it.component.className == CallbackActivity::class.java.canonicalName
         })
     }
@@ -304,7 +301,7 @@ internal class UriToIntentMapperTest {
         //when
         intentMapper.dispatchIntent(intent)
         //then
-        verify(linkDispatcherActivity).startActivity(argThat {
+        verify(activity).startActivity(argThat {
             it.component.className == SplashScreenActivity::class.java.canonicalName
         })
     }
@@ -324,7 +321,7 @@ internal class UriToIntentMapperTest {
         //when
         intentMapper.dispatchIntent(intent)
         //then
-        verify(linkDispatcherActivity).startActivity(argThat {
+        verify(activity).startActivity(argThat {
             it.component.className == ProspectusActivity::class.java.canonicalName
                     && it.extras.get("PROSPECTUS_ID") == 3605
                     && it.extras.get("PROSPECTUS_NAME") == "Les 4 semaines les moins chères de France"
@@ -346,7 +343,7 @@ internal class UriToIntentMapperTest {
         //when
         intentMapper.dispatchIntent(intent)
         //then
-        verify(linkDispatcherActivity).startActivity(argThat {
+        verify(activity).startActivity(argThat {
             it.component.className == SplashScreenActivity::class.java.canonicalName
         })
     }
@@ -360,7 +357,7 @@ internal class UriToIntentMapperTest {
         //when
         intentMapper.dispatchIntent(intent)
         //then
-        verify(linkDispatcherActivity).startActivity(argThat {
+        verify(activity).startActivity(argThat {
             it.component.className == SplashScreenActivity::class.java.canonicalName
         })
     }

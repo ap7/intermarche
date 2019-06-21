@@ -60,7 +60,7 @@ class UriToIntentMapper(private val activity: Activity,
         val scheme = uri.scheme.toLowerCase()
         val host = uri.host.toLowerCase()
 
-        if (scheme == BuildConfig.APP_SCHEME.toLowerCase() && uri.isHierarchical) {
+        if (scheme == BuildConfig.APP_SCHEME && uri.isHierarchical) {
             observeDestinationIntent(uri)
                     .subscribeOn(ItmSchedulers.computation())
                     .subscribe(::reachActivity, ::handleError)

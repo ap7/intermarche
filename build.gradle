@@ -102,8 +102,6 @@ ext {
     installreferer_version = '1.0'
     contentsquare_version = '1.6'
     lottie_version = '2.7.0'
-    app_scheme_V1 = "monintermarcheV1"
-    app_scheme_V2 = "monintermarche"
 }
 
 allprojects {

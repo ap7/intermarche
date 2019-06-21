@@ -138,7 +138,8 @@ android {
             buildConfigField "String", "APP_SCHEME", "\"${app_scheme_V1}\""
             manifestPlaceholders = [appAuthRedirectScheme: "com.intermarche.moninter",
                                     appScheme            : "${app_scheme_V1}",
-                                    hostName             : "${app_host}"]
+                                    hostName             : "${app_host}",
+                                    appIcon              : "@mipmap/ic_launcher_v_1"]
 
             buildConfigField "String", "ADJUST_ORDER_RECAP_EVENT", "\"bj8gxy\""
             buildConfigField "String", "ADJUST_REVENUE_EVENT", "\"dicgac\""
@@ -163,7 +164,8 @@ android {
             buildConfigField "String", "APP_SCHEME", "\"${app_scheme_V2}\""
             manifestPlaceholders = [appAuthRedirectScheme: "com.intermarche.moninter",
                                     appScheme            : "${app_scheme_V2}",
-                                    hostName             : "${app_host}"]
+                                    hostName             : "${app_host}",
+                                    appIcon              : "@mipmap/ic_launcher"]
 
             buildConfigField "String", "ADJUST_ORDER_RECAP_EVENT", "\"op9k3a\""
             buildConfigField "String", "ADJUST_REVENUE_EVENT", "\"n8xs0u\""
@@ -229,7 +231,6 @@ android {
             buildConfigField "String", "AT_SECURED_LOG", "\"logs1409\""
             buildConfigField "String", "BATCH_API_KEY", "\"${batch_live_api_key}\""
             buildConfigField "String", "CRITIZR_KEY", "\"b0838318040e151e2bf189b12a86c7c5\""
-
 
 
         }
@@ -341,7 +342,6 @@ dependencies {
 }
 
 
-
 private String generateVersion() {
     String version = "${ext.versionMajor}.${ext.versionMinor}.${ext.versionPatch}";
 
@@ -392,7 +392,7 @@ if (dynatraceEnabled()) {
 def checkVersionNumber(prefix, versionNumber) {
     if (versionNumber == null) {
         throw new GradleScriptException("version number is mandatory", null)
-    }else if (prefix == null){
+    } else if (prefix == null) {
         throw new GradleScriptException("prefix is mandatory", null)
     } else {
         return "#" + prefix + versionNumber

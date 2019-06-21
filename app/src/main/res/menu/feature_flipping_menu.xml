@@ -59,6 +59,10 @@
             android:id="@+id/feature_product_details_V2"
             android:checkable="true"
             android:title="@string/product_details_V3"/>
+        <item
+            android:id="@+id/feature_double_panier"
+            android:checkable="true"
+            android:title="@string/feature_double_panier"/>
     </group>
 
 </menu>

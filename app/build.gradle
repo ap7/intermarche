@@ -15,7 +15,7 @@ ext.versionClassifier = ""
 
 
 /* API KEYS */
-def batch_dev_api_key = "DEV5A1EDD91B80E843DB02FADD7E0F"
+def batch_dev_api_key = "5B5B3212C5EEC9A0E9F5A68AE9A8BD"
 def batch_live_api_key = "5A1EDD91B7CF4C03F63AEE97057CDB"
 /* ======== */
 

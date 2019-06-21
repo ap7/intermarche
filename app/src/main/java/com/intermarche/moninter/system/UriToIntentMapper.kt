@@ -37,6 +37,7 @@ import com.intermarche.moninter.utils.intentFor
 import io.reactivex.Single
 import io.reactivex.SingleEmitter
 import timber.log.Timber
+import java.lang.Double.parseDouble
 
 
 class UriToIntentMapper(private val activity: Activity,
@@ -133,7 +134,27 @@ class UriToIntentMapper(private val activity: Activity,
 
     @SuppressLint("CheckResult")
     private fun productDetailsIntent(uri: Uri, emitter: SingleEmitter<Intent>) {
-        val idProduct = uri.lastPathSegment
+
+        var idProduct = uri.lastPathSegment
+      /*
+        case when the deeplink dont contains only the idProduct
+       */
+        if(idProduct.contains("/"))
+        {
+            var strIdProduct = idProduct.split("/")
+            strIdProduct?.let {
+                for(item  in strIdProduct)
+                {
+                    try {
+                        val num = parseDouble(item)
+                        idProduct = num.toString()
+                    } catch (error: NumberFormatException) {
+                        Timber.e(error, "invalid number format")
+                    }
+                }
+
+            }
+        }
 
         getProductDetailsInteractor.getProductById(idProduct)
                 .subscribeOn(ItmSchedulers.io())

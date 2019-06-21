@@ -13,6 +13,7 @@ ext.versionMinor = 4
 ext.versionPatch = 0
 ext.versionClassifier = ""
 
+
 /* API KEYS */
 def batch_dev_api_key = "DEV5A1EDD91B80E843DB02FADD7E0F"
 def batch_live_api_key = "5A1EDD91B7CF4C03F63AEE97057CDB"
@@ -22,11 +23,9 @@ def buildNumber = project.properties['build_number'] ?: "XX"
 def sprintNumber = project.properties['sprint_number'] ?: "XX"
 def releaseCandidate = project.properties['rc_number'] ?: 1
 
-//def app_scheme_V1 = "monintermarcheV1"
-def app_scheme_V1 = "monintermarche"
-def app_scheme_V2 = "monintermarche"
+def app_scheme_V1 = app_scheme_V1
+def app_scheme_V2 = app_scheme_V2
 def app_host = "intermarche.com"
-
 
 kapt {
     correctErrorTypes = true
@@ -135,7 +134,7 @@ android {
             buildConfigField "long", "ADJUST_INFO_3", "636017650"
             buildConfigField "long", "ADJUST_INFO_4", "2059854561"
 
-            buildConfigField "String", "APP_SCHEME", "\"${app_scheme_V1}\""
+            buildConfigField "String", "APP_SCHEME", " \"${app_scheme_V1}\""
             manifestPlaceholders = [appAuthRedirectScheme: "com.intermarche.moninter",
                                     appScheme            : "${app_scheme_V1}",
                                     hostName             : "${app_host}",
@@ -146,7 +145,6 @@ android {
             buildConfigField "String", "ADJUST_SIGN_UP_EVENT", "\"esf1ij\""
             buildConfigField "String", "ADJUST_SIGN_IN_EVENT", "\"75cbjq\""
             buildConfigField "String", "ADJUST_ADD_TO_CART_EVENT", "\"mqtddc\""
-
         }
 
         storeV2 {
@@ -161,7 +159,6 @@ android {
             buildConfigField "long", "ADJUST_INFO_4", "929331269"
 
 
-            buildConfigField "String", "APP_SCHEME", "\"${app_scheme_V2}\""
             manifestPlaceholders = [appAuthRedirectScheme: "com.intermarche.moninter",
                                     appScheme            : "${app_scheme_V2}",
                                     hostName             : "${app_host}",
@@ -172,6 +169,8 @@ android {
             buildConfigField "String", "ADJUST_SIGN_UP_EVENT", "\"dyb474\""
             buildConfigField "String", "ADJUST_SIGN_IN_EVENT", "\"rrifgb\""
             buildConfigField "String", "ADJUST_ADD_TO_CART_EVENT", "\"coad3r\""
+            buildConfigField "String", "APP_SCHEME", " \"${app_scheme_V2}\""
+
 
         }
 
@@ -231,7 +230,6 @@ android {
             buildConfigField "String", "AT_SECURED_LOG", "\"logs1409\""
             buildConfigField "String", "BATCH_API_KEY", "\"${batch_live_api_key}\""
             buildConfigField "String", "CRITIZR_KEY", "\"b0838318040e151e2bf189b12a86c7c5\""
-
 
 
         }
@@ -343,7 +341,6 @@ dependencies {
 }
 
 
-
 private String generateVersion() {
     String version = "${ext.versionMajor}.${ext.versionMinor}.${ext.versionPatch}";
 
@@ -394,7 +391,7 @@ if (dynatraceEnabled()) {
 def checkVersionNumber(prefix, versionNumber) {
     if (versionNumber == null) {
         throw new GradleScriptException("version number is mandatory", null)
-    }else if (prefix == null){
+    } else if (prefix == null) {
         throw new GradleScriptException("prefix is mandatory", null)
     } else {
         return "#" + prefix + versionNumber

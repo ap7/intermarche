@@ -52,7 +52,7 @@
             style="@style/AppTheme.Button"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="@dimen/value_8dp"
             android:paddingEnd="@dimen/value_16dp"
             android:paddingStart="@dimen/value_16dp"
             android:text="@string/goto_partners_orders_cta"

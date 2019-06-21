@@ -34,6 +34,7 @@ import timber.log.Timber
 import javax.inject.Inject
 import androidx.appcompat.app.AlertDialog
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isProductDetailsV3
+import com.intermarche.moninter.ui.home.v2.HomeActivity
 import kotlinx.android.synthetic.main.product_details_activity.*
 import kotlinx.android.synthetic.main.state_marketplace_dialog.view.*
 
@@ -129,6 +130,10 @@ class ProductDetailsActivity : BaseActivity(
             FROM_PROMOTION -> tagManager.sendProductDetailsFromProductsListInPromotion()
         }
 
+        toolbar?.setNavigationOnClickListener {
+            handleBack()
+        }
+
     }
 
     override fun onResume() {
@@ -145,6 +150,10 @@ class ProductDetailsActivity : BaseActivity(
     override fun onSupportNavigateUp(): Boolean {
         finishAfterTransition()
         return true
+    }
+
+    override fun onBackPressed() {
+        handleBack()
     }
 
     /* ****************************************

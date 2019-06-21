@@ -57,10 +57,10 @@ class UriToIntentMapper(private val activity: Activity,
     fun dispatchIntent(intent: Intent) {
         val uri = intent.data?.let { it } ?: throw IllegalArgumentException("Uri cannot be null")
 
-        val scheme = uri.scheme.toLowerCase()
+        val scheme = uri.scheme
         val host = uri.host.toLowerCase()
 
-        if (scheme == BuildConfig.APP_SCHEME.toLowerCase() && uri.isHierarchical) {
+        if (scheme == BuildConfig.APP_SCHEME && uri.isHierarchical) {
             observeDestinationIntent(uri)
                     .subscribeOn(ItmSchedulers.computation())
                     .subscribe(::reachActivity, ::handleError)

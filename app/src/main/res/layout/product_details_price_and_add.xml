@@ -83,7 +83,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/value_8dp"
-            android:text="@{model.getPrice(context)}"
+            android:text="@{model.price}"
             android:transitionName="@string/shared_elt_price"
             app:layout_constraintEnd_toStartOf="@+id/product_details_shopping_cart"
             app:layout_constraintTop_toBottomOf="@+id/product_details_originPrice"

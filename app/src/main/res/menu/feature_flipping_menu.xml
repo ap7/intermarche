@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
-    <group android:id="@+id/feature_flipping_group">
+    <group android:id="@+id/technicals_feature_flipping_group">
         <item
             android:id="@+id/feature_cart"
             android:checkable="true"
@@ -37,6 +37,32 @@
             android:id="@+id/env_prod"
             android:checkable="true"
             android:title="@string/env_prod"/>
+    </group>
+    <group android:id="@+id/features_flipping_group">
+        <item
+            android:id="@+id/feature_home_v_2"
+            android:checkable="true"
+            android:title="@string/feature_home_v_2"/>
+        <item
+            android:id="@+id/feature_market_place"
+            android:checkable="true"
+            android:title="@string/marketplace"/>
+        <item
+            android:id="@+id/feature_search_historic"
+            android:checkable="true"
+            android:title="@string/search_historic"/>
+        <item
+            android:id="@+id/feature_search_with_scan"
+            android:checkable="true"
+            android:title="@string/search_with_scan"/>
+        <item
+            android:id="@+id/feature_product_details_V2"
+            android:checkable="true"
+            android:title="@string/product_details_V3"/>
+        <item
+            android:id="@+id/feature_double_panier"
+            android:checkable="true"
+            android:title="@string/feature_double_panier"/>
     </group>
 
 </menu>

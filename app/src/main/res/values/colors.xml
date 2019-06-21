@@ -76,6 +76,7 @@
 
     <!-- Home -->
     <color name="home_loyalty">#FF1F9849</color>
+    <color name="hint_search">#FF999999</color>
 
     <!-- Feedback -->
     <color name="feedback_button">#232323</color>
@@ -86,4 +87,6 @@
     <color name="comment_separator">#FFD8D8D8</color>
     <!--store selector list pdv-->
     <color name="online_course_background">#B3F2F2F2</color>
+    <color name="text_color_cell_market_place">#1A171B</color>
+    <color name="background_similar_offer">#FFD8D8D8</color>
 </resources>

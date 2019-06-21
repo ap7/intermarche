@@ -27,6 +27,10 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.DOUBLE_PANIER
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.HOME_V2
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isDoublePanierActivated
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
@@ -74,8 +78,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         private const val REPLACE_REQUEST_CODE = 170
         private const val COMPLETE_FORM_REQUEST_CODE = 15
         private const val COMPLETE_CONFLICT_DELETION_CODE = 140
-        fun createIntent(source: Context) = source.intentFor<ShopCartActivity>()
-//        fun createIntent(source: Context) = source.intentFor<ShoppingCartActivity>()
+        fun createIntent(source: Context) = if (isDoublePanierActivated()) source.intentFor<ShopCartActivity>() else source.intentFor<ShoppingCartActivity>()
     }
 
     @Inject lateinit var viewModel: ShoppingCartViewModel

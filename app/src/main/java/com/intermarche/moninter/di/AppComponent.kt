@@ -37,6 +37,8 @@ import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsM
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
 import com.intermarche.moninter.ui.account.management.preferences.PreferencesActivity
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneDialogFragment
+import com.intermarche.moninter.ui.account.ordersListMarketPlace.AccountOrdersListWithMarketPlaceActivity
+import com.intermarche.moninter.ui.account.ordersListMarketPlace.InterMarcheOrderListFragment
 import com.intermarche.moninter.ui.account.sav.OrdersListSavActivity
 import com.intermarche.moninter.ui.account.signup.SignUpSuccessActivity
 import com.intermarche.moninter.ui.cart.v2.ShopCartActivity
@@ -50,7 +52,8 @@ import com.intermarche.moninter.ui.checkout.signup.CheckoutSignUpSuccessActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.feedback.FeedbackActivity
 import com.intermarche.moninter.ui.galleries.GalleriesActivity
-import com.intermarche.moninter.ui.home.view.HomeActivity
+import com.intermarche.moninter.ui.home.HomeActivityLegacy
+import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingActivity
 import com.intermarche.moninter.ui.order.OrderDetailActivity
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
@@ -105,6 +108,7 @@ interface AppComponent {
     fun inject(activity: ItmConnectActivity)
     fun inject(activity: ShoppingCartActivity)
     fun inject(activity: HomeActivity)
+    fun inject(activity: HomeActivityLegacy)
     fun inject(activity: ProductUniversesActivity)
     fun inject(activity: ProductShelvesActivity)
     fun inject(activity: ProductFamiliesActivity)
@@ -166,5 +170,8 @@ interface AppComponent {
     fun inject(activity: LoyaltyBarCodeScannerActivity)
 
     fun inject(fragment: FilterStoreLocatorFragment)
+
+    fun inject(fragment: InterMarcheOrderListFragment)
+    fun inject(activity: AccountOrdersListWithMarketPlaceActivity)
     fun inject(activity: ShopCartActivity)
 }

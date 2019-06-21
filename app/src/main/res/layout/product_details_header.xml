@@ -109,6 +109,29 @@
             app:layout_constraintTop_toBottomOf="@id/product_details_name"
             tools:text="La bouteille de 1 Litre"/>
 
+        <TextView
+            android:id="@+id/market_place_state"
+            visible="@{model.isMarketPlace}"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@{model.state}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/product_details_conditioning"
+            tools:text="Etat du produit:"/>
+
+        <ImageButton
+            android:id="@+id/market_place_states_info"
+            style="@style/Apptentive.Widget.Button.Borderless"
+            visible="@{model.isMarketPlace}"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@null"
+            android:onClick="@{() -> model.onShowStatePopupClicked()}"
+            android:src="@drawable/ic_info_state_marketplace"
+            app:layout_constraintBottom_toBottomOf="@+id/market_place_state"
+            app:layout_constraintStart_toEndOf="@id/market_place_state"
+            app:layout_constraintTop_toTopOf="@+id/market_place_state"/>
+
         <LinearLayout
             autobind="@{model.qualityPictogramItemViewModel}"
             layoutWeightSum="@{model.layoutWeightSum}"
@@ -121,7 +144,9 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/product_details_conditioning"/>
+            app:layout_constraintTop_toBottomOf="@+id/market_place_state">
+
+        </LinearLayout>
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>

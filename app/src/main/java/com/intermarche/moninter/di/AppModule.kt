@@ -160,6 +160,7 @@ class AppModule(private val application: Application) {
     fun provideLocale(): Locale = Locale.getDefault()
 
     @Provides
+    @Singleton
     fun provideProdErrorReporter(): ExceptionReporter {
         return CrashlyticsExceptionReporter()
     }
@@ -285,37 +286,6 @@ class AppModule(private val application: Application) {
                                      deliveryMethodsRepository = deliveryMethodsRepository,
                                      productCategoryRepository = productCategoryRepository,
                                      androidResources = androidResources)
-    }
-
-    @Provides
-    fun provideHomeViewModel(shoppingCart: ShoppingCart,
-                             userProfile: UserProfile,
-                             storesManager: UserStoresManager,
-                             prospectusRepository: ProspectusRepository,
-                             shopAnimations: ShopAnimationsRepository,
-                             ordersPlacedRepository: OrdersPlacedRepository,
-                             loyaltyRepository: LoyaltyRepository,
-                             storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
-                             getHomeGalleriesInteractor: GetHomeGalleriesInteractor,
-                             getUserVouchersInteractor: GetUserVouchersInteractor,
-                             userSession: UserSession,
-                             syncAccountInteractor: SyncAccountInteractor,
-                             androidResources: AndroidResources,
-                             userLocalStoreRepo: UserLocalStoreRepository): HomeViewModel {
-        return HomeViewModel(shoppingCart = shoppingCart,
-                             userProfile = userProfile,
-                             storesManager = storesManager,
-                             prospectusRepository = prospectusRepository,
-                             shopAnimationsRepository = shopAnimations,
-                             orderPlacedRepository = ordersPlacedRepository,
-                             loyaltyRepository = loyaltyRepository,
-                             storeNextTimeSlotInteractor = storeNextTimeSlotInteractor,
-                             getHomeGalleriesInteractor = getHomeGalleriesInteractor,
-                             userSession = userSession,
-                             getUserVoucherInteractor = getUserVouchersInteractor,
-                             syncAccountInteractor = syncAccountInteractor,
-                             androidResources = androidResources,
-                             userLocalStoreRepository = userLocalStoreRepo)
     }
 
     @Provides
@@ -576,8 +546,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideProductDetailsViewModelFactory(storesManager: UserStoresManager, shoppingCart: ShoppingCart, productDetailsInteractor: GetProductDetailsInteractor): ProductDetailsViewModelFactory {
-        return ProductDetailsViewModelFactory(storesManager, shoppingCart, productDetailsInteractor)
+    fun provideProductDetailsViewModelFactory(storesManager: UserStoresManager, shoppingCart: ShoppingCart, productDetailsInteractor: GetProductDetailsInteractor,androidResources: AndroidResources): ProductDetailsViewModelFactory {
+        return ProductDetailsViewModelFactory(storesManager, shoppingCart,androidResources, productDetailsInteractor)
     }
 
     @Provides
@@ -669,4 +639,37 @@ class AppModule(private val application: Application) {
     fun provideBarCodeViewModeSearch(barcodeEmitter: PublishSubject<Barcode>, getProductDetailsInteractor: GetProductDetailsInteractor): BarCodeViewModeSearch {
         return BarCodeViewModeSearch(barcodeEmitter, getProductDetailsInteractor)
     }
+
+    @Provides
+    fun provideHomeViewModel(shoppingCart: ShoppingCart,
+                                userProfile: UserProfile,
+                                storesManager: UserStoresManager,
+                                prospectusRepository: ProspectusRepository,
+                                shopAnimations: ShopAnimationsRepository,
+                                ordersPlacedRepository: OrdersPlacedRepository,
+                                loyaltyRepository: LoyaltyRepository,
+                                storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
+                                getHomeGalleriesInteractor: GetHomeGalleriesInteractor,
+                                getUserVouchersInteractor: GetUserVouchersInteractor,
+                                userSession: UserSession,
+                                syncAccountInteractor: SyncAccountInteractor,
+                                androidResources: AndroidResources,
+                                userLocalStoreRepo: UserLocalStoreRepository): HomeViewModel {
+        return HomeViewModel(shoppingCart = shoppingCart,
+                                                                 userProfile = userProfile,
+                                                                 storesManager = storesManager,
+                                                                 prospectusRepository = prospectusRepository,
+                                                                 shopAnimationsRepository = shopAnimations,
+                                                                 orderPlacedRepository = ordersPlacedRepository,
+                                                                 loyaltyRepository = loyaltyRepository,
+                                                                 storeNextTimeSlotInteractor = storeNextTimeSlotInteractor,
+                                                                 getHomeGalleriesInteractor = getHomeGalleriesInteractor,
+                                                                 userSession = userSession,
+                                                                 getUserVoucherInteractor = getUserVouchersInteractor,
+                                                                 syncAccountInteractor = syncAccountInteractor,
+                                                                 androidResources = androidResources,
+                                                                 userLocalStoreRepository = userLocalStoreRepo)
+    }
+
+
 }

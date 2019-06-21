@@ -5,7 +5,9 @@ import com.intermarche.moninter.domain.product.Product
 import kotlinx.android.parcel.Parcelize
 
 @Parcelize
-data class ProductDetails(val informations: ProductInformations?,
+data class ProductDetails(val productInfo: ProductInfo?,
+                          val nutritionFacts: NutritionFacts?,
+                          val informations: ProductInformations?,
                           val nutrition: ProductNutrition?,
                           val nutriscore: ProductNutriscore?,
                           val origin: ProductOrigin?,
@@ -22,6 +24,28 @@ data class ProductNutriscore(val id: String?,
 data class ProductNutriscoreDetails(val referenceUnit: String,
                                     val percentage: Int,
                                     val label: String) : Parcelable
+
+@Parcelize
+data class ProductInfo(val ingredients: String?,
+                       val origin: ProductOrigin?,
+                       val packaging: String?,
+                       val advantages: String?,
+                       val notice: String?,
+                       val producer: String?,
+                       val legal: String?,
+                       val allergens: List<String>?) : Parcelable
+
+@Parcelize
+data class NutritionFacts(val energyKCal: Int?,
+                          val energyKJ: Int?,
+                          val starch: String?,
+                          val sugar: String?,
+                          val carbohydrates: String?,
+                          val salt: String?,
+                          val protein: String?,
+                          val fibers: String?,
+                          val polyols: String?,
+                          val fat: String?) : Parcelable
 
 @Parcelize
 data class ProductInformations(val label: String?,

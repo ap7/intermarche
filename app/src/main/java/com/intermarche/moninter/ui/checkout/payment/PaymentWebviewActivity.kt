@@ -18,6 +18,8 @@ import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL_SECURITY
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.SUCCESS
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.TIMEOUT
 import com.intermarche.moninter.domain.checkout.OrderRecap
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
+import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
 import com.intermarche.moninter.ui.showAlertDialog
@@ -25,7 +27,6 @@ import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.toJavaArrayList
-import java.net.URI
 import javax.inject.Inject
 
 
@@ -47,6 +48,7 @@ class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_act
     private var dialog: AlertDialog? = null
 
     @Inject override lateinit var viewModel: CheckoutViewModel
+    @Inject lateinit var crashlyticsExceptionReporter: ExceptionReporter
 
     override fun injectAndInit(savedInstanceState: Bundle?) {
         injector.checkoutComponent().inject(this)
@@ -62,14 +64,14 @@ class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_act
              * For API < 24(not included) the deprecated override is called.
              */
             override fun shouldOverrideUrlLoading(view: WebView?, url: String?): Boolean {
-                return url?.let{shouldOverrideUrl(Uri.parse(url))}?:false
+                return url?.let { shouldOverrideUrl(Uri.parse(url)) } ?: false
             }
 
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                 return shouldOverrideUrl(request.url)
             }
 
-            private fun shouldOverrideUrl(url: Uri):Boolean{
+            private fun shouldOverrideUrl(url: Uri): Boolean {
                 when {
                     url.isPaymentUrl() -> {
                         viewModel.orderRecap = OrderRecap(url.getQueryParameter(ORDER_ID_QUERY_PARAM), cartItemsSnap.toList(), cartId)
@@ -88,17 +90,20 @@ class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_act
                         finish()
                     }
                     url.isPaymentFailSecurityUrl() -> {
+                        logPayBoxException()
                         tagManager.sendPaymentCBFail(FAIL_SECURITY)
                         setResult(Activity.RESULT_OK, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, FAIL_SECURITY) })
                         finish()
                     }
                     url.isPaymentTimeoutUrl() -> {
                         tagManager.sendPaymentCBFail(TIMEOUT)
+                        logPayBoxException()
                         setResult(Activity.RESULT_OK, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, TIMEOUT) })
                         finish()
                     }
                     url.isPaymentErrorUrl() -> {
                         tagManager.sendPaymentCBFail(ERROR)
+                        logPayBoxException()
                         setResult(Activity.RESULT_OK, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, ERROR) })
                         finish()
                     }
@@ -122,6 +127,10 @@ class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_act
                 dialog.dismiss()
             }
         }
+    }
+
+    private fun logPayBoxException() {
+        crashlyticsExceptionReporter.reportException(PayBoxNotFatalException())
     }
 
     private fun Uri.isPaymentUrl() = this.toString().contains(BuildConfig.PAYMENT_SUCCESS_PATH, true)

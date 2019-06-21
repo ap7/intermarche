@@ -38,7 +38,8 @@ import timber.log.Timber
 
 class SearchViewManager(rootView: View,
                         callbacks: ProductListViewManager.Callbacks,
-                        initalQuery: String = "") {
+                        initalQuery: String = "",
+                        firstSubmit: Boolean = true) {
 
     private val searchView by rootView.bindView<SearchView>(R.id.search_toolbar_searchview)
     private val shoppingCartView by rootView.bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
@@ -77,12 +78,11 @@ class SearchViewManager(rootView: View,
     init {
         searchButton.setOnClickListener { setSearchMode() }
         if (initalQuery.isNotEmpty()) {
-            searchView.setQuery(initalQuery, true)
+            searchView.setQuery(initalQuery, firstSubmit)
         }
     }
 
     fun shouldRunSearch(currentTerms: String, forceReload: Boolean) = forceReload || currentTerms != searchTerms
-
     fun setOnQueryTextListener(onQueryTextListener: SearchView.OnQueryTextListener) {
         searchView.setOnQueryTextListener(onQueryTextListener)
     }
@@ -135,6 +135,11 @@ class SearchViewManager(rootView: View,
                                        selectedFilters = selectedFilters,
                                        items = items,
                                        lastPageIndex = lastPageIndex)
+    }
+
+    fun showEmptyStateScan(barCodeText: String) {
+        updateResultMode(barCodeText)
+        setData(0, 0, emptyList(), emptyList(), 0)
     }
 
     fun onLoading() = productListViewManager.onLoading()

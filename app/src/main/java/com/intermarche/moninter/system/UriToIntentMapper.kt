@@ -141,33 +141,21 @@ class UriToIntentMapper(private val activity: Activity,
        */
         if(idProduct.contains("/"))
         {
-            var strIdProduct = idProduct.split("/")
-            strIdProduct?.let {
-                for(item  in strIdProduct)
-                {
-                    try {
-                        val num = parseDouble(item)
-                        idProduct = num.toString()
-                    } catch (error: NumberFormatException) {
-                        Timber.e(error, "invalid number format")
-                    }
-                }
-
-            }
+            Timber.e("wrong IdProduct")
         }
-
-        getProductDetailsInteractor.getProductById(idProduct)
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({
-                               val productDetails = it.value
-                               if (productDetails != null) {
-                                   emitter.onSuccess(ProductDetailsActivity.createIntent(activity, productDetails = productDetails))
-                               }
-                           },
-                           { Timber.e(it, "get details products by ID failed") })
-
-
+        else
+        {
+            getProductDetailsInteractor.getProductById(idProduct)
+                    .subscribeOn(ItmSchedulers.io())
+                    .observeOn(ItmSchedulers.mainThread())
+                    .subscribe({
+                                   val productDetails = it.value
+                                   if (productDetails != null) {
+                                       emitter.onSuccess(ProductDetailsActivity.createIntent(activity, productDetails = productDetails))
+                                   }
+                               },
+                               { Timber.e(it, "get details products by ID failed") })
+        }
     }
 
     private fun handleShops(it: HomeShops, uri: Uri, emitter: SingleEmitter<Intent>) {

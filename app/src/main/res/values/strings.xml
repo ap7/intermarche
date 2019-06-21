@@ -277,7 +277,7 @@
     <!-- Home -->
     <string name="home_hello_title">Bonjour %s</string>
     <string name="home_loyltiy_title">Mon solde fidélité</string>
-     <string name="home_action_search">Rechercher</string>
+    <string name="home_action_search">Rechercher</string>
     <string name="home_change_store">Changer de magasin</string>
     <string name="home_pick_store">Sélectionner un magasin</string>
     <string name="home_pending_order_info_drive">Vous avez une commande à retirer le %s</string>
@@ -1362,7 +1362,6 @@ Etat du produit : <b>%s</b>
     <string name="count_reviews">(%s avis)</string>
 
     <string name="txt_label_commandes_home">Toutes vos courses commencent ici</string>
-
 
 
     <string name="bonjour_home_screen">Bonjour</string>

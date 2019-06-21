@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout>
+
+    <data>
+
+        <variable name="model" type="com.intermarche.moninter.ui.home.v2.HomeCustomisationItemViewModel"/>
+    </data>
+
+    <androidx.cardview.widget.CardView
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/value_4dp"
+        android:layout_marginEnd="@dimen/value_8dp"
+        android:layout_marginStart="@dimen/value_8dp"
+        android:layout_marginTop="@dimen/value_4dp"
+        android:orientation="vertical"
+        app:cardUseCompatPadding="true">
+
+        <CheckBox
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:checked="@{model.check}"
+            android:onCheckedChanged="@{model.check}"
+            android:padding="@dimen/value_16dp"
+            android:text="@{model.title}"
+            tools:text="Nos Rayon"/>
+
+    </androidx.cardview.widget.CardView>
+</layout>

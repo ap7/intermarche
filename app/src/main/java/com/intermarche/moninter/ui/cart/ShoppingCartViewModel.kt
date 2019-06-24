@@ -7,6 +7,7 @@ import androidx.annotation.StringRes
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.toImageRes
+import com.intermarche.moninter.core.toLabel
 import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
@@ -222,6 +223,19 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
 
 
     interface Listener : ShoppingCartAnimationsListener
+
+    fun getStoreModeAccessLabel(store: Store, ctx: Context): String {
+        var label: String = ctx.getString(R.string.shopping_cart_partenair_access_mode_label)
+
+        for (item: ECommerceService in store.eCommerceServices) {
+            if (label.equals(ctx.getString(R.string.shopping_cart_partenair_access_mode_label)))
+                label = label + item.accessMode.toLabel(androidResources)
+            else
+                label = label + ", " + item.accessMode.toLabel(androidResources)
+        }
+        return label
+    }
+
 }
 
 abstract class BaseShoppingCartViewModel(override val shoppingCart: ShoppingCart, val locale: Locale, val userStoresManager: UserStoresManager, val deliveryMethodsRepository: DeliveryMethodsRepository) : QuantityPickerViewModel(shoppingCart) {
@@ -256,17 +270,6 @@ abstract class BaseShoppingCartViewModel(override val shoppingCart: ShoppingCart
                                    uiCartBenefits)
     }
 
-    fun getStoreModeAccessLabel(store: Store, ctx: Context): String {
-        var label: String = ctx.getString(R.string.shopping_cart_partenair_access_mode_label)
-
-        for (item: ECommerceService in store.eCommerceServices) {
-            if (label.equals(ctx.getString(R.string.shopping_cart_partenair_access_mode_label)))
-                label = label + item.accessMode.value
-            else
-                label = label + ", " + item.accessMode.value
-        }
-        return label
-    }
 
     fun getStoreModeAccessDrawable(store: Store): Int {
 

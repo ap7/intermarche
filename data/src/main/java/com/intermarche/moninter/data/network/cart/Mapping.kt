@@ -67,11 +67,11 @@ internal fun ShoppingCartSynchronizeResponseJson.ShoppingCartJson.toSynchronized
         } ?: emptyList(),
         detailPaniers = detailPaniers?.toDomain())
 
-private fun DetailsPaniersJson.toDomain(): DetailsPaniers = DetailsPaniers(markertPlaceCart = markertPlaceCart.toDomain(), pdvCartJson = pdvCartJson.toDomain())
+private fun DetailsPaniersJson.toDomain(): DetailsPaniers = DetailsPaniers(markertPlaceCart = markertPlaceCart?.toDomain(), pdvCartJson = pdvCartJson?.toDomain())
 
-private fun CartInfoJson.toDomain(): CartInfo = CartInfo(montantTotalPanier, nombreArticles, valorisation = valorisation.toDomain())
+private fun CartInfoJson.toDomain(): CartInfo = CartInfo(montantTotalPanier, nombreArticles, valorisation = valorisation?.toDomain())
 
-private fun CartValorizationJson.toDomain(): CartValorization = CartValorization(collectors = collectors.map {
+private fun CartValorizationJson.toDomain(): CartValorization = CartValorization(collectors = collectors?.map {
     it.toCollector()
 }, montantTotalBRI = montantTotalBRI, montantTotalFID = montantTotalFID, statutCalculBRI = statutCalculBRI, statutCalculCollectors = statutCalculCollectors, statutCalculFID = statutCalculFID)
 

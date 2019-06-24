@@ -26,25 +26,25 @@ sealed class SynchronizedItems {
 
     @Parcelize
     data class DetailsPaniers(
-            val markertPlaceCart: CartInfo,
-            val pdvCartJson: CartInfo
+            val markertPlaceCart: CartInfo?,
+            val pdvCartJson: CartInfo?
     ) : Parcelable
 
     @Parcelize
     data class CartInfo(
-            val montantTotalPanier: Double,
-            val nombreArticles: Int,
-            val valorisation: CartValorization
+            val montantTotalPanier: Double?,
+            val nombreArticles: Int?,
+            val valorisation: CartValorization?
     ) : Parcelable
 
     @Parcelize
     data class CartValorization(
-            val collectors: List<Collector>,
-            val montantTotalBRI: Double,
-            val montantTotalFID: Double,
-            val statutCalculBRI: String,
-            val statutCalculCollectors: String,
-            val statutCalculFID: String
+            val collectors: List<Collector>?,
+            val montantTotalBRI: Double?,
+            val montantTotalFID: Double?,
+            val statutCalculBRI: String?,
+            val statutCalculCollectors: String?,
+            val statutCalculFID: String?
     ) : Parcelable
 
 }

@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.cart.PreOrderStatus
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.cart.SynchronizedItems.DetailsPaniers
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
@@ -31,6 +32,10 @@ import com.intermarche.moninter.domain.store.isPhysical
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.cart.ShoppingCartType.EMPTY
+import com.intermarche.moninter.ui.cart.ShoppingCartType.INTERMARCHE
+import com.intermarche.moninter.ui.cart.ShoppingCartType.PARTENAIRES
+import com.intermarche.moninter.ui.cart.ShoppingCartType.TWO_PANIER
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.NoDeliveryOptionsException
 import com.intermarche.moninter.ui.checkout.MinModeOrderAmountException
@@ -60,22 +65,28 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                             private val productCategoryRepository: ProductCategoryRepository,
                             private val androidResources: AndroidResources) : BaseShoppingCartViewModel(shoppingCart = shoppingCart, userStoresManager = userStoresManager, deliveryMethodsRepository = deliveryMethodsRepository, locale = locale) {
 
+
+    var detailsPaniers : DetailsPaniers? = null
+
     var listener: Listener? = null
 
-    fun syncCart(): Completable = shoppingCart.syncForCheckout()
+    fun  syncCart(): Completable = shoppingCart.syncForCheckout()
 
     fun observeShoppingCart(): Observable<FiveUple<UiCart, List<ProductCategory>, Boolean, UiCartBenefits?, ShoppingCartAnimationsViewModel?>> {
         return Observables.combineLatest(
                 shoppingCart.observeItems().distinctUntilChanged(),
                 productCategoryRepository.observeUniverses(),
                 observeStoreEcommerceStatus(),
-                shoppingCart.lastValorisation) { items, universes, eCommerceStatus, preOrderStatus ->
-            mapToCartUi(items, universes, eCommerceStatus, preOrderStatus)
+                shoppingCart.lastValorisation,
+                shoppingCart.detailsPaniers) { items, universes, eCommerceStatus, preOrderStatus , detailsPaniers->
+            mapToCartUi(items, universes, eCommerceStatus, preOrderStatus, detailsPaniers)
         }
     }
 
-    private fun mapToCartUi(items: Collection<Item>, universes: List<ProductCategory>, eCommerceStatus: Boolean, preOrderStatus: Optional<PreOrderStatus>):
+    private fun mapToCartUi(items: Collection<Item>, universes: List<ProductCategory>, eCommerceStatus: Boolean, preOrderStatus: Optional<PreOrderStatus>, detailsPanier : DetailsPaniers?):
             FiveUple<UiCart, List<ProductCategory>, Boolean, UiCartBenefits?, ShoppingCartAnimationsViewModel?> {
+
+        detailsPaniers = detailsPanier
 
         uiCartBenefits = getBenefitsFromStatus(preOrderStatus)
 
@@ -101,6 +112,22 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                      uiCartBenefits,
                      animations)
     }
+
+
+    fun getShopCartType() : ShoppingCartType
+    {
+        detailsPaniers?.let {
+            if(it.markertPlaceCart != null && it.pdvCartJson != null)
+                return  TWO_PANIER
+            else if(it.pdvCartJson != null)
+                return  INTERMARCHE
+            else if(it.markertPlaceCart != null)
+                return  PARTENAIRES
+        }
+        return EMPTY
+
+    }
+
 
     fun deleteUnavailableItems(): List<Pair<Product, Int>> {
         val unAvailable = shoppingCart.getItems().filter { !it.product.isAvailable }

@@ -3,6 +3,7 @@ package com.intermarche.moninter.domain.cart
 import android.os.Parcelable
 import com.intermarche.moninter.data.cart.EmptyShoppingCartException
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.cart.SynchronizedItems.DetailsPaniers
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.computePrice
@@ -66,6 +67,9 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
         get() = shoppingCartRepository.cartId
 
     val lastValorisation: BehaviorSubject<Optional<PreOrderStatus>> = BehaviorSubject.createDefault(empty())
+
+
+    val detailsPaniers: BehaviorSubject<DetailsPaniers?> = BehaviorSubject.create()
 
     fun clear() {
         shoppingCartRepository.clearBasket()
@@ -138,8 +142,14 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
         return syncer.forceSyncNow(valorisationNeeded = true)
                 .map { syncedItems ->
                     if (syncedItems is FilledSynchronizedItems) {
+                        syncedItems.detailPaniers?.let {
+                            detailsPaniers.onNext(syncedItems.detailPaniers)
+                        }
+
                         val filteredItems = syncedItems.items.keepRelevant(includeNoStock = true)
+
                         lastValorisation.onNext(some(PreOrderStatus(filteredItems, syncedItems.totalLoyaltyCardBenefit, syncedItems.totalDiscount, syncedItems.animations, syncedItems.collectors)))
+
                     } else {
                         throw EmptyShoppingCartException()
                     }

@@ -48,23 +48,23 @@ class ShoppingCartSynchronizeResponseJson {
                 @SerializedName("stock") val noStockProducts: List<String>)
 
         data class DetailsPaniersJson(
-                @SerializedName("mkp") val markertPlaceCart: CartInfoJson,
-                @SerializedName("pdv") val pdvCartJson: CartInfoJson
+                @SerializedName("mkp") val markertPlaceCart: CartInfoJson?,
+                @SerializedName("pdv") val pdvCartJson: CartInfoJson?
         )
 
         data class CartInfoJson(
-                @SerializedName("montantTotalPanier") val montantTotalPanier: Double,
-                @SerializedName("nombreArticles") val nombreArticles: Int,
-                @SerializedName("valorisation") val valorisation: CartValorizationJson
+                @SerializedName("montantTotalPanier") val montantTotalPanier: Double?,
+                @SerializedName("nombreArticles") val nombreArticles: Int?,
+                @SerializedName("valorisation") val valorisation: CartValorizationJson?
         )
 
         data class CartValorizationJson(
-                @SerializedName("collectors") val collectors: List<CollectorJson>,
-                @SerializedName("montantTotalBRI") val montantTotalBRI: Double,
-                @SerializedName("montantTotalFID") val montantTotalFID: Double,
-                @SerializedName("statutCalculBRI") val statutCalculBRI: String,
-                @SerializedName("statutCalculCollectors") val statutCalculCollectors: String,
-                @SerializedName("statutCalculFID") val statutCalculFID: String
+                @SerializedName("collectors") val collectors: List<CollectorJson>?,
+                @SerializedName("montantTotalBRI") val montantTotalBRI: Double?,
+                @SerializedName("montantTotalFID") val montantTotalFID: Double?,
+                @SerializedName("statutCalculBRI") val statutCalculBRI: String?,
+                @SerializedName("statutCalculCollectors") val statutCalculCollectors: String?,
+                @SerializedName("statutCalculFID") val statutCalculFID: String?
         )
     }
 }

@@ -46,6 +46,7 @@
         <item
             android:id="@+id/feature_market_place"
             android:checkable="true"
+
             android:title="@string/marketplace"/>
         <item
             android:id="@+id/feature_search_historic"

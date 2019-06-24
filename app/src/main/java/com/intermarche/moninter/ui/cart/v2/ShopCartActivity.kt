@@ -2,6 +2,9 @@ package com.intermarche.moninter.ui.cart.v2
 
 import android.content.Context
 import android.os.Bundle
+import android.text.Spannable
+import android.text.SpannableStringBuilder
+import android.text.style.RelativeSizeSpan
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
@@ -28,6 +31,7 @@ import com.intermarche.moninter.domain.account.isMinimal
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
@@ -72,8 +76,10 @@ import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.substitution.SubstitutionActivity
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.utils.android.withColor
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
+import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.injector
@@ -86,6 +92,8 @@ import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import kotlinx.android.synthetic.main.shopping_cart_activity.*
 import timber.log.Timber
+import java.text.DecimalFormatSymbols
+import java.util.Currency
 import java.util.Locale
 import javax.inject.Inject
 
@@ -141,8 +149,6 @@ class ShopCartActivity : BaseActivity(R.layout.shopping_carts_types_activity), O
     private var dialog: AlertDialog? = null
     private val disposables = CompositeDisposable()
     private var typeShoppingCart: ShoppingCartType? = null
-    private var isShopCartContainsTwoPanier: Boolean = false
-
 
     private val intermarchePanierView by unsafeLazy {
         rootView.let { rootView ->
@@ -213,16 +219,9 @@ class ShopCartActivity : BaseActivity(R.layout.shopping_carts_types_activity), O
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe { (shoppingCart, universes, eCommerceAvailable, benefits, animations) ->
-                    if (shoppingCart.items.isEmpty())
-                    {
-                        typeShoppingCart = EMPTY
-                        isShopCartContainsTwoPanier = false
-                    }
-                    else
-                    {
-                        typeShoppingCart = TWO_PANIER
-                        isShopCartContainsTwoPanier = true
-                    }
+
+                    typeShoppingCart = viewModel.getShopCartType()
+
                     initShoppingCartView(shoppingCart,
                                          universes,
                                          eCommerceAvailable,
@@ -236,9 +235,6 @@ class ShopCartActivity : BaseActivity(R.layout.shopping_carts_types_activity), O
                         tagManager.sendCartViewTag()
 
                     isEcommerceAvailable = eCommerceAvailable
-
-                    //à valider
-
 
                 }
 
@@ -277,6 +273,10 @@ class ShopCartActivity : BaseActivity(R.layout.shopping_carts_types_activity), O
 
         txtPriceIntermarcheShoppCart = interMarcheCardView.findViewById(R.id.txt_price)
         txtPricePartenairShoppCart = partenairCardView.findViewById(R.id.txt_price)
+
+        interMarcheCardView.go(true)
+        partenairCardView.go(true)
+
     }
 
 
@@ -295,11 +295,16 @@ class ShopCartActivity : BaseActivity(R.layout.shopping_carts_types_activity), O
                              animations: ShoppingCartAnimationsViewModel?,
                              totalPrice: String) {
 
+        viewModel.shoppingCart.detailsPaniers
+
         if (typeShoppingCart == TWO_PANIER) {
             initTwoPanier()
+            interMarcheCardView.show(true)
+            partenairCardView.show(true)
         } else if (typeShoppingCart == INTERMARCHE) {
             initPanierIntermarche(shoppingCart, universes, eCommerceAvailable,
                                   benefits, animations, totalPrice)
+            interMarcheCardView.show(true)
         } else if (typeShoppingCart == PARTENAIRES) {
             initPanierPartenaire(shoppingCart,
                                  universes,
@@ -307,8 +312,8 @@ class ShopCartActivity : BaseActivity(R.layout.shopping_carts_types_activity), O
                                  benefits,
                                  animations,
                                  totalPrice)
-        } else if(typeShoppingCart == EMPTY)
-        {
+            partenairCardView.show(true)
+        } else if (typeShoppingCart == EMPTY) {
             initEmptyView()
         }
 
@@ -326,8 +331,7 @@ class ShopCartActivity : BaseActivity(R.layout.shopping_carts_types_activity), O
 
     }
 
-    fun initEmptyView()
-    {
+    fun initEmptyView() {
         toolbar?.setNavigationOnClickListener { finish() }
         toolbar?.setTitle(R.string.shopping_cart_title)
         toolbar?.setNavigationIcon(R.drawable.ic_close)
@@ -335,7 +339,7 @@ class ShopCartActivity : BaseActivity(R.layout.shopping_carts_types_activity), O
         invalidateOptionsMenu()
         rcvIntermarchePanierView.hide(true)
         rcvMarketPlace.hide(true)
-        footerView.hide(true)
+        footerView.go(true)
         twoShopCartContainer.hide(true)
         emptyShoppingCartContainer.show(true)
 
@@ -352,20 +356,41 @@ class ShopCartActivity : BaseActivity(R.layout.shopping_carts_types_activity), O
         txtTitleIntermarcheShoppCart.text = getString(R.string.shopping_cart_intermarche_title)
         txtTitlePartenairShoppCart.text = getString(R.string.shopping_cart_partenair_title)
 
-        txtNrbProductsIntermarcheShoppCart.text = "15 Produits"
-        txtNrbProductsPartenairShoppCart.text = "4 Produits"
+        txtNrbProductsIntermarcheShoppCart.text = viewModel.detailsPaniers?.pdvCartJson?.nombreArticles.toString() + " " + getString(R.string.label_produits)
+        txtNrbProductsPartenairShoppCart.text = viewModel.detailsPaniers?.markertPlaceCart?.nombreArticles.toString() + " " + getString(R.string.label_produits)
 
 
 
-        txtValorisationIntermarcheShoppCart.text = "280,99€ d’économies"
-        txtValorisationPartenairShoppCart.text = "Livraison Gratuit"
 
-        txtPriceIntermarcheShoppCart.text = "280,99€"
-        txtPricePartenairShoppCart.text = "280,99€"
+        viewModel.detailsPaniers?.pdvCartJson?.valorisation?.let {
+
+            if (it.statutCalculBRI.equals("SUCCESS")) {
+                txtValorisationIntermarcheShoppCart.text = it.montantTotalBRI.toString() + getString(R.string.label_economits)
+                txtValorisationIntermarcheShoppCart.show(true)
+            } else
+                txtValorisationIntermarcheShoppCart.go(true)
+
+        }
+
+
+        viewModel.detailsPaniers?.markertPlaceCart?.valorisation?.let {
+
+            if (it.statutCalculBRI.equals("SUCCESS")) {
+                txtValorisationPartenairShoppCart.text = it.montantTotalBRI.toString() + getString(R.string.label_economits)
+                txtValorisationPartenairShoppCart.show(true)
+            } else
+                txtValorisationPartenairShoppCart.go(true)
+
+        }
+
+
+
+        txtPriceIntermarcheShoppCart.text = decoratePrice(viewModel.detailsPaniers?.pdvCartJson?.montantTotalPanier, locale)
+        txtPricePartenairShoppCart.text = decoratePrice(viewModel.detailsPaniers?.markertPlaceCart?.montantTotalPanier, locale)
 
         rcvIntermarchePanierView.hide(true)
         rcvMarketPlace.hide(true)
-        footerView.hide(true)
+        footerView.go(true)
         twoShopCartContainer.show(true)
     }
 
@@ -421,9 +446,21 @@ class ShopCartActivity : BaseActivity(R.layout.shopping_carts_types_activity), O
         footerView.show(true)
     }
 
+    fun decoratePrice(price: Double?, locale: Locale, currency: Currency = com.intermarche.moninter.core.currency): Spannable? {
+        return price?.let {
+            PriceFormatter.format(locale, currency, it).let {
+                val floatIndex = it.indexOf(DecimalFormatSymbols(locale).decimalSeparator)
+                SpannableStringBuilder(it).apply {
+                    setSpan(RelativeSizeSpan(1.55f), 0, if (floatIndex != -1) floatIndex else 0, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
+                }
+            }
+        }
+    }
+
+
     override fun onBackPressed() {
 
-        if (isShopCartContainsTwoPanier && typeShoppingCart != TWO_PANIER) {
+        if (typeShoppingCart != TWO_PANIER && viewModel.getShopCartType() == TWO_PANIER) {
             initTwoPanier()
         } else {
             finish()
@@ -485,8 +522,8 @@ class ShopCartActivity : BaseActivity(R.layout.shopping_carts_types_activity), O
                 .doFinally { swipeRefresh.isRefreshing = false }
                 .subscribe({}, {
                     Timber.e(it)
-                    if(typeShoppingCart == INTERMARCHE || typeShoppingCart == PARTENAIRES)
-                    displaySnackbar(it.toCommonErrorStringRes())
+                    if (typeShoppingCart == INTERMARCHE || typeShoppingCart == PARTENAIRES)
+                        displaySnackbar(it.toCommonErrorStringRes())
                 })
     }
 

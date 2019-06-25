@@ -295,16 +295,11 @@ class ShopCartActivity : BaseActivity(R.layout.shopping_carts_types_activity), O
                              animations: ShoppingCartAnimationsViewModel?,
                              totalPrice: String) {
 
-        viewModel.shoppingCart.detailsPaniers
-
         if (typeShoppingCart == TWO_PANIER) {
             initTwoPanier()
-            interMarcheCardView.show(true)
-            partenairCardView.show(true)
         } else if (typeShoppingCart == INTERMARCHE) {
             initPanierIntermarche(shoppingCart, universes, eCommerceAvailable,
                                   benefits, animations, totalPrice)
-            interMarcheCardView.show(true)
         } else if (typeShoppingCart == PARTENAIRES) {
             initPanierPartenaire(shoppingCart,
                                  universes,
@@ -312,7 +307,6 @@ class ShopCartActivity : BaseActivity(R.layout.shopping_carts_types_activity), O
                                  benefits,
                                  animations,
                                  totalPrice)
-            partenairCardView.show(true)
         } else if (typeShoppingCart == EMPTY) {
             initEmptyView()
         }
@@ -345,53 +339,61 @@ class ShopCartActivity : BaseActivity(R.layout.shopping_carts_types_activity), O
 
     }
 
-    fun initTwoPanier() {
-        toolbar?.setNavigationOnClickListener { finish() }
-        toolbar?.setTitle(R.string.shopping_cart_title)
-        toolbar?.setNavigationIcon(R.drawable.ic_close)
+    fun initTwoPanier(forceLoadContent : Boolean = false) {
 
-        typeShoppingCart = TWO_PANIER
-        invalidateOptionsMenu()
+        if ((rcvIntermarchePanierView.visibility != View.VISIBLE && rcvMarketPlace.visibility != View.VISIBLE) || forceLoadContent) {
 
-        txtTitleIntermarcheShoppCart.text = getString(R.string.shopping_cart_intermarche_title)
-        txtTitlePartenairShoppCart.text = getString(R.string.shopping_cart_partenair_title)
+            toolbar?.setNavigationOnClickListener { finish() }
+            toolbar?.setTitle(R.string.shopping_cart_title)
+            toolbar?.setNavigationIcon(R.drawable.ic_close)
 
-        txtNrbProductsIntermarcheShoppCart.text = viewModel.detailsPaniers?.pdvCartJson?.nombreArticles.toString() + " " + getString(R.string.label_produits)
-        txtNrbProductsPartenairShoppCart.text = viewModel.detailsPaniers?.markertPlaceCart?.nombreArticles.toString() + " " + getString(R.string.label_produits)
+            typeShoppingCart = TWO_PANIER
+            invalidateOptionsMenu()
+
+            txtTitleIntermarcheShoppCart.text = getString(R.string.shopping_cart_intermarche_title)
+            txtTitlePartenairShoppCart.text = getString(R.string.shopping_cart_partenair_title)
+
+            txtNrbProductsIntermarcheShoppCart.text = viewModel.detailsPaniers?.pdvCartJson?.nombreArticles.toString() + " " + getString(R.string.label_produits)
+            txtNrbProductsPartenairShoppCart.text = viewModel.detailsPaniers?.markertPlaceCart?.nombreArticles.toString() + " " + getString(R.string.label_produits)
 
 
 
 
-        viewModel.detailsPaniers?.pdvCartJson?.valorisation?.let {
+            viewModel.detailsPaniers?.pdvCartJson?.valorisation?.let {
 
-            if (it.statutCalculBRI.equals("SUCCESS")) {
-                txtValorisationIntermarcheShoppCart.text = it.montantTotalBRI.toString() + getString(R.string.label_economits)
-                txtValorisationIntermarcheShoppCart.show(true)
-            } else
-                txtValorisationIntermarcheShoppCart.go(true)
+                if (it.statutCalculBRI.equals("SUCCESS")) {
+                    txtValorisationIntermarcheShoppCart.text = it.montantTotalBRI.toString() + getString(R.string.label_economits)
+                    txtValorisationIntermarcheShoppCart.show(true)
+                } else
+                    txtValorisationIntermarcheShoppCart.go(true)
 
+            }
+
+
+            viewModel.detailsPaniers?.markertPlaceCart?.valorisation?.let {
+
+                if (it.statutCalculBRI.equals("SUCCESS")) {
+                    txtValorisationPartenairShoppCart.text = it.montantTotalBRI.toString() + getString(R.string.label_economits)
+                    txtValorisationPartenairShoppCart.show(true)
+                } else
+                    txtValorisationPartenairShoppCart.go(true)
+
+            }
+
+
+
+            txtPriceIntermarcheShoppCart.text = decoratePrice(viewModel.detailsPaniers?.pdvCartJson?.montantTotalPanier, locale)
+            txtPricePartenairShoppCart.text = decoratePrice(viewModel.detailsPaniers?.markertPlaceCart?.montantTotalPanier, locale)
+
+            rcvIntermarchePanierView.hide(true)
+            rcvMarketPlace.hide(true)
+            footerView.go(true)
+            twoShopCartContainer.show(true)
+
+            interMarcheCardView.show(true)
+            partenairCardView.show(true)
         }
 
-
-        viewModel.detailsPaniers?.markertPlaceCart?.valorisation?.let {
-
-            if (it.statutCalculBRI.equals("SUCCESS")) {
-                txtValorisationPartenairShoppCart.text = it.montantTotalBRI.toString() + getString(R.string.label_economits)
-                txtValorisationPartenairShoppCart.show(true)
-            } else
-                txtValorisationPartenairShoppCart.go(true)
-
-        }
-
-
-
-        txtPriceIntermarcheShoppCart.text = decoratePrice(viewModel.detailsPaniers?.pdvCartJson?.montantTotalPanier, locale)
-        txtPricePartenairShoppCart.text = decoratePrice(viewModel.detailsPaniers?.markertPlaceCart?.montantTotalPanier, locale)
-
-        rcvIntermarchePanierView.hide(true)
-        rcvMarketPlace.hide(true)
-        footerView.go(true)
-        twoShopCartContainer.show(true)
     }
 
 
@@ -418,6 +420,8 @@ class ShopCartActivity : BaseActivity(R.layout.shopping_carts_types_activity), O
         rcvIntermarchePanierView.visibility = View.VISIBLE
         rcvMarketPlace.hide(true)
         footerView.show(true)
+
+        interMarcheCardView.show(true)
     }
 
     fun initPanierPartenaire(shoppingCart: UiCart,
@@ -444,6 +448,8 @@ class ShopCartActivity : BaseActivity(R.layout.shopping_carts_types_activity), O
         rcvIntermarchePanierView.hide(true)
         rcvMarketPlace.show(true)
         footerView.show(true)
+
+        partenairCardView.show(true)
     }
 
     fun decoratePrice(price: Double?, locale: Locale, currency: Currency = com.intermarche.moninter.core.currency): Spannable? {
@@ -459,10 +465,11 @@ class ShopCartActivity : BaseActivity(R.layout.shopping_carts_types_activity), O
 
 
     override fun onBackPressed() {
-
-        if (typeShoppingCart != TWO_PANIER && viewModel.getShopCartType() == TWO_PANIER) {
-            initTwoPanier()
-        } else {
+        if (rcvIntermarchePanierView.visibility == View.VISIBLE || rcvMarketPlace.visibility == View.VISIBLE) {
+            initTwoPanier(true)
+        }
+        else
+        {
             finish()
         }
     }

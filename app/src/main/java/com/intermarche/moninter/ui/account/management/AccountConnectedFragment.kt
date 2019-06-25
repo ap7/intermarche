@@ -245,7 +245,9 @@ class CustomTabsLogoutHelper(val activity: Activity,
             override fun onCustomTabsServiceConnected(name: ComponentName, client: CustomTabsClient) {
                 client.warmup(0L)
                 customTabsClient = client
-                customTabsSession = client.newSession(null)
+                customTabsSession = client.newSession(object : CustomTabsCallback(){
+
+                })
             }
 
             override fun onServiceDisconnected(componentName: ComponentName) {

@@ -27,6 +27,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
@@ -187,27 +188,32 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         disposables += viewModel.observeStore()
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribeOn(ItmSchedulers.io())
-                .subscribe { handleStoreStatus(it) }
+                .subscribe({ handleStoreStatus(it) }, {
+                    Timber.e(it)
+                })
 
         disposables += viewModel.observeShoppingCart()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { (shoppingCart, universes, eCommerceAvailable, benefits, animations) ->
-                    view.setData(shoppingCart,
-                                 universes,
-                                 eCommerceAvailable,
-                                 benefits,
-                                 animations,
-                                 PriceFormatter.format(locale, currency, viewModel.shoppingCart.totalPrice, round = true))
+                .subscribe({ (shoppingCart, universes, eCommerceAvailable, benefits, animations) ->
+                               view.setData(shoppingCart,
+                                            universes,
+                                            eCommerceAvailable,
+                                            benefits,
+                                            animations,
+                                            PriceFormatter.format(locale, currency, viewModel.shoppingCart.totalPrice, round = true))
 
-                    if (shoppingCart.items.isEmpty())
-                        tagManager.sendEmptyCartViewTag()
-                    else
-                        tagManager.sendCartViewTag()
+                               if (shoppingCart.items.isEmpty())
+                                   tagManager.sendEmptyCartViewTag()
+                               else
+                                   tagManager.sendCartViewTag()
 
                     isEcommerceAvailable = eCommerceAvailable
 
-                }
+                }, {
+                               Timber.e(it)
+                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeShoppingCart()")
+                           })
 
         viewModel.updateValorizationNeeds(true)
         refreshData()
@@ -385,9 +391,12 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         if (viewModel.isUserSignedIn) {
 
             disposables += viewModel.observeAccount()
-                    .subscribe { account ->
-                        if (account.isMinimal) showAccountCompletionDialog() else validateCart()
-                    }
+                    .subscribe({ account ->
+                                   if (account.isMinimal) showAccountCompletionDialog() else validateCart()
+                               }, {
+                                   Timber.e(it)
+                                   CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeAccount()")
+                               })
         } else {
             attemptLogin()
         }

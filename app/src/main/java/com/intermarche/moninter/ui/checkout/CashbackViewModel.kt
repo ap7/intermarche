@@ -20,6 +20,7 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.mapState
@@ -33,6 +34,7 @@ import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.Observables
 import io.reactivex.subjects.BehaviorSubject
+import timber.log.Timber
 import java.util.Locale
 
 class CashbackViewModel(private val userProfile: UserProfile,
@@ -213,13 +215,16 @@ class CashbackViewModel(private val userProfile: UserProfile,
                 .flatMapSingle(::getLoyaltyCardInfo)
                 .mapState()
                 .subscribeOn(ItmSchedulers.io())
-                .subscribe { state ->
-                    when {
-                        state.success -> state.asSuccess().data.let { (account, status) -> onAccountChanged(account, status) }
-                        state.loading -> onLoading()
-                        state.error -> onError(state.asError().throwable)
-                    }
-                }
+                .subscribe({ state ->
+                               when {
+                                   state.success -> state.asSuccess().data.let { (account, status) -> onAccountChanged(account, status) }
+                                   state.loading -> onLoading()
+                                   state.error -> onError(state.asError().throwable)
+                               }
+                           }, {
+                               Timber.e(it)
+                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeAccount()")
+                           })
         compositeDisposable += Observables.combineLatest(usedAmount.observe(), isCashbackActive.observe())
                 .subscribeOn(ItmSchedulers.io())
                 .distinctUntilChanged()

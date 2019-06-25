@@ -11,11 +11,13 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.CheckoutRecapFragmentBinding
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressActivity
 import com.intermarche.moninter.ui.checkout.CheckoutRecapFragment
 import com.intermarche.moninter.ui.checkout.shipping.CheckoutShippingAddressViewModel.Listener
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.injector
+import timber.log.Timber
 import kotlinx.android.synthetic.main.store_description.view.*
 import javax.inject.Inject
 
@@ -75,16 +77,28 @@ class CheckoutRecapShippingFragment : CheckoutRecapFragment() {
 
     override fun initObservers() {
         disposable += shippingViewModel.observeAddress()
-                .subscribe { optionalAddress ->
-                    viewModel.updateLocalShippingAddress(optionalAddress.value)
-                }
+                .subscribe({ optionalAddress ->
+                               viewModel.updateLocalShippingAddress(optionalAddress.value)
+                           }, {
+                               Timber.e(it)
+                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeAddress()")
+
+                           })
         disposable += shippingViewModel.observeShippingInstructions()
-                .subscribe { instructions ->
-                    viewModel.updateLocalShippingInstructions(instructions)
-                }
+                .subscribe({ instructions ->
+                               viewModel.updateLocalShippingInstructions(instructions)
+                           }, {
+                               Timber.e(it)
+                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeShippingInstructions()")
+
+                           })
 
         disposable += shippingViewModel.observeInstructionsSwitch()
-                .subscribe { viewModel.updateLocalShippingInstructionsSwitch(it) }
+                .subscribe({ viewModel.updateLocalShippingInstructionsSwitch(it) }, {
+                    Timber.e(it)
+                    CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeInstructionsSwitch()")
+
+                })
     }
 
     override fun setUpStoreView() {

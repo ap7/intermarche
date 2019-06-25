@@ -40,6 +40,7 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.subjects.BehaviorSubject
 import io.reactivex.subjects.PublishSubject
 import org.threeten.bp.ZonedDateTime
+import timber.log.Timber
 import java.util.concurrent.TimeUnit.MILLISECONDS
 
 class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepository,
@@ -72,7 +73,9 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
         // Schedule an update when network is up again
         compositeDisposable += networkInfoStream.observeNetworkInfo()
                 .filter { it.isConnected }
-                .subscribe { needsUpdate.onNext(Unit) }
+                .subscribe({ needsUpdate.onNext(Unit) }, {
+                    Timber.e(it)
+                })
     }
 
     override fun terminate() {

@@ -4,7 +4,6 @@ import android.app.Activity
 import android.os.Bundle
 import android.view.View
 import android.widget.ImageView
-import androidx.viewpager.widget.ViewPager
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.data.network.ServiceNotFoundException
@@ -14,6 +13,7 @@ import com.intermarche.moninter.domain.store.shop.isPromotionsById
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.databinding.bind
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.asError
@@ -124,51 +124,54 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
         disposables += viewModel.observeShop(shopId, shopImageUrl)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { state ->
-                    when {
-                        state.success -> state.asSuccess().data.let { shop ->
-                            title = shop.title
-                            binding.isGlobalLoading = false
-                            if (shop.defaultCategoryProducts.isNullOrEmpty()) {
-                                shopImageView.go()
-                                binding.emptyStateViewModel = EmptyStateViewModel(imageRes = R.drawable.img_no_product,
-                                                                                  titleRes = R.string.shop_no_product)
-                            } else {
-                                viewManager.setShop(shop)
-                                binding.emptyStateViewModel = null
-                            }
+                .subscribe({ state ->
+                               when {
+                                   state.success -> state.asSuccess().data.let { shop ->
+                                       title = shop.title
+                                       binding.isGlobalLoading = false
+                                       if (shop.defaultCategoryProducts.isNullOrEmpty()) {
+                                           shopImageView.go()
+                                           binding.emptyStateViewModel = EmptyStateViewModel(imageRes = R.drawable.img_no_product,
+                                                                                             titleRes = R.string.shop_no_product)
+                                       } else {
+                                           viewManager.setShop(shop)
+                                           binding.emptyStateViewModel = null
+                                       }
 
-                            shopImageView.loadUrl(shop.images.headerImageUrl)
-                            shopImageView.show()
-                        }
-                        state.error -> {
-                            val error = state.asError()
-                            shopImageView.go()
-                            val emptyStateViewModel =
-                                    if (error.throwable is ServiceNotFoundException) {
-                                        EmptyStateViewModel(imageRes = R.drawable.img_no_product,
-                                                            titleRes = R.string.shop_no_product)
-                                    } else {
-                                        EmptyStateViewModel(
-                                                titleRes = error.throwable.toCommonErrorStringRes(),
-                                                actions = listOf(
-                                                        ActionViewModel(
-                                                                actionRes = R.string.retry,
-                                                                onClick = { viewModel.retry() }
-                                                        )
-                                                )
-                                        )
-                                    }
-                            binding.emptyStateViewModel = emptyStateViewModel
-                            binding.isGlobalLoading = false
-                        }
-                        else -> {
-                            binding.emptyStateViewModel = null
-                            binding.isGlobalLoading = true
-                        }
+                                       shopImageView.loadUrl(shop.images.headerImageUrl)
+                                       shopImageView.show()
+                                   }
+                                   state.error -> {
+                                       val error = state.asError()
+                                       shopImageView.go()
+                                       val emptyStateViewModel =
+                                               if (error.throwable is ServiceNotFoundException) {
+                                                   EmptyStateViewModel(imageRes = R.drawable.img_no_product,
+                                                                       titleRes = R.string.shop_no_product)
+                                               } else {
+                                                   EmptyStateViewModel(
+                                                           titleRes = error.throwable.toCommonErrorStringRes(),
+                                                           actions = listOf(
+                                                                   ActionViewModel(
+                                                                           actionRes = R.string.retry,
+                                                                           onClick = { viewModel.retry() }
+                                                                   )
+                                                           )
+                                                   )
+                                               }
+                                       binding.emptyStateViewModel = emptyStateViewModel
+                                       binding.isGlobalLoading = false
+                                   }
+                                   else -> {
+                                       binding.emptyStateViewModel = null
+                                       binding.isGlobalLoading = true
+                                   }
 
-                    }
-                }
+                               }
+                           }, {
+                               Timber.e(it)
+                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeShop()")
+                           })
     }
 
     override fun onResume() {

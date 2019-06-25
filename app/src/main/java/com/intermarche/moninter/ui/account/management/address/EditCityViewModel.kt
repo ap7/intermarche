@@ -1,15 +1,16 @@
 package com.intermarche.moninter.ui.account.management.address
 
-import androidx.lifecycle.ViewModel
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.databinding.ObservableInt
+import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.network.ServiceNotFoundException
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.shared.views.form.Field.DelegatedField
 import com.intermarche.moninter.ui.utils.databinding.observe
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
@@ -105,10 +106,13 @@ class EditCityViewModel(private val userAddressesRepository: UserAddressesReposi
                                 .doOnSuccess { valid -> if (!valid) cityError.set(R.string.delivery_shipping_address_zipcode_not_served) }
                                 .onErrorResumeNext { Single.just(false) }
                     }
-                    .subscribe { success ->
-                        isLoading.set(false)
-                        if (success) listener?.onAddressValidated()
-                    }
+                    .subscribe({ success ->
+                                   isLoading.set(false)
+                                   if (success) listener?.onAddressValidated()
+                               }, {
+                                   Timber.e(it)
+                                   CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.city.observe()")
+                               })
         }
     }
 

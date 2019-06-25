@@ -1,11 +1,11 @@
 package com.intermarche.moninter.ui.checkout.payment
 
+import androidx.annotation.VisibleForTesting
+import androidx.databinding.ObservableField
 import androidx.lifecycle.Lifecycle.Event
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ViewModel
-import androidx.databinding.ObservableField
-import androidx.annotation.VisibleForTesting
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.BillingAddress
@@ -15,6 +15,7 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.account.management.address.BillingUserAddressViewModel
 import com.intermarche.moninter.ui.checkout.CashbackViewModel
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
@@ -23,6 +24,7 @@ import com.intermarche.moninter.ui.checkout.TermsOfServiceViewModel
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.toMaybe
+import timber.log.Timber
 
 class PaymentViewModelFactory(private val userProfile: UserProfile,
                               private val loyaltyRepository: LoyaltyRepository,
@@ -100,27 +102,36 @@ class PaymentViewModel(
 
     @VisibleForTesting
     fun subscribeToCashbackChanges() {
-        compositeDisposable += cashback.validatedAmount.subscribe {
-            refreshPaymentDetails()
-            checkoutViewModel.cashbackAmount = it
-        }
+        compositeDisposable += cashback.validatedAmount.subscribe({
+                                                                      refreshPaymentDetails()
+                                                                      checkoutViewModel.cashbackAmount = it
+                                                                  }, {
+                                                                      Timber.e(it)
+                                                                      CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.cashback.validatedAmount()")
+                                                                  })
     }
 
     //TODO: test
     @VisibleForTesting
     fun subscribeToDiscountAmountChanges() {
         compositeDisposable += discount.benefitCode
-                .subscribe {
-                    checkoutViewModel.currentBenefitCode = it.value
-                    refreshPaymentDetails()
-                }
+                .subscribe({
+                               checkoutViewModel.currentBenefitCode = it.value
+                               refreshPaymentDetails()
+                           }, {
+                               Timber.e(it)
+                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.discount.benefitCode()")
+                           })
     }
 
     private fun subscribeToCouponChanges() {
-        compositeDisposable += coupons.validatedAmount.subscribe {
-            checkoutViewModel.form.useCoupons = it > 0.0
-            refreshPaymentDetails()
-        }
+        compositeDisposable += coupons.validatedAmount.subscribe({
+                                                                     checkoutViewModel.form.useCoupons = it > 0.0
+                                                                     refreshPaymentDetails()
+                                                                 }, {
+                                                                     Timber.e(it)
+                                                                     CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.coupons.validatedAmount()")
+                                                                 })
     }
 
     /* *********************************************

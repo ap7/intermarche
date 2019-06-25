@@ -26,6 +26,7 @@ import com.intermarche.moninter.tools.featureflipping.FeatureEnum.HISTORIC_SEARC
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.SEARCH_WITH_SCAN
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.asError
@@ -224,7 +225,10 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     private fun setDeepLinkedMode(options: DeepLinkOptions) {
         disposables += viewModel.observeEcommerceAvailability()
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { available -> setupContentFromEcommerceState(options, available) }
+                .subscribe({ available -> setupContentFromEcommerceState(options, available) }, {
+                    Timber.e(it)
+                    CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeEcommerceAvailability()")
+                })
 
     }
 
@@ -249,37 +253,43 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         super.onResume()
         disposables += viewModel.observeNetworkInfo()
                 .filter { !it.isConnected }
-                .subscribe {
-                    snackbars += displaySnackbar(view = contentView,
-                                                 messageResId = R.string.search_snackbar_no_network,
-                                                 actionResId = R.string.search_snackbar_cta_ok,
-                                                 duration = Snackbar.LENGTH_INDEFINITE, action = { snackbar ->
-                        snackbar.dismiss()
-                    })
-                }
+                .subscribe({
+                               snackbars += displaySnackbar(view = contentView,
+                                                            messageResId = R.string.search_snackbar_no_network,
+                                                            actionResId = R.string.search_snackbar_cta_ok,
+                                                            duration = Snackbar.LENGTH_INDEFINITE, action = { snackbar ->
+                                   snackbar.dismiss()
+                               })
+                           }, {
+                               Timber.e(it)
+                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeNetworkInfo()")
+                           })
 
         disposables += viewModel.searchResults
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { state ->
-                    snackbars.forEach { it.dismiss() }
-                    searchViewManager.publishFilter(state.map { products -> Pair(products.filters, products.totalProductCount) })
+                .subscribe({ state ->
+                               snackbars.forEach { it.dismiss() }
+                               searchViewManager.publishFilter(state.map { products -> Pair(products.filters, products.totalProductCount) })
 
-                    when {
-                        state.success -> state.asSuccess().data.let { productList ->
-                            val selectedFilters = productList.filters.toSelectedFilters()
-                            tagFilters(selectedFilters)
-                            searchViewManager.setData(totalItemCount = productList.totalProductCount,
-                                                      filterCount = productList.filters.size,
-                                                      selectedFilters = selectedFilters,
-                                                      items = productList.products,
-                                                      lastPageIndex = productList.lastPageIndex)
-                            tagManager.sendFinishDisplayProductsBySearch()
+                               when {
+                                   state.success -> state.asSuccess().data.let { productList ->
+                                       val selectedFilters = productList.filters.toSelectedFilters()
+                                       tagFilters(selectedFilters)
+                                       searchViewManager.setData(totalItemCount = productList.totalProductCount,
+                                                                 filterCount = productList.filters.size,
+                                                                 selectedFilters = selectedFilters,
+                                                                 items = productList.products,
+                                                                 lastPageIndex = productList.lastPageIndex)
+                                       tagManager.sendFinishDisplayProductsBySearch()
 
-                        }
-                        state.error -> handleError(state.asError())
-                        state.loading -> searchViewManager.onLoading()
-                    }
-                }
+                                   }
+                                   state.error -> handleError(state.asError())
+                                   state.loading -> searchViewManager.onLoading()
+                               }
+                           }, {
+                               Timber.e(it)
+                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.viewModel.searchResults()")
+                           })
 
         disposables += viewModel.observeShoppingCart()
                 .subscribeOn(ItmSchedulers.io())

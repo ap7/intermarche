@@ -39,6 +39,7 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MARKET_PLACE
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isProductDetailsV3
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerViewModel
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
@@ -298,22 +299,28 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     fun onResume() {
         compositeDisposable += observeShoppingCartForToolbar(storesManager, shoppingCart)
                 .subscribeOn(ItmSchedulers.computation())
-                .subscribe { shoppingCartInfo.set(it) }
+                .subscribe({ shoppingCartInfo.set(it) }, {
+                    Timber.e(it)
+                    CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeShoppingCartForToolbar()")
+                })
     }
 
     init {
         compositeDisposable += shoppingCart.observeItems()
                 .subscribeOn(ItmSchedulers.computation())
-                .subscribe { cart ->
-                    val myProductInCart = cart.firstOrNull { it.product.ean13 == this.product.ean13 }
-                    if (myProductInCart == null) {
-                        isInCart.set(false)
-                        currentQuantity.set(null)
-                    } else {
-                        isInCart.set(true)
-                        currentQuantity.set(myProductInCart.getQuantityLabel())
-                    }
-                }
+                .subscribe({ cart ->
+                               val myProductInCart = cart.firstOrNull { it.product.ean13 == this.product.ean13 }
+                               if (myProductInCart == null) {
+                                   isInCart.set(false)
+                                   currentQuantity.set(null)
+                               } else {
+                                   isInCart.set(true)
+                                   currentQuantity.set(myProductInCart.getQuantityLabel())
+                               }
+                           }, {
+                               Timber.e(it)
+                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.shoppingCart.observeItems()")
+                           })
 
         compositeDisposable += productDetailsInteractor.get(product)
                 .subscribeOn(ItmSchedulers.io())

@@ -16,6 +16,7 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.shop.Shop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
@@ -33,6 +34,7 @@ import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.subjects.BehaviorSubject
+import timber.log.Timber
 import javax.inject.Inject
 
 class ShopCategoryFragment : Fragment(), ProductListViewManager.Callbacks {
@@ -112,17 +114,20 @@ class ShopCategoryFragment : Fragment(), ProductListViewManager.Callbacks {
         super.onResume()
         disposables += viewModel.productList
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { state ->
-                    filterData.onNext(state.map { products -> Pair(products.filters, products.totalProductCount) })
-                    when {
-                        state.loading -> onLoading()
-                        state.success -> {
-                            lastFilledFilterData.onNext(state.map { products -> Pair(products.filters, products.totalProductCount) })
-                            onSuccess(state.asSuccess().data)
-                        }
-                        state.error -> onError(state.asError().throwable)
-                    }
-                }
+                .subscribe({ state ->
+                               filterData.onNext(state.map { products -> Pair(products.filters, products.totalProductCount) })
+                               when {
+                                   state.loading -> onLoading()
+                                   state.success -> {
+                                       lastFilledFilterData.onNext(state.map { products -> Pair(products.filters, products.totalProductCount) })
+                                       onSuccess(state.asSuccess().data)
+                                   }
+                                   state.error -> onError(state.asError().throwable)
+                               }
+                           }, {
+                               Timber.e(it)
+                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.productList()")
+                           })
         viewModel.setCategory(parentShop, parentCategory.id)
     }
 

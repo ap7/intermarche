@@ -4,7 +4,7 @@ import com.crashlytics.android.Crashlytics
 import com.intermarche.moninter.BuildConfig
 import timber.log.Timber
 
-open class CrashlyticsExceptionReporter : ExceptionReporter {
+class CrashlyticsExceptionReporter : ExceptionReporter {
 
     companion object {
         fun reportNotFatalException(throwable: Throwable, errorTag: String) {

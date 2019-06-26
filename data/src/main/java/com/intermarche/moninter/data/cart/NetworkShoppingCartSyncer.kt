@@ -68,7 +68,9 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
                 .switchMapSingle { processSync() }
                 .subscribeOn(ItmSchedulers.computation())
                 .observeOn(ItmSchedulers.computation())
-                .subscribe()
+                .subscribe({}, {
+                    Timber.e(it)
+                })
 
         // Schedule an update when network is up again
         compositeDisposable += networkInfoStream.observeNetworkInfo()

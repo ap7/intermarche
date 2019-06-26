@@ -51,7 +51,12 @@ class EditCityViewModel(private val userAddressesRepository: UserAddressesReposi
     }
 
     fun retry() {
-        zipCode.get()?.let { compositeDiposable += safelyGetCityNamesForZipcode(it).subscribe() }
+        zipCode.get()?.let {
+            compositeDiposable += safelyGetCityNamesForZipcode(it).subscribe({}, {
+                Timber.e(it)
+                CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.zipCode.get()")
+            })
+        }
     }
 
     private fun safelyGetCityNamesForZipcode(zipcode: String) = userAddressesRepository
@@ -89,7 +94,10 @@ class EditCityViewModel(private val userAddressesRepository: UserAddressesReposi
                 }
                 .filter { it.isValidFrenchZipcode() }
                 .flatMapMaybe(::safelyGetCityNamesForZipcode)
-                .subscribe()
+                .subscribe({}, {
+                    Timber.e(it)
+                    CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.zipCode.observe()")
+                })
 
         if (restrictToStore) {
             compositeDiposable += city.observe()

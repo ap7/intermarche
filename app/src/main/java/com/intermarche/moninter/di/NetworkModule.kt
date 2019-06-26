@@ -56,8 +56,8 @@ import javax.inject.Singleton
 @Module
 class NetworkModule {
     companion object {
-        const val CONNECTION_TIMEOUT = 5L
-        const val READ_TIMEOUT = 5L
+        const val CONNECTION_TIMEOUT = 7L
+        const val READ_TIMEOUT = 7L
     }
 
     @Provides

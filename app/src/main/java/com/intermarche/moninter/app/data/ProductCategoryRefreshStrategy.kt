@@ -6,6 +6,7 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
 
@@ -32,7 +33,10 @@ class ProductCategoryRefreshStrategy(private val repository: ProductCategoryRepo
                             .doOnError(Timber::w)
                             .onErrorComplete()
                 }
-                .subscribe()
+                .subscribe({}, {
+                    Timber.e(it)
+                    CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeStoreStatus()")
+                })
 
     }
 

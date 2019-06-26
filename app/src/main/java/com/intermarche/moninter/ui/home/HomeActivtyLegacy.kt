@@ -217,7 +217,10 @@ class HomeActivityLegacy : NavigableActivity(R.layout.home_activity_legacy, Type
                                               binding.vouchersViewModel = null
                                           }
                                       }
-        ).subscribe()
+        ).subscribe({}, {
+            Timber.e(it)
+            CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.zipCode.get()")
+        })
 
         // Gallery (previously shop)
         val homeGalleries = viewModel.homeGalleries

@@ -18,6 +18,7 @@ import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
 import kotlinx.android.parcel.Parcelize
+import timber.log.Timber
 
 /**
  * The core class that manages a synced shopping cart (only business rules)
@@ -126,7 +127,9 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
     }
 
     fun syncCart() {
-        if (syncer.valorizationNeeded.value) syncForCheckout().subscribe()
+        if (syncer.valorizationNeeded.value) syncForCheckout().subscribe({}, {
+            Timber.e(it)
+        })
         else syncer.notifyChange()
     }
 

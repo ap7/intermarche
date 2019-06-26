@@ -66,7 +66,9 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
      * *********************************************/
 
     init {
-        compositeDisposable += reloadDataCompletable().subscribe()
+        compositeDisposable += reloadDataCompletable().subscribe({}, {
+            Timber.e(it)
+        })
     }
 
     private fun reloadDataCompletable(isUserConnected: Boolean = true): Completable {
@@ -267,7 +269,9 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                 .andThen(reloadDataCompletable(isUserConnected))
                 .doOnComplete { onChange.onNext(Unit) }
                 .subscribeOn(ItmSchedulers.computation())
-                .subscribe()
+                .subscribe({}, {
+                    Timber.e(it)
+                })
     }
 
     override fun setSnapshotAfterSyncBlocking(validatedItems: List<CartEvent>, synchronizedItems: SynchronizedItems, isUserConnected: Boolean): Completable {
@@ -330,7 +334,9 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                     cart.clear()
                     onChange.onNext(Unit)
                 }
-                .subscribe()
+                .subscribe({}, {
+                    Timber.e(it)
+                })
     }
 
     private fun generateAndStoreUUID(): String {

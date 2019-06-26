@@ -160,7 +160,10 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
             } else {
                 showRelaunchOrderDialog(availableProductNumber, productsTotalPrice)
             }
-        }).subscribe()
+        }).subscribe({}, {
+            Timber.e(it)
+            CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.Observable.zip()")
+        })
     }
 
     private fun showUnavailableProductsDialog() {

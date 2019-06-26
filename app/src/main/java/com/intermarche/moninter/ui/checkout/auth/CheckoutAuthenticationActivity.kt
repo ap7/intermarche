@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
+import com.google.android.material.appbar.AppBarLayout
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -18,6 +19,7 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.launchSignInFragment
+import com.intermarche.moninter.utils.show
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
@@ -45,6 +47,7 @@ class CheckoutAuthenticationActivity : BaseActivity(R.layout.account_not_connect
     private val signInDescription by bindView<TextView>(R.id.sign_in_description)
     private val signUpButton by bindView<Button>(R.id.sign_up_button)
     private val signUpDescription by bindView<TextView>(R.id.sign_up_description)
+    private val toolbarVisibility by bindView<AppBarLayout>(R.id.account_not_connected_toolbar)
 
     @Inject lateinit var viewModel: CheckoutAuthenticationViewModel
 
@@ -59,6 +62,8 @@ class CheckoutAuthenticationActivity : BaseActivity(R.layout.account_not_connect
 
         injector.appComponent().inject(this)
 
+        //Toolbar
+        toolbarVisibility.show()
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
         initViews()

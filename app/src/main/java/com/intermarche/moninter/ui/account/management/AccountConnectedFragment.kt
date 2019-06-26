@@ -86,7 +86,18 @@ class AccountConnectedFragment : Fragment() {
 
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        return inflater.inflate(R.layout.account_connected_fragment, container, false)
+        var view = inflater.inflate(R.layout.account_connected_fragment, container, false)
+        var activity = activity as AccountActivity
+        if (activity.openOrdersActivityAfterSignIn) {
+            val intent =
+                    if (LocalFeatureFlipping.isFeatureActivated(MARKET_PLACE)) {
+                        AccountOrdersListWithMarketPlaceActivity.createIntent(activity)
+                    } else {
+                        AccountOrdersActivity.createIntent(activity)
+                    }
+            startActivity(intent)
+        }
+        return view
     }
 
     override fun onAttach(context: Context?) {
@@ -120,6 +131,7 @@ class AccountConnectedFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
+
         tagManager.sendAccountHomeViewTag()
 
         disposable += viewModel.observeAccount()

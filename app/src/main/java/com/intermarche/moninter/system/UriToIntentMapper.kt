@@ -126,7 +126,7 @@ class UriToIntentMapper(private val activity: Activity,
         }
         else
         {
-            emitter.onSuccess(AccountActivity.createIntent(activity))
+            emitter.onSuccess(AccountActivity.createIntent(activity, true))
         }
     }
 

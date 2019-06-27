@@ -58,7 +58,6 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
 
             return snapshotPrice + additionalPrice
         }
-    val changes = shoppingCartRepository.changes
     val countUnique: Int
         get() = filterItems(includeNoStock = false).size
 

@@ -9,16 +9,10 @@
             android:id="@+id/feature_at_debugger"
             android:checkable="true"
             android:title="@string/feature_flipping_at_debugger"/>
-
         <item
             android:id="@+id/feature_okhttp_logs"
             android:checkable="true"
             android:title="@string/feature_flipping_okhttp_logs"/>
-
-        <!--<item-->
-            <!--android:id="@+id/shopping_cart_V2"-->
-            <!--android:checkable="true"-->
-            <!--android:title="@string/feature_flipping_shopping_cart"/>-->
     </group>
     <group android:id="@+id/env_group">
         <item
@@ -46,7 +40,6 @@
         <item
             android:id="@+id/feature_market_place"
             android:checkable="true"
-
             android:title="@string/marketplace"/>
         <item
             android:id="@+id/feature_search_historic"
@@ -65,5 +58,4 @@
             android:checkable="true"
             android:title="@string/feature_double_panier"/>
     </group>
-
 </menu>

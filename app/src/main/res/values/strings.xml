@@ -1392,6 +1392,6 @@ Etat du produit : <b>%s</b>
     <string name="title_orders_list_marketplace">Vos commandes partenaires</string>
     <string name="start_shopping">Je commence mes courses</string>
     <string name="goto_partners_orders_cta">Voir mes commandes partenaires</string>
-    <string name="label_produits">Produits</string>
-    <string name="label_economits">€ d\'économies</string>
+    <string name="label_produits">%s Produits</string>
+    <string name="label_economits">%s € d\'économies</string>
 </resources>

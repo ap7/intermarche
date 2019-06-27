@@ -14,6 +14,7 @@ import com.intermarche.moninter.utils.empty
 import com.intermarche.moninter.utils.some
 import io.reactivex.Completable
 import io.reactivex.CompletableObserver
+import io.reactivex.CompletableObserver
 import io.reactivex.Flowable
 import io.reactivex.Observable
 import io.reactivex.Single
@@ -57,7 +58,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
 
             return snapshotPrice + additionalPrice
         }
-
+    val changes = shoppingCartRepository.changes
     val countUnique: Int
         get() = filterItems(includeNoStock = false).size
 
@@ -100,6 +101,15 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
         }
     }
 
+    fun addProductIntoCartBlocking(product: Product, units: Int, observer: CompletableObserver) {
+        shoppingCartRepository.addProductToCart(product, units, product.isSubstitutable) {
+            syncBlocking()
+                    .observeOn(ItmSchedulers.mainThread())
+                    .subscribe(observer)
+        }
+
+    }
+
     fun addOrUpdateComment(product: Product, comment: String): Item {
         val item = shoppingCartRepository.addOrUpdateComment(product = product, comment = comment, substitutable = product.isSubstitutable, units = product.quantityIncrement)
         syncer.notifyChange()
@@ -130,10 +140,11 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
         syncCart()
     }
 
-    fun syncCart() {
-        if (syncer.valorizationNeeded.value) syncForCheckout().subscribe({}, {
-            Timber.e(it)
-        })
+    fun syncCart(isBlocking: Boolean = false) {
+        if (syncer.valorizationNeeded.value)
+            syncForCheckout().subscribe({}, {
+                Timber.e(it)
+            })
         else syncer.notifyChange()
     }
 
@@ -159,6 +170,17 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                 }.toCompletable()
     }
 
+    fun syncBlocking(): Completable {
+        return syncer.forceSyncNowBlocking(true)
+                .map { syncedItems ->
+                    if (syncedItems is FilledSynchronizedItems) {
+                        val filteredItems = syncedItems.items.keepRelevant(includeNoStock = true)
+                        lastValorisation.onNext(some(PreOrderStatus(filteredItems, syncedItems.totalLoyaltyCardBenefit, syncedItems.totalDiscount, syncedItems.animations, syncedItems.collectors)))
+                    } else {
+                        throw EmptyShoppingCartException()
+                    }
+                }.toCompletable()
+    }
     fun retryStepOne(items: List<ShoppingCart.Item>): Single<DeliveryMethods> {
         val products = items.map { it.product }.distinctBy { it.ean13 }
         if (products.size == getItems().size) {

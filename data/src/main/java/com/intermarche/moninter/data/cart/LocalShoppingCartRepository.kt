@@ -32,6 +32,7 @@ import org.threeten.bp.ZonedDateTime
 import java.util.concurrent.ArrayBlockingQueue
 import timber.log.Timber
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.TimeUnit.SECONDS
 import java.util.concurrent.atomic.AtomicReference
 
 class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
@@ -42,7 +43,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
 
     private val cart: MutableMap<String, Item> = ConcurrentHashMap()
 
-    private val onChange = PublishSubject.create<Unit>()
+    val onChange = PublishSubject.create<Unit>()
 
     /**
      * Subscribe to this observable to be notified when data changed
@@ -332,6 +333,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
         compositeDisposable += dao.insert(clearEvent(System.currentTimeMillis()))
                 .subscribeOn(ItmSchedulers.computation())
                 .doOnComplete {
+                    snapshot?.price
                     cart.clear()
                     onChange.onNext(Unit)
                 }

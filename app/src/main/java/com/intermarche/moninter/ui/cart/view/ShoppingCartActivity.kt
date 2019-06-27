@@ -62,9 +62,13 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.rootView
 import com.intermarche.moninter.utils.toast
 import com.intermarche.moninter.utils.unsafeLazy
+import io.reactivex.Completable
+import io.reactivex.CompletableObserver
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.disposables.Disposable
 import kotlinx.android.synthetic.main.shopping_cart_activity.*
+import kotlinx.android.synthetic.main.shopping_cart_footer.*
 import timber.log.Timber
 import java.util.Locale
 import javax.inject.Inject
@@ -193,29 +197,28 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                 .subscribe({ handleStoreStatus(it) }, {
                     Timber.e(it)
                 })
-
         disposables += viewModel.observeShoppingCart()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe ({ (shoppingCart, universes, eCommerceAvailable, benefits, animations) ->
-                    view.setData(shoppingCart,
-                                 universes,
-                                 eCommerceAvailable,
-                                 benefits,
-                                 animations,
-                                 PriceFormatter.format(locale, currency, viewModel.shoppingCart.totalPrice, round = true))
+                .subscribe({ (shoppingCart, universes, eCommerceAvailable, benefits, animations) ->
+                               view.setData(shoppingCart,
+                                            universes,
+                                            eCommerceAvailable,
+                                            benefits,
+                                            animations,
+                                            PriceFormatter.format(locale, currency, viewModel.shoppingCart.totalPrice, round = true))
 
-                    if (shoppingCart.items.isEmpty())
-                        tagManager.sendEmptyCartViewTag()
-                    else
-                        tagManager.sendCartViewTag()
+                               if (shoppingCart.items.isEmpty())
+                                   tagManager.sendEmptyCartViewTag()
+                               else
+                                   tagManager.sendCartViewTag()
 
-                    isEcommerceAvailable = eCommerceAvailable
+                               isEcommerceAvailable = eCommerceAvailable
 
-                },
-                            {
-                                Timber.e(it.toString())
-                            })
+                           },
+                           {
+                               Timber.e(it.toString())
+                           })
 
         viewModel.updateValorizationNeeds(true)
         refreshData()
@@ -358,7 +361,23 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
         if (newQuantity == 0) {
             cancellableRemoveFromShoppingCart(product, oldQuantity)
-        } else viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
+        } else {
+            footer_button?.setLoading(true)
+            viewModel.updateItemQuantity(product, newQuantity, oldQuantity, observer = object : CompletableObserver {
+                override fun onComplete() {
+                    footer_button?.setLoading(false)
+                }
+
+                override fun onSubscribe(d: Disposable) {
+                }
+
+                override fun onError(e: Throwable) {
+                    footer_button?.setLoading(false)
+                    Timber.e(e.toString())
+                }
+
+            })
+        }
     }
 
     private fun cancellableRemoveFromShoppingCart(product: Product, oldQuantity: Int) {

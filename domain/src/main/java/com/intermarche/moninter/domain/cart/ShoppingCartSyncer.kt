@@ -28,6 +28,7 @@ interface ShoppingCartSyncer {
      * Process a sync right now, the get the result of the operation.
      */
     fun forceSyncNow(valorisationNeeded: Boolean): Single<SynchronizedItems>
+    fun forceSyncNowBlocking(valorisationNeeded: Boolean): Single<SynchronizedItems>
 
     /**
      * Request that distant account info should be cleared locally.

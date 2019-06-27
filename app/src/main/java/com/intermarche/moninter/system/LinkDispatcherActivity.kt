@@ -1,6 +1,9 @@
 package com.intermarche.moninter.system
 
 import android.os.Bundle
+import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -15,6 +18,8 @@ class LinkDispatcherActivity : BaseActivity(), MandatoryUpdateDialog.Delegate {
     @Inject lateinit var userStoresManager: UserStoresManager
     @Inject lateinit var shopRepository: ShopRepository
     @Inject lateinit var prospectusRepository: ProspectusRepository
+    @Inject lateinit var userSession: UserSession
+    @Inject lateinit var getProductDetailsInteractor: GetProductDetailsInteractor
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -27,7 +32,9 @@ class LinkDispatcherActivity : BaseActivity(), MandatoryUpdateDialog.Delegate {
         val uriMapper = UriToIntentMapper(this,
                                           userStoresManager,
                                           shopRepository,
-                                          prospectusRepository)
+                                          prospectusRepository,
+                                          userSession,
+                                          getProductDetailsInteractor)
         try {
             uriMapper.dispatchIntent(intent)
         } catch (e: IllegalArgumentException) {

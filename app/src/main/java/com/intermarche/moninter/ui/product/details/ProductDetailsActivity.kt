@@ -129,6 +129,10 @@ class ProductDetailsActivity : BaseActivity(
             FROM_PROMOTION -> tagManager.sendProductDetailsFromProductsListInPromotion()
         }
 
+        toolbar?.setNavigationOnClickListener {
+            handleBack()
+        }
+
     }
 
     override fun onResume() {
@@ -145,6 +149,10 @@ class ProductDetailsActivity : BaseActivity(
     override fun onSupportNavigateUp(): Boolean {
         finishAfterTransition()
         return true
+    }
+
+    override fun onBackPressed() {
+        handleBack()
     }
 
     /* ****************************************

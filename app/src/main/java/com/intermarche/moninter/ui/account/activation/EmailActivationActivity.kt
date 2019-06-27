@@ -125,15 +125,6 @@ class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity)
         compositeDisposable.dispose()
     }
 
-    private fun handleBack() {
-        if (isTaskRoot) {
-            goTo(HomeActivity.createIntent(this))
-            finish()
-        } else {
-            finish()
-        }
-    }
-
     private val connectAction = OnClickListener {
         launchSignInFragment()
     }

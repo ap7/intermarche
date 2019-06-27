@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain
 
 import com.intermarche.moninter.domain.feedback.FeedbackType
+import com.intermarche.moninter.domain.home.KeyHomeItems
 
 interface LocalPreferences {
     fun shouldShowOnboarding(): Boolean
@@ -10,10 +11,11 @@ interface LocalPreferences {
     fun answeredBetaQuestion(feedbackType: FeedbackType)
     fun hasAnsweredBetaQuestion(feedbackType: FeedbackType): Boolean
     fun saveTimeStartTunnel(startTime: Long)
-    fun getTimeStartTunnel ():Long
-    fun removeTimeStartTunnel ()
+    fun getTimeStartTunnel(): Long
+    fun removeTimeStartTunnel()
     fun saveHomeCustomisationPreferences()
-    fun updateHomeCustomisationPreferences(key:String)
-    fun getHomeCustomisationPreferences ()
+    fun updateHomeCustomisationPreferences(key: KeyHomeItems)
+    fun getHomeCustomisationPreferences()
     fun initHomeCustomisationPreferences()
+    fun reorderHomeCustomisationreferences()
 }

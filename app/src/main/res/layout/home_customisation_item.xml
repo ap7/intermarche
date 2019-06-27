@@ -17,16 +17,27 @@
         android:layout_marginStart="@dimen/value_8dp"
         android:layout_marginTop="@dimen/value_4dp"
         android:orientation="vertical"
-        app:cardUseCompatPadding="true">
+        app:cardUseCompatPadding="true"
+        app:contentPadding="@dimen/value_16dp">
 
-        <CheckBox
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:checked="@{model.check}"
-            android:onCheckedChanged="@{model.check}"
-            android:padding="@dimen/value_16dp"
-            android:text="@{model.title}"
-            tools:text="Nos Rayon"/>
+        <LinearLayout android:layout_width="match_parent"
+                      android:layout_height="match_parent"
+                      android:orientation="vertical">
+
+            <CheckBox
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="@{model.enabled}"
+                android:onCheckedChanged="@{(cb,checked)-> model.onCheckedChanged(checked)}"
+                android:text="@{model.title}"
+                tools:text="Nos Rayon"/>
+
+            <TextView android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      visible="@{model.isDisabledNow}"
+                      whenNotVisible='@{"gone"}'
+                      android:text="@string/home_customisation_section_disabled"/>
+        </LinearLayout>
 
     </androidx.cardview.widget.CardView>
 </layout>

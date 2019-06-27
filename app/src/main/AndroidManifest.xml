@@ -21,7 +21,8 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         tools:replace="android:label">
-        <activity android:name=".ui.home.v2.HomeCustomisationActivity">
+        <activity android:name=".ui.home.v2.HomeCustomisationActivity"
+            android:label="@string/customisation_home_title">
         </activity>
         <activity
             android:name=".ui.account.ordersListMarketPlace.AccountOrdersListWithMarketPlaceActivity"

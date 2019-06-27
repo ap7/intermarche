@@ -3,17 +3,18 @@ package com.intermarche.moninter.data.local
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.feedback.FeedbackType
-import com.intermarche.moninter.domain.home.HomeCustomisationItem
+import com.intermarche.moninter.domain.home.HomeCustomisation
+import com.intermarche.moninter.domain.home.KeyHomeItems
 
 class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesStorage) : LocalPreferences {
-
 
     companion object {
         private const val ONBOARDING_KEY = "should_display_onboarding"
         private const val USER_PRIVATE_STORES = "user_private_stores"
         private const val USER_BETA_QUESTIONS_ANSWERED = "user_beta_questions_answered"
         private const val START_TIME_TUNNEL = "start_time_tunnel"
-        private const val IS_HOME_CUSTOMISATION_INIT = "is_home_customisation_init"
+        private const val VERSION_HOME_CUSTOMISATION_KEY = "is_home_customisation_init"
+        private const val VERSION_HOME_CUSTOMISATION = 1
     }
 
     override fun shouldShowOnboarding(): Boolean {
@@ -71,38 +72,51 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
     }
 
     override fun saveHomeCustomisationPreferences() {
-        HomeCustomisationItem.values().forEach {
+        HomeCustomisation.items.forEach {
             if (it.isEnabled) {
-                preferencesStorage.save(it.keyLocal, 1)
+                preferencesStorage.save(it.keyLocal.name, 1)
             } else {
-                preferencesStorage.remove(it.keyLocal)
+                preferencesStorage.remove(it.keyLocal.name)
             }
         }
     }
 
-    override fun updateHomeCustomisationPreferences(key: String) {
-        if (preferencesStorage.contains(key)) {
-            HomeCustomisationItem.values().find {
-                it.keyLocal == key
-            }?.isEnabled = false
-            preferencesStorage.remove(key)
+
+    override fun updateHomeCustomisationPreferences(key: KeyHomeItems) {
+        if (preferencesStorage.contains(key.name)) {
+            preferencesStorage.remove(key.name)
         } else {
-            preferencesStorage.save(key, 1)
+            preferencesStorage.save(key.name, 1)
         }
+
     }
 
     override fun getHomeCustomisationPreferences() {
-        HomeCustomisationItem.values().forEach {
-            it.isEnabled = preferencesStorage.contains(it.keyLocal)
+        HomeCustomisation.items.forEach {
+            it.isEnabled = preferencesStorage.contains(it.keyLocal.name)
         }
     }
 
     override fun initHomeCustomisationPreferences() {
-        if (!preferencesStorage.contains(IS_HOME_CUSTOMISATION_INIT)) {
-            HomeCustomisationItem.values().forEach {
-                preferencesStorage.save(it.keyLocal, 1)
+        val currentVersion = preferencesStorage.getLong(VERSION_HOME_CUSTOMISATION_KEY)
+        if (currentVersion != VERSION_HOME_CUSTOMISATION.toLong()) {
+            val newVersion = 1L
+            HomeCustomisation.items.forEach {
+                preferencesStorage.remove(it.keyLocal.name)
+                preferencesStorage.save(it.keyLocal.name, 1)
             }
+            preferencesStorage.save(VERSION_HOME_CUSTOMISATION_KEY, newVersion)
         }
     }
+
+    override fun reorderHomeCustomisationreferences() {
+        HomeCustomisation.items.forEach {
+            preferencesStorage.remove(it.keyLocal.name)
+        }
+        preferencesStorage.save(VERSION_HOME_CUSTOMISATION_KEY, 0)
+        initHomeCustomisationPreferences()
+
+    }
+
 
 }

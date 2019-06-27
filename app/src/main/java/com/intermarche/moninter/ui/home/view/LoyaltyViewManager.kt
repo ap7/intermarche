@@ -32,10 +32,15 @@ class LoyaltyViewManager(private val loyaltyView: View,
     private var context: Context = loyaltyView.context
 
     fun bindLoyalty(firstName: String?, shouldShowName: Boolean, loyaltyState: LoyaltyState?) {
-        when (loyaltyState?.status) {
-            OK -> bindLoyaltyView(firstName, shouldShowName, loyaltyState)
-            NO_LOYALTY, CANCELED -> bindNoLoyaltyView(firstName, shouldShowName)
-            else -> hideLoyaltyViews()
+        if (loyaltyState != null) {
+
+            when (loyaltyState.status) {
+                OK -> bindLoyaltyView(firstName, shouldShowName, loyaltyState)
+                NO_LOYALTY, CANCELED -> bindNoLoyaltyView(firstName, shouldShowName)
+                else -> hideLoyaltyViews()
+            }
+        } else {
+            hideLoyaltyViews()
         }
     }
 

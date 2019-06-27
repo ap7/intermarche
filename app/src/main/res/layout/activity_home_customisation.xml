@@ -1,19 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    tools:context="com.intermarche.moninter.ui.home.v2.HomeCustomisationActivity">
+<layout>
+    <data>
+        <variable name="model" type="com.intermarche.moninter.ui.home.v2.HomeCustomisationViewModel"/>
+    </data>
 
-    <include android:id="@+id/toolbar"
-             layout="@layout/toolbar"/>
-
-    <androidx.recyclerview.widget.RecyclerView
+    <LinearLayout
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        tools:listitem="@layout/home_customisation_item"/>
+        android:orientation="vertical"
+        android:id="@+id/root"
+        tools:context="com.intermarche.moninter.ui.home.v2.HomeCustomisationActivity">
 
-</LinearLayout>
+        <include android:id="@+id/toolbar"
+                 layout="@layout/toolbar"/>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            autobind="@{model.homeCustomisationItemViewModels}"
+            tools:listitem="@layout/home_customisation_item"/>
+
+    </LinearLayout>
+</layout>

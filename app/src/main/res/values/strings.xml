@@ -1381,4 +1381,10 @@ Etat du produit : <b>%s</b>
     <string name="title_orders_list_marketplace">Vos commandes partenaires</string>
     <string name="start_shopping">Je commence mes courses</string>
     <string name="goto_partners_orders_cta">Voir mes commandes partenaires</string>
+    <!--customisation home-->
+    <string name="home_customisation_section_disabled">Cette section n\'est pas disponible actuellement</string>
+    <string name="rayon_title">Nos Rayons</string>
+    <string name="commande_title">Nos Rayons</string>
+    <string name="customisation_home_title">Personnalisation de l\'accueil</string>
+
 </resources>

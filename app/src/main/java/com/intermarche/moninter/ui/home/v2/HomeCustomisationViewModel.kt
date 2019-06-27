@@ -1,12 +1,19 @@
 package com.intermarche.moninter.ui.home.v2
 
-import androidx.databinding.Bindable
 import androidx.databinding.ObservableArrayList
+import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.LocalPreferences
-import com.intermarche.moninter.domain.home.HomeCustomisationItem
+import com.intermarche.moninter.domain.home.HomeCustomisation
+import com.intermarche.moninter.domain.home.KeyHomeItems
+import com.intermarche.moninter.domain.home.KeyHomeItems.COMMANDES
+import com.intermarche.moninter.domain.home.KeyHomeItems.GALLERIES
+import com.intermarche.moninter.domain.home.KeyHomeItems.LOYALTY
+import com.intermarche.moninter.domain.home.KeyHomeItems.PROSPECTUS
+import com.intermarche.moninter.domain.home.KeyHomeItems.RAYONS
+import com.intermarche.moninter.domain.home.KeyHomeItems.SHOPANIMATION
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 
 class HomeCustomisationViewModelFactory(private val localPreferences: LocalPreferences) {
@@ -14,36 +21,86 @@ class HomeCustomisationViewModelFactory(private val localPreferences: LocalPrefe
 }
 
 class HomeCustomisationViewModel(private val localPreferences: LocalPreferences) : ViewModel() {
-    private val homeCustomisationItemViewModels = ObservableArrayList<HomeCustomisationItemViewModel>()
+    val homeCustomisationItemViewModels = ObservableArrayList<HomeCustomisationItemViewModel>()
+    var shouldRearrangeItemsInLocal = false
 
     init {
         localPreferences.initHomeCustomisationPreferences()
     }
 
-    fun setHomeCustomisationItems() {
+    fun getHomeCustomisationPreferences() {
+
         localPreferences.getHomeCustomisationPreferences()
-        HomeCustomisationItem.values().forEach {
-            homeCustomisationItemViewModels.add(HomeCustomisationItemViewModel(it.title, it.keyLocal, it.isEnabled))
+
+    }
+
+    fun setHomeCustomisationItems(homeCustomisationItem: HomeCustomisationListener) {
+        localPreferences.getHomeCustomisationPreferences()
+        HomeCustomisation.items.forEach {
+            homeCustomisationItemViewModels.add(HomeCustomisationItemViewModel(getHomeCustomisationTitleItem(itemKey = it.keyLocal),
+                                                                               it.keyLocal,
+                                                                               it.isEnabled,
+                                                                               object : HomeCustomisationItemCallBack {
+                                                                                   override fun onCheckedChanged(itemKey: KeyHomeItems) {
+                                                                                       localPreferences.updateHomeCustomisationPreferences(itemKey)
+                                                                                   }
+
+                                                                               }))
         }
+        homeCustomisationItem.onAllItemsLoaded()
+        shouldRearrangeItemsInLocal = true
+    }
+
+    private fun getHomeCustomisationTitleItem (itemKey: KeyHomeItems):Int{
+       return when(itemKey){
+           RAYONS -> R.string.home_univers_title
+           PROSPECTUS -> R.string.home_prospectus_title
+           GALLERIES -> R.string.home_shop_title
+           SHOPANIMATION -> R.string.shop_animation_title
+           COMMANDES -> R.string.my_order_home_title
+           LOYALTY -> R.string.home_loyltiy_title
+       }
+    }
+
+    fun updateIsDisabledNowItem(isDisabledNow: Boolean, keyHomeItems: KeyHomeItems) {
+       val item =  homeCustomisationItemViewModels.firstOrNull {
+            it.itemKey.name == keyHomeItems.name
+        }
+        item?.isDisabledNow?.set(isDisabledNow)
+
+    }
+
+    private fun rearrangeItemsInLocal() {
+        if (shouldRearrangeItemsInLocal) {
+            localPreferences.reorderHomeCustomisationreferences()
+        }
+        shouldRearrangeItemsInLocal = false
     }
 
 
-    override fun onCleared() {
-        super.onCleared()
+    fun swipeItem(from: Int, to: Int) {
+        val toItem = HomeCustomisation.items.get(to)
+        val fromItem = HomeCustomisation.items[from]
+        HomeCustomisation.items[from] = toItem
+        HomeCustomisation.items[to] = fromItem
+        rearrangeItemsInLocal()
     }
 }
 
-class HomeCustomisationItemViewModel(val title: String, private val itemKey: String, var isEnabled: Boolean) : AutobindedViewModel {
+interface HomeCustomisationItemCallBack {
+    fun onCheckedChanged(itemKey: KeyHomeItems)
+
+}
+
+interface HomeCustomisationListener {
+    fun onAllItemsLoaded()
+}
+
+class HomeCustomisationItemViewModel(val title: Int, val itemKey: KeyHomeItems, var isEnabled: Boolean, val callBack: HomeCustomisationItemCallBack?) : AutobindedViewModel {
+    val isDisabledNow = ObservableBoolean(false)
     override val layout = R.layout.home_customisation_item
     override val variable = BR.model
-    @Bindable
-    fun getCheck(): Boolean {
-        return isEnabled
-    }
-
-    fun setCheck(value: Boolean) {
-        if (isEnabled != value) {
-            isEnabled = false
-        }
+    fun onCheckedChanged(checked: Boolean) {
+        callBack?.onCheckedChanged(itemKey)
     }
 }

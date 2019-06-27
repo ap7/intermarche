@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.product.universes
 
+import android.annotation.SuppressLint
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -17,6 +18,7 @@ import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.subjects.BehaviorSubject
 import timber.log.Timber
 
@@ -51,36 +53,43 @@ open class ProductUniversesViewModel(private val getUniverses: GetUniversesUseCa
         fun hide()
     }
 
+    @SuppressLint("CheckResult")
     fun setHomeUniverse() {
-        getUniverses.execute(forceLoad = true)
-                .subscribeOn(ItmSchedulers.io())
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .doOnSubscribe {
-                    homeUniverseItemViewModels.clear()
-                }
-                .first(Triple(null, emptyList(), false))
-                .subscribe({ triple ->
-                               triple.first?.let { gallery ->
-                                   homeUniverseItemViewModels.add(HomePromoGalleryItemViewModel(gallery = gallery, listener = listener))
-                               }
-                               homeUniverseItemViewModels.addAll(triple.second.map {
-                                   HomeUniverseItemViewModel(productCategory = it, listener = listener)
-                               })
-                               if (homeUniverseItemViewModels.isNotEmpty()) {
-                                   visibilityInHomeListener?.show()
-                               } else {
+        if (homeUniverseItemViewModels.isEmpty()) {
+            getUniverses.execute(forceLoad = true)
+                    .subscribeOn(ItmSchedulers.io())
+                    .subscribeOn(ItmSchedulers.io())
+                    .observeOn(ItmSchedulers.mainThread())
+                    .doOnSubscribe {
+                        homeUniverseItemViewModels.clear()
+                    }
+                    .first(Triple(null, emptyList(), false))
+                    .subscribe({ triple ->
+                                   triple.first?.let { gallery ->
+                                       homeUniverseItemViewModels.add(HomePromoGalleryItemViewModel(gallery = gallery, listener = listener))
+                                   }
+                                   homeUniverseItemViewModels.addAll(triple.second.map {
+                                       HomeUniverseItemViewModel(productCategory = it, listener = listener)
+                                   })
+                                   if (homeUniverseItemViewModels.isNotEmpty()) {
+                                       visibilityInHomeListener?.show()
+                                   } else {
+                                       visibilityInHomeListener?.hide()
+                                   }
+
+
+                               }, {
+                                   Timber.e(it.toString())
                                    visibilityInHomeListener?.hide()
+
                                }
 
+                    )
+        }
+    }
 
-                           }, {
-                               Timber.e(it.toString())
-                               visibilityInHomeListener?.hide()
-
-                           }
-
-                )
+    fun hideHomeUniverse() {
+        homeUniverseItemViewModels.clear()
     }
 
     fun reloadUniverses(): Unit = universesReload.onNext(true)

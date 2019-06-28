@@ -111,7 +111,7 @@ class ProductDetailsActivity : BaseActivity(
 
         val openedFrom: OpenedFrom = intent.getSerializableExtra(OPENED_FROM) as OpenedFrom
 
-        viewModel = getViewModel { productDetailsViewModelFactory.supply(product, productDetails,tagManager) }
+        viewModel = getViewModel { productDetailsViewModelFactory.supply(product, productDetails, tagManager) }
         if (isProductDetailsV3()) {
             bindingsV3.model = viewModel
 
@@ -149,7 +149,9 @@ class ProductDetailsActivity : BaseActivity(
     }
 
     override fun onSupportNavigateUp(): Boolean {
-        bindings.infoContainer.showDividers = SHOW_DIVIDER_NONE
+        if (!isProductDetailsV3()) {
+            bindingsLegacy.infoContainer.showDividers = SHOW_DIVIDER_NONE
+        }
         finishAfterTransition()
         return true
     }

@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.account.management
 
+import com.intermarche.moninter.data.network.ServiceNotFoundException
 import com.intermarche.moninter.data.network.account.util.GeolocationApi
 import com.intermarche.moninter.data.network.store.GetCitiesShippedByStoreRequestJson
 import com.intermarche.moninter.data.network.store.ShippedCityJson
@@ -58,7 +59,9 @@ class NetworkUserAddressesRepository(private val accountApi: AccountApi,
         return onlinePreferences.getAccount()?.storeId
                 ?.let { storeId ->
                     storeApi.getStoresShippingInCity(cityName, zipcode)
-                            .onErrorReturn { emptyList() }
+                            .onErrorReturn {
+                                if (it is ServiceNotFoundException) emptyList() else throw it
+                            }
                             .flatMap { if (it.any { store -> store.storeId == storeId }) Single.just(true) else Single.just(false) }
                 }
                 ?: Single.error<Boolean>(IllegalStateException("A Store ID should be set at this point"))

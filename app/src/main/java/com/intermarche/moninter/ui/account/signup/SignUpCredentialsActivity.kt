@@ -20,9 +20,6 @@ class SignUpCredentialsActivity : SignUpCredentialsBaseActivity() {
 
     override val onValidationCallback = {
         goTo(SignUpTypeActivity.createIntent(this))
-        if (!isFirstStartup) {
-            finish()
-        }
     }
 
 }

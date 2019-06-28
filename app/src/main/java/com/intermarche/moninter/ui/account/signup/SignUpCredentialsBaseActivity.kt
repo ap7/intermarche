@@ -144,7 +144,10 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
 
     override fun onBackPressed() {
         injector.releaseSignUpComponent()
-        super.onBackPressed()
+        if (isTaskRoot && isFirstStartup) {
+            goTo(HomeActivity.createIntent(this))
+        }
+        finish()
     }
 
 
@@ -160,6 +163,15 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
     override fun onPause() {
         super.onPause()
         alertDialog?.dismiss()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (EmailActivationManager.isUserHasValidateFormActivation) {
+            EmailActivationManager.isUserHasValidateFormActivation = false
+            onBackPressed()
+        }
+
     }
 
     override fun onStop() {

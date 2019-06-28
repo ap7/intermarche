@@ -139,7 +139,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
         syncCart()
     }
 
-    fun syncCart(isBlocking: Boolean = false) {
+    fun syncCart() {
         if (syncer.valorizationNeeded.value)
             syncForCheckout().subscribe({}, {
                 Timber.e(it)

@@ -334,7 +334,6 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
         compositeDisposable += dao.insert(clearEvent(System.currentTimeMillis()))
                 .subscribeOn(ItmSchedulers.computation())
                 .doOnComplete {
-                    snapshot?.price
                     cart.clear()
                     onChange.onNext(Unit)
                 }

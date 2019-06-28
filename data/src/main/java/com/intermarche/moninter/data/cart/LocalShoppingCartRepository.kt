@@ -151,12 +151,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
         val currentSubstitution = currentItem?.acceptsSubstitution ?: true
         val currentComment = currentItem?.comment ?: ""
         val toComplete = mutableListOf<Completable>()
-        toComplete += dao.insert(quantityEvent(productId = product.ean13,
-                                               privateData = product.privateData ?: "",
-                                               productJson = productConverter.toJson(product),
-                                               quantityDiff = units,
-                                               comment = currentComment,
-                                               date = System.currentTimeMillis()))
+
         if (currentSubstitution != substitutable) {
             toComplete += dao.insert(substitutionEvent(productId = product.ean13,
                                                        privateData = product.privateData ?: "",
@@ -164,6 +159,13 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                                        acceptsSubstitution = substitutable,
                                                        comment = currentComment,
                                                        date = System.currentTimeMillis()))
+        }else{
+            toComplete += dao.insert(quantityEvent(productId = product.ean13,
+                                                   privateData = product.privateData ?: "",
+                                                   productJson = productConverter.toJson(product),
+                                                   quantityDiff = units,
+                                                   comment = currentComment,
+                                                   date = System.currentTimeMillis()))
         }
 
         compositeDisposable += Completable.concat(toComplete)

@@ -110,7 +110,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
     }
 
     fun addOrUpdateComment(product: Product, comment: String): Item {
-        val item = shoppingCartRepository.addOrUpdateComment(product = product, comment = comment, substitutable = product.isSubstitutable, units = product.quantityIncrement)
+        val item = shoppingCartRepository.addOrUpdateComment(product = product, comment = comment, substitutable = product.isSubstitutable, units = 0)
         syncer.notifyChange()
         return item
     }
@@ -133,7 +133,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
     fun updateSubstitutionStatus(productsIdToSubstitutionStatus: List<Pair<String, Boolean>>) {
         productsIdToSubstitutionStatus.forEach {
             shoppingCartRepository[it.first]?.let { item ->
-                shoppingCartRepository.addProductToCart(item.product, item.quantityIncrementCount, it.second)
+                shoppingCartRepository.addProductToCart(item.product, 0, it.second)
             }
         }
         syncCart()

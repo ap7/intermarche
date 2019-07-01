@@ -15,7 +15,6 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.store.handleStoreStatus
-import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
@@ -30,11 +29,15 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
     //================================================
 
     companion object {
+        private const val EXTRA_OPEN_ORDER_AFTER_SIGNIN = "EXTRA_OPEN_ORDER_AFTER_SIGNIN"
 
         private const val TAG_FRAGMENT_CONNECTED = "TAG_FRAGMENT_CONNECTED"
         private const val TAG_FRAGMENT_NOT_CONNECTED = "TAG_FRAGMENT_NOT_CONNECTED"
 
-        fun createIntent(source: Context) = source.intentFor<AccountActivity>()
+        fun createIntent(source: Context, openOrdersActivityAfterSignIn: Boolean = false) =
+                source.intentFor<AccountActivity>().apply {
+                    putExtra(EXTRA_OPEN_ORDER_AFTER_SIGNIN, openOrdersActivityAfterSignIn)
+                }
     }
 
     //================================================
@@ -50,9 +53,13 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
     private val storeId
         get() = lastStoreStatus?.let { (it as? StorePresent)?.store?.id }
 
+    internal var openOrdersActivityAfterSignIn: Boolean = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
+
+        openOrdersActivityAfterSignIn = intent.getBooleanExtra(EXTRA_OPEN_ORDER_AFTER_SIGNIN, false)
     }
 
     override fun onResume() {

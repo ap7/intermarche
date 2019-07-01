@@ -135,7 +135,7 @@ class UsualProductsViewModel(
     }
 
     @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)
-    fun checkUserSession() {
+    fun updateAfterShoppingCartUpdate() {
         if (!userSession.isSignedIn()) {
             displayNotSignedInState()
         }
@@ -151,6 +151,7 @@ class UsualProductsViewModel(
     }
 
     private fun observeShoppingCart() {
+
         compositeDisposable += observeShoppingCartForToolbar(storesManager, shoppingCart, locale)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
@@ -265,6 +266,7 @@ class UsualProductsViewModel(
     }
 
     private fun computeItemList(productCellModels: List<ProductCellLayout.Model>, universes: List<ProductCategory>): MutableList<AutobindedViewModel> {
+
         productCellModels.partition { cell -> universes.any { it.id == cell.product.universeId } }.run {
             val productsGrouped = first.groupBy { it.product.universeId }
             val productsWithoutUniverses = second

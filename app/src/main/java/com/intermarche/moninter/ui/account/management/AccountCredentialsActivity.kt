@@ -29,7 +29,7 @@ import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
 
-class AccountCredentialsActivity : NavigableActivity(R.layout.account_credentials_activity, Type.ACCOUNT, true) {
+class AccountCredentialsActivity : NavigableActivity(R.layout.account_credentials_activity, Type.ACCOUNT, false) {
 
     companion object {
         fun createIntent(source: Activity) = source.intentFor<AccountCredentialsActivity>()

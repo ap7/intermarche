@@ -30,6 +30,7 @@ import javax.inject.Inject
 class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity() {
     @Inject override lateinit var barCodeviewModel: BarCodeViewModeSearch
     val disposables: CompositeDisposable = CompositeDisposable()
+    var snackbarError: Snackbar? = null
 
     companion object {
         const val RESULT_PRODUCT_NOT_FOUND = 4
@@ -88,22 +89,23 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity() {
                                        if (throwable is BadRequestException) {
                                            gotoEmptyState(it.first)
                                        } else {
-                                           Snackbar.make(rootView, throwable.toCommonErrorStringRes(), LENGTH_LONG).apply {
-                                               addCallback(object : Callback() {
-                                                   override fun onDismissed(transientBottomBar: Snackbar?, event: Int) {
-                                                       super.onDismissed(transientBottomBar, event)
-                                                       onErrorRetry()
+                                           if (snackbarError == null) {
+                                               snackbarError = Snackbar.make(rootView, throwable.toCommonErrorStringRes(), LENGTH_LONG).apply {
+                                                   addCallback(object : Callback() {
+                                                       override fun onDismissed(transientBottomBar: Snackbar?, event: Int) {
+                                                           super.onDismissed(transientBottomBar, event)
+                                                           snackbarError = null
+                                                           onErrorRetry()
+                                                       }
+                                                   })
+                                                   setAction(R.string.retry) {
+                                                       this.dismiss()
                                                    }
-                                               })
-                                               setAction(R.string.retry) {
-                                                   this.dismiss()
-
+                                                   setActionTextColor(getColorCompat(SnackbarType.ERROR.actionColorResId))
+                                                   show()
                                                }
-                                               setActionTextColor(getColorCompat(SnackbarType.ERROR.actionColorResId))
-                                               show()
 
                                            }
-
                                        }
                                    }
                                }

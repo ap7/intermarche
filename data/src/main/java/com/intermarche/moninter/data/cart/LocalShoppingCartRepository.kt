@@ -148,7 +148,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
     override fun addProductToCart(product: Product, units: Int, substitutable: Boolean, onSuccess: (() -> Unit)?): Item {
         val currentItem = cart[product.ean13]
         val currentCartItemQuantity = currentItem?.quantityIncrementCount ?: 0
-        val currentSubstitution = currentItem?.acceptsSubstitution ?: true
+        val currentSubstitution = currentItem?.acceptsSubstitution ?: substitutable
         val currentComment = currentItem?.comment ?: ""
         val toComplete = mutableListOf<Completable>()
 

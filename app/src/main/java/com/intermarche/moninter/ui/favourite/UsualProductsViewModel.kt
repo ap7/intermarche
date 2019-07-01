@@ -132,7 +132,7 @@ class UsualProductsViewModel(
     }
 
     @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)
-    fun updateAfterShoppingCartUpdate() {
+    fun checkUserSession() {
         if (!userSession.isSignedIn()) {
             displayNotSignedInState()
         }

@@ -8,6 +8,7 @@ import com.google.android.material.snackbar.Snackbar.LENGTH_LONG
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.network.BadRequestException
 import com.intermarche.moninter.domain.product.details.ProductDetails
+import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.BarCodeViewModeSearch
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
@@ -91,14 +92,14 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity() {
                                                addCallback(object : Callback() {
                                                    override fun onDismissed(transientBottomBar: Snackbar?, event: Int) {
                                                        super.onDismissed(transientBottomBar, event)
-                                                       barCodeviewModel.onErrorRetry()
+                                                       onErrorRetry()
                                                    }
                                                })
                                                setAction(R.string.retry) {
                                                    this.dismiss()
 
                                                }
-                                               setActionTextColor(getColorCompat(SnackbarType.NORMAL.actionColorResId))
+                                               setActionTextColor(getColorCompat(SnackbarType.ERROR.actionColorResId))
                                                show()
 
                                            }
@@ -114,11 +115,20 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity() {
                            })
 
     }
-    
+
 
     override val actionDetector: () -> Unit = {
-        getProductDetailsFromBarCode()
+        compositeDisposable += getProductDetailsFromBarCode()
+    }
 
+    fun onErrorRetry() {
+        compositeDisposable.clear()
+        compositeDisposable += getProductDetailsFromBarCode()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        compositeDisposable.clear()
     }
 
     fun gotoEmptyState(barCodeText: String) {

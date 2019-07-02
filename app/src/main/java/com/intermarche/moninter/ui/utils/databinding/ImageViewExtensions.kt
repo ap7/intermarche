@@ -53,3 +53,14 @@ fun setGray(view: ImageView, isGray: Boolean) {
     }
 }
 
+@BindingAdapter("gray")
+fun setGray(view: ImageView, isGray: Boolean) {
+    if (isGray) {
+        val matrix = ColorMatrix()
+        matrix.setSaturation(0f)
+        view.colorFilter = ColorMatrixColorFilter(matrix)
+    } else {
+        view.clearColorFilter()
+    }
+}
+

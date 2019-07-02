@@ -5,10 +5,12 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
+import com.google.android.material.appbar.AppBarLayout
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.checkout.signup.CheckoutSignUpCredentialsActivity
 import com.intermarche.moninter.ui.splash.view.SignInDialog
@@ -18,7 +20,9 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.launchSignInFragment
+import com.intermarche.moninter.utils.show
 import io.reactivex.disposables.CompositeDisposable
+import timber.log.Timber
 import javax.inject.Inject
 
 
@@ -33,7 +37,6 @@ class CheckoutAuthenticationActivity : BaseActivity(R.layout.account_not_connect
         const val NEED_CART_CHANGED_NOTIFICATION = "NEED_CART_CONTENT_CHANGED_NOTIFICATION"
         const val NEED_STORE_CHANGED = "NEED_STORE_CHANGED"
         const val REQUEST_SIGNUP = 1
-
         fun createIntent(source: Activity) = source.intentFor<CheckoutAuthenticationActivity>()
     }
 
@@ -45,6 +48,7 @@ class CheckoutAuthenticationActivity : BaseActivity(R.layout.account_not_connect
     private val signInDescription by bindView<TextView>(R.id.sign_in_description)
     private val signUpButton by bindView<Button>(R.id.sign_up_button)
     private val signUpDescription by bindView<TextView>(R.id.sign_up_description)
+    private val toolbarVisibility by bindView<AppBarLayout>(R.id.account_not_connected_toolbar)
 
     @Inject lateinit var viewModel: CheckoutAuthenticationViewModel
 
@@ -59,6 +63,8 @@ class CheckoutAuthenticationActivity : BaseActivity(R.layout.account_not_connect
 
         injector.appComponent().inject(this)
 
+        //Toolbar
+        toolbarVisibility.show()
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
         initViews()
@@ -92,9 +98,12 @@ class CheckoutAuthenticationActivity : BaseActivity(R.layout.account_not_connect
         disposables += viewModel.observeShopOrCartUpdates()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { (hasCartChanged, isStorePresent) ->
-                    finishAfterSuccessfulSignIn(hasCartChanged, isStorePresent)
-                }
+                .subscribe({ (hasCartChanged, isStorePresent) ->
+                               finishAfterSuccessfulSignIn(hasCartChanged, isStorePresent)
+                           }, {
+                               Timber.e(it)
+                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeShopOrCartUpdates()")
+                           })
     }
 
     private fun finishAfterSuccessfulSignIn(hasCartChanged: Boolean, isStorePresent: Boolean) {

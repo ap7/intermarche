@@ -245,6 +245,17 @@ class TagManager(private val tagLooper: TagLooper,
         withAT { showQuickViewFromFamily(product, universe, shelf, family) }
     }
 
+    /**
+     * default values used to send one time the event.
+     */
+    fun sendAdjustAddToCartEvent(oldQuantity: Int = 0, newQuantity: Int = 1) {
+        if (newQuantity >= oldQuantity) {
+            repeat(newQuantity - oldQuantity) {
+                withAdjust { addToCart() }
+            }
+        }
+    }
+
     fun sendAddToCartFromUniverses(product: Product,
                                    universeName: String,
                                    shelfName: String,
@@ -255,7 +266,6 @@ class TagManager(private val tagLooper: TagLooper,
         withApptentive {
             productAddedToCart(product)
         }
-        withAdjust { addToCart() }
     }
 
     fun sendAddToCartFromSearch(product: Product) {
@@ -265,7 +275,6 @@ class TagManager(private val tagLooper: TagLooper,
         withApptentive {
             productAddedToCart(product)
         }
-        withAdjust { addToCart() }
     }
 
     fun sendAddToCartFromShop(product: Product) {
@@ -275,7 +284,6 @@ class TagManager(private val tagLooper: TagLooper,
         withApptentive {
             productAddedToCart(product)
         }
-        withAdjust { addToCart() }
     }
 
     fun sendUsedQuantityPicker() {
@@ -379,7 +387,6 @@ class TagManager(private val tagLooper: TagLooper,
     fun sendAddToCartFromFavourites(product: Product) {
         withBatch { addToCartFromFavourites(product.label) }
         withApptentive { productAddedToCart(product) }
-        withAdjust { addToCart() }
     }
 
     fun sendFilterTypesUsage(usedTypes: Set<Filter>) {

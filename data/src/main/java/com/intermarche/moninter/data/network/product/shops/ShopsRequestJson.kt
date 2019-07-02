@@ -21,7 +21,8 @@ data class ShopJson(
         @SerializedName("titre") val title: String,
         @SerializedName("description") val description: String?,
         @SerializedName("rubriques") val categories: List<CategoryLightJson>,
-        @SerializedName("produits") val defaultCategoryProducts: List<ProductJson>) {
+        @SerializedName("produits") val defaultCategoryProducts: List<ProductJson>,
+        @SerializedName("images") val imageUrls: ShopImages?) {
 
     data class CategoryLightJson(@SerializedName("id") val id: String,
                                  @SerializedName("libelle") val title: String,

@@ -13,6 +13,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="@dimen/value_4dp"
+        android:layout_marginStart="@dimen/value_16dp"
         android:maxLines="2"
         tools:text="Express Intermarché Paris"/>
 
@@ -20,6 +21,7 @@
         android:id="@+id/store_description_address"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/value_16dp"
         android:ellipsize="end"
         android:maxLines="1"
         tools:text="30 rue du chemin vert"/>
@@ -27,6 +29,7 @@
     <TextView
         android:id="@+id/store_description_city"
         android:layout_width="match_parent"
+        android:layout_marginStart="@dimen/value_16dp"
         android:layout_height="wrap_content"
         android:maxLines="1"
         tools:text="75001 Paris"/>

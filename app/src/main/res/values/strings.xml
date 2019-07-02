@@ -45,7 +45,7 @@
         cartefidelite@mousquetaires.com\n\n
         - ou en magasin\u00a0:\n
         En remplissant un nouveau bulletin d\'adhésion disponible à l\'accueil du magasin qui vous a délivré votre carte de fidélité</string>
-    <string name="account_deletion_7">Êtes vous sûr de vouloir supprimer votre compte\u00a0?</string>
+    <string name="account_deletion_7">Êtes-vous sûr de vouloir supprimer votre compte\u00a0?</string>
     <string name="account_deletion_action">Supprimer mon compte</string>
     <string name="account_deletion_title">Suppression de votre compte</string>
     <string name="account_item_info_subtitle">Identifiants et adresses</string>
@@ -154,14 +154,14 @@
     <string name="cashback_balance">%1$s disponibles</string>
     <string name="cashback_error_not_a_valid_amount">Veuillez renseigner un montant valide</string>
     <string name="cashback_error_not_enough_balance">Veuillez saisir un montant inférieur à votre solde</string>
-    <string name="cashback_maximum_value">Il doit rester minimum 1€ à payer sur votre commande après utilisation de votre solde Fidélité</string>
+    <string name="cashback_maximum_value">Il doit rester minimum 1€ à payer sur votre commande après utilisation de votre solde fidélité</string>
     <string name="cashback_no_balance">Pas de solde disponible</string>
     <string name="cashback_not_my_fid_store">Rappel : vous ne pouvez utiliser votre carte de fidélité que dans votre magasin %1$s</string>
     <string name="cashback_update_amount">Modifier le montant à utiliser</string>
 
     <!-- Checkout -->
     <string name="checkout_authentication_title">Connexion</string>
-    <string name="checkout_authentication_sign_in_description">Connectez-vous à votre compte pour retrouver vos adresses favorites, utiliser votre solde Fidélité et vos bons d\'achat.</string>
+    <string name="checkout_authentication_sign_in_description">Connectez-vous à votre compte pour retrouver vos adresses favorites, utiliser votre solde fidélité et vos bons d\'achat.</string>
     <string name="checkout_authentication_sign_up_description">Enregistrez-vous pour poursuivre votre commande. Et avec notre fonction «produits habituels», gagnez du temps sur vos prochains paniers.</string>
     <string name="checkout_delivery_address_empty">Sélectionnez votre adresse de livraison</string>
     <string name="checkout_delivery_methods_title">Retrait &amp; créneau</string>
@@ -235,7 +235,7 @@
     <string name="delivery_shipping_address_selected">Sélectionnée</string>
     <string name="delivery_shipping_empty_state_msg">@string/delivery_empty_state_msg</string>
     <string name="delivery_shipping_empty_state_title">@string/delivery_empty_state_title</string>
-    <string name="delivery_shipping_fragment_desc">Vous courses quand vous voulez, où vous voulez. Et même au 5ème étage.</string>
+    <string name="delivery_shipping_fragment_desc">Vos courses quand vous voulez, où vous voulez. Et même au 5ème étage.</string>
     <string name="delivery_shipping_fragment_subtitle">Confort\u00a0!</string>
     <string name="delivery_shipping_fragment_title">@string/delivery_access_mode_shipping</string>
 
@@ -259,7 +259,7 @@
     <string name="error_service_unavailable">@string/error_ws</string>
     <string name="error_unexpected">Nous sommes désolés, nous n\'avons pas pu afficher l\'information.</string>
     <string name="error_operation_failed">Nous sommes désolés, nous n\'avons pas pu effectuer l\'opération</string>
-    <string name="error_no_network">Connexion perdue !\nPas de panique, vous allez la retrouver…</string>
+    <string name="error_no_network">Connexion perdue !\n Veuillez réessayer plus tard.</string>
     <string name="error_no_network_title">Connexion perdue !</string>
     <string name="error_no_network_message">Pas de panique, vous allez la retrouver…</string>
     <string name="error_operation_failed_title">Aie !Aie !Aie !</string>
@@ -300,19 +300,19 @@
 
     <string name="home_loyalty_title">Plus que %d visites</string>
 
-    <string name="home_loyalty_desc">pour bénéficier de 10\%*</string>
+    <string name="home_loyalty_desc">pour bénéficier de 10\%</string>
 
     <plurals name="home_loyalty_desc_remaining_visits">
-        <item quantity="one">plus que %d visite pour bénéficier de 10%%*</item>
-        <item quantity="other">plus que %d visites pour bénéficier de 10%%*</item>
+        <item quantity="one">plus que %d visite pour bénéficier de 10%%</item>
+        <item quantity="other">plus que %d visites pour bénéficier de 10%%</item>
     </plurals>
 
-    <string name="home_loyalty_desc_remaining_one_visit">à partir de la prochaine visite, bénéficiez des 10\%*</string>
-    <string name="home_loyalty_desc_remaining_one_visit_bravo">Bravo ! à partir de laprochaine visite, bénéficier des 10\%*</string>
+    <string name="home_loyalty_desc_remaining_one_visit">à partir de la prochaine visite, bénéficiez des 10\%</string>
+    <string name="home_loyalty_desc_remaining_one_visit_bravo">Bravo ! à partir de la prochaine visite, bénéficier des 10\%</string>
 
     <string name="home_loyalty_title_bravo">Bravo !</string>
     <string name="home_loyalty_title_completed_with_name">Bravo %s !</string>
-    <string name="home_loyalty_desc_completed">Vous bénéficiez des 10\% jusqu\'à la fin du mois*</string>
+    <string name="home_loyalty_desc_completed">Vous bénéficiez des 10\% jusqu\'à la fin du mois</string>
     <string name="home_loyalty_percentage_format">%d%%</string>
 
     <string name="home_no_loyalty_desc">Profitez tout de suite des avantages fidélité en créant ou renseignant une carte.</string>
@@ -337,7 +337,7 @@
     <string name="loyalty_deeplink_title">Ma fidélité</string>
     <string name="loyalty_delete_warning">Attention</string>
     <string name="loyalty_delete_1">Vous êtes sur le point de dissocier votre carte de fidélité de votre compte Intermarché. Elle ne sera donc plus utilisable en ligne.</string>
-    <string name="loyalty_delete_2">Vous pourrez néanmoins continuer à profiter des avantages en magasin et à recevoir les offres et informations Fidélité.</string>
+    <string name="loyalty_delete_2">Vous pourrez néanmoins continuer à profiter des avantages en magasin et à recevoir les offres et informations fidélité.</string>
     <string name="loyalty_delete_4">Êtes vous sûr de vouloir dissocier votre carte de fidélité\u00a0? Elle ne sera plus liée à votre compte.</string>
     <string name="loyalty_delete_action">Dissocier la carte</string>
     <string name="loyalty_delete_title">Dissocier la carte</string>
@@ -349,8 +349,8 @@
     <string name="loyalty_form_error_dialog_verify_msg">La vérification de la carte a échoué</string>
     <string name="loyalty_form_error_dialog_verify_msg_unavailable">Cette opération est momentanément indisponible. Veuillez réessayer ultérieurement.</string>
     <string name="loyalty_form_error_dialog_verify_msg_bad_matching">Les informations concernant le titulaire et le numéro de carte ne correspondent pas. Vérifiez attentivement ou contactez le service client.</string>
-    <string name="loyalty_form_error_dialog_verify_msg_canceled">Votre carte de Fidélité est résiliée. Pour plus d\'informations, rendez-vous à l\'accueil de votre magasin.</string>
-    <string name="loyalty_form_error_dialog_verify_msg_wrong_car_number">Veuillez saisir les 19 chiffres de votre carte de Fidélité, associée à un compte particulier, créée en ligne ou dans un magasin Intermarché en France.</string>
+    <string name="loyalty_form_error_dialog_verify_msg_canceled">Votre carte de fidélité est résiliée. Pour plus d\'informations, rendez-vous à l\'accueil de votre magasin.</string>
+    <string name="loyalty_form_error_dialog_verify_msg_wrong_car_number">Veuillez saisir les 19 chiffres de votre carte de fidélité, associée à un compte particulier, créée en ligne ou dans un magasin Intermarché en France.</string>
     <string name="loyalty_form_error_dialog_unkown_msg">La création de carte a échoué</string>
     <string name="loyalty_form_error_dialog_unkown_title">@string/error_ws</string>
     <string name="loyalty_form_title">Nouvelle carte</string>
@@ -369,14 +369,14 @@
     <string name="loyalty_setup_linking_cta">Associer ma carte</string>
     <string name="loyalty_setup_text">Bénéficiez sans plus attendre des avantages exclusifs fidélité en associant votre carte à votre compte. Ou créez-la en quelques secondes seulement.</string>
     <string name="loyalty_setup_title">À vous les avantages fidélité\u00a0!</string>
-    <string name="loyalty_signup_desc">Avant de créer ou d\'associer votre carte de Fidélité, vous devez vous enregistrer. À vous les avantages Intermarché.</string>
+    <string name="loyalty_signup_desc">Avant de créer ou d\'associer votre carte de fidélité, vous devez vous enregistrer. À vous les avantages Intermarché.</string>
     <string name="loyalty_signin_desc">Connectez-vous à votre compte pour accéder à votre espace fidélité, associer ou créer une carte.</string>
     <string name="loyalty_store_button">@string/next</string>
     <string name="loyalty_store_selected_change">Changer</string>
     <string name="loyalty_store_selected_postcode_town">%1$s %2$s</string>
     <string name="loyalty_store_selected_title">MON MAGASIN FIDÉLITÉ</string>
-    <string name="loyalty_store_text">Choisissez votre magasin fidélité, dans lequel vous pourrez utiliser votre solde d\'euros disponibles sur votre carte de Fidélité.</string>
-    <string name="loyalty_store_title">Mon magasin Fidélité</string>
+    <string name="loyalty_store_text">Choisissez votre magasin fidélité, dans lequel vous pourrez utiliser votre solde d\'euros disponibles sur votre carte de fidélité.</string>
+    <string name="loyalty_store_title">Mon magasin fidélité</string>
     <string name="loyalty_success_button">Voir la carte</string>
     <string name="loyalty_success_creation_msg">Vous recevrez un email de confirmation à l\'adresse %1$s dès qu\'elle sera créée. Il contient votre numéro de carte. Conservez-le précieusement\u00a0!</string>
     <string name="loyalty_success_creation_title">Votre carte a été bien créée</string>
@@ -786,12 +786,12 @@
     <string name="shopping_cart_authentication_store_changed_msg">Voilà, vous êtes maintenant identifié. Vous avez changé de magasin et votre panier a été recalculé.</string>
     <string name="shopping_cart_authentication_store_changed_title">@string/information</string>
     <string name="shopping_cart_cancel_deletion_action">@string/cancel</string>
-    <string name="shopping_cart_cancel_deletion_message">Le produit a été supprimé de votre Panier</string>
+    <string name="shopping_cart_cancel_deletion_message">Le produit a été supprimé de votre panier</string>
     <string name="shopping_cart_cancel_deletion_message_list">Les produits ont été supprimé de votre Panier</string>
     <string name="shopping_cart_cumbersome_products_deleted">Vos produits volumineux ont été retirés. Nous vous invitons à vérifier votre panier.</string>
     <string name="shopping_cart_deeplink_title">Panier</string>
     <string name="shopping_cart_dialog_empty_title">@string/shopping_cart_menu_empty</string>
-    <string name="shopping_cart_dialog_empty_message">Êtes-vous certain de vouloir supprimer tous les produits de votre Panier\u00a0?</string>
+    <string name="shopping_cart_dialog_empty_message">Êtes-vous certain de vouloir supprimer tous les produits de votre panier\u00a0?</string>
     <string name="shopping_cart_dialog_empty_action_delete">@string/delete</string>
     <string name="shopping_cart_dialog_empty_action_cancel">@string/cancel</string>
     <string name="shopping_cart_empty_title">Votre panier est vide</string>
@@ -807,7 +807,7 @@
     <string name="shopping_cart_list_unavailable_delete">@string/delete</string>
     <string name="shopping_cart_list_unavailable_replace">@string/replace</string>
     <string name="shopping_cart_no_options_warning_dialog_msg">Pas d\'options de livraison disponibles</string>
-    <string name="shopping_cart_menu_empty">Vider le Panier</string>
+    <string name="shopping_cart_menu_empty">Vider mon panier</string>
     <string name="shopping_cart_summary_empty">Panier</string>
     <string name="shopping_cart_title">Panier</string>
     <string name="shopping_cart_validation_warning_dialog_title">Attention</string>
@@ -1065,11 +1065,11 @@
     <!-- Onboarding -->
     <string name="onboarding_cta_next">Lire la suite</string>
     <string name="onboarding_cta_skip">Passer </string>
-    <string name="onboarding_cta_done">c\'est parti !</string>
+    <string name="onboarding_cta_done">C\'est parti !</string>
 
     <string name="onboarding_step1_toolbar_title">Bienvenue dans la version bêta</string>
     <string name="onboarding_step1_title">Bienvenue chez Intermarché</string>
-    <string name="onboarding_step1_text">Courses en magasin, Drive, Livraison à domicile… Découvrez le magasin le plus proche de chez vous qui correspond à votre façon de faire les courses.</string>
+    <string name="onboarding_step1_text">Courses en magasin, Drive, Livraison à domicile…\nDécouvrez le magasin le plus proche de chez vous qui correspond à votre façon de faire les courses.</string>
 
     <string name="onboarding_step3_toolbar_title">Votre avis compte ! </string>
     <string name="onboarding_step3_title">Votre fidélité connectée</string>
@@ -1307,18 +1307,20 @@
     <string name="email_activation_error_body">L’activation de votre compte n’a pas fonctionné. C’est peut-être lié à un problème de réseau ou à l’expiration de votre lien d’activation.</string>
     <string name="go_to_mail_button_label">Accéder à ma boite mail</string>
     <string name="email_activation_header_sucess">C’est tout bon !</string>
+    <string name="email_activation_header_account_already_activated">Votre compte est déjà activé</string>
+    <string name="email_activation_body_already_activated">Profitez de votre nouvelle application Intermarché en vous connectant avec vos identifiants tout juste créés.</string>
     <string name="email_activation_body_sucess">Votre compte est bien activé.\n\nProfitez de votre application Intermarché en vous connectant avec vos identifiants tout juste créés.</string>
     <string name="email_acitvation_siginup">Me connecter</string>
     <string name="email_error_rety">Réesayer</string>
     <string name="chose_email_client">Choisir un client mail</string>
-    <string name="dissmis">Plus Tard</string>
+    <string name="dissmis">Plus tard</string>
     <string name="rayons_items_delet">Vos produits indisponibles ont été supprimés</string>
 
     <!-- checkout conflict -->
     +
     <string name="checkout_conflict_dialog_title">Attention ! </string>
     +
-    <string name="checkout_conflict_dialog_message">Des produits suivants ne sont pas disponibles et seront retirés de votre commande si vous ne remplacez pas.</string>
+    <string name="checkout_conflict_dialog_message">Des produits ne sont plus disponibles et doivent être remplacés ou retirés de votre panier pour pouvoir continuer.</string>
 
     <!--send message sav-->
     <string name="object_patteren_without_commend"><![CDATA[

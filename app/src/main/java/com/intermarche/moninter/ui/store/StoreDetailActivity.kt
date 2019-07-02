@@ -5,8 +5,8 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import com.google.android.material.snackbar.Snackbar
 import com.CritizrSDK.CritizrSDK
+import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.fullStoreName
@@ -19,6 +19,7 @@ import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.createDialerIntent
 import com.intermarche.moninter.tools.databinding.bind
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsActivity
@@ -29,6 +30,7 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
+import timber.log.Timber
 import java.util.Locale
 import javax.inject.Inject
 
@@ -94,12 +96,15 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity), Privat
                                           zipCode = store.address.postCode,
                                           pickupModes = store.eCommerceServices.map { it.accessMode }.distinct())
         compositeDisposable += storeMapManager.map.toMaybe()
-                .subscribe {
-                    store.let { store ->
-                        storeMapManager.showMap(store.address.latLon)
-                        storeMapManager.addMarker(store.address.latLon, store.isEcommerceOnly)
-                    }
-                }
+                .subscribe({
+                               store.let { store ->
+                                   storeMapManager.showMap(store.address.latLon)
+                                   storeMapManager.addMarker(store.address.latLon, store.isEcommerceOnly)
+                               }
+                           }, {
+                               Timber.e(it)
+                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.storeMapManager.map()")
+                           })
     }
 
     override fun onPause() {

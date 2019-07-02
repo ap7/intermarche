@@ -43,6 +43,7 @@ import com.intermarche.moninter.domain.store.StoresFromSearchOrFavoritesInteract
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.createAlertDialog
 import com.intermarche.moninter.ui.loadingDialog
@@ -291,15 +292,18 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
             R.id.store_locator_menu_item_my_location -> {
                 searchLayoutManager.clearFocus()
                 if (locationPermissionGranted) {
-                    compositeDisposable += viewModel.observeLastKnownLocation().subscribe { location ->
-                        if (storeListLayoutManager.isStoreSelected) {
-                            storeListLayoutManager.deselectStore()
-                            storeMapManager.reset()
-                        }
-                        shouldCollapseStoresBottomSheet = true
-                        minStoreResults = 10
-                        storeMapManager.centerMap(location, LOCAL_ZOOM)
-                    }
+                    compositeDisposable += viewModel.observeLastKnownLocation().subscribe({ location ->
+                                                                                              if (storeListLayoutManager.isStoreSelected) {
+                                                                                                  storeListLayoutManager.deselectStore()
+                                                                                                  storeMapManager.reset()
+                                                                                              }
+                                                                                              shouldCollapseStoresBottomSheet = true
+                                                                                              minStoreResults = 10
+                                                                                              storeMapManager.centerMap(location, LOCAL_ZOOM)
+                                                                                          }, {
+                                                                                              Timber.e(it)
+                                                                                              CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeLastKnownLocation()")
+                                                                                          })
                 } else {
                     requestPermissions()
                 }
@@ -319,10 +323,13 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                             .map { it to LOCAL_ZOOM }
                             .defaultIfEmpty(DEFAULT_CENTER to DEFAULT_ZOOM)
                 }
-                .subscribe { (latLon, zoom) ->
-                    shouldCollapseStoresBottomSheet = !storeListLayoutManager.isStoreSelected
-                    storeMapManager.centerMap(latLon, zoom)
-                }
+                .subscribe({ (latLon, zoom) ->
+                               shouldCollapseStoresBottomSheet = !storeListLayoutManager.isStoreSelected
+                               storeMapManager.centerMap(latLon, zoom)
+                           }, {
+                               Timber.e(it)
+                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.storeMapManager.map()")
+                           })
 
 
         compositeDisposable += Observables.combineLatest(storeMapManager.map.toObservable()
@@ -342,55 +349,65 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                             .subscribeOn(ItmSchedulers.io())
                 }
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { (result, isStoreSearch) ->
+                .subscribe({ (result, isStoreSearch) ->
                     if (result.filteredStores.isNotEmpty()) snackbars.forEach { it.dismiss() }
 
                     storeListLayoutManager.bind(result.filteredStores)
                     storeMapManager.setMarkers(result.filteredStores)
                     filterFragment.setActivatedFilters(result.activatedFilters, result.filteredStores.size)
-                    storeListLayoutManager.isLoading = false
-                    if (shouldCollapseStoresBottomSheet) {
-                        shouldCollapseStoresBottomSheet = false
-                        storeListLayoutManager.state = STATE_COLLAPSED
-                    }
-                    storeListLayoutManager.favoritesStoresIsLoading = false
-                    if (!isStoreSearch) {
-                        storeListLayoutManager.favoritesAreDisplayed = true
-                    } else {
-                        storeListLayoutManager.favoritesAreDisplayed = false
-                    }
-
-                }
+                               storeListLayoutManager.isLoading = false
+                               if (shouldCollapseStoresBottomSheet) {
+                                   shouldCollapseStoresBottomSheet = false
+                                   storeListLayoutManager.state = STATE_COLLAPSED
+                               }
+                               storeListLayoutManager.favoritesStoresIsLoading = false
+                               storeListLayoutManager.favoritesAreDisplayed = !isStoreSearch
+                           }, {
+                               Timber.e(it)
+                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.Observables.combineLatest()")
+                           })
 
 
         compositeDisposable += viewModel.observePlaceSearchResult()
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { (name, latLon) ->
-                    shouldCollapseStoresBottomSheet = true
-                    searchLayoutManager.setQuery(name)
-                    searchLayoutManager.clearFocus()
-                    storeMapManager.centerMap(latLon, LOCAL_ZOOM)
-                }
+                .subscribe({ (name, latLon) ->
+                               shouldCollapseStoresBottomSheet = true
+                               searchLayoutManager.setQuery(name)
+                               searchLayoutManager.clearFocus()
+                               storeMapManager.centerMap(latLon, LOCAL_ZOOM)
+                           }, {
+                               Timber.e(it)
+                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observePlaceSearchResult()")
+                           })
 
         compositeDisposable += viewModel.observeAutoCompletePlaceResult()
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe(searchLayoutManager::setPredictions)
 
-        compositeDisposable += viewModel.observeErrors().subscribe { error ->
-            Timber.e(error, "error happened during communication with server ")
-            val message = error.toCommonErrorStringRes()
-            displaySnackbar(message, R.string.search_snackbar_cta_ok, Snackbar.LENGTH_INDEFINITE) { snackbar -> snackbar.dismiss() }
-        }
+        compositeDisposable += viewModel.observeErrors().subscribe({ error ->
+                                                                       Timber.e(error, "error happened during communication with server ")
+                                                                       val message = error.toCommonErrorStringRes()
+                                                                       displaySnackbar(message, R.string.search_snackbar_cta_ok, Snackbar.LENGTH_INDEFINITE) { snackbar -> snackbar.dismiss() }
+                                                                   }, {
+                                                                       Timber.e(it)
+                                                                       CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeErrors()")
+                                                                   })
 
-        compositeDisposable += storeMapManager.observeStoreSelection().subscribe {
-            searchLayoutManager.clearFocus()
-            storeListLayoutManager.selectStore(it)
-        }
+        compositeDisposable += storeMapManager.observeStoreSelection().subscribe({
+                                                                                     searchLayoutManager.clearFocus()
+                                                                                     storeListLayoutManager.selectStore(it)
+                                                                                 }, {
+                                                                                     Timber.e(it)
+                                                                                     CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeStoreSelection()")
+                                                                                 })
 
-        compositeDisposable += storeMapManager.observeStoreClicked().subscribe {
-            shouldCenterMap = false
-            goTo(StoreDetailActivity.createIntent(this@StoreLocatorActivity, it.store, storeType))
-        }
+        compositeDisposable += storeMapManager.observeStoreClicked().subscribe({
+                                                                                   shouldCenterMap = false
+                                                                                   goTo(StoreDetailActivity.createIntent(this@StoreLocatorActivity, it.store, storeType))
+                                                                               }, {
+                                                                                   Timber.e(it)
+                                                                                   CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeStoreClicked()")
+                                                                               })
 
         compositeDisposable += viewModel.requestAccountSync()
                 .subscribeOn(ItmSchedulers.io())

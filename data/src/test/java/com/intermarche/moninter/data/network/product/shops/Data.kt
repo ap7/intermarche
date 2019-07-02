@@ -13,6 +13,7 @@ import com.intermarche.moninter.domain.store.shop.HomeGalleries
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.shop.HomeShops
 import com.intermarche.moninter.domain.store.shop.Shop
+import com.intermarche.moninter.domain.store.shop.Shop.ShopImg
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import org.threeten.bp.LocalDateTime
 import org.threeten.bp.ZonedDateTime
@@ -91,11 +92,14 @@ class Data {
 
         val categories = listOf(categoryAll, categoryBeauty, categoryDrinks, categoryMaintenance, categoryFresh)
 
+        val imgsShop = ShopImages("imageUrl", "imageUrl")
+
         val shopResponse = ShopJson(shopId = "PROMOTIONS",
                                     title = "PROMOTIONS",
                                     description = null,
                                     categories = categories,
-                                    defaultCategoryProducts = listOf(product))
+                                    defaultCategoryProducts = listOf(product),
+                                    imageUrls = imgsShop)
 
 
         val shopProductsByCategory = ShopJson.CategoryJson(id = "2875",
@@ -168,11 +172,13 @@ class Data {
         private val categoryFresh = Shop.Category(id = "2217", title = "Mon marché frais", productsCount = 0)
 
         val categories = listOf(categoryAll, categoryBeauty, categoryDrinks, categoryMaintenance, categoryFresh)
+        val imgsShop = ShopImg("imageUrl", "imageUrl")
         val shop = Shop(shopId = "PROMOTIONS",
                         title = "PROMOTIONS",
                         categories = categories,
                         defaultCategoryProducts = listOf(product),
-                        imageUrl = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/9725.png")
+                        imageUrl = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/9725.png",
+                        images = imgsShop)
 
         val productList = ProductList(1,
                                       1,

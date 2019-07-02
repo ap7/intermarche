@@ -5,6 +5,7 @@ import com.intermarche.moninter.data.network.account.newsletter.LocalNewsletterO
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
+import timber.log.Timber
 
 // FIXME check real utility of this class VS defer responsibility to each component
 class ItmUserSession(private val onlinePreferences: OnlinePreferences,
@@ -24,6 +25,8 @@ class ItmUserSession(private val onlinePreferences: OnlinePreferences,
         }
         newsletterOptionsStorage.localOptions = null
         authStateManager.removeAuthState()
-        shoppingCartSyncer.clearData().subscribe()
+        shoppingCartSyncer.clearData().subscribe({}, {
+            Timber.e(it)
+        })
     }
 }

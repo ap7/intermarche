@@ -12,6 +12,7 @@ import com.intermarche.moninter.data.analytics.TagContext
 import com.intermarche.moninter.data.analytics.TagLooper
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.data.analytics.trackers.adjust.AdjustTagManager
+import com.intermarche.moninter.data.analytics.trackers.adjust.AdjustTagManagerConfig
 import com.intermarche.moninter.data.analytics.trackers.apptentive.ApptentiveTagManager
 import com.intermarche.moninter.data.analytics.trackers.atinternet.AtTagManager
 import com.intermarche.moninter.data.analytics.trackers.atinternet.AtTagSender
@@ -518,7 +519,7 @@ class DataModule {
     @Provides
     @Singleton
     fun provideAdjustTagManager(): AdjustTagManager {
-        return AdjustTagManager()
+        return AdjustTagManager(AdjustTagManagerConfig(BuildConfig.ADJUST_ORDER_RECAP_EVENT, BuildConfig.ADJUST_REVENUE_EVENT, BuildConfig.ADJUST_SIGN_UP_EVENT, BuildConfig.ADJUST_SIGN_IN_EVENT, BuildConfig.ADJUST_ADD_TO_CART_EVENT))
     }
 
     @Provides
@@ -570,7 +571,6 @@ class DataModule {
 
         )
     }
-
 
     @Provides
     @Singleton

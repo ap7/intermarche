@@ -23,7 +23,7 @@ class NetworkProspectusRepository(private val prospectusApi: ProspectusApi,
             }
         }
 
-        return prospectusApi.getProspectuses(storeId.toInt())
+        return prospectusApi.getProspectuses(storeId)
                 .flatMap { response ->
                     if (response.code == 200) Single.create<List<HomeProspectus>> { emitter -> emitter.onSuccess(response.homeProspectuses.map { it.toHomeProspectus() }) }
                     else Single.error(BusinessException())

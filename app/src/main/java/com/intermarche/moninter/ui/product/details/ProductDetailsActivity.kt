@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.View.VISIBLE
+import androidx.appcompat.widget.LinearLayoutCompat.SHOW_DIVIDER_NONE
 import androidx.appcompat.widget.Toolbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
@@ -109,7 +110,7 @@ class ProductDetailsActivity : BaseActivity(
 
         val openedFrom: OpenedFrom = intent.getSerializableExtra(OPENED_FROM) as OpenedFrom
 
-        viewModel = getViewModel { productDetailsViewModelFactory.supply(product, productDetails) }
+        viewModel = getViewModel { productDetailsViewModelFactory.supply(product, productDetails, tagManager) }
         if (isProductDetailsV3Enabled()) {
             bindingsV3.model = viewModel
 
@@ -147,6 +148,9 @@ class ProductDetailsActivity : BaseActivity(
     }
 
     override fun onSupportNavigateUp(): Boolean {
+        if (!isProductDetailsV3()) {
+            bindingsLegacy.infoContainer.showDividers = SHOW_DIVIDER_NONE
+        }
         finishAfterTransition()
         return true
     }
@@ -209,6 +213,7 @@ class ProductDetailsActivity : BaseActivity(
      * ****************************************/
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
+        tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
     }
 }
 

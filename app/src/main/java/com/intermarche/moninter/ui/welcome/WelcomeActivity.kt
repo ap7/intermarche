@@ -6,9 +6,9 @@ import android.os.Bundle
 import android.widget.Button
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.ui.BaseActivity
-import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.signin.SignInViewModel
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
@@ -24,6 +24,8 @@ import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
 class WelcomeActivity : BaseActivity(R.layout.welcome_activity), SignInDialog.Callbacks {
+
+    @Inject lateinit var tagManager: TagManager
 
     companion object {
         private const val STORE_LOCATOR_REQUEST_CODE = 350
@@ -69,7 +71,8 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity), SignInDialog.Ca
         when (requestCode) {
             STORE_LOCATOR_REQUEST_CODE ->
                 if (resultCode == RESULT_OK) {
-                    goAccountAndFinish()
+                    tagManager.sendSignInSuccess()
+                    goToSignUpAndFinish()
                 }
             else -> super.onActivityResult(requestCode, resultCode, data)
         }
@@ -99,8 +102,8 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity), SignInDialog.Ca
         finish()
     }
 
-    private fun goAccountAndFinish() {
-        goTo(AccountActivity.createIntent(this))
+    private fun goToSignUpAndFinish() {
+        goTo(SignUpCredentialsActivity.createIntent(this,true))
         finish()
     }
     //================================================
@@ -108,6 +111,7 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity), SignInDialog.Ca
     //================================================
 
     override fun onSignInSuccess() {
+        tagManager.sendSignInSuccess()
         goHomeAndFinish()
     }
 

@@ -26,7 +26,12 @@ data class Shop(val shopId: String,
                 val title: String,
                 val imageUrl: String?,
                 val categories: List<Category>,
-                val defaultCategoryProducts: List<Product>) : Parcelable {
+                val defaultCategoryProducts: List<Product>,
+                val images : ShopImg) : Parcelable {
+
+    @Parcelize
+    data class ShopImg(val mainImageUrl: String?,
+                          val headerImageUrl: String?) : Parcelable
 
     @Parcelize
     data class Category(val id: String,

@@ -30,6 +30,7 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.subjects.PublishSubject
 import org.threeten.bp.ZonedDateTime
 import java.util.concurrent.ArrayBlockingQueue
+import timber.log.Timber
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicReference
 
@@ -65,7 +66,9 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
      * *********************************************/
 
     init {
-        compositeDisposable += reloadDataCompletable().subscribe()
+        compositeDisposable += reloadDataCompletable().subscribe({}, {
+            Timber.e(it)
+        })
     }
 
     private fun reloadDataCompletable(isUserConnected: Boolean = true): Completable {
@@ -165,10 +168,12 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
 
         compositeDisposable += Completable.concat(toComplete)
                 .subscribeOn(ItmSchedulers.computation())
-                .subscribe {
-                    onChange.onNext(Unit)
-                    onSuccess?.invoke()
-                }
+                .subscribe({
+                               onChange.onNext(Unit)
+                               onSuccess?.invoke()
+                           }, {
+                               Timber.e(it)
+                           })
 
         Item(product, units + currentCartItemQuantity, substitutable, false, comment = currentComment).let {
             cart[product.ean13] = it
@@ -205,7 +210,9 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                 date = System.currentTimeMillis()))
         compositeDisposable += Completable.concat(toComplete)
                 .subscribeOn(ItmSchedulers.computation())
-                .subscribe { onChange.onNext(Unit) }
+                .subscribe({ onChange.onNext(Unit) }, {
+                    Timber.e(it)
+                })
         Item(product, units, substitutable, false, comment = comment).let {
             cart[product.ean13] = it
             return it
@@ -262,7 +269,9 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                 .andThen(reloadDataCompletable(isUserConnected))
                 .doOnComplete { onChange.onNext(Unit) }
                 .subscribeOn(ItmSchedulers.computation())
-                .subscribe()
+                .subscribe({}, {
+                    Timber.e(it)
+                })
     }
 
     override fun setSnapshotAfterSyncBlocking(validatedItems: List<CartEvent>, synchronizedItems: SynchronizedItems, isUserConnected: Boolean): Completable {
@@ -325,7 +334,9 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                     cart.clear()
                     onChange.onNext(Unit)
                 }
-                .subscribe()
+                .subscribe({}, {
+                    Timber.e(it)
+                })
     }
 
     private fun generateAndStoreUUID(): String {

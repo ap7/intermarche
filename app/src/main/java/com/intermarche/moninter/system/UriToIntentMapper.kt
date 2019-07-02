@@ -15,6 +15,7 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.CallbackActivity
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
@@ -57,7 +58,7 @@ class UriToIntentMapper(private val activity: Activity,
     fun dispatchIntent(intent: Intent) {
         val uri = intent.data?.let { it } ?: throw IllegalArgumentException("Uri cannot be null")
 
-        val scheme = uri.scheme.toLowerCase()
+        val scheme = uri.scheme
         val host = uri.host.toLowerCase()
 
         if (scheme == BuildConfig.APP_SCHEME && uri.isHierarchical) {
@@ -215,13 +216,16 @@ class UriToIntentMapper(private val activity: Activity,
     private fun storeDetailIntent(emitter: SingleEmitter<Intent>) {
         userStoresManager.observeStoreStatus()
                 .subscribeOn(ItmSchedulers.io())
-                .subscribe { storeStatus ->
-                    when (storeStatus) {
-                        is StorePresent -> emitter.onSuccess(StoreDetailActivity.createIntent(activity, storeStatus.store,
-                                                                                              StoreLocatorViewModel.StoreType.DRIVE))
-                        else -> emitter.onSuccess(splashScreenIntent)
-                    }
-                }
+                .subscribe({ storeStatus ->
+                               when (storeStatus) {
+                                   is StorePresent -> emitter.onSuccess(StoreDetailActivity.createIntent(activity, storeStatus.store,
+                                                                                                         StoreLocatorViewModel.StoreType.DRIVE))
+                                   else -> emitter.onSuccess(splashScreenIntent)
+                               }
+                           }, {
+                               Timber.e(it)
+                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeStoreStatus()")
+                           })
     }
 
     private fun mapWebLinkIntent(uri: Uri): Intent {

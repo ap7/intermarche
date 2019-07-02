@@ -16,7 +16,7 @@ import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListe
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.places.Places
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ui.account.signup.FullFormModel
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.store.AndroidLocationProvider
 import com.intermarche.moninter.ui.store.AndroidLocationSource
 import com.intermarche.moninter.ui.store.GooglePlaceSearch
@@ -123,10 +123,13 @@ abstract class BasePlacesFragment : Fragment(), OnConnectionFailedListener {
                                Timber.e(it.toString())
                            })
 
-        compositeDisposable += addressSearchViewModel.observeErrors().subscribe { error ->
-            Log.e("placeQuery", error.toString())
-            Timber.e(error, "error happened during communication with server ")
-        }
+        compositeDisposable += addressSearchViewModel.observeErrors().subscribe({ error ->
+                                                                                    Log.e("placeQuery", error.toString())
+                                                                                    Timber.e(error, "error happened during communication with server ")
+                                                                                }, {
+                                                                                    Timber.e(it)
+                                                                                    CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeErrors()")
+                                                                                })
 
     }
 

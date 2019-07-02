@@ -57,6 +57,7 @@
                 android:drawablePadding="@dimen/value_16dp"
                 android:drawableStart="@drawable/ic_discount"
                 android:gravity="center_vertical"
+                android:onClick="@{() -> model.onShowCoupons()}"
                 android:padding="@dimen/value_16dp"
                 android:text="@string/account_discount_coupons"
                 app:layout_constraintBottom_toTopOf="@+id/account_discount_codes"
@@ -64,11 +65,12 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintVertical_chainStyle="packed"
-                android:onClick="@{() -> model.onShowCoupons()}"
                 />
 
             <TextView
                 style="@style/AppTheme.TextAppearance.Badge"
+                numericText="@{model.coupons.count}"
+                visible="@{model.coupons.count > 0}"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_margin="@dimen/value_16dp"
@@ -76,18 +78,16 @@
                 app:layout_constraintEnd_toEndOf="@+id/account_discount_coupons"
                 app:layout_constraintTop_toTopOf="@+id/account_discount_coupons"
                 tools:text="1"
-                visible="@{model.coupons.count > 0}"
-                numericText="@{model.coupons.count}"
                 />
 
             <ProgressBar
+                visible="@{model.coupons.isLoading}"
                 android:layout_width="@dimen/value_24dp"
                 android:layout_height="@dimen/value_24dp"
                 android:layout_margin="@dimen/value_16dp"
                 app:layout_constraintBottom_toBottomOf="@+id/account_discount_coupons"
                 app:layout_constraintEnd_toEndOf="@+id/account_discount_coupons"
                 app:layout_constraintTop_toTopOf="@+id/account_discount_coupons"
-                visible="@{model.coupons.isLoading}"
                 />
 
             <!-- Discount codes -->
@@ -101,17 +101,18 @@
                 android:drawablePadding="@dimen/value_16dp"
                 android:drawableStart="@drawable/ic_loyalty_bonus_gift"
                 android:gravity="center_vertical"
+                android:onClick="@{() -> model.onShowDiscountCodes()}"
                 android:padding="@dimen/value_16dp"
                 android:text="@string/account_discount_discounts"
-                app:layout_constraintBottom_toTopOf="@+id/account_discount_help"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/account_discount_coupons"
-                android:onClick="@{() -> model.onShowDiscountCodes()}"
                 />
 
             <TextView
                 style="@style/AppTheme.TextAppearance.Badge"
+                numericText="@{model.codes.count}"
+                visible="@{model.codes.count > 0}"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_margin="@dimen/value_16dp"
@@ -119,37 +120,16 @@
                 app:layout_constraintEnd_toEndOf="@+id/account_discount_codes"
                 app:layout_constraintTop_toTopOf="@+id/account_discount_codes"
                 tools:text="5"
-                visible="@{model.codes.count > 0}"
-                numericText="@{model.codes.count}"
                 />
 
             <ProgressBar
+                visible="@{model.codes.isLoading}"
                 android:layout_width="@dimen/value_24dp"
                 android:layout_height="@dimen/value_24dp"
                 android:layout_margin="@dimen/value_16dp"
                 app:layout_constraintBottom_toBottomOf="@+id/account_discount_codes"
                 app:layout_constraintEnd_toEndOf="@+id/account_discount_codes"
                 app:layout_constraintTop_toTopOf="@+id/account_discount_codes"
-                visible="@{model.codes.isLoading}"
-                />
-
-            <!-- Help -->
-
-            <TextView
-                android:id="@+id/account_discount_help"
-                style="@style/AppTheme.TextAppearance.Title.H4"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:background="?selectableItemBackground"
-                android:drawablePadding="@dimen/value_16dp"
-                android:drawableStart="@drawable/ic_help"
-                android:gravity="center_vertical"
-                android:padding="@dimen/value_16dp"
-                android:text="@string/account_discount_help"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/account_discount_codes"
                 />
 
         </androidx.constraintlayout.widget.ConstraintLayout>

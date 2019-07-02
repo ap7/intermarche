@@ -3,6 +3,7 @@ package com.intermarche.moninter.system
 import android.app.Activity
 import android.content.Intent
 import android.net.Uri
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
@@ -66,17 +67,18 @@ internal class UriToIntentMapperTest {
 
     private lateinit var intentMapper: UriToIntentMapper
 
-    private val homeLink = "monintermarche://intermarche.com/accueil"
-    private val cartLink = "monintermarche://intermarche.com/panier"
-    private val loyaltyLink = "monintermarche://intermarche.com/fidelite"
-    private val usualProductsLink = "monintermarche://intermarche.com/mesproduits"
-    private val accountLink = "monintermarche://intermarche.com/moncompte"
-    private val storeLocatorLink = "monintermarche://intermarche.com/magasins"
-    private val storeDetailLink = "monintermarche://intermarche.com/monmagasin"
-    private val filteredSearchLink = "monintermarche://intermarche.com/recherche/pomme/2465-5935"
-    private val searchLink = "monintermarche://intermarche.com/recherche/pomme"
-    private val shopLink = "monintermarche://intermarche.com/boutique/222"
-    private val prospectusLink = "monintermarche://intermarche.com/prospectus/3605"
+    private val homeLink = "${BuildConfig.APP_SCHEME}://intermarche.com/accueil"
+    private val cartLink = "${BuildConfig.APP_SCHEME}://intermarche.com/panier"
+    private val loyaltyLink = "${BuildConfig.APP_SCHEME}://intermarche.com/fidelite"
+    private val usualProductsLink = "${BuildConfig.APP_SCHEME}://intermarche.com/mesproduits"
+    private val accountLink = "${BuildConfig.APP_SCHEME}://intermarche.com/moncompte"
+    private val storeLocatorLink = "${BuildConfig.APP_SCHEME}://intermarche.com/magasins"
+    private val storeDetailLink = "${BuildConfig.APP_SCHEME}://intermarche.com/monmagasin"
+    private val filteredSearchLink = "${BuildConfig.APP_SCHEME}://intermarche.com/recherche/pomme/2465-5935"
+    private val searchLink = "${BuildConfig.APP_SCHEME}://intermarche.com/recherche/pomme"
+    private val shopLink = "${BuildConfig.APP_SCHEME}://intermarche.com/boutique/222"
+    private val prospectusLink = "${BuildConfig.APP_SCHEME}://intermarche.com/prospectus/3605"
+    private val unkownPathLink="${BuildConfig.APP_SCHEME}://intermarche.com/unknownPath"
 
     private val feedbackCallbackWebLink = "https://intermarche.com/feedback"
 
@@ -275,7 +277,7 @@ internal class UriToIntentMapperTest {
     @Test
     fun should_fall_back_to_splash_screen_when_unknown_uri() {
         //given
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("monintermarche://intermarche.com/unknownPath"))
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(unkownPathLink))
         //when
         intentMapper.dispatchIntent(intent)
 

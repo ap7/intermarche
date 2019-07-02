@@ -8,6 +8,7 @@ import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.product.families.view.ProductFamiliesActivity
 import com.intermarche.moninter.ui.product.shelves.ProductShelvesViewModel
@@ -74,7 +75,10 @@ class ProductShelvesActivity : NavigableActivity(R.layout.product_shelves_activi
         disposables += viewModel.observeCategories(parentCategory)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { categories -> viewManager.setData(categories) }
+                .subscribe({ categories -> viewManager.setData(categories) }, {
+                    Timber.e(it)
+                    CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeCategories()")
+                })
 
         disposables += viewModel.observeShoppingCart()
                 .subscribeOn(ItmSchedulers.io())

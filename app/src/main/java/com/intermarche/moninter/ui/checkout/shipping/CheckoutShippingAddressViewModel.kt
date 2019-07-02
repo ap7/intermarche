@@ -1,8 +1,8 @@
 package com.intermarche.moninter.ui.checkout.shipping
 
-import androidx.lifecycle.ViewModel
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
+import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.account.CandidateUserAddress
@@ -12,6 +12,7 @@ import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.account.UserInfo
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
@@ -96,13 +97,21 @@ class CheckoutShippingAddressViewModel(private val userAddressesRepository: User
         address1.value?.let {
             val userAddressViewModel = UserAddressViewModel(it)
             userAddressViewModel.observeInstructionsChange()
-            compositeDisposable += userAddressViewModel.observeInstructionsChange().subscribe {
-                shippingInstructionsSubject.onNext(it)
-            }
+            compositeDisposable += userAddressViewModel.observeInstructionsChange().subscribe({ res ->
+                                                                                                  shippingInstructionsSubject.onNext(res)
+                                                                                              }, { throwable ->
+                                                                                                  Timber.e(throwable)
+                                                                                                  CrashlyticsExceptionReporter.reportNotFatalException(throwable, "${this::class.java.simpleName}.observeInstructionsChange()")
 
-            compositeDisposable += userAddressViewModel.observeInstructionSwitch().subscribe {
-                shippingInstructionsSwitchSubject.onNext(it)
-            }
+                                                                                              })
+
+            compositeDisposable += userAddressViewModel.observeInstructionSwitch().subscribe({
+                                                                                                 shippingInstructionsSwitchSubject.onNext(it)
+                                                                                             }, {
+                                                                                                 Timber.e(it)
+                                                                                                 CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeInstructionSwitch()")
+
+                                                                                             })
 
             deliveryAddress.set(userAddressViewModel)
 

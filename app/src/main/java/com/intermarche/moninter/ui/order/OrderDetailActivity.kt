@@ -11,6 +11,7 @@ import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.addEventToCalendar
@@ -25,6 +26,7 @@ import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.functions.BiFunction
+import timber.log.Timber
 import javax.inject.Inject
 
 
@@ -68,10 +70,13 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
         toolbar?.setNavigationOnClickListener { finish() }
 
         disposables += viewModel.isEcommerceAvailable()
-                .subscribe {
-                    isEcomAvailable = it
-                    viewManager.setData(order)
-                }
+                .subscribe({
+                               isEcomAvailable = it
+                               viewManager.setData(order)
+                           }, {
+                               Timber.e(it)
+                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.isEcommerceAvailable()")
+                           })
 
         if (viewModel.shouldShowFullScreenBarcodeOnCreate(isLandscape)) showFullScreen()
     }
@@ -155,7 +160,10 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
             } else {
                 showRelaunchOrderDialog(availableProductNumber, productsTotalPrice)
             }
-        }).subscribe()
+        }).subscribe({}, {
+            Timber.e(it)
+            CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.Observable.zip()")
+        })
     }
 
     private fun showUnavailableProductsDialog() {

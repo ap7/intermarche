@@ -34,12 +34,16 @@
                 android:text="@string/loyalty_store_text"
                 />
 
+            <View android:layout_width="match_parent"
+                  android:layout_height="1dp"
+                  android:background="@color/grey_border"
+                  android:layout_marginTop="@dimen/form_horizontal_margin"/>
+
             <TextView
                 android:id="@+id/loyalty_selectedstore_title"
                 style="@style/AppTheme.TextAppearance.Title.H5"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/form_horizontal_margin"
                 android:background="@color/light_grey"
                 android:paddingBottom="@dimen/value_4dp"
                 android:paddingLeft="@dimen/form_horizontal_margin"
@@ -47,6 +51,11 @@
                 android:paddingTop="@dimen/value_4dp"
                 android:text="@string/loyalty_store_selected_title"
                 />
+
+            <View android:layout_width="match_parent"
+                  android:layout_height="1dp"
+                  android:background="@color/grey_border"/>
+
 
             <RelativeLayout
                 android:layout_width="match_parent"
@@ -79,9 +88,8 @@
                     style="@style/AppTheme.Button.Borderless"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_alignBottom="@id/loyalty_store_selectedstore_separator"
+                    android:layout_centerVertical="true"
                     android:layout_alignParentEnd="true"
-                    android:layout_marginBottom="10dp"
                     android:layout_marginStart="@dimen/value_24dp"
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:drawableTop="@drawable/ic_store_pin"

@@ -1,18 +1,18 @@
 package com.intermarche.moninter.ui.search
 
+import android.content.Context
+import android.text.Spannable
+import android.text.style.TextAppearanceSpan
+import androidx.annotation.VisibleForTesting
+import androidx.databinding.ObservableArrayList
+import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ViewModel
-import android.content.Context
-import androidx.databinding.ObservableArrayList
-import androidx.databinding.ObservableBoolean
-import androidx.annotation.VisibleForTesting
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.RecyclerView.ItemDecoration
 import androidx.recyclerview.widget.RecyclerView.VERTICAL
-import android.text.Spannable
-import android.text.style.TextAppearanceSpan
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.OnlinePreferences
@@ -26,6 +26,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.HISTORIC_SEARCH
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.android.toSpannable
 import com.intermarche.moninter.utils.android.withSpan
@@ -82,7 +83,10 @@ class ProductSearchAutocompleteViewModel(private val productSearchRepository: Pr
                 .filter { it is StorePresent }
                 .cast(StorePresent::class.java)
                 .map { it.store }
-                .subscribe { currentStore.onNext(it) }
+                .subscribe({ currentStore.onNext(it) }, {
+                    Timber.e(it)
+                    CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeStoreStatus()")
+                })
 
         completeOnTermsChange()
     }
@@ -192,10 +196,13 @@ class ProductSearchAutocompleteViewModel(private val productSearchRepository: Pr
                     }
                 }
                 .doOnNext { isLoading.set(false) }
-                .subscribe {
-                    suggestions.clear()
-                    suggestions.addAll(it)
-                }
+                .subscribe({
+                               suggestions.clear()
+                               suggestions.addAll(it)
+                           }, {
+                               Timber.e(it)
+                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.currentTermsBehavior()")
+                           })
     }
 
     fun saveLastQuery(query: String) {

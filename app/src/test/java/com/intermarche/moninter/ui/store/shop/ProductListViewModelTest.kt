@@ -7,6 +7,7 @@ import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.store.shop.GetProductsByCategoryUseCase
 import com.intermarche.moninter.domain.store.shop.Shop
+import com.intermarche.moninter.domain.store.shop.Shop.ShopImg
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.system.AndroidResources
@@ -235,7 +236,7 @@ class ProductListViewModelTest {
 
 }
 
-private val shop = Shop("id", "title", "imageUrl", emptyList(), emptyList())
+private val shop = Shop("id", "title", "imageUrl", emptyList(), emptyList() , ShopImg("imageUrl", "imageUrl"))
 private val category = ProductCategory(id = 12,
                                        name = "name",
                                        imageUrl = "url",

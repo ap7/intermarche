@@ -1,15 +1,16 @@
 package com.intermarche.moninter.ui.checkout.shipping
 
-import androidx.lifecycle.ViewModel
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
+import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.domain.account.CandidateUserAddress
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
@@ -90,9 +91,12 @@ class SelectShippingAddressViewModel(private val userAddressesRepository: UserAd
                     true
                 }
                 .doFinally { isLoading.set(false) }
-                .subscribe {
-                    selectedAddress = userAddress.copy(isMainAddress = true)
-                }
+                .subscribe({
+                               selectedAddress = userAddress.copy(isMainAddress = true)
+                           }, {
+                               Timber.e(it)
+                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.upsertShippingAddressInteractor.execute()")
+                           })
     }
 
     private fun syncSelectedAddress() {

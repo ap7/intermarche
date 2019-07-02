@@ -57,7 +57,7 @@ open class CheckoutRecapFragment : CheckoutFlowFragment(), OnValidationListener 
                                   onPhoneTextChange = ::orderPhoneNumber::set)
 
             val isSwitchOn = orderPhoneOptin?.let { it } ?: !orderPhoneNumber.isNullOrBlank()
-
+            orderPhoneOptin = isSwitchOn
             viewManager.initSwitch(isSwitchOn, ::orderPhoneOptin::set)
 
         }

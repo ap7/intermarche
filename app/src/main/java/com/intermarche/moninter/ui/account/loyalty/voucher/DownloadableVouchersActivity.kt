@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.loyalty.voucher.PartialLoadException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.databinding.bind
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.loyalty.voucher.UserVouchersViewModel.UserVouchersListener
 import com.intermarche.moninter.ui.showAlertDialog
@@ -26,6 +27,7 @@ import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import kotlinx.android.synthetic.main.vouchers_activity.*
+import timber.log.Timber
 import java.util.concurrent.TimeUnit.SECONDS
 import javax.inject.Inject
 
@@ -148,9 +150,12 @@ class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity), U
         //Wait for 1sec to send tag, for view model to get vouchers from repository
         compositeDisposable += Observable.timer(1L, SECONDS)
                 .subscribeOn(ItmSchedulers.computation())
-                .subscribe {
-                    tagManager.sendAvailableVouchersShown(viewModel.loadedCountViewModel.full)
-                }
+                .subscribe({
+                               tagManager.sendAvailableVouchersShown(viewModel.loadedCountViewModel.full)
+                           }, {
+                               Timber.e(it)
+                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.timer()")
+                           })
     }
 
     /**

@@ -20,7 +20,6 @@ import androidx.browser.customtabs.CustomTabsIntent.Builder
 import androidx.browser.customtabs.CustomTabsServiceConnection
 import androidx.browser.customtabs.CustomTabsSession
 import androidx.fragment.app.Fragment
-import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.account.fullName
@@ -29,15 +28,14 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MARKET_PLACE
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsActivity
 import com.intermarche.moninter.ui.account.management.preferences.PreferencesActivity
 import com.intermarche.moninter.ui.account.ordersListMarketPlace.AccountOrdersListWithMarketPlaceActivity
 import com.intermarche.moninter.ui.account.ordersListMarketPlace.AccountOrdersListWithMarketPlaceActivity.Companion
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.show
 import io.reactivex.disposables.CompositeDisposable
 import net.openid.appauth.AppAuthConfiguration
 import net.openid.appauth.browser.BrowserSelector
@@ -139,14 +137,20 @@ class AccountConnectedFragment : Fragment() {
                 .observeOn(ItmSchedulers.mainThread())
                 .filter { it.isPresent }
                 .map { it.get() }
-                .subscribe { account -> nameView.text = account.fullName }
+                .subscribe({ account -> nameView.text = account.fullName }, {
+                    Timber.e(it)
+                    CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeAccount()")
+                })
 
         disposable += viewModel.observeStoreStatus()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe {
-                    lastStoreStatus = it
-                }
+                .subscribe({
+                               lastStoreStatus = it
+                           }, {
+                               Timber.e(it)
+                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeStoreStatus()")
+                           })
 
         viewModel.onResume()
     }
@@ -188,14 +192,7 @@ class AccountConnectedFragment : Fragment() {
         }
         preferencesView.setOnClickListener { startActivity(PreferencesActivity.createIntent(it.context)) }
         discountView.setOnClickListener { startActivity(AccountDiscountsActivity.createIntent(it.context)) }
-        helpView.apply {
-            if (BuildConfig.SHOW_HELP_CENTER) {
-                show()
-                setOnClickListener { startActivity(AccountHelpActivity.createIntent(it.context)) }
-            } else {
-                hide()
-            }
-        }
+        helpView.setOnClickListener { startActivity(AccountHelpActivity.createIntent(it.context)) }
     }
 
     private fun initCustomTabsForLogout() {
@@ -264,7 +261,9 @@ class CustomTabsLogoutHelper(val activity: Activity,
             override fun onCustomTabsServiceConnected(name: ComponentName, client: CustomTabsClient) {
                 client.warmup(0L)
                 customTabsClient = client
-                customTabsSession = client.newSession(null)
+                customTabsSession = client.newSession(object : CustomTabsCallback(){
+
+                })
             }
 
             override fun onServiceDisconnected(componentName: ComponentName) {

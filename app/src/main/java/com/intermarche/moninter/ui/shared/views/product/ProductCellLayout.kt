@@ -112,19 +112,15 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             tag = this
             this@ProductCellLayout.quantity = quantity
             descriptionTextView.text = description
-            descriptionTextView.transitionName = transitionName(model, R.string.shared_elt_description)
             conditioningTextView.text = product.conditioning
             priceTextView.text = price
-            priceTextView.transitionName = transitionName(model, R.string.shared_elt_price)
             volumePriceTextView.text = pricePerUnit
-            volumePriceTextView.transitionName = transitionName(model, R.string.shared_elt_volume_price)
             product.toVolumeLabel()?.let {
                 volumeTextView.apply {
                     text = it
                     show()
                 }
             } ?: volumeTextView.go()
-            volumeTextView.transitionName = transitionName(model, R.string.shared_elt_volume)
             productOriginTextView.apply {
                 productOrigin?.let {
                     text = it.toOriginFormat(this.context)
@@ -145,7 +141,6 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                     show()
                 } ?: go()
             }
-            originPriceTextView.transitionName = transitionName(model, R.string.shared_elt_origin_price)
 
             priceTextView.setTextColor(context.getColorCompat(if (benefit == null) R.color.text_black else R.color.intermarche_basket_red))
 
@@ -172,7 +167,6 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                     bindBenefit(benefit)
                     show()
                 }
-                transitionName = transitionName(model, R.string.shared_elt_benefit)
             }
             benefitDescriptionView.apply {
                 text = benefitDescription
@@ -198,7 +192,6 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
 
         model.importantPictoViewModel.let {
             importantPictoContainer.apply {
-                transitionName = transitionName(model, string.shared_elt_important_picto)
                 contentDescription = it.contentDescription
                 it.background.also { bg ->
                     if (bg == null) {
@@ -269,6 +262,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             shoppingCartView.isEnabled = false
             quantityTextView.isEnabled = false
             this.setOnClickListener(null)
+            priceTextView.go()
         }
     }
 

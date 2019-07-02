@@ -21,6 +21,7 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.databinding.bind
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
@@ -150,22 +151,25 @@ class HomeActivityLegacy : NavigableActivity(R.layout.home_activity_legacy, Type
         disposables += viewModel.observeStore()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { storeStatus ->
-                    when (storeStatus) {
-                        is StorePresent -> {
-                            homeStoreLayout.bindStore(storeStatus.store,
-                                                      onChangeStoreClickListener = { goTo(StoreLocatorActivity.createIntent(this), REQUEST_CODE_LOCATOR) },
-                                                      onStoreDetailsClickListener = { goTo(StoreDetailActivity.createIntent(this, storeStatus.store, DRIVE)) },
-                                                      onTimeSlotsClickListener = { goTo(TimeSlotsActivity.createIntent(this)) })
-                            if (storeStatus.store.eCommerceIsAvailable()) {
-                                manageNextTimeSlot()
-                            } else {
-                                homeStoreLayout.hideNextTimeSlot()
-                            }
-                        }
-                        else -> handleStoreStatus(storeStatus)
-                    }
-                }
+                .subscribe({ storeStatus ->
+                               when (storeStatus) {
+                                   is StorePresent -> {
+                                       homeStoreLayout.bindStore(storeStatus.store,
+                                                                 onChangeStoreClickListener = { goTo(StoreLocatorActivity.createIntent(this), REQUEST_CODE_LOCATOR) },
+                                                                 onStoreDetailsClickListener = { goTo(StoreDetailActivity.createIntent(this, storeStatus.store, DRIVE)) },
+                                                                 onTimeSlotsClickListener = { goTo(TimeSlotsActivity.createIntent(this)) })
+                                       if (storeStatus.store.eCommerceIsAvailable()) {
+                                           manageNextTimeSlot()
+                                       } else {
+                                           homeStoreLayout.hideNextTimeSlot()
+                                       }
+                                   }
+                                   else -> handleStoreStatus(storeStatus)
+                               }
+                           }, {
+                               Timber.e(it)
+                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeStore()")
+                           })
 
         disposables += viewModel.observeProspectuses()
                 .subscribeOn(ItmSchedulers.io())
@@ -213,7 +217,10 @@ class HomeActivityLegacy : NavigableActivity(R.layout.home_activity_legacy, Type
                                               binding.vouchersViewModel = null
                                           }
                                       }
-        ).subscribe()
+        ).subscribe({}, {
+            Timber.e(it)
+            CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.zipCode.get()")
+        })
 
         // Gallery (previously shop)
         val homeGalleries = viewModel.homeGalleries
@@ -229,14 +236,17 @@ class HomeActivityLegacy : NavigableActivity(R.layout.home_activity_legacy, Type
         disposables += viewModel.observeHomeShopAnimations()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { animations ->
-                    if (animations.isEmpty()) {
-                        binding.shopAnimationsViewModel = null
-                    } else {
-                        binding.shopAnimationsViewModel = viewModel.shopAnimations(animations, this@HomeActivityLegacy)
+                .subscribe({ animations ->
+                               if (animations.isEmpty()) {
+                                   binding.shopAnimationsViewModel = null
+                               } else {
+                                   binding.shopAnimationsViewModel = viewModel.shopAnimations(animations, this@HomeActivityLegacy)
 
-                    }
-                }
+                               }
+                           }, {
+                               Timber.e(it)
+                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeHomeShopAnimations()")
+                           })
     }
 
     private fun manageNextTimeSlot() {

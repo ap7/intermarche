@@ -111,7 +111,7 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
             if (isAvailable) {
                 availableView.show()
                 unavailableView.hide()
-
+                benefitView.show()
                 productPriceView.text = productPrice
                 totalPriceView.text = totalPrice
                 quantityView.apply {
@@ -121,6 +121,7 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
             } else {
                 quantityReadOnlyView.text = quantity
                 availableView.hide()
+                benefitView.go()
                 unavailableView.show()
             }
             benefitView.apply {

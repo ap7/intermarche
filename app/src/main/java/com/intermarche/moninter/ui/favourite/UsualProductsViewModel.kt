@@ -5,6 +5,7 @@ import android.os.Build
 import android.text.Html
 import android.view.View
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 import androidx.databinding.BaseObservable
 import androidx.databinding.Bindable
 import androidx.databinding.ObservableArrayList
@@ -412,6 +413,8 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
     val urlPicto1 = if (cellModel.pictogramsToQuickView.size > 0) cellModel.pictogramsToQuickView[0].imageUrl else ""
     val urlPicto2 = if (cellModel.pictogramsToQuickView.size > 1) cellModel.pictogramsToQuickView[1].imageUrl else ""
     val urlPicto3 = if (cellModel.pictogramsToQuickView.size > 2) cellModel.pictogramsToQuickView[2].imageUrl else ""
+    val textColorLight = R.color.text_light
+    val textColorBlack = R.color.text_black
     val soldByVisibility = cellModel.marketPlaceSeller != null
     val deliveryVisibility = cellModel.marketPlaceDelivery != null
 

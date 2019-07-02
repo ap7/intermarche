@@ -148,7 +148,7 @@ class ProductDetailsActivity : BaseActivity(
     }
 
     override fun onSupportNavigateUp(): Boolean {
-        if (!isProductDetailsV3()) {
+        if (!isProductDetailsV3Enabled()) {
             bindingsLegacy.infoContainer.showDividers = SHOW_DIVIDER_NONE
         }
         finishAfterTransition()

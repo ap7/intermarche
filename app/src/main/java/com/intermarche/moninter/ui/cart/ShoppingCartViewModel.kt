@@ -116,7 +116,7 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
             else if (it.markertPlaceCart != null)
                 return PARTENAIRES
         }
-        return EMPTY
+        return INTERMARCHE
 
     }
 
@@ -261,11 +261,6 @@ abstract class BaseShoppingCartViewModel(override val shoppingCart: ShoppingCart
 
     fun getStoreModeAccessDrawable(store: Store): Int {
 
-//        for (item: ECommerceService in store.eCommerceServices) {
-//            if (item.accessMode.value == SHIPPING.value)
-//                return R.drawable.ic_shipping
-//        }
-//        return store.eCommerceServices.get(0).accessMode.toImageRes()
         return store.eCommerceServices.firstOrNull {
             it.accessMode.value == SHIPPING.value
         }?.let { return R.drawable.ic_shipping }

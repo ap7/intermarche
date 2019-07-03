@@ -54,6 +54,7 @@ import com.intermarche.moninter.ui.feedback.FeedbackActivity
 import com.intermarche.moninter.ui.galleries.GalleriesActivity
 import com.intermarche.moninter.ui.home.HomeActivityLegacy
 import com.intermarche.moninter.ui.home.v2.HomeActivity
+import com.intermarche.moninter.ui.home.v2.HomeCustomisationActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingActivity
 import com.intermarche.moninter.ui.order.OrderDetailActivity
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
@@ -174,4 +175,5 @@ interface AppComponent {
     fun inject(fragment: InterMarcheOrderListFragment)
     fun inject(activity: AccountOrdersListWithMarketPlaceActivity)
     fun inject(activity: ShopCartActivity)
+    fun inject(activity: HomeCustomisationActivity)
 }

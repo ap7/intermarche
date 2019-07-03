@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.home
 
 import android.content.Context
+import androidx.databinding.ObservableArrayList
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
@@ -44,6 +45,7 @@ import com.intermarche.moninter.ui.loading
 import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.toState
+import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.Optional
 import io.reactivex.Completable
 import io.reactivex.Observable
@@ -85,6 +87,8 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
             HomeGalleryViewModelLegacy(getHomeGalleriesInteractor)
         }
     }
+
+    val homeViewItems = ObservableArrayList<AutobindedViewModel>()
 
     fun shopAnimations(animations: List<ShopAnimation>, listener: HomeShopAnimationsListener) = HomeShopAnimationsViewModel(animations, listener)
 
@@ -134,11 +138,15 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
         }
     }
 
+    fun hideGalleries(hide: Boolean) {
+        homeGalleries.hideGalleries(hide)
+    }
+
     fun observeStoreNextTimeSlot(): Observable<Optional<NextTimeSlot>> {
         return storeNextTimeSlotInteractor.execute(nextSlotsRetry)
     }
 
-    fun observeLoyalty(): Observable<LoyaltyState> {
+    fun observeLoyalty(): Observable<LoyaltyState?> {
 
         return loyaltyRetry.flatMap { force ->
 

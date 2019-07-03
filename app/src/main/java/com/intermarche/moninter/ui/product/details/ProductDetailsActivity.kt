@@ -34,14 +34,13 @@ import com.intermarche.moninter.utils.into
 import timber.log.Timber
 import javax.inject.Inject
 import androidx.appcompat.app.AlertDialog
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isProductDetailsV3
-import com.intermarche.moninter.ui.home.v2.HomeActivity
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isProductDetailsV3Enabled
 import kotlinx.android.synthetic.main.product_details_activity.*
 import kotlinx.android.synthetic.main.state_marketplace_dialog.view.*
 
 
 class ProductDetailsActivity : BaseActivity(
-        layoutId = if (isProductDetailsV3()) {
+        layoutId = if (isProductDetailsV3Enabled()) {
             R.layout.product_details_activity_v_3
         } else {
             R.layout.product_details_activity
@@ -112,7 +111,7 @@ class ProductDetailsActivity : BaseActivity(
         val openedFrom: OpenedFrom = intent.getSerializableExtra(OPENED_FROM) as OpenedFrom
 
         viewModel = getViewModel { productDetailsViewModelFactory.supply(product, productDetails, tagManager) }
-        if (isProductDetailsV3()) {
+        if (isProductDetailsV3Enabled()) {
             bindingsV3.model = viewModel
 
         } else {
@@ -149,7 +148,7 @@ class ProductDetailsActivity : BaseActivity(
     }
 
     override fun onSupportNavigateUp(): Boolean {
-        if (!isProductDetailsV3()) {
+        if (!isProductDetailsV3Enabled()) {
             bindingsLegacy.infoContainer.showDividers = SHOW_DIVIDER_NONE
         }
         finishAfterTransition()

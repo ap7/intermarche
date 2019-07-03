@@ -145,16 +145,15 @@
                                 android:layout_alignParentEnd="true"
                                 android:layout_alignTop="@+id/txtUserName"
                                 android:layout_marginEnd="@dimen/value_8dp"
-                                android:src="@drawable/ic_settings_home"
-                                android:visibility="invisible"/>
+                                android:src="@drawable/ic_settings_home"/>
 
                             <androidx.cardview.widget.CardView
                                 style="@style/card_view_search_app_bar_home"
                                 android:layout_alignParentBottom="true"
+                                android:layout_marginBottom="@dimen/value_16dp"
                                 app:cardCornerRadius="@dimen/value_8dp"
                                 app:cardElevation="@dimen/value_4dp"
                                 bind:visible="@{searchAvailable}"
-                                android:layout_marginBottom="@dimen/value_16dp"
                                 >
 
                                 <RelativeLayout
@@ -180,8 +179,8 @@
                                     <ImageButton
                                         android:id="@+id/icnSearchWithScan"
                                         style="@style/scan_icon_home"
-                                        android:visibility="invisible"
-                                        android:src="@drawable/ic_scan_search"/>
+                                        android:src="@drawable/ic_scan_search"
+                                        android:visibility="invisible"/>
 
                                 </RelativeLayout>
                             </androidx.cardview.widget.CardView>
@@ -222,28 +221,35 @@
                         </androidx.cardview.widget.CardView>
                         <!-- Pending order -->
                         <androidx.cardview.widget.CardView
+                            android:id="@+id/home_pending_order"
                             style="@style/AppTheme.CardView.commandeHome">
 
                             <include layout="@layout/home_pending_order"/>
                         </androidx.cardview.widget.CardView>
 
                         <!-- Loyalty -->
-                        <androidx.cardview.widget.CardView
-                            android:id="@+id/home_loyalty"
-                            style="@style/AppTheme.CardView.LoyalityCard"
-                            tools:visibility="visible">
+                        <LinearLayout
+                            android:id="@+id/home_loyalty_container"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
 
-                            <include layout="@layout/home_loyalty"/>
-                        </androidx.cardview.widget.CardView>
+                            <androidx.cardview.widget.CardView
+                                android:id="@+id/home_loyalty"
+                                style="@style/AppTheme.CardView.LoyalityCard"
+                                tools:visibility="visible">
 
-                        <androidx.cardview.widget.CardView
-                            android:id="@+id/home_no_loyalty"
-                            style="@style/AppTheme.CardView.welcomeCardHome"
-                            tools:visibility="visible">
+                                <include layout="@layout/home_loyalty"/>
+                            </androidx.cardview.widget.CardView>
 
-                            <include layout="@layout/home_no_loyalty"/>
-                        </androidx.cardview.widget.CardView>
+                            <androidx.cardview.widget.CardView
+                                android:id="@+id/home_no_loyalty"
+                                style="@style/AppTheme.CardView.welcomeCardHome"
+                                tools:visibility="visible">
 
+                                <include layout="@layout/home_no_loyalty"/>
+                            </androidx.cardview.widget.CardView>
+                        </LinearLayout>
 
                         <include
                             android:id="@+id/home_prospectuses"
@@ -251,6 +257,8 @@
 
                         <LinearLayout
                             android:id="@+id/products_categories"
+                            visible="@{productUniversesViewModel!=null}"
+                            whenNotVisible='@{"gone"}'
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:orientation="vertical"
@@ -282,6 +290,7 @@
                         </LinearLayout>
 
                         <include
+                            android:id="@+id/home_galleries"
                             layout="@layout/home_galleries"
                             bind:model="@{homeGalleriesViewModel}"/>
 

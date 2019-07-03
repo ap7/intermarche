@@ -9,6 +9,7 @@ import androidx.lifecycle.Lifecycle.Event.ON_CREATE
 import androidx.lifecycle.Lifecycle.Event.ON_DESTROY
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.OnLifecycleEvent
+import com.google.android.gms.tasks.OnSuccessListener
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
@@ -18,6 +19,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.home.view.HomeGalleryViewModel.Listener
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.bindable
+import com.intermarche.moninter.utils.isNullOrEmpty
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
@@ -35,8 +37,7 @@ abstract class HomeGalleryViewModel(private val interactor: GetHomeGalleriesInte
 
     private val disposables = CompositeDisposable()
     abstract val onSubscribeAction: () -> Unit
-    @OnLifecycleEvent(ON_CREATE)
-    fun loadGalleries() {
+    fun loadGalleries(onSuccessListener: ((HomeGalleries) -> Unit)? = null, onErrorAction: ((Throwable) -> Unit)? = null) {
         disposables.clear()
         disposables += interactor.execute(true)
                 .subscribeOn(ItmSchedulers.io())
@@ -44,9 +45,22 @@ abstract class HomeGalleryViewModel(private val interactor: GetHomeGalleriesInte
                 .doOnSubscribe {
                     onSubscribeAction.invoke()
                 }
-                .subscribe(::onSuccess, ::onError)
+                .subscribe({
+                               if (onSuccessListener == null) {
+                                   onSuccess(it)
+                               } else {
+                                   onSuccessListener.invoke(it)
+                               }
+                           }, {
+                               if (onErrorAction == null) {
+                                   onError(it)
+                               } else {
+                                   onErrorAction.invoke(it)
+                               }
+                           })
 
     }
+
 
     @OnLifecycleEvent(ON_DESTROY)
     fun clear() {
@@ -61,6 +75,17 @@ abstract class HomeGalleryViewModel(private val interactor: GetHomeGalleriesInte
     abstract fun onSuccess(galleries: HomeGalleries)
     fun onShopSelected(homeShop: HomeShop) {
         listener?.onShopSelected(homeShop)
+    }
+
+    fun hideGalleries(hide: Boolean) {
+        if (hide) {
+            homeGalleryList.clear()
+        } else {
+            if (homeGalleryList.isNullOrEmpty()) {
+                loadGalleries()
+            }
+        }
+
     }
 
     /* *****************************************************
@@ -103,7 +128,7 @@ class HomeGalleryViewModelV2(
         galleries.homeGallery?.let {
             displayHomeGallery = true
             homeGalleryList.addAll(it.shops.map {
-                HomeGalleryItemViewModel(gallery = it,layout = R.layout.home_galleries_item, onItemClick = ::onShopSelected)
+                HomeGalleryItemViewModel(gallery = it, layout = R.layout.home_galleries_item, onItemClick = ::onShopSelected)
             })
         } ?: let {
             displayHomeGallery = false

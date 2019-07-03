@@ -188,7 +188,6 @@ class ShopCartActivity : BaseActivity(R.layout.shopping_carts_types_activity), O
         injector.appComponent().inject(this)
         toolbar?.setNavigationOnClickListener { finish() }
         androidResources = AndroidResources(this)
-
         initViews()
         swipeRefresh.setOnRefreshListener(::refreshData)
     }
@@ -297,7 +296,6 @@ class ShopCartActivity : BaseActivity(R.layout.shopping_carts_types_activity), O
         if (typeShoppingCart == TWO_PANIER) {
             initTwoPanier()
         } else if (typeShoppingCart == INTERMARCHE) {
-
             initPanierIntermarche(shoppingCart, universes, eCommerceAvailable,
                                   benefits, animations, totalPrice)
 
@@ -312,17 +310,15 @@ class ShopCartActivity : BaseActivity(R.layout.shopping_carts_types_activity), O
             initEmptyView()
         }
 
-        interMarcheCardView.setOnClickListener(
-                { view ->
-                    initPanierIntermarche(shoppingCart, universes, eCommerceAvailable,
-                                          benefits, animations, totalPrice)
-                })
+        interMarcheCardView.setOnClickListener { view ->
+            initPanierIntermarche(shoppingCart, universes, eCommerceAvailable,
+                                  benefits, animations, totalPrice)
+        }
 
-        partenairCardView.setOnClickListener(
-                { view ->
-                    initPanierPartenaire(shoppingCart, universes, eCommerceAvailable,
-                                         benefits, animations, totalPrice)
-                })
+        partenairCardView.setOnClickListener { view ->
+            initPanierPartenaire(shoppingCart, universes, eCommerceAvailable,
+                                 benefits, animations, totalPrice)
+        }
 
     }
 
@@ -377,7 +373,7 @@ class ShopCartActivity : BaseActivity(R.layout.shopping_carts_types_activity), O
             viewModel.detailsPaniers?.markertPlaceCart?.valorisation?.let {
 
                 if (it.statutCalculBRI.equals("SUCCESS")) {
-                    txtValorisationPartenairShoppCart.text =  getString(R.string.label_economits, it.montantTotalBRI.toString())
+                    txtValorisationPartenairShoppCart.text = getString(R.string.label_economits, it.montantTotalBRI.toString())
                     txtValorisationPartenairShoppCart.show(true)
                 } else
                     txtValorisationPartenairShoppCart.go(true)
@@ -459,7 +455,11 @@ class ShopCartActivity : BaseActivity(R.layout.shopping_carts_types_activity), O
 
     override fun onBackPressed() {
         if (rcvIntermarchePanierView.visibility == View.VISIBLE || rcvMarketPlace.visibility == View.VISIBLE) {
-            initTwoPanier(true)
+            if (typeShoppingCart == TWO_PANIER) {
+                initTwoPanier(true)
+            } else {
+                finish()
+            }
         } else {
             finish()
         }

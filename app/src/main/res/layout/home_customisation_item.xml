@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <data>
+
+        <variable name="model" type="com.intermarche.moninter.ui.home.v2.HomeCustomisationItemViewModel"/>
+    </data>
+
+    <androidx.cardview.widget.CardView
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/value_4dp"
+        android:layout_marginEnd="@dimen/value_8dp"
+        android:layout_marginStart="@dimen/value_8dp"
+        android:layout_marginTop="@dimen/value_4dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?attr/selectableItemBackground"
+        android:orientation="vertical"
+        app:cardUseCompatPadding="true"
+        app:contentPadding="@dimen/value_16dp">
+
+        <LinearLayout android:layout_width="match_parent"
+                      android:layout_height="match_parent"
+                      android:orientation="vertical">
+
+            <CheckBox
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="@{model.enabled}"
+                android:onCheckedChanged="@{(cb,checked)-> model.onCheckedChanged(checked)}"
+                android:text="@{model.title}"
+                tools:text="Nos Rayon"/>
+
+            <TextView visible="@{model.isDisabledNow}"
+                      whenNotVisible='@{"gone"}'
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:text="@string/home_customisation_section_disabled"/>
+        </LinearLayout>
+
+    </androidx.cardview.widget.CardView>
+</layout>

@@ -15,7 +15,7 @@ enum class FeatureEnum(val featureId: Int, val isActivatedByDefault: Boolean = f
     HISTORIC_SEARCH(R.id.feature_search_historic, isActivatedByDefault = FeatureFlippingDefaultsValues.SEARCH_HISTORIC_DEFAULT_VALUE),
     SEARCH_WITH_SCAN(R.id.feature_search_with_scan, isActivatedByDefault = FeatureFlippingDefaultsValues.SEARCH_WITH_SCAN_DEFAULT_VALUE),
     PRODUCT_DETAILS_V3(R.id.feature_product_details_V2, isActivatedByDefault = FeatureFlippingDefaultsValues.PRODUCT_DETAILS_V3_DEFAULT_VALUE),
-    DOUBLE_PANIER(R.id.feature_double_panier, isActivatedByDefault = FeatureFlippingDefaultsValues.DOUBLE_PANIER_DEFAULT_VALUE);
+    DOUBLE_PANIER(R.id.feature_double_panier, isActivatedByDefault = FeatureFlippingDefaultsValues.DOUBLE_PANIER_DEFAULT_VALUE),
     CUSTOMISATION_HOME(R.id.feature_customisation_home, isActivatedByDefault = FeatureFlippingDefaultsValues.CUSTOMISATION_HOME_DEFAULT_VALUE);
 
 

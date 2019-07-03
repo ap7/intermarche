@@ -51,6 +51,8 @@
                         android:layout_height="wrap_content"
                         android:layout_below="@+id/labelChooseShoopingCart"
                         android:layout_marginEnd="@dimen/value_16dp"
+                        android:visibility="gone"
+                        tools:visibility="visible"
                         android:layout_marginStart="@dimen/value_16dp"
                         android:layout_marginTop="@dimen/value_24dp">
 
@@ -67,6 +69,8 @@
                         android:layout_marginEnd="@dimen/value_16dp"
                         android:layout_marginStart="@dimen/value_16dp"
                         android:layout_marginTop="@dimen/value_24dp"
+                        android:visibility="gone"
+                        tools:visibility="visible"
                         android:layout_marginBottom="@dimen/value_16dp">
 
                         <include layout="@layout/shooping_cart_type_item"/>

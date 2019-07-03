@@ -88,10 +88,6 @@ open class ProductUniversesViewModel(private val getUniverses: GetUniversesUseCa
         }
     }
 
-    fun hideHomeUniverse() {
-        homeUniverseItemViewModels.clear()
-    }
-
     fun reloadUniverses(): Unit = universesReload.onNext(true)
 
     fun observeShoppingCart() = observeShoppingCartForToolbar(storesManager, shoppingCart)

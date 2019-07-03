@@ -67,7 +67,7 @@ internal fun ShoppingCartSynchronizeResponseJson.ShoppingCartJson.toSynchronized
         } ?: emptyList(),
         detailPaniers = detailPaniers?.toDomain())
 
-private fun DetailsPaniersJson.toDomain(): DetailsPaniers = DetailsPaniers(markertPlaceCart = markertPlaceCart?.toDomain(), pdvCartJson = pdvCartJson?.toDomain())
+private fun DetailsPaniersJson.toDomain(): DetailsPaniers = DetailsPaniers(markertPlaceCart = markertPlaceCart?.toDomain(), pdvCar = pdvCartJson?.toDomain())
 
 private fun CartInfoJson.toDomain(): CartInfo = CartInfo(montantTotalPanier, nombreArticles, valorisation = valorisation?.toDomain())
 

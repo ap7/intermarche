@@ -14,7 +14,7 @@ class ShoppingCartSynchronizeResponseJson {
             @SerializedName("animations") val animations: List<ShopAnimationJson>?,
             @SerializedName("accepteSubstitution") val acceptsSubstitution: Boolean?,
             @SerializedName("montantPanierTotal") val totalPrice: Double?,
-            @SerializedName("detailPaniers") val detailPaniers: DetailsPaniersJson?,
+            @SerializedName("detailPaniers") val detailPaniers: DetailsPaniersJson? = null,
             @SerializedName("metaData") val metaData: MetaDataJson?) {
 
         data class ItemJson(

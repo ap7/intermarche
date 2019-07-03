@@ -27,7 +27,7 @@ sealed class SynchronizedItems {
     @Parcelize
     data class DetailsPaniers(
             val markertPlaceCart: CartInfo?,
-            val pdvCartJson: CartInfo?
+            val pdvCar: CartInfo?
     ) : Parcelable
 
     @Parcelize

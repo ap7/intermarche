@@ -12,7 +12,8 @@ import retrofit2.http.Query
 
 interface ShoppingCartApi {
     @POST("panier/v3/paniers/{storeId}/synchronize")
-    fun synchronize(@Path("storeId") storeId: String, @Query("actions") actions: List<String>, @Body shoppingCart: ShoppingCartSynchronizeRequestJson, @Query("Catalogue") catalogue: List<String> = listOf(MKP.value, PDV.value)): Single<ShoppingCartSynchronizeResponseJson.ShoppingCartJson>
+    fun synchronize(@Path("storeId") storeId: String, @Query("actions") actions: List<String>, @Body shoppingCart: ShoppingCartSynchronizeRequestJson,
+                    @Query("Catalogue") catalogue: List<String> = listOf(MKP.value, PDV.value)): Single<ShoppingCartSynchronizeResponseJson.ShoppingCartJson>
 
     @DELETE("panier/v3/consommateurs/{accountId}/panier")
     fun clear(@Path("accountId") accountId: String): Completable

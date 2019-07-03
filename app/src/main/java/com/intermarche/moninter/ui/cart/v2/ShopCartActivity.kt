@@ -2,9 +2,6 @@ package com.intermarche.moninter.ui.cart.v2
 
 import android.content.Context
 import android.os.Bundle
-import android.text.Spannable
-import android.text.SpannableStringBuilder
-import android.text.style.RelativeSizeSpan
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
@@ -32,7 +29,6 @@ import com.intermarche.moninter.domain.account.isMinimal
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
@@ -77,7 +73,6 @@ import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.substitution.SubstitutionActivity
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.PriceFormatter
-import com.intermarche.moninter.utils.android.withColor
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.go
@@ -93,8 +88,6 @@ import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import kotlinx.android.synthetic.main.shopping_cart_activity.*
 import timber.log.Timber
-import java.text.DecimalFormatSymbols
-import java.util.Currency
 import java.util.Locale
 import javax.inject.Inject
 
@@ -169,7 +162,6 @@ class ShopCartActivity : BaseActivity(R.layout.shopping_carts_types_activity), O
                              onStateChange = { invalidateOptionsMenu() })
         }
     }
-
 
     private val marketPlacePanierView by unsafeLazy {
         rootView.let { rootView ->
@@ -299,11 +291,16 @@ class ShopCartActivity : BaseActivity(R.layout.shopping_carts_types_activity), O
                              animations: ShoppingCartAnimationsViewModel?,
                              totalPrice: String) {
 
+        rootView.findViewById<View>(R.id.empty_layout).go()
+        rootView.findViewById<View>(R.id.no_ecommerce_layout).go()
+
         if (typeShoppingCart == TWO_PANIER) {
             initTwoPanier()
         } else if (typeShoppingCart == INTERMARCHE) {
+
             initPanierIntermarche(shoppingCart, universes, eCommerceAvailable,
                                   benefits, animations, totalPrice)
+
         } else if (typeShoppingCart == PARTENAIRES) {
             initPanierPartenaire(shoppingCart,
                                  universes,
@@ -337,7 +334,7 @@ class ShopCartActivity : BaseActivity(R.layout.shopping_carts_types_activity), O
         invalidateOptionsMenu()
         rcvIntermarchePanierView.hide(true)
         rcvMarketPlace.hide(true)
-        footerView.go(true)
+        footerView.go()
         twoShopCartContainer.hide(true)
         emptyShoppingCartContainer.show(true)
 
@@ -357,7 +354,7 @@ class ShopCartActivity : BaseActivity(R.layout.shopping_carts_types_activity), O
             txtTitleIntermarcheShoppCart.text = getString(R.string.shopping_cart_intermarche_title)
             txtTitlePartenairShoppCart.text = getString(R.string.shopping_cart_partenair_title)
 
-            viewModel.detailsPaniers?.pdvCartJson?.nombreArticles?.let {
+            viewModel.detailsPaniers?.pdvCar?.nombreArticles?.let {
                 txtNrbProductsIntermarcheShoppCart.text = getString(R.string.label_produits, it.toString())
             }
 
@@ -366,7 +363,7 @@ class ShopCartActivity : BaseActivity(R.layout.shopping_carts_types_activity), O
             }
 
 
-            viewModel.detailsPaniers?.pdvCartJson?.valorisation?.let {
+            viewModel.detailsPaniers?.pdvCar?.valorisation?.let {
 
                 if (it.statutCalculBRI.equals("SUCCESS")) {
                     txtValorisationIntermarcheShoppCart.text = getString(R.string.label_economits, it.montantTotalBRI.toString())
@@ -389,12 +386,12 @@ class ShopCartActivity : BaseActivity(R.layout.shopping_carts_types_activity), O
 
 
 
-            txtPriceIntermarcheShoppCart.text = decorateTotalCartPrice(viewModel.detailsPaniers?.pdvCartJson?.montantTotalPanier, locale)
+            txtPriceIntermarcheShoppCart.text = decorateTotalCartPrice(viewModel.detailsPaniers?.pdvCar?.montantTotalPanier, locale)
             txtPricePartenairShoppCart.text = decorateTotalCartPrice(viewModel.detailsPaniers?.markertPlaceCart?.montantTotalPanier, locale)
 
             rcvIntermarchePanierView.hide(true)
             rcvMarketPlace.hide(true)
-            footerView.go(true)
+            footerView.go()
             twoShopCartContainer.show(true)
 
             interMarcheCardView.show(true)
@@ -424,9 +421,9 @@ class ShopCartActivity : BaseActivity(R.layout.shopping_carts_types_activity), O
                                       PriceFormatter.format(locale, currency, viewModel.shoppingCart.totalPrice, round = true))
         twoShopCartContainer.hide(true)
         rcvIntermarchePanierView.show(true)
-        rcvIntermarchePanierView.visibility = View.VISIBLE
+        rcvIntermarchePanierView.show()
         rcvMarketPlace.hide(true)
-        footerView.show(true)
+        footerView.show()
 
         interMarcheCardView.show(true)
     }
@@ -454,7 +451,7 @@ class ShopCartActivity : BaseActivity(R.layout.shopping_carts_types_activity), O
         twoShopCartContainer.hide(true)
         rcvIntermarchePanierView.hide(true)
         rcvMarketPlace.show(true)
-        footerView.show(true)
+        footerView.show()
 
         partenairCardView.show(true)
     }

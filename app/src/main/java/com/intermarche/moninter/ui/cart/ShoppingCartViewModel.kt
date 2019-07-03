@@ -1,9 +1,6 @@
 package com.intermarche.moninter.ui.cart
 
 import android.content.Context
-import android.graphics.drawable.Drawable
-import androidx.annotation.DrawableRes
-import androidx.annotation.StringRes
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.toImageRes
@@ -26,10 +23,8 @@ import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
-import com.intermarche.moninter.domain.store.Store.ECommerceService
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
-import com.intermarche.moninter.domain.store.isPhysical
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.system.AndroidResources
@@ -42,9 +37,6 @@ import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.NoDeliveryOptionsE
 import com.intermarche.moninter.ui.checkout.MinModeOrderAmountException
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerViewModel
-import com.intermarche.moninter.ui.store.UIStoreType.BOTH
-import com.intermarche.moninter.ui.store.UIStoreType.ECOMMERCE
-import com.intermarche.moninter.ui.store.UIStoreType.PHYSICAL
 import com.intermarche.moninter.utils.FiveUple
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.PriceFormatter
@@ -67,11 +59,11 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                             private val androidResources: AndroidResources) : BaseShoppingCartViewModel(shoppingCart = shoppingCart, userStoresManager = userStoresManager, deliveryMethodsRepository = deliveryMethodsRepository, locale = locale) {
 
 
-    var detailsPaniers : DetailsPaniers? = null
+    var detailsPaniers: DetailsPaniers? = null
 
     var listener: Listener? = null
 
-    fun  syncCart(): Completable = shoppingCart.syncForCheckout()
+    fun syncCart(): Completable = shoppingCart.syncForCheckout()
 
     fun observeShoppingCart(): Observable<FiveUple<UiCart, List<ProductCategory>, Boolean, UiCartBenefits?, ShoppingCartAnimationsViewModel?>> {
         return Observables.combineLatest(
@@ -79,15 +71,15 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                 productCategoryRepository.observeUniverses(),
                 observeStoreEcommerceStatus(),
                 shoppingCart.lastValorisation,
-                shoppingCart.detailsPaniers) { items, universes, eCommerceStatus, preOrderStatus , detailsPaniers->
+                shoppingCart.detailsPaniers) { items, universes, eCommerceStatus, preOrderStatus, detailsPaniers ->
             mapToCartUi(items, universes, eCommerceStatus, preOrderStatus, detailsPaniers)
         }
     }
 
-    private fun mapToCartUi(items: Collection<Item>, universes: List<ProductCategory>, eCommerceStatus: Boolean, preOrderStatus: Optional<PreOrderStatus>, detailsPanier : DetailsPaniers?):
+    private fun mapToCartUi(items: Collection<Item>, universes: List<ProductCategory>, eCommerceStatus: Boolean, preOrderStatus: Optional<PreOrderStatus>, detailsPanier: Optional<DetailsPaniers?>):
             FiveUple<UiCart, List<ProductCategory>, Boolean, UiCartBenefits?, ShoppingCartAnimationsViewModel?> {
 
-        detailsPaniers = detailsPanier
+        detailsPaniers = detailsPanier.value
 
         uiCartBenefits = getBenefitsFromStatus(preOrderStatus)
 
@@ -115,15 +107,14 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
     }
 
 
-    fun getShopCartType() : ShoppingCartType
-    {
+    fun getShopCartType(): ShoppingCartType {
         detailsPaniers?.let {
-            if(it.markertPlaceCart != null && it.pdvCartJson != null)
-                return  TWO_PANIER
-            else if(it.pdvCartJson != null)
-                return  INTERMARCHE
-            else if(it.markertPlaceCart != null)
-                return  PARTENAIRES
+            if (it.markertPlaceCart != null && it.pdvCar != null)
+                return TWO_PANIER
+            else if (it.pdvCar != null)
+                return INTERMARCHE
+            else if (it.markertPlaceCart != null)
+                return PARTENAIRES
         }
         return EMPTY
 
@@ -227,13 +218,10 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
     fun getStoreModeAccessLabel(store: Store, ctx: Context): String {
         var label: String = ctx.getString(R.string.shopping_cart_partenair_access_mode_label)
 
-        for (item: ECommerceService in store.eCommerceServices) {
-            if (label.equals(ctx.getString(R.string.shopping_cart_partenair_access_mode_label)))
-                label = label + item.accessMode.toLabel(androidResources)
-            else
-                label = label + ", " + item.accessMode.toLabel(androidResources)
-        }
-        return label
+        var lstAccessMode = store.eCommerceServices.map { it.accessMode.toLabel(androidResources) }
+                .joinToString(separator = ",", prefix = label)
+
+        return lstAccessMode
     }
 
 }
@@ -273,11 +261,15 @@ abstract class BaseShoppingCartViewModel(override val shoppingCart: ShoppingCart
 
     fun getStoreModeAccessDrawable(store: Store): Int {
 
-        for (item: ECommerceService in store.eCommerceServices) {
-            if (item.accessMode.value == SHIPPING.value)
-                return R.drawable.ic_shipping
-        }
-        return store.eCommerceServices.get(0).accessMode.toImageRes()
+//        for (item: ECommerceService in store.eCommerceServices) {
+//            if (item.accessMode.value == SHIPPING.value)
+//                return R.drawable.ic_shipping
+//        }
+//        return store.eCommerceServices.get(0).accessMode.toImageRes()
+        return store.eCommerceServices.firstOrNull {
+            it.accessMode.value == SHIPPING.value
+        }?.let { return R.drawable.ic_shipping }
+                ?: return store.eCommerceServices[0].accessMode.toImageRes()
     }
 }
 

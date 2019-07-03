@@ -69,7 +69,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
     val lastValorisation: BehaviorSubject<Optional<PreOrderStatus>> = BehaviorSubject.createDefault(empty())
 
 
-    val detailsPaniers: BehaviorSubject<DetailsPaniers?> = BehaviorSubject.create()
+    val detailsPaniers: BehaviorSubject<Optional<DetailsPaniers?>> = BehaviorSubject.createDefault(empty())
 
     fun clear() {
         shoppingCartRepository.clearBasket()
@@ -143,7 +143,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                 .map { syncedItems ->
                     if (syncedItems is FilledSynchronizedItems) {
                         syncedItems.detailPaniers?.let {
-                            detailsPaniers.onNext(syncedItems.detailPaniers)
+                            detailsPaniers.onNext(Optional(syncedItems.detailPaniers))
                         }
 
                         val filteredItems = syncedItems.items.keepRelevant(includeNoStock = true)

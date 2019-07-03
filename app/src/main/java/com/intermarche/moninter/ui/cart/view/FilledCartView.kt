@@ -31,7 +31,6 @@ import com.intermarche.moninter.ui.shared.widget.MixedDelegate.Item
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
 import com.intermarche.moninter.ui.utils.SwipeDismissCallbacks
 import com.intermarche.moninter.utils.go
-import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
 
@@ -99,7 +98,7 @@ class FilledCartView(private val view: RecyclerView,
     }
 
     fun hide() {
-        view.hide(animated = true)
+        view.go()
     }
 
     fun show() {

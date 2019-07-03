@@ -128,12 +128,11 @@
              layout="@layout/shopping_cart_footer"
              android:layout_width="0dp"
              android:layout_height="@dimen/value_56dp"
-             android:visibility="invisible"
+             android:visibility="gone"
              app:layout_constraintBottom_toBottomOf="parent"
              app:layout_constraintEnd_toEndOf="parent"
              app:layout_constraintStart_toStartOf="parent"
-             app:layout_constraintTop_toBottomOf="@id/swipe_refresh_cart"
-             tools:visibility="invisible"/>
+             app:layout_constraintTop_toBottomOf="@id/swipe_refresh_cart"/>
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

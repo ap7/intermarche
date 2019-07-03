@@ -27,9 +27,6 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.tools.featureflipping.FeatureEnum.DOUBLE_PANIER
-import com.intermarche.moninter.tools.featureflipping.FeatureEnum.HOME_V2
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isDoublePanierActivated
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
@@ -191,7 +188,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         disposables += viewModel.observeShoppingCart()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { (shoppingCart, universes, eCommerceAvailable, benefits, animations) ->
+                .subscribe ({ (shoppingCart, universes, eCommerceAvailable, benefits, animations) ->
                     view.setData(shoppingCart,
                                  universes,
                                  eCommerceAvailable,
@@ -206,7 +203,10 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
                     isEcommerceAvailable = eCommerceAvailable
 
-                }
+                },
+                            {
+                                Timber.e(it.toString())
+                            })
 
         viewModel.updateValorizationNeeds(true)
         refreshData()

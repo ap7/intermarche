@@ -1,6 +1,10 @@
 package com.intermarche.moninter.ui.cart
 
+import android.content.Context
+import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
+import com.intermarche.moninter.core.toImageRes
+import com.intermarche.moninter.core.toLabel
 import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
@@ -8,6 +12,7 @@ import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.cart.PreOrderStatus
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.cart.SynchronizedItems.DetailsPaniers
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
@@ -15,12 +20,18 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.isAvailable
+import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
+import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.cart.ShoppingCartType.EMPTY
+import com.intermarche.moninter.ui.cart.ShoppingCartType.INTERMARCHE
+import com.intermarche.moninter.ui.cart.ShoppingCartType.PARTENAIRES
+import com.intermarche.moninter.ui.cart.ShoppingCartType.TWO_PANIER
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.NoDeliveryOptionsException
 import com.intermarche.moninter.ui.checkout.MinModeOrderAmountException
@@ -47,6 +58,9 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                             private val productCategoryRepository: ProductCategoryRepository,
                             private val androidResources: AndroidResources) : BaseShoppingCartViewModel(shoppingCart = shoppingCart, userStoresManager = userStoresManager, deliveryMethodsRepository = deliveryMethodsRepository, locale = locale) {
 
+
+    var detailsPaniers: DetailsPaniers? = null
+
     var listener: Listener? = null
 
     fun syncCart(): Completable = shoppingCart.syncForCheckout()
@@ -56,13 +70,16 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                 shoppingCart.observeItems().distinctUntilChanged(),
                 productCategoryRepository.observeUniverses(),
                 observeStoreEcommerceStatus(),
-                shoppingCart.lastValorisation) { items, universes, eCommerceStatus, preOrderStatus ->
-            mapToCartUi(items, universes, eCommerceStatus, preOrderStatus)
+                shoppingCart.lastValorisation,
+                shoppingCart.detailsPaniers) { items, universes, eCommerceStatus, preOrderStatus, detailsPaniers ->
+            mapToCartUi(items, universes, eCommerceStatus, preOrderStatus, detailsPaniers)
         }
     }
 
-    private fun mapToCartUi(items: Collection<Item>, universes: List<ProductCategory>, eCommerceStatus: Boolean, preOrderStatus: Optional<PreOrderStatus>):
+    private fun mapToCartUi(items: Collection<Item>, universes: List<ProductCategory>, eCommerceStatus: Boolean, preOrderStatus: Optional<PreOrderStatus>, detailsPanier: Optional<DetailsPaniers?>):
             FiveUple<UiCart, List<ProductCategory>, Boolean, UiCartBenefits?, ShoppingCartAnimationsViewModel?> {
+
+        detailsPaniers = detailsPanier.value
 
         uiCartBenefits = getBenefitsFromStatus(preOrderStatus)
 
@@ -88,6 +105,21 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                      uiCartBenefits,
                      animations)
     }
+
+
+    fun getShopCartType(): ShoppingCartType {
+        detailsPaniers?.let {
+            if (it.markertPlaceCart != null && it.pdvCar != null)
+                return TWO_PANIER
+            else if (it.pdvCar != null)
+                return INTERMARCHE
+            else if (it.markertPlaceCart != null)
+                return PARTENAIRES
+        }
+        return EMPTY
+
+    }
+
 
     fun deleteUnavailableItems(): List<Pair<Product, Int>> {
         val unAvailable = shoppingCart.getItems().filter { !it.product.isAvailable }
@@ -182,6 +214,16 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
 
 
     interface Listener : ShoppingCartAnimationsListener
+
+    fun getStoreModeAccessLabel(store: Store, ctx: Context): String {
+        var label: String = ctx.getString(R.string.shopping_cart_partenair_access_mode_label)
+
+        var lstAccessMode = store.eCommerceServices.map { it.accessMode.toLabel(androidResources) }
+                .joinToString(separator = ",", prefix = label)
+
+        return lstAccessMode
+    }
+
 }
 
 abstract class BaseShoppingCartViewModel(override val shoppingCart: ShoppingCart, val locale: Locale, val userStoresManager: UserStoresManager, val deliveryMethodsRepository: DeliveryMethodsRepository) : QuantityPickerViewModel(shoppingCart) {
@@ -215,4 +257,23 @@ abstract class BaseShoppingCartViewModel(override val shoppingCart: ShoppingCart
                                    shoppingCart.countUnique,
                                    uiCartBenefits)
     }
+
+
+    fun getStoreModeAccessDrawable(store: Store): Int {
+
+//        for (item: ECommerceService in store.eCommerceServices) {
+//            if (item.accessMode.value == SHIPPING.value)
+//                return R.drawable.ic_shipping
+//        }
+//        return store.eCommerceServices.get(0).accessMode.toImageRes()
+        return store.eCommerceServices.firstOrNull {
+            it.accessMode.value == SHIPPING.value
+        }?.let { return R.drawable.ic_shipping }
+                ?: return store.eCommerceServices[0].accessMode.toImageRes()
+    }
+}
+
+
+enum class ShoppingCartType {
+    TWO_PANIER, INTERMARCHE, PARTENAIRES, EMPTY
 }

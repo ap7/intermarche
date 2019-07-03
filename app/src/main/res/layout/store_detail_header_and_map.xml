@@ -34,7 +34,6 @@
             android:layout_marginEnd="@dimen/value_4dp"
             android:layout_marginStart="@dimen/value_12dp"
             android:layout_marginTop="@dimen/value_12dp"
-            android:fontFamily="sans-serif"
             android:maxLines="2"
             android:text="@{model.title}"
             app:layout_constraintLeft_toLeftOf="parent"

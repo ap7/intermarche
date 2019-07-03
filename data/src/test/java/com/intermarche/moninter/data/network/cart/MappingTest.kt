@@ -80,7 +80,8 @@ class MappingTest {
                 acceptsSubstitution = true,
                 totalPrice = 7.43,
                 animations = emptyList(),
-                metaData = null)
+                metaData = null,
+                detailPaniers = null)
         val expected = FilledSynchronizedItems(lastSynchronizedDateTime = ZonedDateTime.of(2017,
                                                                                            8,
                                                                                            31,
@@ -95,7 +96,7 @@ class MappingTest {
                                                acceptsSubstitution = true,
                                                amount = 7.43,
                                                animations = emptyList(),
-                                               invalid = CheckoutConflicts(ArrayList(), ArrayList(),ArrayList()))
+                                               invalid = CheckoutConflicts(ArrayList(), ArrayList(), ArrayList()))
         // When
         val synchronizedItems = response.toSynchronizedItems()
         // Then
@@ -115,7 +116,8 @@ class MappingTest {
                 acceptsSubstitution = true,
                 totalPrice = 7.43,
                 animations = emptyList(),
-                metaData = null)
+                metaData = null,
+                detailPaniers = null)
 
         // When
         val synchronizedItems = response.toSynchronizedItems()
@@ -139,7 +141,8 @@ class MappingTest {
                 acceptsSubstitution = true,
                 totalPrice = 7.19,
                 animations = emptyList(),
-                metaData = null)
+                metaData = null,
+                detailPaniers = null)
 
         // When
         val synchronizedItems = response.toSynchronizedItems()
@@ -163,7 +166,8 @@ class MappingTest {
                 acceptsSubstitution = true,
                 totalPrice = 7.43,
                 animations = null,
-                metaData = null)
+                metaData = null,
+                detailPaniers = null)
         val expected = FilledSynchronizedItems(lastSynchronizedDateTime = ZonedDateTime.of(2017,
                                                                                            8,
                                                                                            31,
@@ -178,7 +182,7 @@ class MappingTest {
                                                acceptsSubstitution = true,
                                                amount = 7.43,
                                                animations = null,
-                                               invalid = CheckoutConflicts(ArrayList(), ArrayList(),ArrayList()))
+                                               invalid = CheckoutConflicts(ArrayList(), ArrayList(), ArrayList()))
         // When
         val synchronizedItems = response.toSynchronizedItems()
         // Then

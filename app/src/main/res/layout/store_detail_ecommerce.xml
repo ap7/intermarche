@@ -27,7 +27,7 @@
         <LinearLayout
             android:id="@+id/store_services"
             contentModels="@{eCommerceServices.accessModes}"
-            contentViewLayout="@{@layout/store_access_mode_cell}"
+            contentViewLayout="@{@layout/store_detail_access_mode_cell}"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@color/white"

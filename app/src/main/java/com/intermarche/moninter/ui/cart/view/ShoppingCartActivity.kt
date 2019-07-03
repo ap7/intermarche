@@ -27,12 +27,14 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isDoublePanierActivated
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.Listener
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
+import com.intermarche.moninter.ui.cart.v2.ShopCartActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartView.State.FILLED
 import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity
 import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity.Companion.DELETE_CLOSED_RAYON_RESULT_CODE
@@ -74,7 +76,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         private const val REPLACE_REQUEST_CODE = 170
         private const val COMPLETE_FORM_REQUEST_CODE = 15
         private const val COMPLETE_CONFLICT_DELETION_CODE = 140
-        fun createIntent(source: Context) = source.intentFor<ShoppingCartActivity>()
+        fun createIntent(source: Context) = if (isDoublePanierActivated()) source.intentFor<ShopCartActivity>() else source.intentFor<ShoppingCartActivity>()
     }
 
     @Inject lateinit var viewModel: ShoppingCartViewModel
@@ -195,25 +197,25 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         disposables += viewModel.observeShoppingCart()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ (shoppingCart, universes, eCommerceAvailable, benefits, animations) ->
-                               view.setData(shoppingCart,
-                                            universes,
-                                            eCommerceAvailable,
-                                            benefits,
-                                            animations,
-                                            PriceFormatter.format(locale, currency, viewModel.shoppingCart.totalPrice, round = true))
+                .subscribe ({ (shoppingCart, universes, eCommerceAvailable, benefits, animations) ->
+                    view.setData(shoppingCart,
+                                 universes,
+                                 eCommerceAvailable,
+                                 benefits,
+                                 animations,
+                                 PriceFormatter.format(locale, currency, viewModel.shoppingCart.totalPrice, round = true))
 
-                               if (shoppingCart.items.isEmpty())
-                                   tagManager.sendEmptyCartViewTag()
-                               else
-                                   tagManager.sendCartViewTag()
+                    if (shoppingCart.items.isEmpty())
+                        tagManager.sendEmptyCartViewTag()
+                    else
+                        tagManager.sendCartViewTag()
 
                     isEcommerceAvailable = eCommerceAvailable
 
-                }, {
-                               Timber.e(it)
-                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeShoppingCart()")
-                           })
+                },
+                            {
+                                Timber.e(it.toString())
+                            })
 
         viewModel.updateValorizationNeeds(true)
         refreshData()

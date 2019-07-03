@@ -4,4 +4,6 @@
     <string name="search_historic">Historique de recherche</string>
     <string name="search_with_scan">recherche avec scan</string>
     <string name="product_details_V3">Fiche produit V3</string>
+    <string name="feature_flipping_shopping_cart">Shopping Cart V2</string>
+    <string name="feature_double_panier">Double panier</string>
 </resources>

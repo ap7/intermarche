@@ -1,19 +1,19 @@
 package com.intermarche.moninter.ui.store
 
 import android.Manifest.permission
+import android.content.Context
+import android.content.pm.PackageManager
+import android.util.Base64
+import android.view.View
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
+import androidx.core.content.ContextCompat
+import androidx.databinding.ObservableBoolean
+import androidx.databinding.ObservableInt
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ViewModel
-import android.content.Context
-import android.content.pm.PackageManager
-import androidx.databinding.ObservableBoolean
-import androidx.databinding.ObservableInt
-import androidx.annotation.DrawableRes
-import androidx.annotation.StringRes
-import androidx.core.content.ContextCompat
-import android.util.Base64
-import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.fullStoreName
 import com.intermarche.moninter.domain.UserProfile
@@ -32,6 +32,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.ItmSchedulers.io
 import com.intermarche.moninter.ext.rx.ItmSchedulers.mainThread
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.DRIVE
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.LOYALTY
@@ -215,9 +216,12 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
                 compositeDisposables += storesManager.observeStoreStatus()
 
                         .subscribeOn(ItmSchedulers.computation())
-                        .subscribe { storeStatus ->
-                            driveStoreChanged((storeStatus as? StorePresent)?.store?.id)
-                        }
+                        .subscribe({ storeStatus ->
+                                       driveStoreChanged((storeStatus as? StorePresent)?.store?.id)
+                                   }, {
+                                       Timber.e(it)
+                                       CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeStoreStatus()")
+                                   })
             }
             LOYALTY -> {
                 canChoose.set(!isMyFidelityStore)

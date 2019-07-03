@@ -29,6 +29,7 @@ import com.intermarche.moninter.domain.product.hasUnitDiscount
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
@@ -216,7 +217,10 @@ class SubstituableProductViewModel(private val cartItem: ShoppingCart.Item,
                                    override val variable: Int = BR.model) : AutobindedViewModel {
 
     init {
-        substituteAllFeed.subscribe { isChecked.set(it) }
+        substituteAllFeed.subscribe({ isChecked.set(it) }, {
+            Timber.e(it)
+            CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.substituteAllFeed()")
+        })
     }
 
     private val product = cartItem.product

@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.View.VISIBLE
+import androidx.appcompat.widget.LinearLayoutCompat.SHOW_DIVIDER_NONE
 import androidx.appcompat.widget.Toolbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
@@ -34,6 +35,7 @@ import timber.log.Timber
 import javax.inject.Inject
 import androidx.appcompat.app.AlertDialog
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isProductDetailsV3
+import com.intermarche.moninter.ui.home.v2.HomeActivity
 import kotlinx.android.synthetic.main.product_details_activity.*
 import kotlinx.android.synthetic.main.state_marketplace_dialog.view.*
 
@@ -99,7 +101,6 @@ class ProductDetailsActivity : BaseActivity(
     override fun onCreate(savedInstanceState: Bundle?) {
         this.window.applyDefaultTransitions()
         super.onCreate(savedInstanceState)
-        supportPostponeEnterTransition()
         injector.appComponent().inject(this)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         if (intent.hasExtra(EXTRA_PRODUCTDETAILS)) {
@@ -110,7 +111,7 @@ class ProductDetailsActivity : BaseActivity(
 
         val openedFrom: OpenedFrom = intent.getSerializableExtra(OPENED_FROM) as OpenedFrom
 
-        viewModel = getViewModel { productDetailsViewModelFactory.supply(product, productDetails) }
+        viewModel = getViewModel { productDetailsViewModelFactory.supply(product, productDetails, tagManager) }
         if (isProductDetailsV3()) {
             bindingsV3.model = viewModel
 
@@ -130,6 +131,10 @@ class ProductDetailsActivity : BaseActivity(
             FROM_PROMOTION -> tagManager.sendProductDetailsFromProductsListInPromotion()
         }
 
+        toolbar?.setNavigationOnClickListener {
+            handleBack()
+        }
+
     }
 
     override fun onResume() {
@@ -144,8 +149,15 @@ class ProductDetailsActivity : BaseActivity(
     }
 
     override fun onSupportNavigateUp(): Boolean {
+        if (!isProductDetailsV3()) {
+            bindingsLegacy.infoContainer.showDividers = SHOW_DIVIDER_NONE
+        }
         finishAfterTransition()
         return true
+    }
+
+    override fun onBackPressed() {
+        handleBack()
     }
 
     /* ****************************************
@@ -202,6 +214,7 @@ class ProductDetailsActivity : BaseActivity(
      * ****************************************/
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
+        tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
     }
 }
 

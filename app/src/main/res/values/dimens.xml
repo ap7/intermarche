@@ -48,9 +48,9 @@
     <dimen name="benefit_text_left_width_prospectus">29dp</dimen>
 
     <!-- Home V2 -->
-    <dimen name="top_head_height">240dp</dimen>
-    <dimen name="top_head_background_height">220dp</dimen>
-    <dimen name="default_collapsed_padding">200dp</dimen>
+    <dimen name="top_head_height">200dp</dimen>
+    <dimen name="top_head_background_height">160dp</dimen>
+    <dimen name="default_collapsed_padding">220dp</dimen>
     <dimen name="default_expanded_padding">0dp</dimen>
     <dimen name="default_collapsed_image_size">55dp</dimen>
     <dimen name="default_expanded_image_size">120dp</dimen>

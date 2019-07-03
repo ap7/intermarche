@@ -36,7 +36,7 @@ class ProspectusApiTest {
         mockServer.setDispatcher { request -> dispatchSynchronize(request, "prospectus_list_response.json") }
         val observer = TestObserver<HomeProspectusResponseJson>()
         // When
-        api.getProspectuses(2).subscribe(observer)
+        api.getProspectuses("2").subscribe(observer)
         // Then
         observer.assertValueCount(1)
                 .assertValue { response ->

@@ -23,6 +23,7 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.utils.databinding.observe
@@ -158,7 +159,10 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
     init {
         compositeDisposable += hasData.observe()
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { listener?.onDataChanged(it) }
+                .subscribe({ listener?.onDataChanged(it) }, {
+                    Timber.e(it)
+                    CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.hasData.observe()")
+                })
     }
 
     override fun onCleared() {
@@ -225,9 +229,12 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
                 .subscribeOn(ItmSchedulers.computation())
                 .doOnError(Timber::w)
                 .onErrorComplete()
-                .subscribe { store ->
-                    storeSummary.set(LoyaltyStoreSummaryViewModel(store) { listener?.onGotoStoreSummary(store) })
-                }
+                .subscribe({ store ->
+                               storeSummary.set(LoyaltyStoreSummaryViewModel(store) { listener?.onGotoStoreSummary(store) })
+                           }, {
+                               Timber.e(it)
+                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.getLoyaltyStore()")
+                           })
     }
 
     private fun BalanceReset.toUIReset(): ResetViewModel = ResetViewModel(

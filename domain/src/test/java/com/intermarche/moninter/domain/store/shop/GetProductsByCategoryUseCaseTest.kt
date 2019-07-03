@@ -7,6 +7,7 @@ import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.Query.ShopCategory
 import com.intermarche.moninter.domain.store.Data.store
+import com.intermarche.moninter.domain.store.shop.Shop.ShopImg
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
@@ -146,7 +147,9 @@ class GetProductsByCategoryUseCaseTest {
                     title = "Toutes nos promotions",
                     categories = categories,
                     defaultCategoryProducts = listOf(data.puProduct),
-                    imageUrl = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/9725.png")
+                    imageUrl = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/9725.png",
+                    images = ShopImg("http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/9725.png",
+                                     "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/9725.png"))
 
     val productList = ProductList(1,
                                   1,

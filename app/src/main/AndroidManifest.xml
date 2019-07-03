@@ -15,7 +15,7 @@
     <application
         android:name=".app.MonInterApplication"
         android:allowBackup="true"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="${appIcon}"
         android:label="@string/app_name"
         android:networkSecurityConfig="@xml/network_security_config"
         android:supportsRtl="true"
@@ -335,6 +335,8 @@
                 <data android:path="/fidelite"/>
                 <data android:path="/moncompte"/>
                 <data android:path="/monmagasin"/>
+                <data android:path="/commandes"/>
+                <data android:pathPattern="/produits/.*"/>
                 <data android:pathPattern="/.*"/>
                 <data android:pathPattern="/recherche/.*"/>
                 <data android:pathPattern="/boutique/.*"/>

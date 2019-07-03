@@ -17,8 +17,10 @@ import com.intermarche.moninter.system.AppVersionManager
 import com.intermarche.moninter.system.createIntent
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.AT_DEBUGGER
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.utils.requiredArguments
+import com.intermarche.moninter.utils.goTo
 import io.reactivex.disposables.Disposable
 import timber.log.Timber
 import java.util.concurrent.TimeUnit.SECONDS
@@ -159,6 +161,15 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         }
         setCancelable(false)
     }.also { dialog = it }
+
+    fun handleBack() {
+        if (isTaskRoot) {
+            goTo(HomeActivity.createIntent(this))
+            finish()
+        } else {
+            finish()
+        }
+    }
 }
 
 

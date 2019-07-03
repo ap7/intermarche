@@ -14,6 +14,10 @@ import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.HOME_V2
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.ui.home.HomeActivityLegacy
+import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.shared.views.StoreInfoViewManager
 import com.intermarche.moninter.ui.shared.views.form.Field.EmailField
 import com.intermarche.moninter.ui.shared.views.form.Field.PasswordField
@@ -69,7 +73,7 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
     override lateinit var viewModel: SignUpViewModel
     @Inject
     lateinit var tagManager: TagManager
-    private var isFirstStartup = false
+    protected var isFirstStartup = false
 
     //================================================
     // Lifecycle
@@ -196,7 +200,12 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
 
     private fun goHomeAndFinish() {
         injector.releaseSignUpComponent()
-        finish()
+        if (isTaskRoot) {
+            goTo(if (LocalFeatureFlipping.isFeatureActivated(HOME_V2)) HomeActivity.createIntent(this) else HomeActivityLegacy.createIntent(this))
+            finish()
+        } else {
+            finish()
+        }
     }
 
     private fun handleError(t: Throwable) {

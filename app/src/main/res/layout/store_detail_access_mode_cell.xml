@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.store.StoreAccessModeViewModel"/>
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?android:attr/selectableItemBackground"
+        android:onClick="@{() -> model.onAccessModeClick() }"
+        android:paddingBottom="@dimen/value_8dp"
+        android:paddingTop="@dimen/value_8dp">
+
+        <ImageView
+            android:id="@+id/store_access_mode_cell_icon"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/value_16dp"
+            android:layout_marginStart="@dimen/value_16dp"
+            android:importantForAccessibility="no"
+            app:imageResource="@{model.accessModeDrawable}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            tools:src="@drawable/ic_drive"/>
+
+        <TextView
+            android:id="@+id/store_access_mode_cell_title"
+            style="@style/AppTheme.TextAppearance.Title.H4"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/value_16dp"
+            android:layout_marginStart="@dimen/value_16dp"
+            android:ellipsize="end"
+            android:text="@{model.getAccessModeLabel(context)}"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/store_access_mode_cell_icon"
+            tools:text="Drive Auto"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

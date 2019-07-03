@@ -9,9 +9,11 @@ import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.data.analytics.TagManager
+import com.intermarche.moninter.data.network.account.activation.EmailAlreadyActivatedException
 import com.intermarche.moninter.ui.BaseActivity
-import com.intermarche.moninter.ui.account.activation.Step.ErrorCase
+import com.intermarche.moninter.ui.account.activation.Step.AccountAlreadyActivatedErrorCase
 import com.intermarche.moninter.ui.account.activation.Step.FirstStep
+import com.intermarche.moninter.ui.account.activation.Step.OtherErrorCase
 import com.intermarche.moninter.ui.account.activation.Step.SecondStep
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.splash.view.SignInDialog
@@ -67,7 +69,18 @@ class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity)
             is SecondStep -> {
                 launchActivation()
             }
-            is ErrorCase -> {
+
+            is AccountAlreadyActivatedErrorCase -> {
+                image.setImageResource(R.drawable.img_mail_step_2)
+                header.setText(R.string.email_activation_header_account_already_activated)
+                body.text = getString(R.string.email_activation_body_already_activated)
+                with(principal_action) {
+                    setText(R.string.email_acitvation_siginup)
+                    setOnClickListener(connectAction)
+                }
+            }
+
+            is OtherErrorCase -> {
                 image.setImageResource(R.drawable.img_error_email)
                 setTitle(R.string.email_activation_activity_lablel_error)
                 header.text = getString(R.string.email_activation_error_header)
@@ -125,15 +138,6 @@ class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity)
         compositeDisposable.dispose()
     }
 
-    private fun handleBack() {
-        if (isTaskRoot) {
-            goTo(HomeActivity.createIntent(this))
-            finish()
-        } else {
-            finish()
-        }
-    }
-
     private val connectAction = OnClickListener {
         launchSignInFragment()
     }
@@ -157,7 +161,10 @@ class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity)
                             root.show(true)
                             progress.go(true)
                         }, {
-                            step = ErrorCase
+                            step = when (it) {
+                                is EmailAlreadyActivatedException -> AccountAlreadyActivatedErrorCase
+                                else -> OtherErrorCase
+                            }
                             progress.go(true)
                             root.show(true)
                         })
@@ -196,5 +203,6 @@ class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity)
 sealed class Step {
     object FirstStep : Step()
     object SecondStep : Step()
-    object ErrorCase : Step()
+    object AccountAlreadyActivatedErrorCase : Step()
+    object OtherErrorCase : Step()
 }

@@ -147,6 +147,7 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
 
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
+        tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
     }
 
     override fun showQuantityPicker(product: Product) {

@@ -124,6 +124,10 @@ class BarCodeViewModeSearch(val barcodeEmitter: PublishSubject<Barcode>, val get
                 .onErrorResumeNext(Observable.empty<Barcode>())
     }
 
+    fun onErrorRetry() {
+        barcodeEmitter.onNext(Barcode())
+    }
+
     fun getProductByEan(ean: String): Single<Optional<ProductDetails>> {
         return getProductDetailsInteractor.getProductById(ean)
                 .subscribeOn(ItmSchedulers.io())

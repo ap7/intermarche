@@ -1,40 +1,60 @@
-def exec(container, cmd) {
-    sh "docker exec -i ${container.id} sh -c \"$cmd\""
-}
-
-node {
-    properties([[$class: 'BuildDiscarderProperty', strategy: [$class: 'LogRotator', daysToKeepStr: '21', numToKeepStr: '30']]]);
-    def branchName = "${env.BRANCH_NAME}"
-    def projectName = "app-android-moninter"
-    def dockerRegistryUrl = 'registry-red.mousquetaires.com/'
-    def builderImageName = dockerRegistryUrl + "red/$projectName-builder"
-
-    stage("checkout") {
-        checkout scm
+pipeline {
+    agent none
+    parameters {
+        choice(name: 'type', choices: ['Auto', 'Sprint', 'Release'], description: 'Type of build')
+        string(defaultValue: "", description: 'The number of the sub version (Integer) => S1, S2, RC1, RC2, ...', name: 'subversion')
     }
-
-    docker.withTool('docker') {
-        withDockerServer([credentialsId: 'docker-server-credentials', uri: 'tcp://itm.docker:2376']) {
-            docker.withRegistry('https://' + dockerRegistryUrl, 'docker-stime-registry-credentials') {
-                docker.image(builderImageName).withRun('-i -w /source -v ${WORKSPACE}:/source -v /usr/local/share/configs/docker/ssl:/etc/docker -e DOCKER_TLS_VERIFY="1" -e DOCKER_CERT_PATH=/etc/docker --add-host itm.docker:172.17.0.1 -e DOCKER_HOST=tcp://itm.docker:2376 --entrypoint sh') { c ->
-                    stage('Build') {
-                        exec(c, "./gradlew clean jenkinsTest assembleBetaCrashlyticsLatest --info --stacktrace")
+    stages {
+        stage('Build') {
+            agent {
+                    docker {
+                        image 'registry-red.mousquetaires.com/red/app-android-moninter-builder'
+                        registryUrl 'https://registry-red.mousquetaires.com'
+                        registryCredentialsId 'docker-stime-registry-credentials'
+                        args '-u root'
                     }
-
-//                    if (branchName == "develop") {
-                        stage('Deploy') {
-                            exec(c, "./gradlew crashlyticsUploadDistributionBetaCrashlyticsLatest")
+            }
+            stages {
+                stage('Build Auto Develop') {
+                    when {
+                        allOf {
+                            branch 'develop'
+                            expression { params.type == 'Auto' }
                         }
-//                    }
+                    }
+                    steps {
+                        sh './gradlew clean testProdStoreV1AutoUnitTest assembleProdStoreV1Auto -P build_number=$BUILD_NUMBER crashlyticsUploadDistributionProdStoreV1Auto --info --stacktrace'
+                    }
+                }
+                stage('Build') {
+                    when {
+                        allOf {
+                            branch 'release/*'
+                            expression { params.type == 'Auto' }
+                        }
+                    }
+                    steps {
+                        sh './gradlew clean testProdStoreV1RcUnitTest assembleProdStoreV1Rc -P rc_number=$BUILD_NUMBER crashlyticsUploadDistributionProdStoreV1Rc --info --stacktrace'
+                    }
+                }
+                stage('Build') {
+                    when {
+                        allOf {
+                            branch 'develop'
+                            expression { params.type == 'Sprint' }
+                        }
+                    }
+                    steps {
+                        sh "./gradlew clean testProdStoreV1SprintTest assembleProdStoreV1Sprint -P sprint_number=${params.subversion} crashlyticsUploadDistributionProdStoreV1Sprint --info --stacktrace"
+                    }
+                }
+                stage('Build') {
+                    when { expression { params.type == 'Release' } }
+                    steps {
+                        sh './gradlew clean testProdStoreV1RcDebugUnitTest assembleProdStoreV1Rc -P rc_number=$BUILD_NUMBER crashlyticsUploadDistributionProdStoreV1Rc --info --stacktrace'
+                    }
                 }
             }
-        }
-    }
-
-
-    stage("Clean Workspace") {
-        dir("$WORKSPACE") {
-            deleteDir()
         }
     }
 }

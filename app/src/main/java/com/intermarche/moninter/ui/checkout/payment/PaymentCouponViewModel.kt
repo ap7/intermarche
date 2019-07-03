@@ -1,13 +1,13 @@
 package com.intermarche.moninter.ui.checkout.payment
 
-import androidx.lifecycle.ViewModel
-import androidx.databinding.ObservableBoolean
-import androidx.databinding.ObservableField
 import android.graphics.Typeface
 import android.text.Spannable
 import android.text.SpannableString
 import android.text.SpannableStringBuilder
 import android.text.style.StyleSpan
+import androidx.databinding.ObservableBoolean
+import androidx.databinding.ObservableField
+import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.coupon.ComputeAvailableCouponsAmountInteractor
@@ -15,10 +15,12 @@ import com.intermarche.moninter.domain.coupon.StoreCoupons
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.utils.databinding.observe
 import com.intermarche.moninter.utils.PriceFormatter
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.subjects.BehaviorSubject
+import timber.log.Timber
 import java.util.Locale
 
 class PaymentCouponViewModel(private val interactor: ComputeAvailableCouponsAmountInteractor,
@@ -115,9 +117,12 @@ class PaymentCouponViewModel(private val interactor: ComputeAvailableCouponsAmou
     init {
         compositeDisposable += isChecked.observe()
                 .distinctUntilChanged()
-                .subscribe { checked ->
-                    validatedAmount.onNext(if (checked) availableAmount else 0.0)
-                }
+                .subscribe({ checked ->
+                               validatedAmount.onNext(if (checked) availableAmount else 0.0)
+                           }, {
+                               Timber.e(it)
+                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.isChecked.observe()")
+                           })
     }
 
 

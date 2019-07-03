@@ -28,6 +28,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isDoublePanierActivated
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
@@ -126,9 +127,15 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         when (requestCode) {
+
+            COMPLETE_CONFLICT_DELETION_CODE ->
+                if (resultCode == Activity.RESULT_OK) {
+                    validateCart()
+                }
+
             AUTH_REQUEST_CODE ->
                 if (resultCode == Activity.RESULT_OK) {
-
+                    tagManager.sendSignInSuccess()
                     data!!.let {
                         val hasCartChanged = it.getBooleanExtra(CheckoutAuthenticationActivity.NEED_CART_CHANGED_NOTIFICATION, false)
                         val hasToChangeStore = it.getBooleanExtra(CheckoutAuthenticationActivity.NEED_STORE_CHANGED, false)
@@ -183,7 +190,9 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         disposables += viewModel.observeStore()
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribeOn(ItmSchedulers.io())
-                .subscribe { handleStoreStatus(it) }
+                .subscribe({ handleStoreStatus(it) }, {
+                    Timber.e(it)
+                })
 
         disposables += viewModel.observeShoppingCart()
                 .subscribeOn(ItmSchedulers.io())
@@ -346,6 +355,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
         tagManager.sendUsedQuantityPickerOnShoppingCart()
+        tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
         if (newQuantity == 0) {
             cancellableRemoveFromShoppingCart(product, oldQuantity)
         } else viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
@@ -383,9 +393,12 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         if (viewModel.isUserSignedIn) {
 
             disposables += viewModel.observeAccount()
-                    .subscribe { account ->
-                        if (account.isMinimal) showAccountCompletionDialog() else validateCart()
-                    }
+                    .subscribe({ account ->
+                                   if (account.isMinimal) showAccountCompletionDialog() else validateCart()
+                               }, {
+                                   Timber.e(it)
+                                   CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeAccount()")
+                               })
         } else {
             attemptLogin()
         }

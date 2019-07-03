@@ -12,6 +12,7 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
@@ -56,13 +57,16 @@ class AccountCouponsViewModel(private val couponsInteractor: GetUserCouponsInter
 
         compositeDisposable += userStoresManager
                 .observeStoreStatus()
-                .subscribe { storeStatus ->
-                    currentStoreStatus.set(storeStatus)
-                    (storeStatus as? StorePresent)?.let {
-                        val storeId = it.store.id
-                        items.forEach { viewModel -> viewModel.currentStoreId = storeId }
-                    }
-                }
+                .subscribe({ storeStatus ->
+                               currentStoreStatus.set(storeStatus)
+                               (storeStatus as? StorePresent)?.let {
+                                   val storeId = it.store.id
+                                   items.forEach { viewModel -> viewModel.currentStoreId = storeId }
+                               }
+                           }, {
+                               Timber.e(it)
+                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeStoreStatus()")
+                           })
 
         compositeDisposable += couponsInteractor.getAllCoupons()
                 .subscribeOn(ItmSchedulers.io())

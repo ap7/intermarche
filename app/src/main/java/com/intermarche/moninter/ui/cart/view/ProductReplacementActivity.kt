@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.asError
@@ -35,6 +36,7 @@ import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.subjects.BehaviorSubject
 import kotlinx.android.synthetic.main.product_replacement_activity.*
+import timber.log.Timber
 import javax.inject.Inject
 
 class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_activity), ProductListViewManager.Callbacks, QuantityPickerDialog.OnDialogInteractionListener {
@@ -102,21 +104,24 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
         super.onResume()
         disposables += viewModel.productList
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { state ->
-                    filterData.onNext(state.map { products -> Pair(products.filters, products.totalProductCount) })
-                    when {
-                        state.success -> state.asSuccess().data.let { productList ->
-                            val selectedFilters = productList.filters.toSelectedFilters()
-                            tagSelectedFilters(selectedFilters)
-                            productListViewManager.setData(totalItemCount = productList.totalProductCount,
-                                                           filterCount = productList.filters.size,
-                                                           selectedFilters = selectedFilters,
-                                                           items = productList.products,
-                                                           lastPageIndex = productList.lastPageIndex)
-                        }
-                        state.error -> state.asError().throwable.let { error -> productListViewManager.onError(getString(error.toCommonErrorStringRes())) }
-                    }
-                }
+                .subscribe({ state ->
+                               filterData.onNext(state.map { products -> Pair(products.filters, products.totalProductCount) })
+                               when {
+                                   state.success -> state.asSuccess().data.let { productList ->
+                                       val selectedFilters = productList.filters.toSelectedFilters()
+                                       tagSelectedFilters(selectedFilters)
+                                       productListViewManager.setData(totalItemCount = productList.totalProductCount,
+                                                                      filterCount = productList.filters.size,
+                                                                      selectedFilters = selectedFilters,
+                                                                      items = productList.products,
+                                                                      lastPageIndex = productList.lastPageIndex)
+                                   }
+                                   state.error -> state.asError().throwable.let { error -> productListViewManager.onError(getString(error.toCommonErrorStringRes())) }
+                               }
+                           }, {
+                               Timber.e(it)
+                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.viewModel.productList()")
+                           })
         viewModel.setCategory(replacedProduct.familyId)
     }
 
@@ -134,6 +139,7 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
 
     override fun onShoppingCartClick(model: ProductCellLayout.Model) {
         QuantityPickerDialog.show(this, model.product, model.quantity)
+        tagManager.sendAdjustAddToCartEvent()
     }
 
     override fun onShoppingCartQuantityClick(model: ProductCellLayout.Model) {
@@ -148,11 +154,12 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
          * *********************************************/
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
-        viewModel.updateItemQuantity(replacedProduct, 0, oldQuantity)
+        viewModel.updateItemQuantity(replacedProduct, 0, replacedProduct.quantityIncrement)
         setResult(Activity.RESULT_OK, Intent().apply {
             putExtra(ARG_NEW_PRODUCT, product)
         })
         tagManager.sendProductReplaced()
+        tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
         finish()
     }
 

@@ -157,6 +157,7 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
                                               shelfName = shelf.name,
                                               universeName = universe.name
         )
+        tagManager.sendAdjustAddToCartEvent()
     }
 
     override fun onShoppingCartQuantityClick(model: ProductCellLayout.Model) {

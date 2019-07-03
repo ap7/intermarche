@@ -30,12 +30,12 @@ class LoyaltyLinkingActivityTest {
 
     @Test
     fun should_map_canceled_exception() {
-        Truth.assertThat(LoyaltyException(LoyaltyException.Type.CANCELED).toMessage(context)).isEqualTo("Votre carte de Fidélité est résiliée. Pour plus d'informations, rendez-vous à l'accueil de votre magasin.")
+        Truth.assertThat(LoyaltyException(LoyaltyException.Type.CANCELED).toMessage(context)).isEqualTo("Votre carte de fidélité est résiliée. Pour plus d'informations, rendez-vous à l'accueil de votre magasin.")
     }
 
     @Test
     fun should_map_bad_card_number_exception() {
-        Truth.assertThat(LoyaltyException(LoyaltyException.Type.UNKNOWN_CARD).toMessage(context)).isEqualTo("Veuillez saisir les 19 chiffres de votre carte de Fidélité, associée à un compte particulier, créée en ligne ou dans un magasin Intermarché en France.")
+        Truth.assertThat(LoyaltyException(LoyaltyException.Type.UNKNOWN_CARD).toMessage(context)).isEqualTo("Veuillez saisir les 19 chiffres de votre carte de fidélité, associée à un compte particulier, créée en ligne ou dans un magasin Intermarché en France.")
     }
 
     @Test

@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.product.details
 
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.app.TestApplication
+import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
@@ -47,6 +48,8 @@ class ProductDetailsViewModelTest {
     private lateinit var productDetailsInteractor: GetProductDetailsInteractor
     @Mock
     private lateinit var storesManager: UserStoresManager
+    @Mock
+    private lateinit var tagManager: TagManager
 
     private val product = Data.Domain().product
     private val productDetails = Data.Domain().productDetails
@@ -61,7 +64,7 @@ class ProductDetailsViewModelTest {
         given(productDetailsInteractor.get(any())).willReturn(Single.error(RuntimeException("test error")))
     }
 
-    fun viewModel() = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), null)
+    fun viewModel() = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), null,tagManager)
 
 
     /* ****************************************
@@ -196,7 +199,7 @@ class ProductDetailsViewModelTest {
         val collector = Product.Collector("label", "url", 2)
 
         val product = product.copy(collector = collector)
-        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails)
+        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails,tagManager)
         //Then
         assertThat(viewModel.importantPictoViewModel).isNotNull()
     }
@@ -206,7 +209,7 @@ class ProductDetailsViewModelTest {
         //given
         LocalFeatureFlipping.init(application = RuntimeEnvironment.application)
         val product = product.copy(collector = null)
-        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails)
+        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails,tagManager)
         //Then
         assertThat(viewModel.importantPictoViewModel).isNull()
     }

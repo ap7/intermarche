@@ -25,6 +25,7 @@ import com.intermarche.moninter.domain.checkout.CBPaymentStatus.TIMEOUT
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.databinding.bind
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.AlertDialogHelper
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
@@ -226,7 +227,10 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
                 .subscribeOn(ItmSchedulers.computation())
                 .observeOn(ItmSchedulers.mainThread())
                 .doOnError(Timber::e)
-                .subscribe { goTo(OrderRecapActivity.createIntent(this)) }
+                .subscribe({ goTo(OrderRecapActivity.createIntent(this)) }, {
+                    Timber.e(it)
+                    CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.orderWasPaid()")
+                })
 
     }
 

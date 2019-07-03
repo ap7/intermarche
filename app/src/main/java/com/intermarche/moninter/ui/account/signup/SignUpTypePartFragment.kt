@@ -79,7 +79,7 @@ class SignUpTypePartFragment : BasePlacesFragment(), Listener, OnConnectionFaile
 
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        binding = DataBindingUtil.inflate(inflater, R.layout.full_form_layout, container, true)
+        binding = DataBindingUtil.inflate(inflater, R.layout.full_form_layout, container, false)
         binding.model = viewModel
         tagManager.sendSecondViewCreateAccountParticular()
         return binding.root

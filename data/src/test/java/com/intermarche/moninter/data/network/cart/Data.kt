@@ -54,10 +54,8 @@ class Data {
                     acceptsSubstitution = null,
                     totalPrice = 349.55,
                     animations = emptyList(),
-                    metaData = null
-
-
-            )
+                    metaData = null,
+                    detailPaniers = null)
         }
 
         val responseCartItem1 by lazy {

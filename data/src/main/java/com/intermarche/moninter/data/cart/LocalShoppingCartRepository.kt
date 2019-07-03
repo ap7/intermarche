@@ -255,7 +255,8 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
             is FilledSynchronizedItems -> tuple(synchronizedItems.items.map { it.toSnapshotEvent(synchronizedItems.lastSynchronizedDateTime) },
                                                 synchronizedItems.lastSynchronizedDateTime,
                                                 synchronizedItems.acceptsSubstitution,
-                                                synchronizedItems.amount)
+                                                synchronizedItems.amount
+                                                )
         }
 
         compositeDisposable += dao

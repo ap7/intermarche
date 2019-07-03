@@ -814,6 +814,12 @@
     <string name="shopping_cart_validation_warning_dialog_msg">Le minimum de commande pour ce point de vente est de %s</string>
 
     <string name="shopping_cart_item_zero_count">0 produit</string>
+    <string name="shopping_cart_intermarche_title">Mon Panier Intermarché</string>
+    <string name="shopping_cart_partenair_title">Mon panier Partenaires</string>
+
+    <string name="shopping_cart_intermarche_title_view">Panier Intermarché</string>
+    <string name="shopping_cart_partenair_title_view">panier Partenaires</string>
+    <string name="shopping_cart_partenair_access_mode_label">Mode de courses : \n</string>
 
     <plurals name="shopping_cart_item_count">
         <item quantity="one">%d produit</item>
@@ -836,6 +842,10 @@
     <string name="shopping_cart_loyalty_dialog_cancel">@string/cancel</string>
 
     <string name="shopping_cart_error_field_required">Ce champ est obligatoire</string>
+    <string name="shopping_cart_number_product">nombre des produits</string>
+
+
+    <string name="label_choose_shooping_cart">Pour terminer votre commande, sélectionnez l\'un de vos paniers et choisissez votre créneaux ainsi que votre mode de retrait.</string>
 
 
     <string name="substitution_all_title">Produits remplaçables (%d)</string>
@@ -1380,8 +1390,10 @@ Etat du produit : <b>%s</b>
     <string name="orders_list_intermarcher">Intermarché</string>
     <string name="orders_list_marketPlace">Partenaires</string>
 
-    <string name="subtitle_order_list_marketplace">Retrouver l’ensemble de vos commandes marketplace sur notre plateforme dédiée</string>
+    <string name="subtitle_order_list_marketplace">Retrouver l\'ensemble de vos commandes marketplace sur notre plateforme dédiée</string>
     <string name="title_orders_list_marketplace">Vos commandes partenaires</string>
     <string name="start_shopping">Je commence mes courses</string>
     <string name="goto_partners_orders_cta">Voir mes commandes partenaires</string>
+    <string name="label_produits">%s Produits</string>
+    <string name="label_economits">%s € d\'économies</string>
 </resources>

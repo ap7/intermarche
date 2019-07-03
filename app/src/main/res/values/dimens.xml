@@ -80,4 +80,6 @@
     <dimen name="home_shop_animation_image_width">78dp</dimen>
     <dimen name="home_shop_animation_vertical_width">288dp</dimen>
     <dimen name="home_shop_animation_vertical_height">90dp</dimen>
+    <dimen name="value_20">20dp</dimen>
+    <dimen name="value_62">62dp</dimen>
 </resources>

@@ -546,14 +546,16 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideProductDetailsViewModelFactory(storesManager: UserStoresManager, shoppingCart: ShoppingCart, productDetailsInteractor: GetProductDetailsInteractor,androidResources: AndroidResources): ProductDetailsViewModelFactory {
-        return ProductDetailsViewModelFactory(storesManager, shoppingCart,androidResources, productDetailsInteractor)
+    fun provideProductDetailsViewModelFactory(storesManager: UserStoresManager, shoppingCart: ShoppingCart, productDetailsInteractor: GetProductDetailsInteractor, androidResources: AndroidResources): ProductDetailsViewModelFactory {
+        return ProductDetailsViewModelFactory(storesManager, shoppingCart, androidResources, productDetailsInteractor)
     }
 
     @Provides
     @Singleton
-    fun provideChooseBetweenStoresDialogViewModelFactory(saveDriveStoreInteractor: SaveUserDriveStoreInteractor): ChooseBetweenStoresDialogViewModelFactory {
-        return ChooseBetweenStoresDialogViewModelFactory(saveDriveStoreInteractor)
+    fun provideChooseBetweenStoresDialogViewModelFactory(saveDriveStoreInteractor: SaveUserDriveStoreInteractor,
+                                                         userProfile: UserProfile,
+                                                         usualProductsRepository: ProductSearchRepository): ChooseBetweenStoresDialogViewModelFactory {
+        return ChooseBetweenStoresDialogViewModelFactory(saveDriveStoreInteractor, userProfile, usualProductsRepository)
     }
 
     @Provides
@@ -642,33 +644,33 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideHomeViewModel(shoppingCart: ShoppingCart,
-                                userProfile: UserProfile,
-                                storesManager: UserStoresManager,
-                                prospectusRepository: ProspectusRepository,
-                                shopAnimations: ShopAnimationsRepository,
-                                ordersPlacedRepository: OrdersPlacedRepository,
-                                loyaltyRepository: LoyaltyRepository,
-                                storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
-                                getHomeGalleriesInteractor: GetHomeGalleriesInteractor,
-                                getUserVouchersInteractor: GetUserVouchersInteractor,
-                                userSession: UserSession,
-                                syncAccountInteractor: SyncAccountInteractor,
-                                androidResources: AndroidResources,
-                                userLocalStoreRepo: UserLocalStoreRepository): HomeViewModel {
+                             userProfile: UserProfile,
+                             storesManager: UserStoresManager,
+                             prospectusRepository: ProspectusRepository,
+                             shopAnimations: ShopAnimationsRepository,
+                             ordersPlacedRepository: OrdersPlacedRepository,
+                             loyaltyRepository: LoyaltyRepository,
+                             storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
+                             getHomeGalleriesInteractor: GetHomeGalleriesInteractor,
+                             getUserVouchersInteractor: GetUserVouchersInteractor,
+                             userSession: UserSession,
+                             syncAccountInteractor: SyncAccountInteractor,
+                             androidResources: AndroidResources,
+                             userLocalStoreRepo: UserLocalStoreRepository): HomeViewModel {
         return HomeViewModel(shoppingCart = shoppingCart,
-                                                                 userProfile = userProfile,
-                                                                 storesManager = storesManager,
-                                                                 prospectusRepository = prospectusRepository,
-                                                                 shopAnimationsRepository = shopAnimations,
-                                                                 orderPlacedRepository = ordersPlacedRepository,
-                                                                 loyaltyRepository = loyaltyRepository,
-                                                                 storeNextTimeSlotInteractor = storeNextTimeSlotInteractor,
-                                                                 getHomeGalleriesInteractor = getHomeGalleriesInteractor,
-                                                                 userSession = userSession,
-                                                                 getUserVoucherInteractor = getUserVouchersInteractor,
-                                                                 syncAccountInteractor = syncAccountInteractor,
-                                                                 androidResources = androidResources,
-                                                                 userLocalStoreRepository = userLocalStoreRepo)
+                             userProfile = userProfile,
+                             storesManager = storesManager,
+                             prospectusRepository = prospectusRepository,
+                             shopAnimationsRepository = shopAnimations,
+                             orderPlacedRepository = ordersPlacedRepository,
+                             loyaltyRepository = loyaltyRepository,
+                             storeNextTimeSlotInteractor = storeNextTimeSlotInteractor,
+                             getHomeGalleriesInteractor = getHomeGalleriesInteractor,
+                             userSession = userSession,
+                             getUserVoucherInteractor = getUserVouchersInteractor,
+                             syncAccountInteractor = syncAccountInteractor,
+                             androidResources = androidResources,
+                             userLocalStoreRepository = userLocalStoreRepo)
     }
 
 

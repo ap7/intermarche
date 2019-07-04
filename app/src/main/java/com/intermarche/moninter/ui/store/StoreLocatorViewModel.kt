@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.store
 import com.intermarche.moninter.core.decorateStoreNameWithBold
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
+import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.LatLonBounds
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
@@ -14,6 +15,7 @@ import com.intermarche.moninter.domain.store.StoresFromSearchOrFavoritesInteract
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.LocationSource
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.PlacesViewModel
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.DRIVE
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.LOYALTY
@@ -25,6 +27,8 @@ import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.functions.BiFunction
 import io.reactivex.rxkotlin.Observables
+import timber.log.Timber
+import java.lang.IllegalStateException
 import java.util.Locale
 
 class StoreLocatorViewModel(locationSource: LocationSource,
@@ -37,6 +41,7 @@ class StoreLocatorViewModel(locationSource: LocationSource,
                             private val saveUserDriveStoreInteractor: SaveUserDriveStoreInteractor,
                             private val saveUserLoyaltyStoreInteractor: SaveUserLoyaltyStoreInteractor,
                             private val syncAccountInteractor: SyncAccountInteractor,
+                            private val usualProductsRepository: ProductSearchRepository,
                             private val userStoreType: StoreType) : PlacesViewModel(placeSearch, locationSource) {
 
 
@@ -105,7 +110,23 @@ class StoreLocatorViewModel(locationSource: LocationSource,
 
     fun saveStore(store: Store, storeType: StoreType): Completable {
         return when (storeType) {
-            DRIVE -> saveUserDriveStoreInteractor.execute(store)
+            DRIVE -> {
+
+                saveUserDriveStoreInteractor.execute(store) {
+                    storesManager.getStoreSafe()
+                            .toObservable()
+                            .flatMap {
+                                return@flatMap usualProductsRepository.invalidateCacheUsualProducts(accountId = userProfile.getAuthProfile()?.accountId
+                                        ?: "", store = it)
+                            }
+                            .subscribe({
+                                           Timber.e("Entry deleted")
+                                       }, {
+                                           Timber.e(it.toString())
+                                           CrashlyticsExceptionReporter.reportNotFatalException(it, "${StoreLocatorViewModel::class.java.simpleName}saveStore")
+                                       })
+                }
+            }
             LOYALTY -> saveUserLoyaltyStoreInteractor.execute(store)
         }
     }

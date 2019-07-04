@@ -25,6 +25,7 @@ import com.intermarche.moninter.domain.coupon.StoreCoupons
 import com.intermarche.moninter.domain.discount.BenefitCode
 import com.intermarche.moninter.domain.discount.PaymentBenefit
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
+import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.shopAnimations.GetOrderRecapAnimationsInteractor
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationActionType.URL
@@ -42,6 +43,7 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.cart.BaseShoppingCartViewModel
 import com.intermarche.moninter.ui.checkout.payment.PaymentDetailsViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
@@ -73,6 +75,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                         val storesManager: UserStoresManager,
                         private val androidResources: AndroidResources,
                         country: Account.Country,
+                        private val usualProductsRepository: ProductSearchRepository,
                         deliveryMethodsRepository: DeliveryMethodsRepository) : BaseShoppingCartViewModel(shoppingCart, deliveryMethodsRepository = deliveryMethodsRepository, locale = Locale.FRANCE, userStoresManager = storesManager) {
 
     val form = CheckoutFormModel(orderPhoneNumber = userProfile.getAccount()!!.cellPhone,
@@ -370,6 +373,25 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
         val diffInHours = (now - startTime) / (60 * 60 * 1000)
         return diffInHours >= 1
     }
+
+    fun inValidateCacheAfterOrder() {
+        userProfile.getAuthProfile()?.accountId?.let {
+            storesManager.getStoreSafe()
+                    .toObservable()
+                    .flatMap { store ->
+                        return@flatMap usualProductsRepository.invalidateCacheUsualProducts(accountId = it, store = store)
+                    }
+                    .subscribe({
+                                   Timber.e("Entry removed")
+                               },
+                               {
+                                   CrashlyticsExceptionReporter.reportNotFatalException(it, "${CheckoutViewModel::class.java.simpleName}inValidateCacheAfterOrder")
+                                   Timber.e(it.toString())
+                               })
+
+        }
+    }
+
 
     fun removeStartTime() {
         userProfile.removeTimeStartTunnel()

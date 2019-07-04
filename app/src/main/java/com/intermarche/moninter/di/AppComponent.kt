@@ -157,7 +157,6 @@ interface AppComponent {
     fun inject(fragment: ProspectusFiltersFragment)
     fun inject(fragment: ProspectusSubFiltersFragment)
     fun inject(activity: CheckoutConflictActivity)
-
     fun inject(activity: GalleriesActivity)
     fun inject(activity: CartItemCommentActivity)
     fun inject(activity: EmailActivationActivity)

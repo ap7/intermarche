@@ -169,13 +169,17 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
             storeListHeaderLayout = this.storeHeaderTop
             onStoreClickListener = object : OnStoreClickListener {
                 override fun onStoreChosen(store: Store) {
-                    loadingDialog().show()
+                    val loadingDialog = loadingDialog()
+                    loadingDialog?.show()
                     compositeDisposable += viewModel.saveStore(store, storeType)
                             .subscribeOn(ItmSchedulers.io())
                             .observeOn(ItmSchedulers.mainThread())
-                            .subscribe({ onSuccess(store) },
+                            .subscribe({
+                                           loadingDialog?.dismiss()
+                                           onSuccess(store)
+                                       },
                                        {
-                                           loadingDialog().dismiss()
+                                           loadingDialog?.dismiss()
                                            manageSaveStoreError(store, it)
                                        })
 

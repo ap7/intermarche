@@ -8,6 +8,7 @@ import com.google.android.material.snackbar.Snackbar.LENGTH_LONG
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.network.BadRequestException
 import com.intermarche.moninter.domain.product.details.ProductDetails
+import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.BarCodeViewModeSearch
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
@@ -29,6 +30,7 @@ import javax.inject.Inject
 class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity() {
     @Inject override lateinit var barCodeviewModel: BarCodeViewModeSearch
     val disposables: CompositeDisposable = CompositeDisposable()
+    var snackbarError: Snackbar? = null
 
     companion object {
         const val RESULT_PRODUCT_NOT_FOUND = 4
@@ -87,22 +89,23 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity() {
                                        if (throwable is BadRequestException) {
                                            gotoEmptyState(it.first)
                                        } else {
-                                           Snackbar.make(rootView, throwable.toCommonErrorStringRes(), LENGTH_LONG).apply {
-                                               addCallback(object : Callback() {
-                                                   override fun onDismissed(transientBottomBar: Snackbar?, event: Int) {
-                                                       super.onDismissed(transientBottomBar, event)
-                                                       barCodeviewModel.onErrorRetry()
+                                           if (snackbarError == null) {
+                                               snackbarError = Snackbar.make(rootView, throwable.toCommonErrorStringRes(), LENGTH_LONG).apply {
+                                                   addCallback(object : Callback() {
+                                                       override fun onDismissed(transientBottomBar: Snackbar?, event: Int) {
+                                                           super.onDismissed(transientBottomBar, event)
+                                                           snackbarError = null
+                                                           onErrorRetry()
+                                                       }
+                                                   })
+                                                   setAction(R.string.retry) {
+                                                       this.dismiss()
                                                    }
-                                               })
-                                               setAction(R.string.retry) {
-                                                   this.dismiss()
-
+                                                   setActionTextColor(getColorCompat(SnackbarType.ERROR.actionColorResId))
+                                                   show()
                                                }
-                                               setActionTextColor(getColorCompat(SnackbarType.NORMAL.actionColorResId))
-                                               show()
 
                                            }
-
                                        }
                                    }
                                }
@@ -114,11 +117,20 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity() {
                            })
 
     }
-    
+
 
     override val actionDetector: () -> Unit = {
-        getProductDetailsFromBarCode()
+        compositeDisposable += getProductDetailsFromBarCode()
+    }
 
+    fun onErrorRetry() {
+        compositeDisposable.clear()
+        compositeDisposable += getProductDetailsFromBarCode()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        compositeDisposable.clear()
     }
 
     fun gotoEmptyState(barCodeText: String) {

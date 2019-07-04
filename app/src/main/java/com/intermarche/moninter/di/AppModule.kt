@@ -116,6 +116,7 @@ import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressViewMo
 import com.intermarche.moninter.ui.favourite.UsualProductsViewModelFactory
 import com.intermarche.moninter.ui.galleries.GalleriesViewModel.GalleriesViewModelFactory
 import com.intermarche.moninter.ui.home.HomeViewModel
+import com.intermarche.moninter.ui.home.v2.HomeCustomisationViewModelFactory
 import com.intermarche.moninter.ui.onboarding.OnboardingViewModel
 import com.intermarche.moninter.ui.order.OrderDetailViewModel
 import com.intermarche.moninter.ui.product.details.ProductDetailsViewModelFactory
@@ -673,5 +674,9 @@ class AppModule(private val application: Application) {
                              userLocalStoreRepository = userLocalStoreRepo)
     }
 
+    @Provides
+    fun provideHomeCustomisationViewModelFactory(localPreferences: LocalPreferences): HomeCustomisationViewModelFactory {
+        return HomeCustomisationViewModelFactory(localPreferences)
+    }
 
 }

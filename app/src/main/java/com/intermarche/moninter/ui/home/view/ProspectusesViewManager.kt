@@ -87,6 +87,15 @@ class ProspectusesViewManager(private val view: View,
             isFocusable = false
         }
     }
+
+    fun hideProspectuses(hide: Boolean) {
+        if (hide) {
+            view.go(true)
+        } else {
+            view.show(true)
+        }
+
+    }
 }
 
 private class ProspectusViewManager(val view: View,

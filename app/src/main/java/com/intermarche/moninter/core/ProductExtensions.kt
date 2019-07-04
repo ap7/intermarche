@@ -57,6 +57,17 @@ fun decoratePrice(price: Double, locale: Locale, currency: Currency=defaultCurre
     }
 }
 
+fun decorateTotalCartPrice(price: Double?, locale: Locale, currency: Currency = com.intermarche.moninter.core.currency): Spannable? {
+    return price?.let {
+        PriceFormatter.format(locale, currency, it).let {
+            val floatIndex = it.indexOf(DecimalFormatSymbols(locale).decimalSeparator)
+            SpannableStringBuilder(it).apply {
+                setSpan(RelativeSizeSpan(1.55f), 0, if (floatIndex != -1) floatIndex else 0, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
+            }
+        }
+    }
+}
+
 fun Product.toPricePerUnitLabel(locale: Locale): String {
     return "${PriceFormatter.format(locale, pricePerUnit)} $priceUnitLabel"
 }

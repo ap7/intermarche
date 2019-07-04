@@ -33,6 +33,8 @@ class ShoppingCartView(private val filledView: FilledCartView,
                             uiBenefit: UiCartBenefits?,
                             animations: ShoppingCartAnimationsViewModel?,
                             totalPrice : String) {
+        emptyView.hide()
+        noEcommerceView.hide()
 
         if (!eCommerceAvailable) changeState(NO_ECOMMERCE)
         else if (shoppingCart.items.isEmpty()) changeState(EMPTY)

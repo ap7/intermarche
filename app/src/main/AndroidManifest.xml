@@ -21,6 +21,9 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         tools:replace="android:label">
+        <activity android:name=".ui.home.v2.HomeCustomisationActivity"
+            android:label="@string/customisation_home_title">
+        </activity>
         <activity
             android:name=".ui.account.ordersListMarketPlace.AccountOrdersListWithMarketPlaceActivity"
             android:label="@string/account_orders"
@@ -167,6 +170,11 @@
             android:label="@string/signup_pro_title"/>
         <activity
             android:name=".ui.cart.view.ShoppingCartActivity"
+            android:label="@string/shopping_cart_title"
+            android:launchMode="singleTask"
+            android:theme="@style/AppTheme.Modal"/>
+        <activity
+            android:name=".ui.cart.v2.ShopCartActivity"
             android:label="@string/shopping_cart_title"
             android:launchMode="singleTask"
             android:theme="@style/AppTheme.Modal"/>

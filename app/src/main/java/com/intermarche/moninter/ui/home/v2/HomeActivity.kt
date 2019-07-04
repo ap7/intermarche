@@ -10,7 +10,15 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.R.id
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
+import com.intermarche.moninter.domain.home.HomeCustomisation
+import com.intermarche.moninter.domain.home.KeyHomeItems.COMMANDES
+import com.intermarche.moninter.domain.home.KeyHomeItems.GALLERIES
+import com.intermarche.moninter.domain.home.KeyHomeItems.LOYALTY
+import com.intermarche.moninter.domain.home.KeyHomeItems.PROSPECTUS
+import com.intermarche.moninter.domain.home.KeyHomeItems.RAYONS
+import com.intermarche.moninter.domain.home.KeyHomeItems.SHOPANIMATION
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
+import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.HIDE
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NOT_CONNECTED
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.OK
 import com.intermarche.moninter.domain.product.category.ProductCategory
@@ -24,6 +32,7 @@ import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.HOME_V2
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.SEARCH_WITH_SCAN
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isCustomisationHomeEnabled
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
 import com.intermarche.moninter.ui.NavigableActivity
@@ -62,6 +71,7 @@ import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.empty
+import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.hide
@@ -115,8 +125,15 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     @Inject lateinit var productUniversesViewModel: ProductUniversesViewModel
     @Inject lateinit var exceptionReporter: ExceptionReporter
     @Inject lateinit var syncAccountInteractor: SyncAccountInteractor
-
+    @Inject lateinit var homeCustomisationViewModelFactory: HomeCustomisationViewModelFactory
+    private lateinit var homeCustomisationViewModel: HomeCustomisationViewModel
     private val binding by bind<com.intermarche.moninter.databinding.HomeActivityBinding>(R.id.cl_root_content)
+    private var isProspectusEnabled = true
+    private var isRayonsEnabled = true
+    private var isGalleryEnabled = true
+    private var is50AnsEnabled = true
+    private var isPendingOrderEnabled = true
+    private var isLoyaltyEnabled = true
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -146,7 +163,23 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
             }
 
         }
+        if (isCustomisationHomeEnabled()) {
+            btnConfigureHome.setOnClickListener {
+                goTo(Intent(this, HomeCustomisationActivity::class.java))
+            }
+        } else {
+            btnConfigureHome.go()
+        }
         handelFeatureFlippingScan()
+        homeCustomisationViewModel = getViewModel { homeCustomisationViewModelFactory.supply() }
+
+        val homeGalleries = viewModel.homeGalleries
+        if (homeGalleries is HomeGalleryViewModelV2) {
+            binding.homeGalleriesViewModel = homeGalleries.apply {
+                listener = this@HomeActivity
+            }
+        }
+
     }
 
     override fun onNewIntent(intent: Intent?) {
@@ -232,38 +265,122 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                         else -> handleStoreStatus(storeStatus)
                     }
                 }
+        if (isCustomisationHomeEnabled()) {
+            homeCustomisationViewModel.getHomeCustomisationPreferences()
+            var index = 1
+            HomeCustomisation.items.forEach {
+                when (it.keyLocal) {
+                    PROSPECTUS -> {
+                        isProspectusEnabled = it.isEnabled
+                        rearrangeItemView(R.id.home_prospectuses, index)
 
-        disposables += viewModel.observeProspectuses()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ state ->
-                               when {
-                                   state.success -> prospectusesViewManager.bindProspectuses(state.asSuccess().data)
-                                   state.loading -> prospectusesViewManager.onLoading()
-                                   state.error -> prospectusesViewManager.onError()
-                               }
-                           },
-                           { error ->
-                               prospectusesViewManager.onError()
-                               exceptionReporter.reportException(error)
-                           })
+                    }
+                    RAYONS -> {
+                        isRayonsEnabled = it.isEnabled
+                        rearrangeItemView(R.id.products_categories, index)
+                    }
+                    GALLERIES -> {
+                        isGalleryEnabled = it.isEnabled
+                        rearrangeItemView(R.id.home_galleries, index)
+                    }
+                    SHOPANIMATION -> {
+                        is50AnsEnabled = it.isEnabled
+                        rearrangeItemView(R.id.shop_animations, index)
 
+                    }
+                    COMMANDES -> {
+                        isPendingOrderEnabled = it.isEnabled
+                        rearrangeItemView(R.id.home_pending_order, index)
 
-        val pendingOrdersMaybe = viewModel.observePendingOrders()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .onErrorReturn {
-                    Timber.e(it)
-                    empty()
+                    }
+                    LOYALTY -> {
+                        isLoyaltyEnabled = it.isEnabled
+                        rearrangeItemView(R.id.home_loyalty_container, index)
+
+                    }
+
                 }
+                index += 1
+            }
+        }
+        if (isProspectusEnabled) {
+            disposables += viewModel.observeProspectuses()
+                    .subscribeOn(ItmSchedulers.io())
+                    .observeOn(ItmSchedulers.mainThread())
+                    .subscribe({ state ->
+                                   when {
+                                       state.success -> prospectusesViewManager.bindProspectuses(state.asSuccess().data)
+                                       state.loading -> prospectusesViewManager.onLoading()
+                                       state.error -> prospectusesViewManager.onError()
+                                   }
+                               },
+                               { error ->
+                                   prospectusesViewManager.onError()
+                                   exceptionReporter.reportException(error)
+                               })
+            prospectusesViewManager.hideProspectuses(false)
+        } else {
+            prospectusesViewManager.hideProspectuses(true)
+        }
 
-        val loyaltyMaybe = viewModel.observeLoyalty()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .onErrorReturn {
-                    Timber.e(it)
-                    LoyaltyState(null, NOT_CONNECTED)
-                }
+        if (isRayonsEnabled) {
+            if (binding.productUniversesViewModel == null) {
+                binding.productUniversesViewModel = productUniversesViewModel
+            }
+            productUniversesViewModel.setHomeUniverse()
+        } else {
+            binding.productUniversesViewModel = null
+        }
+
+        if (isGalleryEnabled) {
+            viewModel.hideGalleries(false)
+
+        } else {
+            viewModel.hideGalleries(true)
+        }
+
+        if (is50AnsEnabled) {
+            disposables += viewModel.observeHomeShopAnimations()
+                    .subscribeOn(ItmSchedulers.io())
+                    .observeOn(ItmSchedulers.mainThread())
+                    .subscribe({ animations ->
+                                   if (animations.isEmpty()) {
+                                       binding.shopAnimationsViewModel = null
+                                       shop_animations.go(true)
+                                   } else {
+                                       binding.shopAnimationsViewModel = viewModel.shopAnimations(animations, this@HomeActivity)
+                                       shop_animations.show(true)
+
+                                   }
+                               }, {
+                                   shop_animations.go(true)
+
+                               })
+
+        } else {
+            shop_animations.go(true)
+        }
+        val pendingOrdersMaybe = if (isPendingOrderEnabled)
+            viewModel.observePendingOrders()
+                    .subscribeOn(ItmSchedulers.io())
+                    .observeOn(ItmSchedulers.mainThread())
+                    .onErrorReturn {
+                        Timber.e(it)
+                        empty()
+                    }
+        else
+            Observable.just(empty())
+
+        val loyaltyMaybe = if (isLoyaltyEnabled)
+            viewModel.observeLoyalty()
+                    .subscribeOn(ItmSchedulers.io())
+                    .observeOn(ItmSchedulers.mainThread())
+                    .onErrorReturn {
+                        Timber.e(it)
+                        LoyaltyState(null, NOT_CONNECTED)
+                    }
+        else
+            Observable.just(LoyaltyState(null, HIDE))
 
         disposables += Observable.zip(pendingOrdersMaybe,
                                       loyaltyMaybe,
@@ -280,35 +397,6 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                                           }
                                       }
         ).subscribe()
-        productUniversesViewModel.setHomeUniverse()
-
-
-        // Gallery (previously shop)
-        val homeGalleries = viewModel.homeGalleries
-        if (homeGalleries is HomeGalleryViewModelV2) {
-            binding.homeGalleriesViewModel = homeGalleries.apply {
-                listener = this@HomeActivity
-                this@HomeActivity.lifecycle.addObserver(this)
-            }
-        }
-
-
-        disposables += viewModel.observeHomeShopAnimations()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ animations ->
-                               if (animations.isEmpty()) {
-                                   binding.shopAnimationsViewModel = null
-                                   shop_animations.go(true)
-                               } else {
-                                   binding.shopAnimationsViewModel = viewModel.shopAnimations(animations, this@HomeActivity)
-                                   shop_animations.show(true)
-
-                               }
-                           }, {
-                               shop_animations.go(true)
-
-                           })
 
         var welcomeMsg = viewModel.getWelcomeMsg(viewModel.userFirstName, this.applicationContext, Calendar.getInstance())
         binding.txtUserName.text = welcomeMsg
@@ -334,6 +422,19 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     override fun onPause() {
         super.onPause()
         disposables.clear()
+    }
+
+    fun rearrangeItemView(id: Int, newPosition: Int) {
+        val view = root_scroll?.findViewById<View>(id)
+        val oldIndex = root_scroll?.indexOfChild(view)
+        oldIndex?.let {
+            if (it != -1) {
+                root_scroll?.removeViewAt(it)
+                root_scroll?.addView(view, newPosition)
+            }
+        }
+
+
     }
 
     /* *********************************************
@@ -362,9 +463,9 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         startActivity(ShopActivity.createIntent(this, shopId, null))
     }
 
-    //================================================
-    // Private methods
-    //================================================
+//================================================
+// Private methods
+//================================================
 
 
     private fun showProspectus(uiHomeProspectus: UiHomeProspectus, position: Int) {
@@ -375,12 +476,20 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
     private fun onRefreshAll() {
         viewModel.apply {
-            retryProspectusesLoad()
+            if (isProspectusEnabled) {
+                retryProspectusesLoad()
+            }
             retryNextSlots()
-            retryLoyalty()
-            retryPendingOrders()
-            retryShopAnimationsLoad()
-            retryGalleries()
+            if (isLoyaltyEnabled)
+                retryLoyalty()
+            if (isPendingOrderEnabled)
+                retryPendingOrders()
+            if (is50AnsEnabled) {
+                retryShopAnimationsLoad()
+            }
+            if (isGalleryEnabled) {
+                retryGalleries()
+            }
         }
         swipeRefresh.isRefreshing = false
     }

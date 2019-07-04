@@ -38,7 +38,7 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MARKET_PLACE
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isProductDetailsV3
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isProductDetailsV3Enabled
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerViewModel
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
@@ -337,7 +337,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         productInfoSectionVisibility.set(productDetails.productInfo?.isNull() ?: false)
         productNutritionSectionVisibility.set(productDetails.nutritionFacts != null)
 
-        if (!isProductDetailsV3()) {
+        if (!isProductDetailsV3Enabled()) {
             productDetails.productInfo?.let {
                 productInfoLegacy.set(ProductInfoViewModelLegacy(it))
             }

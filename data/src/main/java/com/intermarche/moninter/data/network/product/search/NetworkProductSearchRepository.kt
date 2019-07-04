@@ -41,7 +41,7 @@ class NetworkProductSearchRepository(private val productSearchApi: ProductSearch
         }
     }
 
-    fun buildKeyForUsualProducts(accountId: String, store: Optional<Store>): String {
+    private fun buildKeyForUsualProducts(accountId: String, store: Optional<Store>): String {
         val keyBuilder = StringBuilder("")
         keyBuilder.append("$accountId.")
         if (store.isPresent) {
@@ -50,7 +50,6 @@ class NetworkProductSearchRepository(private val productSearchApi: ProductSearch
         return keyBuilder.toString()
     }
 
-    @SuppressLint("CheckResult")
     override fun invalidateCacheUsualProducts(accountId: String, store: Optional<Store>): Observable<Unit> {
         return Observable.fromCallable {
             cacheUsualProducts.drop(key = buildKeyForUsualProducts(accountId, store = store))
@@ -60,7 +59,7 @@ class NetworkProductSearchRepository(private val productSearchApi: ProductSearch
 
     }
 
-    fun getUsualProductsFromNetwork(accountId: String, store: Optional<Store>): Single<List<Product>> {
+    private fun getUsualProductsFromNetwork(accountId: String, store: Optional<Store>): Single<List<Product>> {
         return productSearchApi.usualProducts(accountId)
                 .map { list ->
                     val arrayCache = Array<ProductJson>(list.size) { index ->

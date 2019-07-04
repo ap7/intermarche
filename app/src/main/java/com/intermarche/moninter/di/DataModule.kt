@@ -4,7 +4,6 @@ import android.app.Application
 import android.content.Context
 import androidx.room.Room
 import com.google.gson.Gson
-import com.google.gson.GsonBuilder
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.data.AppLifecycleRouter
 import com.intermarche.moninter.data.DataProductCategoryRepository
@@ -107,8 +106,6 @@ import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVoucher
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherFilter
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherRepository
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
-import com.intermarche.moninter.domain.product.Benefit
-import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.ProductDetailsRepository
@@ -135,7 +132,6 @@ import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
-import com.intermarche.moninter.tools.gson.RuntimeTypeAdapterFactory
 import com.intermarche.moninter.tools.userfeedback.LocalApptentiveService
 import com.intermarche.moninter.tools.userfeedback.USE_APPTENTIVE
 import com.jakewharton.disklrucache.DiskLruCache

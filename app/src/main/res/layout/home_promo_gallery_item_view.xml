@@ -13,6 +13,7 @@
         style="@style/promo_gallery_title_card"
         android:onClick="@{model::onPromoGalleryClicked}"
         app:cardCornerRadius="@dimen/value_4dp"
+        app:cardPreventCornerOverlap="false"
         app:cardUseCompatPadding="true">
 
         <FrameLayout
@@ -23,6 +24,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:adjustViewBounds="true"
+                android:scaleType="fitXY"
                 android:src="@drawable/bg_promo_home_gallery"/>
 
             <TextView

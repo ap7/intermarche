@@ -84,6 +84,10 @@
     <style name="AppTheme.TextAppearance.Title.H3.Regular">
         <item name="android:fontFamily">@font/intermarche_regular</item>
     </style>
+    <style name="AppTheme.TextAppearance.Title.H4.Regular.intermarche">
+        <item name="android:textSize">13sp</item>
+        <item name="android:fontFamily">@font/intermarche_regular</item>
+    </style>
 
     <style name="AppTheme.TextAppearance.Title.H4">
         <item name="android:textSize">13sp</item>

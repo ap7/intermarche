@@ -9,6 +9,7 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.core.content.ContextCompat
 import androidx.databinding.ObservableBoolean
+import androidx.databinding.ObservableField
 import androidx.databinding.ObservableInt
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleObserver
@@ -23,6 +24,7 @@ import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.Address
+import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.isPhysical
 import com.intermarche.moninter.domain.store.user.StorePresent
@@ -54,8 +56,11 @@ class StoreDetailViewModelFactory(private val locationSource: LocationSource,
                                   private val userProfile: UserProfile,
                                   private val syncAccountInteractor: SyncAccountInteractor,
                                   private val saveDriveStore: SaveUserDriveStoreInteractor,
-                                  private val saveLoyaltyStore: SaveUserLoyaltyStoreInteractor) {
-    fun supply(store: Store, storeType: StoreType) = StoreDetailViewModel(locationSource, storesManager, userProfile, saveDriveStore, saveLoyaltyStore, syncAccountInteractor, store, storeType)
+                                  private val saveLoyaltyStore: SaveUserLoyaltyStoreInteractor,
+                                  private val storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor) {
+    fun supply(store: Store, storeType: StoreType) = StoreDetailViewModel(locationSource, storesManager,
+                                                                          userProfile, saveDriveStore, saveLoyaltyStore, syncAccountInteractor,
+                                                                          storeNextTimeSlotInteractor, store, storeType)
 }
 
 /**
@@ -67,6 +72,7 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
                            private val saveDriveStore: SaveUserDriveStoreInteractor,
                            private val saveLoyaltyStore: SaveUserLoyaltyStoreInteractor,
                            private val syncAccountInteractor: SyncAccountInteractor,
+                           private val storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
                            private val store: Store,
                            private val storeType: StoreType) : ViewModel(), LifecycleObserver {
 
@@ -110,8 +116,8 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
 
     val openingsViewModel = StoreOpeningViewModel(store.openingDays)
     val servicesViewModel = StoreServicesViewModel(store.services)
-    val eCommerceViewModel = StoreECommerceServicesViewModel(store.eCommerceServices, ::onTimeSlotsRequested)
-    val feedbackViewModel = StoreFeedbackViewModel() { listener?.onFeedbackClick() }
+    val eCommerceViewModel = ObservableField<StoreECommerceServicesViewModel>()
+    val feedbackViewModel = StoreFeedbackViewModel { listener?.onFeedbackClick() }
 
     val isMyFidelityStore = userProfile.getAccount()?.loyaltyCard?.storeId == store.id
 
@@ -208,6 +214,21 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
         compositeDisposables += syncAccountInteractor.doSync()
                 .subscribeOn(ItmSchedulers.io())
                 .subscribe({}, Timber::e)
+    }
+
+    @OnLifecycleEvent(Lifecycle.Event.ON_CREATE)
+    fun initNextTimeSlot() {
+        compositeDisposables += storeNextTimeSlotInteractor.execute()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe(
+                        { nextTimeSlots ->
+                            eCommerceViewModel.set(StoreECommerceServicesViewModel(store.eCommerceServices, nextTimeSlots, ::onTimeSlotsRequested))
+                        },
+                        {
+                            Timber.e(it)
+                            eCommerceViewModel.set(StoreECommerceServicesViewModel(store.eCommerceServices, onTimesSlotsRequested = ::onTimeSlotsRequested))
+                        })
     }
 
     init {

@@ -12,6 +12,7 @@ import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
 import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.domain.store.Store.Contact
 import com.intermarche.moninter.domain.store.Store.ECommerceService
+import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.LocationSource
@@ -47,6 +48,7 @@ class StoreDetailViewModelTest {
     @Mock lateinit var saveUserLoyalty: SaveUserLoyaltyStoreInteractor
     @Mock lateinit var syncAccountInteractor: SyncAccountInteractor
     @Mock lateinit var storesManager: UserStoresManager
+    @Mock lateinit var storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor
 
     val store = Store(
             id = "id",
@@ -274,7 +276,8 @@ class StoreDetailViewModelTest {
                                      saveUserDriveStoreInteractor: SaveUserDriveStoreInteractor = saveUserDrive,
                                      saveUserLoyaltyStoreInteractor: SaveUserLoyaltyStoreInteractor = saveUserLoyalty,
                                      syncAccountInteractor: SyncAccountInteractor = this.syncAccountInteractor,
+                                     storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor = this.storeNextTimeSlotInteractor,
                                      store: Store = this.store,
                                      storeType: StoreType = DRIVE) =
-            StoreDetailViewModel(locationSource, storesManager, userProfile, saveUserDriveStoreInteractor, saveUserLoyaltyStoreInteractor, syncAccountInteractor, store, storeType)
+            StoreDetailViewModel(locationSource, storesManager, userProfile, saveUserDriveStoreInteractor, saveUserLoyaltyStoreInteractor, syncAccountInteractor, storeNextTimeSlotInteractor, store, storeType)
 }

@@ -60,7 +60,6 @@ import com.intermarche.moninter.ui.store.delivery.TimeSlotsActivity
 import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.Optional
-import com.intermarche.moninter.utils.activityContext
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.empty
 import com.intermarche.moninter.utils.go
@@ -74,8 +73,8 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.functions.BiFunction
 import kotlinx.android.synthetic.main.home_activity.*
 import timber.log.Timber
-import javax.inject.Inject
 import java.util.Calendar
+import javax.inject.Inject
 
 
 class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true), Listener, HomeShopAnimationsListener, HomeGalleryViewModel.Listener {
@@ -172,7 +171,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
             REQUEST_CODE_LOCATOR -> if (resultCode == Activity.RESULT_OK) tagManager.sendUserChoseAStore()
             REQUEST_CODE_BAR_SEARCH -> if (resultCode == SearchBarCodeScannerActivity.RESULT_PRODUCT_NOT_FOUND) {
                 val barCodeText = data?.extras?.getString(BaseBarCodeScannerActivity.EXTRA_BARCODE, "") ?: ""
-                goTo(SearchActivity.createIntent(this,barCodeText,true))
+                goTo(SearchActivity.createIntent(this, barCodeText, true))
             }
         }
     }
@@ -320,12 +319,10 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe(
-                        { (nextTimeSlot) ->
-                            if (nextTimeSlot != null) {
-                                homeStoreLayout.updateNextTimeSlot(nextTimeSlot)
-                            } else {
-                                homeStoreLayout.displayTimeSlotErrorValues()
-                            }
+                        { nextTimeSlot ->
+                            if (nextTimeSlot.isNotEmpty()) {
+                                homeStoreLayout.updateNextTimeSlot(nextTimeSlot.first())
+                            } else homeStoreLayout.displayTimeSlotErrorValues()
                         },
                         {
                             Timber.e(it)

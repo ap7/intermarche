@@ -25,7 +25,6 @@ import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.cache.InMemoryCache
 import com.intermarche.moninter.data.cache.LRUPersistentCache
 import com.intermarche.moninter.data.cache.TTL
-import com.intermarche.moninter.data.cache.TTL.Companion
 import com.intermarche.moninter.data.cart.LocalShoppingCartDao
 import com.intermarche.moninter.data.cart.LocalShoppingCartRepository
 import com.intermarche.moninter.data.cart.NetworkShoppingCartSyncer
@@ -108,9 +107,7 @@ import com.intermarche.moninter.domain.loyalty.voucher.VoucherRepository
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
-import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.details.ProductDetailsRepository
-import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.sav.SavRepository
 import com.intermarche.moninter.domain.sav.SavService
@@ -306,14 +303,14 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideNextSlotsCache(): Cache<NextTimeSlot> {
+    fun provideNextSlotsCache(): Cache<List<NextTimeSlot>> {
         return InMemoryCache(TTL.expiringOnNextHour())
     }
 
 
     @Provides
     @Singleton
-    fun provideStoreLocatorRepository(api: StoreApi, accountApi: AccountApi, storeDetailsCache: Cache<Store>, nextTimeslotsCache: Cache<NextTimeSlot>, onlinePreferences: OnlinePreferences): StoreRepository {
+    fun provideStoreLocatorRepository(api: StoreApi, accountApi: AccountApi, storeDetailsCache: Cache<Store>, nextTimeslotsCache: Cache<List<NextTimeSlot>>, onlinePreferences: OnlinePreferences): StoreRepository {
         return NetworkStoreRepository(api, accountApi, storeDetailsCache, nextTimeslotsCache, onlinePreferences)
     }
 

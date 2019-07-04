@@ -53,7 +53,7 @@ class StoreECommerceServicesViewModelTest {
     fun should_on_access_mode_clicked_invoke_listener() {
         val shipping = ECommerceService(SHIPPING, "nextSlot")
         val onTimesSlotsRequested = mock<(Store.AccessMode) -> Unit>()
-        val viewModel = StoreECommerceServicesViewModel(listOf(shipping), onTimesSlotsRequested)
+        val viewModel = StoreECommerceServicesViewModel(listOf(shipping), onTimesSlotsRequested = onTimesSlotsRequested)
         //when
         viewModel.accessModes[0].onAccessModeClick()
 

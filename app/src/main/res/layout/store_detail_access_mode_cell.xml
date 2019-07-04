@@ -17,6 +17,8 @@
         android:background="?android:attr/selectableItemBackground"
         android:onClick="@{() -> model.onAccessModeClick() }"
         android:paddingBottom="@dimen/value_8dp"
+        android:paddingEnd="@dimen/value_16dp"
+        android:paddingStart="@dimen/value_16dp"
         android:paddingTop="@dimen/value_8dp">
 
         <ImageView
@@ -24,12 +26,12 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/value_16dp"
-            android:layout_marginStart="@dimen/value_16dp"
             android:importantForAccessibility="no"
             app:imageResource="@{model.accessModeDrawable}"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintVertical_bias="0.5"
             tools:src="@drawable/ic_drive"/>
 
         <TextView
@@ -37,14 +39,29 @@
             style="@style/AppTheme.TextAppearance.Title.H4"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="@dimen/value_16dp"
             android:layout_marginStart="@dimen/value_16dp"
             android:ellipsize="end"
             android:text="@{model.getAccessModeLabel(context)}"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintBottom_toTopOf="@+id/store_access_mode_cell_next_timeSlot"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@+id/store_access_mode_cell_icon"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.5"
             tools:text="Drive Auto"/>
+
+        <TextView
+            android:id="@+id/store_access_mode_cell_next_timeSlot"
+            style="@style/AppTheme.TextAppearance.Black"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/value_16dp"
+            android:ellipsize="end"
+            android:text="@{model.getTimeSlotValue(context)}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/store_access_mode_cell_icon"
+            app:layout_constraintVertical_bias="0.5"
+            tools:text="next timeslot"/>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

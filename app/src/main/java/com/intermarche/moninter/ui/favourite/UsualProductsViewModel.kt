@@ -50,6 +50,7 @@ import com.intermarche.moninter.ui.shared.viewmodel.ProductHeaderViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.TutorialViewModel
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
+import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.combineWithShoppingCart
 import com.intermarche.moninter.ui.utils.ObservableTransactionalList
@@ -58,6 +59,7 @@ import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.android.toOriginFormat
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.deleteIf
+import com.intermarche.moninter.utils.show
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.Observables
@@ -106,7 +108,7 @@ class UsualProductsViewModel(
     val isLoading = ObservableBoolean(false)
     val isSearchAvailable = ObservableBoolean(true)
     var shoppingCartInfo = ObservableField<ToolbarShoppingCartSummary.Model>()
-
+    var visibilityPullToRefresh = ObservableBoolean(true)
     var listener: UsualProductsListener? = null
 
     private val viewsExpanded = mutableSetOf<String>()
@@ -144,8 +146,13 @@ class UsualProductsViewModel(
                            Timber::w)
     }
 
-    private fun fetchUsualProducts(): Observable<List<ProductCellLayout.Model>> {
-        return usualProductsRepository.usualProducts(accountId = userProfile.getAuthProfile()!!.accountId)
+    private fun fetchUsualProducts(noCache: Boolean = false): Observable<List<ProductCellLayout.Model>> {
+        return storesManager
+                .getStoreSafe()
+                .subscribeOn(ItmSchedulers.io())
+                .flatMap {
+                    usualProductsRepository.usualProducts(accountId = userProfile.getAuthProfile()!!.accountId, store = it, noCache = noCache)
+                }
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .doOnSubscribe {
@@ -156,14 +163,14 @@ class UsualProductsViewModel(
                 .switchMap { it.combineWithShoppingCart(shoppingCart = shoppingCart, resources = resources, locale = locale) }
     }
 
-    private fun observeUsualProducts() {
+    private fun observeUsualProducts(noCache: Boolean = false) {
         usualProductsDisposable.clear()
         usualProductsDisposable += observeStore()
                 .subscribeOn(ItmSchedulers.io())
                 .flatMap { storeStatus ->
                     when {
                         storeStatus is StorePresent && storeStatus.store.eCommerceIsAvailable() ->
-                            Observables.combineLatest(fetchUsualProducts(), productCategoryRepository.observeUniverses())
+                            Observables.combineLatest(fetchUsualProducts(noCache), productCategoryRepository.observeUniverses())
                                     .map { (products, universes) ->
                                         products to universes
                                     }
@@ -172,8 +179,13 @@ class UsualProductsViewModel(
 
                     }
                 }
+                .doFinally { isLoading.set(false) }
                 .subscribe(::updateContent, ::handleError)
 
+    }
+
+    fun onRefresh() {
+        observeUsualProducts(true)
     }
 
     private fun observeStore() = storesManager.observeStoreStatus()
@@ -229,12 +241,17 @@ class UsualProductsViewModel(
 
     private fun handleError(error: Throwable) {
         productsViewModel.clear()
+        isLoading.set(false)
         Timber.e(error)
 
         when (error) {
-            is NotECommerceStoreException -> displayNoECommerceState()
+            is NotECommerceStoreException -> {
+                visibilityPullToRefresh.set(false)
+                displayNoECommerceState()
+            }
             is StoreStatusException -> {
                 displayNoECommerceState()
+                visibilityPullToRefresh.set(false)
                 listener?.onStoreStatus(error.storeStatus)
             }
             else -> emptyStateViewModel.set(EmptyStateViewModel(titleRes = error.toCommonErrorStringRes(),

@@ -4,18 +4,26 @@ import androidx.lifecycle.ViewModel
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableInt
 import com.intermarche.moninter.core.fullStoreName
+import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import com.intermarche.moninter.utils.Optional
+import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
+import timber.log.Timber
 
-class ChooseBetweenStoresDialogViewModelFactory(private val saveDriveStoreInteractor: SaveUserDriveStoreInteractor) {
-    fun supply(stores: Array<Store>) = ChooseBetweenStoresDialogViewModel(saveDriveStoreInteractor, stores)
+class ChooseBetweenStoresDialogViewModelFactory(private val saveDriveStoreInteractor: SaveUserDriveStoreInteractor,
+                                                private val userProfile: UserProfile,
+                                                private val usualProductsRepository: ProductSearchRepository) {
+    fun supply(stores: Array<Store>) = ChooseBetweenStoresDialogViewModel(saveDriveStoreInteractor, stores, userProfile, usualProductsRepository)
 }
 
-class ChooseBetweenStoresDialogViewModel(private val saveDriveStoreInteractor: SaveUserDriveStoreInteractor, stores: Array<Store>) : ViewModel() {
+class ChooseBetweenStoresDialogViewModel(private val saveDriveStoreInteractor: SaveUserDriveStoreInteractor, stores: Array<Store>, private val userProfile: UserProfile, private val usualProductsRepository: ProductSearchRepository) : ViewModel() {
     val candidates = stores.map { CandidateStoreViewModel(it) }
 
     val isValid = ObservableBoolean(false)
@@ -34,6 +42,8 @@ class ChooseBetweenStoresDialogViewModel(private val saveDriveStoreInteractor: S
 
     fun terminate() {
         val chosenStore = candidates.firstOrNull { it.isChosen.get() }?.store ?: return
+        val oldStore = candidates.filter { !it.isChosen.get() }
+                .map { it.store }
 
         compositeDisposable += chosenStore.let {
             saveDriveStoreInteractor.execute(it)
@@ -43,8 +53,27 @@ class ChooseBetweenStoresDialogViewModel(private val saveDriveStoreInteractor: S
                         error.set(0)
                     }
                     .doFinally { isLoading.set(false) }
-                    .subscribe({ listener?.onStoreChosen() },
+                    .subscribe({
+                                   inValidateCacheAfterChangeStore(oldStore)
+                                   listener?.onStoreChosen()
+                               },
                                { error.set(it.toCommonErrorStringRes(true)) })
+        }
+    }
+
+    fun inValidateCacheAfterChangeStore(storeIds: List<Store>) {
+        userProfile.getAuthProfile()?.accountId?.let { accountId ->
+            Observable.fromIterable(storeIds)
+                    .flatMap {
+                        usualProductsRepository.invalidateCacheUsualProducts(accountId = accountId, store = Optional(it))
+                    }
+                    .subscribe({
+                                   Timber.e("Entry removed")
+                               },
+                               {
+                                   CrashlyticsExceptionReporter.reportNotFatalException(it, "${ChooseBetweenStoresDialogViewModelFactory::class.java.simpleName}inValidateCacheAfterChangeStore")
+                                   Timber.e(it.toString())
+                               })
         }
     }
 

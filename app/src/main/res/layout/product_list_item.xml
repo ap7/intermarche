@@ -46,7 +46,8 @@
         app:layout_constraintEnd_toEndOf="@id/search_result_cell_image_ver_guideline"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/search_result_cell_picto_group"
-        app:layout_goneMarginTop="10dp" tools:src="@drawable/ic_product_error"/>
+        app:layout_goneMarginTop="10dp"
+        tools:src="@drawable/ic_product_error"/>
 
     <!-- Product origin -->
     <TextView

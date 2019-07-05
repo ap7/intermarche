@@ -14,11 +14,14 @@ import com.intermarche.moninter.core.fullStoreName
 import com.intermarche.moninter.databinding.OrderRecapActivityBinding
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.bind
+import com.intermarche.moninter.ui.favourite.UsualProductsViewModel
+import com.intermarche.moninter.ui.favourite.UsualProductsViewModelFactory
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.addEventToCalendar
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -34,6 +37,7 @@ import javax.inject.Inject
 
 class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity, false) {
     @Inject override lateinit var viewModel: CheckoutViewModel
+    @Inject lateinit var vmFactoryUsualProductViewModel: UsualProductsViewModelFactory
 
     companion object {
         fun createIntent(source: Context) = source.intentFor<OrderRecapActivity>()
@@ -61,6 +65,7 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity, f
 
     override fun injectAndInit(savedInstanceState: Bundle?) {
         injector.checkoutComponent().inject(this)
+        viewModel.inValidateCacheAfterOrder()
         supportActionBar?.setDisplayShowTitleEnabled(true)
         order_recap_price_list.go()
         tagManager.openOrderSummary()

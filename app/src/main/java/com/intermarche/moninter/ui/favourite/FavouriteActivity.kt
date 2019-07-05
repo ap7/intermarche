@@ -109,6 +109,7 @@ class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FA
 
     override fun onSignInSuccess() {
         retrieveSignInFragment?.dismiss()
+        viewModel.observeUsualProducts()
         tagManager.sendSignInSuccess()
     }
 
@@ -160,6 +161,7 @@ class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FA
         override fun onShoppingCartClick(model: ProductCellLayout.Model) {
             dialog = addToShoppingCart(model.product) { quantity ->
                 viewModel.updateItemQuantity(model.product, quantity)
+
             }
             tagManager.sendAddToCartFromFavourites(model.product)
             tagManager.sendAdjustAddToCartEvent()

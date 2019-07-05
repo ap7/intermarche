@@ -3,9 +3,16 @@ package com.intermarche.moninter.ui.shared.dialog
 import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
+import io.reactivex.CompletableObserver
 
 open class QuantityPickerViewModel(open val shoppingCart: ShoppingCart) : ViewModel() {
-    fun updateItemQuantity(product: Product, newQuantity: Int, oldQuantity: Int = 0, withSync: Boolean = true) {
-        shoppingCart.addProductIntoCart(product, newQuantity - oldQuantity, withSync)
+    fun updateItemQuantity(product: Product, newQuantity: Int, oldQuantity: Int = 0, withSync: Boolean = true, observer: CompletableObserver? = null) {
+        if (observer == null) {
+            shoppingCart.addProductIntoCart(product, newQuantity - oldQuantity, withSync)
+        } else {
+            shoppingCart.addProductIntoCartBlocking(product, newQuantity - oldQuantity, observer)
+        }
     }
+
+
 }

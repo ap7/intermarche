@@ -118,11 +118,33 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
 
     override fun forceSyncNow(valorisationNeeded: Boolean): Single<SynchronizedItems> {
         val isUserConnected = onlinePreferences.getAuthProfile() != null
+
+        return getElementsForSync()
+                .flatMap { (cartSnapshot, events) ->
+                    synchronizeAndWriteRepository(cartSnapshot, events, valorisationNeeded, isUserConnected)
+                            .doOnSuccess {
+                                cartRepository.setSnapshotAfterSync(
+                                        validatedItems = events,
+                                        synchronizedItems = it.toSynchronizedItems(),
+                                        isUserConnected = isUserConnected)
+                            }
+                }
+                .map {
+                    it.toSynchronizedItems()
+                }
+    }
+
+    private fun getElementsForSync(): Single<ElementsForSync> {
         return cartRepository.getElementsForSync()
                 .flatMap {
                     clearBasketIfNeeded(it)
                             .toSingleDefault(it)
                 }
+    }
+
+    override fun forceSyncNowBlocking(valorisationNeeded: Boolean): Single<SynchronizedItems> {
+        val isUserConnected = onlinePreferences.getAuthProfile() != null
+        return getElementsForSync()
                 .flatMap { (cartSnapshot, events) ->
                     synchronizeAndWriteRepository(cartSnapshot, events, valorisationNeeded, isUserConnected)
                             .map {

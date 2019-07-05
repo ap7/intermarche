@@ -229,8 +229,10 @@ class HomeActivityLegacy : NavigableActivity(R.layout.home_activity_legacy, Type
                 listener = this@HomeActivityLegacy
                 this@HomeActivityLegacy.lifecycle.addObserver(this)
             }
+
         }
 
+        viewModel.hideGalleries(false)
 
 
         disposables += viewModel.observeHomeShopAnimations()

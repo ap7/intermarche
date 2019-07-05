@@ -1,5 +1,7 @@
 package com.intermarche.moninter.ui.utils.databinding
 
+import android.graphics.ColorMatrix
+import android.graphics.ColorMatrixColorFilter
 import android.graphics.drawable.Drawable
 import android.view.View
 import android.widget.ImageView
@@ -38,5 +40,16 @@ fun loadImage(imageView: ImageView, url: String?, placeholder: Drawable?, onErro
     onError?.let { options.add(ImageOption.error(it)) } ?: onErrorRes?.let { options.add(ImageOption.error(it)) }
 
     url?.let { imageView.loadUrl(url, *options.toTypedArray()) }
+}
+
+@BindingAdapter("gray")
+fun setGray(view: ImageView, isGray: Boolean) {
+    if (isGray) {
+        val matrix = ColorMatrix()
+        matrix.setSaturation(0f)
+        view.colorFilter = ColorMatrixColorFilter(matrix)
+    } else {
+        view.clearColorFilter()
+    }
 }
 

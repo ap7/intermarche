@@ -35,7 +35,10 @@ import javax.inject.Inject
 class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), OnScrollListener {
 
     companion object {
-        fun createIntent(source: Context) = source.intentFor<LoyaltyTosActivity>()
+        const val IS_LINKING_OPERATION = "is_linking_operation"
+        fun createIntent(source: Context, isLinking: Boolean = false) = source.intentFor<LoyaltyTosActivity>().apply {
+            putExtra(IS_LINKING_OPERATION, isLinking)
+        }
     }
 
     //================================================
@@ -51,7 +54,7 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
     private val loader by bindView<ProgressBar>(R.id.loyalty_tos_loader)
     private val errorLayout by bindView<LinearLayout>(R.id.loyalty_tos_error_layout)
     private var alertDialog: AlertDialog? = null
-
+    private var isLinkingOperation = false
     private val compositeDisposable = CompositeDisposable()
 
     //================================================
@@ -61,7 +64,7 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.signUpComponent().inject(this)
         super.onCreate(savedInstanceState)
-
+        isLinkingOperation = intent?.getBooleanExtra(IS_LINKING_OPERATION, false) ?: false
         webView.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                 view.loadUrl(request.url.toString())
@@ -122,7 +125,7 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
                                 Timber.e(t)
                                 alertDialog = showAlertDialog {
                                     setTitle(string.loyalty_form_error_dialog_unkown_title)
-                                    setMessage(string.loyalty_form_error_dialog_unkown_msg)
+                                    setMessage(if (isLinkingOperation) R.string.loyalty_linking_error_dialog_unkown_msg else R.string.loyalty_form_error_dialog_unkown_msg)
                                     setPositiveButton(string.ok) { dialog, _ -> dialog.dismiss() }
                                 }
                             }

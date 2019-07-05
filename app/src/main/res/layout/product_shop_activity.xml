@@ -6,6 +6,8 @@
 
     <data>
 
+        <variable name="model" type="com.intermarche.moninter.ui.store.shop.ShopViewModel"/>
+
         <variable
             name="emptyStateViewModel"
             type="com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel"/>
@@ -13,6 +15,7 @@
         <variable
             name="isGlobalLoading"
             type="Boolean"/>
+
 
     </data>
 
@@ -66,7 +69,9 @@
                         android:layout_gravity="center_vertical|end"
                         android:orientation="horizontal">
                         <!-- Search View -->
-                        <include layout="@layout/toolbar_search"/>
+                        <include layout="@layout/toolbar_search"
+                                 bind:onClick="@{() -> model.onSearch()}"
+                                 bind:visible="@{model.isSearchAvailable}"/>
                         <!-- Shopping Cart -->
                         <include layout="@layout/toolbar_shopping_cart_summary"/>
                     </LinearLayout>
@@ -91,10 +96,10 @@
                 android:layout_height="@dimen/min_touch"
                 android:layout_gravity="bottom"
                 android:background="@color/white"
+                android:elevation="@dimen/value_8dp"
                 android:visibility="visible"
                 app:tabGravity="center"
-                app:tabMode="scrollable"
-                android:elevation="@dimen/value_8dp"/>
+                app:tabMode="scrollable"/>
 
             <me.zhanghai.android.materialprogressbar.MaterialProgressBar
                 style="@style/AppTheme.Progress.Horizontal"

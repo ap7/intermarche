@@ -1,10 +1,12 @@
 package com.intermarche.moninter.ui.store.shop
 
+import androidx.databinding.ObservableBoolean
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.store.shop.GetShopUseCase
 import com.intermarche.moninter.domain.store.shop.Shop
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.mapStateWithRetry
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerViewModel
@@ -13,13 +15,18 @@ import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Observable
 import io.reactivex.Scheduler
+import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
+import timber.log.Timber
 
 class ShopViewModel(private val getShopUseCase: GetShopUseCase,
                     override val shoppingCart: ShoppingCart,
                     private val storesManager: UserStoresManager) : QuantityPickerViewModel(shoppingCart) {
 
     private val retry = PublishRelay.create<Unit>()
-
+    val isSearchAvailable = ObservableBoolean(false)
+    var listener: ShopViewModelListener? = null
+    private val compositeDisposable = CompositeDisposable()
     fun observeShop(shopId: String,
                     imageUrl: String?,
                     scheduler: Scheduler = ItmSchedulers.io()): Observable<State<Shop>> {
@@ -29,8 +36,26 @@ class ShopViewModel(private val getShopUseCase: GetShopUseCase,
                 .mapStateWithRetry(retry)
     }
 
+    fun observeSearchArability() {
+        compositeDisposable += observeSearchAvailability(storesManager)
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({ isSearchAvailable.set(it) },
+                           {
+                               Timber.e(it)
+                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${ShopViewModel::class.java.simpleName}observeSearchArability")
+                           })
+    }
+
+    fun onSearch() = listener?.onSearch()
+
     fun retry() {
         retry.accept(Unit)
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        compositeDisposable.clear()
     }
 
     fun observeShoppingCart() = observeShoppingCartForToolbar(storesManager, shoppingCart)
@@ -38,4 +63,9 @@ class ShopViewModel(private val getShopUseCase: GetShopUseCase,
     fun observeSearchAvailability() = observeSearchAvailability(storesManager)
 
     fun getShoppingCartItem(ean13: String): ShoppingCart.Item? = shoppingCart[ean13]
+
+}
+
+interface ShopViewModelListener {
+    fun onSearch()
 }

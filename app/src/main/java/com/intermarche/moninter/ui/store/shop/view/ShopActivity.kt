@@ -24,6 +24,7 @@ import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SHOP
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
+import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
@@ -34,6 +35,7 @@ import com.intermarche.moninter.ui.shared.views.product.filter.SearchFilterViewM
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.shared.views.product.sort.SortOrderDrawerManager
 import com.intermarche.moninter.ui.store.shop.ShopViewModel
+import com.intermarche.moninter.ui.store.shop.ShopViewModelListener
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.bindView
@@ -52,7 +54,8 @@ import javax.inject.Inject
 
 class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHELVES, useNavigableCoordinatorLayout = false),
         QuantityPickerDialog.OnDialogInteractionListener,
-        ShopCategoryFragment.Delegate {
+        ShopCategoryFragment.Delegate, ShopViewModelListener {
+
 
     companion object {
         private const val ARG_SHOP_ID = "x-shop_id"
@@ -64,10 +67,8 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
         }
     }
 
-    @Inject
-    override lateinit var tagManager: TagManager
-    @Inject
-    lateinit var viewModel: ShopViewModel
+    @Inject override lateinit var tagManager: TagManager
+    @Inject lateinit var viewModel: ShopViewModel
     private val binding by bind<ProductShopActivityBinding>(R.id.product_shop_activity)
     private val viewManager by unsafeLazy { ShopViewManager(rootView, supportFragmentManager, tagManager) }
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
@@ -104,7 +105,8 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
         injector.appComponent().inject(this)
         shopId = intent.extras.getString(ARG_SHOP_ID)
         shopImageUrl = intent.extras.getString(ARG_SHOP_IMAGE_URL)
-
+        viewModel.listener = this
+        binding.model = viewModel
         when {
             isPromotionsById(shopId) -> {
                 shopImageView.setImageResource(R.drawable.bg_shop_promotion)
@@ -191,6 +193,8 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
                 .subscribe(
                         { isAvailable -> searchView.apply { if (isAvailable) show() else go() } },
                         { error -> Timber.w(error) })
+
+        viewModel.observeSearchArability()
     }
 
     override fun onPause() {
@@ -242,5 +246,10 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
         this.window.applyDefaultTransitions()
         val openFrom = if (isPromotionsById(shopId)) FROM_PROMOTION else FROM_SHOP
         startActivity(ProductDetailsActivity.createIntent(this, product, openFrom), activityOptions.toBundle())
+    }
+
+    override fun onSearch() {
+        goTo(SearchActivity.createIntent(this))
+
     }
 }

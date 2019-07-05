@@ -37,7 +37,7 @@ class NetworkStoreRepositoryTest {
     private lateinit var httpApiFactory: HttpApiFactory
     private lateinit var networkStoreRepository: NetworkStoreRepository
     private val detailsCache = mock<Cache<Store>>()
-    private val nextSlotsCache = mock<Cache<NextTimeSlot>>()
+    private val nextSlotsCache = mock<Cache<List<NextTimeSlot>>>()
 
 
     private val storeApi = mock<StoreApi>()
@@ -177,14 +177,14 @@ class NetworkStoreRepositoryTest {
     @Test
     fun should_get_cache_when_getting_nextSlots_and_cache_has_it() {
         // Given
-        given(nextSlotsCache.get("storeId")).willReturn(data.domain.nextSlot)
+        given(nextSlotsCache.get("storeId")).willReturn(listOf(data.domain.nextSlot))
 
         // When
         val test = networkStoreRepository.getNextTimeSlot("storeId").test()
 
         // Then
         test.assertValueCount(1)
-                .assertValueAt(0) { it == data.domain.nextSlot }
+                .assertValueAt(0) { it[0] == data.domain.nextSlot }
 
     }
 

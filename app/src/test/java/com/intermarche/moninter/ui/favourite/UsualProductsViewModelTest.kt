@@ -27,6 +27,7 @@ import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model.FilledCart
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
+import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.mock
@@ -79,9 +80,9 @@ class UsualProductsViewModelTest {
         MockitoAnnotations.initMocks(this)
         ItmSchedulers.initForTests()
         shoppingCart = mock()
-
-        given(usualProductsRepository.usualProducts(any()))
-                .willAnswer { Single.just(listOf(product)) }
+        given(storesManager.getStoreSafe()).willReturn(Single.just(Optional(store)))
+        given(usualProductsRepository.usualProducts(any(), any(), any()))
+                .willAnswer { Single.create<List<Product>> { it.onSuccess(listOf(product)) } }
 
         given(productCategoryRepository.observeUniverses())
                 .willAnswer { Observable.just(listOf(ProductCategory(12, "promotions", "imageUrl2", 3, false))) }
@@ -124,8 +125,8 @@ class UsualProductsViewModelTest {
     @Test
     fun should_be_in_empty_state_when_no_usual_products() {
         //given
-        given(usualProductsRepository.usualProducts(any()))
-                .willAnswer { Single.just(emptyList<Product>()) }
+        given(usualProductsRepository.usualProducts(any(), any(), any()))
+                .willAnswer { Single.create<List<Product>> { it.onSuccess(emptyList()) } }
         //when
         viewModel.initContent()
         //then
@@ -143,7 +144,7 @@ class UsualProductsViewModelTest {
         //given
         given(userSession.isSignedIn()).willReturn(false)
         //when
-        viewModel.initContent()
+        viewModel.checkUserSession()
         //then
         assertThat(viewModel.productsViewModel).hasSize(0)
         val emptyState = viewModel.emptyStateViewModel.get()!!
@@ -159,8 +160,8 @@ class UsualProductsViewModelTest {
     @Test
     fun should_be_in_error_state_when_error() {
         //given
-        given(usualProductsRepository.usualProducts(any()))
-                .willAnswer { Single.error<List<Product>>(Exception()) }
+        given(usualProductsRepository.usualProducts(any(), any(), any()))
+                .willAnswer { Single.create<List<Product>> { it.onError(Exception()) } }
         //when
         viewModel.initContent()
         //then
@@ -176,10 +177,9 @@ class UsualProductsViewModelTest {
     @Test
     fun should_search_availability_be_available() {
         //given
-        given(storesManager.getStoreOrError()).willReturn(Single.just(store.copy(eCommerceServices = listOf(Store.ECommerceService(Store.AccessMode.DRIVE),
-                                                                                                            Store.ECommerceService(Store.AccessMode.DRIVE24)))))
+        given(storesManager.getStoreOrError()).willReturn(Single.just(store.copy(eCommerceServices = listOf(Store.ECommerceService(Store.AccessMode.DRIVE), Store.ECommerceService(Store.AccessMode.DRIVE24)))))
         //when
-        viewModel = instantiateUsualProductsViewModel()
+        viewModel.initContent()
         //then
         assertThat(viewModel.isSearchAvailable.get()).isTrue()
     }
@@ -187,20 +187,17 @@ class UsualProductsViewModelTest {
     @Test
     fun should_search_availability_be_unavailable() {
         //given
-
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(storeStatusPresent.copy(store = store.copy(eCommerceServices = emptyList()))))
         //when
-        viewModel = instantiateUsualProductsViewModel()
+        viewModel.initContent()
         //then
         assertThat(viewModel.isSearchAvailable.get()).isFalse()
     }
 
     @Test
     fun should_toolbar_shopping_cart_be_empty() {
-        //given
-
         //when
-        viewModel = instantiateUsualProductsViewModel()
+        viewModel.initContent()
 
         //then
         assertThat(viewModel.shoppingCartInfo.get()).isInstanceOf(ToolbarShoppingCartSummary.Model.EmptyCart::class.java)
@@ -211,7 +208,7 @@ class UsualProductsViewModelTest {
         //given
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = emptyList()))))
         //when
-        viewModel = instantiateUsualProductsViewModel()
+        viewModel.initContent()
         //then
         assertThat(viewModel.shoppingCartInfo.get()).isInstanceOf(ToolbarShoppingCartSummary.Model.UnavailableCart::class.java)
     }
@@ -227,7 +224,7 @@ class UsualProductsViewModelTest {
         given(shoppingCart.totalPrice).willReturn(10.0)
 
         //when
-        viewModel = instantiateUsualProductsViewModel()
+        viewModel.initContent()
 
         //then
         assertThat(viewModel.shoppingCartInfo.get()).apply {

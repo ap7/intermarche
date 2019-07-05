@@ -460,7 +460,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     }
 
     override fun onGotoShop(shopId: String) {
-        startActivity(ShopActivity.createIntent(this, shopId, null))
+        startActivity(ShopActivity.createIntent(this, shopId))
     }
 
 //================================================

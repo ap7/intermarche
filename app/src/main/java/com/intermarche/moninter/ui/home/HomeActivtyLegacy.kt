@@ -295,7 +295,7 @@ class HomeActivityLegacy : NavigableActivity(R.layout.home_activity_legacy, Type
     }
 
     override fun onGotoShop(shopId: String) {
-        startActivity(ShopActivity.createIntent(this, shopId, null))
+        startActivity(ShopActivity.createIntent(this, shopId))
     }
 
     //================================================

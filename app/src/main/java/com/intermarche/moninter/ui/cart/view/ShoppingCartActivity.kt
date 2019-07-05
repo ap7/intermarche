@@ -17,6 +17,7 @@ import com.intermarche.moninter.data.analytics.TagError.ERROR_UNKOWN
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.data.network.CheckoutConflictFoundException
+import com.intermarche.moninter.data.network.NeedReLoggingException
 import com.intermarche.moninter.data.network.UnauthorizedException
 import com.intermarche.moninter.domain.account.isMinimal
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -62,7 +63,6 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.rootView
 import com.intermarche.moninter.utils.toast
 import com.intermarche.moninter.utils.unsafeLazy
-import io.reactivex.Completable
 import io.reactivex.CompletableObserver
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
@@ -234,7 +234,12 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                 .doFinally { swipeRefresh.isRefreshing = false }
                 .subscribe({}, {
                     Timber.e(it)
-                    displaySnackbar(it.toCommonErrorStringRes())
+                    if (it is NeedReLoggingException) {
+                        Timber.d("Token initialize failed, user will be logged out")
+                        tokenRefreshFailedLogOutUser()
+                    } else {
+                        displaySnackbar(it.toCommonErrorStringRes())
+                    }
                 })
     }
 
@@ -473,7 +478,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     }
 
     private fun handleError(throwable: Throwable) {
-        if (throwable is UnauthorizedException) {
+        if (throwable is UnauthorizedException || throwable is NeedReLoggingException) {
             Timber.d("Token initialize failed, user will be logged out")
             tokenRefreshFailedLogOutUser()
             return

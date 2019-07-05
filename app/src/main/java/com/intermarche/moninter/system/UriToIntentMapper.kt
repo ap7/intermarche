@@ -109,24 +109,18 @@ class UriToIntentMapper(private val activity: Activity,
         }
     }
 
-    @SuppressLint("CheckResult")
     private fun shopIntent(uri: Uri, emitter: SingleEmitter<Intent>) {
-        userStoresManager.observeStoreStatus()
-                .flatMapSingle { storeStatus -> getHomeShops(storeStatus) }
-                .subscribeOn(ItmSchedulers.io())
-                .subscribe({ handleShops(it, uri, emitter) },
-                           { it.handleStoreNotFoundException(emitter) })
+        uri.lastPathSegment?.let {
+            emitter.onSuccess(ShopActivity.createIntent(activity, it))
+        } ?: emitter.onSuccess(splashScreenIntent)
     }
 
 
     @SuppressLint("CheckResult")
     private fun ordersIntent(emitter: SingleEmitter<Intent>) {
-        if(userSession.isSignedIn())
-        {
+        if (userSession.isSignedIn()) {
             emitter.onSuccess(AccountOrdersActivity.createIntent(activity))
-        }
-        else
-        {
+        } else {
             emitter.onSuccess(AccountActivity.createIntent(activity, true))
         }
     }
@@ -136,16 +130,13 @@ class UriToIntentMapper(private val activity: Activity,
     private fun productDetailsIntent(uri: Uri, emitter: SingleEmitter<Intent>) {
 
         val idProduct = uri.lastPathSegment
-      /*
-        case when the deeplink dont contains only the idProduct
-       */
+        /*
+          case when the deeplink dont contains only the idProduct
+         */
         idProduct?.let {
-            if(idProduct.contains("/"))
-            {
+            if (idProduct.contains("/")) {
                 Timber.e("wrong IdProduct")
-            }
-            else
-            {
+            } else {
                 getProductDetailsInteractor.getProductById(idProduct)
                         .subscribeOn(ItmSchedulers.io())
                         .observeOn(ItmSchedulers.mainThread())
@@ -160,15 +151,6 @@ class UriToIntentMapper(private val activity: Activity,
 
         }
 
-    }
-
-    private fun handleShops(it: HomeShops, uri: Uri, emitter: SingleEmitter<Intent>) {
-        it.getShopImageUrl(uri.lastPathSegment)?.let { images ->
-            emitter.onSuccess(ShopActivity.createIntent(activity,
-                                                        uri.lastPathSegment,
-                                                        images.headerImageUrl))
-
-        } ?: emitter.onSuccess(splashScreenIntent)
     }
 
     private fun getHomeShops(storeStatus: StoreStatus): Single<HomeShops> {

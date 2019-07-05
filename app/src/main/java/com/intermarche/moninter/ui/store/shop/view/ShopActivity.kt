@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.store.shop.view
 
 import android.app.Activity
 import android.os.Bundle
+import android.view.MenuItem
 import android.view.View
 import android.widget.ImageView
 import com.intermarche.moninter.R
@@ -58,7 +59,7 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
         private const val ARG_SHOP_ID = "x-shop_id"
         private const val ARG_SHOP_IMAGE_URL = "x-image_url"
 
-        fun createIntent(source: Activity, shopId: String, imageUrl: String?) = source.intentFor<ShopActivity>().apply {
+        fun createIntent(source: Activity, shopId: String, imageUrl: String? = null) = source.intentFor<ShopActivity>().apply {
             putExtra(ARG_SHOP_ID, shopId)
             imageUrl?.let { putExtra(ARG_SHOP_IMAGE_URL, it) }
         }
@@ -102,8 +103,8 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        shopId = intent.extras.getString(ARG_SHOP_ID)
-        shopImageUrl = intent.extras.getString(ARG_SHOP_IMAGE_URL)
+        shopId = intent.extras?.getString(ARG_SHOP_ID) ?: ""
+        shopImageUrl = intent.extras?.getString(ARG_SHOP_IMAGE_URL)
 
         when {
             isPromotionsById(shopId) -> {
@@ -138,8 +139,11 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
                                            binding.emptyStateViewModel = null
                                        }
 
-                                       shopImageView.loadUrl(shop.images.headerImageUrl)
-                                       shopImageView.show()
+                                       shop.images.headerImageUrl?.let {
+                                           shopImageView.loadUrl(it)
+                                           shopImageView.show()
+                                       } ?: shopImageView.go()
+
                                    }
                                    state.error -> {
                                        val error = state.asError()
@@ -174,6 +178,11 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
                            })
     }
 
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        if (item.itemId == android.R.id.home) onBackPressed()
+        return true
+    }
+
     override fun onResume() {
         super.onResume()
 
@@ -200,7 +209,7 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
 
     override fun onBackPressed() {
         if (filterDrawerManager.isOpen()) filterDrawerManager.close()
-        else super.onBackPressed()
+        else handleBack()
     }
 
     override fun onSupportNavigateUp() = finish().let { true }

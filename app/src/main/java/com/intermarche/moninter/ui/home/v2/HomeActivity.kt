@@ -83,8 +83,8 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.functions.BiFunction
 import kotlinx.android.synthetic.main.home_activity.*
 import timber.log.Timber
-import javax.inject.Inject
 import java.util.Calendar
+import javax.inject.Inject
 
 
 class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true), Listener, HomeShopAnimationsListener, HomeGalleryViewModel.Listener {
@@ -462,7 +462,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     }
 
     override fun onGotoShop(shopId: String) {
-        startActivity(ShopActivity.createIntent(this, shopId, null))
+        startActivity(ShopActivity.createIntent(this, shopId))
     }
 
 //================================================

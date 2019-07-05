@@ -197,25 +197,25 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         disposables += viewModel.observeShoppingCart()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe ({ (shoppingCart, universes, eCommerceAvailable, benefits, animations) ->
-                    view.setData(shoppingCart,
-                                 universes,
-                                 eCommerceAvailable,
-                                 benefits,
-                                 animations,
-                                 PriceFormatter.format(locale, currency, viewModel.shoppingCart.totalPrice, round = true))
+                .subscribe({ (shoppingCart, universes, eCommerceAvailable, benefits, animations) ->
+                               view.setData(shoppingCart,
+                                            universes,
+                                            eCommerceAvailable,
+                                            benefits,
+                                            animations,
+                                            PriceFormatter.format(locale, currency, viewModel.shoppingCart.totalPrice, round = true))
 
-                    if (shoppingCart.items.isEmpty())
-                        tagManager.sendEmptyCartViewTag()
-                    else
-                        tagManager.sendCartViewTag()
+                               if (shoppingCart.items.isEmpty())
+                                   tagManager.sendEmptyCartViewTag()
+                               else
+                                   tagManager.sendCartViewTag()
 
-                    isEcommerceAvailable = eCommerceAvailable
+                               isEcommerceAvailable = eCommerceAvailable
 
-                },
-                            {
-                                Timber.e(it.toString())
-                            })
+                           },
+                           {
+                               Timber.e(it.toString())
+                           })
 
         viewModel.updateValorizationNeeds(true)
         refreshData()
@@ -504,7 +504,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
      * Interactions with viewModel
      * *********************************************/
     override fun onGotoShop(shopId: String) {
-        startActivity(ShopActivity.createIntent(this, shopId, null))
+        startActivity(ShopActivity.createIntent(this, shopId))
     }
 
     override fun onGotoUrl(url: String) {

@@ -304,14 +304,14 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideNextSlotsCache(): Cache<NextTimeSlot> {
+    fun provideNextSlotsCache(): Cache<List<NextTimeSlot>> {
         return InMemoryCache(TTL.expiringOnNextHour())
     }
 
 
     @Provides
     @Singleton
-    fun provideStoreLocatorRepository(api: StoreApi, accountApi: AccountApi, storeDetailsCache: Cache<Store>, nextTimeslotsCache: Cache<NextTimeSlot>, onlinePreferences: OnlinePreferences): StoreRepository {
+    fun provideStoreLocatorRepository(api: StoreApi, accountApi: AccountApi, storeDetailsCache: Cache<Store>, nextTimeslotsCache: Cache<List<NextTimeSlot>>, onlinePreferences: OnlinePreferences): StoreRepository {
         return NetworkStoreRepository(api, accountApi, storeDetailsCache, nextTimeslotsCache, onlinePreferences)
     }
 

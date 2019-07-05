@@ -12,9 +12,7 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.utils.any
-import com.intermarche.moninter.utils.empty
 import com.intermarche.moninter.utils.given
-import com.intermarche.moninter.utils.some
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
@@ -43,12 +41,12 @@ class StoreNextTimeSlotInteractorTest {
     @Test
     fun should_get_next_time_slot() {
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(Data.store)))
-        given(storeRepository.getNextTimeSlot(Data.store.id)).willReturn(Single.just(timeSlot))
+        given(storeRepository.getNextTimeSlot(Data.store.id)).willReturn(Single.just(listOf(timeSlot)))
 
         val observer = interactor.execute().test()
 
         observer.assertComplete()
-                .assertValue(some(timeSlot))
+                .assertValue(listOf(timeSlot))
 
     }
 
@@ -59,7 +57,7 @@ class StoreNextTimeSlotInteractorTest {
         val observer = interactor.execute().test()
 
         observer.assertNoErrors()
-                .assertValue(empty())
+                .assertValue(emptyList())
     }
 
     @Test
@@ -69,7 +67,7 @@ class StoreNextTimeSlotInteractorTest {
         given(storesManager.observeStoreStatus()).willReturn(storeStatus)
         given(storeRepository.getNextTimeSlot(any(), any()))
                 .willReturn(Single.error(RuntimeException("Test error")))
-                .willReturn(Single.just(timeSlot))
+                .willReturn(Single.just(listOf(timeSlot)))
 
         // When
         val test = interactor.execute().test()
@@ -78,8 +76,8 @@ class StoreNextTimeSlotInteractorTest {
 
         // Then
         test.assertValueCount(2)
-                .assertValueAt(0) { it == empty<NextTimeSlot>() }
-                .assertValueAt(1) { it == some(timeSlot) }
+                .assertValueAt(0) { it.isEmpty() }
+                .assertValueAt(1) { it == listOf(timeSlot) }
 
     }
 
@@ -89,7 +87,7 @@ class StoreNextTimeSlotInteractorTest {
         given(storesManager.observeStoreStatus()).willReturn(Observable.create { emitter -> emitter.onNext(StorePresent(Data.store)) })
         given(storeRepository.getNextTimeSlot(any(), any()))
                 .willReturn(Single.error(RuntimeException("Test error")))
-                .willReturn(Single.just(timeSlot))
+                .willReturn(Single.just(listOf(timeSlot)))
 
         val retry = PublishSubject.create<Unit>()
 
@@ -99,8 +97,8 @@ class StoreNextTimeSlotInteractorTest {
 
         // Then
         test.assertValueCount(2)
-                .assertValueAt(0) { it == empty<NextTimeSlot>() }
-                .assertValueAt(1) { it == some(timeSlot) }
+                .assertValueAt(0) { it.isEmpty() }
+                .assertValueAt(1) { it == listOf(timeSlot) }
 
     }
 

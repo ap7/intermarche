@@ -7,9 +7,6 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.replayWhen
-import com.intermarche.moninter.utils.Optional
-import com.intermarche.moninter.utils.empty
-import com.intermarche.moninter.utils.some
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
@@ -56,17 +53,16 @@ class SaveUserLoyaltyStoreInteractor(private val userProfile: UserProfile, priva
  */
 class StoreNextTimeSlotInteractor(private val storeRepository: StoreRepository, private val storesManager: UserStoresManager) {
 
-    fun execute(retryEvent: Observable<Unit> = Observable.empty()): Observable<Optional<NextTimeSlot>> {
+    fun execute(retryEvent: Observable<Unit> = Observable.empty()): Observable<List<NextTimeSlot>> {
         return storesManager.observeStoreStatus()
                 .replayWhen(retryEvent)
                 .flatMapSingle { (status, force) ->
                     when (status) {
                         is StorePresent -> storeRepository.getNextTimeSlot(status.store.id, force)
                                 .subscribeOn(ItmSchedulers.io())
-                                .map { some(it) }
                                 .doOnError(Timber::e)
-                                .onErrorReturn { empty() }
-                        else -> Single.just(empty())
+                                .onErrorReturn { emptyList() }
+                        else -> Single.just(emptyList())
                     }
                 }
     }

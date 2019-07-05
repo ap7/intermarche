@@ -36,7 +36,6 @@ import com.intermarche.moninter.tools.featureflipping.FeatureEnum.HOME_V2
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel
-import com.intermarche.moninter.ui.home.view.HomeGalleryViewModel
 import com.intermarche.moninter.ui.home.view.HomeGalleryViewModelLegacy
 import com.intermarche.moninter.ui.home.view.HomeGalleryViewModelV2
 import com.intermarche.moninter.ui.home.view.HomeShopAnimationsListener
@@ -142,7 +141,7 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
         homeGalleries.hideGalleries(hide)
     }
 
-    fun observeStoreNextTimeSlot(): Observable<Optional<NextTimeSlot>> {
+    fun observeStoreNextTimeSlot(): Observable<List<NextTimeSlot>> {
         return storeNextTimeSlotInteractor.execute(nextSlotsRetry)
     }
 

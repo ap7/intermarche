@@ -442,8 +442,9 @@ class AppModule(private val application: Application) {
                                             userProfile: UserProfile,
                                             syncAccountInteractor: SyncAccountInteractor,
                                             saveDriveStore: SaveUserDriveStoreInteractor,
-                                            saveLoyaltyStore: SaveUserLoyaltyStoreInteractor): StoreDetailViewModelFactory {
-        return StoreDetailViewModelFactory(locationSource, storesManager, userProfile, syncAccountInteractor, saveDriveStore, saveLoyaltyStore)
+                                            saveLoyaltyStore: SaveUserLoyaltyStoreInteractor,
+                                            storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor): StoreDetailViewModelFactory {
+        return StoreDetailViewModelFactory(locationSource, storesManager, userProfile, syncAccountInteractor, saveDriveStore, saveLoyaltyStore, storeNextTimeSlotInteractor)
     }
 
     @Provides

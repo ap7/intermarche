@@ -553,8 +553,10 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideChooseBetweenStoresDialogViewModelFactory(saveDriveStoreInteractor: SaveUserDriveStoreInteractor): ChooseBetweenStoresDialogViewModelFactory {
-        return ChooseBetweenStoresDialogViewModelFactory(saveDriveStoreInteractor)
+    fun provideChooseBetweenStoresDialogViewModelFactory(saveDriveStoreInteractor: SaveUserDriveStoreInteractor,
+                                                         userProfile: UserProfile,
+                                                         usualProductsRepository: ProductSearchRepository): ChooseBetweenStoresDialogViewModelFactory {
+        return ChooseBetweenStoresDialogViewModelFactory(saveDriveStoreInteractor, userProfile, usualProductsRepository)
     }
 
     @Provides

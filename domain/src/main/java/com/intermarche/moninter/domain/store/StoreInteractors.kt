@@ -21,17 +21,20 @@ import timber.log.Timber
  */
 class SaveUserDriveStoreInteractor(private val userProfile: UserProfile, private val storesManager: UserStoresManager, private val cartSyncer: ShoppingCartSyncer, private val storeRepository: StoreRepository) {
 
-    fun execute(driveStore: Store): Completable {
+    fun execute(driveStore: Store, onComplete: (() -> Unit)? = null): Completable {
 
         if (driveStore.isPrivate && !userProfile.hasAccessToStore(driveStore.id)) {
             return Completable.error(PrivateStoreException())
         }
 
-        return storesManager.saveStore(driveStore).doOnComplete { cartSyncer.notifyChange() }
+        return storesManager.saveStore(driveStore).doOnComplete {
+            onComplete?.invoke()
+            cartSyncer.notifyChange()
+        }
     }
 
     fun execute(storeId: String): Completable = storeRepository.getStoreDetails(storeId)
-            .flatMapCompletable(::execute)
+            .flatMapCompletable { execute(it) }
 }
 
 /**

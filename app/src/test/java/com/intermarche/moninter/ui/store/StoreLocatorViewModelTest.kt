@@ -73,7 +73,8 @@ class StoreLocatorViewModelTest {
             storesFromOrFavoriteInteractor = storesFromOrFavoriteInteractor,
             syncAccountInteractor = syncAccountInteractor,
             storesManager = storesManager,
-            userStoreType = storeType
+            userStoreType = storeType,
+            usualProductsRepository = mock()
     )
 
     @Before

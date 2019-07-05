@@ -7,6 +7,8 @@ import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
+import com.intermarche.moninter.utils.Optional
+import com.intermarche.moninter.utils.empty
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
@@ -34,6 +36,16 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
         }
     }
 
+    fun getStoreSafe(): Single<Optional<Store>> {
+        return getStoreStatus(onlinePreferences.getAccount()).flatMap { status ->
+            when (status) {
+                is StorePresent -> Single.just(Optional(status.store))
+                else -> Single.just(empty())
+            }
+        }
+    }
+
+
     /**
      * Save store to local storage and to RCU if necessary
      */
@@ -45,9 +57,9 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
                         }
                     }
 
-    /* ****************************************
-     * Internal implementation
-     * ****************************************/
+/* ****************************************
+ * Internal implementation
+ * ****************************************/
 
     private fun getStoreStatus(account: Account?): Single<StoreStatus> {
         val accountStoreId = account?.storeId

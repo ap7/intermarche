@@ -25,7 +25,6 @@ import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.cache.InMemoryCache
 import com.intermarche.moninter.data.cache.LRUPersistentCache
 import com.intermarche.moninter.data.cache.TTL
-import com.intermarche.moninter.data.cache.TTL.Companion
 import com.intermarche.moninter.data.cart.LocalShoppingCartDao
 import com.intermarche.moninter.data.cart.LocalShoppingCartRepository
 import com.intermarche.moninter.data.cart.NetworkShoppingCartSyncer
@@ -66,6 +65,7 @@ import com.intermarche.moninter.data.network.loyalty.voucher.UserVouchersStatus
 import com.intermarche.moninter.data.network.loyalty.voucher.VoucherApi
 import com.intermarche.moninter.data.network.order.NetworkOrdersPlacedRepository
 import com.intermarche.moninter.data.network.order.OrdersPlacedApi
+import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.data.network.product.category.NetworkProductCategoryRepository
 import com.intermarche.moninter.data.network.product.category.ProductCategoryApi
 import com.intermarche.moninter.data.network.product.category.RawProductCategories
@@ -108,9 +108,7 @@ import com.intermarche.moninter.domain.loyalty.voucher.VoucherRepository
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
-import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.details.ProductDetailsRepository
-import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.sav.SavRepository
 import com.intermarche.moninter.domain.sav.SavService
@@ -324,8 +322,8 @@ class DataModule {
     }
 
     @Provides
-    fun provideProductRepository(productSearchApi: ProductSearchApi, cache: Cache<ProductsSearchResponseJson>): ProductSearchRepository {
-        return NetworkProductSearchRepository(productSearchApi, cache)
+    fun provideProductRepository(productSearchApi: ProductSearchApi, cacheSearch: Cache<ProductsSearchResponseJson>, cacheUsualProduct: Cache<Array<ProductJson>>): ProductSearchRepository {
+        return NetworkProductSearchRepository(productSearchApi, cacheSearch, cacheUsualProduct)
     }
 
     @Provides
@@ -367,6 +365,24 @@ class DataModule {
         )
     }
 
+    @Provides
+    @Singleton
+    fun provideUsualProductCache(gson: Gson, application: Application): Cache<Array<ProductJson>> {
+
+
+        return LRUPersistentCache(
+                gson = gson,
+                type = Array<ProductJson>::class.java,
+                diskLruCache = DiskLruCache.open(
+                        File("${application.cacheDir.path}/repositories/${LocalEnvironmentSwitch.selectedEnvironment()}/usual_products"),
+                        BuildConfig.VERSION_CODE,
+                        2,
+                        8 * 1024 * 1024 // 1Mo maximum (for all persisted data)
+                ),
+                defaultTtl = TTL.expiringTomorrow()
+
+        )
+    }
 
     @Provides
     @Singleton

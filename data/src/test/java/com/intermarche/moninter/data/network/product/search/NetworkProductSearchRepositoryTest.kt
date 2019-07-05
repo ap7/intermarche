@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.network.product.search
 
 import com.intermarche.moninter.data.network.product.ProductJson
+import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
@@ -16,7 +17,7 @@ class NetworkProductSearchRepositoryTest {
     @Before
     fun before() {
         api = mock()
-        repository = NetworkProductSearchRepository(api, mock())
+        repository = NetworkProductSearchRepository(api, mock(), mock())
         data = Data()
     }
 
@@ -37,7 +38,7 @@ class NetworkProductSearchRepositoryTest {
         // Given
         given(api.usualProducts(any())).willReturn(Single.create<List<ProductJson>> { emitter -> emitter.onSuccess(data.json.usualProductsResponse) })
         // Then
-        repository.usualProducts("accountId")
+        repository.usualProducts("accountId", store = Optional())
                 .test()
                 .assertValue(data.domain.usualProductList)
                 .assertNoErrors()

@@ -33,6 +33,7 @@ import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
+import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.PrivateStoreException
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
@@ -111,6 +112,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
     @Inject lateinit var syncAccountInteractor: SyncAccountInteractor
     @Inject lateinit var storesManager: UserStoresManager
     @Inject lateinit var storesOrFavoriteInteractor: StoresFromSearchOrFavoritesInteractor
+    @Inject lateinit var productSearchRepository: ProductSearchRepository
 
     @Inject lateinit var tagManager: TagManager
 
@@ -132,7 +134,8 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 storesFromOrFavoriteInteractor = storesOrFavoriteInteractor,
                 saveUserDriveStoreInteractor = saveDriveStore,
                 saveUserLoyaltyStoreInteractor = saveLoyaltyStore,
-                storesManager = storesManager)
+                storesManager = storesManager,
+                usualProductsRepository = productSearchRepository)
     }
 
     private val compositeDisposable = CompositeDisposable()
@@ -350,11 +353,11 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 }
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ (result, isStoreSearch) ->
-                    if (result.filteredStores.isNotEmpty()) snackbars.forEach { it.dismiss() }
+                               if (result.filteredStores.isNotEmpty()) snackbars.forEach { it.dismiss() }
 
-                    storeListLayoutManager.bind(result.filteredStores)
-                    storeMapManager.setMarkers(result.filteredStores)
-                    filterFragment.setActivatedFilters(result.activatedFilters, result.filteredStores.size)
+                               storeListLayoutManager.bind(result.filteredStores)
+                               storeMapManager.setMarkers(result.filteredStores)
+                               filterFragment.setActivatedFilters(result.activatedFilters, result.filteredStores.size)
                                storeListLayoutManager.isLoading = false
                                if (shouldCollapseStoresBottomSheet) {
                                    shouldCollapseStoresBottomSheet = false

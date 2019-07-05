@@ -14,8 +14,6 @@ import com.intermarche.moninter.utils.empty
 import com.intermarche.moninter.utils.some
 import io.reactivex.Completable
 import io.reactivex.CompletableObserver
-import io.reactivex.CompletableObserver
-import io.reactivex.Flowable
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
@@ -180,6 +178,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                     }
                 }.toCompletable()
     }
+
     fun retryStepOne(items: List<ShoppingCart.Item>): Single<DeliveryMethods> {
         val products = items.map { it.product }.distinctBy { it.ean13 }
         if (products.size == getItems().size) {

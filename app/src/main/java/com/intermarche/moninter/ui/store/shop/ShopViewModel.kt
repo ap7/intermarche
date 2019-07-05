@@ -36,14 +36,14 @@ class ShopViewModel(private val getShopUseCase: GetShopUseCase,
                 .mapStateWithRetry(retry)
     }
 
-    fun observeSearchArability() {
+    fun observeSearchAvability() {
         compositeDisposable += observeSearchAvailability(storesManager)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ isSearchAvailable.set(it) },
                            {
                                Timber.e(it)
-                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${ShopViewModel::class.java.simpleName}observeSearchArability")
+                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${ShopViewModel::class.java.simpleName}observeSearchAvability")
                            })
     }
 

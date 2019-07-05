@@ -25,7 +25,6 @@ import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SHOP
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
-import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
@@ -203,7 +202,7 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
                         { isAvailable -> searchView.apply { if (isAvailable) show() else go() } },
                         { error -> Timber.w(error) })
 
-        viewModel.observeSearchArability()
+        viewModel.observeSearchAvability()
     }
 
     override fun onPause() {

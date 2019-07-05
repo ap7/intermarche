@@ -167,7 +167,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                 }.toCompletable()
     }
 
-    fun syncBlocking(): Completable {
+    private fun syncBlocking(): Completable {
         return syncer.forceSyncNowBlocking(true)
                 .map { syncedItems ->
                     if (syncedItems is FilledSynchronizedItems) {

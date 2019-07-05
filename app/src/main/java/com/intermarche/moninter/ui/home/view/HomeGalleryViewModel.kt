@@ -43,6 +43,7 @@ abstract class HomeGalleryViewModel(private val interactor: GetHomeGalleriesInte
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .doOnSubscribe {
+                    homeGalleryList.clear()
                     onSubscribeAction.invoke()
                 }
                 .subscribe({

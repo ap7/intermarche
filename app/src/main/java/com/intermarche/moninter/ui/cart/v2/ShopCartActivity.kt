@@ -721,7 +721,7 @@ class ShopCartActivity : BaseActivity(R.layout.shopping_carts_types_activity), O
      * Interactions with viewModel
      * *********************************************/
     override fun onGotoShop(shopId: String) {
-        startActivity(ShopActivity.createIntent(this, shopId, null))
+        startActivity(ShopActivity.createIntent(this, shopId))
     }
 
     override fun onGotoUrl(url: String) {

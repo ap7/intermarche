@@ -83,8 +83,8 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.functions.BiFunction
 import kotlinx.android.synthetic.main.home_activity.*
 import timber.log.Timber
-import javax.inject.Inject
 import java.util.Calendar
+import javax.inject.Inject
 
 
 class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true), Listener, HomeShopAnimationsListener, HomeGalleryViewModel.Listener {
@@ -407,12 +407,10 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe(
-                        { (nextTimeSlot) ->
-                            if (nextTimeSlot != null) {
-                                homeStoreLayout.updateNextTimeSlot(nextTimeSlot)
-                            } else {
-                                homeStoreLayout.displayTimeSlotErrorValues()
-                            }
+                        { nextTimeSlot ->
+                            if (nextTimeSlot.isNotEmpty()) {
+                                homeStoreLayout.updateNextTimeSlot(nextTimeSlot.first())
+                            } else homeStoreLayout.displayTimeSlotErrorValues()
                         },
                         {
                             Timber.e(it)
@@ -462,7 +460,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     }
 
     override fun onGotoShop(shopId: String) {
-        startActivity(ShopActivity.createIntent(this, shopId, null))
+        startActivity(ShopActivity.createIntent(this, shopId))
     }
 
 //================================================

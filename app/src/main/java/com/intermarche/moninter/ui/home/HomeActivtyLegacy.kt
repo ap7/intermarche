@@ -9,7 +9,6 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.id
 import com.intermarche.moninter.data.analytics.TagManager
-import com.intermarche.moninter.databinding.HomeActivityBinding
 import com.intermarche.moninter.databinding.HomeActivityLegacyBinding
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
@@ -229,8 +228,10 @@ class HomeActivityLegacy : NavigableActivity(R.layout.home_activity_legacy, Type
                 listener = this@HomeActivityLegacy
                 this@HomeActivityLegacy.lifecycle.addObserver(this)
             }
+
         }
 
+        viewModel.hideGalleries(false)
 
 
         disposables += viewModel.observeHomeShopAnimations()
@@ -254,12 +255,10 @@ class HomeActivityLegacy : NavigableActivity(R.layout.home_activity_legacy, Type
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe(
-                        { (nextTimeSlot) ->
-                            if (nextTimeSlot != null) {
-                                homeStoreLayout.updateNextTimeSlot(nextTimeSlot)
-                            } else {
-                                homeStoreLayout.displayTimeSlotErrorValues()
-                            }
+                        { nextTimeSlot ->
+                            if (nextTimeSlot.isNotEmpty()) {
+                                homeStoreLayout.updateNextTimeSlot(nextTimeSlot.first())
+                            } else homeStoreLayout.displayTimeSlotErrorValues()
                         },
                         {
                             Timber.e(it)
@@ -296,7 +295,7 @@ class HomeActivityLegacy : NavigableActivity(R.layout.home_activity_legacy, Type
     }
 
     override fun onGotoShop(shopId: String) {
-        startActivity(ShopActivity.createIntent(this, shopId, null))
+        startActivity(ShopActivity.createIntent(this, shopId))
     }
 
     //================================================

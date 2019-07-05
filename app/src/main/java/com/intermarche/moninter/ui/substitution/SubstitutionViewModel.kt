@@ -3,6 +3,8 @@ package com.intermarche.moninter.ui.substitution
 import android.content.Context
 import android.view.View
 import androidx.appcompat.widget.AppCompatCheckBox
+import androidx.databinding.Observable
+import androidx.databinding.Observable.OnPropertyChangedCallback
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
@@ -66,7 +68,7 @@ class SubstitutionViewModel(
 
     private val isSubstituteAll = ObservableBoolean()
     private val isSubstituteAllLiveSubject = PublishSubject.create<Boolean>()
-    private val updatedSubstitutions: HashMap<String, Boolean> = hashMapOf()
+    private val updatedSubstitutions: HashMap<String, Boolean> = HashMap<String, Boolean>()
 
     init {
         observeShoppingCart()
@@ -85,15 +87,15 @@ class SubstitutionViewModel(
 
     }
 
-    private lateinit var substitutableItems: List<ShoppingCart.Item>
+    private var substitutableItems: MutableList<ShoppingCart.Item> = mutableListOf()
 
     private fun updateContent(pair: Pair<Collection<Item>, List<ProductCategory>>) {
         clearContent()
         isSubstituteAll.set(pair.first.isSubstituteAll)
-        substitutableItems = pair.first.substitutables
+        substitutableItems.addAll(pair.first.substitutables)
         substitutableItems.substitutables.forEach { updatedSubstitutions[it.product.ean13] = it.acceptsSubstitution }
 
-        productsViewModel.addAll(computeItemList(pair.first, pair.second))
+        productsViewModel.addAll(computeItemList(pair.first.substitutables, pair.second))
     }
 
     private fun computeItemList(shoppingCart: Collection<Item>,
@@ -140,7 +142,14 @@ class SubstitutionViewModel(
     }
 
     private fun updateSubstitutionAll(acceptsSubstitution: Boolean) {
-        substitutableItems.forEach { updatedSubstitutions[it.product.ean13] = acceptsSubstitution }
+        substitutableItems.forEach {
+            if (updatedSubstitutions[it.product.ean13] == null) {
+                updatedSubstitutions.put(it.product.ean13, acceptsSubstitution)
+
+            } else {
+                updatedSubstitutions[it.product.ean13] = acceptsSubstitution
+            }
+        }
         isSubstituteAllLiveSubject.onNext(acceptsSubstitution)
         isSubstituteAll.set(acceptsSubstitution)
     }
@@ -217,10 +226,16 @@ class SubstituableProductViewModel(private val cartItem: ShoppingCart.Item,
                                    override val variable: Int = BR.model) : AutobindedViewModel {
 
     init {
-        substituteAllFeed.subscribe({ isChecked.set(it) }, {
-            Timber.e(it)
-            CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.substituteAllFeed()")
-        })
+        substituteAllFeed.subscribe(
+                {
+                    isChecked.set(it)
+
+                },
+                {
+                    Timber.e(it)
+                    CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.substituteAllFeed()")
+                })
+
     }
 
     private val product = cartItem.product

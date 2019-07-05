@@ -15,7 +15,7 @@ import io.reactivex.Single
 class NetworkStoreRepository(private val storeApi: StoreApi,
                              private val accountApi: AccountApi,
                              private val storeDetailsCache: Cache<Store>,
-                             private val nextSlotsCache: Cache<NextTimeSlot>,
+                             private val nextSlotsCache: Cache<List<NextTimeSlot>>,
                              private val onlinePreferences: OnlinePreferences) : StoreRepository {
 
     override fun searchStores(query: StoreRepository.Query): Single<List<Store>> {
@@ -52,7 +52,7 @@ class NetworkStoreRepository(private val storeApi: StoreApi,
                         }
                     }
 
-    override fun getNextTimeSlot(storeId: String, forceLoad: Boolean): Single<NextTimeSlot> {
+    override fun getNextTimeSlot(storeId: String, forceLoad: Boolean): Single<List<NextTimeSlot>> {
         if (!forceLoad) {
             nextSlotsCache.get(storeId)?.let {
                 return Single.just(it)
@@ -60,7 +60,9 @@ class NetworkStoreRepository(private val storeApi: StoreApi,
         }
 
         return storeApi.storeNextTimeSlots(storeId)
-                .map { it.first().toNextTimeSlot() }
+                .map { list ->
+                    list.map { it.toNextTimeSlot() }
+                }
                 .doOnSuccess { nextSlotsCache.put(storeId, it) }
     }
 

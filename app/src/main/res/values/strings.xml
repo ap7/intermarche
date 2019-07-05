@@ -713,6 +713,9 @@
     <string name="store_detail_physical_only">Courses en magasin uniquement</string>
     <string name="store_detail_services_title">Services</string>
     <string name="store_detail_store_title">Mon magasin</string>
+    <string name="store_detail_service_full_time_slot">Complet pour les 7 prochains jours</string>
+    <string name="store_detail_service_not_available_time_slot">Temporairement indisponible</string>
+    <string name="store_detail_service_available_time_slot">%1$s • %2$s - %3$s</string>
 
     <string name="store_locator_access_mode">MODE(S) D\'ACCÈS</string>
     <string name="store_locator_cell_choose_label">Choisir</string>

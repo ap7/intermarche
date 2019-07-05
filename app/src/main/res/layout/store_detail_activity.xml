@@ -6,6 +6,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
+
         <variable
             name="model"
             type="com.intermarche.moninter.ui.store.StoreDetailViewModel"/>
@@ -47,7 +48,7 @@
 
                 <include
                     layout="@layout/store_detail_ecommerce"
-                    bind:eCommerceServices="@{model.eCommerceViewModel}"/>
+                    bind:model="@{model.eCommerceViewModel}"/>
 
                 <TextView
                     style="@style/AppTheme.TextAppearance.Title.Divider"

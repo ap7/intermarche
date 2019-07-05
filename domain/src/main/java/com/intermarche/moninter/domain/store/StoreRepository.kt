@@ -9,7 +9,7 @@ interface StoreRepository {
     fun searchStores(query: Query): Single<List<Store>>
     fun getStoreDetails(id: String, forceLoad: Boolean = false): Single<Store>
     fun checkPassword(storeId: String, accessCode: String): Single<Boolean>
-    fun getNextTimeSlot(storeId: String, forceLoad: Boolean = false): Single<NextTimeSlot>
+    fun getNextTimeSlot(storeId: String, forceLoad: Boolean = false): Single<List<NextTimeSlot>>
     fun storeTimeSlots(storeId: String): Single<DeliveryMethods>
     fun getStoresIdDelivered(city: String, zipCode: String): Single<List<String>>
     fun getStoresHistoryForUser(): Single<List<Store>>

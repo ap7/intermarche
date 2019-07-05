@@ -5,8 +5,10 @@ import android.os.Build
 import android.text.Html
 import android.view.View
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 import androidx.databinding.BaseObservable
 import androidx.databinding.Bindable
+import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.lifecycle.Lifecycle
@@ -15,6 +17,7 @@ import androidx.lifecycle.OnLifecycleEvent
 import androidx.recyclerview.widget.DividerItemDecoration
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
+import com.intermarche.moninter.core.quantityLabel
 import com.intermarche.moninter.core.toVolumeLabel
 import com.intermarche.moninter.data.analytics.data.favourites.UsualProductsStats
 import com.intermarche.moninter.domain.UserProfile
@@ -36,6 +39,8 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.databinding.ObservableString
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus
 import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus.USER_CONNECTED_WITHOUT_ECOMMERCE
 import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus.USER_CONNECTED_WITH_ECOMMERCE_LIST_EMPTY
@@ -49,6 +54,7 @@ import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ProductHeaderViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.TutorialViewModel
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
+import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model.EmptyCart
 import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
@@ -61,6 +67,7 @@ import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.deleteIf
 import com.intermarche.moninter.utils.show
 import io.reactivex.Observable
+import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.Observables
 import timber.log.Timber
@@ -102,7 +109,7 @@ class UsualProductsViewModel(
     // Exposed data
     //================================================
 
-    val productsViewModel = ObservableTransactionalList<AutobindedViewModel>()
+    val productsViewModel = ObservableArrayList<AutobindedViewModel>()
     val emptyStateViewModel = ObservableField<EmptyStateViewModel>()
     val itemDecoration = listOf(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
     val isLoading = ObservableBoolean(false)
@@ -117,18 +124,23 @@ class UsualProductsViewModel(
 
     private val usualProductsDisposable = CompositeDisposable()
 
-    init {
+
+    @OnLifecycleEvent(Lifecycle.Event.ON_CREATE)
+    fun initContent() {
         observeSearchAvailability()
         observeShoppingCart()
+        if (userSession.isSignedIn()) {
+            observeUsualProducts()
+        }
     }
 
     @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)
-    fun initContent() {
-        when {
-            !userSession.isSignedIn() -> displayNotSignedInState()
-            else -> observeUsualProducts()
+    fun checkUserSession() {
+        if (!userSession.isSignedIn()) {
+            displayNotSignedInState()
         }
     }
+
 
     private fun observeSearchAvailability() {
         compositeDisposable += observeSearchAvailability(storesManager)
@@ -142,8 +154,44 @@ class UsualProductsViewModel(
         compositeDisposable += observeShoppingCartForToolbar(storesManager, shoppingCart, locale)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ cart -> shoppingCartInfo.set(cart) },
+                .subscribe({ cart ->
+                               shoppingCartInfo.set(cart)
+                               if (shoppingCartInfo.get() is EmptyCart) {
+                                   productsViewModel.forEach {
+                                       if (it is UsualProductViewModel) {
+                                           it.isProductInCart.set(false)
+                                       }
+                                   }
+                               }
+                           },
                            Timber::w)
+        compositeDisposable += shoppingCart.observeItems()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({
+                               it.forEach { shoppingCartItem ->
+                                   val itemViewModel = productsViewModel.firstOrNull {
+                                       it is UsualProductViewModel && shoppingCartItem.product.ean13 == it.cellModel.product.ean13
+                                   }
+                                   if (itemViewModel is UsualProductViewModel) {
+                                       updateCellItemQuantity(itemViewModel.cellModel.product, shoppingCartItem.quantityIncrementCount)
+                                   }
+
+                               }
+                               productsViewModel.filter {
+                                   it is UsualProductViewModel
+                               }.forEach { usualProductViewModel ->
+                                   val containsInShoppingCart = shoppingCart.any {
+                                       (usualProductViewModel is UsualProductViewModel) && (it.product.ean13 == usualProductViewModel.cellModel.product.ean13)
+                                   }
+                                   if (!containsInShoppingCart) {
+                                       (usualProductViewModel as UsualProductViewModel).isProductInCart.set(false)
+                                   }
+                               }
+                           }, {
+                               Timber.e(it.toString())
+                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${UsualProductsViewModel::class.java.simpleName} shoppingCart.observeItems")
+                           })
     }
 
     private fun fetchUsualProducts(noCache: Boolean = false): Observable<List<ProductCellLayout.Model>> {
@@ -163,7 +211,7 @@ class UsualProductsViewModel(
                 .switchMap { it.combineWithShoppingCart(shoppingCart = shoppingCart, resources = resources, locale = locale) }
     }
 
-    private fun observeUsualProducts(noCache: Boolean = false) {
+    fun observeUsualProducts(noCache: Boolean = false) {
         usualProductsDisposable.clear()
         usualProductsDisposable += observeStore()
                 .subscribeOn(ItmSchedulers.io())
@@ -179,6 +227,7 @@ class UsualProductsViewModel(
 
                     }
                 }
+                .observeOn(AndroidSchedulers.mainThread())
                 .doFinally { isLoading.set(false) }
                 .subscribe(::updateContent, ::handleError)
 
@@ -195,9 +244,24 @@ class UsualProductsViewModel(
             displayEmptyState()
         } else {
             emptyStateViewModel.set(null)
-            productsViewModel.replaceAll(computeItemList(pair.first, pair.second))
+            productsViewModel.clear()
+            productsViewModel.addAll(computeItemList(pair.first, pair.second))
             listener?.sendScreenStatus(USER_CONNECTED_WITH_ECOMMERCE_LIST_NOT_EMPTY)
         }
+        usualProductsDisposable.clear()
+
+    }
+
+    private fun updateCellItemQuantity(product: Product, newQuantity: Int) {
+        val itemProductViewModel = productsViewModel.firstOrNull {
+            (it is UsualProductViewModel) && (it.cellModel.product.ean13 == product.ean13)
+        }
+        if (itemProductViewModel is UsualProductViewModel) {
+            itemProductViewModel.isProductInCart.set(newQuantity > 0)
+            itemProductViewModel.quantityLabel.set(quantityLabel(product, newQuantity, locale))
+
+        }
+
     }
 
     private fun computeItemList(productCellModels: List<ProductCellLayout.Model>, universes: List<ProductCategory>): MutableList<AutobindedViewModel> {
@@ -344,7 +408,7 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
     //================================================
     var isAvailable = cellModel.product.isAvailable
     var isProductInCart = ObservableBoolean(cellModel.quantity != 0)
-    var quantityLabel: String = cellModel.quantityLabel
+    var quantityLabel: ObservableString = ObservableString(cellModel.quantityLabel)
     val regulationPictoUrl = cellModel.product.pictograms.firstOrNull { it.idCategory == Product.Pictogram.CategoryType.QUALITY.id }?.imageUrl
             ?: ""
     val regulationPictoVisibility = cellModel.product.pictograms.firstOrNull { it.idCategory == Product.Pictogram.CategoryType.QUALITY.id } != null
@@ -364,6 +428,8 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
     val urlPicto1 = if (cellModel.pictogramsToQuickView.size > 0) cellModel.pictogramsToQuickView[0].imageUrl else ""
     val urlPicto2 = if (cellModel.pictogramsToQuickView.size > 1) cellModel.pictogramsToQuickView[1].imageUrl else ""
     val urlPicto3 = if (cellModel.pictogramsToQuickView.size > 2) cellModel.pictogramsToQuickView[2].imageUrl else ""
+    val textColorLight = R.color.text_light
+    val textColorBlack = R.color.text_black
     val soldByVisibility = cellModel.marketPlaceSeller != null
     val deliveryVisibility = cellModel.marketPlaceDelivery != null
 

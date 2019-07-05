@@ -14,7 +14,6 @@ import com.intermarche.moninter.utils.empty
 import com.intermarche.moninter.utils.some
 import io.reactivex.Completable
 import io.reactivex.CompletableObserver
-import io.reactivex.Flowable
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
@@ -57,7 +56,6 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
 
             return snapshotPrice + additionalPrice
         }
-
     val countUnique: Int
         get() = filterItems(includeNoStock = false).size
 
@@ -100,8 +98,17 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
         }
     }
 
+    fun addProductIntoCartBlocking(product: Product, units: Int, observer: CompletableObserver) {
+        shoppingCartRepository.addProductToCart(product, units, product.isSubstitutable) {
+            syncBlocking()
+                    .observeOn(ItmSchedulers.mainThread())
+                    .subscribe(observer)
+        }
+
+    }
+
     fun addOrUpdateComment(product: Product, comment: String): Item {
-        val item = shoppingCartRepository.addOrUpdateComment(product = product, comment = comment, substitutable = product.isSubstitutable, units = product.quantityIncrement)
+        val item = shoppingCartRepository.addOrUpdateComment(product = product, comment = comment, substitutable = product.isSubstitutable, units = 0)
         syncer.notifyChange()
         return item
     }
@@ -124,16 +131,17 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
     fun updateSubstitutionStatus(productsIdToSubstitutionStatus: List<Pair<String, Boolean>>) {
         productsIdToSubstitutionStatus.forEach {
             shoppingCartRepository[it.first]?.let { item ->
-                shoppingCartRepository.addProductToCart(item.product, item.quantityIncrementCount, it.second)
+                shoppingCartRepository.addProductToCart(item.product, 0, it.second)
             }
         }
         syncCart()
     }
 
     fun syncCart() {
-        if (syncer.valorizationNeeded.value) syncForCheckout().subscribe({}, {
-            Timber.e(it)
-        })
+        if (syncer.valorizationNeeded.value)
+            syncForCheckout().subscribe({}, {
+                Timber.e(it)
+            })
         else syncer.notifyChange()
     }
 
@@ -153,6 +161,18 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
 
                         lastValorisation.onNext(some(PreOrderStatus(filteredItems, syncedItems.totalLoyaltyCardBenefit, syncedItems.totalDiscount, syncedItems.animations, syncedItems.collectors)))
 
+                    } else {
+                        throw EmptyShoppingCartException()
+                    }
+                }.toCompletable()
+    }
+
+    private fun syncBlocking(): Completable {
+        return syncer.forceSyncNowBlocking(true)
+                .map { syncedItems ->
+                    if (syncedItems is FilledSynchronizedItems) {
+                        val filteredItems = syncedItems.items.keepRelevant(includeNoStock = true)
+                        lastValorisation.onNext(some(PreOrderStatus(filteredItems, syncedItems.totalLoyaltyCardBenefit, syncedItems.totalDiscount, syncedItems.animations, syncedItems.collectors)))
                     } else {
                         throw EmptyShoppingCartException()
                     }

@@ -110,8 +110,8 @@ class ShoppingCartTest {
         localShoppingCart.updateSubstitutionStatus(listOf(product1.ean13 to false, product2.ean13 to true))
 
         //Then
-        verify(cartRepository).addProductToCart(eq(product1), eq(3), eq(false), ArgumentMatchers.isNull())
-        verify(cartRepository).addProductToCart(eq(product2), eq(3), eq(true), ArgumentMatchers.isNull())
+        verify(cartRepository).addProductToCart(eq(product1), eq(0), eq(false), ArgumentMatchers.isNull())
+        verify(cartRepository).addProductToCart(eq(product2), eq(0), eq(true), ArgumentMatchers.isNull())
 
         verify(syncer, once()).notifyChange()
     }

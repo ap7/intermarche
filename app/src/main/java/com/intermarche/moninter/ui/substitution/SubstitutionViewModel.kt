@@ -87,12 +87,12 @@ class SubstitutionViewModel(
 
     }
 
-    private var substitutableItems: MutableList<ShoppingCart.Item> = mutableListOf()
+    private lateinit var substitutableItems: List<ShoppingCart.Item>
 
     private fun updateContent(pair: Pair<Collection<Item>, List<ProductCategory>>) {
         clearContent()
         isSubstituteAll.set(pair.first.isSubstituteAll)
-        substitutableItems.addAll(pair.first.substitutables)
+        substitutableItems = pair.first.substitutables
         substitutableItems.substitutables.forEach { updatedSubstitutions[it.product.ean13] = it.acceptsSubstitution }
 
         productsViewModel.addAll(computeItemList(pair.first.substitutables, pair.second))

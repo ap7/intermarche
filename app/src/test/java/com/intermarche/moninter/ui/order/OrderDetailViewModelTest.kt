@@ -29,7 +29,7 @@ class OrderDetailViewModelTest {
         ordersPlacedRepository = mock()
         userStoresManager = mock()
         shoppingCart = mock()
-        viewModel = OrderDetailViewModel(userProfile, ordersPlacedRepository, userStoresManager, shoppingCart)
+        viewModel = OrderDetailViewModel(userProfile, ordersPlacedRepository, userStoresManager, shoppingCart, mock())
     }
 
 

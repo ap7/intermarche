@@ -44,7 +44,7 @@ class ShopViewModelTest {
         shoppingCart = mock()
         localPreferences = mock()
         storesManager = mock()
-        viewModel = ShopViewModel(useCase, shoppingCart, storesManager)
+        viewModel = ShopViewModel(useCase, shoppingCart, mock(), storesManager)
     }
 
     @Test

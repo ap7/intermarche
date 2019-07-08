@@ -83,7 +83,7 @@ class SearchViewModelTest {
                                           storesManager,
                                           Locale.FRANCE,
                                           resources,
-                                          errorReporter)
+                                          errorReporter,userSession = mock())
     }
 
     @Test

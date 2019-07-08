@@ -101,7 +101,6 @@ class ProductDetailsActivity : BaseActivity(
         this.window.applyDefaultTransitions()
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        viewModel.setShouldLoggoutBehaviorSubscriber()
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         if (intent.hasExtra(EXTRA_PRODUCTDETAILS)) {
             productDetails = intent.getParcelableExtra(EXTRA_PRODUCTDETAILS)
@@ -112,6 +111,7 @@ class ProductDetailsActivity : BaseActivity(
         val openedFrom: OpenedFrom = intent.getSerializableExtra(OPENED_FROM) as OpenedFrom
 
         viewModel = getViewModel { productDetailsViewModelFactory.supply(product, productDetails, tagManager) }
+        viewModel.setShouldLoggoutBehaviorSubscriber()
         if (isProductDetailsV3Enabled()) {
             bindingsV3.model = viewModel
 

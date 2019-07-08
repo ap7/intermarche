@@ -1,5 +1,7 @@
 package com.intermarche.moninter.data.network
 
+import com.intermarche.moninter.data.network.ItmInterceptor.Config
+import com.intermarche.moninter.data.network.ItmInterceptor.TokenProvider
 import okhttp3.Interceptor
 import okhttp3.Interceptor.Chain
 import okhttp3.Request
@@ -12,9 +14,12 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
     companion object {
         const val PLATFORM_HEADER = "X-Red-Device"
         const val VERSION_HEADER = "X-Red-Version"
-        val CODES_NEEDING_REAUTH = arrayOf(400, 403)
-        val CODE_NEEDING_REFRECH = 401
+        val CODES_NEEDING_REAUTH = arrayOf(401, 403)
+
     }
+
+    var numberOf401 = 0
+
 
     override fun intercept(chain: Chain): Response {
         val baseRequest = chain.request()
@@ -25,19 +30,23 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
 
         // Invoke the chain with this token
         val firstResponse = chain.proceed(ongoingRequest)
-        if (firstResponse.code() in CODES_NEEDING_REAUTH) {
-            throw NeedReLoggingException()
-        } else {
-            if (firstResponse.code() != CODE_NEEDING_REFRECH) return firstResponse // Success or errors unrelated to Authentication issues
+        if (firstResponse.code() !in CODES_NEEDING_REAUTH) {
+            numberOf401 = 0
+            return firstResponse
+        } // Success or errors unrelated to Authentication issues
 
-            // Manage 401, try a new call with a new token (because token may have been invalidated for other reasons)
-            val newToken = tokenProvider.getAccessToken(forceNewToken = true)
+        numberOf401 += 1
 
-            if (newToken == firstToken) return firstResponse // Response may not change, proceed to a new call is useless
-
-            val newRequest = addHeaders(baseRequest, newToken)
-            return chain.proceed(newRequest)
+        if (numberOf401 > 1) {
+            throw  NeedReLoggingException()
         }
+        // Manage 401, try a new call with a new token (because token may have been invalidated for other reasons)
+        val newToken = tokenProvider.getAccessToken(forceNewToken = true)
+
+        if (newToken == firstToken) return firstResponse // Response may not change, proceed to a new call is useless
+
+        val newRequest = addHeaders(baseRequest, newToken)
+        return chain.proceed(newRequest)
     }
 
     private fun addHeaders(request: Request, accessToken: String?): Request =
@@ -56,5 +65,6 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
         fun getAccessToken(forceNewToken: Boolean = false): String?
     }
 }
+
 
 class NeedReLoggingException() : Throwable("need reLogging")

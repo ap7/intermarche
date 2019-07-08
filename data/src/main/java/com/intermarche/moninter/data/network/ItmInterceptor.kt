@@ -1,7 +1,6 @@
 package com.intermarche.moninter.data.network
 
-import com.intermarche.moninter.data.network.ItmInterceptor.Config
-import com.intermarche.moninter.data.network.ItmInterceptor.TokenProvider
+import com.intermarche.moninter.domain.NeedReLoggingException
 import okhttp3.Interceptor
 import okhttp3.Interceptor.Chain
 import okhttp3.Request
@@ -67,4 +66,3 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
 }
 
 
-class NeedReLoggingException() : Throwable("need reLogging")

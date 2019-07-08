@@ -2,6 +2,7 @@ package com.intermarche.moninter.domain.cart
 
 import android.os.Parcelable
 import com.intermarche.moninter.data.cart.EmptyShoppingCartException
+import com.intermarche.moninter.domain.NeedReLoggingException
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SynchronizedItems.DetailsPaniers
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
@@ -140,6 +141,9 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
     fun syncCart() {
         if (syncer.valorizationNeeded.value)
             syncForCheckout().subscribe({}, {
+                if (it is NeedReLoggingException) {
+
+                }
                 Timber.e(it)
             })
         else syncer.notifyChange()

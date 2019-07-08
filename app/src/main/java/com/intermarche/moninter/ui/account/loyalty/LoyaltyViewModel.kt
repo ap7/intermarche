@@ -105,6 +105,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
         fun onShowFullScreenCard()
         fun onDataChanged(hasData: Boolean)
         fun onGotoVouchers(showLoadedVouchers: Boolean, isPressOnZone: Boolean)
+        fun showErrorToastLogout()
     }
 
     /* *********************************************
@@ -249,10 +250,14 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
     private fun onError(throwable: Throwable) {
         Timber.e(throwable)
         isLoading.set(false)
-        hasData.set(false)
-        emptyState.set(EmptyStateViewModel(titleRes = throwable.toCommonErrorStringRes(), imageRes = R.drawable.img_warning_connect, actions = listOf(
-                ActionViewModel(actionRes = R.string.retry, onClick = ::refresh, isPrimary = false)
-        )))
+        if (emptyState.get() == null) {
+            listener?.showErrorToastLogout()
+        } else {
+            hasData.set(false)
+            emptyState.set(EmptyStateViewModel(titleRes = throwable.toCommonErrorStringRes(), imageRes = R.drawable.img_warning_connect, actions = listOf(
+                    ActionViewModel(actionRes = R.string.retry, onClick = ::refresh, isPrimary = false)
+            )))
+        }
     }
 
     /* *********************************************

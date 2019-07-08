@@ -101,6 +101,7 @@ class ProductDetailsActivity : BaseActivity(
         this.window.applyDefaultTransitions()
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
+        viewModel.setShouldLoggoutBehaviorSubscriber()
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         if (intent.hasExtra(EXTRA_PRODUCTDETAILS)) {
             productDetails = intent.getParcelableExtra(EXTRA_PRODUCTDETAILS)

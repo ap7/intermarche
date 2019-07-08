@@ -57,6 +57,9 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
 
             return snapshotPrice + additionalPrice
         }
+
+    val shouldLoggoutBehaviorSubject: BehaviorSubject<Boolean> = BehaviorSubject.createDefault(false)
+
     val countUnique: Int
         get() = filterItems(includeNoStock = false).size
 
@@ -142,7 +145,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
         if (syncer.valorizationNeeded.value)
             syncForCheckout().subscribe({}, {
                 if (it is NeedReLoggingException) {
-
+                    shouldLoggoutBehaviorSubject.onNext(true)
                 }
                 Timber.e(it)
             })

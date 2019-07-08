@@ -6,7 +6,9 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
+import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
+import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.tabs.TabLayout.Tab
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
@@ -177,6 +179,9 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         goTo(DownloadableVouchersActivity.createIntent(this, showLoadedVouchers))
     }
 
+    override fun showErrorToastLogout() {
+        Toast.makeText(this, R.string.error_no_network, Snackbar.LENGTH_LONG).show()
+    }
 
     //================================================
     // BaseActivity

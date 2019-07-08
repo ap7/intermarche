@@ -51,7 +51,7 @@ import java.util.Locale
 
 class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                             private val userProfile: UserProfile,
-                            private val userSession: UserSession,
+                            val userSession: UserSession,
                             userStoresManager: UserStoresManager,
                             locale: Locale,
                             deliveryMethodsRepository: DeliveryMethodsRepository,

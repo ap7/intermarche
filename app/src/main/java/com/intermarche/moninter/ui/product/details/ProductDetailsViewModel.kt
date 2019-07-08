@@ -18,6 +18,7 @@ import com.intermarche.moninter.core.getQuantityLabel
 import com.intermarche.moninter.core.toPricePerUnitLabel
 import com.intermarche.moninter.core.toVolumeLabel
 import com.intermarche.moninter.data.analytics.TagManager
+import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Delivery
 import com.intermarche.moninter.domain.product.Mode
@@ -58,6 +59,7 @@ import java.util.Locale
 
 class ProductDetailsViewModelFactory(private val storesManager: UserStoresManager,
                                      private val shoppingCart: ShoppingCart,
+                                     private val userSession: UserSession,
                                      private val resources: AndroidResources,
                                      private val productDetailsInteractor: GetProductDetailsInteractor) {
     fun supply(product: Product, productDetails: ProductDetails?, tagManager: TagManager): ProductDetailsViewModel {
@@ -74,6 +76,8 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                               override val shoppingCart: ShoppingCart,
                               productDetailsInteractor: GetProductDetailsInteractor,
                               private val product: Product,
+                              userSession: UserSession,
+                              var tagManager: TagManager) : QuantityPickerViewModel(shoppingCart, userSession = userSession), LifecycleObserver {
                               private val resources: AndroidResources,
                               productDetails: ProductDetails?,
                               var tagManager: TagManager) : QuantityPickerViewModel(shoppingCart), LifecycleObserver {

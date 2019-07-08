@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.Menu
+import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
@@ -15,6 +16,7 @@ import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.data.network.CheckoutConflictFoundException
 import com.intermarche.moninter.data.network.UnauthorizedException
 import com.intermarche.moninter.databinding.PaymentActivityBinding
+import com.intermarche.moninter.domain.NeedReLoggingException
 import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.ERROR
@@ -185,8 +187,11 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
 
 
     private fun handleError(throwable: Throwable) {
-
-        if (throwable is CheckoutConflictFoundException) {
+        if (throwable is NeedReLoggingException) {
+            viewModel.signOut()
+            Toast.makeText(this, throwable.toCommonErrorStringRes(), Toast.LENGTH_LONG).show()
+            leaveFlow(LEAVE_FLOW_RESULT_CODE)
+        } else if (throwable is CheckoutConflictFoundException) {
             dialog = showAlertDialog {
                 setTitle(R.string.checkout_conflict_dialog_tunel2_title)
                 setMessage(R.string.checkout_conflict_dialog_tunel2_msg)

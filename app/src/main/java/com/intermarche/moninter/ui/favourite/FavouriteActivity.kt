@@ -71,6 +71,7 @@ class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FA
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         viewModel = getViewModel { vmFactory.supply() }
+        viewModel.setShouldLoggoutBehaviorSubscriber()
         bindings.model = viewModel
 
 

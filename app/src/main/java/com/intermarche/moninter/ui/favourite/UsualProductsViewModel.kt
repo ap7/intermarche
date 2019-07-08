@@ -77,7 +77,7 @@ import java.util.Locale
 
 class UsualProductsViewModel(
         context: Context,
-        private val userSession: UserSession,
+        userSession: UserSession,
         private val resources: AndroidResources,
         private val userProfile: UserProfile,
         private val productLocalPreferences: ProductLocalPreferences,
@@ -85,7 +85,7 @@ class UsualProductsViewModel(
         private val storesManager: UserStoresManager,
         private val usualProductsRepository: ProductSearchRepository,
         private val productCategoryRepository: ProductCategoryRepository,
-        private val locale: Locale = Locale.getDefault()) : QuantityPickerViewModel(shoppingCart = shoppingCart), LifecycleObserver {
+        private val locale: Locale = Locale.getDefault()) : QuantityPickerViewModel(shoppingCart = shoppingCart, userSession = userSession), LifecycleObserver {
 
     //================================================
     // Listener

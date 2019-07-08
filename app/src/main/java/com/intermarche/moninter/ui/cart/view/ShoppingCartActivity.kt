@@ -129,6 +129,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
+        viewModel.setShouldLoggoutBehaviorSubscriber()
         toolbar?.setNavigationOnClickListener { finish() }
         androidResources = AndroidResources(this)
 
@@ -384,6 +385,9 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                 }
 
                 override fun onError(e: Throwable) {
+                    if (e is NeedReLoggingException) {
+                        tokenRefreshFailedLogOutUser()
+                    }
                     footer_button?.setLoading(false)
                     Timber.e(e.toString())
                 }
@@ -485,7 +489,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     }
 
     private fun handleError(throwable: Throwable) {
-        if (throwable is UnauthorizedException || throwable is NeedReLoggingException) {
+        if (throwable is NeedReLoggingException) {
             Timber.d("Token initialize failed, user will be logged out")
             tokenRefreshFailedLogOutUser()
             return

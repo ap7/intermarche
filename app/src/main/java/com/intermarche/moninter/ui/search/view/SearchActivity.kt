@@ -125,6 +125,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
+        viewModel.setShouldLoggoutBehaviorSubscriber()
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         var initialQuery = ""
         if (intent.hasExtra(ARG_QUERY)) {

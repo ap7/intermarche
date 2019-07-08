@@ -1,21 +1,21 @@
 package com.intermarche.moninter.ui.account.management
 
 import android.app.Activity
-import android.app.AlertDialog
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.string
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.system.createDialerIntent
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.sav.AccountSavThemesActivity
 import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.show
 import kotlinx.android.synthetic.main.account_help_activity.*
 import javax.inject.Inject
 
@@ -23,7 +23,10 @@ import javax.inject.Inject
 class AccountHelpActivity : NavigableActivity(R.layout.account_help_activity, Type.ACCOUNT) {
 
     companion object {
-        fun createIntent(source: Context) = source.intentFor<AccountHelpActivity>()
+        const val NOT_LOGON_USER_UI = "not_logon_user_ui"
+        fun createIntent(source: Context, notLogOnUserUi: Boolean = false) = source.intentFor<AccountHelpActivity>().apply {
+            putExtra(NOT_LOGON_USER_UI, notLogOnUserUi)
+        }
     }
 
     var alertDialog: androidx.appcompat.app.AlertDialog? = null
@@ -41,11 +44,18 @@ class AccountHelpActivity : NavigableActivity(R.layout.account_help_activity, Ty
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-
+        val notLogOnUserUi = intent?.extras?.getBoolean(NOT_LOGON_USER_UI, false) ?: false
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         account_help_call_img.setOnClickListener { makeCall() }
-        call_help_button.setOnClickListener { makeCall() }
-        send_message_help_button.setOnClickListener { launchContactSavActivity() }
+        if (notLogOnUserUi) {
+            call_help_button.go()
+            send_message_help_button.go()
+        } else {
+            call_help_button.show()
+            send_message_help_button.show()
+            call_help_button.setOnClickListener { makeCall() }
+            send_message_help_button.setOnClickListener { launchContactSavActivity() }
+        }
         help_version_text.text = resources.getString(R.string.app_version, BuildConfig.HEADER_VERSION)
     }
 

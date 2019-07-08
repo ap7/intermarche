@@ -1,6 +1,5 @@
 package com.intermarche.moninter.data.network.product.search
 
-import android.annotation.SuppressLint
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.data.network.product.toProduct
@@ -13,13 +12,11 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.utils.Optional
 import io.reactivex.Observable
 import io.reactivex.Single
-import timber.log.Timber
-import java.lang.StringBuilder
 
 
 class NetworkProductSearchRepository(private val productSearchApi: ProductSearchApi, private val cacheSearch: Cache<ProductsSearchResponseJson>, private val cacheUsualProducts: Cache<Array<ProductJson>>) : ProductSearchRepository {
-    override fun searchProduct(storeId: String, query: Query): Single<ProductList> {
-        val keyBuilder: StringBuilder = StringBuilder("")
+    override fun searchProduct(storeId: String, query: Query, withCache: Boolean): Single<ProductList> {
+        val keyBuilder = StringBuilder("")
         query.text?.let {
             keyBuilder.append(it)
         } ?: run {
@@ -28,7 +25,7 @@ class NetworkProductSearchRepository(private val productSearchApi: ProductSearch
         keyBuilder.append(storeId)
         keyBuilder.append(query.pageIndex)
         val key = keyBuilder.toString()
-        return if (cacheSearch.get(key) != null) {
+        return if (cacheSearch.get(key) != null && withCache) {
             Single.just(cacheSearch.get(key)).map {
                 it.toProductList()
             }

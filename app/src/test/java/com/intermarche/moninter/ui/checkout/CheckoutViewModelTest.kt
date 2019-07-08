@@ -921,7 +921,8 @@ class CheckoutViewModelTest {
                                  storesManager = storesManager,
                                  androidResources = stringResource,
                                  country = franceCountry,
-                                 deliveryMethodsRepository = mock())
+                                 deliveryMethodsRepository = mock(),
+                                 usualProductsRepository = mock())
     }
 
     private val amountImmediateReduction = ImmediateReduction(AMOUNT, 2.5, 2.5, 3, ZonedDateTime.now())

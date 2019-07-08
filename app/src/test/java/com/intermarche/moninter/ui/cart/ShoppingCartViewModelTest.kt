@@ -16,7 +16,6 @@ import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
-import com.intermarche.moninter.domain.cart.SynchronizedItems.DetailsPaniers
 import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
@@ -373,7 +372,7 @@ class ShoppingCartViewModelTest {
         given(shoppingCart.totalPrice).willReturn(22.29)
         given(shoppingCart.countUnique).willReturn(3)
         given(shoppingCart.lastValorisation).willReturn(BehaviorSubject.createDefault(empty()))
-        given(shoppingCart.detailsPaniers).willReturn(BehaviorSubject.createDefault(DetailsPaniers(null, null)))
+        given(shoppingCart.detailsPaniers).willReturn(BehaviorSubject.createDefault(empty()))
 
         val expectedUiCart = UiCart(price = "22,29 €",
                                     itemCount = "3 produits",
@@ -407,7 +406,7 @@ class ShoppingCartViewModelTest {
 
         shoppingCart.setupWith(product1, product2, product3)
         given(shoppingCart.lastValorisation).willReturn(BehaviorSubject.createDefault(empty()))
-        given(shoppingCart.detailsPaniers).willReturn(BehaviorSubject.createDefault(DetailsPaniers(null, null)))
+        given(shoppingCart.detailsPaniers).willReturn(BehaviorSubject.createDefault(empty()))
 
         // When
         viewModel.observeShoppingCart().test()
@@ -433,7 +432,7 @@ class ShoppingCartViewModelTest {
 
         shoppingCart.setupWith(product1, product2, product3)
         given(shoppingCart.lastValorisation).willReturn(BehaviorSubject.createDefault(empty()))
-        given(shoppingCart.detailsPaniers).willReturn(BehaviorSubject.createDefault(DetailsPaniers(null, null)))
+        given(shoppingCart.detailsPaniers).willReturn(BehaviorSubject.createDefault(empty()))
 
         // When
         viewModel.observeShoppingCart().test()
@@ -459,7 +458,7 @@ class ShoppingCartViewModelTest {
 
         shoppingCart.setupWith(product1, product2, product3)
         given(shoppingCart.lastValorisation).willReturn(BehaviorSubject.createDefault(empty()))
-        given(shoppingCart.detailsPaniers).willReturn(BehaviorSubject.createDefault(DetailsPaniers(null, null)))
+        given(shoppingCart.detailsPaniers).willReturn(BehaviorSubject.createDefault(empty()))
 
         val uiCart = UiCart(price = "22,29 €",
                             itemCount = "3 produits",
@@ -494,7 +493,7 @@ class ShoppingCartViewModelTest {
 
         shoppingCart.setupWith(product1, product2, product3)
         given(shoppingCart.lastValorisation).willReturn(BehaviorSubject.createDefault(empty()))
-        given(shoppingCart.detailsPaniers).willReturn(BehaviorSubject.createDefault(DetailsPaniers(null, null)))
+        given(shoppingCart.detailsPaniers).willReturn(BehaviorSubject.createDefault(empty()))
 
         val uiCart = UiCart(price = "22,29 €",
                             itemCount = "3 produits",

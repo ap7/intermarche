@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.product.families
 
+import androidx.databinding.ObservableBoolean
 import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.product.addPage
@@ -40,6 +41,7 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
      * return the latest result when re-subscribing to it.
      */
     private val productListSubject = BehaviorSubject.create<State<ProductListResult>>()
+    private val withSearchCache = ObservableBoolean(true)
     val productList: Observable<State<ProductListResult>> = productListSubject
     private var lastProductList = ProductList.EMPTY_PRODUCT_LIST
 
@@ -55,7 +57,7 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
                 .switchMap { query ->
                     Timber.v("Requested $query")
                     storesManager.getStoreOrError()
-                            .flatMap { productSearchRepository.searchProduct(it.id, query) }
+                            .flatMap { productSearchRepository.searchProduct(it.id, query, withSearchCache.get()) }
                             .toObservable()
                             .subscribeOn(ItmSchedulers.io())
                             .map { lastProductList.addPage(it, exceptionReporter) }
@@ -86,11 +88,18 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
 
     fun retrySearch(): Unit = retry.accept(Unit)
 
-    fun setSort(sort: Sort): Unit = queryParams.accept(queryParams.value.copy(sort = sort, page = 1))
+    fun setSort(sort: Sort) {
+        withSearchCache.set(false)
+        queryParams.accept(queryParams.value.copy(sort = sort, page = 1))
+    }
 
-    fun setFilters(filters: List<UiFilterGroup>): Unit = queryParams.accept(queryParams.value.copy(filters = filters.toSelectedFilters(), page = 1))
+    fun setFilters(filters: List<UiFilterGroup>) {
+        withSearchCache.set(false)
+        queryParams.accept(queryParams.value.copy(filters = filters.toSelectedFilters(), page = 1))
+    }
 
     fun removeFilter(filter: Query.Filter) {
+        withSearchCache.set(false)
         queryParams.accept(queryParams.value.copy(filters = queryParams.value.filters.removeFilter(filter), page = 1))
     }
 

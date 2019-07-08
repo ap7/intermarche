@@ -46,7 +46,6 @@ class MonInterApplication : BuildTypeApplication() {
         Fabric.with(this,
                     Crashlytics.Builder().core(
                             CrashlyticsCore.Builder()
-                                    .disabled(!BuildConfig.CRASHLYTICS_ENABLED)
                                     .build()
                     ).build())
         Batch.setConfig(Config(BuildConfig.BATCH_API_KEY))

@@ -88,7 +88,6 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        viewModel.setShouldLoggoutBehaviorSubscriber()
         shelf = intent.extras.getParcelable(ProductFamiliesActivity.ARG_SHELF_CATEGORY)
         universe = intent.extras.getParcelable(ProductFamiliesActivity.ARG_UNIVERSE_CATEGORY)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)

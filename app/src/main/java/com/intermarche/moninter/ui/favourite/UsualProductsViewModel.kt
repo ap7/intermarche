@@ -19,6 +19,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.core.quantityLabel
 import com.intermarche.moninter.core.toVolumeLabel
 import com.intermarche.moninter.data.analytics.data.favourites.UsualProductsStats
+import com.intermarche.moninter.domain.NeedReLoggingException
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -40,6 +41,7 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
+import com.intermarche.moninter.ui.cart.ShouldLogoutListener
 import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus
 import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus.USER_CONNECTED_WITHOUT_ECOMMERCE
 import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus.USER_CONNECTED_WITH_ECOMMERCE_LIST_EMPTY
@@ -314,6 +316,10 @@ class UsualProductsViewModel(
                 visibilityPullToRefresh.set(false)
                 displayNoECommerceState()
             }
+            is NeedReLoggingException -> {
+                displayNotSignedInState(false)
+                userSession.signOut()
+            }
             is StoreStatusException -> {
                 displayNoECommerceState()
                 visibilityPullToRefresh.set(false)
@@ -339,7 +345,7 @@ class UsualProductsViewModel(
         listener?.sendScreenStatus(USER_CONNECTED_WITH_ECOMMERCE_LIST_EMPTY)
     }
 
-    private fun displayNotSignedInState() {
+    private fun displayNotSignedInState(sendTag: Boolean = true) {
         productsViewModel.clear()
         emptyStateViewModel.set(EmptyStateViewModel(titleRes = R.string.usual_products_not_signed_state_title,
                                                     imageRes = R.drawable.img_usual_products,
@@ -351,7 +357,9 @@ class UsualProductsViewModel(
                                                                                      onClick = { listener?.onSignUpClick() },
                                                                                      isPrimary = false,
                                                                                      actionDescriptionRes = R.string.usual_products_not_signed_state_sign_up_desc))))
-        listener?.sendScreenStatus(USER_NOT_CONNECTED)
+        if (sendTag) {
+            listener?.sendScreenStatus(USER_NOT_CONNECTED)
+        }
     }
 
     private fun displayNoECommerceState() {

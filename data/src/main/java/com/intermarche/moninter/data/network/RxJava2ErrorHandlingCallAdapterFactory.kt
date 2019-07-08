@@ -4,6 +4,7 @@ import com.google.gson.Gson
 import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponseJson.ShoppingCartJson
 import com.intermarche.moninter.data.network.cart.toSynchronizedItems
 import com.intermarche.moninter.data.util.buildGson
+import com.intermarche.moninter.domain.NeedReLoggingException
 import io.reactivex.Completable
 import io.reactivex.Flowable
 import io.reactivex.Maybe

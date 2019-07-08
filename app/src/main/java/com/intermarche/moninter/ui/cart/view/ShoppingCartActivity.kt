@@ -36,6 +36,7 @@ import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.Listener
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
 import com.intermarche.moninter.ui.cart.v2.ShopCartActivity
+import com.intermarche.moninter.ui.cart.ShouldLogoutListener
 import com.intermarche.moninter.ui.cart.view.ShoppingCartView.State.FILLED
 import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity
 import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity.Companion.DELETE_CLOSED_RAYON_RESULT_CODE
@@ -73,7 +74,12 @@ import timber.log.Timber
 import java.util.Locale
 import javax.inject.Inject
 
-class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDialogInteractionListener, Listener {
+class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDialogInteractionListener, Listener, ShouldLogoutListener {
+    override fun onShouldLogout() {
+        tokenRefreshFailedLogOutUser()
+
+    }
+
     companion object {
         private const val AUTH_REQUEST_CODE = 150
         private const val CHECKOUT_REQUEST_CODE = 160
@@ -224,6 +230,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         refreshData()
 
         viewModel.listener = this
+        viewModel.shouldLogoutListener=this
     }
 
     private fun refreshData() {

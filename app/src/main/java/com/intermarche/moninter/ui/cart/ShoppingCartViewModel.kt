@@ -224,6 +224,11 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
         return lstAccessMode
     }
 
+
+}
+
+interface ShouldLogoutListener {
+    fun onShouldLogout()
 }
 
 abstract class BaseShoppingCartViewModel(override val shoppingCart: ShoppingCart, val locale: Locale, val userStoresManager: UserStoresManager, val deliveryMethodsRepository: DeliveryMethodsRepository) : QuantityPickerViewModel(shoppingCart) {

@@ -59,7 +59,7 @@ internal fun OrderPlacedJson.ItemJson.toItem(): OrderPlaced.Item {
             label = label,
             brand = brand,
             type = productType.toType(),
-            price = product?.price ?: price,
+            price = price,
             firstQuantityIncrement = firstQuantityIncrement,
             quantityIncrement = quantityIncrement,
             quantityIncrementCount = quantityIncrementCount,

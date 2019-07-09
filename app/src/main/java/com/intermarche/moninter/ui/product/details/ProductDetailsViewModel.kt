@@ -68,7 +68,7 @@ class ProductDetailsViewModelFactory(private val storesManager: UserStoresManage
             product.marketPlace = null
         }
 
-        return ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, resources, productDetails, tagManager)
+        return ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product = product, resources = resources, productDetails = productDetails, tagManager = tagManager, userSession = userSession)
     }
 }
 
@@ -79,7 +79,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                               userSession: UserSession,
                               var tagManager: TagManager,
                               private val resources: AndroidResources,
-                              productDetails: ProductDetails?) : QuantityPickerViewModel(shoppingCart,userSession), LifecycleObserver {
+                              productDetails: ProductDetails?) : QuantityPickerViewModel(shoppingCart, userSession), LifecycleObserver {
 
     companion object {
         const val NUMBER_OF_PICTOGRAM_TO_SHOW = 6

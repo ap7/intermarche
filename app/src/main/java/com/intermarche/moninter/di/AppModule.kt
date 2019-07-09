@@ -553,8 +553,9 @@ class AppModule(private val application: Application) {
     @Provides
     @Singleton
     fun provideProductDetailsViewModelFactory(storesManager: UserStoresManager, shoppingCart: ShoppingCart, productDetailsInteractor: GetProductDetailsInteractor, androidResources: AndroidResources, userSession: UserSession): ProductDetailsViewModelFactory {
-        return ProductDetailsViewModelFactory(storesManager, shoppingCart, androidResources,productDetailsInteractor = productDetailsInteractor, userSession = userSession)
+        return ProductDetailsViewModelFactory(storesManager, shoppingCart, resources = androidResources, productDetailsInteractor = productDetailsInteractor, userSession = userSession)
     }
+
     @Provides
     @Singleton
     fun provideChooseBetweenStoresDialogViewModelFactory(saveDriveStoreInteractor: SaveUserDriveStoreInteractor,
@@ -634,11 +635,12 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideCheckoutConflictViewModelFactory(shoppingCart: ShoppingCart, resources: AndroidResources, locale: Locale): CheckoutConflictViewModelFactory {
+    fun provideCheckoutConflictViewModelFactory(shoppingCart: ShoppingCart, resources: AndroidResources, locale: Locale, userSession: UserSession): CheckoutConflictViewModelFactory {
         return CheckoutConflictViewModelFactory(
                 shoppingCart = shoppingCart,
                 resources = resources,
-                locale = locale
+                locale = locale,
+                userSession = userSession
         )
     }
 

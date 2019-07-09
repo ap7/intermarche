@@ -75,10 +75,10 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                         private val userProfile: UserProfile,
                         val storesManager: UserStoresManager,
                         private val androidResources: AndroidResources,
-                        private val userSession: UserSession,
+                        userSession: UserSession,
                         country: Account.Country,
                         private val usualProductsRepository: ProductSearchRepository,
-                        deliveryMethodsRepository: DeliveryMethodsRepository) : BaseShoppingCartViewModel(shoppingCart, deliveryMethodsRepository = deliveryMethodsRepository, locale = Locale.FRANCE, userStoresManager = storesManager) {
+                        deliveryMethodsRepository: DeliveryMethodsRepository) : BaseShoppingCartViewModel(shoppingCart, deliveryMethodsRepository = deliveryMethodsRepository, locale = Locale.FRANCE, userStoresManager = storesManager,userSession = userSession) {
 
     val form = CheckoutFormModel(orderPhoneNumber = userProfile.getAccount()!!.cellPhone,
                                  country = country)

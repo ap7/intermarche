@@ -77,7 +77,6 @@ import javax.inject.Inject
 class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDialogInteractionListener, Listener, ShouldLogoutListener {
     override fun onShouldLogout() {
         tokenRefreshFailedLogOutUser()
-
     }
 
     companion object {
@@ -231,7 +230,6 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         refreshData()
 
         viewModel.listener = this
-        viewModel.shouldLogoutListener=this
     }
 
     private fun refreshData() {

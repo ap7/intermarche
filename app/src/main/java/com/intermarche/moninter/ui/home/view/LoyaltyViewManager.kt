@@ -26,7 +26,6 @@ class LoyaltyViewManager(private val loyaltyView: View,
     private val loyaltyDescView by loyaltyView.bindView<TextView>(R.id.home_loyalty_desc)
     private val loyaltyStatusView by loyaltyView.bindView<TextView>(R.id.home_loyalty_status)
 
-    private val noLoyaltyTitleView by noLoyaltyView.bindView<TextView>(R.id.home_no_loyalty_title)
     private val noLoyaltyDescView by noLoyaltyView.bindView<TextView>(R.id.home_no_loyalty_desc)
 
     private var context: Context = loyaltyView.context
@@ -38,7 +37,7 @@ class LoyaltyViewManager(private val loyaltyView: View,
                 NO_LOYALTY, CANCELED -> bindNoLoyaltyView(firstName, shouldShowName)
                 else -> hideLoyaltyViews()
             }
-        }?:kotlin.run{
+        } ?: kotlin.run {
             hideLoyaltyViews()
         }
     }
@@ -120,13 +119,11 @@ class LoyaltyViewManager(private val loyaltyView: View,
         loyaltyView.go(false)
         noLoyaltyView.show(false)
         if (!shouldShowName) {
-            noLoyaltyTitleView.go(false)
             val desc = SpannableString(context.getString(R.string.home_no_loyalty_desc))
             desc.setSpan(StyleSpan(Typeface.BOLD), 0, 45, 0)
             desc.setSpan(StyleSpan(Typeface.NORMAL), 45, desc.length, 0)
             noLoyaltyDescView.text = desc
         } else {
-            noLoyaltyTitleView.text = context.getString(R.string.home_hello_title, firstName)
             noLoyaltyDescView.text = context.getString(R.string.home_no_loyalty_desc)
         }
         noLoyaltyView.setOnClickListener { onClickListener() }

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
         xmlns:tools="http://schemas.android.com/tools">
 
     <data>
@@ -10,61 +9,43 @@
             type="com.intermarche.moninter.ui.home.view.HomeShopAnimationsItemViewModel"/>
     </data>
 
-
-    <androidx.cardview.widget.CardView
-        style="@style/AppTheme.CardView"
+    <LinearLayout
+        backgroundUrl="@{model.backgroundUrl}"
         android:layout_width="@dimen/home_shop_animation_vertical_width"
         android:layout_height="@dimen/home_shop_animation_vertical_height"
+        android:layout_marginBottom="@dimen/value_8dp"
         android:layout_marginEnd="@dimen/value_4dp"
         android:layout_marginStart="@dimen/value_4dp"
         android:layout_marginTop="@dimen/value_8dp"
-        android:contentDescription="@{model.text}"
-        android:foreground="?attr/selectableItemBackground"
+        android:foreground="@drawable/rectangle_with_grey_stroke_and_radius"
+        android:gravity="center_vertical"
+        android:importantForAccessibility="noHideDescendants"
         android:onClick="@{() -> model.onLaunchAction()}"
-        app:cardBackgroundColor="@color/background_grey_darker"
-        app:cardCornerRadius="@dimen/value_4dp"
-        app:cardElevation="@dimen/value_2dp"
-        app:cardUseCompatPadding="true">
+        android:orientation="horizontal">
 
         <ImageView
-            imageUrl="@{model.backgroundUrl}"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:adjustViewBounds="true"
+            android:id="@+id/imageView"
+            imageUrl="@{model.foregroundUrl}"
+            android:layout_width="78dp"
+            android:layout_height="63dp"
+            android:layout_marginStart="@dimen/value_8dp"
             android:importantForAccessibility="no"
-            android:scaleType="centerCrop"/>
+            tools:src="@drawable/bg_product_placeholder"/>
 
-        <LinearLayout
+        <TextView
+            android:id="@+id/textView"
+            style="AppTheme.TextAppearance.Title.H4.Regular.intermarche"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:gravity="center_vertical"
-            android:importantForAccessibility="noHideDescendants"
-            android:orientation="horizontal">
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_marginEnd="@dimen/value_8dp"
+            android:layout_marginStart="@dimen/value_8dp"
+            android:ellipsize="end"
+            android:lines="3"
+            android:text="@{model.text}"
+            android:textAlignment="center"
+            tools:text="Un ticket de caisse c'est nul sauf quand ça vous fait gagner des milliers de cadeaux"/>
+    </LinearLayout>
 
-            <ImageView
-                android:id="@+id/imageView"
-                imageUrl="@{model.foregroundUrl}"
-                android:layout_width="78dp"
-                android:layout_marginStart="@dimen/value_8dp"
-                android:layout_height="63dp"
-                android:importantForAccessibility="no"
-                tools:src="@drawable/bg_product_placeholder"/>
-
-            <TextView
-                android:id="@+id/textView"
-                style="AppTheme.TextAppearance.Title.H4.Regular.intermarche"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_vertical"
-                android:textAlignment="center"
-                android:layout_marginEnd="@dimen/value_8dp"
-                android:layout_marginStart="@dimen/value_8dp"
-                android:ellipsize="end"
-                android:lines="3"
-                android:text="@{model.text}"
-                tools:text="Un ticket de caisse c'est nul sauf quand ça vous fait gagner des milliers de cadeaux"/>
-        </LinearLayout>
-
-    </androidx.cardview.widget.CardView>
 
 </layout>

@@ -77,10 +77,9 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                               productDetailsInteractor: GetProductDetailsInteractor,
                               private val product: Product,
                               userSession: UserSession,
-                              var tagManager: TagManager) : QuantityPickerViewModel(shoppingCart, userSession = userSession), LifecycleObserver {
+                              var tagManager: TagManager,
                               private val resources: AndroidResources,
-                              productDetails: ProductDetails?,
-                              var tagManager: TagManager) : QuantityPickerViewModel(shoppingCart), LifecycleObserver {
+                              productDetails: ProductDetails?) : QuantityPickerViewModel(shoppingCart,userSession), LifecycleObserver {
 
     companion object {
         const val NUMBER_OF_PICTOGRAM_TO_SHOW = 6

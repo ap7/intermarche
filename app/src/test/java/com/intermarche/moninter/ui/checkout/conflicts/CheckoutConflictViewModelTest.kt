@@ -30,9 +30,8 @@ class CheckoutConflictViewModelTest {
 
     private val model: CheckoutConflictViewModel by lazy {
         CheckoutConflictViewModel(shoppingCart, resources, locale, filledSynchronizedItems,
-                                  footerCartView)
+                                  footerCartView, mock())
     }
-
 
 
     @Before
@@ -43,7 +42,6 @@ class CheckoutConflictViewModelTest {
     }
 
     private val product = Data().domain.product
-
 
 
     val checkoutConflicts = CheckoutConflicts(invalidAdvantagesProducts = listOf("1").toJavaArrayList(),

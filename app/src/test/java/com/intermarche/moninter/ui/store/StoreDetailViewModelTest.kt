@@ -34,7 +34,9 @@ import io.reactivex.subjects.BehaviorSubject
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.ArgumentMatchers
 import org.mockito.Mock
+import org.mockito.Mockito.isNull
 import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
 
@@ -137,14 +139,14 @@ class StoreDetailViewModelTest {
         // Given
         val viewModel = storeDetailViewModel()
         viewModel.listener = listener
-        given(saveUserDrive.execute(any<Store>())).willReturn(Completable.complete())
+        given(saveUserDrive.execute(any<Store>(), ArgumentMatchers.isNull())).willReturn(Completable.complete())
 
         // When
         viewModel.onChoose(mock())
 
         // Then
         inOrder(saveUserDrive, listener) {
-            verify(saveUserDrive).execute(eq(store))
+            verify(saveUserDrive).execute(eq(store), ArgumentMatchers.isNull())
             verify(listener).onStoreChosen(eq(store))
         }
     }
@@ -171,14 +173,14 @@ class StoreDetailViewModelTest {
         // Given
         val viewModel = storeDetailViewModel()
         viewModel.listener = listener
-        given(saveUserDrive.execute(any<Store>())).willReturn(Completable.complete())
+        given(saveUserDrive.execute(any<Store>(), ArgumentMatchers.isNull())).willReturn(Completable.complete())
 
         // When
         viewModel.onChoose(mock())
 
         // Then
         inOrder(saveUserDrive, listener) {
-            verify(saveUserDrive).execute(eq(store))
+            verify(saveUserDrive).execute(eq(store), ArgumentMatchers.isNull())
             verify(listener).onStoreChosen(eq(store))
         }
     }
@@ -229,14 +231,14 @@ class StoreDetailViewModelTest {
         // Given
         val viewModel = storeDetailViewModel()
         viewModel.listener = listener
-        given(saveUserDrive.execute(eq(store))).willReturn(Completable.error(RuntimeException("Test error")))
+        given(saveUserDrive.execute(eq(store), ArgumentMatchers.isNull())).willReturn(Completable.error(RuntimeException("Test error")))
 
         // When
         viewModel.onChoose(mock())
 
         // Then
         inOrder(saveUserDrive, listener) {
-            verify(saveUserDrive).execute(eq(store))
+            verify(saveUserDrive).execute(eq(store), ArgumentMatchers.isNull())
             verify(listener).onSaveUserStoreError(any())
         }
     }

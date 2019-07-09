@@ -61,6 +61,7 @@ import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel.V
 import com.intermarche.moninter.ui.prospectus.view.ProspectusActivity
 import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
+import com.intermarche.moninter.ui.search.view.SearchActivity.Companion.ARG_START_SCAN
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.store.StoreDetailActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
@@ -191,7 +192,9 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         if (LocalFeatureFlipping.isFeatureActivated(SEARCH_WITH_SCAN)) {
             icnSearchWithScan.show()
             icnSearchWithScan.setOnClickListener {
-                goTo(Intent(this, SearchBarCodeScannerActivity::class.java), REQUEST_CODE_BAR_SEARCH)
+                goTo(Intent(this, SearchActivity::class.java).apply {
+                    putExtra(SearchActivity.ARG_START_SCAN, true)
+                })
             }
         } else {
             icnSearchWithScan.hide()
@@ -202,10 +205,6 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         super.onActivityResult(requestCode, resultCode, data)
         when (requestCode) {
             REQUEST_CODE_LOCATOR -> if (resultCode == Activity.RESULT_OK) tagManager.sendUserChoseAStore()
-            REQUEST_CODE_BAR_SEARCH -> if (resultCode == SearchBarCodeScannerActivity.RESULT_PRODUCT_NOT_FOUND) {
-                val barCodeText = data?.extras?.getString(BaseBarCodeScannerActivity.EXTRA_BARCODE, "") ?: ""
-                goTo(SearchActivity.createIntent(this, barCodeText, true))
-            }
         }
     }
 

@@ -214,6 +214,7 @@
                         <androidx.cardview.widget.CardView
                             style="@style/AppTheme.CardView.storeCardHome"
                             app:cardElevation="@dimen/value_2dp">
+
                             <include layout="@layout/home_store"/>
 
 

@@ -235,7 +235,13 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
                                binding.searchAvailable = it
-                               binding.setOnSearch { goTo(SearchActivity.createIntent(this@HomeActivity)) }
+                               labelSearchExpanded.setOnClickListener {
+                                   goTo(SearchActivity.createIntent(this@HomeActivity))
+                               }
+                               icnSearchExpanded.setOnClickListener {
+                                   goTo(SearchActivity.createIntent(this@HomeActivity))
+
+                               }
                                binding.icnSearchExpanded.apply {
                                    if (!it) {
                                        visibility = View.INVISIBLE

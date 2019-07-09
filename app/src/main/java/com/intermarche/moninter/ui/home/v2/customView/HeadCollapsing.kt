@@ -33,6 +33,7 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
     private lateinit var toolbarSearchContainer: ConstraintLayout
     private lateinit var icnNavigationToolbar: ImageView
     private var searchIsVisible = false
+    var isSearchAvailable = false
 
     private lateinit var appBarLayout: AppBarLayout
 
@@ -42,7 +43,7 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
     private var lastOffset = -1
 
     companion object {
-        const val ANIMATION_DELAY : Long = 700
+        const val ANIMATION_DELAY: Long = 700
     }
 
     constructor(context: Context) : this(context, null) {}
@@ -81,7 +82,7 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
         appBarLayout = findParentAppBarLayout()
         toolbar = findSiblingToolbar()
 
-        var toolbarLayout = toolbar.findViewById<RelativeLayout>(R.id.toolbarLayout)
+        val toolbarLayout = toolbar.findViewById<RelativeLayout>(R.id.toolbarLayout)
         toolbarSearchContainer = toolbarLayout.findViewById(R.id.toolbarSearchContainer)
 
         toolbarSearchContainer.visibility = View.INVISIBLE
@@ -128,13 +129,13 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
 
     private fun updateViews(updatePercentage: Float) {
         val inversePercentage = 1 - updatePercentage
-
-        if (inversePercentage > 0.72) {
-            showToolBarSearch(toolbarSearchContainer)
-        } else {
-            hideToolBarSearch(toolbarSearchContainer)
+        if (isSearchAvailable) {
+            if (inversePercentage > 0.72) {
+                showToolBarSearch(toolbarSearchContainer)
+            } else {
+                hideToolBarSearch(toolbarSearchContainer)
+            }
         }
-
     }
 
     fun hideToolBarSearch(toolbarSearchContainer: ConstraintLayout) {

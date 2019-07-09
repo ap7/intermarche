@@ -161,20 +161,29 @@
                                     android:layout_width="match_parent"
                                     android:layout_height="match_parent">
 
-                                    <ImageButton
-                                        android:id="@+id/icnSearchExpanded"
-                                        style="@style/icon_search_appbar_home"
-                                        android:src="@drawable/ic_search"/>
+                                    <LinearLayout android:id="@+id/search_container"
+                                                  android:layout_width="match_parent"
+                                                  android:layout_height="match_parent"
+                                                  android:layout_alignEnd="@+id/icnSearchWithScan"
+                                                  android:clickable="true"
+                                                  android:focusable="true"
+                                                  android:gravity="center_vertical"
+                                                  android:orientation="horizontal"
+                                                  android:paddingEnd="@dimen/value_16dp"
+                                                  android:paddingStart="@dimen/value_16dp">
 
-                                    <TextView
-                                        android:id="@+id/labelSearchExpanded"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
-                                        android:layout_centerVertical="true"
-                                        android:layout_marginEnd="@dimen/value_16dp"
-                                        android:layout_toEndOf="@+id/icnSearchExpanded"
-                                        android:text="@string/label_search_product"
-                                        android:textAppearance="@style/AppTheme.TextAppearance.hintSearchHome"/>
+                                        <ImageView android:layout_width="wrap_content"
+                                                   android:layout_height="wrap_content"
+                                                   android:layout_marginEnd="@dimen/value_8dp"
+                                                   android:src="@drawable/ic_search"/>
+
+                                        <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="match_parent"
+                                            android:gravity="center_vertical"
+                                            android:text="@string/label_search_product"/>
+                                    </LinearLayout>
+
 
                                     <ImageButton
                                         android:id="@+id/icnSearchWithScan"

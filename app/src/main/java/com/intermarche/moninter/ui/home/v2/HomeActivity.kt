@@ -135,6 +135,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     private var is50AnsEnabled = true
     private var isPendingOrderEnabled = true
     private var isLoyaltyEnabled = true
+    var isSearchAvailabe = false
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -171,6 +172,11 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         } else {
             btnConfigureHome.go()
         }
+
+        search_container.setOnClickListener {
+            goTo(SearchActivity.createIntent(this@HomeActivity))
+        }
+
         handelFeatureFlippingScan()
         homeCustomisationViewModel = getViewModel { homeCustomisationViewModelFactory.supply() }
 
@@ -193,7 +199,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
             icnSearchWithScan.show()
             icnSearchWithScan.setOnClickListener {
                 goTo(Intent(this, SearchActivity::class.java).apply {
-                    putExtra(SearchActivity.ARG_START_SCAN, true)
+                    putExtra(ARG_START_SCAN, true)
                 })
             }
         } else {
@@ -234,18 +240,14 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
+                               stuff_container?.isSearchAvailable = it
                                binding.searchAvailable = it
-                               labelSearchExpanded.setOnClickListener {
-                                   goTo(SearchActivity.createIntent(this@HomeActivity))
-                               }
-                               icnSearchExpanded.setOnClickListener {
-                                   goTo(SearchActivity.createIntent(this@HomeActivity))
-
-                               }
-                               binding.icnSearchExpanded.apply {
+                               isSearchAvailabe = it
+                               search_container.apply {
                                    if (!it) {
-                                       visibility = View.INVISIBLE
-                                       setOnClickListener { v -> goTo(SearchActivity.createIntent(this@HomeActivity)) }
+                                       hide()
+                                   } else {
+                                       show()
                                    }
                                }
                            },
@@ -429,7 +431,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         disposables.clear()
     }
 
-    fun rearrangeItemView(id: Int, newPosition: Int) {
+    private fun rearrangeItemView(id: Int, newPosition: Int) {
         val view = root_scroll?.findViewById<View>(id)
         val oldIndex = root_scroll?.indexOfChild(view)
         oldIndex?.let {

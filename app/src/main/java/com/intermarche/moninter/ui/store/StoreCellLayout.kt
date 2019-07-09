@@ -4,6 +4,7 @@ import android.content.Context
 import android.util.AttributeSet
 import android.view.View
 import android.widget.Button
+import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.cardview.widget.CardView
 import com.intermarche.moninter.R
@@ -17,6 +18,7 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.drawableBottom
 import com.intermarche.moninter.utils.getColorCompat
+import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.setDrawableBottom
 import com.intermarche.moninter.utils.setDrawableLeft
@@ -32,6 +34,7 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : CardView(
     private val storeAdress by bindView<TextView>(R.id.store_locator_store_cell_adress)
     private val online_course by bindView<TextView>(R.id.online_course)
     private val storeChoose by bindView<Button>(R.id.store_locator_store_cell_choose)
+    private val storeLocatorStoreCellServices by bindView<LinearLayout>(R.id.store_locator_store_cell_services)
     private lateinit var accessModeViews: LinkedList<TextView>
 
     var onStoreClickListener: OnStoreClickListener? = null
@@ -43,8 +46,8 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : CardView(
 
         online_course.visibility = View.GONE
 
-        model?.storeLabel.let {
-            var storeName = it.toString().replace(resources.getString(R.string.label_to_remove_from_store_name), "").trim()
+        model.storeLabel.let {
+            val storeName = it.toString().replace(resources.getString(R.string.label_to_remove_from_store_name), "").trim()
             storeNameTextView.text = storeName
         }
 
@@ -56,7 +59,7 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : CardView(
                 context.getString(R.string.store_locator_cell_detail, model.storeDetail, it)
             }
         }
-        var pdvAdress = model.store.address.address + " " + model.store.address.postCode + " " +  model.store.address.townLabel
+        val pdvAdress = model.store.address.address + " " + model.store.address.postCode + " " + model.store.address.townLabel
         storeAdress.text = pdvAdress
 
         setOnClickListener { onStoreClickListener?.onStoreClick(model) }
@@ -70,7 +73,14 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : CardView(
                 storeChoose.drawableBottom = null
             }
         } else storeSelected()
-        model.store.eCommerceServices.displayAccessModeViews(accessModeViews, model.canBeDelivered)
+        val eCommerceServices = model.store.eCommerceServices
+        if (eCommerceServices.isEmpty()) {
+            storeLocatorStoreCellServices.go()
+        } else {
+            storeLocatorStoreCellServices.show()
+            model.store.eCommerceServices.displayAccessModeViews(accessModeViews, model.canBeDelivered)
+
+        }
 
 
         if (!model.store.eCommerceIsAvailable()) {

@@ -139,6 +139,10 @@ class UsualProductsViewModel(
     fun checkUserSession() {
         if (!userSession.isSignedIn()) {
             displayNotSignedInState()
+        } else {
+            if (productsViewModel.isEmpty()) {
+                observeUsualProducts()
+            }
         }
     }
 

@@ -61,6 +61,7 @@ import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel.V
 import com.intermarche.moninter.ui.prospectus.view.ProspectusActivity
 import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
+import com.intermarche.moninter.ui.search.view.SearchActivity.Companion.ARG_START_SCAN
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.store.StoreDetailActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
@@ -134,6 +135,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     private var is50AnsEnabled = true
     private var isPendingOrderEnabled = true
     private var isLoyaltyEnabled = true
+    var isSearchAvailabe = false
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -170,6 +172,11 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         } else {
             btnConfigureHome.go()
         }
+
+        search_container.setOnClickListener {
+            goTo(SearchActivity.createIntent(this@HomeActivity))
+        }
+
         handelFeatureFlippingScan()
         homeCustomisationViewModel = getViewModel { homeCustomisationViewModelFactory.supply() }
 
@@ -191,7 +198,9 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         if (LocalFeatureFlipping.isFeatureActivated(SEARCH_WITH_SCAN)) {
             icnSearchWithScan.show()
             icnSearchWithScan.setOnClickListener {
-                goTo(Intent(this, SearchBarCodeScannerActivity::class.java), REQUEST_CODE_BAR_SEARCH)
+                goTo(Intent(this, SearchActivity::class.java).apply {
+                    putExtra(ARG_START_SCAN, true)
+                })
             }
         } else {
             icnSearchWithScan.hide()
@@ -202,10 +211,6 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         super.onActivityResult(requestCode, resultCode, data)
         when (requestCode) {
             REQUEST_CODE_LOCATOR -> if (resultCode == Activity.RESULT_OK) tagManager.sendUserChoseAStore()
-            REQUEST_CODE_BAR_SEARCH -> if (resultCode == SearchBarCodeScannerActivity.RESULT_PRODUCT_NOT_FOUND) {
-                val barCodeText = data?.extras?.getString(BaseBarCodeScannerActivity.EXTRA_BARCODE, "") ?: ""
-                goTo(SearchActivity.createIntent(this, barCodeText, true))
-            }
         }
     }
 
@@ -235,12 +240,14 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
+                               stuff_container?.isSearchAvailable = it
                                binding.searchAvailable = it
-                               binding.setOnSearch { goTo(SearchActivity.createIntent(this@HomeActivity)) }
-                               binding.icnSearchExpanded.apply {
+                               isSearchAvailabe = it
+                               search_container.apply {
                                    if (!it) {
-                                       visibility = View.INVISIBLE
-                                       setOnClickListener { v -> goTo(SearchActivity.createIntent(this@HomeActivity)) }
+                                       hide()
+                                   } else {
+                                       show()
                                    }
                                }
                            },
@@ -424,7 +431,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         disposables.clear()
     }
 
-    fun rearrangeItemView(id: Int, newPosition: Int) {
+    private fun rearrangeItemView(id: Int, newPosition: Int) {
         val view = root_scroll?.findViewById<View>(id)
         val oldIndex = root_scroll?.indexOfChild(view)
         oldIndex?.let {

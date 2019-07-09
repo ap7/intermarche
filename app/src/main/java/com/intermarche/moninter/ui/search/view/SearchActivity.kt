@@ -7,8 +7,6 @@ import android.os.Parcelable
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.SearchView.OnQueryTextListener
 import androidx.recyclerview.widget.DefaultItemAnimator
-import androidx.recyclerview.widget.RecyclerView.ItemAnimator
-import androidx.recyclerview.widget.SimpleItemAnimator
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.product.ProductListResult
@@ -54,12 +52,12 @@ import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.inputMethodManager
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.rootView
 import com.intermarche.moninter.utils.show
+import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import kotlinx.android.parcel.Parcelize
@@ -74,12 +72,12 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
 
     companion object {
-        fun createIntent(source: Activity, query: String? = null, showEmptyState: Boolean = false) = source.intentFor<SearchActivity>().apply {
+        fun createIntent(source: Activity, query: String? = null, startScan: Boolean = false) = source.intentFor<SearchActivity>().apply {
             if (query != null) {
                 putExtra(ARG_QUERY, query)
             }
-            if (showEmptyState) {
-                putExtra(ARG_EMPTY_STATE, showEmptyState)
+            if (startScan) {
+                putExtra(ARG_START_SCAN, startScan)
             }
         }
 
@@ -95,7 +93,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         const val ARG_IS_SEARCH_MODE = "ARG_IS_SEARCH_MODE"
         const val ARG_CURRENT_TERMS = "ARG_CURRENT_TERMS"
         const val ARG_QUERY = "arg_query"
-        const val ARG_EMPTY_STATE = "arg_empty_state"
+        const val ARG_START_SCAN = "arg_start_scan"
         const val REQUEST_CODE_BARCODE_SCAN = 2019
     }
 
@@ -117,6 +115,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     lateinit var searchViewManager: SearchViewManager
 
     private var dialog: AlertDialog? = null
+    private var isCommingFromHome = false
 
     /* ***************** */
     /*     Life cycle    */
@@ -130,15 +129,8 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         var initialQuery = ""
         if (intent.hasExtra(ARG_QUERY)) {
             initialQuery = intent.getStringExtra(ARG_QUERY)
-
         }
-        if (intent.hasExtra(ARG_EMPTY_STATE)) {
-            searchViewManager = SearchViewManager(rootView, this, initialQuery, false)
-            showBarCodeEmptyState(initialQuery)
-        } else {
-            searchViewManager = SearchViewManager(rootView, this, initialQuery)
-
-        }
+        searchViewManager = SearchViewManager(rootView, this, initialQuery)
 
         autocompleteViewModel = getViewModel { autocompleteViewModelFactory.supply() }
 
@@ -206,6 +198,11 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                                                                                        })
         scan.setOnClickListener {
             goTo(Intent(this, SearchBarCodeScannerActivity::class.java), REQUEST_CODE_BARCODE_SCAN)
+        }
+
+        if (intent.hasExtra(ARG_START_SCAN)) {
+            goTo(Intent(this, SearchBarCodeScannerActivity::class.java), REQUEST_CODE_BARCODE_SCAN)
+            isCommingFromHome = true
         }
     }
 
@@ -315,10 +312,21 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if ((requestCode == REQUEST_CODE_BARCODE_SCAN) && (resultCode == SearchBarCodeScannerActivity.RESULT_PRODUCT_NOT_FOUND)) {
-            val barCodeText = data?.extras?.getString(BaseBarCodeScannerActivity.EXTRA_BARCODE, "") ?: ""
-            showBarCodeEmptyState(barCodeText)
+        if (requestCode == REQUEST_CODE_BARCODE_SCAN) {
+            when (resultCode) {
+                SearchBarCodeScannerActivity.RESULT_PRODUCT_NOT_FOUND -> {
+                    val barCodeText = data?.extras?.getString(BaseBarCodeScannerActivity.EXTRA_BARCODE, "") ?: ""
+                    showBarCodeEmptyState(barCodeText)
+                }
+                Activity.RESULT_CANCELED -> {
+                    if (isCommingFromHome) {
+                        finish()
+                    }
+                }
+            }
         }
+
+
     }
 
     fun showBarCodeEmptyState(barCodeText: String) {
@@ -360,6 +368,9 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     }
 
     override fun onBackPressed() {
+        if (isCommingFromHome) {
+            finish()
+        }
         if (searchViewManager.isSortDrawerOpen()) searchViewManager.closeSortDrawer()
         else if (searchViewManager.isFilterDrawerOpen()) searchViewManager.closeFilterDrawer()
         else if (searchViewManager.shouldDisplayResultMode) setResultsMode(searchViewManager.searchTerms, forceReload = false)

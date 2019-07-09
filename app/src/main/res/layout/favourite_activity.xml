@@ -62,13 +62,6 @@
             </androidx.appcompat.widget.Toolbar>
         </com.google.android.material.appbar.AppBarLayout>
 
-        <include
-            layout="@layout/commons_scrollable_empty_state"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_gravity="center"
-            app:layout_behavior="@string/appbar_scrolling_view_behavior"
-            bind:model="@{model.emptyStateViewModel}"/>
 
         <me.zhanghai.android.materialprogressbar.MaterialProgressBar
             style="@style/AppTheme.Progress.Horizontal"
@@ -97,6 +90,13 @@
                 android:transitionGroup="false"
                 tools:listitem="@layout/binded_product_list_item"/>
         </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+        <include
+            layout="@layout/commons_scrollable_empty_state"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior"
+            bind:model="@{model.emptyStateViewModel}"/>
 
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 </layout>

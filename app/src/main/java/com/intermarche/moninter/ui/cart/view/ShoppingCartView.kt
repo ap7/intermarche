@@ -23,7 +23,7 @@ class ShoppingCartView(private val filledView: FilledCartView,
                 eCommerceAvailable: Boolean,
                 uiBenefit: UiCartBenefits?,
                 animations: ShoppingCartAnimationsViewModel?,
-                totalPrice : String) {
+                totalPrice: String) {
         updateViews(shoppingCart, universes, eCommerceAvailable, uiBenefit, animations, totalPrice)
     }
 
@@ -32,7 +32,7 @@ class ShoppingCartView(private val filledView: FilledCartView,
                             eCommerceAvailable: Boolean,
                             uiBenefit: UiCartBenefits?,
                             animations: ShoppingCartAnimationsViewModel?,
-                            totalPrice : String) {
+                            totalPrice: String) {
 
         if (!eCommerceAvailable) changeState(NO_ECOMMERCE)
         else if (shoppingCart.items.isEmpty()) changeState(EMPTY)

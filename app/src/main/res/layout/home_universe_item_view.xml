@@ -12,11 +12,9 @@
     <androidx.cardview.widget.CardView
         android:layout_width="@dimen/width_home_category"
         android:layout_height="@dimen/height_home_category"
-        android:layout_marginEnd="@dimen/value_4dp"
-        android:layout_marginStart="@dimen/value_4dp"
+        android:onClick="@{model::onCategoryClicked}"
         android:orientation="vertical"
         app:cardCornerRadius="@dimen/value_4dp"
-        android:onClick="@{model::onCategoryClicked}"
         app:cardUseCompatPadding="true">
 
         <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
@@ -24,7 +22,7 @@
             <ImageView android:layout_width="match_parent"
                        android:layout_height="match_parent"
                        android:adjustViewBounds="true"
-                       android:scaleType="centerCrop"
+                       android:scaleType="fitXY"
                        bind:imageCategoryHomeRes="@{model.image}"
                        tools:src="@drawable/bg_universe_bio"/>
 

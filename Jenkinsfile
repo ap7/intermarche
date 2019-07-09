@@ -23,7 +23,7 @@ pipeline {
                         }
                     }
                     steps {
-                        sh './gradlew clean testProdStoreV1AutoUnitTest assembleProdStoreV1Auto -P build_number=$BUILD_NUMBER crashlyticsUploadDistributionProdStoreV1Auto --info --stacktrace'
+                        sh './gradlew clean testProdStoreV2AutoUnitTest assembleProdStoreV2Auto -P build_number=$BUILD_NUMBER crashlyticsUploadDistributionProdStoreV2Auto --info --stacktrace'
                     }
                 }
                 stage('Build') {
@@ -34,7 +34,7 @@ pipeline {
                         }
                     }
                     steps {
-                        sh './gradlew clean testProdStoreV1RcUnitTest assembleProdStoreV1Rc -P rc_number=$BUILD_NUMBER crashlyticsUploadDistributionProdStoreV1Rc --info --stacktrace'
+                        sh './gradlew clean testProdStoreV2RcUnitTest assembleProdStoreV2Rc -P rc_number=$BUILD_NUMBER crashlyticsUploadDistributionProdStoreV2Rc --info --stacktrace'
                     }
                 }
                 stage('Build') {
@@ -45,13 +45,13 @@ pipeline {
                         }
                     }
                     steps {
-                        sh "./gradlew clean testProdStoreV1SprintTest assembleProdStoreV1Sprint -P sprint_number=${params.subversion} crashlyticsUploadDistributionProdStoreV1Sprint --info --stacktrace"
+                        sh "./gradlew clean testProdStoreV2SprintTest assembleProdStoreV2Sprint -P sprint_number=${params.subversion} crashlyticsUploadDistributionProdStoreV2Sprint --info --stacktrace"
                     }
                 }
                 stage('Build') {
                     when { expression { params.type == 'Release' } }
                     steps {
-                        sh './gradlew clean testProdStoreV1RcDebugUnitTest assembleProdStoreV1Rc -P rc_number=$BUILD_NUMBER crashlyticsUploadDistributionProdStoreV1Rc --info --stacktrace'
+                        sh './gradlew clean testProdStoreV2RcDebugUnitTest assembleProdStoreV2Rc -P rc_number=$BUILD_NUMBER crashlyticsUploadDistributionProdStoreV2Rc --info --stacktrace'
                     }
                 }
             }

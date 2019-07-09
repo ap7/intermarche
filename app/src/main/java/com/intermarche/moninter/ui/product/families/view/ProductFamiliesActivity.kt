@@ -92,7 +92,7 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
         universe = intent.extras.getParcelable(ProductFamiliesActivity.ARG_UNIVERSE_CATEGORY)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         title = shelf.name
-
+        viewModel.setShouldLoggoutBehaviorSubscriber()
         tagManager.sendShelfVisited(shelf.name)
     }
 

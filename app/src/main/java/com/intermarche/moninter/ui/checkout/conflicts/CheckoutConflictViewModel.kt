@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.checkout.conflicts
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.MutableLiveData
 import com.intermarche.moninter.core.currency
+import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
@@ -30,8 +31,9 @@ class CheckoutConflictViewModel(shoppingCart: ShoppingCart,
                                 private val androidResources: AndroidResources,
                                 private val locale: Locale = Locale.getDefault(),
                                 private val filledSynchronizedItems: FilledSynchronizedItems,
-                                private val footerCartView: FooterCartView
-) : QuantityPickerViewModel(shoppingCart), LifecycleObserver {
+                                private val footerCartView: FooterCartView,
+                                userSession: UserSession
+) : QuantityPickerViewModel(shoppingCart, userSession), LifecycleObserver {
 
 
     val compositeDisposable: CompositeDisposable = CompositeDisposable()
@@ -135,6 +137,7 @@ class CheckoutConflictViewModel(shoppingCart: ShoppingCart,
  * *****************************************************/
 class CheckoutConflictViewModelFactory(private val shoppingCart: ShoppingCart,
                                        private val resources: AndroidResources,
+                                       private val userSession: UserSession,
                                        private val locale: Locale = Locale.getDefault()) {
 
     fun supply(filledSynchronizedItems: FilledSynchronizedItems, footerCartView: FooterCartView
@@ -143,7 +146,8 @@ class CheckoutConflictViewModelFactory(private val shoppingCart: ShoppingCart,
             androidResources = resources,
             locale = locale,
             footerCartView = footerCartView,
-            filledSynchronizedItems = filledSynchronizedItems
+            filledSynchronizedItems = filledSynchronizedItems,
+            userSession = userSession
     )
 }
 

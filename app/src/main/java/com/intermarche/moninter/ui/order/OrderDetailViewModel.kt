@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.order
 
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
@@ -19,7 +20,9 @@ import io.reactivex.Observable
 class OrderDetailViewModel(private val userProfile: UserProfile,
                            private val orderPlacedRepository: OrdersPlacedRepository,
                            private val userStoresManager: UserStoresManager,
-                           override val shoppingCart: ShoppingCart) : QuantityPickerViewModel(shoppingCart) {
+                           override val shoppingCart: ShoppingCart,
+                           userSession: UserSession) : QuantityPickerViewModel(shoppingCart,
+                                                                               userSession = userSession) {
 
     private var fullScreenWasShown = false
 

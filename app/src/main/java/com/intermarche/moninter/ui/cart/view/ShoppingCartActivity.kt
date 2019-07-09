@@ -18,6 +18,7 @@ import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.data.network.CheckoutConflictFoundException
 import com.intermarche.moninter.data.network.UnauthorizedException
+import com.intermarche.moninter.domain.NeedReLoggingException
 import com.intermarche.moninter.domain.account.isMinimal
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
@@ -35,6 +36,7 @@ import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.Listener
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
 import com.intermarche.moninter.ui.cart.v2.ShopCartActivity
+import com.intermarche.moninter.ui.cart.ShouldLogoutListener
 import com.intermarche.moninter.ui.cart.view.ShoppingCartView.State.FILLED
 import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity
 import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity.Companion.DELETE_CLOSED_RAYON_RESULT_CODE
@@ -62,7 +64,6 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.rootView
 import com.intermarche.moninter.utils.toast
 import com.intermarche.moninter.utils.unsafeLazy
-import io.reactivex.Completable
 import io.reactivex.CompletableObserver
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
@@ -73,7 +74,11 @@ import timber.log.Timber
 import java.util.Locale
 import javax.inject.Inject
 
-class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDialogInteractionListener, Listener {
+class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDialogInteractionListener, Listener, ShouldLogoutListener {
+    override fun onShouldLogout() {
+        tokenRefreshFailedLogOutUser()
+    }
+
     companion object {
         private const val AUTH_REQUEST_CODE = 150
         private const val CHECKOUT_REQUEST_CODE = 160
@@ -123,6 +128,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
+        viewModel.setShouldLoggoutBehaviorSubscriber()
         toolbar?.setNavigationOnClickListener { finish() }
         androidResources = AndroidResources(this)
 
@@ -234,7 +240,12 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                 .doFinally { swipeRefresh.isRefreshing = false }
                 .subscribe({}, {
                     Timber.e(it)
-                    displaySnackbar(it.toCommonErrorStringRes())
+                    if (it is NeedReLoggingException) {
+                        Timber.d("Token initialize failed, user will be logged out")
+                        tokenRefreshFailedLogOutUser()
+                    } else {
+                        displaySnackbar(it.toCommonErrorStringRes())
+                    }
                 })
     }
 
@@ -372,6 +383,9 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                 }
 
                 override fun onError(e: Throwable) {
+                    if (e is NeedReLoggingException) {
+                        tokenRefreshFailedLogOutUser()
+                    }
                     footer_button?.setLoading(false)
                     Timber.e(e.toString())
                 }
@@ -473,7 +487,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     }
 
     private fun handleError(throwable: Throwable) {
-        if (throwable is UnauthorizedException) {
+        if (throwable is NeedReLoggingException) {
             Timber.d("Token initialize failed, user will be logged out")
             tokenRefreshFailedLogOutUser()
             return

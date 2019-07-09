@@ -400,7 +400,7 @@ class LocalShoppingCartRepositoryTest {
     }
 
     @Test
-    fun should_publish_a_quantity_and_substitution_event_when_quantity_did_not_change() {
+    fun should_substitution_event_when_substitution_changed_and_quantity_did_not_change() {
         // Given
         val product = defaultProduct
         val event = snapshotEvent(defaultProduct.ean13, "--private--data--", "________productGSON______", 1, true, 12.7, System.currentTimeMillis())
@@ -415,12 +415,6 @@ class LocalShoppingCartRepositoryTest {
         assertThat(repository[product.ean13]!!.quantityIncrementCount).isEqualTo(1)
         assertThat(repository[product.ean13]!!.acceptsSubstitution).isFalse()
 
-
-        verify(dao).insert(argThat {
-            it.type == QUANTITY
-                    && it.productId == defaultProduct.ean13
-                    && it.quantityDiff == 0
-        })
 
         verify(dao).insert(argThat {
             (it.type == SUBSTITUTION

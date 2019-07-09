@@ -6,6 +6,7 @@ import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.product.addPage
 import com.intermarche.moninter.core.product.applySelections
 import com.intermarche.moninter.core.product.toSelectedFilters
+import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
@@ -34,7 +35,8 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
                            private val locale: Locale,
                            private val storesManager: UserStoresManager,
                            private val resources: AndroidResources,
-                           private val exceptionReporter: ExceptionReporter) : QuantityPickerViewModel(shoppingCart) {
+                           userSession: UserSession,
+                           private val exceptionReporter: ExceptionReporter) : QuantityPickerViewModel(shoppingCart, userSession) {
 
     /**
      * Observe the product list for the given category. Resilient to subscribe/unsubscribe, will

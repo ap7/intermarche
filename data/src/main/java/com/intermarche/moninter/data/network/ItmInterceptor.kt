@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network
 
+import com.intermarche.moninter.domain.NeedReLoggingException
 import okhttp3.Interceptor
 import okhttp3.Interceptor.Chain
 import okhttp3.Request
@@ -13,7 +14,11 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
         const val PLATFORM_HEADER = "X-Red-Device"
         const val VERSION_HEADER = "X-Red-Version"
         val CODES_NEEDING_REAUTH = arrayOf(401, 403)
+
     }
+
+    var numberOf401 = 0
+
 
     override fun intercept(chain: Chain): Response {
         val baseRequest = chain.request()
@@ -24,8 +29,16 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
 
         // Invoke the chain with this token
         val firstResponse = chain.proceed(ongoingRequest)
-        if (firstResponse.code() !in CODES_NEEDING_REAUTH) return firstResponse // Success or errors unrelated to Authentication issues
+        if (firstResponse.code() !in CODES_NEEDING_REAUTH) {
+            numberOf401 = 0
+            return firstResponse
+        } // Success or errors unrelated to Authentication issues
 
+        numberOf401 += 1
+
+        if (numberOf401 > 1) {
+            throw  NeedReLoggingException()
+        }
         // Manage 401, try a new call with a new token (because token may have been invalidated for other reasons)
         val newToken = tokenProvider.getAccessToken(forceNewToken = true)
 
@@ -51,3 +64,5 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
         fun getAccessToken(forceNewToken: Boolean = false): String?
     }
 }
+
+

@@ -265,8 +265,9 @@ class AppModule(private val application: Application) {
                                storesManager: UserStoresManager,
                                locale: Locale,
                                resources: AndroidResources,
-                               exceptionReporter: ExceptionReporter): SearchViewModel {
-        return SearchViewModel(networkInfoStream, productSearchRepository, shoppingCart, storesManager, locale, resources, exceptionReporter)
+                               exceptionReporter: ExceptionReporter,
+                               userSession: UserSession): SearchViewModel {
+        return SearchViewModel(networkInfoStream, productSearchRepository, shoppingCart, storesManager, locale, resources, exceptionReporter, userSession = userSession)
     }
 
     @Provides
@@ -293,11 +294,11 @@ class AppModule(private val application: Application) {
     fun provideOrderDetailViewModel(userProfile: UserProfile,
                                     ordersPlacedRepository: OrdersPlacedRepository,
                                     userStoresManager: UserStoresManager,
-                                    shoppingCart: ShoppingCart): OrderDetailViewModel {
+                                    shoppingCart: ShoppingCart, userSession: UserSession): OrderDetailViewModel {
         return OrderDetailViewModel(userProfile = userProfile,
                                     orderPlacedRepository = ordersPlacedRepository,
                                     userStoresManager = userStoresManager,
-                                    shoppingCart = shoppingCart)
+                                    shoppingCart = shoppingCart, userSession = userSession)
     }
 
     @Provides
@@ -345,8 +346,9 @@ class AppModule(private val application: Application) {
     @Provides
     fun provideProductFamiliesViewModel(productCategoryRepository: ProductCategoryRepository,
                                         shoppingCart: ShoppingCart,
-                                        storesManager: UserStoresManager): ProductFamiliesViewModel {
-        return ProductFamiliesViewModel(productCategoryRepository, shoppingCart, storesManager)
+                                        storesManager: UserStoresManager,
+                                        userSession: UserSession): ProductFamiliesViewModel {
+        return ProductFamiliesViewModel(productCategoryRepository, shoppingCart, storesManager, userSession = userSession)
     }
 
     @Provides
@@ -355,8 +357,9 @@ class AppModule(private val application: Application) {
                                           locale: Locale,
                                           storesManager: UserStoresManager,
                                           resources: AndroidResources,
-                                          exceptionReporter: ExceptionReporter): ProductListViewModel {
-        return ProductListViewModel(productSearchRepository, shoppingCart, locale, storesManager, resources, exceptionReporter)
+                                          exceptionReporter: ExceptionReporter,
+                                          userSession: UserSession): ProductListViewModel {
+        return ProductListViewModel(productSearchRepository, shoppingCart, locale, storesManager, resources, exceptionReporter = exceptionReporter, userSession = userSession)
     }
 
     @Singleton
@@ -511,8 +514,8 @@ class AppModule(private val application: Application) {
     @Provides
     fun provideShopViewModel(getShopUseCase: GetShopUseCase,
                              shoppingCart: ShoppingCart,
-                             storesManager: UserStoresManager): ShopViewModel {
-        return ShopViewModel(getShopUseCase, shoppingCart, storesManager)
+                             storesManager: UserStoresManager, userSession: UserSession): ShopViewModel {
+        return ShopViewModel(getShopUseCase, shoppingCart, userSession, storesManager)
     }
 
     @Provides
@@ -520,8 +523,9 @@ class AppModule(private val application: Application) {
                                         shoppingCart: ShoppingCart,
                                         locale: Locale,
                                         resources: AndroidResources,
-                                        exceptionReporter: ExceptionReporter): com.intermarche.moninter.ui.store.shop.ProductListViewModel {
-        return com.intermarche.moninter.ui.store.shop.ProductListViewModel(productsByCategoryUseCase, shoppingCart, locale, resources, exceptionReporter)
+                                        exceptionReporter: ExceptionReporter,
+                                        userSession: UserSession): com.intermarche.moninter.ui.store.shop.ProductListViewModel {
+        return com.intermarche.moninter.ui.store.shop.ProductListViewModel(productsByCategoryUseCase, shoppingCart, locale, resources, exceptionReporter, userSession = userSession)
     }
 
     @Provides
@@ -548,8 +552,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideProductDetailsViewModelFactory(storesManager: UserStoresManager, shoppingCart: ShoppingCart, productDetailsInteractor: GetProductDetailsInteractor, androidResources: AndroidResources): ProductDetailsViewModelFactory {
-        return ProductDetailsViewModelFactory(storesManager, shoppingCart, androidResources, productDetailsInteractor)
+    fun provideProductDetailsViewModelFactory(storesManager: UserStoresManager, shoppingCart: ShoppingCart, productDetailsInteractor: GetProductDetailsInteractor, androidResources: AndroidResources, userSession: UserSession): ProductDetailsViewModelFactory {
+        return ProductDetailsViewModelFactory(storesManager, shoppingCart, resources = androidResources, productDetailsInteractor = productDetailsInteractor, userSession = userSession)
     }
 
     @Provides
@@ -631,11 +635,12 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideCheckoutConflictViewModelFactory(shoppingCart: ShoppingCart, resources: AndroidResources, locale: Locale): CheckoutConflictViewModelFactory {
+    fun provideCheckoutConflictViewModelFactory(shoppingCart: ShoppingCart, resources: AndroidResources, locale: Locale, userSession: UserSession): CheckoutConflictViewModelFactory {
         return CheckoutConflictViewModelFactory(
                 shoppingCart = shoppingCart,
                 resources = resources,
-                locale = locale
+                locale = locale,
+                userSession = userSession
         )
     }
 

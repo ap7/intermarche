@@ -51,12 +51,12 @@ import java.util.Locale
 
 class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                             private val userProfile: UserProfile,
-                            private val userSession: UserSession,
+                            userSession: UserSession,
                             userStoresManager: UserStoresManager,
                             locale: Locale,
                             deliveryMethodsRepository: DeliveryMethodsRepository,
                             private val productCategoryRepository: ProductCategoryRepository,
-                            private val androidResources: AndroidResources) : BaseShoppingCartViewModel(shoppingCart = shoppingCart, userStoresManager = userStoresManager, deliveryMethodsRepository = deliveryMethodsRepository, locale = locale) {
+                            private val androidResources: AndroidResources) : BaseShoppingCartViewModel(shoppingCart = shoppingCart, userStoresManager = userStoresManager, deliveryMethodsRepository = deliveryMethodsRepository, locale = locale, userSession = userSession) {
 
 
     var detailsPaniers: DetailsPaniers? = null
@@ -224,9 +224,14 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
         return lstAccessMode
     }
 
+
 }
 
-abstract class BaseShoppingCartViewModel(override val shoppingCart: ShoppingCart, val locale: Locale, val userStoresManager: UserStoresManager, val deliveryMethodsRepository: DeliveryMethodsRepository) : QuantityPickerViewModel(shoppingCart) {
+interface ShouldLogoutListener {
+    fun onShouldLogout()
+}
+
+abstract class BaseShoppingCartViewModel(override val shoppingCart: ShoppingCart, val locale: Locale, val userStoresManager: UserStoresManager, val deliveryMethodsRepository: DeliveryMethodsRepository, userSession: UserSession) : QuantityPickerViewModel(shoppingCart, userSession) {
     fun observeDeliverySlots(): Single<DeliveryMethods> {
         return userStoresManager.getStoreOrError()
                 .flatMap { deliveryMethodsRepository.getDeliveryMethods(it.id) }

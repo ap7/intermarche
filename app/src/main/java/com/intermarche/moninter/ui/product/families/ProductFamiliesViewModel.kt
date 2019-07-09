@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.product.families
 
+import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
@@ -12,7 +13,8 @@ import io.reactivex.Observable
 
 class ProductFamiliesViewModel(private val repository: ProductCategoryRepository,
                                override val shoppingCart: ShoppingCart,
-                               private val storesManager: UserStoresManager) : QuantityPickerViewModel(shoppingCart) {
+                               private val storesManager: UserStoresManager,
+                               userSession: UserSession) : QuantityPickerViewModel(shoppingCart, userSession) {
 
     fun observeFamilies(parent: ProductCategory): Observable<List<UiCategory>> = repository.observeCategories(parent)
             .map { categories -> categories.map { UiCategory(it) } }

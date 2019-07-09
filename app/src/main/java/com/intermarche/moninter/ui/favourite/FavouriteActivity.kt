@@ -15,6 +15,7 @@ import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
+import com.intermarche.moninter.ui.cart.ShouldLogoutListener
 import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus
 import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus.USER_CONNECTED_WITHOUT_ECOMMERCE
 import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus.USER_CONNECTED_WITH_ECOMMERCE_LIST_EMPTY
@@ -70,7 +71,7 @@ class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FA
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         viewModel = getViewModel { vmFactory.supply() }
-
+        viewModel.setShouldLoggoutBehaviorSubscriber()
         bindings.model = viewModel
 
 
@@ -190,4 +191,6 @@ class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FA
             goTo(SearchActivity.createIntent(this@FavouriteActivity))
         }
     }
+
+
 }

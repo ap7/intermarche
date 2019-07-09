@@ -18,6 +18,7 @@ import com.intermarche.moninter.core.getQuantityLabel
 import com.intermarche.moninter.core.toPricePerUnitLabel
 import com.intermarche.moninter.core.toVolumeLabel
 import com.intermarche.moninter.data.analytics.TagManager
+import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Delivery
 import com.intermarche.moninter.domain.product.Mode
@@ -58,6 +59,7 @@ import java.util.Locale
 
 class ProductDetailsViewModelFactory(private val storesManager: UserStoresManager,
                                      private val shoppingCart: ShoppingCart,
+                                     private val userSession: UserSession,
                                      private val resources: AndroidResources,
                                      private val productDetailsInteractor: GetProductDetailsInteractor) {
     fun supply(product: Product, productDetails: ProductDetails?, tagManager: TagManager): ProductDetailsViewModel {
@@ -66,7 +68,7 @@ class ProductDetailsViewModelFactory(private val storesManager: UserStoresManage
             product.marketPlace = null
         }
 
-        return ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, resources, productDetails, tagManager)
+        return ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product = product, resources = resources, productDetails = productDetails, tagManager = tagManager, userSession = userSession)
     }
 }
 
@@ -74,9 +76,10 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                               override val shoppingCart: ShoppingCart,
                               productDetailsInteractor: GetProductDetailsInteractor,
                               private val product: Product,
+                              userSession: UserSession,
+                              var tagManager: TagManager,
                               private val resources: AndroidResources,
-                              productDetails: ProductDetails?,
-                              var tagManager: TagManager) : QuantityPickerViewModel(shoppingCart), LifecycleObserver {
+                              productDetails: ProductDetails?) : QuantityPickerViewModel(shoppingCart, userSession), LifecycleObserver {
 
     companion object {
         const val NUMBER_OF_PICTOGRAM_TO_SHOW = 6

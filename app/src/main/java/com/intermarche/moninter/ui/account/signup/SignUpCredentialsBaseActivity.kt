@@ -16,6 +16,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.HOME_V2
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.ui.account.activation.EmailActivationManager
 import com.intermarche.moninter.ui.home.HomeActivityLegacy
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.shared.views.StoreInfoViewManager
@@ -144,7 +145,10 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
 
     override fun onBackPressed() {
         injector.releaseSignUpComponent()
-        super.onBackPressed()
+        if (isTaskRoot && isFirstStartup) {
+            goTo(HomeActivity.createIntent(this))
+        }
+        finish()
     }
 
 
@@ -160,6 +164,15 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
     override fun onPause() {
         super.onPause()
         alertDialog?.dismiss()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (EmailActivationManager.isUserHasValidateFormActivation) {
+            EmailActivationManager.isUserHasValidateFormActivation = false
+            onBackPressed()
+        }
+
     }
 
     override fun onStop() {

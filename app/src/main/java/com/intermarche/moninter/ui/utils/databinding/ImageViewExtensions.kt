@@ -53,3 +53,4 @@ fun setGray(view: ImageView, isGray: Boolean) {
     }
 }
 
+

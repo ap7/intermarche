@@ -60,7 +60,7 @@ class ProductListViewModelTest {
         given(shoppingCart.getItems()).willReturn(emptyList())
         given(shoppingCart.observeItems()).willReturn(Observable.just(emptyList()))
         resources = AndroidResources(RuntimeEnvironment.application)
-        viewModel = ProductListViewModel(repository, shoppingCart, locale, storesManager, resources, exceptionReporter)
+        viewModel = ProductListViewModel(repository, shoppingCart, locale, storesManager, resources, mock() ,exceptionReporter)
     }
 
     @Test

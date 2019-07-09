@@ -12,6 +12,7 @@ import com.intermarche.moninter.core.toLabel
 import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.data.order.PlaceOrderService
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddress
@@ -74,9 +75,10 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                         private val userProfile: UserProfile,
                         val storesManager: UserStoresManager,
                         private val androidResources: AndroidResources,
+                        userSession: UserSession,
                         country: Account.Country,
                         private val usualProductsRepository: ProductSearchRepository,
-                        deliveryMethodsRepository: DeliveryMethodsRepository) : BaseShoppingCartViewModel(shoppingCart, deliveryMethodsRepository = deliveryMethodsRepository, locale = Locale.FRANCE, userStoresManager = storesManager) {
+                        deliveryMethodsRepository: DeliveryMethodsRepository) : BaseShoppingCartViewModel(shoppingCart, deliveryMethodsRepository = deliveryMethodsRepository, locale = Locale.FRANCE, userStoresManager = storesManager,userSession = userSession) {
 
     val form = CheckoutFormModel(orderPhoneNumber = userProfile.getAccount()!!.cellPhone,
                                  country = country)
@@ -153,6 +155,10 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
     //================================================
     // Operations
     //================================================
+
+    fun signOut() {
+        userSession.signOut()
+    }
 
     fun observeDriveStore(): Single<Store> = storesManager.getStoreOrError()
 

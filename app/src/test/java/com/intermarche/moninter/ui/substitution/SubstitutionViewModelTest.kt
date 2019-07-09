@@ -84,7 +84,7 @@ class SubstitutionViewModelTest {
                 productCategoryRepository = productCategoryRepository,
                 locale = locale)
         //then
-        assertThat(viewModel.productsViewModel).hasSize(5)
+        assertThat(viewModel.productsViewModel).hasSize(4)
         assertThat(viewModel.productsViewModel[2]).isInstanceOf(SubstituableProductViewModel::class.java)
         assertThat((viewModel.productsViewModel[2] as SubstituableProductViewModel).isSubstitutable).isTrue()
         assertThat((viewModel.productsViewModel[2] as SubstituableProductViewModel).description.toString()).isEqualTo("labeyrie - Saumon fumé BIO")
@@ -114,6 +114,7 @@ class SubstitutionViewModelTest {
                 shoppingCart = shoppingCart,
                 productCategoryRepository = productCategoryRepository,
                 locale = locale)
+
 
         //then
         assertThat(viewModel.productsViewModel[0]).isInstanceOf(TutorialViewModel::class.java)
@@ -460,51 +461,7 @@ class SubstitutionViewModelTest {
         assertThat(substituableProductViewModel.isChecked.get()).isFalse()
     }
 
-    @Test
-    fun should_clicking_on_a_non_substitutable_product_do_nothing() {
-        //given
-        val product1 = product.copy(isSubstitutable = false)
 
-        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = false, isSynced = true)
-
-        givenCart(listOf(item1))
-
-        val viewModel = SubstitutionViewModel(
-                resources = resources,
-                productLocalPreferences = productLocalPreferences,
-                shoppingCart = shoppingCart,
-                productCategoryRepository = productCategoryRepository,
-                locale = locale)
-        val substituableProductViewModel = viewModel.productsViewModel[2] as SubstituableProductViewModel
-        assertThat(substituableProductViewModel.isChecked.get()).isFalse()
-
-        //when
-        substituableProductViewModel.onProductClick()
-
-        //then
-        assertThat(substituableProductViewModel.isChecked.get()).isFalse()
-    }
-
-    @Test
-    fun should_not_display_checkbox_for_a_non_substitutable_product() {
-        //given
-        val product1 = product.copy(isSubstitutable = false)
-
-        val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = false, isSynced = true)
-
-        givenCart((listOf(item1)))
-
-        //when
-        val viewModel = SubstitutionViewModel(
-                resources = resources,
-                productLocalPreferences = productLocalPreferences,
-                shoppingCart = shoppingCart,
-                productCategoryRepository = productCategoryRepository,
-                locale = locale)
-
-        //then
-        assertThat((viewModel.productsViewModel[2] as SubstituableProductViewModel).isSubstitutable).isFalse()
-    }
 
     @Test
     fun should_updating_last_item_to_true_update_substitute_all_to_true() {

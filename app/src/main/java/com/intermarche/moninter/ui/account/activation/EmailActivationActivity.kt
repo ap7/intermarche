@@ -186,6 +186,7 @@ class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity)
             if (it.hasExtra(EMAIL_EXTRAT)) {
                 email = it.getStringExtra(EMAIL_EXTRAT)
                 body.text = getString(R.string.signup_success_body, email)
+                EmailActivationManager.isUserHasValidateFormActivation = true
                 step = FirstStep
             } else {
                 it.data?.lastPathSegment?.let { intentToken ->

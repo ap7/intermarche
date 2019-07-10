@@ -177,6 +177,9 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         search_container.setOnClickListener {
             goTo(SearchActivity.createIntent(this@HomeActivity))
         }
+        toolbarSearchContainer.setOnClickListener {
+            goTo(SearchActivity.createIntent(this@HomeActivity))
+        }
 
         handelFeatureFlippingScan()
         homeCustomisationViewModel = getViewModel { homeCustomisationViewModelFactory.supply() }

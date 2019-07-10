@@ -47,7 +47,7 @@ fun Product.decoratePrice(resources: AndroidResources, locale: Locale, currency:
     return decoratePrice(price, locale, currency, resources, this)
 }
 
-fun decoratePrice(price: Double, locale: Locale, currency: Currency=defaultCurrency, resources: AndroidResources, product: Product?): Spannable {
+fun decoratePrice(price: Double, locale: Locale, currency: Currency = defaultCurrency, resources: AndroidResources, product: Product?): Spannable {
     return PriceFormatter.format(locale, currency, price).let {
         val floatIndex = it.indexOf(DecimalFormatSymbols(locale).decimalSeparator)
         SpannableStringBuilder(it).apply {
@@ -85,7 +85,11 @@ fun Product.toVolumeLabel(locale: Locale = Locale.getDefault()): String? {
 }
 
 fun Product.decoratePriceBeforeDiscount(locale: Locale, currency: Currency, quantity: Int): Spannable? = discount?.let {
-    PriceFormatter.format(locale, currency, computeInitialPrice(quantity)).toSpannable().withStrikethrough()
+    val initialPrice = computeInitialPrice(quantity)
+    if (initialPrice == 0.0) {
+        return@let null
+    }
+    PriceFormatter.format(locale, currency, initialPrice).toSpannable().withStrikethrough()
 }
 
 fun Product.importantPictos(): List<Product.Pictogram> =

@@ -10,7 +10,7 @@ val Product.isAvailable: Boolean
     get() = !stockFlag || stock > 0
 
 fun Product.computePrice(quantity: Int): Double = (computeRawPrice(quantity) - computeDiscount(quantity)).round()
-fun Product.computeInitialPrice(quantity: Int): Double = computeRawPrice(quantity).round()
+fun Product.computeInitialPrice(quantity: Int): Double = if (benefit is BundleDiscount) 0.0 else computeRawPrice(quantity).round()
 
 private fun Product.computeRawPrice(quantityIncrementCount: Int): Double = if (quantityIncrementCount == 0) 0.0 else when (type) {
     PUV, PUP, PPV, PU -> quantityIncrementCount * initialPrice

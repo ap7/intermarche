@@ -33,6 +33,7 @@ import com.intermarche.moninter.tools.featureflipping.FeatureEnum.HOME_V2
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.SEARCH_WITH_SCAN
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isCustomisationHomeEnabled
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
 import com.intermarche.moninter.ui.NavigableActivity
@@ -392,18 +393,17 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         disposables += Observable.zip(pendingOrdersMaybe,
                                       loyaltyMaybe,
                                       BiFunction { uiPendingOrder: Optional<UiPendingOrder>, loyaltyState: LoyaltyState? ->
-                                          if (uiPendingOrder.isPresent) pendingOrderViewManager.bindOrder(uiPendingOrder.get()) else pendingOrderViewManager.hide()
-                                          loyaltyViewManager.bindLoyalty(viewModel.userFirstName, !uiPendingOrder.isPresent, loyaltyState)
-                                          // FIXME refacto the whole activity+VM to use proper MVVM and avoid this vvv
-                                          if (loyaltyState?.status == OK) {
-                                              binding.vouchersViewModel = viewModel.vouchers.apply {
-                                                  listener = this@HomeActivity
-                                              }
-                                          } else {
-                                              binding.vouchersViewModel = null
-                                          }
+                                          return@BiFunction Pair(uiPendingOrder, loyaltyState)
                                       }
-        ).subscribe()
+        ).subscribe({
+                        val uiPendingOrder = it.first
+                        val loyaltyState = it.second
+                        if (uiPendingOrder.isPresent) pendingOrderViewManager.bindOrder(uiPendingOrder.get()) else pendingOrderViewManager.hide()
+                        loyaltyViewManager.bindLoyalty(viewModel.userFirstName, !uiPendingOrder.isPresent, loyaltyState)
+                    }, {
+                        Timber.e(it.toString())
+                        CrashlyticsExceptionReporter.reportNotFatalException(it, "${HomeActivity::class.java.simpleName}OnResume")
+                    })
 
         var welcomeMsg = viewModel.getWelcomeMsg(viewModel.userFirstName, this.applicationContext, Calendar.getInstance())
         binding.txtUserName.text = welcomeMsg

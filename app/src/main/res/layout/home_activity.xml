@@ -230,7 +230,7 @@
                         </androidx.cardview.widget.CardView>
                         <!-- Pending order -->
                         <androidx.cardview.widget.CardView
-                            android:id="@+id/home_pending_order"
+                            android:id="@+id/home_pending_order_container"
                             style="@style/AppTheme.CardView.commandeHome">
 
                             <include layout="@layout/home_pending_order"/>

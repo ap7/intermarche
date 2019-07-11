@@ -30,10 +30,13 @@ import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.shared.views.product.sort.SortOrderDrawerManager
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.unsafeLazy
+import io.reactivex.CompletableObserver
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.disposables.Disposable
 import io.reactivex.subjects.BehaviorSubject
 import kotlinx.android.synthetic.main.product_replacement_activity.*
 import timber.log.Timber
@@ -42,7 +45,7 @@ import javax.inject.Inject
 class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_activity), ProductListViewManager.Callbacks, QuantityPickerDialog.OnDialogInteractionListener {
 
     companion object {
-        private const val ARG_REPLACED_PRODUCT = "x-replaced_product"
+        const val ARG_REPLACED_PRODUCT = "x-replaced_product"
         const val ARG_NEW_PRODUCT = "x-new-product"
 
         fun createIntent(source: Activity, product: Product): Intent {
@@ -153,14 +156,16 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
          * Quantity picker callbacks
          * *********************************************/
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
-        viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
-        viewModel.updateItemQuantity(replacedProduct, 0, replacedProduct.quantityIncrement)
-        setResult(Activity.RESULT_OK, Intent().apply {
-            putExtra(ARG_NEW_PRODUCT, product)
-        })
-        tagManager.sendProductReplaced()
-        tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
-        finish()
+        viewModel.replaceProduct(newProduct = product, oldProduct = replacedProduct, newQuantity = newQuantity) {
+            setResult(Activity.RESULT_OK, intent.apply {
+                putExtra(ARG_NEW_PRODUCT, product)
+            })
+            tagManager.sendProductReplaced()
+            tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
+            finish()
+        }
+
+
     }
 
     /* ***************** */

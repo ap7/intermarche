@@ -231,34 +231,46 @@
                         <!-- Pending order -->
                         <androidx.cardview.widget.CardView
                             android:id="@+id/home_pending_order_container"
-                            style="@style/AppTheme.CardView.commandeHome">
+                            style="@style/AppTheme.CardView.commandeHome"
+                            app:cardElevation="@dimen/value_2dp"
+                            app:cardPreventCornerOverlap="true">
 
                             <include layout="@layout/home_pending_order"/>
                         </androidx.cardview.widget.CardView>
 
                         <!-- Loyalty -->
-                        <LinearLayout
+                        <FrameLayout
                             android:id="@+id/home_loyalty_container"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:orientation="vertical">
+                            android:clipToPadding="false"
+                            android:orientation="vertical"
+                            android:paddingBottom="@dimen/value_4dp"
+                            android:paddingTop="@dimen/value_4dp">
 
                             <androidx.cardview.widget.CardView
                                 android:id="@+id/home_loyalty"
                                 style="@style/AppTheme.CardView.LoyalityCard"
+                                android:minHeight="@dimen/min_width_loyality_card"
+                                app:cardElevation="@dimen/value_2dp"
+                                app:cardUseCompatPadding="true"
                                 tools:visibility="visible">
 
-                                <include layout="@layout/home_loyalty"/>
+                                <include layout="@layout/home_loyalty"
+                                         android:layout_width="match_parent"
+                                         android:layout_height="match_parent"/>
                             </androidx.cardview.widget.CardView>
 
                             <androidx.cardview.widget.CardView
                                 android:id="@+id/home_no_loyalty"
                                 style="@style/AppTheme.CardView.welcomeCardHome"
-                                tools:visibility="visible">
+                                app:cardElevation="@dimen/value_2dp"
+                                app:cardUseCompatPadding="true"
+                                tools:visibility="gone">
 
                                 <include layout="@layout/home_no_loyalty"/>
                             </androidx.cardview.widget.CardView>
-                        </LinearLayout>
+                        </FrameLayout>
 
                         <include
                             android:id="@+id/home_prospectuses"

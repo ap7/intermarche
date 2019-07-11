@@ -66,6 +66,7 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : CardView(
         if (!model.isUserStore) {
             storeChoose.setTextColor(context.getColorCompat(R.color.accent))
             storeChoose.setText(R.string.store_locator_cell_choose_label)
+            storeChoose.setDrawableTop(null)
             storeChoose.setOnClickListener { onStoreClickListener?.onStoreChosen(model.store) }
             if (model.store.isPrivate) {
                 storeChoose.setDrawableBottom(R.drawable.ic_lock)

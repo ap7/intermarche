@@ -20,7 +20,9 @@ import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.ArgumentMatchers
 import org.mockito.Mock
+import org.mockito.Mockito.isNull
 import org.mockito.Mockito.never
 import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
@@ -47,7 +49,7 @@ class PrivateStorePasswordViewModelTest {
         viewModel.password.set("passw0rd")
         viewModel.listener = listener
         given(storeRepository.checkPassword(eq(store.id), eq("passw0rd"))).willReturn(Single.just(true))
-        given(saveUserDriveStoreInteractor.execute(any<Store>())).willReturn(Completable.complete())
+        given(saveUserDriveStoreInteractor.execute(any<Store>(), ArgumentMatchers.isNull())).willReturn(Completable.complete())
 
         // When
         viewModel.onContinue()
@@ -56,7 +58,7 @@ class PrivateStorePasswordViewModelTest {
         inOrder(storeRepository, localPreferences, saveUserDriveStoreInteractor, listener) {
             verify(storeRepository).checkPassword(eq(store.id), eq("passw0rd"))
             verify(localPreferences).grantAccessToStore(eq(store.id))
-            verify(saveUserDriveStoreInteractor).execute(eq(store))
+            verify(saveUserDriveStoreInteractor).execute(eq(store), ArgumentMatchers.isNull())
             verify(listener).onStoreSaved(eq(store))
             assertThat(viewModel.isLoading.get()).isFalse()
         }
@@ -89,7 +91,7 @@ class PrivateStorePasswordViewModelTest {
 
         // Then
         verify(localPreferences, never()).grantAccessToStore(eq(store.id))
-        verify(saveUserDriveStoreInteractor, never()).execute(eq(store))
+        verify(saveUserDriveStoreInteractor, never()).execute(eq(store), ArgumentMatchers.isNull())
         verify(listener, never()).onStoreSaved(any())
         assertThat(viewModel.error.get()).isEqualTo(R.string.store_private_wrong_password)
         assertThat(viewModel.isLoading.get()).isFalse()
@@ -109,7 +111,7 @@ class PrivateStorePasswordViewModelTest {
 
         // Then
         verify(localPreferences, never()).grantAccessToStore(eq(store.id))
-        verify(saveUserDriveStoreInteractor, never()).execute(eq(store))
+        verify(saveUserDriveStoreInteractor, never()).execute(eq(store), ArgumentMatchers.isNull())
         verify(listener, never()).onStoreSaved(any())
         assertThat(viewModel.error.get()).isNotEqualTo(0)
         assertThat(viewModel.isLoading.get()).isFalse()

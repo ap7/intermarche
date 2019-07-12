@@ -50,7 +50,9 @@ import io.reactivex.subjects.BehaviorSubject
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.ArgumentMatchers
 import org.mockito.Mock
+import org.mockito.Mockito.isNull
 import org.mockito.Mockito.verify
 import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
@@ -183,7 +185,7 @@ class ShoppingCartViewModelTest {
         viewModel.updateItemQuantity(product, 2)
 
         //then
-        verify(shoppingCart).addProductIntoCart(eq(product), eq(2), eq(true))
+        verify(shoppingCart).addProductIntoCart(eq(product), eq(2), eq(true), ArgumentMatchers.isNull())
     }
 
     @Test

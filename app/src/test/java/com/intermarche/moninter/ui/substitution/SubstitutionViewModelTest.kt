@@ -83,6 +83,8 @@ class SubstitutionViewModelTest {
                 shoppingCart = shoppingCart,
                 productCategoryRepository = productCategoryRepository,
                 locale = locale)
+        viewModel.observeShoppingCart()
+
         //then
         assertThat(viewModel.productsViewModel).hasSize(4)
         assertThat(viewModel.productsViewModel[2]).isInstanceOf(SubstituableProductViewModel::class.java)
@@ -115,6 +117,7 @@ class SubstitutionViewModelTest {
                 productCategoryRepository = productCategoryRepository,
                 locale = locale)
 
+        viewModel.observeShoppingCart()
 
         //then
         assertThat(viewModel.productsViewModel[0]).isInstanceOf(TutorialViewModel::class.java)
@@ -132,6 +135,8 @@ class SubstitutionViewModelTest {
                 shoppingCart = shoppingCart,
                 productCategoryRepository = productCategoryRepository,
                 locale = locale)
+        viewModel.observeShoppingCart()
+
         //then
         assertThat(viewModel.productsViewModel[0]).isNotInstanceOf(TutorialViewModel::class.java)
     }
@@ -146,6 +151,8 @@ class SubstitutionViewModelTest {
                 shoppingCart = shoppingCart,
                 productCategoryRepository = productCategoryRepository,
                 locale = locale)
+        viewModel.observeShoppingCart()
+
         val tutorial = viewModel.productsViewModel[0]
         assertThat(tutorial).isInstanceOf(TutorialViewModel::class.java)
 
@@ -169,6 +176,7 @@ class SubstitutionViewModelTest {
                 shoppingCart = shoppingCart,
                 productCategoryRepository = productCategoryRepository,
                 locale = locale)
+        viewModel.observeShoppingCart()
 
         //then
         assertThat(viewModel.productsViewModel[0]).isInstanceOf(SubstitutionHeaderViewModel::class.java)
@@ -192,6 +200,8 @@ class SubstitutionViewModelTest {
                 shoppingCart = shoppingCart,
                 productCategoryRepository = productCategoryRepository,
                 locale = locale)
+        viewModel.observeShoppingCart()
+
         //then
         assertThat((viewModel.productsViewModel[0] as SubstitutionHeaderViewModel).isSubstituteAll.get()).isTrue()
     }
@@ -218,6 +228,8 @@ class SubstitutionViewModelTest {
                 shoppingCart = shoppingCart,
                 productCategoryRepository = productCategoryRepository,
                 locale = locale)
+        viewModel.observeShoppingCart()
+
         //then
         assertThat((viewModel.productsViewModel[0] as SubstitutionHeaderViewModel).isSubstituteAll.get()).isTrue()
     }
@@ -242,6 +254,8 @@ class SubstitutionViewModelTest {
                 shoppingCart = shoppingCart,
                 productCategoryRepository = productCategoryRepository,
                 locale = locale)
+        viewModel.observeShoppingCart()
+
         //then
         assertThat((viewModel.productsViewModel[0] as SubstitutionHeaderViewModel).isSubstituteAll.get()).isFalse()
     }
@@ -266,6 +280,7 @@ class SubstitutionViewModelTest {
                 shoppingCart = shoppingCart,
                 productCategoryRepository = productCategoryRepository,
                 locale = locale)
+        viewModel.observeShoppingCart()
         //then
         assertThat((viewModel.productsViewModel[0] as SubstitutionHeaderViewModel).isSubstituteAll.get()).isFalse()
     }
@@ -292,6 +307,8 @@ class SubstitutionViewModelTest {
                 shoppingCart = shoppingCart,
                 productCategoryRepository = productCategoryRepository,
                 locale = locale)
+        viewModel.observeShoppingCart()
+
         //then
         assertThat((viewModel.productsViewModel[0] as SubstitutionHeaderViewModel).title).isEqualTo("Produits remplaçables (1)")
     }
@@ -317,6 +334,8 @@ class SubstitutionViewModelTest {
                 shoppingCart = shoppingCart,
                 productCategoryRepository = productCategoryRepository,
                 locale = locale)
+        viewModel.observeShoppingCart()
+
         val substitutionHeader = viewModel.productsViewModel[0] as SubstitutionHeaderViewModel
         assertThat((viewModel.productsViewModel[2] as SubstituableProductViewModel).isChecked.get()).isFalse()
         assertThat((viewModel.productsViewModel[3] as SubstituableProductViewModel).isChecked.get()).isFalse()
@@ -354,6 +373,8 @@ class SubstitutionViewModelTest {
                 shoppingCart = shoppingCart,
                 productCategoryRepository = productCategoryRepository,
                 locale = locale)
+        viewModel.observeShoppingCart()
+
         val substitutionHeader = viewModel.productsViewModel[0] as SubstitutionHeaderViewModel
         assertThat((viewModel.productsViewModel[2] as SubstituableProductViewModel).isChecked.get()).isTrue()
         assertThat((viewModel.productsViewModel[3] as SubstituableProductViewModel).isChecked.get()).isTrue()
@@ -386,6 +407,8 @@ class SubstitutionViewModelTest {
                 shoppingCart = shoppingCart,
                 productCategoryRepository = productCategoryRepository,
                 locale = locale)
+        viewModel.observeShoppingCart()
+
         //then
         assertThat((viewModel.productsViewModel[2] as SubstituableProductViewModel).isChecked.get()).isTrue()
     }
@@ -406,6 +429,7 @@ class SubstitutionViewModelTest {
                 shoppingCart = shoppingCart,
                 productCategoryRepository = productCategoryRepository,
                 locale = locale)
+        viewModel.observeShoppingCart()
 
         //then
         assertThat((viewModel.productsViewModel[2] as SubstituableProductViewModel).isChecked.get()).isFalse()
@@ -426,6 +450,8 @@ class SubstitutionViewModelTest {
                 shoppingCart = shoppingCart,
                 productCategoryRepository = productCategoryRepository,
                 locale = locale)
+        viewModel.observeShoppingCart()
+
         val substituableProductViewModel = viewModel.productsViewModel[2] as SubstituableProductViewModel
         assertThat(substituableProductViewModel.isChecked.get()).isFalse()
 
@@ -451,6 +477,8 @@ class SubstitutionViewModelTest {
                 shoppingCart = shoppingCart,
                 productCategoryRepository = productCategoryRepository,
                 locale = locale)
+        viewModel.observeShoppingCart()
+
         val substituableProductViewModel = viewModel.productsViewModel[2] as SubstituableProductViewModel
         assertThat(substituableProductViewModel.isChecked.get()).isTrue()
 
@@ -484,6 +512,8 @@ class SubstitutionViewModelTest {
                 shoppingCart = shoppingCart,
                 productCategoryRepository = productCategoryRepository,
                 locale = locale)
+        viewModel.observeShoppingCart()
+
         val substitutionHeader = viewModel.productsViewModel[0] as SubstitutionHeaderViewModel
         val substituableProductViewModel4 = viewModel.productsViewModel[5] as SubstituableProductViewModel
         assertThat(substitutionHeader.isSubstituteAll.get()).isFalse()
@@ -517,6 +547,8 @@ class SubstitutionViewModelTest {
                 shoppingCart = shoppingCart,
                 productCategoryRepository = productCategoryRepository,
                 locale = locale)
+        viewModel.observeShoppingCart()
+
         val substitutionHeader = viewModel.productsViewModel[0] as SubstitutionHeaderViewModel
         val substituableProductViewModel4 = viewModel.productsViewModel[5] as SubstituableProductViewModel
         assertThat(substitutionHeader.isSubstituteAll.get()).isTrue()
@@ -550,6 +582,8 @@ class SubstitutionViewModelTest {
                 shoppingCart = shoppingCart,
                 productCategoryRepository = productCategoryRepository,
                 locale = locale)
+        viewModel.observeShoppingCart()
+
         (viewModel.productsViewModel[4] as SubstituableProductViewModel).onProductClick()
         (viewModel.productsViewModel[3] as SubstituableProductViewModel).onProductClick()
 

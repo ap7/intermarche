@@ -36,7 +36,9 @@ import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.ArgumentMatchers
 import org.mockito.BDDMockito.given
+import org.mockito.BDDMockito.isNull
 import org.mockito.BDDMockito.verify
 import org.mockito.BDDMockito.verifyZeroInteractions
 import org.mockito.Mock
@@ -241,7 +243,7 @@ class UsualProductsViewModelTest {
         viewModel.updateItemQuantity(product, 2)
 
         //then
-        verify(shoppingCart).addProductIntoCart(eq(product), eq(2), eq(true))
+        verify(shoppingCart).addProductIntoCart(eq(product), eq(2), eq(true), ArgumentMatchers.isNull())
     }
 
     @Test

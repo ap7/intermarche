@@ -148,7 +148,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
     override fun updateSubstitution(product: Product, substitutable: Boolean, onSuccess: (() -> Unit)?): Item {
         val currentItem = cart[product.ean13]
         val currentCartItemQuantity = currentItem?.quantityIncrementCount ?: 0
-        val currentSubstitution = currentItem?.acceptsSubstitution ?: substitutable
+        val currentSubstitution = currentItem?.acceptsSubstitution ?: true
         val currentComment = currentItem?.comment ?: ""
         val toComplete = mutableListOf<Completable>()
         if (currentSubstitution != substitutable) {
@@ -168,7 +168,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                            }, {
                                Timber.e(it)
                            })
-        Item(product, currentCartItemQuantity, currentSubstitution, false, comment = currentComment).let {
+        Item(product, currentCartItemQuantity, substitutable, false, comment = currentComment).let {
             cart[product.ean13] = it
             return it
         }

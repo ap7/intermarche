@@ -65,11 +65,7 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
     var listener: Listener? = null
 
     fun syncCart(): Completable = shoppingCart.syncForCheckout()
-
-    fun syncCartBlocked(): Completable = shoppingCart.syncBlocking()
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-
+    
     fun observeShoppingCart(): Observable<FiveUple<UiCart, List<ProductCategory>, Boolean, UiCartBenefits?, ShoppingCartAnimationsViewModel?>> {
         return Observables.combineLatest(
                 shoppingCart.observeItems().distinctUntilChanged(),

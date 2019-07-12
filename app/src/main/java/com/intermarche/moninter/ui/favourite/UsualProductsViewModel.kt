@@ -118,7 +118,6 @@ class UsualProductsViewModel(
     var shoppingCartInfo = ObservableField<ToolbarShoppingCartSummary.Model>()
     var visibilityPullToRefresh = ObservableBoolean(true)
     var listener: UsualProductsListener? = null
-
     private val viewsExpanded = mutableSetOf<String>()
 
     private val compositeDisposable = CompositeDisposable()
@@ -137,6 +136,7 @@ class UsualProductsViewModel(
 
     @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)
     fun checkUserSession() {
+        visibilityPullToRefresh.set(userSession.isSignedIn())
         if (!userSession.isSignedIn()) {
             displayNotSignedInState()
         } else {
@@ -240,7 +240,9 @@ class UsualProductsViewModel(
     }
 
     fun onRefresh() {
-        observeUsualProducts(true)
+        if (userSession.isSignedIn()) {
+            observeUsualProducts(true)
+        }
     }
 
     private fun observeStore() = storesManager.observeStoreStatus()

@@ -7,10 +7,6 @@
     <data>
 
         <variable
-            name="onClick"
-            type="android.view.View.OnClickListener"/>
-
-        <variable
             name="visible"
             type="boolean"/>
     </data>
@@ -18,18 +14,16 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:onClick="@{onClick}">
+        android:clickable="true"
+        android:focusable="true">
 
-
-        <ImageButton
+        <ImageView
             android:id="@id/toolbar_search"
             android:layout_width="@dimen/value_40dp"
             android:layout_height="@dimen/value_40dp"
             android:layout_gravity="center"
-            android:background="?attr/actionBarItemBackground"
             android:contentDescription="@string/search"
             android:padding="@dimen/value_8dp"
-            android:onClick="@{onClick}"
             android:src="@drawable/ic_search"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -40,8 +34,8 @@
             android:layout_width="150dp"
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
-            android:maxLines="1"
             android:ellipsize="end"
+            android:maxLines="1"
             android:text="@string/label_search_product"
             android:textAppearance="@style/AppTheme.TextAppearance.hintSearchHome"
             app:layout_constraintBottom_toBottomOf="parent"

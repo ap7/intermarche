@@ -7,6 +7,8 @@
 
     <data>
 
+        <import type="android.view.View"/>
+
         <variable
             name="model"
             type="com.intermarche.moninter.ui.favourite.UsualProductsViewModel"/>
@@ -79,24 +81,30 @@
             app:onRefreshListener="@{() -> model.onRefresh()}"
             app:refreshing="@{model.isLoading}">
 
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/usual_products_lists"
-                autobind="@{model.productsViewModel}"
-                itemDecoration="@{model.itemDecoration}"
-                visible="@{!model.isLoading}"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:clipChildren="false"
-                android:transitionGroup="false"
-                tools:listitem="@layout/binded_product_list_item"/>
+            <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+
+                <include
+                    layout="@layout/commons_scrollable_empty_state"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center"
+                    android:visibility="@{model.emptyStateViewModel == null ? View.GONE : View.VISIBLE}"
+                    app:layout_behavior="@string/appbar_scrolling_view_behavior"
+                    bind:model="@{model.emptyStateViewModel}"/>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/usual_products_lists"
+                    autobind="@{model.productsViewModel}"
+                    itemDecoration="@{model.itemDecoration}"
+                    visible="@{!model.isLoading || model.productsViewModel.isEmpty()}"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clipChildren="false"
+                    android:transitionGroup="false"
+                    tools:listitem="@layout/binded_product_list_item"/>
+            </FrameLayout>
         </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
-        <include
-            layout="@layout/commons_scrollable_empty_state"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_gravity="center"
-            app:layout_behavior="@string/appbar_scrolling_view_behavior"
-            bind:model="@{model.emptyStateViewModel}"/>
+
 
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 </layout>

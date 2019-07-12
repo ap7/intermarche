@@ -94,7 +94,6 @@
                                 android:layout_centerVertical="true"
                                 android:layout_marginEnd="@dimen/value_12dp"
                                 android:layout_toStartOf="@+id/toolbar_shopping_cart_summary"
-                                bind:onClick="@{onSearch}"
                                 bind:visible="@{searchAvailable}"
                                 />
 

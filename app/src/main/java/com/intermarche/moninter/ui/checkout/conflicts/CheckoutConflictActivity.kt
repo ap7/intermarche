@@ -63,16 +63,15 @@ class CheckoutConflictActivity : BaseActivity(R.layout.checkout_conflict_activit
         } else viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
     }
 
-    private fun cancellableRemoveFromShoppingCart(product: Product, oldQuantity: Int, showSnackbar: Boolean = true) {
+    private fun cancellableRemoveFromShoppingCart(product: Product, oldQuantity: Int) {
         viewModel.updateItemQuantity(product, 0, oldQuantity)
-        if (showSnackbar) {
-            displaySnackbar(view = shopping_cart_snackbar_container,
+        displaySnackbar(view = shopping_cart_snackbar_container,
                             messageResId = R.string.shopping_cart_cancel_deletion_message,
                             actionResId = R.string.shopping_cart_cancel_deletion_action,
                             duration = Snackbar.LENGTH_LONG) {
                 viewModel.updateItemQuantity(product, oldQuantity)
             }
-        }
+
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

@@ -221,8 +221,13 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
 
     }
 
-    override fun addOrUpdateComment(product: Product, units: Int, substitutable: Boolean, comment: String): Item {
+    override fun addOrUpdateComment(product: Product, comment: String): Item {
         val toComplete = mutableListOf<Completable>()
+        val currentItem = cart[product.ean13]
+        val currentCartItemQuantity = currentItem?.quantityIncrementCount ?: 0
+        val currentSubstitution = currentItem?.acceptsSubstitution ?: true
+
+
         toComplete += dao.insert(commentEvent(
                 productId = product.ean13,
                 privateData = product.privateData ?: "",
@@ -235,7 +240,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                 .subscribe({ onChange.onNext(Unit) }, {
                     Timber.e(it)
                 })
-        Item(product, units, substitutable, false, comment = comment).let {
+        Item(product, currentCartItemQuantity, currentSubstitution, false, comment = comment).let {
             cart[product.ean13] = it
             return it
         }

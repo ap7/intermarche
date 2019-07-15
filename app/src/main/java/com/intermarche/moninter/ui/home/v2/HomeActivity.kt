@@ -95,12 +95,12 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
     companion object {
         private const val REQUEST_CODE_LOCATOR = 3
-        private const val REQUEST_CODE_BAR_SEARCH = 4
         fun createIntent(source: Context) = if (LocalFeatureFlipping.isFeatureActivated(HOME_V2)) source.intentFor<HomeActivity>() else source.intentFor<HomeActivityLegacy>()
     }
 
     @Inject
     override lateinit var tagManager: TagManager
+    private var homeGalleries: HomeGalleryViewModelV2? = null
 
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
     private val swipeRefresh by bindView<SwipeRefreshLayout>(R.id.swipe_refresh_home)
@@ -184,14 +184,8 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
         handelFeatureFlippingScan()
         homeCustomisationViewModel = getViewModel { homeCustomisationViewModelFactory.supply() }
-
-        val homeGalleries = viewModel.homeGalleries
-        if (homeGalleries is HomeGalleryViewModelV2) {
-            binding.homeGalleriesViewModel = homeGalleries.apply {
-                listener = this@HomeActivity
-            }
-        }
         home_pending_order_title.text = getString(R.string.my_order_home_title)
+
     }
 
     override fun onNewIntent(intent: Intent?) {
@@ -230,7 +224,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
-                               var welcomeMsg = viewModel.getWelcomeMsg(viewModel.userFirstName, this.applicationContext, Calendar.getInstance())
+                               val welcomeMsg = viewModel.getWelcomeMsg(viewModel.userFirstName, this.applicationContext, Calendar.getInstance())
                                binding.txtUserName.text = welcomeMsg
                            },
                            { Timber.e(it, "Account sync failed") })
@@ -346,9 +340,19 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
         if (isGalleryEnabled) {
             viewModel.hideGalleries(false)
+            if (homeGalleries == null) {
+                homeGalleries = viewModel.homeGalleries as HomeGalleryViewModelV2
+                if (homeGalleries is HomeGalleryViewModelV2) {
+                    binding.homeGalleriesViewModel = homeGalleries?.apply {
+                        listener = this@HomeActivity
+                    }
+                }
+            }
+            viewModel.retryGalleries()
 
         } else {
             viewModel.hideGalleries(true)
+            homeGalleries=null
         }
 
         if (is50AnsEnabled) {

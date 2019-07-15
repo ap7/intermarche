@@ -55,37 +55,34 @@ open class ProductUniversesViewModel(private val getUniverses: GetUniversesUseCa
 
     @SuppressLint("CheckResult")
     fun setHomeUniverse() {
-        if (homeUniverseItemViewModels.isEmpty()) {
-            getUniverses.execute(forceLoad = true)
-                    .subscribeOn(ItmSchedulers.io())
-                    .subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.mainThread())
-                    .doOnSubscribe {
-                        homeUniverseItemViewModels.clear()
-                    }
-                    .first(Triple(null, emptyList(), false))
-                    .subscribe({ triple ->
-                                   triple.first?.let { gallery ->
-                                       homeUniverseItemViewModels.add(HomePromoGalleryItemViewModel(gallery = gallery, listener = listener))
-                                   }
-                                   homeUniverseItemViewModels.addAll(triple.second.map {
-                                       HomeUniverseItemViewModel(productCategory = it, listener = listener)
-                                   })
-                                   if (homeUniverseItemViewModels.isNotEmpty()) {
-                                       visibilityInHomeListener?.show()
-                                   } else {
-                                       visibilityInHomeListener?.hide()
-                                   }
-
-
-                               }, {
-                                   Timber.e(it.toString())
+        getUniverses.execute(forceLoad = true)
+                .subscribeOn(ItmSchedulers.io())
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .first(Triple(null, emptyList(), false))
+                .subscribe({ triple ->
+                               homeUniverseItemViewModels.clear()
+                               triple.first?.let { gallery ->
+                                   homeUniverseItemViewModels.add(HomePromoGalleryItemViewModel(gallery = gallery, listener = listener))
+                               }
+                               homeUniverseItemViewModels.addAll(triple.second.map {
+                                   HomeUniverseItemViewModel(productCategory = it, listener = listener)
+                               })
+                               if (homeUniverseItemViewModels.isNotEmpty()) {
+                                   visibilityInHomeListener?.show()
+                               } else {
                                    visibilityInHomeListener?.hide()
-
                                }
 
-                    )
-        }
+
+                           }, {
+                               homeUniverseItemViewModels.clear()
+                               Timber.e(it.toString())
+                               visibilityInHomeListener?.hide()
+
+                           }
+
+                )
     }
 
     fun reloadUniverses(): Unit = universesReload.onNext(true)

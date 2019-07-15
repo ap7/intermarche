@@ -87,8 +87,6 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
         }
     }
 
-    val homeViewItems = ObservableArrayList<AutobindedViewModel>()
-
     fun shopAnimations(animations: List<ShopAnimation>, listener: HomeShopAnimationsListener) = HomeShopAnimationsViewModel(animations, listener)
 
 

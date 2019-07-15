@@ -13,6 +13,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.cart.ConflictItemType
 import com.intermarche.moninter.ui.cart.UiConflictCartHeaderItem
+import com.intermarche.moninter.ui.cart.UiConflictCartItem
 import com.intermarche.moninter.ui.cart.toUiConflictCartItem
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
 import com.intermarche.moninter.ui.checkout.UiCartFooter
@@ -44,9 +45,10 @@ class CheckoutConflictViewModel(shoppingCart: ShoppingCart,
         unavailableProductsList.value = ArrayList()
     }
 
-    fun syncCart(): Completable = shoppingCart.syncForCheckout()
+    var shouldFinishActivityListener: shouldFinishActivityListener? = null
 
     fun updateData() {
+        compositeDisposable.clear()
         compositeDisposable += shoppingCart.observeItems()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
@@ -63,13 +65,13 @@ class CheckoutConflictViewModel(shoppingCart: ShoppingCart,
       Add section header if list of invalidAdvantagesProducts not emty
        */
         unavailableProductsList.value?.clear()
-        var productsList = ArrayList<UiConflictCartHeaderItem>()
+        val productsList = ArrayList<UiConflictCartHeaderItem>()
 
         if (!filledSynchronizedItems.invalid.invalidAdvantagesProducts.isNullOrEmpty()) {
-            productsList?.add(UiConflictCartHeaderItem(ConflictItemType.INVALID_ADVANTAGE, true))
+            productsList.add(UiConflictCartHeaderItem(ConflictItemType.INVALID_ADVANTAGE, true))
             filledSynchronizedItems.invalid.invalidAdvantagesProducts.forEach {
                 shoppingCart.get(it)?.let {
-                    productsList?.add(it.toUiConflictCartItem(ConflictItemType.INVALID_ADVANTAGE, false, locale, currency, androidResources))
+                    productsList.add(it.toUiConflictCartItem(ConflictItemType.INVALID_ADVANTAGE, false, locale, currency, androidResources))
                 }
             }
         }
@@ -79,30 +81,33 @@ class CheckoutConflictViewModel(shoppingCart: ShoppingCart,
          */
         if (!filledSynchronizedItems.invalid.noStockProducts.isNullOrEmpty() ||
                 !filledSynchronizedItems.invalid.unavailableProducts.isNullOrEmpty()) {
-            productsList?.add(UiConflictCartHeaderItem(ConflictItemType.NO_STOCK, true))
+            productsList.add(UiConflictCartHeaderItem(ConflictItemType.NO_STOCK, true))
         }
 
 
         filledSynchronizedItems.invalid.noStockProducts.forEach {
             shoppingCart.get(it)?.let {
-                productsList?.add(it.toUiConflictCartItem(ConflictItemType.NO_STOCK, false, locale, currency, androidResources))
+                productsList.add(it.toUiConflictCartItem(ConflictItemType.NO_STOCK, false, locale, currency, androidResources))
             }
         }
         filledSynchronizedItems.invalid.unavailableProducts.forEach {
             shoppingCart.get(it)?.let {
-                productsList?.add(it.toUiConflictCartItem(ConflictItemType.UNAVAILABLE, false, locale, currency, androidResources))
+                productsList.add(it.toUiConflictCartItem(ConflictItemType.UNAVAILABLE, false, locale, currency, androidResources))
             }
         }
-
-        unavailableProductsList?.let {
-            it.value = productsList
+        if (productsList.none { it is UiConflictCartItem }) {
+            shouldFinishActivityListener?.onShouldFinishActivity()
+        } else {
+            unavailableProductsList.let {
+                it.value = productsList
+            }
+            val shoppingCartSummary = ShoppingCartSummary(filledSynchronizedItems.amount, shoppingCart.countUnique)
+            val uiCartFooter: UiCartFooter = shoppingCartSummary.toUiShoppingCartSummary(androidResources, locale)
+            val totalPriceFormatted = PriceFormatter.format(locale, currency, shoppingCart.totalPrice, round = true)
+            footerCartView.update(totalPriceFormatted, uiCartFooter.itemCountLabel)
         }
 
 
-        val shoppingCartSummary = ShoppingCartSummary(filledSynchronizedItems.amount, shoppingCart.countUnique)
-        val uiCartFooter: UiCartFooter = shoppingCartSummary.toUiShoppingCartSummary(androidResources, locale)
-        val totalPriceFormatted = PriceFormatter.format(locale, currency, shoppingCart.totalPrice, round = true)
-        footerCartView.update(totalPriceFormatted, uiCartFooter.itemCountLabel)
     }
 
     private fun handleError(t: Throwable) {
@@ -129,6 +134,10 @@ class CheckoutConflictViewModel(shoppingCart: ShoppingCart,
         }
     }
 
+}
+
+interface shouldFinishActivityListener {
+    fun onShouldFinishActivity()
 }
 
 

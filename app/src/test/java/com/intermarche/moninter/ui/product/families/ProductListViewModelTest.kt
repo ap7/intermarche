@@ -28,6 +28,8 @@ import io.reactivex.schedulers.Schedulers
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.ArgumentMatchers
+import org.mockito.Mockito.isNull
 import org.mockito.Mockito.verify
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
@@ -177,7 +179,7 @@ class ProductListViewModelTest {
         viewModel.updateItemQuantity(product, 2)
 
         // Then
-        verify(shoppingCart).addProductIntoCart(eq(product), eq(2), eq(true))
+        verify(shoppingCart).addProductIntoCart(eq(product), eq(2), eq(true), ArgumentMatchers.isNull())
     }
 
     @Test

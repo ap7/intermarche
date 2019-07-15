@@ -8,6 +8,8 @@ import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.unsafeLazy
 import org.junit.Before
 import org.junit.Test
+import org.mockito.ArgumentMatchers
+import org.mockito.Mockito.isNull
 import org.mockito.Mockito.verify
 
 class QuantityPickerViewModelTest {
@@ -31,7 +33,7 @@ class QuantityPickerViewModelTest {
         //When
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
         //Then
-        verify(shoppingCart).addProductIntoCart(eq(product), eq(expectedQuantity), eq(true))
+        verify(shoppingCart).addProductIntoCart(eq(product), eq(expectedQuantity), eq(true), ArgumentMatchers.isNull())
     }
 
     @Test
@@ -43,7 +45,7 @@ class QuantityPickerViewModelTest {
         //When
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
         //Then
-        verify(shoppingCart).addProductIntoCart(eq(product), eq(expectedQuantity), eq(true))
+        verify(shoppingCart).addProductIntoCart(eq(product), eq(expectedQuantity), eq(true), ArgumentMatchers.isNull())
 
     }
 

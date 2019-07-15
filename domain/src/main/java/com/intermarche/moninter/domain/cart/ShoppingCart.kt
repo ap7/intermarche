@@ -93,17 +93,23 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                     .distinctUntilChanged()
                     .subscribeOn(ItmSchedulers.computation())
 
-    fun addProductIntoCart(product: Product, units: Int, withSync: Boolean) {
+    fun addProductIntoCart(product: Product, units: Int, withSync: Boolean, action: (() -> Unit)? = null) {
         if (withSync) {
-            shoppingCartRepository.addProductToCart(product, units, product.isSubstitutable) { syncCart() }
+            shoppingCartRepository.addProductToCart(product, units) { syncCart() }
         } else {
-            shoppingCartRepository.addProductToCart(product, units, product.isSubstitutable)
+            action?.let {
+                shoppingCartRepository.addProductToCart(product, units) {
+                    it.invoke()
+                }
+            } ?: kotlin.run {
+                shoppingCartRepository.addProductToCart(product, units)
+            }
 
         }
     }
 
     fun addProductIntoCartBlocking(product: Product, units: Int, observer: CompletableObserver) {
-        shoppingCartRepository.addProductToCart(product, units, product.isSubstitutable) {
+        shoppingCartRepository.addProductToCart(product, units) {
             syncBlocking()
                     .observeOn(ItmSchedulers.mainThread())
                     .subscribe(observer)
@@ -135,10 +141,9 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
     fun updateSubstitutionStatus(productsIdToSubstitutionStatus: List<Pair<String, Boolean>>) {
         productsIdToSubstitutionStatus.forEach {
             shoppingCartRepository[it.first]?.let { item ->
-                shoppingCartRepository.addProductToCart(item.product, 0, it.second)
+                shoppingCartRepository.updateSubstitution(item.product, it.second)
             }
         }
-        syncCart()
     }
 
     fun syncCart() {
@@ -174,7 +179,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                 }.toCompletable()
     }
 
-    private fun syncBlocking(): Completable {
+    fun syncBlocking(): Completable {
         return syncer.forceSyncNowBlocking(true)
                 .map { syncedItems ->
                     if (syncedItems is FilledSynchronizedItems) {
@@ -186,8 +191,8 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                 }.toCompletable()
     }
 
-    fun retryStepOne(items: List<ShoppingCart.Item>): Single<DeliveryMethods> {
-        val products = items.map { it.product }.distinctBy { it.ean13 }
+    fun retryStepOne(itemsToDelet: List<ShoppingCart.Item> = emptyList()): Single<DeliveryMethods> {
+        val products = itemsToDelet.map { it.product }.distinctBy { it.ean13 }
         if (products.size == getItems().size) {
             return shoppingCartRepository.deleteListOfProductsToCart(products)
                     .toSingleDefault(true)

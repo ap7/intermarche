@@ -717,20 +717,16 @@
     <style name="AppTheme.CardView.LoyalityCard">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginBottom">@dimen/value_4dp</item>
-        <item name="android:layout_marginEnd">@dimen/value_8dp</item>
-        <item name="android:layout_marginStart">@dimen/value_8dp</item>
-        <item name="android:layout_marginTop">@dimen/value_4dp</item>
+        <item name="android:layout_marginEnd">@dimen/value_4dp</item>
+        <item name="android:layout_marginStart">@dimen/value_4dp</item>
         <item name="android:visibility">gone</item>
     </style>
 
     <style name="AppTheme.CardView.welcomeCardHome">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginBottom">@dimen/value_4dp</item>
-        <item name="android:layout_marginEnd">@dimen/value_8dp</item>
-        <item name="android:layout_marginStart">@dimen/value_8dp</item>
-        <item name="android:layout_marginTop">@dimen/value_4dp</item>
+        <item name="android:layout_marginEnd">@dimen/value_4dp</item>
+        <item name="android:layout_marginStart">@dimen/value_4dp</item>
         <item name="android:visibility">gone</item>
     </style>
 

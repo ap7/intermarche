@@ -82,4 +82,7 @@
     <dimen name="home_shop_animation_vertical_height">90dp</dimen>
     <dimen name="value_20">20dp</dimen>
     <dimen name="value_62">62dp</dimen>
+    <dimen name="loyality_card_width">393dp</dimen>
+    <dimen name="loyality_card_height">60dp</dimen>
+    <dimen name="min_width_loyality_card">55dp</dimen>
 </resources>

@@ -32,11 +32,10 @@ class SubstitutionActivity : BaseActivity(R.layout.substitution_activity) {
         injector.appComponent().inject(this)
 
         viewModel = getViewModel { vmFactory.supply() }
-
+        viewModel.observeShoppingCart()
         bindings.model = viewModel
 
         showTitle(false)
-
         tagManager.sendSubstitutionScreen()
     }
 

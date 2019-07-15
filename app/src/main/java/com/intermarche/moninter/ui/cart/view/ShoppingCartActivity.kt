@@ -66,6 +66,7 @@ import com.intermarche.moninter.utils.toast
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.CompletableObserver
 import io.reactivex.Single
+import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
 import kotlinx.android.synthetic.main.shopping_cart_activity.*
@@ -120,6 +121,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     private var dialog: AlertDialog? = null
 
     private val disposables = CompositeDisposable()
+    private var retryStepOne = false
 
     /* ***************** */
     /*     Life cycle    */
@@ -131,7 +133,6 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         viewModel.setShouldLoggoutBehaviorSubscriber()
         toolbar?.setNavigationOnClickListener { finish() }
         androidResources = AndroidResources(this)
-
         swipeRefresh.setOnRefreshListener(::refreshData)
     }
 
@@ -140,7 +141,8 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
             COMPLETE_CONFLICT_DELETION_CODE ->
                 if (resultCode == Activity.RESULT_OK) {
-                    validateCart()
+                    retryStepOne = true
+                    validateCart(true)
                 }
 
             AUTH_REQUEST_CODE ->
@@ -169,6 +171,8 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                 displaySnackbar(messageResId = R.string.product_replace_success,
                                 duration = Snackbar.LENGTH_LONG,
                                 view = shopping_cart_snackbar_container)
+
+
             }
 
             COMPLETE_FORM_REQUEST_CODE -> {
@@ -227,7 +231,9 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                            })
 
         viewModel.updateValorizationNeeds(true)
-        refreshData()
+        if (!retryStepOne) {
+            refreshData()
+        }
 
         viewModel.listener = this
     }
@@ -394,6 +400,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         }
     }
 
+
     private fun cancellableRemoveFromShoppingCart(product: Product, oldQuantity: Int) {
         viewModel.updateItemQuantity(product, 0, oldQuantity)
         displaySnackbar(view = shopping_cart_snackbar_container,
@@ -437,9 +444,17 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         }
     }
 
-    private fun validateCart() {
+    private fun validateCart(isRetry: Boolean = false) {
         tagManager.sendClickOnValidateCart()
-        disposables += viewModel.observeDeliverySlots()
+
+        val observable = if (isRetry) {
+            viewModel.shoppingCart.retryStepOne()
+        } else {
+            viewModel.observeDeliverySlots()
+                    .subscribeOn(ItmSchedulers.io())
+                    .observeOn(ItmSchedulers.mainThread())
+        }
+        disposables += observable
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .flatMap {
@@ -458,11 +473,12 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                                                                       cartSummary = viewModel.getCartSummary()), CHECKOUT_REQUEST_CODE)
                         },
                         { throwable ->
-
+                            retryStepOne = false
                             handleError(throwable)
                         }
                 )
     }
+
 
     private fun onSubstitutionClicked() {
         goTo(SubstitutionActivity.createIntent(this))

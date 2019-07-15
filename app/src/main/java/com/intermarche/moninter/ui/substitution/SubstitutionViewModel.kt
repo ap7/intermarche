@@ -70,11 +70,8 @@ class SubstitutionViewModel(
     private val isSubstituteAllLiveSubject = PublishSubject.create<Boolean>()
     private val updatedSubstitutions: HashMap<String, Boolean> = HashMap<String, Boolean>()
 
-    init {
-        observeShoppingCart()
-    }
 
-    private fun observeShoppingCart() {
+    fun observeShoppingCart() {
         clearContent()
         compositeDisposable.clear()
         compositeDisposable += Observables.combineLatest(shoppingCart.observeItems(),
@@ -87,7 +84,7 @@ class SubstitutionViewModel(
 
     }
 
-    private lateinit var substitutableItems: List<ShoppingCart.Item>
+    private lateinit var substitutableItems: List<Item>
 
     private fun updateContent(pair: Pair<Collection<Item>, List<ProductCategory>>) {
         clearContent()
@@ -154,12 +151,12 @@ class SubstitutionViewModel(
         isSubstituteAll.set(acceptsSubstitution)
     }
 
-    private fun onCartItemClick(item: ShoppingCart.Item, acceptsSubstitution: Boolean) {
+    private fun onCartItemClick(item: Item, acceptsSubstitution: Boolean) {
         updatedSubstitutions[item.product.ean13] = acceptsSubstitution
         isSubstituteAll.set(updatedSubstitutions.all { it.value })
     }
 
-    private fun List<ShoppingCart.Item>.toProductViewModel(): List<SubstituableProductViewModel> {
+    private fun List<Item>.toProductViewModel(): List<SubstituableProductViewModel> {
         return this.map {
             SubstituableProductViewModel(cartItem = it,
                                          substituteAllFeed = isSubstituteAllLiveSubject,
@@ -216,8 +213,8 @@ class SubstitutionHeaderViewModel(val isSubstituteAll: ObservableBoolean,
     fun onSubstitutionClick(checkBox: View) = onSubstituteAllClicked((checkBox as AppCompatCheckBox).isChecked)
 }
 
-class SubstituableProductViewModel(private val cartItem: ShoppingCart.Item,
-                                   val onCartItemClick: (ShoppingCart.Item, Boolean) -> Unit,
+class SubstituableProductViewModel(private val cartItem: Item,
+                                   val onCartItemClick: (Item, Boolean) -> Unit,
                                    val substituteAllFeed: PublishSubject<Boolean>,
                                    locale: Locale,
                                    currency: Currency,

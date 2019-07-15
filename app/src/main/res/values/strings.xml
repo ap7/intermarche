@@ -1406,4 +1406,6 @@ Etat du produit : <b>%s</b>
     <string name="commande_title">Nos Rayons</string>
     <string name="customisation_home_title">Personnalisation de l\'accueil</string>
 
+    <string name="delete_shipping_adress">Supprimer cette adresse</string>
+
 </resources>

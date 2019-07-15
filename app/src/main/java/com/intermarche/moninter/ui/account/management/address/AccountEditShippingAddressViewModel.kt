@@ -109,7 +109,6 @@ class AccountEditShippingAddressViewModel(private val countries: List<Country>,
         })
     }
 
-
     override fun newAutoCompleteQuery(text: String): Boolean {
         mainAddress.set(text)
         return super.newAutoCompleteQuery(text)
@@ -210,6 +209,41 @@ class AccountEditShippingAddressViewModel(private val countries: List<Country>,
                 )
     }
 
+    /**
+     * delete Adress if it's not a principal adress.
+     */
+    fun deleteAdress() {
+
+        disposables += upsertShippingAddressInteractor.deleteAddress(
+                id = initialAddress?.id,
+                label = label.get(),
+                isMainAddress = forceFavorite || isFavorite.get(),
+                addressInfo = UserAddressInfo(
+                        floor = if (isFlat.get()) floor.get() else null,
+                        building = building.get().nullIfEmpty(),
+                        mainAddress = mainAddress.get(),
+                        postBox = postBox.get().nullIfEmpty(),
+                        cityName = cityViewModel.city.get()!!,
+                        country = country.get(),
+                        isGroundFloor = !isFlat.get() || floor.get() == Floor.GROUND,
+                        isFlat = isFlat.get(),
+                        adviceForDeliveryMan = advice.get().nullIfEmpty(),
+                        hasElevator = hasElevator.get(),
+                        digiCode = digicode.get().nullIfEmpty(),
+                        zipCode = cityViewModel.zipCode.get()!!
+                ))
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe(
+                        { listener?.onAddressDeleted() },
+                        { throwable ->
+                            Timber.e(throwable, "deleting address failed")
+                            listener?.onDeleteFailed(throwable)
+                        }
+                )
+
+    }
+
     /* *********************************************
      * Possible values
      * *********************************************/
@@ -231,6 +265,8 @@ class AccountEditShippingAddressViewModel(private val countries: List<Country>,
         fun onAddressSaved()
         fun onSaveFailed(throwable: Throwable)
         fun onEditRestrictedPart()
+        fun onAddressDeleted()
+        fun onDeleteFailed(throwable: Throwable)
     }
 
     override fun onCleared() {

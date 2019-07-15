@@ -26,7 +26,6 @@ import timber.log.Timber
 
 class AccountEditShippingAddressMainFragment : Fragment(), Listener {
 
-
     companion object {
         private const val ARG_INITIAL_ADDRESS = "INITIAL_ADDRESS"
         private const val ARG_FORCE_FAVORITE = "FORCE_FAVORITE"
@@ -49,6 +48,8 @@ class AccountEditShippingAddressMainFragment : Fragment(), Listener {
         fun onAddressSaved()
         fun onSaveFailed(throwable: Throwable)
         fun onBackToZipcodeRestrictedPart()
+        fun onAddressDeleted()
+        fun onDeleteFailed(throwable: Throwable)
     }
 
     var callbacks: Callbacks? = null
@@ -182,5 +183,13 @@ class AccountEditShippingAddressMainFragment : Fragment(), Listener {
     override fun onEditRestrictedPart() {
         if (!arguments!!.getBoolean(ARG_RESTRICT_TO_STORE)) throw IllegalStateException("Not in zipcode-restricted mode !")
         callbacks?.onBackToZipcodeRestrictedPart()
+    }
+
+    override fun onAddressDeleted() {
+        callbacks?.onAddressDeleted()
+    }
+
+    override fun onDeleteFailed(throwable: Throwable) {
+        callbacks?.onDeleteFailed(throwable)
     }
 }

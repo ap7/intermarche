@@ -19,6 +19,11 @@ interface UserAddressesRepository {
     fun upsertAddress(userAddress: UserAddress): Completable
 
     /**
+     * delete a user address
+     */
+    fun deleteShippingAddress(userAddress: UserAddress): Completable
+
+    /**
      * Maybe get the user's favorite address, if available for the current store.
      */
     fun getFirstShippingAddressForUserStore(): Maybe<UserAddress>

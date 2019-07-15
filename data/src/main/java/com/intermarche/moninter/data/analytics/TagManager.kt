@@ -340,6 +340,8 @@ class TagManager(private val tagLooper: TagLooper,
 
     fun sendSavedShippingAddress() = withBatch { saveShippingAddress() }
 
+    fun sendDeleteShippingAddress() = withBatch { deleteShippingAddress() }
+
     fun sendSavedUserProfile() = withBatch { saveUserProfile() }
 
     fun sendSaveNewPassword() = withBatch { saveUserPassword() }

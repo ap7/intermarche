@@ -480,8 +480,8 @@ class ShopCartActivity : BaseActivity(R.layout.shopping_carts_types_activity), O
 
     override fun onPrepareOptionsMenu(menu: Menu): Boolean {
         if (typeShoppingCart != null && typeShoppingCart == TWO_PANIER) {
-            menu.findItem(R.id.empty_shop_cart)?.setVisible(false)
-            menu.findItem(R.id.shop_cart_search)?.setVisible(false)
+            menu.findItem(R.id.empty_shop_cart)?.isVisible = false
+            menu.findItem(R.id.shop_cart_search)?.isVisible = false
             menu.findItem(R.id.empty_shop_cart)?.isEnabled = false
 
         } else {
@@ -499,16 +499,18 @@ class ShopCartActivity : BaseActivity(R.layout.shopping_carts_types_activity), O
 
 
     override fun onOptionsItemSelected(item: MenuItem?): Boolean {
-        when (item?.itemId) {
+        return when (item?.itemId) {
             R.id.empty_shop_cart -> {
                 showClearCartConfirmDialog()
                 true
             }
             R.id.shop_cart_search -> {
                 goTo(SearchActivity.createIntent(this@ShopCartActivity))
+                true
             }
+            else -> super.onOptionsItemSelected(item)
         }
-        return super.onOptionsItemSelected(item)
+
     }
 
 

@@ -9,9 +9,6 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
-import com.intermarche.moninter.domain.store.shop.HomeShop
-import com.intermarche.moninter.domain.store.shop.HomeShop.ShopImages
-import com.intermarche.moninter.domain.store.shop.HomeShops
 import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserShouldChoose
@@ -53,7 +50,6 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 internal class UriToIntentMapperTest {
 
-    @Mock private lateinit var linkDispatcherActivity: LinkDispatcherActivity
     @Mock private lateinit var userStoreManager: UserStoresManager
     @Mock private lateinit var shopRepository: ShopRepository
     @Mock private lateinit var prospectusRepository: ProspectusRepository
@@ -78,7 +74,7 @@ internal class UriToIntentMapperTest {
     private val searchLink = "${BuildConfig.APP_SCHEME}://intermarche.com/recherche/pomme"
     private val shopLink = "${BuildConfig.APP_SCHEME}://intermarche.com/boutique/222"
     private val prospectusLink = "${BuildConfig.APP_SCHEME}://intermarche.com/prospectus/3605"
-    private val unkownPathLink="${BuildConfig.APP_SCHEME}://intermarche.com/unknownPath"
+    private val unkownPathLink = "${BuildConfig.APP_SCHEME}://intermarche.com/unknownPath"
 
     private val feedbackCallbackWebLink = "https://intermarche.com/feedback"
 
@@ -204,19 +200,6 @@ internal class UriToIntentMapperTest {
 
     @Test
     fun should_dispatch_link_to_shop() {
-        //given
-        val homeShops = HomeShops(listOf(HomeShop("PROMOTIONS",
-                                                  "Promotions",
-                                                  "C'est bon les pommes",
-                                                  ShopImages("http://image1.jpg", "http://image1h.jpg")),
-                                         HomeShop("222",
-                                                  "Mangez des pommes",
-                                                  "C'est bon les pommes",
-                                                  ShopImages("http://image222.jpg", "http://image222h.jpg"))))
-
-        given(userStoreManager.observeStoreStatus()).willReturn(Observable.just(storeStatusPresent))
-        given(shopRepository.getHomeShops(storeStatusPresent.store.id)).willReturn(Single.just(homeShops))
-
         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(shopLink))
         //when
         intentMapper.dispatchIntent(intent)
@@ -224,45 +207,6 @@ internal class UriToIntentMapperTest {
         verify(activity).startActivity(argThat {
             it.component.className == ShopActivity::class.java.canonicalName
                     && it.extras.get("x-shop_id") == "222"
-                    && it.extras.get("x-image_url") == "http://image222h.jpg"
-        })
-    }
-
-    @Test
-    fun should_dispatch_shop_link_to_splash_if_shop_doesnt_exist_in_store() {
-        //given
-        val homeShops = HomeShops(listOf(HomeShop("PROMOTIONS",
-                                                  "Promotions",
-                                                  "C'est bon les pommes",
-                                                  ShopImages("http://image1.jpg", "http://image1h.jpg")),
-                                         HomeShop("Boutique des pommes",
-                                                  "Mangez des pommes",
-                                                  "C'est bon les pommes",
-                                                  ShopImages("http://image222.jpg", "http://image222h.jpg"))))
-
-        given(userStoreManager.observeStoreStatus()).willReturn(Observable.just(storeStatusPresent))
-        given(shopRepository.getHomeShops(storeStatusPresent.store.id)).willReturn(Single.just(homeShops))
-
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(shopLink))
-        //when
-        intentMapper.dispatchIntent(intent)
-        //then
-        verify(activity).startActivity(argThat {
-            it.component.className == SplashScreenActivity::class.java.canonicalName
-        })
-    }
-
-    @Test
-    fun should_dispatch_shop_link_to_splash_screen_when_no_store() {
-        //given
-        given(userStoreManager.observeStoreStatus()).willReturn(Observable.just(UserShouldChoose))
-
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(shopLink))
-        //when
-        intentMapper.dispatchIntent(intent)
-        //then
-        verify(activity).startActivity(argThat {
-            it.component.className == SplashScreenActivity::class.java.canonicalName
         })
     }
 

@@ -175,11 +175,18 @@ class UriToIntentMapper(private val activity: Activity,
 
     }
 
-    private fun handleProspectusLis(uri: Uri, it: List<HomeProspectus>, emitter: SingleEmitter<Intent>) {
-        val id = uri.lastPathSegment.toInt()
-        it.findProspectus(id)?.let { prospectus ->
-            emitter.onSuccess(ProspectusActivity.createIntent(activity, prospectus.name, id, prospectus))
-        } ?: emitter.onSuccess(splashScreenIntent)
+    private fun handleProspectusLis(uri: Uri, list: List<HomeProspectus>, emitter: SingleEmitter<Intent>) {
+        try {
+            uri.lastPathSegment?.toInt()?.let {
+                list.findProspectus(it)?.let { prospectus ->
+                    emitter.onSuccess(ProspectusActivity.createIntent(activity, prospectus.name, it, prospectus))
+                } ?: emitter.onSuccess(splashScreenIntent)
+            } ?: emitter.onSuccess(splashScreenIntent)
+        } catch (e: Exception) {
+            Timber.e(e)
+            emitter.onSuccess(splashScreenIntent)
+        }
+
     }
 
     private fun searchIntent(uri: Uri): Intent {

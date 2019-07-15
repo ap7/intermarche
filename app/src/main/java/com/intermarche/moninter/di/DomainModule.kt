@@ -4,6 +4,7 @@ import com.intermarche.moninter.data.network.account.activation.EmailActivationS
 import com.intermarche.moninter.data.network.account.activation.NetworkEmailActivationService
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.EmailActivationRepository
 import com.intermarche.moninter.domain.account.GetOptInsUseCase
@@ -118,8 +119,9 @@ class DomainModule {
     @Provides
     @Singleton
     fun provideShoppingCart(localShoppingCartRepository: ShoppingCartRepository,
-                            shoppingCartSyncer: ShoppingCartSyncer): ShoppingCart {
-        return ShoppingCart(localShoppingCartRepository, shoppingCartSyncer)
+                            shoppingCartSyncer: ShoppingCartSyncer,
+                            userSession: UserSession): ShoppingCart {
+        return ShoppingCart(localShoppingCartRepository, shoppingCartSyncer, userSession)
     }
 
 
@@ -264,8 +266,9 @@ class DomainModule {
                                           storesManager: UserStoresManager): GetHomeGalleriesInteractor {
         return GetHomeGalleriesInteractor(shopRepository, storesManager)
     }
+
     @Provides
-     fun provideEmailActivationService(emailActivationRepository: EmailActivationRepository): EmailActivationService {
+    fun provideEmailActivationService(emailActivationRepository: EmailActivationRepository): EmailActivationService {
         return NetworkEmailActivationService(emailActivationRepository)
     }
 }

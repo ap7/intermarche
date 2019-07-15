@@ -16,11 +16,14 @@ import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MARKET_PLACE
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.CallbackActivity
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountOrdersActivity
+import com.intermarche.moninter.ui.account.ordersListMarketPlace.AccountOrdersListWithMarketPlaceActivity
 import com.intermarche.moninter.ui.account.signup.StoreNotSelectedException
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
@@ -119,7 +122,11 @@ class UriToIntentMapper(private val activity: Activity,
     @SuppressLint("CheckResult")
     private fun ordersIntent(emitter: SingleEmitter<Intent>) {
         if (userSession.isSignedIn()) {
-            emitter.onSuccess(AccountOrdersActivity.createIntent(activity))
+            if (LocalFeatureFlipping.isFeatureActivated(MARKET_PLACE)) {
+                emitter.onSuccess(AccountOrdersListWithMarketPlaceActivity.createIntent(activity))
+            } else {
+                emitter.onSuccess(AccountOrdersActivity.createIntent(activity))
+            }
         } else {
             emitter.onSuccess(AccountActivity.createIntent(activity, true))
         }

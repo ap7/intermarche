@@ -60,6 +60,7 @@ class PaymentViewModel(
     var listener: Listener? = null
         set(value) {
             termsOfService.listener = value
+            field = value
         }
 
     val termsOfService = TermsOfServiceViewModel(userProfile, listener, resources)

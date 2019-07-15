@@ -10,14 +10,12 @@ import androidx.appcompat.app.AlertDialog
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
-import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.data.analytics.TagError.ERROR_CHECKOUT_MIN_CART
 import com.intermarche.moninter.data.analytics.TagError.ERROR_TIME_SLOTS_REQUEST
 import com.intermarche.moninter.data.analytics.TagError.ERROR_UNKOWN
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.data.network.CheckoutConflictFoundException
-import com.intermarche.moninter.data.network.UnauthorizedException
 import com.intermarche.moninter.domain.NeedReLoggingException
 import com.intermarche.moninter.domain.account.isMinimal
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -35,8 +33,8 @@ import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.Listener
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
-import com.intermarche.moninter.ui.cart.v2.ShopCartActivity
 import com.intermarche.moninter.ui.cart.ShouldLogoutListener
+import com.intermarche.moninter.ui.cart.v2.ShopCartActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartView.State.FILLED
 import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity
 import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity.Companion.DELETE_CLOSED_RAYON_RESULT_CODE
@@ -55,7 +53,6 @@ import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.substitution.SubstitutionActivity
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
-import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
@@ -216,7 +213,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                                             eCommerceAvailable,
                                             benefits,
                                             animations,
-                                            PriceFormatter.format(locale, currency, viewModel.shoppingCart.totalPrice, round = true))
+                                            shoppingCart.price)
 
                                if (shoppingCart.items.isEmpty())
                                    tagManager.sendEmptyCartViewTag()
@@ -293,10 +290,11 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         when (item?.itemId) {
             R.id.empty_shop_cart -> {
                 showClearCartConfirmDialog()
-                true
+                return true
             }
             R.id.shop_cart_search -> {
                 goTo(SearchActivity.createIntent(this@ShoppingCartActivity))
+                return true
             }
         }
         return super.onOptionsItemSelected(item)

@@ -84,7 +84,7 @@ class LocalShoppingCartRepositoryTest {
     @Test
     fun should_add_comment_event_in_memory() {
         //When
-        repository.addOrUpdateComment(defaultProduct, 1, true, "test")
+        repository.addOrUpdateComment(defaultProduct,  "test")
         //Then
         Mockito.verify(dao).insert(argThat {
             it.productId == defaultProduct.ean13 && it.type == COMMENT && it.comment == "test"
@@ -263,7 +263,7 @@ class LocalShoppingCartRepositoryTest {
         //Given
         //When
         val test = repository.changes.test()
-        repository.addOrUpdateComment(defaultProduct, 1, substitutable = defaultProduct.isSubstitutable, comment = "test")
+        repository.addOrUpdateComment(defaultProduct , comment = "test")
         //Then
         test.assertValueCount(1)
     }

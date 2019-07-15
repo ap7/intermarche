@@ -2,6 +2,7 @@ package com.intermarche.moninter.domain.cart
 
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.data.cart.EmptyShoppingCartException
+import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Empty
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
@@ -10,7 +11,6 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.computePrice
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
-import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.check
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
@@ -18,7 +18,6 @@ import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.now
 import com.intermarche.moninter.utils.once
 import com.intermarche.moninter.utils.toJavaArrayList
-import com.intermarche.moninter.utils.twice
 import com.intermarche.moninter.utils.withPredicates
 import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
@@ -28,8 +27,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.ArgumentMatchers
 import org.mockito.Mock
-import org.mockito.Mockito.isNotNull
-import org.mockito.Mockito.isNull
 import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
 
@@ -38,9 +35,11 @@ class ShoppingCartTest {
 
     @Mock lateinit var cartRepository: ShoppingCartRepository
     @Mock lateinit var syncer: ShoppingCartSyncer
+    @Mock lateinit var userSession: UserSession
     private val localShoppingCart by lazy {
         ShoppingCart(shoppingCartRepository = cartRepository,
-                     syncer = syncer)
+                     syncer = syncer,
+                     userSession = userSession)
     }
     val syncCartAction = {
         localShoppingCart.syncCart()
@@ -56,7 +55,6 @@ class ShoppingCartTest {
         ItmSchedulers.initForTests()
         given(syncer.valorizationNeeded).willReturn(BehaviorSubject.createDefault(false))
     }
-
 
 
     @Test
@@ -110,10 +108,7 @@ class ShoppingCartTest {
         localShoppingCart.updateSubstitutionStatus(listOf(product1.ean13 to false, product2.ean13 to true))
 
         //Then
-        verify(cartRepository).addProductToCart(eq(product1), eq(0), eq(false), ArgumentMatchers.isNull())
-        verify(cartRepository).addProductToCart(eq(product2), eq(0), eq(true), ArgumentMatchers.isNull())
-
-        verify(syncer, once()).notifyChange()
+        verify(cartRepository).updateSubstitution(eq(product1), eq(false), ArgumentMatchers.isNull())
     }
 
     @Test
@@ -342,6 +337,7 @@ class ShoppingCartTest {
                         defaultProduct.copy(ean13 = "ean2", initialPrice = 5.0, benefits = emptyList()).toItem(quantity = 1, price = 5.0)
                 )
         )
+        given(userSession.isSignedIn()).willReturn(true)
 
         // When
         val totalPrice = localShoppingCart.totalPrice
@@ -366,6 +362,7 @@ class ShoppingCartTest {
                         SnapshotItem("ean2", "privateData", true, 1, 1.0, comment = "")
                 ),
                 price = 175.0))
+        given(userSession.isSignedIn()).willReturn(true)
 
         // When
         val totalPrice = localShoppingCart.totalPrice
@@ -388,6 +385,7 @@ class ShoppingCartTest {
                         SnapshotItem("ean2", "privateData", true, 1, 75.0, comment = "")
                 ),
                 price = 175.0))
+        given(userSession.isSignedIn()).willReturn(true)
 
         // When
         val totalPrice = localShoppingCart.totalPrice

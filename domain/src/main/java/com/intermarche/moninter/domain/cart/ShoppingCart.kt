@@ -3,6 +3,7 @@ package com.intermarche.moninter.domain.cart
 import android.os.Parcelable
 import com.intermarche.moninter.data.cart.EmptyShoppingCartException
 import com.intermarche.moninter.domain.NeedReLoggingException
+import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SynchronizedItems.DetailsPaniers
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
@@ -24,7 +25,7 @@ import timber.log.Timber
 /**
  * The core class that manages a synced shopping cart (only business rules)
  */
-class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepository, private val syncer: ShoppingCartSyncer) : Iterable<Item> {
+class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepository, private val syncer: ShoppingCartSyncer, private val userSession: UserSession) : Iterable<Item> {
 
     /**
      * Compute price based on composite rules :
@@ -38,15 +39,15 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
             val snapshot = shoppingCartRepository.snapshot
 
             val snapshotItemsPerEans = snapshot?.syncedItems?.associate { it.productId to it }
-            if (snapshot == null || !allItems.containsSnapshot(snapshotItemsPerEans!!.mapValues { it.value.quantity })) {
+            if (!userSession.isSignedIn() || snapshot == null || (!allItems.isEmpty() && !allItems.containsSnapshot(snapshotItemsPerEans!!.mapValues { it.value.quantity }))) {
                 // Snapshot does not exist or some of its contents has been removed from basket => recompute locally
                 return allItems.sumByDouble { it.price }
             }
 
             // Complex case : combine server global price with individual items in basket
-            val snapshotPrice = if (snapshot.syncedItems.isEmpty()) 0.0 else snapshot.price
+            val snapshotPrice = snapshot.price
             val additionalPrice = allItems.sumByDouble { item ->
-                val snapshotItem = snapshotItemsPerEans[item.product.ean13]
+                val snapshotItem = snapshotItemsPerEans?.get(item.product.ean13)
                 when {
                     snapshotItem == null || snapshotItem.quantity == 0 -> item.price
                     snapshotItem.quantity == item.quantityIncrementCount -> 0.0
@@ -118,7 +119,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
     }
 
     fun addOrUpdateComment(product: Product, comment: String): Item {
-        val item = shoppingCartRepository.addOrUpdateComment(product = product, comment = comment, substitutable = product.isSubstitutable, units = 0)
+        val item = shoppingCartRepository.addOrUpdateComment(product = product, comment = comment )
         syncer.notifyChange()
         return item
     }

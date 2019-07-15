@@ -56,7 +56,7 @@ interface UserShoppingCartRepository {
 
     fun deleteListOfProductsToCart(products: List<Product>): Completable
 
-    fun addOrUpdateComment(product: Product, units: Int, substitutable: Boolean, comment: String): Item
+    fun addOrUpdateComment(product: Product, comment: String): Item
     /**
      * Clear the basket.
      */

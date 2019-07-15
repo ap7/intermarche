@@ -18,6 +18,8 @@ import io.reactivex.Observable
 import io.reactivex.subjects.PublishSubject
 import org.junit.Before
 import org.junit.Test
+import org.mockito.ArgumentMatchers
+import org.mockito.Mockito.isNull
 import org.mockito.Mockito.verify
 import java.util.Locale
 import com.intermarche.moninter.ui.product.Data as productData
@@ -86,7 +88,7 @@ class ProductFamiliesViewModelTest {
         viewModel.updateItemQuantity(product, 2)
 
         // Then
-        verify(shoppingCart).addProductIntoCart(eq(product), eq(2), eq(true))
+        verify(shoppingCart).addProductIntoCart(eq(product), eq(2), eq(true), ArgumentMatchers.isNull())
     }
 
     @Test

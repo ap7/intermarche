@@ -78,7 +78,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                         userSession: UserSession,
                         country: Account.Country,
                         private val usualProductsRepository: ProductSearchRepository,
-                        deliveryMethodsRepository: DeliveryMethodsRepository) : BaseShoppingCartViewModel(shoppingCart, deliveryMethodsRepository = deliveryMethodsRepository, locale = Locale.FRANCE, userStoresManager = storesManager,userSession = userSession) {
+                        deliveryMethodsRepository: DeliveryMethodsRepository) : BaseShoppingCartViewModel(shoppingCart, deliveryMethodsRepository = deliveryMethodsRepository, locale = Locale.FRANCE, userStoresManager = storesManager, userSession = userSession) {
 
     val form = CheckoutFormModel(orderPhoneNumber = userProfile.getAccount()!!.cellPhone,
                                  country = country)
@@ -348,7 +348,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
             .onErrorComplete()
 
 
-    fun retryStepOne(items: List<ShoppingCart.Item>, accessMode: AccessMode?): Single<DeliveryMethods> {
+    fun retryStepOne(items: List<ShoppingCart.Item> = emptyList(), accessMode: AccessMode? = null): Single<DeliveryMethods> {
 
         return shoppingCart.retryStepOne(items)
                 .map {

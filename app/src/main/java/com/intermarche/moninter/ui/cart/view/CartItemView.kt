@@ -110,6 +110,7 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
 
             if (isAvailable) {
                 availableView.show()
+                moreMenuCartPictoIcon.show()
                 unavailableView.hide()
                 benefitView.show()
                 productPriceView.text = productPrice
@@ -119,6 +120,7 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
                     setOnClickListener { callbacks.onQuantityClick(cartItem) }
                 }
             } else {
+                moreMenuCartPictoIcon.go()
                 quantityReadOnlyView.text = quantity
                 availableView.hide()
                 benefitView.go()

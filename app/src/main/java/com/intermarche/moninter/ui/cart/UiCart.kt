@@ -15,6 +15,8 @@ import com.intermarche.moninter.domain.cart.ShoppingCart.Collector
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SynchronizedItems.DetailsPaniers
 import com.intermarche.moninter.domain.cart.substitutables
+import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.Product.ProductType
 import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.system.AndroidResources
@@ -80,17 +82,13 @@ data class BenefitItemView(val benefitType: BenefitType = CARD_BENEFIT,
     }
 }
 
-data class UiConflictCart(var invalidAdvantageItemsList: Collection<UiConflictCartItem>,
-                          var unavailableItemsList: Collection<UiConflictCartItem>,
-                          var noStockItemsList: Collection<UiConflictCartItem>)
-
 
 class UiConflictCartItem(val cartItem: Item,
                          val id: String,
                          val description: CharSequence,
                          val conditioning: String,
                          val imageUrl: String?,
-                         val quantity: String,
+                         var quantity: Int,
                          val productPrice: String,
                          val totalPrice: Spannable,
                          val totalInitialPrice: Spannable?,
@@ -98,6 +96,7 @@ class UiConflictCartItem(val cartItem: Item,
                          val productOrigin: String?,
                          val benefit: UiBenefit?,
                          val importantPicto: ImportantPictoViewModel?,
+                         val productType: ProductType,
                          val isAvailable: Boolean, typeConflict: ConflictItemType, isHeaderView: Boolean) : UiConflictCartHeaderItem(typeConflict, isHeaderView) {
     override val viewType = R.id.type_shopping_cart_item
 }
@@ -219,7 +218,8 @@ fun Item.toUiConflictCartItem(type: ConflictItemType,
                                                                                                description = product.decorateLabel,
                                                                                                conditioning = product.conditioning,
                                                                                                imageUrl = product.imageUrl,
-                                                                                               quantity = getQuantityLabel(locale),
+                                                                                               quantity = quantityIncrementCount,
+                                                                                               productType = product.type,
                                                                                                productPrice = product.toPricePerUnitLabel(locale),
                                                                                                totalPrice = decoratePrice(resources, locale, currency),
                                                                                                totalInitialPrice = decoratePriceBeforeDiscount(locale, currency),

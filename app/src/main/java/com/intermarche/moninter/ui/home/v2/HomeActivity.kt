@@ -84,6 +84,7 @@ import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.functions.BiFunction
 import kotlinx.android.synthetic.main.home_activity.*
+import kotlinx.android.synthetic.main.home_pending_order.*
 import timber.log.Timber
 import java.util.Calendar
 import javax.inject.Inject
@@ -190,7 +191,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                 listener = this@HomeActivity
             }
         }
-
+        home_pending_order_title.text = getString(R.string.my_order_home_title)
     }
 
     override fun onNewIntent(intent: Intent?) {

@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.shared.dialog
 
+import android.annotation.SuppressLint
 import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -15,6 +16,7 @@ open class QuantityPickerViewModel(open val shoppingCart: ShoppingCart, val user
         }
     }
 
+    @SuppressLint("CheckResult")
     fun setShouldLoggoutBehaviorSubscriber() {
         shoppingCart.shouldLoggoutBehaviorSubject
                 .subscribe({

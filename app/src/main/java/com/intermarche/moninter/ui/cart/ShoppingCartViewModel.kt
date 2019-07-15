@@ -27,6 +27,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.cart.ShoppingCartType.EMPTY
 import com.intermarche.moninter.ui.cart.ShoppingCartType.INTERMARCHE
@@ -64,7 +65,7 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
     var listener: Listener? = null
 
     fun syncCart(): Completable = shoppingCart.syncForCheckout()
-
+    
     fun observeShoppingCart(): Observable<FiveUple<UiCart, List<ProductCategory>, Boolean, UiCartBenefits?, ShoppingCartAnimationsViewModel?>> {
         return Observables.combineLatest(
                 shoppingCart.observeItems().distinctUntilChanged(),

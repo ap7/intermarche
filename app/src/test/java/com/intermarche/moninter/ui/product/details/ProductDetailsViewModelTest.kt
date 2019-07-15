@@ -29,7 +29,9 @@ import io.reactivex.subjects.BehaviorSubject
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.ArgumentMatchers
 import org.mockito.Mock
+import org.mockito.Mockito.isNull
 import org.mockito.Mockito.never
 import org.mockito.Mockito.verify
 import org.mockito.MockitoAnnotations
@@ -141,7 +143,7 @@ class ProductDetailsViewModelTest {
         viewModel.addToCart()
 
         // Then
-        verify(shoppingCart).addProductIntoCart(same(product), eq(1), eq(true))
+        verify(shoppingCart).addProductIntoCart(same(product), eq(1), eq(true), ArgumentMatchers.isNull())
 
     }
 

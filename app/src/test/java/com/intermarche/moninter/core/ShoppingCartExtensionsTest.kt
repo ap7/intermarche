@@ -9,6 +9,8 @@ import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.mock
 import org.junit.Before
 import org.junit.Test
+import org.mockito.ArgumentMatchers
+import org.mockito.Mockito.isNull
 import org.mockito.Mockito.verify
 import java.util.Locale
 
@@ -32,7 +34,7 @@ class ShoppingCartExtensionsTest {
         shoppingCart.addProductIntoCart(product, quantity, true)
 
         // Then
-        verify(shoppingCart).addProductIntoCart(eq(product), eq(quantity), eq(true))
+        verify(shoppingCart).addProductIntoCart(eq(product), eq(quantity), eq(true), ArgumentMatchers.isNull())
     }
 
     @Test

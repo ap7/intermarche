@@ -128,6 +128,7 @@ class HomeGalleryViewModelV2(
         //Set list Home
         galleries.homeGallery?.let {
             displayHomeGallery = true
+            homeGalleryList.isNotEmpty()
             homeGalleryList.addAll(it.shops.map {
                 HomeGalleryItemViewModel(gallery = it, layout = R.layout.home_galleries_item, onItemClick = ::onShopSelected)
             })

@@ -265,7 +265,7 @@
 
                         <LinearLayout
                             android:id="@+id/products_categories"
-                            visible="@{productUniversesViewModel!=null}"
+                            visible="@{!productUniversesViewModel.homeUniverseItemViewModels.isEmpty()}"
                             whenNotVisible='@{"gone"}'
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"

@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:tools="http://schemas.android.com/tools"
-        xmlns:app="http://schemas.android.com/apk/res-auto">
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools">
 
     <data>
+
         <variable
             name="model"
             type="com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressViewModel"/>
@@ -13,25 +14,25 @@
         validateWith="@{model.validator}"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:clipChildren="false"
         android:divider="@drawable/divider_vertical_transparent_16dp"
         android:orientation="vertical"
         android:padding="@dimen/value_24dp"
         android:showDividers="middle"
-        android:clipChildren="false"
         android:transitionGroup="false">
 
         <!-- Store-restricted part -->
         <LinearLayout
+            visible='@{model.restrictToStore &amp;&amp; !model.cityViewModel.zipCode.isEmpty()}'
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            visible='@{model.restrictToStore &amp;&amp; !model.cityViewModel.zipCode.isEmpty()}'
+            android:background="@color/off_white"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:foreground="?selectableItemBackground"
             android:onClick="@{() -> model.onEditRestrictedPart()}"
             android:orientation="horizontal"
-            android:clipChildren="false"
-            android:background="@color/off_white"
-            android:padding="@dimen/value_16dp"
-            android:clipToPadding="false"
-            android:foreground="?selectableItemBackground">
+            android:padding="@dimen/value_16dp">
 
             <TextView
                 android:layout_width="wrap_content"
@@ -46,21 +47,21 @@
 
             <TextView
                 android:layout_width="0dp"
-                android:layout_weight="1"
                 android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:singleLine="true"
                 android:text="@{model.cityViewModel.city}"
                 tools:text="Gauchy"
-                android:singleLine="true"
-                android:ellipsize="end"
                 />
 
             <ImageButton
+                style="@style/AppTheme.ImageButton.NoBg"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:src="@drawable/ic_modify"
-                style="@style/AppTheme.ImageButton.NoBg"
                 android:contentDescription="@string/modify"
                 android:onClick="@{() -> model.onEditRestrictedPart()}"
+                android:src="@drawable/ic_modify"
                 />
         </LinearLayout>
 
@@ -259,10 +260,10 @@
 
         <!-- City -->
         <com.intermarche.moninter.ui.shared.views.OptionalSpinner
-            visible="@{!model.restrictToStore || model.cityViewModel.zipCode.isEmpty()}"
             fieldValidator="@{model.cityViewModel.cityValidator}"
             possibleValues="@{model.cityViewModel.cities}"
             selectedValue="@={model.cityViewModel.city}"
+            visible="@{!model.restrictToStore || model.cityViewModel.zipCode.isEmpty()}"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:enabled="@{!model.cityViewModel.cities.isEmpty()}"
@@ -299,8 +300,8 @@
                 android:layout_height="wrap_content"
                 android:hint="@string/account_address_edit_comment"
                 android:inputType="textMultiLine"
-                android:maxLines="5"
                 android:maxLength="@integer/delivery_address_message_max_length"
+                android:maxLines="5"
                 android:minLines="2"
                 android:text="@={model.advice}"
                 />
@@ -322,6 +323,16 @@
             android:layout_height="wrap_content"
             android:onClick="@{() -> model.validate()}"
             android:text="@string/account_address_edit_save"/>
+
+        <Button
+            style="@style/AppTheme.Button.Borderless"
+            visible='@{!model.isFavorite}'
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:onClick="@{() -> model.deleteAdress()}"
+            android:text="@string/delete_shipping_adress"
+            />
 
     </LinearLayout>
 </layout>

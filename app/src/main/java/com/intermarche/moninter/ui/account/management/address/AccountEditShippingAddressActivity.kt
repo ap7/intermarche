@@ -36,7 +36,6 @@ import javax.inject.Inject
 class AccountEditShippingAddressActivity : BaseActivity(R.layout.account_address_edit_activity),
         AccountEditShippingAddressMainFragment.Callbacks, AccountEditShippingAddressRestrictZipcodeFragment.Callbacks, OnConnectionFailedListener {
 
-
     companion object {
         const val INITIAL_ADDRESS_EXTRA = "INITIAL_ADDRESS_EXTRA"
         private const val MARK_AS_FAVORITE_EXTRA = "MARK_AS_FAVORITE_EXTRA"
@@ -106,6 +105,18 @@ class AccountEditShippingAddressActivity : BaseActivity(R.layout.account_address
         setResult(Activity.RESULT_OK)
         finish()
     }
+
+    override fun onAddressDeleted() {
+        tagManager.sendDeleteShippingAddress()
+        setResult(Activity.RESULT_OK)
+        finish()
+    }
+
+    override fun onDeleteFailed(throwable: Throwable) {
+        displaySnackbar(throwable.toCommonErrorStringRes(isWriteOperation = true), Snackbar.LENGTH_LONG)
+    }
+
+
 
     override fun onBackToZipcodeRestrictedPart() {
         supportFragmentManager.popBackStack()

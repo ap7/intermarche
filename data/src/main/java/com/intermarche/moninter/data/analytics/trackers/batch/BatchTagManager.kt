@@ -191,6 +191,7 @@ class BatchTagManager(private val sender: BatchTagSender, private val tagContext
     fun saveBillingAddress() = accountChangedEvent
 
     fun saveShippingAddress() = accountChangedEvent
+    fun deleteShippingAddress() = accountChangedEvent
     fun saveUserEmail() = accountChangedEvent
     fun saveUserProfile() = accountChangedEvent
     fun saveUserPassword() = accountChangedEvent

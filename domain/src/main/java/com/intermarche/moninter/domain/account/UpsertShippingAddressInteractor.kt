@@ -25,6 +25,24 @@ class UpsertShippingAddressInteractor(private val userAddressesRepository: UserA
                 )
         )
     }
+
+    /**
+     * delete a user address
+     */
+    fun deleteAddress(id: Int?, label: String, isMainAddress: Boolean, addressInfo: UserAddressInfo): Completable {
+        val userInfo = onlinePreferences.getAccount()?.toUserInfo()
+                ?: return Completable.error(IllegalStateException("Missing account data that should be present at that point !"))
+
+        return userAddressesRepository.deleteShiipingAddress(
+                UserAddress(
+                        id = id ?: UserAddress.ID_ADDRESS_IN_CREATION,
+                        label = label,
+                        addressInfo = addressInfo,
+                        userInfo = userInfo,
+                        isMainAddress = isMainAddress
+                )
+        )
+    }
 }
 
 private fun Account.toUserInfo(): UserInfo? {

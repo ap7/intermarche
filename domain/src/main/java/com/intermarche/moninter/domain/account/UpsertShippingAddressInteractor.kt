@@ -33,7 +33,7 @@ class UpsertShippingAddressInteractor(private val userAddressesRepository: UserA
         val userInfo = onlinePreferences.getAccount()?.toUserInfo()
                 ?: return Completable.error(IllegalStateException("Missing account data that should be present at that point !"))
 
-        return userAddressesRepository.deleteShiipingAddress(
+        return userAddressesRepository.deleteShippingAddress(
                 UserAddress(
                         id = id ?: UserAddress.ID_ADDRESS_IN_CREATION,
                         label = label,

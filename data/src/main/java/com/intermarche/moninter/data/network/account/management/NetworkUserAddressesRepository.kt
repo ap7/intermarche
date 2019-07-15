@@ -42,7 +42,7 @@ class NetworkUserAddressesRepository(private val accountApi: AccountApi,
     } ?: Completable.error(IllegalStateException("An auth profile should be defined to fetch user addresses."))
 
 
-    override fun deleteShiipingAddress(userAddress: UserAddress): Completable = onlinePreferences.getAuthProfile()?.let { authProfile ->
+    override fun deleteShippingAddress(userAddress: UserAddress): Completable = onlinePreferences.getAuthProfile()?.let { authProfile ->
         accountApi.deleteUserAddress(authProfile.accountId, userAddress.id)
     } ?: Completable.error(IllegalStateException("An auth profile should be defined to fetch user addresses."))
 

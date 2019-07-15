@@ -184,6 +184,7 @@ class UriToIntentMapper(private val activity: Activity,
             } ?: emitter.onSuccess(splashScreenIntent)
         } catch (e: Exception) {
             Timber.e(e)
+            CrashlyticsExceptionReporter.reportNotFatalException(e, "${this::class.java.simpleName} handleProspectusLis()")
             emitter.onSuccess(splashScreenIntent)
         }
 

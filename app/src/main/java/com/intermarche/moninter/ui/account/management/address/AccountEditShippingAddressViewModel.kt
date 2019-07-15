@@ -234,8 +234,6 @@ class AccountEditShippingAddressViewModel(private val countries: List<Country>,
                 ))
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
                 .subscribe(
                         { listener?.onAddressDeleted() },
                         { throwable ->

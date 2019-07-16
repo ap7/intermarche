@@ -22,6 +22,7 @@ class IndividualFormViewManager(view: View,
                                                                               form,
                                                                               genders,
                                                                               submitForm) {
+
     private val birthDateView by view.bindView<FormTextInputLayout>(R.id.account_profil_textinput_birthdate)
 
     init {
@@ -43,12 +44,6 @@ class IndividualFormViewManager(view: View,
         firstNameView.hint = view.resources.getString(R.string.signup_identity_part_field_firstname)
         lastNameView.hint = view.resources.getString(R.string.signup_identity_part_field_lastname)
 
-        submitButton.setOnClickListener {
-            phoneView.performClick()
-            cellPhoneView.performClick()
-            birthDateView.performClick()
-            submitForm()
-        }
 
     }
 

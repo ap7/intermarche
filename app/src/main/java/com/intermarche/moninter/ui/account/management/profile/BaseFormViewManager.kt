@@ -89,5 +89,11 @@ abstract class BaseFormViewManager(view: View,
                 showSubmitButton()
             }
         }
+
+        submitButton.setOnClickListener {
+            phoneView.performClick()
+            cellPhoneView.performClick()
+            submitForm()
+        }
     }
 }

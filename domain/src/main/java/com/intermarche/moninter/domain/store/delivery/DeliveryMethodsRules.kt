@@ -5,6 +5,8 @@ import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.Day
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot.Status.AVAILABLE
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot.Status.HOLIDAY
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot.Status.UNAVAILABLE
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.DELIVERY
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.LOCATION
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.PREPARATION
@@ -48,7 +50,10 @@ val TimeSlot.formattedSlot
     get() = "${start.format(timeFormatter)} - ${end.format(timeFormatter)}"
 
 val Day.availableSlots: List<TimeSlot>
-    get() = timeSlots.filter { it -> it.status == AVAILABLE }
+    get() = timeSlots.filter { slot -> slot.status == AVAILABLE }
+
+val Day.unavailableSlots: List<TimeSlot>
+    get() = timeSlots.filter { slot -> slot.status in listOf(UNAVAILABLE, HOLIDAY) }
 
 fun DeliveryMethod.firstSlotFormattedDay(locale: Locale = Locale.getDefault()): String? {
     return firstAvailableSlot?.start?.formatDay(locale)

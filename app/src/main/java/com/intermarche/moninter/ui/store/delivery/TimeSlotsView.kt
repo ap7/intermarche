@@ -12,6 +12,7 @@ import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.availableSlots
 import com.intermarche.moninter.domain.store.delivery.format
+import com.intermarche.moninter.domain.store.delivery.unavailableSlots
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.checkout.DeliverySlotDescView
 import com.intermarche.moninter.ui.checkout.UiDeliverySlotDesc
@@ -22,7 +23,6 @@ import com.intermarche.moninter.ui.shared.widget.MixedDelegate.Item
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
 import com.intermarche.moninter.ui.widget.TimeSlotDividerItemDecoration
 import com.intermarche.moninter.utils.unsafeLazy
-import kotlinx.android.synthetic.main.delivery_slots_error_message.view.*
 import org.threeten.bp.ZonedDateTime
 
 class TimeSlotsView(private val view: RecyclerView,
@@ -85,7 +85,7 @@ class TimeSlotsView(private val view: RecyclerView,
                 }
                 add(Header(day.format(), day.toSlotsAvailableCount(AndroidResources(view.context))))
                 val closedRayons = day.getClosedRayons()
-                if (!closedRayons.isEmpty()&& day.availableSlots.isNotEmpty()) {
+                if (!closedRayons.isEmpty() && day.availableSlots.isNotEmpty()) {
                     add(ClosedRayonErrorMessage())
                 }
                 day.availableSlots.takeIf { it.isNotEmpty() }?.let {
@@ -135,8 +135,11 @@ class TimeSlotsView(private val view: RecyclerView,
 }
 
 //TODO: test
-fun DeliveryMethod.Day.toSlotsAvailableCount(resources: AndroidResources) =
-        if (availableSlots.isEmpty()) resources.getString(R.string.delivery_slot_picker_list_header_full)
-        else resources.getString(R.string.delivery_slot_picker_list_header_count, availableSlots.size, timeSlots.size)
+fun DeliveryMethod.Day.toSlotsAvailableCount(resources: AndroidResources) = when {
+    unavailableSlots.size == timeSlots.size -> resources.getString(R.string.delivery_slot_picker_list_header_unavailable)
+    availableSlots.isEmpty() -> resources.getString(R.string.delivery_slot_picker_list_header_full)
+    else -> resources.getString(R.string.delivery_slot_picker_list_header_count, availableSlots.size, timeSlots.size)
+}
+
 
 internal fun DeliveryMethod.toTitle(context: Context) = accessMode.toLabel(AndroidResources(context))

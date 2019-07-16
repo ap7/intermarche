@@ -241,6 +241,7 @@
 
     <string name="delivery_slot_picker_list_header_count">(%1$d/%2$d)</string>
     <string name="delivery_slot_picker_list_header_full">Complet</string>
+    <string name="delivery_slot_picker_list_header_unavailable">Indisponible</string>
 
     <string name="delivery_slot_picker_loyalty_warning">Attention</string>
     <plurals name="delivery_slot_picker_loyalty_warning_info">

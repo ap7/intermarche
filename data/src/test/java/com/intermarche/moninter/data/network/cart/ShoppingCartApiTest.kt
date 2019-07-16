@@ -1,6 +1,5 @@
 package com.intermarche.moninter.data.network.cart
 
-import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.data.network.HttpApiFactory
 import com.intermarche.moninter.data.network.product.search.ProductSearchApiTest
 import com.intermarche.moninter.data.utils.MockServer
@@ -64,6 +63,7 @@ class ShoppingCartApiTest {
         api.synchronize("12345",
                         emptyList(),
                         ShoppingCartSynchronizeRequestJson(
+                                dateClient = "2019-07-16T11:56:15.423+02:00",
                                 shoppingCart = data.json.requestShoppingCart1,
                                 events = listOf(data.json.event1, data.json.event2, data.json.event3, data.json.event4))).subscribe(observer)
         // Then

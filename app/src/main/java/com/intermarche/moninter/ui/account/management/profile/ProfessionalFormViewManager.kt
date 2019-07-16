@@ -40,5 +40,11 @@ class ProfessionalFormViewManager(view: View,
 
         firstNameView.hint = view.resources.getString(R.string.signup_identity_pro_field_firstname)
         lastNameView.hint = view.resources.getString(R.string.signup_identity_pro_field_lastname)
+
+        submitButton.setOnClickListener {
+            phoneView.performClick()
+            cellPhoneView.performClick()
+            submitForm()
+        }
     }
 }

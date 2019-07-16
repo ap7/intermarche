@@ -11,7 +11,6 @@ import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.text
 import org.threeten.bp.LocalDate
-import org.threeten.bp.Month
 import java.util.Locale
 
 class IndividualFormViewManager(view: View,
@@ -43,6 +42,13 @@ class IndividualFormViewManager(view: View,
 
         firstNameView.hint = view.resources.getString(R.string.signup_identity_part_field_firstname)
         lastNameView.hint = view.resources.getString(R.string.signup_identity_part_field_lastname)
+
+        submitButton.setOnClickListener {
+            phoneView.performClick()
+            cellPhoneView.performClick()
+            birthDateView.performClick()
+            submitForm()
+        }
 
     }
 

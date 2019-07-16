@@ -21,8 +21,8 @@ abstract class BaseFormViewManager(view: View,
     private val genderView by view.bindView<OptionalSpinner>(R.id.account_profil_gender_autocomplete)
     protected val firstNameView by view.bindView<FormTextInputLayout>(R.id.account_profil_textinput_firstname)
     protected val lastNameView by view.bindView<FormTextInputLayout>(R.id.account_profil_textinput_lastname)
-    private val phoneView by view.bindView<FormTextInputLayout>(R.id.account_profil_textinput_phone)
-    private val cellPhoneView by view.bindView<FormTextInputLayout>(R.id.account_profil_textinput_cell_phone)
+    protected val phoneView by view.bindView<FormTextInputLayout>(R.id.account_profil_textinput_phone)
+    protected val cellPhoneView by view.bindView<FormTextInputLayout>(R.id.account_profil_textinput_cell_phone)
     override val submitButton by view.bindView<LoadingButton>(R.id.account_profil_save)
 
     init {
@@ -89,7 +89,5 @@ abstract class BaseFormViewManager(view: View,
                 showSubmitButton()
             }
         }
-
-        submitButton.setOnClickListener { submitForm() }
     }
 }

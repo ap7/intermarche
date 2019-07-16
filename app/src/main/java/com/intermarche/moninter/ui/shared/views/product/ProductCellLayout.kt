@@ -239,6 +239,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     private fun setProductAvailable(model: Model, isAvailable: Boolean) {
         if (isAvailable) {
             unavailableProductTextView.visibility = View.GONE
+            priceTextView.visibility = View.VISIBLE
             this@ProductCellLayout.isEnabled = true
             descriptionTextView.setTextColor(context.getColorCompat(R.color.text_black))
             conditioningTextView.setTextColor(context.getColorCompat(R.color.text_light))
@@ -253,6 +254,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
         } else {
             unavailableProductTextView.visibility = VISIBLE
             unavailableProductTextView.text = context.getString(R.string.search_product_unavailable)
+            priceTextView.visibility = View.GONE
             this@ProductCellLayout.isEnabled = false
             descriptionTextView.setTextColor(context.getColorCompat(R.color.text_light))
             conditioningTextView.setTextColor(context.getColorCompat(R.color.text_light))

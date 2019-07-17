@@ -5,8 +5,8 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
+import com.intermarche.moninter.domain.product.computePrice
 import com.intermarche.moninter.domain.product.isAvailable
-import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.domain.product.round
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.StorePresent
@@ -55,7 +55,7 @@ class OrderDetailViewModel(private val userProfile: UserProfile,
                 product.isAvailable && product.isAvailableInStore
             } ?: false
         }.map {
-            it.product!!.price * it.quantityIncrementCount
+            it.product!!.computePrice(it.quantityIncrementCount)
         }.sum()
 
         return Observable.create {

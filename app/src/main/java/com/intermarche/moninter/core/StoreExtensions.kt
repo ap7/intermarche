@@ -2,12 +2,12 @@ package com.intermarche.moninter.core
 
 import android.content.Context
 import android.graphics.Typeface
-import androidx.annotation.DrawableRes
 import android.text.Spannable
 import android.text.SpannableString
 import android.text.SpannableStringBuilder
 import android.text.style.ForegroundColorSpan
 import android.text.style.StyleSpan
+import androidx.annotation.DrawableRes
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.TimeSlot
@@ -18,7 +18,6 @@ import com.intermarche.moninter.utils.toEpochMilli
 import org.threeten.bp.Instant
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
-import java.util.Locale
 
 
 val Store.postCodeCity
@@ -55,7 +54,7 @@ fun getTimeSlotsMsg(slots: List<TimeSlot>): String {
 }
 
 fun Store.decorateStoreNameWithColor(colorRes: Int): SpannableString = SpannableString(fullStoreName)
-        .apply { setSpan(ForegroundColorSpan(colorRes), modelLabel.length , fullStoreName.length, Spannable.SPAN_INCLUSIVE_EXCLUSIVE) }
+        .apply { setSpan(ForegroundColorSpan(colorRes), modelLabel.length, fullStoreName.length, Spannable.SPAN_INCLUSIVE_EXCLUSIVE) }
 
 val Store.decorateStoreNameWithBold: Spannable
     get() = SpannableStringBuilder(fullStoreName)
@@ -76,7 +75,7 @@ fun Store.openTill(now: Long): ZonedDateTime? {
 fun Store.computeOpenTillMessage(context: Context, now: Long): CharSequence? {
     return openTill(now)?.let { openTill ->
         if (now < openTill.toEpochMilli()) {
-            context.getString(R.string.store_locator_cell_open_till_msg, TimeFormatter.format(openTill, Locale.getDefault()))
+            context.getString(R.string.store_locator_cell_open_till_msg, TimeFormatter.format(openTill))
         } else {
             context.getString(R.string.store_locator_cell_closed_msg)
         }

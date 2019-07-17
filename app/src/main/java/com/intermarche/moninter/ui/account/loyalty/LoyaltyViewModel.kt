@@ -207,7 +207,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
         nbVisits.set(info.visitsInProgress)
         nbVisitsForBonus.set(info.minVisitsForBonus)
         updateDate.set(DateFormatter.format(info.dateTime))
-        updateTime.set(TimeFormatter.format(info.dateTime, Locale.getDefault()))
+        updateTime.set(TimeFormatter.format(info.dateTime))
         cardNumber.set(info.loyaltyNumber)
 
         reset.set(info.balanceReset?.toUIReset())

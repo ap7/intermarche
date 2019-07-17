@@ -94,7 +94,7 @@ class LoyaltyViewModelTest {
 
         assertThat(viewModel.nbVisits.get()).isEqualTo(2)
         assertThat(viewModel.updateDate.get()).isEqualTo("01/03/2017")
-        assertThat(viewModel.updateTime.get()).isEqualTo("11h59")
+        assertThat(viewModel.updateTime.get()).isEqualTo("11:59")
         assertThat(viewModel.loyaltyDiscountPercent.get()).isEqualTo(loyaltyState.infos!!.currentAdvantagePercent)
         assertThat(viewModel.balance.get()).isEqualTo("50,10 €")
         assertThat(viewModel.reset.get()).isNull()

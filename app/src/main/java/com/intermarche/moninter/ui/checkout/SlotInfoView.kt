@@ -13,15 +13,12 @@ import com.intermarche.moninter.domain.store.delivery.formattedSlot
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.utils.unsafeLazy
 
-class SlotInfoView(view: View, accessMode: AccessMode, timeSlot: TimeSlot, onSlotRequested: () -> Unit) {
+class SlotInfoView(view: View, accessMode: AccessMode, timeSlot: TimeSlot) {
 
     private val pickedSlotView by unsafeLazy { view.findViewById<TextView>(R.id.delivery_picked_slot) }
 
     init {
         view.apply {
-            setOnClickListener {
-                onSlotRequested()
-            }
             findViewById<TextView>(R.id.delivery_access_mode_title).text = accessMode.toLabel(AndroidResources(view.context))
             view.findViewById<ImageView>(R.id.delivery_access_mode_icon).setImageResource(accessMode.toImageRes())
         }

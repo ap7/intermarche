@@ -1,8 +1,8 @@
 package com.intermarche.moninter.ui.checkout
 
-import androidx.constraintlayout.widget.Group
 import android.view.View
 import android.widget.Switch
+import androidx.constraintlayout.widget.Group
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.store.Store
@@ -20,7 +20,6 @@ import com.intermarche.moninter.utils.unsafeLazy
 open class CheckoutRecapViewManager(private val view: View,
                                     accessMode: Store.AccessMode,
                                     timeSlotInfo: TimeSlotInfo,
-                                    onSlotRequested: () -> Unit,
                                     private val country: Country,
                                     private val storeInfoViewManager: StoreInfoViewManager? = null) {
 
@@ -32,8 +31,7 @@ open class CheckoutRecapViewManager(private val view: View,
     init {
         SlotInfoView(view = view.findViewById(R.id.delivery_time_slot_detail),
                      accessMode = accessMode,
-                     timeSlot = timeSlotInfo.timeSlot,
-                     onSlotRequested = onSlotRequested)
+                     timeSlot = timeSlotInfo.timeSlot)
         SlotFeesView(view = view.findViewById(R.id.delivery_time_slot_fees),
                      fees = timeSlotInfo.fees)
     }

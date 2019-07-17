@@ -5,20 +5,25 @@
     android:layout_height="match_parent"
     android:orientation="vertical">
 
-
     <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:id="@+id/root_checkout_recap"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1">
 
-        <include layout="@layout/toolbar"/>
-
-        <FrameLayout
-            android:id="@+id/checkout_recap_container"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            />
+            android:orientation="vertical">
+
+            <include layout="@layout/toolbar"/>
+
+            <FrameLayout
+                android:id="@+id/checkout_recap_container"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                />
+        </LinearLayout>
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
     <!-- FOOTER VIEW-->
     <include android:id="@+id/shopping_cart_footer"

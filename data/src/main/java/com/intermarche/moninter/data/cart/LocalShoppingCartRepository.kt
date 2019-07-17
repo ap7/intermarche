@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.cart.SnapshotItem
 import com.intermarche.moninter.domain.cart.SynchronizedItems
+import com.intermarche.moninter.domain.cart.SynchronizedItems.DetailsPaniers
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Empty
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.product.Product
@@ -126,6 +127,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                     CLEAR -> {
                                         cart.clear()
                                         dao.writeSnapshotPrice(null)
+                                        dao.writeDetailsPaniers(null)
                                     }
                                 }
                             }
@@ -133,7 +135,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                             syncedSnapshot.set(
                                     dao.snapshotPrice?.let { price ->
                                         dao.lastSnapshotDate?.let { date ->
-                                            CartSnapshot(date, snapshotItems, price)
+                                            CartSnapshot(date, snapshotItems, price, dao.detailsPanier)
                                         }
                                     }
                             )
@@ -264,7 +266,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                     val (snapshotDaoEvents, otherEvents) = daoEvents.partition { it.type == SNAPSHOT }
                     val snapshot: CartSnapshot? = dao.lastSnapshotDate?.let { date ->
                         dao.snapshotPrice?.let { price ->
-                            CartSnapshot(date, snapshotDaoEvents.map { it.toItem() }, price)
+                            CartSnapshot(date, snapshotDaoEvents.map { it.toItem() }, price, dao.detailsPanier)
                         }
                     }
                     val cartEvents = otherEvents.map { it.toCartEvent() }
@@ -274,15 +276,17 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
     }
 
     override fun setSnapshotAfterSync(validatedItems: List<CartEvent>, synchronizedItems: SynchronizedItems, isUserConnected: Boolean) {
-        val (newEvents, lastSnapshotDate, isSubstitutable, snapshotPrice) = when (synchronizedItems) {
+        val (newEvents, lastSnapshotDate, isSubstitutable, snapshotPrice, detailsPanier: DetailsPaniers?) = when (synchronizedItems) {
             is Empty -> tuple(emptyList<DaoCartEvent>(),
                               null,
                               false,
+                              null,
                               null)
             is FilledSynchronizedItems -> tuple(synchronizedItems.items.map { it.toSnapshotEvent(synchronizedItems.lastSynchronizedDateTime) },
                                                 synchronizedItems.lastSynchronizedDateTime,
                                                 synchronizedItems.acceptsSubstitution,
-                                                synchronizedItems.amount
+                                                synchronizedItems.amount,
+                                                synchronizedItems.detailPaniers
             )
         }
 
@@ -292,8 +296,8 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                  lastSnapshotDate = lastSnapshotDate,
                                  substitutionStatus = isSubstitutable,
                                  snapshotPrice = snapshotPrice,
-                                 isUserConnected = isUserConnected
-                )
+                                 isUserConnected = isUserConnected,
+                                 detailsPaniers = detailsPanier)
                 .andThen(reloadDataCompletable(isUserConnected))
                 .doOnComplete { onChange.onNext(Unit) }
                 .subscribeOn(ItmSchedulers.computation())
@@ -304,15 +308,17 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
 
     override fun setSnapshotAfterSyncBlocking(validatedItems: List<CartEvent>, synchronizedItems: SynchronizedItems, isUserConnected: Boolean): Completable {
 
-        val (newEvents, lastSnapshotDate, isSubstitutable, snapshotPrice) = when (synchronizedItems) {
+        val (newEvents, lastSnapshotDate, isSubstitutable, snapshotPrice, detailsPanier: DetailsPaniers?) = when (synchronizedItems) {
             is Empty -> tuple(emptyList<DaoCartEvent>(),
                               null,
                               false,
+                              null,
                               null)
             is FilledSynchronizedItems -> tuple(synchronizedItems.items.map { it.toSnapshotEvent(synchronizedItems.lastSynchronizedDateTime) },
                                                 synchronizedItems.lastSynchronizedDateTime,
                                                 synchronizedItems.acceptsSubstitution,
-                                                synchronizedItems.amount)
+                                                synchronizedItems.amount,
+                                                synchronizedItems.detailPaniers)
         }
 
         return dao
@@ -321,6 +327,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                  lastSnapshotDate = lastSnapshotDate,
                                  substitutionStatus = isSubstitutable,
                                  snapshotPrice = snapshotPrice,
+                                 detailsPaniers = detailsPanier,
                                  isUserConnected = isUserConnected
                 )
                 .andThen(reloadDataCompletable(isUserConnected))

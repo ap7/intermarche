@@ -823,7 +823,7 @@
 
     <string name="shopping_cart_intermarche_title_view">Panier Intermarché</string>
     <string name="shopping_cart_partenair_title_view">panier Partenaires</string>
-    <string name="shopping_cart_partenair_access_mode_label">Mode de courses : \n</string>
+    <string name="shopping_cart_partenair_access_mode_label">Mode de courses : \n%s</string>
 
     <plurals name="shopping_cart_item_count">
         <item quantity="one">%d produit</item>
@@ -1405,6 +1405,7 @@ Etat du produit : <b>%s</b>
     <string name="rayon_title">Nos Rayons</string>
     <string name="commande_title">Nos Rayons</string>
     <string name="customisation_home_title">Personnalisation de l\'accueil</string>
+    <string name="benifets_two_cart"> d’économies</string>
 
     <string name="delete_shipping_adress">Supprimer cette adresse</string>
 

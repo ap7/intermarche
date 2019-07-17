@@ -108,6 +108,7 @@ import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneV
 import com.intermarche.moninter.ui.account.sav.AccountSavThemesViewModelFactory
 import com.intermarche.moninter.ui.account.sav.SendMessageViewModelFactory
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
+import com.intermarche.moninter.ui.cart.v2.TwoShoppingCartViewModel
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationViewModel
 import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictViewModelFactory
 import com.intermarche.moninter.ui.checkout.payment.PaymentViewModelFactory
@@ -685,4 +686,18 @@ class AppModule(private val application: Application) {
         return HomeCustomisationViewModelFactory(localPreferences)
     }
 
+    @Provides
+    fun provideTwoShoppingCartViewModel(shoppingCart: ShoppingCart,
+                                        userSession: UserSession,
+                                        userStoresManager: UserStoresManager,
+                                        locale: Locale,
+                                        deliveryMethodsRepository: DeliveryMethodsRepository,
+                                        androidResources: AndroidResources): TwoShoppingCartViewModel {
+        return TwoShoppingCartViewModel(shoppingCart,
+                                        userSession,
+                                        userStoresManager,
+                                        locale,
+                                        deliveryMethodsRepository,
+                                        androidResources)
+    }
 }

@@ -20,7 +20,6 @@ import com.intermarche.moninter.domain.home.KeyHomeItems.SHOPANIMATION
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.HIDE
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NOT_CONNECTED
-import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.OK
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.shop.Gallery
@@ -35,7 +34,6 @@ import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isCustomisationHomeEnabled
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
-import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel.Listener
@@ -60,7 +58,6 @@ import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel
 import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel.HomeCategoryClickListener
 import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel.VisibilityInHomeListener
 import com.intermarche.moninter.ui.prospectus.view.ProspectusActivity
-import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity.Companion.ARG_START_SCAN
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
@@ -179,7 +176,9 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
             goTo(SearchActivity.createIntent(this@HomeActivity))
         }
         toolbarSearchContainer.setOnClickListener {
-            goTo(SearchActivity.createIntent(this@HomeActivity))
+            if (toolbarSearchContainer.visibility == View.VISIBLE) {
+                goTo(SearchActivity.createIntent(this@HomeActivity))
+            }
         }
 
         handelFeatureFlippingScan()
@@ -352,7 +351,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
         } else {
             viewModel.hideGalleries(true)
-            homeGalleries=null
+            homeGalleries = null
         }
 
         if (is50AnsEnabled) {

@@ -31,7 +31,9 @@ class NetworkProductSearchRepository(private val productSearchApi: ProductSearch
             }
         } else {
             productSearchApi.search(storeId, query.toJson()).map {
-                cacheSearch.put(key, it)
+                if (withCache) {
+                    cacheSearch.put(key, it)
+                }
                 return@map it.toProductList()
             }
 

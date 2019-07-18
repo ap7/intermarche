@@ -884,7 +884,7 @@
     <string name="checkout_conflict_next_button">Continuer\n sans remplacer</string>
     <string name="checkout_conflict_advantage_header">Promotions Expirées</string>
     <string name="checkout_conflict_no_stock_header">Produit(s) Indisponible(s) ( %s )</string>
-    <string name="checkout_conflict_validation">Continuer sans remplacer</string>
+    <string name="checkout_conflict_validation">Continuer\nsans remplacer</string>
     <string name="checkout_conflict_no_stock_delete">Tout supprimer</string>
     <string name="checkout_conflict_attention">Attention ! </string>
     <string name="checkout_conflict_advantage_info">Votre panier à été mis à jour: les promotions suivantes ne sont plus disponibles</string>
@@ -1408,5 +1408,6 @@ Etat du produit : <b>%s</b>
     <string name="customisation_home_title">Personnalisation de l\'accueil</string>
 
     <string name="delete_shipping_adress">Supprimer cette adresse</string>
+    <string name="product_replacement_label">Remplacer un produit</string>
 
 </resources>

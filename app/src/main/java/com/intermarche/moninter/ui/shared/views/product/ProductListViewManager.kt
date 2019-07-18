@@ -32,7 +32,8 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
                              private val callbacks: Callbacks,
                              filterEnabled: Boolean = true,
                              sortOrderEnabled: Boolean = true,
-                             private val headerEnabled: Boolean = true) : ProductListAdapter.OnItemClickListener, RefreshCallbacks {
+                             private val headerEnabled: Boolean = true,
+                             private val isProductReplace: Boolean = false) : ProductListAdapter.OnItemClickListener, RefreshCallbacks {
 
     companion object {
         private const val STATE_RECYCLER_VIEW = "ProductListViewManager-recycler.view"
@@ -50,7 +51,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
     }
 
     private val productsAdapter by unsafeLazy {
-        ProductListAdapter(recyclerView.context, this)
+        ProductListAdapter(recyclerView.context, this,isProductReplace)
     }
 
     init {

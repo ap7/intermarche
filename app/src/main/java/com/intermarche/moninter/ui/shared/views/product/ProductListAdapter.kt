@@ -11,7 +11,8 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.utils.inflate
 
 class ProductListAdapter(private val context: Context,
-                         onItemClickListener: OnItemClickListener) : RecyclerView.Adapter<ProductListAdapter.ProductCellViewHolder>() {
+                         onItemClickListener: OnItemClickListener,
+                         private val isProductReplace: Boolean) : RecyclerView.Adapter<ProductListAdapter.ProductCellViewHolder>() {
 
     private var itemClickListener: OnItemClickListener = onItemClickListener
 
@@ -24,7 +25,7 @@ class ProductListAdapter(private val context: Context,
 
     override fun onBindViewHolder(holder: ProductCellViewHolder, position: Int) {
         holder.view.apply {
-            bind(getItem(position), holder.isExpanded)
+            bind(getItem(position), holder.isExpanded,isProductReplace)
             setOnProductClickListener(object : ProductCellLayout.ProductClickListener {
                 override fun onQuickViewClose(model: ProductCellLayout.Model) {
                     viewsExpanded.remove(model.product.ean13)

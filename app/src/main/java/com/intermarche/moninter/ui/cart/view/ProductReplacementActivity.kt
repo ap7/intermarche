@@ -97,7 +97,8 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
                                                         findViewById(R.id.product_list_emptyview),
                                                         findViewById(R.id.product_list_header),
                                                         findViewById(R.id.product_list_progressbar),
-                                                        this).apply { onLoading() }
+                                                        this,
+                                                        isProductReplace = true).apply { onLoading() }
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
@@ -141,12 +142,12 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
     /* ***************** */
 
     override fun onShoppingCartClick(model: ProductCellLayout.Model) {
-        QuantityPickerDialog.show(this, model.product, model.quantity)
+        QuantityPickerDialog.show(this, model.product, model.quantity,true)
         tagManager.sendAdjustAddToCartEvent()
     }
 
     override fun onShoppingCartQuantityClick(model: ProductCellLayout.Model) {
-        QuantityPickerDialog.show(this, model.product, model.quantity)
+        QuantityPickerDialog.show(this, model.product, model.quantity,true)
         tagManager.sendUsedQuantityPicker()
     }
 

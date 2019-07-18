@@ -66,17 +66,17 @@ class CheckoutConflictActivity : BaseActivity(R.layout.checkout_conflict_activit
     private fun cancellableRemoveFromShoppingCart(product: Product, oldQuantity: Int) {
         viewModel.updateItemQuantity(product, 0, oldQuantity)
         displaySnackbar(view = shopping_cart_snackbar_container,
-                            messageResId = R.string.shopping_cart_cancel_deletion_message,
-                            actionResId = R.string.shopping_cart_cancel_deletion_action,
-                            duration = Snackbar.LENGTH_LONG) {
-                viewModel.updateItemQuantity(product, oldQuantity)
-            }
+                        messageResId = R.string.shopping_cart_cancel_deletion_message,
+                        actionResId = R.string.shopping_cart_cancel_deletion_action,
+                        duration = Snackbar.LENGTH_LONG) {
+            viewModel.updateItemQuantity(product, oldQuantity)
+        }
 
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-         val filledSynchronizedItems = intent.extras[CHECKOUT_CONFLICT]
+        val filledSynchronizedItems = intent.extras[CHECKOUT_CONFLICT]
         if (filledSynchronizedItems is FilledSynchronizedItems) {
             supportActionBar?.setDisplayHomeAsUpEnabled(true)
             title = getString(R.string.checkout_conflict_activity)
@@ -148,7 +148,7 @@ class CheckoutConflictActivity : BaseActivity(R.layout.checkout_conflict_activit
     }
 
     private fun onNextButtonClick() {
-        finish()
+        onDeleteUnavailableItems()
     }
 
     private fun finishActivity() {

@@ -40,6 +40,7 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
     private var listener: OnDialogInteractionListener? = null
     private lateinit var recyclerView: RecyclerView
     private lateinit var quantityContent: QuantityContent
+    private var isProductReplace: Boolean = false
 
     companion object {
         private val TAG = QuantityPickerDialog::class.java.canonicalName
@@ -47,19 +48,21 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
         private const val STATE_ADAPTER = "STATE_ADAPTER"
         private const val ARG_PRODUCT = "product"
         private const val ARG_PRODUCT_QUANTITY_SELECTED = "quantity_selected"
+        private const val IS_PRODUCT_REPLACE = "is_product_replace"
 
-        private fun newInstance(product: Product, quantityIncrementCount: Int?): QuantityPickerDialog {
+        private fun newInstance(product: Product, quantityIncrementCount: Int?, isProductReplace: Boolean): QuantityPickerDialog {
             val fragment = QuantityPickerDialog()
 
             fragment.arguments = Bundle().apply {
                 putParcelable(ARG_PRODUCT, product)
                 putInt(ARG_PRODUCT_QUANTITY_SELECTED, quantityIncrementCount ?: 0)
+                putBoolean(IS_PRODUCT_REPLACE, isProductReplace)
             }
             return fragment
         }
 
 
-        fun show(activity: FragmentActivity, product: Product, quantityIncrementCount: Int?) {
+        fun show(activity: FragmentActivity, product: Product, quantityIncrementCount: Int?, isProductReplace: Boolean = false) {
 
             val ft = activity.supportFragmentManager.beginTransaction()
             val prev = activity.supportFragmentManager.findFragmentByTag(TAG)
@@ -68,7 +71,7 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
             }
             ft.commit()
 
-            val newFragment = newInstance(product, quantityIncrementCount)
+            val newFragment = newInstance(product, quantityIncrementCount, isProductReplace)
             newFragment.show(activity.supportFragmentManager, TAG)
         }
 
@@ -79,6 +82,7 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
         requiredArguments {
             product = getParcelable(ARG_PRODUCT)
             selectedQuantityIncrementCount = getInt(ARG_PRODUCT_QUANTITY_SELECTED)
+            isProductReplace = getBoolean(IS_PRODUCT_REPLACE, false)
 
         }
     }
@@ -109,7 +113,7 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
         view.findViewById<RecyclerView>(R.id.search_quantity_picker_recylcerview)?.apply {
             val context = this.context
             recyclerView = this
-            val items = quantityContent.getItems(product)
+            val items = quantityContent.getItems(product, isProductReplace = isProductReplace)
             this@QuantityPickerDialog.adapter.setData(items)
 
             layoutManager = SmoothScrollLinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)

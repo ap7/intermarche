@@ -32,18 +32,15 @@ class ProspectusesViewManager(private val view: View,
     private val errorRetryView by view.bindView<View>(R.id.home_prospectuses_error_retry)
     private val loadingView by view.bindView<View>(R.id.home_prospectuses_loading)
     private val allViews by lazy { listOf(emptyImageView, emptyTextView, listViewContainer, errorImageView, errorTextView, errorRetryView, loadingView) }
-
+    private var firstAnimationPlayed = false
     fun bindProspectuses(prospectusList: List<UiHomeProspectus>) {
         reset()
         if (prospectusList.isEmpty()) {
             emptyImageView.show()
             emptyTextView.show()
         } else {
-            if (!LocalFeatureFlipping.isFeatureActivated(HOME_V2)) {
-                listViewContainer.show()
-            }
 
-            // Fill views
+             // Fill views
             listView.removeAllViews()
             prospectusList.map { prospectus ->
                 ProspectusViewManager(
@@ -55,8 +52,11 @@ class ProspectusesViewManager(private val view: View,
                 listView.addView(prospectusViewManager.view)
                 prospectusViewManager.initialize(index)
             }
-            if (LocalFeatureFlipping.isFeatureActivated(HOME_V2)) {
+            if (LocalFeatureFlipping.isFeatureActivated(HOME_V2) && !firstAnimationPlayed) {
                 listViewContainer.expand()
+                firstAnimationPlayed = true
+            } else {
+                listViewContainer.show(true)
             }
 
         }

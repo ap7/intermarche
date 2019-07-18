@@ -367,6 +367,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     private fun showPictograms(productPictos: List<Pictogram>) {
         val pictoList = productPictos.take(NUMBER_OF_PICTOGRAM_TO_SHOW)
         val pictoElementViewWeight = calculateWeightForPictos(pictoList)
+        qualityPictogramItemViewModel.clear()
         pictoList.map {
             qualityPictogramItemViewModel.add(QualityPictogramItemViewModel(picto = it, layoutWeight = pictoElementViewWeight))
         }

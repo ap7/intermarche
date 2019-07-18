@@ -189,6 +189,8 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         tagManager.sendStartDisplayProductsBySearch()
         disposables += autocompleteViewModel.onClickLastQueryBehaviorSubject.subscribe({
                                                                                            search_last_layout.go(true)
+                                                                                           scan.go(true)
+                                                                                           scan_divider.go(true)
                                                                                            setResultsMode(it)
 
                                                                                        },

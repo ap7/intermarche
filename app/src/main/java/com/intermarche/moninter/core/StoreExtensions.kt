@@ -3,9 +3,7 @@ package com.intermarche.moninter.core
 import android.content.Context
 import android.graphics.Typeface
 import android.text.Spannable
-import android.text.SpannableString
 import android.text.SpannableStringBuilder
-import android.text.style.ForegroundColorSpan
 import android.text.style.StyleSpan
 import androidx.annotation.DrawableRes
 import com.intermarche.moninter.R
@@ -52,9 +50,6 @@ fun getTimeSlotsMsg(slots: List<TimeSlot>): String {
         }
     }.joinToString(" / ")
 }
-
-fun Store.decorateStoreNameWithColor(colorRes: Int): SpannableString = SpannableString(fullStoreName)
-        .apply { setSpan(ForegroundColorSpan(colorRes), modelLabel.length, fullStoreName.length, Spannable.SPAN_INCLUSIVE_EXCLUSIVE) }
 
 val Store.decorateStoreNameWithBold: Spannable
     get() = SpannableStringBuilder(fullStoreName)

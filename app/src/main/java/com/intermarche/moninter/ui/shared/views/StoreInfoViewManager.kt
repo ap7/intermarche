@@ -3,13 +3,11 @@ package com.intermarche.moninter.ui.shared.views
 import android.view.View
 import android.widget.TextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.color
-import com.intermarche.moninter.core.decorateStoreNameWithColor
+import com.intermarche.moninter.core.fullStoreName
 import com.intermarche.moninter.core.longAddress
 import com.intermarche.moninter.core.postCodeCity
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ui.store.formatStoreAccessModeIcon
-import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.unsafeLazy
 import java.util.LinkedList
@@ -27,7 +25,7 @@ class StoreInfoViewManager(private val view: View) {
 
     fun bindStore(store: Store) {
 
-        storeName.text = store.decorateStoreNameWithColor(view.context.getColorCompat(color.accent))
+        storeName.text = store.fullStoreName
         storeAddress.text = store.longAddress
         storeCity.text = store.postCodeCity
         accessModeViews = LinkedList(mutableListOf(storeAccessMode1.apply { hide() },

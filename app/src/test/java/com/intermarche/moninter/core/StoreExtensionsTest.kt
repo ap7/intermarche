@@ -2,7 +2,6 @@ package com.intermarche.moninter.core
 
 import android.content.Context
 import android.graphics.Typeface
-import android.text.style.ForegroundColorSpan
 import android.text.style.StyleSpan
 import com.google.common.truth.Truth
 import com.intermarche.moninter.R
@@ -343,33 +342,6 @@ class StoreExtensionsTest {
         val styleSpan = decorateName.getSpans(modelLastCharIndex + 1, decorateName.length, StyleSpan::class.java)
         Truth.assertThat(styleSpan.size).isEqualTo(0)
     }
-
-    @Test
-    fun should_apply_color_to_town_in_store_name() {
-        //given
-        val store = data.domain.store
-        val townFirstChar = store.modelLabel.length + 1
-        val colorRes = 12345
-        //when
-        val decorateName = store.decorateStoreNameWithColor(colorRes)
-        //then
-        val colorSpans = decorateName.getSpans(townFirstChar, store.fullStoreName.length, ForegroundColorSpan::class.java)
-        Truth.assertThat(colorSpans[0].foregroundColor).isEqualTo(colorRes)
-    }
-
-    @Test
-    fun should_not_apply_color_to_store_name_after_town() {
-        //given
-        val store = data.domain.store
-        val townFirstChar = store.modelLabel.length + 1
-        val colorRes = 12345
-        //when
-        val decorateName = store.decorateStoreNameWithColor(colorRes)
-        //then
-        val colorSpans = decorateName.getSpans(0, townFirstChar - 1, ForegroundColorSpan::class.java)
-        Truth.assertThat(colorSpans.size).isEqualTo(0)
-    }
-
 
     private val _9_00 = LocalTime.of(9, 0)
     private val _8_00 = LocalTime.of(8, 0)

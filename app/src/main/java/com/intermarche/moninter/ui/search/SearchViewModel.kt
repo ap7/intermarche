@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.search
 
+import androidx.databinding.ObservableBoolean
 import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.product.addPage
@@ -48,6 +49,7 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
     private val searchResultsSubject = BehaviorSubject.create<State<ProductListResult>>()
     val searchResults: Observable<State<ProductListResult>> = searchResultsSubject
     private var lastResults = ProductList.EMPTY_PRODUCT_LIST
+    private val withSearchCache = ObservableBoolean(true)
 
     private val queryParams = BehaviorSubject.createDefault<QueryParams>(QueryParams.INVALID)
             .also { inputQuery ->
@@ -61,7 +63,7 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
                         }
                         .switchMap { query ->
                             storesManager.getStoreOrError().flatMap {
-                                productSearchRepository.searchProduct(it.id, query)
+                                productSearchRepository.searchProduct(it.id, query, withSearchCache.get())
                             }.toObservable()
                                     .subscribeOn(ItmSchedulers.io())
                                     .map { lastResults.addPage(it, exceptionReporter) }
@@ -108,8 +110,10 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
                 .map { it.filters.filter { filter -> filters.contains(filter.id) } }
     }
 
-    fun setSort(sort: Sort): Unit = queryParams.onNext(queryParams.value.copy(sort = sort,
-                                                                              page = 1))
+    fun setSort(sort: Sort) {
+        withSearchCache.set(false)
+        queryParams.onNext(queryParams.value.copy(sort = sort, page = 1))
+    }
 
     fun getShoppingCartItem(ean13: String): ShoppingCart.Item? = shoppingCart[ean13]
 
@@ -117,11 +121,13 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
 
     fun nextPage(): Unit = queryParams.onNext(queryParams.value.copy(page = lastResults.lastPageIndex + 1))
 
-    fun setFilters(filters: List<UiFilterGroup>): Unit =
-            queryParams.onNext(queryParams.value.copy(filters = filters.toSelectedFilters(),
-                                                      page = 1))
+    fun setFilters(filters: List<UiFilterGroup>) {
+        withSearchCache.set(false)
+        queryParams.onNext(queryParams.value.copy(filters = filters.toSelectedFilters(), page = 1))
+    }
 
     fun removeFilter(filter: Query.Filter) {
+        withSearchCache.set(false)
         queryParams.onNext(queryParams.value.copy(filters = queryParams.value.filters.removeFilter(filter), page = 1))
     }
 

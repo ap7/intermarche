@@ -1,15 +1,30 @@
 package com.intermarche.moninter.ui.account.signup
 
+import android.R.layout
 import android.content.Intent
+import android.location.Address
+import android.location.Geocoder
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
+import android.util.Log
+import android.widget.ArrayAdapter
+import android.widget.AutoCompleteTextView
 import android.widget.ScrollView
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
+import com.google.android.gms.common.ConnectionResult
+import com.google.android.gms.common.api.GoogleApiClient.Builder
+import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListener
+import com.google.android.gms.location.LocationServices
+import com.google.android.gms.location.places.Places
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
+import com.intermarche.moninter.ui.OnAddressResolved
+import com.intermarche.moninter.ui.PlacesViewModel
 import com.intermarche.moninter.ui.account.configureForPostalCode
 import com.intermarche.moninter.ui.setTextUrlSpan
 import com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
@@ -30,15 +45,22 @@ import com.intermarche.moninter.ui.shared.views.form.Field.SublocalityField
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.ui.store.AndroidLocationProvider
+import com.intermarche.moninter.ui.store.AndroidLocationSource
+import com.intermarche.moninter.ui.store.GooglePlaceSearch
+import com.intermarche.moninter.ui.store.SearchLayoutManager.PlaceQuery
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.text
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
+import timber.log.Timber
+import java.util.Locale
 import javax.inject.Inject
 
-abstract class SignUpTypeProBaseActivity : SignUpFlowActivity(R.layout.signup_type_pro_activity) {
+abstract class SignUpTypeProBaseActivity : SignUpFlowActivity(R.layout.signup_type_pro_activity), OnConnectionFailedListener, OnAddressResolved {
 
     abstract val onSuccessValidation: () -> Unit
 
@@ -73,9 +95,19 @@ abstract class SignUpTypeProBaseActivity : SignUpFlowActivity(R.layout.signup_ty
     @Inject override lateinit var viewModel: SignUpViewModel
     @Inject lateinit var tagManager: TagManager
 
+    lateinit var addressSearchViewModel: PlacesViewModel
+    private var placesQueryList = mutableMapOf<String, PlaceQuery>()
+    private lateinit var placesAutoCompleteAdapter: ArrayAdapter<String>
+    var showAutoComplete = true
+
+
     companion object {
-        const val SHOW_PRO_ACTIVITY_EXTRA=1249
+        const val SHOW_PRO_ACTIVITY_EXTRA = 1249
         const val SHOW_EMAIL_ACTIVATION_PRO = 1350
+    }
+
+    override fun onConnectionFailed(connectionResult: ConnectionResult) {
+
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -196,6 +228,114 @@ abstract class SignUpTypeProBaseActivity : SignUpFlowActivity(R.layout.signup_ty
         termsOfServiceText.setTextUrlSpan(R.string.signup_terms_of_service)
 
         formValidator.getNextEmptyField()?.requestFocus()
+
+        val placeSearch = GooglePlaceSearch(Places.GeoDataApi,
+                                            Builder(this)
+                                                    .addApi(Places.GEO_DATA_API)
+                                                    .enableAutoManage(this, this)
+                                                    .build(),
+                                            Geocoder(this, Locale.getDefault()))
+
+        val localSource = AndroidLocationSource(this,
+                                                AndroidLocationProvider(LocationServices.getFusedLocationProviderClient(this)))
+
+        addressSearchViewModel = PlacesViewModel(placeSearch, localSource)
+        placesAutoCompleteAdapter = ArrayAdapter(this, layout.simple_dropdown_item_1line)
+
+        initAutoCompleation()
+
+    }
+
+    fun initAutoCompleation() {
+        val autoCompleteAddress = findViewById<AutoCompleteTextView>(R.id.address_auto_complete)
+        autoCompleteAddress?.setAdapter(placesAutoCompleteAdapter)
+        autoCompleteAddress?.addTextChangedListener(object : TextWatcher {
+
+            override fun afterTextChanged(currentText : Editable?) {
+                if (currentFocus == autoCompleteAddress) {
+                    if (!showAutoComplete) {
+                        showAutoComplete = true
+                    }
+                    currentText ?.toString()?.trim()?.let {
+                        updateAddressFieldInViewModel(it)
+                        addressSearchViewModel.newAutoCompleteQuery(it)
+                    }
+                }
+            }
+
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {
+            }
+
+
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+
+            }
+
+        })
+
+        autoCompleteAddress?.setOnItemClickListener { parent, view, position, id ->
+            placesAutoCompleteAdapter.getItem(position)?.let { textAddress ->
+                placesQueryList[textAddress]?.let {
+                    addressSearchViewModel.newPlaceQuery(it)
+                    autoCompleteAddress.setText(it.primaryText)
+                    autoCompleteAddress.dismissDropDown()
+                    showAutoComplete = false
+                    updateFromViewModelWithPrimaryAddress(it.primaryText)
+
+                }
+            }
+        }
+
+        disposable += addressSearchViewModel.observePlaceQuerysResutl()
+                .observeOn(ItmSchedulers.mainThread())
+                .doOnSubscribe {
+                    placesQueryList.clear()
+                    placesAutoCompleteAdapter.clear()
+                }
+                .subscribe({
+                               if (showAutoComplete) {
+                                   placesQueryList[it.fullText] = it
+                                   placesAutoCompleteAdapter.add(it.fullText)
+                                   placesAutoCompleteAdapter.notifyDataSetChanged()
+                               }
+                           }, {
+                               Timber.e(it.toString())
+                               showAutoComplete = true
+                           })
+
+        disposable += addressSearchViewModel.getFullAddressByLatLon()
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({
+                               onAddressResolved(it)
+                           }, {
+                               Timber.e(it.toString())
+                           })
+
+        disposable += addressSearchViewModel.observeErrors().subscribe({ error ->
+                                                                           Log.e("placeQuery", error.toString())
+                                                                           Timber.e(error, "error happened during communication with server ")
+                                                                       }, {
+                                                                           Timber.e(it)
+                                                                           CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeErrors()")
+                                                                       })
+
+    }
+
+    override fun onAddressResolved(address: Address) {
+        viewModel.form.postCode = address.postalCode ?: ""
+        viewModel.form.city = address.locality ?: ""
+        cityInput.text = viewModel.form.city
+        postCodeInput.text = viewModel.form.postCode
+    }
+
+    fun updateFromViewModelWithPrimaryAddress(secondAddress: String) {
+        findViewById<AutoCompleteTextView>(R.id.address_auto_complete)?.dismissDropDown()
+        viewModel.form.address = secondAddress
+        viewModel.form.addressValidator.validate(secondAddress, true)
+    }
+
+    fun updateAddressFieldInViewModel(text: String) {
+        viewModel.form.address = text
     }
 
     override fun onResume() {
@@ -262,7 +402,7 @@ abstract class SignUpTypeProBaseActivity : SignUpFlowActivity(R.layout.signup_ty
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode== SHOW_EMAIL_ACTIVATION_PRO){
+        if (requestCode == SHOW_EMAIL_ACTIVATION_PRO) {
             finish()
         }
     }

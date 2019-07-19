@@ -8,16 +8,14 @@ import android.widget.TextView
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.constraintlayout.widget.Group
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.color
 import com.intermarche.moninter.core.computeOpenTillMessage
-import com.intermarche.moninter.core.decorateStoreNameWithColor
+import com.intermarche.moninter.core.fullStoreName
 import com.intermarche.moninter.core.toImageRes
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.showPopupMenu
@@ -41,7 +39,7 @@ class HomeStoreLayout(context: Context, attrs: AttributeSet? = null) : Constrain
                   onStoreDetailsClickListener: () -> Unit,
                   onTimeSlotsClickListener: () -> Unit) {
 
-        storeNameView.text = store.decorateStoreNameWithColor(context.getColorCompat(color.black))
+        storeNameView.text = store.fullStoreName
 
         store.computeOpenTillMessage(context, currentTimeMillis()).let {
             if (it == null) {

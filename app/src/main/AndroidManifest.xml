@@ -288,7 +288,7 @@
         <activity android:name=".ui.onboarding.OnboardingActivity"/>
         <activity
             android:name=".ui.cart.view.ProductReplacementActivity"
-            android:label="Remplacement de produit"
+            android:label="@string/product_replacement_label"
             android:parentActivityName=".ui.cart.view.ShoppingCartActivity"/>
         <activity
             android:name=".ui.feedback.FeedbackActivity"

@@ -39,14 +39,17 @@ class QuantityContent(context: Context) {
         data class Benefit(val text: @RawValue CharSequence) : Parcelable
     }
 
-    fun getItems(product: Product, locale: Locale = Locale.getDefault()): List<Item> {
+    fun getItems(product: Product, locale: Locale = Locale.getDefault(), isProductReplace: Boolean = false): List<Item> {
         val (max, footer) = computeMaxItemsAndFooterIfNecessary(getUpperLimitType(product), product)
-        return populateItems(product, max, locale).apply { footer?.let { add(it) } }.toList()
+        return populateItems(product, max, locale, isProductReplace).apply { footer?.let { add(it) } }.toList()
     }
 
-    private fun populateItems(product: Product, max: Int, locale: Locale): MutableList<Item> {
+    private fun populateItems(product: Product, max: Int, locale: Locale, isProductReplace: Boolean): MutableList<Item> {
         val items: MutableList<Item> = mutableListOf()
-        items.add(Item.DeleteItem)
+        if (!isProductReplace) {
+            items.add(Item.DeleteItem)
+
+        }
         val benefitLabels = createBenefitLabelList(product.benefit, resources, currency, locale)
         return (product.firstQuantityIncrement..product.getQuantity(max) step product.quantityIncrement).mapIndexedTo(items) { i, quantity ->
             val index = i + 1

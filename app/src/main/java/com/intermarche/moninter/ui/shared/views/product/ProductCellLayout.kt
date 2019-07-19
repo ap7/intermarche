@@ -89,7 +89,8 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     }
 
 
-    fun bind(model: Model, isExpanded: Boolean) {
+    fun bind(model: Model, isExpanded: Boolean, isProductReplace: Boolean) {
+        shoppingCartView.setImageResource(if (isProductReplace) R.drawable.ic_substitution else R.drawable.ic_cart_add)
         model.apply {
             if (LocalFeatureFlipping.isFeatureActivated(MARKET_PLACE)) {
                 marketPlaceSeller?.let {

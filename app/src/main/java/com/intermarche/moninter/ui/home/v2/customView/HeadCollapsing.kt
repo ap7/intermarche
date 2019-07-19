@@ -5,19 +5,17 @@ import android.graphics.Point
 import android.util.AttributeSet
 import android.view.View
 import android.view.ViewGroup
+import android.view.WindowManager
+import android.view.animation.Animation
+import android.view.animation.AnimationUtils
+import android.view.animation.TranslateAnimation
 import android.widget.FrameLayout
 import android.widget.ImageView
-import android.widget.LinearLayout
+import android.widget.RelativeLayout
 import androidx.appcompat.widget.Toolbar
 import androidx.constraintlayout.widget.ConstraintLayout
 import com.google.android.material.appbar.AppBarLayout
 import com.intermarche.moninter.R
-import android.view.animation.TranslateAnimation
-import android.view.WindowManager
-import android.view.animation.Animation
-import android.view.animation.AnimationUtils
-import android.widget.RelativeLayout
-import com.intermarche.moninter.utils.convertDpToPixel
 
 
 class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(context, attrs), AppBarLayout.OnOffsetChangedListener {
@@ -88,7 +86,7 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
         toolbarSearchContainer.visibility = View.INVISIBLE
 
         icnNavigationToolbar = toolbar.findViewById(R.id.icnNavigationToolbar)
-        icnNavigationToolbar.setBackgroundResource(R.drawable.ic_logo_intermarche)
+        icnNavigationToolbar.setBackgroundResource(R.drawable.ic_logo_intermarche_signle_ligne)
 
 
     }

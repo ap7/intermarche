@@ -251,12 +251,12 @@ abstract class SignUpTypeProBaseActivity : SignUpFlowActivity(R.layout.signup_ty
         autoCompleteAddress?.setAdapter(placesAutoCompleteAdapter)
         autoCompleteAddress?.addTextChangedListener(object : TextWatcher {
 
-            override fun afterTextChanged(s: Editable?) {
+            override fun afterTextChanged(currentText : Editable?) {
                 if (currentFocus == autoCompleteAddress) {
                     if (!showAutoComplete) {
                         showAutoComplete = true
                     }
-                    s?.toString()?.trim()?.let {
+                    currentText ?.toString()?.trim()?.let {
                         updateAddressFieldInViewModel(it)
                         addressSearchViewModel.newAutoCompleteQuery(it)
                     }

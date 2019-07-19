@@ -82,13 +82,7 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
 
         val toolbarLayout = toolbar.findViewById<RelativeLayout>(R.id.toolbarLayout)
         toolbarSearchContainer = toolbarLayout.findViewById(R.id.toolbarSearchContainer)
-
-        toolbarSearchContainer.visibility = View.INVISIBLE
-
         icnNavigationToolbar = toolbar.findViewById(R.id.icnNavigationToolbar)
-        icnNavigationToolbar.setBackgroundResource(R.drawable.ic_logo_intermarche_signle_ligne)
-
-
     }
 
     private fun findSiblingToolbar(): Toolbar {
@@ -173,7 +167,7 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
         fadeOut.setAnimationListener(object : Animation.AnimationListener {
             override fun onAnimationStart(animation: Animation) {}
             override fun onAnimationEnd(animation: Animation) {
-                icnNavigationToolbar.setBackgroundResource(drawableID)
+                icnNavigationToolbar.setImageResource(drawableID)
                 val fadeIn = AnimationUtils.loadAnimation(context, R.anim.fade_in)
                 fadeIn.duration = ANIMATION_DELAY
                 icnNavigationToolbar.startAnimation(fadeIn)

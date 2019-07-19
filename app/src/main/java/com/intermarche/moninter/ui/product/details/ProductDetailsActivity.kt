@@ -5,6 +5,7 @@ import android.app.ActivityOptions
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.view.MenuItem
 import android.view.View.VISIBLE
 import androidx.appcompat.widget.LinearLayoutCompat.SHOW_DIVIDER_NONE
 import androidx.appcompat.widget.Toolbar
@@ -35,6 +36,8 @@ import timber.log.Timber
 import javax.inject.Inject
 import androidx.appcompat.app.AlertDialog
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isProductDetailsV3Enabled
+import com.intermarche.moninter.ui.account.management.AccountActivity
+import com.intermarche.moninter.ui.home.v2.HomeActivity
 import kotlinx.android.synthetic.main.product_details_activity.*
 import kotlinx.android.synthetic.main.state_marketplace_dialog.view.*
 
@@ -158,6 +161,20 @@ class ProductDetailsActivity : BaseActivity(
 
     override fun onBackPressed() {
         handleBack()
+    }
+
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        if (item.itemId == android.R.id.home)
+        {
+            if (isTaskRoot) {
+                goTo(HomeActivity.createIntent(this))
+                finish()
+            } else {
+                super.onBackPressed()
+            }
+        }
+        return true
     }
 
     /* ****************************************

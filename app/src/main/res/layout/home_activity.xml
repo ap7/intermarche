@@ -83,7 +83,8 @@
 
                             <ImageView
                                 android:id="@+id/icnNavigationToolbar"
-                                style="@style/placeholder_parallax_home"/>
+                                style="@style/placeholder_parallax_home"
+                                android:src="@drawable/ic_logo_intermarche_signle_ligne"/>
 
                             <!-- Search View -->
                             <include
@@ -95,6 +96,7 @@
                                 android:layout_marginEnd="@dimen/value_12dp"
                                 android:layout_toStartOf="@+id/toolbar_shopping_cart_summary"
                                 bind:visible="@{searchAvailable}"
+                                android:visibility="invisible"
                                 />
 
                             <!--Shopping Cart -->

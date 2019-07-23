@@ -8,6 +8,8 @@ import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.pickupDateTime
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.HOME_V2
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import org.threeten.bp.format.DateTimeFormatter
 import java.util.Locale
 
@@ -32,7 +34,15 @@ fun OrderPlaced.toUiPendingOrder(androidResources: AndroidResources,
 
 private fun OrderPlaced.toPickUpDateTimeLabel(androidResources: AndroidResources, locale: Locale = Locale.getDefault()): String {
     return when (this.deliveryMethod) {
-        SHIPPING -> androidResources.getString(R.string.home_pending_order_info_livraison, pickupDateTime.format(dateTimeFormatter.withLocale(locale)).capitalize())
-        else -> androidResources.getString(R.string.home_pending_order_info_drive, pickupDateTime.format(dateTimeFormatter.withLocale(locale)).capitalize())
+        SHIPPING -> {
+            if (LocalFeatureFlipping.isFeatureActivated(HOME_V2)) {
+                androidResources.getString(R.string.home_pending_order_info_livraison, pickupDateTime.format(dateTimeFormatter.withLocale(locale)).capitalize())
+            } else androidResources.getString(R.string.home_pending_order_info_livraison_legacy, pickupDateTime.format(dateTimeFormatter.withLocale(locale)).capitalize())
+        }
+        else -> {
+            if (LocalFeatureFlipping.isFeatureActivated(HOME_V2)) {
+                androidResources.getString(R.string.home_pending_order_info_drive, pickupDateTime.format(dateTimeFormatter.withLocale(locale)).capitalize())
+            } else androidResources.getString(R.string.home_pending_order_info_drive_legacy, pickupDateTime.format(dateTimeFormatter.withLocale(locale)).capitalize())
+        }
     }
 }

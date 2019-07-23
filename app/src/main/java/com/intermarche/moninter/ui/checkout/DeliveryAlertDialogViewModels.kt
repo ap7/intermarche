@@ -46,11 +46,13 @@ abstract class BaseDeliveryAlertDialogViewModel(val resources: AndroidResources,
                                                 val onDialogClickListener: OnDialogClickListener) {
     val itemDecoration = listOf(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
     val itemsViewModel = items.map { DeliveryAlertDialogItemViewModel(it, resources) }
-    val productListTitle: String = resources.getPluralString(R.plurals.delivery_slot_picker_dialog_product_title, items.size)
     abstract val titleDialogAlert: String
     abstract val drawableDialogAlert: Boolean
     abstract val dialogOkButon: String
     abstract val warningMessage: Spanned
+    val labelProductListTitle: String = resources.getPluralString(R.plurals.delivery_slot_picker_dialog_product_title, items.size)
+    val nbrProducts = items.size
+    val productListTitle: String = "$labelProductListTitle ($nbrProducts)"
     abstract fun onConfirm()
     abstract fun onCancel()
     interface OnDialogClickListener {

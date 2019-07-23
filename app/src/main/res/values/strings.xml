@@ -253,7 +253,7 @@
         <item quantity="other">Produits concernés</item>
     </plurals>
     <string name="delivery_slot_picker_warning_continue">Continuer sans avantages carte</string>
-    <string name="delivery_slot_picker_warning_cancel">@string/cancel</string>
+    <string name="delivery_slot_picker_warning_cancel">Choisir un autre créneau</string>
 
     <string name="delivery_slot_picker_warning_product_title"><![CDATA[<b>%1$s -</b> %2$s]]></string>
 
@@ -871,9 +871,9 @@
 ]]></string>
     <string name="closed_rayon_popup_message_many_products_many_rayon"><![CDATA[
  Des produits des rayons <b>%1s</b> ne pourront pas être livrés le <b>%2s</b>.
-<br /><br />Vous pouvez choisir un autre créneau ou supprimer ces produit et conserver le même créneau.
+<br /><br />Vous pouvez choisir un autre créneau ou supprimer ces produits et conserver le même créneau.
 ]]></string>
-    <string name="closed_rayon_popu_title">Fermeture de rayon</string>
+    <string name="closed_rayon_popu_title">Fermeture de rayon(s)</string>
     <string name="closed_rayon_popu_ok_one">Supprimer ce produit</string>
     <string name="closed_rayon_popu_ok_many">Supprimer ces produits</string>
 

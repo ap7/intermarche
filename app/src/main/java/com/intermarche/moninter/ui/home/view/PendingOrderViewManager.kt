@@ -5,6 +5,8 @@ import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.order.OrderPlaced
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.HOME_V2
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.home.UiPendingOrder
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.go
@@ -19,7 +21,9 @@ class PendingOrderViewManager(private val view: View,
     private val accessModeImageView by view.bindView<ImageView>(R.id.home_pending_order_image)
 
     fun bindOrder(uiOrder: UiPendingOrder) {
-        titleView.text = uiOrder.title
+        if (!LocalFeatureFlipping.isFeatureActivated(HOME_V2)) {
+            titleView.text = uiOrder.title
+        }
         pickupTimeView.text = uiOrder.pickUpDateTime
         orderStatusView.apply {
             text = uiOrder.status

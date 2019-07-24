@@ -4,6 +4,8 @@ import android.app.Activity
 import android.os.Bundle
 import android.view.MenuItem
 import android.view.View
+import android.view.ViewGroup
+import android.widget.Button
 import android.widget.ImageView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
@@ -34,6 +36,7 @@ import com.intermarche.moninter.ui.shared.views.product.filter.FilterDrawerManag
 import com.intermarche.moninter.ui.shared.views.product.filter.SearchFilterViewManager
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.shared.views.product.sort.SortOrderDrawerManager
+import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.shop.ShopViewModel
 import com.intermarche.moninter.ui.store.shop.ShopViewModelListener
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
@@ -41,6 +44,7 @@ import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.inflateStub
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.isNullOrEmpty
@@ -77,6 +81,15 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
             setOnClickListener { goTo(SearchActivity.createIntent(this@ShopActivity)) }
         }
     }
+    private val noEcommerceView by unsafeLazy {
+        findViewById<View>(R.id.not_ecommerce_view).apply {
+            findViewById<Button>(R.id.change_store_action).setOnClickListener {
+                goTo(StoreLocatorActivity.createIntent(this@ShopActivity))
+            }
+        }
+    }
+    private var isEcomAvailable: Boolean = true
+
     private val shopImageView by bindView<ImageView>(R.id.shop_image)
 
     private val filterDrawerManager by unsafeLazy {
@@ -108,6 +121,7 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
         shopImageUrl = intent.extras?.getString(ARG_SHOP_IMAGE_URL)
         viewModel.listener = this
         binding.model = viewModel
+        binding.isEcommerceAvailable = isEcomAvailable
         when {
             isPromotionsById(shopId) -> {
                 shopImageView.setImageResource(R.drawable.bg_shop_promotion)
@@ -122,8 +136,51 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
                 shopImageView.go()
             }
         }
+        noEcommerceView.visibility = View.INVISIBLE
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        observeShop()
+    }
 
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        if (item.itemId == android.R.id.home) onBackPressed()
+        return true
+    }
+
+    override fun onResume() {
+        super.onResume()
+
+        disposables += viewModel.isEcommerceAvailable()
+                .subscribe({
+                               if (isEcomAvailable == false && it != isEcomAvailable) {
+                                   binding.isEcommerceAvailable = true
+                                   isEcomAvailable = it
+                                   observeShop()
+                               } else {
+                                   isEcomAvailable = it
+                               }
+                           }, {
+                               Timber.e(it)
+                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.isEcommerceAvailable()")
+                           })
+
+        disposables += viewModel.observeShoppingCart()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe(
+                        { shoppingCartInfo -> shoppingCartView.update(shoppingCartInfo) },
+                        { error -> Timber.w(error) })
+
+        disposables += viewModel.observeSearchAvailability()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe(
+                        { isAvailable -> searchView.apply { if (isAvailable) show() else go() } },
+                        { error -> Timber.w(error) })
+
+        viewModel.observeSearchAvability()
+    }
+
+    fun observeShop() {
         disposables += viewModel.observeShop(shopId, shopImageUrl)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
@@ -150,27 +207,36 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
                                    state.error -> {
                                        val error = state.asError()
                                        shopImageView.go()
-                                       val emptyStateViewModel =
-                                               if (error.throwable is ServiceNotFoundException) {
-                                                   EmptyStateViewModel(imageRes = R.drawable.img_no_product,
-                                                                       titleRes = R.string.shop_no_product)
-                                               } else {
-                                                   EmptyStateViewModel(
-                                                           titleRes = error.throwable.toCommonErrorStringRes(),
-                                                           actions = listOf(
-                                                                   ActionViewModel(
-                                                                           actionRes = R.string.retry,
-                                                                           onClick = { viewModel.retry() }
-                                                                   )
-                                                           )
-                                                   )
-                                               }
-                                       binding.emptyStateViewModel = emptyStateViewModel
+
+                                       if (!isEcomAvailable) {
+                                           binding.isEcommerceAvailable = false
+                                       } else {
+                                           val emptyStateViewModel =
+                                                   if (error.throwable is ServiceNotFoundException) {
+                                                       EmptyStateViewModel(imageRes = R.drawable.img_no_product,
+                                                                           titleRes = R.string.shop_no_product)
+                                                   } else {
+                                                       EmptyStateViewModel(
+                                                               titleRes = error.throwable.toCommonErrorStringRes(),
+                                                               actions = listOf(
+                                                                       ActionViewModel(
+                                                                               actionRes = R.string.retry,
+                                                                               onClick = { viewModel.retry() }
+                                                                       )
+                                                               )
+                                                       )
+                                                   }
+                                           binding.emptyStateViewModel = emptyStateViewModel
+                                       }
                                        binding.isGlobalLoading = false
                                    }
                                    else -> {
-                                       binding.emptyStateViewModel = null
-                                       binding.isGlobalLoading = true
+                                       if (!isEcomAvailable) {
+                                           binding.isEcommerceAvailable = false
+                                       } else {
+                                           binding.emptyStateViewModel = null
+                                           binding.isGlobalLoading = true
+                                       }
                                    }
 
                                }
@@ -178,32 +244,6 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
                                Timber.e(it)
                                CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeShop()")
                            })
-    }
-
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (item.itemId == android.R.id.home) onBackPressed()
-        return true
-    }
-
-    override fun onResume() {
-        super.onResume()
-
-
-        disposables += viewModel.observeShoppingCart()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe(
-                        { shoppingCartInfo -> shoppingCartView.update(shoppingCartInfo) },
-                        { error -> Timber.w(error) })
-
-        disposables += viewModel.observeSearchAvailability()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe(
-                        { isAvailable -> searchView.apply { if (isAvailable) show() else go() } },
-                        { error -> Timber.w(error) })
-
-        viewModel.observeSearchAvability()
     }
 
     override fun onPause() {

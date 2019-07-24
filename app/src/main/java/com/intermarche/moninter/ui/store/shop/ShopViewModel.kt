@@ -3,8 +3,10 @@ package com.intermarche.moninter.ui.store.shop
 import androidx.databinding.ObservableBoolean
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.shop.GetShopUseCase
 import com.intermarche.moninter.domain.store.shop.Shop
+import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
@@ -65,6 +67,20 @@ class ShopViewModel(private val getShopUseCase: GetShopUseCase,
     fun observeSearchAvailability() = observeSearchAvailability(storesManager)
 
     fun getShoppingCartItem(ean13: String): ShoppingCart.Item? = shoppingCart[ean13]
+
+    /**
+     * True if Store proposes Ecommerce services else False for "carrelage"
+     */
+    fun isEcommerceAvailable(): Observable<Boolean> {
+        return storesManager.observeStoreStatus()
+                .map {
+                    if (it is StorePresent) {
+                        it.store.eCommerceIsAvailable()
+                    } else false
+                }
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribeOn(ItmSchedulers.io())
+    }
 
 }
 

@@ -42,7 +42,7 @@ fun ProductDetailsJson.toDomain() =
                         packaging = categories?.usefulInfo?.packaging
                 ),
                 nutritionFacts = categories?.nutritionFacts?.toDomain()
-                )
+        )
 
 private fun ProductNutritionFactsJson.toDomain() = NutritionFacts(
         energyKCal = energyKCal?.toInt(),
@@ -56,6 +56,7 @@ private fun ProductNutritionFactsJson.toDomain() = NutritionFacts(
         energyKJ = energyKJ?.toInt(),
         carbohydrates = carbohydrates
 )
+
 private fun ProductNutriscoreJson?.toDomain() = ProductNutriscore(id = this?.id,
                                                                   label = this?.label,
                                                                   details = this?.details?.toDomain())
@@ -95,8 +96,8 @@ fun ProductInfoSectionsJson.toDomain() = ProductInfoSection(id = id.toIdType(),
 
 fun ProductNutritionSectionsJson.toDomain() = ProductNutritionSection(type = type,
                                                                       label = label,
-                                                                      groups = groups?.values?.map {
-                                                                          it.map { element ->
+                                                                      groups = groups?.map {
+                                                                          it.groupValues.map { element ->
                                                                               element.toDomain()
                                                                           }
                                                                       })
@@ -104,6 +105,7 @@ fun ProductNutritionSectionsJson.toDomain() = ProductNutritionSection(type = typ
 
 fun ProductNutritionSectionsValuesJson.toDomain() = ProductNutritionSectionValue(label = label,
                                                                                  value = value?.checkVal())
+
 private fun String.toAllergens(): List<String> = split(";")
 
 

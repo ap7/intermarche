@@ -101,7 +101,9 @@ data class ProductNutriscoreDetailsJson(@SerializedName("referenceUnit") val ref
 
 data class ProductNutritionSectionsJson(@SerializedName("type") val type: String,
                                         @SerializedName("label") val label: String,
-                                        @SerializedName("groups") val groups: Map<String, List<ProductNutritionSectionsValuesJson>>?)
+                                        @SerializedName("groups") val groups: List<ProductNutritionGroupsJson>?)
+
+data class ProductNutritionGroupsJson(@SerializedName("value") val groupValues: List<ProductNutritionSectionsValuesJson>)
 
 
 data class ProductNutritionSectionsValuesJson(@SerializedName("label") val label: String,

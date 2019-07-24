@@ -43,7 +43,7 @@ class LoyaltyBenefitExpirationViewModelTest {
         viewModel = viewModelFactory.supplyLoyaltyBenefitExpirationViewModel(getShoppingCartItems(1), 1.01, timeSlot, onDialogClickListener)
 
         // then
-        assertThat(viewModel.productListTitle).isEqualTo("Produit concerné")
+        assertThat(viewModel.productListTitle).isEqualTo("Produit concerné (1)")
     }
 
     @Test
@@ -52,7 +52,7 @@ class LoyaltyBenefitExpirationViewModelTest {
         viewModel = viewModelFactory.supplyLoyaltyBenefitExpirationViewModel(getShoppingCartItems(3), 1.01, timeSlot, onDialogClickListener)
 
         // then
-        assertThat(viewModel.productListTitle).isEqualTo("Produits concernés")
+        assertThat(viewModel.productListTitle).isEqualTo("Produits concernés (3)")
     }
 
     @Test

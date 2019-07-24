@@ -178,7 +178,7 @@ class StoreLocatorViewModelTest {
         // Given
         val viewModel = viewModel(StoreType.DRIVE)
         given(userProfilePref.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
-        given(saveUserDrive.execute(eq(store), ArgumentMatchers.isNull())).willReturn(Completable.complete())
+        given(saveUserDrive.execute(eq(store), any())).willReturn(Completable.complete())
 
         // When
         viewModel.saveStore(store, DRIVE)
@@ -186,7 +186,7 @@ class StoreLocatorViewModelTest {
                 .assertComplete()
 
         // Then
-        verify(saveUserDrive, once()).execute(eq(store), ArgumentMatchers.isNull())
+        verify(saveUserDrive, once()).execute(eq(store), any())
     }
 
     @Test
@@ -318,13 +318,13 @@ class StoreLocatorViewModelTest {
         val viewModel = viewModel(StoreType.DRIVE)
         val store = storeDrive24
         val type = StoreType.DRIVE
-        given(saveUserDrive.execute(eq(store),eq({}))).willReturn(Completable.complete())
+        given(saveUserDrive.execute(eq(store), any())).willReturn(Completable.complete())
 
         // When
         viewModel.saveStore(store, type).test()
 
         // Then
-        verify(saveUserDrive).execute(eq(store), eq({}))
+        verify(saveUserDrive).execute(eq(store), any())
 
     }
 

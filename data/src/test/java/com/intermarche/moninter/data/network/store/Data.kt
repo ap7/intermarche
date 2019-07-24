@@ -36,7 +36,8 @@ class Data {
                                                           postCode = "87290",
                                                           latitude = 46.13396,
                                                           longitude = 1.27541,
-                                                          townLabel = "Châteauponsac")
+                                                          townLabel = "Châteauponsac",
+                                                          typeAddress = 1)
         private val driveAnd24ECommerce = ECommerceJson(
                 services = listOf(StoreJson.ServiceJson("bou", "Boucherie", url = null),
                                   StoreJson.ServiceJson("ess24", "Station service 24/24", url = null),

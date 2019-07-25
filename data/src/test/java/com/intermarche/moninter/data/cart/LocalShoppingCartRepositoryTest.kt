@@ -15,7 +15,6 @@ import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SnapshotItem
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Empty
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
-import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
@@ -84,7 +83,7 @@ class LocalShoppingCartRepositoryTest {
     @Test
     fun should_add_comment_event_in_memory() {
         //When
-        repository.addOrUpdateComment(defaultProduct,  "test")
+        repository.addOrUpdateComment(defaultProduct, "test")
         //Then
         Mockito.verify(dao).insert(argThat {
             it.productId == defaultProduct.ean13 && it.type == COMMENT && it.comment == "test"
@@ -263,7 +262,7 @@ class LocalShoppingCartRepositoryTest {
         //Given
         //When
         val test = repository.changes.test()
-        repository.addOrUpdateComment(defaultProduct , comment = "test")
+        repository.addOrUpdateComment(defaultProduct, comment = "test")
         //Then
         test.assertValueCount(1)
     }
@@ -333,7 +332,7 @@ class LocalShoppingCartRepositoryTest {
         repository.setSnapshotAfterSync(emptyList(), Empty, isUserConnected)
 
         // Then
-        assertThat(repository.getAll()).isEmpty()
+        assertThat(repository.getAll().size).isEqualTo(1)
         test.assertValueCount(1)
         verify(dao, twice()).getAllEvents()
     }

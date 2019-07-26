@@ -1,10 +1,7 @@
 package com.intermarche.moninter.ui.favourite
 
 import android.content.Context
-import android.os.Build
-import android.text.Html
 import android.view.View
-import androidx.core.content.ContextCompat
 import androidx.databinding.BaseObservable
 import androidx.databinding.Bindable
 import androidx.databinding.ObservableArrayList
@@ -41,7 +38,6 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
-import com.intermarche.moninter.ui.cart.ShouldLogoutListener
 import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus
 import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus.USER_CONNECTED_WITHOUT_ECOMMERCE
 import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus.USER_CONNECTED_WITH_ECOMMERCE_LIST_EMPTY
@@ -57,16 +53,13 @@ import com.intermarche.moninter.ui.shared.viewmodel.TutorialViewModel
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model.EmptyCart
 import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
-import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.combineWithShoppingCart
-import com.intermarche.moninter.ui.utils.ObservableTransactionalList
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
-import com.intermarche.moninter.utils.android.toOriginFormat
 import com.intermarche.moninter.utils.android.toHtmlSpanned
+import com.intermarche.moninter.utils.android.toOriginFormat
 import com.intermarche.moninter.utils.deleteIf
-import com.intermarche.moninter.utils.show
 import io.reactivex.Observable
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
@@ -438,7 +431,6 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
     val imageUrl: String? = cellModel.product.imageUrl
     val volume: String? = cellModel.product.toVolumeLabel()
     val hasVolume: Boolean? = !cellModel.product.toVolumeLabel().isNullOrEmpty()
-    val productOrigin: String? = cellModel.productOrigin
     val conditioning: CharSequence = cellModel.product.conditioning
     val urlPicto1 = if (cellModel.pictogramsToQuickView.size > 0) cellModel.pictogramsToQuickView[0].imageUrl else ""
     val urlPicto2 = if (cellModel.pictogramsToQuickView.size > 1) cellModel.pictogramsToQuickView[1].imageUrl else ""
@@ -447,6 +439,10 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
     val textColorBlack = R.color.text_black
     val soldByVisibility = cellModel.marketPlaceSeller != null
     val deliveryVisibility = cellModel.marketPlaceDelivery != null
+    val origin = cellModel.productOrigin
+    fun getProductOrigin(context: Context): String? {
+        return cellModel.productOrigin?.toOriginFormat(context)
+    }
 
     val soldByText =
             cellModel.marketPlaceSeller?.let {

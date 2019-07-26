@@ -29,6 +29,16 @@
         app:layout_constraintTop_toTopOf="parent"
         tools:src="@android:drawable/ic_menu_gallery"/>
 
+    <Space
+        android:id="@+id/space"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="@+id/order_product_image"
+        app:layout_constraintEnd_toEndOf="@+id/order_product_image"
+        app:layout_constraintStart_toStartOf="@+id/order_product_image"
+        app:layout_constraintTop_toTopOf="@+id/order_product_image"
+        android:layout_marginBottom="@dimen/value_16dp"/>
+
     <!-- regulationPicto -->
     <ImageView
         android:id="@+id/cart_item_product_quality_picto"
@@ -54,6 +64,7 @@
         app:layout_constraintBottom_toBottomOf="@id/order_product_image"
         app:layout_constraintEnd_toEndOf="@id/order_product_image"
         app:layout_constraintStart_toStartOf="@id/order_product_image"
+        app:layout_constraintTop_toBottomOf="@id/space"
         tools:text="Origine : UNION EUROPEENNE"/>
 
     <!-- Description -->

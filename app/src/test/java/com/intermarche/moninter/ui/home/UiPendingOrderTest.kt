@@ -33,7 +33,7 @@ class UiPendingOrderTest {
         val order = data.domain.orders[0]
         val expected = UiPendingOrder(order,
                                       title = "Bonjour Jean Michel",
-                                      pickUpDateTime = "à retirer le 06/03 à 10:00",
+                                      pickUpDateTime = "À retirer le 06/03 à 10:00",
                                       accessModeImageRes = R.drawable.ic_drive,
                                       status = "Validée",
                                       statusColorRes = R.color.order_status_pending)
@@ -45,7 +45,7 @@ class UiPendingOrderTest {
         val order = data.domain.orders[0].copy(deliveryMethod = SHIPPING)
         val expected = UiPendingOrder(order,
                                       title = "Bonjour Jean Michel",
-                                      pickUpDateTime = "en livraison le 06/03 à 10:00",
+                                      pickUpDateTime = "En livraison le 06/03 à 10:00",
                                       accessModeImageRes = R.drawable.ic_shipping,
                                       status = "Validée",
                                       statusColorRes = R.color.order_status_pending)

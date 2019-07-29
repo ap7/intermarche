@@ -145,6 +145,7 @@ fun BenefitItemView.collectorImageVisibility() = this.collectorPictoUrl?.let {
 } ?: false
 
 data class UiSubstitution(val isAccepted: Boolean, val substitutableCount: Int) : MixedDelegate.Item {
+    val isAvailable = substitutableCount > 0
     override val viewType = R.id.type_shopping_cart_substitution
 }
 
@@ -160,7 +161,7 @@ fun Collection<Item>.toUiCart(locale: Locale,
                               isUserSignedIn: Boolean): UiCart {
     val hasASubstitutableItem = this.substitutables.any { it.acceptsSubstitution }
     val uiSubstitution = if (isUserSignedIn) UiSubstitution(hasASubstitutableItem,
-                                                            substitutables.count { it.acceptsSubstitution }
+                                                            substitutables.count { it.acceptsSubstitution && it.product.isAvailable }
     ) else null
     val sizeUnavailableItems = this.filter {
         !it.product.isAvailable

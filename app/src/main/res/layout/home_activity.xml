@@ -306,6 +306,7 @@
                                 android:scrollbars="none">
 
                                 <LinearLayout
+                                    android:contentDescription="@string/home_universes_content_desc"
                                     android:id="@+id/list_univers"
                                     autobind="@{productUniversesViewModel.homeUniverseItemViewModels}"
                                     android:layout_width="wrap_content"
@@ -341,6 +342,7 @@
                                 android:text="@string/shop_animation_title"/>
 
                             <androidx.recyclerview.widget.RecyclerView
+                                android:contentDescription="@string/home_animations_content_desc"
                                 autobind="@{shopAnimationsViewModel.animations}"
                                 layoutManager="@{shopAnimationsViewModel.getAvailableLayoutManager(context)}"
                                 visible="@{shopAnimationsViewModel != null}"

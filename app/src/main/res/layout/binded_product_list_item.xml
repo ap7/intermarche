@@ -49,22 +49,32 @@
             app:layout_goneMarginTop="10dp"
             tools:src="@drawable/ic_product_error"/>
 
+        <Space
+            android:id="@+id/space"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintBottom_toBottomOf="@+id/search_result_cell_image"
+            app:layout_constraintEnd_toEndOf="@+id/search_result_cell_image"
+            app:layout_constraintStart_toStartOf="@+id/search_result_cell_image"
+            app:layout_constraintTop_toTopOf="@+id/search_result_cell_image"
+            android:layout_marginBottom="@dimen/value_16dp"/>
+
 
         <!-- Product origin -->
         <TextView
             android:id="@+id/search_result_product_origin"
             style="@style/AppTheme.TextAppearence.ProductCell.ProductOrigin"
-            visible="@{model.productOrigin != null}"
+            visible="@{model.origin != null}"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:background="@color/white_eighty"
             android:ellipsize="end"
             android:maxLines="2"
             android:paddingTop="@dimen/value_4dp"
-            android:text="@{model.productOrigin}"
-            app:layout_constraintBottom_toBottomOf="@id/search_result_cell_image"
+            android:text="@{model.getProductOrigin(context)}"
             app:layout_constraintEnd_toEndOf="@id/search_result_cell_image"
             app:layout_constraintStart_toStartOf="@id/search_result_cell_image"
+            app:layout_constraintTop_toBottomOf="@+id/space"
             tools:text="Origine : UNION EUROPEENNE"/>
 
         <!-- regulationPicto -->
@@ -293,6 +303,7 @@
             android:onClick="@{model::onShoppingCartClick}"
             app:layout_constraintBottom_toTopOf="@id/search_result_cell_benefit_description"
             app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:srcCompat="@drawable/ic_cart_add"
             tools:visibility="invisible"/>
 

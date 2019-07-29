@@ -13,9 +13,7 @@ import com.intermarche.moninter.domain.cart.PreOrderStatus
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Collector
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
-import com.intermarche.moninter.domain.cart.SynchronizedItems.DetailsPaniers
 import com.intermarche.moninter.domain.cart.substitutables
-import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.ProductType
 import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.isAvailable
@@ -88,7 +86,7 @@ class UiConflictCartItem(val cartItem: Item,
                          val description: CharSequence,
                          val conditioning: String,
                          val imageUrl: String?,
-                         var quantity: Int,
+                         var quantity: String,
                          val productPrice: String,
                          val totalPrice: Spannable,
                          val totalInitialPrice: Spannable?,
@@ -218,7 +216,7 @@ fun Item.toUiConflictCartItem(type: ConflictItemType,
                                                                                                description = product.decorateLabel,
                                                                                                conditioning = product.conditioning,
                                                                                                imageUrl = product.imageUrl,
-                                                                                               quantity = quantityIncrementCount,
+                                                                                               quantity = getQuantityLabel(locale),
                                                                                                productType = product.type,
                                                                                                productPrice = product.toPricePerUnitLabel(locale),
                                                                                                totalPrice = decoratePrice(resources, locale, currency),

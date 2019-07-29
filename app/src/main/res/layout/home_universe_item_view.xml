@@ -10,8 +10,10 @@
     </data>
 
     <androidx.cardview.widget.CardView
+        android:id="@+id/common_univer_card_item"
         android:layout_width="@dimen/width_home_category"
         android:layout_height="@dimen/height_home_category"
+        android:contentDescription="@string/common_univer_card_item_content_desc"
         android:onClick="@{model::onCategoryClicked}"
         android:orientation="vertical"
         app:cardCornerRadius="@dimen/value_4dp"

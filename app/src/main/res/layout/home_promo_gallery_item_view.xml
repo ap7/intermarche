@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:bind="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools">
+    >
 
     <data>
 
@@ -10,6 +9,8 @@
     </data>
 
     <androidx.cardview.widget.CardView
+        android:contentDescription="@string/promo_univer_card_item_content_desc"
+        android:id="@+id/promo_univer_card_item"
         style="@style/promo_gallery_title_card"
         android:onClick="@{model::onPromoGalleryClicked}"
         app:cardCornerRadius="@dimen/value_4dp"

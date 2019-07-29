@@ -283,8 +283,8 @@
     <string name="home_pick_store">Sélectionner un magasin</string>
     <string name="home_pending_order_info_drive_legacy">Vous avez une commande à retirer le %s</string>
     <string name="home_pending_order_info_livraison_legacy">Vous avez une commande en livraison le %s</string>
-    <string name="home_pending_order_info_drive">à retirer le %s</string>
-    <string name="home_pending_order_info_livraison">en livraison le %s</string>
+    <string name="home_pending_order_info_drive">À retirer le %s</string>
+    <string name="home_pending_order_info_livraison">En livraison le %s</string>
     <string name="home_prospectus_empty">Il n\'y a pas de prospectus en ce moment dans votre magasin.</string>
     <string name="home_prospectus_error">Nous sommes désolés, les prospectus n\'ont pas pu être affichés.</string>
     <string name="home_prospectus_error_retry">@string/retry</string>
@@ -1054,7 +1054,7 @@
     <string name="benefit_prospectus_text_right"><![CDATA[<font color="#000000">EN<br/>PROSPECTUS</font>]]></string>
     <string name="benefit_prospectus_description">"Offre valable jusqu'au %s."</string>
     <string name="home_shop_title_legacy">Offres du moment</string>
-    <string name="home_shop_title">En ce moment</string>
+    <string name="home_shop_title">Nos offres du moment</string>
     <string name="home_shop_promotions">Toutes nos promos</string>
 
     <string name="shop_no_product">Il n\'y a pas de produits correspondant à cette opération commerciale dans ce magasin</string>

@@ -136,7 +136,7 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
                 shopImageView.go()
             }
         }
-        noEcommerceView.visibility = View.INVISIBLE
+        noEcommerceView.go()
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         observeShop()
     }
@@ -151,7 +151,7 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
 
         disposables += viewModel.isEcommerceAvailable()
                 .subscribe({
-                               if (isEcomAvailable == false && it != isEcomAvailable) {
+                               if (isEcomAvailable == false && it) {
                                    binding.isEcommerceAvailable = true
                                    isEcomAvailable = it
                                    observeShop()

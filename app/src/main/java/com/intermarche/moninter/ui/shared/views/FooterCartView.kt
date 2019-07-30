@@ -1,8 +1,8 @@
 package com.intermarche.moninter.ui.shared.views
 
-import androidx.constraintlayout.widget.Group
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.constraintlayout.widget.Group
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.go
@@ -46,5 +46,6 @@ class FooterCartView(private val view: ViewGroup,
     fun update(price: String, count: String) {
         itemCountView.text = count
         priceView.text = price
+        priceView.invalidate()
     }
 }

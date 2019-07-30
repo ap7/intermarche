@@ -27,9 +27,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
-import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.ui.cart.ShoppingCartType.EMPTY
 import com.intermarche.moninter.ui.cart.ShoppingCartType.INTERMARCHE
 import com.intermarche.moninter.ui.cart.ShoppingCartType.PARTENAIRES
 import com.intermarche.moninter.ui.cart.ShoppingCartType.TWO_PANIER
@@ -69,10 +67,10 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
     fun observeShoppingCart(): Observable<FiveUple<UiCart, List<ProductCategory>, Boolean, UiCartBenefits?, ShoppingCartAnimationsViewModel?>> {
         return Observables.combineLatest(
                 shoppingCart.observeItems().distinctUntilChanged(),
-                productCategoryRepository.observeUniverses(),
-                observeStoreEcommerceStatus(),
-                shoppingCart.lastValorisation,
-                shoppingCart.detailsPaniers) { items, universes, eCommerceStatus, preOrderStatus, detailsPaniers ->
+                productCategoryRepository.observeUniverses().distinctUntilChanged(),
+                observeStoreEcommerceStatus().distinctUntilChanged(),
+                shoppingCart.lastValorisation.distinctUntilChanged(),
+                shoppingCart.detailsPaniers.distinctUntilChanged()) { items, universes, eCommerceStatus, preOrderStatus, detailsPaniers ->
             mapToCartUi(items, universes, eCommerceStatus, preOrderStatus, detailsPaniers)
         }
     }

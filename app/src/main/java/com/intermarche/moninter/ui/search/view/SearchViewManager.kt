@@ -49,6 +49,9 @@ class SearchViewManager(rootView: View,
     private val recyclerView by rootView.bindView<RecyclerView>(R.id.search_recyclerview)
     private val emptyView by rootView.bindView<View>(R.id.search_emptyview)
     private val headerView by rootView.bindView<View>(R.id.product_list_header)
+    private val scanView by rootView.bindView<View>(R.id.scan)
+    private val scanViewDivider by rootView.bindView<View>(R.id.scan_divider)
+    private val searchLastLayout by rootView.bindView<View>(R.id.search_last_layout)
     private val progressBar by rootView.bindView<ProgressBar>(R.id.search_progressbar)
 
     var isSearchMode = true

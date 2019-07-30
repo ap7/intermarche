@@ -16,6 +16,9 @@
             name="isGlobalLoading"
             type="Boolean"/>
 
+        <variable
+            name="isEcommerceAvailable"
+            type="Boolean"/>
 
     </data>
 
@@ -91,7 +94,7 @@
             <com.google.android.material.tabs.TabLayout
                 android:id="@+id/families_tabs"
                 style="@style/AppTheme.TabLayout"
-                visible="@{emptyStateViewModel == null}"
+                visible="@{emptyStateViewModel == null &amp;&amp; isEcommerceAvailable}"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/min_touch"
                 android:layout_gravity="bottom"
@@ -125,6 +128,19 @@
             app:layout_constraintTop_toBottomOf="@id/families_app_bar"
             bind:model="@{emptyStateViewModel}"
             />
+
+
+        <!-- Not ECommerce view -->
+        <include
+            android:id="@+id/not_ecommerce_view"
+            layout="@layout/not_ecommerce_layout"
+            visible="@{!isEcommerceAvailable}"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="invisible"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/families_app_bar"/>
 
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 </layout>

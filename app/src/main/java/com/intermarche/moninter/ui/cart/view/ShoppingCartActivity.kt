@@ -63,7 +63,6 @@ import com.intermarche.moninter.utils.toast
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.CompletableObserver
 import io.reactivex.Single
-import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
 import kotlinx.android.synthetic.main.shopping_cart_activity.*
@@ -205,6 +204,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                     Timber.e(it)
                 })
         disposables += viewModel.observeShoppingCart()
+                .distinctUntilChanged()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ (shoppingCart, universes, eCommerceAvailable, benefits, animations) ->

@@ -119,7 +119,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
     }
 
     fun addOrUpdateComment(product: Product, comment: String): Item {
-        val item = shoppingCartRepository.addOrUpdateComment(product = product, comment = comment )
+        val item = shoppingCartRepository.addOrUpdateComment(product = product, comment = comment)
         syncer.notifyChange()
         return item
     }

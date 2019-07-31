@@ -460,4 +460,4 @@ class NetworkShoppingCartSyncerTest {
     }
 }
 
-private fun Product.toSnapshotItem() = SnapshotItem(productId = this.ean13, privateData = this.privateData!!, acceptSubstitution = true, quantity = 1, price = 7.43, comment = "")
+private fun Product.toSnapshotItem() = SnapshotItem(productId = this.idProduit, privateData = this.privateData!!, acceptSubstitution = true, quantity = 1, price = 7.43, comment = "")

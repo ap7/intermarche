@@ -229,7 +229,7 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
     }
 
     override fun showQuantityPicker(product: Product) {
-        QuantityPickerDialog.show(this, product, viewModel.getShoppingCartItem(product.ean13)?.quantityIncrementCount)
+        QuantityPickerDialog.show(this, product, viewModel.getShoppingCartItem(product.idProduit)?.quantityIncrementCount)
     }
 
 

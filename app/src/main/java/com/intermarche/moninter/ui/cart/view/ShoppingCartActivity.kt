@@ -63,7 +63,6 @@ import com.intermarche.moninter.utils.toast
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.CompletableObserver
 import io.reactivex.Single
-import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
 import kotlinx.android.synthetic.main.shopping_cart_activity.*
@@ -163,7 +162,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                 if (resultCode != Activity.RESULT_OK) return
                 data!!.let {
                     val newProduct = it.getParcelableExtra<Product>(ProductReplacementActivity.ARG_NEW_PRODUCT)
-                    view.scrollToProduct(newProduct.ean13)
+                    view.scrollToProduct(newProduct.idProduit)
                 }
                 displaySnackbar(messageResId = R.string.product_replace_success,
                                 duration = Snackbar.LENGTH_LONG,

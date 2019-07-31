@@ -28,7 +28,7 @@ class ProductToDatabaseEntityConverter(private val gson: Gson) {
 }
 
 private fun ProductEntity.asDomain() = Product(
-        ean13 = ean13,
+        idProduit = ean13,
         privateData = privateData,
         type = type,
         benefits = benefits.map { it.fromBenefitEntity() },
@@ -57,7 +57,7 @@ private fun ProductEntity.asDomain() = Product(
 )
 
 private fun Product.asEntity() = ProductEntity(
-        ean13 = ean13,
+        ean13 = idProduit,
         privateData = privateData,
         type = type,
         benefits = benefits.map { it.toBenefitEntity() },
@@ -187,29 +187,29 @@ private fun Type.toEntity(): BenefitTypeEntity = when (this) {
 
 
 data class ProductEntity(
-        @SerializedName("ean13") val ean13: String,
+        @SerializedName("idProduit") val ean13: String,
         @SerializedName("brand") val brand: String?,
         @SerializedName("label") val label: String,
-        @SerializedName("conditioning") val conditioning: String,
+        @SerializedName("conditioning") val conditioning: String?,
         @SerializedName("volume") val volume: Int,
         @SerializedName("initialPrice") val initialPrice: Double,
-        @SerializedName("pricePerUnit") val pricePerUnit: Double,
-        @SerializedName("priceUnitLabel") val priceUnitLabel: String,
+        @SerializedName("pricePerUnit") val pricePerUnit: Double?,
+        @SerializedName("priceUnitLabel") val priceUnitLabel: String?,
         @SerializedName("firstQuantityIncrement") val firstQuantityIncrement: Int,
         @SerializedName("quantityIncrement") val quantityIncrement: Int,
         @SerializedName("maxQuantityIncrementCount") val maxQuantityIncrementCount: Int,
         @SerializedName("stock") val stock: Int,
         @SerializedName("isSubstitutable") val isSubstitutable: Boolean = true,
-        @SerializedName("type") val type: ProductType,
+        @SerializedName("type") val type: ProductType?,
         @SerializedName("imageUrl") val imageUrl: String?,
         @SerializedName("privateData") val privateData: String?,
         @SerializedName("benefits") val benefits: List<BenefitEntity>,
         @SerializedName("isCumbersome") val isCumbersome: Boolean = false,
-        @SerializedName("shelveId") val shelveId: Int,
-        @SerializedName("familyId") val familyId: Int,
+        @SerializedName("shelveId") val shelveId: Int?,
+        @SerializedName("familyId") val familyId: Int?,
         @SerializedName("pictograms") val pictograms: List<PictogramEntity>,
-        @SerializedName("universeId") val universeId: Int,
-        @SerializedName("isAvailableInStore") val isAvailableInStore: Boolean,
+        @SerializedName("universeId") val universeId: Int?,
+        @SerializedName("isAvailableInStore") val isAvailableInStore: Boolean?,
         @SerializedName("collector") val collector: CollectorEntity?,
         @SerializedName("productOrigin") val productOrigin: String?,
         @SerializedName("marketplace")val marketPlace: ProductMarketPlace?)

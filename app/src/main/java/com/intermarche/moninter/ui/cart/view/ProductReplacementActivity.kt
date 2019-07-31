@@ -126,7 +126,10 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
                                Timber.e(it)
                                CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.viewModel.productList()")
                            })
-        viewModel.setCategory(replacedProduct.familyId)
+        replacedProduct.familyId?.let {
+            viewModel.setCategory(it)
+
+        }
     }
 
     override fun onPause() {

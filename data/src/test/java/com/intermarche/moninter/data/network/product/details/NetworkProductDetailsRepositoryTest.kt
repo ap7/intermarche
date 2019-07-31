@@ -40,7 +40,7 @@ class NetworkProductDetailsRepositoryTest {
                                                                            NUTRISCORE.toString(),
                                                                            NUTRITION.toString(),
                                                                            PRIX.toString(),
-                                                                           ORIGINE.toString()))))
+                                                                           ORIGINE.toString())), eq("")))
                 .willReturn(Single.just(detailsJson))
 
         // When
@@ -79,7 +79,7 @@ class NetworkProductDetailsRepositoryTest {
     @Test
     fun should_transfer_error_response_when_error_on_WS() {
         // Given
-        given(api.productDetails(any(), any(), any())).willReturn(Single.error(RuntimeException("Test error.")))
+        given(api.productDetails(any(), any(), any(), any())).willReturn(Single.error(RuntimeException("Test error.")))
 
         // When
         val test = repository.getProductDetails("storeId", "productId").test()

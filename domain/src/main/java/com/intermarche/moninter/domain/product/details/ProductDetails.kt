@@ -2,6 +2,7 @@ package com.intermarche.moninter.domain.product.details
 
 import android.os.Parcelable
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.ProductMarketPlace
 import kotlinx.android.parcel.Parcelize
 
 @Parcelize
@@ -84,7 +85,8 @@ enum class ProductInfoSectionIdValues {
     INFORMATION_FABRICANT,
     INFORMATIONS_INGREDIENTS,
     INFORMATIONS_LEGALES,
-    INFORAMTIONS_AVANTAGES
+    INFORAMTIONS_AVANTAGES,
+    DEGRES_ALCOOL
 }
 
 

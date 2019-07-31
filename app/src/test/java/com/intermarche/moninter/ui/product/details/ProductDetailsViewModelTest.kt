@@ -13,7 +13,6 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
-import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.account.Data.store
 import com.intermarche.moninter.ui.product.Data
@@ -31,11 +30,9 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.ArgumentMatchers
 import org.mockito.Mock
-import org.mockito.Mockito.isNull
 import org.mockito.Mockito.never
 import org.mockito.Mockito.verify
 import org.mockito.MockitoAnnotations
-import org.mockito.junit.MockitoJUnitRunner
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
@@ -166,7 +163,7 @@ class ProductDetailsViewModelTest {
     fun should_item_not_be_in_cart_when_it_is_absent() {
         // Given
         val viewModel = viewModel()
-        val newCart = shoppingCart(items = listOf(ShoppingCart.Item(product.copy(ean13 = "somethingElse"), 1, product.isSubstitutable, true, comment = "")))
+        val newCart = shoppingCart(items = listOf(ShoppingCart.Item(product.copy(idProduit = "somethingElse"), 1, product.isSubstitutable, true, comment = "")))
 
         // When
         mockCartObservable.onNext(newCart)

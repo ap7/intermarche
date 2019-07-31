@@ -55,9 +55,9 @@ class SubstitutionViewModelTest {
     @Test
     fun should_initialization_create_product_viewmodels() {
         //given
-        val product1 = product.copy(ean13 = "1", isSubstitutable = true, pricePerUnit = 2.20, imageUrl = "url1")
-        val product2 = product.copy(ean13 = "2", isSubstitutable = true, pricePerUnit = 3.66)
-        val product3 = product.copy(ean13 = "3", isSubstitutable = false, pricePerUnit = 2.48)
+        val product1 = product.copy(idProduit = "1", isSubstitutable = true, pricePerUnit = 2.20, imageUrl = "url1")
+        val product2 = product.copy(idProduit = "2", isSubstitutable = true, pricePerUnit = 3.66)
+        val product3 = product.copy(idProduit = "3", isSubstitutable = false, pricePerUnit = 2.48)
 
         val item1 = Item(product = product1,
                          quantityIncrementCount = 1,
@@ -185,8 +185,8 @@ class SubstitutionViewModelTest {
     @Test
     fun should_substitute_all_in_header_be_true_when_all_items_accepts_substitution() {
         //given
-        val product1 = product.copy(ean13 = "1", isSubstitutable = true)
-        val product2 = product.copy(ean13 = "2", isSubstitutable = true)
+        val product1 = product.copy(idProduit = "1", isSubstitutable = true)
+        val product2 = product.copy(idProduit = "2", isSubstitutable = true)
 
         val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = true, isSynced = true)
         val item2 = Item(product = product2, quantityIncrementCount = 1, acceptsSubstitution = true, isSynced = true)
@@ -209,10 +209,10 @@ class SubstitutionViewModelTest {
     @Test
     fun should_substitute_all_in_header_be_true_and_exclude_non_substitutable_products_form_calculation() {
         //given
-        val product1 = product.copy(ean13 = "1", isSubstitutable = false)
-        val product2 = product.copy(ean13 = "2", isSubstitutable = false)
-        val product3 = product.copy(ean13 = "3", isSubstitutable = false)
-        val product4 = product.copy(ean13 = "4", isSubstitutable = true)
+        val product1 = product.copy(idProduit = "1", isSubstitutable = false)
+        val product2 = product.copy(idProduit = "2", isSubstitutable = false)
+        val product3 = product.copy(idProduit = "3", isSubstitutable = false)
+        val product4 = product.copy(idProduit = "4", isSubstitutable = true)
 
         val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = false, isSynced = true)
         val item2 = Item(product = product2, quantityIncrementCount = 1, acceptsSubstitution = false, isSynced = true)
@@ -237,9 +237,9 @@ class SubstitutionViewModelTest {
     @Test
     fun should_substitute_all_in_header_be_false_when_at_least_one_item_refuses_substitution() {
         //given
-        val product1 = product.copy(ean13 = "1", isSubstitutable = true)
-        val product2 = product.copy(ean13 = "2", isSubstitutable = true)
-        val product3 = product.copy(ean13 = "3", isSubstitutable = true)
+        val product1 = product.copy(idProduit = "1", isSubstitutable = true)
+        val product2 = product.copy(idProduit = "2", isSubstitutable = true)
+        val product3 = product.copy(idProduit = "3", isSubstitutable = true)
 
         val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = true, isSynced = true)
         val item2 = Item(product = product2, quantityIncrementCount = 1, acceptsSubstitution = true, isSynced = true)
@@ -263,9 +263,9 @@ class SubstitutionViewModelTest {
     @Test
     fun should_substitute_all_in_header_be_false_when_all_items_non_substitutable() {
         //given
-        val product1 = product.copy(ean13 = "1", isSubstitutable = false)
-        val product2 = product.copy(ean13 = "2", isSubstitutable = false)
-        val product3 = product.copy(ean13 = "3", isSubstitutable = false)
+        val product1 = product.copy(idProduit = "1", isSubstitutable = false)
+        val product2 = product.copy(idProduit = "2", isSubstitutable = false)
+        val product3 = product.copy(idProduit = "3", isSubstitutable = false)
 
         val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = true, isSynced = true)
         val item2 = Item(product = product2, quantityIncrementCount = 1, acceptsSubstitution = true, isSynced = true)
@@ -288,10 +288,10 @@ class SubstitutionViewModelTest {
     @Test
     fun should_header_title_display_substitutable_products_count_and_exclude_non_substitutable_ones() {
         //given
-        val product1 = product.copy(ean13 = "1", isSubstitutable = false)
-        val product2 = product.copy(ean13 = "2", isSubstitutable = false)
-        val product3 = product.copy(ean13 = "3", isSubstitutable = false)
-        val product4 = product.copy(ean13 = "4", isSubstitutable = true)
+        val product1 = product.copy(idProduit = "1", isSubstitutable = false)
+        val product2 = product.copy(idProduit = "2", isSubstitutable = false)
+        val product3 = product.copy(idProduit = "3", isSubstitutable = false)
+        val product4 = product.copy(idProduit = "4", isSubstitutable = true)
 
         val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = false, isSynced = true)
         val item2 = Item(product = product2, quantityIncrementCount = 1, acceptsSubstitution = false, isSynced = true)
@@ -316,10 +316,10 @@ class SubstitutionViewModelTest {
     @Test
     fun should_substitutable_all_click_update_all_items_to_true() {
         //given
-        val product1 = product.copy(ean13 = "1", isSubstitutable = true)
-        val product2 = product.copy(ean13 = "2", isSubstitutable = true)
-        val product3 = product.copy(ean13 = "3", isSubstitutable = true)
-        val product4 = product.copy(ean13 = "4", isSubstitutable = true)
+        val product1 = product.copy(idProduit = "1", isSubstitutable = true)
+        val product2 = product.copy(idProduit = "2", isSubstitutable = true)
+        val product3 = product.copy(idProduit = "3", isSubstitutable = true)
+        val product4 = product.copy(idProduit = "4", isSubstitutable = true)
 
         val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = false, isSynced = true)
         val item2 = Item(product = product2, quantityIncrementCount = 1, acceptsSubstitution = false, isSynced = true)
@@ -355,10 +355,10 @@ class SubstitutionViewModelTest {
     @Test
     fun should_substitutable_all_click_update_all_items_to_false() {
         //given
-        val product1 = product.copy(ean13 = "1", isSubstitutable = true)
-        val product2 = product.copy(ean13 = "2", isSubstitutable = true)
-        val product3 = product.copy(ean13 = "3", isSubstitutable = true)
-        val product4 = product.copy(ean13 = "4", isSubstitutable = true)
+        val product1 = product.copy(idProduit = "1", isSubstitutable = true)
+        val product2 = product.copy(idProduit = "2", isSubstitutable = true)
+        val product3 = product.copy(idProduit = "3", isSubstitutable = true)
+        val product4 = product.copy(idProduit = "4", isSubstitutable = true)
 
         val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = true, isSynced = true)
         val item2 = Item(product = product2, quantityIncrementCount = 1, acceptsSubstitution = true, isSynced = true)
@@ -494,10 +494,10 @@ class SubstitutionViewModelTest {
     @Test
     fun should_updating_last_item_to_true_update_substitute_all_to_true() {
         //given
-        val product1 = product.copy(ean13 = "1", isSubstitutable = true)
-        val product2 = product.copy(ean13 = "2", isSubstitutable = true)
-        val product3 = product.copy(ean13 = "3", isSubstitutable = true)
-        val product4 = product.copy(ean13 = "4", isSubstitutable = true)
+        val product1 = product.copy(idProduit = "1", isSubstitutable = true)
+        val product2 = product.copy(idProduit = "2", isSubstitutable = true)
+        val product3 = product.copy(idProduit = "3", isSubstitutable = true)
+        val product4 = product.copy(idProduit = "4", isSubstitutable = true)
 
         val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = true, isSynced = true)
         val item2 = Item(product = product2, quantityIncrementCount = 1, acceptsSubstitution = true, isSynced = true)
@@ -529,10 +529,10 @@ class SubstitutionViewModelTest {
     @Test
     fun should_updating_an_item_to_false_from_all_accepting_state_update_substitute_all_to_false() {
         //given
-        val product1 = product.copy(ean13 = "1", isSubstitutable = true)
-        val product2 = product.copy(ean13 = "2", isSubstitutable = true)
-        val product3 = product.copy(ean13 = "3", isSubstitutable = true)
-        val product4 = product.copy(ean13 = "4", isSubstitutable = true)
+        val product1 = product.copy(idProduit = "1", isSubstitutable = true)
+        val product2 = product.copy(idProduit = "2", isSubstitutable = true)
+        val product3 = product.copy(idProduit = "3", isSubstitutable = true)
+        val product4 = product.copy(idProduit = "4", isSubstitutable = true)
 
         val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = true, isSynced = true)
         val item2 = Item(product = product2, quantityIncrementCount = 1, acceptsSubstitution = true, isSynced = true)
@@ -564,10 +564,10 @@ class SubstitutionViewModelTest {
     @Test
     fun should_saving_substitution_update_all_substitutable_states() {
         //given
-        val product1 = product.copy(ean13 = "1", isSubstitutable = true)
-        val product2 = product.copy(ean13 = "2", isSubstitutable = true)
-        val product3 = product.copy(ean13 = "3", isSubstitutable = true)
-        val product4 = product.copy(ean13 = "4", isSubstitutable = true)
+        val product1 = product.copy(idProduit = "1", isSubstitutable = true)
+        val product2 = product.copy(idProduit = "2", isSubstitutable = true)
+        val product3 = product.copy(idProduit = "3", isSubstitutable = true)
+        val product4 = product.copy(idProduit = "4", isSubstitutable = true)
 
         val item1 = Item(product = product1, quantityIncrementCount = 1, acceptsSubstitution = true, isSynced = true)
         val item2 = Item(product = product2, quantityIncrementCount = 1, acceptsSubstitution = true, isSynced = true)
@@ -587,7 +587,7 @@ class SubstitutionViewModelTest {
         (viewModel.productsViewModel[4] as SubstituableProductViewModel).onProductClick()
         (viewModel.productsViewModel[3] as SubstituableProductViewModel).onProductClick()
 
-        val expected = listOf(product1.ean13 to true, product2.ean13 to false, product3.ean13 to false, product4.ean13 to true)
+        val expected = listOf(product1.idProduit to true, product2.idProduit to false, product3.idProduit to false, product4.idProduit to true)
 
         //when
         viewModel.saveSubstitutionStatus()

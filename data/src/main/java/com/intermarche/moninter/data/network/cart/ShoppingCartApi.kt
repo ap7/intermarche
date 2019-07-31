@@ -19,6 +19,6 @@ interface ShoppingCartApi {
     fun clear(@Path("accountId") accountId: String): Completable
 }
 
-private enum class Catalogue(var value: String) {
+enum class Catalogue(var value: String) {
     MKP("MKP"), PDV("PDV")
 }

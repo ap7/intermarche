@@ -24,7 +24,7 @@ import com.intermarche.moninter.core.currency as defaultCurrency
 
 private const val NBR_PICTO_SHOWN = 3
 val Product.measureUnit: String?
-    get() = type.toMeasureUnit()
+    get() = type?.toMeasureUnit()
 
 fun Product.ProductType.toMeasureUnit(): String? = when (this) {
     Product.ProductType.PU -> null

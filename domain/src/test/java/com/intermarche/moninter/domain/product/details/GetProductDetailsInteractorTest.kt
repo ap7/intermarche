@@ -26,7 +26,7 @@ class GetProductDetailsInteractorTest {
     @Mock private lateinit var storesManager: UserStoresManager
     private lateinit var interactor: GetProductDetailsInteractor
 
-    private val product = Product(ean13 = "ean13",
+    private val product = Product(idProduit = "idProduit",
                                   brand = "Tipiak",
                                   type = PU,
                                   label = "label",
@@ -72,7 +72,7 @@ class GetProductDetailsInteractorTest {
     fun should_defer_to_repository_when_both_account_store_and_externalId_are_set() {
         // Given
         val productDetails = deepMock<ProductDetails>()
-        val myProduct = product.copy(ean13 = "myProductId")
+        val myProduct = product.copy(idProduit = "myProductId")
         given(storesManager.getStoreOrError()).willReturn(Single.just(store.copy(id = "myStoreId")))
         given(repository.getProductDetails(eq("myStoreId"), eq("myProductId")))
                 .willReturn(Single.just(Optional(productDetails)))

@@ -1,10 +1,7 @@
 package com.intermarche.moninter.ui.favourite
 
 import android.content.Context
-import android.os.Build
-import android.text.Html
 import android.view.View
-import androidx.core.content.ContextCompat
 import androidx.databinding.BaseObservable
 import androidx.databinding.Bindable
 import androidx.databinding.ObservableArrayList
@@ -41,7 +38,6 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
-import com.intermarche.moninter.ui.cart.ShouldLogoutListener
 import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus
 import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus.USER_CONNECTED_WITHOUT_ECOMMERCE
 import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus.USER_CONNECTED_WITH_ECOMMERCE_LIST_EMPTY
@@ -57,16 +53,13 @@ import com.intermarche.moninter.ui.shared.viewmodel.TutorialViewModel
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model.EmptyCart
 import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
-import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.combineWithShoppingCart
-import com.intermarche.moninter.ui.utils.ObservableTransactionalList
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.android.toOriginFormat
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.deleteIf
-import com.intermarche.moninter.utils.show
 import io.reactivex.Observable
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
@@ -177,7 +170,7 @@ class UsualProductsViewModel(
                 .subscribe({
                                it.forEach { shoppingCartItem ->
                                    val itemViewModel = productsViewModel.firstOrNull {
-                                       it is UsualProductViewModel && shoppingCartItem.product.ean13 == it.cellModel.product.ean13
+                                       it is UsualProductViewModel && shoppingCartItem.product.idProduit == it.cellModel.product.idProduit
                                    }
                                    if (itemViewModel is UsualProductViewModel) {
                                        updateCellItemQuantity(itemViewModel.cellModel.product, shoppingCartItem.quantityIncrementCount)
@@ -188,7 +181,7 @@ class UsualProductsViewModel(
                                    it is UsualProductViewModel
                                }.forEach { usualProductViewModel ->
                                    val containsInShoppingCart = shoppingCart.any {
-                                       (usualProductViewModel is UsualProductViewModel) && (it.product.ean13 == usualProductViewModel.cellModel.product.ean13)
+                                       (usualProductViewModel is UsualProductViewModel) && (it.product.idProduit == usualProductViewModel.cellModel.product.idProduit)
                                    }
                                    if (!containsInShoppingCart) {
                                        (usualProductViewModel as UsualProductViewModel).isProductInCart.set(false)
@@ -262,7 +255,7 @@ class UsualProductsViewModel(
 
     private fun updateCellItemQuantity(product: Product, newQuantity: Int) {
         val itemProductViewModel = productsViewModel.firstOrNull {
-            (it is UsualProductViewModel) && (it.cellModel.product.ean13 == product.ean13)
+            (it is UsualProductViewModel) && (it.cellModel.product.idProduit == product.idProduit)
         }
         if (itemProductViewModel is UsualProductViewModel) {
             itemProductViewModel.isProductInCart.set(newQuantity > 0)
@@ -434,12 +427,12 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
     val benefit: UiBenefit? = cellModel.benefit
     val hasBenefit: Boolean = cellModel.product.hasBenefit
     val benefitDescription: String? = cellModel.benefitDescription
-    var isBenefitDescriptionVisible = ObservableBoolean(!cellModel.benefitDescription.isNullOrBlank() && expandedViews.contains(cellModel.product.ean13))
+    var isBenefitDescriptionVisible = ObservableBoolean(!cellModel.benefitDescription.isNullOrBlank() && expandedViews.contains(cellModel.product.idProduit))
     val imageUrl: String? = cellModel.product.imageUrl
     val volume: String? = cellModel.product.toVolumeLabel()
     val hasVolume: Boolean? = !cellModel.product.toVolumeLabel().isNullOrEmpty()
     val productOrigin: String? = cellModel.productOrigin
-    val conditioning: CharSequence = cellModel.product.conditioning
+    val conditioning: CharSequence = cellModel.product.conditioning ?: ""
     val urlPicto1 = if (cellModel.pictogramsToQuickView.size > 0) cellModel.pictogramsToQuickView[0].imageUrl else ""
     val urlPicto2 = if (cellModel.pictogramsToQuickView.size > 1) cellModel.pictogramsToQuickView[1].imageUrl else ""
     val urlPicto3 = if (cellModel.pictogramsToQuickView.size > 2) cellModel.pictogramsToQuickView[2].imageUrl else ""
@@ -457,7 +450,7 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
 
     @get:Bindable
     val isExpanded: Boolean
-        get() = expandedViews.contains(cellModel.product.ean13)
+        get() = expandedViews.contains(cellModel.product.idProduit)
 
     @get:Bindable("expanded")
     val hasPictogramsShown: Boolean
@@ -480,13 +473,13 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
 
 
     fun onQuickViewClose(view: View? = null) {
-        listener?.onQuickViewClose(cellModel.product.ean13)
-        expandedViews -= cellModel.product.ean13
+        listener?.onQuickViewClose(cellModel.product.idProduit)
+        expandedViews -= cellModel.product.idProduit
         isBenefitDescriptionVisible.set(false)
         notifyPropertyChanged(BR.expanded)
     }
 
-    fun transitionName(baseName: String) = "${baseName}_${cellModel.product.ean13}"
+    fun transitionName(baseName: String) = "${baseName}_${cellModel.product.idProduit}"
 
     enum class ScreenStatus {
         USER_CONNECTED_WITHOUT_ECOMMERCE,

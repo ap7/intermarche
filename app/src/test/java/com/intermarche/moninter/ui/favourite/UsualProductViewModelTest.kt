@@ -7,7 +7,6 @@ import com.intermarche.moninter.domain.product.Product.ProductType.PVI
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
-import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.once
 import org.junit.Before
@@ -78,7 +77,7 @@ class UsualProductViewModelTest {
         //when
         viewModel = UsualProductViewModel(cellModel = productCellModel,
                                           listener = listener,
-                                          expandedViews = mutableSetOf(productCellModel.product.ean13), resources = resources)
+                                          expandedViews = mutableSetOf(productCellModel.product.idProduit), resources = resources)
         //then
         assertThat(viewModel.isBenefitDescriptionVisible.get()).isTrue()
     }
@@ -119,7 +118,7 @@ class UsualProductViewModelTest {
         //when
         viewModel = UsualProductViewModel(cellModel = productCellModel,
                                           listener = listener,
-                                          expandedViews = mutableSetOf(productCellModel.product.ean13),
+                                          expandedViews = mutableSetOf(productCellModel.product.idProduit),
                                           resources = resources)
         //then
         assertThat(viewModel.isBenefitDescriptionVisible.get()).isFalse()
@@ -133,7 +132,7 @@ class UsualProductViewModelTest {
         //when
         viewModel = UsualProductViewModel(cellModel = productCellModel,
                                           listener = listener,
-                                          expandedViews = mutableSetOf(productCellModel.product.ean13),
+                                          expandedViews = mutableSetOf(productCellModel.product.idProduit),
                                           resources = resources)
         //then
         assertThat(viewModel.isBenefitDescriptionVisible.get()).isFalse()
@@ -147,7 +146,7 @@ class UsualProductViewModelTest {
         //when
         viewModel = UsualProductViewModel(cellModel = productCellModel,
                                           listener = listener,
-                                          expandedViews = mutableSetOf(productCellModel.product.ean13),
+                                          expandedViews = mutableSetOf(productCellModel.product.idProduit),
                                           resources = resources)
         //then
         assertThat(viewModel.isBenefitDescriptionVisible.get()).isFalse()
@@ -160,7 +159,7 @@ class UsualProductViewModelTest {
         //when
         viewModel = UsualProductViewModel(cellModel = productCellModel,
                                           listener = listener,
-                                          expandedViews = mutableSetOf(productCellModel.product.ean13),
+                                          expandedViews = mutableSetOf(productCellModel.product.idProduit),
                                           resources = resources)
         //then
         assertThat(viewModel.hasVolume).isTrue()
@@ -173,7 +172,7 @@ class UsualProductViewModelTest {
         //when
         viewModel = UsualProductViewModel(cellModel = productCellModel,
                                           listener = listener,
-                                          expandedViews = mutableSetOf(productCellModel.product.ean13),
+                                          expandedViews = mutableSetOf(productCellModel.product.idProduit),
                                           resources = resources)
         //then
         assertThat(viewModel.hasVolume).isFalse()
@@ -217,7 +216,7 @@ class UsualProductViewModelTest {
 
         viewModel = UsualProductViewModel(cellModel = productCellModelWithQuality,
                                           listener = listener,
-                                          expandedViews = mutableSetOf(productWithPictoQuality.ean13),
+                                          expandedViews = mutableSetOf(productWithPictoQuality.idProduit),
                                           resources = resources)
 
         //when
@@ -245,7 +244,7 @@ class UsualProductViewModelTest {
 
         viewModel = UsualProductViewModel(cellModel = productCellModelWithQuality,
                                           listener = listener,
-                                          expandedViews = mutableSetOf(productWithPictoQuality.ean13),
+                                          expandedViews = mutableSetOf(productWithPictoQuality.idProduit),
                                           resources = resources)
 
         //when
@@ -273,7 +272,7 @@ class UsualProductViewModelTest {
 
         viewModel = UsualProductViewModel(cellModel = productCellModelWithQuality,
                                           listener = listener,
-                                          expandedViews = mutableSetOf(productWithPictoQuality.ean13),
+                                          expandedViews = mutableSetOf(productWithPictoQuality.idProduit),
                                           resources = resources)
 
         //when
@@ -300,7 +299,7 @@ class UsualProductViewModelTest {
 
         viewModel = UsualProductViewModel(cellModel = productCellModelWithQuality,
                                           listener = listener,
-                                          expandedViews = mutableSetOf(productWithPictoQuality.ean13),
+                                          expandedViews = mutableSetOf(productWithPictoQuality.idProduit),
                                           resources = resources)
 
         //when

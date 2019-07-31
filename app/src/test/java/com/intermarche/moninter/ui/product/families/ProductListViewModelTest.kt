@@ -29,7 +29,6 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.ArgumentMatchers
-import org.mockito.Mockito.isNull
 import org.mockito.Mockito.verify
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
@@ -186,8 +185,8 @@ class ProductListViewModelTest {
     fun should_add_pages_when_invoking_next_page() {
         // Given
         val product1 = product
-        val product2 = product.copy(ean13 = "anotherOne")
-        val product3 = product.copy(ean13 = "yetAnotherOne")
+        val product2 = product.copy(idProduit = "anotherOne")
+        val product3 = product.copy(idProduit = "yetAnotherOne")
         given(repository.searchProduct(any(), argThat { it.pageIndex == 1 }, any())).willReturn(Single.just(ProductList(21, 1, 3, listOf(product1), emptyList())))
         given(repository.searchProduct(any(), argThat { it.pageIndex == 2 }, any())).willReturn(Single.just(ProductList(21, 2, 3, listOf(product2), emptyList())))
         given(repository.searchProduct(any(), argThat { it.pageIndex == 3 }, any())).willReturn(Single.just(ProductList(21, 3, 3, listOf(product3), emptyList())))
@@ -213,8 +212,8 @@ class ProductListViewModelTest {
     fun should_reinitialize_pages_when_filters_change() {
         // Given
         val product1 = product
-        val product2 = product.copy(ean13 = "anotherOne")
-        val filteredProduct1 = product.copy(ean13 = "filteredOne")
+        val product2 = product.copy(idProduit = "anotherOne")
+        val filteredProduct1 = product.copy(idProduit = "filteredOne")
 
         given(repository.searchProduct(any(), argThat { it.pageIndex == 1 && it.filters.isEmpty() }, any())).willReturn(Single.just(ProductList(21, 1, 2, listOf(product1), emptyList())))
         given(repository.searchProduct(any(), argThat { it.pageIndex == 2 && it.filters.isEmpty() }, any())).willReturn(Single.just(ProductList(21, 2, 2, listOf(product2), emptyList())))
@@ -241,8 +240,8 @@ class ProductListViewModelTest {
     fun should_retrieve_existing_list_when_resubscribe_after_filter() {
         // Given
         val product1 = product
-        val product2 = product.copy(ean13 = "anotherOne")
-        val filteredProduct1 = product.copy(ean13 = "filteredOne")
+        val product2 = product.copy(idProduit = "anotherOne")
+        val filteredProduct1 = product.copy(idProduit = "filteredOne")
 
         given(repository.searchProduct(any(), argThat { it.pageIndex == 1 && it.filters.isEmpty() }, any())).willReturn(Single.just(ProductList(21, 1, 2, listOf(product1), emptyList())))
         given(repository.searchProduct(any(), argThat { it.pageIndex == 2 && it.filters.isEmpty() }, any())).willReturn(Single.just(ProductList(21, 2, 2, listOf(product2), emptyList())))
@@ -273,7 +272,7 @@ class ProductListViewModelTest {
     fun should_retrieve_existing_list_when_resubscribe_after_paging() {
         // Given
         val product1 = product
-        val product2 = product.copy(ean13 = "anotherOne")
+        val product2 = product.copy(idProduit = "anotherOne")
 
         given(repository.searchProduct(any(), argThat { it.pageIndex == 1 && it.filters.isEmpty() }, any())).willReturn(Single.just(ProductList(21, 1, 2, listOf(product1), emptyList())))
         given(repository.searchProduct(any(), argThat { it.pageIndex == 2 && it.filters.isEmpty() }, any())).willReturn(Single.just(ProductList(21, 2, 2, listOf(product2), emptyList())))
@@ -302,7 +301,7 @@ class ProductListViewModelTest {
     fun should_not_increment_page_when_error_occurred() {
         // Given
         val product1 = product
-        val product2 = product.copy(ean13 = "anotherOne")
+        val product2 = product.copy(idProduit = "anotherOne")
 
         given(repository.searchProduct(any(), argThat { it.pageIndex == 1 && it.filters.isEmpty() }, any()))
                 .willReturn(Single.just(ProductList(21, 1, 2, listOf(product1), emptyList())))

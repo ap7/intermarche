@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.product.details
 
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.ProductMarketPlace
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.utils.Optional
 import io.reactivex.Single
@@ -13,7 +14,8 @@ class GetProductDetailsInteractor(private val productDetailsRepository: ProductD
                 .flatMap { store ->
                     productDetailsRepository.getProductDetails(
                             storeId = store.id,
-                            productId = product.ean13
+                            productId = product.idProduit,
+                            isMarketPlace = product.marketPlace != null
                     )
                 }.map {
                     it.get()

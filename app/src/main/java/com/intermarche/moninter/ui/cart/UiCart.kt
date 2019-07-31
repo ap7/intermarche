@@ -13,9 +13,7 @@ import com.intermarche.moninter.domain.cart.PreOrderStatus
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Collector
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
-import com.intermarche.moninter.domain.cart.SynchronizedItems.DetailsPaniers
 import com.intermarche.moninter.domain.cart.substitutables
-import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.ProductType
 import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.isAvailable
@@ -44,7 +42,7 @@ data class UiCart(val price: String,
 data class UiCartItem(val cartItem: Item,
                       val id: String,
                       val description: CharSequence,
-                      val conditioning: String,
+                      val conditioning: String?,
                       val imageUrl: String?,
                       val quantity: String,
                       val productPrice: String,
@@ -86,7 +84,7 @@ data class BenefitItemView(val benefitType: BenefitType = CARD_BENEFIT,
 class UiConflictCartItem(val cartItem: Item,
                          val id: String,
                          val description: CharSequence,
-                         val conditioning: String,
+                         val conditioning: String?,
                          val imageUrl: String?,
                          var quantity: Int,
                          val productPrice: String,
@@ -96,7 +94,7 @@ class UiConflictCartItem(val cartItem: Item,
                          val productOrigin: String?,
                          val benefit: UiBenefit?,
                          val importantPicto: ImportantPictoViewModel?,
-                         val productType: ProductType,
+                         val productType: ProductType?,
                          val isAvailable: Boolean, typeConflict: ConflictItemType, isHeaderView: Boolean) : UiConflictCartHeaderItem(typeConflict, isHeaderView) {
     override val viewType = R.id.type_shopping_cart_item
 }
@@ -184,7 +182,7 @@ fun Item.toUiCartItem(locale: Locale,
                       currency: Currency,
                       resources: AndroidResources,
                       isAvailable: Boolean = product.isAvailable) = UiCartItem(cartItem = this,
-                                                                               id = product.ean13,
+                                                                               id = product.idProduit,
                                                                                description = product.decorateLabel,
                                                                                conditioning = product.conditioning,
                                                                                imageUrl = product.imageUrl,
@@ -214,7 +212,7 @@ fun Item.toUiConflictCartItem(type: ConflictItemType,
                               currency: Currency,
                               resources: AndroidResources,
                               isAvailable: Boolean = product.isAvailable) = UiConflictCartItem(cartItem = this,
-                                                                                               id = product.ean13,
+                                                                                               id = product.idProduit,
                                                                                                description = product.decorateLabel,
                                                                                                conditioning = product.conditioning,
                                                                                                imageUrl = product.imageUrl,

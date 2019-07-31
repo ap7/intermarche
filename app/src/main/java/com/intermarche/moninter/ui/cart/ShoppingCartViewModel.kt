@@ -27,9 +27,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
-import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.ui.cart.ShoppingCartType.EMPTY
 import com.intermarche.moninter.ui.cart.ShoppingCartType.INTERMARCHE
 import com.intermarche.moninter.ui.cart.ShoppingCartType.PARTENAIRES
 import com.intermarche.moninter.ui.cart.ShoppingCartType.TWO_PANIER
@@ -151,7 +149,7 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
         val checkoutConflicts = CheckoutConflicts(invalidAdvantagesProducts = ArrayList(), noStockProducts = ArrayList(), unavailableProducts = shoppingCart.getItems().filter {
             !it.product.isAvailable
         }.map {
-            it.product.ean13
+            it.product.idProduit
         }.toJavaArrayList()
         )
         var amount = 0.0

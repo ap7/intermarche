@@ -16,7 +16,7 @@ class Data {
 
     class Domain {
 
-        val product = Product(ean13 = "3571492480009",
+        val product = Product(idProduit = "3571492480009",
                               brand = "labeyrie",
                               label = "Saumon fumé BIO",
                               conditioning = "La barquette de 4 tranches ",
@@ -73,12 +73,12 @@ class Data {
                 productBrandImage = "brandImageUrl"
         )
 
-        val itemsWithCumbersome = listOf(ShoppingCart.Item(product = product.copy(ean13 = "1", isCumbersome = false), quantityIncrementCount = 3, acceptsSubstitution = product.isSubstitutable, isSynced = true),
-                                         ShoppingCart.Item(product = product.copy(ean13 = "2", isCumbersome = true), quantityIncrementCount = 2, acceptsSubstitution = product.isSubstitutable, isSynced = true),
-                                         ShoppingCart.Item(product = product.copy(ean13 = "3", isCumbersome = false), quantityIncrementCount = 4, acceptsSubstitution = product.isSubstitutable, isSynced = true))
-        val itemsWithoutCumbersome = listOf(ShoppingCart.Item(product = product.copy(ean13 = "1", isCumbersome = false), quantityIncrementCount = 3, acceptsSubstitution = product.isSubstitutable, isSynced = true),
-                                            ShoppingCart.Item(product = product.copy(ean13 = "2", isCumbersome = false), quantityIncrementCount = 2, acceptsSubstitution = product.isSubstitutable, isSynced = true),
-                                            ShoppingCart.Item(product = product.copy(ean13 = "3", isCumbersome = false), quantityIncrementCount = 4, acceptsSubstitution = product.isSubstitutable, isSynced = true))
+        val itemsWithCumbersome = listOf(ShoppingCart.Item(product = product.copy(idProduit = "1", isCumbersome = false), quantityIncrementCount = 3, acceptsSubstitution = product.isSubstitutable, isSynced = true),
+                                         ShoppingCart.Item(product = product.copy(idProduit = "2", isCumbersome = true), quantityIncrementCount = 2, acceptsSubstitution = product.isSubstitutable, isSynced = true),
+                                         ShoppingCart.Item(product = product.copy(idProduit = "3", isCumbersome = false), quantityIncrementCount = 4, acceptsSubstitution = product.isSubstitutable, isSynced = true))
+        val itemsWithoutCumbersome = listOf(ShoppingCart.Item(product = product.copy(idProduit = "1", isCumbersome = false), quantityIncrementCount = 3, acceptsSubstitution = product.isSubstitutable, isSynced = true),
+                                            ShoppingCart.Item(product = product.copy(idProduit = "2", isCumbersome = false), quantityIncrementCount = 2, acceptsSubstitution = product.isSubstitutable, isSynced = true),
+                                            ShoppingCart.Item(product = product.copy(idProduit = "3", isCumbersome = false), quantityIncrementCount = 4, acceptsSubstitution = product.isSubstitutable, isSynced = true))
     }
 
 }

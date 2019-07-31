@@ -46,6 +46,5 @@ class FooterCartView(private val view: ViewGroup,
     fun update(price: String, count: String) {
         itemCountView.text = count
         priceView.text = price
-        priceView.invalidate()
     }
 }

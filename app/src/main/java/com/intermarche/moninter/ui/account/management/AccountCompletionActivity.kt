@@ -45,7 +45,7 @@ class AccountCompletionActivity : BaseActivity(R.layout.full_form_activity) {
         val dialog = showAlertDialog {
             setTitle(R.string.account_empty_address_button)
             setMessage(R.string.account_empty_address_msg_dialog)
-            setPositiveButton(R.string.continuer) { dialog, _ ->
+            setPositiveButton(R.string.common_continue) { dialog, _ ->
                 dialog.dismiss()
             }
             setNegativeButton(R.string.quitter) { dialog, _ ->

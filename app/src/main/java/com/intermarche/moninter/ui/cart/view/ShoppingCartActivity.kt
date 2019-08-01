@@ -451,12 +451,9 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
             disposables += viewModel.observeAccount()
                     .subscribe({ account ->
-                                   if (account.isMinimal)
-                                   {
-                                       startAccountCompletionFlow()//showAccountCompletionDialog()
-                                   }
-                                   else
-                                   {
+                                   if (account.isMinimal) {
+                                       startAccountCompletionFlow()
+                                   } else {
                                        validateCart()
                                    }
                                }, {

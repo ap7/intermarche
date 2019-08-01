@@ -204,7 +204,6 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                     Timber.e(it)
                 })
         disposables += viewModel.observeShoppingCart()
-                .distinctUntilChanged()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ (shoppingCart, universes, eCommerceAvailable, benefits, animations) ->

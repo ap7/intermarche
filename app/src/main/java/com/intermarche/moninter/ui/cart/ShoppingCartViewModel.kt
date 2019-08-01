@@ -67,10 +67,10 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
     fun observeShoppingCart(): Observable<FiveUple<UiCart, List<ProductCategory>, Boolean, UiCartBenefits?, ShoppingCartAnimationsViewModel?>> {
         return Observables.combineLatest(
                 shoppingCart.observeItems().distinctUntilChanged(),
-                productCategoryRepository.observeUniverses().distinctUntilChanged(),
-                observeStoreEcommerceStatus().distinctUntilChanged(),
-                shoppingCart.lastValorisation.distinctUntilChanged(),
-                shoppingCart.detailsPaniers.distinctUntilChanged()) { items, universes, eCommerceStatus, preOrderStatus, detailsPaniers ->
+                productCategoryRepository.observeUniverses(),
+                observeStoreEcommerceStatus(),
+                shoppingCart.lastValorisation,
+                shoppingCart.detailsPaniers) { items, universes, eCommerceStatus, preOrderStatus, detailsPaniers ->
             mapToCartUi(items, universes, eCommerceStatus, preOrderStatus, detailsPaniers)
         }
     }

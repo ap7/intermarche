@@ -8,7 +8,6 @@ import com.intermarche.moninter.data.network.product.details.NetworkProductDetai
 import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.ORIGINE
 import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.PRIX
 import com.intermarche.moninter.data.network.product.search.ProductSearchApi
-import com.intermarche.moninter.domain.product.ProductMarketPlace
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.details.ProductDetailsRepository
 import com.intermarche.moninter.utils.Optional
@@ -23,7 +22,7 @@ class NetworkProductDetailsRepository(private val productSearchApi: ProductSearc
                                                                           NUTRITION.toString(),
                                                                           PRIX.toString(),
                                                                           ORIGINE.toString()),
-                                               if (isMarketPlace) Catalogue.MKP.value else "").map { Optional(it.toDomain()) }
+                                               if (isMarketPlace) Catalogue.MKP.value else null).map { Optional(it.toDomain()) }
     }
 
     enum class ProductDetailsApiExtensions {

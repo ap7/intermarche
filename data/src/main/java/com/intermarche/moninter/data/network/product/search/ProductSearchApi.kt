@@ -40,7 +40,7 @@ interface ProductSearchApi {
     fun productDetails(@Path("storeId") storeId: String,
                        @Path("productId") productId: String,
                        @Query("extensions") extension: List<String>,
-                       @Query("catalog") catalog: String): Single<ProductDetailsJson>
+                       @Query("catalog") catalog: String?): Single<ProductDetailsJson>
 
     @GET("produits/v2/pdvs/{pdvId}/produits/suggestions")
     fun autocomplete(@Path("pdvId") storeId: String,

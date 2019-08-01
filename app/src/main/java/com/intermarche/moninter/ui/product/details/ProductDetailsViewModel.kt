@@ -53,11 +53,11 @@ import com.intermarche.moninter.ui.shared.views.product.chooseImportantPictoAsVi
 import com.intermarche.moninter.ui.shared.views.product.toDescription
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.PriceFormatter
-import com.intermarche.moninter.utils.formatPrice
-import com.intermarche.moninter.utils.isNullOrEmpty
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.android.toSpannable
 import com.intermarche.moninter.utils.android.withStrikethrough
+import com.intermarche.moninter.utils.formatPrice
+import com.intermarche.moninter.utils.isNullOrEmpty
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
 import java.util.Locale
@@ -159,9 +159,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     private fun getStateSpanned(): Spanned {
         return stateLabel?.let {
             resources.getString(R.string.marketplace_state, it).toHtmlSpanned()
-        } ?: kotlin.run {
-            "".toHtmlSpanned()
-        }
+        } ?: "".toHtmlSpanned()
 
     }
 

@@ -5,6 +5,7 @@ import android.os.Bundle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
@@ -31,13 +32,28 @@ class AccountCompletionActivity : BaseActivity(R.layout.full_form_activity) {
 
     override fun onBackPressed() {
         tagManager.sendAccountCompletionAborted()
-        super.onBackPressed()
+        showAccountCompletionDialog()
     }
 
     override fun onSupportNavigateUp(): Boolean {
         tagManager.sendAccountCompletionAborted()
         finish()
         return true
+    }
+
+    private fun showAccountCompletionDialog() {
+        var dialog = showAlertDialog {
+            setTitle(R.string.account_empty_address_button)
+            setMessage(R.string.account_empty_address_msg_dialog)
+            setPositiveButton(R.string.continuer) { dialog, _ ->
+                dialog.dismiss()
+            }
+            setNegativeButton(R.string.quitter) { dialog, _ ->
+                dialog.dismiss()
+                finish()
+            }
+            setCancelable(false)
+        }
     }
 
 }

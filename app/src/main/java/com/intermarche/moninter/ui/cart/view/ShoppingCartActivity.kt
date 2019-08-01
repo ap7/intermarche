@@ -451,7 +451,14 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
             disposables += viewModel.observeAccount()
                     .subscribe({ account ->
-                                   if (account.isMinimal) showAccountCompletionDialog() else validateCart()
+                                   if (account.isMinimal)
+                                   {
+                                       startAccountCompletionFlow()//showAccountCompletionDialog()
+                                   }
+                                   else
+                                   {
+                                       validateCart()
+                                   }
                                }, {
                                    Timber.e(it)
                                    CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeAccount()")

@@ -42,7 +42,7 @@ class AccountCompletionActivity : BaseActivity(R.layout.full_form_activity) {
     }
 
     private fun showAccountCompletionDialog() {
-        var dialog = showAlertDialog {
+        val dialog = showAlertDialog {
             setTitle(R.string.account_empty_address_button)
             setMessage(R.string.account_empty_address_msg_dialog)
             setPositiveButton(R.string.continuer) { dialog, _ ->

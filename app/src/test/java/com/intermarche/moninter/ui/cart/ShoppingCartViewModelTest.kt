@@ -33,6 +33,7 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.NoDeliveryOptionsException
 import com.intermarche.moninter.ui.product.Data
+import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.check
@@ -412,7 +413,7 @@ class ShoppingCartViewModelTest {
         // When
         viewModel.observeShoppingCart().test()
                 // Then
-                .assertValue { (uiCart, universes, acceptsSubstitution, benefits, detailsPaniers) ->
+                .assertValue { (uiCart, universes, _, benefits, detailsPaniers) ->
                     uiCart.uiSubstitution == null
                 }
     }

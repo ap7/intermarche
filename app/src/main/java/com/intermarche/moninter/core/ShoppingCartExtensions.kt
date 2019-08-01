@@ -22,8 +22,9 @@ internal fun quantityLabel(product: Product, quantityIncrementCount: Int, locale
 fun Product.formatQuantity(quantity: Int, locale: Locale = Locale.getDefault()): String = formatQuantity(quantity, type, locale)
 
 fun formatQuantity(quantity: Int,
-                   type: Product.ProductType,
+                   type: Product.ProductType?,
                    locale: Locale = Locale.getDefault()): String = when (type) {
     PVI -> QuantityFormatter.format(locale, quantity, 1000, type.toMeasureUnit())
-    PPV, PUV, PUP, PU -> quantity.toString()
+    PPV, PUV, PUP, PU, null -> quantity.toString()
+
 }

@@ -32,12 +32,12 @@ import timber.log.Timber
 import java.util.Locale
 
 fun List<Product>.combineWithShoppingCart(shoppingCart: ShoppingCart, locale: Locale, resources: AndroidResources): Observable<List<ProductCellLayout.Model>> {
-    val shoppingCartObservable = shoppingCart.observeItems().map { items -> items.associateBy { it.product.ean13 } }
+    val shoppingCartObservable = shoppingCart.observeItems().map { items -> items.associateBy { it.product.idProduit } }
             .doOnNext { Timber.i("New ShoppingCart ") }
     return Observables.combineLatest(shoppingCartObservable, Observable.just(this))
             .flatMap { (shoppingCart, products) ->
                 val models = products.map {
-                    it.toCellModel(shoppingCart[it.ean13], locale = locale, resources = resources)
+                    it.toCellModel(shoppingCart[it.idProduit], locale = locale, resources = resources)
                 }
                 Observable.just(models)
             }
@@ -80,13 +80,13 @@ fun Product.toCellModel(item: ShoppingCart.Item? = null, locale: Locale, resourc
                                    description = decorateLabel,
                                    price = decoratePrice(resources, locale),
                                    priceOrigin = if (hasUnitDiscount) decoratePriceBeforeDiscount(locale, currency, 1) else null,
-                                   pricePerUnit = toPricePerUnitLabel(locale),
+                                   pricePerUnit = if (pricePerUnit != null) toPricePerUnitLabel(locale) else "",
                                    benefit = benefit?.toUiBenefit(resources, locale, currency),
                                    benefitDescription = benefit?.toDescription(locale, resources),
                                    pictogramsToQuickView = pictosToQuickView(),
                                    importantPictoViewModel = chooseImportantPictoAsViewModel(),
                                    productOrigin = productOrigin,
-                                   marketPlaceSeller = marketPlace?.vendeur?.name,
+                                   marketPlaceSeller = marketPlace?.seller?.name,
                                    marketPlaceDelivery = marketPlace?.delivery?.label)
 }
 

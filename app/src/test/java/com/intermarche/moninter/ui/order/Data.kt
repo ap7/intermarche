@@ -34,7 +34,7 @@ class Data {
                 clientInstructions = "inst",
                 productId = "id",
                 imageUrl = "http://www.imageHere.com/",
-                product = Product(ean13 = "3571492480009",
+                product = Product(idProduit = "3571492480009",
                                   brand = "labeyrie",
                                   label = "Saumon fumé BIO",
                                   conditioning = "La barquette de 4 tranches ",

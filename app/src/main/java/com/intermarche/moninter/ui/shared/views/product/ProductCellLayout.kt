@@ -3,8 +3,6 @@ package com.intermarche.moninter.ui.shared.views.product
 import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
-import android.os.Build
-import android.text.Html
 import android.util.AttributeSet
 import android.view.View
 import android.widget.Button
@@ -13,14 +11,8 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.constraintlayout.widget.ConstraintLayout
-import androidx.constraintlayout.widget.ConstraintSet
-import androidx.constraintlayout.widget.Group
-import androidx.transition.TransitionManager
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.dimen
-import com.intermarche.moninter.R.string
 import com.intermarche.moninter.core.toVolumeLabel
-import com.intermarche.moninter.domain.product.Delivery
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MARKET_PLACE
@@ -234,7 +226,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
         }
     }
 
-    private fun transitionName(model: Model, resId: Int) = "${this.resources.getString(resId)}_${model.product.ean13}"
+    private fun transitionName(model: Model, resId: Int) = "${this.resources.getString(resId)}_${model.product.idProduit}"
 
 
     private fun setProductAvailable(model: Model, isAvailable: Boolean) {

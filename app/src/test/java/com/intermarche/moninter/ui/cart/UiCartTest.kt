@@ -30,9 +30,9 @@ class UiCartTest {
     @Test
     fun should_have_substitution_header_when_accepts_substitution_and_user_signed() {
         //given
-        val product1 = productData.product.copy(ean13 = "1", isSubstitutable = true, pricePerUnit = 2.20)
-        val product2 = productData.product.copy(ean13 = "2", isSubstitutable = true, pricePerUnit = 3.66)
-        val product3 = productData.product.copy(ean13 = "3", isSubstitutable = false, pricePerUnit = 2.48)
+        val product1 = productData.product.copy(idProduit = "1", isSubstitutable = true, pricePerUnit = 2.20)
+        val product2 = productData.product.copy(idProduit = "2", isSubstitutable = true, pricePerUnit = 3.66)
+        val product3 = productData.product.copy(idProduit = "3", isSubstitutable = false, pricePerUnit = 2.48)
 
         val item1 = Item(product = product1,
                          quantityIncrementCount = 1,
@@ -75,9 +75,9 @@ class UiCartTest {
     @Test
     fun should_have_substitution_header_when_refuses_substitution_and_user_signed() {
         //given
-        val product1 = productData.product.copy(ean13 = "1", isSubstitutable = true, pricePerUnit = 2.20)
-        val product2 = productData.product.copy(ean13 = "2", isSubstitutable = true, pricePerUnit = 3.66)
-        val product3 = productData.product.copy(ean13 = "3", isSubstitutable = false, pricePerUnit = 2.48)
+        val product1 = productData.product.copy(idProduit = "1", isSubstitutable = true, pricePerUnit = 2.20)
+        val product2 = productData.product.copy(idProduit = "2", isSubstitutable = true, pricePerUnit = 3.66)
+        val product3 = productData.product.copy(idProduit = "3", isSubstitutable = false, pricePerUnit = 2.48)
 
         val item1 = Item(product = product1,
                          quantityIncrementCount = 1,

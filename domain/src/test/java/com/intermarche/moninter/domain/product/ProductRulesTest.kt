@@ -106,7 +106,7 @@ class ProductRulesTest {
     fun should_compute_correct_price_when_product_has_percentage_advantage() {
         // Given
         val product = Product(
-                ean13 = "3220035220007",
+                idProduit = "3220035220007",
                 type = PUP,
                 privateData = "{\"nfProductId\":28703}",
                 firstQuantityIncrement = 1,

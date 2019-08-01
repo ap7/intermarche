@@ -52,7 +52,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.ArgumentMatchers
 import org.mockito.Mock
-import org.mockito.Mockito.isNull
 import org.mockito.Mockito.verify
 import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
@@ -178,7 +177,7 @@ class ShoppingCartViewModelTest {
     @Test
     fun should_update_shopping_cart() {
         //given
-        val product = Data().domain.product.copy(ean13 = "newProductId", initialPrice = 5.0, type = Product.ProductType.PU)
+        val product = Data().domain.product.copy(idProduit = "newProductId", initialPrice = 5.0, type = Product.ProductType.PU)
         shoppingCart.setupWith(product)
 
         //when
@@ -354,9 +353,9 @@ class ShoppingCartViewModelTest {
         given(universeRepository.observeUniverses())
                 .willReturn(BehaviorSubject.createDefault<List<ProductCategory>>(listOf()))
 
-        val product1 = productData.product.copy(ean13 = "product1")
-        val product2 = productData.product.copy(ean13 = "product2")
-        val product3 = productData.product.copy(ean13 = "product3")
+        val product1 = productData.product.copy(idProduit = "product1")
+        val product2 = productData.product.copy(idProduit = "product2")
+        val product3 = productData.product.copy(idProduit = "product3")
 
         val uiCart1 = uiCartItem.copy(id = "product1", cartItem = Item(product1,
                                                                        1,
@@ -402,9 +401,9 @@ class ShoppingCartViewModelTest {
                 .willReturn(BehaviorSubject.createDefault<List<ProductCategory>>(listOf()))
         given(userSession.isSignedIn()).willReturn(false)
 
-        val product1 = productData.product.copy(ean13 = "product1", isSubstitutable = true)
-        val product2 = productData.product.copy(ean13 = "product2", isSubstitutable = true)
-        val product3 = productData.product.copy(ean13 = "product3", isSubstitutable = true)
+        val product1 = productData.product.copy(idProduit = "product1", isSubstitutable = true)
+        val product2 = productData.product.copy(idProduit = "product2", isSubstitutable = true)
+        val product3 = productData.product.copy(idProduit = "product3", isSubstitutable = true)
 
         shoppingCart.setupWith(product1, product2, product3)
         given(shoppingCart.lastValorisation).willReturn(BehaviorSubject.createDefault(empty()))
@@ -428,9 +427,9 @@ class ShoppingCartViewModelTest {
                 .willReturn(BehaviorSubject.createDefault<List<ProductCategory>>(listOf()))
         given(userSession.isSignedIn()).willReturn(true)
 
-        val product1 = productData.product.copy(ean13 = "product1", isSubstitutable = true)
-        val product2 = productData.product.copy(ean13 = "product2", isSubstitutable = true)
-        val product3 = productData.product.copy(ean13 = "product3", isSubstitutable = true)
+        val product1 = productData.product.copy(idProduit = "product1", isSubstitutable = true)
+        val product2 = productData.product.copy(idProduit = "product2", isSubstitutable = true)
+        val product3 = productData.product.copy(idProduit = "product3", isSubstitutable = true)
 
         shoppingCart.setupWith(product1, product2, product3)
         given(shoppingCart.lastValorisation).willReturn(BehaviorSubject.createDefault(empty()))
@@ -454,9 +453,9 @@ class ShoppingCartViewModelTest {
                 .willReturn(BehaviorSubject.createDefault<List<ProductCategory>>(listOf()))
         given(userSession.isSignedIn()).willReturn(true)
 
-        val product1 = productData.product.copy(ean13 = "product1", isSubstitutable = true)
-        val product2 = productData.product.copy(ean13 = "product2", isSubstitutable = false)
-        val product3 = productData.product.copy(ean13 = "product3", isSubstitutable = false)
+        val product1 = productData.product.copy(idProduit = "product1", isSubstitutable = true)
+        val product2 = productData.product.copy(idProduit = "product2", isSubstitutable = false)
+        val product3 = productData.product.copy(idProduit = "product3", isSubstitutable = false)
 
         shoppingCart.setupWith(product1, product2, product3)
         given(shoppingCart.lastValorisation).willReturn(BehaviorSubject.createDefault(empty()))
@@ -489,9 +488,9 @@ class ShoppingCartViewModelTest {
         given(userSession.isSignedIn()).willReturn(true)
 
 
-        val product1 = productData.product.copy(ean13 = "product1", isSubstitutable = false)
-        val product2 = productData.product.copy(ean13 = "product2", isSubstitutable = false)
-        val product3 = productData.product.copy(ean13 = "product3", isSubstitutable = false)
+        val product1 = productData.product.copy(idProduit = "product1", isSubstitutable = false)
+        val product2 = productData.product.copy(idProduit = "product2", isSubstitutable = false)
+        val product3 = productData.product.copy(idProduit = "product3", isSubstitutable = false)
 
         shoppingCart.setupWith(product1, product2, product3)
         given(shoppingCart.lastValorisation).willReturn(BehaviorSubject.createDefault(empty()))
@@ -516,7 +515,7 @@ class ShoppingCartViewModelTest {
     @Test
     fun should_update_comment() {
         //Given
-        val product = Data().domain.product.copy(ean13 = "newProductId", initialPrice = 5.0, type = Product.ProductType.PU)
+        val product = Data().domain.product.copy(idProduit = "newProductId", initialPrice = 5.0, type = Product.ProductType.PU)
         shoppingCart.setupWith(product)
         //When
         viewModel.addOrUpdateComment(product, "test")

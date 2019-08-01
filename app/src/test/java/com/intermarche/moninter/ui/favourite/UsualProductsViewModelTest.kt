@@ -38,7 +38,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.ArgumentMatchers
 import org.mockito.BDDMockito.given
-import org.mockito.BDDMockito.isNull
 import org.mockito.BDDMockito.verify
 import org.mockito.BDDMockito.verifyZeroInteractions
 import org.mockito.Mock
@@ -238,7 +237,7 @@ class UsualProductsViewModelTest {
     @Test
     fun should_update_shopping_cart() {
         //given
-        val product = product.copy(ean13 = "newProductId", initialPrice = 5.0, type = PU)
+        val product = product.copy(idProduit = "newProductId", initialPrice = 5.0, type = PU)
         //when
         viewModel.updateItemQuantity(product, 2)
 
@@ -249,7 +248,7 @@ class UsualProductsViewModelTest {
     @Test
     fun should_get_shopping_cart_item() {
         //given
-        val product = product.copy(ean13 = "newProductId", initialPrice = 5.0, type = PU)
+        val product = product.copy(idProduit = "newProductId", initialPrice = 5.0, type = PU)
         val expectedItem = ShoppingCart.Item(product, 2, product.isSubstitutable, true)
         given(shoppingCart[eq("newProductId")]).willReturn(expectedItem)
 

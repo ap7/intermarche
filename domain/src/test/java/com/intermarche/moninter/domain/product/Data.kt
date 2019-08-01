@@ -20,7 +20,7 @@ class Data {
     val notQualityPictogram = Product.Pictogram(11377, 26, "Capacité", "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png", 1, "")
 
 
-    val puProduct = Product(ean13 = "3571492480009",
+    val puProduct = Product(idProduit = "3571492480009",
                             brand = "labeyrie",
                             label = "Saumon fumé BIO",
                             conditioning = "La barquette de 4 tranches ",
@@ -45,7 +45,7 @@ class Data {
                             isAvailableInStore = true,
                             collector = null)
 
-    val pviProduct = Product(ean13 = "3571492480010",
+    val pviProduct = Product(idProduit = "3571492480010",
                              brand = null,
                              label = "Pomme tentation",
                              conditioning = "La portion à la demande à partir de 500g",

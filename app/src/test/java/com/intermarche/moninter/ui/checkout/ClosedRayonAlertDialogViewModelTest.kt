@@ -9,7 +9,6 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.utils.mock
-import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -33,7 +32,7 @@ class ClosedRayonAlertDialogViewModelTest {
         context = RuntimeEnvironment.application
 
         androidResources = AndroidResources(context)
-        val product = Product(ean13 = "3571492480009",
+        val product = Product(idProduit = "3571492480009",
                               brand = "labeyrie",
                               label = "Saumon fumé BIO",
                               conditioning = "La barquette de 4 tranches ",
@@ -61,9 +60,9 @@ class ClosedRayonAlertDialogViewModelTest {
         rayonsLabelsOne = listOf<String>("pain")
         rayonsLabelTwo = listOf<String>("pain", "poisson")
         rayonsLabelThree = listOf<String>("pain", "poisson", "viande")
-        oneItemList = listOf<ShoppingCart.Item>(Item(product = product.copy(ean13 = "1", isCumbersome = false), quantityIncrementCount = 3, acceptsSubstitution = product.isSubstitutable, isSynced = true))
-        twoItemList = listOf(ShoppingCart.Item(product = product.copy(ean13 = "1", isCumbersome = false), quantityIncrementCount = 3, acceptsSubstitution = product.isSubstitutable, isSynced = true),
-                             ShoppingCart.Item(product = product.copy(ean13 = "2", isCumbersome = true), quantityIncrementCount = 2, acceptsSubstitution = product.isSubstitutable, isSynced = true))
+        oneItemList = listOf<ShoppingCart.Item>(Item(product = product.copy(idProduit = "1", isCumbersome = false), quantityIncrementCount = 3, acceptsSubstitution = product.isSubstitutable, isSynced = true))
+        twoItemList = listOf(ShoppingCart.Item(product = product.copy(idProduit = "1", isCumbersome = false), quantityIncrementCount = 3, acceptsSubstitution = product.isSubstitutable, isSynced = true),
+                             ShoppingCart.Item(product = product.copy(idProduit = "2", isCumbersome = true), quantityIncrementCount = 2, acceptsSubstitution = product.isSubstitutable, isSynced = true))
     }
 
     @Test

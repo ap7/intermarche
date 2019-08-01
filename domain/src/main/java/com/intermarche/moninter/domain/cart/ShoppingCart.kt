@@ -47,7 +47,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
             // Complex case : combine server global price with individual items in basket
             val snapshotPrice = snapshot.price
             val additionalPrice = allItems.sumByDouble { item ->
-                val snapshotItem = snapshotItemsPerEans?.get(item.product.ean13)
+                val snapshotItem = snapshotItemsPerEans?.get(item.product.idProduit)
                 when {
                     snapshotItem == null || snapshotItem.quantity == 0 -> item.price
                     snapshotItem.quantity == item.quantityIncrementCount -> 0.0
@@ -119,13 +119,13 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
     }
 
     fun addOrUpdateComment(product: Product, comment: String): Item {
-        val item = shoppingCartRepository.addOrUpdateComment(product = product, comment = comment )
+        val item = shoppingCartRepository.addOrUpdateComment(product = product, comment = comment)
         syncer.notifyChange()
         return item
     }
 
     fun delete(product: Product, withSync: Boolean = true) {
-        shoppingCartRepository.delete(product.ean13)
+        shoppingCartRepository.delete(product.idProduit)
         if (withSync)
             syncCart()
 
@@ -193,7 +193,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
     }
 
     fun retryStepOne(itemsToDelet: List<ShoppingCart.Item> = emptyList()): Single<DeliveryMethods> {
-        val products = itemsToDelet.map { it.product }.distinctBy { it.ean13 }
+        val products = itemsToDelet.map { it.product }.distinctBy { it.idProduit }
         if (products.size == getItems().size) {
             return shoppingCartRepository.deleteListOfProductsToCart(products)
                     .toSingleDefault(true)
@@ -236,7 +236,7 @@ private fun Collection<Item>.keepRelevant(includeNoStock: Boolean): List<Item> =
  * Tells if the collection of items contains all items in the snapshot (provided as argument)
  */
 private fun Collection<Item>.containsSnapshot(snapshotQuantitiesPerEans: Map<String, Int>): Boolean {
-    val itemsInBasket = this.associate { it.product.ean13 to it.quantityIncrementCount }
+    val itemsInBasket = this.associate { it.product.idProduit to it.quantityIncrementCount }
     return snapshotQuantitiesPerEans.all { (key, value) ->
         itemsInBasket[key]?.let { it >= value } ?: false
     }
@@ -252,7 +252,7 @@ fun Item.isEqualTo(other: Item): Boolean {
 
 //FIXME
 fun Product.isEqualTo(other: Product): Boolean {
-    if (ean13 != other.ean13) return false
+    if (idProduit != other.idProduit) return false
     return true
 }
 

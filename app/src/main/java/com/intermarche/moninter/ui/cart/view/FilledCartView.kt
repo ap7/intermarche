@@ -125,7 +125,7 @@ class FilledCartView(private val view: RecyclerView,
     }
 
     fun scrollToProduct(ean13: String) {
-        val indexOfProduct = cartAdapter.getItems().indexOfFirst { it is UiCartItem && it.cartItem.product.ean13 == ean13 }
+        val indexOfProduct = cartAdapter.getItems().indexOfFirst { it is UiCartItem && it.cartItem.product.idProduit == ean13 }
         if (indexOfProduct > -1) {
             deferredScrollTo = null
             view.smoothScrollToPosition(indexOfProduct)

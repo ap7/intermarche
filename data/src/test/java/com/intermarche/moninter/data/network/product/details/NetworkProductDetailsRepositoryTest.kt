@@ -2,7 +2,6 @@ package com.intermarche.moninter.data.network.product.details
 
 import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.CATEGORISATION
 import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.INFORMATIONS
-import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.MARKETPLACE
 import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.NUTRISCORE
 import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.NUTRITION
 import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.ORIGINE
@@ -38,11 +37,10 @@ class NetworkProductDetailsRepositoryTest {
         val detailsJson = Data.productDetailsJson
         given(api.productDetails(eq("storeId"), eq("productId"), eq(listOf(CATEGORISATION.toString(),
                                                                            INFORMATIONS.toString(),
-                                                                           MARKETPLACE.toString(),
                                                                            NUTRISCORE.toString(),
                                                                            NUTRITION.toString(),
                                                                            PRIX.toString(),
-                                                                           ORIGINE.toString()))))
+                                                                           ORIGINE.toString())), eq("")))
                 .willReturn(Single.just(detailsJson))
 
         // When
@@ -81,7 +79,7 @@ class NetworkProductDetailsRepositoryTest {
     @Test
     fun should_transfer_error_response_when_error_on_WS() {
         // Given
-        given(api.productDetails(any(), any(), any())).willReturn(Single.error(RuntimeException("Test error.")))
+        given(api.productDetails(any(), any(), any(), any())).willReturn(Single.error(RuntimeException("Test error.")))
 
         // When
         val test = repository.getProductDetails("storeId", "productId").test()

@@ -19,7 +19,6 @@ import io.reactivex.subjects.PublishSubject
 import org.junit.Before
 import org.junit.Test
 import org.mockito.ArgumentMatchers
-import org.mockito.Mockito.isNull
 import org.mockito.Mockito.verify
 import java.util.Locale
 import com.intermarche.moninter.ui.product.Data as productData
@@ -69,7 +68,7 @@ class ProductFamiliesViewModelTest {
     fun should_get_shopping_cart_item() {
         // Given
         val product = productData.domain.product
-        given(shoppingCart[eq(product.ean13)]).willReturn(Item(product, 2, true, true))
+        given(shoppingCart[eq(product.idProduit)]).willReturn(Item(product, 2, true, true))
 
         // When
         val cartItem = viewModel.getShoppingCartItem("3571492480009")

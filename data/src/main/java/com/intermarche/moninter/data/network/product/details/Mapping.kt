@@ -6,6 +6,7 @@ import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.details.ProductInfo
 import com.intermarche.moninter.domain.product.details.ProductInfoSection
 import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.ALLERGENES
+import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.DEGRES_ALCOOL
 import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.INFORAMTIONS_AVANTAGES
 import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.INFORMATIONS_INGREDIENTS
 import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.INFORMATIONS_LEGALES
@@ -42,7 +43,7 @@ fun ProductDetailsJson.toDomain() =
                         packaging = categories?.usefulInfo?.packaging
                 ),
                 nutritionFacts = categories?.nutritionFacts?.toDomain()
-                )
+        )
 
 private fun ProductNutritionFactsJson.toDomain() = NutritionFacts(
         energyKCal = energyKCal?.toInt(),
@@ -56,6 +57,7 @@ private fun ProductNutritionFactsJson.toDomain() = NutritionFacts(
         energyKJ = energyKJ?.toInt(),
         carbohydrates = carbohydrates
 )
+
 private fun ProductNutriscoreJson?.toDomain() = ProductNutriscore(id = this?.id,
                                                                   label = this?.label,
                                                                   details = this?.details?.toDomain())
@@ -95,15 +97,16 @@ fun ProductInfoSectionsJson.toDomain() = ProductInfoSection(id = id.toIdType(),
 
 fun ProductNutritionSectionsJson.toDomain() = ProductNutritionSection(type = type,
                                                                       label = label,
-                                                                      groups = groups?.values?.map {
-                                                                          it.map { element ->
+                                                                      groups = groups?.map {
+                                                                          it.groupValues.map { element ->
                                                                               element.toDomain()
                                                                           }
                                                                       })
 
 
 fun ProductNutritionSectionsValuesJson.toDomain() = ProductNutritionSectionValue(label = label,
-                                                                                 value = value?.checkVal())
+                                                                                 value = value?.checkVal() ?: "")
+
 private fun String.toAllergens(): List<String> = split(";")
 
 
@@ -116,9 +119,10 @@ private fun String.checkVal(): String {
 private fun String.toIdType() = when (this) {
     "informations_pratiques" -> INFORMATIONS_PRATIQUES
     "allergenes" -> ALLERGENES
-    "informations_fabricant" -> INFORMATION_FABRICANT
+    "informations_fabricant", "informations" -> INFORMATION_FABRICANT
     "informations_ingredients" -> INFORMATIONS_INGREDIENTS
     "informations_legales" -> INFORMATIONS_LEGALES
     "informations_avantages" -> INFORAMTIONS_AVANTAGES
+    "degre_alcool"->DEGRES_ALCOOL
     else -> throw IllegalArgumentException("Product type code not known $this")
 }

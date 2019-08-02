@@ -776,9 +776,9 @@
     <string name="welcome_action_go_ime">Me connecter</string>
     <string name="welcome_signin_cta">Me connecter</string>
     <string name="welcome_signin_title">Déjà enregistré\u00a0?</string>
-    <string name="welcome_start_shopping_cta">Entrer dans un magasin</string>
-    <string name="welcome_start_shopping_description">Pour voir les prospectus, débuter vos courses ou créer un compte, commencez par choisir un magasin.</string>
-    <string name="welcome_start_shopping_title">Commencer mes courses</string>
+    <string name="welcome_start_shopping_cta">Choisir mon magasin</string>
+    <string name="welcome_start_shopping_description">Pour débuter vos courses, voir les prospectus ou créer votre compte, commencez par choisir un magasin.</string>
+    <string name="welcome_start_shopping_title">Bienvenue à bord</string>
     <string name="welcome_title">Bienvenue</string>
 
 
@@ -901,7 +901,7 @@
 
     <!-- Account -->
     <string name="account_login_title">Déjà enregistré\u00a0?</string>
-    <string name="account_login_description">Connectez-vous à votre compte et accédez à l’ensemble des fonctionnalités de votre application !</string>
+    <string name="account_login_description">Connectez-vous à votre compte pour accéder à l’ensemble des fonctionnalités de votre application !</string>
     <string name="account_login_connect">Me connecter</string>
 
     <string name="account_register_title">Nouveau client\u00a0?</string>

@@ -36,7 +36,7 @@ class SignUpViewModel(private val accountService: AccountService,
 
     init {
         form.onCountryChanged = onChangeCountry
-      }
+    }
 
     private val compositeDisposable = CompositeDisposable()
 
@@ -109,6 +109,7 @@ class SignUpViewModel(private val accountService: AccountService,
                 email = form.optinEmail ?: false
                 shareDetails = form.optinShareDetails ?: false
                 phone = if (form.phone?.isMobilePhone(form.country) == true) null else false
+                groupement = form.optinGroupement ?: false
             }
         }
         return accountService.createAccount(account).onErrorResumeNext(this::handleError)

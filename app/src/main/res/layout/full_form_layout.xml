@@ -263,15 +263,14 @@
                 android:layout_height="wrap_content"
                 android:text="@string/full_form_optin_body"/>
 
-            <!-- Mail -->
+            <!-- Email -->
             <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
-                android:id="@+id/full_form_optin_mail"
+                android:id="@+id/full_form_optin_email"
                 style="@style/AppTheme.BooleanRadioGroup"
-                value="@={model.form.optinMail}"
+                value="@={model.form.optinEmail}"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:label="@string/full_form_optin_mail"/>
-
+                app:label="@string/full_form_optin_email"/>
 
             <!-- SMS -->
             <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
@@ -283,21 +282,30 @@
                 android:layout_height="wrap_content"
                 app:label="@string/full_form_optin_sms"/>
 
-
-            <!-- (separator) -->
-            <View
-                style="@style/separatorHorizontal"
-                android:layout_marginBottom="@dimen/value_8dp"
-                android:layout_marginTop="@dimen/value_8dp"/>
-
-            <!-- Email -->
+            <!-- Mail -->
             <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
-                android:id="@+id/full_form_optin_email"
+                android:id="@+id/full_form_optin_mail"
                 style="@style/AppTheme.BooleanRadioGroup"
-                value="@={model.form.optinEmail}"
+                value="@={model.form.optinMail}"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:label="@string/full_form_optin_email"/>
+                app:label="@string/full_form_optin_mail"/>
+
+            <!-- Groupement -->
+            <TextView
+                android:id="@+id/full_form_optin_groupement_text"
+                style="@style/AppTheme.TextAppearance"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/value_32dp"
+                android:text="@string/full_form_optin_groupement"/>
+
+            <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
+                android:id="@+id/full_form_optin_groupement"
+                style="@style/AppTheme.BooleanRadioGroup"
+                value="@={model.form.optinGroupement}"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
 
             <!-- Partners -->
             <TextView
@@ -305,7 +313,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/value_32dp"
-                android:text="@string/full_form_optin_share_details"/>
+                android:text="@string/full_form_optin_partenaire"/>
 
             <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
                 android:id="@+id/full_form_optin_share_details"

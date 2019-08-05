@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.product.search
 
+import android.app.Activity
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.data.network.product.toProduct
@@ -10,11 +11,13 @@ import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.utils.Optional
+import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
 
 
 class NetworkProductSearchRepository(private val productSearchApi: ProductSearchApi, private val cacheSearch: Cache<ProductsSearchResponseJson>, private val cacheUsualProducts: Cache<Array<ProductJson>>) : ProductSearchRepository {
+
     override fun searchProduct(storeId: String, query: Query, withCache: Boolean): Single<ProductList> {
         val keyBuilder = StringBuilder("")
         query.text?.let {
@@ -84,6 +87,12 @@ class NetworkProductSearchRepository(private val productSearchApi: ProductSearch
             }
         }
     }
+
+
+    override fun deleteUsualProducts(accountId: String, products: List<String>): Completable {
+          return productSearchApi.deleteUsualProducts(accountId, products)
+    }
+
 
     override fun autocomplete(storeId: String, keyword: String): Single<List<String>> {
         return productSearchApi.autocomplete(storeId, keyword).map { it.suggestions }

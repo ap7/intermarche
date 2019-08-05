@@ -31,6 +31,7 @@ import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
+import com.intermarche.moninter.utils.SnackbarType
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
@@ -122,6 +123,11 @@ class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FA
      * ViewModel Listeners
      * *********************************************/
     val listener = object : UsualProductsViewModel.UsualProductsListener {
+        override fun onDeleteProductsError() {
+            displaySnackbar(R.string.ws_error_delete_usual_product,
+                            R.string.retry, Snackbar.LENGTH_INDEFINITE, SnackbarType.ERROR) { viewModel.headerListViewModel.get()?.onRemoveClicked()}
+        }
+
         override fun sendScreenStatus(status: ScreenStatus) {
             when (status) {
 

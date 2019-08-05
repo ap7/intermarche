@@ -6,8 +6,10 @@ import com.intermarche.moninter.data.network.product.shops.ShopGaleriesJson
 import com.intermarche.moninter.data.network.product.shops.ShopGalleryJson
 import com.intermarche.moninter.data.network.product.shops.ShopJson
 import com.intermarche.moninter.data.network.product.shops.ShopsLightJson
+import io.reactivex.Completable
 import io.reactivex.Single
 import retrofit2.http.Body
+import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.Path
@@ -18,6 +20,11 @@ interface ProductSearchApi {
     @POST("produits/v2/pdvs/{storeId}/products/byKeywordAndCategory")
     fun search(@Path("storeId") storeId: String,
                @Body body: ProductSearchRequestJson): Single<ProductsSearchResponseJson>
+
+
+    @DELETE("/produits/v2/consommateurs/{accountId}/produits-favoris?")
+    fun deleteUsualProducts(@Path("accountId") accountId: String,
+                            @Query ("eans") eans: List<String>): Completable
 
     @GET("produits/v2/consommateurs/{accountId}/produits-favoris")
     fun usualProducts(@Path("accountId") accountId: String): Single<List<ProductJson>>

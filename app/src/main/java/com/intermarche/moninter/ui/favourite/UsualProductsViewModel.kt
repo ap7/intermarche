@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.favourite
 
+import android.app.Activity
 import android.content.Context
 import android.view.View
 import androidx.databinding.BaseObservable
@@ -11,6 +12,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.OnLifecycleEvent
 import androidx.recyclerview.widget.DividerItemDecoration
+import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.quantityLabel
@@ -43,6 +45,9 @@ import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus.
 import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus.USER_CONNECTED_WITH_ECOMMERCE_LIST_EMPTY
 import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus.USER_CONNECTED_WITH_ECOMMERCE_LIST_NOT_EMPTY
 import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus.USER_NOT_CONNECTED
+import com.intermarche.moninter.ui.favourite.UsualProductsViewModel.UsualProductsHeaderListener
+import com.intermarche.moninter.ui.favourite.UsualProductsViewModel.UsualProductsListener
+import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerViewModel
 import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
@@ -57,6 +62,7 @@ import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.combineWithShoppingCart
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import com.intermarche.moninter.utils.SnackbarType
 import com.intermarche.moninter.utils.android.toOriginFormat
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.deleteIf
@@ -97,6 +103,14 @@ class UsualProductsViewModel(
         fun onStoreStatus(storeStatus: StoreStatus)
         fun onSearch()
         fun sendScreenStatus(status: ScreenStatus)
+        fun onDeleteProductsError()
+    }
+
+
+    interface UsualProductsHeaderListener {
+        fun onEditClicked()
+        fun onCancelEditClicked()
+        fun onRemoveClicked()
     }
 
     //================================================
@@ -105,6 +119,7 @@ class UsualProductsViewModel(
 
     val productsViewModel = ObservableArrayList<AutobindedViewModel>()
     val emptyStateViewModel = ObservableField<EmptyStateViewModel>()
+    val headerListViewModel = ObservableField<UsualProductHeaderViewModel>()
     val itemDecoration = listOf(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
     val isLoading = ObservableBoolean(false)
     val isSearchAvailable = ObservableBoolean(true)
@@ -117,6 +132,41 @@ class UsualProductsViewModel(
 
     private val usualProductsDisposable = CompositeDisposable()
 
+    var nbrProducts = 0
+
+
+    var headerListener = object : UsualProductsHeaderListener{
+            override fun onEditClicked() {
+                productsViewModel.forEach {
+                    if(it is UsualProductViewModel )
+                    {
+                        it.isEditMode.set(true)
+                    }
+                }
+            }
+
+            override fun onCancelEditClicked() {
+                productsViewModel.forEach {
+                    if(it is UsualProductViewModel )
+                    {
+                        it.isEditMode.set(false)
+                        it.isEnabled.set(false)
+                    }
+                }
+            }
+
+            override fun onRemoveClicked() {
+                var products  = arrayListOf<String>()
+                productsViewModel.forEach {
+                    if(it is UsualProductViewModel && it.isEnabled.get())
+                    {
+                        System.out.println("Products  : " + it.description + "  && id : " + it.cellModel.product.idProduit)
+                        products.add(it.cellModel.product.idProduit)
+                    }
+                }
+                removeUsualProductsByID(products)
+            }
+    }
 
     @OnLifecycleEvent(Lifecycle.Event.ON_CREATE)
     fun initContent() {
@@ -194,7 +244,7 @@ class UsualProductsViewModel(
     }
 
     private fun fetchUsualProducts(noCache: Boolean = false): Observable<List<ProductCellLayout.Model>> {
-        return storesManager
+        var lstProduct = storesManager
                 .getStoreSafe()
                 .subscribeOn(ItmSchedulers.io())
                 .flatMap {
@@ -208,6 +258,9 @@ class UsualProductsViewModel(
                 .doFinally { isLoading.set(false) }
                 .toObservable()
                 .switchMap { it.combineWithShoppingCart(shoppingCart = shoppingCart, resources = resources, locale = locale) }
+
+
+        return lstProduct
     }
 
     fun observeUsualProducts(noCache: Boolean = false) {
@@ -243,15 +296,38 @@ class UsualProductsViewModel(
     private fun updateContent(pair: Pair<List<ProductCellLayout.Model>, List<ProductCategory>>) {
         if (pair.first.isEmpty()) {
             displayEmptyState()
+            headerListViewModel.set(null)
         } else {
             emptyStateViewModel.set(null)
             productsViewModel.clear()
+            nbrProducts = pair.first.size
+            headerListViewModel.set(UsualProductHeaderViewModel(nbrProducts, true, headerListener))
             productsViewModel.addAll(computeItemList(pair.first, pair.second))
             listener?.sendScreenStatus(USER_CONNECTED_WITH_ECOMMERCE_LIST_NOT_EMPTY)
         }
         usualProductsDisposable.clear()
 
     }
+
+    private fun removeUsualProductsByID(products : List<String>)
+    {
+        usualProductsDisposable.clear()
+        usualProductsDisposable += usualProductsRepository.deleteUsualProducts(accountId = userProfile.getAuthProfile()!!.accountId, products = products)
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .doOnSubscribe {isLoading.set(true)}
+                .doFinally { isLoading.set(false) }
+                .subscribe({
+//                               onRefresh()
+                               listener?.onDeleteProductsError()
+                           }, {
+
+                    listener?.onDeleteProductsError()
+
+                })
+    }
+
+
 
     private fun updateCellItemQuantity(product: Product, newQuantity: Int) {
         val itemProductViewModel = productsViewModel.firstOrNull {
@@ -404,10 +480,63 @@ class UsualProductsViewModel(
 
 }
 
+
+class UsualProductsViewModelFactory(private val resources: AndroidResources,
+                                    private val context: Context,
+                                    private val userProfile: UserProfile,
+                                    private val userSession: UserSession,
+                                    private val shoppingCart: ShoppingCart,
+                                    private val storesManager: UserStoresManager,
+                                    private val productLocalPreferences: ProductLocalPreferences,
+                                    private val productCategoryRepository: ProductCategoryRepository,
+                                    private val usualProductsRepository: ProductSearchRepository) {
+    fun supply() = UsualProductsViewModel(context = context,
+                                          resources = resources,
+                                          userProfile = userProfile,
+                                          userSession = userSession,
+                                          shoppingCart = shoppingCart,
+                                          productCategoryRepository = productCategoryRepository,
+                                          usualProductsRepository = usualProductsRepository,
+                                          productLocalPreferences = productLocalPreferences,
+                                          storesManager = storesManager)
+}
+
+class UsualProductHeaderViewModel(val nbrProducts: Int,
+                                  val showHeader : Boolean,
+                                  var listener :UsualProductsHeaderListener,
+                                  override val layout: Int = R.layout.usual_product_list_header,
+                                  override val variable: Int = BR.model) : AutobindedViewModel, BaseObservable()  {
+
+    var labelNbrProducts: ObservableString = ObservableString("$nbrProducts Produits")
+    var isEditMode: ObservableBoolean = ObservableBoolean(false)
+    var shouldShowHeader: ObservableBoolean = ObservableBoolean(showHeader)
+
+
+
+    fun onEditClicked() {
+       isEditMode.set(true)
+        listener.onEditClicked()
+    }
+
+    fun onCancelEditClicked() {
+        isEditMode.set(false)
+        listener.onCancelEditClicked()
+    }
+
+    fun onRemoveClicked() {
+        listener.onRemoveClicked()
+    }
+
+}
+
+
+
 class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
                             val resources: AndroidResources,
                             val listener: UsualProductsViewModel.UsualProductsListener?,
                             val expandedViews: MutableSet<String>,
+                            var isEditable : Boolean = false,
+                            var shouldRemove : Boolean = false,
                             override val layout: Int = R.layout.binded_product_list_item,
                             override val variable: Int = BR.model) : AutobindedViewModel, BaseObservable() {
 
@@ -441,10 +570,22 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
     val soldByVisibility = cellModel.marketPlaceSeller != null
     val deliveryVisibility = cellModel.marketPlaceDelivery != null
 
+
     val soldByText =
             cellModel.marketPlaceSeller?.let {
                 resources.getString(R.string.solde_by, cellModel.marketPlaceSeller).toHtmlSpanned()
             } ?: ""
+
+
+
+    var isEnabled = ObservableBoolean(false)
+
+    var isEditMode = ObservableBoolean(isEditable)
+
+    fun onCheckedChanged(checked: Boolean) {
+        isEnabled.set(checked)
+    }
+
 
     fun getOrigin(context: Context): String = cellModel.productOrigin?.toOriginFormat(context) ?: ""
 
@@ -489,22 +630,4 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
     }
 }
 
-class UsualProductsViewModelFactory(private val resources: AndroidResources,
-                                    private val context: Context,
-                                    private val userProfile: UserProfile,
-                                    private val userSession: UserSession,
-                                    private val shoppingCart: ShoppingCart,
-                                    private val storesManager: UserStoresManager,
-                                    private val productLocalPreferences: ProductLocalPreferences,
-                                    private val productCategoryRepository: ProductCategoryRepository,
-                                    private val usualProductsRepository: ProductSearchRepository) {
-    fun supply() = UsualProductsViewModel(context = context,
-                                          resources = resources,
-                                          userProfile = userProfile,
-                                          userSession = userSession,
-                                          shoppingCart = shoppingCart,
-                                          productCategoryRepository = productCategoryRepository,
-                                          usualProductsRepository = usualProductsRepository,
-                                          productLocalPreferences = productLocalPreferences,
-                                          storesManager = storesManager)
-}
+

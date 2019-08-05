@@ -22,7 +22,7 @@ interface ProductSearchApi {
                @Body body: ProductSearchRequestJson): Single<ProductsSearchResponseJson>
 
 
-    @DELETE("/produits/v2/consommateurs/{accountId}/produits-favoris?")
+    @DELETE("/produits/v2/consommateurs/{accountId}/produits-favoris")
     fun deleteUsualProducts(@Path("accountId") accountId: String,
                             @Query ("eans") eans: List<String>): Completable
 

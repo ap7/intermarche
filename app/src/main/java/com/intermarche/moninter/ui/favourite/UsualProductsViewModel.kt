@@ -160,7 +160,6 @@ class UsualProductsViewModel(
                 productsViewModel.forEach {
                     if(it is UsualProductViewModel && it.isEnabled.get())
                     {
-                        System.out.println("Products  : " + it.description + "  && id : " + it.cellModel.product.idProduit)
                         products.add(it.cellModel.product.idProduit)
                     }
                 }
@@ -318,8 +317,7 @@ class UsualProductsViewModel(
                 .doOnSubscribe {isLoading.set(true)}
                 .doFinally { isLoading.set(false) }
                 .subscribe({
-//                               onRefresh()
-                               listener?.onDeleteProductsError()
+                               onRefresh()
                            }, {
 
                     listener?.onDeleteProductsError()

@@ -125,7 +125,7 @@ class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FA
     val listener = object : UsualProductsViewModel.UsualProductsListener {
         override fun onDeleteProductsError() {
             displaySnackbar(R.string.ws_error_delete_usual_product,
-                            R.string.retry, Snackbar.LENGTH_INDEFINITE, SnackbarType.ERROR) { viewModel.headerListViewModel.get()?.onRemoveClicked()}
+                            R.string.retry, Snackbar.LENGTH_LONG, SnackbarType.ERROR) { viewModel.headerListViewModel.get()?.onRemoveClicked()}
         }
 
         override fun sendScreenStatus(status: ScreenStatus) {

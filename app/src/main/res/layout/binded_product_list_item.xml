@@ -341,16 +341,6 @@
 
         </RelativeLayout>
 
-        <!--&lt;!&ndash; fake view &ndash;&gt;-->
-        <!--<View-->
-        <!--android:id="@+id/fakeView"-->
-        <!--android:layout_width="44dp"-->
-        <!--android:layout_height="40dp"-->
-        <!--app:layout_constraintBottom_toTopOf="@id/search_result_cell_benefit_description"-->
-        <!--app:layout_constraintEnd_toStartOf="@+id/search_result_cell_cart_button"-->
-        <!--android:visibility="gone"-->
-        <!--&gt;</View>-->
-
         <!-- UNAVAILABLE -->
 
         <TextView

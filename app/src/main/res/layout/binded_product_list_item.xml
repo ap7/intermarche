@@ -83,6 +83,7 @@
         <!-- regulationPicto -->
         <ImageView
             android:id="@+id/cart_item_product_quality_picto"
+            gray="@{!model.isAvailable}"
             style="@style/productCellQualityPictoStyle"
             imageUrl="@{model.regulationPictoUrl}"
             visible="@{model.regulationPictoVisibility}"
@@ -299,7 +300,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             app:layout_constraintBottom_toTopOf="@id/search_result_cell_benefit_description"
-            app:layout_constraintEnd_toEndOf="parent">
+            app:layout_constraintEnd_toEndOf="parent"
+            tools:visibility="gone">
 
             <!-- Shopping Cart Button -->
             <ImageButton
@@ -349,13 +351,12 @@
             visible="@{model.cellModel.product.stock == 0}"
             whenNotVisible='@{"gone"}'
             android:layout_width="0dp"
-            android:layout_height="0dp"
+            android:layout_height="40dp"
             android:visibility="gone"
-            app:layout_constraintBottom_toBottomOf="@+id/search_result_cell_quantity"
+            app:layout_constraintBottom_toBottomOf="@+id/quantityContainer"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="@+id/search_result_cell_description"
-            app:layout_constraintTop_toTopOf="@+id/search_result_cell_quantity"
-            tools:visibility="gone"/>
+            tools:visibility="visible"/>
 
 
         <!-- PROMO DESCRIPTION -->

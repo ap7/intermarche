@@ -3,8 +3,6 @@
 
     <data>
 
-        <import type="android.view.View"/>
-
         <variable
             name="model"
             type="com.intermarche.moninter.ui.favourite.UsualProductHeaderViewModel"/>
@@ -12,9 +10,9 @@
 
     <RelativeLayout
         android:id="@+id/headerContainer"
+        visible="@{model.shouldShowHeader}"
         android:layout_width="match_parent"
         android:layout_height="@dimen/value_40dp"
-        visible="@{model.shouldShowHeader}"
         android:background="@color/light_grey">
 
         <TextView
@@ -22,50 +20,50 @@
             style="@style/AppTheme.TextAppearance.Title.H4.Regular"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_centerVertical="true"
             android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
             android:layout_marginStart="@dimen/value_16dp"
             android:text="@{model.labelNbrProducts}"/>
 
         <TextView
             android:id="@+id/txt_editList"
-            visible="@{!model.isEditMode}"
             style="@style/AppTheme.TextAppearance.Link"
+            visible="@{!model.isEditMode}"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_centerVertical="true"
             android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
             android:layout_marginEnd="@dimen/value_16dp"
-            android:textColor="@color/intermarche_red"
-            android:text="@string/modify"
             android:onClick="@{()->model.onEditClicked()}"
+            android:text="@string/modify"
+            android:textColor="@color/intermarche_red"
             tools:visibility="gone"/>
 
         <TextView
             android:id="@+id/txt_cancelEdit"
-            visible="@{model.isEditMode}"
             style="@style/AppTheme.TextAppearance.Link"
+            visible="@{model.isEditMode}"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_centerVertical="true"
             android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
             android:layout_marginEnd="@dimen/value_16dp"
-            android:textColor="@color/intermarche_red"
             android:onClick="@{()->model.onCancelEditClicked()}"
-            android:text="@string/cancel"/>
+            android:text="@string/cancel"
+            android:textColor="@color/intermarche_red"/>
 
         <TextView
             android:id="@+id/txt_removeSelectedProducts"
-            visible="@{model.isEditMode}"
             style="@style/AppTheme.TextAppearance.Link"
+            visible="@{model.isEditMode}"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
-            android:layout_toStartOf="@+id/txt_cancelEdit"
             android:layout_marginEnd="@dimen/value_32dp"
-            android:textColor="@color/intermarche_red"
+            android:layout_toStartOf="@+id/txt_cancelEdit"
             android:onClick="@{()->model.onRemoveClicked()}"
-            android:text="@string/remove"/>
+            android:text="@string/remove"
+            android:textColor="@color/intermarche_red"/>
     </RelativeLayout>
 
 </layout>

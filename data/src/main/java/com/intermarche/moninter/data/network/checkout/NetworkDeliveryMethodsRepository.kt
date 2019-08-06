@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.network.checkout
 
 import com.intermarche.moninter.data.network.cart.EventJson.CartSubstitutionEventJson
+import com.intermarche.moninter.data.network.cart.EventJson.MkpQuantityEventJson
 import com.intermarche.moninter.data.network.cart.EventJson.ProductCommentEventJson
 import com.intermarche.moninter.data.network.cart.EventJson.ProductSubstitutionEventJson
 import com.intermarche.moninter.data.network.cart.EventJson.QuantityEventJson
@@ -13,6 +14,7 @@ import com.intermarche.moninter.domain.cart.CartEventType.CART_SUBSTITUTION
 import com.intermarche.moninter.domain.cart.CartEventType.CLEAR
 import com.intermarche.moninter.domain.cart.CartEventType.COMMENT
 import com.intermarche.moninter.domain.cart.CartEventType.QUANTITY
+import com.intermarche.moninter.domain.cart.CartEventType.QUANTITY_MKP
 import com.intermarche.moninter.domain.cart.CartEventType.SUBSTITUTION
 import com.intermarche.moninter.domain.cart.CartSnapshot
 import com.intermarche.moninter.domain.cart.ElementsForSync
@@ -67,6 +69,14 @@ private fun CartEvent.toJson() = when (type) {
             comment = comment,
             modificationDate = date
     )
+    QUANTITY_MKP -> MkpQuantityEventJson(
+            offerId = offerId,
+            quantityIncrementation = 1,
+            quantityCount = quantityCount ?: 0,
+            modificationDate = date,
+            productId = productId
+    )
+
 
     CLEAR -> throw IllegalStateException("Clear event should not be sent to server for sync.")
 }
@@ -79,8 +89,7 @@ private fun CartSnapshot.toJson() = LastSynchronizedShoppingCartJson(
 )
 
 private fun SnapshotItem.toJson() = ItemJson(
-        product = ProductJson(productId, privateData),
+        product = ProductJson(productId, offers = offers ?: emptyList(), privateData = privateData),
         acceptsSubstitution = acceptSubstitution,
         quantity = quantity,
-        comment = comment
-)
+        comment = comment)

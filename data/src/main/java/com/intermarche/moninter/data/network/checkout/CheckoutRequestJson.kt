@@ -16,7 +16,7 @@ data class CheckoutRequestJson(@SerializedName("panier") val shoppingCart: Shopp
             val products = ArrayList<ItemJson>()
             shoppingCart.products.forEach {
                 products.add(ItemJson(acceptsSubstitution = it.acceptsSubstitution, product = ProductJson(it.product.productId
-                                                                                                                  ?: "", it.product.privateData), comment = it.comment
+                                                                                                                  ?: "", emptyList(), it.product.privateData), comment = it.comment
                         ?: "", quantity = it.quantity))
 
             }

@@ -66,7 +66,7 @@ class UiCartTest {
         val uiCart = shoppingCart.getItems().toUiCart(locale = locale,
                                                       currency = currency,
                                                       resources = resources,
-                                                      totalPrice = shoppingCart.totalPrice,
+                                                      totalPrice = shoppingCart.totalPriceItm,
                                                       isUserSignedIn = true)
         //then
         Truth.assertThat(uiCart.uiSubstitution).isEqualTo(expected.uiSubstitution)
@@ -111,7 +111,7 @@ class UiCartTest {
         val uiCart = shoppingCart.getItems().toUiCart(locale = locale,
                                                       currency = currency,
                                                       resources = resources,
-                                                      totalPrice = shoppingCart.totalPrice,
+                                                      totalPrice = shoppingCart.totalPriceItm,
                                                       isUserSignedIn = true)
         //then
         Truth.assertThat(uiCart.uiSubstitution).isEqualTo(expected.uiSubstitution)
@@ -127,7 +127,7 @@ class UiCartTest {
         val uiCart = shoppingCart.getItems().toUiCart(locale = locale,
                                                       currency = currency,
                                                       resources = resources,
-                                                      totalPrice = shoppingCart.totalPrice,
+                                                      totalPrice = shoppingCart.totalPriceItm,
                                                       isUserSignedIn = false)
         //then
         Truth.assertThat(uiCart.uiSubstitution).isNull()

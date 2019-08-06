@@ -108,9 +108,9 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
 
     fun replaceProduct(newProduct: Product, oldProduct: Product, newQuantity: Int, observer: (() -> Unit)?) {
         val oldProductQuantity = shoppingCart[oldProduct.idProduit]?.quantityIncrementCount ?: 0
-        shoppingCart.addProductIntoCart(newProduct, newQuantity, false) {
-            shoppingCart.addProductIntoCart(oldProduct, -oldProductQuantity, false, observer)
-        }
+        shoppingCart.addProductIntoCart(newProduct, newQuantity, false, offerId = newProduct.marketPlace?.offerId, action = {
+            shoppingCart.addProductIntoCart(oldProduct, -oldProductQuantity, false, observer, offerId = newProduct.marketPlace?.offerId)
+        })
 
     }
 

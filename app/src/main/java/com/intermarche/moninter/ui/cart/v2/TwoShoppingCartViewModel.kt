@@ -9,15 +9,12 @@ import com.intermarche.moninter.core.decorateDiscountTwoShoppingCart
 import com.intermarche.moninter.core.decorateTotalCartPrice
 import com.intermarche.moninter.core.toImageRes
 import com.intermarche.moninter.core.toLabel
-import com.intermarche.moninter.data.network.NetworkUnavailableException
-import com.intermarche.moninter.data.network.ServiceNotFoundException
-import com.intermarche.moninter.data.network.ServiceUnavailableException
 import com.intermarche.moninter.domain.NeedReLoggingException
 import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.SynchronizedItems.DetailsPaniers
 import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
-import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.store.Store.ECommerceService
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -35,7 +32,6 @@ import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.Observables
-import io.reactivex.rxkotlin.toSingle
 import timber.log.Timber
 import java.util.Locale
 
@@ -77,7 +73,7 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                 }
                 .flatMapObservable {
                     Observables.combineLatest(
-                            shoppingCart.observeItems().distinctUntilChanged(),
+                            shoppingCart.observeItems(ITM).distinctUntilChanged(),
                             observeStoreEcommerceStatus(),
                             shoppingCart.lastValorisation,
                             shoppingCart.detailsPaniers,
@@ -119,7 +115,7 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                                        visibilityMarketPlaceCartPlace.set(true)
                                        eCommerceServiceLabel.set(getAccessModeLabel(uiTwoShopping.eCommerceServices))
                                        eCommerceServiceImageRes.set(getECommerceServiceImageRes(uiTwoShopping.eCommerceServices))
-                                       priceCartInterMarche.set(decorateTotalCartPrice(shoppingCart.totalPrice, locale))
+                                       priceCartInterMarche.set(decorateTotalCartPrice(shoppingCart.totalPriceItm, locale))
                                        numberProductIntermarche.set(androidResources.getPluralString(R.plurals.product_list_header_results_nbr, uiTwoShopping.numberProductIntermarche, uiTwoShopping.numberProductIntermarche))
                                        if (uiTwoShopping.discount > 0) {
                                            discountInterMarche.set(decorateDiscountTwoShoppingCart(uiTwoShopping.discount, locale, resources = androidResources))
@@ -133,7 +129,7 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                                        }
                                    }
                                    MKP_ONLY -> {
-                                       onMarketPlaceCartClick()
+                                       listener?.onMarketPlaceCartClick(true)
                                    }
                                    PDV_ONLY -> {
                                        listener?.showInterMarcheShoppingCart(true)
@@ -229,7 +225,7 @@ enum class STATE_CART {
 
 interface TwoShoppingCartListener {
     fun showInterMarcheShoppingCart(finish: Boolean = false)
-    fun onMarketPlaceCartClick()
+    fun onMarketPlaceCartClick(finish: Boolean = false)
 }
 
 class UiTwoShopping(val isEcommerce: Boolean, val numberProductIntermarche: Int, val detailsPaniers: DetailsPaniers?, val eCommerceServices: List<ECommerceService>, val discount: Double)

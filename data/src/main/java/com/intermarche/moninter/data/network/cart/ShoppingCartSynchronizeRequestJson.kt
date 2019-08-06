@@ -1,6 +1,8 @@
 package com.intermarche.moninter.data.network.cart
 
 import com.google.gson.annotations.SerializedName
+import com.intermarche.moninter.data.network.cart.Catalogue.MKP
+import com.intermarche.moninter.domain.product.SimilarOffer
 import org.threeten.bp.ZonedDateTime
 
 data class ShoppingCartSynchronizeRequestJson(
@@ -20,6 +22,7 @@ data class LastSynchronizedShoppingCartJson(
 
         data class ProductJson(
                 @SerializedName("idProduit") val productId: String,
+                @SerializedName("offers") val offers: List<SimilarOffer>? = emptyList(),
                 @SerializedName("privateData") val privateData: String?)
     }
 }
@@ -52,6 +55,15 @@ sealed class EventJson(@SerializedName("type") val type: String) {
             @SerializedName("accepteSubstitution") val acceptsSubstitution: Boolean?
     ) : EventJson("SUBSTITUTION_PANIER")
 
+    data class MkpQuantityEventJson(
+            @SerializedName("productId") val productId: String,
+            @SerializedName("panier") val cart: String = MKP.cart,
+            @SerializedName("quantity") val quantityIncrementation: Int,
+            @SerializedName("globalQuantity") val quantityCount: Int,
+            @SerializedName("modificationDate") val modificationDate: ZonedDateTime,
+            @SerializedName("offerId") val offerId: String?,
+            @SerializedName("privateData") val privateData: String? = null
+    ) : EventJson(MKP.typeEvent)
 }
 
 

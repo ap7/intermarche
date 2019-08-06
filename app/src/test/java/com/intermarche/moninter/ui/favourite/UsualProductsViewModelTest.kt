@@ -222,7 +222,7 @@ class UsualProductsViewModelTest {
         val items = listOf(Item(product, 2, false, true))
         given(shoppingCart.getItems()).willReturn(items)
         given(shoppingCart.observeItems()).willReturn(Observable.just(items))
-        given(shoppingCart.totalPrice).willReturn(10.0)
+        given(shoppingCart.totalPriceItm).willReturn(10.0)
 
         //when
         viewModel.initContent()

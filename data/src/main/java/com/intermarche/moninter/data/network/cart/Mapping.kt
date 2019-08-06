@@ -30,7 +30,9 @@ internal fun SynchronizedItems.toJson() = when (this) {
     is FilledSynchronizedItems -> {
         LastSynchronizedShoppingCartJson(
                 lastSynchronizedDate = lastSynchronizedDateTime,
-                products = items.map { it.toJson() }
+                products = items.filter {
+                    it.product.marketPlace == null
+                }.map { it.toJson() }
         )
     }
 }
@@ -40,13 +42,14 @@ internal fun ShoppingCart.Item.toJson() = LastSynchronizedShoppingCartJson.ItemJ
         product.toJson(),
         quantityIncrementCount,
         comment ?: "",
-        acceptsSubstitution
+        acceptsSubstitution = acceptsSubstitution
 )
 
 // Product
 internal fun Product.toJson() = LastSynchronizedShoppingCartJson.ItemJson.ProductJson(
         idProduit,
-        privateData
+        privateData = privateData,
+        offers = offers
 )
 
 internal fun ZonedDateTime.toJson(): String = format(DateTimeFormatter.ISO_OFFSET_DATE_TIME)

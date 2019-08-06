@@ -5,11 +5,18 @@ import com.intermarche.moninter.data.cart.DaoCartEventType.COMMENT
 import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY
 import com.intermarche.moninter.data.cart.DaoCartEventType.SNAPSHOT
 import com.intermarche.moninter.data.cart.DaoCartEventType.SUBSTITUTION
+import com.intermarche.moninter.data.network.cart.EventJson.MkpQuantityEventJson
 import com.intermarche.moninter.data.util.UUIDWrapper
+import com.intermarche.moninter.domain.cart.CART_TYPE
+import com.intermarche.moninter.domain.cart.CART_TYPE.ALL
+import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
+import com.intermarche.moninter.domain.cart.CART_TYPE.MKP
 import com.intermarche.moninter.domain.cart.CartEvent
 import com.intermarche.moninter.domain.cart.CartEventType
+import com.intermarche.moninter.domain.cart.CartEventType.QUANTITY_MKP
 import com.intermarche.moninter.domain.cart.CartSnapshot
 import com.intermarche.moninter.domain.cart.ElementsForSync
+import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.cart.SnapshotItem
@@ -20,6 +27,7 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronized
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.utils.isNullOrEmpty
 import com.intermarche.moninter.utils.toEpochMilli
 import com.intermarche.moninter.utils.toZonedDateTime
 import com.intermarche.moninter.utils.tuple
@@ -41,6 +49,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
     private val compositeDisposable = CompositeDisposable()
 
     private val cart: MutableMap<String, Item> = ConcurrentHashMap()
+    private val cartMkp: MutableMap<String, Item> = ConcurrentHashMap()
 
     private val onChange = PublishSubject.create<Unit>()
 
@@ -82,18 +91,33 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                             events.forEach { event ->
                                 when (event.type) {
                                     SNAPSHOT -> {
-                                        cart[event.productId] = event.amount?.let { serverPrice ->
-                                            Item(product = productConverter.fromJson(event.productJson),
-                                                 quantityIncrementCount = event.quantityDiff,
-                                                 acceptsSubstitution = event.acceptsSubstitution,
-                                                 price = serverPrice,
-                                                 isSynced = true,
-                                                 comment = event.comment ?: "")
-                                        } ?: Item(product = productConverter.fromJson(event.productJson),
-                                                  quantityIncrementCount = event.quantityDiff,
-                                                  acceptsSubstitution = event.acceptsSubstitution,
-                                                  isSynced = true,
-                                                  comment = event.comment ?: "")
+                                        val product = productConverter.fromJson(event.productJson)
+                                        if (!product.offers.isNullOrEmpty()) {
+                                            product.offers?.map {
+                                                product.stock = it.stock
+                                                cartMkp["${product.idProduit}.${it.offerId}"] = Item(product = productConverter.fromJson(event.productJson),
+                                                                                                     quantityIncrementCount = it.quantity,
+                                                                                                     offerId = it.offerId,
+                                                                                                     acceptsSubstitution = false,
+                                                                                                     isSynced = true,
+                                                                                                     price = it.price * it.quantity,
+                                                                                                     comment = "")
+                                            }
+                                        } else {
+                                            cart[event.productId] = event.amount?.let { serverPrice ->
+                                                Item(product = productConverter.fromJson(event.productJson),
+                                                     quantityIncrementCount = event.quantityDiff,
+                                                     acceptsSubstitution = event.acceptsSubstitution,
+                                                     price = serverPrice,
+                                                     isSynced = true,
+                                                     comment = event.comment ?: "")
+                                            } ?: Item(product = productConverter.fromJson(event.productJson),
+                                                      quantityIncrementCount = event.quantityDiff,
+                                                      acceptsSubstitution = event.acceptsSubstitution,
+                                                      isSynced = true,
+                                                      comment = event.comment ?: "")
+
+                                        }
                                         snapshotItems.add(event.toItem())
                                     }
                                     QUANTITY -> {
@@ -129,13 +153,31 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                         dao.writeSnapshotPrice(null)
                                         dao.writeDetailsPaniers(null)
                                     }
+                                    DaoCartEventType.QUANTITY_MKP -> {
+                                        val existing = cartMkp["${event.productId}.${event.offerId}"]
+                                        val product = existing?.product
+                                                ?: productConverter.fromJson(event.productJson)
+
+                                        cartMkp["${event.productId}.${event.offerId}"] = Item(
+                                                product = product,
+                                                offerId = event.offerId,
+                                                quantityIncrementCount = event.quantityGlobal ?: 0,
+                                                acceptsSubstitution = false,
+                                                comment = "",
+                                                price = product.offers?.firstOrNull {
+                                                    it.offerId == event.offerId
+                                                }?.price ?: 0.0,
+                                                isSynced = false
+                                        )
+
+                                    }
                                 }
                             }
                             // Finally set the snapshot (if all elements are present)
                             syncedSnapshot.set(
                                     dao.snapshotPrice?.let { price ->
                                         dao.lastSnapshotDate?.let { date ->
-                                            CartSnapshot(date, snapshotItems, price, dao.detailsPanier)
+                                            CartSnapshot(date, snapshotItems, if (price < 0) 0.0 else price, dao.detailsPanier)
                                         }
                                     }
                             )
@@ -205,6 +247,39 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
         }
     }
 
+    override fun addMkpProductToCart(product: Product, offerId: String, quantityDiff: Int, onSuccess: (() -> Unit)?): Item {
+        val currentItem = cartMkp["${product.idProduit}.$offerId"]
+        val currentCartItemQuantity = currentItem?.quantityIncrementCount ?: 0
+
+        val toComplete = mutableListOf<Completable>()
+
+        if (quantityDiff != 0) {
+            toComplete += dao.insert(quantityMkpEvent(productId = product.idProduit,
+                                                      quantityDiff = quantityDiff,
+                                                      quantityGlobal = quantityDiff + currentCartItemQuantity,
+                                                      offerId = offerId,
+                                                      date = System.currentTimeMillis()))
+        }
+
+        compositeDisposable += Completable.concat(toComplete)
+                .subscribeOn(ItmSchedulers.computation())
+                .subscribe({
+                               onChange.onNext(Unit)
+                               onSuccess?.invoke()
+                           }, {
+                               Timber.e(it)
+                           })
+        val globalQuantity = quantityDiff + currentCartItemQuantity
+        val priceOffer = product.offers?.firstOrNull {
+            it.offerId == offerId
+        }?.price ?: 0.0
+        Item(product, quantityDiff + currentCartItemQuantity, false, false, comment = "", offerId = offerId, price = globalQuantity * priceOffer).let {
+            cartMkp["${product.idProduit}.$offerId"] = it
+            return it
+        }
+
+    }
+
     override fun deleteListOfProductsToCart(products: List<Product>): Completable {
         return Flowable.fromIterable(
                 products
@@ -249,9 +324,27 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
     }
 
 
-    override operator fun get(ean13: String): Item? = cart[ean13]?.let { if (it.quantityIncrementCount != 0) it else null }
+    override operator fun get(ean13: String): Item? =
+            cart[ean13]?.let {
+                if (it.quantityIncrementCount != 0) it else null
+            }
 
-    override fun getAll(): Collection<Item> = cart.values.filter { it.quantityIncrementCount != 0 }
+    override fun get(idProduct: String, offerId: String): Item? {
+        return cartMkp["$idProduct.$offerId"]?.let {
+            if (it.quantityIncrementCount != 0) it else null
+        }
+    }
+
+    override fun getAll(cartType: CART_TYPE): Collection<Item> = when (cartType) {
+        MKP -> cartMkp.values
+        ITM -> cart.values.filter { it.quantityIncrementCount != 0 }
+        ALL -> {
+            val collection: MutableCollection<Item> = mutableListOf()
+            collection.addAll(cart.values.filter { it.quantityIncrementCount != 0 })
+            collection.addAll(cartMkp.values)
+            collection
+        }
+    }
 
     override fun delete(ean13: String) {
         cart[ean13]?.let {
@@ -266,7 +359,9 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                     val (snapshotDaoEvents, otherEvents) = daoEvents.partition { it.type == SNAPSHOT }
                     val snapshot: CartSnapshot? = dao.lastSnapshotDate?.let { date ->
                         dao.snapshotPrice?.let { price ->
-                            CartSnapshot(date, snapshotDaoEvents.map { it.toItem() }, price, dao.detailsPanier)
+                            CartSnapshot(date, snapshotDaoEvents.filter {
+                                !it.productId.contains("-")
+                            }.map { it.toItem() }, price, dao.detailsPanier)
                         }
                     }
                     val cartEvents = otherEvents.map { it.toCartEvent() }
@@ -285,7 +380,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
             is FilledSynchronizedItems -> tuple(synchronizedItems.items.map { it.toSnapshotEvent(synchronizedItems.lastSynchronizedDateTime) },
                                                 synchronizedItems.lastSynchronizedDateTime,
                                                 synchronizedItems.acceptsSubstitution,
-                                                synchronizedItems.amount,
+                                                synchronizedItems.amount - cartMkp.values.sumByDouble { it.price },
                                                 synchronizedItems.detailPaniers
             )
         }
@@ -317,7 +412,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
             is FilledSynchronizedItems -> tuple(synchronizedItems.items.map { it.toSnapshotEvent(synchronizedItems.lastSynchronizedDateTime) },
                                                 synchronizedItems.lastSynchronizedDateTime,
                                                 synchronizedItems.acceptsSubstitution,
-                                                synchronizedItems.amount,
+                                                synchronizedItems.amount - cartMkp.values.sumByDouble { it.price },
                                                 synchronizedItems.detailPaniers)
         }
 
@@ -355,6 +450,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                 .subscribeOn(ItmSchedulers.computation())
                 .doFinally {
                     cart.clear()
+                    cartMkp.clear()
                     onChange.onNext(Unit)
                 }
     }
@@ -398,6 +494,8 @@ private fun DaoCartEvent.toCartEvent() = CartEvent(
         quantityDiff = quantityDiff,
         acceptsSubstitution = acceptsSubstitution,
         needsValorization = false,
+        offerId = offerId,
+        quantityCount = quantityGlobal,
         date = date.toZonedDateTime(),
         type = type.toDao(),
         comment = comment ?: "")
@@ -407,4 +505,5 @@ private fun DaoCartEventType.toDao(): CartEventType = when (this) {
     SUBSTITUTION -> CartEventType.SUBSTITUTION
     COMMENT -> CartEventType.COMMENT
     CLEAR -> CartEventType.CLEAR
+    DaoCartEventType.QUANTITY_MKP -> QUANTITY_MKP
 }

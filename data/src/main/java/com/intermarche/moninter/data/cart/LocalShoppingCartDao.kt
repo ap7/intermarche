@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.cart
 
 import android.content.Context
+import android.provider.Settings.Global
 import androidx.room.ColumnInfo
 import androidx.room.Dao
 import androidx.room.Entity
@@ -14,6 +15,7 @@ import com.google.gson.Gson
 import com.intermarche.moninter.data.cart.DaoCartEventType.CLEAR
 import com.intermarche.moninter.data.cart.DaoCartEventType.COMMENT
 import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY
+import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY_MKP
 import com.intermarche.moninter.data.cart.DaoCartEventType.SNAPSHOT
 import com.intermarche.moninter.data.cart.DaoCartEventType.SUBSTITUTION
 import com.intermarche.moninter.domain.cart.SynchronizedItems.DetailsPaniers
@@ -243,6 +245,8 @@ data class DaoCartEvent(
          */
         @ColumnInfo(name = "date") val date: Long,
         @ColumnInfo(name = "comment") val comment: String?,
+        @ColumnInfo(name = "quantity_global") val quantityGlobal: Int? = null,
+        @ColumnInfo(name = "offer_id") val offerId: String? = null,
         /**
          * Auto-generated increment-only identifier.
          */
@@ -323,12 +327,26 @@ fun clearEvent(date: Long) = DaoCartEvent(
         date = date
 )
 
+fun quantityMkpEvent(date: Long, offerId: String, quantityDiff: Int, quantityGlobal: Int, productId: String) = DaoCartEvent(
+        productId = productId,
+        offerId = offerId,
+        quantityDiff = quantityDiff,
+        quantityGlobal = quantityGlobal,
+        privateData = "",
+        productJson = "",
+        acceptsSubstitution = true,
+        amount = null,
+        type = QUANTITY_MKP,
+        comment = "",
+        date = date
+)
 
 enum class DaoCartEventType {
     SNAPSHOT,
     QUANTITY,
     SUBSTITUTION,
     COMMENT,
+    QUANTITY_MKP,
     CLEAR;
 }
 

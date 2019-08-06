@@ -116,7 +116,7 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
     }
 
     fun getShoppingCartItem(ean13: String): ShoppingCart.Item? = shoppingCart[ean13]
-
+    fun getMKPCartItem (idPdrouct:String,offerId:String):ShoppingCart.Item?=shoppingCart[idPdrouct,offerId]
     fun observeShoppingCart() = observeShoppingCartForToolbar(storesManager, shoppingCart)
 
     fun nextPage(): Unit = queryParams.onNext(queryParams.value.copy(page = lastResults.lastPageIndex + 1))

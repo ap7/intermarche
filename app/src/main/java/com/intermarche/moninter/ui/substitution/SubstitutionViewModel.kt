@@ -17,6 +17,7 @@ import com.intermarche.moninter.core.decoratePrice
 import com.intermarche.moninter.core.decoratePriceBeforeDiscount
 import com.intermarche.moninter.core.toPricePerUnitLabel
 import com.intermarche.moninter.core.toVolumeLabel
+import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.isSubstituteAll
@@ -72,7 +73,7 @@ class SubstitutionViewModel(
     fun observeShoppingCart() {
         clearContent()
         compositeDisposable.clear()
-        compositeDisposable += Observables.combineLatest(shoppingCart.observeItems(),
+        compositeDisposable += Observables.combineLatest(shoppingCart.observeItems(ITM),
                                                          productCategoryRepository.observeUniverses())
                 .map { (products, universes) ->
                     products to universes

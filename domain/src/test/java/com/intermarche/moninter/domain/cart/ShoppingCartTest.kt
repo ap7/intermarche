@@ -340,7 +340,7 @@ class ShoppingCartTest {
         given(userSession.isSignedIn()).willReturn(true)
 
         // When
-        val totalPrice = localShoppingCart.totalPrice
+        val totalPrice = localShoppingCart.totalPriceItm
 
         // Then
         assertThat(totalPrice).isEqualTo(175.0)
@@ -365,7 +365,7 @@ class ShoppingCartTest {
         given(userSession.isSignedIn()).willReturn(true)
 
         // When
-        val totalPrice = localShoppingCart.totalPrice
+        val totalPrice = localShoppingCart.totalPriceItm
 
         // Then
         assertThat(totalPrice).isEqualTo(175.0 /* Cart price */ + 84.0 /* Item3's price */)
@@ -388,7 +388,7 @@ class ShoppingCartTest {
         given(userSession.isSignedIn()).willReturn(true)
 
         // When
-        val totalPrice = localShoppingCart.totalPrice
+        val totalPrice = localShoppingCart.totalPriceItm
 
         // Then
         assertThat(totalPrice).isEqualTo(175.0 /* Cart price */ - 100.0 /* Item1's snapshot price */ + 2 * 10.0 /* Item 1 recomputed price */)
@@ -408,7 +408,7 @@ class ShoppingCartTest {
                 price = 175.0))
 
         // When
-        val totalPrice = localShoppingCart.totalPrice
+        val totalPrice = localShoppingCart.totalPriceItm
 
         // Then
         assertThat(totalPrice).isEqualTo(0.0)
@@ -433,7 +433,7 @@ class ShoppingCartTest {
         ))
 
         // When
-        val totalPrice = localShoppingCart.totalPrice
+        val totalPrice = localShoppingCart.totalPriceItm
 
         // Then
         assertThat(totalPrice).isEqualTo(13.0 // Item1's price
@@ -455,7 +455,7 @@ class ShoppingCartTest {
         // When
         val unique = localShoppingCart.countUnique
         val total = localShoppingCart.countTotal
-        val totalPrice = localShoppingCart.totalPrice
+        val totalPrice = localShoppingCart.totalPriceItm
         val items = localShoppingCart.getItems()
 
         // Then

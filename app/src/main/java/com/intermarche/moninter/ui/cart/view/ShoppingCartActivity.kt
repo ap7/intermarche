@@ -18,6 +18,8 @@ import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.data.network.CheckoutConflictFoundException
 import com.intermarche.moninter.domain.NeedReLoggingException
 import com.intermarche.moninter.domain.account.isMinimal
+import com.intermarche.moninter.domain.cart.CART_TYPE
+import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
@@ -82,11 +84,13 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         private const val REPLACE_REQUEST_CODE = 170
         private const val COMPLETE_FORM_REQUEST_CODE = 15
         private const val COMPLETE_CONFLICT_DELETION_CODE = 140
+        private const val CART_TYPE_EXTRA_KEY = "cart_type"
         private const val CAME_FROM_DOUBLE_CART = "come_from_double_cart"
         fun createIntent(source: Context) = if (isDoublePanierActivated()) source.intentFor<TwoShoppingCartActivity>() else source.intentFor<ShoppingCartActivity>()
-        fun createIntent(source: Context, doubleCart: Boolean) =
+        fun createIntent(source: Context, doubleCart: Boolean, cartType: CART_TYPE) =
                 source.intentFor<ShoppingCartActivity>().apply {
                     putExtra(CAME_FROM_DOUBLE_CART, doubleCart)
+                    putExtra(CART_TYPE_EXTRA_KEY, cartType)
                 }
 
     }
@@ -124,6 +128,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     private val disposables = CompositeDisposable()
     private var retryStepOne = false
+    private var cartType = ITM
 
 /* ***************** */
 /*     Life cycle    */
@@ -137,6 +142,11 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         displayUpAsBack(true)
         intent?.getBooleanExtra(CAME_FROM_DOUBLE_CART, false)?.let {
             cameFromDoubleCart = it
+        }
+        intent?.getSerializableExtra(CART_TYPE_EXTRA_KEY)?.let {
+            if (it is CART_TYPE) {
+                cartType = it
+            }
         }
         if (!cameFromDoubleCart) {
             toolbar?.setNavigationIcon(R.drawable.ic_close)
@@ -217,7 +227,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                 .subscribe({ handleStoreStatus(it) }, {
                     Timber.e(it)
                 })
-        disposables += viewModel.observeShoppingCart()
+        disposables += viewModel.observeShoppingCart(cartType)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ (shoppingCart, universes, eCommerceAvailable, benefits, animations) ->
@@ -388,16 +398,16 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 /*   Quantity Picker   */
 /* ******************* */
 
-    private fun showQuantityPicker(item: Item) = QuantityPickerDialog.show(this, item.product, item.quantityIncrementCount)
+    private fun showQuantityPicker(item: Item) = QuantityPickerDialog.show(this, item.product, item.quantityIncrementCount, offerId = item.offerId)
 
-    override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
+    override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
         tagManager.sendUsedQuantityPickerOnShoppingCart()
         tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
         if (newQuantity == 0) {
-            cancellableRemoveFromShoppingCart(product, oldQuantity)
+            cancellableRemoveFromShoppingCart(product, oldQuantity, offerId)
         } else {
             footer_button?.setLoading(true)
-            viewModel.updateItemQuantity(product, newQuantity, oldQuantity, observer = object : CompletableObserver {
+            viewModel.updateItemQuantity(product = product, newQuantity = newQuantity, oldQuantity = oldQuantity, offerId = offerId, observer = object : CompletableObserver {
                 override fun onComplete() {
                     footer_button?.setLoading(false)
                 }
@@ -418,13 +428,13 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     }
 
 
-    private fun cancellableRemoveFromShoppingCart(product: Product, oldQuantity: Int) {
-        viewModel.updateItemQuantity(product, 0, oldQuantity)
+    private fun cancellableRemoveFromShoppingCart(product: Product, oldQuantity: Int, offerId: String? = null) {
+        viewModel.updateItemQuantity(product, 0, oldQuantity, offerId = offerId)
         displaySnackbar(view = shopping_cart_snackbar_container,
                         messageResId = R.string.shopping_cart_cancel_deletion_message,
                         actionResId = R.string.shopping_cart_cancel_deletion_action,
                         duration = Snackbar.LENGTH_LONG) {
-            viewModel.updateItemQuantity(product, oldQuantity)
+            viewModel.updateItemQuantity(product, oldQuantity, offerId = offerId)
         }
     }
 
@@ -435,7 +445,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     private fun onDeleteProduct(shoppingCartItem: ShoppingCart.Item) {
         tagManager.sendSwipeDeleteProductOnShoppingCart()
-        cancellableRemoveFromShoppingCart(shoppingCartItem.product, shoppingCartItem.quantityIncrementCount)
+        cancellableRemoveFromShoppingCart(shoppingCartItem.product, shoppingCartItem.quantityIncrementCount, shoppingCartItem.offerId)
     }
 
     private fun replaceProduct(shoppingCartItem: ShoppingCart.Item) {
@@ -487,7 +497,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                         {
                             goTo(DeliveryMethodsActivity.createIntent(source = this,
                                                                       deliveryMethods = it,
-                                                                      cartSummary = viewModel.getCartSummary()), CHECKOUT_REQUEST_CODE)
+                                                                      cartSummary = viewModel.getCartSummary(ITM)), CHECKOUT_REQUEST_CODE)
                         },
                         { throwable ->
                             retryStepOne = false

@@ -37,10 +37,12 @@ interface UserShoppingCartRepository {
      */
     operator fun get(ean13: String): Item?
 
+    operator fun get(idProduct: String, offerId: String): Item?
+
     /**
      * Get all items in the basket.
      */
-    fun getAll(): Collection<Item>
+    fun getAll(cartType: CART_TYPE): Collection<Item>
 
     /**
      * Delete an element in the basket if it is present. Otherwise does nothing.
@@ -53,6 +55,7 @@ interface UserShoppingCartRepository {
     fun updateSubstitution(product: Product, substitutable: Boolean, onSuccess: (() -> Unit)? = null): Item
 
     fun addProductToCart(product: Product, units: Int, onSuccess: (() -> Unit)? = null): Item
+    fun addMkpProductToCart(product: Product, offerId: String, quantityDiff: Int, onSuccess: (() -> Unit)?): Item
 
     fun deleteListOfProductsToCart(products: List<Product>): Completable
 

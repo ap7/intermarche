@@ -20,6 +20,9 @@ import com.intermarche.moninter.core.toPricePerUnitLabel
 import com.intermarche.moninter.core.toVolumeLabel
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.cart.CART_TYPE.ALL
+import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
+import com.intermarche.moninter.domain.cart.CART_TYPE.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Delivery
 import com.intermarche.moninter.domain.product.Mode
@@ -97,7 +100,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         fun onGotoShoppingCart()
         fun onSearchProduct()
         fun onShowStatePopup()
-        fun onOpenQuantityPicker(product: Product, quantityIncrementCount: Int)
+        fun onOpenQuantityPicker(product: Product, quantityIncrementCount: Int, offerId: String?)
         fun onSimilarOfferUpdated()
         fun onEcoTaxClick()
     }
@@ -198,7 +201,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
     var marketPlaceSeller: Vendeur? = product.marketPlace?.seller
     var marketPlaceDelivery: Delivery? = product.marketPlace?.delivery
-    var marketPlaceProductPrice: Double? = product.price
+    var marketPlaceProductPrice: Double = product.price
     var similarOffers = ArrayList<SimilarOffer>()
     private val bestOfferId = product.marketPlace?.offerId
     var currentOfferId = bestOfferId
@@ -206,7 +209,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         price.set(decoratePrice(price = similarOffer.price
                 ?: 0.0, locale = Locale.getDefault(), resources = resources, product = product))
         val isBestOffer = currentOfferId == bestOfferId
-        val similarOfferToAdd = SimilarOffer(seller = marketPlaceSeller, price = marketPlaceProductPrice, delivery = marketPlaceDelivery, offerId = currentOfferId, bestOffer = isBestOffer, state = stateLabel, prixBarre = if (isBestOffer) null else currentPrixBarreMarketPlace)
+        val similarOfferToAdd = SimilarOffer(seller = marketPlaceSeller, price = marketPlaceProductPrice, delivery = marketPlaceDelivery, offerId = currentOfferId, bestOffer = isBestOffer, state = stateLabel, prixBarre = if (isBestOffer) null else currentPrixBarreMarketPlace, stock = product.stock)
         stateLabel = similarOffer.state
         currentPrixBarreMarketPlace = similarOffer.prixBarre
         originPrice.set(getOriginPriceSpannable())
@@ -264,7 +267,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
  * ****************************************/
 
     fun addToCart() {
-        updateItemQuantity(product, 1)
+        updateItemQuantity(product, 1, offerId = currentOfferId)
         tagManager.sendAdjustAddToCartEvent(0, 1)
     }
 
@@ -283,7 +286,11 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
     fun openQuantityPicker() = listener?.onOpenQuantityPicker(
             product = product,
-            quantityIncrementCount = shoppingCart[product.idProduit]?.quantityIncrementCount ?: 0
+            quantityIncrementCount = product.marketPlace?.let {
+                shoppingCart[product.idProduit, currentOfferId ?: ""]?.quantityIncrementCount ?: 0
+            } ?: kotlin.run {
+                shoppingCart[product.idProduit]?.quantityIncrementCount ?: 0
+            }, offerId = currentOfferId
     )
 
     fun onShowStatePopupClicked() {
@@ -328,10 +335,16 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     }
 
     init {
-        compositeDisposable += shoppingCart.observeItems()
+        compositeDisposable += shoppingCart.observeItems(if (isMarketPlace) MKP else ITM)
                 .subscribeOn(ItmSchedulers.computation())
                 .subscribe({ cart ->
-                               val myProductInCart = cart.firstOrNull { it.product.idProduit == this.product.idProduit }
+                               val myProductInCart = cart.firstOrNull {
+                                   return@firstOrNull if (isMarketPlace) {
+                                       it.product.idProduit == this.product.idProduit && it.offerId == this.currentOfferId
+                                   } else {
+                                       it.product.idProduit == this.product.idProduit
+                                   }
+                               }
                                if (myProductInCart == null) {
                                    isInCart.set(false)
                                    currentQuantity.set(null)

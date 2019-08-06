@@ -33,7 +33,6 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.NoDeliveryOptionsException
 import com.intermarche.moninter.ui.product.Data
-import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.check
@@ -212,7 +211,7 @@ class ShoppingCartViewModelTest {
         val checkoutMethods = checkoutMethods(mutableMapOf(AccessMode.DRIVE to deliveryMethod(minDeliveryAmount)))
         given(storesManager.getStoreOrError()).willReturn(Single.just(store))
         given(deliveryMethodsRepository.getDeliveryMethods(eq(store.id))).willReturn(Single.just(checkoutMethods))
-        given(shoppingCart.totalPrice).willReturn(minDeliveryAmount + 1)
+        given(shoppingCart.totalPriceItm).willReturn(minDeliveryAmount + 1)
         given(shoppingCart.observeItems()).willReturn(Observable.just(emptyList()))
 
         //when
@@ -371,7 +370,7 @@ class ShoppingCartViewModelTest {
                                                                        true,
                                                                        true))
         shoppingCart.setupWith(product1, product2, product3)
-        given(shoppingCart.totalPrice).willReturn(22.29)
+        given(shoppingCart.totalPriceItm).willReturn(22.29)
         given(shoppingCart.countUnique).willReturn(3)
         given(shoppingCart.lastValorisation).willReturn(BehaviorSubject.createDefault(empty()))
         given(shoppingCart.detailsPaniers).willReturn(BehaviorSubject.createDefault(empty()))

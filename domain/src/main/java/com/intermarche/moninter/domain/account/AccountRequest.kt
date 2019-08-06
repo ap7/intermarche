@@ -40,6 +40,7 @@ class AccountRequestBuilder private constructor() {
         var sms: Boolean? = null
         var shareDetails: Boolean? = null
         var phone: Boolean? = null
+        var groupement: Boolean? = null
     }
 
     class CorporationBuilder {
@@ -111,7 +112,8 @@ class AccountRequestBuilder private constructor() {
                         mail = optinsBuilder.mail,
                         sms = optinsBuilder.sms,
                         shareDetails = optinsBuilder.shareDetails,
-                        phone = optinsBuilder.phone)
+                        phone = optinsBuilder.phone,
+                        groupement = optinsBuilder.groupement)
 
     }
 

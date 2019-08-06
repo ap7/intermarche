@@ -34,6 +34,7 @@ import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.ArgumentMatchers
 import org.mockito.Mock
 import org.mockito.Mockito
 import org.mockito.Mockito.verify
@@ -61,7 +62,7 @@ class LocalShoppingCartRepositoryTest {
     fun init() {
         given(converter.toJson(any())).willReturn("____product____")
         given(dao.getAllEvents()).willReturn(Single.just(emptyList()))
-        given(dao.replaceSnapshot(any(), any(), any(), any(), any(), any())).willReturn(Completable.complete())
+        given(dao.replaceSnapshot(any(), any(), any(), any(), any(), any(), any())).willReturn(Completable.complete())
         given(dao.insert(any())).willReturn(Completable.complete())
         ItmSchedulers.initForTests()
     }
@@ -71,7 +72,7 @@ class LocalShoppingCartRepositoryTest {
         // Given
 
         // When
-        repository.addProductToCart(defaultProduct, 1, {})
+        repository.addProductToCart(defaultProduct, 1) {}
 
         // Then
         Truth.assertThat(repository[defaultProduct.idProduit]!!.product).isEqualTo(defaultProduct)
@@ -83,7 +84,7 @@ class LocalShoppingCartRepositoryTest {
     @Test
     fun should_add_comment_event_in_memory() {
         //When
-        repository.addOrUpdateComment(defaultProduct,  "test")
+        repository.addOrUpdateComment(defaultProduct, "test")
         //Then
         Mockito.verify(dao).insert(argThat {
             it.productId == defaultProduct.idProduit && it.type == COMMENT && it.comment == "test"
@@ -223,9 +224,9 @@ class LocalShoppingCartRepositoryTest {
                 validatedEvent
         )
         val items = listOf(
-                Item(defaultProduct, 1, true, true)
+                Item(defaultProduct, 1, acceptsSubstitution = true, isSynced = true)
         )
-        val synchronizedItems = FilledSynchronizedItems(lastSynchronizedDateTime, items.toJavaArrayList(), null, null, true, 127.5, emptyList(), mock(), mock())
+        val synchronizedItems = FilledSynchronizedItems(lastSynchronizedDateTime, items.toJavaArrayList(), null, null, true, 127.5, emptyList(), emptyList(), mock())
 
         // When
         repository.setSnapshotAfterSync(validatedItems, synchronizedItems, isUserConnected)
@@ -239,6 +240,7 @@ class LocalShoppingCartRepositoryTest {
                 eq(lastSynchronizedDateTime),
                 eq(true),
                 eq(127.5),
+                ArgumentMatchers.isNull(),
                 eq(isUserConnected)
         )
 
@@ -262,7 +264,7 @@ class LocalShoppingCartRepositoryTest {
         //Given
         //When
         val test = repository.changes.test()
-        repository.addOrUpdateComment(defaultProduct , comment = "test")
+        repository.addOrUpdateComment(defaultProduct, comment = "test")
         //Then
         test.assertValueCount(1)
     }
@@ -332,7 +334,7 @@ class LocalShoppingCartRepositoryTest {
         repository.setSnapshotAfterSync(emptyList(), Empty, isUserConnected)
 
         // Then
-        assertThat(repository.getAll()).isEmpty()
+        assertThat(repository.getAll().size).isEqualTo(1)
         test.assertValueCount(1)
         verify(dao, twice()).getAllEvents()
     }

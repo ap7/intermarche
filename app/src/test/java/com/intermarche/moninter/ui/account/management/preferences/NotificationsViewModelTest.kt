@@ -50,7 +50,7 @@ class NotificationsViewModelTest {
         val voucher = NewsletterOption("voucher", true)
         val options = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher)
         given(getUseCase.get(any())).willReturn(Single.just(OptinStatus(
-                accountOptins = Optins(true, true, true, true),
+                accountOptins = Optins(email = true, sms = true, mail = true, groupement = true, shareDetails = true),
                 newsletterOptions = options
         )))
 
@@ -79,7 +79,7 @@ class NotificationsViewModelTest {
         val voucher = NewsletterOption("voucher", true)
         val options = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher)
         given(getUseCase.get(any())).willReturn(Single.just(OptinStatus(
-                accountOptins = Optins(true, true, true, true),
+                accountOptins = Optins(email = true, sms = true, mail = true, groupement = true, shareDetails = true),
                 newsletterOptions = options
         )))
         given(updateUseCase.set(any())).willReturn(Completable.complete())
@@ -102,7 +102,7 @@ class NotificationsViewModelTest {
         val voucher = NewsletterOption("voucher", true)
         val options = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher)
         given(getUseCase.get(any())).willReturn(Single.just(OptinStatus(
-                accountOptins = Optins(true, true, true, true),
+                accountOptins = Optins(email = true, sms = true, mail = true, groupement = true, shareDetails = true),
                 newsletterOptions = options
         )))
         given(updateUseCase.set(any())).willReturn(Completable.create { /* Infinite loading */ })
@@ -123,7 +123,7 @@ class NotificationsViewModelTest {
         viewModel.listener = listener
         given(getUseCase.get(any())).willReturn(Single.just(
                 OptinStatus(
-                        accountOptins = Optins(email = false, sms = false, mail = true, shareDetails = true),
+                        accountOptins = Optins(email = false, sms = false, mail = true, shareDetails = true, groupement = true),
                         newsletterOptions = NewsletterOptions(null, null, null)
                 )
         ))
@@ -144,7 +144,7 @@ class NotificationsViewModelTest {
         // Given
         given(getUseCase.get(any())).willReturn(Single.just(
                 OptinStatus(
-                        accountOptins = Optins(email = false, sms = false, mail = true, shareDetails = true),
+                        accountOptins = Optins(email = false, sms = false, mail = true, shareDetails = true, groupement = true),
                         newsletterOptions = NewsletterOptions(null, null, null)
                 )
         ))
@@ -164,7 +164,7 @@ class NotificationsViewModelTest {
         // Given
         given(getUseCase.get(any())).willReturn(Single.just(
                 OptinStatus(
-                        accountOptins = Optins(email = false, sms = false, mail = true, shareDetails = true),
+                        accountOptins = Optins(email = false, sms = false, mail = true, shareDetails = true, groupement = true),
                         newsletterOptions = NewsletterOptions(null, null, null)
                 )
         ))
@@ -182,7 +182,7 @@ class NotificationsViewModelTest {
     fun should_update_notification_settings_when_value_changed() {
         given(getUseCase.get(any())).willReturn(Single.just(
                 OptinStatus(
-                        accountOptins = Optins(email = false, sms = false, mail = true, shareDetails = true),
+                        accountOptins = Optins(email = false, sms = false, mail = true, shareDetails = true, groupement = true),
                         newsletterOptions = NewsletterOptions(null, null, null)
                 )
         ))

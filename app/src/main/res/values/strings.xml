@@ -11,6 +11,7 @@
     <string name="confirm">Confirmer</string>
     <string name="quitter">Quitter</string>
     <string name="delete">Supprimer</string>
+    <string name="remove">Retirer</string>
     <string name="free">Offerts</string>
     <string name="gratuit">Gratuit</string>
     <string name="information">Information</string>
@@ -768,6 +769,7 @@
     <string name="usual_products_not_signed_state_sign_up_desc">Pas encore de compte\u00a0?</string>
     <string name="usual_products_not_signed_state_msg">Faites vos courses plus rapidement en retrouvant ici les produits que vous achetez le plus souvent. Pratique\u00a0!</string>
     <string name="usual_product_add_to_cart_content_desc">Ajouter au panier</string>
+    <string name="ws_error_delete_usual_product">Nous sommes désolés, nous n\'avons pas pu retirer ce(s) produit(s) de votre liste.</string>
 
     <!-- Validation -->
     <string name="validation_error_country">Veuillez sélectionner un pays dans la liste</string>

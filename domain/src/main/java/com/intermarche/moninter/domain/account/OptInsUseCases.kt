@@ -26,7 +26,7 @@ class GetOptInsUseCase(private val accountService: AccountService,
             // Account is present on disk and force is not requested
             else -> Single.just(account)
 
-        }.map { it.optins ?: Optins(null, null, null, null) }
+        }.map { it.optins ?: Optins(null, null, null, null, null) }
 
 
         // Prepare get newsletter
@@ -69,6 +69,7 @@ class UpdateOptInsUseCase(private val accountService: AccountService,
                     mail = status.accountOptins.mail
                     shareDetails = status.accountOptins.shareDetails
                     sms = status.accountOptins.sms
+                    groupement = status.accountOptins.groupement
                 }
             })
         } else {

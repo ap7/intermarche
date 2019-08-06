@@ -95,6 +95,7 @@ class NotificationsViewModel(private val getOptInsUseCase: GetOptInsUseCase,
             optinSms = optinStatus.accountOptins.sms
             optinEmail = optinStatus.accountOptins.email
             optinShareDetails = optinStatus.accountOptins.shareDetails
+            optinGroupement = optinStatus.accountOptins.groupement
 
             optinPromo = optinStatus.newsletterOptions.promo?.isActive
             optinDriveInfo = optinStatus.newsletterOptions.driveInfo?.isActive
@@ -113,7 +114,8 @@ class NotificationsViewModel(private val getOptInsUseCase: GetOptInsUseCase,
                                 email = form.optinEmail,
                                 mail = form.optinMail,
                                 sms = form.optinSms,
-                                shareDetails = form.optinShareDetails
+                                shareDetails = form.optinShareDetails,
+                                groupement = form.optinGroupement
                         ),
                         newsletterOptions = NewsletterOptions(
                                 driveInfo = form.optinDriveInfo?.let {
@@ -200,6 +202,9 @@ class NotificationsFormModel(private val notificationManager: MobileNotification
 
     @get:Bindable
     var optinShareDetails: Boolean? by bindable(null, BR.optinShareDetails, ::onChange)
+
+    @get:Bindable
+    var optinGroupement: Boolean? by bindable(null, BR.optinGroupement, ::onChange)
 
     @get:Bindable
     var optinFidTitle: String by bindable("", BR.optinFidTitle)

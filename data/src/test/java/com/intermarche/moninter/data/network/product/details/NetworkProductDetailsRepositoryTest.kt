@@ -16,6 +16,7 @@ import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.ArgumentMatchers
 import org.mockito.Mock
 import org.mockito.junit.MockitoJUnitRunner
 
@@ -40,7 +41,7 @@ class NetworkProductDetailsRepositoryTest {
                                                                            NUTRISCORE.toString(),
                                                                            NUTRITION.toString(),
                                                                            PRIX.toString(),
-                                                                           ORIGINE.toString())), eq("")))
+                                                                           ORIGINE.toString())), ArgumentMatchers.isNull()))
                 .willReturn(Single.just(detailsJson))
 
         // When

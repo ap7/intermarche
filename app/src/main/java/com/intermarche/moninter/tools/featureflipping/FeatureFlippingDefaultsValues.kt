@@ -8,5 +8,5 @@ object FeatureFlippingDefaultsValues {
     const val PRODUCT_DETAILS_V3_DEFAULT_VALUE = true
     const val DOUBLE_PANIER_DEFAULT_VALUE = false
     const val CUSTOMISATION_HOME_DEFAULT_VALUE = false
-
+    const val FID_ORDER_DATE = false
 }

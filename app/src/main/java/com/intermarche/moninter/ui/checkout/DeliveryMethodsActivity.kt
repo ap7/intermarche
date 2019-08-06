@@ -13,6 +13,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFidOrderDateEnabled
 import com.intermarche.moninter.ui.checkout.drive24.DeliverySlotsDrive24Fragment
 import com.intermarche.moninter.ui.store.delivery.UiTimeSlotItem
 import com.intermarche.moninter.utils.go
@@ -122,7 +123,7 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     }
 
     override fun onTimeSlotPicked(item: UiTimeSlotItem, showMessageDelete: Boolean, accessMode: AccessMode?) {
-        if (!validateBenefitExpiration(item)) return
+        if (!isFidOrderDateEnabled() && !validateBenefitExpiration(item)) return
 
         if (item.closedRayons.isNotEmpty()) {
             showClosedRayonDialog(item, accessMode)
@@ -176,7 +177,7 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     override fun onConfirm(timeSlot: TimeSlot, items: List<Item>, isClosedRyaon: Boolean, accessMode: AccessMode?) {
         val currentPositionViewPager = delivery_methods_viewpager?.currentItem
         if (isClosedRyaon) {
-            if (!validateBenefitExpiration(UiTimeSlotItem(timeSlot, timeSlot.rayonTimeSlots)))
+            if (!isFidOrderDateEnabled() && !validateBenefitExpiration(UiTimeSlotItem(timeSlot, timeSlot.rayonTimeSlots)))
                 return
             progress_deleting.show(true)
             compositeDisposable += viewModel.retryStepOne(items, accessMode)

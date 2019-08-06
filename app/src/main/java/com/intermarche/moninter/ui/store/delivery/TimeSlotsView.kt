@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.store.delivery.availableSlots
 import com.intermarche.moninter.domain.store.delivery.format
 import com.intermarche.moninter.domain.store.delivery.unavailableSlots
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFidOrderDateEnabled
 import com.intermarche.moninter.ui.checkout.DeliverySlotDescView
 import com.intermarche.moninter.ui.checkout.UiDeliverySlotDesc
 import com.intermarche.moninter.ui.shared.widget.ArrayAdapter
@@ -77,10 +78,12 @@ class TimeSlotsView(private val view: RecyclerView,
         var isLoyaltyWarningAlreadyShown = false
         val listItems = items.fold(mutableListOf<Item>()) { acc, day ->
             acc.apply {
-                benefitExpirationDate?.let {
-                    if (!isLoyaltyWarningAlreadyShown && it.toLocalDate().isBefore(day.date) && day.availableSlots.isNotEmpty()) {
-                        add(BonusExpirationErrorMessage())
-                        isLoyaltyWarningAlreadyShown = true
+                if (!isFidOrderDateEnabled()) {
+                    benefitExpirationDate?.let {
+                        if (!isLoyaltyWarningAlreadyShown && it.toLocalDate().isBefore(day.date) && day.availableSlots.isNotEmpty()) {
+                            add(BonusExpirationErrorMessage())
+                            isLoyaltyWarningAlreadyShown = true
+                        }
                     }
                 }
                 add(Header(day.format(), day.toSlotsAvailableCount(AndroidResources(view.context))))

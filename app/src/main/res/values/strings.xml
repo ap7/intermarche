@@ -1443,4 +1443,7 @@ Etat du produit : <b>%s</b>
     <string name="delete_shipping_adress">Supprimer cette adresse</string>
     <string name="product_replacement_label">Remplacer un produit</string>
 
+    <!--Feature flipping titles-->
+    <string name="feature_fid_order_date">Fid en date de commande</string>
+
 </resources>

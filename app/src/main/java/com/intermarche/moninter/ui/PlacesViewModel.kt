@@ -105,7 +105,6 @@ open class PlacesViewModel(private val placeSearch: PlaceSearch, private val loc
                         else -> placeSearch.geocodeSingle(text, DEFAULT_BOUNDARIES).toObservable()
                     }.subscribeOn(scheduler)
                             .doOnError { errorsRelay.accept(it) }
-                            .onErrorResumeNext(Observable.empty())
                 }
     }
 

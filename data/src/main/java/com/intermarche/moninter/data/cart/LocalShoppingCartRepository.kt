@@ -87,6 +87,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                     if (isUserConnected) {
                         synchronized(cart) {
                             cart.clear()
+                            cartMkp.clear()
                             val snapshotItems = mutableListOf<SnapshotItem>()
                             events.forEach { event ->
                                 when (event.type) {

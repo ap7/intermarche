@@ -14,7 +14,7 @@ data class Product(
         val conditioning: String?,
         val volume: Int,
         val initialPrice: Double,
-        val pricePerUnit: Double?,
+        var pricePerUnit: Double?,
         val priceUnitLabel: String?,
         val firstQuantityIncrement: Int,
         val quantityIncrement: Int,

@@ -412,23 +412,31 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     /* ***************** */
 
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
+
+
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = product.marketPlace?.offerId)
         tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
     }
 
     private fun showQuantityPicker(product: Product) {
         product.marketPlace?.let {
-            QuantityPickerDialog.show(this, product, viewModel.getMKPCartItem(idPdrouct = product.idProduit, offerId = it.offerId)?.quantityIncrementCount,offerId = it.offerId)
+            QuantityPickerDialog.show(this, product, viewModel.getMKPCartItem(idPdrouct = product.idProduit, offerId = it.offerId)?.quantityIncrementCount, offerId = it.offerId)
         } ?: kotlin.run {
-            QuantityPickerDialog.show(this, product, viewModel.getShoppingCartItem(product.idProduit)?.quantityIncrementCount,offerId = null)
+            QuantityPickerDialog.show(this, product, viewModel.getShoppingCartItem(product.idProduit)?.quantityIncrementCount, offerId = null)
         }
     }
-
+    private fun updateMarketPlacePriceLocal(product:Product){
+        val marketPlacePrice = product.marketPlace?.offers?.firstOrNull()?.price
+        if (marketPlacePrice != null) {
+            product.pricePerUnit = marketPlacePrice
+        }
+    }
     /* ***************** */
     /*    View Manager   */
     /* ***************** */
 
     override fun onShoppingCartClick(model: ProductCellLayout.Model) {
+        updateMarketPlacePriceLocal(model.product)
         dialog = addToShoppingCart(model.product) { quantity ->
             viewModel.updateItemQuantity(model.product, quantity, offerId = model.product.marketPlace?.offerId)
         }

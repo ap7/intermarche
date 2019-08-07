@@ -24,6 +24,7 @@ import com.intermarche.moninter.domain.cart.CART_TYPE.ALL
 import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
 import com.intermarche.moninter.domain.cart.CART_TYPE.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Delivery
 import com.intermarche.moninter.domain.product.Mode
 import com.intermarche.moninter.domain.product.Product
@@ -206,6 +207,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     private val bestOfferId = product.marketPlace?.offerId
     var currentOfferId = bestOfferId
     private fun onSimilarOfferClicked(similarOffer: SimilarOffer) {
+        product.pricePerUnit = similarOffer.price
         price.set(decoratePrice(price = similarOffer.price
                 ?: 0.0, locale = Locale.getDefault(), resources = resources, product = product))
         val isBestOffer = currentOfferId == bestOfferId
@@ -230,9 +232,22 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         }
         similarOffers.add(similarOfferToAdd)
         currentOfferId = similarOffer.offerId
+        currentOfferId?.let {
+            updateQuantity(shoppingCart[product.idProduit, it])
+        }
         updateSimilarOfferViewModels()
         listener?.onSimilarOfferUpdated()
 
+    }
+
+    private fun updateQuantity(myProductInCart: Item?) {
+        if (myProductInCart == null) {
+            isInCart.set(false)
+            currentQuantity.set(null)
+        } else {
+            isInCart.set(true)
+            currentQuantity.set(myProductInCart.getQuantityLabel())
+        }
     }
 
     private fun updateSimilarOfferViewModels() {
@@ -244,12 +259,6 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                                                                       onSimilarOfferClicked(it)
                                                                   }))
         }
-    }
-
-    init {
-        price.set(product.decoratePrice(resources, Locale.getDefault()))
-        updateMarketPlaceDelivery(product.marketPlace?.delivery)
-
     }
 
 
@@ -335,6 +344,8 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     }
 
     init {
+        price.set(product.decoratePrice(resources, Locale.getDefault()))
+        updateMarketPlaceDelivery(product.marketPlace?.delivery)
         compositeDisposable += shoppingCart.observeItems(if (isMarketPlace) MKP else ITM)
                 .subscribeOn(ItmSchedulers.computation())
                 .subscribe({ cart ->
@@ -345,13 +356,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                                        it.product.idProduit == this.product.idProduit
                                    }
                                }
-                               if (myProductInCart == null) {
-                                   isInCart.set(false)
-                                   currentQuantity.set(null)
-                               } else {
-                                   isInCart.set(true)
-                                   currentQuantity.set(myProductInCart.getQuantityLabel())
-                               }
+                               updateQuantity(myProductInCart)
                            }, {
                                Timber.e(it)
                                CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.shoppingCart.observeItems()")

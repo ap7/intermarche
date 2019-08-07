@@ -25,6 +25,7 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems.DetailsPaniers
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Empty
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.utils.isNullOrEmpty
@@ -273,7 +274,9 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
         val globalQuantity = quantityDiff + currentCartItemQuantity
         val priceOffer = product.offers?.firstOrNull {
             it.offerId == offerId
-        }?.price ?: 0.0
+        }?.price ?: kotlin.run {
+            product.initialPrice
+        }
         Item(product, quantityDiff + currentCartItemQuantity, false, false, comment = "", offerId = offerId, price = globalQuantity * priceOffer).let {
             cartMkp["${product.idProduit}.$offerId"] = it
             return it
@@ -337,7 +340,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
     }
 
     override fun getAll(cartType: CART_TYPE): Collection<Item> = when (cartType) {
-        MKP -> cartMkp.values
+        MKP -> cartMkp.values.filter { it.quantityIncrementCount != 0 }
         ITM -> cart.values.filter { it.quantityIncrementCount != 0 }
         ALL -> {
             val collection: MutableCollection<Item> = mutableListOf()

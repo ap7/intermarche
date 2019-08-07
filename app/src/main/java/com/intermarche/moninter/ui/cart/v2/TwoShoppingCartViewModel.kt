@@ -12,6 +12,7 @@ import com.intermarche.moninter.core.toLabel
 import com.intermarche.moninter.domain.NeedReLoggingException
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
+import com.intermarche.moninter.domain.cart.CART_TYPE.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.SynchronizedItems.DetailsPaniers
 import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
@@ -181,24 +182,20 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
 
     fun getStateCart(uiTwoShopping: UiTwoShopping): STATE_CART {
         val detailsPaniers = uiTwoShopping.detailsPaniers
+        var countMkp: Int = 0
+        var countItm: Int = 0
+        if (!userSession.isSignedIn()) {
+            countMkp = shoppingCart.getItems(MKP).count()
+            countItm = uiTwoShopping.numberProductIntermarche
+        } else {
+            countMkp = detailsPaniers?.markertPlaceCart?.nombreArticles ?: 0
+            countItm = uiTwoShopping.numberProductIntermarche
+        }
         return if (!uiTwoShopping.isEcommerce) NOT_ECOMERCE else {
-            if (detailsPaniers == null) {
-                if (uiTwoShopping.numberProductIntermarche > 0) PDV_ONLY else EMPTY
+            if (countMkp == 0) {
+                if (countItm > 0) PDV_ONLY else EMPTY
             } else {
-                val marketPlaceCart = detailsPaniers.markertPlaceCart
-                if (marketPlaceCart == null) {
-                    if (uiTwoShopping.numberProductIntermarche > 0) PDV_ONLY else EMPTY
-                } else {
-                    marketPlaceCart.nombreArticles?.let {
-                        return if (it > 0 && uiTwoShopping.numberProductIntermarche > 0) DOUBLE
-                        else if (it == 0 && uiTwoShopping.numberProductIntermarche > 0) PDV_ONLY
-                        else if (it > 0 && uiTwoShopping.numberProductIntermarche == 0) MKP_ONLY
-                        else EMPTY
-                    } ?: kotlin.run {
-                        if (uiTwoShopping.numberProductIntermarche > 0) PDV_ONLY else EMPTY
-
-                    }
-                }
+                if (countItm > 0) DOUBLE else MKP_ONLY
             }
         }
     }

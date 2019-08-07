@@ -180,8 +180,6 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
             if (!validateBenefitExpiration(UiTimeSlotItem(timeSlot, timeSlot.rayonTimeSlots)))
                 return
             compositeDisposable += viewModel.retryStepOne(items, accessMode)
-                    .subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.mainThread())
                     .doOnSubscribe { progress_deleting.show(true) }
                     .doFinally { progress_deleting.go(true) }
                     .map { deliveryMethods ->

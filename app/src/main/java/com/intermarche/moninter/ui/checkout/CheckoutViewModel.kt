@@ -350,7 +350,8 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                     shoppingCartSummary = getCartSummary()
                     reinitValues()
                     validateCart(it, accessMode)
-                }
+                }.subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
 
     }
 

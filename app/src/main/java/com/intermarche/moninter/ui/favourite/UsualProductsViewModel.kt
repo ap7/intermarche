@@ -135,36 +135,35 @@ class UsualProductsViewModel(
     var nbrProducts = 0
 
 
-    var headerListener = object : UsualProductsHeaderListener{
-            override fun onEditClicked() {
-                productsViewModel.forEach {
-                    if(it is UsualProductViewModel )
-                    {
-                        it.isEditMode.set(true)
-                    }
+    var headerListener = object : UsualProductsHeaderListener {
+        override fun onEditClicked() {
+            visibilityPullToRefresh.set(false)
+            productsViewModel.forEach {
+                if (it is UsualProductViewModel) {
+                    it.isEditMode.set(true)
                 }
             }
+        }
 
-            override fun onCancelEditClicked() {
-                productsViewModel.forEach {
-                    if(it is UsualProductViewModel )
-                    {
-                        it.isEditMode.set(false)
-                        it.isEnabled.set(false)
-                    }
+        override fun onCancelEditClicked() {
+            productsViewModel.forEach {
+                if (it is UsualProductViewModel) {
+                    it.isEditMode.set(false)
+                    it.isEnabled.set(false)
                 }
             }
+            visibilityPullToRefresh.set(true)
+        }
 
-            override fun onRemoveClicked() {
-                var products  = arrayListOf<String>()
-                productsViewModel.forEach {
-                    if(it is UsualProductViewModel && it.isEnabled.get())
-                    {
-                        products.add(it.cellModel.product.idProduit)
-                    }
+        override fun onRemoveClicked() {
+            var products = arrayListOf<String>()
+            productsViewModel.forEach {
+                if (it is UsualProductViewModel && it.isEnabled.get()) {
+                    products.add(it.cellModel.product.idProduit)
                 }
-                removeUsualProductsByID(products)
             }
+            removeUsualProductsByID(products)
+        }
     }
 
     @OnLifecycleEvent(Lifecycle.Event.ON_CREATE)
@@ -178,12 +177,18 @@ class UsualProductsViewModel(
 
     @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)
     fun checkUserSession() {
+
         visibilityPullToRefresh.set(userSession.isSignedIn())
         if (!userSession.isSignedIn()) {
             displayNotSignedInState()
         } else {
             if (productsViewModel.isEmpty()) {
                 observeUsualProducts()
+            }
+            headerListViewModel.get()?.let {
+                if (it.isEditMode.get()) {
+                    visibilityPullToRefresh.set(false)
+                }
             }
         }
     }
@@ -308,23 +313,24 @@ class UsualProductsViewModel(
 
     }
 
-    private fun removeUsualProductsByID(products : List<String>)
-    {
+    private fun removeUsualProductsByID(products: List<String>) {
         usualProductsDisposable.clear()
         usualProductsDisposable += usualProductsRepository.deleteUsualProducts(accountId = userProfile.getAuthProfile()!!.accountId, products = products)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .doOnSubscribe {isLoading.set(true)}
-                .doFinally { isLoading.set(false) }
+                .doOnSubscribe { isLoading.set(true) }
+                .doFinally {
+                    visibilityPullToRefresh.set(true)
+                    isLoading.set(false)
+                }
                 .subscribe({
                                onRefresh()
                            }, {
 
-                    listener?.onDeleteProductsError()
+                               listener?.onDeleteProductsError()
 
-                })
+                           })
     }
-
 
 
     private fun updateCellItemQuantity(product: Product, newQuantity: Int) {
@@ -500,19 +506,18 @@ class UsualProductsViewModelFactory(private val resources: AndroidResources,
 }
 
 class UsualProductHeaderViewModel(val nbrProducts: Int,
-                                  val showHeader : Boolean,
-                                  var listener :UsualProductsHeaderListener,
+                                  val showHeader: Boolean,
+                                  var listener: UsualProductsHeaderListener,
                                   override val layout: Int = R.layout.usual_product_list_header,
-                                  override val variable: Int = BR.model) : AutobindedViewModel, BaseObservable()  {
+                                  override val variable: Int = BR.model) : AutobindedViewModel, BaseObservable() {
 
     var labelNbrProducts: ObservableString = ObservableString("$nbrProducts Produits")
     var isEditMode: ObservableBoolean = ObservableBoolean(false)
     var shouldShowHeader: ObservableBoolean = ObservableBoolean(showHeader)
 
 
-
     fun onEditClicked() {
-       isEditMode.set(true)
+        isEditMode.set(true)
         listener.onEditClicked()
     }
 
@@ -528,13 +533,12 @@ class UsualProductHeaderViewModel(val nbrProducts: Int,
 }
 
 
-
 class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
                             val resources: AndroidResources,
                             val listener: UsualProductsViewModel.UsualProductsListener?,
                             val expandedViews: MutableSet<String>,
-                            var isEditable : Boolean = false,
-                            var shouldRemove : Boolean = false,
+                            var isEditable: Boolean = false,
+                            var shouldRemove: Boolean = false,
                             override val layout: Int = R.layout.binded_product_list_item,
                             override val variable: Int = BR.model) : AutobindedViewModel, BaseObservable() {
 
@@ -573,7 +577,6 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
             cellModel.marketPlaceSeller?.let {
                 resources.getString(R.string.solde_by, cellModel.marketPlaceSeller).toHtmlSpanned()
             } ?: ""
-
 
 
     var isEnabled = ObservableBoolean(false)

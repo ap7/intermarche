@@ -24,8 +24,8 @@ import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.HISTORIC_SEARCH
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.SEARCH_WITH_SCAN
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
-import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
+import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.asError
@@ -58,7 +58,6 @@ import com.intermarche.moninter.utils.inputMethodManager
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.rootView
 import com.intermarche.moninter.utils.show
-import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import kotlinx.android.parcel.Parcelize
@@ -82,14 +81,16 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
             }
         }
 
-        fun createIntent(source: Activity, options: DeepLinkOptions): Intent {
+        fun createIntent(source: Activity, options: DeepLinkOptions, showScan: Boolean = true): Intent {
             return createIntent(source).apply {
                 putExtra(PARAM_SEARCH_DEEP_LINK_OPTIONS, options)
+                putExtra(PARAM_SHOULD_SHOW_SCAN_BAR, showScan)
             }
         }
 
 
         private const val PARAM_SEARCH_DEEP_LINK_OPTIONS = "PARAM_SEARCH_DEEP_LINK_OPTIONS"
+        private const val PARAM_SHOULD_SHOW_SCAN_BAR = "PARAM_SHOULD_SHOW_SCAN_BAR"
 
         const val ARG_IS_SEARCH_MODE = "ARG_IS_SEARCH_MODE"
         const val ARG_CURRENT_TERMS = "ARG_CURRENT_TERMS"
@@ -132,6 +133,10 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         if (intent.hasExtra(ARG_QUERY)) {
             initialQuery = intent.getStringExtra(ARG_QUERY)
         }
+        var showScan = true
+        if (intent.hasExtra(PARAM_SHOULD_SHOW_SCAN_BAR)) {
+            showScan = intent.getBooleanExtra(PARAM_SHOULD_SHOW_SCAN_BAR, true)
+        }
         searchViewManager = SearchViewManager(rootView, this, initialQuery)
 
         autocompleteViewModel = getViewModel { autocompleteViewModelFactory.supply() }
@@ -139,7 +144,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         bindings.autocomplete = autocompleteViewModel
         search_last_layout.itemAnimator = DefaultItemAnimator()
 
-        if (LocalFeatureFlipping.isFeatureActivated(SEARCH_WITH_SCAN)) {
+        if (LocalFeatureFlipping.isFeatureActivated(SEARCH_WITH_SCAN) && showScan) {
             scan.show()
             scan_divider.show()
         } else {

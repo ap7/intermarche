@@ -15,9 +15,9 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MARKET_PLACE
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.CallbackActivity
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
@@ -153,7 +153,10 @@ class UriToIntentMapper(private val activity: Activity,
                                            emitter.onSuccess(ProductDetailsActivity.createIntent(activity, productDetails = productDetails))
                                        }
                                    },
-                                   { Timber.e(it, "get details products by ID failed") })
+                                   {
+                                       Timber.e(it, "get details products by ID failed")
+                                       emitter.onSuccess(searchIntent(uri, false))
+                                   })
             }
 
         }
@@ -197,7 +200,7 @@ class UriToIntentMapper(private val activity: Activity,
 
     }
 
-    private fun searchIntent(uri: Uri): Intent {
+    private fun searchIntent(uri: Uri, showScan: Boolean = true): Intent {
         var keyword = uri.lastPathSegment
         val filters = mutableListOf<Int>()
 
@@ -206,7 +209,7 @@ class UriToIntentMapper(private val activity: Activity,
             uri.pathSegments[2].split("-").map { filters.add(it.toInt()) }
         }
 
-        return SearchActivity.createIntent(activity, SearchActivity.DeepLinkOptions(keyword, filters))
+        return SearchActivity.createIntent(activity, SearchActivity.DeepLinkOptions(keyword, filters), showScan)
     }
 
     @SuppressLint("CheckResult")

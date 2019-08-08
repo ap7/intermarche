@@ -5,6 +5,10 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.core.toPricePerUnitLabel
+import com.intermarche.moninter.domain.cart.CART_TYPE
+import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
+import com.intermarche.moninter.domain.cart.CART_TYPE.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ui.cart.UiCartItem
@@ -12,6 +16,7 @@ import com.intermarche.moninter.ui.shared.views.ImageOption
 import com.intermarche.moninter.ui.shared.views.benefit.BenefitView
 import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
+import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.android.toOriginFormat
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.hide
@@ -19,7 +24,8 @@ import com.intermarche.moninter.utils.removeOnClickListener
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.showPopupMenu
 
-class CartItemView(override val view: View, private val callbacks: Callbacks) : ViewHolderDelegate<UiCartItem> {
+
+class CartItemView(override val view: View, private val callbacks: Callbacks, val typeCart: CART_TYPE) : ViewHolderDelegate<UiCartItem> {
 
     private val descriptionView = view.findViewById<TextView>(R.id.cart_item_description)
     private val conditioningView = view.findViewById<TextView>(R.id.cart_item_conditioning)
@@ -43,9 +49,19 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
     private val importantPictoLabel = view.findViewById<TextView>(R.id.product_important_picto_label)
     private val moreMenuCartPictoIcon = view.findViewById<ImageView>(R.id.more_menu_cart_item)
     private val productCommentPictoIcon = view.findViewById<ImageView>(R.id.product_comment_icon)
+    private val marketPlaceSellerView = view.findViewById<TextView>(R.id.market_place_seller)
+    private val marketPlaceDeliveryView = view.findViewById<TextView>(R.id.market_place_delivery)
 
     override fun bindItem(item: UiCartItem) {
         item.apply {
+
+            if (typeCart == ITM) {
+                moreMenuCartPictoIcon.show()
+            } else {
+                moreMenuCartPictoIcon.go()
+            }
+
+
             descriptionView.apply {
                 text = description
                 isEnabled = isAvailable
@@ -109,18 +125,25 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
             }
 
             if (isAvailable) {
+
+                productPriceView.text = if (productPrice == null || productPrice.trim().equals("null")) "" else productPrice
                 availableView.show()
-                moreMenuCartPictoIcon.show()
+                if (typeCart == ITM) {
+                    moreMenuCartPictoIcon.show()
+                }
                 unavailableView.hide()
                 benefitView.show()
-                productPriceView.text = productPrice
+
+
                 totalPriceView.text = totalPrice
                 quantityView.apply {
                     text = quantity
                     setOnClickListener { callbacks.onQuantityClick(cartItem) }
                 }
             } else {
-                moreMenuCartPictoIcon.go()
+                if (typeCart == ITM) {
+                    moreMenuCartPictoIcon.go()
+                }
                 quantityReadOnlyView.text = quantity
                 availableView.hide()
                 benefitView.go()
@@ -162,6 +185,19 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
                 productCommentPictoIcon.show(true)
             }
 
+            marketPlaceDelivery?.let {
+                marketPlaceDeliveryView.text = it
+                marketPlaceDeliveryView.show()
+            } ?: run {
+                marketPlaceDeliveryView.go()
+            }
+
+            marketPlaceSeller?.let {
+                marketPlaceSellerView.text = view.context.getString(R.string.solde_by, marketPlaceSeller)?.toHtmlSpanned()
+                marketPlaceSellerView.show()
+            } ?: run {
+                marketPlaceSellerView.go()
+            }
         }
     }
 

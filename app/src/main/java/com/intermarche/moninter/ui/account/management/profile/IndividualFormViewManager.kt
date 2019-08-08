@@ -41,10 +41,6 @@ class IndividualFormViewManager(view: View,
             }
         }
 
-        firstNameView.hint = view.resources.getString(R.string.signup_identity_part_field_firstname)
-        lastNameView.hint = view.resources.getString(R.string.signup_identity_part_field_lastname)
-
-
     }
 
     private fun showBirthDatePicker() {

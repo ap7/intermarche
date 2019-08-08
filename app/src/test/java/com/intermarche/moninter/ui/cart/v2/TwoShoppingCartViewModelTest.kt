@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.cart.v2
 
 import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
-import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartInfo
 import com.intermarche.moninter.domain.cart.SynchronizedItems.DetailsPaniers
 import com.intermarche.moninter.ui.cart.v2.STATE_CART.DOUBLE
@@ -13,7 +12,6 @@ import com.intermarche.moninter.utils.mock
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.mockito.Mockito
 import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
@@ -25,7 +23,7 @@ class TwoShoppingCartViewModelTest {
     @Before
     fun before() {
         MockitoAnnotations.initMocks(this)
-        viewModel = TwoShoppingCartViewModel(mock(), mock(), mock(), mock(), mock(), mock(), mock())
+        viewModel = TwoShoppingCartViewModel(mock(), mock(), mock(), mock(), mock(), mock())
     }
 
     @Test
@@ -109,6 +107,7 @@ class TwoShoppingCartViewModelTest {
         Truth.assertThat(cartState.name == PDV_ONLY.name).isTrue()
 
     }
+
     @Test
     fun should_double_cart_when_details_panier_not_empty_not_empty_pdv() {
         // Given
@@ -116,7 +115,7 @@ class TwoShoppingCartViewModelTest {
                 markertPlaceCart = CartInfo(0.0, nombreArticles = 1, valorisation = null),
                 pdvCar = CartInfo(0.0, nombreArticles = 0, valorisation = null)
         )
-         val uiTwoShopping = UiTwoShopping(
+        val uiTwoShopping = UiTwoShopping(
                 isEcommerce = true,
                 discount = 0.0,
                 eCommerceServices = emptyList(),
@@ -130,8 +129,9 @@ class TwoShoppingCartViewModelTest {
         Truth.assertThat(cartState.name == DOUBLE.name).isTrue()
 
     }
+
     @Test
-    fun should_not_ecommerce_cart_when_is_not_ecommerce(){
+    fun should_not_ecommerce_cart_when_is_not_ecommerce() {
         // Given
         val detailsPaniers = DetailsPaniers(
                 markertPlaceCart = null,

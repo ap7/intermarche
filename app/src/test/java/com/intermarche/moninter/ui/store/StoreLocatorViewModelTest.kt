@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.store
 
-import com.google.android.gms.location.places.AutocompleteFilter
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
@@ -39,10 +38,8 @@ import io.reactivex.schedulers.Schedulers
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.mockito.ArgumentMatchers
 import org.mockito.BDDMockito
 import org.mockito.Mockito
-import org.mockito.Mockito.isNull
 import org.mockito.Mockito.verify
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
@@ -178,7 +175,7 @@ class StoreLocatorViewModelTest {
         // Given
         val viewModel = viewModel(StoreType.DRIVE)
         given(userProfilePref.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
-        given(saveUserDrive.execute(eq(store), ArgumentMatchers.isNull())).willReturn(Completable.complete())
+        given(saveUserDrive.execute(eq(store), any())).willReturn(Completable.complete())
 
         // When
         viewModel.saveStore(store, DRIVE)
@@ -186,7 +183,7 @@ class StoreLocatorViewModelTest {
                 .assertComplete()
 
         // Then
-        verify(saveUserDrive, once()).execute(eq(store), ArgumentMatchers.isNull())
+        verify(saveUserDrive, once()).execute(eq(store), any())
     }
 
     @Test
@@ -318,13 +315,13 @@ class StoreLocatorViewModelTest {
         val viewModel = viewModel(StoreType.DRIVE)
         val store = storeDrive24
         val type = StoreType.DRIVE
-        given(saveUserDrive.execute(eq(store),eq({}))).willReturn(Completable.complete())
+        given(saveUserDrive.execute(eq(store), any())).willReturn(Completable.complete())
 
         // When
         viewModel.saveStore(store, type).test()
 
         // Then
-        verify(saveUserDrive).execute(eq(store), eq({}))
+        verify(saveUserDrive).execute(eq(store), any())
 
     }
 

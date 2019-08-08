@@ -35,6 +35,7 @@ class FormTextInputLayout(context: Context, attrs: AttributeSet? = null) : TextI
         context.obtainStyledAttributes(attrs, R.styleable.FormTextInputLayout, 0, 0).use {
             isRequired = getBoolean(R.styleable.FormTextInputLayout_isRequired, false)
             addStarSuffix = isRequired && getBoolean(R.styleable.FormTextInputLayout_hasStarSuffix, isRequired)
+
         }
     }
 
@@ -47,9 +48,11 @@ class FormTextInputLayout(context: Context, attrs: AttributeSet? = null) : TextI
 
     override fun onFinishInflate() {
         super.onFinishInflate()
+
         if (hint != null && addStarSuffix) {
             hint = "$hint*"
         }
+
         editText?.addTextChangedListener(object : TextWatcher {
             override fun afterTextChanged(s: Editable) {
                 textChangeListener?.invoke(s.toString())
@@ -63,6 +66,7 @@ class FormTextInputLayout(context: Context, attrs: AttributeSet? = null) : TextI
         })
         // Workaround for hints that don't have correct font when edit text mode is newPassword
         editText?.let { setTypeface(it.typeface) }
+
     }
 
     override fun isEmpty(): Boolean {

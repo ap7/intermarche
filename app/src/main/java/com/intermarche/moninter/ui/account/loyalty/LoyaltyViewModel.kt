@@ -144,7 +144,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
             Single.just(localAccount)
         }
 
-        compositeDisposable += getAccount
+        compositeDisposable += getAccount.observeOn(ItmSchedulers.mainThread())
                 .subscribe({ account ->
                                val loyaltyCard = account.loyaltyCard
                                when {

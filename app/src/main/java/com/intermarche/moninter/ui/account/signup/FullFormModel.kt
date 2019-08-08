@@ -110,10 +110,13 @@ class FullFormModel(defaultCountry: Country?,
     val optinSmsValidator = SmsOptinField({ country }, { phone })
 
     @get:Bindable
-    var optinMail: Boolean? by bindable(null, BR.optinMail)
+    var optinMail: Boolean? by bindable(true, BR.optinMail)
 
     @get:Bindable
     var optinShareDetails: Boolean? by bindable(null, BR.optinShareDetails)
+
+    @get:Bindable
+    var optinGroupement: Boolean? by bindable(null, BR.optinGroupement)
 
     @get:Bindable
     var loyaltyCardNumber: String? by bindable(null, BR.loyaltyCardNumber)

@@ -9,7 +9,9 @@
     <string name="common_continue">Continuer</string>
     <string name="close_dialog">Fermer</string>
     <string name="confirm">Confirmer</string>
+    <string name="quitter">Quitter</string>
     <string name="delete">Supprimer</string>
+    <string name="remove">Retirer</string>
     <string name="free">Offerts</string>
     <string name="gratuit">Gratuit</string>
     <string name="information">Information</string>
@@ -119,10 +121,11 @@
     <string name="full_form_field_locality">Lieu-dit ou boîte postale</string>
     <string name="full_form_field_phone">Numéro de téléphone</string>
     <string name="full_form_field_postcode">Code postal</string>
-    <string name="full_form_optin_body">Recevoir les communications de la part d\'Intermarché et de ses filiales (Netto, Bricomarché, Roady, etc.)</string>
+    <string name="full_form_optin_body">Acceptez-vous de recevoir les bons plans d\'Intermaché ?</string>
     <string name="full_form_optin_email">Par email\u00a0:</string>
     <string name="full_form_optin_mail">Par courrier\u00a0:</string>
-    <string name="full_form_optin_share_details">Accepter que mes coordonnées soient transmises à des partenaires du Groupement des Mousquetaires pour bénéficier de promotions.*</string>
+    <string name="full_form_optin_groupement">Acceptez-vous de recevoir par Email les bons plans des autres enseignes du Groupement (notamment Bricomarché, Bricorama, Bricocash, Poivre Rouge, Roady, Netto) ?</string>
+    <string name="full_form_optin_partenaire">Acceptez-vous de recevoir par Email les bons plans de la part de nos partenaires ?</string>
     <string name="full_form_optin_sms">Par SMS\u00a0:</string>
     <string name="full_form_optin_spinner_hint">Sélectionner</string>
     <string name="full_form_optin_title">Recevoir les promotions et actualités</string>
@@ -676,8 +679,8 @@
     <string name="signup_prompt_password">Mot de passe</string>
     <string name="signup_selectedstore_change">Changer</string>
     <string name="signup_select_a_store_title">Changement de magasin</string>
-    <string name="signup_select_a_store_message">Un autre magasin est associé à votre compte. Vous devez en sélectionner un pour faire vos courses. Changez-en à tout moment dans la rubrique \"Magasin\".</string>
-    <string name="signup_store_selected_not_found">Aucun magasin n\'est sélectionné</string>
+    <string name="signup_select_a_store_message">Pour profiter de toutes nos fonctionnalités, associez un magasin à votre compte.</string>
+    <string name="signup_store_selected_not_found">Choisissez votre Intermarché</string>
     <string name="signup_selectedstore_title">MAGASIN SÉLECTIONNÉ</string>
     <string name="signup_success_body"><![CDATA[Votre compte a été créé, il ne reste plus qu\'à l\’activer.<br/><br/>Cliquez sur le lien qui vous a été envoyé par email à l\’adresse <b>%1s</b>. Ce lien est valable durant 7 jours. Passé ce délai, vos informations seront effacées.]]></string>
     <string name="signup_success_cta">Commencer mes courses</string>
@@ -766,6 +769,7 @@
     <string name="usual_products_not_signed_state_sign_up_desc">Pas encore de compte\u00a0?</string>
     <string name="usual_products_not_signed_state_msg">Faites vos courses plus rapidement en retrouvant ici les produits que vous achetez le plus souvent. Pratique\u00a0!</string>
     <string name="usual_product_add_to_cart_content_desc">Ajouter au panier</string>
+    <string name="ws_error_delete_usual_product">Nous sommes désolés, nous n\'avons pas pu retirer ce(s) produit(s) de votre liste.</string>
 
     <!-- Validation -->
     <string name="validation_error_country">Veuillez sélectionner un pays dans la liste</string>
@@ -775,9 +779,9 @@
     <string name="welcome_action_go_ime">Me connecter</string>
     <string name="welcome_signin_cta">Me connecter</string>
     <string name="welcome_signin_title">Déjà enregistré\u00a0?</string>
-    <string name="welcome_start_shopping_cta">Entrer dans un magasin</string>
-    <string name="welcome_start_shopping_description">Pour voir les prospectus, débuter vos courses ou créer un compte, commencez par choisir un magasin.</string>
-    <string name="welcome_start_shopping_title">Commencer mes courses</string>
+    <string name="welcome_start_shopping_cta">Choisir mon magasin</string>
+    <string name="welcome_start_shopping_description">Pour débuter vos courses, voir les prospectus ou créer votre compte, commencez par choisir un magasin.</string>
+    <string name="welcome_start_shopping_title">Bienvenue à bord</string>
     <string name="welcome_title">Bienvenue</string>
 
 
@@ -900,7 +904,7 @@
 
     <!-- Account -->
     <string name="account_login_title">Déjà enregistré\u00a0?</string>
-    <string name="account_login_description">Connectez-vous à votre compte et accédez à l’ensemble des fonctionnalités de votre application !</string>
+    <string name="account_login_description">Connectez-vous à votre compte pour accéder à l’ensemble des fonctionnalités de votre application !</string>
     <string name="account_login_connect">Me connecter</string>
 
     <string name="account_register_title">Nouveau client\u00a0?</string>
@@ -962,9 +966,11 @@
     <string name="account_addresses_billing_address">Adresse de facturation</string>
     <string name="account_addresses_delivery_addresses">Adresse(s) de livraison</string>
 
+    <string name="account_no_address_msg">Allez plus vite dès votre première commande en enregistrant votre adresse. Elle sera définie comme adresse de livraison par défaut.</string>
     <string name="account_empty_address_title">Renseignez votre adresse\u00a0!</string>
     <string name="account_empty_address_desc">Enregistrez votre première adresse\u00a0! Elle sera définie comme adresse de livraison par défaut.</string>
     <string name="account_empty_address_button">Compléter mon compte</string>
+    <string name="account_empty_address_msg_dialog">Vous ne pourrez pas finaliser votre commande si votre compte n\'est pas complet. Êtes-vous sur de vouloir quitter cette page ?</string>
 
     <string name="account_help_title">Aide et contact</string>
     <string name="account_help_need_help">Besoin d\'aide ou de conseils\u00a0?</string>
@@ -1436,5 +1442,8 @@ Etat du produit : <b>%s</b>
 
     <string name="delete_shipping_adress">Supprimer cette adresse</string>
     <string name="product_replacement_label">Remplacer un produit</string>
+
+    <!--Feature flipping titles-->
+    <string name="feature_fid_order_date">Fid en date de commande</string>
 
 </resources>

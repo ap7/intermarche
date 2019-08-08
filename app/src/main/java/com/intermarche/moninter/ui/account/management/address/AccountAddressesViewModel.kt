@@ -44,6 +44,7 @@ class AccountAddressesViewModel(private val addressesRepository: UserAddressesRe
 
     val addressItems = ObservableArrayList<AutobindedViewModel>()
     val isLoading = ObservableBoolean(false)
+    var hasNoAddress = ObservableBoolean(false)
 
     fun refresh() = fetchData()
 
@@ -69,8 +70,22 @@ class AccountAddressesViewModel(private val addressesRepository: UserAddressesRe
         addressItems.add(ActionListHeaderViewModel(string.account_addresses_delivery_addresses, R.drawable.ic_add, ::onNewShippingAddress))
         addressItems.addAll(
                 when {
-                    state.success -> state.asSuccess().data.toSuccessViewModels()
-                    state.error -> state.asError().throwable.toErrorViewModels()
+                    state.success -> {
+                        if (billingAddress == null && state.asSuccess().data.isEmpty()) {
+                            hasNoAddress.set(true)
+                        } else {
+                            hasNoAddress.set(false)
+                        }
+                        state.asSuccess().data.toSuccessViewModels()
+                    }
+                    state.error -> {
+                        if (billingAddress == null && state.asSuccess().data.isEmpty()) {
+                            hasNoAddress.set(true)
+                        } else {
+                            hasNoAddress.set(false)
+                        }
+                        state.asError().throwable.toErrorViewModels()
+                    }
                     else -> throw IllegalStateException("Unexpected state $state")
                 }
         )
@@ -109,6 +124,10 @@ class AccountAddressesViewModel(private val addressesRepository: UserAddressesRe
         listener?.onEditShippingAddress(userAddress)
     }
 
+    fun onCompleateProfil() {
+        listener?.onCompleateProfil()
+    }
+
     private fun onNewShippingAddress() {
         listener?.onNewShippingAddress()
     }
@@ -141,6 +160,7 @@ class AccountAddressesViewModel(private val addressesRepository: UserAddressesRe
         fun onEditBillingAddress(billingAddress: BillingAddress)
         fun onEditShippingAddress(userAddress: UserAddress)
         fun onNewShippingAddress()
+        fun onCompleateProfil()
     }
 }
 

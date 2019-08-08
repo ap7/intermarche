@@ -134,6 +134,30 @@
         app:layout_constraintTop_toBottomOf="@id/cart_item_description"
         tools:text="La barquette de 100g"/>
 
+
+    <TextView
+        android:id="@+id/market_place_seller"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/value_16dp"
+        android:textColor="@color/text_color_cell_market_place"
+        android:textSize="12sp"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="@id/cart_item_description"
+        app:layout_constraintStart_toStartOf="@id/cart_item_description"
+        app:layout_constraintTop_toBottomOf="@id/cart_item_conditioning"/>
+
+    <TextView
+        android:id="@+id/market_place_delivery"
+        android:layout_width="0dp" android:layout_height="wrap_content"
+        android:textColor="@color/text_color_cell_market_place"
+        android:textSize="12sp"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="@id/cart_item_description"
+        app:layout_constraintStart_toStartOf="@id/cart_item_description"
+        app:layout_constraintTop_toBottomOf="@id/market_place_seller"/>
+
+
     <!-- important_picto -->
 
     <include
@@ -145,7 +169,7 @@
         android:visibility="gone"
         app:layout_constraintBottom_toTopOf="@id/cart_item_benefit"
         app:layout_constraintStart_toStartOf="@id/cart_item_description"
-        app:layout_constraintTop_toBottomOf="@id/cart_item_conditioning"
+        app:layout_constraintTop_toBottomOf="@id/market_place_delivery"
         tools:visibility="visible"/>
 
     <!-- Benefit -->

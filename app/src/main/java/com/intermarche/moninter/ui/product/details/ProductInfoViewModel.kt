@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.product.details
 import android.content.Context
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.ALLERGENES
+import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.INFORAMTIONS_ALCOOL
 import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.INFORAMTIONS_AVANTAGES
 import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.INFORMATIONS_INGREDIENTS
 import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.INFORMATIONS_LEGALES
@@ -60,4 +61,8 @@ class ProductInfoViewModel(productInfo: ProductInformations, val origin: Product
         legal == null -> notice?.toHtmlSpanned()
         else -> ("$notice<br>$legal").toHtmlSpanned()
     }
+
+    val alcoholDegree = productInfo.sections?.firstOrNull {
+        it.id == INFORAMTIONS_ALCOOL
+    }?.value
 }

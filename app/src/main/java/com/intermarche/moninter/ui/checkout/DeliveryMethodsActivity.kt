@@ -13,6 +13,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
+import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.checkout.drive24.DeliverySlotsDrive24Fragment
 import com.intermarche.moninter.ui.store.delivery.UiTimeSlotItem
 import com.intermarche.moninter.utils.go
@@ -178,8 +179,9 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
         if (isClosedRyaon) {
             if (!validateBenefitExpiration(UiTimeSlotItem(timeSlot, timeSlot.rayonTimeSlots)))
                 return
-            progress_deleting.show(true)
             compositeDisposable += viewModel.retryStepOne(items, accessMode)
+                    .doOnSubscribe { progress_deleting.show(true) }
+                    .doFinally { progress_deleting.go(true) }
                     .map { deliveryMethods ->
                         checkoutResponse = deliveryMethods
                         deliveryMethods.deliveryMethods.values.flatMap { it.daysList }.flatMap { it.timeSlots }
@@ -193,10 +195,8 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
                     .subscribe({
                                    setData()
                                    stayInSamePosition(currentPositionViewPager)
-                                   progress_deleting.go(true)
                                    onTimeSlotPicked(UiTimeSlotItem(it, emptyList()), true, accessMode)
                                }, {
-                                   progress_deleting.go(true)
                                    if (it is MinModeOrderAmountException) {
                                        setData()
                                        stayInSamePosition(currentPositionViewPager)

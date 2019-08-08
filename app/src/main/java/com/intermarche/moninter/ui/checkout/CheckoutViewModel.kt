@@ -1,7 +1,5 @@
 package com.intermarche.moninter.ui.checkout
 
-import android.os.Handler
-import android.util.Log
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
@@ -52,13 +50,9 @@ import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import io.reactivex.Completable
-import io.reactivex.CompletableObserver
 import io.reactivex.Maybe
-import io.reactivex.Observable
 import io.reactivex.Single
-import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.disposables.Disposable
 import io.reactivex.functions.BiFunction
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
@@ -356,9 +350,8 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                     shoppingCartSummary = getCartSummary()
                     reinitValues()
                     validateCart(it, accessMode)
-                }
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
+                }.subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
 
     }
 

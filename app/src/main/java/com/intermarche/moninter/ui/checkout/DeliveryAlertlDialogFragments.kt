@@ -77,8 +77,8 @@ private const val ACCESS_MODE_ARG = "selectedAccesMode"
 
 
 class ClosedRayonDialogAlert : BaseDeliveryAlertDialog(), OnDialogClickListener {
+
     override fun onConfirm(timeSlot: TimeSlot, items: List<Item>, isClosedRyaon: Boolean, accessMode: AccessMode?) {
-        dismiss()
         (activity as OnDialogClickListener).onConfirm(timeSlot, items, true, selectedAccess)
     }
 

@@ -129,5 +129,21 @@
             android:text="@{model.useful}"
             tools:text="Retirer l'emballage plastique avant de consommer."/>
 
+        <!-- Alcohol Degree -->
+        <TextView
+            style="@style/AppTheme.TextAppearance.Title.H4"
+            visible="@{model.alcoholDegree != null}"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/value_8dp"
+            android:text="@string/product_details_alcohol"/>
+
+        <TextView
+            visible="@{model.alcoholDegree != null}"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@{model.alcoholDegree}"
+            tools:text="18 %"/>
+
     </LinearLayout>
 </layout>

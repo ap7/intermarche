@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.favourite
 
-import android.app.Activity
 import android.content.Context
 import android.view.View
 import androidx.databinding.BaseObservable
@@ -12,7 +11,6 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.OnLifecycleEvent
 import androidx.recyclerview.widget.DividerItemDecoration
-import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.quantityLabel
@@ -46,8 +44,6 @@ import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus.
 import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus.USER_CONNECTED_WITH_ECOMMERCE_LIST_NOT_EMPTY
 import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus.USER_NOT_CONNECTED
 import com.intermarche.moninter.ui.favourite.UsualProductsViewModel.UsualProductsHeaderListener
-import com.intermarche.moninter.ui.favourite.UsualProductsViewModel.UsualProductsListener
-import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerViewModel
 import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
@@ -62,11 +58,11 @@ import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.combineWithShoppingCart
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
-import com.intermarche.moninter.utils.SnackbarType
 import com.intermarche.moninter.utils.android.toOriginFormat
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.deleteIf
 import io.reactivex.Observable
+import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.Observables
@@ -248,11 +244,15 @@ class UsualProductsViewModel(
     }
 
     private fun fetchUsualProducts(noCache: Boolean = false): Observable<List<ProductCellLayout.Model>> {
-        var lstProduct = storesManager
+        return storesManager
                 .getStoreSafe()
                 .subscribeOn(ItmSchedulers.io())
-                .flatMap {
-                    usualProductsRepository.usualProducts(accountId = userProfile.getAuthProfile()!!.accountId, store = it, noCache = noCache)
+                .flatMap { store ->
+                    userProfile.getAuthProfile()?.let {
+                        usualProductsRepository.usualProducts(accountId = it.accountId, store = store, noCache = noCache)
+                    } ?: kotlin.run {
+                        Single.error<List<Product>>(NeedReLoggingException())
+                    }
                 }
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
@@ -262,9 +262,6 @@ class UsualProductsViewModel(
                 .doFinally { isLoading.set(false) }
                 .toObservable()
                 .switchMap { it.combineWithShoppingCart(shoppingCart = shoppingCart, resources = resources, locale = locale) }
-
-
-        return lstProduct
     }
 
     fun observeUsualProducts(noCache: Boolean = false) {
@@ -315,21 +312,24 @@ class UsualProductsViewModel(
 
     private fun removeUsualProductsByID(products: List<String>) {
         usualProductsDisposable.clear()
-        usualProductsDisposable += usualProductsRepository.deleteUsualProducts(accountId = userProfile.getAuthProfile()!!.accountId, products = products)
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .doOnSubscribe { isLoading.set(true) }
-                .doFinally {
-                    visibilityPullToRefresh.set(true)
-                    isLoading.set(false)
-                }
-                .subscribe({
-                               onRefresh()
-                           }, {
 
-                               listener?.onDeleteProductsError()
+        userProfile.getAuthProfile()?.let {
+            usualProductsDisposable += usualProductsRepository.deleteUsualProducts(accountId = it.accountId, products = products)
+                    .subscribeOn(ItmSchedulers.io())
+                    .observeOn(ItmSchedulers.mainThread())
+                    .doOnSubscribe { isLoading.set(true) }
+                    .doFinally {
+                        visibilityPullToRefresh.set(true)
+                        isLoading.set(false)
+                    }
+                    .subscribe({
+                                   onRefresh()
+                               }, {
 
-                           })
+                                   listener?.onDeleteProductsError()
+
+                               })
+        }
     }
 
 

@@ -23,6 +23,7 @@ import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
 import kotlinx.android.parcel.Parcelize
 import timber.log.Timber
+import java.lang.StringBuilder
 
 /**
  * The core class that manages a synced shopping cart (only business rules)
@@ -61,11 +62,25 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
 
             return snapshotPrice + additionalPrice
         }
-    val totalPriceMkp :Double
-        get(){
+    val totalPriceMkp: Double
+        get() {
+            val localItem = filterItems(includeNoStock = false, cartType = MKP)
+            val localPrice = localItem.sumByDouble { it.price }
+            val localCount = localItem.count()
+
+            if (userSession.isSignedIn()) {
+                val snapshotPrice = shoppingCartRepository.snapshot
+                val lastCountNetwork = snapshotPrice?.detailsPaniers?.markertPlaceCart?.nombreArticles ?: 0
+                if (lastCountNetwork != localCount) {
+                    return localPrice
+                }
+                return snapshotPrice?.detailsPaniers?.markertPlaceCart?.montantTotalPanier ?: localPrice
+            }
+
             val allItems = filterItems(includeNoStock = false, cartType = MKP)
-             return allItems.sumByDouble { it.price }
+            return allItems.sumByDouble { it.price }
         }
+
 
     val shouldLoggoutBehaviorSubject: BehaviorSubject<Boolean> = BehaviorSubject.createDefault(false)
 
@@ -83,8 +98,8 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
 
     val detailsPaniers: BehaviorSubject<Optional<DetailsPaniers?>> = BehaviorSubject.createDefault(empty())
 
-    fun clear() {
-        shoppingCartRepository.clearBasket()
+    fun clear(cartType: CART_TYPE) {
+        shoppingCartRepository.clearBasket(cartType)
         syncCart()
     }
 
@@ -129,14 +144,14 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
         }
     }
 
-    fun addProductIntoCartBlocking(product: Product, units: Int, observer: CompletableObserver,offerId: String?) {
-        if(offerId!=null){
-            shoppingCartRepository.addMkpProductToCart(product,offerId,units) {
+    fun addProductIntoCartBlocking(product: Product, units: Int, observer: CompletableObserver, offerId: String?) {
+        if (offerId != null) {
+            shoppingCartRepository.addMkpProductToCart(product, offerId, units) {
                 syncBlocking()
                         .observeOn(ItmSchedulers.mainThread())
                         .subscribe(observer)
             }
-        }else {
+        } else {
             shoppingCartRepository.addProductToCart(product, units) {
                 syncBlocking()
                         .observeOn(ItmSchedulers.mainThread())
@@ -239,7 +254,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
     }
 
     operator fun get(ean13: String): Item? = shoppingCartRepository[ean13]
-    operator fun get(idProduct: String,offerId: String): Item? = shoppingCartRepository[idProduct,offerId]
+    operator fun get(idProduct: String, offerId: String): Item? = shoppingCartRepository[idProduct, offerId]
 
     override fun iterator(): Iterator<Item> = getItems(ITM).iterator()
 
@@ -248,7 +263,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                     val quantityIncrementCount: Int,
                     val acceptsSubstitution: Boolean,
                     val isSynced: Boolean,
-                    val price: Double=product.computePrice(quantityIncrementCount) ,
+                    val price: Double = product.computePrice(quantityIncrementCount),
                     val comment: String? = "",
                     val offerId: String? = null
     ) : Parcelable
@@ -310,5 +325,5 @@ val Collection<Item>.isSubstituteAll: Boolean
     get() = substitutables.let { list -> if (list.isEmpty()) false else !list.any { !it.acceptsSubstitution } }
 
 enum class CART_TYPE {
-    MKP, ITM,ALL
+    MKP, ITM, ALL
 }

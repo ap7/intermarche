@@ -39,8 +39,8 @@ class QuantityContent(context: Context) {
         data class Benefit(val text: @RawValue CharSequence) : Parcelable
     }
 
-    fun getItems(product: Product, locale: Locale = Locale.getDefault(), isProductReplace: Boolean = false): List<Item> {
-        val (max, footer) = computeMaxItemsAndFooterIfNecessary(getUpperLimitType(product), product)
+    fun getItems(product: Product, locale: Locale = Locale.getDefault(), isProductReplace: Boolean = false, offerId: String?): List<Item> {
+        val (max, footer) = computeMaxItemsAndFooterIfNecessary(getUpperLimitType(product, offerId), product,offerId)
         return populateItems(product, max, locale, isProductReplace).apply { footer?.let { add(it) } }.toList()
     }
 
@@ -60,9 +60,9 @@ class QuantityContent(context: Context) {
     }
 
     private fun computeMaxItemsAndFooterIfNecessary(upperLimitType: UpperLimitType,
-                                                    product: Product): Pair<Int, Item?> = when (upperLimitType) {
+                                                    product: Product,offerId: String?): Pair<Int, Item?> = when (upperLimitType) {
         UpperLimitType.STOCK -> {
-            with(product.stock) {
+            with(getProductStock(product, offerId)) {
                 Pair(this,
                      footerItem(resources.getQuantityString(R.plurals.quantity_picker_insufficient_stock, this, this)))
             }
@@ -81,10 +81,29 @@ class QuantityContent(context: Context) {
     }
 
     private fun footerItem(text: String) = Item(-1, text)
+    private fun getProductStock(product: Product, offerId: String?): Int {
+        if (offerId == null) {
+            return product.stock
+        } else {
+            product.offers?.let { list ->
+                return if (list.isEmpty()) {
+                    product.stock
+                } else {
+                    list.firstOrNull {
+                        it.offerId == offerId
+                    }?.stock ?: product.stock
+                }
+            } ?: kotlin.run {
+                return product.marketPlace?.offers?.firstOrNull {
+                    it.offerId == offerId
+                }?.stock ?: product.stock
+            }
+        }
+    }
 
-    internal fun getUpperLimitType(product: Product): UpperLimitType = when {
-        product.benefit?.maxAllowedProductCount.isLessThan(product.stock) -> UpperLimitType.BENEFIT
-        product.stock < product.maxQuantityIncrementCount -> UpperLimitType.STOCK
+    internal fun getUpperLimitType(product: Product, offerId: String?): UpperLimitType = when {
+        product.benefit?.maxAllowedProductCount.isLessThan(getProductStock(product, offerId)) -> UpperLimitType.BENEFIT
+        getProductStock(product, offerId) < product.maxQuantityIncrementCount -> UpperLimitType.STOCK
         else -> UpperLimitType.MAX_ALLOWED
     }
 

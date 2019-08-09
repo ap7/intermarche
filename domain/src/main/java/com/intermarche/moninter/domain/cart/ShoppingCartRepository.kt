@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.cart
 
+import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
 import io.reactivex.Completable
@@ -63,7 +64,7 @@ interface UserShoppingCartRepository {
     /**
      * Clear the basket.
      */
-    fun clearBasket()
+    fun clearBasket(cartType: CART_TYPE)
 
 }
 

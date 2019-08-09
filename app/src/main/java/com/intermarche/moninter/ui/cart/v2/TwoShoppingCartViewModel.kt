@@ -166,13 +166,13 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
     }
 
 
-    fun getAccessModeLabel(eCommerceServices: List<ECommerceService>): String {
+    private fun getAccessModeLabel(eCommerceServices: List<ECommerceService>): String {
         return androidResources.getString(R.string.shopping_cart_partenair_access_mode_label, eCommerceServices.map {
             it.accessMode.toLabel(androidResources)
         }.joinToString())
     }
 
-    fun getECommerceServiceImageRes(eCommerceServices: List<ECommerceService>): Int {
+    private fun getECommerceServiceImageRes(eCommerceServices: List<ECommerceService>): Int {
         return if (eCommerceServices.size == 1) {
             eCommerceServices[0].accessMode.toImageRes()
         } else {

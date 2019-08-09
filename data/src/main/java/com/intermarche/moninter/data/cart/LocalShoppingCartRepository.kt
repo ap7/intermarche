@@ -7,6 +7,8 @@ import com.intermarche.moninter.data.cart.DaoCartEventType.SNAPSHOT
 import com.intermarche.moninter.data.cart.DaoCartEventType.SUBSTITUTION
 import com.intermarche.moninter.data.network.cart.EventJson.MkpQuantityEventJson
 import com.intermarche.moninter.data.util.UUIDWrapper
+import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CART_TYPE
 import com.intermarche.moninter.domain.cart.CART_TYPE.ALL
 import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
@@ -42,10 +44,12 @@ import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicReference
+import javax.inject.Inject
 
 class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                   private val productConverter: ProductToDatabaseEntityConverter,
-                                  private val uuid: UUIDWrapper = UUIDWrapper) : ShoppingCartRepository {
+                                  private val uuid: UUIDWrapper = UUIDWrapper,
+                                  var isUserConnectedInit: Boolean) : ShoppingCartRepository {
 
     private val compositeDisposable = CompositeDisposable()
 
@@ -81,7 +85,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
         })
     }
 
-    private fun reloadDataCompletable(isUserConnected: Boolean = true): Completable {
+    private fun reloadDataCompletable(isUserConnected: Boolean = isUserConnectedInit): Completable {
         return dao.getAllEvents()
                 .subscribeOn(ItmSchedulers.computation())
                 .doOnSuccess { events ->
@@ -96,7 +100,6 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                         val product = productConverter.fromJson(event.productJson)
                                         if (!product.offers.isNullOrEmpty()) {
                                             product.offers?.map {
-                                                product.stock = it.stock
                                                 cartMkp["${product.idProduit}.${it.offerId}"] = Item(product = productConverter.fromJson(event.productJson),
                                                                                                      quantityIncrementCount = it.quantity,
                                                                                                      offerId = it.offerId,
@@ -263,6 +266,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                                       date = System.currentTimeMillis()))
         }
 
+        dao.writeDetailsPaniers(null)
         compositeDisposable += Completable.concat(toComplete)
                 .subscribeOn(ItmSchedulers.computation())
                 .subscribe({
@@ -275,7 +279,9 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
         val priceOffer = product.offers?.firstOrNull {
             it.offerId == offerId
         }?.price ?: kotlin.run {
-            product.initialPrice
+            product.marketPlace?.offers?.firstOrNull {
+                it.offerId == offerId
+            }?.price ?: product.initialPrice
         }
         Item(product, quantityDiff + currentCartItemQuantity, false, false, comment = "", offerId = offerId, price = globalQuantity * priceOffer).let {
             cartMkp["${product.idProduit}.$offerId"] = it
@@ -462,11 +468,15 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
     /**
      * Clear the basket (user action). Adds a CLEAR_BASKET event on the stack of events.
      */
-    override fun clearBasket() {
+    override fun clearBasket(cartType: CART_TYPE) {
         compositeDisposable += dao.insert(clearEvent(System.currentTimeMillis()))
                 .subscribeOn(ItmSchedulers.computation())
                 .doFinally {
-                    cart.clear()
+                    if (cartType == ITM) {
+                        cart.clear()
+                    } else {
+                        cartMkp.clear()
+                    }
                     onChange.onNext(Unit)
                 }
                 .subscribe({}, {

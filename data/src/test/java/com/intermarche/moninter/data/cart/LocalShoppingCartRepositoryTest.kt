@@ -9,6 +9,7 @@ import com.intermarche.moninter.data.cart.DaoCartEventType.SNAPSHOT
 import com.intermarche.moninter.data.cart.DaoCartEventType.SUBSTITUTION
 import com.intermarche.moninter.data.network.product.Data
 import com.intermarche.moninter.data.util.UUIDWrapper
+import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
 import com.intermarche.moninter.domain.cart.CartEvent
 import com.intermarche.moninter.domain.cart.CartEventType
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
@@ -157,7 +158,7 @@ class LocalShoppingCartRepositoryTest {
         repository.addProductToCart(defaultProduct.copy(idProduit = "product3"), -2, {})
 
         // When
-        val items = repository.getAll()
+        val items = repository.getAll(ITM)
 
         // Then
         Truth.assertThat(items).hasSize(2)
@@ -313,7 +314,7 @@ class LocalShoppingCartRepositoryTest {
         repository.setSnapshotAfterSync(emptyList(), Empty, isUserConnected)
 
         // Then
-        assertThat(repository.getAll()).isEmpty()
+        assertThat(repository.getAll(ITM)).isEmpty()
         test.assertValueCount(1)
         verify(dao, twice()).getAllEvents()
     }
@@ -334,7 +335,7 @@ class LocalShoppingCartRepositoryTest {
         repository.setSnapshotAfterSync(emptyList(), Empty, isUserConnected)
 
         // Then
-        assertThat(repository.getAll().size).isEqualTo(1)
+        assertThat(repository.getAll(ITM).size).isEqualTo(1)
         test.assertValueCount(1)
         verify(dao, twice()).getAllEvents()
     }
@@ -355,7 +356,7 @@ class LocalShoppingCartRepositoryTest {
 
         // Then
         assertThat(repository["product1"]).isNull()
-        assertThat(repository.getAll()).isEmpty()
+        assertThat(repository.getAll(ITM)).isEmpty()
         verify(dao).clear()
         test.assertValueCount(1)
     }
@@ -372,10 +373,10 @@ class LocalShoppingCartRepositoryTest {
 
         // When
         val test = repository.changes.test()
-        repository.clearBasket()
+        repository.clearBasket(ITM)
 
         // Then
-        assertThat(repository.getAll()).isEmpty()
+        assertThat(repository.getAll(ITM)).isEmpty()
         verify(dao).insert(argThat { it.type == CLEAR })
         test.assertValueCount(1)
     }
@@ -394,7 +395,7 @@ class LocalShoppingCartRepositoryTest {
         given(converter.fromJson(eq(event2.productJson))).willReturn(product2)
 
         // When
-        val data = repository.getAll()
+        val data = repository.getAll(ITM)
 
         // Then
         assertThat(data).hasSize(1)
@@ -440,7 +441,7 @@ class LocalShoppingCartRepositoryTest {
         given(converter.fromJson(eq(event2.productJson))).willReturn(product2)
 
         // When
-        val allElements = repository.getAll().toList()
+        val allElements = repository.getAll(ITM).toList()
 
         // Then
         assertThat(allElements).hasSize(2)
@@ -476,7 +477,7 @@ class LocalShoppingCartRepositoryTest {
         given(converter.fromJson(eq(event1.productJson))).willReturn(defaultProduct)
 
         // When
-        val firstItem = repository.getAll().first()
+        val firstItem = repository.getAll(ITM).first()
 
         // Then
         assertThat(firstItem.price).isEqualTo(defaultProduct.price) // And not "the price of the event1" + "the price of the event2"

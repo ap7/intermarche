@@ -266,7 +266,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
  * Exposed dynamic vals
  * ****************************************/
 
-    val isInCart = ObservableBoolean()
+    val isInCart = ObservableBoolean(false)
     val currentQuantity = ObservableField<CharSequence>()
     val storeId = productDetailsInteractor.getStoreId()
     val importantPictoViewModel: ImportantPictoViewModel? = product.chooseImportantPictoAsViewModel()
@@ -386,7 +386,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                 return@let resources.getString(R.string.similar_offer_title_plural, it)
             }
         } ?: "")
-
+        product.marketPlace= productDetails.product.marketPlace
         productDetails.product.marketPlace?.offers?.filter {
             !it.bestOffer
         }?.let {
@@ -470,7 +470,7 @@ class SimilarOffersItemViewModel(private val androidResources: AndroidResources,
     val reviewsCountSeller = similarOffer.seller?.ratings?.reviewsCount?.let {
         "($it avis)"
     } ?: ""
-    val price = similarOffer.price?.let {
+    val price = similarOffer.price.let {
         decoratePrice(price = it, locale = Locale.getDefault(), resources = androidResources, product = null)
     } ?: ""
 

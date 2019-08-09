@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.cart.view
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
@@ -20,6 +21,7 @@ import com.intermarche.moninter.domain.NeedReLoggingException
 import com.intermarche.moninter.domain.account.isMinimal
 import com.intermarche.moninter.domain.cart.CART_TYPE
 import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
+import com.intermarche.moninter.domain.cart.CART_TYPE.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
@@ -28,6 +30,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isDoublePanierActivated
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
@@ -98,6 +101,8 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     @Inject lateinit var viewModel: ShoppingCartViewModel
     @Inject lateinit var locale: Locale
     @Inject lateinit var tagManager: TagManager
+    @Inject lateinit var urlEnvConfig: UrlEnvConfig
+
 
     private lateinit var androidResources: AndroidResources
     private lateinit var menu: Menu
@@ -313,7 +318,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     override fun onOptionsItemSelected(item: MenuItem?): Boolean {
         when (item?.itemId) {
             R.id.empty_shop_cart -> {
-                showClearCartConfirmDialog()
+                showClearCartConfirmDialog(cartType)
                 return true
             }
             R.id.shop_cart_search -> {
@@ -335,14 +340,14 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 /*  Dialogs & SnackBars  */
 /* ********************* */
 
-    private fun showClearCartConfirmDialog() {
+    private fun showClearCartConfirmDialog(cartType: CART_TYPE) {
         tagManager.sendClickOnCTAClearCart()
         dialog = showAlertDialog {
             setIcon(R.drawable.img_delete)
             setTitle(R.string.shopping_cart_dialog_empty_title)
             setMessage(R.string.shopping_cart_dialog_empty_message)
             setPositiveButton(R.string.shopping_cart_dialog_empty_action_delete) { dialog, _ ->
-                viewModel.clearShoppingCart()
+                viewModel.clearShoppingCart(cartType)
                 dialog.dismiss()
             }
             setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
@@ -478,37 +483,40 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     private fun validateCart(isRetry: Boolean = false) {
         tagManager.sendClickOnValidateCart()
-
-        val observable = if (isRetry) {
-            viewModel.shoppingCart.retryStepOne()
+        if (cartType == MKP) {
+            openCustomTab(uri = Uri.parse(urlEnvConfig.mkpStep1Cart))
         } else {
-            viewModel.observeDeliverySlots()
+            val observable = if (isRetry) {
+                viewModel.shoppingCart.retryStepOne()
+            } else {
+                viewModel.observeDeliverySlots()
+                        .subscribeOn(ItmSchedulers.io())
+                        .observeOn(ItmSchedulers.mainThread())
+            }
+            disposables += observable
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
-        }
-        disposables += observable
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .flatMap {
-                    if (viewModel.shouldShowCheckoutConflictScreen()) {
-                        return@flatMap Single.error<DeliveryMethods>(CheckoutConflictFoundException(viewModel.buildFilledSynchronizedItems(), null, Throwable()))
-                    } else {
-                        return@flatMap Single.just(it)
-                    }
-                }
-                .doOnSubscribe { view.startLoading() }
-                .doFinally { view.stopLoading() }
-                .subscribe(
-                        {
-                            goTo(DeliveryMethodsActivity.createIntent(source = this,
-                                                                      deliveryMethods = it,
-                                                                      cartSummary = viewModel.getCartSummary(ITM)), CHECKOUT_REQUEST_CODE)
-                        },
-                        { throwable ->
-                            retryStepOne = false
-                            handleError(throwable)
+                    .flatMap {
+                        if (viewModel.shouldShowCheckoutConflictScreen()) {
+                            return@flatMap Single.error<DeliveryMethods>(CheckoutConflictFoundException(viewModel.buildFilledSynchronizedItems(), null, Throwable()))
+                        } else {
+                            return@flatMap Single.just(it)
                         }
-                )
+                    }
+                    .doOnSubscribe { view.startLoading() }
+                    .doFinally { view.stopLoading() }
+                    .subscribe(
+                            {
+                                goTo(DeliveryMethodsActivity.createIntent(source = this,
+                                                                          deliveryMethods = it,
+                                                                          cartSummary = viewModel.getCartSummary(ITM)), CHECKOUT_REQUEST_CODE)
+                            },
+                            { throwable ->
+                                retryStepOne = false
+                                handleError(throwable)
+                            }
+                    )
+        }
     }
 
 

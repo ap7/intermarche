@@ -119,7 +119,7 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
         view.findViewById<RecyclerView>(R.id.search_quantity_picker_recylcerview)?.apply {
             val context = this.context
             recyclerView = this
-            val items = quantityContent.getItems(product, isProductReplace = isProductReplace)
+            val items = quantityContent.getItems(product, isProductReplace = isProductReplace,offerId = offerId)
             this@QuantityPickerDialog.adapter.setData(items)
 
             layoutManager = SmoothScrollLinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)

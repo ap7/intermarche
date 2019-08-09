@@ -66,6 +66,7 @@ class Data {
                 ),
                 isAvailableInStore = true,
                 isCollectorPartners = false,
+                offers = null,
                 collectorPoint = 0)
 
 

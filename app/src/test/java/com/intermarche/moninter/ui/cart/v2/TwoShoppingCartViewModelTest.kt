@@ -2,16 +2,19 @@ package com.intermarche.moninter.ui.cart.v2
 
 import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
+import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartInfo
 import com.intermarche.moninter.domain.cart.SynchronizedItems.DetailsPaniers
 import com.intermarche.moninter.ui.cart.v2.STATE_CART.DOUBLE
 import com.intermarche.moninter.ui.cart.v2.STATE_CART.EMPTY
 import com.intermarche.moninter.ui.cart.v2.STATE_CART.NOT_ECOMERCE
 import com.intermarche.moninter.ui.cart.v2.STATE_CART.PDV_ONLY
+import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.Mock
 import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
@@ -20,6 +23,9 @@ import org.robolectric.annotation.Config
 @Config(application = TestApplication::class)
 class TwoShoppingCartViewModelTest {
     lateinit var viewModel: TwoShoppingCartViewModel
+    @Mock
+    lateinit var userSession: UserSession
+
     @Before
     fun before() {
         MockitoAnnotations.initMocks(this)

@@ -143,8 +143,8 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
     }
 
 
-    fun clearShoppingCart() {
-        shoppingCart.clear()
+    fun clearShoppingCart(carType: CART_TYPE) {
+        shoppingCart.clear(cartType =carType )
     }
 
     fun addOrUpdateComment(product: Product, comment: String) {

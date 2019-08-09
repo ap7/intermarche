@@ -3,6 +3,8 @@ package com.intermarche.moninter.ui.product.details
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.data.analytics.TagManager
+import com.intermarche.moninter.domain.cart.CART_TYPE.ALL
+import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
@@ -59,7 +61,7 @@ class ProductDetailsViewModelTest {
     fun setUp() {
         ItmSchedulers.initForTests()
         MockitoAnnotations.initMocks(this)
-        given(shoppingCart.observeItems()).willReturn(mockCartObservable)
+        given(shoppingCart.observeItems(ITM)).willReturn(mockCartObservable)
         given(productDetailsInteractor.get(any())).willReturn(Single.error(RuntimeException("test error")))
     }
 
@@ -74,6 +76,7 @@ class ProductDetailsViewModelTest {
     fun should_get_shopping_cart_when_observed() {
         // Given
         val viewModel = viewModel()
+
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store)))
 
         // When
@@ -89,7 +92,7 @@ class ProductDetailsViewModelTest {
         // Given
         val viewModel = viewModel()
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = listOf(ECommerceService(DRIVE))))))
-        given(shoppingCart.observeItems()).willReturn(Observable.just(shoppingCart()))
+        given(shoppingCart.observeItems(ALL)).willReturn(Observable.just(shoppingCart()))
         val listener = mock<Listener>()
         viewModel.listener = listener
 
@@ -140,7 +143,7 @@ class ProductDetailsViewModelTest {
         viewModel.addToCart()
 
         // Then
-        verify(shoppingCart).addProductIntoCart(same(product), eq(1), eq(true), ArgumentMatchers.isNull())
+        verify(shoppingCart).addProductIntoCart(same(product), eq(1), eq(true), ArgumentMatchers.isNull(),ArgumentMatchers.isNull())
 
     }
 

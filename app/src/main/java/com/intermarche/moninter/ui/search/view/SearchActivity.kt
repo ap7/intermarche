@@ -265,6 +265,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                            })
 
         disposables += viewModel.searchResults
+
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ state ->
                                snackbars.forEach { it.dismiss() }

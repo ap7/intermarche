@@ -87,7 +87,9 @@ class QuantityContent(context: Context) {
         } else {
             product.offers?.let { list ->
                 return if (list.isEmpty()) {
-                    product.stock
+                    product.marketPlace?.offers?.firstOrNull {
+                        it.offerId == offerId
+                    }?.stock ?: product.stock
                 } else {
                     list.firstOrNull {
                         it.offerId == offerId

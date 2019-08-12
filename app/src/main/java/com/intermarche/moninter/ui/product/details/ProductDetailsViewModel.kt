@@ -211,7 +211,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         price.set(decoratePrice(price = similarOffer.price
                 ?: 0.0, locale = Locale.getDefault(), resources = resources, product = product))
         val isBestOffer = currentOfferId == bestOfferId
-        val similarOfferToAdd = SimilarOffer(seller = marketPlaceSeller, price = marketPlaceProductPrice, delivery = marketPlaceDelivery, offerId = currentOfferId, bestOffer = isBestOffer, state = stateLabel, prixBarre = if (isBestOffer) null else currentPrixBarreMarketPlace, stock = product.stock)
+        val similarOfferToAdd = SimilarOffer(seller = marketPlaceSeller, price = marketPlaceProductPrice, delivery = marketPlaceDelivery, offerId = currentOfferId, bestOffer = isBestOffer, state = stateLabel, prixBarre = if (isBestOffer) null else currentPrixBarreMarketPlace, stock = if (isBestOffer) product.stock else similarOffer.stock)
         stateLabel = similarOffer.state
         currentPrixBarreMarketPlace = similarOffer.prixBarre
         originPrice.set(getOriginPriceSpannable())

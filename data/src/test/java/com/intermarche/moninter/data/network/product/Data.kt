@@ -98,6 +98,8 @@ class Data {
                                 shelveId = 15,
                                 familyId = 18,
                                 isAvailableInStore = true,
+                                marketPlace = null,
+                                offers = emptyList(),
                                 collector = null)
 
 

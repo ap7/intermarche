@@ -35,16 +35,6 @@ class ShoppingCartExtensionsTest {
         // Then
         verify(shoppingCart).addProductIntoCart(eq(product), eq(quantity), eq(true), ArgumentMatchers.isNull(),ArgumentMatchers.isNull())
     }
-    @Test
-    fun should_add_mkp_product(){
-        val quantity = 3
-
-        // When
-        shoppingCart.addProductIntoCart(product, quantity, true,null,"992301")
-
-        // Then
-        verify(shoppingCart).addProductIntoCart(eq(product), eq(quantity), eq(true), ArgumentMatchers.isNull(),"992301")
-    }
 
     @Test
     fun should_format_quantity_for_pu() {

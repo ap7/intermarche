@@ -5,6 +5,8 @@ import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.data.network.NetworkUnavailableException
 import com.intermarche.moninter.domain.NetworkInfo
 import com.intermarche.moninter.domain.NetworkInfoStream
+import com.intermarche.moninter.domain.cart.CART_TYPE.ALL
+import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
@@ -484,7 +486,7 @@ class SearchViewModelTest {
 
     private fun givenCart(items: List<Item>) {
         given(shoppingCart.getItems()).willReturn(items)
-        given(shoppingCart.observeItems()).willReturn(Observable.create { it.onNext(items) })
+        given(shoppingCart.observeItems(ALL)).willReturn(Observable.create { it.onNext(items) })
     }
 
 }

@@ -29,7 +29,7 @@ class TwoShoppingCartViewModelTest {
     @Before
     fun before() {
         MockitoAnnotations.initMocks(this)
-        viewModel = TwoShoppingCartViewModel(mock(), mock(), mock(), mock(), mock(), mock())
+        viewModel = TwoShoppingCartViewModel(mock(), userSession, mock(), mock(), mock(), mock())
     }
 
     @Test
@@ -117,6 +117,7 @@ class TwoShoppingCartViewModelTest {
     @Test
     fun should_double_cart_when_details_panier_not_empty_not_empty_pdv() {
         // Given
+        given(userSession.isSignedIn()).willReturn(true)
         val detailsPaniers = DetailsPaniers(
                 markertPlaceCart = CartInfo(0.0, nombreArticles = 1, valorisation = null),
                 pdvCar = CartInfo(0.0, nombreArticles = 0, valorisation = null)

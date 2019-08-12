@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.store.shop
 
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.core.product.Sort
+import com.intermarche.moninter.domain.cart.CART_TYPE.ALL
 import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.category.ProductCategory
@@ -233,7 +234,7 @@ class ProductListViewModelTest {
      * *********************************************/
     private fun givenCart(items: List<ShoppingCart.Item>) {
         given(shoppingCart.getItems()).willReturn(items)
-        given(shoppingCart.observeItems(ITM)).willReturn(Observable.create { it.onNext(items) })
+        given(shoppingCart.observeItems(ALL)).willReturn(Observable.create { it.onNext(items) })
     }
 
 }

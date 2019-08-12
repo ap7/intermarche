@@ -374,7 +374,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     }
 
     private fun setDetails(productDetails: ProductDetails) {
-        hasSimilarOffer.set(productDetails.product.marketPlace?.offers?.isNotEmpty()?.let {
+        hasSimilarOffer.set(productDetails.product.marketPlace?.offers?.any { !it.bestOffer }?.let {
             it
         } ?: false)
         similarOfferCountTitle.set(productDetails.product.marketPlace?.offers?.filter {
@@ -386,7 +386,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                 return@let resources.getString(R.string.similar_offer_title_plural, it)
             }
         } ?: "")
-        product.marketPlace= productDetails.product.marketPlace
+        product.marketPlace = productDetails.product.marketPlace
         productDetails.product.marketPlace?.offers?.filter {
             !it.bestOffer
         }?.let {

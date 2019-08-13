@@ -1,7 +1,11 @@
 package com.intermarche.moninter.ui.product
 
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.product.Delivery
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.ProductMarketPlace
+import com.intermarche.moninter.domain.product.Ratings
+import com.intermarche.moninter.domain.product.Vendeur
 import com.intermarche.moninter.domain.product.details.NutritionFacts
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.details.ProductInfo
@@ -40,6 +44,14 @@ class Data {
                               shelveId = 35,
                               isAvailableInStore = true,
                               collector = null)
+        val offerId = "091313"
+        val marketPlace = ProductMarketPlace(
+                delivery = null,
+                offerId =offerId,
+                offers = emptyList(),
+                seller = Vendeur("Test", Ratings(3.5F,12)),
+                state = "Neuf"
+        )
 
         val productDetails = ProductDetails(
                 ProductInfo(

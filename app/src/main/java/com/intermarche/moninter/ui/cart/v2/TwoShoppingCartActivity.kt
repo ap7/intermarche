@@ -114,7 +114,7 @@ class TwoShoppingCartActivity : BaseActivity(R.layout.shopping_carts_types_activ
 
     override fun onResume() {
         super.onResume()
-        viewModel.observeShoppingCart()
+        viewModel.observeShoppingCart(true)
 
     }
 

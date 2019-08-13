@@ -7,6 +7,7 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.cart.CART_TYPE
 import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
+import com.intermarche.moninter.domain.cart.CART_TYPE.MKP
 import com.intermarche.moninter.domain.cart.PreOrderStatus
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
@@ -144,7 +145,7 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
 
 
     fun clearShoppingCart(carType: CART_TYPE) {
-        shoppingCart.clear(cartType =carType )
+        shoppingCart.clear(cartType = carType)
     }
 
     fun addOrUpdateComment(product: Product, comment: String) {

@@ -60,8 +60,12 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
     val compositeDisposable = CompositeDisposable()
     var shouldLogoutListener: ShouldLogoutListener? = null
 
-    fun observeShoppingCart() {
-        isLoading.set(true)
+    fun observeShoppingCart(isFirstStart: Boolean = false) {
+        if (isFirstStart) {
+            firstStart.set(true)
+        } else {
+            isLoading.set(true)
+        }
         compositeDisposable += shoppingCart.syncForCheckout()
                 .toSingleDefault(true)
                 .onErrorResumeNext {
@@ -94,6 +98,7 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                 .firstOrError()
                 .subscribeOn(ItmSchedulers.io())
                 .doFinally {
+                    firstStart.set(false)
                     isLoading.set(false)
                 }
                 .observeOn(ItmSchedulers.mainThread())

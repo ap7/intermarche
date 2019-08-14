@@ -19,6 +19,7 @@ data class StoreJson(
                            @SerializedName("longitude") val longitude: Double,
                            @SerializedName("latitude") val latitude: Double,
                            @SerializedName("postCode") val postCode: String?,
+                           @SerializedName("typeAddress") val typeAddress: Int?,
                            @SerializedName("townLabel") val townLabel: String)
 
     data class ServiceJson(@SerializedName("code") val serviceCode: String,

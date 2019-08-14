@@ -256,7 +256,7 @@
         <item quantity="other">Produits concernés</item>
     </plurals>
     <string name="delivery_slot_picker_warning_continue">Continuer sans avantages carte</string>
-    <string name="delivery_slot_picker_warning_cancel">@string/cancel</string>
+    <string name="delivery_slot_picker_warning_cancel">Choisir un autre créneau</string>
 
     <string name="delivery_slot_picker_warning_product_title"><![CDATA[<b>%1$s -</b> %2$s]]></string>
 
@@ -284,8 +284,10 @@
     <string name="home_action_search">Rechercher</string>
     <string name="home_change_store">Changer de magasin</string>
     <string name="home_pick_store">Sélectionner un magasin</string>
-    <string name="home_pending_order_info_drive">Vous avez une commande à retirer le %s</string>
-    <string name="home_pending_order_info_livraison">Vous avez une commande en livraison le %s</string>
+    <string name="home_pending_order_info_drive_legacy">Vous avez une commande à retirer le %s</string>
+    <string name="home_pending_order_info_livraison_legacy">Vous avez une commande en livraison le %s</string>
+    <string name="home_pending_order_info_drive">À retirer le %s</string>
+    <string name="home_pending_order_info_livraison">En livraison le %s</string>
     <string name="home_prospectus_empty">Il n\'y a pas de prospectus en ce moment dans votre magasin.</string>
     <string name="home_prospectus_error">Nous sommes désolés, les prospectus n\'ont pas pu être affichés.</string>
     <string name="home_prospectus_error_retry">@string/retry</string>
@@ -811,6 +813,7 @@
     <string name="shopping_cart_list_header_unavailable">Produits indisponibles (%d)</string>
     <string name="shopping_cart_list_accepts_substitution">J\'autorise le remplacement (%d)</string>
     <string name="shopping_cart_list_refuses_substitution">Je n\'autorise pas le remplacement</string>
+    <string name="shopping_cart_list_not_availble_substitution">Aucun produit n\'est remplaçable</string>
     <string name="shopping_cart_list_update_substitution">@string/modify</string>
     <string name="shopping_cart_list_unavailable_message">Ce produit n\'est plus disponible</string>
     <string name="shopping_cart_list_unavailable_delete">@string/delete</string>
@@ -875,9 +878,9 @@
 ]]></string>
     <string name="closed_rayon_popup_message_many_products_many_rayon"><![CDATA[
  Des produits des rayons <b>%1s</b> ne pourront pas être livrés le <b>%2s</b>.
-<br /><br />Vous pouvez choisir un autre créneau ou supprimer ces produit et conserver le même créneau.
+<br /><br />Vous pouvez choisir un autre créneau ou supprimer ces produits et conserver le même créneau.
 ]]></string>
-    <string name="closed_rayon_popu_title">Fermeture de rayon</string>
+    <string name="closed_rayon_popu_title">Fermeture de rayon(s)</string>
     <string name="closed_rayon_popu_ok_one">Supprimer ce produit</string>
     <string name="closed_rayon_popu_ok_many">Supprimer ces produits</string>
 
@@ -1058,7 +1061,7 @@
     <string name="benefit_prospectus_text_right"><![CDATA[<font color="#000000">EN<br/>PROSPECTUS</font>]]></string>
     <string name="benefit_prospectus_description">"Offre valable jusqu'au %s."</string>
     <string name="home_shop_title_legacy">Offres du moment</string>
-    <string name="home_shop_title">En ce moment</string>
+    <string name="home_shop_title">Nos offres du moment</string>
     <string name="home_shop_promotions">Toutes nos promos</string>
 
     <string name="shop_no_product">Il n\'y a pas de produits correspondant à cette opération commerciale dans ce magasin</string>
@@ -1144,6 +1147,7 @@
     <string name="product_details_producer">Produit par :</string>
     <string name="product_details_useful">Renseignements pratiques</string>
     <string name="product_details_alcool_degree">Degré d\'alcool</string>
+    <string name="product_details_alcohol">Taux d\'Alcool</string>
     <string name="product_details_origin_country">Pays d\'origine : %1$s</string>
     <string name="product_details_origin_killed_at">\nAbattu en %1$s</string>
     <string name="product_details_origin_raised_at">\nÉlevé en %1$s</string>
@@ -1421,6 +1425,12 @@ Etat du produit : <b>%s</b>
     <string name="my_order_home_title">Ma commande</string>
     <string name="promo_gallery_title">Toutes nos promotions</string>
     <string name="feature_home_v_2">Home v2</string>
+
+    <!-- Home Content Description-->
+    <string name="promo_univer_card_item_content_desc">promo_univer_card_item</string>
+    <string name="common_univer_card_item_content_desc">common_univer_card_item</string>
+    <string name="home_universes_content_desc">home_universes_list</string>
+    <string name="home_animations_content_desc">home_animations_list</string>
 
     <string name="title_activity_account_orderds_list_with_market_place">AccountOrderdsListWithMarketPlaceActivity
     </string>

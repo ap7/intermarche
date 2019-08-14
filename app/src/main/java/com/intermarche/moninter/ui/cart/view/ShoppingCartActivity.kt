@@ -168,7 +168,9 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
             COMPLETE_CONFLICT_DELETION_CODE ->
                 if (resultCode == Activity.RESULT_OK) {
                     retryStepOne = true
-                    validateCart(true)
+                    if (!viewModel.shoppingCart.getItems().isEmpty()) {
+                        validateCart(true)
+                    }
                 }
 
             AUTH_REQUEST_CODE ->

@@ -151,10 +151,10 @@ class CheckoutConflictViewHolder(inflater: LayoutInflater, parent: ViewGroup) :
 
         if (item.typeConflict == INVALID_ADVANTAGE) {
             quantityReadOnlyView?.apply {
-                text = formatQuantity(quantity = item.quantity, locale = Locale.FRANCE, type = item.productType)
+                text = item.quantity
             }
             quantityPicker?.apply {
-                text = formatQuantity(quantity = item.quantity, locale = Locale.FRANCE, type = item.productType)
+                text = item.quantity
                 setOnClickListener { callbacks.onQuantityClick(item.cartItem) }
             }
             productPriceView?.text = item.productPrice
@@ -177,7 +177,7 @@ class CheckoutConflictViewHolder(inflater: LayoutInflater, parent: ViewGroup) :
         } else {
             conflictLabel?.text = context.resources.getString(R.string.checkout_conflict_no_stock_header,nbrIndipoProducts.toString())
             quantityReadOnlyView?.apply {
-                text = formatQuantity(quantity = item.quantity, locale = Locale.FRANCE, type = item.productType)
+                text = item.quantity
             }
 
             imageView?.apply {

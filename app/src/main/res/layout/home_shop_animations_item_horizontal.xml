@@ -11,6 +11,7 @@
 
 
     <FrameLayout
+        android:id="@+id/home_animations_item_horizontal"
         android:layout_width="match_parent"
         android:layout_height="@dimen/home_shop_height_shop"
         android:layout_marginBottom="@dimen/value_8dp"

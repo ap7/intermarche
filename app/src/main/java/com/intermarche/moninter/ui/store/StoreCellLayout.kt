@@ -14,6 +14,7 @@ import com.intermarche.moninter.core.toLabel
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
+import com.intermarche.moninter.domain.store.isPhysical
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.drawableBottom
@@ -74,25 +75,24 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : CardView(
                 storeChoose.drawableBottom = null
             }
         } else storeSelected()
-        val eCommerceServices = model.store.eCommerceServices
-        if (eCommerceServices.isEmpty()) {
+
+        if (model.store.eCommerceServices.isEmpty()) {
             storeLocatorStoreCellServices.go()
         } else {
             storeLocatorStoreCellServices.show()
             model.store.eCommerceServices.displayAccessModeViews(accessModeViews, model.canBeDelivered)
-
         }
 
-
-        if (!model.store.eCommerceIsAvailable()) {
-            online_course.text = resources.getString(R.string.store_locator_ecommerce_not_available)
-            online_course.setDrawableLeft(R.drawable.ic_course_magasin)
-            online_course.visibility = View.VISIBLE
-        } else if (model.store.isEcommerceOnly) {
+        if (model.store.isEcommerceOnly) {
             online_course.text = resources.getString(R.string.store_locator_ecommerce_only)
             online_course.setDrawableLeft(R.drawable.ic_course_enligne)
-            online_course.visibility = View.VISIBLE
+            online_course.show()
+        } else if (model.store.isPhysical() && !model.store.eCommerceIsAvailable()) {
+            online_course.text = resources.getString(R.string.store_locator_ecommerce_not_available)
+            online_course.setDrawableLeft(R.drawable.ic_course_magasin)
+            online_course.show()
         }
+
 
     }
 

@@ -57,15 +57,6 @@
                     app:contentScrim="@color/transparent"
                     app:layout_scrollFlags="scroll|exitUntilCollapsed">
 
-                    <ImageView
-                        android:id="@+id/placeholderParallax"
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/top_head_height"
-                        android:foreground="@drawable/shape_bg_home_toolbar"
-                        android:scaleType="fitXY"
-                        android:src="@drawable/bg_toolbar_home"
-                        app:layout_collapseMode="parallax"/>
-
                     <androidx.appcompat.widget.Toolbar
                         android:id="@+id/home_toolbar"
                         android:layout_width="match_parent"
@@ -95,8 +86,8 @@
                                 android:layout_centerVertical="true"
                                 android:layout_marginEnd="@dimen/value_12dp"
                                 android:layout_toStartOf="@+id/toolbar_shopping_cart_summary"
-                                bind:visible="@{searchAvailable}"
                                 android:visibility="invisible"
+                                bind:visible="@{searchAvailable}"
                                 />
 
                             <!--Shopping Cart -->
@@ -111,13 +102,21 @@
 
                     </androidx.appcompat.widget.Toolbar>
 
+                    <ImageView
+                        android:id="@+id/placeholderParallax"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_marginTop="?attr/actionBarSize"
+                        android:background="@drawable/shape_bg_home_toolbar"
+                        app:layout_collapseMode="parallax"/>
+
 
                     <com.intermarche.moninter.ui.home.v2.customView.HeadCollapsing
                         android:id="@+id/stuff_container"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:animateLayoutChanges="true"
-                        android:background="@color/transparent">
+                        android:layout_marginTop="?attr/actionBarSize"
+                        android:animateLayoutChanges="true">
 
                         <RelativeLayout
                             android:id="@+id/expandedContainer"
@@ -196,6 +195,7 @@
                             </androidx.cardview.widget.CardView>
                         </RelativeLayout>
                     </com.intermarche.moninter.ui.home.v2.customView.HeadCollapsing>
+
                 </com.google.android.material.appbar.CollapsingToolbarLayout>
             </com.google.android.material.appbar.AppBarLayout>
 
@@ -311,6 +311,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="@dimen/value_16dp"
+                                    android:contentDescription="@string/home_universes_content_desc"
                                     android:orientation="horizontal"/>
                             </HorizontalScrollView>
                         </LinearLayout>
@@ -345,7 +346,8 @@
                                 layoutManager="@{shopAnimationsViewModel.getAvailableLayoutManager(context)}"
                                 visible="@{shopAnimationsViewModel != null}"
                                 android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"/>
+                                android:layout_height="wrap_content"
+                                android:contentDescription="@string/home_animations_content_desc"/>
                         </LinearLayout>
 
                         <androidx.cardview.widget.CardView

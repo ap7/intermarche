@@ -133,8 +133,8 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
     val saveInProgress = ObservableBoolean(false)
 
     val storeCategory = when {
-        store.eCommerceIsAvailable() && store.isPhysical() -> BOTH
-        store.eCommerceIsAvailable() -> ECOMMERCE
+        store.isEcommerceOnly -> ECOMMERCE
+        store.isPhysical() && store.eCommerceIsAvailable() -> BOTH
         else -> PHYSICAL
     }
 

@@ -53,7 +53,6 @@ import com.intermarche.moninter.utils.android.toHtmlSpanned
 import io.reactivex.Completable
 import io.reactivex.Maybe
 import io.reactivex.Single
-import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.functions.BiFunction
 import org.threeten.bp.ZonedDateTime
@@ -348,9 +347,8 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                     shoppingCartSummary = getCartSummary(ITM)
                     reinitValues()
                     validateCart(it, accessMode)
-                }
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
+                }.subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
 
     }
 

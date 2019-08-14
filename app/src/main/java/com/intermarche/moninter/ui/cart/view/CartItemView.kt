@@ -87,7 +87,10 @@ class CartItemView(override val view: View, private val callbacks: Callbacks, va
             }
             productRegulationPicto.apply {
                 cartItem.product.pictograms.firstOrNull { it.idCategory == Product.Pictogram.CategoryType.QUALITY.id }?.let {
-                    loadUrl(it.imageUrl)
+                    if (isAvailable)
+                        loadUrl(it.imageUrl)
+                    else
+                        loadUrl(it.imageUrl, ImageOption.disabled())
                     show()
                 } ?: go()
             }

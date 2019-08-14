@@ -132,7 +132,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
         } else {
             shoppingCart.getItems()
                     .filter {
-                        it.product.ean13 in listEan
+                        it.product.idProduit in listEan
                     }
         }
     }
@@ -149,10 +149,6 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
     //================================================
     // Operations
     //================================================
-
-    fun signOut() {
-        userSession.signOut()
-    }
 
     fun observeDriveStore(): Single<Store> = storesManager.getStoreOrError()
 

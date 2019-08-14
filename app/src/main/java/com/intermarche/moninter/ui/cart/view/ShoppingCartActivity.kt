@@ -34,7 +34,7 @@ import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.Listener
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
 import com.intermarche.moninter.ui.cart.ShouldLogoutListener
-import com.intermarche.moninter.ui.cart.v2.ShopCartActivity
+import com.intermarche.moninter.ui.cart.v2.TwoShoppingCartActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartView.State.FILLED
 import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity
 import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity.Companion.DELETE_CLOSED_RAYON_RESULT_CODE
@@ -82,7 +82,13 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         private const val REPLACE_REQUEST_CODE = 170
         private const val COMPLETE_FORM_REQUEST_CODE = 15
         private const val COMPLETE_CONFLICT_DELETION_CODE = 140
-        fun createIntent(source: Context) = if (isDoublePanierActivated()) source.intentFor<ShopCartActivity>() else source.intentFor<ShoppingCartActivity>()
+        private const val CAME_FROM_DOUBLE_CART = "come_from_double_cart"
+        fun createIntent(source: Context) = if (isDoublePanierActivated()) source.intentFor<TwoShoppingCartActivity>() else source.intentFor<ShoppingCartActivity>()
+        fun createIntent(source: Context, doubleCart: Boolean) =
+                source.intentFor<ShoppingCartActivity>().apply {
+                    putExtra(CAME_FROM_DOUBLE_CART, doubleCart)
+                }
+
     }
 
     @Inject lateinit var viewModel: ShoppingCartViewModel
@@ -92,7 +98,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     private lateinit var androidResources: AndroidResources
     private lateinit var menu: Menu
     private val swipeRefresh by bindView<SwipeRefreshLayout>(R.id.swipe_refresh_cart)
-
+    private var cameFromDoubleCart = false
     private var isEcommerceAvailable: Boolean = false
 
     private val view by unsafeLazy {
@@ -119,14 +125,22 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     private val disposables = CompositeDisposable()
     private var retryStepOne = false
 
-    /* ***************** */
-    /*     Life cycle    */
-    /* ***************** */
+/* ***************** */
+/*     Life cycle    */
+/* ***************** */
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         viewModel.setShouldLoggoutBehaviorSubscriber()
+        initToolbar()
+        displayUpAsBack(true)
+        intent?.getBooleanExtra(CAME_FROM_DOUBLE_CART, false)?.let {
+            cameFromDoubleCart = it
+        }
+        if (!cameFromDoubleCart) {
+            toolbar?.setNavigationIcon(R.drawable.ic_close)
+        }
         toolbar?.setNavigationOnClickListener { finish() }
         androidResources = AndroidResources(this)
         swipeRefresh.setOnRefreshListener(::refreshData)
@@ -164,7 +178,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                 if (resultCode != Activity.RESULT_OK) return
                 data!!.let {
                     val newProduct = it.getParcelableExtra<Product>(ProductReplacementActivity.ARG_NEW_PRODUCT)
-                    view.scrollToProduct(newProduct.ean13)
+                    view.scrollToProduct(newProduct.idProduit)
                 }
                 displaySnackbar(messageResId = R.string.product_replace_success,
                                 duration = Snackbar.LENGTH_LONG,
@@ -262,9 +276,9 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         super.onPause()
     }
 
-    /* ******************* */
-    /*        Menu         */
-    /* ******************* */
+/* ******************* */
+/*        Menu         */
+/* ******************* */
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
         menuInflater.inflate(R.menu.shopping_cart_menu, menu)
@@ -278,7 +292,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     override fun onPrepareOptionsMenu(menu: Menu): Boolean {
         menu.findItem(R.id.empty_shop_cart)?.isEnabled = view.state == FILLED
 
-        isEcommerceAvailable?.let {
+        isEcommerceAvailable.let {
             menu.findItem(R.id.empty_shop_cart)?.setVisible(it)
             menu.findItem(R.id.shop_cart_search)?.setVisible(it)
         }
@@ -301,10 +315,16 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         return super.onOptionsItemSelected(item)
     }
 
+    override fun finish() {
+        super.finish()
+        if (cameFromDoubleCart) {
+            overridePendingTransition(R.anim.fade_in, R.anim.fade_out)
+        }
+    }
 
-    /* ********************** */
-    /*  Dialogs & SnackBars  */
-    /* ********************* */
+/* ********************** */
+/*  Dialogs & SnackBars  */
+/* ********************* */
 
     private fun showClearCartConfirmDialog() {
         tagManager.sendClickOnCTAClearCart()
@@ -366,9 +386,9 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         goTo(ProductShelvesActivity.createIntent(this, productCategory))
 
     }
-    /* ******************* */
-    /*   Quantity Picker   */
-    /* ******************* */
+/* ******************* */
+/*   Quantity Picker   */
+/* ******************* */
 
     private fun showQuantityPicker(item: Item) = QuantityPickerDialog.show(this, item.product, item.quantityIncrementCount)
 
@@ -411,9 +431,9 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     }
 
 
-    /* *********************************************
-     * Callbacks on delete
-     * *********************************************/
+/* *********************************************
+ * Callbacks on delete
+ * *********************************************/
 
     private fun onDeleteProduct(shoppingCartItem: ShoppingCart.Item) {
         tagManager.sendSwipeDeleteProductOnShoppingCart()
@@ -424,16 +444,20 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         goTo(ProductReplacementActivity.createIntent(this, shoppingCartItem.product), REPLACE_REQUEST_CODE)
     }
 
-    /* ******************* */
-    /*       Validate      */
-    /* ******************* */
+/* ******************* */
+/*       Validate      */
+/* ******************* */
 
     private fun validateUserStatus() {
         if (viewModel.isUserSignedIn) {
 
             disposables += viewModel.observeAccount()
                     .subscribe({ account ->
-                                   if (account.isMinimal) showAccountCompletionDialog() else validateCart()
+                                   if (account.isMinimal) {
+                                       startAccountCompletionFlow()
+                                   } else {
+                                       validateCart()
+                                   }
                                }, {
                                    Timber.e(it)
                                    CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeAccount()")

@@ -67,7 +67,7 @@ class ProductTest {
     fun should_compute_correct_price_when_product_is_PVI_with_loyalty_benefit() {
         // Given
         val product = Product(
-                ean13 = "any",
+                idProduit = "any",
                 brand = "any",
                 label = "any",
                 conditioning = "any",

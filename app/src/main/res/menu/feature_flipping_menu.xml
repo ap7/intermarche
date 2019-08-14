@@ -62,5 +62,9 @@
             android:id="@+id/feature_customisation_home"
             android:checkable="true"
             android:title="@string/customisation_home_title"/>
+        <item
+            android:id="@+id/feature_fid_order_date"
+            android:checkable="true"
+            android:title="@string/feature_fid_order_date"/>
     </group>
 </menu>

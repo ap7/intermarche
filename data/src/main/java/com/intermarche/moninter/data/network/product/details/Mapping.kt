@@ -6,6 +6,7 @@ import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.details.ProductInfo
 import com.intermarche.moninter.domain.product.details.ProductInfoSection
 import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.ALLERGENES
+import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.DEGRES_ALCOOL
 import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.INFORAMTIONS_ALCOOL
 import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.INFORAMTIONS_AVANTAGES
 import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.INFORMATIONS_INGREDIENTS
@@ -105,7 +106,7 @@ fun ProductNutritionSectionsJson.toDomain() = ProductNutritionSection(type = typ
 
 
 fun ProductNutritionSectionsValuesJson.toDomain() = ProductNutritionSectionValue(label = label,
-                                                                                 value = value?.checkVal())
+                                                                                 value = value?.checkVal() ?: "")
 
 private fun String.toAllergens(): List<String> = split(";")
 
@@ -119,10 +120,11 @@ private fun String.checkVal(): String {
 private fun String.toIdType() = when (this) {
     "informations_pratiques" -> INFORMATIONS_PRATIQUES
     "allergenes" -> ALLERGENES
-    "informations_fabricant" -> INFORMATION_FABRICANT
+    "informations_fabricant", "informations" -> INFORMATION_FABRICANT
     "informations_ingredients" -> INFORMATIONS_INGREDIENTS
     "informations_legales" -> INFORMATIONS_LEGALES
     "informations_avantages" -> INFORAMTIONS_AVANTAGES
+    "degre_alcool"->DEGRES_ALCOOL
     "taux_alcool" -> INFORAMTIONS_ALCOOL
     else -> throw IllegalArgumentException("Product type code not known $this")
 }

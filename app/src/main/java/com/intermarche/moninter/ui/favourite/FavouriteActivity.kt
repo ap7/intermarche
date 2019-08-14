@@ -15,7 +15,6 @@ import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
-import com.intermarche.moninter.ui.cart.ShouldLogoutListener
 import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus
 import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus.USER_CONNECTED_WITHOUT_ECOMMERCE
 import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus.USER_CONNECTED_WITH_ECOMMERCE_LIST_EMPTY
@@ -32,6 +31,7 @@ import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
+import com.intermarche.moninter.utils.SnackbarType
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
@@ -91,7 +91,7 @@ class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FA
     }
 
     private fun showQuantityPicker(product: Product) {
-        QuantityPickerDialog.show(this, product, viewModel.getShoppingCartItem(product.ean13)?.quantityIncrementCount)
+        QuantityPickerDialog.show(this, product, viewModel.getShoppingCartItem(product.idProduit)?.quantityIncrementCount)
     }
 
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
@@ -123,6 +123,11 @@ class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FA
      * ViewModel Listeners
      * *********************************************/
     val listener = object : UsualProductsViewModel.UsualProductsListener {
+        override fun onDeleteProductsError() {
+            displaySnackbar(R.string.ws_error_delete_usual_product,
+                            R.string.retry, Snackbar.LENGTH_LONG, SnackbarType.ERROR) { viewModel.headerListViewModel.get()?.onRemoveClicked()}
+        }
+
         override fun sendScreenStatus(status: ScreenStatus) {
             when (status) {
 

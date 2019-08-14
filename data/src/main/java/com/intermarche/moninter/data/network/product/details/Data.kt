@@ -78,5 +78,6 @@ object Data {
             pictograms = emptyList(),
             collectorIcon = "",
             collectorLabel = "",
-            productOrigin = "")
+            productOrigin = "",
+            marketPlace =null )
 }

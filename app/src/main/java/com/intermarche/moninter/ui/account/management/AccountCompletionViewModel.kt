@@ -31,6 +31,7 @@ class AccountCompletionViewModel(private val accountService: AccountService,
                 phone = account.cellPhone ?: account.phone
                 optinEmail = account.optins?.email
                 optinShareDetails = account.optins?.shareDetails
+                optinGroupement = account.optins?.groupement
                 optinSms = account.optins?.sms
                 optinMail = account.optins?.mail
             }
@@ -68,6 +69,7 @@ class AccountCompletionViewModel(private val accountService: AccountService,
                 sms = form.optinSms ?: false
                 email = form.optinEmail ?: false
                 shareDetails = form.optinShareDetails ?: false
+                groupement = form.optinGroupement ?: false
             }
         }
         return accountService.updateAccount(userProfile.getAuthProfile()?.accountId!!, account)

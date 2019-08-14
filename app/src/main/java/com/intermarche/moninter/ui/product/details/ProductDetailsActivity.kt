@@ -201,20 +201,12 @@ class ProductDetailsActivity : BaseActivity(
     }
 
     override fun onShowStatePopup() {
-        val stringBuilder = StringBuilder("")
-        product.marketPlace?.state?.states?.forEach { state ->
-            stringBuilder.append("<b>${state.title ?: ""}</b><br/>")
-            state.description?.forEach {
-                stringBuilder.append("<b>${it.subtitle}: </b>${it.text}<br/>")
-            }
-            stringBuilder.append("<br/><br/>")
-        }
+
         val alertDialogBuilder = AlertDialog.Builder(this)
         val inflater = this.layoutInflater
         val dialogView = inflater.inflate(R.layout.state_marketplace_dialog, null, false)
         alertDialogBuilder.setView(dialogView)
-        dialogView.message.text = stringBuilder.toString().toHtmlSpanned()
-
+        dialogView.message.text = getString(R.string.marketplace_state_guide).toHtmlSpanned()
         alertDialogBuilder.setCancelable(true)
         val alertDialogState = alertDialogBuilder.show()
         dialogView.close.setOnClickListener {

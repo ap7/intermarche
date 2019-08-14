@@ -9,7 +9,6 @@ import com.intermarche.moninter.utils.unsafeLazy
 import org.junit.Before
 import org.junit.Test
 import org.mockito.ArgumentMatchers
-import org.mockito.Mockito.isNull
 import org.mockito.Mockito.verify
 
 class QuantityPickerViewModelTest {
@@ -50,7 +49,7 @@ class QuantityPickerViewModelTest {
     }
 
 
-    private val product = Product(ean13 = "3571492480009",
+    private val product = Product(idProduit = "3571492480009",
                                   brand = "labeyrie",
                                   label = "Saumon fumé BIO",
                                   conditioning = "La barquette de 4 tranches ",

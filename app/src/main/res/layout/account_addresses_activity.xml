@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools">
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        xmlns:bind="http://schemas.android.com/apk/res-auto">
 
     <data>
 
@@ -42,19 +44,30 @@
             app:onRefreshListener="@{() -> model.refresh()}"
             app:refreshing="@{model.isLoading}">
 
-
-            <androidx.recyclerview.widget.RecyclerView
-                autobind="@{model.addressItems}"
-                itemDecoration="@{decorations}"
+            <FrameLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                app:layout_behavior="@string/appbar_scrolling_view_behavior"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/toolbar"
-                tools:listitem="@layout/account_address_shipping"
-                />
+                android:layout_height="match_parent">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    autobind="@{model.addressItems}"
+                    itemDecoration="@{decorations}"
+                    visible="@{!model.hasNoAddress}"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    app:layout_behavior="@string/appbar_scrolling_view_behavior"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/toolbar"
+                    tools:listitem="@layout/account_address_shipping"
+                    />
+
+                <include
+                    layout="@layout/account_adress_empty_state"
+                    bind:model="@{model}"/>
+            </FrameLayout>
+
+
         </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
-
 </layout>
+

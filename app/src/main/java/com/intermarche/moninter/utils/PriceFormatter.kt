@@ -36,7 +36,7 @@ object PriceFormatter {
     val dfCache: MutableMap<Locale, NumberFormat> = ConcurrentHashMap()
 
     //FIXME Should be removed
-    fun format(locale: Locale, price: Double): String {
+    fun format(locale: Locale, price: Double?): String {
         // Decimal format is NOT cached
         val numberFormat = dfCache.getOrPut(locale) {
             DecimalFormat.getInstance(locale).apply {
@@ -46,9 +46,12 @@ object PriceFormatter {
             }
         }
         return synchronized(numberFormat) {
-            numberFormat.run {
-                format(price)
-            }
+            price?.let {
+                numberFormat.run {
+                    format(price)
+                }
+            } ?: ""
+
         }
     }
 }

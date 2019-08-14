@@ -324,14 +324,14 @@ class AtTagManager(private val sender: AtTagSender, private val tagContext: TagC
                     shelf.toSlugify(),// CATALOG_AISLE
                     family.toSlugify(),// CATALOG_FAMILY
                     product.label.toSlugify(), // PRODUCT_NAME
-                    product.ean13, // PRODUCT_REF
+                    product.idProduit, // PRODUCT_REF
                     product.brand?.toSlugify() ?: "", // PRODUCT_BRAND
                     product.pricePerUnit.toString() // PRODUCT_UNIT_PRICE
             ),
             eCommerceProduct = ATECommerceProduct(level1 = "${product.universeId}[${universe.toSlugify()}]",
                                                   level2 = "${product.shelveId}[${shelf.toSlugify()}]",
                                                   level3 = "${product.familyId}[${family.toSlugify()}]",
-                                                  level4 = "${product.ean13}[${product.label.toSlugify()}]")
+                                                  level4 = "${product.idProduit}[${product.label.toSlugify()}]")
     )
 
     /**

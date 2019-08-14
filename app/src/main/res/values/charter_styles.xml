@@ -85,6 +85,10 @@
         <item name="android:fontFamily">@font/intermarche_regular</item>
     </style>
 
+    <style name="AppTheme.TextAppearance.Title.H3.OpenSansBold" parent="AppTheme.TextAppearance.Title.H3">
+        <item name="android:fontFamily">@font/opensans_bold</item>
+    </style>
+
     <style name="AppTheme.TextAppearance.Title.H4.Regular.intermarche">
         <item name="android:textSize">13sp</item>
         <item name="android:fontFamily">@font/intermarche_regular</item>

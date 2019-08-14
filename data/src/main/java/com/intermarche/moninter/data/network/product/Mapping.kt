@@ -29,23 +29,23 @@ internal fun ProductJson.toProduct(): Product {
 
     val pictogram = pictograms?.map { it.toPictogram() }.orEmpty()
 
-    val productType = type.toType()
-    val quantityIncrement = if (productType != PVI) 1 else pviIncrement
-    return Product(ean13 = ean13,
+    val productType = type?.toType()
+    val quantityIncrement = if (productType != PVI) 1 else (pviIncrement ?: 0)
+    return Product(idProduit = productId,
                    brand = brand.nullIfEmpty(),
                    label = label,
                    conditioning = packaging,
-                   volume = weightVolume ?: 1,
+                   volume = weightVolume ?: 0,
                    initialPrice = initialPrice,
                    pricePerUnit = pricePerUnit,
                    firstQuantityIncrement = (minWeight
                            ?: 0).let { if (it == 0 || productType != PVI) quantityIncrement else it },
                    quantityIncrement = quantityIncrement,
-                   maxQuantityIncrementCount = maxAmount,
-                   stock = stock,
-                   isSubstitutable = isSubstitutable,
+                   maxQuantityIncrementCount = maxAmount ?: 100,
+                   stock = stock ?: 100,
+                   isSubstitutable = isSubstitutable ?: false,
                    type = productType,
-                   priceUnitLabel = unitSalesPriceType.value,
+                   priceUnitLabel = unitSalesPriceType?.value,
                    imageUrl = imageUrls?.firstOrNull(),
                    benefits = benefits,
                    productOrigin = productOrigin,
@@ -56,7 +56,8 @@ internal fun ProductJson.toProduct(): Product {
                    isCumbersome = isDrive24Compatible?.let { !isDrive24Compatible } ?: false,
                    pictograms = pictogram,
                    isAvailableInStore = isAvailableInStore,
-                   collector = toCollector(isCollectorPartners, collectorLabel, collectorPoint, collectorIcon),
+                   collector = toCollector(isCollectorPartners ?: false, collectorLabel, collectorPoint
+                           ?: 0, collectorIcon),
                    marketPlace = marketPlace)
 
 }

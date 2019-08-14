@@ -84,6 +84,7 @@ internal fun AccountRequest.toJson() = AccountJson(
                           sms?.let { AccountJson.OptinJson(OPTIN_SMS, it) },
                           mail?.let { AccountJson.OptinJson(OPTIN_MAIL, it) },
                           shareDetails?.let { AccountJson.OptinJson(OPTIN_SHARE, it) },
+                          groupement?.let { AccountJson.OptinJson(OPTIN_GROUPEMENT, it) },
                           phone?.let { AccountJson.OptinJson(OPTIN_PHONE, it) })
         },
         corporation = corporation?.let { AccountJson.CorporationJson(companyName = it.companyName, siren = it.siren) }
@@ -182,6 +183,7 @@ internal fun List<AccountJson.OptinJson>.toOptIns() = Account.Optins(email = fin
                                                                      sms = find { it.name == OPTIN_SMS }?.value,
                                                                      mail = find { it.name == OPTIN_MAIL }?.value,
                                                                      shareDetails = find { it.name == OPTIN_SHARE }?.value,
+                                                                     groupement = find { it.name == OPTIN_GROUPEMENT }?.value,
                                                                      phone = find { it.name == OPTIN_PHONE }?.value)
 
 private const val STATUS_CARD_ON_GOING = 1
@@ -189,9 +191,10 @@ private const val STATUS_CARD_OK = 2
 private const val STATUS_CARD_ASKED = 3
 private const val STATUS_CARD_FAILED = 10
 
-private const val OPTIN_EMAIL = "email"
+private const val OPTIN_EMAIL = "optIn1"
 private const val OPTIN_MAIL = "courrier"
 private const val OPTIN_SMS = "mobile"
+private const val OPTIN_GROUPEMENT = "optIn2"
 private const val OPTIN_SHARE = "partenaires"
 private const val OPTIN_PHONE = "fixe"
 

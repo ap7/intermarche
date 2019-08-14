@@ -45,7 +45,7 @@ internal fun ShoppingCart.Item.toJson() = LastSynchronizedShoppingCartJson.ItemJ
 
 // Product
 internal fun Product.toJson() = LastSynchronizedShoppingCartJson.ItemJson.ProductJson(
-        ean13,
+        idProduit,
         privateData
 )
 

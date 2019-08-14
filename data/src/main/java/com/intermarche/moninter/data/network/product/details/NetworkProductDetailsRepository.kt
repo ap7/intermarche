@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.product.details
 
+import com.intermarche.moninter.data.network.cart.Catalogue
 import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.CATEGORISATION
 import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.INFORMATIONS
 import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.NUTRISCORE
@@ -14,13 +15,14 @@ import io.reactivex.Single
 
 class NetworkProductDetailsRepository(private val productSearchApi: ProductSearchApi) : ProductDetailsRepository {
 
-    override fun getProductDetails(storeId: String, productId: String): Single<Optional<ProductDetails>> {
+    override fun getProductDetails(storeId: String, productId: String, isMarketPlace: Boolean): Single<Optional<ProductDetails>> {
         return productSearchApi.productDetails(storeId, productId, listOf(CATEGORISATION.toString(),
                                                                           INFORMATIONS.toString(),
                                                                           NUTRISCORE.toString(),
                                                                           NUTRITION.toString(),
                                                                           PRIX.toString(),
-                                                                          ORIGINE.toString())).map { Optional(it.toDomain()) }
+                                                                          ORIGINE.toString()),
+                                               if (isMarketPlace) Catalogue.MKP.value else null).map { Optional(it.toDomain()) }
     }
 
     enum class ProductDetailsApiExtensions {

@@ -7,39 +7,69 @@
     </data>
 
     <androidx.cardview.widget.CardView
-        xmlns:app="http://schemas.android.com/apk/res-auto"
         xmlns:tools="http://schemas.android.com/tools"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/value_4dp"
-        android:layout_marginEnd="@dimen/value_8dp"
-        android:layout_marginStart="@dimen/value_8dp"
-        android:layout_marginTop="@dimen/value_4dp"
-        android:clickable="true"
-        android:focusable="true"
-        android:foreground="?attr/selectableItemBackground"
-        android:orientation="vertical"
-        app:cardUseCompatPadding="true"
-        app:contentPadding="@dimen/value_16dp">
+        android:layout_height="@dimen/value_72dp"
+        android:orientation="vertical">
 
-        <LinearLayout android:layout_width="match_parent"
-                      android:layout_height="match_parent"
-                      android:orientation="vertical">
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center_vertical">
 
-            <CheckBox
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/checkItem"
+                android:theme="@style/ColorSwitchStyle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="@dimen/value_8dp"
                 android:checked="@{model.enabled}"
                 android:onCheckedChanged="@{(cb,checked)-> model.onCheckedChanged(checked)}"
+                tools:checked="true"
+                android:visibility="gone"/>
+
+
+            <ImageView
+                android:id="@+id/btn_move"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="@dimen/value_8dp"
+                android:src="@drawable/ic_drag_item_home"/>
+
+            <TextView
+                android:id="@+id/nameSection"
+                style="@style/AppTheme.TextAppearance.Title.H4"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="@dimen/value_16dp"
+                android:layout_toEndOf="@+id/checkItem"
+                android:ellipsize="end"
+                android:gravity="center_vertical"
                 android:text="@{model.title}"
+                android:textSize="14sp"
                 tools:text="Nos Rayon"/>
 
-            <TextView visible="@{model.isDisabledNow}"
-                      whenNotVisible='@{"gone"}'
-                      android:layout_width="match_parent"
-                      android:layout_height="wrap_content"
-                      android:text="@string/home_customisation_section_disabled"/>
-        </LinearLayout>
+            <TextView
+                visible="@{model.isDisabledNow}"
+                whenNotVisible='@{"gone"}'
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/nameSection"
+                android:layout_alignStart="@+id/nameSection"
+                android:text="@string/home_customisation_section_disabled"/>
+
+            <View
+                android:layout_width="match_parent"
+                  android:layout_height="@dimen/value_1dp"
+                android:layout_alignParentBottom="true"
+                android:background="@color/grey_separator"></View>
+        </RelativeLayout>
 
     </androidx.cardview.widget.CardView>
 </layout>

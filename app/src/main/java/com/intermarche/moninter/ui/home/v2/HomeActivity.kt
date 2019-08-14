@@ -271,7 +271,6 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                     }
                 }
         if (isCustomisationHomeEnabled()) {
-            homeCustomisationViewModel.getHomeCustomisationPreferences()
             var index = 1
             HomeCustomisation.items.forEach {
                 when (it.keyLocal) {

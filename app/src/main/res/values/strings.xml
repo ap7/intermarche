@@ -1448,7 +1448,12 @@ Etat du produit : <b>%s</b>
     <string name="rayon_title">Nos Rayons</string>
     <string name="commande_title">Nos Rayons</string>
     <string name="customisation_home_title">Personnalisation de l\'accueil</string>
+    <string name="customisation_welcome_title">Une page d’accueil à votre goût.</string>
+    <string name="customisation_welcome_description">Choisissez l’ordre dans lequel vous souhaitez que les informations apparaissent sur votre page d’accueil. </string>
     <string name="benifets_two_cart"> d’économies</string>
+    <string name="show_hide_label">Afficher/Masquer</string>
+    <string name="move_label">Déplacer</string>
+    <string name="init_params_custom_home">Réinitialiser les paramètres</string>
 
     <string name="delete_shipping_adress">Supprimer cette adresse</string>
     <string name="product_replacement_label">Remplacer un produit</string>

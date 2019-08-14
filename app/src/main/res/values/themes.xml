@@ -146,7 +146,7 @@
     </style>
 
     <!-- Checkout -->
-    <style name="AppTheme.Checkout">
+    <style name="AppTheme.ColorAccent">
         <item name="android:actionMenuTextColor">@color/accent</item>
     </style>
 

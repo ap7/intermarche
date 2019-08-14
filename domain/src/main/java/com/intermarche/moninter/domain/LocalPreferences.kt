@@ -18,4 +18,5 @@ interface LocalPreferences {
     fun getHomeCustomisationPreferences()
     fun initHomeCustomisationPreferences()
     fun reorderHomeCustomisationreferences()
+    fun rearrangeHomeCustomisationPreferences(keys:List<KeyHomeItems>)
 }

@@ -1,28 +1,74 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
     <data>
+
         <variable name="model" type="com.intermarche.moninter.ui.home.v2.HomeCustomisationViewModel"/>
     </data>
 
-    <LinearLayout
-        xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/root"
         xmlns:tools="http://schemas.android.com/tools"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:id="@+id/root"
-        tools:context="com.intermarche.moninter.ui.home.v2.HomeCustomisationActivity">
+        android:layout_height="match_parent">
 
-        <include android:id="@+id/toolbar"
-                 layout="@layout/toolbar"/>
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/recyclerView"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            autobind="@{model.homeCustomisationItemViewModels}"
-            tools:listitem="@layout/home_customisation_item"/>
+            android:orientation="vertical"
+            tools:context="com.intermarche.moninter.ui.home.v2.HomeCustomisationActivity">
 
-    </LinearLayout>
+            <include android:id="@+id/toolbar"
+                     layout="@layout/toolbar"/>
+
+            <LinearLayout
+                android:id="@+id/headerContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/value_16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/opensans_bold"
+                    android:text="@string/customisation_welcome_title"
+                    android:textSize="15sp"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/customisation_welcome_description"/>
+
+            </LinearLayout>
+
+            <include layout="@layout/home_customization_header"/>
+
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerView"
+                autobind="@{model.homeCustomisationItemViewModels}"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                tools:listitem="@layout/home_customisation_item"/>
+
+            <TextView
+                style="@style/AppTheme.TextAppearance.Bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/value_24dp"
+                android:text="@string/init_params_custom_home"
+                android:textColor="@color/intermarche_red"
+                android:textSize="16sp"
+                android:onClick="@{()->model.onInitParamsClicked()}"
+                android:gravity="center_horizontal"
+                android:layout_marginBottom="@dimen/value_24dp"
+                />
+
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
 </layout>

@@ -13,6 +13,11 @@ object HomeCustomisation {
     val items: MutableList<HomeCustomisationItem> = mutableListOf()
 
     init {
+        firstSate()
+    }
+
+    fun firstSate() {
+        items.clear()
         items.add(HomeCustomisationItem(true, RAYONS))
         items.add(HomeCustomisationItem(true, PROSPECTUS))
         items.add(HomeCustomisationItem(true, GALLERIES))

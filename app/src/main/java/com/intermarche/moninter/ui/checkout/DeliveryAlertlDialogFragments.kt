@@ -36,6 +36,7 @@ class LoyaltyBenefitExpirationDialogFragment : BaseDeliveryAlertDialog() {
         return viewModelFactory.supplyLoyaltyBenefitExpirationViewModel(loyaltyBenefitExpirationItemList, loyaltyBenefitAmountExpired, selectedSlot, object : OnDialogClickListener {
             override fun onConfirm(timeSlot: TimeSlot, items: List<Item>, isClosedRyaon: Boolean, accessMode: AccessMode?) {
                 (activity as OnDialogClickListener).onConfirm(timeSlot, items, false)
+                dismiss()
             }
 
             override fun onCancel() = dismiss()
@@ -80,6 +81,7 @@ class ClosedRayonDialogAlert : BaseDeliveryAlertDialog(), OnDialogClickListener 
 
     override fun onConfirm(timeSlot: TimeSlot, items: List<Item>, isClosedRyaon: Boolean, accessMode: AccessMode?) {
         (activity as OnDialogClickListener).onConfirm(timeSlot, items, true, selectedAccess)
+        dismiss()
     }
 
 

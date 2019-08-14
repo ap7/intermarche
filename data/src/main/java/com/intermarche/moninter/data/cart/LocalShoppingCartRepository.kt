@@ -35,7 +35,8 @@ import java.util.concurrent.atomic.AtomicReference
 
 class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                   private val productConverter: ProductToDatabaseEntityConverter,
-                                  private val uuid: UUIDWrapper = UUIDWrapper) : ShoppingCartRepository {
+                                  private val uuid: UUIDWrapper = UUIDWrapper,
+                                  var isUserConnectedInit: Boolean) : ShoppingCartRepository {
 
     private val compositeDisposable = CompositeDisposable()
 
@@ -70,7 +71,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
         })
     }
 
-    private fun reloadDataCompletable(isUserConnected: Boolean = true): Completable {
+    private fun reloadDataCompletable(isUserConnected: Boolean = isUserConnectedInit): Completable {
         return dao.getAllEvents()
                 .subscribeOn(ItmSchedulers.computation())
                 .doOnSuccess { events ->

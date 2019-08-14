@@ -23,7 +23,7 @@
         tools:replace="android:label">
         <activity
             android:name=".ui.home.v2.HomeCustomisationActivity"
-            android:theme="@style/AppTheme.Checkout">
+            android:theme="@style/AppTheme.ColorAccent">
         </activity>
         <activity
             android:name=".ui.account.ordersListMarketPlace.AccountOrdersListWithMarketPlaceActivity"
@@ -185,7 +185,7 @@
         <activity
             android:name=".ui.checkout.CheckoutRecapActivity"
             android:label="@string/checkout_recap_title"
-            android:theme="@style/AppTheme.Checkout"
+            android:theme="@style/AppTheme.ColorAccent"
             android:windowSoftInputMode="adjustPan"/>
         <activity
             android:name=".ui.checkout.OrderRecapActivity"
@@ -212,7 +212,7 @@
         <activity
             android:name=".ui.checkout.payment.PaymentActivity"
             android:label="@string/payment_title"
-            android:theme="@style/AppTheme.Checkout"
+            android:theme="@style/AppTheme.ColorAccent"
             android:windowSoftInputMode="adjustPan"/>
         <activity
             android:name=".ui.favourite.FavouriteActivity"

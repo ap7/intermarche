@@ -3,6 +3,8 @@ package com.intermarche.moninter.ui.account.loyalty
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ActivityInfo
+import android.content.res.Configuration
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
@@ -89,6 +91,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
     override fun onNewIntent(intent: Intent?) {
         super.onNewIntent(intent)
         forkWhenNotAuthenticated()
+
     }
 
     private fun forkWhenNotAuthenticated(): Boolean {
@@ -115,6 +118,15 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         super.onPause()
         alertDialog?.dismiss()
         alertDialog = null
+    }
+
+    override fun onResume() {
+        super.onResume()
+        val orientation = resources.configuration.orientation
+        if (orientation == Configuration.ORIENTATION_LANDSCAPE) {
+            requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+            requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED;
+        }
     }
 
     /* *********************************************

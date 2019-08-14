@@ -656,8 +656,6 @@
     <style name="productBrandImageStyle">
         <item name="android:layout_width">@dimen/value_80dp</item>
         <item name="android:layout_height">@dimen/value_32dp</item>
-        <item name="android:layout_marginStart">@dimen/value_8dp</item>
-        <item name="android:layout_marginTop">@dimen/value_8dp</item>
         <item name="android:scaleType">fitStart</item>
     </style>
 

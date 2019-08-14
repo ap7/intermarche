@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.os.Parcelable
+import android.view.View
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.SearchView.OnQueryTextListener
 import androidx.recyclerview.widget.DefaultItemAnimator
@@ -23,8 +24,8 @@ import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.HISTORIC_SEARCH
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.SEARCH_WITH_SCAN
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
-import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
+import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.asError
@@ -80,14 +81,16 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
             }
         }
 
-        fun createIntent(source: Activity, options: DeepLinkOptions): Intent {
+        fun createIntent(source: Activity, options: DeepLinkOptions, showScan: Boolean = true): Intent {
             return createIntent(source).apply {
                 putExtra(PARAM_SEARCH_DEEP_LINK_OPTIONS, options)
+                putExtra(PARAM_SHOULD_SHOW_SCAN_BAR, showScan)
             }
         }
 
 
         private const val PARAM_SEARCH_DEEP_LINK_OPTIONS = "PARAM_SEARCH_DEEP_LINK_OPTIONS"
+        private const val PARAM_SHOULD_SHOW_SCAN_BAR = "PARAM_SHOULD_SHOW_SCAN_BAR"
 
         const val ARG_IS_SEARCH_MODE = "ARG_IS_SEARCH_MODE"
         const val ARG_CURRENT_TERMS = "ARG_CURRENT_TERMS"
@@ -115,6 +118,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
     private var dialog: AlertDialog? = null
     private var isCommingFromHome = false
+    private var blockReload = false
 
     /* ***************** */
     /*     Life cycle    */
@@ -129,6 +133,10 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         if (intent.hasExtra(ARG_QUERY)) {
             initialQuery = intent.getStringExtra(ARG_QUERY)
         }
+        var showScan = true
+        if (intent.hasExtra(PARAM_SHOULD_SHOW_SCAN_BAR)) {
+            showScan = intent.getBooleanExtra(PARAM_SHOULD_SHOW_SCAN_BAR, true)
+        }
         searchViewManager = SearchViewManager(rootView, this, initialQuery)
 
         autocompleteViewModel = getViewModel { autocompleteViewModelFactory.supply() }
@@ -136,7 +144,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         bindings.autocomplete = autocompleteViewModel
         search_last_layout.itemAnimator = DefaultItemAnimator()
 
-        if (LocalFeatureFlipping.isFeatureActivated(SEARCH_WITH_SCAN)) {
+        if (LocalFeatureFlipping.isFeatureActivated(SEARCH_WITH_SCAN) && showScan) {
             scan.show()
             scan_divider.show()
         } else {
@@ -263,33 +271,35 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                                Timber.e(it)
                                CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeNetworkInfo()")
                            })
+        if (!blockReload) {
+            disposables += viewModel.searchResults
+                    .observeOn(ItmSchedulers.mainThread())
+                    .subscribe({ state ->
+                                   snackbars.forEach { it.dismiss() }
+                                   searchViewManager.publishFilter(state.map { products -> Pair(products.filters, products.totalProductCount) })
 
-        disposables += viewModel.searchResults
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ state ->
-                               snackbars.forEach { it.dismiss() }
-                               searchViewManager.publishFilter(state.map { products -> Pair(products.filters, products.totalProductCount) })
+                                   when {
+                                       state.success -> state.asSuccess().data.let { productList ->
+                                           val selectedFilters = productList.filters.toSelectedFilters()
+                                           tagFilters(selectedFilters)
+                                           searchViewManager.setData(totalItemCount = productList.totalProductCount,
+                                                                     filterCount = productList.filters.size,
+                                                                     selectedFilters = selectedFilters,
+                                                                     items = productList.products,
+                                                                     lastPageIndex = productList.lastPageIndex)
+                                           tagManager.sendFinishDisplayProductsBySearch()
 
-                               when {
-                                   state.success -> state.asSuccess().data.let { productList ->
-                                       val selectedFilters = productList.filters.toSelectedFilters()
-                                       tagFilters(selectedFilters)
-                                       searchViewManager.setData(totalItemCount = productList.totalProductCount,
-                                                                 filterCount = productList.filters.size,
-                                                                 selectedFilters = selectedFilters,
-                                                                 items = productList.products,
-                                                                 lastPageIndex = productList.lastPageIndex)
-                                       tagManager.sendFinishDisplayProductsBySearch()
-
+                                       }
+                                       state.error -> handleError(state.asError())
+                                       state.loading -> searchViewManager.onLoading()
                                    }
-                                   state.error -> handleError(state.asError())
-                                   state.loading -> searchViewManager.onLoading()
-                               }
-                           }, {
-                               Timber.e(it)
-                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.viewModel.searchResults()")
-                           })
-
+                               }, {
+                                   Timber.e(it)
+                                   CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.viewModel.searchResults()")
+                               })
+        } else {
+            blockReload = false
+        }
         disposables += viewModel.observeShoppingCart()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
@@ -318,6 +328,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                 SearchBarCodeScannerActivity.RESULT_PRODUCT_NOT_FOUND -> {
                     val barCodeText = data?.extras?.getString(BaseBarCodeScannerActivity.EXTRA_BARCODE, "") ?: ""
                     showBarCodeEmptyState(barCodeText)
+                    blockReload = true
                 }
                 Activity.RESULT_CANCELED -> {
                     if (isCommingFromHome) {
@@ -371,6 +382,12 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     override fun onBackPressed() {
         if (isCommingFromHome) {
             finish()
+        }
+        if (scan.visibility == View.VISIBLE) {
+            scan.go()
+            scan_divider.go()
+            search_last_layout.go()
+
         }
         if (searchViewManager.isSortDrawerOpen()) searchViewManager.closeSortDrawer()
         else if (searchViewManager.isFilterDrawerOpen()) searchViewManager.closeFilterDrawer()

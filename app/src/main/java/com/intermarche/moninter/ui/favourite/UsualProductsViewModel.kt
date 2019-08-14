@@ -58,8 +58,8 @@ import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.combineWithShoppingCart
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
-import com.intermarche.moninter.utils.android.toOriginFormat
 import com.intermarche.moninter.utils.android.toHtmlSpanned
+import com.intermarche.moninter.utils.android.toOriginFormat
 import com.intermarche.moninter.utils.deleteIf
 import io.reactivex.Observable
 import io.reactivex.Single
@@ -562,7 +562,6 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
     val imageUrl: String? = cellModel.product.imageUrl
     val volume: String? = cellModel.product.toVolumeLabel()
     val hasVolume: Boolean? = !cellModel.product.toVolumeLabel().isNullOrEmpty()
-    val productOrigin: String? = cellModel.productOrigin
     val conditioning: CharSequence = cellModel.product.conditioning ?: ""
     val urlPicto1 = if (cellModel.pictogramsToQuickView.size > 0) cellModel.pictogramsToQuickView[0].imageUrl else ""
     val urlPicto2 = if (cellModel.pictogramsToQuickView.size > 1) cellModel.pictogramsToQuickView[1].imageUrl else ""
@@ -571,6 +570,10 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
     val textColorBlack = R.color.text_black
     val soldByVisibility = cellModel.marketPlaceSeller != null
     val deliveryVisibility = cellModel.marketPlaceDelivery != null
+    val origin = cellModel.productOrigin
+    fun getProductOrigin(context: Context): String? {
+        return cellModel.productOrigin?.toOriginFormat(context)
+    }
 
 
     val soldByText =

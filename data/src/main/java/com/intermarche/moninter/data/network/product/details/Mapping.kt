@@ -6,7 +6,7 @@ import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.details.ProductInfo
 import com.intermarche.moninter.domain.product.details.ProductInfoSection
 import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.ALLERGENES
-import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.DEGRES_ALCOOL
+import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.INFORAMTIONS_ALCOOL
 import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.INFORAMTIONS_AVANTAGES
 import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.INFORMATIONS_INGREDIENTS
 import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.INFORMATIONS_LEGALES
@@ -123,6 +123,6 @@ private fun String.toIdType() = when (this) {
     "informations_ingredients" -> INFORMATIONS_INGREDIENTS
     "informations_legales" -> INFORMATIONS_LEGALES
     "informations_avantages" -> INFORAMTIONS_AVANTAGES
-    "degre_alcool"->DEGRES_ALCOOL
+    "taux_alcool", "degre_alcool" -> INFORAMTIONS_ALCOOL
     else -> throw IllegalArgumentException("Product type code not known $this")
 }

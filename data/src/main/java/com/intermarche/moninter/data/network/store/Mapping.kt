@@ -46,7 +46,8 @@ private fun List<ContactJson>.toContact(): Contact {
 }
 
 private fun StoreJson.extractAddress(): Address {
-    val mainAddress = addresses.firstOrNull()
+
+    val mainAddress = addresses.filter {it.typeAddress == 1}.firstOrNull()
     return Address(address = mainAddress?.address ?: "",
                    additionalAddress = mainAddress?.additionalAddress,
                    latLon = LatLon(mainAddress?.latitude ?: .0, mainAddress?.longitude ?: .0),

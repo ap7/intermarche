@@ -86,7 +86,7 @@ class UiConflictCartItem(val cartItem: Item,
                          val description: CharSequence,
                          val conditioning: String?,
                          val imageUrl: String?,
-                         var quantity: Int,
+                         var quantity: String,
                          val productPrice: String,
                          val totalPrice: Spannable,
                          val totalInitialPrice: Spannable?,
@@ -143,6 +143,7 @@ fun BenefitItemView.collectorImageVisibility() = this.collectorPictoUrl?.let {
 } ?: false
 
 data class UiSubstitution(val isAccepted: Boolean, val substitutableCount: Int) : MixedDelegate.Item {
+    val isAvailable = substitutableCount > 0
     override val viewType = R.id.type_shopping_cart_substitution
 }
 
@@ -158,7 +159,7 @@ fun Collection<Item>.toUiCart(locale: Locale,
                               isUserSignedIn: Boolean): UiCart {
     val hasASubstitutableItem = this.substitutables.any { it.acceptsSubstitution }
     val uiSubstitution = if (isUserSignedIn) UiSubstitution(hasASubstitutableItem,
-                                                            substitutables.count { it.acceptsSubstitution }
+                                                            substitutables.count { it.acceptsSubstitution && it.product.isAvailable }
     ) else null
     val sizeUnavailableItems = this.filter {
         !it.product.isAvailable
@@ -216,7 +217,7 @@ fun Item.toUiConflictCartItem(type: ConflictItemType,
                                                                                                description = product.decorateLabel,
                                                                                                conditioning = product.conditioning,
                                                                                                imageUrl = product.imageUrl,
-                                                                                               quantity = quantityIncrementCount,
+                                                                                               quantity = getQuantityLabel(locale),
                                                                                                productType = product.type,
                                                                                                productPrice = product.toPricePerUnitLabel(locale),
                                                                                                totalPrice = decoratePrice(resources, locale, currency),

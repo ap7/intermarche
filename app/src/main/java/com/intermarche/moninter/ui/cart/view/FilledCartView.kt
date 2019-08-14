@@ -31,6 +31,7 @@ import com.intermarche.moninter.ui.shared.widget.MixedDelegate.Item
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
 import com.intermarche.moninter.ui.utils.SwipeDismissCallbacks
 import com.intermarche.moninter.utils.go
+import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
 
@@ -207,7 +208,7 @@ fun generateGlobalBenefitsList(uiCartBenefits: UiCartBenefits, context: Context)
 }
 
 class DiffUtilCallback(private val oldItems: List<Item>,
-                               private val newItems: List<Item>) : DiffUtil.Callback() {
+                       private val newItems: List<Item>) : DiffUtil.Callback() {
 
     override fun areItemsTheSame(oldItemPosition: Int, newItemPosition: Int): Boolean {
         val oldItem = oldItems[oldItemPosition]
@@ -244,16 +245,21 @@ class SubstitutionView(override val view: View,
     private val updateButton = view.findViewById<Button>(R.id.shopping_cart_list_substitution_update_button)
 
     override fun bindItem(item: UiSubstitution) {
-        if (item.isAccepted) {
-            labelView.text = view.context.getString(R.string.shopping_cart_list_accepts_substitution, item.substitutableCount)
+        if (!item.isAvailable) {
+            updateButton.hide()
+            labelView.text=view.context.getString(R.string.shopping_cart_list_not_availble_substitution)
         } else {
-            labelView.text = view.context.getString(R.string.shopping_cart_list_refuses_substitution)
-        }
-        updateButton.setOnClickListener {
-            onUpdateRequested()
+            if (item.isAccepted) {
+                labelView.text = view.context.getString(R.string.shopping_cart_list_accepts_substitution, item.substitutableCount)
+            } else {
+                labelView.text = view.context.getString(R.string.shopping_cart_list_refuses_substitution)
+            }
+            updateButton.show()
+            updateButton.setOnClickListener {
+                onUpdateRequested()
+            }
         }
     }
-
 }
 
 

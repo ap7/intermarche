@@ -10,6 +10,7 @@
     </data>
 
     <LinearLayout
+        android:id="@+id/home_animations_item_vertical"
         backgroundUrl="@{model.backgroundUrl}"
         android:layout_width="@dimen/home_shop_animation_vertical_width"
         android:layout_height="@dimen/home_shop_animation_vertical_height"

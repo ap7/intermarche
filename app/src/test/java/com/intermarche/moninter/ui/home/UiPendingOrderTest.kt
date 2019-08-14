@@ -5,7 +5,9 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.order.Data
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -19,6 +21,11 @@ class UiPendingOrderTest {
 
     private val androidResources = AndroidResources(RuntimeEnvironment.application)
 
+    @Before
+    fun setUp() {
+        LocalFeatureFlipping.init(RuntimeEnvironment.application)
+    }
+
     private val data = Data()
 
     @Test
@@ -26,7 +33,7 @@ class UiPendingOrderTest {
         val order = data.domain.orders[0]
         val expected = UiPendingOrder(order,
                                       title = "Bonjour Jean Michel",
-                                      pickUpDateTime = "Vous avez une commande à retirer le 06/03 à 10:00",
+                                      pickUpDateTime = "À retirer le 06/03 à 10:00",
                                       accessModeImageRes = R.drawable.ic_drive,
                                       status = "Validée",
                                       statusColorRes = R.color.order_status_pending)
@@ -38,7 +45,7 @@ class UiPendingOrderTest {
         val order = data.domain.orders[0].copy(deliveryMethod = SHIPPING)
         val expected = UiPendingOrder(order,
                                       title = "Bonjour Jean Michel",
-                                      pickUpDateTime = "Vous avez une commande en livraison le 06/03 à 10:00",
+                                      pickUpDateTime = "En livraison le 06/03 à 10:00",
                                       accessModeImageRes = R.drawable.ic_shipping,
                                       status = "Validée",
                                       statusColorRes = R.color.order_status_pending)

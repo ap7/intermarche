@@ -19,6 +19,7 @@ import com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
 import com.intermarche.moninter.ui.shared.views.DateInputView
 import com.intermarche.moninter.ui.shared.views.OptionalSpinner
 import com.intermarche.moninter.ui.shared.views.form.Field
+import com.intermarche.moninter.ui.shared.views.form.Field.AddressField
 import com.intermarche.moninter.ui.shared.views.form.Field.BuildingField
 import com.intermarche.moninter.ui.shared.views.form.Field.CityField
 import com.intermarche.moninter.ui.shared.views.form.Field.EmailField
@@ -58,6 +59,7 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
     private val birthDate by bindView<DateInputView>(R.id.full_form_birthday)
     private val buildingInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_building)
     private val sublocalityInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_locality)
+    private val adressInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_address)
     private val cityInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_city)
     private val postCodeInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_postcode)
     private val countryView by bindView<OptionalSpinner>(R.id.full_form_country_autocomplete)
@@ -153,6 +155,13 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
             optinSms.validate(checkIfEmpty = false)
             postCodeInput.validate(checkIfEmpty = false)
         }
+
+        adressInput.apply {
+            text = viewModel.form.address
+            textChangeListener = viewModel.form::address::set
+            validator = AddressField::validate
+        }
+
         viewModel.form.country?.let {
             countryView.selectedValue = it
             postCodeInput.configureForPostalCode(it)

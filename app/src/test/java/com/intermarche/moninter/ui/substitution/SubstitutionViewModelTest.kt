@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.substitution
 import androidx.appcompat.widget.AppCompatCheckBox
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.app.TestApplication
+import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
@@ -48,7 +49,7 @@ class SubstitutionViewModelTest {
         MockitoAnnotations.initMocks(this)
         given(productCategoryRepository.observeUniverses()).willReturn(Observable.just(emptyList()))
         given(productLocalPreferences.userHasClosedSubstitutionTutorial).willReturn(true)
-        given(shoppingCart.observeItems()).willReturn(Observable.just(emptyList()))
+        given(shoppingCart.observeItems(ITM)).willReturn(Observable.just(emptyList()))
 
     }
 
@@ -602,7 +603,7 @@ class SubstitutionViewModelTest {
      * *********************************************/
     private fun givenCart(items: List<Item>) {
         given(shoppingCart.getItems()).willReturn(items)
-        given(shoppingCart.observeItems()).willReturn(Observable.just(items))
+        given(shoppingCart.observeItems(ITM)).willReturn(Observable.just(items))
     }
 
 }

@@ -27,6 +27,8 @@ import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.data.network.CheckoutConflictFoundException
 import com.intermarche.moninter.data.network.UnauthorizedException
 import com.intermarche.moninter.domain.account.isMinimal
+import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
+import com.intermarche.moninter.domain.cart.CART_TYPE.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
@@ -112,20 +114,25 @@ class TwoShoppingCartActivity : BaseActivity(R.layout.shopping_carts_types_activ
 
     override fun onResume() {
         super.onResume()
-        viewModel.observeShoppingCart()
+        viewModel.observeShoppingCart(true)
 
     }
 
 
     override fun showInterMarcheShoppingCart(finish: Boolean) {
-        goTo(ShoppingCartActivity.createIntent(this, !finish))
+        goTo(ShoppingCartActivity.createIntent(this, !finish, ITM))
         overridePendingTransition(0, 0)
         if (finish) {
             finish()
         }
     }
 
-    override fun onMarketPlaceCartClick() {
+    override fun onMarketPlaceCartClick(finish: Boolean) {
+        goTo(ShoppingCartActivity.createIntent(this, !finish, MKP))
+        overridePendingTransition(0, 0)
+        if (finish) {
+            finish()
+        }
     }
 
     override fun onShouldLogout() {

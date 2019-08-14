@@ -6,6 +6,8 @@ import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.auth.AuthProfile
+import com.intermarche.moninter.domain.cart.CART_TYPE.ALL
+import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
@@ -94,7 +96,8 @@ class UsualProductsViewModelTest {
         given(userSession.isSignedIn()).willReturn(true)
 
         given(productLocalPreferences.userHasClosedUsualProductsTutorial).willReturn(true)
-        given(shoppingCart.observeItems()).willReturn(Observable.just(emptyList()))
+        given(shoppingCart.observeItems(ALL)).willReturn(Observable.just(emptyList()))
+        given(shoppingCart.observeItems(ITM)).willReturn(Observable.just(emptyList()))
 
         viewModel = instantiateUsualProductsViewModel()
 
@@ -221,8 +224,8 @@ class UsualProductsViewModelTest {
         val product = product.copy(initialPrice = 5.0, type = PU)
         val items = listOf(Item(product, 2, false, true))
         given(shoppingCart.getItems()).willReturn(items)
-        given(shoppingCart.observeItems()).willReturn(Observable.just(items))
-        given(shoppingCart.totalPrice).willReturn(10.0)
+        given(shoppingCart.observeItems(ALL)).willReturn(Observable.just(items))
+        given(shoppingCart.totalPriceItm).willReturn(10.0)
 
         //when
         viewModel.initContent()
@@ -242,7 +245,7 @@ class UsualProductsViewModelTest {
         viewModel.updateItemQuantity(product, 2)
 
         //then
-        verify(shoppingCart).addProductIntoCart(eq(product), eq(2), eq(true), ArgumentMatchers.isNull())
+        verify(shoppingCart).addProductIntoCart(eq(product), eq(2), eq(true), ArgumentMatchers.isNull(), ArgumentMatchers.isNull())
     }
 
     @Test

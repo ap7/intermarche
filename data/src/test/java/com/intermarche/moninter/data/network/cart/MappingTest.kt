@@ -22,7 +22,7 @@ class MappingTest {
     private val cartItem = ShoppingCart.Item(product, 12, product.isSubstitutable,
                                              true)
     private val expectedItem = LastSynchronizedShoppingCartJson.ItemJson(
-            LastSynchronizedShoppingCartJson.ItemJson.ProductJson("3571492480009", "private data"),
+            LastSynchronizedShoppingCartJson.ItemJson.ProductJson("3571492480009", emptyList(), "private data"),
             12,
             acceptsSubstitution = true,
             comment = ""

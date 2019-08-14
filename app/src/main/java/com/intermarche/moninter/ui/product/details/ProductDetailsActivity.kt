@@ -165,8 +165,7 @@ class ProductDetailsActivity : BaseActivity(
 
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (item.itemId == android.R.id.home)
-        {
+        if (item.itemId == android.R.id.home) {
             if (isTaskRoot) {
                 goTo(HomeActivity.createIntent(this))
                 finish()
@@ -188,8 +187,8 @@ class ProductDetailsActivity : BaseActivity(
         goTo(SearchActivity.createIntent(this, query = if (::product.isInitialized) product.label else ""))
     }
 
-    override fun onOpenQuantityPicker(product: Product, quantityIncrementCount: Int) {
-        QuantityPickerDialog.show(this, product, quantityIncrementCount)
+    override fun onOpenQuantityPicker(product: Product, quantityIncrementCount: Int, offerId: String?) {
+        QuantityPickerDialog.show(this, product, quantityIncrementCount, offerId = offerId)
     }
 
     override fun onEcoTaxClick() {
@@ -221,8 +220,8 @@ class ProductDetailsActivity : BaseActivity(
     /* ****************************************
      * Quantity picker callbacks
      * ****************************************/
-    override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
-        viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
+    override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
+        viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = viewModel.currentOfferId)
         tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
     }
 }

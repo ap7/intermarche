@@ -145,13 +145,13 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
     /*  Quantity Picker  */
     /* ***************** */
 
-    override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
-        viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
+    override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
+        viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = offerId)
         tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
     }
 
-    override fun showQuantityPicker(product: Product) {
-        QuantityPickerDialog.show(this, product, viewModel.getShoppingCartItem(product.idProduit)?.quantityIncrementCount)
+    override fun showQuantityPicker(product: Product, offerId: String?) {
+        QuantityPickerDialog.show(this, product, viewModel.getShoppingCartItem(product.idProduit, offerId)?.quantityIncrementCount, offerId = offerId)
     }
 
     /* ***************** */

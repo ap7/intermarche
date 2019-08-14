@@ -30,10 +30,10 @@ class ShoppingCartExtensionsTest {
         val quantity = 3
 
         // When
-        shoppingCart.addProductIntoCart(product, quantity, true)
+        shoppingCart.addProductIntoCart(product, quantity, true,null,offerId = null)
 
         // Then
-        verify(shoppingCart).addProductIntoCart(eq(product), eq(quantity), eq(true), ArgumentMatchers.isNull())
+        verify(shoppingCart).addProductIntoCart(eq(product), eq(quantity), eq(true), ArgumentMatchers.isNull(),ArgumentMatchers.isNull())
     }
 
     @Test

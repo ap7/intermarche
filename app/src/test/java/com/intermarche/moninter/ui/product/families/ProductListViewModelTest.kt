@@ -3,6 +3,8 @@ package com.intermarche.moninter.ui.product.families
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.data.network.NetworkUnavailableException
+import com.intermarche.moninter.domain.cart.CART_TYPE.ALL
+import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
@@ -59,7 +61,7 @@ class ProductListViewModelTest {
                            mainThread = Schedulers.trampoline())
         given(storesManager.getStoreOrError()).willReturn(Single.just(store))
         given(shoppingCart.getItems()).willReturn(emptyList())
-        given(shoppingCart.observeItems()).willReturn(Observable.just(emptyList()))
+        given(shoppingCart.observeItems(ALL)).willReturn(Observable.just(emptyList()))
         resources = AndroidResources(RuntimeEnvironment.application)
         viewModel = ProductListViewModel(repository, shoppingCart, locale, storesManager, resources, mock() ,exceptionReporter)
     }
@@ -178,7 +180,7 @@ class ProductListViewModelTest {
         viewModel.updateItemQuantity(product, 2)
 
         // Then
-        verify(shoppingCart).addProductIntoCart(eq(product), eq(2), eq(true), ArgumentMatchers.isNull())
+        verify(shoppingCart).addProductIntoCart(eq(product), eq(2), eq(true), ArgumentMatchers.isNull(),offerId = ArgumentMatchers.isNull())
     }
 
     @Test

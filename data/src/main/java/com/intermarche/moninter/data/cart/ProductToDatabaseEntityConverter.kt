@@ -19,6 +19,7 @@ import com.intermarche.moninter.domain.product.Product.Pictogram
 import com.intermarche.moninter.domain.product.Product.ProductType
 import com.intermarche.moninter.domain.product.ProductMarketPlace
 import com.intermarche.moninter.domain.product.ProspectusBenefit
+import com.intermarche.moninter.domain.product.SimilarOffer
 import org.threeten.bp.ZonedDateTime
 
 class ProductToDatabaseEntityConverter(private val gson: Gson) {
@@ -53,7 +54,8 @@ private fun ProductEntity.asDomain() = Product(
         universeId = universeId,
         volume = volume,
         productOrigin = productOrigin,
-        marketPlace =marketPlace
+        offers = offers,
+        marketPlace = marketPlace
 )
 
 private fun Product.asEntity() = ProductEntity(
@@ -82,7 +84,9 @@ private fun Product.asEntity() = ProductEntity(
         universeId = universeId,
         volume = volume,
         productOrigin = productOrigin,
-        marketPlace =marketPlace
+        offers = offers,
+        marketPlace = marketPlace
+
 )
 
 private fun Pictogram.toPictogramEntity() = PictogramEntity(
@@ -212,7 +216,8 @@ data class ProductEntity(
         @SerializedName("isAvailableInStore") val isAvailableInStore: Boolean?,
         @SerializedName("collector") val collector: CollectorEntity?,
         @SerializedName("productOrigin") val productOrigin: String?,
-        @SerializedName("marketplace")val marketPlace: ProductMarketPlace?)
+        @SerializedName("offers") val offers: List<SimilarOffer>? = emptyList(),
+        @SerializedName("marketplace") val marketPlace: ProductMarketPlace?)
 
 data class CollectorEntity(
         @SerializedName("collectorLabel") val collectorLabel: String,

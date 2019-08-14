@@ -91,10 +91,10 @@ class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FA
     }
 
     private fun showQuantityPicker(product: Product) {
-        QuantityPickerDialog.show(this, product, viewModel.getShoppingCartItem(product.idProduit)?.quantityIncrementCount)
+        QuantityPickerDialog.show(this, product, viewModel.getShoppingCartItem(product.idProduit)?.quantityIncrementCount,offerId = null)
     }
 
-    override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
+    override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
         tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
     }

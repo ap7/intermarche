@@ -10,6 +10,8 @@ import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.cart.CART_TYPE
+import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ui.cart.BenefitItemView
@@ -42,7 +44,8 @@ class FilledCartView(private val view: RecyclerView,
                      replaceItem: (ShoppingCart.Item) -> Unit,
                      onSubstitutionClicked: () -> Unit,
                      addCommentClicked: (ShoppingCart.Item) -> Unit,
-                     deleteUnavailableItems: () -> Unit) {
+                     deleteUnavailableItems: () -> Unit,
+                     val typeCart: CART_TYPE) {
 
     private val cartAdapter by unsafeLazy {
         val itemViewCallbacks = object : CartItemView.Callbacks {
@@ -64,7 +67,7 @@ class FilledCartView(private val view: RecyclerView,
         ArrayAdapter(MixedDelegate(
                 Binder(R.id.type_shopping_cart_item,
                        R.layout.shopping_cart_list_item
-                ) { view -> CartItemView(view, itemViewCallbacks) },
+                ) { view -> CartItemView(view, itemViewCallbacks, typeCart) },
                 Binder(R.id.type_shopping_cart_header,
                        R.layout.shopping_cart_list_header) {
                     HeaderView(it, headerViewCallback)
@@ -112,7 +115,7 @@ class FilledCartView(private val view: RecyclerView,
                 universes: List<ProductCategory>,
                 uiBenefit: UiCartBenefits?,
                 animations: ShoppingCartAnimationsViewModel?) {
-        processList(shoppingCart, universes, view.context, uiBenefit, animations).let { list ->
+        processList(shoppingCart, universes, view.context, uiBenefit, animations, typeCart).let { list ->
             cartAdapter.apply {
                 val diff = DiffUtil.calculateDiff(DiffUtilCallback(getItems(), list))
                 setItems(list, notifyChanges = false)
@@ -141,7 +144,8 @@ internal fun processList(shoppingCart: UiCart,
                          universes: List<ProductCategory>,
                          context: Context,
                          uiBenefit: UiCartBenefits?,
-                         animations: ShoppingCartAnimationsViewModel?): List<Item> {
+                         animations: ShoppingCartAnimationsViewModel?,
+                         typeCart: CART_TYPE): List<Item> {
 
     shoppingCart.items.partition { it.isAvailable }.let { (available, notAvailable) ->
 
@@ -153,19 +157,31 @@ internal fun processList(shoppingCart: UiCart,
         val result = mutableListOf<Item>()
 
         // Animations
-        if (animations?.hasAnimations == true) {
-            // Glue to make Databinding fit into MixedDelegate code
-            result.add(DatabindingMixedDelegateItem(animations))
+        if (typeCart == ITM) {
+            if (animations?.hasAnimations == true) {
+                // Glue to make Databinding fit into MixedDelegate code
+                result.add(DatabindingMixedDelegateItem(animations))
+            }
         }
 
         // Benefit
-        uiBenefit?.let {
-            val globalBenefitsList = generateGlobalBenefitsList(it, context)
-            result.add(DatabindingMixedDelegateItem(ShoppingCartBenefitsViewModel(globalBenefitsList)))
+        if (typeCart == ITM) {
+
+            uiBenefit?.let {
+                val globalBenefitsList = generateGlobalBenefitsList(it, context)
+                result.add(DatabindingMixedDelegateItem(ShoppingCartBenefitsViewModel(globalBenefitsList)))
+            }
+        } else {
+            uiBenefit?.let {
+                val globalBenefitsList = generateGlobalBenefitsList(it, context, true)
+                result.add(DatabindingMixedDelegateItem(ShoppingCartBenefitsViewModel(globalBenefitsList)))
+            }
         }
 
         // Substitution
-        shoppingCart.uiSubstitution?.let { result.add(it) }
+        if (typeCart == ITM) {
+            shoppingCart.uiSubstitution?.let { result.add(it) }
+        }
 
         // Products per universe
         universes.forEach { universe ->
@@ -192,12 +208,15 @@ internal fun processList(shoppingCart: UiCart,
     }
 }
 
-fun generateGlobalBenefitsList(uiCartBenefits: UiCartBenefits, context: Context): List<BenefitItemView> {
+fun generateGlobalBenefitsList(uiCartBenefits: UiCartBenefits, context: Context, onlyWallet: Boolean = false): List<BenefitItemView> {
     val benefitsList: MutableList<BenefitItemView> = mutableListOf()
-    benefitsList.add(BenefitItemView(CARD_BENEFIT, uiCartBenefits.totalLoyaltyCardBenefit,
-                                     context.getString(R.string.shopping_cart_benefit_loyalty_text),
-                                     R.drawable.ic_cart_loyalty,
-                                     isCardEnabled = uiCartBenefits.userHasLoyaltyCard))
+
+    if (!onlyWallet) {
+        benefitsList.add(BenefitItemView(CARD_BENEFIT, uiCartBenefits.totalLoyaltyCardBenefit,
+                                         context.getString(R.string.shopping_cart_benefit_loyalty_text),
+                                         R.drawable.ic_cart_loyalty,
+                                         isCardEnabled = uiCartBenefits.userHasLoyaltyCard))
+    }
     benefitsList.add(BenefitItemView(DISCOUNT, uiCartBenefits.totalDiscount,
                                      context.getString(R.string.shopping_cart_benefit_discount_text),
                                      R.drawable.ic_cart_wallet))

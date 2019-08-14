@@ -66,6 +66,7 @@ class Data {
                 ),
                 isAvailableInStore = true,
                 isCollectorPartners = false,
+                offers = null,
                 collectorPoint = 0)
 
 
@@ -142,6 +143,8 @@ class Data {
                               shelveId = 15,
                               familyId = 18,
                               universeId = 159,
+                              marketPlace = null,
+                              offers = emptyList(),
                               pictograms = listOf(qualityPictogram, pictogram),
                               isAvailableInStore = true,
                               collector = null)

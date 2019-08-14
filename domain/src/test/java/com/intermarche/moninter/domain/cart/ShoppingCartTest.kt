@@ -3,6 +3,7 @@ package com.intermarche.moninter.domain.cart
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.data.cart.EmptyShoppingCartException
 import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Empty
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
@@ -118,7 +119,7 @@ class ShoppingCartTest {
                 defaultProduct.copy(idProduit = "ean1", pricePerUnit = 10.0).toItem(quantity = 1),
                 defaultProduct.copy(idProduit = "ean2", pricePerUnit = 5.0).toItem(quantity = 2)
         )
-        given(cartRepository.getAll()).willReturn(itemsFromRepository)
+        given(cartRepository.getAll(ITM)).willReturn(itemsFromRepository)
 
         // When
         val countUnique = localShoppingCart.countUnique
@@ -134,7 +135,7 @@ class ShoppingCartTest {
                 defaultProduct.copy(idProduit = "ean1", pricePerUnit = 10.0).toItem(quantity = 1),
                 defaultProduct.copy(idProduit = "ean2", pricePerUnit = 5.0).toItem(quantity = 2)
         )
-        given(cartRepository.getAll()).willReturn(itemsFromRepository)
+        given(cartRepository.getAll(ITM)).willReturn(itemsFromRepository)
 
         // When
         val countTotal = localShoppingCart.countTotal
@@ -153,7 +154,7 @@ class ShoppingCartTest {
                 defaultProduct.copy(idProduit = "ean1").toItem(),
                 defaultProduct.copy(idProduit = "ean2").toItem()
         )
-        given(cartRepository.getAll()).willReturn(itemsFromRepository)
+        given(cartRepository.getAll(ITM)).willReturn(itemsFromRepository)
 
         //When
         val items = localShoppingCart.getItems()
@@ -266,7 +267,7 @@ class ShoppingCartTest {
                 defaultProduct.copy(idProduit = "ean2", initialPrice = 5.0, benefits = emptyList()).toItem(quantity = 2)
         )
         val laterAddedProduct = defaultProduct.copy(idProduit = "ean3").toItem(1)
-        given(cartRepository.getAll()).willReturn(
+        given(cartRepository.getAll(ITM)).willReturn(
                 itemsFromRepository,                            // First call : items from repo
                 itemsFromRepository + laterAddedProduct  // Second call : items + added product
         )
@@ -274,7 +275,7 @@ class ShoppingCartTest {
         given(cartRepository.changes).willReturn(changes)
 
         // When
-        val test = localShoppingCart.observeItems().test()
+        val test = localShoppingCart.observeItems(ITM).test()
         changes.onNext(Unit)
 
         // Then
@@ -291,7 +292,7 @@ class ShoppingCartTest {
                 defaultProduct.copy(idProduit = "ean1", initialPrice = 10.0, benefits = emptyList()).toItem(quantity = 1),
                 defaultProduct.copy(idProduit = "ean2", initialPrice = 5.0, benefits = emptyList()).toItem(quantity = 2)
         )
-        given(cartRepository.getAll()).willReturn(
+        given(cartRepository.getAll(ITM)).willReturn(
                 itemsFromRepository,    // First call : items from repo
                 itemsFromRepository     // Second call : same items
         )
@@ -299,7 +300,7 @@ class ShoppingCartTest {
         given(cartRepository.changes).willReturn(changes)
 
         // When
-        val test = localShoppingCart.observeItems().test()
+        val test = localShoppingCart.observeItems(ITM).test()
         changes.onNext(Unit)
 
         // Then
@@ -313,10 +314,10 @@ class ShoppingCartTest {
         // Given
 
         // When
-        localShoppingCart.clear()
+        localShoppingCart.clear(ITM)
 
         // Then
-        verify(cartRepository).clearBasket()
+        verify(cartRepository).clearBasket(ITM)
         verify(syncer).notifyChange()
 
     }
@@ -330,8 +331,9 @@ class ShoppingCartTest {
                         SnapshotItem("ean1", "privateData", true, 2, 3.0, comment = ""),
                         SnapshotItem("ean2", "privateData", true, 1, 2.0, comment = "")
                 ),
-                price = 175.0))
-        given(cartRepository.getAll()).willReturn(
+                price = 175.0,
+                detailsPaniers = null))
+        given(cartRepository.getAll(ITM)).willReturn(
                 listOf(
                         defaultProduct.copy(idProduit = "ean1", initialPrice = 10.0, benefits = emptyList()).toItem(quantity = 2, price = 20.0),
                         defaultProduct.copy(idProduit = "ean2", initialPrice = 5.0, benefits = emptyList()).toItem(quantity = 1, price = 5.0)
@@ -340,7 +342,7 @@ class ShoppingCartTest {
         given(userSession.isSignedIn()).willReturn(true)
 
         // When
-        val totalPrice = localShoppingCart.totalPrice
+        val totalPrice = localShoppingCart.totalPriceItm
 
         // Then
         assertThat(totalPrice).isEqualTo(175.0)
@@ -350,7 +352,7 @@ class ShoppingCartTest {
     @Test
     fun should_append_local_product_prices_to_snapshot_when_a_product_was_added() {
         // Given
-        given(cartRepository.getAll()).willReturn(listOf(
+        given(cartRepository.getAll(ITM)).willReturn(listOf(
                 defaultProduct.copy(idProduit = "ean1", initialPrice = 10.0, benefits = emptyList()).toItem(quantity = 2),
                 defaultProduct.copy(idProduit = "ean2", initialPrice = 5.0, benefits = emptyList()).toItem(quantity = 1),
                 defaultProduct.copy(idProduit = "ean3", initialPrice = 5.0, benefits = emptyList()).toItem(quantity = 1, price = 84.0) // New item
@@ -361,11 +363,12 @@ class ShoppingCartTest {
                         SnapshotItem("ean1", "privateData", true, 2, 2.0, comment = ""),
                         SnapshotItem("ean2", "privateData", true, 1, 1.0, comment = "")
                 ),
-                price = 175.0))
+                price = 175.0,
+                detailsPaniers = null))
         given(userSession.isSignedIn()).willReturn(true)
 
         // When
-        val totalPrice = localShoppingCart.totalPrice
+        val totalPrice = localShoppingCart.totalPriceItm
 
         // Then
         assertThat(totalPrice).isEqualTo(175.0 /* Cart price */ + 84.0 /* Item3's price */)
@@ -374,7 +377,7 @@ class ShoppingCartTest {
     @Test
     fun should_substract_snapshot_price_then_add_local_computed_item_price_when_a_quantity_was_added() {
         // Given
-        given(cartRepository.getAll()).willReturn(listOf(
+        given(cartRepository.getAll(ITM)).willReturn(listOf(
                 defaultProduct.copy(idProduit = "ean1", initialPrice = 10.0, benefits = emptyList()).toItem(quantity = 2), // 1 item more than in basket
                 defaultProduct.copy(idProduit = "ean2", initialPrice = 5.0, benefits = emptyList()).toItem(quantity = 1)
         ))
@@ -384,11 +387,11 @@ class ShoppingCartTest {
                         SnapshotItem("ean1", "privateData", true, 1, 100.0, comment = ""),// This price is important
                         SnapshotItem("ean2", "privateData", true, 1, 75.0, comment = "")
                 ),
-                price = 175.0))
+                price = 175.0,detailsPaniers = null))
         given(userSession.isSignedIn()).willReturn(true)
 
         // When
-        val totalPrice = localShoppingCart.totalPrice
+        val totalPrice = localShoppingCart.totalPriceItm
 
         // Then
         assertThat(totalPrice).isEqualTo(175.0 /* Cart price */ - 100.0 /* Item1's snapshot price */ + 2 * 10.0 /* Item 1 recomputed price */)
@@ -398,17 +401,17 @@ class ShoppingCartTest {
     @Test
     fun should_get_0_when_the_product_from_snapshot_was_removed() {
         // Given
-        given(cartRepository.getAll()).willReturn(emptyList())
+        given(cartRepository.getAll(ITM)).willReturn(emptyList())
         given(cartRepository.snapshot).willReturn(CartSnapshot(
                 lastSyncDate = now(),
                 syncedItems = listOf(
                         SnapshotItem("ean1", "privateData", true, 2, 100.0, comment = ""),
                         SnapshotItem("ean2", "privateData", true, 1, 75.0, comment = "")
                 ),
-                price = 175.0))
+                price = 175.0,detailsPaniers = null))
 
         // When
-        val totalPrice = localShoppingCart.totalPrice
+        val totalPrice = localShoppingCart.totalPriceItm
 
         // Then
         assertThat(totalPrice).isEqualTo(0.0)
@@ -424,16 +427,16 @@ class ShoppingCartTest {
                         SnapshotItem("ean2", "privateData", true, 1, 1.0, comment = ""),
                         SnapshotItem("ean3", "privateData", true, 1, 1.0, comment = "")
                 ),
-                price = 175.0))
+                price = 175.0,detailsPaniers = null))
 
-        given(cartRepository.getAll()).willReturn(listOf(
+        given(cartRepository.getAll(ITM)).willReturn(listOf(
                 defaultProduct.copy(idProduit = "ean1", initialPrice = 10.0, benefits = emptyList()).toItem(quantity = 1, price = 13.0), // 1 item less than in shapshot
                 defaultProduct.copy(idProduit = "ean2", initialPrice = 5.0, benefits = emptyList()).toItem(quantity = 1, price = 11.0),
                 defaultProduct.copy(idProduit = "ean3", initialPrice = 5.0, benefits = emptyList()).toItem(quantity = 1, price = 14.0)
         ))
 
         // When
-        val totalPrice = localShoppingCart.totalPrice
+        val totalPrice = localShoppingCart.totalPriceItm
 
         // Then
         assertThat(totalPrice).isEqualTo(13.0 // Item1's price
@@ -446,7 +449,7 @@ class ShoppingCartTest {
     fun should_ignore_products_without_stock_when_counting_products_but_still_show_them_in_cart() {
         // Given
         given(cartRepository.snapshot).willReturn(null)
-        given(cartRepository.getAll()).willReturn(listOf(
+        given(cartRepository.getAll(ITM)).willReturn(listOf(
                 defaultProduct.copy(idProduit = "ean1", stock = 0).toItem(quantity = 1, price = 13.0),// No stock
                 defaultProduct.copy(idProduit = "ean2", stock = 1).toItem(quantity = 2, price = 11.0),
                 defaultProduct.copy(idProduit = "ean3", stock = 9).toItem(quantity = 3, price = 14.0)
@@ -455,7 +458,7 @@ class ShoppingCartTest {
         // When
         val unique = localShoppingCart.countUnique
         val total = localShoppingCart.countTotal
-        val totalPrice = localShoppingCart.totalPrice
+        val totalPrice = localShoppingCart.totalPriceItm
         val items = localShoppingCart.getItems()
 
         // Then

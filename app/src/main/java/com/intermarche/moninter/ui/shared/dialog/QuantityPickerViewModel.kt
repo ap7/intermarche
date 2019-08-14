@@ -8,11 +8,11 @@ import com.intermarche.moninter.domain.product.Product
 import io.reactivex.CompletableObserver
 
 open class QuantityPickerViewModel(open val shoppingCart: ShoppingCart, val userSession: UserSession) : ViewModel() {
-    fun updateItemQuantity(product: Product, newQuantity: Int, oldQuantity: Int = 0, withSync: Boolean = true, observer: CompletableObserver? = null) {
+    fun updateItemQuantity(product: Product, newQuantity: Int, oldQuantity: Int = 0, withSync: Boolean = true, observer: CompletableObserver? = null, offerId: String?=null) {
         if (observer == null) {
-            shoppingCart.addProductIntoCart(product, newQuantity - oldQuantity, withSync)
+            shoppingCart.addProductIntoCart(product, newQuantity - oldQuantity, withSync,offerId = offerId)
         } else {
-            shoppingCart.addProductIntoCartBlocking(product, newQuantity - oldQuantity, observer)
+            shoppingCart.addProductIntoCartBlocking(product, newQuantity - oldQuantity, observer,offerId)
         }
     }
 

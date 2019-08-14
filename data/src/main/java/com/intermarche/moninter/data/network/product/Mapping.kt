@@ -58,6 +58,7 @@ internal fun ProductJson.toProduct(): Product {
                    isAvailableInStore = isAvailableInStore,
                    collector = toCollector(isCollectorPartners ?: false, collectorLabel, collectorPoint
                            ?: 0, collectorIcon),
+                   offers = offers ?: emptyList(),
                    marketPlace = marketPlace)
 
 }

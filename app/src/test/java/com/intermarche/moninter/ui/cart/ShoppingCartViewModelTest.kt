@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
+import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
@@ -33,7 +34,6 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.NoDeliveryOptionsException
 import com.intermarche.moninter.ui.product.Data
-import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.check
@@ -101,7 +101,9 @@ class ShoppingCartViewModelTest {
                                         benefit = null,
                                         isAvailable = true,
                                         importantPicto = null,
-                                        productOrigin = null
+                                        productOrigin = null,
+                                        marketPlaceSeller = null,
+                                        marketPlaceDelivery = null
     )
 
     private val store = Store(id = "storeId",
@@ -169,10 +171,10 @@ class ShoppingCartViewModelTest {
     @Test
     fun should_clear_cart() {
         //when
-        viewModel.clearShoppingCart()
+        viewModel.clearShoppingCart(ITM)
 
         //then
-        verify(shoppingCart).clear()
+        verify(shoppingCart).clear(ITM)
     }
 
     @Test
@@ -182,10 +184,10 @@ class ShoppingCartViewModelTest {
         shoppingCart.setupWith(product)
 
         //when
-        viewModel.updateItemQuantity(product, 2)
+        viewModel.updateItemQuantity(product, 2,offerId = null)
 
         //then
-        verify(shoppingCart).addProductIntoCart(eq(product), eq(2), eq(true), ArgumentMatchers.isNull())
+        verify(shoppingCart).addProductIntoCart(eq(product), eq(2), eq(true), ArgumentMatchers.isNull(),ArgumentMatchers.isNull())
     }
 
     @Test
@@ -212,8 +214,8 @@ class ShoppingCartViewModelTest {
         val checkoutMethods = checkoutMethods(mutableMapOf(AccessMode.DRIVE to deliveryMethod(minDeliveryAmount)))
         given(storesManager.getStoreOrError()).willReturn(Single.just(store))
         given(deliveryMethodsRepository.getDeliveryMethods(eq(store.id))).willReturn(Single.just(checkoutMethods))
-        given(shoppingCart.totalPrice).willReturn(minDeliveryAmount + 1)
-        given(shoppingCart.observeItems()).willReturn(Observable.just(emptyList()))
+        given(shoppingCart.totalPriceItm).willReturn(minDeliveryAmount + 1)
+        given(shoppingCart.observeItems(ITM)).willReturn(Observable.just(emptyList()))
 
         //when
         val observer = viewModel.observeDeliverySlots().test()
@@ -239,9 +241,9 @@ class ShoppingCartViewModelTest {
         given(deliveryMethodsRepository.getDeliveryMethods(any())).will {
             Single.create<DeliveryMethods> { emitter -> emitter.onSuccess(checkoutMethods) }
         }
-        shoppingCart.addProductIntoCart(product(productPrice), 1, true)
+        shoppingCart.addProductIntoCart(product(productPrice), 1, true,offerId = null)
         val observer = TestObserver<DeliveryMethods>()
-        given(shoppingCart.observeItems()).willReturn(Observable.just(emptyList()))
+        given(shoppingCart.observeItems(ITM)).willReturn(Observable.just(emptyList()))
 
         //when
         viewModel.observeDeliverySlots().subscribe(observer)
@@ -262,8 +264,8 @@ class ShoppingCartViewModelTest {
         given(deliveryMethodsRepository.getDeliveryMethods(any())).will {
             Single.create<DeliveryMethods> { emitter -> emitter.onSuccess(checkoutMethods) }
         }
-        shoppingCart.addProductIntoCart(product(productPrice), 1, true)
-        given(shoppingCart.observeItems()).willReturn(Observable.just(emptyList()))
+        shoppingCart.addProductIntoCart(product(productPrice), 1, true,offerId = null)
+        given(shoppingCart.observeItems(ITM)).willReturn(Observable.just(emptyList()))
         val observer = TestObserver<DeliveryMethods>()
 
         //when
@@ -285,7 +287,7 @@ class ShoppingCartViewModelTest {
         given(deliveryMethodsRepository.getDeliveryMethods(any())).will {
             Single.create<DeliveryMethods> { emitter -> emitter.onSuccess(checkoutMethods) }
         }
-        given(shoppingCart.observeItems()).willReturn(Observable.just(emptyList()))
+        given(shoppingCart.observeItems(ITM)).willReturn(Observable.just(emptyList()))
         val observer = TestObserver<DeliveryMethods>()
 
         //when
@@ -371,7 +373,7 @@ class ShoppingCartViewModelTest {
                                                                        true,
                                                                        true))
         shoppingCart.setupWith(product1, product2, product3)
-        given(shoppingCart.totalPrice).willReturn(22.29)
+        given(shoppingCart.totalPriceItm).willReturn(22.29)
         given(shoppingCart.countUnique).willReturn(3)
         given(shoppingCart.lastValorisation).willReturn(BehaviorSubject.createDefault(empty()))
         given(shoppingCart.detailsPaniers).willReturn(BehaviorSubject.createDefault(empty()))
@@ -528,5 +530,5 @@ class ShoppingCartViewModelTest {
 
 private fun ShoppingCart.setupWith(vararg products: Product) {
     given(this.getItems()).willReturn(products.toList().map { Item(it, 1, it.isSubstitutable, true) })
-    given(this.observeItems()).willReturn(Observable.create { it.onNext(this.getItems()) })
+    given(this.observeItems(ITM)).willReturn(Observable.create { it.onNext(this.getItems()) })
 }

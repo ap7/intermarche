@@ -1385,25 +1385,25 @@ Etat du produit : <b>%s</b>
     </string>
     <string name="marketplace_state_guide">
        <![CDATA[
-<h2>NEUF</h2><br/><br/>
-<h2>RECONDITIONNÉ</h2><br/><br/>
-<b>Article</b> : Article pouvant avoir déjà été utilisé, et réparé selon les standards du fabriquant
+<h3>NEUF</h3><br/>
+<h3>RECONDITIONNÉ</h3><br/>
+<b>Article</b> : Article pouvant avoir déjà été utilisé, et réparé selon les standards du fabriquant<br/>
 <b>Si accessoires fournis :</b> En parfait état de marche
 
-<h2>OCCASION – COMME NEUF</h2><br/><br/>
-<b>Article :</b> Etat optimal
+<h2>OCCASION – COMME NEUF</h2><br/>
+<b>Article :</b> Etat optimal<br/>
 <b>Si accessoires fournis :</b> Eléments en parfait état
 
-<h2>OCCASION – TRÈS BON ETAT</h2><br/><br/>
-<b>Article:</b> A déjà été utilisé et reste parfaitement fonctionnel
+<h2>OCCASION – TRÈS BON ETAT</h2><br/>
+<b>Article:</b> A déjà été utilisé et reste parfaitement fonctionnel<br/>
 <b>Si accessoires fournis :</b> Eléments pouvant présenter quelques légers défauts esthétiques mais restant fonctionnels
 
-<h2>OCCASION – BON ETAT</h2><br/><br/>
-<b>Article:</b> A déjà servi et peut présenter quelques rayures, mais étant parfaitement fonctionnel
+<h2>OCCASION – BON ETAT</h2><br/>
+<b>Article:</b> A déjà servi et peut présenter quelques rayures, mais étant parfaitement fonctionnel<br/>
 <b>Si accessoires fournis :</b> Eléments pouvant présenter quelques marques d’utilisation mais restant fonctionnels
 
-<h2>OCCASION – ETAT CORRECT</h2><br/><br/>
-<b>Article :</b>Fonctionnel malgré des marques d’usures plus prononcées
+<h2>OCCASION – ETAT CORRECT</h2><br/>
+<b>Article :</b>Fonctionnel malgré des marques d’usures plus prononcées<br/>
 <b>Si accessoires fournis :</b> Eléments pouvant être utilisés malgré des défauts esthétiques marqués
 
        ]]>

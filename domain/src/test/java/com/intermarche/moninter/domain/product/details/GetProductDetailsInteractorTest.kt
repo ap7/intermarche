@@ -74,7 +74,7 @@ class GetProductDetailsInteractorTest {
         val productDetails = deepMock<ProductDetails>()
         val myProduct = product.copy(idProduit = "myProductId")
         given(storesManager.getStoreOrError()).willReturn(Single.just(store.copy(id = "myStoreId")))
-        given(repository.getProductDetails(eq("myStoreId"), eq("myProductId")))
+        given(repository.getProductDetails(eq("myStoreId"), eq("myProductId"), eq(false)))
                 .willReturn(Single.just(Optional(productDetails)))
 
         // When

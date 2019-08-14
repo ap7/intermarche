@@ -294,6 +294,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                      val pictogramsToQuickView: List<Product.Pictogram>,
                      val productOrigin: String?,
                      val marketPlaceSeller: String?,
+                     val offerId :String?=null,
                      val marketPlaceDelivery: String?) {
 
         override fun equals(other: Any?): Boolean {

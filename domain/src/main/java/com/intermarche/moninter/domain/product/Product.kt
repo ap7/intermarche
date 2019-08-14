@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.product
 
 import android.os.Parcelable
+import com.google.gson.annotations.SerializedName
 import kotlinx.android.parcel.IgnoredOnParcel
 import kotlinx.android.parcel.Parcelize
 
@@ -13,12 +14,12 @@ data class Product(
         val conditioning: String?,
         val volume: Int,
         val initialPrice: Double,
-        val pricePerUnit: Double?,
+        var pricePerUnit: Double?,
         val priceUnitLabel: String?,
         val firstQuantityIncrement: Int,
         val quantityIncrement: Int,
         val maxQuantityIncrementCount: Int,
-        val stock: Int,
+        var stock: Int,
         val isSubstitutable: Boolean = true,
         val type: ProductType?,
         val imageUrl: String?,
@@ -32,7 +33,8 @@ data class Product(
         val universeId: Int?,
         val isAvailableInStore: Boolean?,
         val collector: Collector?,
-        var marketPlace: ProductMarketPlace? = null) : Parcelable {
+        var marketPlace: ProductMarketPlace? = null,
+        var offers: List<SimilarOffer>? = emptyList()) : Parcelable {
 
     @IgnoredOnParcel
     @Transient
@@ -84,7 +86,7 @@ data class ProductMarketPlace(
 
 @Parcelize
 data class Mode(
-        val isPriceFixed: Boolean?=true,
+        val isPriceFixed: Boolean? = true,
         val label: String?,
         val picto: String?,
         val price: Double?
@@ -119,11 +121,13 @@ data class Ratings(
 data class SimilarOffer(
         val bestOffer: Boolean,
         val delivery: Delivery?,
-        val offerId: String?,
-        val price: Double?,
+        @SerializedName("offerId", alternate = arrayOf("offer_id")) val offerId: String?,
+        @SerializedName("price", alternate = arrayOf("prix")) val price: Double,
         val state: String?,
         val seller: Vendeur?,
-        val prixBarre : Double?
+        val prixBarre: Double?,
+        val quantity: Int = 0,
+        val stock: Int?
 ) : Parcelable
 
 @Parcelize

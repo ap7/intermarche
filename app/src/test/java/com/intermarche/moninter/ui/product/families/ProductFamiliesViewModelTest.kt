@@ -71,7 +71,21 @@ class ProductFamiliesViewModelTest {
         given(shoppingCart[eq(product.idProduit)]).willReturn(Item(product, 2, true, true))
 
         // When
-        val cartItem = viewModel.getShoppingCartItem("3571492480009")
+        val cartItem = viewModel.getShoppingCartItem("3571492480009", null)
+
+        // Then
+        assertThat(cartItem).isNotNull()
+        assertThat(cartItem!!.quantityIncrementCount).isEqualTo(2)
+    }
+
+    @Test
+    fun should_get_shopping_cart_item_mkp() {
+        // Given
+        val product = productData.domain.product
+        given(shoppingCart[eq(product.idProduit), eq("091313")]).willReturn(Item(product, 2, true, true, offerId = "091313"))
+
+        // When
+        val cartItem = viewModel.getShoppingCartItem("3571492480009", "091313")
 
         // Then
         assertThat(cartItem).isNotNull()
@@ -87,8 +101,21 @@ class ProductFamiliesViewModelTest {
         viewModel.updateItemQuantity(product, 2)
 
         // Then
-        verify(shoppingCart).addProductIntoCart(eq(product), eq(2), eq(true), ArgumentMatchers.isNull())
+        verify(shoppingCart).addProductIntoCart(eq(product), eq(2), eq(true), ArgumentMatchers.isNull(), ArgumentMatchers.isNull())
     }
+
+    @Test
+    fun should_add_or_update_shopping_cart_item_mkp() {
+        // Given
+        val product = productData.domain.product.copy(marketPlace = productData.domain.marketPlace)
+
+        // When
+        viewModel.updateItemQuantity(product, 2,offerId = productData.domain.marketPlace.offerId)
+
+        // Then
+        verify(shoppingCart).addProductIntoCart(eq(product), eq(2), eq(true), ArgumentMatchers.isNull(), eq(productData.domain.offerId))
+    }
+
 
     @Test
     fun should_observe_true_when_store_is_ecommerce() {

@@ -39,6 +39,7 @@ import com.intermarche.moninter.ui.account.management.preferences.PreferencesAct
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneDialogFragment
 import com.intermarche.moninter.ui.account.ordersListMarketPlace.AccountOrdersListWithMarketPlaceActivity
 import com.intermarche.moninter.ui.account.ordersListMarketPlace.InterMarcheOrderListFragment
+import com.intermarche.moninter.ui.account.ordersListMarketPlace.PlaceholderMarketPlaceOrdersListFragment
 import com.intermarche.moninter.ui.account.sav.OrdersListSavActivity
 import com.intermarche.moninter.ui.account.signup.SignUpSuccessActivity
 import com.intermarche.moninter.ui.cart.v2.TwoShoppingCartActivity
@@ -170,7 +171,7 @@ interface AppComponent {
     fun inject(activity: LoyaltyBarCodeScannerActivity)
 
     fun inject(fragment: FilterStoreLocatorFragment)
-
+    fun inject (fragment: PlaceholderMarketPlaceOrdersListFragment)
     fun inject(fragment: InterMarcheOrderListFragment)
     fun inject(activity: AccountOrdersListWithMarketPlaceActivity)
     fun inject(activity: TwoShoppingCartActivity)

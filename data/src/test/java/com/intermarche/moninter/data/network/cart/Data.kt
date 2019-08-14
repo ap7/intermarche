@@ -87,6 +87,7 @@ class Data {
                             familyId = 18,
                             isAvailableInStore = true,
                             isCollectorPartners = false,
+                            offers = null,
                             collectorPoint = 0),
                     quantity = 4,
                     acceptsSubstitution = true,
@@ -124,6 +125,7 @@ class Data {
                             familyId = 18,
                             isAvailableInStore = true,
                             isCollectorPartners = false,
+                            offers = null,
                             collectorPoint = 0),
                     quantity = 1,
                     acceptsSubstitution = true,
@@ -137,7 +139,7 @@ class Data {
 
         val requestCartItem1 by lazy {
             LastSynchronizedShoppingCartJson.ItemJson(
-                    ItemJson.ProductJson("3410280026190", "{\"nfProductId\": 2302}"),
+                    ItemJson.ProductJson("3410280026190", null, "{\"nfProductId\": 2302}"),
                     3,
                     acceptsSubstitution = true,
                     comment = ""

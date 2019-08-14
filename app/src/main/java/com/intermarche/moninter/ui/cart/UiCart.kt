@@ -52,7 +52,9 @@ data class UiCartItem(val cartItem: Item,
                       val productOrigin: String?,
                       val benefit: UiBenefit?,
                       val importantPicto: ImportantPictoViewModel?,
-                      val isAvailable: Boolean) : MixedDelegate.Item {
+                      val isAvailable: Boolean,
+                      val marketPlaceSeller: String?,
+                      val marketPlaceDelivery: String?) : MixedDelegate.Item {
     override val viewType = R.id.type_shopping_cart_item
 }
 
@@ -195,7 +197,9 @@ fun Item.toUiCartItem(locale: Locale,
                                                                                productOrigin = product.productOrigin,
                                                                                benefit = product.benefit?.toUiBenefit(resources, locale, currency),
                                                                                isAvailable = isAvailable, //don't have Stock
-                                                                               importantPicto = product.chooseImportantPictoAsViewModel()
+                                                                               importantPicto = product.chooseImportantPictoAsViewModel(),
+                                                                               marketPlaceSeller = product.marketPlace?.seller?.name,
+                                                                               marketPlaceDelivery =product.marketPlace?.delivery?.label
 )
 
 

@@ -231,8 +231,8 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideLocalShoppingCartRepository(localShoppingCartDao: LocalShoppingCartDao, converter: ProductToDatabaseEntityConverter): ShoppingCartRepository {
-        return LocalShoppingCartRepository(localShoppingCartDao, converter)
+    fun provideLocalShoppingCartRepository(localShoppingCartDao: LocalShoppingCartDao, converter: ProductToDatabaseEntityConverter,onlinePreferences: OnlinePreferences): ShoppingCartRepository {
+        return LocalShoppingCartRepository(localShoppingCartDao, converter,isUserConnectedInit = onlinePreferences.containsAccount())
     }
 
     @Provides

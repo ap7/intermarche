@@ -125,7 +125,7 @@ class CheckoutConflictViewModel(shoppingCart: ShoppingCart,
     }
 
     fun deleteListItems(items: List<ShoppingCart.Item>) {
-        shoppingCart.delete(items.map { it.product }, true)
+        shoppingCart.delete(items )
     }
 
     fun addListOfProductToCart(productsQuantity: List<Pair<Product, Int>>) {

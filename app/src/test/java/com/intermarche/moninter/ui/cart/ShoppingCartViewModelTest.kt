@@ -174,7 +174,7 @@ class ShoppingCartViewModelTest {
         viewModel.clearShoppingCart(ITM)
 
         //then
-        verify(shoppingCart).clear(ITM)
+        verify(shoppingCart).clearItm()
     }
 
     @Test

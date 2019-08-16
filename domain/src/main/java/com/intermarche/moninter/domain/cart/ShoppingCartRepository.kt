@@ -48,7 +48,7 @@ interface UserShoppingCartRepository {
     /**
      * Delete an element in the basket if it is present. Otherwise does nothing.
      */
-    fun delete(ean13: String)
+    fun delete(productId: String, offerId: String?, onSuccess: (() -> Unit)?=null)
 
     /**
      * Add products into cart.
@@ -64,7 +64,7 @@ interface UserShoppingCartRepository {
     /**
      * Clear the basket.
      */
-    fun clearBasket(cartType: CART_TYPE)
+    fun clearBasketItm()
 
 }
 

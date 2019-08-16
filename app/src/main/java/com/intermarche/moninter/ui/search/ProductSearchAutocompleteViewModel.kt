@@ -107,7 +107,7 @@ class ProductSearchAutocompleteViewModel(private val productSearchRepository: Pr
             if (accountId != null) {
                 compositeDisposable += lastSearchQueriesRepository.getLastUserQueries(accountId)
                         .doOnSubscribe {
-                            Timber.e("clear viewModels")
+                            Timber.e("clearItm viewModels")
                             lastUserSearchQueryViewModels.clear()
                         }
                         .subscribe(

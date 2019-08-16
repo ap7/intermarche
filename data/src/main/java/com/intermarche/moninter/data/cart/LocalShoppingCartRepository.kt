@@ -356,9 +356,17 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
         }
     }
 
-    override fun delete(ean13: String) {
-        cart[ean13]?.let {
-            addProductToCart(it.product, -it.quantityIncrementCount)
+
+    override fun delete(productId: String, offerId: String?, onSuccess: (() -> Unit)?) {
+        if (offerId != null) {
+            cartMkp["$productId.$offerId"]?.let {
+                addMkpProductToCart(it.product, quantityDiff = -it.quantityIncrementCount, offerId = offerId
+                        ?: "", onSuccess = onSuccess)
+            }
+        } else {
+            cart[productId]?.let {
+                addProductToCart(it.product, -it.quantityIncrementCount, onSuccess)
+            }
         }
     }
 
@@ -468,15 +476,11 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
     /**
      * Clear the basket (user action). Adds a CLEAR_BASKET event on the stack of events.
      */
-    override fun clearBasket(cartType: CART_TYPE) {
+    override fun clearBasketItm() {
         compositeDisposable += dao.insert(clearEvent(System.currentTimeMillis()))
                 .subscribeOn(ItmSchedulers.computation())
                 .doFinally {
-                    if (cartType == ITM) {
-                        cart.clear()
-                    } else {
-                        cartMkp.clear()
-                    }
+                    cart.clear()
                     onChange.onNext(Unit)
                 }
                 .subscribe({}, {

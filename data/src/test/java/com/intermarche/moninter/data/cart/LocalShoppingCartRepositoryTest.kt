@@ -5,6 +5,7 @@ import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.data.cart.DaoCartEventType.CLEAR
 import com.intermarche.moninter.data.cart.DaoCartEventType.COMMENT
 import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY
+import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY_MKP
 import com.intermarche.moninter.data.cart.DaoCartEventType.SNAPSHOT
 import com.intermarche.moninter.data.cart.DaoCartEventType.SUBSTITUTION
 import com.intermarche.moninter.data.network.product.Data
@@ -46,7 +47,7 @@ import org.threeten.bp.ZonedDateTime
 class LocalShoppingCartRepositoryTest {
 
     private val repository: LocalShoppingCartRepository by lazy {
-        LocalShoppingCartRepository(dao, converter, uuid,true)
+        LocalShoppingCartRepository(dao, converter, uuid, true)
     }
 
     @Mock
@@ -177,7 +178,7 @@ class LocalShoppingCartRepositoryTest {
         given(converter.fromJson(eq(event1.productJson))).willReturn(defaultProduct)
         given(converter.fromJson(eq(event2.productJson))).willReturn(defaultProduct.copy(idProduit = "product2"))
         //When
-        repository.delete(defaultProduct.idProduit)
+        repository.delete(defaultProduct.idProduit, null)
 
         //Then
         verify(dao).insert(argThat {
@@ -187,6 +188,7 @@ class LocalShoppingCartRepositoryTest {
         })
         Truth.assertThat(repository[defaultProduct.idProduit]).isNull()
     }
+
 
     @Test
     fun should_get_snapshots_and_events_when_get_elements_for_sync() {
@@ -279,7 +281,7 @@ class LocalShoppingCartRepositoryTest {
 
         // When
         val test = repository.changes.test()
-        repository.delete(defaultProduct.idProduit)
+        repository.delete(defaultProduct.idProduit, null)
 
         // Then
         test.assertValueCount(1)
@@ -292,7 +294,7 @@ class LocalShoppingCartRepositoryTest {
 
         // When
         val test = repository.changes.test()
-        repository.delete(defaultProduct.idProduit)
+        repository.delete(defaultProduct.idProduit, null)
 
         // Then
         test.assertValueCount(0)
@@ -373,7 +375,7 @@ class LocalShoppingCartRepositoryTest {
 
         // When
         val test = repository.changes.test()
-        repository.clearBasket(ITM)
+        repository.clearBasketItm()
 
         // Then
         assertThat(repository.getAll(ITM)).isEmpty()

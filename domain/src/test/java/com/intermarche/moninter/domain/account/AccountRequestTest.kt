@@ -38,6 +38,7 @@ class AccountRequestTest {
                 email = true
                 shareDetails = true
                 phone = false
+                groupement=true
             }
             corporation {
                 companyName = "RED"

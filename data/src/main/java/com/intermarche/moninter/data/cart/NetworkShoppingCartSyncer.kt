@@ -208,13 +208,13 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
         val authProfile = onlinePreferences.getAuthProfile()
 
         return when {
-            // If no event is a clear, then nothing special to do, process to a normal sync
+            // If no event is a clearItm, then nothing special to do, process to a normal sync
             elementsForSync.events.none { it.type == CLEAR } -> Completable.complete()
 
-            // User is not logged => process clear locally
+            // User is not logged => process clearItm locally
             authProfile == null -> Completable.complete()
 
-            // User is logged AND a clear event is in the pipe => process an API call to "clear shopping cart"
+            // User is logged AND a clearItm event is in the pipe => process an API call to "clearItm shopping cart"
             else -> shoppingCartApi
                     .clear(authProfile.accountId)
                     .subscribeOn(ItmSchedulers.io())

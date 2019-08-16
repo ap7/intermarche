@@ -102,8 +102,8 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
         return undoRemove
     }
 
-    fun deleteListItems(items: List<ShoppingCart.Item>) {
-        shoppingCart.delete(items.map { it.product }, true)
+    private fun deleteListItems(items: List<Item>) {
+        shoppingCart.delete(items)
     }
 
     fun addListOfProductToCart(productsQuantity: List<Pair<Product, Int>>) {
@@ -145,7 +145,11 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
 
 
     fun clearShoppingCart(carType: CART_TYPE) {
-        shoppingCart.clear(cartType = carType)
+        if (carType == ITM) {
+            shoppingCart.clearItm()
+        } else {
+            deleteListItems(items = shoppingCart.getItems(MKP).toList())
+        }
     }
 
     fun addOrUpdateComment(product: Product, comment: String) {

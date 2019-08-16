@@ -247,7 +247,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
     } ?: Maybe.empty<UiOrderSummary>()
 
     fun deleteCumbersomeProducts() {
-        if (cumbersomeProducts.isNotEmpty()) shoppingCart.delete(cumbersomeProducts.map { it.product })
+        if (cumbersomeProducts.isNotEmpty()) shoppingCart.delete(cumbersomeProducts)
     }
 
     fun cartFooter(locale: Locale = Locale.getDefault()): UiCartFooter = shoppingCartSummary.toUiShoppingCartSummary(androidResources, locale)

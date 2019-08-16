@@ -112,7 +112,7 @@ class LocalUserQueryRepository(private val userQueryDao: UserQueryDao) : UserLas
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.io())
                 .subscribe({
-                               Timber.e("$it row deleted clear")
+                               Timber.e("$it row deleted clearItm")
 
                            }, {
                                Timber.e(it.toString())

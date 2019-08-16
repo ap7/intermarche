@@ -236,7 +236,7 @@ data class DaoCartEvent(
          * - SNAPSHOT -> this item was validated on server-side and its price/status is known
          * - QUANTITY -> an operation was done locally to add/remove quantities on this item
          * - SUBSTITUTION -> the substitution status was changed locally
-         * - CLEAR -> a request to clearItm the contents of the cart was emitted locally
+         * - CLEAR -> a request to clear the contents of the cart was emitted locally
          */
         @ColumnInfo(name = "type") val type: DaoCartEventType,
 
@@ -313,7 +313,7 @@ fun substitutionEvent(productId: String, privateData: String, productJson: Strin
 )
 
 /**
- * Create a clearItm event.
+ * Create a clear event.
  */
 fun clearEvent(date: Long) = DaoCartEvent(
         productId = "",

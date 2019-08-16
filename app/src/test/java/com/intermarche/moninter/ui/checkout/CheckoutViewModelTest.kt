@@ -200,7 +200,7 @@ class CheckoutViewModelTest {
         given(shoppingCart.getItems()).willReturn(itemsWithCumbersome)
 
         val viewModel = checkoutViewModel(checkoutMethods = checkoutMethod.copy())
-        val expected = listOf(product.copy(idProduit = "2", isCumbersome = true))
+        val expected = listOf(ShoppingCart.Item(product = product.copy(idProduit = "2", isCumbersome = true), quantityIncrementCount = 2, acceptsSubstitution = product.isSubstitutable, isSynced = true))
         //when
         viewModel.deleteCumbersomeProducts()
         //then
@@ -215,7 +215,7 @@ class CheckoutViewModelTest {
         //when
         viewModel.deleteCumbersomeProducts()
         //then
-        then(shoppingCart).should(never()).delete(eq(listOf(any())))
+        then(shoppingCart).should(never()).delete(eq(emptyList()))
     }
 
     @Test

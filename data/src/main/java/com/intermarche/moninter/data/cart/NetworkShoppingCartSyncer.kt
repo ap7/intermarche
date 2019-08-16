@@ -214,7 +214,7 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
             // User is not logged => process clear locally
             authProfile == null -> Completable.complete()
 
-            // User is logged AND a clear event is in the pipe => process an API call to "clear shopping cart"
+            // User is logged AND a clear event is in the pipe => process an API call to "clearItm shopping cart"
             else -> shoppingCartApi
                     .clear(authProfile.accountId)
                     .subscribeOn(ItmSchedulers.io())

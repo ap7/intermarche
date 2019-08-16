@@ -10,6 +10,7 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronized
 import com.intermarche.moninter.domain.product.Data
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.computePrice
+import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.utils.check
@@ -28,6 +29,8 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.ArgumentMatchers
 import org.mockito.Mock
+import org.mockito.Mockito
+import org.mockito.Mockito.isNull
 import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
 
@@ -62,12 +65,13 @@ class ShoppingCartTest {
     fun should_send_negative_quantity_event_when_delete_item() {
         //Given
         val product = defaultProduct
+         val item = Item(product=product,offerId = null,comment = "",isSynced = true,acceptsSubstitution = true,price = product.price,quantityIncrementCount = 2)
 
         //When
-        localShoppingCart.delete(product)
+        localShoppingCart.delete(product,true,null,null)
 
         //Then
-        verify(cartRepository).delete(eq(product.idProduit))
+        verify(cartRepository).delete(eq(product.idProduit), ArgumentMatchers.isNull(), ArgumentMatchers.isNull())
         verify(syncer).notifyChange()
     }
 
@@ -77,13 +81,28 @@ class ShoppingCartTest {
         //Given
         val product1 = defaultProduct.copy(idProduit = "ean1")
         val product2 = defaultProduct.copy(idProduit = "ean2")
+        val item1 = Item(product1, price = product1.price, acceptsSubstitution = true, isSynced = true, comment = "", offerId = null, quantityIncrementCount = 2)
+        val item2 = Item(product2, price = product2.price, acceptsSubstitution = true, isSynced = true, comment = "", offerId = null, quantityIncrementCount = 2)
+        val item3 = Item(product2, price = product2.price, acceptsSubstitution = true, isSynced = true, comment = "", offerId = "09193", quantityIncrementCount = 2)
+        val onSuccess1 = {
 
+        }
         //When
-        localShoppingCart.delete(listOf(product1, product2))
+        localShoppingCart.delete(listOf(item1, item2,item3))
 
         //Then
-        verify(cartRepository).delete(eq(product1.idProduit))
-        verify(cartRepository).delete(eq(product2.idProduit))
+        verify(cartRepository).delete(productId = eq(product1.idProduit),offerId = ArgumentMatchers.isNull(),onSuccess = ArgumentMatchers.argThat {
+            it?.invoke()
+            true
+        })
+        verify(cartRepository).delete(eq(product2.idProduit),ArgumentMatchers.isNull(),ArgumentMatchers.argThat {
+            it?.invoke()
+            true
+        })
+        verify(cartRepository).delete(eq(product2.idProduit), eq("09193"), ArgumentMatchers.argThat {
+            it?.invoke()
+            true
+        })
         verify(syncer, once()).notifyChange()
     }
 
@@ -314,10 +333,10 @@ class ShoppingCartTest {
         // Given
 
         // When
-        localShoppingCart.clear(ITM)
+        localShoppingCart.clearItm()
 
         // Then
-        verify(cartRepository).clearBasket(ITM)
+        verify(cartRepository).clearBasketItm()
         verify(syncer).notifyChange()
 
     }
@@ -387,7 +406,7 @@ class ShoppingCartTest {
                         SnapshotItem("ean1", "privateData", true, 1, 100.0, comment = ""),// This price is important
                         SnapshotItem("ean2", "privateData", true, 1, 75.0, comment = "")
                 ),
-                price = 175.0,detailsPaniers = null))
+                price = 175.0, detailsPaniers = null))
         given(userSession.isSignedIn()).willReturn(true)
 
         // When
@@ -408,7 +427,7 @@ class ShoppingCartTest {
                         SnapshotItem("ean1", "privateData", true, 2, 100.0, comment = ""),
                         SnapshotItem("ean2", "privateData", true, 1, 75.0, comment = "")
                 ),
-                price = 175.0,detailsPaniers = null))
+                price = 175.0, detailsPaniers = null))
 
         // When
         val totalPrice = localShoppingCart.totalPriceItm
@@ -427,7 +446,7 @@ class ShoppingCartTest {
                         SnapshotItem("ean2", "privateData", true, 1, 1.0, comment = ""),
                         SnapshotItem("ean3", "privateData", true, 1, 1.0, comment = "")
                 ),
-                price = 175.0,detailsPaniers = null))
+                price = 175.0, detailsPaniers = null))
 
         given(cartRepository.getAll(ITM)).willReturn(listOf(
                 defaultProduct.copy(idProduit = "ean1", initialPrice = 10.0, benefits = emptyList()).toItem(quantity = 1, price = 13.0), // 1 item less than in shapshot

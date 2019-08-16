@@ -373,16 +373,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         }
     }
 
-    private fun showAccountCompletionDialog() {
-        dialog = showAlertDialog {
-            setTitle(R.string.shopping_cart_account_completion_title)
-            setMessage(R.string.shopping_cart_account_completion_message)
-            setPositiveButton(R.string.ok) { dialog, _ ->
-                startAccountCompletionFlow()
-                dialog.dismiss()
-            }
-        }
-    }
+
 
     private fun showAccountCompletionFailedSnackBar() {
         displaySnackbar(view = shopping_cart_snackbar_container,

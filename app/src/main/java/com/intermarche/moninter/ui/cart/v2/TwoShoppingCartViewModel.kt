@@ -126,13 +126,12 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                                        if (uiTwoShopping.discount > 0) {
                                            discountInterMarche.set(decorateDiscountTwoShoppingCart(uiTwoShopping.discount, locale, resources = androidResources))
                                        }
-                                       detailsPaniers?.markertPlaceCart?.montantTotalPanier?.let {
-                                           priceCartMarketPlace.set(decorateTotalCartPrice(it, locale))
-                                       }
+                                       priceCartMarketPlace.set(decorateTotalCartPrice(shoppingCart.totalPriceMkp, locale))
 
-                                       detailsPaniers?.markertPlaceCart?.nombreArticles?.let {
-                                           numberProductMarketPlace.set(androidResources.getPluralString(R.plurals.product_list_header_results_nbr, it, it))
-                                       }
+                                       val numberItemsMkp: Int = detailsPaniers?.markertPlaceCart?.nombreArticles
+                                               ?: shoppingCart.countUniqueMkp
+                                       numberProductMarketPlace.set(androidResources.getPluralString(R.plurals.product_list_header_results_nbr, numberItemsMkp, numberItemsMkp))
+
                                    }
                                    MKP_ONLY -> {
                                        listener?.onMarketPlaceCartClick(true)

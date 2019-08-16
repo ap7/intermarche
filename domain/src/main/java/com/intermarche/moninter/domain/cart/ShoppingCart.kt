@@ -86,6 +86,8 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
 
     val countUnique: Int
         get() = filterItems(includeNoStock = false, cartType = ITM).size
+    val countUniqueMkp: Int
+        get() = filterItems(includeNoStock = false, cartType = ITM).size
 
     val countTotal: Int
         get() = filterItems(includeNoStock = false, cartType = ITM).map { it.quantityIncrementCount }.sum()
@@ -98,8 +100,8 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
 
     val detailsPaniers: BehaviorSubject<Optional<DetailsPaniers?>> = BehaviorSubject.createDefault(empty())
 
-    fun clear(cartType: CART_TYPE) {
-        shoppingCartRepository.clearBasket(cartType)
+    fun clearItm() {
+        shoppingCartRepository.clearBasketItm()
         syncCart()
     }
 
@@ -168,18 +170,24 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
         return item
     }
 
-    fun delete(product: Product, withSync: Boolean = true) {
-        shoppingCartRepository.delete(product.idProduit)
+    fun delete(product: Product, withSync: Boolean = true, offerId: String?, onSuccess: (() -> Unit)? = null) {
+        shoppingCartRepository.delete(product.idProduit, offerId, onSuccess)
         if (withSync)
             syncCart()
 
     }
 
 
-    fun delete(products: List<Product>, withSync: Boolean = true) {
-        products.forEach { delete(it, false) }
-        if (withSync) {
-            syncCart()
+    fun delete(products: List<Item>) {
+        var index = products.size-1
+        products.forEach {
+            delete(it.product, false, it.offerId) {
+                index -= 1
+                if (index==0){
+                    syncCart()
+                }
+
+            }
         }
     }
 

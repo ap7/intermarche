@@ -192,14 +192,14 @@ class CartItemView(override val view: View, private val callbacks: Callbacks, va
                 marketPlaceDeliveryView.text = it
                 marketPlaceDeliveryView.show()
             } ?: run {
-                marketPlaceDeliveryView.go()
+                marketPlaceDeliveryView.hide()
             }
 
             marketPlaceSeller?.let {
                 marketPlaceSellerView.text = view.context.getString(R.string.solde_by, marketPlaceSeller)?.toHtmlSpanned()
                 marketPlaceSellerView.show()
             } ?: run {
-                marketPlaceSellerView.go()
+                marketPlaceSellerView.hide()
             }
         }
     }

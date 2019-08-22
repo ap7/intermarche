@@ -89,18 +89,18 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                     marketPlaceSellerView.text = resources?.getString(R.string.solde_by, marketPlaceSeller)?.toHtmlSpanned();
                     marketPlaceSellerView.show()
                 } ?: run {
-                    marketPlaceSellerView.go()
+                    marketPlaceSellerView.hide()
 
                 }
                 marketPlaceDelivery?.let {
                     marketPlaceDeliveryView.text = it
                     marketPlaceDeliveryView.show()
                 } ?: run {
-                    marketPlaceDeliveryView.go()
+                    marketPlaceDeliveryView.hide()
                 }
             } else {
-                marketPlaceSellerView.go()
-                marketPlaceDeliveryView.go()
+                marketPlaceSellerView.hide()
+                marketPlaceDeliveryView.hide()
             }
             tag = this
             this@ProductCellLayout.quantity = quantity
@@ -161,14 +161,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                     show()
                 }
             }
-            benefitDescriptionView.apply {
-                text = benefitDescription
-                if (benefitDescription == null || !isExpanded) {
-                    go()
-                } else {
-                    show()
-                }
-            }
+
         }
     }
 

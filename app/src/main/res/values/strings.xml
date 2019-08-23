@@ -1,76 +1,7 @@
-<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="fr">
+<resources xmlns:tools="http://schemas.android.com/tools"
+           tools:locale="fr">
 
     <!-- General -->
-    <plurals name="account_orders_item_count">
-        <item quantity="one">1 article</item>
-        <item quantity="other">%d articles</item>
-    </plurals>
-    <plurals name="delivery_slot_picker_loyalty_warning_info">
-        <item quantity="one"><![CDATA[Les avantages carte d\'<b>un produit (soit %2$s)</b> expireront avant votre créneau du <b>%3$s</b>]]></item>
-        <item quantity="other"><![CDATA[Les avantages carte de <b>%1$d produits (soit %2$s)</b> expireront avant votre créneau du <b>%3$s</b>]]></item>
-    </plurals>
-    <plurals name="delivery_slot_picker_dialog_product_title">
-        <item quantity="one">Produit concerné</item>
-        <item quantity="other">Produits concernés</item>
-    </plurals>
-    <plurals name="home_loyalty_desc_remaining_visits">
-        <item quantity="one">plus que %d visite pour bénéficier de 10%%</item>
-        <item quantity="other">plus que %d visites pour bénéficier de 10%%</item>
-    </plurals>
-    <plurals name="product_list_header_results_nbr">
-        <item quantity="zero">%d produit</item>
-        <item quantity="one">%d produit</item>
-        <item quantity="other">%d produits</item>
-    </plurals>
-    <plurals name="quantity_picker_insufficient_stock">
-        <item quantity="zero">Bientôt disponible</item>
-        <item quantity="one">Plus que %d disponible</item>
-        <item quantity="other">Plus que %d disponibles</item>
-    </plurals>
-    <plurals name="search_filter_show_n_products">
-        <item quantity="zero">@string/search_filter_no_product</item>
-        <item quantity="one">Voir le produit</item>
-        <item quantity="other">Voir les %1$d produits</item>
-    </plurals>
-    <plurals name="store_locator_filters_nb">
-        <item quantity="one">Filtrer</item>
-        <item quantity="other">Filtrer(%d)</item>
-    </plurals>
-    <plurals name="store_locator_list_header_nb_results">
-        <item quantity="zero">%d Magasin</item>
-        <item quantity="one">%d Magasin</item>
-        <item quantity="other">%d Magasins</item>
-    </plurals>
-    <plurals name="shopping_cart_item_count">
-        <item quantity="one">%d produit</item>
-        <item quantity="other">%d produits</item>
-    </plurals>
-    <plurals name="benefit_loyalty_card_text">
-        <!-- Line break is used instead of "\n" to let Robolectric tests pass -->
-        <item quantity="one">EN AVANTAGE CARTE</item>
-        <item quantity="other">EN AVANTAGE CARTE</item>
-    </plurals>
-    <plurals name="benefit_bundle_discount_unit_text">
-        <item quantity="one">OFFERT</item>
-        <item quantity="other">OFFERTS</item>
-    </plurals>
-    <plurals name="voucher_do_preload">
-        <item quantity="one">Télécharger %1$d offre</item>
-        <item quantity="other">Télécharger %1$d offres</item>
-    </plurals>
-    <plurals name="voucher_loaded_count">
-        <item quantity="one">%1$d offre</item>
-        <item quantity="other">%1$d offres</item>
-    </plurals>
-    <plurals name="voucher_filters_validate_button">
-        <item quantity="zero">Pas d\'offre</item>
-        <item quantity="one">Voir l\'offre</item>
-        <item quantity="other">Voir les %1$d offres</item>
-    </plurals>
-    <plurals name="voucher_loaded_offers_count">
-        <item quantity="one">%1$d offre téléchargée</item>
-        <item quantity="other">%1$d offres téléchargées</item>
-    </plurals>
     <string name="app_name">Intermarché</string>
     <string name="apply">Appliquer</string>
     <string name="add">Ajouter</string>
@@ -82,9 +13,7 @@
     <string name="delete">Supprimer</string>
     <string name="remove">Retirer</string>
     <string name="free">Offerts</string>
-
     <string name="gratuit">Gratuit</string>
-
     <string name="information">Information</string>
     <string name="leave">Quitter</string>
     <string name="modify">Modifier</string>
@@ -100,14 +29,15 @@
     <string name="yes">Oui</string>
     <string name="app_version">Version %s</string>
     <string name="percent">%s%%</string>
+
     <string name="error_ws">Une erreur est survenue</string>
+
     <string name="account_deletion_warning">Attention\u00a0!</string>
     <string name="account_deletion_1">Vous êtes sur le point de supprimer votre compte\u00a0!</string>
     <string name="account_deletion_2">Vous ne pourrez plus profiter des offres, services et avantages réservés aux titulaires d\'un compte.</string>
     <string name="account_deletion_3">Si vous avez déjà commandé en ligne</string>
     <string name="account_deletion_4">vous pourrez accéder à vos factures en contactant le Service Client Drive\u00a0:\n\n- par email :\nrelation_clients_drive@mouquetaires.com\n\n- par téléphone :\n0810 610 630</string>
     <string name="account_deletion_5">Si vous avez renseigné une carte de fidélité</string>
-
     <string name="account_deletion_6">la suppression de votre compte ne la résilie pas. Vous continuerez à bénéficier de ses avantages et à recevoir les offres et informations liées à votre carte fidélité.\n\n
         Si vous ne le souhaitez pas, vous pouvez exercer vos droits d\'accès, de modification,
         de rectification et de suppression des informations vous concernant\u00a0:\n\n
@@ -125,7 +55,6 @@
     <string name="account_item_help_subtitle">Questions et remarques</string>
     <string name="account_item_help_title">Aide et contact</string>
     <string name="account_item_param_subtitle">Contact et notifications</string>
-
     <string name="account_item_param_title">@string/preferences_title</string>
     <string name="account_item_orders_subtitle">Suivi et historique</string>
     <string name="account_item_orders_title">Mes commandes</string>
@@ -137,23 +66,25 @@
     <string name="account_menu_delete">Supprimer mon compte</string>
     <string name="account_menu_general_sales_conditions">CGV</string>
     <string name="account_menu_personal_data">Données personnelles</string>
-
     <string name="account_menu_signout">Déconnexion</string>
     <string name="account_menu_terms_of_service">Conditions d\'utilisation</string>
     <string name="account_signout_msg">Souhaitez-vous vous déconnecter de l\'application Intermarché\u00a0?</string>
-
-
     <string name="account_signout_title">Confirmer la déconnexion</string>
-    <!-- Preferences -->
     <string name="account_signout_warning_dialog_confirm">@string/confirm</string>
     <string name="account_signout_warning_dialog_cancel">@string/cancel</string>
+
     <string name="account_orders">Mes commandes</string>
     <string name="account_orders_item_detail">N°%1$s - %2$s - %3$s</string>
+    <plurals name="account_orders_item_count">
+        <item quantity="one">1 article</item>
+        <item quantity="other">%d articles</item>
+    </plurals>
     <string name="account_orders_ongoing">Mes commandes en cours</string>
     <string name="account_orders_history">Mon historique de commandes</string>
     <string name="account_orders_no_history_main_text">Vous n\'avez pas encore passé de commande.</string>
     <string name="account_orders_no_history_secondary_text">Ici, vous retrouverez l\'historique et l\'état d\'avancement de vos commandes,
         dès que vous aurez fait vos premiers achats en ligne.</string>
+
     <string name="account_preferences_request_cellphone_title">Pas si vite\u00a0!</string>
     <string name="account_preferences_request_cellphone_contents">Vous devez renseigner un numéro de mobile pour recevoir les promotions et actualités d\'intermarché</string>
     <string name="account_prefs_cellphone_hint">N° de mobile</string>
@@ -161,7 +92,10 @@
     <string name="account_title">Mon compte</string>
     <string name="account_deeplink_title">Mon compte</string>
     <string name="account_welcome_msg">Bonjour et bienvenue</string>
+
+
     <string name="app_entry_deeplink_title">Intermarché</string>
+    <!-- Preferences -->
     <string name="preferences_title">Mes préférences</string>
     <string name="preferences_subtitle">Pour être contacté où vous voulez, quand vous voulez. Et pour personnaliser votre application.</string>
     <string name="preferences_notifications">@string/preferences_notifications_title</string>
@@ -173,6 +107,7 @@
     <string name="preferences_notifications_enable_dialog_text">Souhaitez-vous ouvrir la rubrique "Réglages" de votre téléphone pour activer les notifications de l\'application Intermarché</string>
     <string name="preferences_notifications_disable_dialog_title">Désactiver les notifications</string>
     <string name="preferences_notifications_disable_dialog_text">Souhaitez-vous ouvrir la rubrique "Réglages" de votre téléphone pour désactiver les notifications de l\'application Intermarché</string>
+
     <string name="full_form_title">Mon compte</string>
     <string name="full_form_cta">@string/signup_create_account_cta</string>
     <string name="full_form_field_address">Adresse</string>
@@ -185,10 +120,7 @@
     <string name="full_form_field_lastname">Nom</string>
     <string name="full_form_field_locality">Lieu-dit ou boîte postale</string>
     <string name="full_form_field_phone">Numéro de téléphone</string>
-
     <string name="full_form_field_postcode">Code postal</string>
-
-    <!-- Cashback -->
     <string name="full_form_optin_body">Acceptez-vous de recevoir les bons plans d\'Intermaché ?</string>
     <string name="full_form_optin_email">Par email\u00a0:</string>
     <string name="full_form_optin_mail">Par courrier\u00a0:</string>
@@ -198,8 +130,6 @@
     <string name="full_form_optin_spinner_hint">Sélectionner</string>
     <string name="full_form_optin_title">Recevoir les promotions et actualités</string>
     <string name="full_form_prompt_email">Email</string>
-
-    <!-- Checkout -->
     <string name="full_form_terms_of_service">@string/signup_terms_of_service</string>
     <string name="full_form_submit_error_message">@string/error_ws</string>
     <string name="full_form_submit_error_retry">@string/retry</string>
@@ -218,29 +148,30 @@
         Pour en savoir plus sur les traitements de vos données et sur la gestion de vos droits, cliquez
         <a href="https://www.intermarche.com/home/donnees-personnelles-et-cookies.html">ici</a>».
         ]]></string>
+
     <string name="associate_loyalty_card_title">Associer ma carte</string>
 
+    <!-- Cashback -->
     <string name="cashback_activate">Utiliser mon solde fidélité</string>
     <string name="cashback_balance_under_2">%1$s disponible</string>
     <string name="cashback_balance">%1$s disponibles</string>
     <string name="cashback_error_not_a_valid_amount">Veuillez renseigner un montant valide</string>
-
     <string name="cashback_error_not_enough_balance">Veuillez saisir un montant inférieur à votre solde</string>
     <string name="cashback_maximum_value">Il doit rester minimum 1€ à payer sur votre commande après utilisation de votre solde fidélité</string>
     <string name="cashback_no_balance">Pas de solde disponible</string>
     <string name="cashback_not_my_fid_store">Rappel : vous ne pouvez utiliser votre carte de fidélité que dans votre magasin %1$s</string>
     <string name="cashback_update_amount">Modifier le montant à utiliser</string>
+
+    <!-- Checkout -->
     <string name="checkout_authentication_title">Connexion</string>
     <string name="checkout_authentication_sign_in_description">Connectez-vous à votre compte pour retrouver vos adresses favorites, utiliser votre solde fidélité et vos bons d\'achat.</string>
-
     <string name="checkout_authentication_sign_up_description">Enregistrez-vous pour poursuivre votre commande. Et avec notre fonction «produits habituels», gagnez du temps sur vos prochains paniers.</string>
     <string name="checkout_delivery_address_empty">Sélectionnez votre adresse de livraison</string>
-
     <string name="checkout_delivery_methods_title">Retrait &amp; créneau</string>
     <string name="checkout_delivery_slot_picker_title">Mon créneau</string>
+
     <string name="checkout_menu_leave">@string/leave</string>
     <string name="checkout_instructions_msg_desc">Faites-nous part de vos commentaires sur votre commande. Nous les prendrons en compte dans la mesure du possible.</string>
-
     <string name="checkout_instructions_msg_hint">Votre message</string>
     <string name="checkout_instructions_msg_title">Un message pour le préparateur ou le livreur\u00a0?</string>
 
@@ -251,14 +182,18 @@
     <string name="checkout_recap_title">Récapitulatif</string>
     <string name="checkout_recap_phone_notification_header">Confirmation de préparation</string>
     <string name="checkout_recap_phone_notification">M\’envoyer un message quand ma commande est prête</string>
+
     <string name="checkout_sign_up_success_action">Me connecter</string>
     <string name="checkout_sign_up_success_message">Une fois que vous aurez activé votre compte, cliquez sur le bouton ci-dessous.</string>
+
     <string name="delivery_access_mode_drive">@string/store_access_mode_drive</string>
     <string name="delivery_access_mode_drive24">Drive 24/24</string>
     <string name="delivery_access_mode_pickup">@string/store_access_mode_pickup</string>
     <string name="delivery_access_mode_shipping">@string/store_access_mode_shipping</string>
+
     <string name="delivery_address_message_switch">Laisser un commentaire à mon livreur</string>
     <string name="delivery_address_message_hint">Mon message</string>
+
     <string name="delivery_cart_footer_next_action">@string/next</string>
     <string name="delivery_drive_empty_state_msg">@string/delivery_empty_state_msg</string>
     <string name="delivery_drive_empty_state_title">@string/delivery_empty_state_title</string>
@@ -291,51 +226,59 @@
     <string name="delivery_methods_fee_location_label">Étages</string>
     <string name="delivery_methods_fee_location_legend">Parce que nos livreurs sont à la hauteur, même sans ascenseur.</string>
     <string name="delivery_methods_fee_preparation_label">Préparation</string>
-
     <string name="delivery_methods_fee_title">Frais associés</string>
     <string name="delivery_methods_fee_volume_label">Liquides lourds</string>
     <string name="delivery_methods_fee_volume_legend">Parce que plus une commande est lourde, plus on met de temps à la livrer.</string>
-
     <string name="delivery_pickup_empty_state_msg">@string/delivery_empty_state_msg</string>
     <string name="delivery_pickup_empty_state_title">@string/delivery_empty_state_title</string>
     <string name="delivery_pickup_fragment_desc">Vos courses à l’accueil de votre magasin. Et la possibilité d’y faire un tour.</string>
     <string name="delivery_pickup_fragment_subtitle">Le bon mix</string>
     <string name="delivery_pickup_fragment_title">@string/delivery_access_mode_pickup</string>
-
     <string name="delivery_shipping_address_not_available">Cette adresse n\'est pas desservie par le magasin</string>
-
     <string name="delivery_shipping_address_selected">Sélectionnée</string>
     <string name="delivery_shipping_empty_state_msg">@string/delivery_empty_state_msg</string>
     <string name="delivery_shipping_empty_state_title">@string/delivery_empty_state_title</string>
     <string name="delivery_shipping_fragment_desc">Vos courses quand vous voulez, où vous voulez. Et même au 5ème étage.</string>
     <string name="delivery_shipping_fragment_subtitle">Confort\u00a0!</string>
     <string name="delivery_shipping_fragment_title">@string/delivery_access_mode_shipping</string>
+
     <string name="delivery_slot_picker_list_header_count">(%1$d/%2$d)</string>
     <string name="delivery_slot_picker_list_header_full">Complet</string>
-
     <string name="delivery_slot_picker_list_header_unavailable">Indisponible</string>
-    <string name="delivery_slot_picker_loyalty_warning">Attention</string>
 
+    <string name="delivery_slot_picker_loyalty_warning">Attention</string>
+    <plurals name="delivery_slot_picker_loyalty_warning_info">
+        <item quantity="one"><![CDATA[Les avantages carte d\'<b>un produit (soit %2$s)</b> expireront avant votre créneau du <b>%3$s</b>]]></item>
+        <item quantity="other"><![CDATA[Les avantages carte de <b>%1$d produits (soit %2$s)</b> expireront avant votre créneau du <b>%3$s</b>]]></item>
+    </plurals>
+    <plurals name="delivery_slot_picker_dialog_product_title">
+        <item quantity="one">Produit concerné</item>
+        <item quantity="other">Produits concernés</item>
+    </plurals>
     <string name="delivery_slot_picker_warning_continue">Continuer sans avantages carte</string>
     <string name="delivery_slot_picker_warning_cancel">Choisir un autre créneau</string>
+
     <string name="delivery_slot_picker_warning_product_title"><![CDATA[<b>%1$s -</b> %2$s]]></string>
 
     <string name="error_service_unavailable">@string/error_ws</string>
     <string name="error_unexpected">Nous sommes désolés, nous n\'avons pas pu afficher l\'information.</string>
-    <!-- Home -->
     <string name="error_operation_failed">Nous sommes désolés, nous n\'avons pas pu effectuer l\'opération</string>
     <string name="error_no_network">Connexion perdue !\n Veuillez réessayer plus tard.</string>
     <string name="error_no_network_title">Connexion perdue !</string>
     <string name="error_no_network_message">Pas de panique, vous allez la retrouver…</string>
     <string name="error_operation_failed_title">Aie !Aie !Aie !</string>
     <string name="error_not_authorized">Oups! Il semblerait que vous soyez déconnecté, essayez de vous reconnecter</string>
+
     <string name="favourite_title">Mes produits habituels</string>
     <string name="favourite_deeplink_title">Mes produits habituels</string>
+
     <string name="order_info">Mes infos commande</string>
     <string name="see_more_order_details">Voir le détail</string>
     <string name="recap_benefits_titles">Vous avez cumulé</string>
+
     <string name="message_inactivity_tunel_popup">Un temps trop long s\'est écoulé depuis la validation de votre panier. Votre panier est susceptible d\'avoir changé et/ou votre créneau n\'est peut être plus disponible. Vous allez être redirigé vers votre panier.</string>
     <string name="title_inactivity_tunel_popup">Temps de tunnel trop long</string>
+    <!-- Home -->
     <string name="home_hello_title">Bonjour %s</string>
     <string name="home_loyltiy_title">Mon solde fidélité</string>
     <string name="home_action_search">Rechercher</string>
@@ -347,45 +290,49 @@
     <string name="home_pending_order_info_livraison">En livraison le %s</string>
     <string name="home_prospectus_empty">Il n\'y a pas de prospectus en ce moment dans votre magasin.</string>
     <string name="home_prospectus_error">Nous sommes désolés, les prospectus n\'ont pas pu être affichés.</string>
-
     <string name="home_prospectus_error_retry">@string/retry</string>
-
     <string name="home_prospectus_list_item_validity">Du %1$s au %2$s</string>
-
     <string name="home_prospectus_title_legacy">Prospectus</string>
-
     <string name="home_prospectus_title">Les prospectus de votre magasin</string>
     <string name="home_univers_title">Nos rayons</string>
-
     <string name="home_store_selected_not_found">Aucun magasin n\'est sélectionné</string>
     <string name="home_store_menu_change">Changer de magasin</string>
     <string name="home_store_menu_time_slots">Voir les créneaux</string>
     <string name="home_shops_error">Nous sommes désolés, nous n\'avons pas pu afficher l\'information.</string>
-
     <string name="home_shops_error_retry">@string/retry</string>
     <string name="home_next_timeslot">Prochain créneau</string>
-
-    <!-- Home ShopAnimations -->
     <string name="home_next_timeslot_error_title">Retrait courses en ligne</string>
     <string name="home_next_timeslot_error_message">Temporairement indisponible</string>
+
     <string name="home_loyalty_title">Plus que %d visites</string>
+
     <string name="home_loyalty_desc">pour bénéficier de 10\%</string>
 
-    <string name="home_loyalty_desc_remaining_one_visit">à partir de la prochaine visite, bénéficiez des 10\%</string>
+    <plurals name="home_loyalty_desc_remaining_visits">
+        <item quantity="one">plus que %d visite pour bénéficier de 10%%</item>
+        <item quantity="other">plus que %d visites pour bénéficier de 10%%</item>
+    </plurals>
 
-    <!-- Loyalty -->
+    <string name="home_loyalty_desc_remaining_one_visit">à partir de la prochaine visite, bénéficiez des 10\%</string>
     <string name="home_loyalty_desc_remaining_one_visit_bravo">Bravo ! à partir de la prochaine visite, bénéficier des 10\%</string>
+
     <string name="home_loyalty_title_bravo">Bravo !</string>
     <string name="home_loyalty_title_completed_with_name">Bravo %s !</string>
     <string name="home_loyalty_desc_completed">Vous bénéficiez des 10\% jusqu\'à la fin du mois</string>
     <string name="home_loyalty_percentage_format">%d%%</string>
+
     <string name="home_no_loyalty_desc">Profitez tout de suite des avantages fidélité en créant ou renseignant une carte.</string>
     <string name="home_deeplink_title">Accueil</string>
+
+    <!-- Home ShopAnimations -->
     <string name="home_shop_animations_text_tension_end"> pour participer à notre anniversaire.</string>
     <string name="home_shop_animations_text_tension_more_3days">Encore %d jours </string>
     <string name="home_shop_animations_text_tension_less_3days">Plus que %d jours </string>
     <string name="home_shop_animations_text_tension_last_day">Dernier jour </string>
+
     <string name="refresh_data_failed">Impossible de mettre à jour les données</string>
+
+    <!-- Loyalty -->
     <string name="loyalty_advantages_subtitle">Tout savoir pour mieux en profiter.</string>
     <string name="loyalty_advantages_title">Retrouver mes avantages</string>
     <string name="loyalty_balance_title">Mon solde fidélité</string>
@@ -439,64 +386,61 @@
     <string name="loyalty_store_title">Mon magasin fidélité</string>
     <string name="loyalty_success_button">Voir la carte</string>
     <string name="loyalty_success_creation_msg">Vous recevrez un email de confirmation à l\'adresse %1$s dès qu\'elle sera créée. Il contient votre numéro de carte. Conservez-le précieusement\u00a0!</string>
-
     <string name="loyalty_success_creation_title">Votre carte a été bien créée</string>
-
     <string name="loyalty_success_linking_msg">Retrouvez dès à présent votre solde et vos avantages dans la rubrique Fidélité.</string>
     <string name="loyalty_success_linking_title">Votre carte est associée\u00a0!</string>
     <string name="loyalty_success_title">Félicitations</string>
     <string name="loyalty_title">Mon espace fidélité</string>
     <string name="loyalty_tos_accept_button">J\'accepte</string>
-
-    <!-- Orders -->
     <string name="loyalty_tos_msg">En cliquant sur ce bouton, j\'accepte les CGU et je crée ma carte</string>
     <string name="loyalty_tos_title">Conditions générales d\'utilisation</string>
     <string name="loyalty_tos_error">Nous sommes désolés, nous n\'avons pas pu afficher l\'information.</string>
-
-    <!-- Relaunch order -->
     <string name="loyalty_tos_error_retry">@string/retry</string>
     <string name="loyalty_visits_description_success">vous bénéficiez de +%d%% tous les jours en avantage carte sur les fruits, les légumes et les produits Bio de nos marques</string>
     <string name="loyalty_visits_title">Ce mois-ci, encore %1$d visites</string>
+
     <string name="menu_action_sopping_cart">Panier</string>
+
     <string name="nav_bar_account">Compte</string>
     <string name="nav_bar_loyalty">Fidélité</string>
-
-    <!-- Orders history -->
     <string name="nav_bar_my_products">Mes produits</string>
     <string name="nav_bar_shelves">Rayons</string>
     <string name="nav_bar_store">Magasin</string>
+
+    <!-- Orders -->
     <string name="order_reminder_add_event">Enregistrer dans mon agenda</string>
     <string name="order_reminder_event_title">Commande Drive Intermarché</string>
     <string name="order_display_invoice">Voir la facture</string>
+
+    <!-- Relaunch order -->
     <string name="order_relaunch_order">Repasser cette commande</string>
     <string name="order_relaunch_product_alert_message"><![CDATA[<font face="Open Sans"><b>%1$s produits disponibles sur %2$s</b><br/><b>pour un total de %3$s €</b><br/><br/>Les quantités sont identiques à celles de votre commande initiale, dans la limite des stocks disponibles de votre magasin.<br/>Souhaitez-vous continuer ?</font>]]></string>
     <string name="order_relaunch_poduct_successfully_added">Votre panier a été mis a jour</string>
-
-    <!-- Order Placement -->
     <string name="order_relaunch_poduct_add_all">Tout ajouter</string>
     <string name="order_relaunch_poduct_not_available_message">Nous sommes désolés, aucun produit de cette commande n’est disponible dans votre magasin.</string>
     <string name="order_relaunch_poduct_not_available_title">Cette commande ne peut pas être repassée</string>
+
+    <!-- Orders history -->
     <string name="order_details_activity_title">Commande du %s</string>
     <string name="order_details_barcode_caption"><b>Astuce</b> : Pour afficher votre code-barres lors de votre retrait, basculez votre mobile.</string>
     <string name="order_details_cancellation_dialog_title">Annuler ma commande</string>
     <string name="order_details_cancellation_dialog_msg">Êtes-vous sûr de vouloir annuler cette commande\u00a0?</string>
-
-    <!-- Order Status-->
     <string name="order_details_cancel_button">Annuler ma commande</string>
     <string name="order_details_cancellation_failed">Nous n\'avons pas pu annuler votre commande</string>
     <string name="order_details_non_cancelable_msg">Nous sommes déjà en train de préparer votre commande. Vous ne pouvez plus l\'annuler.</string>
     <string name="order_details_non_cancelable_title">@string/reminder</string>
     <string name="order_details_see_cart">Voir panier</string>
+
+    <!-- Order Placement -->
     <string name="order_recap_title">Félicitations\u00a0!</string>
     <string name="order_recap_msg">Votre commande est validée.</string>
     <string name="order_recap_title_validation_bold">Votre commande a été validée,</string>
     <string name="order_recap_title_validation_regular">vous allez recevoir un email de confirmation. Nos préparateurs sont dans les starting blocks !</string>
-
-
-    <!-- Payment -->
     <string name="order_recap_number">N°%s</string>
     <string name="order_recap_footer">*La préparation des produits frais à la coupe ainsi que les substitutions (si vous les avez acceptées) peuvent faire varier le montant final de votre commande ainsi que le montant déduit de vos avantages fidélité.\n\nUn email récapitulatif avec le montant réellement débité vous sera envoyé dès la fin de la préparations par nos équipes.</string>
     <string name="order_recap_total_commande">Total commande* : %s</string>
+
+    <!-- Order Status-->
     <string name="order_status_pending_validation">En attente de validation</string>
     <string name="order_status_confirmed">Validée</string>
     <string name="order_status_in_preparation">En préparation</string>
@@ -506,6 +450,9 @@
     <string name="order_status_denied">Refusée</string>
     <string name="order_status_canceled">Annulée</string>
     <string name="order_status_contact_store">Contactez votre magasin</string>
+
+
+    <!-- Payment -->
     <string name="payment_discount_code_title">Saisir un code</string>
     <string name="payment_discount_code_immediate_msg">Code de réduction valide : %s de remise immédiate</string>
     <string name="payment_discount_code_deferred_msg">Code de réduction valide : %s de réduction sur votre prochaine commande sous forme de bon d\'achat</string>
@@ -526,37 +473,35 @@
     <string name="payment_total_payable">Total à payer</string>
     <string name="payment_type_terminal">Paiement à la borne</string>
     <string name="payment_type_online">Paiement en ligne</string>
-
     <string name="payment_type_pickup">Paiement à la réception</string>
     <string name="payment_type_delivery">Paiement à la livraison</string>
-
     <string name="payment_validation_error_msg">Merci de choisir votre carte de paiement avant de confirmer votre commande.</string>
     <string name="payment_validation_error_ok">@string/ok</string>
     <string name="payment_validation_error_title">Cette fonctionnalité en cours de création. Patience\u00a0;)</string>
     <string name="payment_billing_address">Votre adresse de facturation</string>
-
     <string name="payment_security">Sécurité</string>
     <string name="payment_security_see_more">En savoir plus</string>
     <string name="payment_security_3d_secure_main">Pour votre sécurité, nous avons mis en place le dispositif de paiement 3D-SECURE.
         En fonction de votre banque, un code vous a été attribué directement ou vous sera demandé lors de votre premier paiement par carte sur internet.</string>
-
     <string name="payment_security_3d_secure_description">3D-secure est un processus de paiement sécurisé sur internet permettant une identification du porteur de la carte, afin d\'éviter les fraudes,
         notamment suite à un vol de carte bancaire.\n
         3D-secure ne concerne que les paiements par carte bancaire. Lorsque vous effectuez un achat sur internet, après avoir renseigné les informations concernant votre carte bancaire, vous êtes alors redirigé vers le site de votre banque. La procédure est alors spécifique à chaque banque. Selon votre banque, il vous faudra renseigner l\'un des éléments suivants :\n
         \nVotre code personnel
         \nVotre date de naissance
         \nUn code que la banque vous envoie par SMS, pour chaque transaction.</string>
-
     <string name="payment_choose_payment_card">Choisissez votre carte de paiement</string>
     <string name="payment_choose_payment_card_error">Merci de choisir votre carte de paiement avant de confirmer votre commande</string>
+
     <string name="payment_info_title">Paiement</string>
     <string name="payment_info">La préparation des produits frais à la coupe ainsi que les substitutions (si vous les avez acceptées) peuvent faire varier le montant final de votre commande ainsi que le montant de votre solde fidélité utilisé.</string>
+
     <string name="payment_type_desc_online"><![CDATA[Un <b>email récapitulatif</b> avec le montant réellement débité <b>vous sera envoyé</b> dès la fin de la préparation par nos équipes.]]></string>
     <string name="payment_type_desc_delivery"><![CDATA[Vous paierez votre commande au livreur lors de la livraison.]]></string>
     <string name="payment_type_desc_pickup"><![CDATA[Pour retirer vos courses, présentez vous à l\'accueil de votre magasin.
         Vous paierez votre commande au préparateur lors de votre retrait.]]></string>
     <string name="payment_type_desc_terminal"><![CDATA[Vous paierez votre commande à la borne Drive lors de votre retrait.
         Vous devrez vous munir de votre numéro de commande qui se trouve dans l\'e-mail de confirmation.]]></string>
+
     <string name="payment_method_desc_payment_card">Le paiement s\'effectuera par carte bancaire uniquement.</string>
     <string name="payment_method_desc_check"><![CDATA[Le paiement s\'effectuera par chèque uniquement.<br/>
         Paiement par chèque selon conditions du magasin.<br/>
@@ -564,35 +509,47 @@
     <string name="payment_method_desc_payment_card_check"><![CDATA[Le paiement s\'effectuera par carte bancaire ou par chèque.<br/>
         Paiement par chèque selon conditions du magasin.<br/>
         Ne remplissez pas le chèque à l\'avance.<br/>]]></string>
+
     <string name="payment_fees">Frais</string>
+
     <string name="payment_cb_content_desc">Carte bancaire</string>
     <string name="payment_visa_content_desc">Visa</string>
     <string name="payment_mastercard_content_desc">Mastercard</string>
     <string name="payment_amex_content_desc">American Express</string>
-
-
     <string name="payment_fidelity_cashback">Solde fidélité utilisé</string>
     <string name="payment_reduction">Mes réductions</string>
     <string name="payment_reduction_discount_code">Code de réduction</string>
     <string name="payment_total_error_must_be_positive">Le montant à payer doit être supérieur à 1€</string>
-
     <string name="payment_error_dialog_title_ko_security">Paiement refusé</string>
     <string name="payment_error_dialog_desc_ko_security">Nous avons rencontré un problème avec votre transaction bancaire. Nous ne pouvons honorer votre commande. Merci de contacter votre établissement bancaire pour plus d\’informations.</string>
     <string name="payment_error_dialog_title_ko">Échec de la transaction</string>
     <string name="payment_error_dialog_desc_ko">Nous avons rencontré un problème lors de votre demande de paiement en ligne. Merci de sélectionner une autre modalité de paiement (à la réception, à la borne ou à la livraison) ou de faire une nouvelle tentative ultérieurement.</string>
     <string name="payment_error_dialog_title_timeout">Échec de la transaction</string>
-
-    <!-- Search -->
     <string name="payment_error_dialog_desc_timeout">Nous avons rencontré un problème lors de votre demande de paiement en ligne. Merci de sélectionner une autre modalité de paiement (à la réception, à la borne ou à la livraison) ou de faire une nouvelle tentative ultérieurement.</string>
     <string name="payment_error_dialog_title_error">Problème technique</string>
     <string name="payment_error_dialog_desc_error">Nous avons rencontré un problème lors de votre demande de paiement en ligne. Si votre commande a été validée, vous recevrez un email de confirmation d\'ici 10 minutes. Sinon, reprenez votre panier et finalisez votre commande.</string>
+
+
+    <plurals name="product_list_header_results_nbr">
+        <item quantity="zero">%d produit</item>
+        <item quantity="one">%d produit</item>
+        <item quantity="other">%d produits</item>
+    </plurals>
     <string name="product_list_header_filter">Filtrer</string>
     <string name="product_list_header_sort">Trier</string>
     <string name="product_list_families_title">%1$s (%2$d)</string>
+
     <string name="quantity_picker_benefit_max">Promotion limitée à %d produits</string>
+    <plurals name="quantity_picker_insufficient_stock">
+        <item quantity="zero">Bientôt disponible</item>
+        <item quantity="one">Plus que %d disponible</item>
+        <item quantity="other">Plus que %d disponibles</item>
+    </plurals>
     <string name="quantity_picker_title">Quantité</string>
     <string name="quantity_picker_benefit_bundle_discount"><![CDATA[<font color="#fff35f">%s</font><br />DE REMISE]]></string>
     <string name="scan_loyalty_card_title">Scanner ma carte</string>
+
+    <!-- Search -->
     <string name="scan_bar_title">Scan de code-barre</string>
     <string name="search_filter_apply">@string/apply</string>
     <string name="search_filter_deselect">Effacer</string>
@@ -605,16 +562,17 @@
     <string name="search_filter_group_criterias">Préférences</string>
     <string name="search_filter_group_all">Tout</string>
     <string name="search_filter_no_product">Aucun résultat</string>
+    <plurals name="search_filter_show_n_products">
+        <item quantity="zero">@string/search_filter_no_product</item>
+        <item quantity="one">Voir le produit</item>
+        <item quantity="other">Voir les %1$d produits</item>
+    </plurals>
     <string name="search_product_see_details">Voir plus de détails</string>
     <string name="search_product_unavailable">Bientôt disponible</string>
     <string name="search_product_volume">%1$d%2$s</string>
     <string name="search_query_hint">Rechercher un produit…</string>
     <string name="search_snackbar_cta_ok">@string/ok</string>
-
-    <!-- Shipping addresses -->
     <string name="search_snackbar_cta_retry">réessayer</string>
-
-    <!-- Sign-In -->
     <string name="search_snackbar_no_network">@string/error_no_network</string>
     <string name="search_sort_default">Défaut</string>
     <string name="search_sort_price_asc">Prix croissant</string>
@@ -623,7 +581,11 @@
     <string name="search_sort_price_desc">Prix décroissant</string>
     <string name="search_sort_title">Trier par</string>
     <string name="search_zero_results">Il n\'y a pas de produit correspondant à votre recherche</string>
+
+    <!-- Shipping addresses -->
     <string name="shipping_addresses_title">Adresse de livraison</string>
+
+    <!-- Sign-In -->
     <string name="signin_action_go_ime">Me connecter</string>
     <string name="signin_action_next">@string/next</string>
     <string name="signin_action_next_ime">@string/next</string>
@@ -631,10 +593,8 @@
     <string name="signin_default_desc">Vous devez être identifié</string>
     <string name="signin_default_title">Mon compte</string>
     <string name="signin_desc_title">Identifiez-vous</string>
-
     <string name="signin_email_error_dialog_bad_credentials_action">Réessayer</string>
     <string name="signin_email_error_dialog_bad_credentials_msg">Merci de vérifier vos identifiants de connexion, puis réessayer.</string>
-
     <string name="signin_email_error_dialog_bad_credentials_title">Email ou mot de passe incorrect</string>
     <string name="signin_email_error_dialog_unknown_msg">La connexion n\'a pas pu aboutir. Merci de réessayer.</string>
     <string name="signin_email_error_dialog_unknown_title">@string/error_ws</string>
@@ -642,9 +602,11 @@
     <string name="signin_next_button">@string/next</string>
     <string name="signin_prompt_email">Email</string>
     <string name="signin_prompt_password">Mot de passe</string>
+
     <string name="signup_create_account_cta">Créer un compte</string>
     <string name="signup_terms_of_service">En créant mon compte, je confirme avoir plus de 18 ans et j\'accepte &lt;a
         href="https://www.intermarche.com/home/mentions-legales.html">les conditions générales d\'utilisation&lt;/a> du service.</string>
+
     <string name="signup_account_creation_header">Créez votre compte en moins de 2 minutes\u00a0! Choisissez d’abord vos informations de connexion.</string>
     <string name="signup_action_later">Plus tard</string>
     <string name="signup_rgpd_see_more">Voir plus de détails</string>
@@ -718,29 +680,29 @@
     <string name="signup_prompt_email">Email</string>
     <string name="signup_prompt_password">Mot de passe</string>
     <string name="signup_selectedstore_change">Changer</string>
-
     <string name="signup_select_a_store_title">Changement de magasin</string>
-
-
-    <!-- Splash -->
     <string name="signup_select_a_store_message">Pour profiter de toutes nos fonctionnalités, associez un magasin à votre compte.</string>
     <string name="signup_store_selected_not_found">Choisissez votre Intermarché</string>
-
-    <!-- Store -->
     <string name="signup_selectedstore_title">MAGASIN SÉLECTIONNÉ</string>
     <string name="signup_success_body"><![CDATA[Votre compte a été créé, il ne reste plus qu\'à l\’activer.<br/><br/>Cliquez sur le lien qui vous a été envoyé par email à l\’adresse <b>%1s</b>. Ce lien est valable durant 7 jours. Passé ce délai, vos informations seront effacées.]]></string>
     <string name="signup_success_cta">Commencer mes courses</string>
     <string name="signup_success_loyalty_message">Bien entendu, une fois votre compte activé, vous pourrez associer ou créer une carte de fidélité.</string>
-
     <string name="signup_success_header">On y est presque !</string>
     <string name="signup_success_title">Félicitations\u00a0!</string>
+
     <string name="signup_type_title">Mon identité</string>
+
+
+    <!-- Splash -->
     <string name="splash_dialog_update_ok">Ouvrir</string>
     <string name="splash_dialog_update_later">Plus tard</string>
+
+    <!-- Store -->
     <string name="store_access_mode_drive">Drive</string>
     <string name="store_access_mode_drive24">Drive 24/24</string>
     <string name="store_access_mode_pickup">Drive Piéton</string>
     <string name="store_access_mode_shipping">Livraison à domicile</string>
+
     <string name="store_detail_access_mode_title">Mode(s) d\'accès</string>
     <string name="store_detail_choose_title">Choisir mon magasin</string>
     <string name="store_detail_ecommerce_and_physical">Courses en magasin et en ligne</string>
@@ -752,7 +714,6 @@
     <string name="store_detail_label">%1$s %2$s %3$s</string>
     <string name="store_detail_my_fidelity_store">Mon magasin fidélité</string>
     <string name="store_detail_next_slots">Prochains créneaux disponibles</string>
-
     <string name="store_detail_opening_hours_title">Horaires d\'ouverture</string>
     <string name="store_detail_opening_hours_value">%1$s - %2$s</string>
     <string name="store_detail_practical_information">Infos pratiques</string>
@@ -762,6 +723,7 @@
     <string name="store_detail_service_full_time_slot">Complet pour les 7 prochains jours</string>
     <string name="store_detail_service_not_available_time_slot">Temporairement indisponible</string>
     <string name="store_detail_service_available_time_slot">%1$s • %2$s - %3$s</string>
+
     <string name="store_locator_access_mode">MODE(S) D\'ACCÈS</string>
     <string name="store_locator_cell_choose_label">Choisir</string>
     <string name="store_locator_cell_chosen_label">Mon magasin</string>
@@ -776,40 +738,46 @@
     <string name="store_locator_filter_label">Filtrer</string>
     <string name="store_locator_filters_header_reset">Réinitialiser</string>
     <string name="store_locator_filters_header_title">Filtres</string>
+    <plurals name="store_locator_filters_nb">
+        <item quantity="one">Filtrer</item>
+        <item quantity="other">Filtrer(%d)</item>
+    </plurals>
     <string name="store_locator_fuel">Carburant</string>
+    <plurals name="store_locator_list_header_nb_results">
+        <item quantity="zero">%d Magasin</item>
+        <item quantity="one">%d Magasin</item>
+        <item quantity="other">%d Magasins</item>
+    </plurals>
     <string name="store_locator_menu_my_location">Ma position</string>
-
     <string name="store_locator_permission_rationale_msg">L\'application a besoin d\'accéder à votre position</string>
     <string name="store_locator_search_hint">Recherchez une adresse, un lieu</string>
     <string name="store_locator_services">SERVICES</string>
-
-    <!-- Usual products -->
     <string name="store_locator_store_update_toast">Vous avez bien changé de magasin</string>
     <string name="store_locator_header_favorite">Mes magasins</string>
     <string name="store_locator_ecommerce_only">Courses en ligne uniquement</string>
     <string name="store_locator_ecommerce_not_available">Courses en magasin uniquement</string>
+
     <string name="universe_products_list_header_other_categories">Autres (%1$d)</string>
     <string name="universe_products_list_header">%1$s (%2$d)</string>
     <string name="label_to_remove_from_store_name">Intermarche</string>
+
+    <!-- Usual products -->
     <string name="usual_products_empty_state_action">Commencer mes courses</string>
     <string name="usual_products_empty_state_msg">Faites vos courses plus rapidement en retrouvant ici les produits que vous achetez le plus souvent. Pratique\u00a0!</string>
     <string name="usual_products_empty_state_title">Mes produits habituels</string>
-
-    <!-- Validation -->
     <string name="usual_products_not_signed_state_title">Mes produits habituels</string>
     <string name="usual_products_not_signed_state_sign_in">Me connecter</string>
-
-    <!-- Welcome -->
     <string name="usual_products_not_signed_state_sign_up">Créer mon compte</string>
     <string name="usual_products_not_signed_state_sign_up_desc">Pas encore de compte\u00a0?</string>
     <string name="usual_products_not_signed_state_msg">Faites vos courses plus rapidement en retrouvant ici les produits que vous achetez le plus souvent. Pratique\u00a0!</string>
     <string name="usual_product_add_to_cart_content_desc">Ajouter au panier</string>
     <string name="ws_error_delete_usual_product">Nous sommes désolés, nous n\'avons pas pu retirer ce(s) produit(s) de votre liste.</string>
+
+    <!-- Validation -->
     <string name="validation_error_country">Veuillez sélectionner un pays dans la liste</string>
     <string name="validation_error_too_long">Veuillez saisir 256 caractères max.</string>
 
-
-    <!-- Shopping Cart -->
+    <!-- Welcome -->
     <string name="welcome_action_go_ime">Me connecter</string>
     <string name="welcome_signin_cta">Me connecter</string>
     <string name="welcome_signin_title">Déjà enregistré\u00a0?</string>
@@ -817,6 +785,9 @@
     <string name="welcome_start_shopping_description">Pour débuter vos courses, voir les prospectus ou créer votre compte, commencez par choisir un magasin.</string>
     <string name="welcome_start_shopping_title">Bienvenue à bord</string>
     <string name="welcome_title">Bienvenue</string>
+
+
+    <!-- Shopping Cart -->
     <string name="shopping_cart_account_completion_failed">Nous n\'avons pas pu mettre à jour votre compte. Merci de réessayer.</string>
     <string name="shopping_cart_account_completion_message">Merci de compléter votre compte pour finaliser votre commande</string>
     <string name="shopping_cart_account_completion_title">@string/information</string>
@@ -846,15 +817,12 @@
     <string name="shopping_cart_list_update_substitution">@string/modify</string>
     <string name="shopping_cart_list_unavailable_message">Ce produit n\'est plus disponible</string>
     <string name="shopping_cart_list_unavailable_delete">@string/delete</string>
-
     <string name="shopping_cart_list_unavailable_replace">@string/replace</string>
     <string name="shopping_cart_no_options_warning_dialog_msg">Pas d\'options de livraison disponibles</string>
     <string name="shopping_cart_menu_empty">Vider mon panier</string>
-
     <string name="shopping_cart_summary_empty">Panier</string>
     <string name="shopping_cart_title">Panier</string>
     <string name="shopping_cart_validation_warning_dialog_title">Attention</string>
-
     <string name="shopping_cart_validation_warning_dialog_msg">Le minimum de commande pour ce point de vente est de %s</string>
 
     <string name="shopping_cart_item_zero_count">0 produit</string>
@@ -865,26 +833,33 @@
     <string name="shopping_cart_partenair_title_view">panier Partenaires</string>
     <string name="shopping_cart_partenair_access_mode_label">Mode de courses : \n%s</string>
 
+    <plurals name="shopping_cart_item_count">
+        <item quantity="one">%d produit</item>
+        <item quantity="other">%d produits</item>
+    </plurals>
+
     <string name="shopping_cart_add_bundle_dialog_message">Pour profiter de %1$s de réduction, achetez ce produit par lot de %2$s.</string>
     <string name="shopping_cart_add_bundle_dialog_button_yes">@string/yes</string>
     <string name="shopping_cart_add_bundle_dialog_button_no">@string/no</string>
+
     <string name="shopping_cart_no_ecommerce_title">Ce magasin ne propose pas encore les courses en ligne.</string>
     <string name="shopping_cart_no_ecommerce_message">Rendez-vous dans votre Intermarché, ou sélectionnez un magasin qui propose ce service.</string>
     <string name="shopping_cart_no_ecommerce_action_label">Changer de magasin</string>
 
     <string name="shopping_cart_benefit_loyalty_text">en avantages carte</string>
     <string name="shopping_cart_benefit_discount_text">"d'économies"</string>
-
-
     <string name="shopping_cart_loyalty_dialog_title">"Par ici les avantages fidélité\u00a0!"</string>
-
-
     <string name="shopping_cart_loyalty_dialog_message">"Bénéficiez sans plus attendre des avantages exclusifs fidélité en associant votre carte à votre compte. Ou créez-la en quelques secondes seulement."</string>
     <string name="shopping_cart_loyalty_dialog_go">"Créer ou associer ma carte"</string>
     <string name="shopping_cart_loyalty_dialog_cancel">@string/cancel</string>
+
     <string name="shopping_cart_error_field_required">Ce champ est obligatoire</string>
     <string name="shopping_cart_number_product">nombre des produits</string>
+
+
     <string name="label_choose_shooping_cart">Pour terminer votre commande, sélectionnez l\'un de vos paniers et choisissez votre créneaux ainsi que votre mode de retrait.</string>
+
+
     <string name="substitution_all_title">Produits remplaçables (%d)</string>
     <string name="substitution_cancel_action">@string/cancel</string>
     <string name="substitution_not_substitutable">Le produit ne peut pas être remplacé</string>
@@ -893,8 +868,6 @@
     <string name="substitution_title">Substitution</string>
     <string name="substitution_tutorial_message">Par défaut, vous autorisez le remplacement de tous vos produits par des produits équivalents s\'ils ne sont pas disponibles au moment de la préparation de la commande.</string>
     <string name="substitution_tutorial_title">La substitution c\'est quoi\u00a0?</string>
-
-    <!-- checkout conflict -->
     <string name="closed_rayon_popup_message_one_product"><![CDATA[
  Un produit du rayon <b>%1s</b> ne pourra pas être livré le <b>%2s</b>.
 <br /><br />Vous pouvez choisir un autre créneau ou supprimer ce produit et conserver le même créneau.
@@ -910,6 +883,8 @@
     <string name="closed_rayon_popu_title">Fermeture de rayon(s)</string>
     <string name="closed_rayon_popu_ok_one">Supprimer ce produit</string>
     <string name="closed_rayon_popu_ok_many">Supprimer ces produits</string>
+
+    <!-- checkout conflict -->
     <string name="checkout_conflict_cancel_action">ANNULER</string>
     <string name="checkout_conflict_delete_action">CONTINUER</string>
     <string name="checkout_conflict_activity">Vérifier mon panier</string>
@@ -922,23 +897,23 @@
     <string name="checkout_conflict_advantage_info">Votre panier à été mis à jour: les promotions suivantes ne sont plus disponibles</string>
     <string name="checkout_conflict_no_stock_info">Les produits suivants ne sont pas disponibles et seront retirés de votre commande si vous ne les remplacez pas.</string>
     <string name="checkout_conflict_dialog_no_stock_title">Vérifier mon panier</string>
-
-
-    <!-- Account -->
     <string name="checkout_conflict_dialog_no_stock_info">Des produits ne sont pas disponibles et seront retirés de votre commande si vous ne les remplacez pas.</string>
     <string name="checkout_conflict_dialog_no_stock_action_continue">Continuer</string>
     <string name="checkout_conflict_dialog_no_stock_action_cancel">Remplacer</string>
-
     <string name="checkout_conflict_dialog_tunel2_title">Petit changement dans votre panier</string>
     <string name="checkout_conflict_dialog_tunel2_msg">Certains produits de votre panier ne sont plus disponibles ou leur prix a changé. Veuillez vérifier votre panier pour passer commande.</string>
     <string name="checkout_conflict_dialog_tunel2_cta">Vérifier mon panier</string>
 
+
+    <!-- Account -->
     <string name="account_login_title">Déjà enregistré\u00a0?</string>
     <string name="account_login_description">Connectez-vous à votre compte pour accéder à l’ensemble des fonctionnalités de votre application !</string>
     <string name="account_login_connect">Me connecter</string>
+
     <string name="account_register_title">Nouveau client\u00a0?</string>
     <string name="account_register_description">Enregistrez-vous pour bénéficier de tous les avantages Intermarché. C\'est rapide et gratuit.</string>
     <string name="account_register_connect">Créer mon compte</string>
+
     <string name="account_profile_title">Mon profil</string>
     <string name="account_profile_company_name">Nom de la société</string>
     <string name="account_profile_company_id">Siren</string>
@@ -954,13 +929,11 @@
     <string name="account_profile_loyalty_warning_dialog_msg">Votre carte de fidélité est rattachée à vos nom, prénom et date de naissance.
         Si vous les modifiez, elle ne sera plus associée à votre compte et vous ne pourrez plus profiter de ses avantages en ligne.</string>
     <string name="account_profile_loyalty_warning_dialog_confirm">@string/confirm</string>
-
     <string name="account_profile_loyalty_warning_dialog_cancel">@string/cancel</string>
     <string name="account_profile_error_dialog_unkown_title">@string/error_ws</string>
     <string name="account_profile_error_dialog_unkown_msg">La mise à jour de votre profil a échoué</string>
     <string name="account_profile_update_success">Votre modification a bien été prise en compte</string>
     <string name="account_profile_store_updated_dialog_msg">Votre magasin a été mis à jour</string>
-
     <string name="account_profile_store_updated_dialog_title">@string/information</string>
 
     <string name="account_info_title">Mes infos</string>
@@ -968,7 +941,9 @@
     <string name="account_info_item_profile">Mon profil</string>
     <string name="account_info_item_address">Mes adresses</string>
     <string name="account_info_item_change_credentials">Changer mes identifiants</string>
+
     <string name="account_info_addresses_title">Mes adresses</string>
+
     <string name="account_address_edit_building">Bât, résidence, immeuble</string>
     <string name="account_address_edit_city">Ville</string>
     <string name="account_address_edit_comment">Commentaire à l\'attention du livreur</string>
@@ -981,116 +956,138 @@
     <string name="account_address_edit_floor">Étage</string>
     <string name="account_address_edit_house">Maison</string>
     <string name="account_address_edit_label">Libellé de l\'adresse</string>
-
     <string name="account_address_edit_main">Adresse</string>
     <string name="account_address_edit_postbox">Lieu-dit ou boîte postale</string>
     <string name="account_address_edit_save">Enregistrer</string>
     <string name="account_address_edit_title">Adresse</string>
     <string name="account_address_edit_type">Type d\'habitation</string>
-
     <string name="account_address_edit_zipcode">Code postal</string>
+
     <string name="account_addresses_no_delivery_address_title">Vous n\'avez pas encore d\'adresse de livraison</string>
     <string name="account_addresses_no_delivery_address_desc">Allez plus vite dès votre première commande en enregistrant votre adresse.</string>
     <string name="account_addresses_no_delivery_add_address">Ajouter une adresse de livraison</string>
     <string name="account_addresses_billing_address">Adresse de facturation</string>
-
     <string name="account_addresses_delivery_addresses">Adresse(s) de livraison</string>
+
     <string name="account_no_address_msg">Allez plus vite dès votre première commande en enregistrant votre adresse. Elle sera définie comme adresse de livraison par défaut.</string>
     <string name="account_empty_address_title">Renseignez votre adresse\u00a0!</string>
     <string name="account_empty_address_desc">Enregistrez votre première adresse\u00a0! Elle sera définie comme adresse de livraison par défaut.</string>
     <string name="account_empty_address_button">Compléter mon compte</string>
     <string name="account_empty_address_msg_dialog">Vous ne pourrez pas finaliser votre commande si votre compte n\'est pas complet. Êtes-vous sur de vouloir quitter cette page ?</string>
+
     <string name="account_help_title">Aide et contact</string>
     <string name="account_help_need_help">Besoin d\'aide ou de conseils\u00a0?</string>
     <string name="account_help_contact_us">Écrivez-nous ou contactez-nous par téléphone\n(du lundi au samedi, de 8h à 21h)</string>
     <string name="account_help_call">Appeler</string>
-
     <string name="account_help_write">Écrire</string>
     <string name="account_help_call_back">Retour</string>
     <string name="account_help_call_phone_number">0805101115</string>
     <string name="account_help_call_us">Nous appeler</string>
     <string name="account_help_message_us">Nous écrire</string>
     <string name="account_sav_choose_theme">Choisissez une thématique</string>
+
     <string name="account_credentials_title">Changer mes identifiants</string>
-
-
     <string name="account_credentials_modify_email">Modifier mon email</string>
     <string name="account_credentials_modify_email_desc">Votre nouvel email ne sera pris en compte qu\'après vérification, à partir du lien envoyé sur la boîte email associée à votre adresse.</string>
     <string name="account_credentials_send_link">Envoyer le lien</string>
     <string name="account_credentials_error_same_email">Email identique</string>
     <string name="account_credentials_error_message">@string/error_ws</string>
     <string name="account_credentials_error_retry">Réessayer</string>
+
+
     <string name="account_credentials_success_title">Modification de votre email</string>
     <string name="account_credentials_success_message_title">Les modifications effectuées ont bien été prises en compte pour tous les programmes et services d\'Intermarché.</string>
     <string name="account_credentials_success_body">Un email vous a été envoyé à l\'adresse %s. Veuillez cliquer sur le lien contenu dans cet email pour finaliser la modification. Ce lien n\'est valable que pour une durée de 7 jours. Passé ce délai, l\'ancien email sera conservé.</string>
     <string name="account_credentials_success_footer">En cas de non réception de cet email, vous pourrez à tout moment vous reconnecter avec votre ancienne adresse.</string>
     <string name="account_credentials_success_submit">@string/common_continue</string>
-
     <string name="account_credentials_password_save">@string/save</string>
-
-
-    <!--  Universes -->
     <string name="account_credentials_password_title">Changer mon mot de passe</string>
-
-    <!--  No ecommerce store -->
     <string name="account_credentials_password_success">Super, la modification de votre mot de passe a bien été prise en compte.</string>
     <string name="account_credentials_password_fail">Nous sommes désolés, nous n\'avons pas pu mettre à jour votre mot de passe.</string>
     <string name="account_credentials_password_current">Mot de passe actuel</string>
-
-    <!-- Time Slots -->
     <string name="account_credentials_password_new">Nouveau mot de passe</string>
-    <string name="account_completion_cta">Mettre à jour</string>
-    <string name="universes_empty">Aucun Résultat</string>
-    <string name="not_an_ecommerce_explain">Rendez-vous dans votre Intermarché, ou sélectionnez un magasin qui propose ce service.</string>
 
-    <!-- Benefits -->
+    <string name="account_completion_cta">Mettre à jour</string>
+
+
+    <!--  Universes -->
+    <string name="universes_empty">Aucun Résultat</string>
+
+    <!--  No ecommerce store -->
+    <string name="not_an_ecommerce_explain">Rendez-vous dans votre Intermarché, ou sélectionnez un magasin qui propose ce service.</string>
     <string name="not_an_ecommerce_store">Ce magasin ne propose pas les courses en ligne</string>
     <string name="not_an_ecommerce_action">Changer de magasin</string>
+
+    <!-- Time Slots -->
     <string name="time_slots_title">Créneaux disponibles</string>
     <string name="time_slots_error_message">Des avantages cartes ne seront plus disponibles</string>
     <string name="closed_rayon_error_message">Certains produits ne pourront pas être livrés ce jour</string>
+    <string-array name="months">
+        <item>Janvier</item>
+        <item>Février</item>
+        <item>Mars</item>
+        <item>Avril</item>
+        <item>Mai</item>
+        <item>Juin</item>
+        <item>Juillet</item>
+        <item>Août</item>
+        <item>Septembre</item>
+        <item>Octobre</item>
+        <item>Novembre</item>
+        <item>Décembre</item>
+    </string-array>
+
+    <!-- Benefits -->
     <string name="benefit_percentage_format">"%s%%"</string>
     <string name="benefit_unit_format"><![CDATA[%1$s+<font color="#fff35f">%2$s</font>]]></string>
     <string name="benefit_immediate_reduction_text">DE REMISE\nIMMÉDIATE</string>
     <string name="benefit_immediate_reduction_percentage_description">"Soit %1$s de remise immédiate jusqu'au %2$s. Le prix affiché tient compte de la réduction."</string>
     <string name="benefit_immediate_reduction_amount_description">"Pour l'achat de ce produit jusqu'au %1$s. Le prix affiché tient compte de la réduction."</string>
     <string name="benefit_loyalty_card_description">Soit %1$s en avantage carte pour une commande récupérée avant le %2$s.</string>
+    <plurals name="benefit_loyalty_card_text">
+        <!-- Line break is used instead of "\n" to let Robolectric tests pass -->
+        <item quantity="one">EN AVANTAGE CARTE</item>
+        <item quantity="other">EN AVANTAGE CARTE</item>
+    </plurals>
     <string name="benefit_bundle_discount_text"><![CDATA[SUR LE<br /><font color="#fff35f">%1$sÈME</font>]]></string>
+    <plurals name="benefit_bundle_discount_unit_text">
+        <item quantity="one">OFFERT</item>
+        <item quantity="other">OFFERTS</item>
+    </plurals>
     <string name="benefit_bundle_discount_percentage_description">"Soit %1$s de remise pour l'achat de %2$d produits jusqu'au %3$s."</string>
     <string name="benefit_bundle_discount_amount_description">"Pour l'achat de %1$d produits jusqu'au %2$s."</string>
     <string name="benefit_bundle_discount_unit_description">"Soit %1$s de remise pour l'achat de %2$d produits jusqu'au %3$s."</string>
     <string name="benefit_prospectus_text_left"><![CDATA[<font color="#ef1033">VU</font>]]></string>
     <string name="benefit_prospectus_text_right"><![CDATA[<font color="#000000">EN<br/>PROSPECTUS</font>]]></string>
     <string name="benefit_prospectus_description">"Offre valable jusqu'au %s."</string>
-
     <string name="home_shop_title_legacy">Offres du moment</string>
-
     <string name="home_shop_title">Nos offres du moment</string>
     <string name="home_shop_promotions">Toutes nos promos</string>
+
     <string name="shop_no_product">Il n\'y a pas de produits correspondant à cette opération commerciale dans ce magasin</string>
 
     <string name="usual_products_tutorial_title">Les habitudes, ça a du bon</string>
     <string name="usual_products_tutorial_contents">Ici retrouvez la liste des produits que vous achetez le plus souvent et gagnez du temps sur vos prochaines courses.</string>
     <string name="tutorial_dismiss">Ne plus afficher ce message à l\'avenir</string>
+
     <string name="feedback_callback_message">Merci ! Votre avis a été pris en compte.</string>
     <string name="account_profile_store_select_dialog_title">Choisissez votre Intermarché</string>
     <string name="account_profile_store_select_dialog_msg">Pour profiter de toutes nos fonctionnalités, associez un magasin à votre compte.</string>
-
     <string name="loyalty_card_toggle_orientation">Pour afficher votre code barres lors de votre passage en caisse, basculez votre mobile.</string>
     <string name="loyalty_barcode_content_desc">Cette image est le code-barres de votre carte de fidélité. Vous pouvez la présenter en caisse.</string>
     <string name="loyalty_store_show_details">Voir la fiche magasin</string>
+
     <string name="loyalty_discounts_title">Une raison de plus de mieux manger</string>
     <string name="loyalty_discount_value_content_desc">%1$d pourcents tous les jours en avantage carte</string>
     <string name="loyalty_discount_right_part">%\ntous les\njours</string>
     <string name="loyalty_discount_bottom_part">en avantage carte</string>
     <string name="loyalty_discounts_contents">en avantage carte sur les fruits, les légumes et les produits bio de nos marques</string>
-
-
-    <!-- Onboarding -->
     <string name="loyalty_visits_show_more">En savoir plus</string>
     <string name="loyalty_ongoing_visits_content_desc">Image : %1$d visites sur %2$d.</string>
     <string name="close_dialog_content_desc">Touchez pour fermer cet écran.</string>
 
+
+    <!-- Onboarding -->
     <string name="onboarding_cta_next">Lire la suite</string>
     <string name="onboarding_cta_skip">Passer </string>
     <string name="onboarding_cta_done">C\'est parti !</string>
@@ -1103,19 +1100,20 @@
     <string name="onboarding_step3_title">Votre fidélité connectée</string>
     <string name="onboarding_step3_text">Profitez d’offres personnalisées et cumulez des avantages en euros à chaque achat. Vous verrez, on y prend goût très vite. </string>
 
-
     <string name="onboarding_step2_toolbar_title">Comment faire une capture d\’écran ?</string>
     <string name="onboarding_step2_title">Vos prospectus en ligne</string>
     <string name="onboarding_step2_text">Consultez les prospectus de votre magasin pour profiter des offres et promotions du moment lors de vos courses en ligne ou en magasin.</string>
+
+
     <string name="account_address_zipcode_not_found">Ce code postal n\'existe pas, veuillez vérifier votre saisie.</string>
     <string name="account_address_only_france">Seules les adresses de livraison en France sont disponibles pour le moment.</string>
     <string name="store_private_password_title">Petite vérification</string>
     <string name="store_private_password_body">L\'accès à ce magasin est restreint.\nPour le sélectionner, veuillez renseigner le code d\'accès.</string>
     <string name="store_private_password_password">Code d\'accès</string>
-
     <string name="store_private_wrong_password">Code d\'accès incorrect !</string>
     <string name="feedback_title">Feedback</string>
     <string name="feedback_deeplink_title">Feedback</string>
+
     <string name="account_beta">Bêta test</string>
     <string name="account_beta_title">Aidez-nous à améliorer l\'application</string>
     <string name="account_beta_subtitle">Ici, laissez-nous vos impressions, retrouvez toutes nos questions ou relancez le tutoriel.</string>
@@ -1153,17 +1151,17 @@
     <string name="product_details_origin_country">Pays d\'origine : %1$s</string>
     <string name="product_details_origin_killed_at">\nAbattu en %1$s</string>
     <string name="product_details_origin_raised_at">\nÉlevé en %1$s</string>
-    <!-- ecoParticipation-->
     <string name="product_details_benefits_header_title">DÉTAILS PROMOTION</string>
     <string name="product_details_header_title">DÉTAILS PRODUIT</string>
     <string name="product_scan_not_found">Aucun produit ne correspond à votre recherche</string>
-    <!-- product details image views content desctription-->
+    <!-- ecoParticipation-->
     <string name="product_details_eco_participation_amount_information">Dont %s€ d\'éco-part.(DEEE)</string>
     <string name="product_details_eco_participaiton_title">Eco participation</string>
-
     <string name="product_details_eco_participaiton_message">Conformément à l’Article 17 du décret du 20 juillet 2005 dit décret DEEE, les consommateurs participent au financement de la filière de recyclage grâce à une éco participation. L’éco participation est applicable à tout produit électroménager et électrique.\n\nLes prix des Produits indiqué sur le Site Marchand comprennent, le cas échéant, le coût de l’éco participation à la charge du Client.</string>
+    <!-- product details image views content desctription-->
     <string name="product_details_brand_image_content_description">image de la marque dans la fiche produit</string>
     <string name="product_details_picto_image_content_description">image du pictogramme dans la fiche produit</string>
+
     <string name="product_nutrition_energy">Énergie</string>
     <string name="product_nutrition_fat">Matières grasses</string>
     <string name="product_nutrition_carbohydrates">Glucides</string>
@@ -1189,6 +1187,14 @@
     <string name="voucher_loadable_remaining">Vous pouvez ajouter %1$d avantages d\'ici la fin du mois de %2$s.</string>
     <string name="voucher_loaded_none">Il semblerait que ce soit vide !</string>
     <string name="voucher_loaded_none_desc">Vous n\'avez téléchargé aucune offre ce mois-ci</string>
+    <plurals name="voucher_do_preload">
+        <item quantity="one">Télécharger %1$d offre</item>
+        <item quantity="other">Télécharger %1$d offres</item>
+    </plurals>
+    <plurals name="voucher_loaded_count">
+        <item quantity="one">%1$d offre</item>
+        <item quantity="other">%1$d offres</item>
+    </plurals>
     <string name="voucher_max_loaded_reached_title">Vous êtes au top !</string>
     <string name="voucher_max_loaded_reached_desc">Vous avez téléchargé le maximum d\'offres sur votre carte de fidélité.\nRendez-vous le mois prochain.</string>
     <string name="voucher_loaded_offers_amount_info">Soit au minimum %1$s d\'avantages sur votre carte fidélité en %2$s</string>
@@ -1200,13 +1206,18 @@
     <string name="voucher_preloaded_warning">Attention !</string>
     <string name="voucher_preloaded_warning_info">Vous n\'avez pas chargé l\'offre sélectionnée sur votre carte de fidélité</string>
     <string name="voucher_preloaded_warning_ignore">Ne pas charger et sortir</string>
-
     <string name="voucher_preloaded_count">(+%1$d)</string>
+
     <string name="voucher_filters_filter">Filtrer par</string>
     <string name="voucher_filters_brands">Marque</string>
     <string name="voucher_filters_categories">Catégorie</string>
     <string name="voucher_filters_delete_all">Tout effacer</string>
     <string name="voucher_filters_delete">Effacer</string>
+    <plurals name="voucher_filters_validate_button">
+        <item quantity="zero">Pas d\'offre</item>
+        <item quantity="one">Voir l\'offre</item>
+        <item quantity="other">Voir les %1$d offres</item>
+    </plurals>
 
 
     <string name="loyalty_vouchers_title">Mes offres personnalisées</string>
@@ -1227,6 +1238,10 @@
     <string name="prospectus_switch_to_single_page_content_desc">Voir les prospectus en images plein écran</string>
     <string name="prospectus_switch_to_grid_page_content_desc">Voir les prospectus sous forme de grille d\'images</string>
     <string name="prospectus_switch_to_list_page_content_desc">Voir les prospectus sous forme de liste de produits</string>
+    <plurals name="voucher_loaded_offers_count">
+        <item quantity="one">%1$d offre téléchargée</item>
+        <item quantity="other">%1$d offres téléchargées</item>
+    </plurals>
     <string name="optional_spinner_content_desc">Choix de l\'attribut %1$s</string>
     <string name="optional_spinner_required_content_desc">Choix de l\'attribut %1$s (requis)</string>
     <string name="full_form_optin_newsletter_options">Choisissez vos options pour votre newsletter</string>
@@ -1238,12 +1253,26 @@
     <string name="loyalty_rotate_screen_button_content_desc">Afficher la carte de fidélité en plein écran</string>
     <string name="loyalty_store_limitations">Vous ne pouvez décagnotter que dans votre magasin fidélité.</string>
     <string name="loyalty_vouchers_first_use_subtitle">Chaque mois à télécharger sur votre carte.</string>
+
     <string name="shop_animation_order_recap_play_later">Pas envie de jouer maintenant ?\nVous pouvez retrouver votre code-barre à tout moment dans votre email de confirmation de commande.</string>
 
+    <string-array name="loyalty_advantages_title">
+        <item>Mes avantages de janvier</item>
+        <item>Mes avantages de février</item>
+        <item>Mes avantages de mars</item>
+        <item>Mes avantages d\'avril</item>
+        <item>Mes avantages de mai</item>
+        <item>Mes avantages de juin</item>
+        <item>Mes avantages de juillet</item>
+        <item>Mes avantages d\'août</item>
+        <item>Mes avantages de septembre</item>
+        <item>Mes avantages d\'octobre</item>
+        <item>Mes avantages de novembre</item>
+        <item>Mes avantages de décembre</item>
+    </string-array>
+
     <string name="account_item_discount_title">Mes avantages</string>
-
     <string name="account_item_discount_subtitle">Mes bons d\'achat et réductions</string>
-
     <string name="account_discount_discounts">Mes codes de réduction</string>
     <string name="account_discount_coupons">Mes bons d\'achat</string>
     <string name="account_discount_help">Comment ça marche ?</string>
@@ -1282,10 +1311,10 @@
     <string name="prospectus_filters_universes">Rayons</string>
     <string name="prospectus_filter_cta">Filtrer</string>
     <string name="products_list_empty_list">Nous sommes désolé il n\'y a pas de\n produit dans ce rayon</string>
-    <string name="add_comment_to_picker">Instructions au préparateur</string>
-    <string name="remove_cart_item">Supprimer le produit</string>
 
     <!--cart-->
+    <string name="add_comment_to_picker">Instructions au préparateur</string>
+    <string name="remove_cart_item">Supprimer le produit</string>
     <string name="error_length_comment">128 caractères maximum</string>
     <string name="hint_editext_comment">Laisser vos instructions au préparateur</string>
     <string name="length_comment">%1s/%2s</string>
@@ -1296,10 +1325,10 @@
     <string name="dialog_delete_comment_title">Confirmer la suppression</string>
     <string name="go_to_rayon">Voir le rayon</string>
     <string name="delete_all">Tout supprimer</string>
-    <string name="email_activation_activity_lablel_step_1">Félicitation !</string>
-    <string name="email_activation_activity_lablel_step_2">C’est tout bon !</string>
 
     <!--email-activation-->
+    <string name="email_activation_activity_lablel_step_1">Félicitation !</string>
+    <string name="email_activation_activity_lablel_step_2">C’est tout bon !</string>
     <string name="email_activation_activity_lablel_error">Erreur d’activation</string>
     <string name="email_activation_error_header">Oups, un petit souci&#8230;</string>
     <string name="email_activation_error_body">L’activation de votre compte n’a pas fonctionné. C’est peut-être lié à un problème de réseau ou à l’expiration de votre lien d’activation.</string>
@@ -1313,20 +1342,19 @@
     <string name="chose_email_client">Choisir un client mail</string>
     <string name="dissmis">Plus tard</string>
     <string name="rayons_items_delet">Vos produits indisponibles ont été supprimés</string>
+
+    <!-- checkout conflict -->
+
     <string name="checkout_conflict_dialog_title">Attention ! </string>
     <string name="checkout_conflict_dialog_message">Des produits ne sont plus disponibles et doivent être remplacés ou retirés de votre panier pour pouvoir continuer.</string>
 
-    <!-- checkout conflict -->
-    +
+    <!--send message sav-->
     <string name="object_patteren_without_commend"><![CDATA[
       <b>Objet : </b>%s
     ]]></string>
-    +
     <string name="object_patteren_with_commend"><![CDATA[
       <b>Objet : </b>%s - n°%s
     ]]></string>
-
-    <!--send message sav-->
     <string name="message_sav_label">Message</string>
     <string name="your_message">Votre message</string>
     <string name="limit_caracters">Limite de caractères.</string>
@@ -1335,15 +1363,17 @@
     <string name="pop_up_message_sent_message">Vous allez recevoir une confirmation par email.\nLe service concerné vous répondra dans les meilleurs délais.</string>
     <string name="dialog_modification_title_sav">Pas si vite !</string>
     <string name="dialog_modification_message_sav">Votre message n’a pas été envoyé au service client.\nSouhaitez-vous poursuivre ?</string>
-    <string name="btn_show_pdv_filtred_part1">Voir les</string>
-    <string name="btn_show_pdv_filtred_part2">magasins</string>
 
     <!--Store Selector Filter-->
+    <string name="btn_show_pdv_filtred_part1">Voir les</string>
+    <string name="btn_show_pdv_filtred_part2">magasins</string>
     <string name="btn_show_one_pdv_filtred_part1">Voir le</string>
     <string name="btn_show_one_pdv_filtred_part2">magasin</string>
     <string name="btn_show_pdv_no_result">Pas de magasin</string>
     <string name="scan_title_search">Scanner de code-barre</string>
     <string name="scan_sub_title">Scannez le code-barre d’un produit</string>
+
+    <!--marketPlace-->
     <string name="solde_by"><![CDATA[
        <font color="#1A171B">Vendu par </font><font color="#EF1033">%s</font>
     ]]></string>
@@ -1352,8 +1382,6 @@
 Etat du produit : <b>%s</b>
         ]]>
     </string>
-
-    <!--marketPlace-->
     <string name="marketplace_state_guide">
        <![CDATA[
  <font face="Open Sans"><big><b>NEUF</b></big><br/><br/>
@@ -1385,38 +1413,38 @@ Etat du produit : <b>%s</b>
     <string name="similar_offer_title_one">1 offre disponible</string>
     <string name="from_price">À partir de</string>
     <string name="count_reviews">(%s avis)</string>
+
     <string name="txt_label_commandes_home">Toutes vos courses commencent ici</string>
+
+
     <string name="bonjour_home_screen">Bonjour</string>
-
     <string name="bonsoir_home_screen">Bonsoir</string>
-
-
     <string name="label_search_product">Rechercher un Produit...</string>
     <string name="shop_animation_title">Les 50 ans d’Intermarché</string>
     <string name="my_order_home_title">Ma commande</string>
     <string name="promo_gallery_title">Toutes nos promotions</string>
     <string name="feature_home_v_2">Home v2</string>
-    <string name="promo_univer_card_item_content_desc">promo_univer_card_item</string>
-    <string name="common_univer_card_item_content_desc">common_univer_card_item</string>
 
     <!-- Home Content Description-->
+    <string name="promo_univer_card_item_content_desc">promo_univer_card_item</string>
+    <string name="common_univer_card_item_content_desc">common_univer_card_item</string>
     <string name="home_universes_content_desc">home_universes_list</string>
     <string name="home_animations_content_desc">home_animations_list</string>
+
     <string name="title_activity_account_orderds_list_with_market_place">AccountOrderdsListWithMarketPlaceActivity
     </string>
     <string name="orders_list_intermarcher">Intermarché</string>
-
     <string name="orders_list_marketPlace">Partenaires</string>
+
     <string name="subtitle_order_list_marketplace">Retrouvez le récapitulatif de vos commandes partenaires sur notre plateforme dédiée.</string>
     <string name="title_orders_list_marketplace">Vos commandes partenaires</string>
-
     <string name="start_shopping">Je commence mes courses</string>
     <string name="goto_partners_orders_cta">Voir mes commandes partenaires</string>
     <string name="label_produits">%s Produits</string>
     <string name="label_economits">%s € d\'économies</string>
+    <!--customisation home-->
     <string name="home_customisation_section_disabled">Cette section n\'est pas disponible actuellement</string>
     <string name="rayon_title">Nos Rayons</string>
-    <!--customisation home-->
     <string name="commande_title">Nos Rayons</string>
     <string name="customisation_home_title">Personnalisation de l\'accueil</string>
     <string name="customisation_welcome_title">Une page d’accueil à votre goût.</string>
@@ -1425,39 +1453,11 @@ Etat du produit : <b>%s</b>
     <string name="show_hide_label">Afficher/Masquer</string>
     <string name="move_label">Déplacer</string>
     <string name="init_params_custom_home">Réinitialiser les paramètres</string>
+
     <string name="delete_shipping_adress">Supprimer cette adresse</string>
     <string name="product_replacement_label">Remplacer un produit</string>
 
-    <string name="feature_fid_order_date">Fid en date de commande</string>
-    <string-array name="months">
-        <item>Janvier</item>
-        <item>Février</item>
-        <item>Mars</item>
-        <item>Avril</item>
-        <item>Mai</item>
-        <item>Juin</item>
-        <item>Juillet</item>
-        <item>Août</item>
-        <item>Septembre</item>
-        <item>Octobre</item>
-        <item>Novembre</item>
-        <item>Décembre</item>
-    </string-array>
-
     <!--Feature flipping titles-->
-    <string-array name="loyalty_advantages_title">
-        <item>Mes avantages de janvier</item>
-        <item>Mes avantages de février</item>
-        <item>Mes avantages de mars</item>
-        <item>Mes avantages d\'avril</item>
-        <item>Mes avantages de mai</item>
-        <item>Mes avantages de juin</item>
-        <item>Mes avantages de juillet</item>
-        <item>Mes avantages d\'août</item>
-        <item>Mes avantages de septembre</item>
-        <item>Mes avantages d\'octobre</item>
-        <item>Mes avantages de novembre</item>
-        <item>Mes avantages de décembre</item>
-    </string-array>
+    <string name="feature_fid_order_date">Fid en date de commande</string>
 
 </resources>

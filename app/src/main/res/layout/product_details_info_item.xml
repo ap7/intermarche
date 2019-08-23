@@ -1,0 +1,28 @@
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <LinearLayout android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/value_8dp"
+        android:orientation="vertical">
+
+        <TextView style="@style/AppTheme.TextAppearance.Title.H4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@{model.label}"
+            tools:text="@string/product_details_advantages" />
+
+        <TextView android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@{model.value}"
+            tools:text="Matin léger est un lait facile à digérer...\netc..." />
+    </LinearLayout>
+
+    <!-- Advantages -->
+    <data>
+
+        <variable name="model"
+            type="com.intermarche.moninter.ui.product.details.ProductInfoItemView" />
+    </data>
+
+</layout>

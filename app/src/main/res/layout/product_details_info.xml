@@ -1,164 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:tools="http://schemas.android.com/tools">
+    xmlns:tools="http://schemas.android.com/tools">
 
-    <data>
-
-        <variable
-            name="model"
-            type="com.intermarche.moninter.ui.product.details.ProductInfoViewModel"/>
-    </data>
-
-    <LinearLayout
+    <LinearLayout autobind="@{model.getItems(context)}"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:paddingBottom="@dimen/value_8dp"
         android:paddingEnd="@dimen/value_16dp"
-        android:paddingStart="@dimen/value_16dp"
-        android:paddingTop="@dimen/value_8dp">
-        <!-- Origin -->
-        <TextView
-            style="@style/AppTheme.TextAppearance.Title.H4"
-            visible="@{model.hasOrigin}"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/product_details_origin"/>
-
-        <TextView
-            visible="@{model.hasOrigin}"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@{model.getOrigin(context)}"
-            tools:text="Produit en France\nTransformé en France"/>
-
-        <!-- Specie -->
-        <TextView
-            style="@style/AppTheme.TextAppearance.Title.H4"
-            visible="@{model.specie != null}"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/value_8dp"
-            android:text="@string/product_details_specie"/>
-
-        <TextView
-            visible="@{model.specie != null}"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@{model.specie}"
-            tools:text="Calibre 12, Marennes d'Oléron 100% Normande 27 carats"/>
-
-
-        <!-- Advantages -->
-        <TextView
-            style="@style/AppTheme.TextAppearance.Title.H4"
-            visible="@{model.advantages != null}"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/value_8dp"
-            android:text="@string/product_details_advantages"/>
-
-        <TextView
-            visible="@{model.advantages != null}"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@{model.advantages}"
-            tools:text="Matin léger est un lait facile à digérer...\netc..."/>
-
-        <!-- Ingredients -->
-        <TextView
-            style="@style/AppTheme.TextAppearance.Title.H4"
-            visible="@{model.ingredients != null}"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/value_8dp"
-            android:text="@string/product_details_ingredients"/>
-
-        <TextView
-            visible="@{model.ingredients != null}"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@{model.ingredients}"
-            tools:text="Lait écrémé stérilisé UHT sans conservateurs"/>
-
-        <!-- Allergens -->
-        <TextView
-            style="@style/AppTheme.TextAppearance.Title.H4"
-            visible="@{model.allergens != null}"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/value_8dp"
-            android:text="@string/product_details_allergens"/>
-
-        <TextView
-            visible="@{model.allergens != null}"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@{model.allergens}"
-            tools:text="Lait écrémé stérilisé UHT sans conservateurs"/>
-
-        <!-- Producer -->
-        <TextView
-            style="@style/AppTheme.TextAppearance.Title.H4"
-            visible="@{model.producer != null}"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/value_8dp"
-            android:text="@string/product_details_producer"/>
-
-        <TextView
-            visible="@{model.producer != null}"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@{model.producer}"
-            tools:text="Lait écrémé stérilisé UHT sans conservateurs"/>
-
-        <!-- Useful information -->
-        <TextView
-            style="@style/AppTheme.TextAppearance.Title.H4"
-            visible="@{model.useful != null}"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/value_8dp"
-            android:text="@string/product_details_useful"/>
-
-        <TextView
-            visible="@{model.useful != null}"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@{model.useful}"
-            tools:text="Retirer l'emballage plastique avant de consommer."/>
-        <!-- Alcohol degrees -->
-        <TextView
-            style="@style/AppTheme.TextAppearance.Title.H4"
-            visible="@{model.alcoholDegree != null}"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/value_8dp"
-            android:text="@string/product_details_alcool_degree"/>
-
-        <TextView
-            visible="@{model.alcoholDegree != null}"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@{model.alcoholDegree}"
-            tools:text="Retirer l'emballage plastique avant de consommer."/>
-
-        <!-- Alcohol Degree -->
-        <TextView
-            style="@style/AppTheme.TextAppearance.Title.H4"
-            visible="@{model.alcoholDegree != null}"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/value_8dp"
-            android:text="@string/product_details_alcohol"/>
-
-        <TextView
-            visible="@{model.alcoholDegree != null}"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@{model.alcoholDegree}"
-            tools:text="18 %"/>
+        android:paddingStart="@dimen/value_16dp">
 
     </LinearLayout>
+
+    <data>
+
+        <variable name="model"
+            type="com.intermarche.moninter.ui.product.details.ProductInfoViewModel" />
+    </data>
+
 </layout>

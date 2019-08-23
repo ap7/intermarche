@@ -205,12 +205,12 @@ class ProductDetailsActivity : BaseActivity(
         val inflater = this.layoutInflater
         val dialogView = inflater.inflate(R.layout.state_marketplace_dialog, null, false)
         alertDialogBuilder.setView(dialogView)
+        alertDialogBuilder.setNegativeButton(getString(R.string.close_dialog)) { dialog, which ->
+            dialog.dismiss()
+        }
         dialogView.message.text = getString(R.string.marketplace_state_guide).toHtmlSpanned()
         alertDialogBuilder.setCancelable(true)
-        val alertDialogState = alertDialogBuilder.show()
-        dialogView.close.setOnClickListener {
-            alertDialogState.dismiss()
-        }
+        alertDialogBuilder.show()
     }
 
     override fun onSimilarOfferUpdated() {

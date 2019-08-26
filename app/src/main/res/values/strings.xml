@@ -1344,9 +1344,8 @@
     <string name="rayons_items_delet">Vos produits indisponibles ont été supprimés</string>
 
     <!-- checkout conflict -->
-    +
+
     <string name="checkout_conflict_dialog_title">Attention ! </string>
-    +
     <string name="checkout_conflict_dialog_message">Des produits ne sont plus disponibles et doivent être remplacés ou retirés de votre panier pour pouvoir continuer.</string>
 
     <!--send message sav-->
@@ -1385,27 +1384,27 @@ Etat du produit : <b>%s</b>
     </string>
     <string name="marketplace_state_guide">
        <![CDATA[
-<h3>NEUF</h3><br/>
-<h3>RECONDITIONNÉ</h3><br/>
+ <font face="Open Sans"><big><b>NEUF</b></big><br/><br/>
+ <big><b>RECONDITIONNÉ</b></big><br/>
 <b>Article</b> : Article pouvant avoir déjà été utilisé, et réparé selon les standards du fabriquant<br/>
-<b>Si accessoires fournis :</b> En parfait état de marche
+<b>Si accessoires fournis :</b> En parfait état de marche<br/>
 
-<h2>OCCASION – COMME NEUF</h2><br/>
+<br/><big><b>OCCASION – COMME NEUF</b></big><br/>
 <b>Article :</b> Etat optimal<br/>
-<b>Si accessoires fournis :</b> Eléments en parfait état
+<b>Si accessoires fournis :</b> Eléments en parfait état<br/>
 
-<h2>OCCASION – TRÈS BON ETAT</h2><br/>
+ <br/><big> <b>OCCASION – TRÈS BON ETAT</b></big>  <br/>
 <b>Article:</b> A déjà été utilisé et reste parfaitement fonctionnel<br/>
-<b>Si accessoires fournis :</b> Eléments pouvant présenter quelques légers défauts esthétiques mais restant fonctionnels
+<b>Si accessoires fournis :</b> Eléments pouvant présenter quelques légers défauts esthétiques mais restant fonctionnels<br/>
 
-<h2>OCCASION – BON ETAT</h2><br/>
+ <br/> <big><b>OCCASION – BON ETAT</b></big>    <br/>
 <b>Article:</b> A déjà servi et peut présenter quelques rayures, mais étant parfaitement fonctionnel<br/>
-<b>Si accessoires fournis :</b> Eléments pouvant présenter quelques marques d’utilisation mais restant fonctionnels
+<b>Si accessoires fournis :</b> Eléments pouvant présenter quelques marques d’utilisation mais restant fonctionnels<br/>
 
-<h2>OCCASION – ETAT CORRECT</h2><br/>
+ <br/><big><b>OCCASION – ETAT CORRECT</b></big> <br/>
 <b>Article :</b>Fonctionnel malgré des marques d’usures plus prononcées<br/>
-<b>Si accessoires fournis :</b> Eléments pouvant être utilisés malgré des défauts esthétiques marqués
-
+<b>Si accessoires fournis :</b> Eléments pouvant être utilisés malgré des défauts esthétiques marqués<br/>
+</font>
        ]]>
     </string>
     <string name="states_popup_title">Guide des états</string>

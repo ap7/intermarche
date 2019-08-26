@@ -105,15 +105,6 @@
                         android:orientation="vertical"
                         android:padding="@dimen/value_16dp">
 
-                        <!-- Email -->
-                        <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
-                            android:id="@+id/full_form_optin_email"
-                            style="@style/AppTheme.BooleanRadioGroup"
-                            value="@={model.form.optinEmail}"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            app:label="@string/full_form_optin_email"/>
-
                         <!-- SMS -->
                         <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
                             android:id="@+id/full_form_optin_sms"
@@ -131,6 +122,15 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             app:label="@string/full_form_optin_mail"/>
+
+                        <!-- Email -->
+                        <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
+                            android:id="@+id/full_form_optin_email"
+                            style="@style/AppTheme.BooleanRadioGroup"
+                            value="@={model.form.optinEmail}"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            app:label="@string/full_form_optin_email"/>
 
                     </LinearLayout>
 

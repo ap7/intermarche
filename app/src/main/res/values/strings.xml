@@ -1144,6 +1144,7 @@
     <string name="product_details_ingredients">Ingrédients</string>
     <string name="product_details_allergens">Allergènes</string>
     <string name="product_details_specie">Variété</string>
+    <string name="product_details_origin_specie">Variété : %1$s</string>
     <string name="product_details_producer">Produit par :</string>
     <string name="product_details_useful">Renseignements pratiques</string>
     <string name="product_details_alcool_degree">Degré d\'alcool</string>

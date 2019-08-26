@@ -16,7 +16,7 @@
         android:paddingBottom="@dimen/value_8dp"
         android:paddingEnd="@dimen/value_16dp"
         android:paddingStart="@dimen/value_16dp"
-        android:paddingTop="@dimen/value_8dp">
+         android:paddingTop="@dimen/value_8dp">
         <!-- Origin -->
         <TextView
             style="@style/AppTheme.TextAppearance.Title.H4"

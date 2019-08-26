@@ -159,7 +159,7 @@ fun Collection<Item>.toUiCart(locale: Locale,
                               isUserSignedIn: Boolean): UiCart {
     val hasASubstitutableItem = this.substitutables.any { it.acceptsSubstitution }
     val uiSubstitution = if (isUserSignedIn) UiSubstitution(hasASubstitutableItem,
-                                                            substitutables.count { it.acceptsSubstitution && it.product.isAvailable }
+                                                            substitutables.count { it.product.isSubstitutable && it.product.isAvailable }
     ) else null
     val sizeUnavailableItems = this.filter {
         !it.product.isAvailable

@@ -100,6 +100,7 @@
                     layout="@layout/usual_product_list_header"
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/value_40dp"
+                    android:visibility="@{(model.emptyStateViewModel == null || !model.productsViewModel.isEmpty())? View.VISIBLE : View.GONE}"
                     app:layout_behavior="@string/appbar_scrolling_view_behavior"
                     bind:model="@{model.headerListViewModel}"
                     tools:visibility="gone"/>

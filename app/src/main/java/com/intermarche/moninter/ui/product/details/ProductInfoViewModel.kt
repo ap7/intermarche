@@ -17,6 +17,7 @@ import com.intermarche.moninter.domain.product.details.ProductInformations
 import com.intermarche.moninter.domain.product.details.ProductOrigin
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.android.toHtmlSpanned
+import java.util.Locale
 
 class ProductInfoViewModel(val productInfo: ProductInformations, val origin: ProductOrigin?) {
     val hasOrigin = origin?.origin != null || origin?.killedAt != null || origin?.raisedAt != null
@@ -49,7 +50,7 @@ class ProductInfoViewModel(val productInfo: ProductInformations, val origin: Pro
         productInfo.sections?.forEach {
             val value = it.value
             if (it.id==ALLERGENES){
-                value.replace(";",",")
+                value.replace(";",",").toUpperCase(Locale.FRANCE)
             }
             sections.add(ProductInfoItemView(label = it.label, value = value.toHtmlSpanned()))
 

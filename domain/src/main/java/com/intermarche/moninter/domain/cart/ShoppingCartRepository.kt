@@ -60,7 +60,7 @@ interface UserShoppingCartRepository {
     /**
      * Clear the basket.
      */
-    fun clearBasket()
+    fun clearBasket(isUserConnected: Boolean)
 
 }
 

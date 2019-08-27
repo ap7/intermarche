@@ -79,6 +79,10 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
         emitter.onSuccess(sortedEvents)
     }
 
+    fun removeQuantityEvents() {
+        wrappedDao.removeQuantityEvents()
+    }
+
     fun replaceSnapshot(validatedEventIds: List<Long>,
                         newEvents: List<DaoCartEvent>,
                         lastSnapshotDate: ZonedDateTime?,
@@ -137,6 +141,16 @@ abstract class ShoppingCartItemsDao {
             removeEntries(validatedEventIds)
             insertAll(newEvents)
         }
+
+    }
+
+    /*
+      we should not remove CLEAR event ,
+      because if the user is not connected and clear the basket, then connect, the basket should be cleared
+     */
+    @Transaction
+    open fun removeQuantityEvents() {
+        removeEntriesWithType(QUANTITY)
 
     }
 

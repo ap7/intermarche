@@ -6,6 +6,7 @@ import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY
 import com.intermarche.moninter.data.cart.DaoCartEventType.SNAPSHOT
 import com.intermarche.moninter.data.cart.DaoCartEventType.SUBSTITUTION
 import com.intermarche.moninter.data.util.UUIDWrapper
+import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartEvent
 import com.intermarche.moninter.domain.cart.CartEventType
 import com.intermarche.moninter.domain.cart.CartSnapshot
@@ -356,10 +357,13 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
     /**
      * Clear the basket (user action). Adds a CLEAR_BASKET event on the stack of events.
      */
-    override fun clearBasket() {
+    override fun clearBasket(isUserConnected: Boolean) {
         compositeDisposable += dao.insert(clearEvent(System.currentTimeMillis()))
                 .subscribeOn(ItmSchedulers.computation())
                 .doFinally {
+                    if (!isUserConnected) {
+                        dao.removeQuantityEvents()
+                    }
                     cart.clear()
                     onChange.onNext(Unit)
                 }

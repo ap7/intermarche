@@ -79,6 +79,10 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
         emitter.onSuccess(sortedEvents)
     }
 
+    fun removeQuantityEvents() {
+        wrappedDao.removeQuantityEvents()
+    }
+
     fun replaceSnapshot(validatedEventIds: List<Long>,
                         newEvents: List<DaoCartEvent>,
                         lastSnapshotDate: ZonedDateTime?,
@@ -137,6 +141,12 @@ abstract class ShoppingCartItemsDao {
             removeEntries(validatedEventIds)
             insertAll(newEvents)
         }
+
+    }
+
+    @Transaction
+    open fun removeQuantityEvents() {
+        removeEntriesWithType(QUANTITY)
 
     }
 

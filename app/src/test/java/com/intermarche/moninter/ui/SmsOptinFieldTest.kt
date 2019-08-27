@@ -22,9 +22,9 @@ class SmsOptinFieldTest {
     }
 
     @Test
-    fun should_sms_optin_for_international_be_invalid() {
+    fun should_sms_optin_for_international_be_valid() {
         Truth.assertThat(SmsOptinField({ ANY_COUNTRY }, { "0606060606" }).validate(true, true))
-                .isEqualTo(Either(false, R.string.signup_error_optin_sms))
+                .isEqualTo(Either(true, 0))
     }
 
     @Test

@@ -44,7 +44,7 @@ import org.threeten.bp.ZonedDateTime
 class LocalShoppingCartRepositoryTest {
 
     private val repository: LocalShoppingCartRepository by lazy {
-        LocalShoppingCartRepository(dao, converter, uuid)
+        LocalShoppingCartRepository(dao, converter, uuid,true)
     }
 
     @Mock

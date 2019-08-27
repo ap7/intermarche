@@ -144,6 +144,10 @@ abstract class ShoppingCartItemsDao {
 
     }
 
+    /*
+      we should not remove CLEAR event ,
+      because if the user is not connected and clear the basket, then connect, the basket should be cleared
+     */
     @Transaction
     open fun removeQuantityEvents() {
         removeEntriesWithType(QUANTITY)

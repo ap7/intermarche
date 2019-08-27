@@ -14,7 +14,7 @@ fun String.isMobilePhone(country: Account.Country?): Boolean {
 
 private val franceMobilePhonePattern = Pattern.compile("^0[67][0-9]{8}\$")
 
-private val generalMobilePhonePatter = Pattern.compile("^[+]?[0-9]{1,15}\$")
+private val generalMobilePhonePatter = Pattern.compile("^[+]?[0-9]{4,15}\$")
 
 // Country
 val france = Account.Country("FRA", "France")

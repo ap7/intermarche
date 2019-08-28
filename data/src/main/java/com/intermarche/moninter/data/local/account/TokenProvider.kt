@@ -5,7 +5,6 @@ import com.intermarche.moninter.data.network.ItmInterceptor.TokenProvider
 import com.intermarche.moninter.domain.OnlinePreferences
 import net.openid.appauth.AuthorizationService
 import timber.log.Timber
-import java.util.concurrent.CountDownLatch
 
 
 class ItmConnectTokenProvider(val authStateManager: AuthStateManager, private val authorizationService: AuthorizationService) : TokenProvider {
@@ -18,28 +17,26 @@ class ItmConnectTokenProvider(val authStateManager: AuthStateManager, private va
             null
     }
 
+
     private fun refreshTokenIfNeeded() {
-        val startSignal = CountDownLatch(1)
         if (authStateManager.currentState.needsTokenRefresh) {
             Timber.d("Need refresh token")
             try {
                 authStateManager.currentState.performActionWithFreshTokens(authorizationService) { accessToken, idToken, authException ->
                     if (authException != null) {
                         Timber.e(authException, "Error when refreshing token")
+                        return@performActionWithFreshTokens
                     } else {
                         authStateManager.saveCurrent()
                     }
-                    startSignal.countDown()
                 }
             } catch (e: Exception) {
                 Timber.e(e)
-                startSignal.countDown()
             }
         } else {
             Timber.d("Don't need refresh token")
-            startSignal.countDown()
+            return
         }
-        startSignal.await()
     }
 }
 

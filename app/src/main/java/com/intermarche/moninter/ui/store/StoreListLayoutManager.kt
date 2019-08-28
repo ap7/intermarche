@@ -113,12 +113,6 @@ class StoreListLayoutManager(private val rootView: View) {
                                 slideOffset >= 1f -> if (bottomSheet.top == rootView.top) storeHeaderTop.visibility = View.VISIBLE
                                 slideOffset <= -1f -> storeHeaderBottom.show(200)
                                 else -> {
-                                    storesRecyclerView.apply {
-                                        if (scrollState != RecyclerView.SCROLL_STATE_IDLE) {
-                                            stopScroll()
-                                            scrollToPosition(0)
-                                        }
-                                    }
                                     storeHeaderBottom.hide(50)
                                     storeHeaderTop.go()
                                 }

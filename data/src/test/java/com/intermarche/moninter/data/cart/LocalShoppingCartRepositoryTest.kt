@@ -375,8 +375,7 @@ class LocalShoppingCartRepositoryTest {
 
         // Then
         assertThat(repository.getAll()).isEmpty()
-        verify(dao).insert(argThat { it.type == CLEAR }).
-
+        verify(dao).insert(argThat { it.type == CLEAR })
         test.assertValueCount(1)
     }
 

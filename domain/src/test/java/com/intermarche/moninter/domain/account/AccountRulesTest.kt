@@ -28,11 +28,12 @@ class AccountRulesTest {
     fun should_be_mobile_phone() {
         Truth.assertThat("0611111111".isMobilePhone(FRANCE)).isTrue()
         Truth.assertThat("0711111111".isMobilePhone(FRANCE)).isTrue()
+        Truth.assertThat("+33611111111".isMobilePhone(ANY_COUNTRY)).isTrue()
     }
 
     @Test
     fun should_not_be_mobile_phone() {
-        Truth.assertThat("0611111111".isMobilePhone(ANY_COUNTRY)).isFalse()
+        Truth.assertThat("0611x11111".isMobilePhone(ANY_COUNTRY)).isFalse()
         Truth.assertThat("0611x11111".isMobilePhone(FRANCE)).isFalse()
         Truth.assertThat("061111111".isMobilePhone(FRANCE)).isFalse()
         Truth.assertThat("06111111111".isMobilePhone(FRANCE)).isFalse()

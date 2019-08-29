@@ -3,19 +3,19 @@ package com.intermarche.moninter.ui.account.management
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
-import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserShouldChoose
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ui.store.Data
 import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.once
-import io.reactivex.Completable
 import io.reactivex.Observable
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
+import org.mockito.Mockito.mock
 import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
 
@@ -36,7 +36,7 @@ class AccountViewModelTest {
 
     @Before
     fun before() {
-        viewModel = AccountViewModel(userSession, userProfile, storesManager, itmConnectProvider, syncAccountInteractor)
+        viewModel = AccountViewModel(userSession, userProfile, storesManager, itmConnectProvider, syncAccountInteractor, mock(), mock())
     }
 
     @Test
@@ -44,7 +44,7 @@ class AccountViewModelTest {
         //given
 
         //when
-        viewModel.signOut().test()
+        viewModel.signOutObsevable().test()
         //then
         verify(userSession, once()).signOut()
     }

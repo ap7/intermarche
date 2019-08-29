@@ -14,6 +14,8 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.account.management.SignOutViewModel
+import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.cart.ShouldLogoutListener
 import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus
@@ -53,10 +55,15 @@ class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FA
 
     @Inject
     lateinit var vmFactory: UsualProductsViewModelFactory
+
     @Inject
     override lateinit var tagManager: TagManager
 
+    @Inject
+    lateinit var signOutViewModelFactory: SignOutViewModelFactory
+
     lateinit var viewModel: UsualProductsViewModel
+    lateinit var signOutViewModel: SignOutViewModel
     private val bindings by bind<FavouriteActivityBinding>(R.id.usual_products)
 
     private var dialog: AlertDialog? = null
@@ -71,7 +78,10 @@ class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FA
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         viewModel = getViewModel { vmFactory.supply() }
-        viewModel.setShouldLoggoutBehaviorSubscriber()
+        signOutViewModel = getViewModel { signOutViewModelFactory.supply() }
+        signOutViewModel.setShouldLoggoutBehaviorSubscriber() {
+            showLogoutTab( )
+        }
         bindings.model = viewModel
 
 
@@ -123,6 +133,12 @@ class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FA
      * ViewModel Listeners
      * *********************************************/
     val listener = object : UsualProductsViewModel.UsualProductsListener {
+        override fun needReLogging() {
+            signOutViewModel.signOut{ ->
+                showLogoutTab()
+            }
+        }
+
         override fun sendScreenStatus(status: ScreenStatus) {
             when (status) {
 

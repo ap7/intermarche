@@ -150,10 +150,6 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
     // Operations
     //================================================
 
-    fun signOut() {
-        userSession.signOut()
-    }
-
     fun observeDriveStore(): Single<Store> = storesManager.getStoreOrError()
 
     fun observePlacingOrder(): Completable {

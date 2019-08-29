@@ -23,17 +23,16 @@ import androidx.fragment.app.Fragment
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.account.fullName
+import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MARKET_PLACE
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
-import com.intermarche.moninter.ui.account.activation.EmailActivationManager
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsActivity
 import com.intermarche.moninter.ui.account.management.preferences.PreferencesActivity
 import com.intermarche.moninter.ui.account.ordersListMarketPlace.AccountOrdersListWithMarketPlaceActivity
-import com.intermarche.moninter.ui.account.ordersListMarketPlace.AccountOrdersListWithMarketPlaceActivity.Companion
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.injector
@@ -78,6 +77,7 @@ class AccountConnectedFragment : Fragment() {
     @Inject lateinit var viewModel: AccountViewModel
     @Inject lateinit var tagManager: TagManager
     @Inject lateinit var authConfig: AppAuthConfiguration
+    @Inject lateinit var shoppingCart: ShoppingCart
 
     private lateinit var customTabsLogoutHelper: CustomTabsLogoutHelper
 
@@ -226,7 +226,7 @@ class AccountConnectedFragment : Fragment() {
 
 
     private fun signOut() {
-        disposable += viewModel.signOut()
+        disposable += viewModel.signOutObsevable()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
@@ -242,7 +242,8 @@ class CustomTabsLogoutHelper(val activity: Activity,
                              private val endSessionUrl: String?,
                              val onSuccessCallback: () -> Unit,
                              val onErrorCallback: () -> Unit,
-                             private val browserPackageName: String?) {
+                              private val browserPackageName: String?,
+                             val showOnInit:Boolean=false) {
 
 
     private lateinit var customTabsServiceConnection: CustomTabsServiceConnection
@@ -252,11 +253,11 @@ class CustomTabsLogoutHelper(val activity: Activity,
 
 
     init {
-        customTabsOk = connectAndInitializeCustomTabs()
+        customTabsOk = connectAndInitializeCustomTabs(activity)
     }
 
 
-    private fun connectAndInitializeCustomTabs(): Boolean {
+    private fun connectAndInitializeCustomTabs(context: Context): Boolean {
         val applicationContext = activity.applicationContext
         customTabsServiceConnection = object : CustomTabsServiceConnection() {
             override fun onCustomTabsServiceConnected(name: ComponentName, client: CustomTabsClient) {
@@ -265,6 +266,9 @@ class CustomTabsLogoutHelper(val activity: Activity,
                 customTabsSession = client.newSession(object : CustomTabsCallback() {
 
                 })
+                if (showOnInit){
+                    startCustomTabsForLogout(context)
+                }
             }
 
             override fun onServiceDisconnected(componentName: ComponentName) {

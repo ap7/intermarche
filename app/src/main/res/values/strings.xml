@@ -1419,5 +1419,10 @@ Etat du produit : <b>%s</b>
 
     <string name="delete_shipping_adress">Supprimer cette adresse</string>
     <string name="product_replacement_label">Remplacer un produit</string>
+	<!--home logout popup-->
+	<string name="home_logout_popup_title">Votre session a expiré</string>
+	<string name="home_logout_popup_message">Reconnectez-vous afin de profiter pleinement de votre application.</string>
+	<string name="home_logout_popup_positve_action">Me reconnecter</string>
+	<string name="home_logout_popup_negative_action">Annuler</string>
 
 </resources>

@@ -93,6 +93,7 @@ class SelectShippingAddressViewModel(private val userAddressesRepository: UserAd
                 .doFinally { isLoading.set(false) }
                 .subscribe({
                                selectedAddress = userAddress.copy(isMainAddress = true)
+                               callback?.onAddressSelected()
                            }, {
                                Timber.e(it)
                                CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.upsertShippingAddressInteractor.execute()")
@@ -114,4 +115,9 @@ class SelectShippingAddressViewModel(private val userAddressesRepository: UserAd
         compositeDisposable.clear()
     }
 
+    var callback: Callbacks? = null
+
+    interface Callbacks {
+        fun onAddressSelected()
+    }
 }

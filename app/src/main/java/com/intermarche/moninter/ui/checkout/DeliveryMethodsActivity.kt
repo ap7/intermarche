@@ -15,6 +15,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.checkout.drive24.DeliverySlotsDrive24Fragment
+import com.intermarche.moninter.ui.checkout.shipping.CheckoutRecapShippingFragment.Companion.SHOULD_LAUNCH_STEP_ONE_REQUEST_CODE
 import com.intermarche.moninter.ui.store.delivery.UiTimeSlotItem
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
@@ -153,6 +154,25 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
                 false
             } else true
         } ?: true
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (resultCode == SHOULD_LAUNCH_STEP_ONE_REQUEST_CODE) {
+
+            viewModel.retryStepOne()
+                    .subscribeOn(ItmSchedulers.io())
+                    .observeOn(ItmSchedulers.mainThread())
+                    .doOnSubscribe { progress_deleting.show(true) }
+                    .doFinally { progress_deleting.go(true) }
+                    .subscribe({
+                                   val currentPositionViewPager = delivery_methods_viewpager?.currentItem
+                                   setData()
+                                   stayInSamePosition(currentPositionViewPager)
+                               }, {
+                                   Timber.e(it)
+                               })
+        }
+        super.onActivityResult(requestCode, resultCode, data)
     }
 
     private fun showBenefitExpirationDialog(item: UiTimeSlotItem) {

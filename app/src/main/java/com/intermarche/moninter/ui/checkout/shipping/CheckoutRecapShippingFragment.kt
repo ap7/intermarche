@@ -15,10 +15,8 @@ import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressActivity
 import com.intermarche.moninter.ui.checkout.CheckoutRecapFragment
 import com.intermarche.moninter.ui.checkout.shipping.CheckoutShippingAddressViewModel.Listener
-import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.injector
 import timber.log.Timber
-import kotlinx.android.synthetic.main.store_description.view.*
 import javax.inject.Inject
 
 class CheckoutRecapShippingFragment : CheckoutRecapFragment() {
@@ -30,6 +28,7 @@ class CheckoutRecapShippingFragment : CheckoutRecapFragment() {
     companion object {
 
         private const val ADDRESS_PICKER_REQUEST_CODE = Activity.RESULT_FIRST_USER + 1
+        const val SHOULD_LAUNCH_STEP_ONE_REQUEST_CODE = 1738
 
         fun newInstance() = CheckoutRecapShippingFragment()
     }
@@ -63,8 +62,12 @@ class CheckoutRecapShippingFragment : CheckoutRecapFragment() {
         if (Activity.RESULT_OK != resultCode) return
 
         if (requestCode == ADDRESS_PICKER_REQUEST_CODE) {
-            data?.getParcelableExtra<UserAddress>(SelectShippingAddressActivity.EXTRA_CURRENT_CHOSEN_ADDRESS)
-                    ?.also { shippingViewModel.onMainAddressUpdated() }
+            requireActivity().apply {
+                setResult(SHOULD_LAUNCH_STEP_ONE_REQUEST_CODE)
+                shippingViewModel.onMainAddressUpdated()
+                finish()
+            }
+            return
         }
     }
 

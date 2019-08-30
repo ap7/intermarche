@@ -100,6 +100,7 @@ import com.intermarche.moninter.ui.account.loyalty.voucher.VoucherDetailsViewMod
 import com.intermarche.moninter.ui.account.management.AccountOrdersViewModelFactory
 import com.intermarche.moninter.ui.account.management.AccountViewModel
 import com.intermarche.moninter.ui.account.management.ItmConnectProvider
+import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.account.management.address.EditBillingAddressViewModelAssets
 import com.intermarche.moninter.ui.account.management.address.EditShippingAddressAssets
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsViewModelFactory
@@ -303,8 +304,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideAccountViewModel(userSession: UserSession, storesManager: UserStoresManager, userProfile: UserProfile, itmConnectProvider: ItmConnectProvider, syncAccountInteractor: SyncAccountInteractor): AccountViewModel {
-        return AccountViewModel(userSession, userProfile, storesManager, itmConnectProvider, syncAccountInteractor)
+    fun provideAccountViewModel(userSession: UserSession, storesManager: UserStoresManager, userProfile: UserProfile, itmConnectProvider: ItmConnectProvider, syncAccountInteractor: SyncAccountInteractor,shoppingCart: ShoppingCart,appAuthConfiguration: AppAuthConfiguration): AccountViewModel {
+        return AccountViewModel(userSession, userProfile, storesManager, itmConnectProvider, syncAccountInteractor,shoppingCart = shoppingCart,appAuthConfiguration = appAuthConfiguration)
     }
 
     @Provides
@@ -684,5 +685,8 @@ class AppModule(private val application: Application) {
     fun provideHomeCustomisationViewModelFactory(localPreferences: LocalPreferences): HomeCustomisationViewModelFactory {
         return HomeCustomisationViewModelFactory(localPreferences)
     }
-
+    @Provides
+    fun provideSignOutViewModelFactory(itmConnectProvider: ItmConnectProvider,shoppingCart: ShoppingCart,appAuthConfiguration: AppAuthConfiguration,userSession: UserSession): SignOutViewModelFactory {
+        return SignOutViewModelFactory(itmConnectProvider,shoppingCart = shoppingCart,authConfig = appAuthConfiguration,userSession = userSession)
+    }
 }

@@ -19,12 +19,15 @@ import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.State
+import com.intermarche.moninter.ui.account.management.SignOutViewModel
+import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PROMOTION
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SHOP
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
+import com.intermarche.moninter.ui.product.families.view.ProductFamiliesActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
@@ -41,16 +44,7 @@ import com.intermarche.moninter.ui.store.shop.ShopViewModel
 import com.intermarche.moninter.ui.store.shop.ShopViewModelListener
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
-import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.go
-import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.inflateStub
-import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.isNullOrEmpty
-import com.intermarche.moninter.utils.rootView
-import com.intermarche.moninter.utils.show
-import com.intermarche.moninter.utils.unsafeLazy
+import com.intermarche.moninter.utils.*
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
@@ -108,7 +102,9 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
     private val disposables = CompositeDisposable()
     private lateinit var shopId: String
     private var shopImageUrl: String? = null
-
+    @Inject
+    lateinit var signOutViewModelFactory: SignOutViewModelFactory
+    lateinit var signOutViewModel: SignOutViewModel
     /* ***************** */
     /*     Life cycle    */
     /* ***************** */
@@ -116,7 +112,6 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        viewModel.setShouldLoggoutBehaviorSubscriber()
         shopId = intent.extras?.getString(ARG_SHOP_ID) ?: ""
         shopImageUrl = intent.extras?.getString(ARG_SHOP_IMAGE_URL)
         viewModel.listener = this
@@ -139,6 +134,10 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
         noEcommerceView.go()
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         observeShop()
+        signOutViewModel=getViewModel { signOutViewModelFactory.supply() }
+        signOutViewModel.setShouldLoggoutBehaviorSubscriber(){   ->
+            showLogoutTab()
+        }
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {

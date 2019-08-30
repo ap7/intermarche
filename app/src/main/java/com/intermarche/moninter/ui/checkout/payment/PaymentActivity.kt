@@ -29,6 +29,8 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.AlertDialogHelper
+import com.intermarche.moninter.ui.account.management.SignOutViewModel
+import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
@@ -75,6 +77,8 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
     lateinit var viewManager: PaymentViewManager
     private val disposables = CompositeDisposable()
     private var dialog: AlertDialog? = null
+    @Inject lateinit var signOutViewModelFactory: SignOutViewModelFactory
+    lateinit var signOutViewModel: SignOutViewModel
 
     /* ******************* */
     /*      Lifecycle      */
@@ -82,6 +86,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
 
     override fun injectAndInit(savedInstanceState: Bundle?) {
         injector.checkoutComponent().inject(this)
+        signOutViewModel = getViewModel { signOutViewModelFactory.supply() }
 
         initCheckoutFooter(actionNameResource = R.string.payment_footer_action,
                            isDisplayingCartSummary = false) { validate() }
@@ -188,7 +193,9 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
 
     private fun handleError(throwable: Throwable) {
         if (throwable is NeedReLoggingException) {
-            viewModel.signOut()
+            signOutViewModel.signOut {
+                showLogoutTab()
+            }
             Toast.makeText(this, throwable.toCommonErrorStringRes(), Toast.LENGTH_LONG).show()
             leaveFlow(LEAVE_FLOW_RESULT_CODE)
         } else if (throwable is CheckoutConflictFoundException) {

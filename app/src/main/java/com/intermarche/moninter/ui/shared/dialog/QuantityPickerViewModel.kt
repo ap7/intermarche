@@ -16,16 +16,6 @@ open class QuantityPickerViewModel(open val shoppingCart: ShoppingCart, val user
         }
     }
 
-    @SuppressLint("CheckResult")
-    fun setShouldLoggoutBehaviorSubscriber() {
-        shoppingCart.shouldLoggoutBehaviorSubject
-                .subscribe({
-                               if (it) {
-                                   userSession.signOut()
-                               }
-                           }, {
 
-                           })
-    }
 
 }

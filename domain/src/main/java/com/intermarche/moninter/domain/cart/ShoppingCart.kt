@@ -59,7 +59,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
             return snapshotPrice + additionalPrice
         }
 
-    val shouldLoggoutBehaviorSubject: BehaviorSubject<Boolean> = BehaviorSubject.createDefault(false)
+    val shouldLoggoutBehaviorSubject: BehaviorSubject<Boolean> = syncer.needReLoggingNeed
 
     val countUnique: Int
         get() = filterItems(includeNoStock = false).size
@@ -163,6 +163,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
     fun updateValorizationNeed(needsValorization: Boolean) {
         syncer.valorizationNeeded.onNext(needsValorization)
     }
+
 
     fun syncForCheckout(): Completable {
         return syncer.forceSyncNow(valorisationNeeded = true)

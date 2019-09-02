@@ -37,7 +37,7 @@ data class OrdersPlacedResponse(@SerializedName("commandes") val orders: List<Or
                                  @SerializedName("commune") val city: String,
                                  @SerializedName("region") val region: String,
                                  @SerializedName("enseigne") val tradeName: String,
-                                 @SerializedName("vocation") val model: String)
+                                 @SerializedName("vocation") val model: String?)
 
         data class ItemJson(
                 @SerializedName("accepteSubstitution") val isProductReplacementOn: Boolean,

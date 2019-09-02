@@ -46,7 +46,7 @@ fun OrderPlacedJson.StoreInfoJson.toStoreInfo() = OrderPlaced.StoreInfo(
         city = city,
         region = region,
         tradeName = tradeName.firstWord().toLowerCase().capitalize(),
-        model = model.firstWord().toLowerCase().capitalize())
+        model = model?.firstWord()?.toLowerCase()?.capitalize() ?: "")
 
 
 internal fun OrderPlacedJson.ItemJson.toItem(): OrderPlaced.Item {

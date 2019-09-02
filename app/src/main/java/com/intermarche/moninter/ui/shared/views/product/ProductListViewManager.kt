@@ -6,6 +6,7 @@ import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
+import androidx.databinding.ObservableBoolean
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -39,6 +40,8 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
         private const val STATE_RECYCLER_VIEW = "ProductListViewManager-recycler.view"
     }
 
+    val shouldResetRecyclerPosition = ObservableBoolean(false)
+
     private val headerViewManager by unsafeLazy {
         val onFilterClick: (() -> Unit)? = if (filterEnabled) { -> callbacks.onFilterClick() } else null
         val onSortClick: (() -> Unit)? = if (sortOrderEnabled) { -> callbacks.onSortClick() } else null
@@ -51,7 +54,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
     }
 
     private val productsAdapter by unsafeLazy {
-        ProductListAdapter(recyclerView.context, this,isProductReplace)
+        ProductListAdapter(recyclerView.context, this, isProductReplace)
     }
 
     init {
@@ -74,6 +77,10 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
                 lastPageIndex: Int) {
         progressBar.hide()
         productsAdapter.updateData(items, DiffUtil.calculateDiff(ProductListAdapter.DiffUtilCallback(productsAdapter.getItems(), items)))
+        if (shouldResetRecyclerPosition.get()) {
+            recyclerView.scrollToPosition(0)
+            shouldResetRecyclerPosition.set(false)
+        }
         pagingAdapter.maxItems = totalItemCount
         if (items.isEmpty()) {
             headerViewManager.hide()

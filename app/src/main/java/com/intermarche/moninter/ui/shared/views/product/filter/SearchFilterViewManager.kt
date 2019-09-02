@@ -71,7 +71,9 @@ class SearchFilterViewManager(private val view: View,
 
     fun bindData(data: State<Model>) {
         if (data.success) {
-            filters = data.asSuccess().data.filters
+            if (filters.isEmpty()){
+                filters = data.asSuccess().data.filters
+            }
         }
         updateApplyButtonStatus(data.map { it.productCount })
     }

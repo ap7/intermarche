@@ -59,14 +59,7 @@ import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
 import com.intermarche.moninter.ui.store.restricted.PrivateStorePasswordDialogFragment
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.ui.widget.LoadingButton
-import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.displaySnackbar
-import com.intermarche.moninter.utils.getColorCompat
-import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.tint
-import com.intermarche.moninter.utils.unsafeLazy
+import com.intermarche.moninter.utils.*
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.Observables
@@ -205,6 +198,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 override fun onFilterClick() {
                     drawerLayoutFilter.openDrawer(GravityCompat.END)
                     tagManager.sendFilterStoreSelector()
+                    hideKeyboard(searchView)
                 }
             }
         }

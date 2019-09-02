@@ -224,6 +224,7 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
 
     fun applySort(sort: Sort) {
         productListViewManager.onLoading()
+        productListViewManager.shouldResetRecyclerPosition.set(true)
         viewModel.setSort(sort)
     }
 

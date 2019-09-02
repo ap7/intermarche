@@ -69,7 +69,7 @@ import javax.inject.Inject
 
 
 class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
-        useNavigableCoordinatorLayout = false),
+                                         useNavigableCoordinatorLayout = false),
         ProductListViewManager.Callbacks, OnDialogInteractionListener, Listener {
 
 
@@ -189,29 +189,30 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         navigationDrawerContentView.addView(R.layout.search_sort)
         searchViewManager.setSortOrderDrawer(SortOrderDrawerManager(drawerLayout, navigationDrawerContentView).apply {
             onSortChangedListener = {
+                searchViewManager.productListViewManager.shouldResetRecyclerPosition.set(true)
                 viewModel.setSort(it)
             }
         })
 
         searchViewManager.setFilterDrawer(FilterDrawerManager(drawerLayout,
-                navigationDrawerContentView,
-                onFiltersSelectionUpdate = { viewModel.setFilters(it) },
-                onFilterClosed = ::onFilterClosed))
+                                                              navigationDrawerContentView,
+                                                              onFiltersSelectionUpdate = { viewModel.setFilters(it) },
+                                                              onFilterClosed = ::onFilterClosed))
 
         setUpDisplayMode(savedInstanceState)
 
         tagManager.sendStartDisplayProductsBySearch()
         disposables += autocompleteViewModel.onClickLastQueryBehaviorSubject.subscribe({
-            search_last_layout.go(true)
-            scan.go(true)
-            scan_divider.go(true)
-            setResultsMode(it)
+                                                                                           search_last_layout.go(true)
+                                                                                           scan.go(true)
+                                                                                           scan_divider.go(true)
+                                                                                           setResultsMode(it)
 
-        },
-                {
-                    search_last_layout.go(true)
-                    Timber.e(it.toString())
-                })
+                                                                                       },
+                                                                                       {
+                                                                                           search_last_layout.go(true)
+                                                                                           Timber.e(it.toString())
+                                                                                       })
         scan.setOnClickListener {
             goTo(Intent(this, SearchBarCodeScannerActivity::class.java), REQUEST_CODE_BARCODE_SCAN)
         }
@@ -257,9 +258,9 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
             disposables += viewModel.observeFiltersForQuery(options.keyword, options.filters)
                     .observeOn(ItmSchedulers.mainThread())
                     .subscribe({ filters ->
-                        setResultsMode(options.keyword, filters)
-                    },
-                            { startActivity(intentFor<SplashScreenActivity>()) })
+                                   setResultsMode(options.keyword, filters)
+                               },
+                               { startActivity(intentFor<SplashScreenActivity>()) })
         }
     }
 
@@ -268,42 +269,42 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         disposables += viewModel.observeNetworkInfo()
                 .filter { !it.isConnected }
                 .subscribe({
-                    snackbars += displaySnackbar(view = contentView,
-                            messageResId = R.string.search_snackbar_no_network,
-                            actionResId = R.string.search_snackbar_cta_ok,
-                            duration = Snackbar.LENGTH_INDEFINITE, action = { snackbar ->
-                        snackbar.dismiss()
-                    })
-                }, {
-                    Timber.e(it)
-                    CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeNetworkInfo()")
-                })
+                               snackbars += displaySnackbar(view = contentView,
+                                                            messageResId = R.string.search_snackbar_no_network,
+                                                            actionResId = R.string.search_snackbar_cta_ok,
+                                                            duration = Snackbar.LENGTH_INDEFINITE, action = { snackbar ->
+                                   snackbar.dismiss()
+                               })
+                           }, {
+                               Timber.e(it)
+                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeNetworkInfo()")
+                           })
         if (!blockReload) {
             disposables += viewModel.searchResults
                     .observeOn(ItmSchedulers.mainThread())
                     .subscribe({ state ->
-                        snackbars.forEach { it.dismiss() }
-                        searchViewManager.publishFilter(state.map { products -> Pair(products.filters, products.totalProductCount) })
+                                   snackbars.forEach { it.dismiss() }
+                                   searchViewManager.publishFilter(state.map { products -> Pair(products.filters, products.totalProductCount) })
 
-                        when {
-                            state.success -> state.asSuccess().data.let { productList ->
-                                val selectedFilters = productList.filters.toSelectedFilters()
-                                tagFilters(selectedFilters)
-                                searchViewManager.setData(totalItemCount = productList.totalProductCount,
-                                        filterCount = productList.filters.size,
-                                        selectedFilters = selectedFilters,
-                                        items = productList.products,
-                                        lastPageIndex = productList.lastPageIndex)
-                                tagManager.sendFinishDisplayProductsBySearch()
+                                   when {
+                                       state.success -> state.asSuccess().data.let { productList ->
+                                           val selectedFilters = productList.filters.toSelectedFilters()
+                                           tagFilters(selectedFilters)
+                                           searchViewManager.setData(totalItemCount = productList.totalProductCount,
+                                                                     filterCount = productList.filters.size,
+                                                                     selectedFilters = selectedFilters,
+                                                                     items = productList.products,
+                                                                     lastPageIndex = productList.lastPageIndex)
+                                           tagManager.sendFinishDisplayProductsBySearch()
 
-                            }
-                            state.error -> handleError(state.asError())
-                            state.loading -> searchViewManager.onLoading()
-                        }
-                    }, {
-                        Timber.e(it)
-                        CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.viewModel.searchResults()")
-                    })
+                                       }
+                                       state.error -> handleError(state.asError())
+                                       state.loading -> searchViewManager.onLoading()
+                                   }
+                               }, {
+                                   Timber.e(it)
+                                   CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.viewModel.searchResults()")
+                               })
         } else {
             blockReload = false
         }

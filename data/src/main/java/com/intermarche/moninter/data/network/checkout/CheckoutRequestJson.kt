@@ -47,6 +47,7 @@ data class OrderRequestJson(@SerializedName("panier") val shoppingCart: Shopping
                             @SerializedName("idTypeLivraison") val deliveryMethodId: String,
                             @SerializedName("idTypeCommande") val orderTypeId: String,
                             @SerializedName("typePaiement") val paymentOptionId: String,
+                            @SerializedName("identifiantsJeux") val idJackpotAccepted: List<Int>? = null,
                             @SerializedName("typeCarte") val paymentCard: String? = null) {
 
     data class SmsInfosJson(@SerializedName("optinSMS") val optin: Boolean,

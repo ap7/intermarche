@@ -2,6 +2,7 @@ package com.intermarche.moninter.di
 
 import android.content.Context
 import com.intermarche.moninter.data.order.PlaceOrderService
+import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
@@ -41,7 +42,8 @@ class CheckoutModule {
                                  androidResources: AndroidResources,
                                  usualProductsRepository: ProductSearchRepository,
                                  deliveryMethodsRepository: DeliveryMethodsRepository,
-                                 userSession: UserSession): CheckoutViewModel {
+                                 userSession: UserSession,
+                                 onlinePreferences:OnlinePreferences): CheckoutViewModel {
 
         return CheckoutViewModel(checkoutMethods = deliveryMethods,
                                  couponRepository = couponRepository,
@@ -57,7 +59,8 @@ class CheckoutModule {
                                  country = france,
                                  usualProductsRepository = usualProductsRepository,
                                  deliveryMethodsRepository = deliveryMethodsRepository,
-                                 userSession = userSession)
+                                 userSession = userSession,
+                                 onlinePreferences = onlinePreferences)
     }
 
     @Provides

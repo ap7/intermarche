@@ -10,7 +10,7 @@
     <!-- TOOLBAR -->
     <include layout="@layout/toolbar"/>
 
-    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+    <com.intermarche.moninter.ui.CustomSwipeToRefresh
         android:id="@+id/swipe_refresh_cart"
         android:layout_width="0dp"
         android:layout_height="0dp"
@@ -18,6 +18,7 @@
         app:layout_constraintBottom_toTopOf="@+id/shopping_cart_footer"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
+		android:focusableInTouchMode="true"
         app:layout_constraintTop_toBottomOf="@id/toolbar">
 
         <!-- LIST VIEW -->
@@ -25,10 +26,11 @@
             android:id="@+id/filled_view"
             android:layout_width="0dp"
             android:layout_height="0dp"
+			android:nestedScrollingEnabled="false"
             android:visibility="invisible"
             />
 
-    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+	</com.intermarche.moninter.ui.CustomSwipeToRefresh>
     <!-- EMPTY VIEW -->
     <include layout="@layout/shopping_cart_empty"
              android:layout_width="match_parent"

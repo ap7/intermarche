@@ -9,4 +9,5 @@ object FeatureFlippingDefaultsValues {
     const val DOUBLE_PANIER_DEFAULT_VALUE = false
     const val CUSTOMISATION_HOME_DEFAULT_VALUE = false
     const val FID_ORDER_DATE = false
+    const val JACKPOT_DEFAULT_VALUE = false
 }

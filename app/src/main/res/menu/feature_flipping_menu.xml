@@ -66,5 +66,9 @@
             android:id="@+id/feature_fid_order_date"
             android:checkable="true"
             android:title="@string/feature_fid_order_date"/>
+        <item
+            android:id="@+id/feature_jackpot"
+            android:checkable="true"
+            android:title="@string/feature_jackpot"/>
     </group>
 </menu>

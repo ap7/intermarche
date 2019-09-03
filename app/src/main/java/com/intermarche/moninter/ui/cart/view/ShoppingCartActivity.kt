@@ -593,4 +593,8 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         openCustomTab(url)
     }
 
+    override fun onJackpotChecked(checked: Boolean, animationId: Int) {
+        Timber.e("onJackpotChecked Activity")
+    }
+
 }

@@ -20,6 +20,9 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
         private const val LOYALTY_STORE_KEY = "loyalty_selected_store"
         private const val AUTH_PROFILE_KEY = "auth_profile"
         private const val USER_ACCOUNT_KEY = "user_account"
+        private const val ANIMATION_CONSENT_KEY = "animation_consent_key"
+        private const val ANIMATION_CONSENT_KEY_DELIMITER = "."
+
     }
 
     override fun getAuthProfile(): AuthProfile? {
@@ -129,5 +132,34 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
         synchronized(this) {
             return preferencesStorage.contains(LOYALTY_STORE_KEY)
         }
+    }
+
+    override fun isAnimationConsentAccepted(animationId: Int): Boolean {
+
+        val savedValue = preferencesStorage.get(ANIMATION_CONSENT_KEY)
+        return if (savedValue.isNullOrEmpty()) {
+            false
+        } else {
+            animationId.toString() == savedValue
+        }
+    }
+
+
+    override fun saveConsentAnimation(animationId: Int, accepted: Boolean) {
+
+        if (accepted) {
+            preferencesStorage.save(ANIMATION_CONSENT_KEY, animationId.toString())
+        } else {
+            preferencesStorage.remove(ANIMATION_CONSENT_KEY)
+        }
+
+    }
+
+    override fun removeConsentAnimation() {
+        preferencesStorage.remove(ANIMATION_CONSENT_KEY)
+    }
+
+    override fun getAnimationAcceptedId(): Int? {
+        return preferencesStorage.get(ANIMATION_CONSENT_KEY)?.toInt()
     }
 }

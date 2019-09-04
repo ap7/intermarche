@@ -57,7 +57,7 @@ pipeline {
             }
             post {
                 always {
-                    sh 'rm -rf .gradle'
+                    sh 'rm -rf .gradle build'
                 }
             }
         }

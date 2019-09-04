@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.prospectus.view
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
-import androidx.drawerlayout.widget.DrawerLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.anim
 import com.intermarche.moninter.R.id
@@ -23,7 +22,6 @@ import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.unsafeLazy
-import kotlinx.android.synthetic.main.prospectus_activity.prospectus_drawer_filter_layout
 import javax.inject.Inject
 
 class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener {
@@ -35,6 +33,7 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener 
     @Inject lateinit var viewModelFactory: ProspectusViewModelFactory
     private lateinit var viewModel: ProspectusViewModel
     private val bindings by bind<ProspectusActivityBinding>(R.id.prospectus_activity)
+
     @Inject lateinit var tagManager: TagManager
     private lateinit var homeProspectus: HomeProspectus
 
@@ -99,7 +98,6 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener 
 
     override fun onSinglePageChosen() {
         if (supportFragmentManager.findFragmentByTag(TAG_PROSPECTUS_PAGES) == null) {
-            prospectus_drawer_filter_layout.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
             supportFragmentManager.beginTransaction()
                     .replace(R.id.fragment_placeholder, prospectusPagesFragment, TAG_PROSPECTUS_PAGES)
                     .commit()
@@ -109,7 +107,6 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener 
 
     override fun onGridPageChosen() {
         if (supportFragmentManager.findFragmentByTag(TAG_PROSPECTUS_GRID) == null) {
-            prospectus_drawer_filter_layout.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
             supportFragmentManager.beginTransaction()
                     .replace(R.id.fragment_placeholder, prospectusGridFragment, TAG_PROSPECTUS_GRID)
                     .commit()
@@ -119,7 +116,6 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener 
 
     override fun onSortedListChosen() {
         if (supportFragmentManager.findFragmentByTag(TAG_PROSPECTUS_LIST) == null) {
-            prospectus_drawer_filter_layout.setDrawerLockMode(DrawerLayout.LOCK_MODE_UNLOCKED)
             supportFragmentManager.beginTransaction()
                     .replace(R.id.fragment_placeholder, prospectusListFragment, TAG_PROSPECTUS_LIST)
                     .commit()

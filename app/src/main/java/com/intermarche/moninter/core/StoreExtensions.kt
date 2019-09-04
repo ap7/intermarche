@@ -34,7 +34,8 @@ fun fullAddress(longAddress: String?, postCodeCity: String?) = "$longAddress, $p
 val Store.fullStoreName
     get() = fullStoreName(modelLabel, address.townLabel)
 
-fun fullStoreName(modelLabel: String, town: String?) = if (modelLabel.isEmpty()) town ?: "" else "$modelLabel ${town ?: ""}"
+fun fullStoreName(modelLabel: String, town: String?) = if (modelLabel.isEmpty()) town ?: "" else "$modelLabel ${town
+        ?: ""}"
 
 private val outTimePattern = DateTimeFormatter.ofPattern("HH:mm")
 
@@ -66,12 +67,12 @@ fun Store.openTill(now: Long): ZonedDateTime? {
             .withMinute(latestSlot.to.minute)
 }
 
-fun Store.computeOpenTillMessage(context: Context, now: Long): CharSequence? {
+fun Store.computeOpenTillMessage(context: Context, now: Long, withFont: Boolean = false): String? {
     return openTill(now)?.let { openTill ->
         if (now < openTill.toEpochMilli()) {
-            context.getString(R.string.store_locator_cell_open_till_msg, TimeFormatter.format(openTill))
+            context.getString(if (withFont) R.string.store_locator_cell_open_till_msg_with_font else R.string.store_locator_cell_open_till_msg, TimeFormatter.format(openTill))
         } else {
-            context.getString(R.string.store_locator_cell_closed_msg)
+            context.getString(if (withFont) R.string.store_locator_cell_closed_msg_with_font else R.string.store_locator_cell_closed_msg)
         }
     }
 }

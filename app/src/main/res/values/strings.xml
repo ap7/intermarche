@@ -274,7 +274,7 @@
     <string name="recap_benefits_titles">Vous avez cumulé</string>
 
     <string name="message_inactivity_tunel_popup">Un temps trop long s\'est écoulé depuis la validation de votre panier. Votre panier est susceptible d\'avoir changé et/ou votre créneau n\'est peut être plus disponible. Vous allez être redirigé vers votre panier.</string>
-    <string name="title_inactivity_tunel_popup">Temps de tunnel trop long</string>
+    <string name="title_inactivity_tunel_popup">Attention</string>
     <!-- Home -->
     <string name="home_hello_title">Bonjour %s</string>
     <string name="home_loyltiy_title">Mon solde fidélité</string>
@@ -725,8 +725,10 @@
     <string name="store_locator_cell_choose_label">Choisir</string>
     <string name="store_locator_cell_chosen_label">Mon magasin</string>
     <string name="store_locator_cell_closed_msg">Fermé</string>
+    <string name="store_locator_cell_closed_msg_with_font"><![CDATA[<font color="#EF1033"><b>Fermé</b></font>]]></string>
     <string name="store_locator_cell_detail">%1$s • %2$s</string>
     <string name="store_locator_cell_open_till_msg">Ouvert jusqu\'à %s</string>
+    <string name="store_locator_cell_open_till_msg_with_font"><![CDATA[<font color="#56A559"><b>Ouvert</b></font> jusqu\'à %s]]></string>
     <string name="store_locator_deeplink_title">Magasins</string>
     <string name="store_locator_drive">@string/store_access_mode_drive</string>
     <string name="store_locator_drive_24">@string/store_access_mode_drive24</string>
@@ -794,7 +796,7 @@
     <string name="shopping_cart_authentication_store_changed_title">@string/information</string>
     <string name="shopping_cart_cancel_deletion_action">@string/cancel</string>
     <string name="shopping_cart_cancel_deletion_message">Le produit a été supprimé de votre panier</string>
-    <string name="shopping_cart_cancel_deletion_message_list">Les produits ont été supprimé de votre Panier</string>
+    <string name="shopping_cart_cancel_deletion_message_list">Les produits ont été supprimé de votre panier</string>
     <string name="shopping_cart_cumbersome_products_deleted">Vos produits volumineux ont été retirés. Nous vous invitons à vérifier votre panier.</string>
     <string name="shopping_cart_deeplink_title">Panier</string>
     <string name="shopping_cart_dialog_empty_title">@string/shopping_cart_menu_empty</string>
@@ -1388,7 +1390,7 @@ Etat du produit : <b>%s</b>
 
     <string name="bonjour_home_screen">Bonjour</string>
     <string name="bonsoir_home_screen">Bonsoir</string>
-    <string name="label_search_product">Rechercher un Produit...</string>
+    <string name="label_search_product">Rechercher un produit...</string>
     <string name="shop_animation_title">Les 50 ans d’Intermarché</string>
     <string name="my_order_home_title">Ma commande</string>
     <string name="promo_gallery_title">Toutes nos promotions</string>
@@ -1419,10 +1421,10 @@ Etat du produit : <b>%s</b>
 
     <string name="delete_shipping_adress">Supprimer cette adresse</string>
     <string name="product_replacement_label">Remplacer un produit</string>
-	<!--home logout popup-->
-	<string name="home_logout_popup_title">Votre session a expiré</string>
-	<string name="home_logout_popup_message">Reconnectez-vous afin de profiter pleinement de votre application.</string>
-	<string name="home_logout_popup_positve_action">Me reconnecter</string>
-	<string name="home_logout_popup_negative_action">Annuler</string>
+    <!--home logout popup-->
+    <string name="home_logout_popup_title">Votre session a expiré</string>
+    <string name="home_logout_popup_message">Reconnectez-vous afin de profiter pleinement de votre application.</string>
+    <string name="home_logout_popup_positve_action">Me reconnecter</string>
+    <string name="home_logout_popup_negative_action">Annuler</string>
 
 </resources>

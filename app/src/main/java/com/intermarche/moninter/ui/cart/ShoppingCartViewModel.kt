@@ -159,7 +159,9 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
         return null
     }
 
-
+    fun clearJackpot(){
+        onlinePreferences.removeConsentAnimation()
+    }
     fun clearShoppingCart(carType: CART_TYPE) {
         if (carType == ITM) {
             shoppingCart.clearItm()

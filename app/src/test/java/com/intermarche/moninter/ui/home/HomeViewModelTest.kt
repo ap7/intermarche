@@ -385,7 +385,7 @@ class HomeViewModelTest {
                 order = 1,
                 images = listOf(ShopAnimationImage(url = "urlBackground", type = BACKGROUND),
                                 ShopAnimationImage(url = "urlForeground", type = FOREGROUND)),
-                actions = listOf(ShopAnimationAction(type = URL, text = "text du lien", value = "URL CTA")))
+                actions = listOf(ShopAnimationAction(type = URL, text = "text du lien", value = "URL CTA")), id = 13)
         val animations = listOf(shopAnimation)
         given(shopAnimationsRepository.getHomeShopAnimations(eq(store.id), any())).willReturn(Single.just(animations))
 
@@ -430,7 +430,7 @@ class HomeViewModelTest {
                 order = 1,
                 images = listOf(ShopAnimationImage(url = "urlBackground", type = BACKGROUND),
                                 ShopAnimationImage(url = "urlForeground", type = FOREGROUND)),
-                actions = listOf(ShopAnimationAction(type = URL, text = "text du lien", value = "URL CTA")))
+                actions = listOf(ShopAnimationAction(type = URL, text = "text du lien", value = "URL CTA")), id = 2)
         val animations = listOf(shopAnimation)
         given(shopAnimationsRepository.getHomeShopAnimations(eq(store.id), any())).willReturn(Single.just(animations))
 

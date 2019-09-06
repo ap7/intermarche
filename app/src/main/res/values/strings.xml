@@ -1469,6 +1469,7 @@ Etat du produit : <b>%s</b>
 
     <!--Feature flipping titles-->
     <string name="feature_fid_order_date">Fid en date de commande</string>
+    <string name="usual_product_update">modifier produits habituels</string>
     <string name="feature_jackpot">Jackpot</string>
 
 </resources>

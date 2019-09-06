@@ -618,7 +618,7 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
     }
 
 
-    fun transitionName(baseName: String) = "${baseName}_${cellModel.product.ean13}"
+    fun transitionName(baseName: String) = "${baseName}_${cellModel.product.idProduit}"
 
     enum class ScreenStatus {
         USER_CONNECTED_WITHOUT_ECOMMERCE,

@@ -16,13 +16,16 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/signup_select_a_store_message"
+        style="@style/AppTheme.TextAppearance.Title.H5.Regular"
         android:layout_marginTop="@dimen/value_16dp"/>
 
     <Button
         android:id="@+id/goto_store_locator"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/common_continue"
+        android:minWidth="@dimen/min_touch"
+        android:minHeight="@dimen/min_touch"
+        android:text="@string/ok"
         android:layout_gravity="end"
         android:layout_marginTop="@dimen/value_32dp"/>
 </LinearLayout>

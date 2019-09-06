@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddress
+import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
 import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
@@ -86,7 +87,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
 
     var productCount: Int = shoppingCartSummary.itemCount
 
-    var cumbersomeProducts = shoppingCart.getItems().extractCumbersome()
+    var cumbersomeProducts = shoppingCart.getItems(ITM).extractCumbersome()
 
     var cartAmount = shoppingCartSummary.price
 
@@ -132,7 +133,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
         } else {
             shoppingCart.getItems()
                     .filter {
-                        it.product.ean13 in listEan
+                        it.product.idProduit in listEan
                     }
         }
     }
@@ -246,7 +247,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
     } ?: Maybe.empty<UiOrderSummary>()
 
     fun deleteCumbersomeProducts() {
-        if (cumbersomeProducts.isNotEmpty()) shoppingCart.delete(cumbersomeProducts.map { it.product })
+        if (cumbersomeProducts.isNotEmpty()) shoppingCart.delete(cumbersomeProducts)
     }
 
     fun cartFooter(locale: Locale = Locale.getDefault()): UiCartFooter = shoppingCartSummary.toUiShoppingCartSummary(androidResources, locale)
@@ -343,7 +344,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
         return shoppingCart.retryStepOne(items)
                 .map {
                     checkoutMethods = it
-                    shoppingCartSummary = getCartSummary()
+                    shoppingCartSummary = getCartSummary(ITM)
                     reinitValues()
                     validateCart(it, accessMode)
                 }.subscribeOn(ItmSchedulers.io())

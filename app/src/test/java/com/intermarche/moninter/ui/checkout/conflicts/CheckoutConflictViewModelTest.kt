@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.checkout.conflicts
 
 import com.google.common.truth.Truth
+import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
@@ -54,7 +55,7 @@ class CheckoutConflictViewModelTest {
      * *********************************************/
     private fun givenCart(items: List<Item>) {
         given(shoppingCart.getItems()).willReturn(items)
-        given(shoppingCart.observeItems()).willReturn(Observable.just(items))
+        given(shoppingCart.observeItems(ITM)).willReturn(Observable.just(items))
     }
 
 }

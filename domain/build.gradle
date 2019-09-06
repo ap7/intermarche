@@ -37,6 +37,7 @@ dependencies {
 
     implementation "com.jakewharton.rxrelay2:rxrelay:$rxrelay_version"
     implementation "io.reactivex.rxjava2:rxkotlin:$rxjava_version"
+    implementation "com.google.code.gson:gson:$gson_version"
 
     testImplementation "com.google.truth:truth:$truth_version"
     testImplementation "junit:junit:$junit_version"

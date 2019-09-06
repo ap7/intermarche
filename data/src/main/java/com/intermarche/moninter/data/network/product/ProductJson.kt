@@ -3,40 +3,42 @@ package com.intermarche.moninter.data.network.product
 import android.os.Parcelable
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.product.ProductMarketPlace
+import com.intermarche.moninter.domain.product.SimilarOffer
 import kotlinx.android.parcel.Parcelize
 
 @Parcelize
 data class ProductJson(
-        @SerializedName("idProduit") val productId: String?,
-        @SerializedName("produitEan13") val ean13: String,
+        @SerializedName("idProduit") val productId: String,
+        @SerializedName("produitEan13") val ean13: String?,
         @SerializedName("marque") val brand: String?,
         @SerializedName("libelle") val label: String,
-        @SerializedName("conditionnement") val packaging: String,
+        @SerializedName("conditionnement") val packaging: String?,
         @SerializedName("prix") val price: Double,
-        @SerializedName("prixKg") val pricePerUnit: Double,
+        @SerializedName("prixKg") val pricePerUnit: Double?,
         @SerializedName("prixBarre") val strikethroughPrice: Double?,
         @SerializedName("poidsMinimum") val minWeight: Int?,
-        @SerializedName("qteMaxPanier") val maxAmount: Int,
+        @SerializedName("qteMaxPanier") val maxAmount: Int?,
         @SerializedName("capacite") val weightVolume: Int?,
-        @SerializedName("pviIncrement") val pviIncrement: Int,
-        @SerializedName("typeProduit") val type: ProductTypeJson,
-        @SerializedName("unitePrixVente") val unitSalesPriceType: UnitSalesPriceTypeJson,
+        @SerializedName("pviIncrement") val pviIncrement: Int?,
+        @SerializedName("typeProduit") val type: ProductTypeJson?,
+        @SerializedName("unitePrixVente") val unitSalesPriceType: UnitSalesPriceTypeJson?,
         @SerializedName("images") val imageUrls: List<String>?,
-        @SerializedName("stock") val stock: Int,
-        @SerializedName("substituable") val isSubstitutable: Boolean,
+        @SerializedName("stock") val stock: Int?,
+        @SerializedName("substituable") val isSubstitutable: Boolean?,
         @SerializedName("privateData") val privateData: String? = null,
         @SerializedName("avantages") val benefits: List<BenefitJson>?,
         @SerializedName("compatibleConsigne") val isDrive24Compatible: Boolean?,
-        @SerializedName("idRayon") val shelveId: Int,
-        @SerializedName("idFamille") val familyId: Int,
+        @SerializedName("idRayon") val shelveId: Int?,
+        @SerializedName("idFamille") val familyId: Int?,
         @SerializedName("pictogrammes") val pictograms: List<PictogramJson>?,
-        @SerializedName("collectorPartenaire") val isCollectorPartners: Boolean,
+        @SerializedName("collectorPartenaire") val isCollectorPartners: Boolean?,
         @SerializedName("libelleVignette") val collectorLabel: String? = null,
-        @SerializedName("vignetteCollector") val collectorPoint: Int,
+        @SerializedName("vignetteCollector") val collectorPoint: Int?,
         @SerializedName("pictoCollector") val collectorIcon: String? = null,
         @SerializedName("origine") val productOrigin: String? = null,
-        @SerializedName("idUnivers") val universeId: Int,
-        @SerializedName("dispoCataloguePdv") val isAvailableInStore: Boolean,
+        @SerializedName("idUnivers") val universeId: Int?,
+        @SerializedName("dispoCataloguePdv") val isAvailableInStore: Boolean?,
+        @SerializedName("offers") val offers: List<SimilarOffer>? = emptyList(),
         @SerializedName("marketplace") val marketPlace: ProductMarketPlace? = null) : Parcelable {
 
     @Parcelize

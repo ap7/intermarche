@@ -42,7 +42,7 @@ data class UiCart(val price: String,
 data class UiCartItem(val cartItem: Item,
                       val id: String,
                       val description: CharSequence,
-                      val conditioning: String,
+                      val conditioning: String?,
                       val imageUrl: String?,
                       val quantity: String,
                       val productPrice: String,
@@ -52,7 +52,9 @@ data class UiCartItem(val cartItem: Item,
                       val productOrigin: String?,
                       val benefit: UiBenefit?,
                       val importantPicto: ImportantPictoViewModel?,
-                      val isAvailable: Boolean) : MixedDelegate.Item {
+                      val isAvailable: Boolean,
+                      val marketPlaceSeller: String?,
+                      val marketPlaceDelivery: String?) : MixedDelegate.Item {
     override val viewType = R.id.type_shopping_cart_item
 }
 
@@ -84,7 +86,7 @@ data class BenefitItemView(val benefitType: BenefitType = CARD_BENEFIT,
 class UiConflictCartItem(val cartItem: Item,
                          val id: String,
                          val description: CharSequence,
-                         val conditioning: String,
+                         val conditioning: String?,
                          val imageUrl: String?,
                          var quantity: String,
                          val productPrice: String,
@@ -94,7 +96,7 @@ class UiConflictCartItem(val cartItem: Item,
                          val productOrigin: String?,
                          val benefit: UiBenefit?,
                          val importantPicto: ImportantPictoViewModel?,
-                         val productType: ProductType,
+                         val productType: ProductType?,
                          val isAvailable: Boolean, typeConflict: ConflictItemType, isHeaderView: Boolean) : UiConflictCartHeaderItem(typeConflict, isHeaderView) {
     override val viewType = R.id.type_shopping_cart_item
 }
@@ -183,7 +185,7 @@ fun Item.toUiCartItem(locale: Locale,
                       currency: Currency,
                       resources: AndroidResources,
                       isAvailable: Boolean = product.isAvailable) = UiCartItem(cartItem = this,
-                                                                               id = product.ean13,
+                                                                               id = product.idProduit,
                                                                                description = product.decorateLabel,
                                                                                conditioning = product.conditioning,
                                                                                imageUrl = product.imageUrl,
@@ -195,7 +197,9 @@ fun Item.toUiCartItem(locale: Locale,
                                                                                productOrigin = product.productOrigin,
                                                                                benefit = product.benefit?.toUiBenefit(resources, locale, currency),
                                                                                isAvailable = isAvailable, //don't have Stock
-                                                                               importantPicto = product.chooseImportantPictoAsViewModel()
+                                                                               importantPicto = product.chooseImportantPictoAsViewModel(),
+                                                                               marketPlaceSeller = product.marketPlace?.seller?.name,
+                                                                               marketPlaceDelivery =product.marketPlace?.delivery?.label
 )
 
 
@@ -213,7 +217,7 @@ fun Item.toUiConflictCartItem(type: ConflictItemType,
                               currency: Currency,
                               resources: AndroidResources,
                               isAvailable: Boolean = product.isAvailable) = UiConflictCartItem(cartItem = this,
-                                                                                               id = product.ean13,
+                                                                                               id = product.idProduit,
                                                                                                description = product.decorateLabel,
                                                                                                conditioning = product.conditioning,
                                                                                                imageUrl = product.imageUrl,

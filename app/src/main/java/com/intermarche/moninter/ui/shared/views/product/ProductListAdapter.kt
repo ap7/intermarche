@@ -28,13 +28,13 @@ class ProductListAdapter(private val context: Context,
             bind(getItem(position), holder.isExpanded,isProductReplace)
             setOnProductClickListener(object : ProductCellLayout.ProductClickListener {
                 override fun onQuickViewClose(model: ProductCellLayout.Model) {
-                    viewsExpanded.remove(model.product.ean13)
+                    viewsExpanded.remove(model.product.idProduit)
                     notifyItemChanged(holder.adapterPosition)
                     itemClickListener.onQuickViewClose(holder.adapterPosition)
                 }
 
                 override fun onQuickViewOpen(model: ProductCellLayout.Model) {
-                    viewsExpanded.add(model.product.ean13)
+                    viewsExpanded.add(model.product.idProduit)
                     notifyItemChanged(holder.adapterPosition)
                     itemClickListener.onQuickViewOpen(holder.adapterPosition, model.product)
                 }
@@ -64,7 +64,7 @@ class ProductListAdapter(private val context: Context,
     }
 
     override fun getItemViewType(position: Int): Int {
-        return if (viewsExpanded.contains(getItem(position).product.ean13))
+        return if (viewsExpanded.contains(getItem(position).product.idProduit))
             ViewType.EXPANDED.ordinal
         else
             ViewType.COLLAPSED.ordinal
@@ -110,7 +110,7 @@ class ProductListAdapter(private val context: Context,
                            private val newItems: List<ProductCellLayout.Model>) : DiffUtil.Callback() {
 
         override fun areItemsTheSame(oldItemPosition: Int, newItemPosition: Int): Boolean {
-            return oldItems[oldItemPosition].product.ean13 == newItems[newItemPosition].product.ean13
+            return oldItems[oldItemPosition].product.idProduit == newItems[newItemPosition].product.idProduit
         }
 
         override fun getOldListSize() = oldItems.size

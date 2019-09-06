@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.checkout.auth
 
+import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
@@ -10,7 +11,7 @@ import io.reactivex.rxkotlin.Observables
 class CheckoutAuthenticationViewModel(private val shoppingCart: ShoppingCart,
                                       private val storesManager: UserStoresManager) {
 
-    private fun observeShoppingCartSyncChanges(): Observable<Boolean> = shoppingCart.observeItems()
+    private fun observeShoppingCartSyncChanges(): Observable<Boolean> = shoppingCart.observeItems(ITM)
             .distinctUntilChanged()
             .skip(1)// Ignore first event, which represents the initial state
             .map { true }

@@ -13,12 +13,12 @@ import retrofit2.http.Query
 interface ShoppingCartApi {
     @POST("panier/v3/paniers/{storeId}/synchronize")
     fun synchronize(@Path("storeId") storeId: String, @Query("actions") actions: List<String>, @Body shoppingCart: ShoppingCartSynchronizeRequestJson,
-                    @Query("Catalogue") catalogue: List<String> = listOf(MKP.value, PDV.value)): Single<ShoppingCartSynchronizeResponseJson.ShoppingCartJson>
+                    @Query("catalog") catalogue: List<String> = listOf(MKP.value, PDV.value)): Single<ShoppingCartSynchronizeResponseJson.ShoppingCartJson>
 
     @DELETE("panier/v3/consommateurs/{accountId}/panier")
     fun clear(@Path("accountId") accountId: String): Completable
 }
 
-private enum class Catalogue(var value: String) {
-    MKP("MKP"), PDV("PDV")
+enum class Catalogue(val value: String, val typeEvent: String = "", val cart: String = "") {
+    MKP("MKP", cart = "MKP", typeEvent = "QUANTITY_MKP"), PDV("PDV")
 }

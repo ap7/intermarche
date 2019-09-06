@@ -84,6 +84,7 @@ abstract class SignUpTypeProBaseActivity : SignUpFlowActivity(R.layout.signup_ty
     private val optinEmail by unsafeLazy { findViewById<BooleanRadioGroup>(R.id.signup_pro_optin_email) }
     private val optinMail by unsafeLazy { findViewById<BooleanRadioGroup>(R.id.signup_pro_optin_mail) }
     private val optinShareDetails by unsafeLazy { findViewById<BooleanRadioGroup>(R.id.signup_pro_optin_share_details) }
+    private val optinGroupement by unsafeLazy { findViewById<BooleanRadioGroup>(R.id.signup_pro_optin_groupement) }
 
     private val button by bindView<LoadingButton>(R.id.signup_pro_next_button)
 
@@ -141,6 +142,11 @@ abstract class SignUpTypeProBaseActivity : SignUpFlowActivity(R.layout.signup_ty
         optinShareDetails.apply {
             addOnOptionChangeListener { value -> viewModel.form.optinShareDetails = value }
             viewModel.form.optinShareDetails?.let { value = it }
+        }
+
+        optinGroupement.apply {
+            addOnOptionChangeListener { value -> viewModel.form.optinGroupement = value }
+            viewModel.form.optinGroupement?.let { value = it }
         }
 
         countryView.apply {
@@ -251,12 +257,12 @@ abstract class SignUpTypeProBaseActivity : SignUpFlowActivity(R.layout.signup_ty
         autoCompleteAddress?.setAdapter(placesAutoCompleteAdapter)
         autoCompleteAddress?.addTextChangedListener(object : TextWatcher {
 
-            override fun afterTextChanged(currentText : Editable?) {
+            override fun afterTextChanged(currentText: Editable?) {
                 if (currentFocus == autoCompleteAddress) {
                     if (!showAutoComplete) {
                         showAutoComplete = true
                     }
-                    currentText ?.toString()?.trim()?.let {
+                    currentText?.toString()?.trim()?.let {
                         updateAddressFieldInViewModel(it)
                         addressSearchViewModel.newAutoCompleteQuery(it)
                     }

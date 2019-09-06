@@ -1,5 +1,7 @@
 package com.intermarche.moninter.ui.shared.logic
 
+import com.intermarche.moninter.domain.cart.CART_TYPE.ALL
+import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.store.user.StorePresent
@@ -37,7 +39,7 @@ class ToolbarShoppingCartObservableTest {
         // Given
         val store = storeData.domain.store
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = listOf(mock())))))
-        given(shoppingCart.observeItems()).willReturn(Observable.create {
+        given(shoppingCart.observeItems(ALL)).willReturn(Observable.create {
             it.onNext(emptyList())
         })
 
@@ -55,7 +57,7 @@ class ToolbarShoppingCartObservableTest {
         val product = productData.domain.product
         val store = storeData.domain.store
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = listOf(mock())))))
-        given(shoppingCart.observeItems()).willReturn(Observable.create { emitter ->
+        given(shoppingCart.observeItems(ALL)).willReturn(Observable.create { emitter ->
             emitter.onNext(listOf(Item(product, 1, true, true)))
         })
 

@@ -3,8 +3,6 @@ package com.intermarche.moninter.ui.substitution
 import android.content.Context
 import android.view.View
 import androidx.appcompat.widget.AppCompatCheckBox
-import androidx.databinding.Observable
-import androidx.databinding.Observable.OnPropertyChangedCallback
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
@@ -19,6 +17,7 @@ import com.intermarche.moninter.core.decoratePrice
 import com.intermarche.moninter.core.decoratePriceBeforeDiscount
 import com.intermarche.moninter.core.toPricePerUnitLabel
 import com.intermarche.moninter.core.toVolumeLabel
+import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.isSubstituteAll
@@ -74,7 +73,7 @@ class SubstitutionViewModel(
     fun observeShoppingCart() {
         clearContent()
         compositeDisposable.clear()
-        compositeDisposable += Observables.combineLatest(shoppingCart.observeItems(),
+        compositeDisposable += Observables.combineLatest(shoppingCart.observeItems(ITM),
                                                          productCategoryRepository.observeUniverses())
                 .map { (products, universes) ->
                     products to universes
@@ -90,7 +89,7 @@ class SubstitutionViewModel(
         clearContent()
         isSubstituteAll.set(pair.first.isSubstituteAll)
         substitutableItems = pair.first.substitutables
-        substitutableItems.substitutables.forEach { updatedSubstitutions[it.product.ean13] = it.acceptsSubstitution }
+        substitutableItems.substitutables.forEach { updatedSubstitutions[it.product.idProduit] = it.acceptsSubstitution }
 
         productsViewModel.addAll(computeItemList(pair.first.substitutables, pair.second))
     }
@@ -140,11 +139,11 @@ class SubstitutionViewModel(
 
     private fun updateSubstitutionAll(acceptsSubstitution: Boolean) {
         substitutableItems.forEach {
-            if (updatedSubstitutions[it.product.ean13] == null) {
-                updatedSubstitutions.put(it.product.ean13, acceptsSubstitution)
+            if (updatedSubstitutions[it.product.idProduit] == null) {
+                updatedSubstitutions.put(it.product.idProduit, acceptsSubstitution)
 
             } else {
-                updatedSubstitutions[it.product.ean13] = acceptsSubstitution
+                updatedSubstitutions[it.product.idProduit] = acceptsSubstitution
             }
         }
         isSubstituteAllLiveSubject.onNext(acceptsSubstitution)
@@ -152,7 +151,7 @@ class SubstitutionViewModel(
     }
 
     private fun onCartItemClick(item: Item, acceptsSubstitution: Boolean) {
-        updatedSubstitutions[item.product.ean13] = acceptsSubstitution
+        updatedSubstitutions[item.product.idProduit] = acceptsSubstitution
         isSubstituteAll.set(updatedSubstitutions.all { it.value })
     }
 
@@ -253,7 +252,7 @@ class SubstituableProductViewModel(private val cartItem: Item,
     val imageUrl: String? = product.imageUrl
     val volume: String? = product.toVolumeLabel()
     val hasVolume: Boolean? = !product.toVolumeLabel().isNullOrEmpty()
-    val conditioning: CharSequence = product.conditioning
+    val conditioning: CharSequence = product.conditioning ?: ""
     val importantPictoViewModel: ImportantPictoViewModel? = product.chooseImportantPictoAsViewModel()
 
     var isChecked: ObservableBoolean = ObservableBoolean(cartItem.acceptsSubstitution)

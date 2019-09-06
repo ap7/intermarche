@@ -1,18 +1,16 @@
 package com.intermarche.moninter.ui.cart
 
-import android.content.Context
-import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
-import com.intermarche.moninter.core.toImageRes
-import com.intermarche.moninter.core.toLabel
 import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.domain.cart.CART_TYPE
+import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
+import com.intermarche.moninter.domain.cart.CART_TYPE.MKP
 import com.intermarche.moninter.domain.cart.PreOrderStatus
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
-import com.intermarche.moninter.domain.cart.SynchronizedItems.DetailsPaniers
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
@@ -20,17 +18,12 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.isAvailable
-import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
-import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.ui.cart.ShoppingCartType.INTERMARCHE
-import com.intermarche.moninter.ui.cart.ShoppingCartType.PARTENAIRES
-import com.intermarche.moninter.ui.cart.ShoppingCartType.TWO_PANIER
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.NoDeliveryOptionsException
 import com.intermarche.moninter.ui.checkout.MinModeOrderAmountException
@@ -41,7 +34,6 @@ import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.now
 import com.intermarche.moninter.utils.toJavaArrayList
-import com.intermarche.moninter.utils.tuple
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
@@ -58,28 +50,22 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                             private val androidResources: AndroidResources) : BaseShoppingCartViewModel(shoppingCart = shoppingCart, userStoresManager = userStoresManager, deliveryMethodsRepository = deliveryMethodsRepository, locale = locale, userSession = userSession) {
 
 
-    var detailsPaniers: DetailsPaniers? = null
-
     var listener: Listener? = null
 
     fun syncCart(): Completable = shoppingCart.syncForCheckout()
 
-    fun observeShoppingCart(): Observable<FiveUple<UiCart, List<ProductCategory>, Boolean, UiCartBenefits?, ShoppingCartAnimationsViewModel?>> {
+    fun observeShoppingCart(carType: CART_TYPE = ITM): Observable<FiveUple<UiCart, List<ProductCategory>, Boolean, UiCartBenefits?, ShoppingCartAnimationsViewModel?>> {
         return Observables.combineLatest(
-                shoppingCart.observeItems().distinctUntilChanged(),
+                shoppingCart.observeItems(cartType = carType).distinctUntilChanged(),
                 productCategoryRepository.observeUniverses(),
                 observeStoreEcommerceStatus(),
-                shoppingCart.lastValorisation,
-                shoppingCart.detailsPaniers) { items, universes, eCommerceStatus, preOrderStatus, detailsPaniers ->
-            mapToCartUi(items, universes, eCommerceStatus, preOrderStatus, detailsPaniers)
+                shoppingCart.lastValorisation) { items, universes, eCommerceStatus, preOrderStatus ->
+            mapToCartUi(items, universes, eCommerceStatus, preOrderStatus, carType)
         }
     }
 
-    private fun mapToCartUi(items: Collection<Item>, universes: List<ProductCategory>, eCommerceStatus: Boolean, preOrderStatus: Optional<PreOrderStatus>, detailsPanier: Optional<DetailsPaniers?>):
+    fun mapToCartUi(items: Collection<Item>, universes: List<ProductCategory>, eCommerceStatus: Boolean, preOrderStatus: Optional<PreOrderStatus>, carType: CART_TYPE):
             FiveUple<UiCart, List<ProductCategory>, Boolean, UiCartBenefits?, ShoppingCartAnimationsViewModel?> {
-
-        detailsPaniers = detailsPanier.value
-
         uiCartBenefits = getBenefitsFromStatus(preOrderStatus)
 
         val animations = preOrderStatus.value?.animations?.let {
@@ -94,34 +80,20 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
             })
         }
 
-        return tuple(items.toUiCart(locale,
-                                    currency,
-                                    androidResources,
-                                    totalPrice = shoppingCart.totalPrice,
-                                    isUserSignedIn = isUserSignedIn),
-                     universes,
-                     eCommerceStatus,
-                     uiCartBenefits,
-                     animations)
-    }
-
-
-    fun getShopCartType(): ShoppingCartType {
-        detailsPaniers?.let {
-            if (it.markertPlaceCart != null && it.pdvCar != null)
-                return TWO_PANIER
-            else if (it.pdvCar != null)
-                return INTERMARCHE
-            else if (it.markertPlaceCart != null)
-                return PARTENAIRES
-        }
-        return INTERMARCHE
-
+        return FiveUple(items.toUiCart(locale,
+                                       currency,
+                                       androidResources,
+                                       totalPrice = if (carType == ITM) shoppingCart.totalPriceItm else shoppingCart.totalPriceMkp,
+                                       isUserSignedIn = isUserSignedIn),
+                        universes,
+                        eCommerceStatus,
+                        uiCartBenefits,
+                        animations)
     }
 
 
     fun deleteUnavailableItems(): List<Pair<Product, Int>> {
-        val unAvailable = shoppingCart.getItems().filter { !it.product.isAvailable }
+        val unAvailable = shoppingCart.getItems(ITM).filter { !it.product.isAvailable }
         val undoRemove = unAvailable
                 .map {
                     Pair(it.product, it.quantityIncrementCount)
@@ -130,8 +102,8 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
         return undoRemove
     }
 
-    fun deleteListItems(items: List<ShoppingCart.Item>) {
-        shoppingCart.delete(items.map { it.product }, true)
+    private fun deleteListItems(items: List<Item>) {
+        shoppingCart.delete(items)
     }
 
     fun addListOfProductToCart(productsQuantity: List<Pair<Product, Int>>) {
@@ -142,23 +114,23 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
     }
 
     fun shouldShowCheckoutConflictScreen(): Boolean {
-        return shoppingCart.getItems().any { !it.product.isAvailable }
+        return shoppingCart.getItems(ITM).any { !it.product.isAvailable }
     }
 
     fun buildFilledSynchronizedItems(): FilledSynchronizedItems {
-        val checkoutConflicts = CheckoutConflicts(invalidAdvantagesProducts = ArrayList(), noStockProducts = ArrayList(), unavailableProducts = shoppingCart.getItems().filter {
+        val checkoutConflicts = CheckoutConflicts(invalidAdvantagesProducts = ArrayList(), noStockProducts = ArrayList(), unavailableProducts = shoppingCart.getItems(ITM).filter {
             !it.product.isAvailable
         }.map {
-            it.product.ean13
+            it.product.idProduit
         }.toJavaArrayList()
         )
         var amount = 0.0
-        shoppingCart.getItems().filter {
+        shoppingCart.getItems(ITM).filter {
             !it.product.isAvailable
         }.map {
             amount += it.price
         }
-        return FilledSynchronizedItems(lastSynchronizedDateTime = now(), acceptsSubstitution = true, amount = amount, animations = null, invalid = checkoutConflicts, items = shoppingCart.getItems().filter {
+        return FilledSynchronizedItems(lastSynchronizedDateTime = now(), acceptsSubstitution = true, amount = amount, animations = null, invalid = checkoutConflicts, items = shoppingCart.getItems(ITM).filter {
             !it.product.isAvailable
         }.toJavaArrayList(), totalDiscount = null, totalLoyaltyCardBenefit = null)
     }
@@ -171,12 +143,13 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
         return null
     }
 
-    fun deleteFromShoppingCart(product: Product) {
-        shoppingCart.delete(product)
-    }
 
-    fun clearShoppingCart() {
-        shoppingCart.clear()
+    fun clearShoppingCart(carType: CART_TYPE) {
+        if (carType == ITM) {
+            shoppingCart.clearItm()
+        } else {
+            deleteListItems(items = shoppingCart.getItems(MKP).toList())
+        }
     }
 
     fun addOrUpdateComment(product: Product, comment: String) {
@@ -191,16 +164,6 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
     val isUserSignedIn: Boolean
         get() = userSession.isSignedIn()
 
-    fun signOut() = userSession.signOut()
-
-
-    private fun observeStoreEcommerceStatus() = userStoresManager.observeStoreStatus()
-            .map { status ->
-                when (status) {
-                    is StorePresent -> status.store.eCommerceIsAvailable()
-                    else -> false
-                }
-            }
 
     class MinimumOrderAmountNotReachedException(minDeliveryAmount: String) : BusinessException(minDeliveryAmount)
     class NoDeliveryOptionsException : BusinessException()
@@ -213,16 +176,6 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
 
 
     interface Listener : ShoppingCartAnimationsListener
-
-    fun getStoreModeAccessLabel(store: Store, ctx: Context): String {
-        var label: String = ctx.getString(R.string.shopping_cart_partenair_access_mode_label)
-
-        var lstAccessMode = store.eCommerceServices.map { it.accessMode.toLabel(androidResources) }
-                .joinToString(separator = ",", prefix = label)
-
-        return lstAccessMode
-    }
-
 
 }
 
@@ -240,13 +193,13 @@ abstract class BaseShoppingCartViewModel(override val shoppingCart: ShoppingCart
     fun validateCart(deliveryMethods: DeliveryMethods, accessMode: AccessMode? = null): DeliveryMethods {
         val minAmount = deliveryMethods.deliveryMethods.values.minBy { it.minAmount }?.minAmount
                 ?: throw NoDeliveryOptionsException()
-        if (minAmount > shoppingCart.totalPrice) {
+        if (minAmount > shoppingCart.totalPriceItm) {
             throw MinimumOrderAmountNotReachedException(PriceFormatter.format(locale, currency, minAmount))
         }
         if (accessMode != null) {
             if (deliveryMethods.deliveryMethods.containsKey(accessMode)) {
                 deliveryMethods.deliveryMethods[accessMode]?.minAmount?.let {
-                    if (it > shoppingCart.totalPrice) {
+                    if (it > shoppingCart.totalPriceItm) {
                         throw MinModeOrderAmountException(PriceFormatter.format(locale, currency, it))
                     }
                 }
@@ -256,20 +209,24 @@ abstract class BaseShoppingCartViewModel(override val shoppingCart: ShoppingCart
     }
 
     var uiCartBenefits: UiCartBenefits? = null
-    fun getCartSummary(): ShoppingCartSummary {
-        return ShoppingCartSummary(shoppingCart.totalPrice,
+    fun getCartSummary(carType: CART_TYPE): ShoppingCartSummary {
+        return ShoppingCartSummary(if (carType == ITM) shoppingCart.totalPriceItm else shoppingCart.totalPriceMkp,
                                    shoppingCart.countUnique,
                                    uiCartBenefits)
     }
 
 
-    fun getStoreModeAccessDrawable(store: Store): Int {
+    fun observeStoreEcommerceStatus(): Observable<Boolean> = userStoresManager.observeStoreStatus()
+            .map { status ->
+                when (status) {
+                    is StorePresent -> status.store.eCommerceIsAvailable()
+                    else -> false
+                }
+            }
 
-        return store.eCommerceServices.firstOrNull {
-            it.accessMode.value == SHIPPING.value
-        }?.let { return R.drawable.ic_shipping }
-                ?: return store.eCommerceServices[0].accessMode.toImageRes()
-    }
+    fun signOut() = userSession.signOut()
+
+
 }
 
 

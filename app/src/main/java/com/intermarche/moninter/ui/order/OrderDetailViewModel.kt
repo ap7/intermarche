@@ -40,7 +40,7 @@ class OrderDetailViewModel(private val userProfile: UserProfile,
     fun getAvailableProductsNumber(order: OrderPlaced): Observable<Int> {
         val availableItemsCount = order.items.filter {
             it.product?.let { product ->
-                product.isAvailable && product.isAvailableInStore
+                product.isAvailable && (product.isAvailableInStore ?: false)
             } ?: false
         }.count()
 
@@ -52,7 +52,7 @@ class OrderDetailViewModel(private val userProfile: UserProfile,
     fun getAvailableProductsTotalPrice(order: OrderPlaced): Observable<Double> {
         val totalAvailableProductsPrice = order.items.filter {
             it.product?.let { product ->
-                product.isAvailable && product.isAvailableInStore
+                product.isAvailable && (product.isAvailableInStore?:false)
             } ?: false
         }.map {
             it.product!!.computePrice(it.quantityIncrementCount)

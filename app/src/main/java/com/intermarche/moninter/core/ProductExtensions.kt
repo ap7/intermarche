@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.utils.CapacityFormatter
 import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.utils.android.setSpan
 import com.intermarche.moninter.utils.android.toSpannable
 import com.intermarche.moninter.utils.android.withColor
 import com.intermarche.moninter.utils.android.withStrikethrough
@@ -24,7 +25,7 @@ import com.intermarche.moninter.core.currency as defaultCurrency
 
 private const val NBR_PICTO_SHOWN = 3
 val Product.measureUnit: String?
-    get() = type.toMeasureUnit()
+    get() = type?.toMeasureUnit()
 
 fun Product.ProductType.toMeasureUnit(): String? = when (this) {
     Product.ProductType.PU -> null
@@ -54,6 +55,18 @@ fun decoratePrice(price: Double, locale: Locale, currency: Currency = defaultCur
             setSpan(RelativeSizeSpan(1.55f), 0, if (floatIndex != -1) floatIndex else 0, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
             product?.benefit?.let { withColor(resources.getColor(R.color.intermarche_red)) }
         }
+    }
+}
+
+fun decorateDiscountTwoShoppingCart(price: Double, locale: Locale, currency: Currency = defaultCurrency, resources: AndroidResources): Spannable {
+    return PriceFormatter.format(locale, currency, price).let {
+        val floatIndex = it.indexOf(DecimalFormatSymbols(locale).decimalSeparator)
+        SpannableStringBuilder(it).apply {
+            setSpan(StyleSpan(Typeface.BOLD), 0, it.length, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
+            append(" ")
+            append(resources.getString(R.string.benifets_two_cart))
+        }
+
     }
 }
 

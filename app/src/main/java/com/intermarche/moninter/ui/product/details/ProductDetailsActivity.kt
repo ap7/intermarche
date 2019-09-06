@@ -172,8 +172,7 @@ class ProductDetailsActivity : BaseActivity(
 
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (item.itemId == android.R.id.home)
-        {
+        if (item.itemId == android.R.id.home) {
             if (isTaskRoot) {
                 goTo(HomeActivity.createIntent(this))
                 finish()
@@ -195,8 +194,8 @@ class ProductDetailsActivity : BaseActivity(
         goTo(SearchActivity.createIntent(this, query = if (::product.isInitialized) product.label else ""))
     }
 
-    override fun onOpenQuantityPicker(product: Product, quantityIncrementCount: Int) {
-        QuantityPickerDialog.show(this, product, quantityIncrementCount)
+    override fun onOpenQuantityPicker(product: Product, quantityIncrementCount: Int, offerId: String?) {
+        QuantityPickerDialog.show(this, product, quantityIncrementCount, offerId = offerId)
     }
 
     override fun onEcoTaxClick() {
@@ -208,25 +207,17 @@ class ProductDetailsActivity : BaseActivity(
     }
 
     override fun onShowStatePopup() {
-        val stringBuilder = StringBuilder("")
-        product.marketPlace?.state?.states?.forEach { state ->
-            stringBuilder.append("<b>${state.title ?: ""}</b><br/>")
-            state.description?.forEach {
-                stringBuilder.append("<b>${it.subtitle}: </b>${it.text}<br/>")
-            }
-            stringBuilder.append("<br/><br/>")
-        }
+
         val alertDialogBuilder = AlertDialog.Builder(this)
         val inflater = this.layoutInflater
         val dialogView = inflater.inflate(R.layout.state_marketplace_dialog, null, false)
         alertDialogBuilder.setView(dialogView)
-        dialogView.message.text = stringBuilder.toString().toHtmlSpanned()
-
-        alertDialogBuilder.setCancelable(true)
-        val alertDialogState = alertDialogBuilder.show()
-        dialogView.close.setOnClickListener {
-            alertDialogState.dismiss()
+        alertDialogBuilder.setNegativeButton(getString(R.string.close_dialog)) { dialog, which ->
+            dialog.dismiss()
         }
+        dialogView.message.text = getString(R.string.marketplace_state_guide).toHtmlSpanned()
+        alertDialogBuilder.setCancelable(true)
+        alertDialogBuilder.show()
     }
 
     override fun onSimilarOfferUpdated() {
@@ -236,8 +227,8 @@ class ProductDetailsActivity : BaseActivity(
     /* ****************************************
      * Quantity picker callbacks
      * ****************************************/
-    override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
-        viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
+    override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
+        viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = viewModel.currentOfferId)
         tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
     }
 }

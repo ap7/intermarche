@@ -1,7 +1,11 @@
 package com.intermarche.moninter.ui.product
 
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.product.Delivery
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.ProductMarketPlace
+import com.intermarche.moninter.domain.product.Ratings
+import com.intermarche.moninter.domain.product.Vendeur
 import com.intermarche.moninter.domain.product.details.NutritionFacts
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.details.ProductInfo
@@ -16,7 +20,7 @@ class Data {
 
     class Domain {
 
-        val product = Product(ean13 = "3571492480009",
+        val product = Product(idProduit = "3571492480009",
                               brand = "labeyrie",
                               label = "Saumon fumé BIO",
                               conditioning = "La barquette de 4 tranches ",
@@ -40,6 +44,14 @@ class Data {
                               shelveId = 35,
                               isAvailableInStore = true,
                               collector = null)
+        val offerId = "091313"
+        val marketPlace = ProductMarketPlace(
+                delivery = null,
+                offerId =offerId,
+                offers = emptyList(),
+                seller = Vendeur("Test", Ratings(3.5F,12)),
+                state = "Neuf"
+        )
 
         val productDetails = ProductDetails(
                 ProductInfo(
@@ -73,12 +85,12 @@ class Data {
                 productBrandImage = "brandImageUrl"
         )
 
-        val itemsWithCumbersome = listOf(ShoppingCart.Item(product = product.copy(ean13 = "1", isCumbersome = false), quantityIncrementCount = 3, acceptsSubstitution = product.isSubstitutable, isSynced = true),
-                                         ShoppingCart.Item(product = product.copy(ean13 = "2", isCumbersome = true), quantityIncrementCount = 2, acceptsSubstitution = product.isSubstitutable, isSynced = true),
-                                         ShoppingCart.Item(product = product.copy(ean13 = "3", isCumbersome = false), quantityIncrementCount = 4, acceptsSubstitution = product.isSubstitutable, isSynced = true))
-        val itemsWithoutCumbersome = listOf(ShoppingCart.Item(product = product.copy(ean13 = "1", isCumbersome = false), quantityIncrementCount = 3, acceptsSubstitution = product.isSubstitutable, isSynced = true),
-                                            ShoppingCart.Item(product = product.copy(ean13 = "2", isCumbersome = false), quantityIncrementCount = 2, acceptsSubstitution = product.isSubstitutable, isSynced = true),
-                                            ShoppingCart.Item(product = product.copy(ean13 = "3", isCumbersome = false), quantityIncrementCount = 4, acceptsSubstitution = product.isSubstitutable, isSynced = true))
+        val itemsWithCumbersome = listOf(ShoppingCart.Item(product = product.copy(idProduit = "1", isCumbersome = false), quantityIncrementCount = 3, acceptsSubstitution = product.isSubstitutable, isSynced = true),
+                                         ShoppingCart.Item(product = product.copy(idProduit = "2", isCumbersome = true), quantityIncrementCount = 2, acceptsSubstitution = product.isSubstitutable, isSynced = true),
+                                         ShoppingCart.Item(product = product.copy(idProduit = "3", isCumbersome = false), quantityIncrementCount = 4, acceptsSubstitution = product.isSubstitutable, isSynced = true))
+        val itemsWithoutCumbersome = listOf(ShoppingCart.Item(product = product.copy(idProduit = "1", isCumbersome = false), quantityIncrementCount = 3, acceptsSubstitution = product.isSubstitutable, isSynced = true),
+                                            ShoppingCart.Item(product = product.copy(idProduit = "2", isCumbersome = false), quantityIncrementCount = 2, acceptsSubstitution = product.isSubstitutable, isSynced = true),
+                                            ShoppingCart.Item(product = product.copy(idProduit = "3", isCumbersome = false), quantityIncrementCount = 4, acceptsSubstitution = product.isSubstitutable, isSynced = true))
     }
 
 }

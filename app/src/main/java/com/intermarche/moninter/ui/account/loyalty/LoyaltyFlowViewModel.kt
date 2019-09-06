@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.account.loyalty
 
-import com.google.android.gms.vision.barcode.Barcode
 import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
@@ -10,15 +9,11 @@ import com.intermarche.moninter.domain.loyalty.Quadruplet
 import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.UserStoresManager
-import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.CREATION
 import com.intermarche.moninter.ui.account.signup.FullFormModel
 import io.reactivex.Completable
-import io.reactivex.Observable
-import io.reactivex.Scheduler
 import io.reactivex.Single
-import io.reactivex.subjects.PublishSubject
 
 class LoyaltyFlowViewModel(private val accountService: AccountService,
                            private val verifyLoyaltyCardUseCase: VerifyLoyaltyCardUseCase,
@@ -55,6 +50,7 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
                 phone = account.cellPhone ?: account.phone
                 optinEmail = account.optins?.email
                 optinShareDetails = account.optins?.shareDetails
+                optinGroupement = account.optins?.groupement
                 optinSms = account.optins?.sms
                 optinMail = account.optins?.mail
             }
@@ -103,6 +99,7 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
                 sms = form.optinSms ?: false orAccountValue userAccount?.optins?.sms
                 email = form.optinEmail ?: false orAccountValue userAccount?.optins?.email
                 shareDetails = form.optinShareDetails ?: false orAccountValue userAccount?.optins?.shareDetails
+                groupement = form.optinGroupement ?: false orAccountValue userAccount?.optins?.groupement
             }
         }
         return accountService.updateAccount(userProfile.getAuthProfile()?.accountId!!, account)

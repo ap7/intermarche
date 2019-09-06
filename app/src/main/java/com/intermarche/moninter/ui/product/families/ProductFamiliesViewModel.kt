@@ -23,5 +23,6 @@ class ProductFamiliesViewModel(private val repository: ProductCategoryRepository
 
     fun observeSearchAvailability() = observeSearchAvailability(storesManager)
 
-    fun getShoppingCartItem(ean13: String): ShoppingCart.Item? = shoppingCart[ean13]
+    fun getShoppingCartItem(ean13: String, offerId: String?): ShoppingCart.Item? =if(offerId==null) shoppingCart[ean13] else shoppingCart[ean13,offerId]
+
 }

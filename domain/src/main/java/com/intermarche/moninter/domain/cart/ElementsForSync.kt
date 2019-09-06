@@ -1,5 +1,7 @@
 package com.intermarche.moninter.domain.cart
 
+import com.intermarche.moninter.domain.cart.SynchronizedItems.DetailsPaniers
+import com.intermarche.moninter.domain.product.SimilarOffer
 import org.threeten.bp.ZonedDateTime
 
 data class ElementsForSync(
@@ -9,11 +11,13 @@ data class ElementsForSync(
 
 data class CartSnapshot(val lastSyncDate: ZonedDateTime,
                         val syncedItems: List<SnapshotItem>,
-                        val price: Double)
+                        val price: Double,
+                        val detailsPaniers: DetailsPaniers?)
 
 data class SnapshotItem(val productId: String,
                         val privateData: String,
                         val acceptSubstitution: Boolean,
                         val quantity: Int,
                         val price: Double,
-                        val comment:String)
+                        val offers : List<SimilarOffer>?= emptyList(),
+                        val comment: String)

@@ -80,6 +80,10 @@
         <item name="titleTextAppearance">@style/AppTheme.TextAppearance.Title.H3</item>
     </style>
 
+    <style name="AppTheme.Modal.ShoppingCart" parent="AppTheme">
+        <item name="titleTextAppearance">@style/AppTheme.TextAppearance.Title.H3</item>
+    </style>
+
     <style name="AppTheme.Toolbar" parent="Widget.AppCompat.Toolbar">
         <item name="android:minHeight">?attr/actionBarSize</item>
         <item name="android:elevation">4dp</item>
@@ -142,7 +146,7 @@
     </style>
 
     <!-- Checkout -->
-    <style name="AppTheme.Checkout">
+    <style name="AppTheme.ColorAccent">
         <item name="android:actionMenuTextColor">@color/accent</item>
     </style>
 

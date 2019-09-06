@@ -123,7 +123,10 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
                                Timber.e(it)
                                CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.viewModel.productList()")
                            })
-        viewModel.setCategory(replacedProduct.familyId)
+        replacedProduct.familyId?.let {
+            viewModel.setCategory(it)
+
+        }
     }
 
     override fun onPause() {
@@ -139,12 +142,12 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
     /* ***************** */
 
     override fun onShoppingCartClick(model: ProductCellLayout.Model) {
-        QuantityPickerDialog.show(this, model.product, model.quantity, true)
+        QuantityPickerDialog.show(this, model.product, model.quantity, true,offerId = null)
         tagManager.sendAdjustAddToCartEvent()
     }
 
     override fun onShoppingCartQuantityClick(model: ProductCellLayout.Model) {
-        QuantityPickerDialog.show(this, model.product, model.quantity, true)
+        QuantityPickerDialog.show(this, model.product, model.quantity, true,offerId = null)
         tagManager.sendUsedQuantityPicker()
     }
 
@@ -153,7 +156,7 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
     /* *********************************************
          * Quantity picker callbacks
          * *********************************************/
-    override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
+    override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
         viewModel.replaceProduct(newProduct = product, oldProduct = replacedProduct, newQuantity = newQuantity) {
             setResult(Activity.RESULT_OK, intent.apply {
                 putExtra(ARG_NEW_PRODUCT, product)

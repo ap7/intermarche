@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:bind="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable name="model" type="com.intermarche.moninter.ui.cart.v2.TwoShoppingCartViewModel"/>
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/root"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/background_grey_darker"
+        android:visibility="visible"
+        tools:context=".ui.cart.view.ShoppingCartActivity">
+
+        <!-- TOOLBAR -->
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:transitionName="@string/shared_elt_toolbar"
+            app:layout_constraintTop_toTopOf="parent"/>
+
+
+        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+            android:id="@+id/swipe_refresh_cart"
+            visible="@{!model.firstStart}"
+            android:enabled="@{!model.isNotECommerce}"
+            whenNotVisible='@{"gone"}'
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior"
+            app:layout_constraintBottom_toTopOf="@+id/shopping_cart_footer"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/toolbar"
+            app:onRefreshListener="@{() -> model.onRefresh()}"
+            app:refreshing="@{model.isLoading}">
+
+
+            <androidx.core.widget.NestedScrollView
+                android:id="@+id/twoShopCartContainer"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:paddingBottom="@dimen/value_16dp">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <include
+                        layout="@layout/binded_shooping_cart_empty"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        bind:isVisible="@{model.isEmptyCarts}"
+                        />
+
+                    <!-- NO E-COMMERCE VIEW -->
+                    <include layout="@layout/binded_shopping_cart_no_ecommerce"
+                             android:layout_width="match_parent"
+                             android:layout_height="wrap_content"
+                             bind:isVisible="@{model.isNotECommerce}"/>
+
+
+                    <TextView
+                        android:id="@+id/labelChooseShoopingCart"
+                        style="@style/labelChooseShoopingCart"
+                        visible="@{model.visibilityItmCart}"
+                        whenNotVisible='@{"gone"}'
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/value_24dp"
+                        android:text="@string/label_choose_shooping_cart"/>
+
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/intermarcheCard"
+                        style="@style/AppTheme.CardView"
+                        visible="@{model.visibilityItmCart}"
+                        whenNotVisible='@{"gone"}'
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/labelChooseShoopingCart"
+                        android:layout_marginEnd="@dimen/value_16dp"
+                        android:layout_marginStart="@dimen/value_16dp"
+                        android:layout_marginTop="@dimen/value_24dp"
+                        app:cardElevation="@dimen/value_2dp"
+                        app:cardUseCompatPadding="true"
+                        tools:visibility="visible">
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:onClick="@{()->model.onInterMarcheCartClick()}">
+
+                            <TextView
+                                android:id="@+id/txt_type_panier"
+                                style="@style/labelTypePanier"
+                                android:text="@string/shopping_cart_intermarche_title"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"/>
+
+                            <ImageView
+                                android:id="@+id/iconNumbersProductItm"
+                                android:layout_width="@dimen/value_16dp"
+                                android:layout_height="@dimen/value_16dp"
+                                android:layout_marginTop="@dimen/value_20"
+                                android:contentDescription="@string/shopping_cart_number_product"
+                                app:layout_constraintStart_toStartOf="@+id/txt_type_panier"
+                                app:layout_constraintTop_toBottomOf="@+id/txt_type_panier"
+                                app:srcCompat="@drawable/ic_nbr_products"/>
+
+                            <TextView
+                                android:id="@+id/txt_number_products"
+                                style="@style/labelNumberProducts"
+                                android:text="@{model.numberProductIntermarche}"
+                                app:layout_constraintBottom_toBottomOf="@+id/iconNumbersProductItm"
+                                app:layout_constraintStart_toEndOf="@+id/iconNumbersProductItm"
+                                app:layout_constraintTop_toTopOf="@+id/iconNumbersProductItm"/>
+
+                            <ImageView
+                                android:id="@+id/iconAccessMode"
+                                drawableRes="@{model.ECommerceServiceImageRes}"
+                                visible="@{!model.ECommerceServiceLabel.isEmpty()}"
+                                android:layout_width="@dimen/value_16dp"
+                                android:layout_height="@dimen/value_16dp"
+                                android:layout_marginTop="@dimen/value_12dp"
+                                android:contentDescription="@string/store_detail_access_mode_title"
+                                app:layout_constraintStart_toStartOf="@+id/txt_type_panier"
+                                app:layout_constraintTop_toBottomOf="@+id/iconNumbersProductItm"/>
+
+                            <TextView
+                                android:id="@+id/txt_access_mode"
+                                style="@style/labelShoppingCartAccessMode"
+                                visible="@{!model.ECommerceServiceLabel.isEmpty()}"
+                                android:text="@{model.ECommerceServiceLabel}"
+                                app:layout_constraintStart_toEndOf="@+id/iconAccessMode"
+                                app:layout_constraintTop_toTopOf="@+id/iconAccessMode"
+                                tools:text="retrait en magasin ou en ligne"/>
+
+
+                            <RelativeLayout
+                                android:id="@+id/priceContainer"
+                                android:layout_width="match_parent"
+                                android:layout_height="@dimen/value_62"
+                                android:layout_marginBottom="@dimen/value_16dp"
+                                android:layout_marginEnd="@dimen/value_12dp"
+                                android:layout_marginStart="@dimen/value_12dp"
+                                android:layout_marginTop="@dimen/value_16dp"
+                                android:background="@drawable/cart_button_shape"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintTop_toBottomOf="@+id/txt_access_mode">
+
+                                <TextView
+                                    android:id="@+id/txt_valorisation_value"
+                                    style="@style/labelShoppingCartValorisation"
+                                    android:text="@{model.discountInterMarche}"
+                                    tools:text="280,99€ d’économies"/>
+
+
+                                <TextView
+                                    android:id="@+id/txt_price_Itm"
+                                    style="@style/labelShoppingCartPrice"
+                                    android:text="@{model.priceCartInterMarche}"
+                                    tools:text="280,99€"/>
+
+                            </RelativeLayout>
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/MarketPlaceCard"
+                        style="@style/AppTheme.CardView"
+                        visible="@{model.visibilityMarketPlaceCartPlace}"
+                        whenNotVisible='@{"gone"}'
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/intermarcheCard"
+                        android:layout_marginBottom="@dimen/value_16dp"
+                        android:layout_marginEnd="@dimen/value_16dp"
+                        android:layout_marginStart="@dimen/value_16dp"
+                        android:layout_marginTop="@dimen/value_24dp"
+                        app:cardElevation="@dimen/value_2dp"
+                        app:cardUseCompatPadding="true"
+                        tools:visibility="visible">
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:layout_width="match_parent"
+                            android:onClick="@{()->model.onMarketPlaceCartClick()}"
+                            android:layout_height="match_parent">
+
+                            <TextView
+                                android:id="@+id/title_market_place"
+                                style="@style/labelTypePanier"
+                                android:text="@string/shopping_cart_partenair_title"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"/>
+
+                            <ImageView
+                                android:id="@+id/iconNumbersProduct_Mkp"
+                                android:layout_width="@dimen/value_16dp"
+                                android:layout_height="@dimen/value_16dp"
+                                android:layout_marginTop="@dimen/value_20"
+                                android:contentDescription="@string/shopping_cart_number_product"
+
+                                app:layout_constraintStart_toStartOf="@id/title_market_place"
+                                app:layout_constraintTop_toBottomOf="@id/title_market_place"
+                                app:srcCompat="@drawable/ic_nbr_products"/>
+
+                            <TextView
+                                android:id="@+id/txt_number_products_mkp"
+                                style="@style/labelNumberProducts"
+                                android:text="@{model.numberProductMarketPlace}"
+                                app:layout_constraintBottom_toBottomOf="@id/iconNumbersProduct_Mkp"
+                                app:layout_constraintStart_toEndOf="@id/iconNumbersProduct_Mkp"
+                                app:layout_constraintTop_toTopOf="@id/iconNumbersProduct_Mkp"/>
+
+                            <ImageView
+                                android:id="@+id/iconAccessMode_mkp"
+                                android:layout_width="@dimen/value_16dp"
+                                android:layout_height="@dimen/value_16dp"
+                                android:layout_marginTop="@dimen/value_12dp"
+                                android:contentDescription="@string/store_detail_access_mode_title"
+                                android:visibility="gone"
+                                app:layout_constraintStart_toStartOf="@+id/title_market_place"
+                                app:layout_constraintTop_toBottomOf="@+id/txt_number_products_mkp"/>
+
+                            <TextView
+                                android:id="@+id/txt_access_mode_mkp"
+                                style="@style/labelShoppingCartAccessMode"
+                                android:layout_width="183dp"
+                                android:layout_height="23dp"
+                                android:visibility="gone"
+                                app:layout_constraintStart_toEndOf="@+id/iconAccessMode_mkp"
+                                app:layout_constraintTop_toTopOf="@+id/iconAccessMode_mkp"
+                                tools:text="retrait en magasin ou en ligne"/>
+
+
+                            <RelativeLayout
+                                android:id="@+id/priceContainer_mkp"
+                                android:layout_width="match_parent"
+                                android:layout_height="@dimen/value_62"
+                                android:layout_marginBottom="@dimen/value_16dp"
+                                android:layout_marginEnd="@dimen/value_12dp"
+                                android:layout_marginStart="@dimen/value_12dp"
+                                android:layout_marginTop="@dimen/value_16dp"
+                                android:background="@drawable/cart_button_shape"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintTop_toBottomOf="@+id/txt_access_mode_mkp">
+
+                                <TextView
+                                    android:id="@+id/txt_valorisation_value_mkp"
+                                    style="@style/labelShoppingCartValorisation"
+                                    tools:text="280,99€ d’économies"/>
+
+
+                                <TextView
+                                    android:id="@+id/txt_price_mkp"
+                                    style="@style/labelShoppingCartPrice"
+                                    android:text="@{model.priceCartMarketPlace}"
+                                    tools:text="280,99€"/>
+
+                            </RelativeLayout>
+
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+                    </androidx.cardview.widget.CardView>
+
+                </RelativeLayout>
+
+            </androidx.core.widget.NestedScrollView>
+
+
+        </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+        <FrameLayout visible="@{model.firstStart}"
+                     whenNotVisible='@{"gone"}'
+                     android:layout_width="0dp"
+                     android:layout_height="0dp"
+                     android:background="@color/white"
+                     app:layout_constraintBottom_toBottomOf="parent"
+                     app:layout_constraintEnd_toEndOf="parent"
+                     app:layout_constraintStart_toStartOf="parent"
+                     app:layout_constraintTop_toBottomOf="@id/toolbar">
+
+            <com.airbnb.lottie.LottieAnimationView
+                android:id="@+id/splash_image"
+                android:layout_width="@dimen/value_240dp"
+                android:layout_height="@dimen/value_240dp"
+                android:layout_gravity="center"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_bias="0.35"
+                app:lottie_autoPlay="true"
+                app:lottie_loop="true"
+                app:lottie_rawRes="@raw/animated_splash"/>
+        </FrameLayout>
+        <!-- EMPTY VIEW -->
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
+

@@ -63,7 +63,7 @@ object Data {
             phone = "0100000000",
             cellPhone = "0600000000",
             address = BillingAddress("Address", "zipcode", "city", country, null, null, null),
-            optins = Account.Optins(true, true, true, true),
+            optins = Account.Optins(email = true, sms = true, mail = true, groupement = true, shareDetails = true),
             corporation = Account.Corporation("companyName", "siren"),
             storeId = "storeId",
             isLoyaltyPending = false,

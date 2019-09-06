@@ -66,6 +66,7 @@ class Data {
                 ),
                 isAvailableInStore = true,
                 isCollectorPartners = false,
+                offers = null,
                 collectorPoint = 0)
 
 
@@ -122,11 +123,11 @@ class Data {
         val pictogram = Product.Pictogram(11377, 26, "Capacité", "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png", 1, "")
 
         private val expirationDate = ZonedDateTime.of(LocalDateTime.of(2020, 1, 1, 23, 59, 59, 0), ZONE_ID_PARIS)
-        val product = Product(ean13 = "1111000000008",
+        val product = Product(idProduit = "1111000000008",
                               brand = "Paquito",
                               label = "Lv hétérogène peu de coupon - 1111000000008 - Paquito",
                               conditioning = "Le lot",
-                              volume = 1,
+                              volume = 0,
                               initialPrice = 7.4100,
                               pricePerUnit = 6.3100,
                               firstQuantityIncrement = 1,
@@ -142,6 +143,8 @@ class Data {
                               shelveId = 15,
                               familyId = 18,
                               universeId = 159,
+                              marketPlace = null,
+                              offers = emptyList(),
                               pictograms = listOf(qualityPictogram, pictogram),
                               isAvailableInStore = true,
                               collector = null)

@@ -5,6 +5,6 @@ import io.reactivex.Single
 
 interface ProductDetailsRepository {
 
-    fun getProductDetails(storeId: String, productId: String): Single<Optional<ProductDetails>>
+    fun getProductDetails(storeId: String, productId: String, isMarketPlace: Boolean = false): Single<Optional<ProductDetails>>
 
 }

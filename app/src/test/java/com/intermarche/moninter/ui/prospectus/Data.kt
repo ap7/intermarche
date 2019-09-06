@@ -21,7 +21,7 @@ class Data {
 
         val prospectusProducts = ProspectusProducts(
                 products = listOf(
-                        ProspectusProduct(1, "ean13", "label", "brand", null, 10.0, 2, "Universe", "Description", "origin", "conditioning", "thumbnailUrl", "zoomImageUrl", "mentions", ProspectusBenefit(null, ZonedDateTime.now().plusYears(1)))
+                        ProspectusProduct(1, "idProduit", "label", "brand", null, 10.0, 2, "Universe", "Description", "origin", "conditioning", "thumbnailUrl", "zoomImageUrl", "mentions", ProspectusBenefit(null, ZonedDateTime.now().plusYears(1)))
                 ),
                 filters = ProspectusFilters(
                         brands = listOf("brand"),

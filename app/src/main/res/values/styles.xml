@@ -40,7 +40,7 @@
     <style name="AppTheme.TextAppearence.ProductCell.Description" parent="AppTheme">
         <item name="android:textColor">@color/text_black</item>
         <item name="android:fontFamily">@font/opensans_regular</item>
-        <item name="android:textSize">13sp</item>
+        <item name="android:textSize">14sp</item>
         <item name="android:ellipsize">end</item>
         <item name="android:maxLines">2</item>
         <item name="android:lineSpacingMultiplier">0.8</item>

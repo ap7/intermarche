@@ -35,6 +35,8 @@ import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isDou
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
+import com.intermarche.moninter.ui.account.management.SignOutViewModel
+import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.Listener
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
@@ -58,14 +60,7 @@ import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.substitution.SubstitutionActivity
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
-import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.displaySnackbar
-import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.rootView
-import com.intermarche.moninter.utils.toast
-import com.intermarche.moninter.utils.unsafeLazy
+import com.intermarche.moninter.utils.*
 import io.reactivex.CompletableObserver
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
@@ -103,6 +98,8 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     @Inject lateinit var tagManager: TagManager
     @Inject lateinit var urlEnvConfig: UrlEnvConfig
 
+    @Inject lateinit var signOutViewModelFactory: SignOutViewModelFactory
+    lateinit var signOutViewModel: SignOutViewModel
 
     private lateinit var androidResources: AndroidResources
     private lateinit var menu: Menu
@@ -143,8 +140,11 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        viewModel.setShouldLoggoutBehaviorSubscriber()
-        initToolbar()
+        signOutViewModel = getViewModel { signOutViewModelFactory.supply() }
+        signOutViewModel.setShouldLoggoutBehaviorSubscriber() {
+            showLogoutTab()
+        }
+         initToolbar()
         displayUpAsBack(true)
         intent?.getBooleanExtra(CAME_FROM_DOUBLE_CART, false)?.let {
             cameFromDoubleCart = it
@@ -276,7 +276,9 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                     Timber.e(it)
                     if (it is NeedReLoggingException) {
                         Timber.d("Token initialize failed, user will be logged out")
-                        tokenRefreshFailedLogOutUser()
+                        signOutViewModel.signOut {
+                            showLogoutTab()
+                        }
                     } else {
                         displaySnackbar(it.toCommonErrorStringRes())
                     }
@@ -416,7 +418,9 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
                 override fun onError(e: Throwable) {
                     if (e is NeedReLoggingException) {
-                        tokenRefreshFailedLogOutUser()
+                        signOutViewModel.signOut {
+                            showLogoutTab()
+                        }
                     }
                     footer_button?.setLoading(false)
                     Timber.e(e.toString())
@@ -479,30 +483,30 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         if (cartType == MKP) {
             openCustomTab(uri = Uri.parse(urlEnvConfig.mkpStep1Cart))
         } else {
-            val observable = if (isRetry) {
-                viewModel.shoppingCart.retryStepOne()
-            } else {
-                viewModel.observeDeliverySlots()
-                        .subscribeOn(ItmSchedulers.io())
-                        .observeOn(ItmSchedulers.mainThread())
-            }
-            disposables += observable
+        val observable = if (isRetry) {
+            viewModel.shoppingCart.retryStepOne()
+        } else {
+            viewModel.observeDeliverySlots()
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
-                    .flatMap {
-                        if (viewModel.shouldShowCheckoutConflictScreen()) {
-                            return@flatMap Single.error<DeliveryMethods>(CheckoutConflictFoundException(viewModel.buildFilledSynchronizedItems(), null, Throwable()))
-                        } else {
-                            return@flatMap Single.just(it)
-                        }
+        }
+        disposables += observable
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .flatMap {
+                    if (viewModel.shouldShowCheckoutConflictScreen()) {
+                        return@flatMap Single.error<DeliveryMethods>(CheckoutConflictFoundException(viewModel.buildFilledSynchronizedItems(), null, Throwable()))
+                    } else {
+                        return@flatMap Single.just(it)
                     }
-                    .doOnSubscribe { view.startLoading() }
-                    .doFinally { view.stopLoading() }
-                    .subscribe(
-                            {
-                                goTo(DeliveryMethodsActivity.createIntent(source = this,
-                                                                          deliveryMethods = it,
-                                                                          cartSummary = viewModel.getCartSummary(ITM)), CHECKOUT_REQUEST_CODE)
+                }
+                .doOnSubscribe { view.startLoading() }
+                .doFinally { view.stopLoading() }
+                .subscribe(
+                        {
+                            goTo(DeliveryMethodsActivity.createIntent(source = this,
+                                    deliveryMethods = it,
+                                    cartSummary = viewModel.getCartSummary(ITM)), CHECKOUT_REQUEST_CODE)
                             },
                             { throwable ->
                                 retryStepOne = false
@@ -538,7 +542,9 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     private fun handleError(throwable: Throwable) {
         if (throwable is NeedReLoggingException) {
             Timber.d("Token initialize failed, user will be logged out")
-            tokenRefreshFailedLogOutUser()
+            signOutViewModel.signOut {
+                showLogoutTab()
+            }
             return
         }
         when (throwable) {

@@ -70,11 +70,13 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
 
             if (userSession.isSignedIn()) {
                 val snapshotPrice = shoppingCartRepository.snapshot
-                val lastCountNetwork = snapshotPrice?.detailsPaniers?.markertPlaceCart?.nombreArticles ?: 0
+                val lastCountNetwork = snapshotPrice?.detailsPaniers?.markertPlaceCart?.nombreArticles
+                        ?: 0
                 if (lastCountNetwork != localCount) {
                     return localPrice
                 }
-                return snapshotPrice?.detailsPaniers?.markertPlaceCart?.montantTotalPanier ?: localPrice
+                return snapshotPrice?.detailsPaniers?.markertPlaceCart?.montantTotalPanier
+                        ?: localPrice
             }
 
             val allItems = filterItems(includeNoStock = false, cartType = MKP)
@@ -82,7 +84,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
         }
 
 
-    val shouldLoggoutBehaviorSubject: BehaviorSubject<Boolean> = BehaviorSubject.createDefault(false)
+    val shouldLoggoutBehaviorSubject: BehaviorSubject<Boolean> = syncer.needReLoggingNeed
 
     val countUnique: Int
         get() = filterItems(includeNoStock = false, cartType = ITM).size
@@ -101,8 +103,10 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
     val detailsPaniers: BehaviorSubject<Optional<DetailsPaniers?>> = BehaviorSubject.createDefault(empty())
 
     fun clearItm() {
-        shoppingCartRepository.clearBasketItm()
-        syncCart()
+        shoppingCartRepository.clearBasketItm(isUserConnected = userSession.isSignedIn())
+        if (userSession.isSignedIn()) {
+            syncCart()
+        }
     }
 
     private fun filterItems(includeNoStock: Boolean, cartType: CART_TYPE) = shoppingCartRepository
@@ -179,11 +183,11 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
 
 
     fun delete(products: List<Item>) {
-        var index = products.size-1
+        var index = products.size - 1
         products.forEach {
             delete(it.product, false, it.offerId) {
                 index -= 1
-                if (index==0){
+                if (index == 0) {
                     syncCart()
                 }
 

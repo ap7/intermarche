@@ -30,13 +30,10 @@ import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.shared.views.product.sort.SortOrderDrawerManager
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.unsafeLazy
-import io.reactivex.CompletableObserver
 import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.disposables.Disposable
 import io.reactivex.subjects.BehaviorSubject
 import kotlinx.android.synthetic.main.product_replacement_activity.*
 import timber.log.Timber
@@ -223,6 +220,7 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
 
     private fun applySort(sort: Sort) {
         productListViewManager.onLoading()
+        productListViewManager.shouldResetRecyclerPosition.set(true)
         viewModel.setSort(sort)
     }
 

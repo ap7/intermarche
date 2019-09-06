@@ -2,6 +2,7 @@ package com.intermarche.moninter.di
 
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.system.LinkDispatcherActivity
+import com.intermarche.moninter.ui.SignOutActivity
 import com.intermarche.moninter.ui.account.sav.SendMessageSavActivity
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardActivity
@@ -176,4 +177,5 @@ interface AppComponent {
     fun inject(activity: AccountOrdersListWithMarketPlaceActivity)
     fun inject(activity: TwoShoppingCartActivity)
     fun inject(activity: HomeCustomisationActivity)
+    fun inject(activity: SignOutActivity)
 }

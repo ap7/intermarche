@@ -365,7 +365,29 @@ class LocalShoppingCartRepositoryTest {
 
 
     @Test
-    fun should_append_a_clear_event_when_clear_is_called() {
+    fun should_append_a_clear_event_when_clear_is_called_when_user_connected() {
+        val isUserConnected = true
+        // Given
+        given(dao.getAllEvents()).willReturn(Single.just(emptyList()))
+        repository.addProductToCart(defaultProduct.copy(ean13 = "product1"), 1, {})
+        repository.addProductToCart(defaultProduct.copy(ean13 = "product2"), 1, {})
+        repository.addProductToCart(defaultProduct.copy(ean13 = "product3"), 2, {})
+        repository.addProductToCart(defaultProduct.copy(ean13 = "product3"), 0, {})
+
+        // When
+        val test = repository.changes.test()
+        repository.clearBasket(isUserConnected)
+
+        // Then
+        assertThat(repository.getAll()).isEmpty()
+        verify(dao).insert(argThat { it.type == CLEAR })
+        test.assertValueCount(1)
+    }
+
+
+    @Test
+    fun should_append_a_clear_event_when_clear_is_called_when_user_not_connected() {
+        val isUserConnected = false
         // Given
         given(dao.getAllEvents()).willReturn(Single.just(emptyList()))
         repository.addProductToCart(defaultProduct.copy(idProduit = "product1"), 1, {})
@@ -375,7 +397,7 @@ class LocalShoppingCartRepositoryTest {
 
         // When
         val test = repository.changes.test()
-        repository.clearBasketItm()
+        repository.clearBasketItm(isUserConnected)
 
         // Then
         assertThat(repository.getAll(ITM)).isEmpty()

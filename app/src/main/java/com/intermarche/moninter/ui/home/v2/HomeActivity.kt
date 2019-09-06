@@ -38,6 +38,7 @@ import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel.Listener
 import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
+import com.intermarche.moninter.ui.account.management.ItmConnectActivity
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.galleries.GalleriesActivity
 import com.intermarche.moninter.ui.home.HomeActivityLegacy
@@ -61,22 +62,15 @@ import com.intermarche.moninter.ui.prospectus.view.ProspectusActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity.Companion.ARG_START_SCAN
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
+import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.StoreDetailActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.DRIVE
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsActivity
 import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
-import com.intermarche.moninter.utils.Optional
-import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.empty
+import com.intermarche.moninter.utils.*
 import com.intermarche.moninter.utils.getViewModel
-import com.intermarche.moninter.utils.go
-import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.hide
-import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.show
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.functions.BiFunction
@@ -92,7 +86,13 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
     companion object {
         private const val REQUEST_CODE_LOCATOR = 3
-        fun createIntent(source: Context) = if (LocalFeatureFlipping.isFeatureActivated(HOME_V2)) source.intentFor<HomeActivity>() else source.intentFor<HomeActivityLegacy>()
+        private const val SHOW_POP_UP_LOGOUT_EXTRA = "show_pop_up_extra"
+        fun createIntent(source: Context, showLogoutPopup: Boolean = false) = if (LocalFeatureFlipping.isFeatureActivated(HOME_V2)) source.intentFor<HomeActivity>().apply {
+            if (showLogoutPopup) {
+                putExtra(SHOW_POP_UP_LOGOUT_EXTRA, showLogoutPopup)
+            }
+        } else source.intentFor<HomeActivityLegacy>()
+
     }
 
     @Inject
@@ -190,6 +190,27 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     override fun onNewIntent(intent: Intent?) {
         super.onNewIntent(intent)
         handelFeatureFlippingScan()
+        intent?.let {
+            if (it.getBooleanExtra(SHOW_POP_UP_LOGOUT_EXTRA, false)) {
+                showLogoutPopup()
+                intent.removeExtra(SHOW_POP_UP_LOGOUT_EXTRA)
+            }
+        }
+
+    }
+
+    private fun showLogoutPopup() {
+        showAlertDialog {
+            setTitle(R.string.home_logout_popup_title)
+            setMessage(R.string.home_logout_popup_message)
+            setPositiveButton(R.string.home_logout_popup_positve_action) { dialogInterface, _ ->
+                dialogInterface.dismiss()
+                launchSignInFragment()
+            }
+            setNegativeButton(R.string.home_logout_popup_negative_action){ dialogInterface, _ ->
+                dialogInterface.dismiss()
+            }
+        }
     }
 
     private fun handelFeatureFlippingScan() {

@@ -1,15 +1,14 @@
 package com.intermarche.moninter.ui.search.view
 
-import android.content.Context
 import android.os.Bundle
-import androidx.recyclerview.widget.RecyclerView
-import androidx.appcompat.widget.SearchView
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.ImageButton
 import android.widget.ProgressBar
 import android.widget.TextView
+import androidx.appcompat.widget.SearchView
+import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ui.State
@@ -27,13 +26,8 @@ import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.inflateStub
 import com.intermarche.moninter.utils.show
-import com.intermarche.moninter.utils.showKeyboard
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.subjects.BehaviorSubject
-import android.content.Context.INPUT_METHOD_SERVICE
-import android.view.inputmethod.InputMethodManager
-import androidx.core.content.ContextCompat.getSystemService
-import timber.log.Timber
 
 
 class SearchViewManager(rootView: View,
@@ -54,7 +48,7 @@ class SearchViewManager(rootView: View,
     var isSearchMode = true
     var searchTerms = ""
 
-    private val productListViewManager by unsafeLazy {
+    val productListViewManager by unsafeLazy {
         ProductListViewManager(recyclerView,
                                emptyView,
                                headerView,

@@ -58,8 +58,8 @@
     <dimen name="default_expanded_text_size">11dp</dimen>
     <dimen name="width_home_category">120dp</dimen>
     <dimen name="height_home_category">110dp</dimen>
-    <dimen name="width_home_gallery">287dp</dimen>
-    <dimen name="height_home_gallery">200dp</dimen>
+    <dimen name="width_home_gallery">232dp</dimen>
+    <dimen name="height_home_gallery">232dp</dimen>
     <dimen name="toolbar_shopping_cart_summary">76dp</dimen>
     <!-- Swipe dismiss -->
     <dimen name="swipe_dismiss_trash_icon_height">29dp</dimen>

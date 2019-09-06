@@ -476,10 +476,13 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
     /**
      * Clear the basket (user action). Adds a CLEAR_BASKET event on the stack of events.
      */
-    override fun clearBasketItm() {
+    override fun clearBasketItm(isUserConnected: Boolean) {
         compositeDisposable += dao.insert(clearEvent(System.currentTimeMillis()))
                 .subscribeOn(ItmSchedulers.computation())
                 .doFinally {
+                    if (!isUserConnected) {
+                        dao.removeQuantityEvents()
+                    }
                     cart.clear()
                     onChange.onNext(Unit)
                 }

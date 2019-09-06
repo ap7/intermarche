@@ -15,8 +15,8 @@ import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeRespons
 import com.intermarche.moninter.data.network.cart.toSynchronizedItems
 import com.intermarche.moninter.data.network.checkout.CheckoutApi
 import com.intermarche.moninter.data.network.checkout.CheckoutRequestJson
-import com.intermarche.moninter.data.network.store.delivery.OrderResponseJson
 import com.intermarche.moninter.data.network.store.delivery.toCheckoutMethods
+import com.intermarche.moninter.domain.NeedReLoggingException
 import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.CartEvent
@@ -58,7 +58,7 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
     private val needsUpdate = PublishSubject.create<Unit>()
 
     override val valorizationNeeded: BehaviorSubject<Boolean> = BehaviorSubject.create<Boolean>().apply { onNext(false) }
-
+    override val needReLoggingNeed: BehaviorSubject<Boolean> = BehaviorSubject.create<Boolean>().apply { onNext(false) }
     override fun initialize() {
         compositeDisposable.clear()
 
@@ -97,8 +97,6 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
 
     override fun retryStep1withBlockingCall(): Single<DeliveryMethods> {
         return forceSyncBlocking(false)
-                .subscribeOn(ItmSchedulers.computation())
-                .observeOn(ItmSchedulers.computation())
                 .flatMap {
                     storeManager.getStoreOrError()
                             .flatMap { store ->
@@ -115,7 +113,12 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
     // Use a Single<Unit> because RX does not support switchMapCompletable()
     private fun processSync(): Single<Unit> = forceSyncNow(valorizationNeeded.value)
             .map { Unit }
-            .onErrorReturn { Unit }
+            .onErrorReturn {
+                if (it is NeedReLoggingException) {
+                    needReLoggingNeed.onNext(true)
+                }
+                Unit
+            }
 
 
     override fun forceSyncNow(valorisationNeeded: Boolean): Single<SynchronizedItems> {

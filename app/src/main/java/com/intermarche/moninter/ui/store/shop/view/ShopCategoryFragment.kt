@@ -215,6 +215,7 @@ class ShopCategoryFragment : Fragment(), ProductListViewManager.Callbacks {
     /* ***************** */
 
     fun applySort(sort: Sort) {
+        productListViewManager.shouldResetRecyclerPosition.set(true)
         viewModel.setSort(sort)
     }
 

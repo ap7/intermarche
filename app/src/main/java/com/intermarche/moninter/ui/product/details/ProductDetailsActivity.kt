@@ -37,6 +37,8 @@ import javax.inject.Inject
 import androidx.appcompat.app.AlertDialog
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isProductDetailsV3Enabled
 import com.intermarche.moninter.ui.account.management.AccountActivity
+import com.intermarche.moninter.ui.account.management.SignOutViewModel
+import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import kotlinx.android.synthetic.main.product_details_activity.*
 import kotlinx.android.synthetic.main.state_marketplace_dialog.view.*
@@ -94,6 +96,8 @@ class ProductDetailsActivity : BaseActivity(
 
     @Inject
     lateinit var productDetailsViewModelFactory: ProductDetailsViewModelFactory
+    @Inject lateinit var signOutViewModelFactory: SignOutViewModelFactory
+    lateinit var signOutViewModel: SignOutViewModel
     private val bindingsLegacy by bind<ProductDetailsActivityBinding>(R.id.product_details_activity_legacy)
     private val bindingsV3 by bind<com.intermarche.moninter.databinding.ProductDetailsActivityV3Binding>(R.id.product_details_activity)
     private lateinit var viewModel: ProductDetailsViewModel
@@ -114,7 +118,10 @@ class ProductDetailsActivity : BaseActivity(
         val openedFrom: OpenedFrom = intent.getSerializableExtra(OPENED_FROM) as OpenedFrom
 
         viewModel = getViewModel { productDetailsViewModelFactory.supply(product, productDetails, tagManager) }
-        viewModel.setShouldLoggoutBehaviorSubscriber()
+        signOutViewModel = getViewModel { signOutViewModelFactory.supply() }
+        signOutViewModel.setShouldLoggoutBehaviorSubscriber() { ->
+            showLogoutTab()
+        }
         if (isProductDetailsV3Enabled()) {
             bindingsV3.model = viewModel
 

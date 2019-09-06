@@ -15,6 +15,7 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
+import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.show
@@ -41,11 +42,11 @@ class HomeStoreLayout(context: Context, attrs: AttributeSet? = null) : Constrain
 
         storeNameView.text = store.fullStoreName
 
-        store.computeOpenTillMessage(context, currentTimeMillis()).let {
+        store.computeOpenTillMessage(context, currentTimeMillis(), true).let {
             if (it == null) {
                 storeSchedulesView.go()
             } else {
-                storeSchedulesView.text = it
+                storeSchedulesView.text = it.toHtmlSpanned()
                 storeSchedulesView.show()
             }
         }

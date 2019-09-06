@@ -381,6 +381,8 @@
             android:name=".ui.search.SearchBarCodeScannerActivity"
             android:label="@string/scan_bar_title"
             android:parentActivityName=".ui.search.view.SearchActivity"/>
-    </application>
+		<activity android:name=".ui.SignOutActivity"/>
+
+	</application>
 
 </manifest>

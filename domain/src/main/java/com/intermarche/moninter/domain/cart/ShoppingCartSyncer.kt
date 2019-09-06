@@ -8,6 +8,7 @@ import io.reactivex.subjects.BehaviorSubject
 interface ShoppingCartSyncer {
 
     val valorizationNeeded: BehaviorSubject<Boolean>
+    val needReLoggingNeed :BehaviorSubject<Boolean>
 
     /**
      * Start the auto-sync.

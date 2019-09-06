@@ -4,8 +4,10 @@ import android.text.SpannableString
 import android.text.SpannableStringBuilder
 import android.text.Spanned
 import android.text.style.TextAppearanceSpan
+import android.view.LayoutInflater
 import android.view.MenuItem.SHOW_AS_ACTION_ALWAYS
 import android.view.View
+import android.view.ViewGroup
 import android.widget.CheckBox
 import android.widget.TextView
 import androidx.annotation.StringRes
@@ -229,20 +231,70 @@ class FilterGroupListViewManager(private val header: HeaderViewManager,
 /* ******************** */
 /*  Filter ViewManager  */
 /* ******************** */
+class FilerItemAdapter(private val onFilterSelectionChange: () -> Unit) : RecyclerView.Adapter<FilterView>() {
+    val items = ArrayList<UiFilter>()
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): FilterView {
+        return FilterView(view = LayoutInflater.from(parent.context).inflate(R.layout.search_filter_item, parent, false), onFilterSelectionChange = onFilterSelectionChange)
+    }
+
+    override fun getItemCount() = items.size
+    override fun onBindViewHolder(holder: FilterView, position: Int) {
+        holder.bindItem(item = items[position])
+    }
+
+    override fun onViewRecycled(holder: FilterView) {
+        super.onViewRecycled(holder)
+        holder.unbindItem()
+    }
+
+    fun setItems(filters: List<UiFilter>) {
+        items.clear()
+        items.addAll(filters)
+        notifyDataSetChanged()
+    }
+}
+
+class FilterView(private val onFilterSelectionChange: () -> Unit, val view: View) : RecyclerView.ViewHolder(view) {
+    private val nameView by view.bindView<TextView>(R.id.search_filter_name)
+    private val checkBox by view.bindView<CheckBox>(R.id.search_filter_checkbox)
+
+    fun bindItem(item: UiFilter) {
+        nameView.text = SpannableStringBuilder()
+                .append(item.name)
+                .append(' ')
+                .append(SpannableString(item.quantityLabel).apply {
+                    setSpan(TextAppearanceSpan(view.context, style.AppTheme_TextAppearance_Legend), 0, length, Spanned.SPAN_INCLUSIVE_EXCLUSIVE)
+                })
+        nameView.contentDescription = item.desc
+        view.setOnClickListener {
+            val newToggledState = !checkBox.isChecked
+            item.isSelected = newToggledState
+            item.filter.lastUpdateTimeStamp = now().toEpochMilli()
+            checkBox.isChecked = newToggledState
+            onFilterSelectionChange()
+        }
+        checkBox.isChecked = item.isSelected
+    }
+
+    fun unbindItem() {
+        view.removeOnClickListener()
+    }
+}
 
 class FilterListViewManager(private val header: HeaderViewManager,
                             private val recyclerView: RecyclerView,
                             private val onFilterSelectionChange: () -> Unit) {
-    private val adapter = ArrayAdapter(SimpleDelegate(R.layout.search_filter_item,
-                                                      { view -> FilterView(view, ::onFilterChange) }))
+    private val adapter = FilerItemAdapter(onFilterSelectionChange)
     private var filters: List<UiFilter> = emptyList()
         set(value) {
             field = value
-            recyclerView.adapter = adapter.apply { setItems(value) }
+            adapter.setItems(value)
         }
     private var groupName: Int = 0
-
     fun show(groupName: Int, filters: List<UiFilter>) {
+        if (recyclerView.adapter !is FilerItemAdapter) {
+            recyclerView.adapter = adapter
+        }
         this.filters = filters
         this.groupName = groupName
         header.setTitle(groupName)
@@ -265,33 +317,7 @@ class FilterListViewManager(private val header: HeaderViewManager,
         onFilterSelectionChange()
     }
 
-    class FilterView(override val view: View,
-                     private val onFilterSelectionChange: () -> Unit) : ViewHolderDelegate<UiFilter> {
-        private val nameView by view.bindView<TextView>(R.id.search_filter_name)
-        private val checkBox by view.bindView<CheckBox>(R.id.search_filter_checkbox)
 
-        override fun bindItem(item: UiFilter) {
-            nameView.text = SpannableStringBuilder()
-                    .append(item.name)
-                    .append(' ')
-                    .append(SpannableString(item.quantityLabel).apply {
-                        setSpan(TextAppearanceSpan(view.context, style.AppTheme_TextAppearance_Legend), 0, length, Spanned.SPAN_INCLUSIVE_EXCLUSIVE)
-                    })
-            nameView.contentDescription = item.desc
-            view.setOnClickListener {
-                val newToggledState = !checkBox.isChecked
-                item.isSelected = newToggledState
-                item.filter.lastUpdateTimeStamp = now().toEpochMilli()
-                checkBox.isChecked = newToggledState
-                onFilterSelectionChange()
-            }
-            checkBox.isChecked = item.isSelected
-        }
-
-        override fun unbindItem() {
-            view.removeOnClickListener()
-        }
-    }
 }
 
 

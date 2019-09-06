@@ -100,6 +100,7 @@ class UsualProductsViewModel(
         fun onStoreStatus(storeStatus: StoreStatus)
         fun onSearch()
         fun sendScreenStatus(status: ScreenStatus)
+        fun needReLogging()
         fun onDeleteProductsError()
     }
 
@@ -174,7 +175,6 @@ class UsualProductsViewModel(
 
     @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)
     fun checkUserSession() {
-
         visibilityPullToRefresh.set(userSession.isSignedIn())
         if (!userSession.isSignedIn()) {
             displayNotSignedInState()
@@ -398,7 +398,7 @@ class UsualProductsViewModel(
             }
             is NeedReLoggingException -> {
                 displayNotSignedInState(false)
-                userSession.signOut()
+                listener?.needReLogging()
             }
             is StoreStatusException -> {
                 displayNoECommerceState()
@@ -617,13 +617,6 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
         listener?.onShowDetails(cellModel.product, view as ProductCellLayout)
     }
 
-
-    fun onQuickViewClose(view: View? = null) {
-        listener?.onQuickViewClose(cellModel.product.idProduit)
-        expandedViews -= cellModel.product.idProduit
-        isBenefitDescriptionVisible.set(false)
-        notifyPropertyChanged(BR.expanded)
-    }
 
     fun transitionName(baseName: String) = "${baseName}_${cellModel.product.idProduit}"
 

@@ -329,15 +329,28 @@ class ShoppingCartTest {
     }
 
     @Test
-    fun should_insert_a_clear_event_when_clear() {
+    fun should_insert_a_clear_event_when_clear_when_user_is_connected() {
         // Given
-
+          given(userSession.isSignedIn()).willReturn(true)
         // When
         localShoppingCart.clearItm()
 
         // Then
-        verify(cartRepository).clearBasketItm()
+        verify(cartRepository).clearBasketItm(userSession.isSignedIn())
         verify(syncer).notifyChange()
+
+    }
+
+    @Test
+    fun should_insert_a_clear_event_when_clear_when_user_not_connected() {
+        // Given
+        given(userSession.isSignedIn()).willReturn(false)
+
+        // When
+        localShoppingCart.clear()
+
+        // Then
+        verify(cartRepository).clearBasket(userSession.isSignedIn())
 
     }
 

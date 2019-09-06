@@ -28,6 +28,8 @@ import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.State
+import com.intermarche.moninter.ui.account.management.SignOutViewModel
+import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.map
@@ -119,7 +121,9 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     private var dialog: AlertDialog? = null
     private var isCommingFromHome = false
     private var blockReload = false
-
+    @Inject
+    lateinit var signOutViewModelFactory: SignOutViewModelFactory
+    lateinit var signOutViewModel: SignOutViewModel
     /* ***************** */
     /*     Life cycle    */
     /* ***************** */
@@ -127,7 +131,10 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        viewModel.setShouldLoggoutBehaviorSubscriber()
+        signOutViewModel = getViewModel { signOutViewModelFactory.supply() }
+        signOutViewModel.setShouldLoggoutBehaviorSubscriber() {
+            showLogoutTab()
+        }
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         var initialQuery = ""
         if (intent.hasExtra(ARG_QUERY)) {
@@ -182,6 +189,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         navigationDrawerContentView.addView(R.layout.search_sort)
         searchViewManager.setSortOrderDrawer(SortOrderDrawerManager(drawerLayout, navigationDrawerContentView).apply {
             onSortChangedListener = {
+                searchViewManager.productListViewManager.shouldResetRecyclerPosition.set(true)
                 viewModel.setSort(it)
             }
         })
@@ -327,7 +335,8 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         if (requestCode == REQUEST_CODE_BARCODE_SCAN) {
             when (resultCode) {
                 SearchBarCodeScannerActivity.RESULT_PRODUCT_NOT_FOUND -> {
-                    val barCodeText = data?.extras?.getString(BaseBarCodeScannerActivity.EXTRA_BARCODE, "") ?: ""
+                    val barCodeText = data?.extras?.getString(BaseBarCodeScannerActivity.EXTRA_BARCODE, "")
+                            ?: ""
                     showBarCodeEmptyState(barCodeText)
                     blockReload = true
                 }

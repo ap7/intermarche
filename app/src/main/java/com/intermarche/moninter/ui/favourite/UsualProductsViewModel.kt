@@ -38,6 +38,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.ObservableString
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isUsualProductsUpdateEnabled
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus
 import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus.USER_CONNECTED_WITHOUT_ECOMMERCE
@@ -514,7 +515,7 @@ class UsualProductHeaderViewModel(val nbrProducts: Int,
 
     var labelNbrProducts: ObservableString = ObservableString("$nbrProducts Produits")
     var isEditMode: ObservableBoolean = ObservableBoolean(false)
-    var shouldShowHeader: ObservableBoolean = ObservableBoolean(showHeader)
+    var shouldShowHeader: ObservableBoolean = ObservableBoolean(if (!isUsualProductsUpdateEnabled()) false else showHeader)
 
 
     fun onEditClicked() {

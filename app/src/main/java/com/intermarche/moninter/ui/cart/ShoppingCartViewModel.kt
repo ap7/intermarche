@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.cart
 
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.data.network.BusinessException
+import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account
@@ -38,7 +39,9 @@ import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.rxkotlin.Observables
-import java.util.Locale
+import timber.log.Timber
+import java.util.*
+import kotlin.collections.ArrayList
 
 class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                             private val userProfile: UserProfile,
@@ -47,6 +50,7 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                             locale: Locale,
                             deliveryMethodsRepository: DeliveryMethodsRepository,
                             private val productCategoryRepository: ProductCategoryRepository,
+                            private val onlinePreferences: OnlinePreferences,
                             private val androidResources: AndroidResources) : BaseShoppingCartViewModel(shoppingCart = shoppingCart, userStoresManager = userStoresManager, deliveryMethodsRepository = deliveryMethodsRepository, locale = locale, userSession = userSession) {
 
 
@@ -68,8 +72,20 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
             FiveUple<UiCart, List<ProductCategory>, Boolean, UiCartBenefits?, ShoppingCartAnimationsViewModel?> {
         uiCartBenefits = getBenefitsFromStatus(preOrderStatus)
 
-        val animations = preOrderStatus.value?.animations?.let {
-            ShoppingCartAnimationsViewModel(it, object : ShoppingCartAnimationsListener {
+        val animations = preOrderStatus.value?.animations?.let { list ->
+            list.forEach {
+                if (it.isJackpotGame) {
+                    val consentChecked = onlinePreferences.isAnimationConsentAccepted(animationId = it.id)
+                    it.consentChecked = consentChecked
+                }
+
+            }
+            ShoppingCartAnimationsViewModel(list, object : ShoppingCartAnimationsListener {
+                override fun onJackpotChecked(checked: Boolean, animationId: Int) {
+                    Timber.e("onJackpotChecked viewModel $checked")
+                    onlinePreferences.saveConsentAnimation(animationId = animationId,accepted = checked)
+                }
+
                 override fun onGotoShop(shopId: String) {
                     listener?.onGotoShop(shopId)
                 }
@@ -143,7 +159,9 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
         return null
     }
 
-
+    fun clearJackpot(){
+        onlinePreferences.removeConsentAnimation()
+    }
     fun clearShoppingCart(carType: CART_TYPE) {
         if (carType == ITM) {
             shoppingCart.clearItm()

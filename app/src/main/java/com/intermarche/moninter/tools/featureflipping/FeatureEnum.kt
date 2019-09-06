@@ -17,7 +17,8 @@ enum class FeatureEnum(val featureId: Int, val isActivatedByDefault: Boolean = f
     PRODUCT_DETAILS_V3(R.id.feature_product_details_V2, isActivatedByDefault = FeatureFlippingDefaultsValues.PRODUCT_DETAILS_V3_DEFAULT_VALUE),
     DOUBLE_PANIER(R.id.feature_double_panier, isActivatedByDefault = FeatureFlippingDefaultsValues.DOUBLE_PANIER_DEFAULT_VALUE),
     CUSTOMISATION_HOME(R.id.feature_customisation_home, isActivatedByDefault = FeatureFlippingDefaultsValues.CUSTOMISATION_HOME_DEFAULT_VALUE),
-    FID_ORDER_DATE(R.id.feature_fid_order_date, isActivatedByDefault = FeatureFlippingDefaultsValues.FID_ORDER_DATE);
+    FID_ORDER_DATE(R.id.feature_fid_order_date, isActivatedByDefault = FeatureFlippingDefaultsValues.FID_ORDER_DATE),
+    JACKPOT(R.id.feature_jackpot, isActivatedByDefault = FeatureFlippingDefaultsValues.JACKPOT_DEFAULT_VALUE);
 
 
     companion object {

@@ -281,7 +281,8 @@ class AppModule(private val application: Application) {
                                      locale: Locale,
                                      storesManager: UserStoresManager,
                                      productCategoryRepository: ProductCategoryRepository,
-                                     androidResources: AndroidResources): ShoppingCartViewModel {
+                                     androidResources: AndroidResources,
+                                     onlinePreferences: OnlinePreferences): ShoppingCartViewModel {
         return ShoppingCartViewModel(shoppingCart = shoppingCart,
                                      userProfile = userProfile,
                                      userSession = userSession,
@@ -289,7 +290,8 @@ class AppModule(private val application: Application) {
                                      locale = locale,
                                      deliveryMethodsRepository = deliveryMethodsRepository,
                                      productCategoryRepository = productCategoryRepository,
-                                     androidResources = androidResources)
+                                     androidResources = androidResources,
+                                     onlinePreferences = onlinePreferences)
     }
 
     @Provides

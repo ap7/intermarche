@@ -351,6 +351,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
             setTitle(R.string.shopping_cart_dialog_empty_title)
             setMessage(R.string.shopping_cart_dialog_empty_message)
             setPositiveButton(R.string.shopping_cart_dialog_empty_action_delete) { dialog, _ ->
+                viewModel.clearJackpot()
                 viewModel.clearShoppingCart(cartType)
                 dialog.dismiss()
             }
@@ -374,7 +375,6 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
             setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
         }
     }
-
 
 
     private fun showAccountCompletionFailedSnackBar() {
@@ -597,6 +597,10 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     override fun onGotoUrl(url: String) {
         openCustomTab(url)
+    }
+
+    override fun onJackpotChecked(checked: Boolean, animationId: Int) {
+        Timber.e("onJackpotChecked Activity")
     }
 
 }

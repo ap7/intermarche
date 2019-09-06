@@ -164,7 +164,8 @@ class ShoppingCartViewModelTest {
                                           locale = locale,
                                           deliveryMethodsRepository = deliveryMethodsRepository,
                                           productCategoryRepository = universeRepository,
-                                          androidResources = resources)
+                                          androidResources = resources,
+                                          onlinePreferences = mock())
 
     }
 
@@ -202,7 +203,8 @@ class ShoppingCartViewModelTest {
                               locale = mock(),
                               deliveryMethodsRepository = deliveryMethodsRepository,
                               productCategoryRepository = universeRepository,
-                              androidResources = resources)
+                              androidResources = resources,
+                              onlinePreferences = mock())
         //then
         then(appLifecycleSyncer).should(never()).processLifecycleEvent(any(AppLifecycleSyncer.Event.ShoppingCartOpening()))
     }
@@ -339,7 +341,8 @@ class ShoppingCartViewModelTest {
                                               locale = locale,
                                               deliveryMethodsRepository = deliveryMethodsRepository,
                                               productCategoryRepository = universeRepository,
-                                              androidResources = resources)
+                                              androidResources = resources,
+                                              onlinePreferences = mock())
         //when
         viewModel.observeAccount().test()
                 //then

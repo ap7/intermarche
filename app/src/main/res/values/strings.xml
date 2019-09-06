@@ -1,5 +1,5 @@
 <resources xmlns:tools="http://schemas.android.com/tools"
-           tools:locale="fr">
+    tools:locale="fr">
 
     <!-- General -->
     <string name="app_name">Intermarché</string>
@@ -854,7 +854,9 @@
     <string name="shopping_cart_loyalty_dialog_message">"Bénéficiez sans plus attendre des avantages exclusifs fidélité en associant votre carte à votre compte. Ou créez-la en quelques secondes seulement."</string>
     <string name="shopping_cart_loyalty_dialog_go">"Créer ou associer ma carte"</string>
     <string name="shopping_cart_loyalty_dialog_cancel">@string/cancel</string>
-
+    <string name="shop_animaton_text_consent"><![CDATA[<font face="Open Sans">Je participe,<font color="#ef1033"><b> voir le règlement du jeu</b>.</font>
+	]]></string>
+    <string name="shop_animation_text_cta_default">En savoir plus</string>
     <string name="shopping_cart_error_field_required">Ce champ est obligatoire</string>
     <string name="shopping_cart_number_product">nombre des produits</string>
 
@@ -1467,5 +1469,6 @@ Etat du produit : <b>%s</b>
 
     <!--Feature flipping titles-->
     <string name="feature_fid_order_date">Fid en date de commande</string>
+    <string name="feature_jackpot">Jackpot</string>
 
 </resources>

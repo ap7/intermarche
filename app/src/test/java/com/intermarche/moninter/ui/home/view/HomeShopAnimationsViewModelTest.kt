@@ -139,7 +139,7 @@ class HomeShopAnimationsViewModelTest {
                 order = 1,
                 images = listOf(ShopAnimationImage(url = urlBackground, type = BACKGROUND),
                                 ShopAnimationImage(url = urlForeground, type = FOREGROUND)),
-                actions = listOf(ShopAnimationAction(type = actionType, text = "text du lien", value = urlCTA)))
+                actions = listOf(ShopAnimationAction(type = actionType, text = "text du lien", value = urlCTA)),id = 12)
         val animations = listOf(shopAnimation)
 
         //When
@@ -182,7 +182,7 @@ class HomeShopAnimationsViewModelTest {
                 order = 1,
                 images = listOf(ShopAnimationImage(url = urlBackground, type = BACKGROUND),
                                 ShopAnimationImage(url = urlForeground, type = FOREGROUND)),
-                actions = listOf(ShopAnimationAction(type = actionType, text = "text du lien", value = valueCTA)))
+                actions = listOf(ShopAnimationAction(type = actionType, text = "text du lien", value = valueCTA)),isJackpotGame = false,consentChecked = false,id = 1)
         val animations = listOf(shopAnimation)
 
         //When
@@ -213,7 +213,10 @@ class HomeShopAnimationsViewModelTest {
             footerText = "footer",
             order = position,
             images = listOf(ShopAnimationImage(url = "http://monimage.com", type = BACKGROUND)),
-            actions = listOf(ShopAnimationAction(type = SHOP, text = "text du lien", value = "54"))
+            actions = listOf(ShopAnimationAction(type = SHOP, text = "text du lien", value = "54")),
+            id = 1,
+            consentChecked = false,
+            isJackpotGame = false
     )
 
 

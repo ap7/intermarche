@@ -1,17 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout xmlns:android="http://schemas.android.com/apk/res/android">
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:bind="http://schemas.android.com/apk/res-auto">
 
-    <data>
+	<FrameLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content">
 
-        <variable
-            name="model"
-            type="com.intermarche.moninter.ui.cart.ShoppingCartAnimationsViewModel"/>
-    </data>
+		<FrameLayout
+			visible="@{model.onlyOneAnimation}"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content">
 
-    <androidx.viewpager.widget.ViewPager
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/value_168dp"
-        autobind="@{model.animations}"
-        pageWidthPercent="@{model.itemSize}"
-        />
+			<include
+				layout="@layout/shopping_cart_animation_full_screen"
+				bind:model="@{model.animations[0]}" />
+		</FrameLayout>
+
+		<HorizontalScrollView
+			visible="@{!model.onlyOneAnimation}"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:scrollbars="none">
+
+			<LinearLayout
+				autobind="@{model.animations}"
+				android:layout_width="wrap_content"
+				android:layout_height="match_parent"
+				android:orientation="horizontal" />
+		</HorizontalScrollView>
+	</FrameLayout>
+
+	<data>
+
+		<variable
+			name="model"
+			type="com.intermarche.moninter.ui.cart.ShoppingCartAnimationsViewModel" />
+	</data>
+
 </layout>

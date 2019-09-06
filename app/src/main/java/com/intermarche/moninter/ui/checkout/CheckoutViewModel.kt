@@ -457,13 +457,17 @@ private fun List<ShopAnimation>.toShopAnimationsViewModel(onAnimationClick: (url
 
 private fun ShopAnimation.toShopAnimationViewModel(onAnimationClick: (url: String) -> Unit): CheckoutShopAnimationViewModel {
 
-    val action = actions.first { it.type == URL }
+    val action = actions.firstOrNull() { it.type == URL }
     return CheckoutShopAnimationViewModel(title = title,
                                           text = text,
                                           footer = footerText,
-                                          actionName = action.text,
+                                          actionName = action?.text ?: "",
                                           imageUrl = images.firstOrNull { it.type == FOREGROUND }?.url,
-                                          action = { onAnimationClick(action.value) })
+                                          action = {
+                                              if (action != null) {
+                                                  onAnimationClick(action.value)
+                                              }
+                                          })
 }
 
 class MinModeOrderAmountException(minDeliveryAmount: String) : BusinessException(minDeliveryAmount)

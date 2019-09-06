@@ -8,12 +8,17 @@ import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.transition.TransitionManager
+import com.crashlytics.android.Crashlytics
+import com.dynatrace.android.agent.CrashReporter
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.fullAddress
 import com.intermarche.moninter.core.fullStoreName
 import com.intermarche.moninter.databinding.OrderRecapActivityBinding
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.bind
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter.Companion
+import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.favourite.UsualProductsViewModel
 import com.intermarche.moninter.ui.favourite.UsualProductsViewModelFactory
 import com.intermarche.moninter.ui.home.v2.HomeActivity
@@ -31,6 +36,7 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import kotlinx.android.synthetic.main.order_recap_activity.*
 import kotlinx.android.synthetic.main.payment_recap_infos_details.*
+import timber.log.Timber
 import java.util.Currency
 import java.util.Locale
 import javax.inject.Inject
@@ -38,6 +44,7 @@ import javax.inject.Inject
 class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity, false) {
     @Inject override lateinit var viewModel: CheckoutViewModel
     @Inject lateinit var vmFactoryUsualProductViewModel: UsualProductsViewModelFactory
+    @Inject lateinit var exceptionReporter: ExceptionReporter
 
     companion object {
         fun createIntent(source: Context) = source.intentFor<OrderRecapActivity>()
@@ -72,7 +79,10 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity, f
         disposable += viewModel.orderSummary({ url -> openCustomTab(url) })
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe(::initViews)
+                .subscribe(::initViews) {
+                    Timber.e(it.toString())
+                    CrashlyticsExceptionReporter.reportNotFatalException(it, "injectAndInit")
+                }
     }
 
     override fun onSupportNavigateUp(): Boolean {

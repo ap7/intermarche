@@ -347,10 +347,10 @@ class ShoppingCartTest {
         given(userSession.isSignedIn()).willReturn(false)
 
         // When
-        localShoppingCart.clear()
+        localShoppingCart.clearItm()
 
         // Then
-        verify(cartRepository).clearBasket(userSession.isSignedIn())
+        verify(cartRepository).clearBasketItm(userSession.isSignedIn())
 
     }
 

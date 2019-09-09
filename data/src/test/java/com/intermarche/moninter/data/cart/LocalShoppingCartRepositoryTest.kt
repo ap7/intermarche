@@ -369,17 +369,17 @@ class LocalShoppingCartRepositoryTest {
         val isUserConnected = true
         // Given
         given(dao.getAllEvents()).willReturn(Single.just(emptyList()))
-        repository.addProductToCart(defaultProduct.copy(ean13 = "product1"), 1, {})
-        repository.addProductToCart(defaultProduct.copy(ean13 = "product2"), 1, {})
-        repository.addProductToCart(defaultProduct.copy(ean13 = "product3"), 2, {})
-        repository.addProductToCart(defaultProduct.copy(ean13 = "product3"), 0, {})
+        repository.addProductToCart(defaultProduct.copy(idProduit = "product1"), 1, {})
+        repository.addProductToCart(defaultProduct.copy(idProduit = "product2"), 1, {})
+        repository.addProductToCart(defaultProduct.copy(idProduit = "product3"), 2, {})
+        repository.addProductToCart(defaultProduct.copy(idProduit = "product3"), 0, {})
 
         // When
         val test = repository.changes.test()
-        repository.clearBasket(isUserConnected)
+        repository.clearBasketItm(isUserConnected)
 
         // Then
-        assertThat(repository.getAll()).isEmpty()
+        assertThat(repository.getAll(ITM)).isEmpty()
         verify(dao).insert(argThat { it.type == CLEAR })
         test.assertValueCount(1)
     }

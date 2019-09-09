@@ -57,7 +57,7 @@ sealed class EventJson(@SerializedName("type") val type: String) {
 
     data class MkpQuantityEventJson(
             @SerializedName("productId") val productId: String,
-            @SerializedName("panier") val cart: String = MKP.cart,
+            @SerializedName("catalog") val cart: String = MKP.cart,
             @SerializedName("quantity") val quantityIncrementation: Int,
             @SerializedName("globalQuantity") val quantityCount: Int,
             @SerializedName("modificationDate") val modificationDate: ZonedDateTime,

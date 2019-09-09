@@ -81,7 +81,7 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity, f
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe(::initViews) {
                     Timber.e(it.toString())
-                    CrashlyticsExceptionReporter.reportNotFatalException(it, "injectAndInit")
+                    CrashlyticsExceptionReporter.reportNotFatalException(it, "${OrderRecapActivity::class.java.simpleName}injectAndInit")
                 }
     }
 

@@ -72,7 +72,7 @@ interface SyncingCartRepository {
     /**
      * Get elements that are ready to be synced with distant service
      */
-    fun getElementsForSync(): Single<ElementsForSync>
+    fun getElementsForSync(isUserConnected: Boolean): Single<ElementsForSync>
 
     /**
      * Write elements that were reported by sync on distant service.

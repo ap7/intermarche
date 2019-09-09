@@ -26,7 +26,7 @@ class NetworkDeliveryMethodsRepository(private val checkoutApi: CheckoutApi,
                                        private val shoppingCartRepository: ShoppingCartRepository) : DeliveryMethodsRepository {
 
     override fun getDeliveryMethods(storeId: String): Single<DeliveryMethods> =
-            shoppingCartRepository.getElementsForSync()
+            shoppingCartRepository.getElementsForSync(true)
                     .flatMap { checkoutApi.getDeliveryMethods(it.toJson(storeId)) }
                     .map { it.toCheckoutMethods() }
 

@@ -246,7 +246,7 @@ class DiffUtilCallback(private val oldItems: List<Item>,
     override fun areContentsTheSame(oldItemPosition: Int, newItemPosition: Int) = oldItems[oldItemPosition] == newItems[newItemPosition]
 
     // Fake value to force redraw instead of rebind (including view recycling)
-    override fun getChangePayload(oldItemPosition: Int, newItemPosition: Int) = newItems[newItemPosition]
+    override fun getChangePayload(oldItemPosition: Int, newItemPosition: Int) = Any()
 
     override fun getOldListSize() = oldItems.size
 

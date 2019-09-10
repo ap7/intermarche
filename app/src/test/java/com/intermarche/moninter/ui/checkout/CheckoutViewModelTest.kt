@@ -39,6 +39,7 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.account.Data.store
 import com.intermarche.moninter.ui.checkout.payment.PaymentDetailsViewModel
 import com.intermarche.moninter.ui.checkout.shipping.Data.address
@@ -136,7 +137,7 @@ class CheckoutViewModelTest {
     @Test
     fun should_extract_cumbersome_items_from_list() {
         // given
-        val expected = listOf(Item(product = product.copy(ean13 = "2", isCumbersome = true),
+        val expected = listOf(Item(product = product.copy(idProduit = "2", isCumbersome = true),
                                    quantityIncrementCount = 2,
                                    acceptsSubstitution = product.isSubstitutable,
                                    isSynced = true))
@@ -165,7 +166,7 @@ class CheckoutViewModelTest {
         // given
         given(shoppingCart.getItems()).willReturn(itemsWithCumbersome)
         val viewModel = checkoutViewModel(checkoutMethods = checkoutMethod.copy())
-        val expected = listOf(Item(product = product.copy(ean13 = "2",
+        val expected = listOf(Item(product = product.copy(idProduit = "2",
                                                           isCumbersome = true),
                                    quantityIncrementCount = 2,
                                    acceptsSubstitution = product.isSubstitutable,
@@ -200,7 +201,7 @@ class CheckoutViewModelTest {
         given(shoppingCart.getItems()).willReturn(itemsWithCumbersome)
 
         val viewModel = checkoutViewModel(checkoutMethods = checkoutMethod.copy())
-        val expected = listOf(product.copy(ean13 = "2", isCumbersome = true))
+        val expected = listOf(ShoppingCart.Item(product = product.copy(idProduit = "2", isCumbersome = true), quantityIncrementCount = 2, acceptsSubstitution = product.isSubstitutable, isSynced = true))
         //when
         viewModel.deleteCumbersomeProducts()
         //then
@@ -215,7 +216,7 @@ class CheckoutViewModelTest {
         //when
         viewModel.deleteCumbersomeProducts()
         //then
-        then(shoppingCart).should(never()).delete(eq(listOf(any())))
+        then(shoppingCart).should(never()).delete(eq(emptyList()))
     }
 
     @Test
@@ -480,7 +481,7 @@ class CheckoutViewModelTest {
                                           footerText = "animationFooter",
                                           order = 123,
                                           images = listOf(ShopAnimationImage("animation.jpg", FOREGROUND)),
-                                          actions = listOf(ShopAnimationAction("animationAction", "animationUrl", URL)))
+                                          actions = listOf(ShopAnimationAction("animationAction", "animationUrl", URL)), consentChecked = false, id = 1300)
         val shopAnimations = listOf(shopAnimation)
 
         given(orderAnimationInteractor.execute("123")).willReturn(Single.just(shopAnimations))
@@ -574,6 +575,7 @@ class CheckoutViewModelTest {
         viewModel.form.paymentMethod = paymentOption
         viewModel.form.pickedSlot = pickedSlot
         viewModel.form.pickedDeliveryMethod = deliveryMethod
+        given(viewModel.onlinePreferences.getAnimationAcceptedId()).willReturn(null)
 
         val orderExpected = OrderPlacement(storeId = store.id,
                                            useCoupons = false,
@@ -608,6 +610,7 @@ class CheckoutViewModelTest {
         given(paymentOption.value.type).willAnswer { PaymentOption.Type.TERMINAL }
         given(deliveryMethod.deliveryType).willAnswer { AccessMode.DRIVE.value }
         given(pickedSlot.timeSlot.id).willAnswer { 1234 }
+        given(viewModel.onlinePreferences.getAnimationAcceptedId()).willReturn(null)
         viewModel.form.orderPhoneOptin = true
         viewModel.form.orderPhoneNumber = "0712985212"
         viewModel.form.paymentMethod = paymentOption
@@ -658,6 +661,9 @@ class CheckoutViewModelTest {
     @Test
     fun should_observe_placing_order_with_payment() {
         //given
+        LocalFeatureFlipping.init(RuntimeEnvironment.application)
+        given(viewModel.onlinePreferences.getAnimationAcceptedId()).willReturn(null)
+
         val orderPaymentRedirection = OrderPaymentRedirection("url", shoppingCart.getItems().toList(), shoppingCart.cartId)
         val pickedSlot = deepMock<TimeSlotInfo>()
         val paymentOption = deepMock<UiPaymentOption>()
@@ -665,6 +671,8 @@ class CheckoutViewModelTest {
         given(paymentOption.value.type).willAnswer { PaymentOption.Type.ONLINE }
         given(deliveryMethod.deliveryType).willAnswer { AccessMode.DRIVE.value }
         given(pickedSlot.timeSlot.id).willAnswer { 1234 }
+        given(viewModel.onlinePreferences.getAnimationAcceptedId()).willReturn(null)
+
         viewModel.form.orderPhoneOptin = true
         viewModel.form.orderPhoneNumber = "0712985212"
         viewModel.form.paymentMethod = paymentOption
@@ -923,7 +931,8 @@ class CheckoutViewModelTest {
                                  country = franceCountry,
                                  deliveryMethodsRepository = mock(),
                                  usualProductsRepository = mock(),
-                                 userSession = mock())
+                                 userSession = mock(),
+                                 onlinePreferences = mock())
     }
 
     private val amountImmediateReduction = ImmediateReduction(AMOUNT, 2.5, 2.5, 3, ZonedDateTime.now())

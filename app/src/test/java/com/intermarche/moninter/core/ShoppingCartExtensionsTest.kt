@@ -10,7 +10,6 @@ import com.intermarche.moninter.utils.mock
 import org.junit.Before
 import org.junit.Test
 import org.mockito.ArgumentMatchers
-import org.mockito.Mockito.isNull
 import org.mockito.Mockito.verify
 import java.util.Locale
 
@@ -22,7 +21,7 @@ class ShoppingCartExtensionsTest {
     @Before
     fun before() {
         shoppingCart = mock()
-        product = Data().domain.product.copy(ean13 = "3571492480009")
+        product = Data().domain.product.copy(idProduit = "3571492480009")
     }
 
     @Test
@@ -31,10 +30,10 @@ class ShoppingCartExtensionsTest {
         val quantity = 3
 
         // When
-        shoppingCart.addProductIntoCart(product, quantity, true)
+        shoppingCart.addProductIntoCart(product, quantity, true,null,offerId = null)
 
         // Then
-        verify(shoppingCart).addProductIntoCart(eq(product), eq(quantity), eq(true), ArgumentMatchers.isNull())
+        verify(shoppingCart).addProductIntoCart(eq(product), eq(quantity), eq(true), ArgumentMatchers.isNull(),ArgumentMatchers.isNull())
     }
 
     @Test

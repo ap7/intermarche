@@ -36,7 +36,7 @@ class QuantityContentTest {
 
     @Test
     fun should_insert_zero_as_first_quantity_element() {
-        val list = quantityContent.getItems(product)
+        val list = quantityContent.getItems(product,offerId = null)
         Truth.assertThat(list.size).isEqualTo(100)
         Truth.assertThat(list[0].units).isEqualTo(0)
         Truth.assertThat(list[0]).isSameAs(Item.DeleteItem)
@@ -46,7 +46,7 @@ class QuantityContentTest {
 
     @Test
     fun should_compute_quantity_items_for_pu_product_when_availability_msg_null() {
-        val list = quantityContent.getItems(product)
+        val list = quantityContent.getItems(product,offerId = null)
         Truth.assertThat(list.size).isEqualTo(100)
         Truth.assertThat(list[0].units).isEqualTo(0)
         Truth.assertThat(list[0]).isSameAs(Item.DeleteItem)
@@ -63,7 +63,7 @@ class QuantityContentTest {
                                    priceUnitLabel = "€/Kilo",
                                    type = PVI,
                                    benefits = emptyList())
-        val list = quantityContent.getItems(product, locale)
+        val list = quantityContent.getItems(product, locale,offerId = null)
         Truth.assertThat(list.size).isEqualTo(11)
         Truth.assertThat(list[0]).isSameAs(Item.DeleteItem)
         Truth.assertThat(list[0].units).isEqualTo(0)
@@ -78,7 +78,7 @@ class QuantityContentTest {
         val product = product.copy(stock = 12,
                                    benefits = emptyList())
         val footerMsg = "Plus que 12 disponibles"
-        val list = quantityContent.getItems(product, locale)
+        val list = quantityContent.getItems(product, locale,offerId = null)
         Truth.assertThat(list.size).isEqualTo(14)
         Truth.assertThat(list.last().label).isEqualTo(footerMsg)
         Truth.assertThat(list[list.size - 2].units).isEqualTo(12)
@@ -92,7 +92,7 @@ class QuantityContentTest {
                                    stock = 10,
                                    benefits = listOf(TestBenefit(12)))
         // When
-        val upperLimitType = quantityContent.getUpperLimitType(product)
+        val upperLimitType = quantityContent.getUpperLimitType(product,offerId = null)
         // Then
         Truth.assertThat(upperLimitType).isEqualTo(expected)
     }
@@ -105,7 +105,7 @@ class QuantityContentTest {
                                    stock = 20,
                                    benefits = listOf(TestBenefit(12)))
         // When
-        val upperLimitType = quantityContent.getUpperLimitType(product)
+        val upperLimitType = quantityContent.getUpperLimitType(product,offerId = null)
         // Then
         Truth.assertThat(upperLimitType).isEqualTo(expected)
     }
@@ -118,7 +118,7 @@ class QuantityContentTest {
                                    stock = 99999,
                                    benefits = emptyList())
         // When
-        val upperLimitType = quantityContent.getUpperLimitType(product)
+        val upperLimitType = quantityContent.getUpperLimitType(product,offerId = null)
         // Then
         Truth.assertThat(upperLimitType).isEqualTo(expected)
     }
@@ -132,7 +132,7 @@ class QuantityContentTest {
                                    stock = 20,
                                    benefits = listOf(discount))
         // When
-        val list = quantityContent.getItems(product, locale)
+        val list = quantityContent.getItems(product, locale,offerId = null)
         // Then
         Truth.assertThat(list.last().label).isEqualTo(expected)
     }

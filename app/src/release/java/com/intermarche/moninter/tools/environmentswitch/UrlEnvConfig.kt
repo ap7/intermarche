@@ -20,7 +20,9 @@ class UrlEnvConfig private constructor(
         val termsOfServiceUrl: String,
         val couponApiBaseUrl: String,
         val catalinaBaseUrl: String,
-        val catalinaKey: String
+        val catalinaKey: String,
+        val mkpOrders:String="",
+        val mkpStep1Cart:String=""
 ) {
 
 

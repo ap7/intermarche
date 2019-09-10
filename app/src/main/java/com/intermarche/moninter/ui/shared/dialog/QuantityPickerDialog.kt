@@ -24,10 +24,11 @@ import com.intermarche.moninter.utils.unsafeLazy
 class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
 
     interface OnDialogInteractionListener {
-        fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int)
+        fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String? = null)
     }
 
     private lateinit var product: Product
+    private var offerId: String? = null
     private var selectedQuantityIncrementCount: Int = 0
 
     private val adapter by unsafeLazy {
@@ -48,21 +49,25 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
         private const val STATE_ADAPTER = "STATE_ADAPTER"
         private const val ARG_PRODUCT = "product"
         private const val ARG_PRODUCT_QUANTITY_SELECTED = "quantity_selected"
+        private const val ARG_OFFER_ID = "offer_id"
         private const val IS_PRODUCT_REPLACE = "is_product_replace"
 
-        private fun newInstance(product: Product, quantityIncrementCount: Int?, isProductReplace: Boolean): QuantityPickerDialog {
+        private fun newInstance(product: Product, quantityIncrementCount: Int?, isProductReplace: Boolean, offerId: String?): QuantityPickerDialog {
             val fragment = QuantityPickerDialog()
 
             fragment.arguments = Bundle().apply {
                 putParcelable(ARG_PRODUCT, product)
                 putInt(ARG_PRODUCT_QUANTITY_SELECTED, quantityIncrementCount ?: 0)
                 putBoolean(IS_PRODUCT_REPLACE, isProductReplace)
+                offerId?.let {
+                    putString(ARG_OFFER_ID, offerId)
+                }
             }
             return fragment
         }
 
 
-        fun show(activity: FragmentActivity, product: Product, quantityIncrementCount: Int?, isProductReplace: Boolean = false) {
+        fun show(activity: FragmentActivity, product: Product, quantityIncrementCount: Int?, isProductReplace: Boolean = false, offerId: String?) {
 
             val ft = activity.supportFragmentManager.beginTransaction()
             val prev = activity.supportFragmentManager.findFragmentByTag(TAG)
@@ -71,7 +76,7 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
             }
             ft.commit()
 
-            val newFragment = newInstance(product, quantityIncrementCount, isProductReplace)
+            val newFragment = newInstance(product, quantityIncrementCount, isProductReplace, offerId)
             newFragment.show(activity.supportFragmentManager, TAG)
         }
 
@@ -81,6 +86,7 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
         super.onCreate(savedInstanceState)
         requiredArguments {
             product = getParcelable(ARG_PRODUCT)
+            offerId = getString(ARG_OFFER_ID, null)
             selectedQuantityIncrementCount = getInt(ARG_PRODUCT_QUANTITY_SELECTED)
             isProductReplace = getBoolean(IS_PRODUCT_REPLACE, false)
 
@@ -113,7 +119,7 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
         view.findViewById<RecyclerView>(R.id.search_quantity_picker_recylcerview)?.apply {
             val context = this.context
             recyclerView = this
-            val items = quantityContent.getItems(product, isProductReplace = isProductReplace)
+            val items = quantityContent.getItems(product, isProductReplace = isProductReplace,offerId = offerId)
             this@QuantityPickerDialog.adapter.setData(items)
 
             layoutManager = SmoothScrollLinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
@@ -125,7 +131,7 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
     }
 
     override fun onQuantityItemPicked(item: Item) {
-        listener?.onQuantityItemPicked(product, item.units, selectedQuantityIncrementCount)
+        listener?.onQuantityItemPicked(product, item.units, selectedQuantityIncrementCount, offerId)
         dismiss()
     }
 

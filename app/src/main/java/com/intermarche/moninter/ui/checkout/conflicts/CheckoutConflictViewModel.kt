@@ -4,6 +4,7 @@ import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.MutableLiveData
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
@@ -22,7 +23,6 @@ import com.intermarche.moninter.ui.shared.dialog.QuantityPickerViewModel
 import com.intermarche.moninter.ui.shared.views.FooterCartView
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.isNullOrEmpty
-import io.reactivex.Completable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
@@ -49,7 +49,7 @@ class CheckoutConflictViewModel(shoppingCart: ShoppingCart,
 
     fun updateData() {
         compositeDisposable.clear()
-        compositeDisposable += shoppingCart.observeItems()
+        compositeDisposable += shoppingCart.observeItems(ITM)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe(::onSuccess, ::handleError)
@@ -103,7 +103,7 @@ class CheckoutConflictViewModel(shoppingCart: ShoppingCart,
             }
             val shoppingCartSummary = ShoppingCartSummary(filledSynchronizedItems.amount, shoppingCart.countUnique)
             val uiCartFooter: UiCartFooter = shoppingCartSummary.toUiShoppingCartSummary(androidResources, locale)
-            val totalPriceFormatted = PriceFormatter.format(locale, currency, shoppingCart.totalPrice, round = true)
+            val totalPriceFormatted = PriceFormatter.format(locale, currency, shoppingCart.totalPriceItm, round = true)
             footerCartView.update(totalPriceFormatted, uiCartFooter.itemCountLabel)
         }
 
@@ -125,7 +125,7 @@ class CheckoutConflictViewModel(shoppingCart: ShoppingCart,
     }
 
     fun deleteListItems(items: List<ShoppingCart.Item>) {
-        shoppingCart.delete(items.map { it.product }, true)
+        shoppingCart.delete(items )
     }
 
     fun addListOfProductToCart(productsQuantity: List<Pair<Product, Int>>) {

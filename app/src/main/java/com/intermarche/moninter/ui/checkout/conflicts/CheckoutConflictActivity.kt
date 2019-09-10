@@ -55,9 +55,9 @@ class CheckoutConflictActivity : BaseActivity(R.layout.checkout_conflict_activit
     /*   Quantity Picker   */
     /* ******************* */
 
-    private fun showQuantityPicker(item: Item) = QuantityPickerDialog.show(this, item.product, item.quantityIncrementCount)
+    private fun showQuantityPicker(item: Item) = QuantityPickerDialog.show(this, item.product, item.quantityIncrementCount,offerId = null)
 
-    override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
+    override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
         if (newQuantity == 0) {
             cancellableRemoveFromShoppingCart(product, oldQuantity)
         } else viewModel.updateItemQuantity(product, newQuantity, oldQuantity)

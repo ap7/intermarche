@@ -8,8 +8,11 @@ data class ShopAnimation(val title: String,
                          val text: String,
                          val footerText: String?,
                          val order: Int,
+                         val id:Int,
                          val images: List<ShopAnimationImage>,
-                         val actions: List<ShopAnimationAction>
+                         val actions: List<ShopAnimationAction>,
+                         val isJackpotGame : Boolean = false,
+                         var consentChecked: Boolean = false
 ) : Parcelable
 
 @Parcelize
@@ -17,7 +20,8 @@ data class ShopAnimationAction(val text: String, val value: String, val type: Sh
 
 enum class ShopAnimationActionType {
     SHOP,
-    URL
+    URL,
+    URL_JACKPOT
 }
 
 @Parcelize

@@ -9,6 +9,7 @@ import com.intermarche.moninter.domain.shopAnimations.ShopAnimationActionType.UR
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImage
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImageType.BACKGROUND
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImageType.FOREGROUND
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.mock
 import org.junit.Test
@@ -16,6 +17,7 @@ import org.junit.runner.RunWith
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.verifyNoMoreInteractions
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
@@ -25,6 +27,7 @@ class ShoppingCartAnimationViewModelTest {
     @Test
     fun should_have_shop_cta_when_animation_has_an_action_with_type_SHOP() {
         // Given
+        LocalFeatureFlipping.init(RuntimeEnvironment.application)
         val listener: ShoppingCartAnimationsListener = mock()
 
         val animation = ShopAnimation(title = "Title",
@@ -39,7 +42,7 @@ class ShoppingCartAnimationViewModelTest {
                                       images = listOf(
                                               ShopAnimationImage("linkToBackgroundImage", BACKGROUND),
                                               ShopAnimationImage("linkToForegroundImage", FOREGROUND)
-                                      ))
+                                      ), id = 1)
 
         // When
         val viewModel = ShoppingCartAnimationViewModel(animation = animation, listener = listener)
@@ -49,7 +52,7 @@ class ShoppingCartAnimationViewModelTest {
         assertThat(viewModel.backgroundUrl).isEqualTo("linkToBackgroundImage")
         assertThat(viewModel.text.toString()).isEqualTo("text")
         assertThat(viewModel.hasCta).isTrue()
-        assertThat(viewModel.ctaText).isEqualTo("Do something")
+        assertThat(viewModel.getCtaText(RuntimeEnvironment.application)).isEqualTo("Do something")
 
         viewModel.onCta()
         verify(listener).onGotoShop(eq("shopId"))
@@ -59,6 +62,7 @@ class ShoppingCartAnimationViewModelTest {
     @Test
     fun should_have_web_cta_when_animation_has_an_action_with_type_URL() {
         // Given
+        LocalFeatureFlipping.init(RuntimeEnvironment.application)
         val listener: ShoppingCartAnimationsListener = mock()
 
         val animation = ShopAnimation(title = "Title",
@@ -71,7 +75,7 @@ class ShoppingCartAnimationViewModelTest {
                                               type = URL
                                       )),
                                       images = emptyList()
-        )
+                                      , id = 2)
 
         // When
         val viewModel = ShoppingCartAnimationViewModel(animation = animation, listener = listener)
@@ -81,7 +85,7 @@ class ShoppingCartAnimationViewModelTest {
         assertThat(viewModel.backgroundUrl).isNull()
         assertThat(viewModel.text.toString()).isEqualTo("text")
         assertThat(viewModel.hasCta).isTrue()
-        assertThat(viewModel.ctaText).isEqualTo("Do something")
+        assertThat(viewModel.getCtaText(RuntimeEnvironment.application)).isEqualTo("Do something")
 
         viewModel.onCta()
         verify(listener).onGotoUrl(eq("http://my.itm.url"))

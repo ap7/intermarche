@@ -3,8 +3,6 @@ package com.intermarche.moninter.ui.shared.views.product
 import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
-import android.os.Build
-import android.text.Html
 import android.util.AttributeSet
 import android.view.View
 import android.widget.Button
@@ -13,14 +11,8 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.constraintlayout.widget.ConstraintLayout
-import androidx.constraintlayout.widget.ConstraintSet
-import androidx.constraintlayout.widget.Group
-import androidx.transition.TransitionManager
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.dimen
-import com.intermarche.moninter.R.string
 import com.intermarche.moninter.core.toVolumeLabel
-import com.intermarche.moninter.domain.product.Delivery
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MARKET_PLACE
@@ -97,18 +89,18 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                     marketPlaceSellerView.text = resources?.getString(R.string.solde_by, marketPlaceSeller)?.toHtmlSpanned();
                     marketPlaceSellerView.show()
                 } ?: run {
-                    marketPlaceSellerView.go()
+                    marketPlaceSellerView.hide()
 
                 }
                 marketPlaceDelivery?.let {
                     marketPlaceDeliveryView.text = it
                     marketPlaceDeliveryView.show()
                 } ?: run {
-                    marketPlaceDeliveryView.go()
+                    marketPlaceDeliveryView.hide()
                 }
             } else {
-                marketPlaceSellerView.go()
-                marketPlaceDeliveryView.go()
+                marketPlaceSellerView.hide()
+                marketPlaceDeliveryView.hide()
             }
             tag = this
             this@ProductCellLayout.quantity = quantity
@@ -169,14 +161,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                     show()
                 }
             }
-            benefitDescriptionView.apply {
-                text = benefitDescription
-                if (benefitDescription == null || !isExpanded) {
-                    go()
-                } else {
-                    show()
-                }
-            }
+
         }
     }
 
@@ -234,7 +219,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
         }
     }
 
-    private fun transitionName(model: Model, resId: Int) = "${this.resources.getString(resId)}_${model.product.ean13}"
+    private fun transitionName(model: Model, resId: Int) = "${this.resources.getString(resId)}_${model.product.idProduit}"
 
 
     private fun setProductAvailable(model: Model, isAvailable: Boolean) {
@@ -302,6 +287,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                      val pictogramsToQuickView: List<Product.Pictogram>,
                      val productOrigin: String?,
                      val marketPlaceSeller: String?,
+                     val offerId :String?=null,
                      val marketPlaceDelivery: String?) {
 
         override fun equals(other: Any?): Boolean {

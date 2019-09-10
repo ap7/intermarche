@@ -280,11 +280,12 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                                CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeNetworkInfo()")
                            })
         if (!blockReload) {
-            disposables += viewModel.searchResults
-                    .observeOn(ItmSchedulers.mainThread())
-                    .subscribe({ state ->
-                                   snackbars.forEach { it.dismiss() }
-                                   searchViewManager.publishFilter(state.map { products -> Pair(products.filters, products.totalProductCount) })
+        disposables += viewModel.searchResults
+
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({ state ->
+                               snackbars.forEach { it.dismiss() }
+                               searchViewManager.publishFilter(state.map { products -> Pair(products.filters, products.totalProductCount) })
 
                                    when {
                                        state.success -> state.asSuccess().data.let { productList ->
@@ -437,23 +438,34 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     /*  Quantity Picker  */
     /* ***************** */
 
-    override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
-        viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
+    override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
+
+
+        viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = product.marketPlace?.offerId)
         tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
     }
 
     private fun showQuantityPicker(product: Product) {
-        QuantityPickerDialog.show(this, product, viewModel.getShoppingCartItem(product.ean13)?.quantityIncrementCount)
+        product.marketPlace?.let {
+            QuantityPickerDialog.show(this, product, viewModel.getMKPCartItem(idPdrouct = product.idProduit, offerId = it.offerId)?.quantityIncrementCount, offerId = it.offerId)
+        } ?: kotlin.run {
+            QuantityPickerDialog.show(this, product, viewModel.getShoppingCartItem(product.idProduit)?.quantityIncrementCount, offerId = null)
+        }
     }
-
-
+    private fun updateMarketPlacePriceLocal(product:Product){
+        val marketPlacePrice = product.marketPlace?.offers?.firstOrNull()?.price
+        if (marketPlacePrice != null) {
+            product.pricePerUnit = marketPlacePrice
+        }
+    }
     /* ***************** */
     /*    View Manager   */
     /* ***************** */
 
     override fun onShoppingCartClick(model: ProductCellLayout.Model) {
+        updateMarketPlacePriceLocal(model.product)
         dialog = addToShoppingCart(model.product) { quantity ->
-            viewModel.updateItemQuantity(model.product, quantity)
+            viewModel.updateItemQuantity(model.product, quantity, offerId = model.product.marketPlace?.offerId)
         }
         tagManager.sendAddToCartFromSearch(model.product)
         tagManager.sendAdjustAddToCartEvent()

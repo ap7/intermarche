@@ -16,7 +16,7 @@ data class CheckoutRequestJson(@SerializedName("panier") val shoppingCart: Shopp
             val products = ArrayList<ItemJson>()
             shoppingCart.products.forEach {
                 products.add(ItemJson(acceptsSubstitution = it.acceptsSubstitution, product = ProductJson(it.product.productId
-                                                                                                                  ?: "", it.product.privateData), comment = it.comment
+                                                                                                                  ?: "", emptyList(), it.product.privateData), comment = it.comment
                         ?: "", quantity = it.quantity))
 
             }
@@ -47,6 +47,7 @@ data class OrderRequestJson(@SerializedName("panier") val shoppingCart: Shopping
                             @SerializedName("idTypeLivraison") val deliveryMethodId: String,
                             @SerializedName("idTypeCommande") val orderTypeId: String,
                             @SerializedName("typePaiement") val paymentOptionId: String,
+                            @SerializedName("identifiantsJeux") val idJackpotAccepted: List<Int>? = null,
                             @SerializedName("typeCarte") val paymentCard: String? = null) {
 
     data class SmsInfosJson(@SerializedName("optinSMS") val optin: Boolean,

@@ -15,6 +15,7 @@ data class OrderPlacement(val storeId: String,
                           val nif: String? = null,
                           val deliveryMethod: String,
                           val orderTypeId: String = "COMMANDE",
+                          val idJackpotAccepted :List<Int>? = null,
                           val paymentType: DeliveryMethod.PaymentOption.Type,
                           var paymentCard: PaymentCard? = null) {
     data class SmsInfos(val optin: Boolean, val phoneNumber: String?)

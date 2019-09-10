@@ -68,6 +68,7 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
     private val optinEmail by unsafeLazy { findViewById<BooleanRadioGroup>(R.id.full_form_optin_email) }
     private val optinMail by unsafeLazy { findViewById<BooleanRadioGroup>(R.id.full_form_optin_mail) }
     private val optinShareDetails by unsafeLazy { findViewById<BooleanRadioGroup>(R.id.full_form_optin_share_details) }
+    private val optinGroupement by unsafeLazy { findViewById<BooleanRadioGroup>(R.id.full_form_optin_groupement) }
 
     private val seeMore by bindView<LinearLayout>(R.id.see_more)
     private val tosTextViewForeground by bindView<View>(R.id.signup_terms_of_service_foreground)
@@ -138,6 +139,11 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
         optinShareDetails.apply {
             addOnOptionChangeListener { value -> viewModel.form.optinShareDetails = value }
             viewModel.form.optinShareDetails?.let { value = it }
+        }
+
+        optinGroupement.apply {
+            addOnOptionChangeListener { value -> viewModel.form.optinGroupement = value }
+            viewModel.form.optinGroupement?.let { value = it }
         }
 
         countryView.values = viewModel.form.selectableCountries

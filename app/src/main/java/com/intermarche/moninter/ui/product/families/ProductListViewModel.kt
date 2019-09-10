@@ -9,7 +9,6 @@ import com.intermarche.moninter.core.product.toSelectedFilters
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.getQuantity
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
@@ -20,7 +19,6 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.mapStateWithRetry
-import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerViewModel
 import com.intermarche.moninter.ui.shared.views.product.combineWithShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode
@@ -28,10 +26,7 @@ import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.shared.views.product.filter.toUiModel
 import com.jakewharton.rxrelay2.BehaviorRelay
 import com.jakewharton.rxrelay2.PublishRelay
-import io.reactivex.Completable
-import io.reactivex.CompletableObserver
 import io.reactivex.Observable
-import io.reactivex.disposables.Disposable
 import io.reactivex.subjects.BehaviorSubject
 import timber.log.Timber
 import java.util.Locale
@@ -112,10 +107,10 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
     }
 
     fun replaceProduct(newProduct: Product, oldProduct: Product, newQuantity: Int, observer: (() -> Unit)?) {
-        val oldProductQuantity = shoppingCart[oldProduct.ean13]?.quantityIncrementCount ?: 0
-        shoppingCart.addProductIntoCart(newProduct, newQuantity, false) {
-            shoppingCart.addProductIntoCart(oldProduct, -oldProductQuantity, false, observer)
-        }
+        val oldProductQuantity = shoppingCart[oldProduct.idProduit]?.quantityIncrementCount ?: 0
+        shoppingCart.addProductIntoCart(newProduct, newQuantity, false, offerId = newProduct.marketPlace?.offerId, action = {
+            shoppingCart.addProductIntoCart(oldProduct, -oldProductQuantity, false, observer, offerId = newProduct.marketPlace?.offerId)
+        })
 
     }
 

@@ -42,5 +42,11 @@ class AndroidSharedPreferencesStorage(context: Context) : PreferencesStorage {
         sharedPref.edit().putStringSet(key, newSet).apply()
     }
 
+    override fun save(key: String, value: Boolean) {
+        sharedPref.edit().putBoolean(key, value).apply()
+    }
 
+    override fun getBoolean(key: String): Boolean {
+       return sharedPref.getBoolean(key, false)
+    }
 }

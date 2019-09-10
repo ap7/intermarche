@@ -56,7 +56,6 @@ fun autobind(recycler: RecyclerView,
     (recycler.adapter!! as AutobindedViewModelAdapter).apply {
         replaceData(autobindedViewModels.orEmpty())
     }
-
     onScroll(
             recycler = recycler,
             firstPosition = firstPosition,

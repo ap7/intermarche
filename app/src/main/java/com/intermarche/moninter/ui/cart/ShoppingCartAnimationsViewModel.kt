@@ -1,14 +1,23 @@
 package com.intermarche.moninter.ui.cart
 
+import android.app.ActionBar
+import android.content.Context
+import android.text.Layout
+import android.text.Spanned
+import android.view.ViewGroup
+import androidx.recyclerview.widget.RecyclerView
+import androidx.recyclerview.widget.StaggeredGridLayoutManager
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
-import com.intermarche.moninter.domain.shopAnimations.ShopAnimationActionType.SHOP
-import com.intermarche.moninter.domain.shopAnimations.ShopAnimationActionType.URL
+import com.intermarche.moninter.domain.shopAnimations.ShopAnimationActionType.*
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImageType.BACKGROUND
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImageType.FOREGROUND
+import com.intermarche.moninter.tools.featureflipping.FeatureFlipping
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isJackpotEnabled
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.android.toHtmlSpanned
+import timber.log.Timber
 
 class ShoppingCartAnimationsViewModel(animations: List<ShopAnimation>,
                                       shoppingCartAnimationsListener: ShoppingCartAnimationsListener,
@@ -16,24 +25,49 @@ class ShoppingCartAnimationsViewModel(animations: List<ShopAnimation>,
                                       override val variable: Int = BR.model) : AutobindedViewModel {
 
     val hasAnimations: Boolean = animations.isNotEmpty()
+    val onlyOneAnimation: Boolean = animations.size == 1
+    val animations = animations.mapIndexed { index, anim -> ShoppingCartAnimationViewModel(animation = anim, listener = shoppingCartAnimationsListener) }
+    fun getAvailableLayoutManager(context: Context): RecyclerView.LayoutManager = StaggeredGridLayoutManager(1, RecyclerView.HORIZONTAL)
 
-    val animations = animations.map { ShoppingCartAnimationViewModel(it, shoppingCartAnimationsListener) }
-
-    val itemSize = if (animations.size == 1) 1.0 else .90
 }
 
-class ShoppingCartAnimationViewModel(animation: ShopAnimation,
+class ShoppingCartAnimationViewModel(private val animation: ShopAnimation,
                                      private val listener: ShoppingCartAnimationsListener,
                                      override val layout: Int = R.layout.shopping_cart_animation,
                                      override val variable: Int = BR.model) : AutobindedViewModel {
 
+
     val backgroundUrl = animation.images.firstOrNull { it.type == BACKGROUND }?.url
     val imageUrl = animation.images.firstOrNull { it.type == FOREGROUND }?.url
-
-    private val cta = animation.actions.firstOrNull()
+    val isJackpot = if (isJackpotEnabled()) animation.isJackpotGame else false
+    val isChecked = animation.consentChecked
+    private val cta = animation.actions.find {
+        it.type != URL_JACKPOT
+    }
 
     val hasCta: Boolean = cta != null
-    val ctaText: String = cta?.text ?: ""
+    fun getCtaText(context: Context): String {
+        return cta?.text?.let {
+            if (it.isEmpty()) {
+                context.getString(R.string.shop_animation_text_cta_default)
+            } else {
+                it
+            }
+        } ?: ""
+    }
+
+    fun getConsentText(context: Context): Spanned {
+        return context.getString(R.string.shop_animaton_text_consent).toHtmlSpanned()
+    }
+
+    fun onConsentTextClick() {
+        val urlJackpot = animation.actions.firstOrNull {
+            it.type == URL_JACKPOT
+        }?.value
+        if (urlJackpot != null) {
+            listener.onGotoUrl(urlJackpot)
+        }
+    }
 
     val text: CharSequence = animation.text.toHtmlSpanned()
 
@@ -43,9 +77,16 @@ class ShoppingCartAnimationViewModel(animation: ShopAnimation,
             URL -> listener.onGotoUrl(cta.value)
         }
     }
+
+    fun onJackpotChecked(checked: Boolean) {
+        Timber.e("Jackpot Checked $checked")
+        listener.onJackpotChecked(checked, animation.id)
+
+    }
 }
 
 interface ShoppingCartAnimationsListener {
     fun onGotoShop(shopId: String)
     fun onGotoUrl(url: String)
+    fun onJackpotChecked(checked: Boolean, animationId: Int)
 }

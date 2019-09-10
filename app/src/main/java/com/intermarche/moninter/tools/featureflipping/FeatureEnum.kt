@@ -16,7 +16,10 @@ enum class FeatureEnum(val featureId: Int, val isActivatedByDefault: Boolean = f
     SEARCH_WITH_SCAN(R.id.feature_search_with_scan, isActivatedByDefault = FeatureFlippingDefaultsValues.SEARCH_WITH_SCAN_DEFAULT_VALUE),
     PRODUCT_DETAILS_V3(R.id.feature_product_details_V2, isActivatedByDefault = FeatureFlippingDefaultsValues.PRODUCT_DETAILS_V3_DEFAULT_VALUE),
     DOUBLE_PANIER(R.id.feature_double_panier, isActivatedByDefault = FeatureFlippingDefaultsValues.DOUBLE_PANIER_DEFAULT_VALUE),
-    CUSTOMISATION_HOME(R.id.feature_customisation_home, isActivatedByDefault = FeatureFlippingDefaultsValues.CUSTOMISATION_HOME_DEFAULT_VALUE);
+    CUSTOMISATION_HOME(R.id.feature_customisation_home, isActivatedByDefault = FeatureFlippingDefaultsValues.CUSTOMISATION_HOME_DEFAULT_VALUE),
+    FID_ORDER_DATE(R.id.feature_fid_order_date, isActivatedByDefault = FeatureFlippingDefaultsValues.FID_ORDER_DATE),
+    USUAL_PRODUCTS_UPADTE (R.id.usual_products_update,isActivatedByDefault = FeatureFlippingDefaultsValues.USUAL_PRODUCT_UPDATE),
+    JACKPOT(R.id.feature_jackpot, isActivatedByDefault = FeatureFlippingDefaultsValues.JACKPOT_DEFAULT_VALUE);
 
 
     companion object {

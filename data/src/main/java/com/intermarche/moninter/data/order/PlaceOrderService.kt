@@ -7,6 +7,7 @@ import com.intermarche.moninter.data.network.checkout.CheckoutApi
 import com.intermarche.moninter.data.network.checkout.toJson
 import com.intermarche.moninter.data.network.checkout.toOrderPaymentRedirection
 import com.intermarche.moninter.data.network.checkout.toOrderRecap
+import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
 import com.intermarche.moninter.domain.cart.CartSnapshot
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
@@ -29,7 +30,7 @@ class PlaceOrderService(private val shoppingCartRepository: ShoppingCartReposito
                             else -> checkoutApi
                                     .placeOrder(order.toJson(snapshot.toJson()))
                                     .map { orderResponse ->
-                                        orderResponse.toOrderRecap(shoppingCartRepository.cartId, shoppingCartRepository.getAll().toList())
+                                        orderResponse.toOrderRecap(shoppingCartRepository.cartId, shoppingCartRepository.getAll(ITM).toList())
                                     }
                         }
                     }
@@ -44,7 +45,7 @@ class PlaceOrderService(private val shoppingCartRepository: ShoppingCartReposito
                         when (snapshot) {
                             null -> Single.error(RuntimeException("Should not happen, snapshot should be filled"))
                             else -> checkoutApi.placeOrder(order.toJson(snapshot.toJson())).map { orderResponse ->
-                                orderResponse.toOrderPaymentRedirection(shoppingCartRepository.cartId, shoppingCartRepository.getAll().toList())
+                                orderResponse.toOrderPaymentRedirection(shoppingCartRepository.cartId, shoppingCartRepository.getAll(ITM).toList())
                             }
                         }
                     }
@@ -53,4 +54,4 @@ class PlaceOrderService(private val shoppingCartRepository: ShoppingCartReposito
 
 }
 
-private fun CartSnapshot.toJson() = LastSynchronizedShoppingCartJson(lastSyncDate, this.syncedItems.map { ItemJson(ProductJson(it.productId, it.privateData), it.quantity, it.comment, it.acceptSubstitution) })
+private fun CartSnapshot.toJson() = LastSynchronizedShoppingCartJson(lastSyncDate, this.syncedItems.map { ItemJson(ProductJson(it.productId, emptyList(), it.privateData), it.quantity, it.comment, it.acceptSubstitution) })

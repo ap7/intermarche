@@ -230,7 +230,7 @@ class TagManager(private val tagLooper: TagLooper,
         }
 
         withAT {
-            showQuickViewFromSearch(product.ean13, product.label)
+            showQuickViewFromSearch(product.idProduit, product.label)
         }
     }
 

@@ -81,7 +81,9 @@
             app:onRefreshListener="@{() -> model.onRefresh()}"
             app:refreshing="@{model.isLoading}">
 
-            <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
 
                 <include
                     layout="@layout/commons_scrollable_empty_state"
@@ -90,7 +92,18 @@
                     android:layout_gravity="center"
                     android:visibility="@{model.emptyStateViewModel == null ? View.GONE : View.VISIBLE}"
                     app:layout_behavior="@string/appbar_scrolling_view_behavior"
-                    bind:model="@{model.emptyStateViewModel}"/>
+                    bind:model="@{model.emptyStateViewModel}"
+                    tools:visibility="gone"/>
+
+                <include
+                    android:id="@+id/headerContainer"
+                    layout="@layout/usual_product_list_header"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/value_40dp"
+                    android:visibility="@{(model.emptyStateViewModel == null || !model.productsViewModel.isEmpty())? View.VISIBLE : View.GONE}"
+                    app:layout_behavior="@string/appbar_scrolling_view_behavior"
+                    bind:model="@{model.headerListViewModel}"
+                    tools:visibility="gone"/>
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/usual_products_lists"
@@ -99,10 +112,11 @@
                     visible="@{!model.isLoading || model.productsViewModel.isEmpty()}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_below="@+id/headerContainer"
                     android:clipChildren="false"
                     android:transitionGroup="false"
                     tools:listitem="@layout/binded_product_list_item"/>
-            </FrameLayout>
+            </RelativeLayout>
         </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
 

@@ -22,9 +22,9 @@ data class OrdersPlacedResponse(@SerializedName("commandes") val orders: List<Or
             @SerializedName("estModifiableOuAnnulable") val isCancelable: Boolean,
             @SerializedName("articles") val items: List<ItemJson>,
             @SerializedName("devise") val currency: String,
-            @SerializedName("totalBri")val  totalBri :Double,
-            @SerializedName("totalBonsAchat") val totalBonsAchat :Double,
-            @SerializedName("totalCodeReduction") val totalCodeReduction :Double,
+            @SerializedName("totalBri") val totalBri: Double,
+            @SerializedName("totalBonsAchat") val totalBonsAchat: Double,
+            @SerializedName("totalCodeReduction") val totalCodeReduction: Double,
             @SerializedName("urlFacture") val invoiceUrl: String?) {
 
         data class TimeSlotJson(@SerializedName("date") val date: String,

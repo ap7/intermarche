@@ -3,6 +3,8 @@ package com.intermarche.moninter.ui.product.details
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.data.analytics.TagManager
+import com.intermarche.moninter.domain.cart.CART_TYPE.ALL
+import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
@@ -13,7 +15,6 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
-import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.account.Data.store
 import com.intermarche.moninter.ui.product.Data
@@ -31,11 +32,9 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.ArgumentMatchers
 import org.mockito.Mock
-import org.mockito.Mockito.isNull
 import org.mockito.Mockito.never
 import org.mockito.Mockito.verify
 import org.mockito.MockitoAnnotations
-import org.mockito.junit.MockitoJUnitRunner
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
@@ -62,7 +61,7 @@ class ProductDetailsViewModelTest {
     fun setUp() {
         ItmSchedulers.initForTests()
         MockitoAnnotations.initMocks(this)
-        given(shoppingCart.observeItems()).willReturn(mockCartObservable)
+        given(shoppingCart.observeItems(ITM)).willReturn(mockCartObservable)
         given(productDetailsInteractor.get(any())).willReturn(Single.error(RuntimeException("test error")))
     }
 
@@ -77,6 +76,7 @@ class ProductDetailsViewModelTest {
     fun should_get_shopping_cart_when_observed() {
         // Given
         val viewModel = viewModel()
+
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store)))
 
         // When
@@ -92,7 +92,7 @@ class ProductDetailsViewModelTest {
         // Given
         val viewModel = viewModel()
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = listOf(ECommerceService(DRIVE))))))
-        given(shoppingCart.observeItems()).willReturn(Observable.just(shoppingCart()))
+        given(shoppingCart.observeItems(ALL)).willReturn(Observable.just(shoppingCart()))
         val listener = mock<Listener>()
         viewModel.listener = listener
 
@@ -143,7 +143,7 @@ class ProductDetailsViewModelTest {
         viewModel.addToCart()
 
         // Then
-        verify(shoppingCart).addProductIntoCart(same(product), eq(1), eq(true), ArgumentMatchers.isNull())
+        verify(shoppingCart).addProductIntoCart(same(product), eq(1), eq(true), ArgumentMatchers.isNull(),ArgumentMatchers.isNull())
 
     }
 
@@ -166,7 +166,7 @@ class ProductDetailsViewModelTest {
     fun should_item_not_be_in_cart_when_it_is_absent() {
         // Given
         val viewModel = viewModel()
-        val newCart = shoppingCart(items = listOf(ShoppingCart.Item(product.copy(ean13 = "somethingElse"), 1, product.isSubstitutable, true, comment = "")))
+        val newCart = shoppingCart(items = listOf(ShoppingCart.Item(product.copy(idProduit = "somethingElse"), 1, product.isSubstitutable, true, comment = "")))
 
         // When
         mockCartObservable.onNext(newCart)

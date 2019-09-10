@@ -9,11 +9,13 @@ import com.intermarche.moninter.core.toImageRes
 import com.intermarche.moninter.core.toLabel
 import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.data.order.PlaceOrderService
+import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddress
+import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
 import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
@@ -54,6 +56,7 @@ import io.reactivex.Maybe
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.functions.BiFunction
+import io.reactivex.functions.Function3
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 import java.util.Locale
@@ -72,7 +75,8 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                         userSession: UserSession,
                         country: Account.Country,
                         private val usualProductsRepository: ProductSearchRepository,
-                        deliveryMethodsRepository: DeliveryMethodsRepository) : BaseShoppingCartViewModel(shoppingCart, deliveryMethodsRepository = deliveryMethodsRepository, locale = Locale.FRANCE, userStoresManager = storesManager, userSession = userSession) {
+                        deliveryMethodsRepository: DeliveryMethodsRepository,
+                        val onlinePreferences: OnlinePreferences) : BaseShoppingCartViewModel(shoppingCart, deliveryMethodsRepository = deliveryMethodsRepository, locale = Locale.FRANCE, userStoresManager = storesManager, userSession = userSession) {
 
     val form = CheckoutFormModel(orderPhoneNumber = userProfile.getAccount()!!.cellPhone,
                                  country = country)
@@ -86,7 +90,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
 
     var productCount: Int = shoppingCartSummary.itemCount
 
-    var cumbersomeProducts = shoppingCart.getItems().extractCumbersome()
+    var cumbersomeProducts = shoppingCart.getItems(ITM).extractCumbersome()
 
     var cartAmount = shoppingCartSummary.price
 
@@ -132,7 +136,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
         } else {
             shoppingCart.getItems()
                     .filter {
-                        it.product.ean13 in listEan
+                        it.product.idProduit in listEan
                     }
         }
     }
@@ -153,19 +157,27 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
     fun observeDriveStore(): Single<Store> = storesManager.getStoreOrError()
 
     fun observePlacingOrder(): Completable {
+        val idJackPotAccepted = onlinePreferences.getAnimationAcceptedId()
         return storesManager.getStoreOrError()
                 .flatMap {
-                    placeOrderService.placeOrder(form.toOrderPlacement(it.id))
-                }.doOnSuccess { orderRecap = it }
+                    placeOrderService.placeOrder(form.toOrderPlacement(it.id, idJackPotAccepted))
+                }.doOnSuccess {
+                    orderRecap = it
+                    onlinePreferences.removeConsentAnimation()
+                }
                 .toCompletable()
     }
 
     fun observePlacingOrderWithPayment(): Completable {
+        val idJackPotAccepted = onlinePreferences.getAnimationAcceptedId()
         return storesManager.getStoreOrError()
                 .flatMap {
-                    placeOrderService.placeOrderWithPayment(form.toOrderPlacement(it.id))
+                    placeOrderService.placeOrderWithPayment(form.toOrderPlacement(it.id, idJackPotAccepted))
                 }
-                .doOnSuccess { orderPaymentRedirection = it }
+                .doOnSuccess {
+                    orderPaymentRedirection = it
+                    onlinePreferences.removeConsentAnimation()
+                }
                 .toCompletable()
     }
 
@@ -240,13 +252,13 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                            totalFees = fees.sumByDouble { if (it.amount.isFree) .0 else it.amount.value },
                            totalPayable = totalPayable,
                            orderRecap = recap,
-                           orderPlacement = form.toOrderPlacement(store.id),
+                           orderPlacement = form.toOrderPlacement(store.id, null),
                            shopAnimations = animations.toShopAnimationsViewModel(onAnimationClick))
         }).toMaybe()
     } ?: Maybe.empty<UiOrderSummary>()
 
     fun deleteCumbersomeProducts() {
-        if (cumbersomeProducts.isNotEmpty()) shoppingCart.delete(cumbersomeProducts.map { it.product })
+        if (cumbersomeProducts.isNotEmpty()) shoppingCart.delete(cumbersomeProducts)
     }
 
     fun cartFooter(locale: Locale = Locale.getDefault()): UiCartFooter = shoppingCartSummary.toUiShoppingCartSummary(androidResources, locale)
@@ -297,15 +309,17 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
         var useCoupons: Boolean = false
     }
 
-    private fun CheckoutFormModel.toOrderPlacement(driveStoreId: String) = OrderPlacement(
+    private fun CheckoutFormModel.toOrderPlacement(driveStoreId: String, idJackPotAccepted: Int?) = OrderPlacement(
             storeId = driveStoreId,
             slotId = pickedSlot!!.timeSlot.id,
-            smsInfos = OrderPlacement.SmsInfos(orderPhoneOptin?.let { it } ?: false, orderPhoneNumber),
+            smsInfos = OrderPlacement.SmsInfos(orderPhoneOptin?.let { it }
+                                                       ?: false, orderPhoneNumber),
             deliveryMethod = pickedDeliveryMethod!!.deliveryType,
             paymentType = paymentMethod!!.value.type,
             usingLoyalty = cashbackAmount,
             discountCode = currentBenefitCode?.code,
             paymentCard = paymentCard,
+            idJackpotAccepted = if (idJackPotAccepted == null) null else listOf(idJackPotAccepted),
             useCoupons = useCoupons)
 
     //TODO: Test
@@ -343,7 +357,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
         return shoppingCart.retryStepOne(items)
                 .map {
                     checkoutMethods = it
-                    shoppingCartSummary = getCartSummary()
+                    shoppingCartSummary = getCartSummary(ITM)
                     reinitValues()
                     validateCart(it, accessMode)
                 }.subscribeOn(ItmSchedulers.io())
@@ -443,13 +457,17 @@ private fun List<ShopAnimation>.toShopAnimationsViewModel(onAnimationClick: (url
 
 private fun ShopAnimation.toShopAnimationViewModel(onAnimationClick: (url: String) -> Unit): CheckoutShopAnimationViewModel {
 
-    val action = actions.first { it.type == URL }
+    val action = actions.firstOrNull() { it.type == URL }
     return CheckoutShopAnimationViewModel(title = title,
                                           text = text,
                                           footer = footerText,
-                                          actionName = action.text,
+                                          actionName = action?.text ?: "",
                                           imageUrl = images.firstOrNull { it.type == FOREGROUND }?.url,
-                                          action = { onAnimationClick(action.value) })
+                                          action = {
+                                              if (action != null) {
+                                                  onAnimationClick(action.value)
+                                              }
+                                          })
 }
 
 class MinModeOrderAmountException(minDeliveryAmount: String) : BusinessException(minDeliveryAmount)

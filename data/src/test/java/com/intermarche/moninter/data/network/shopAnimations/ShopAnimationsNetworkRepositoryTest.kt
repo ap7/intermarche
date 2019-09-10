@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network.shopAnimations
 
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.shopAnimations.ActionTypeJson.SHOP
+import com.intermarche.moninter.data.network.shopAnimations.ActionTypeUrlJson.JACKPOT_URL
 import com.intermarche.moninter.data.network.shopAnimations.AnimationTypeJson.CONTENT
 import com.intermarche.moninter.data.network.shopAnimations.ImageTypeJson.BACKGROUND
 import com.intermarche.moninter.data.network.shopAnimations.ShopAnimationsNetworkRepository.Companion.HOME_ANIMATIONS_CACHE_KEY
@@ -20,6 +21,7 @@ import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
+import java.net.URL
 
 
 @RunWith(MockitoJUnitRunner::class)
@@ -155,10 +157,10 @@ class ShopAnimationsNetworkRepositoryTest {
                               footerText = "footer",
                               order = position,
                               images = listOf(ShopAnimationImageJson(url = "http://monimage.com", type = BACKGROUND)),
-                              actions = listOf(ShopAnimationActionsJson(type = SHOP, text = "text du lien", value = "54")),
+                              actions = listOf(ShopAnimationActionsJson(type = SHOP, text = "text du lien", value = "54", typeActionUrl = JACKPOT_URL)),
                               type = CONTENT,
-                              childAnimations = null
-            )
+                              childAnimations = null,
+                              id = 0)
 
 
     private fun shopAnimationsJson(title: String = "Title", text: String = "Text") = ShopAnimationsJson(listOf(shopAnimationJson(title, text, 1)))
@@ -170,5 +172,5 @@ class ShopAnimationsNetworkRepositoryTest {
             order = position,
             images = listOf(ShopAnimationImage(url = "http://monimage.com", type = ShopAnimationImageType.BACKGROUND)),
             actions = listOf(ShopAnimationAction(type = ShopAnimationActionType.SHOP, text = "text du lien", value = "54"))
-    )
+            , id = 0)
 }

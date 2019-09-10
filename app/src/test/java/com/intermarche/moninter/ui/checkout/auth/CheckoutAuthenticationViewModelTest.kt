@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.checkout.auth
 
+import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.store.user.StorePresent
@@ -37,7 +38,7 @@ class CheckoutAuthenticationViewModelTest {
     fun setup() {
         ItmSchedulers.initForTests()
         checkoutAuthenticationViewModel = CheckoutAuthenticationViewModel(shoppingCart = shoppingCart, storesManager = storesManager)
-        given(shoppingCart.observeItems()).willReturn(Observable.just(emptyList()))
+        given(shoppingCart.observeItems(ITM)).willReturn(Observable.just(emptyList()))
     }
 
     @Test
@@ -45,7 +46,7 @@ class CheckoutAuthenticationViewModelTest {
         //Given
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store)))
         val cart = BehaviorSubject.createDefault<Collection<Item>>(emptyList())
-        given(shoppingCart.observeItems()).willReturn(cart)
+        given(shoppingCart.observeItems(ITM)).willReturn(cart)
 
         //When
         val test = checkoutAuthenticationViewModel.observeShopOrCartUpdates().test()

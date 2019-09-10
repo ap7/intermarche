@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.cart
 
 import android.content.Context
+import android.provider.Settings.Global
 import androidx.room.ColumnInfo
 import androidx.room.Dao
 import androidx.room.Entity
@@ -10,11 +11,14 @@ import androidx.room.PrimaryKey
 import androidx.room.Query
 import androidx.room.Transaction
 import androidx.room.TypeConverter
+import com.google.gson.Gson
 import com.intermarche.moninter.data.cart.DaoCartEventType.CLEAR
 import com.intermarche.moninter.data.cart.DaoCartEventType.COMMENT
 import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY
+import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY_MKP
 import com.intermarche.moninter.data.cart.DaoCartEventType.SNAPSHOT
 import com.intermarche.moninter.data.cart.DaoCartEventType.SUBSTITUTION
+import com.intermarche.moninter.domain.cart.SynchronizedItems.DetailsPaniers
 import com.intermarche.moninter.utils.toEpochMilli
 import com.intermarche.moninter.utils.toZonedDateTime
 import io.reactivex.Completable
@@ -29,6 +33,7 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
 
     companion object {
         private const val SUBSTITUTABLE = "substitutable"
+        private const val CART_DETAILS = "cart_details"
         private const val LAST_SNAPSHOT_DATE = "last snapshot date"
         private const val SNAPSHOT_PRICE = "snapshot price"
         private const val PRICE_FACTOR = 10000.0
@@ -55,6 +60,21 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
             null
         }
 
+    val detailsPanier: DetailsPaniers?
+        get() {
+            val detailsPaniersJson = sharedPref.getString(CART_DETAILS, "")
+            return detailsPaniersJson?.let {
+                if (it.isEmpty()) {
+                    null
+                } else {
+                    val gson = Gson()
+                    gson.fromJson(it, DetailsPaniers::class.java)
+                }
+            } ?: kotlin.run {
+                null
+            }
+        }
+
     var cartId: String?
         get() = sharedPref.getString(CART_ID, null)
         set(value) {
@@ -65,6 +85,7 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
         wrappedDao.insertAll(event)
         emitter.onComplete()
     }
+
 
     fun getAllEvents(): Single<List<DaoCartEvent>> = Single.create { emitter ->
         val sortedEvents = wrappedDao.getAllEvents()
@@ -88,9 +109,11 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
                         lastSnapshotDate: ZonedDateTime?,
                         substitutionStatus: Boolean,
                         snapshotPrice: Double?,
+                        detailsPaniers: DetailsPaniers?,
                         isUserConnected: Boolean) = Completable.create { emitter ->
 
         wrappedDao.replaceSnapshot(validatedEventIds, newEvents, isUserConnected)
+        writeDetailsPaniers(detailsPaniers)
         writeLastSnapshotDate(lastSnapshotDate)
         writeSubstitutable(substitutionStatus)
         writeSnapshotPrice(snapshotPrice)
@@ -120,6 +143,19 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
             sharedPref.edit().putLong(SNAPSHOT_PRICE, (snapshotPrice * PRICE_FACTOR).toLong()).apply()
         }
     }
+
+    fun writeDetailsPaniers(detailsPaniers: DetailsPaniers?) {
+        detailsPaniers?.let {
+            val gson = Gson()
+            val detailsPaniersJson = gson.toJson(it)
+            sharedPref.edit().putString(CART_DETAILS, detailsPaniersJson).apply()
+        } ?: kotlin.run {
+            sharedPref.edit().putString(CART_DETAILS, "").apply()
+
+        }
+
+    }
+
 
 }
 
@@ -223,6 +259,8 @@ data class DaoCartEvent(
          */
         @ColumnInfo(name = "date") val date: Long,
         @ColumnInfo(name = "comment") val comment: String?,
+        @ColumnInfo(name = "quantity_global") val quantityGlobal: Int? = null,
+        @ColumnInfo(name = "offer_id") val offerId: String? = null,
         /**
          * Auto-generated increment-only identifier.
          */
@@ -303,12 +341,26 @@ fun clearEvent(date: Long) = DaoCartEvent(
         date = date
 )
 
+fun quantityMkpEvent(date: Long, offerId: String, quantityDiff: Int, quantityGlobal: Int, productId: String) = DaoCartEvent(
+        productId = productId,
+        offerId = offerId,
+        quantityDiff = quantityDiff,
+        quantityGlobal = quantityGlobal,
+        privateData = "",
+        productJson = "",
+        acceptsSubstitution = true,
+        amount = null,
+        type = QUANTITY_MKP,
+        comment = "",
+        date = date
+)
 
 enum class DaoCartEventType {
     SNAPSHOT,
     QUANTITY,
     SUBSTITUTION,
     COMMENT,
+    QUANTITY_MKP,
     CLEAR;
 }
 

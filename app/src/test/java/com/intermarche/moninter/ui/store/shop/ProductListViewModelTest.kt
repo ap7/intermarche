@@ -2,6 +2,8 @@ package com.intermarche.moninter.ui.store.shop
 
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.core.product.Sort
+import com.intermarche.moninter.domain.cart.CART_TYPE.ALL
+import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.search.ProductList
@@ -25,7 +27,6 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.ArgumentMatchers
-import org.mockito.Mockito.isNull
 import org.mockito.Mockito.verify
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
@@ -161,7 +162,7 @@ class ProductListViewModelTest {
         viewModel.updateItemQuantity(product, 2)
 
         // Then
-        verify(shoppingCart).addProductIntoCart(eq(product), eq(2), eq(true), ArgumentMatchers.isNull())
+        verify(shoppingCart).addProductIntoCart(eq(product), eq(2), eq(true), ArgumentMatchers.isNull(),ArgumentMatchers.isNull())
     }
 
 
@@ -169,8 +170,8 @@ class ProductListViewModelTest {
     fun should_add_pages_when_invoking_next_page() {
         // Given
         val product1 = product
-        val product2 = product.copy(ean13 = "anotherOne")
-        val product3 = product.copy(ean13 = "yetAnotherOne")
+        val product2 = product.copy(idProduit = "anotherOne")
+        val product3 = product.copy(idProduit = "yetAnotherOne")
         given(productsByCategoryUseCase.execute(argThat { it.pageIndex == 1 })).willReturn(Single.just(ProductList(21, 1, 3, listOf(product1), emptyList())))
         given(productsByCategoryUseCase.execute(argThat { it.pageIndex == 2 })).willReturn(Single.just(ProductList(21, 2, 3, listOf(product2), emptyList())))
         given(productsByCategoryUseCase.execute(argThat { it.pageIndex == 3 })).willReturn(Single.just(ProductList(21, 3, 3, listOf(product3), emptyList())))
@@ -233,7 +234,7 @@ class ProductListViewModelTest {
      * *********************************************/
     private fun givenCart(items: List<ShoppingCart.Item>) {
         given(shoppingCart.getItems()).willReturn(items)
-        given(shoppingCart.observeItems()).willReturn(Observable.create { it.onNext(items) })
+        given(shoppingCart.observeItems(ALL)).willReturn(Observable.create { it.onNext(items) })
     }
 
 }

@@ -5,6 +5,8 @@ import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.data.network.NetworkUnavailableException
 import com.intermarche.moninter.domain.NetworkInfo
 import com.intermarche.moninter.domain.NetworkInfoStream
+import com.intermarche.moninter.domain.cart.CART_TYPE.ALL
+import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
@@ -156,11 +158,11 @@ class SearchViewModelTest {
                 .assertNotComplete()
                 .assertValueCount(6)
                 .assertValueAt(0) { it.loading }
-                .assertValueAt(1) { it.asSuccess().data.products[0].product.ean13 == defaultList1[0].ean13 }
+                .assertValueAt(1) { it.asSuccess().data.products[0].product.idProduit == defaultList1[0].idProduit }
                 .assertValueAt(2) { it.loading }
-                .assertValueAt(3) { it.asSuccess().data.products[0].product.ean13 == priceAscList2[0].ean13 }
+                .assertValueAt(3) { it.asSuccess().data.products[0].product.idProduit == priceAscList2[0].idProduit }
                 .assertValueAt(4) { it.loading }
-                .assertValueAt(5) { it.asSuccess().data.products[0].product.ean13 == capDescList3[0].ean13 }
+                .assertValueAt(5) { it.asSuccess().data.products[0].product.idProduit == capDescList3[0].idProduit }
     }
 
     @Test
@@ -314,9 +316,9 @@ class SearchViewModelTest {
     fun should_get_next_pages_when_requesting_next_page() {
         // Given
         val product = productData.domain.product
-        val product1 = product.copy(ean13 = "firstProduct")
-        val product2 = product.copy(ean13 = "secondProduct")
-        val product3 = product.copy(ean13 = "thirdProduct")
+        val product1 = product.copy(idProduit = "firstProduct")
+        val product2 = product.copy(idProduit = "secondProduct")
+        val product3 = product.copy(idProduit = "thirdProduct")
         given(productSearchRepository.searchProduct(any(), argThat { it.pageIndex == 1 }, any()))
                 .willReturn(Single.just(ProductList(totalCount = 3, lastPageIndex = 1, filters = emptyList(), totalPageCount = 3, products = listOf(product1))))
         given(productSearchRepository.searchProduct(any(), argThat { it.pageIndex == 2 }, any()))
@@ -475,7 +477,7 @@ class SearchViewModelTest {
 
     private fun mockedRandomProductFixedEan(int: Int): Product {
         val random = Random()
-        return productData.domain.product.copy(ean13 = "${int}",
+        return productData.domain.product.copy(idProduit = "${int}",
                                                brand = "Brand" + "${random.nextInt(100)}",
                                                label = "Label" + "${random.nextInt(100)}",
                                                conditioning = "Conditionning" + "${random.nextInt(100)}",
@@ -484,7 +486,7 @@ class SearchViewModelTest {
 
     private fun givenCart(items: List<Item>) {
         given(shoppingCart.getItems()).willReturn(items)
-        given(shoppingCart.observeItems()).willReturn(Observable.create { it.onNext(items) })
+        given(shoppingCart.observeItems(ALL)).willReturn(Observable.create { it.onNext(items) })
     }
 
 }

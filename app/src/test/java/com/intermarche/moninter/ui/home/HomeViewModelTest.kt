@@ -40,6 +40,7 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.account.Data
 import com.intermarche.moninter.ui.account.Data.store
 import com.intermarche.moninter.utils.Optional
@@ -229,6 +230,7 @@ class HomeViewModelTest {
     @Test
     fun should_observe_pending_orders() {
         // Given
+        LocalFeatureFlipping.init(RuntimeEnvironment.application)
         given(userSession.isSignedIn()).willReturn(true)
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("token", "accountId"))
         given(orderPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any(), any()))
@@ -269,6 +271,7 @@ class HomeViewModelTest {
     @Test
     fun should_retry_pending_orders() {
         // Given
+        LocalFeatureFlipping.init(RuntimeEnvironment.application)
         given(userSession.isSignedIn()).willReturn(true)
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("token", "accountId"))
         given(orderPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any(), any()))
@@ -385,7 +388,7 @@ class HomeViewModelTest {
                 order = 1,
                 images = listOf(ShopAnimationImage(url = "urlBackground", type = BACKGROUND),
                                 ShopAnimationImage(url = "urlForeground", type = FOREGROUND)),
-                actions = listOf(ShopAnimationAction(type = URL, text = "text du lien", value = "URL CTA")))
+                actions = listOf(ShopAnimationAction(type = URL, text = "text du lien", value = "URL CTA")), id = 13)
         val animations = listOf(shopAnimation)
         given(shopAnimationsRepository.getHomeShopAnimations(eq(store.id), any())).willReturn(Single.just(animations))
 
@@ -430,7 +433,7 @@ class HomeViewModelTest {
                 order = 1,
                 images = listOf(ShopAnimationImage(url = "urlBackground", type = BACKGROUND),
                                 ShopAnimationImage(url = "urlForeground", type = FOREGROUND)),
-                actions = listOf(ShopAnimationAction(type = URL, text = "text du lien", value = "URL CTA")))
+                actions = listOf(ShopAnimationAction(type = URL, text = "text du lien", value = "URL CTA")), id = 2)
         val animations = listOf(shopAnimation)
         given(shopAnimationsRepository.getHomeShopAnimations(eq(store.id), any())).willReturn(Single.just(animations))
 

@@ -182,7 +182,7 @@ class AtTagSender(private val siteId: Int,
         val atCart = tracker.Cart().set(cartId)//CartId
 
         items.forEach { item ->
-            val atProduct = atCart.Products().add("${item.product.ean13}[${item.product.label.toSlugify()}]")
+            val atProduct = atCart.Products().add("${item.product.idProduit}[${item.product.label.toSlugify()}]")
             atProduct.setCategory1(item.product.universeId.let { universId -> "$universId[${categoriesById[universId]?.name?.toSlugify()}]" })
                     .setCategory2(item.product.shelveId.let { shelveId -> "$shelveId[${categoriesById[shelveId]?.name?.toSlugify()}]" })
                     .setCategory3(item.product.familyId.let { familyId -> "$familyId[${categoriesById[familyId]?.name?.toSlugify()}]" })

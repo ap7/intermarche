@@ -74,59 +74,65 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@color/background_grey"
-                    android:orientation="vertical"
-                    android:padding="@dimen/value_16dp">
+                    android:orientation="vertical">
 
-
-                    <!-- Title -->
-                    <TextView
-                        style="@style/AppTheme.TextAppearance.Title.H4"
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/full_form_optin_title"/>
-
-                    <!-- Subtitle -->
-                    <TextView
-                        style="@style/AppTheme.TextAppearance"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/full_form_optin_body"/>
-
-                    <!-- Mail -->
-                    <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
-                        android:id="@+id/full_form_optin_mail"
-                        style="@style/AppTheme.BooleanRadioGroup"
-                        value="@={model.form.optinMail}"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        app:label="@string/full_form_optin_mail"/>
-
-
-                    <!-- SMS -->
-                    <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
-                        android:id="@+id/full_form_optin_sms"
-                        style="@style/AppTheme.BooleanRadioGroup"
-                        value="@={model.form.optinSms}"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        app:label="@string/full_form_optin_sms"/>
-
-
-                    <!-- (separator) -->
-                    <View
-                        style="@style/separatorHorizontal"
                         android:layout_marginBottom="@dimen/value_8dp"
-                        android:layout_marginTop="@dimen/value_8dp"/>
+                        android:background="@color/background_grey"
+                        android:orientation="vertical"
+                        android:padding="@dimen/value_16dp">
+                        <!-- Title -->
+                        <TextView
+                            style="@style/AppTheme.TextAppearance.Title.H4"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/full_form_optin_title"/>
 
-                    <!-- Email -->
-                    <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
-                        android:id="@+id/full_form_optin_email"
-                        style="@style/AppTheme.BooleanRadioGroup"
-                        value="@={model.form.optinEmail}"
+                        <!-- Subtitle -->
+                        <TextView
+                            style="@style/AppTheme.TextAppearance"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/full_form_optin_body"/>
+                    </LinearLayout>
+
+
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        app:label="@string/full_form_optin_email"/>
+                        android:orientation="vertical"
+                        android:padding="@dimen/value_16dp">
+
+                        <!-- SMS -->
+                        <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
+                            android:id="@+id/full_form_optin_sms"
+                            style="@style/AppTheme.BooleanRadioGroup"
+                            value="@={model.form.optinSms}"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            app:label="@string/full_form_optin_sms"/>
+
+                        <!-- Mail -->
+                        <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
+                            android:id="@+id/full_form_optin_mail"
+                            style="@style/AppTheme.BooleanRadioGroup"
+                            value="@={model.form.optinMail}"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            app:label="@string/full_form_optin_mail"/>
+
+                        <!-- Email -->
+                        <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
+                            android:id="@+id/full_form_optin_email"
+                            style="@style/AppTheme.BooleanRadioGroup"
+                            value="@={model.form.optinEmail}"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            app:label="@string/full_form_optin_email"/>
+
+                    </LinearLayout>
 
                     <!-- Newsletter -->
 
@@ -135,63 +141,88 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/value_16dp"
+                        android:background="@color/background_grey"
                         android:enabled="@{model.form.optinEmail == true}"
+                        android:padding="@dimen/value_16dp"
                         android:text="@string/full_form_optin_newsletter_options"
                         />
 
                     <!-- Newsletter : drive news-->
 
-                    <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
-                        style="@style/AppTheme.BooleanRadioGroup.Subgroup"
-                        enabled="@{model.form.optinEmail == true}"
-                        value="@={model.form.optinDriveInfo}"
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/value_16dp"
-                        label="@{model.form.optinDriveInfoTitle}"
-                        app:label="@string/full_form_optin_email_drive_news"
-                        />
+                        android:orientation="vertical"
+                        android:padding="@dimen/value_16dp">
+
+                        <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
+                            style="@style/AppTheme.BooleanRadioGroup.Subgroup"
+                            enabled="@{model.form.optinEmail == true}"
+                            label="@{model.form.optinDriveInfoTitle}"
+                            value="@={model.form.optinDriveInfo}"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/value_16dp"
+                            app:label="@string/full_form_optin_email_drive_news"
+                            />
 
 
-                    <!-- Newsletter : promos -->
+                        <!-- Newsletter : promos -->
 
-                    <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
-                        style="@style/AppTheme.BooleanRadioGroup.Subgroup"
-                        enabled="@{model.form.optinEmail == true}"
-                        value="@={model.form.optinPromo}"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        label="@{model.form.optinPromoTitle}"
-                        app:label="@string/full_form_optin_email_promo"
-                        />
+                        <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
+                            style="@style/AppTheme.BooleanRadioGroup.Subgroup"
+                            enabled="@{model.form.optinEmail == true}"
+                            label="@{model.form.optinPromoTitle}"
+                            value="@={model.form.optinPromo}"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            app:label="@string/full_form_optin_email_promo"
+                            />
 
 
-                    <!-- Newsletter : vouchers -->
-                    <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
-                        style="@style/AppTheme.BooleanRadioGroup.Subgroup"
-                        enabled="@{model.form.optinEmail == true}"
-                        value="@{model.form.optinFid}"
-                        visible='@{model.form.optinFidTitle != ""}'
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        label="@{model.form.optinFidTitle}"
-                        app:label="@string/full_form_optin_email_voucher"
-                        />
+                        <!-- Newsletter : vouchers -->
+                        <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
+                            style="@style/AppTheme.BooleanRadioGroup.Subgroup"
+                            enabled="@{model.form.optinEmail == true}"
+                            label="@{model.form.optinFidTitle}"
+                            value="@{model.form.optinFid}"
+                            visible='@{model.form.optinFidTitle != ""}'
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            app:label="@string/full_form_optin_email_voucher"
+                            />
+                    </LinearLayout>
+
                 </LinearLayout>
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@color/white"
+                    android:background="@color/background_grey"
                     android:orientation="vertical"
                     android:padding="@dimen/value_16dp">
+
+                    <!-- Groupement -->
+                    <TextView
+                        style="@style/AppTheme.TextAppearance"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/full_form_optin_groupement"/>
+
+                    <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
+                        android:id="@+id/full_form_optin_groupement"
+                        style="@style/AppTheme.BooleanRadioGroup"
+                        value="@={model.form.optinGroupement}"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        />
 
                     <!-- Partners -->
                     <TextView
                         style="@style/AppTheme.TextAppearance"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/full_form_optin_share_details"/>
+                        android:text="@string/full_form_optin_partenaire"/>
 
                     <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
                         android:id="@+id/full_form_optin_share_details"

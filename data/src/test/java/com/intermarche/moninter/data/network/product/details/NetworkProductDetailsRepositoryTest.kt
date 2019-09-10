@@ -16,6 +16,7 @@ import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.ArgumentMatchers
 import org.mockito.Mock
 import org.mockito.junit.MockitoJUnitRunner
 
@@ -40,7 +41,7 @@ class NetworkProductDetailsRepositoryTest {
                                                                            NUTRISCORE.toString(),
                                                                            NUTRITION.toString(),
                                                                            PRIX.toString(),
-                                                                           ORIGINE.toString()))))
+                                                                           ORIGINE.toString())), ArgumentMatchers.isNull()))
                 .willReturn(Single.just(detailsJson))
 
         // When
@@ -79,7 +80,7 @@ class NetworkProductDetailsRepositoryTest {
     @Test
     fun should_transfer_error_response_when_error_on_WS() {
         // Given
-        given(api.productDetails(any(), any(), any())).willReturn(Single.error(RuntimeException("Test error.")))
+        given(api.productDetails(any(), any(), any(), any())).willReturn(Single.error(RuntimeException("Test error.")))
 
         // When
         val test = repository.getProductDetails("storeId", "productId").test()

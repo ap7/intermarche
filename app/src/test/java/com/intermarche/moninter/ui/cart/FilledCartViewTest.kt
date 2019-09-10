@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.cart
 import android.content.Context
 import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
+import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ui.cart.view.Header
@@ -70,7 +71,7 @@ class FilledCartViewTest {
                                    item2,
                                    item5)
         // When
-        val processedItems = processList(cart, universes, context, null, null)
+        val processedItems = processList(cart, universes, context, null, null, ITM)
         // Then
         Truth.assertThat(processedItems).isEqualTo(expectedItems)
     }
@@ -115,7 +116,7 @@ class FilledCartViewTest {
                                    item2,
                                    item5)
         // When
-        val processedItems = processList(cart, universes, context, null, null)
+        val processedItems = processList(cart, universes, context, null, null, ITM)
         // Then
         Truth.assertThat(processedItems.toTypedArray() contentEquals expectedItems.toTypedArray()).isEqualTo(true)
     }
@@ -130,7 +131,7 @@ class FilledCartViewTest {
                           items = emptyList(),
                           uiSubstitution = UiSubstitution(true, 2))
         // When
-        val processedItems = processList(cart, emptyList(), context, null, null)
+        val processedItems = processList(cart, emptyList(), context, null, null, ITM)
         // Then
         Truth.assertThat(processedItems).isEqualTo(expectedItems)
     }
@@ -144,7 +145,7 @@ class FilledCartViewTest {
                           items = emptyList(),
                           uiSubstitution = null)
         // When
-        val processedItems = processList(cart, emptyList(), context, null, null)
+        val processedItems = processList(cart, emptyList(), context, null, null, ITM)
         // Then
         Truth.assertThat(processedItems).isEqualTo(expectedItems)
     }
@@ -167,7 +168,9 @@ class FilledCartViewTest {
                                                                 benefit = null,
                                                                 isAvailable = isAvailable,
                                                                 importantPicto = null,
-                                                                productOrigin = null
+                                                                productOrigin = null,
+                                                                marketPlaceDelivery = null,
+                                                                marketPlaceSeller = null
     )
 
 

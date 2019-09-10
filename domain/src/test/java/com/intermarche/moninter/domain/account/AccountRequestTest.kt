@@ -38,6 +38,7 @@ class AccountRequestTest {
                 email = true
                 shareDetails = true
                 phone = false
+                groupement=true
             }
             corporation {
                 companyName = "RED"
@@ -71,7 +72,7 @@ private val expectedAccountRequest = AccountRequest(isPro = true,
                                                     postCode = "75011",
                                                     country = Country("251", "FRANCE"),
                                                     corporation = Corporation("RED", "1234567890"),
-                                                    optins = Optins(true, true, true, true),
+                                                    optins = Optins(email = true, sms = true, mail = true, groupement = true, shareDetails = true),
                                                     storeId = "012345",
                                                     loyaltyCardNumber = "123456789",
                                                     loyaltyStoreId = "012345",

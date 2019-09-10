@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.store
 
-import com.google.android.gms.location.places.AutocompleteFilter
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
@@ -39,10 +38,8 @@ import io.reactivex.schedulers.Schedulers
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.mockito.ArgumentMatchers
 import org.mockito.BDDMockito
 import org.mockito.Mockito
-import org.mockito.Mockito.isNull
 import org.mockito.Mockito.verify
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config

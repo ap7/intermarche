@@ -320,19 +320,10 @@
                 android:background="@color/light_grey"
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
-                android:text="@string/signup_pro_optin_body"/>
-
-            <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
-                android:id="@+id/signup_pro_optin_email"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@color/light_grey"
-                android:paddingEnd="@dimen/form_horizontal_margin"
-                android:paddingStart="@dimen/form_horizontal_margin"
-                android:paddingTop="@dimen/value_24dp"
-                app:label="@string/signup_pro_optin_email"/>
+                android:text="@string/full_form_optin_body"/>
 
 
+            <!-- SMS -->
             <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
                 android:id="@+id/signup_pro_optin_sms"
                 android:layout_width="match_parent"
@@ -343,6 +334,7 @@
                 android:paddingTop="@dimen/value_24dp"
                 app:label="@string/signup_pro_optin_sms"/>
 
+            <!-- Mail -->
             <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
                 android:id="@+id/signup_pro_optin_mail"
                 android:layout_width="match_parent"
@@ -353,6 +345,18 @@
                 android:paddingTop="@dimen/value_24dp"
                 app:label="@string/signup_pro_optin_mail"/>
 
+            <!-- Email -->
+            <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
+                android:id="@+id/signup_pro_optin_email"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/light_grey"
+                android:paddingEnd="@dimen/form_horizontal_margin"
+                android:paddingStart="@dimen/form_horizontal_margin"
+                android:paddingTop="@dimen/value_24dp"
+                app:label="@string/signup_pro_optin_email"/>
+
+            <!-- Groupement -->
             <TextView
                 style="@style/AppTheme.TextAppearance"
                 android:layout_width="match_parent"
@@ -361,7 +365,28 @@
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
                 android:paddingTop="@dimen/form_field_vertical_margin"
-                android:text="@string/signup_pro_optin_share_details"/>
+                android:text="@string/full_form_optin_groupement"/>
+
+            <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
+                android:id="@+id/signup_pro_optin_groupement"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/light_grey"
+                android:gravity="end"
+                android:paddingEnd="@dimen/form_horizontal_margin"
+                android:paddingStart="@dimen/form_horizontal_margin"
+                android:paddingTop="@dimen/value_24dp"
+                app:isRequired="true"/>
+
+            <TextView
+                style="@style/AppTheme.TextAppearance"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/light_grey"
+                android:paddingEnd="@dimen/form_horizontal_margin"
+                android:paddingStart="@dimen/form_horizontal_margin"
+                android:paddingTop="@dimen/form_field_vertical_margin"
+                android:text="@string/full_form_optin_partenaire"/>
 
             <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
                 android:id="@+id/signup_pro_optin_share_details"

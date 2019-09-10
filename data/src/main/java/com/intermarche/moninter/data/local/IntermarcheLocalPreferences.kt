@@ -118,5 +118,10 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
 
     }
 
-
+    override fun rearrangeHomeCustomisationPreferences(keys: List<KeyHomeItems>) {
+        keys.forEach {
+            preferencesStorage.remove(it.name)
+            preferencesStorage.save(it.name, 1)
+        }
+    }
 }

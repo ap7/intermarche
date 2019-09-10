@@ -246,7 +246,7 @@ class DiffUtilCallback(private val oldItems: List<Item>,
     override fun areContentsTheSame(oldItemPosition: Int, newItemPosition: Int) = oldItems[oldItemPosition] == newItems[newItemPosition]
 
     // Fake value to force redraw instead of rebind (including view recycling)
-    override fun getChangePayload(oldItemPosition: Int, newItemPosition: Int) = Any()
+    override fun getChangePayload(oldItemPosition: Int, newItemPosition: Int) = newItems[newItemPosition]
 
     override fun getOldListSize() = oldItems.size
 
@@ -266,7 +266,7 @@ class SubstitutionView(override val view: View,
     override fun bindItem(item: UiSubstitution) {
         if (!item.isAvailable) {
             updateButton.hide()
-            labelView.text=view.context.getString(R.string.shopping_cart_list_not_availble_substitution)
+            labelView.text = view.context.getString(R.string.shopping_cart_list_not_availble_substitution)
         } else {
             if (item.isAccepted) {
                 labelView.text = view.context.getString(R.string.shopping_cart_list_accepts_substitution, item.substitutableCount)

@@ -37,7 +37,7 @@ class ShoppingCartAnimationViewModel(private val animation: ShopAnimation,
                                      override val variable: Int = BR.model) : AutobindedViewModel {
 
 
-    val backgroundUrl = animation.images.firstOrNull { it.type == BACKGROUND }?.url
+    val backgroundUrl = if (animation.isJackpotGame) null else {animation.images.firstOrNull { it.type == BACKGROUND }?.url}
     val imageUrl = animation.images.firstOrNull { it.type == FOREGROUND }?.url
     val isJackpot = if (isJackpotEnabled()) animation.isJackpotGame else false
     val isChecked = animation.consentChecked

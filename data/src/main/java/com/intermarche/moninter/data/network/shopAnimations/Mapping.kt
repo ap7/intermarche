@@ -50,7 +50,7 @@ private fun ShopAnimationActionsJson.toShopAnimationAction() = ShopAnimationActi
 private fun ShopAnimationActionsJson.toActionEnum(): ShopAnimationActionType {
   return   when(type){
          ActionTypeJson.SHOP -> SHOP
-         URL -> if (typeActionUrl==ActionTypeUrlJson.LANDING_PAGE)ShopAnimationActionType.URL else URL_JACKPOT
+         URL -> if (typeActionUrl==null) ShopAnimationActionType.URL else {if (typeActionUrl==ActionTypeUrlJson.LANDING_PAGE)ShopAnimationActionType.URL else URL_JACKPOT}
      }
 }
 

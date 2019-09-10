@@ -92,7 +92,7 @@ class NetworkShoppingCartSyncerTest {
         //Given
         val cartSnapshot = CartSnapshot(now().minusDays(1), listOf(productData.puProduct.toSnapshotItem()), 1.0, null)
         val events = listOf(CartEvent(0, "productId", "privateData", 1, false, true, now(), QUANTITY, comment = ""))
-        given(shoppingCartRepository.getElementsForSync()).willReturn(
+        given(shoppingCartRepository.getElementsForSync(true)).willReturn(
                 Single.just(ElementsForSync(cartSnapshot, events))
         )
         given(shoppingCartAPI.synchronize(any(), any(), any(), any())).willReturn(Single.just(shoppingCartData.json.responseCart1))
@@ -130,7 +130,7 @@ class NetworkShoppingCartSyncerTest {
         //Given
         val cartSnapshot = CartSnapshot(now().minusDays(1), listOf(productData.puProduct.toSnapshotItem()), 1.0, null)
         val events = listOf(CartEvent(0, "productId", "privateData", 1, false, true, now(), QUANTITY, ""))
-        given(shoppingCartRepository.getElementsForSync()).willReturn(
+        given(shoppingCartRepository.getElementsForSync(true)).willReturn(
                 Single.just(ElementsForSync(cartSnapshot, events))
         )
         given(shoppingCartAPI.synchronize(any(), any(), any(), eq(listCatalog))).willReturn(Single.just(shoppingCartData.json.responseCart1))
@@ -171,7 +171,7 @@ class NetworkShoppingCartSyncerTest {
         val cartSnapshot = CartSnapshot(lastSyncDate, listOf(productData.puProduct.toSnapshotItem()), 1.0, null)
 
         val events = listOf(CartEvent(0, "productId", "privateData", 1, false, true, eventDate, QUANTITY, comment = ""))
-        given(shoppingCartRepository.getElementsForSync()).willReturn(
+        given(shoppingCartRepository.getElementsForSync(true)).willReturn(
                 Single.just(ElementsForSync(cartSnapshot, events))
         )
         given(shoppingCartAPI.synchronize(any(), any(), any(), eq(listCatalog))).willReturn(Single.just(shoppingCartData.json.responseCart1))
@@ -196,7 +196,7 @@ class NetworkShoppingCartSyncerTest {
                 CartEvent(0, "productId1", "privateData1", 1, false, true, now(), QUANTITY, comment = ""),
                 CartEvent(1, "productId2", "privateData2", 2, false, true, now(), QUANTITY, comment = "")
         )
-        given(shoppingCartRepository.getElementsForSync()).willReturn(
+        given(shoppingCartRepository.getElementsForSync(true)).willReturn(
                 Single.just(ElementsForSync(cartSnapshot, events))
         )
         given(shoppingCartAPI.synchronize(any(), any(), any(), eq(listCatalog))).willReturn(Single.just(shoppingCartData.json.responseCart1))
@@ -220,7 +220,7 @@ class NetworkShoppingCartSyncerTest {
                 any()
         )
 
-        verify(shoppingCartRepository, atMost(1)).getElementsForSync()
+        verify(shoppingCartRepository, atMost(1)).getElementsForSync(true)
     }
 
 
@@ -234,7 +234,7 @@ class NetworkShoppingCartSyncerTest {
         val events2 = listOf(
                 CartEvent(1, "productId2", "privateData2", 2, false, true, now(), QUANTITY, comment = "")
         )
-        given(shoppingCartRepository.getElementsForSync()).willReturn(
+        given(shoppingCartRepository.getElementsForSync(true)).willReturn(
                 // First call
                 Single.just(ElementsForSync(cartSnapshot, events1)),
 
@@ -288,7 +288,7 @@ class NetworkShoppingCartSyncerTest {
                 CartEvent(0, "productId1", "privateData1", 1, false, true, now(), QUANTITY, comment = ""),
                 CartEvent(1, "productId2", "privateData2", 2, false, true, now(), QUANTITY, comment = "")
         )
-        given(shoppingCartRepository.getElementsForSync()).willReturn(
+        given(shoppingCartRepository.getElementsForSync(true)).willReturn(
                 Single.just(ElementsForSync(cartSnapshot, events))
         )
         given(shoppingCartAPI.synchronize(any(), any(), any(), any())).willReturn(Single.error(RuntimeException("Test error")))
@@ -313,7 +313,7 @@ class NetworkShoppingCartSyncerTest {
         )
 
 
-        given(shoppingCartRepository.getElementsForSync()).willReturn(
+        given(shoppingCartRepository.getElementsForSync(true)).willReturn(
                 Single.just(ElementsForSync(cartSnapshot, events))
         )
         given(shoppingCartAPI.synchronize(any(), any(), any(), eq(listCatalog))).willReturn(Single.just(shoppingCartData.json.responseCart1.copy(
@@ -335,7 +335,7 @@ class NetworkShoppingCartSyncerTest {
                                                     argThat { request ->
                                                         request.events.size == 2 && request.events[0].let { it is QuantityEventJson && it.productId == "productId1" }
                                                     }, eq(listCatalog))
-        verify(shoppingCartRepository, atMost(1)).getElementsForSync()
+        verify(shoppingCartRepository, atMost(1)).getElementsForSync(true)
     }
 
 
@@ -344,7 +344,7 @@ class NetworkShoppingCartSyncerTest {
         // Given
         val cartSnapshot = CartSnapshot(now().minusDays(1), listOf(productData.puProduct.toSnapshotItem()), 1.0, null)
         val events = listOf(CartEvent(0, "productId", "privateData", 1, false, true, now(), QUANTITY, comment = ""))
-        given(shoppingCartRepository.getElementsForSync()).willReturn(
+        given(shoppingCartRepository.getElementsForSync(true)).willReturn(
                 Single.just(ElementsForSync(cartSnapshot, events))
         )
         given(shoppingCartAPI.synchronize(any(), any(), any(), eq(listCatalog))).willReturn(Single.just(shoppingCartData.json.responseCart1))
@@ -381,7 +381,7 @@ class NetworkShoppingCartSyncerTest {
                 CartEvent(1, "", "", 1, false, false, now(), type = CLEAR, comment = ""),
                 CartEvent(2, "productId2", "privateData2", 1, false, false, now(), type = QUANTITY, comment = "")
         )
-        given(shoppingCartRepository.getElementsForSync()).willReturn(
+        given(shoppingCartRepository.getElementsForSync(true)).willReturn(
                 Single.just(ElementsForSync(cartSnapshot, events))
         )
         given(shoppingCartAPI.synchronize(any(), any(), any(), eq(listCatalog))).willReturn(Single.just(shoppingCartData.json.responseCart1))
@@ -409,7 +409,7 @@ class NetworkShoppingCartSyncerTest {
     @Test
     fun should_send_an_event_without_quantity_when_it_is_substitution() {
         // Given
-        given(shoppingCartRepository.getElementsForSync()).willReturn(Single.just(
+        given(shoppingCartRepository.getElementsForSync(true)).willReturn(Single.just(
                 ElementsForSync(
                         snapshot = null,
                         events = listOf(CartEvent(0, "productId", "privateData", 1, false, false, now(), SUBSTITUTION, comment = ""))
@@ -439,7 +439,7 @@ class NetworkShoppingCartSyncerTest {
                 CartEvent(1, "", "", 0, false, false, now(), CLEAR, comment = ""),
                 CartEvent(2, "productId", "privateData", 1, false, true, now(), QUANTITY, comment = "")
         )
-        given(shoppingCartRepository.getElementsForSync()).willReturn(
+        given(shoppingCartRepository.getElementsForSync(false)).willReturn(
                 Single.just(ElementsForSync(cartSnapshot, events))
         )
 

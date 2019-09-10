@@ -124,7 +124,7 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
     override fun forceSyncNow(valorisationNeeded: Boolean): Single<SynchronizedItems> {
         val isUserConnected = onlinePreferences.getAuthProfile() != null
 
-        return getElementsForSync()
+        return getElementsForSync(isUserConnected)
                 .flatMap { (cartSnapshot, events) ->
                     synchronizeAndWriteRepository(cartSnapshot, events, valorisationNeeded, isUserConnected)
                             .doOnSuccess {
@@ -139,8 +139,8 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
                 }
     }
 
-    private fun getElementsForSync(): Single<ElementsForSync> {
-        return cartRepository.getElementsForSync()
+    private fun getElementsForSync(isUserConnected: Boolean): Single<ElementsForSync> {
+        return cartRepository.getElementsForSync(isUserConnected)
                 .flatMap {
                     clearBasketIfNeeded(it)
                             .toSingleDefault(it)
@@ -149,7 +149,7 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
 
     override fun forceSyncNowBlocking(valorisationNeeded: Boolean): Single<SynchronizedItems> {
         val isUserConnected = onlinePreferences.getAuthProfile() != null
-        return getElementsForSync()
+        return getElementsForSync(isUserConnected)
                 .flatMap { (cartSnapshot, events) ->
                     synchronizeAndWriteRepository(cartSnapshot, events, valorisationNeeded, isUserConnected)
                             .map {
@@ -165,7 +165,7 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
 
     private fun forceSyncBlocking(valorisationNeeded: Boolean): Single<ShoppingCartJson> {
         val isUserConnected = onlinePreferences.getAuthProfile() != null
-        return cartRepository.getElementsForSync()
+        return cartRepository.getElementsForSync(isUserConnected)
                 .flatMap {
                     clearBasketIfNeeded(it)
                             .toSingleDefault(it)

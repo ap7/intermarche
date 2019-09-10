@@ -23,7 +23,7 @@ class PlaceOrderService(private val shoppingCartRepository: ShoppingCartReposito
 
 
     fun placeOrder(order: OrderPlacement): Single<OrderRecap> =
-            shoppingCartRepository.getElementsForSync()
+            shoppingCartRepository.getElementsForSync(true)
                     .flatMap { (snapshot) ->
                         when (snapshot) {
                             null -> Single.error(IllegalStateException("Should not happen, snapshot should be filled"))
@@ -40,7 +40,7 @@ class PlaceOrderService(private val shoppingCartRepository: ShoppingCartReposito
                     }
 
     fun placeOrderWithPayment(order: OrderPlacement): Single<OrderPaymentRedirection> =
-            shoppingCartRepository.getElementsForSync()
+            shoppingCartRepository.getElementsForSync(true)
                     .flatMap { (snapshot) ->
                         when (snapshot) {
                             null -> Single.error(RuntimeException("Should not happen, snapshot should be filled"))

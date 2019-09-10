@@ -57,7 +57,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
     private val cartMkp: MutableMap<String, Item> = ConcurrentHashMap()
 
     private val onChange = PublishSubject.create<Unit>()
-
+    private var lastStateOfUser = isUserConnectedInit
     /**
      * Subscribe to this observable to be notified when data changed
      */
@@ -370,18 +370,22 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
         }
     }
 
-    override fun getElementsForSync(): Single<ElementsForSync> {
+    override fun getElementsForSync(isUserConnected: Boolean): Single<ElementsForSync> {
         return dao.getAllEvents()
                 .subscribeOn(ItmSchedulers.computation())
                 .map { daoEvents ->
                     val (snapshotDaoEvents, otherEvents) = daoEvents.partition { it.type == SNAPSHOT }
-                    val snapshot: CartSnapshot? = dao.lastSnapshotDate?.let { date ->
-                        dao.snapshotPrice?.let { price ->
-                            CartSnapshot(date, snapshotDaoEvents.filter {
+                    var snapshot: CartSnapshot? = null
+                    if (lastStateOfUser == isUserConnected) {
+                        snapshot = dao.lastSnapshotDate?.let { date ->
+                            dao.snapshotPrice?.let { price ->
+                                CartSnapshot(date, snapshotDaoEvents.filter {
                                 !it.productId.contains("-")
                             }.map { it.toItem() }, price, dao.detailsPanier)
+                            }
                         }
                     }
+                    lastStateOfUser = isUserConnected
                     val cartEvents = otherEvents.map { it.toCartEvent() }
 
                     ElementsForSync(snapshot, cartEvents)

@@ -19,6 +19,8 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.isAvailable
+import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
+import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImageType.BACKGROUND
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
@@ -71,19 +73,31 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
     fun mapToCartUi(items: Collection<Item>, universes: List<ProductCategory>, eCommerceStatus: Boolean, preOrderStatus: Optional<PreOrderStatus>, carType: CART_TYPE):
             FiveUple<UiCart, List<ProductCategory>, Boolean, UiCartBenefits?, ShoppingCartAnimationsViewModel?> {
         uiCartBenefits = getBenefitsFromStatus(preOrderStatus)
-
-        val animations = preOrderStatus.value?.animations?.let { list ->
-            list.forEach {
-                if (it.isJackpotGame) {
-                    val consentChecked = onlinePreferences.isAnimationConsentAccepted(animationId = it.id)
-                    it.consentChecked = consentChecked
-                }
-
+        val animationsList: MutableList<ShopAnimation> = mutableListOf()
+        val preOrderStatusAnimations = preOrderStatus.value?.animations
+        val jackpotAnimation = preOrderStatus.value?.animations?.firstOrNull {
+            it.isJackpotGame
+        }
+        if (jackpotAnimation != null) {
+            val consentChecked = onlinePreferences.isAnimationConsentAccepted(animationId = jackpotAnimation.id)
+            jackpotAnimation.consentChecked = consentChecked
+            animationsList.add(jackpotAnimation)
+            preOrderStatusAnimations?.filter {
+                it.id != jackpotAnimation.id
+            }?.map {
+                animationsList.add(it)
             }
+
+        } else {
+            preOrderStatusAnimations?.map {
+                animationsList.add(it)
+            }
+        }
+        val animations = animationsList.let { list ->
             ShoppingCartAnimationsViewModel(list, object : ShoppingCartAnimationsListener {
                 override fun onJackpotChecked(checked: Boolean, animationId: Int) {
                     Timber.e("onJackpotChecked viewModel $checked")
-                    onlinePreferences.saveConsentAnimation(animationId = animationId,accepted = checked)
+                    onlinePreferences.saveConsentAnimation(animationId = animationId, accepted = checked)
                 }
 
                 override fun onGotoShop(shopId: String) {
@@ -159,9 +173,10 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
         return null
     }
 
-    fun clearJackpot(){
+    fun clearJackpot() {
         onlinePreferences.removeConsentAnimation()
     }
+
     fun clearShoppingCart(carType: CART_TYPE) {
         if (carType == ITM) {
             shoppingCart.clearItm()

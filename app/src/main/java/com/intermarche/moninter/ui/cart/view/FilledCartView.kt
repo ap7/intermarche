@@ -266,7 +266,7 @@ class SubstitutionView(override val view: View,
     override fun bindItem(item: UiSubstitution) {
         if (!item.isAvailable) {
             updateButton.hide()
-            labelView.text=view.context.getString(R.string.shopping_cart_list_not_availble_substitution)
+            labelView.text = view.context.getString(R.string.shopping_cart_list_not_availble_substitution)
         } else {
             if (item.isAccepted) {
                 labelView.text = view.context.getString(R.string.shopping_cart_list_accepts_substitution, item.substitutableCount)

@@ -19,7 +19,7 @@ data class ShopAnimationJson(
 )
 
 data class ShopAnimationActionsJson(@SerializedName("type") val type: ActionTypeJson,
-                                    @SerializedName("typeAction") val typeActionUrl: ActionTypeUrlJson,
+                                    @SerializedName("typeAction") val typeActionUrl: ActionTypeUrlJson?,
                                     @SerializedName("valeur") val value: String,
                                     @SerializedName("texte") val text: String?)
 

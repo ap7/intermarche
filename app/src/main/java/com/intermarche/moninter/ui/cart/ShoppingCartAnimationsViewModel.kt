@@ -68,8 +68,14 @@ class ShoppingCartAnimationViewModel(private val animation: ShopAnimation,
             listener.onGotoUrl(urlJackpot)
         }
     }
-
-    val text: CharSequence = animation.text.toHtmlSpanned()
+    private fun getTextAnimation():Spanned{
+        return if (isJackpot){
+            "<b>${animation.text}</b> ${animation.footerText?:""}".toHtmlSpanned()
+        }else{
+            animation.text.toHtmlSpanned()
+        }
+    }
+    val text: CharSequence = getTextAnimation()
 
     fun onCta() {
         when (cta?.type) {

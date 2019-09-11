@@ -5,7 +5,7 @@ import kotlinx.android.parcel.Parcelize
 
 @Parcelize
 data class ShopAnimation(val title: String,
-                         var text: String,
+                         val text: String,
                          val footerText: String?,
                          val order: Int,
                          val id:Int,

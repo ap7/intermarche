@@ -82,6 +82,9 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
             val consentChecked = onlinePreferences.isAnimationConsentAccepted(animationId = jackpotAnimation.id)
             jackpotAnimation.consentChecked = consentChecked
             animationsList.add(jackpotAnimation)
+            val textBuilder = StringBuilder()
+            textBuilder.append("<b>${jackpotAnimation.text}</b> ${jackpotAnimation.footerText?:""}")
+            jackpotAnimation.text = textBuilder.toString()
             preOrderStatusAnimations?.filter {
                 it.id != jackpotAnimation.id
             }?.map {

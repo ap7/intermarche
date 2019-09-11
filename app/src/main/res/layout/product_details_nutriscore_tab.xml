@@ -38,6 +38,7 @@
             <TextView
                 android:id="@+id/product_details_nutriscore_tab_quantity_kcal"
                 style="@style/AppTheme.TextAppearance.productDetailsNutriscoreTabTextStyle.rightTopTabStyle"
+                android:gravity="center"
                 android:text="@{model.nutriScoreSecondTabKcalValue}"
                 app:layout_constraintBottom_toTopOf="@+id/view_separator"
                 app:layout_constraintEnd_toEndOf="parent"

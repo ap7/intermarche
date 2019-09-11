@@ -11,6 +11,7 @@ import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.CANCELED
+import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NOT_CONNECTED
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NO_LOYALTY
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.OK
 import com.intermarche.moninter.utils.bindView
@@ -34,7 +35,7 @@ class LoyaltyViewManager(private val loyaltyView: View,
         loyaltyState?.let {
             when (it.status) {
                 OK -> bindLoyaltyView(firstName, shouldShowName, it)
-                NO_LOYALTY, CANCELED -> bindNoLoyaltyView(firstName, shouldShowName)
+                NO_LOYALTY, CANCELED, NOT_CONNECTED -> bindNoLoyaltyView(firstName, shouldShowName)
                 else -> hideLoyaltyViews()
             }
         } ?: kotlin.run {

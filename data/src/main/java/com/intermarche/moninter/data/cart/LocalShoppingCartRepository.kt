@@ -5,10 +5,7 @@ import com.intermarche.moninter.data.cart.DaoCartEventType.COMMENT
 import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY
 import com.intermarche.moninter.data.cart.DaoCartEventType.SNAPSHOT
 import com.intermarche.moninter.data.cart.DaoCartEventType.SUBSTITUTION
-import com.intermarche.moninter.data.network.cart.EventJson.MkpQuantityEventJson
 import com.intermarche.moninter.data.util.UUIDWrapper
-import com.intermarche.moninter.domain.OnlinePreferences
-import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CART_TYPE
 import com.intermarche.moninter.domain.cart.CART_TYPE.ALL
 import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
@@ -18,7 +15,6 @@ import com.intermarche.moninter.domain.cart.CartEventType
 import com.intermarche.moninter.domain.cart.CartEventType.QUANTITY_MKP
 import com.intermarche.moninter.domain.cart.CartSnapshot
 import com.intermarche.moninter.domain.cart.ElementsForSync
-import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.cart.SnapshotItem
@@ -27,7 +23,6 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems.DetailsPaniers
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Empty
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.utils.isNullOrEmpty
@@ -44,7 +39,6 @@ import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicReference
-import javax.inject.Inject
 
 class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                   private val productConverter: ProductToDatabaseEntityConverter,
@@ -58,6 +52,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
 
     private val onChange = PublishSubject.create<Unit>()
     private var lastStateOfUser = isUserConnectedInit
+    private var firstInit = true
     /**
      * Subscribe to this observable to be notified when data changed
      */
@@ -89,7 +84,8 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
         return dao.getAllEvents()
                 .subscribeOn(ItmSchedulers.computation())
                 .doOnSuccess { events ->
-                    if (isUserConnected) {
+                    if (isUserConnected || firstInit) {
+                        firstInit = false
                         synchronized(cart) {
                             cart.clear()
                             cartMkp.clear()

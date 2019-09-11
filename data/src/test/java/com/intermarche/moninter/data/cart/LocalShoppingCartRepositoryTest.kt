@@ -202,7 +202,7 @@ class LocalShoppingCartRepositoryTest {
         given(converter.fromJson(any())).willReturn(defaultProduct)
 
         // When
-        val test = repository.getElementsForSync().test()
+        val test = repository.getElementsForSync(true).test()
 
         // Then
         test.assertValueCount(1)

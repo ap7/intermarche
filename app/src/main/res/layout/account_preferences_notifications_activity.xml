@@ -222,7 +222,8 @@
                         style="@style/AppTheme.TextAppearance"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/full_form_optin_partenaire"/>
+                        android:text="@string/full_form_optin_partenaire"
+                        android:visibility="gone"/>
 
                     <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
                         android:id="@+id/full_form_optin_share_details"
@@ -230,6 +231,7 @@
                         value="@={model.form.optinShareDetails}"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:visibility="gone"
                         />
                 </LinearLayout>
             </LinearLayout>

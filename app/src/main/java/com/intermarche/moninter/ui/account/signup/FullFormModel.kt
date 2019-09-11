@@ -113,7 +113,7 @@ class FullFormModel(defaultCountry: Country?,
     var optinMail: Boolean? by bindable(true, BR.optinMail)
 
     @get:Bindable
-    var optinShareDetails: Boolean? by bindable(null, BR.optinShareDetails)
+    var optinShareDetails: Boolean? by bindable(false, BR.optinShareDetails)
 
     @get:Bindable
     var optinGroupement: Boolean? by bindable(null, BR.optinGroupement)

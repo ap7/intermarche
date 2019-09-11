@@ -130,7 +130,7 @@ class NetworkShoppingCartSyncerTest {
         //Given
         val cartSnapshot = CartSnapshot(now().minusDays(1), listOf(productData.puProduct.toSnapshotItem()), 1.0, null)
         val events = listOf(CartEvent(0, "productId", "privateData", 1, false, true, now(), QUANTITY, ""))
-        given(shoppingCartRepository.getElementsForSync(true)).willReturn(
+        given(shoppingCartRepository.getElementsForSync(false)).willReturn(
                 Single.just(ElementsForSync(cartSnapshot, events))
         )
         given(shoppingCartAPI.synchronize(any(), any(), any(), eq(listCatalog))).willReturn(Single.just(shoppingCartData.json.responseCart1))
@@ -163,7 +163,7 @@ class NetworkShoppingCartSyncerTest {
     }
 
     @Test
-    fun should_always_set_events_dates_superior_to_last_sync_when_synchronize_on_API_call() {
+    fun should_always_set_events_dates_superior_to_last_sync_when_synchronize_on_API_call_is_not_connected() {
         // Given
         val lastSyncDate = now().minusSeconds(1) // Last sync was a second ago
         val eventDate = lastSyncDate.minusSeconds(3) // Event date was 3 seconds before it
@@ -171,6 +171,32 @@ class NetworkShoppingCartSyncerTest {
         val cartSnapshot = CartSnapshot(lastSyncDate, listOf(productData.puProduct.toSnapshotItem()), 1.0, null)
 
         val events = listOf(CartEvent(0, "productId", "privateData", 1, false, true, eventDate, QUANTITY, comment = ""))
+        given(shoppingCartRepository.getElementsForSync(false)).willReturn(
+                Single.just(ElementsForSync(cartSnapshot, events))
+        )
+        given(shoppingCartAPI.synchronize(any(), any(), any(), eq(listCatalog))).willReturn(Single.just(shoppingCartData.json.responseCart1))
+
+        // When
+        syncer.notifyChange()
+        Thread.sleep(200)
+
+        //Then
+        verify(shoppingCartAPI).synchronize(eq(store.id), any(), argThat {
+            it.events.size == 1 &&
+                    (it.events[0] as QuantityEventJson).modificationDate > lastSyncDate // At all cost, make sure the event date is not inferior to last sync date (or it will be ignored)
+        }, eq(listCatalog))
+    }
+
+    @Test
+    fun should_always_set_events_dates_superior_to_last_sync_when_synchronize_on_API_call_is_connected() {
+        // Given
+        val lastSyncDate = now().minusSeconds(1) // Last sync was a second ago
+        val eventDate = lastSyncDate.minusSeconds(3) // Event date was 3 seconds before it
+
+        val cartSnapshot = CartSnapshot(lastSyncDate, listOf(productData.puProduct.toSnapshotItem()), 1.0, null)
+
+        val events = listOf(CartEvent(0, "productId", "privateData", 1, false, true, eventDate, QUANTITY, comment = ""))
+        given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
         given(shoppingCartRepository.getElementsForSync(true)).willReturn(
                 Single.just(ElementsForSync(cartSnapshot, events))
         )
@@ -196,6 +222,7 @@ class NetworkShoppingCartSyncerTest {
                 CartEvent(0, "productId1", "privateData1", 1, false, true, now(), QUANTITY, comment = ""),
                 CartEvent(1, "productId2", "privateData2", 2, false, true, now(), QUANTITY, comment = "")
         )
+        given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
         given(shoppingCartRepository.getElementsForSync(true)).willReturn(
                 Single.just(ElementsForSync(cartSnapshot, events))
         )
@@ -225,7 +252,7 @@ class NetworkShoppingCartSyncerTest {
 
 
     @Test
-    fun should_abort_previous_sync_when_starting_new_one() {
+    fun should_abort_previous_sync_when_starting_new_one_is_not_connected() {
         // Given
         val cartSnapshot = CartSnapshot(now().minusDays(1), listOf(productData.puProduct.toSnapshotItem()), 1.0, null)
         val events1 = listOf(
@@ -234,6 +261,62 @@ class NetworkShoppingCartSyncerTest {
         val events2 = listOf(
                 CartEvent(1, "productId2", "privateData2", 2, false, true, now(), QUANTITY, comment = "")
         )
+        given(shoppingCartRepository.getElementsForSync(false)).willReturn(
+                // First call
+                Single.just(ElementsForSync(cartSnapshot, events1)),
+
+                // Second call
+                Single.just(ElementsForSync(cartSnapshot, events2))
+        )
+
+        given(shoppingCartAPI.synchronize(any(), any(), any(), eq(listCatalog))).willReturn(
+                // Each call will take very long time to terminate
+                Single.timer(500, MILLISECONDS)
+                        .map { shoppingCartData.json.responseCart1 }
+        )
+
+        // When
+        syncer.notifyChange()
+        Thread.sleep(400)
+        syncer.notifyChange()
+        Thread.sleep(800)
+
+        // Then
+        inOrder(shoppingCartAPI, shoppingCartRepository) {
+            verify(shoppingCartAPI, once()).synchronize(eq(store.id), any(), argThat { request ->
+                request.events.size == 1 && request.events[0].let { it is QuantityEventJson && it.productId == "productId1" }
+            }, eq(listCatalog))
+
+            // ! This one will be aborted ! (so never())
+            verify(shoppingCartRepository, never()).setSnapshotAfterSync(
+                    eq(events1),
+                    argThat<FilledSynchronizedItems> { it.items.size == shoppingCartData.json.responseCart1.products.size },
+                    any()
+            )
+
+            verify(shoppingCartAPI, once()).synchronize(eq(store.id), any(), argThat { request ->
+                request.events.size == 1 && request.events[0].let { it is QuantityEventJson && it.productId == "productId2" }
+            }, eq(listCatalog))
+
+            verify(shoppingCartRepository, once()).setSnapshotAfterSync(
+                    eq(events2),
+                    argThat<FilledSynchronizedItems> { it.items.size == shoppingCartData.json.responseCart1.products.size },
+                    any()
+            )
+        }
+    }
+
+    @Test
+    fun should_abort_previous_sync_when_starting_new_one_is_connected() {
+        // Given
+        val cartSnapshot = CartSnapshot(now().minusDays(1), listOf(productData.puProduct.toSnapshotItem()), 1.0, null)
+        val events1 = listOf(
+                CartEvent(0, "productId1", "privateData1", 1, false, true, now(), QUANTITY, comment = "")
+        )
+        val events2 = listOf(
+                CartEvent(1, "productId2", "privateData2", 2, false, true, now(), QUANTITY, comment = "")
+        )
+        given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
         given(shoppingCartRepository.getElementsForSync(true)).willReturn(
                 // First call
                 Single.just(ElementsForSync(cartSnapshot, events1)),
@@ -288,10 +371,6 @@ class NetworkShoppingCartSyncerTest {
                 CartEvent(0, "productId1", "privateData1", 1, false, true, now(), QUANTITY, comment = ""),
                 CartEvent(1, "productId2", "privateData2", 2, false, true, now(), QUANTITY, comment = "")
         )
-        given(shoppingCartRepository.getElementsForSync(true)).willReturn(
-                Single.just(ElementsForSync(cartSnapshot, events))
-        )
-        given(shoppingCartAPI.synchronize(any(), any(), any(), any())).willReturn(Single.error(RuntimeException("Test error")))
 
         // When
         syncer.notifyChange()
@@ -311,8 +390,7 @@ class NetworkShoppingCartSyncerTest {
                 CartEvent(0, "productId1", "privateData1", 1, false, true, now(), QUANTITY, comment = ""),
                 CartEvent(1, "productId2", "privateData2", 2, false, true, now(), QUANTITY, comment = "")
         )
-
-
+        given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("access", "account"))
         given(shoppingCartRepository.getElementsForSync(true)).willReturn(
                 Single.just(ElementsForSync(cartSnapshot, events))
         )
@@ -340,11 +418,32 @@ class NetworkShoppingCartSyncerTest {
 
 
     @Test
-    fun should_try_a_synchro_when_network_is_up() {
+    fun should_try_a_synchro_when_network_is_up_is_connected() {
         // Given
         val cartSnapshot = CartSnapshot(now().minusDays(1), listOf(productData.puProduct.toSnapshotItem()), 1.0, null)
         val events = listOf(CartEvent(0, "productId", "privateData", 1, false, true, now(), QUANTITY, comment = ""))
+        given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
         given(shoppingCartRepository.getElementsForSync(true)).willReturn(
+                Single.just(ElementsForSync(cartSnapshot, events))
+        )
+        given(shoppingCartAPI.synchronize(any(), any(), any(), eq(listCatalog))).willReturn(Single.just(shoppingCartData.json.responseCart1))
+
+
+        // When
+        networkState.onNext(true)
+        Thread.sleep(200)
+
+        // Then
+        verify(shoppingCartAPI).synchronize(any(), any(), any(), eq(listCatalog))
+        verify(shoppingCartRepository).setSnapshotAfterSync(any(), any<FilledSynchronizedItems>(), any())
+    }
+
+    @Test
+    fun should_try_a_synchro_when_network_is_up_is_not_connected() {
+        // Given
+        val cartSnapshot = CartSnapshot(now().minusDays(1), listOf(productData.puProduct.toSnapshotItem()), 1.0, null)
+        val events = listOf(CartEvent(0, "productId", "privateData", 1, false, true, now(), QUANTITY, comment = ""))
+        given(shoppingCartRepository.getElementsForSync(false)).willReturn(
                 Single.just(ElementsForSync(cartSnapshot, events))
         )
         given(shoppingCartAPI.synchronize(any(), any(), any(), eq(listCatalog))).willReturn(Single.just(shoppingCartData.json.responseCart1))
@@ -409,7 +508,8 @@ class NetworkShoppingCartSyncerTest {
     @Test
     fun should_send_an_event_without_quantity_when_it_is_substitution() {
         // Given
-        given(shoppingCartRepository.getElementsForSync(true)).willReturn(Single.just(
+        given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
+         given(shoppingCartRepository.getElementsForSync(true)).willReturn(Single.just(
                 ElementsForSync(
                         snapshot = null,
                         events = listOf(CartEvent(0, "productId", "privateData", 1, false, false, now(), SUBSTITUTION, comment = ""))

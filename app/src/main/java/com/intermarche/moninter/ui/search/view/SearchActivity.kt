@@ -202,17 +202,6 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         setUpDisplayMode(savedInstanceState)
 
         tagManager.sendStartDisplayProductsBySearch()
-        disposables += autocompleteViewModel.onClickLastQueryBehaviorSubject.subscribe({
-                                                                                           search_last_layout.go(true)
-                                                                                           scan.go(true)
-                                                                                           scan_divider.go(true)
-                                                                                           setResultsMode(it)
-
-                                                                                       },
-                                                                                       {
-                                                                                           search_last_layout.go(true)
-                                                                                           Timber.e(it.toString())
-                                                                                       })
         scan.setOnClickListener {
             goTo(Intent(this, SearchBarCodeScannerActivity::class.java), REQUEST_CODE_BARCODE_SCAN)
         }
@@ -266,6 +255,17 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
     override fun onResume() {
         super.onResume()
+        disposables += autocompleteViewModel.onClickLastQueryBehaviorSubject.subscribe({
+                                                                                           search_last_layout.go(true)
+                                                                                           scan.go(true)
+                                                                                           scan_divider.go(true)
+                                                                                           setResultsMode(it)
+
+                                                                                       },
+                                                                                       {
+                                                                                           search_last_layout.go(true)
+                                                                                           Timber.e(it.toString())
+                                                                                       })
         disposables += viewModel.observeNetworkInfo()
                 .filter { !it.isConnected }
                 .subscribe({

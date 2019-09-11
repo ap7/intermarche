@@ -122,7 +122,7 @@ data class SimilarOffer(
         val bestOffer: Boolean,
         val delivery: Delivery?,
         @SerializedName("offerId", alternate = arrayOf("offer_id")) val offerId: String?,
-        @SerializedName("price", alternate = arrayOf("prix")) val price: Double,
+        @SerializedName("unit_price", alternate = arrayOf("prix")) val price: Double,
         val state: String?,
         val seller: Vendeur?,
         val prixBarre: Double?,

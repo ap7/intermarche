@@ -29,8 +29,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.ArgumentMatchers
 import org.mockito.Mock
-import org.mockito.Mockito
-import org.mockito.Mockito.isNull
 import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
 
@@ -65,10 +63,10 @@ class ShoppingCartTest {
     fun should_send_negative_quantity_event_when_delete_item() {
         //Given
         val product = defaultProduct
-         val item = Item(product=product,offerId = null,comment = "",isSynced = true,acceptsSubstitution = true,price = product.price,quantityIncrementCount = 2)
+        val item = Item(product = product, offerId = null, comment = "", isSynced = true, acceptsSubstitution = true, price = product.price, quantityIncrementCount = 2)
 
         //When
-        localShoppingCart.delete(product,true,null,null)
+        localShoppingCart.delete(product, true, null, null)
 
         //Then
         verify(cartRepository).delete(eq(product.idProduit), ArgumentMatchers.isNull(), ArgumentMatchers.isNull())
@@ -88,14 +86,14 @@ class ShoppingCartTest {
 
         }
         //When
-        localShoppingCart.delete(listOf(item1, item2,item3))
+        localShoppingCart.delete(listOf(item1, item2, item3))
 
         //Then
-        verify(cartRepository).delete(productId = eq(product1.idProduit),offerId = ArgumentMatchers.isNull(),onSuccess = ArgumentMatchers.argThat {
+        verify(cartRepository).delete(productId = eq(product1.idProduit), offerId = ArgumentMatchers.isNull(), onSuccess = ArgumentMatchers.argThat {
             it?.invoke()
             true
         })
-        verify(cartRepository).delete(eq(product2.idProduit),ArgumentMatchers.isNull(),ArgumentMatchers.argThat {
+        verify(cartRepository).delete(eq(product2.idProduit), ArgumentMatchers.isNull(), ArgumentMatchers.argThat {
             it?.invoke()
             true
         })
@@ -141,7 +139,7 @@ class ShoppingCartTest {
         given(cartRepository.getAll(ITM)).willReturn(itemsFromRepository)
 
         // When
-        val countUnique = localShoppingCart.countUnique
+        val countUnique = localShoppingCart.countUniqueItm
 
         // Then
         assertThat(countUnique).isEqualTo(2)
@@ -157,10 +155,10 @@ class ShoppingCartTest {
         given(cartRepository.getAll(ITM)).willReturn(itemsFromRepository)
 
         // When
-        val countTotal = localShoppingCart.countTotal
+        val countTotal = localShoppingCart.countUniqueItm
 
         // Then
-        assertThat(countTotal).isEqualTo(3)
+        assertThat(countTotal).isEqualTo(2)
     }
 
     /* *****************************************************
@@ -331,7 +329,7 @@ class ShoppingCartTest {
     @Test
     fun should_insert_a_clear_event_when_clear_when_user_is_connected() {
         // Given
-          given(userSession.isSignedIn()).willReturn(true)
+        given(userSession.isSignedIn()).willReturn(true)
         // When
         localShoppingCart.clearItm()
 
@@ -488,14 +486,12 @@ class ShoppingCartTest {
         ))
 
         // When
-        val unique = localShoppingCart.countUnique
-        val total = localShoppingCart.countTotal
+        val unique = localShoppingCart.countUniqueItm
         val totalPrice = localShoppingCart.totalPriceItm
         val items = localShoppingCart.getItems()
 
         // Then
         assertThat(unique).isEqualTo(2)
-        assertThat(total).isEqualTo(5)
         assertThat(totalPrice).isEqualTo(25.0)
         assertThat(items).hasSize(3) // All items are present here !
 

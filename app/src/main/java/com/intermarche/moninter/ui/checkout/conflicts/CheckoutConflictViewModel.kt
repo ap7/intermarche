@@ -101,7 +101,7 @@ class CheckoutConflictViewModel(shoppingCart: ShoppingCart,
             unavailableProductsList.let {
                 it.value = productsList
             }
-            val shoppingCartSummary = ShoppingCartSummary(filledSynchronizedItems.amount, shoppingCart.countUnique)
+            val shoppingCartSummary = ShoppingCartSummary(filledSynchronizedItems.amount, shoppingCart.countUniqueItm)
             val uiCartFooter: UiCartFooter = shoppingCartSummary.toUiShoppingCartSummary(androidResources, locale)
             val totalPriceFormatted = PriceFormatter.format(locale, currency, shoppingCart.totalPriceItm, round = true)
             footerCartView.update(totalPriceFormatted, uiCartFooter.itemCountLabel)
@@ -125,7 +125,7 @@ class CheckoutConflictViewModel(shoppingCart: ShoppingCart,
     }
 
     fun deleteListItems(items: List<ShoppingCart.Item>) {
-        shoppingCart.delete(items )
+        shoppingCart.delete(items)
     }
 
     fun addListOfProductToCart(productsQuantity: List<Pair<Product, Int>>) {

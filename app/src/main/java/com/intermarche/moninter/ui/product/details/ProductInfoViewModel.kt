@@ -1,18 +1,11 @@
 package com.intermarche.moninter.ui.product.details
 
 import android.content.Context
-import android.text.Spannable
 import android.text.Spanned
 import androidx.databinding.ObservableArrayList
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.ALLERGENES
-import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.INFORAMTIONS_ALCOOL
-import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.INFORAMTIONS_AVANTAGES
-import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.INFORMATIONS_INGREDIENTS
-import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.INFORMATIONS_LEGALES
-import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.INFORMATIONS_PRATIQUES
-import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.INFORMATION_FABRICANT
 import com.intermarche.moninter.domain.product.details.ProductInformations
 import com.intermarche.moninter.domain.product.details.ProductOrigin
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
@@ -48,9 +41,9 @@ class ProductInfoViewModel(val productInfo: ProductInformations, val origin: Pro
         }
 
         productInfo.sections?.forEach {
-            val value = it.value
+            var value = it.value
             if (it.id==ALLERGENES){
-                value.replace(";",",").toUpperCase(Locale.FRANCE)
+                value = it.value.replace(";",", ").toUpperCase(Locale.FRANCE)
             }
             sections.add(ProductInfoItemView(label = it.label, value = value.toHtmlSpanned()))
 

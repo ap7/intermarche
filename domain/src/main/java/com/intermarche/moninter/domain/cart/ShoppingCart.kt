@@ -23,7 +23,6 @@ import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
 import kotlinx.android.parcel.Parcelize
 import timber.log.Timber
-import java.lang.StringBuilder
 
 /**
  * The core class that manages a synced shopping cart (only business rules)
@@ -86,13 +85,10 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
 
     val shouldLoggoutBehaviorSubject: BehaviorSubject<Boolean> = syncer.needReLoggingNeed
 
-    val countUnique: Int
+    val countUniqueItm: Int
         get() = filterItems(includeNoStock = false, cartType = ITM).size
     val countUniqueMkp: Int
-        get() = filterItems(includeNoStock = false, cartType = ITM).size
-
-    val countTotal: Int
-        get() = filterItems(includeNoStock = false, cartType = ITM).map { it.quantityIncrementCount }.sum()
+        get() = filterItems(includeNoStock = false, cartType = MKP).size
 
     val cartId: String
         get() = shoppingCartRepository.cartId

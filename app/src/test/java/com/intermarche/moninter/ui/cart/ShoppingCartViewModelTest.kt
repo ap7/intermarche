@@ -185,10 +185,10 @@ class ShoppingCartViewModelTest {
         shoppingCart.setupWith(product)
 
         //when
-        viewModel.updateItemQuantity(product, 2,offerId = null)
+        viewModel.updateItemQuantity(product, 2, offerId = null)
 
         //then
-        verify(shoppingCart).addProductIntoCart(eq(product), eq(2), eq(true), ArgumentMatchers.isNull(),ArgumentMatchers.isNull())
+        verify(shoppingCart).addProductIntoCart(eq(product), eq(2), eq(true), ArgumentMatchers.isNull(), ArgumentMatchers.isNull())
     }
 
     @Test
@@ -243,7 +243,7 @@ class ShoppingCartViewModelTest {
         given(deliveryMethodsRepository.getDeliveryMethods(any())).will {
             Single.create<DeliveryMethods> { emitter -> emitter.onSuccess(checkoutMethods) }
         }
-        shoppingCart.addProductIntoCart(product(productPrice), 1, true,offerId = null)
+        shoppingCart.addProductIntoCart(product(productPrice), 1, true, offerId = null)
         val observer = TestObserver<DeliveryMethods>()
         given(shoppingCart.observeItems(ITM)).willReturn(Observable.just(emptyList()))
 
@@ -266,7 +266,7 @@ class ShoppingCartViewModelTest {
         given(deliveryMethodsRepository.getDeliveryMethods(any())).will {
             Single.create<DeliveryMethods> { emitter -> emitter.onSuccess(checkoutMethods) }
         }
-        shoppingCart.addProductIntoCart(product(productPrice), 1, true,offerId = null)
+        shoppingCart.addProductIntoCart(product(productPrice), 1, true, offerId = null)
         given(shoppingCart.observeItems(ITM)).willReturn(Observable.just(emptyList()))
         val observer = TestObserver<DeliveryMethods>()
 
@@ -377,7 +377,7 @@ class ShoppingCartViewModelTest {
                                                                        true))
         shoppingCart.setupWith(product1, product2, product3)
         given(shoppingCart.totalPriceItm).willReturn(22.29)
-        given(shoppingCart.countUnique).willReturn(3)
+        given(shoppingCart.countUniqueItm).willReturn(3)
         given(shoppingCart.lastValorisation).willReturn(BehaviorSubject.createDefault(empty()))
         given(shoppingCart.detailsPaniers).willReturn(BehaviorSubject.createDefault(empty()))
 

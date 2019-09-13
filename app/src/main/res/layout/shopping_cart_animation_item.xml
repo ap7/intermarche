@@ -1,90 +1,106 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-	xmlns:app="http://schemas.android.com/apk/res-auto"
-	xmlns:tools="http://schemas.android.com/tools">
-	<androidx.constraintlayout.widget.ConstraintLayout
-		backgroundUrl="@{model.backgroundUrl}"
-		android:layout_width="match_parent"
-		android:layout_height="match_parent"
-		android:foreground="@drawable/bg_animation_placeholder"
-		android:onClick="@{() -> model.onCta()}"
-		android:padding="@dimen/value_8dp">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+    <androidx.constraintlayout.widget.ConstraintLayout
+        backgroundUrl="@{model.backgroundUrl}"
+        android:background="@color/gray_animation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:foreground="@drawable/bg_animation_placeholder"
+        android:onClick="@{() -> model.onCta()}"
+        android:padding="@dimen/value_8dp">
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guideline"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintGuide_percent=".30"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"/>
 
-		<Button
-			android:id="@+id/animation_cta"
-			style="@style/AppTheme.Button.Borderless.NoPadding"
-			visible="@{model.hasCta}"
-			android:layout_width="wrap_content"
-			android:layout_height="wrap_content"
-			android:layout_marginStart="@dimen/value_8dp"
-			android:onClick="@{() -> model.onCta()}"
-			android:text="@{model.getCtaText(context)}"
-			app:layout_constraintStart_toEndOf="@+id/imageView2"
-			app:layout_constraintTop_toBottomOf="@+id/animation_text"
-			tools:text="Voir la boutique" />
+        <Button
+            android:id="@+id/animation_cta"
+            style="@style/AppTheme.Button.Borderless.NoPadding"
+            visible="@{model.hasCta}"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/value_8dp"
+            android:onClick="@{() -> model.onCta()}"
+            android:text="@{model.getCtaText(context)}"
+            app:layout_constraintStart_toEndOf="@+id/imageView2"
+            app:layout_constraintBottom_toTopOf="@+id/consent_text"
+            tools:text="Voir la boutique" />
 
-		<ImageView
-			android:id="@+id/imageView2"
-			imageUrl="@{model.imageUrl}"
-			placeholder="@{@drawable/bg_animation_placeholder}"
-			android:layout_width="80dp"
-			android:layout_height="89dp"
-			android:importantForAccessibility="no"
-			app:layout_constraintStart_toStartOf="parent"
-			app:layout_constraintTop_toTopOf="parent"
-			tools:src="@drawable/ic_product_detail_no_visual" />
-
-		<TextView
-			android:id="@+id/consent_text"
-			visible="@{model.isJackpot}"
-			android:layout_width="0dp"
-			android:layout_height="wrap_content"
-			android:layout_marginStart="@dimen/value_8dp"
-			android:gravity="start"
-			android:onClick="@{()->model.onConsentTextClick()}"
-			android:paddingTop="@dimen/value_8dp"
-			android:paddingBottom="@dimen/value_8dp"
-			android:text="@{model.getConsentText(context)}"
-			android:textSize="13sp"
- 			app:layout_constraintEnd_toEndOf="parent"
-			app:layout_constraintHorizontal_bias="0.0"
-			app:layout_constraintStart_toEndOf="@+id/consent_animation"
-			app:layout_constraintTop_toBottomOf="@id/animation_cta"
-			tools:text="Cochez cette case pour participer, voir le règlement du jeu." />
-
-		<TextView
-			android:id="@+id/animation_text"
-			style="@style/AppTheme.TextAppearance"
-			android:layout_width="0dp"
-			android:layout_height="wrap_content"
-			android:layout_marginStart="@dimen/value_8dp"
-			android:fontFamily="@font/opensans_regular"
-			android:gravity="bottom"
-			android:text="@{model.text}"
-			app:autoSizeMaxTextSize="16sp"
-			app:autoSizeMinTextSize="13sp"
-			app:autoSizeTextType="uniform"
-			app:layout_constraintEnd_toEndOf="parent"
-			app:layout_constraintStart_toEndOf="@+id/imageView2"
-			app:layout_constraintTop_toTopOf="parent"
-			tools:text="Ajoutez 12 produits partenaires, et augmentez vos chances de participer à notre anniversaire" />
-
-		<androidx.appcompat.widget.AppCompatCheckBox
-			android:id="@+id/consent_animation"
-			visible="@{model.isJackpot}"
-			android:layout_width="wrap_content"
-			android:layout_height="wrap_content"
-			android:checked="@{model.isChecked}"
-			android:onCheckedChanged="@{(cb,checked)-> model.onJackpotChecked(checked)}"
- 			app:layout_constraintBottom_toBottomOf="@+id/consent_text"
-			app:layout_constraintStart_toStartOf="parent"
-			app:layout_constraintTop_toTopOf="@+id/consent_text" />
+        <ImageView android:id="@+id/imageView2"
+            imageUrl="@{model.imageUrl}"
+            placeholder="@{@drawable/bg_animation_placeholder}"
+            android:layout_width="80dp"
+            android:layout_height="90dp"
+            android:importantForAccessibility="no"
+            app:layout_constraintBottom_toTopOf="@id/consent_text"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:src="@drawable/ic_product_detail_no_visual" />
 
 
-	</androidx.constraintlayout.widget.ConstraintLayout>
-	<data>
-		<variable
-			name="model"
-			type="com.intermarche.moninter.ui.cart.ShoppingCartAnimationViewModel" />
-	</data>
+
+        <TextView
+            android:id="@+id/animation_text"
+            style="@style/AppTheme.TextAppearance"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:lines="6"
+            android:ellipsize="end"
+            android:layout_marginStart="@dimen/value_8dp"
+            android:fontFamily="@font/opensans_regular"
+            android:text="@{model.text}"
+            app:autoSizeMaxTextSize="16sp"
+            app:autoSizeMinTextSize="13sp"
+            app:autoSizeTextType="uniform"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/imageView2"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toTopOf="@+id/animation_cta"
+            tools:text="Ajoutez 12 produits partenaires, et augmentez vos chances de participer à notre anniversaire " />
+        <TextView
+            android:id="@+id/consent_text"
+            visible="@{model.isJackpot}"
+            whenNotVisible='@{"invisible"}'
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/value_8dp"
+            android:gravity="start"
+            android:onClick="@{()->model.onConsentTextClick()}"
+            android:paddingTop="@dimen/value_8dp"
+            android:visibility="invisible"
+            android:paddingBottom="@dimen/value_8dp"
+            android:text="@{model.getConsentText(context)}"
+            android:textSize="13sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintStart_toEndOf="@+id/consent_animation"
+            app:layout_constraintBottom_toBottomOf="parent"
+            tools:text="Cochez cette case pour participer, voir le règlement du jeu." />
+        <androidx.appcompat.widget.AppCompatCheckBox
+            android:id="@+id/consent_animation"
+            visible="@{model.isJackpot}"
+            android:layout_width="wrap_content"
+            whenNotVisible='@{"invisible"}'
+            android:visibility="invisible"
+            android:layout_height="wrap_content"
+            android:checked="@{model.isChecked}"
+            android:onCheckedChanged="@{(cb,checked)-> model.onJackpotChecked(checked)}"
+            app:layout_constraintBottom_toBottomOf="@+id/consent_text"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/consent_text" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <data>
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.cart.ShoppingCartAnimationViewModel" />
+    </data>
 </layout>

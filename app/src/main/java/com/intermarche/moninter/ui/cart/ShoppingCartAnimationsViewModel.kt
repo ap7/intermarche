@@ -37,7 +37,7 @@ class ShoppingCartAnimationViewModel(private val animation: ShopAnimation,
                                      override val variable: Int = BR.model) : AutobindedViewModel {
 
 
-    val backgroundUrl = animation.images.firstOrNull { it.type == BACKGROUND }?.url
+    val backgroundUrl = if (animation.isJackpotGame) null else {animation.images.firstOrNull { it.type == BACKGROUND }?.url}
     val imageUrl = animation.images.firstOrNull { it.type == FOREGROUND }?.url
     val isJackpot = if (isJackpotEnabled()) animation.isJackpotGame else false
     val isChecked = animation.consentChecked
@@ -68,8 +68,14 @@ class ShoppingCartAnimationViewModel(private val animation: ShopAnimation,
             listener.onGotoUrl(urlJackpot)
         }
     }
-
-    val text: CharSequence = animation.text.toHtmlSpanned()
+    private fun getTextAnimation():Spanned{
+        return if (isJackpot){
+            "<b>${animation.text}</b> ${animation.footerText?:""}".toHtmlSpanned()
+        }else{
+            animation.text.toHtmlSpanned()
+        }
+    }
+    val text: CharSequence = getTextAnimation()
 
     fun onCta() {
         when (cta?.type) {

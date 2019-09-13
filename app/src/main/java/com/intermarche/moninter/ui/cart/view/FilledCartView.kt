@@ -100,6 +100,7 @@ class FilledCartView(private val view: RecyclerView,
             )).attachToRecyclerView(this)
         }
     }
+    var firstScrolled =true
 
     fun hide() {
         view.go()
@@ -116,10 +117,15 @@ class FilledCartView(private val view: RecyclerView,
                 uiBenefit: UiCartBenefits?,
                 animations: ShoppingCartAnimationsViewModel?) {
         processList(shoppingCart, universes, view.context, uiBenefit, animations, typeCart).let { list ->
+            val needScrollTop=animations?.hasAnimations?:false&&firstScrolled
             cartAdapter.apply {
                 val diff = DiffUtil.calculateDiff(DiffUtilCallback(getItems(), list))
                 setItems(list, notifyChanges = false)
                 diff.dispatchUpdatesTo(this)
+                if (needScrollTop){
+                    view.scrollToPosition(0)
+                    firstScrolled=false
+                }
             }
         }
         deferredScrollTo?.let { ean13 ->
@@ -266,7 +272,7 @@ class SubstitutionView(override val view: View,
     override fun bindItem(item: UiSubstitution) {
         if (!item.isAvailable) {
             updateButton.hide()
-            labelView.text=view.context.getString(R.string.shopping_cart_list_not_availble_substitution)
+            labelView.text = view.context.getString(R.string.shopping_cart_list_not_availble_substitution)
         } else {
             if (item.isAccepted) {
                 labelView.text = view.context.getString(R.string.shopping_cart_list_accepts_substitution, item.substitutableCount)

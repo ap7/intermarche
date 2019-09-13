@@ -92,6 +92,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
     companion object {
         const val NUMBER_OF_PICTOGRAM_TO_SHOW = 6
+        const val ID_PICTO_JACKPOT = 29
     }
 
     /* ****************************************
@@ -424,7 +425,9 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         val pictoList = productPictos.take(NUMBER_OF_PICTOGRAM_TO_SHOW)
         val pictoElementViewWeight = calculateWeightForPictos(pictoList)
         qualityPictogramItemViewModel.clear()
-        pictoList.map {
+        pictoList.filter {
+            it.idCategory != ID_PICTO_JACKPOT
+        }.map {
             qualityPictogramItemViewModel.add(QualityPictogramItemViewModel(picto = it, layoutWeight = pictoElementViewWeight))
         }
         visibilityPictos.set(qualityPictogramItemViewModel.size > 0)

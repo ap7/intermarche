@@ -176,7 +176,6 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                 }
                 .doOnSuccess {
                     orderPaymentRedirection = it
-                    onlinePreferences.removeConsentAnimation()
                 }
                 .toCompletable()
     }
@@ -350,6 +349,9 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
 
     fun orderWasPaid(): Completable = placeOrderService.orderWasPaid()
             .onErrorComplete()
+            .doOnComplete {
+                onlinePreferences.removeConsentAnimation()
+            }
 
 
     fun retryStepOne(items: List<ShoppingCart.Item> = emptyList(), accessMode: AccessMode? = null): Single<DeliveryMethods> {

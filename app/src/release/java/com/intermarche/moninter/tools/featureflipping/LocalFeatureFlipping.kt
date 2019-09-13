@@ -1,5 +1,6 @@
 package com.intermarche.moninter.tools.featureflipping
 
+import android.content.Context
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.CUSTOMISATION_HOME
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.DOUBLE_PANIER
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.FID_ORDER_DATE
@@ -8,7 +9,9 @@ import com.intermarche.moninter.tools.featureflipping.FeatureEnum.PRODUCT_DETAIL
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.USUAL_PRODUCTS_UPADTE
 
 object LocalFeatureFlipping : FeatureFlipping {
-
+    fun init(application: Context){
+        // for tests
+    }
     override fun updateFeature(feature: Feature) {}
     override fun isFeatureActivated(feature: FeatureEnum) = feature.isActivatedByDefault
     fun isProductDetailsV3Enabled(): Boolean {

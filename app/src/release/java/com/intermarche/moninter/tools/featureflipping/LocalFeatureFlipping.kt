@@ -5,6 +5,7 @@ import com.intermarche.moninter.tools.featureflipping.FeatureEnum.DOUBLE_PANIER
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.FID_ORDER_DATE
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.JACKPOT
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.PRODUCT_DETAILS_V3
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.USUAL_PRODUCTS_UPADTE
 
 object LocalFeatureFlipping : FeatureFlipping {
 
@@ -29,5 +30,7 @@ object LocalFeatureFlipping : FeatureFlipping {
     fun isFidOrderDateEnabled(): Boolean {
         return isFeatureActivated(FID_ORDER_DATE)
     }
+    fun isUsualProductsUpdateEnabled() = isFeatureActivated(USUAL_PRODUCTS_UPADTE)
+
 }
 

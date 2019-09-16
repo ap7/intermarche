@@ -18,7 +18,6 @@ import androidx.browser.customtabs.CustomTabsCallback
 import androidx.browser.customtabs.CustomTabsClient
 import androidx.browser.customtabs.CustomTabsIntent.Builder
 import androidx.browser.customtabs.CustomTabsServiceConnection
-import androidx.browser.customtabs.CustomTabsSession
 import androidx.fragment.app.Fragment
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
@@ -242,12 +241,11 @@ class CustomTabsLogoutHelper(val activity: Activity,
                              private val endSessionUrl: String?,
                              val onSuccessCallback: () -> Unit,
                              val onErrorCallback: () -> Unit,
-                              private val browserPackageName: String?,
-                             val showOnInit:Boolean=false) {
+                             private val browserPackageName: String?,
+                             val showOnInit: Boolean = false) {
 
 
     private lateinit var customTabsServiceConnection: CustomTabsServiceConnection
-    private lateinit var customTabsSession: CustomTabsSession
     private lateinit var customTabsClient: CustomTabsClient
     private var customTabsOk: Boolean = false
 
@@ -263,10 +261,7 @@ class CustomTabsLogoutHelper(val activity: Activity,
             override fun onCustomTabsServiceConnected(name: ComponentName, client: CustomTabsClient) {
                 client.warmup(0L)
                 customTabsClient = client
-                customTabsSession = client.newSession(object : CustomTabsCallback() {
-
-                })
-                if (showOnInit){
+                if (showOnInit) {
                     startCustomTabsForLogout(context)
                 }
             }

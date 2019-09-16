@@ -23,7 +23,7 @@ class ShoppingCartBenefitViewModel(benefitItemView: BenefitItemView, benefitsCou
     val benefitLibelle = benefitItemView.libelle
     val benefitLibelleColor = benefitItemView.toLibelleColorRes()
     val benefitValue = benefitItemView.toValueFormat()
-    val itemLayoutWidth = LayoutParams.MATCH_PARENT
+    val itemLayoutWidth = if (benefitsCount <= 2) LayoutParams.MATCH_PARENT else LayoutParams.WRAP_CONTENT
 }
 
 class ShoppingCartBenefitsViewModel(benefitsCumulated: List<BenefitItemView>, override val layout: Int = R.layout.shopping_cart_benefits_recycler_layout,

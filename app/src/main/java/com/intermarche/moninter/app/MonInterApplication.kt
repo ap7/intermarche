@@ -24,6 +24,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.analytics.TagTasks
 import com.intermarche.moninter.tools.environmentswitch.DynatraceEnvConfig
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.userfeedback.ApptentiveService
 import com.intermarche.moninter.utils.unsafeLazy
 import com.jakewharton.threetenabp.AndroidThreeTen
@@ -32,7 +33,6 @@ import io.reactivex.android.schedulers.AndroidSchedulers
 import org.json.JSONObject
 import timber.log.Timber
 import timber.log.Timber.DebugTree
-import java.lang.Exception
 import javax.inject.Inject
 
 class MonInterApplication : BuildTypeApplication() {
@@ -52,6 +52,7 @@ class MonInterApplication : BuildTypeApplication() {
         AndroidThreeTen.init(this)
         ItmSchedulers.init(mainThread = AndroidSchedulers.mainThread())
         if (BuildConfig.DEBUG) Timber.plant(DebugTree())
+        LocalFeatureFlipping.init(this)
 
         appInitializer = AppInitializer()
         appInitializer.init()
@@ -60,7 +61,7 @@ class MonInterApplication : BuildTypeApplication() {
             initGlide()
             Fresco.initialize(this)
 
-        }catch (e:Exception){
+        } catch (e: Exception) {
             Timber.e(e.toString())
         }
     }

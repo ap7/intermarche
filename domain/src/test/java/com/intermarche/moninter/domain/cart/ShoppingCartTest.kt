@@ -3,7 +3,7 @@ package com.intermarche.moninter.domain.cart
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.data.cart.EmptyShoppingCartException
 import com.intermarche.moninter.domain.UserSession
-import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
+import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Empty
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems

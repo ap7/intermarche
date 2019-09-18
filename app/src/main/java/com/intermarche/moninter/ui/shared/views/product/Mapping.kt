@@ -8,8 +8,7 @@ import com.intermarche.moninter.core.decoratePriceBeforeDiscount
 import com.intermarche.moninter.core.getQuantityLabel
 import com.intermarche.moninter.core.pictosToQuickView
 import com.intermarche.moninter.core.toPricePerUnitLabel
-import com.intermarche.moninter.domain.cart.CART_TYPE.ALL
-import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
+import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Benefit
 import com.intermarche.moninter.domain.product.BenefitType

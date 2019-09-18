@@ -19,7 +19,7 @@ import com.intermarche.moninter.data.analytics.data.favourites.UsualProductsStat
 import com.intermarche.moninter.domain.NeedReLoggingException
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
-import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
+import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ProductLocalPreferences

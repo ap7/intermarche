@@ -6,6 +6,8 @@ import android.net.Uri
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.cart.CartType.MKP
+import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
@@ -33,6 +35,7 @@ import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
+import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
 import org.junit.Before
@@ -56,6 +59,7 @@ internal class UriToIntentMapperTest {
     @Mock private lateinit var getProductDetailsInteractor: GetProductDetailsInteractor
     @Mock private lateinit var activity: Activity
     @Mock private lateinit var userSession: UserSession
+    @Mock private lateinit var syncer: ShoppingCartSyncer
 
     private val store = Data().domain.store
 
@@ -65,6 +69,7 @@ internal class UriToIntentMapperTest {
 
     private val homeLink = "${BuildConfig.APP_SCHEME}://intermarche.com/accueil"
     private val cartLink = "${BuildConfig.APP_SCHEME}://intermarche.com/panier"
+    private val recapCartLink = "${BuildConfig.APP_SCHEME}://intermarche.com/recap"
     private val loyaltyLink = "${BuildConfig.APP_SCHEME}://intermarche.com/fidelite"
     private val usualProductsLink = "${BuildConfig.APP_SCHEME}://intermarche.com/mesproduits"
     private val accountLink = "${BuildConfig.APP_SCHEME}://intermarche.com/moncompte"
@@ -83,7 +88,7 @@ internal class UriToIntentMapperTest {
         ItmSchedulers.initForTests()
         MockitoAnnotations.initMocks(this)
         LocalFeatureFlipping.init(application = RuntimeEnvironment.application)
-        intentMapper = UriToIntentMapper(activity, userStoreManager, shopRepository, prospectusRepository, userSession, getProductDetailsInteractor)
+        intentMapper = UriToIntentMapper(activity, userStoreManager, shopRepository, prospectusRepository, userSession, getProductDetailsInteractor, syncer)
     }
 
     @Test
@@ -102,6 +107,17 @@ internal class UriToIntentMapperTest {
     fun should_dispatch_link_to_cart() {
         //given
         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(cartLink))
+        //when
+        intentMapper.dispatchIntent(intent)
+        //then
+        verify(activity).startActivity(argThat { it.component.className == ShoppingCartActivity::class.java.canonicalName })
+    }
+
+    @Test
+    fun should_dispatch_link_to_double_cart() {
+        //given
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(recapCartLink))
+        given(syncer.clearData(MKP)).willReturn(Completable.complete())
         //when
         intentMapper.dispatchIntent(intent)
         //then

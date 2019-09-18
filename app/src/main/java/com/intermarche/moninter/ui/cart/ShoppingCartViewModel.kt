@@ -6,9 +6,9 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account
-import com.intermarche.moninter.domain.cart.CART_TYPE
-import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
-import com.intermarche.moninter.domain.cart.CART_TYPE.MKP
+import com.intermarche.moninter.domain.cart.CartType
+import com.intermarche.moninter.domain.cart.CartType.ITM
+import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.PreOrderStatus
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
@@ -58,7 +58,7 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
 
     fun syncCart(): Completable = shoppingCart.syncForCheckout()
 
-    fun observeShoppingCart(carType: CART_TYPE = ITM): Observable<FiveUple<UiCart, List<ProductCategory>, Boolean, UiCartBenefits?, ShoppingCartAnimationsViewModel?>> {
+    fun observeShoppingCart(carType: CartType = ITM): Observable<FiveUple<UiCart, List<ProductCategory>, Boolean, UiCartBenefits?, ShoppingCartAnimationsViewModel?>> {
         return Observables.combineLatest(
                 shoppingCart.observeItems(cartType = carType).distinctUntilChanged(),
                 productCategoryRepository.observeUniverses(),
@@ -68,7 +68,7 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
         }
     }
 
-    fun mapToCartUi(items: Collection<Item>, universes: List<ProductCategory>, eCommerceStatus: Boolean, preOrderStatus: Optional<PreOrderStatus>, carType: CART_TYPE):
+    fun mapToCartUi(items: Collection<Item>, universes: List<ProductCategory>, eCommerceStatus: Boolean, preOrderStatus: Optional<PreOrderStatus>, carType: CartType):
             FiveUple<UiCart, List<ProductCategory>, Boolean, UiCartBenefits?, ShoppingCartAnimationsViewModel?> {
         uiCartBenefits = getBenefitsFromStatus(preOrderStatus)
         val animationsList: MutableList<ShopAnimation> = mutableListOf()
@@ -175,7 +175,7 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
         onlinePreferences.removeConsentAnimation()
     }
 
-    fun clearShoppingCart(carType: CART_TYPE) {
+    fun clearShoppingCart(carType: CartType) {
         if (carType == ITM) {
             shoppingCart.clearItm()
         } else {
@@ -240,7 +240,7 @@ abstract class BaseShoppingCartViewModel(override val shoppingCart: ShoppingCart
     }
 
     var uiCartBenefits: UiCartBenefits? = null
-    fun getCartSummary(carType: CART_TYPE): ShoppingCartSummary {
+    fun getCartSummary(carType: CartType): ShoppingCartSummary {
         return ShoppingCartSummary(if (carType == ITM) shoppingCart.totalPriceItm else shoppingCart.totalPriceMkp,
                                    shoppingCart.countUniqueItm,
                                    uiCartBenefits)

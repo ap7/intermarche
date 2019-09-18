@@ -1,11 +1,11 @@
 package com.intermarche.moninter.system
 
 import android.os.Bundle
-import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.UserSession
-import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
+import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -23,6 +23,7 @@ class LinkDispatcherActivity : BaseActivity(R.layout.splash_screen_layout), Mand
     @Inject lateinit var prospectusRepository: ProspectusRepository
     @Inject lateinit var userSession: UserSession
     @Inject lateinit var getProductDetailsInteractor: GetProductDetailsInteractor
+    @Inject lateinit var syncer: ShoppingCartSyncer
 
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(R.style.AppTheme)
@@ -38,7 +39,8 @@ class LinkDispatcherActivity : BaseActivity(R.layout.splash_screen_layout), Mand
                                           shopRepository,
                                           prospectusRepository,
                                           userSession,
-                                          getProductDetailsInteractor)
+                                          getProductDetailsInteractor,
+                                          syncer)
         try {
             uriMapper.dispatchIntent(intent)
         } catch (e: IllegalArgumentException) {

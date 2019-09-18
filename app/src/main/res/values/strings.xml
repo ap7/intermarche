@@ -1,5 +1,5 @@
 <resources xmlns:tools="http://schemas.android.com/tools"
-    tools:locale="fr">
+           tools:locale="fr">
 
     <!-- General -->
     <string name="app_name">Intermarché</string>
@@ -439,6 +439,11 @@
     <string name="order_recap_number">N°%s</string>
     <string name="order_recap_footer">*La préparation des produits frais à la coupe ainsi que les substitutions (si vous les avez acceptées) peuvent faire varier le montant final de votre commande ainsi que le montant déduit de vos avantages fidélité.\n\nUn email récapitulatif avec le montant réellement débité vous sera envoyé dès la fin de la préparations par nos équipes.</string>
     <string name="order_recap_total_commande">Total commande* : %s</string>
+    <string name="order_recap_remaining_cart_validation_title">Terminez vos courses en validant votre deuxième panier.</string>
+    <string name="order_recap_see_remaining_cart">Voir mon panier</string>
+    <string name="order_recap_remaining_cart_details"><![CDATA[%s produits - <b>%s€</b>]]></string>
+    <!-- Order Recap content description -->
+    <string name="cart_image_content_description">image de panier</string>
 
     <!-- Order Status-->
     <string name="order_status_pending_validation">En attente de validation</string>

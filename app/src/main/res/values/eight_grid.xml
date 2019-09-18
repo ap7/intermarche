@@ -18,6 +18,7 @@
     <dimen name="value_96dp">96dp</dimen>
     <dimen name="value_104dp">104dp</dimen>
     <dimen name="value_112dp">112dp</dimen>
+    <dimen name="value_120dp">120dp</dimen>
     <dimen name="value_128dp">128dp</dimen>
     <dimen name="value_136dp">136dp</dimen>
     <dimen name="value_152dp">152dp</dimen>

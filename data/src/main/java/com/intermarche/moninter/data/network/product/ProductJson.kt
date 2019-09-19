@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network.product
 
 import android.os.Parcelable
 import com.google.gson.annotations.SerializedName
+import com.intermarche.moninter.data.network.cart.Catalogue
 import com.intermarche.moninter.domain.product.ProductMarketPlace
 import com.intermarche.moninter.domain.product.SimilarOffer
 import kotlinx.android.parcel.Parcelize
@@ -38,6 +39,7 @@ data class ProductJson(
         @SerializedName("origine") val productOrigin: String? = null,
         @SerializedName("idUnivers") val universeId: Int?,
         @SerializedName("dispoCataloguePdv") val isAvailableInStore: Boolean?,
+        @SerializedName("catalog")val catalog :CatalogProduct,
         @SerializedName("offers") val offers: List<SimilarOffer>? = emptyList(),
         @SerializedName("marketplace") val marketPlace: ProductMarketPlace? = null) : Parcelable {
 
@@ -65,3 +67,8 @@ data class ProductJson(
             @SerializedName("idZone") val idZone: Int,
             @SerializedName("infoBulle") val tooltip: String?) : Parcelable
 }
+enum class CatalogProduct(value: String){
+    MKP(value = "mkp"),
+    PDV(value = "pdv")
+}
+

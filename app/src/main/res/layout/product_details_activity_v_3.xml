@@ -118,6 +118,7 @@
                 <androidx.constraintlayout.widget.ConstraintLayout
                     visible="@{model.hasMarketPlaceSeller}"
                     android:layout_width="match_parent"
+                    android:onClick="@{() -> model.onDetailSellerClick()}"
                     android:layout_height="wrap_content"
                     android:paddingBottom="@dimen/value_16dp">
 

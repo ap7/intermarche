@@ -65,17 +65,30 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
         get() {
             val localItem = filterItems(includeNoStock = false, cartType = MKP)
             val localPrice = localItem.sumByDouble { it.price }
-            val localCount = localItem.count()
 
             if (userSession.isSignedIn()) {
-                val snapshotPrice = shoppingCartRepository.snapshot
-                val lastCountNetwork = snapshotPrice?.detailsPaniers?.markertPlaceCart?.nombreArticles
-                        ?: 0
-                if (lastCountNetwork != localCount) {
+                val snapshotPrice = shoppingCartRepository.snapshot?.detailsPaniers?.markertPlaceCart?.montantTotalPanier
+                if (snapshotPrice == null) {
                     return localPrice
+                } else {
+                    val snapshot = shoppingCartRepository.snapshot
+                    val snapshotItemsPerEans = snapshot?.syncedItems?.associate { it.productId to it }
+
+                    val additionalPrice:Double = localItem.sumByDouble { item ->
+
+                        val snapshotItem = snapshotItemsPerEans?.get(item.product.idProduit)?.offers?.firstOrNull { it.offerId == item.offerId }
+                        Timber.e("Mkp additional Price $snapshotItem")
+                        when {
+                            snapshotItem == null -> item.price
+                            snapshotItem.quantity == item.quantityIncrementCount -> 0.0
+                            snapshotItem.quantity < item.quantityIncrementCount -> snapshotItem.price * (item.quantityIncrementCount - snapshotItem.quantity)
+                            else -> - snapshotItem.price * (snapshotItem.quantity - item.quantityIncrementCount)
+                        }
+                    }
+                    Timber.e("Mkp additional Price $additionalPrice")
+                    return snapshotPrice + additionalPrice
+
                 }
-                return snapshotPrice?.detailsPaniers?.markertPlaceCart?.montantTotalPanier
-                        ?: localPrice
             }
 
             val allItems = filterItems(includeNoStock = false, cartType = MKP)

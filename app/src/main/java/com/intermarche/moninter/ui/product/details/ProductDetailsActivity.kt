@@ -40,6 +40,7 @@ import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.SignOutViewModel
 import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.home.v2.HomeActivity
+import com.intermarche.moninter.ui.openCustomTab
 import kotlinx.android.synthetic.main.product_details_activity.*
 import kotlinx.android.synthetic.main.state_marketplace_dialog.view.*
 
@@ -222,6 +223,12 @@ class ProductDetailsActivity : BaseActivity(
 
     override fun onSimilarOfferUpdated() {
         scroll_view?.smoothScrollTo(0, 0)
+    }
+
+    override fun onDetailSellerClick(url: String?) {
+        if (url != null){
+            openCustomTab(url)
+        }
     }
 
     /* ****************************************

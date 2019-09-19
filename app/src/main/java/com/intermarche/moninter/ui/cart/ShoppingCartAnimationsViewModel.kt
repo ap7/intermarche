@@ -5,8 +5,10 @@ import android.content.Context
 import android.text.Layout
 import android.text.Spanned
 import android.view.ViewGroup
+import androidx.databinding.ObservableBoolean
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.StaggeredGridLayoutManager
+import com.google.android.gms.common.data.DataBufferObserver.Observable
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
@@ -40,7 +42,7 @@ class ShoppingCartAnimationViewModel(private val animation: ShopAnimation,
     val backgroundUrl = if (animation.isJackpotGame) null else {animation.images.firstOrNull { it.type == BACKGROUND }?.url}
     val imageUrl = animation.images.firstOrNull { it.type == FOREGROUND }?.url
     val isJackpot = if (isJackpotEnabled()) animation.isJackpotGame else false
-    val isChecked = animation.consentChecked
+    val isChecked :ObservableBoolean= ObservableBoolean(animation.consentChecked)
     private val cta = animation.actions.find {
         it.type != URL_JACKPOT
     }
@@ -87,6 +89,8 @@ class ShoppingCartAnimationViewModel(private val animation: ShopAnimation,
     fun onJackpotChecked(checked: Boolean) {
         Timber.e("Jackpot Checked $checked")
         listener.onJackpotChecked(checked, animation.id)
+        animation.consentChecked=checked
+        isChecked.set(checked)
 
     }
 }

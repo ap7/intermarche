@@ -21,14 +21,14 @@ class ProductNutriscoreViewModel(val productNutriscore: ProductNutriscore?, nutr
     val nutriScoreSecondTabUnitRefText = productNutriscore?.details?.referenceUnit
     val nutriScoreSecondTabKcalValue = nutrition?.sections?.firstOrNull()?.groups?.firstOrNull()?.lastOrNull()?.value
 
-    fun getNutriScoreSecondTabPercentage(context: Context): String = context.getString(R.string.percent, getPercentage(productNutriscore))
+    fun getNutriScoreSecondTabPercentage(context: Context): String = context.getString(R.string.percent, getPercentage(context, productNutriscore))
 }
 
-fun getPercentage(productNutriscore: ProductNutriscore?): String {
+fun getPercentage(context: Context, productNutriscore: ProductNutriscore?): String {
     val percentage = productNutriscore?.details?.percentage
     return percentage?.let {
         if (it < 1) {
-            "< 1"
+            context.getString(R.string.product_details_nutriscore_less_than_one)
         } else percentage.toString()
     } ?: ""
 }

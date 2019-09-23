@@ -21,8 +21,10 @@ import com.intermarche.moninter.domain.store.prospectus.ProspectusProducts
 import com.intermarche.moninter.domain.store.prospectus.ProspectusUniverse
 import com.intermarche.moninter.utils.nullIfEmpty
 import com.intermarche.moninter.utils.toZonedDateTime
+import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 import timber.log.Timber
+import java.lang.Exception
 
 internal fun HomeProspectusResponseJson.HomeProspectusJson.toHomeProspectus() = HomeProspectus(name = name,
                                                                                                thumbnailUrl = thumbnailUrl,
@@ -41,26 +43,26 @@ internal fun ProspectusResponseJson.toProspectus() = Prospectus(catalog.pages.fl
 
 internal fun ProspectusProductListResponseJson.toProspectusProducts(): ProspectusProducts {
     val products = this.products.map { it.toProspectusProduct() }
-    val filters = ProspectusFilters(this.marks, this.universes.map { ProspectusUniverse(it.id, it.name) })
+    val filters = ProspectusFilters(this.marks, this.universes.map { ProspectusUniverse(it.id ?: 0, it.name ?:"") })
     return ProspectusProducts(products, filters)
 }
 
 private fun ProspectusProductJson.toProspectusProduct() = ProspectusProduct(
-        id = productId,
+        id = productId ?: 0,
         ean13 = ean13,
-        price = price.nullIfZero(),
+        price = price?.toDoubleSafe(),
         mentions = mentions.nullIfEmpty(),
         advantage = advantage?.toBenefit(advantageDetails),
         conditioning = conditioning.nullIfEmpty(),
         origin = origin.nullIfEmpty(),
         universeId = universeId,
         universe = universeName,
-        oldPrice = oldPrice,
+        oldPrice = oldPrice?.toDoubleSafe(),
         brand = brand,
         label = label,
         description = makeDescription(desc1, desc2, desc3),
-        thumbnailUrl = images?.firstOrNull { it.thumb.isNotBlank() }?.thumb,
-        zoomImageUrl = images?.firstOrNull { it.zoom.isNotBlank() }?.zoom
+        thumbnailUrl = images?.firstOrNull { it.thumb?.isNotBlank() ?: false }?.thumb,
+        zoomImageUrl = images?.firstOrNull { it.zoom?.isNotBlank() ?: false }?.zoom
 )
 
 private fun Double?.nullIfZero(): Double? = this?.let { if (it == 0.0) null else it }
@@ -70,21 +72,34 @@ private fun makeDescription(desc1: String?, desc2: String?, desc3: String?): Str
 private val benefitDateFormatter = DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmssZ")
 
 private fun ProspectusBenefitJson.toBenefit(details: ProspectusBenefitDetailsJson?): Benefit? = when (this.category) {
-    BENEFIT_CATEGORY_PROSPECTUS -> ProspectusBenefit(null, expirationDate.toZonedDateTime(benefitDateFormatter))
+    BENEFIT_CATEGORY_PROSPECTUS -> ProspectusBenefit(null, expirationDate?.toZonedDateTime(benefitDateFormatter) ?: ZonedDateTime.now())
     BENEFIT_CATEGORY_BUNDLE -> details?.type?.let {
-        BundleDiscount(it.toBundleDiscountType(), details.value ?: details.amount ?: 0.0, details.amount ?: 0.0, details.bundleQuantity
-                ?: 1, null, expirationDate.toZonedDateTime(benefitDateFormatter))
+        BundleDiscount(it.toBundleDiscountType(), details.value?.toDouble() ?: details.amount?.toDoubleSafe() ?: 0.0, details.amount?.toDoubleSafe()
+                ?: 0.0, details.bundleQuantity
+                               ?: 1, null, expirationDate?.toZonedDateTime(benefitDateFormatter) ?: ZonedDateTime.now())
     }
     BENEFIT_CATEGORY_IMMEDIATE_REDUCTION -> details?.type?.toBenefitType()?.let {
-        ImmediateReduction(it, details.value ?: details.amount ?: 0.0, details.amount
-                ?: 0.0, null, expirationDate.toZonedDateTime(benefitDateFormatter))
+        ImmediateReduction(it, details.value?.toDouble() ?: details.amount?.toDoubleSafe() ?: 0.0, details.amount?.toDoubleSafe()
+                ?: 0.0, null, expirationDate?.toZonedDateTime(benefitDateFormatter) ?: ZonedDateTime.now())
     }
     BENEFIT_CATEGORY_LOYALTY -> details?.type?.toBenefitType()?.let {
-        LoyaltyCardBenefit(it, details.value ?: details.amount ?: 0.0, details.amount
-                ?: 0.0, null, expirationDate.toZonedDateTime(benefitDateFormatter))
+        LoyaltyCardBenefit(it, details.value?.toDouble() ?: details.amount?.toDoubleSafe() ?: 0.0, details.amount?.toDoubleSafe()
+                ?: 0.0, null, expirationDate?.toZonedDateTime(benefitDateFormatter)?: ZonedDateTime.now())
     }
     else -> {
         Timber.w("Unknown benefit of type : <$category> was ignored for prospectus")
         null
+    }
+}
+fun String?.toDoubleSafe():Double{
+    return if (this.isNullOrEmpty()){
+        0.0
+    }else{
+        return try {
+            this?.toDouble()?:0.0
+        }catch (e: Exception){
+            0.0
+        }
+
     }
 }

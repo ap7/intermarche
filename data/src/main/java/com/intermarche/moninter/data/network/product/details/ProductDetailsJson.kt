@@ -151,6 +151,7 @@ fun ProductDetailsJson.toProductJson(): ProductJson {
             universeId = universeId,
             weightVolume = weightVolume,
             marketPlace = marketPlace,
-            catalog =if(marketPlace==null)PDV else MKP
+            catalog =marketPlace?.let { MKP }?:PDV
+
     )
 }

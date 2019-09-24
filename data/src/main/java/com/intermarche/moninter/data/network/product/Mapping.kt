@@ -60,7 +60,7 @@ internal fun ProductJson.toProduct(): Product {
                    collector = toCollector(isCollectorPartners ?: false, collectorLabel, collectorPoint
                            ?: 0, collectorIcon),
                    offers = offers ?: emptyList(),
-                   isMarketPlace = catalog==MKP ,
+                   isMarketPlace = catalog?.let { it==MKP }?:marketPlace!=null ,
                    marketPlace = marketPlace)
 
 }

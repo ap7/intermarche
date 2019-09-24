@@ -39,7 +39,7 @@ data class ProductJson(
         @SerializedName("origine") val productOrigin: String? = null,
         @SerializedName("idUnivers") val universeId: Int?,
         @SerializedName("dispoCataloguePdv") val isAvailableInStore: Boolean?,
-        @SerializedName("catalog")val catalog :CatalogProduct,
+        @SerializedName("catalog")val catalog :CatalogProduct?,
         @SerializedName("offers") val offers: List<SimilarOffer>? = emptyList(),
         @SerializedName("marketplace") val marketPlace: ProductMarketPlace? = null) : Parcelable {
 

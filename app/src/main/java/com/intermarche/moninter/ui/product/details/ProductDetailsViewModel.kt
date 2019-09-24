@@ -480,9 +480,8 @@ class SimilarOffersItemViewModel(private val androidResources: AndroidResources,
     val reviewsCountSeller = similarOffer.seller?.ratings?.reviewsCount?.let {
         "($it avis)"
     } ?: ""
-    val price = similarOffer.amount.let {
-        decoratePrice(price = it
-                ?: 0.0, locale = Locale.getDefault(), resources = androidResources, product = null)
+    val price = similarOffer.amount?.let {
+        decoratePrice(price = it, locale = Locale.getDefault(), resources = androidResources, product = null)
     } ?: ""
 
     var deliveryMention = similarOffer.delivery?.label?.let {

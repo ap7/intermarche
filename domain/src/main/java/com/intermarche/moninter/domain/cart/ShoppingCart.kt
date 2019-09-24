@@ -137,7 +137,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
             if (offerId == null) {
                 shoppingCartRepository.addProductToCart(product, units) { syncCart() }
             } else {
-                shoppingCartRepository.addMkpProductToCart(product = product, offerId = offerId, quantityDiff = units) { syncCart() }
+                shoppingCartRepository.addMkpProductToCart(product = product, offerId = offerId, quantityDiff = units,isUserConnected = userSession.isSignedIn(),onSuccess ={ syncCart() } )
             }
         } else {
             action?.let {
@@ -146,13 +146,13 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                         it.invoke()
                     }
                 } else {
-                    shoppingCartRepository.addMkpProductToCart(product = product, offerId = offerId, quantityDiff = units) { it.invoke() }
+                    shoppingCartRepository.addMkpProductToCart(product = product, offerId = offerId, quantityDiff = units,isUserConnected = userSession.isSignedIn(),onSuccess = { it.invoke() })
                 }
             } ?: kotlin.run {
                 if (offerId == null) {
                     shoppingCartRepository.addProductToCart(product, units)
                 } else {
-                    shoppingCartRepository.addMkpProductToCart(product = product, offerId = offerId, quantityDiff = units, onSuccess = null)
+                    shoppingCartRepository.addMkpProductToCart(product = product, offerId = offerId, quantityDiff = units, onSuccess = null,isUserConnected = userSession.isSignedIn())
                 }
             }
 
@@ -161,11 +161,11 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
 
     fun addProductIntoCartBlocking(product: Product, units: Int, observer: CompletableObserver, offerId: String?) {
         if (offerId != null) {
-            shoppingCartRepository.addMkpProductToCart(product, offerId, units) {
+            shoppingCartRepository.addMkpProductToCart(product, offerId, units,isUserConnected = userSession.isSignedIn(),onSuccess = {
                 syncBlocking()
                         .observeOn(ItmSchedulers.mainThread())
                         .subscribe(observer)
-            }
+            })
         } else {
             shoppingCartRepository.addProductToCart(product, units) {
                 syncBlocking()

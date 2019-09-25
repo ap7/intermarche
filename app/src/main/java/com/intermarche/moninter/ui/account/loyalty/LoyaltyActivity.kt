@@ -76,10 +76,9 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         viewModel = getViewModel { viewModelFactory.supply() }
+        bindings.model = viewModel
 
         if (forkWhenNotAuthenticated()) return
-
-        bindings.model = viewModel
 
         if (viewModel.shouldShowFullScreenCardOnCreate(isLandscape)) showFullScreen()
 

@@ -1,6 +1,8 @@
 package com.intermarche.moninter.data.network.product.details
 
 import com.google.gson.annotations.SerializedName
+import com.intermarche.moninter.data.network.product.CatalogProduct.MKP
+import com.intermarche.moninter.data.network.product.CatalogProduct.PDV
 import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.data.network.product.ProductJson.BenefitJson
 import com.intermarche.moninter.data.network.product.ProductJson.PictogramJson
@@ -148,6 +150,8 @@ fun ProductDetailsJson.toProductJson(): ProductJson {
             unitSalesPriceType = unitSalesPriceType,
             universeId = universeId,
             weightVolume = weightVolume,
-            marketPlace = marketPlace
+            marketPlace = marketPlace,
+            catalog =marketPlace?.let { MKP }?:PDV
+
     )
 }

@@ -15,6 +15,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.decoratePrice
 import com.intermarche.moninter.core.decoratePriceBeforeDiscount
+import com.intermarche.moninter.core.decoratePriceMkp
 import com.intermarche.moninter.core.getQuantityLabel
 import com.intermarche.moninter.core.toPricePerUnitLabel
 import com.intermarche.moninter.core.toVolumeLabel
@@ -104,6 +105,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         fun onShowStatePopup()
         fun onOpenQuantityPicker(product: Product, quantityIncrementCount: Int, offerId: String?)
         fun onSimilarOfferUpdated()
+        fun onDetailSellerClick(url: String?)
         fun onEcoTaxClick()
     }
 
@@ -131,7 +133,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
     fun getOriginPriceSpannable(): Spannable? {
         return currentPrixBarreMarketPlace?.let {
-            PriceFormatter.format(Locale.getDefault(), currency, it, 1).toSpannable().withStrikethrough()
+            PriceFormatter.format(Locale.getDefault(), currency, it, 2).toSpannable().withStrikethrough()
         } ?: kotlin.run {
             with(product) {
                 if (hasUnitDiscount)
@@ -168,7 +170,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
     }
 
-    val isMarketPlace = product.marketPlace != null
+    val isMarketPlace = product.isMarketPlace
 
     var stateLabel: String? = product.marketPlace?.state
     val state: ObservableField<Spanned?> = ObservableField(getStateSpanned())
@@ -207,12 +209,17 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     var similarOffers = ArrayList<SimilarOffer>()
     private val bestOfferId = product.marketPlace?.offerId
     var currentOfferId = bestOfferId
+
+    fun onDetailSellerClick() {
+        listener?.onDetailSellerClick(marketPlaceSeller?.detailSeller)
+    }
+
     private fun onSimilarOfferClicked(similarOffer: SimilarOffer) {
         product.pricePerUnit = similarOffer.price
-        price.set(decoratePrice(price = similarOffer.price
-                ?: 0.0, locale = Locale.getDefault(), resources = resources, product = product))
+        price.set(decoratePriceMkp(price = similarOffer.amount
+                ?: 0.0, locale = Locale.getDefault(), resources = resources, hasDiscount = similarOffer.prixBarre != null))
         val isBestOffer = currentOfferId == bestOfferId
-        val similarOfferToAdd = SimilarOffer(seller = marketPlaceSeller, price = marketPlaceProductPrice, delivery = marketPlaceDelivery, offerId = currentOfferId, bestOffer = isBestOffer, state = stateLabel, prixBarre = if (isBestOffer) null else currentPrixBarreMarketPlace, stock = if (isBestOffer) product.stock else similarOffer.stock)
+        val similarOfferToAdd = SimilarOffer(seller = marketPlaceSeller, price = marketPlaceProductPrice, delivery = marketPlaceDelivery, offerId = currentOfferId, bestOffer = isBestOffer, state = stateLabel, prixBarre = if (isBestOffer) null else currentPrixBarreMarketPlace, stock = if (isBestOffer) product.stock else similarOffer.stock, amount = similarOffer.amount)
         stateLabel = similarOffer.state
         currentPrixBarreMarketPlace = similarOffer.prixBarre
         originPrice.set(getOriginPriceSpannable())
@@ -473,7 +480,7 @@ class SimilarOffersItemViewModel(private val androidResources: AndroidResources,
     val reviewsCountSeller = similarOffer.seller?.ratings?.reviewsCount?.let {
         "($it avis)"
     } ?: ""
-    val price = similarOffer.price.let {
+    val price = similarOffer.amount?.let {
         decoratePrice(price = it, locale = Locale.getDefault(), resources = androidResources, product = null)
     } ?: ""
 

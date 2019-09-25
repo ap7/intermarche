@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.product
 
+import com.intermarche.moninter.data.network.product.CatalogProduct.MKP
 import com.intermarche.moninter.domain.product.BenefitType
 import com.intermarche.moninter.domain.product.BundleDiscount
 import com.intermarche.moninter.domain.product.ImmediateReduction
@@ -59,6 +60,7 @@ internal fun ProductJson.toProduct(): Product {
                    collector = toCollector(isCollectorPartners ?: false, collectorLabel, collectorPoint
                            ?: 0, collectorIcon),
                    offers = offers ?: emptyList(),
+                   isMarketPlace = catalog?.let { it==MKP }?:marketPlace!=null ,
                    marketPlace = marketPlace)
 
 }

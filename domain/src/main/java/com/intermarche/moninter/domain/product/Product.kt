@@ -34,6 +34,7 @@ data class Product(
         val isAvailableInStore: Boolean?,
         val collector: Collector?,
         var marketPlace: ProductMarketPlace? = null,
+        val isMarketPlace: Boolean=false,
         var offers: List<SimilarOffer>? = emptyList()) : Parcelable {
 
     @IgnoredOnParcel
@@ -108,7 +109,8 @@ data class Delivery(
 @Parcelize
 data class Vendeur(
         val name: String? = "",
-        val ratings: Ratings?
+        @SerializedName("rating") val ratings: Ratings?,
+        @SerializedName("url") val detailSeller: String?
 ) : Parcelable
 
 @Parcelize
@@ -123,6 +125,7 @@ data class SimilarOffer(
         val delivery: Delivery?,
         @SerializedName("offerId", alternate = arrayOf("offer_id")) val offerId: String?,
         @SerializedName("unit_price", alternate = arrayOf("prix")) val price: Double,
+        @SerializedName("price")val amount:Double?,
         val state: String?,
         val seller: Vendeur?,
         val prixBarre: Double?,

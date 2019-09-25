@@ -7,6 +7,7 @@ import android.text.style.RelativeSizeSpan
 import android.text.style.StyleSpan
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.SimilarOffer
 import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.computeInitialPrice
 import com.intermarche.moninter.domain.product.discount
@@ -54,6 +55,16 @@ fun decoratePrice(price: Double, locale: Locale, currency: Currency = defaultCur
         SpannableStringBuilder(it).apply {
             setSpan(RelativeSizeSpan(1.55f), 0, if (floatIndex != -1) floatIndex else 0, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
             product?.benefit?.let { withColor(resources.getColor(R.color.intermarche_red)) }
+        }
+    }
+}
+
+fun decoratePriceMkp(price: Double, locale: Locale, currency: Currency = defaultCurrency, resources: AndroidResources, hasDiscount:Boolean): Spannable {
+    return PriceFormatter.format(locale, currency, price).let {
+        val floatIndex = it.indexOf(DecimalFormatSymbols(locale).decimalSeparator)
+        SpannableStringBuilder(it).apply {
+            setSpan(RelativeSizeSpan(1.55f), 0, if (floatIndex != -1) floatIndex else 0, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
+            if (hasDiscount) { withColor(resources.getColor(R.color.intermarche_red)) }
         }
     }
 }

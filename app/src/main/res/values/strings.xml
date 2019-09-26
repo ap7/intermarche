@@ -269,8 +269,23 @@
     <string name="error_operation_failed_title">Aie !Aie !Aie !</string>
     <string name="error_not_authorized">Oups! Il semblerait que vous soyez déconnecté, essayez de vous reconnecter</string>
 
+    <!-- favourite Products -->
     <string name="favourite_title">Mes produits habituels</string>
     <string name="favourite_deeplink_title">Mes produits habituels</string>
+    <string name="favourite_activity_title">Simplifiez-vous les courses !</string>
+    <string name="favourite_activity_description">Organisez vos listes de courses pour faciliter votre achat en ligne et retrouvez les produits de vos commandes passées pour commander plus rapidement à nouveau ! </string>
+    <string name="favourite_activity_image_content_description">favourite activity image</string>
+    <string name="favourite_activity_list_title">Mes listes de courses</string>
+    <string name="favourite_activity_list_description">Mes listes de courses pour faciliter mon quotidien</string>
+    <string name="favourite_activity_product_title">Mes produits habituels</string>
+    <string name="favourite_activity_product_description">Les produits de mes dernières commandes passées</string>
+    <string name="favourite_activity_not_connected_description">Faites vos courses plus rapidement en retrouvant ici toutes vos listes déjà créées et les produits que vous achetez le plus souvent.</string>
+    <string name="favourite_activity_create_account">Déjà enregistré\u00a0?</string>
+    <string name="favourite_shopping_lists_title">Mes listes de courses</string>
+    <string name="favourite_shopping_lists_description">Consultez vos listes de courses déjà créées et ajoutez les produits directement à votre panier. De nouvelles fonctionnalités sont en cours de développement et seront bientôt disponibles.</string>
+    <string name="favourite_shopping_lists_product_number">%d produits</string>
+    <string name="favourite_shopping_empty_lists_title">C\'est bien vide ici !</string>
+    <string name="favourite_shopping_empty_lists_description">Vous n\'avez pas de listes de courses. Un peu de patience, vous pourrez en créer très prochainement.</string>
 
     <string name="order_info">Mes infos commande</string>
     <string name="see_more_order_details">Voir le détail</string>
@@ -403,7 +418,8 @@
 
     <string name="nav_bar_account">Compte</string>
     <string name="nav_bar_loyalty">Fidélité</string>
-    <string name="nav_bar_my_products">Mes produits</string>
+    <string name="nav_bar_my_products">Mes listes</string>
+    <string name="nav_bar_my_products_legacy">Mes produits</string>
     <string name="nav_bar_shelves">Rayons</string>
     <string name="nav_bar_store">Magasin</string>
 
@@ -1472,5 +1488,6 @@ Etat du produit : <b>%s</b>
     <string name="feature_fid_order_date">Fid en date de commande</string>
     <string name="usual_product_update">modifier produits habituels</string>
     <string name="feature_jackpot">Jackpot</string>
+    <string name="feature_favourite_products_list">favourite products list</string>
 
 </resources>

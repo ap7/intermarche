@@ -8,6 +8,7 @@
   "produits": [
     {
       "idProduit": "3250391518494",
+      "catalog": "PDV",
       "produitEan13": "3250391518494",
       "typeProduit": {
         "code": "PUP",
@@ -69,6 +70,7 @@
     },
     {
       "idProduit": "3250392281656",
+      "catalog": "PDV",
       "produitEan13": "3250392281656",
       "typeProduit": {
         "code": "PUP",
@@ -133,6 +135,7 @@
     },
     {
       "idProduit": "3250392378820",
+      "catalog": "PDV",
       "produitEan13": "3250392378820",
       "typeProduit": {
         "code": "PUP",
@@ -195,6 +198,7 @@
     },
     {
       "idProduit": "3250392053659",
+      "catalog": "PDV",
       "produitEan13": "3250392053659",
       "typeProduit": {
         "code": "PUP",
@@ -257,6 +261,7 @@
     },
     {
       "idProduit": "3250392104719",
+      "catalog": "PDV",
       "produitEan13": "3250392104719",
       "typeProduit": {
         "code": "PUP",
@@ -320,6 +325,7 @@
     {
       "idProduit": "3250392133870",
       "produitEan13": "3250392133870",
+      "catalog": "PDV",
       "typeProduit": {
         "code": "PUP",
         "value": "Pièce avec poids"
@@ -382,6 +388,7 @@
     {
       "idProduit": "3250392084059",
       "produitEan13": "3250392084059",
+      "catalog": "PDV",
       "typeProduit": {
         "code": "PUP",
         "value": "Pièce avec poids"
@@ -444,6 +451,7 @@
     {
       "idProduit": "3250391468454",
       "produitEan13": "3250391468454",
+      "catalog": "PDV",
       "typeProduit": {
         "code": "PUP",
         "value": "Pièce avec poids"
@@ -559,11 +567,13 @@
       "compatibleConsigne": "true",
       "idUnivers": 13,
       "idRayon": 15,
-      "idFamille": 18
+      "idFamille": 18,
+      "catalog": "PDV"
     },
     {
       "idProduit": "3250391737079",
       "produitEan13": "3250391737079",
+      "catalog": "PDV",
       "typeProduit": {
         "code": "PUP",
         "value": "Pièce avec poids"
@@ -724,7 +734,8 @@
       "compatibleConsigne": "true",
       "idUnivers": 13,
       "idRayon": 15,
-      "idFamille": 18
+      "idFamille": 18,
+      "catalog": "PDV"
     },
     {
       "idProduit": "3250391640652",
@@ -786,7 +797,8 @@
       "compatibleConsigne": "true",
       "idUnivers": 13,
       "idRayon": 15,
-      "idFamille": 18
+      "idFamille": 18,
+      "catalog": "PDV"
     },
     {
       "idProduit": "3250391773848",
@@ -841,7 +853,8 @@
       "compatibleConsigne": "true",
       "idUnivers": 13,
       "idRayon": 15,
-      "idFamille": 18
+      "idFamille": 18,
+      "catalog": "PDV"
     },
     {
       "idProduit": "3250391773930",
@@ -896,7 +909,8 @@
       "compatibleConsigne": "true",
       "idUnivers": 13,
       "idRayon": 15,
-      "idFamille": 18
+      "idFamille": 18,
+      "catalog": "PDV"
     },
     {
       "idProduit": "3250391737109",
@@ -951,7 +965,8 @@
       "compatibleConsigne": "true",
       "idUnivers": 13,
       "idRayon": 15,
-      "idFamille": 18
+      "idFamille": 18,
+      "catalog": "PDV"
     },
     {
       "idProduit": "3250391737130",
@@ -1006,11 +1021,13 @@
       "compatibleConsigne": "true",
       "idUnivers": 13,
       "idRayon": 15,
-      "idFamille": 18
+      "idFamille": 18,
+      "catalog": "PDV"
     },
     {
       "idProduit": "3250391738229",
       "produitEan13": "3250391738229",
+      "catalog": "PDV",
       "typeProduit": {
         "code": "PUP",
         "value": "Pièce avec poids"
@@ -1066,6 +1083,7 @@
     {
       "idProduit": "3250391773909",
       "produitEan13": "3250391773909",
+      "catalog": "PDV",
       "typeProduit": {
         "code": "PUP",
         "value": "Pièce avec poids"
@@ -1171,7 +1189,8 @@
       "compatibleConsigne": "true",
       "idUnivers": 13,
       "idRayon": 15,
-      "idFamille": 18
+      "idFamille": 18,
+      "catalog": "PDV"
     }
   ],
   "filtres": [

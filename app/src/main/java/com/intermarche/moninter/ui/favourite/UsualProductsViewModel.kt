@@ -556,7 +556,7 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
     val description: CharSequence = cellModel.description
     val price: CharSequence = cellModel.price
     val priceOrigin: CharSequence? = cellModel.priceOrigin
-    val pricePerUnit: CharSequence = cellModel.pricePerUnit
+    val pricePerUnit: CharSequence? = cellModel.pricePerUnit
     val benefit: UiBenefit? = cellModel.benefit
     val hasBenefit: Boolean = cellModel.product.hasBenefit
     val benefitDescription: String? = cellModel.benefitDescription

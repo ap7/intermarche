@@ -25,6 +25,7 @@ import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
 import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.ui.shared.views.benefit.toUiBenefit
 import com.intermarche.moninter.ui.shared.views.product.chooseImportantPictoAsViewModel
+import com.intermarche.moninter.ui.shared.views.product.getDeliveryLabel
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.utils.PriceFormatter
 import kotlinx.android.parcel.Parcelize
@@ -45,7 +46,7 @@ data class UiCartItem(val cartItem: Item,
                       val conditioning: String?,
                       val imageUrl: String?,
                       val quantity: String,
-                      val productPrice: String,
+                      val productPrice: String?,
                       val totalPrice: Spannable,
                       val totalInitialPrice: Spannable?,
                       val volume: String?,
@@ -89,15 +90,12 @@ class UiConflictCartItem(val cartItem: Item,
                          val conditioning: String?,
                          val imageUrl: String?,
                          var quantity: String,
-                         val productPrice: String,
+                         val productPrice: String?,
                          val totalPrice: Spannable,
-                         val totalInitialPrice: Spannable?,
-                         val volume: String?,
+                          val volume: String?,
                          val productOrigin: String?,
                          val benefit: UiBenefit?,
-                         val importantPicto: ImportantPictoViewModel?,
-                         val productType: ProductType?,
-                         val isAvailable: Boolean, typeConflict: ConflictItemType, isHeaderView: Boolean) : UiConflictCartHeaderItem(typeConflict, isHeaderView) {
+                          val isAvailable: Boolean, typeConflict: ConflictItemType, isHeaderView: Boolean) : UiConflictCartHeaderItem(typeConflict, isHeaderView) {
     override val viewType = R.id.type_shopping_cart_item
 }
 
@@ -198,8 +196,8 @@ fun Item.toUiCartItem(locale: Locale,
                                                                                benefit = product.benefit?.toUiBenefit(resources, locale, currency),
                                                                                isAvailable = isAvailable, //don't have Stock
                                                                                importantPicto = product.chooseImportantPictoAsViewModel(),
-                                                                               marketPlaceSeller = product.marketPlace?.seller?.name,
-                                                                               marketPlaceDelivery =product.marketPlace?.delivery?.label
+                                                                               marketPlaceSeller = product.marketPlace?.offers?.firstOrNull { it.offerId== product.marketPlace?.offerId }?.seller?.name,
+                                                                               marketPlaceDelivery =product.getDeliveryLabel(resources)
 )
 
 
@@ -208,7 +206,7 @@ fun ShoppingCart.Item.decoratePrice(resources: AndroidResources, locale: Locale,
 }
 
 fun ShoppingCart.Item.decoratePriceBeforeDiscount(locale: Locale, currency: Currency): Spannable? {
-    return product.decoratePriceBeforeDiscount(locale, currency, quantityIncrementCount)
+    return product.decoratePriceBeforeDiscount(locale, currency, quantityIncrementCount,true)
 }
 
 fun Item.toUiConflictCartItem(type: ConflictItemType,
@@ -222,16 +220,13 @@ fun Item.toUiConflictCartItem(type: ConflictItemType,
                                                                                                conditioning = product.conditioning,
                                                                                                imageUrl = product.imageUrl,
                                                                                                quantity = getQuantityLabel(locale),
-                                                                                               productType = product.type,
-                                                                                               productPrice = product.toPricePerUnitLabel(locale),
+                                                                                                productPrice = product.toPricePerUnitLabel(locale),
                                                                                                totalPrice = decoratePrice(resources, locale, currency),
-                                                                                               totalInitialPrice = decoratePriceBeforeDiscount(locale, currency),
-                                                                                               volume = product.toVolumeLabel(locale),
+                                                                                                volume = product.toVolumeLabel(locale),
                                                                                                productOrigin = product.productOrigin,
                                                                                                benefit = product.benefit?.toUiBenefit(resources, locale, currency),
                                                                                                isAvailable = isAvailable, //don't have Stock
-                                                                                               importantPicto = product.chooseImportantPictoAsViewModel(),
-                                                                                               typeConflict = type,
+                                                                                                typeConflict = type,
                                                                                                isHeaderView = isHeader
 )
 

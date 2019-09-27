@@ -96,8 +96,8 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                 when (event.type) {
                                     SNAPSHOT -> {
                                         val product = productConverter.fromJson(event.productJson)
-                                        if (!product.offers.isNullOrEmpty()) {
-                                            product.offers?.forEach {
+                                        if (product.marketPlace!=null) {
+                                            product.marketPlace?.offers?.forEach {
                                                 cartMkp["${product.idProduit}.${it.offerId}"] = Item(product = productConverter.fromJson(event.productJson),
                                                                                                      quantityIncrementCount = it.quantity,
                                                                                                      offerId = it.offerId,
@@ -126,7 +126,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                                             comment = event.comment ?: "")
 
                                         }
-                                        snapshotItems.add(event.toItem(product.offers))
+                                        snapshotItems.add(event.toItem(product.marketPlace?.offers))
                                     }
                                     QUANTITY -> {
                                         val existing = cart[event.productId]
@@ -364,7 +364,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
         ALL -> {
             val collection: MutableCollection<Item> = mutableListOf()
             collection.addAll(cart.values.filter { it.quantityIncrementCount != 0 })
-            collection.addAll(cartMkp.values)
+            collection.addAll(cartMkp.values.filter { it.quantityIncrementCount != 0 })
             collection
         }
     }

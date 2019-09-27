@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.product.shops
 
+import com.intermarche.moninter.data.network.product.CatalogProduct.PDV
 import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.data.network.product.search.ProductSearchFilterJson
 import com.intermarche.moninter.domain.product.BenefitType
@@ -67,7 +68,9 @@ class Data {
                 isAvailableInStore = true,
                 isCollectorPartners = false,
                 offers = null,
-                collectorPoint = 0)
+                collectorPoint = 0,
+                marketPlace = null,
+                catalog = PDV)
 
 
         val benefits = ShopLightJson(shopId = "PROMOTIONS",

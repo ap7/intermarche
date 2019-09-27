@@ -4,6 +4,7 @@
     {
       "product": {
         "idProduit": "3410280026190",
+        "catalog": "PDV",
         "privateData": "{\"nfProductId\": 2302}",
         "avantages": [],
         "produitEan13": "3410280026190",
@@ -54,6 +55,7 @@
     {
       "product": {
         "idProduit": "3410280026190",
+        "catalog": "PDV",
         "privateData": "{\"nfProductId\": 3462}",
         "avantages": [],
         "produitEan13": "3256540010864",

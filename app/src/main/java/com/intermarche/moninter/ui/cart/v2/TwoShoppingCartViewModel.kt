@@ -50,6 +50,7 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
     val visibilityMarketPlaceCartPlace = ObservableBoolean(false)
     val visibilityItmCart = ObservableBoolean(false)
     val discountInterMarche = ObservableField<Spannable>()
+    val discountMkp = ObservableField<Spannable>()
     val eCommerceServiceLabel = ObservableString("")
     val eCommerceServiceImageRes = ObservableInt()
     val numberProductMarketPlace = ObservableString("")
@@ -80,19 +81,23 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                     Observables.combineLatest(
                             shoppingCart.observeItems(ITM).distinctUntilChanged(),
                             observeStoreEcommerceStatus(),
-                            shoppingCart.lastValorisation,
+                            shoppingCart.lastValorisationITM,
+                            shoppingCart.lastValorisationMKP,
                             shoppingCart.detailsPaniers,
                             userStoresManager.getStoreOrError()
                                     .flatMapObservable {
                                         Observable.just(it.eCommerceServices)
                                     })
 
-                    { items, eCommerceStatus, preOrderStatus, detailsPaniers, eCommerceServices ->
+                    { items, eCommerceStatus, preOrderStatusItm,preOrderStatusMkp, detailsPaniers, eCommerceServices ->
 
-                        val discount = preOrderStatus.value?.let {
+                        val discountItm = preOrderStatusItm.value?.let {
                             it.totalDiscount ?: 0.0
                         } ?: 0.0
-                        UiTwoShopping(isEcommerce = eCommerceStatus, numberProductIntermarche = items.size, detailsPaniers = detailsPaniers.value, eCommerceServices = eCommerceServices, discount = discount)
+                        val discountMkp = preOrderStatusMkp.value?.let {
+                            it.totalDiscount ?: 0.0
+                        } ?: 0.0
+                        UiTwoShopping(isEcommerce = eCommerceStatus, numberProductIntermarche = items.size, detailsPaniers = detailsPaniers.value, eCommerceServices = eCommerceServices, discountItm = discountItm,discountMkp = discountMkp)
                     }
                 }
                 .firstOrError()
@@ -123,8 +128,11 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                                        eCommerceServiceImageRes.set(getECommerceServiceImageRes(uiTwoShopping.eCommerceServices))
                                        priceCartInterMarche.set(decorateTotalCartPrice(shoppingCart.totalPriceItm, locale))
                                        numberProductIntermarche.set(androidResources.getPluralString(R.plurals.product_list_header_results_nbr, uiTwoShopping.numberProductIntermarche, uiTwoShopping.numberProductIntermarche))
-                                       if (uiTwoShopping.discount > 0) {
-                                           discountInterMarche.set(decorateDiscountTwoShoppingCart(uiTwoShopping.discount, locale, resources = androidResources))
+                                       if (uiTwoShopping.discountItm > 0) {
+                                           discountInterMarche.set(decorateDiscountTwoShoppingCart(uiTwoShopping.discountItm, locale, resources = androidResources))
+                                       }
+                                       if (uiTwoShopping.discountMkp > 0) {
+                                           discountMkp.set(decorateDiscountTwoShoppingCart(uiTwoShopping.discountMkp, locale, resources = androidResources))
                                        }
                                        priceCartMarketPlace.set(decorateTotalCartPrice(shoppingCart.totalPriceMkp, locale))
 
@@ -229,4 +237,4 @@ interface TwoShoppingCartListener {
     fun onMarketPlaceCartClick(finish: Boolean = false)
 }
 
-class UiTwoShopping(val isEcommerce: Boolean, val numberProductIntermarche: Int, val detailsPaniers: DetailsPaniers?, val eCommerceServices: List<ECommerceService>, val discount: Double)
+class UiTwoShopping(val isEcommerce: Boolean, val numberProductIntermarche: Int, val detailsPaniers: DetailsPaniers?, val eCommerceServices: List<ECommerceService>, val discountItm: Double,val discountMkp: Double)

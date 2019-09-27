@@ -27,6 +27,7 @@
     {
       "idProduit": "1111000000008",
       "produitEan13": "1111000000008",
+      "catalog": "PDV",
       "typeProduit": {
         "code": "PU",
         "value": "Pièce unitaire"

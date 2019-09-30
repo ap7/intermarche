@@ -53,8 +53,11 @@ class CartItemView(override val view: View, private val callbacks: Callbacks, va
     private val marketPlaceDeliveryView = view.findViewById<TextView>(R.id.market_place_delivery)
 
     override fun bindItem(item: UiCartItem) {
-        item.apply {
 
+        item.apply {
+            view.setOnClickListener {
+                callbacks.onProductClick(item = this.cartItem)
+            }
             if (typeCart == ITM) {
                 moreMenuCartPictoIcon.show()
             } else {
@@ -213,5 +216,6 @@ class CartItemView(override val view: View, private val callbacks: Callbacks, va
         fun onDeleteClick(item: Item)
         fun onReplaceClick(item: Item)
         fun onAddCommentClick(item: Item)
+        fun onProductClick(item: Item)
     }
 }

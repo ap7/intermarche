@@ -41,6 +41,7 @@ import com.intermarche.moninter.ui.account.management.SignOutViewModel
 import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.openCustomTab
+import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_CART
 import kotlinx.android.synthetic.main.product_details_activity.*
 import kotlinx.android.synthetic.main.state_marketplace_dialog.view.*
 
@@ -140,6 +141,7 @@ class ProductDetailsActivity : BaseActivity(
                                             })
             }
             FROM_PROMOTION -> tagManager.sendProductDetailsFromProductsListInPromotion()
+            FROM_CART ->Timber.e("from Cart")
         }
 
         toolbar?.setNavigationOnClickListener {
@@ -246,5 +248,6 @@ enum class OpenedFrom {
     FROM_PRODUCT_FAMILY,
     FROM_SHOP,
     FROM_PROMOTION,
-    FROM_FAVOURITE
+    FROM_FAVOURITE,
+    FROM_CART
 }

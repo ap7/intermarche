@@ -116,7 +116,7 @@ data class Ratings(
 @Parcelize
 data class ProductMarketPlace(
         val delivery: Delivery?,
-        val offerId: String?,
+        var offerId: String?,
         val offers: List<SimilarOffer>?,
         val state: String?,
         @SerializedName("avantages") val benefits: List<Benefit>?,

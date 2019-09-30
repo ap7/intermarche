@@ -107,8 +107,8 @@ fun Delivery.getLabel (resources: AndroidResources):String?{
         }
     }
 }
-fun Product.getDeliveryLabel(resources: AndroidResources): String? {
-    return marketPlace?.offers?.firstOrNull { it.offerId==marketPlace?.offerId }?.delivery?.getLabel(resources)
+fun Product.getDeliveryLabel(resources: AndroidResources,offerId:String?=marketPlace?.offerId): String? {
+    return marketPlace?.offers?.firstOrNull { it.offerId==offerId}?.delivery?.getLabel(resources)
 }
 
 fun Product.chooseImportantPictoAsViewModel(): ImportantPictoViewModel? {

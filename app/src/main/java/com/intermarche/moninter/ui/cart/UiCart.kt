@@ -16,6 +16,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.substitutables
 import com.intermarche.moninter.domain.product.Product.ProductType
 import com.intermarche.moninter.domain.product.benefit
+import com.intermarche.moninter.domain.product.getBenefit
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.cart.BenefitItemView.BenefitType.CARD_BENEFIT
@@ -193,15 +194,16 @@ fun Item.toUiCartItem(locale: Locale,
                                                                                totalInitialPrice = decoratePriceBeforeDiscount(locale, currency),
                                                                                volume = product.toVolumeLabel(locale),
                                                                                productOrigin = product.productOrigin,
-                                                                               benefit = product.benefit?.toUiBenefit(resources, locale, currency),
+                                                                               benefit = getBenefit()?.toUiBenefit(resources,locale,currency),
                                                                                isAvailable = isAvailable, //don't have Stock
                                                                                importantPicto = product.chooseImportantPictoAsViewModel(),
-                                                                               marketPlaceSeller = product.marketPlace?.offers?.firstOrNull { it.offerId== product.marketPlace?.offerId }?.seller?.name,
-                                                                               marketPlaceDelivery =product.getDeliveryLabel(resources)
+                                                                               marketPlaceSeller = product.marketPlace?.offers?.firstOrNull { it.offerId== offerId}?.seller?.name,
+                                                                               marketPlaceDelivery =product.getDeliveryLabel(resources,offerId)
 )
 
 
 fun ShoppingCart.Item.decoratePrice(resources: AndroidResources, locale: Locale, currency: Currency): Spannable {
+    product.marketPlace?.offerId=offerId
     return decoratePrice(price, locale, currency, resources, product)
 }
 

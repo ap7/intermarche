@@ -1,5 +1,7 @@
 package com.intermarche.moninter.domain.product
 
+import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product.ProductType.PPV
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import com.intermarche.moninter.domain.product.Product.ProductType.PUP
@@ -13,9 +15,9 @@ fun Product.computePrice(quantity: Int): Double = (computeRawPrice(quantity) - c
 fun Product.computeInitialPrice(quantity: Int,inCart: Boolean=false): Double = if (benefit is BundleDiscount) 0.0 else computeRawPrice(quantity,inCart).round()
 
 private fun Product.computeRawPrice(quantityIncrementCount: Int,inCart:Boolean=false): Double = if (quantityIncrementCount == 0) 0.0 else when (type) {
-    PUV, PUP, PPV, PU -> quantityIncrementCount * if (inCart){if (isMarketPlace) marketPlace?.offers?.firstOrNull()?.prixBarre?:0.0 else initialPrice }else initialPrice
+    PUV, PUP, PPV, PU -> quantityIncrementCount * if (inCart){if (isMarketPlace) marketPlace?.offers?.firstOrNull{it.offerId==this.marketPlace?.offerId}?.prixBarre?:0.0 else initialPrice }else initialPrice
     PVI -> (pricePerUnit?:0.0) * getQuantity(quantityIncrementCount).toDouble() / 1000.0 //For PVI only we use the price for 1 kg and compute quantity using first increment and pviIncrement
-    null -> quantityIncrementCount * if (inCart){if (isMarketPlace) marketPlace?.offers?.firstOrNull()?.prixBarre?:0.0 else initialPrice }else initialPrice
+    null -> quantityIncrementCount * if (inCart){if (isMarketPlace) marketPlace?.offers?.firstOrNull{it.offerId==this.marketPlace?.offerId}?.prixBarre?:0.0 else initialPrice }else initialPrice
 }
 
 fun Product.computeDiscount(count: Int) = discount?.computeDiscount(count) ?: 0.0
@@ -24,13 +26,19 @@ fun Double.round() = Math.round(100.0 * this) / 100.0
 
 val Product.benefit: Benefit?
     get() {
-        val benefits =if (isMarketPlace){
-            marketPlace?.benefits?:kotlin.run {
-                marketPlace?.offers?.firstOrNull{it.offerId==this.marketPlace?.offerId}?.benefits
-            }
-        }else benefits
-       return benefits?.firstOrNull()
-    }
+        return getBenefit(offerId = this.marketPlace?.offerId,product =this )
+     }
+fun getBenefit (offerId:String?,product: Product):Benefit?{
+    val benefits =if (product.isMarketPlace){
+        product.marketPlace?.benefits?:kotlin.run {
+            product.marketPlace?.offers?.firstOrNull{it.offerId==offerId}?.benefits
+        }
+    }else product.benefits
+    return benefits?.firstOrNull()
+}
+
+fun Item.getBenefit()=getBenefit(offerId=this.offerId,product = product)
+
 
 val Product.hasBenefit: Boolean
     get() = benefit != null

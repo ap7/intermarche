@@ -1,0 +1,185 @@
+package com.intermarche.moninter.ui.favourite
+
+import android.content.Context
+import android.os.Bundle
+import android.view.MenuItem
+import androidx.appcompat.app.AlertDialog
+import androidx.databinding.ObservableArrayList
+import com.intermarche.moninter.R
+import com.intermarche.moninter.data.analytics.TagManager
+import com.intermarche.moninter.databinding.FavouriteListDetailsActivityBinding
+import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.category.ProductCategory
+import com.intermarche.moninter.domain.product.price
+import com.intermarche.moninter.domain.store.user.StoreStatus
+import com.intermarche.moninter.tools.databinding.bind
+import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ListDetailsListener
+import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.UsualProductsListener
+import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus
+import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_FAVOURITE
+import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
+import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
+import com.intermarche.moninter.ui.search.view.SearchActivity
+import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
+import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
+import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
+import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.ui.utils.applyDefaultTransitions
+import com.intermarche.moninter.utils.getViewModel
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.intentFor
+import javax.inject.Inject
+
+class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourite_list_details_activity, Type.FAVOURITES),
+        QuantityPickerDialog.OnDialogInteractionListener, UsualProductsListener, ListDetailsListener {
+
+    @Inject
+    override lateinit var tagManager: TagManager
+
+    @Inject
+    lateinit var vmFactory: FavouriteProductsViewModelFactory
+
+    lateinit var viewModel: FavouriteProductsViewModel
+
+    private var dialog: AlertDialog? = null
+    private val bindings by bind<FavouriteListDetailsActivityBinding>(R.id.favourite_list_products)
+
+    companion object {
+        const val SELECTED_LIST_ID_KEY = "SELECTED_LIST_ID_KEY"
+        const val SELECTED_LIST_NAME_KEY = "SELECTED_LIST_NAME_KEY"
+        fun createIntent(source: Context, selectedListId: Int, selectedListName: String) = source.intentFor<FavouriteShoppingListDetailsActivity>().apply {
+            this.putExtra(SELECTED_LIST_ID_KEY, selectedListId)
+            this.putExtra(SELECTED_LIST_NAME_KEY, selectedListName)
+        }
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        injector.appComponent().inject(this)
+        viewModel = getViewModel { vmFactory.supply() }
+        viewModel.listId.set(intent.extras?.getInt(SELECTED_LIST_ID_KEY) ?: 0)
+        viewModel.isFavouriteListDetails = true
+        bindings.model = viewModel
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        supportActionBar?.title = intent.extras?.getString(SELECTED_LIST_NAME_KEY)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        viewModel.listener = this
+        viewModel.listDetailsListener = this
+        tagManager.sendFavouritesBottomBarNavigationTag()
+    }
+
+    override fun onPause() {
+        viewModel.listener = null
+        viewModel.listDetailsListener = null
+        dialog?.dismiss()
+        dialog = null
+        super.onPause()
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        if (item.itemId == android.R.id.home) {
+            finish()
+        }
+        return true
+    }
+
+    private fun showQuantityPicker(product: Product) {
+        QuantityPickerDialog.show(this, product, viewModel.getShoppingCartItem(product.idProduit)?.quantityIncrementCount, offerId = null)
+    }
+
+    override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
+        viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
+        tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
+    }
+
+    override fun onShoppingCartClick(model: ProductCellLayout.Model) {
+        dialog = addToShoppingCart(model.product) { quantity ->
+            viewModel.updateItemQuantity(model.product, quantity)
+
+        }
+        tagManager.sendAddToCartFromFavourites(model.product)
+        tagManager.sendAdjustAddToCartEvent()
+    }
+
+    override fun onShoppingCartQuantityClick(model: ProductCellLayout.Model) {
+        showQuantityPicker(model.product)
+        tagManager.sendAddToCartFromFavourites(model.product)
+    }
+
+
+    override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout) {
+        val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, productCellLayout, toolbar!!)
+        this.window.applyDefaultTransitions()
+        startActivity(ProductDetailsActivity.createIntent(this, product, FROM_FAVOURITE), activityOptions.toBundle())
+    }
+
+    override fun onSearch() {
+        goTo(SearchActivity.createIntent(this))
+    }
+
+    override fun onAddAllItems(availableProducts: ObservableArrayList<Product>) {
+        dialog = showAlertDialog {
+            setTitle(R.string.add_all_items_popup_title)
+            setMessage(getString(R.string.add_all_items_popup_value, viewModel.availableProducts.size,
+                                 viewModel.productsViewModel.filter { it is UsualProductViewModel }.size,
+                                 viewModel.availableProducts.map { it.price }.sum().toString()))
+            setPositiveButton(R.string.add_all_items_popup_button_add) { dialog, _ ->
+                dialog.dismiss()
+                viewModel.availableProducts.map {
+                    viewModel.updateItemQuantity(it, 1)
+                }
+            }
+            setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
+        }
+    }
+
+    override fun onGoToUniverseClick(universe: ProductCategory) {
+        goTo(ProductShelvesActivity.createIntent(this, universe))
+    }
+
+    override fun onSignInClick() {
+        //Nothing to do
+    }
+
+    override fun onSignUpClick() {
+        //Nothing to do
+    }
+
+    override fun onStartShoppingClick() {
+        //Nothing to do
+    }
+
+    override fun onSelectStoreClick() {
+        //Nothing to do
+    }
+
+    override fun onStoreStatus(storeStatus: StoreStatus) {
+        //Nothing to do
+    }
+
+    override fun sendScreenStatus(status: ScreenStatus) {
+        //Nothing to do
+    }
+
+    override fun needReLogging() {
+        //Nothing to do
+    }
+
+    override fun onDeleteProductsError() {
+        //Nothing to do
+    }
+
+    override fun onQuickViewOpen(product: Product) {
+        //Nothing to do
+    }
+
+    override fun onQuickViewClose(productId: String) {
+        //Nothing to do
+    }
+
+}

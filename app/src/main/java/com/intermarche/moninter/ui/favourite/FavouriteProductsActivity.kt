@@ -56,7 +56,7 @@ class FavouriteProductsActivity : NavigableActivity(R.layout.favourite_products_
     }
 
     @Inject
-    lateinit var vmFactory: UsualProductsViewModelFactory
+    lateinit var vmFactory: FavouriteProductsViewModelFactory
 
     @Inject
     override lateinit var tagManager: TagManager
@@ -64,7 +64,7 @@ class FavouriteProductsActivity : NavigableActivity(R.layout.favourite_products_
     @Inject
     lateinit var signOutViewModelFactory: SignOutViewModelFactory
 
-    lateinit var viewModel: UsualProductsViewModel
+    lateinit var viewModel: FavouriteProductsViewModel
     lateinit var signOutViewModel: SignOutViewModel
     private val bindings by bind<FavouriteProductsActivityBinding>(R.id.usual_products)
 
@@ -141,7 +141,7 @@ class FavouriteProductsActivity : NavigableActivity(R.layout.favourite_products_
 
     override fun onSignInSuccess() {
         retrieveSignInFragment?.dismiss()
-        viewModel.observeUsualProducts()
+        viewModel.observeProducts()
         tagManager.sendSignInSuccess()
     }
 
@@ -153,7 +153,7 @@ class FavouriteProductsActivity : NavigableActivity(R.layout.favourite_products_
     /* *********************************************
      * ViewModel Listeners
      * *********************************************/
-    val listener = object : UsualProductsViewModel.UsualProductsListener {
+    val listener = object : FavouriteProductsViewModel.UsualProductsListener {
         override fun onDeleteProductsError() {
             displaySnackbar(R.string.ws_error_delete_usual_product,
                             R.string.retry, Snackbar.LENGTH_LONG, SnackbarType.ERROR) { viewModel.headerListViewModel.get()?.onRemoveClicked() }

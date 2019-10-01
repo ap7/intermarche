@@ -54,6 +54,16 @@ fun addToggleFeature(button: Button, targetView: View, leftDrawableUrl: String?)
 
 }
 
+@BindingAdapter("disableButton")
+fun disableButton(button: Button, disableButton: Boolean) {
+    if (disableButton) {
+        button.apply {
+            isEnabled = false
+            background.alpha = 70
+        }
+    }
+}
+
 fun loadLeftDrawable(button: Button, url: String) {
     Glide.with(button.context)
             .load(url)

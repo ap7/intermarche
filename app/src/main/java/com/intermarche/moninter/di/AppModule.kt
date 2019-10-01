@@ -117,9 +117,9 @@ import com.intermarche.moninter.ui.checkout.payment.PaymentViewModelFactory
 import com.intermarche.moninter.ui.checkout.shipping.DeliveryShippingViewModelFactory
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressViewModelFactory
 import com.intermarche.moninter.ui.favourite.FavouriteListsViewModelFactory
+import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModelFactory
 import com.intermarche.moninter.ui.favourite.FavouriteViewModelFactory
 import com.intermarche.moninter.ui.favourite.ShoppingCartToolbarViewModel
-import com.intermarche.moninter.ui.favourite.UsualProductsViewModelFactory
 import com.intermarche.moninter.ui.galleries.GalleriesViewModel.GalleriesViewModelFactory
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.home.v2.HomeCustomisationViewModelFactory
@@ -494,24 +494,27 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideUsualProductsViewModelFactory(resources: AndroidResources,
-                                             context: Context,
-                                             userProfile: UserProfile,
-                                             userSession: UserSession,
-                                             shoppingCart: ShoppingCart,
-                                             storesManager: UserStoresManager,
-                                             productCategoryRepository: ProductCategoryRepository,
-                                             usualProductsRepository: ProductSearchRepository,
-                                             productLocalPreferences: ProductLocalPreferences): UsualProductsViewModelFactory {
-        return UsualProductsViewModelFactory(resources = resources,
-                                             context = context,
-                                             userProfile = userProfile,
-                                             userSession = userSession,
-                                             storesManager = storesManager,
-                                             shoppingCart = shoppingCart,
-                                             productCategoryRepository = productCategoryRepository,
-                                             usualProductsRepository = usualProductsRepository,
-                                             productLocalPreferences = productLocalPreferences)
+    fun provideFavouriteProductsViewModelFactory(resources: AndroidResources,
+                                                 context: Context,
+                                                 userProfile: UserProfile,
+                                                 userSession: UserSession,
+                                                 shoppingCart: ShoppingCart,
+                                                 storesManager: UserStoresManager,
+                                                 productCategoryRepository: ProductCategoryRepository,
+                                                 usualProductsRepository: ProductSearchRepository,
+                                                 productLocalPreferences: ProductLocalPreferences,
+                                                 favouriteListsRepository: FavouriteListsRepository): FavouriteProductsViewModelFactory {
+        return FavouriteProductsViewModelFactory(resources = resources,
+                                                 context = context,
+                                                 userProfile = userProfile,
+                                                 userSession = userSession,
+                                                 storesManager = storesManager,
+                                                 shoppingCart = shoppingCart,
+                                                 productCategoryRepository = productCategoryRepository,
+                                                 usualProductsRepository = usualProductsRepository,
+                                                 productLocalPreferences = productLocalPreferences,
+                                                 favouriteListsRepository = favouriteListsRepository
+        )
     }
 
     @Provides

@@ -4,6 +4,7 @@ import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.data.network.product.search.ProductSearchFilterJson
 import com.intermarche.moninter.data.network.product.search.toFilterType
 import com.intermarche.moninter.data.network.product.toProduct
+import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.hasBenefit
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.search.ProductList
@@ -35,16 +36,22 @@ fun ShopJson.toShop(imageUrl: String?) = Shop(shopId = shopId,
 
 fun ShopJson.CategoryLightJson.toCategory() = Shop.Category(id = id, title = title, productsCount = productsCount)
 
-fun ShopJson.CategoryJson.toProductList(newTotalCountProduct: Int, currentPage: Int) =
+fun ShopJson.CategoryJson.toProductList(newTotalCountProduct: Int = 0, currentPage: Int = 0, withFilter: Boolean = true) =
         ProductList(totalCount = metadata?.totalProductCount ?: newTotalCountProduct,
                     lastPageIndex = metadata?.currentPage ?: currentPage,
                     totalPageCount = metadata?.totalPages ?: 1,
-                    products = products.toShopProducts(),
-                    filters = filters.map { it.toFilter() })
+                    products = products?.toShopProducts(withFilter) ?: emptyList(),
+                    filters = filters?.map { it.toFilter() } ?: emptyList())
 
-private fun List<ProductJson>.toShopProducts() = asSequence()
-        .map { it.toProduct() }
-        .filterNot { !it.isAvailable && it.hasBenefit }.toList()
+private fun List<ProductJson>.toShopProducts(withFilter: Boolean = true): List<Product> {
+    return if (withFilter) {
+        asSequence()
+                .map { it.toProduct() }
+                .filterNot { !it.isAvailable && it.hasBenefit }.toList()
+    } else asSequence()
+            .map { it.toProduct() }.toList()
+}
+
 
 private fun ProductSearchFilterJson.toFilter() = Query.Filter(id = id,
                                                               type = type.toFilterType(),

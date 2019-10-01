@@ -1,5 +1,7 @@
 package com.intermarche.moninter.data.network.product.search
 
+import com.intermarche.moninter.data.network.favourite.ListItemDetailsFilterJson
+import com.intermarche.moninter.data.network.favourite.ListItemDetailsRequestJson
 import com.intermarche.moninter.data.network.product.toProduct
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.Query
@@ -15,6 +17,14 @@ internal fun Query.toJson() = ProductSearchRequestJson(keyword = text,
                                                        page = pageIndex,
                                                        pageSize = pageSize,
                                                        category = categoryId)
+
+internal fun Query.toListItemDetailsRequestJson() = ListItemDetailsRequestJson(filters = filters.map { it.toListItemDetailsFilterJson() },
+                                                                               page = pageIndex,
+                                                                               pageSize = pageSize,
+                                                                               sortCriteria = "1",
+                                                                               sortOrder = "0")
+
+internal fun Query.Filter.toListItemDetailsFilterJson() = ListItemDetailsFilterJson(id, type.toJson(), name, productCount)
 
 internal fun Query.SortOrder.toJson(): String = when (this) {
     Query.SortOrder.ASCENDING -> "CROISSANT"

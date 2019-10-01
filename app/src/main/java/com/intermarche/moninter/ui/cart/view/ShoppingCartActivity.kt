@@ -49,7 +49,6 @@ import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationActivity
 import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictActivity
 import com.intermarche.moninter.ui.favourite.FavouriteProductsActivity
 import com.intermarche.moninter.ui.openCustomTab
-import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_CART
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
@@ -128,7 +127,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                                             ::onCommentClicked,
                                             deleteUnavailableItems = ::onDeleteUnavailableItems,
                                             onProductClicked = {
-                                                goTo(ProductDetailsActivity.createIntent(this,product = it,from = FROM_CART))
+                                                goTo(ProductDetailsActivity.createIntent(this,product = it,from = null))
                                             },
                                             typeCart = cartType),
                              EmptyCartView(rootView) { goTo(FavouriteProductsActivity.createIntent(this)) },

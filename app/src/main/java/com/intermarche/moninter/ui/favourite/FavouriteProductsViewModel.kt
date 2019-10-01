@@ -463,6 +463,9 @@ class FavouriteProductsViewModel(
         productsViewModel.clear()
         isLoading.set(false)
         Timber.e(error)
+        if (isFavouriteListDetails) {
+            listDetailsVisibility.set(false)
+        }
 
         when (error) {
             is NotECommerceStoreException -> {

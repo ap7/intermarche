@@ -92,8 +92,8 @@ fun decorateTotalCartPrice(price: Double?, locale: Locale, currency: Currency = 
     }
 }
 
-fun Product.toPricePerUnitLabel(locale: Locale): String {
-    return "${PriceFormatter.format(locale, pricePerUnit)} $priceUnitLabel"
+fun Product.toPricePerUnitLabel(locale: Locale): String? {
+    return if (isMarketPlace) null else "${PriceFormatter.format(locale, pricePerUnit)} $priceUnitLabel"
 }
 
 fun Product.toVolumeLabel(locale: Locale = Locale.getDefault()): String? {
@@ -108,8 +108,8 @@ fun Product.toVolumeLabel(locale: Locale = Locale.getDefault()): String? {
     }
 }
 
-fun Product.decoratePriceBeforeDiscount(locale: Locale, currency: Currency, quantity: Int): Spannable? = discount?.let {
-    val initialPrice = computeInitialPrice(quantity)
+fun Product.decoratePriceBeforeDiscount(locale: Locale, currency: Currency, quantity: Int,inCart:Boolean=false): Spannable? = discount?.let {
+    val initialPrice = computeInitialPrice(quantity,inCart)
     if (initialPrice == 0.0) {
         return@let null
     }

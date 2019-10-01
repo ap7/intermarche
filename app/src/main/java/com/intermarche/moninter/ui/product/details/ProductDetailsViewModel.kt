@@ -53,8 +53,10 @@ import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model.UnavailableCart
+import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.ui.shared.views.benefit.toUiBenefit
 import com.intermarche.moninter.ui.shared.views.product.chooseImportantPictoAsViewModel
+import com.intermarche.moninter.ui.shared.views.product.getLabel
 import com.intermarche.moninter.ui.shared.views.product.toDescription
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.PriceFormatter
@@ -76,6 +78,7 @@ class ProductDetailsViewModelFactory(private val storesManager: UserStoresManage
 
         if (!LocalFeatureFlipping.isFeatureActivated(MARKET_PLACE)) {
             product.marketPlace = null
+            product.isMarketPlace = false
         }
 
         return ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product = product, resources = resources, productDetails = productDetails, tagManager = tagManager, userSession = userSession)
@@ -146,16 +149,18 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
     val originPrice: ObservableField<Spannable?> = ObservableField(getOriginPriceSpannable())
 
-    val pricePerUnit = if (product.pricePerUnit == null) "" else product.toPricePerUnitLabel(Locale.getDefault())
+    val pricePerUnit = if (product.isMarketPlace) null else product.toPricePerUnitLabel(Locale.getDefault())
 
     fun openEcoTaxInfoPopup() {
         listener?.onEcoTaxClick()
     }
 
-    private val benefit = product.benefit
-    val hasBenefit = product.hasBenefit
-    fun getBenefit(context: Context) = benefit?.toUiBenefit(AndroidResources(context), Locale.getDefault(), currency)
-    fun getBenefitConditions(context: Context) = benefit?.toDescription(Locale.getDefault(), AndroidResources(context))
+    private var benefit = product.benefit
+    var hasBenefit: ObservableBoolean = ObservableBoolean(product.hasBenefit)
+    val benefitUi: ObservableField<UiBenefit> = ObservableField()
+    val benefitCondition: ObservableField<String> = ObservableField()
+    fun getBenefit() = benefit?.toUiBenefit(resources, Locale.getDefault(), currency)
+    fun getBenefitConditions() = benefit?.toDescription(Locale.getDefault(), resources)
 
     // Shopping cart (for toolbar)
     val shoppingCartInfo = ObservableField<ToolbarShoppingCartSummary.Model>()
@@ -206,7 +211,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     var marketPlaceSeller: Vendeur? = product.marketPlace?.seller
     var marketPlaceDelivery: Delivery? = product.marketPlace?.delivery
     var marketPlaceProductPrice: Double = product.price
-    var similarOffers = ArrayList<SimilarOffer>()
+    var similarOffers = ArrayList<SimilarOffer?>()
     private val bestOfferId = product.marketPlace?.offerId
     var currentOfferId = bestOfferId
 
@@ -218,11 +223,14 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         product.pricePerUnit = similarOffer.price
         price.set(decoratePriceMkp(price = similarOffer.amount
                 ?: 0.0, locale = Locale.getDefault(), resources = resources, hasDiscount = similarOffer.prixBarre != null))
-        val isBestOffer = currentOfferId == bestOfferId
-        val similarOfferToAdd = SimilarOffer(seller = marketPlaceSeller, price = marketPlaceProductPrice, delivery = marketPlaceDelivery, offerId = currentOfferId, bestOffer = isBestOffer, state = stateLabel, prixBarre = if (isBestOffer) null else currentPrixBarreMarketPlace, stock = if (isBestOffer) product.stock else similarOffer.stock, amount = similarOffer.amount)
+        val similarOfferToAdd = product.marketPlace?.offers?.firstOrNull { it.offerId == currentOfferId }
         stateLabel = similarOffer.state
         currentPrixBarreMarketPlace = similarOffer.prixBarre
+        benefit = similarOffer.benefits?.firstOrNull()
+        hasBenefit.set(benefit != null)
+        benefitUi.set(getBenefit())
         originPrice.set(getOriginPriceSpannable())
+        benefitCondition.set(getBenefitConditions())
         state.set(getStateSpanned())
         sellerName.set(similarOffer.seller?.name ?: "")
         sellerRate.set(similarOffer.seller?.ratings?.rate ?: 0.0F)
@@ -231,9 +239,9 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         updateMarketPlaceDelivery(delivery = similarOffer.delivery)
         marketPlaceSeller = similarOffer.seller
         marketPlaceDelivery = similarOffer.delivery
-        marketPlaceProductPrice = similarOffer.price
+        marketPlaceProductPrice = similarOffer.amount ?: similarOffer.price
         val indexToRemove = similarOffers.indexOfFirst { t ->
-            t.seller?.name == similarOffer.seller?.name
+            t?.seller?.name == similarOffer.seller?.name
         }
         if (indexToRemove != -1) {
             similarOffers.removeAt(indexToRemove)
@@ -261,11 +269,13 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     private fun updateSimilarOfferViewModels() {
         similarOfferViewModels.clear()
         similarOffers.forEach { similarOffer ->
-            similarOfferViewModels.add(SimilarOffersItemViewModel(androidResources = resources,
-                                                                  similarOffer = similarOffer,
-                                                                  onSimilarOfferClicked = {
-                                                                      onSimilarOfferClicked(it)
-                                                                  }))
+            if (similarOffer != null) {
+                similarOfferViewModels.add(SimilarOffersItemViewModel(androidResources = resources,
+                                                                      similarOffer = similarOffer,
+                                                                      onSimilarOfferClicked = {
+                                                                          onSimilarOfferClicked(it)
+                                                                      }))
+            }
         }
     }
 
@@ -353,6 +363,8 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
     init {
         price.set(product.decoratePrice(resources, Locale.getDefault()))
+        benefitUi.set(getBenefit())
+        benefitCondition.set(getBenefitConditions())
         updateMarketPlaceDelivery(product.marketPlace?.delivery)
         compositeDisposable += shoppingCart.observeItems(if (isMarketPlace) MKP else ITM)
                 .subscribeOn(ItmSchedulers.computation())
@@ -484,9 +496,7 @@ class SimilarOffersItemViewModel(private val androidResources: AndroidResources,
         decoratePrice(price = it, locale = Locale.getDefault(), resources = androidResources, product = null)
     } ?: ""
 
-    var deliveryMention = similarOffer.delivery?.label?.let {
-        it
-    } ?: ""
+    var deliveryMention = similarOffer.delivery?.getLabel(resources = androidResources) ?: ""
 
     fun onClick() {
         onSimilarOfferClicked.invoke(similarOffer)

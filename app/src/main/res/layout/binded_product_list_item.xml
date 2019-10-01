@@ -298,6 +298,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:gravity="end"
+            visible="@{model.pricePerUnit!=null}"
             android:text="@{model.pricePerUnit}"
             app:layout_constraintBottom_toTopOf="@id/search_result_cell_benefit_description"
             app:layout_constraintEnd_toEndOf="@id/search_result_cell_price"

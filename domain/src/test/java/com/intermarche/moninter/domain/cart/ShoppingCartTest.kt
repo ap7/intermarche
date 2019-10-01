@@ -216,7 +216,7 @@ class ShoppingCartTest {
 
         //When
         val test = localShoppingCart.syncForCheckout().test()
-        val lastValorisationTest = localShoppingCart.lastValorisation.test()
+        val lastValorisationTest = localShoppingCart.lastValorisationITM.test()
 
         //Then
         verify(syncer).forceSyncNow(eq(true))
@@ -261,16 +261,10 @@ class ShoppingCartTest {
 
         //When
         val test = localShoppingCart.syncForCheckout().test()
-        val lastValorisationTest = localShoppingCart.lastValorisation.test()
+        val lastValorisationTest = localShoppingCart.lastValorisationITM.test()
 
         //Then
         verify(syncer).forceSyncNow(eq(true))
-        lastValorisationTest.check(0) { status ->
-            assertThat(status.get().items).hasSize(3)
-            assertThat(status.get().items).withPredicates().contains { it is Item && it.product.idProduit == "ean2" }
-            assertThat(status.get().items).withPredicates().contains { it is Item && it.product.idProduit == "ean3" }
-            assertThat(status.get().items).withPredicates().contains { it is Item && it.product.idProduit == "ean4" }
-        }
     }
 
     /* *********************************************

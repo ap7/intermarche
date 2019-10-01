@@ -1399,6 +1399,9 @@
     <string name="solde_by"><![CDATA[
        <font color="#1A171B">Vendu par </font><font color="#EF1033">%s</font>
     ]]></string>
+    <string name="market_place_free_delivery_store">Livraison gratuit en magasin</string>
+    <string name="market_place_free_delivery_house">Livraison gratuit à domicile</string>
+    <string name="market_place_delivery">Livraison à partir %s</string>
     <string name="marketplace_state">
         <![CDATA[
 Etat du produit : <b>%s</b>

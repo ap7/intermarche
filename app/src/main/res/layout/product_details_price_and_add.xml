@@ -29,7 +29,7 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            bind:benefitView="@{model.getBenefit(context)}"
+            bind:benefitView="@{model.benefitUi}"
             bind:hasBenefit="@{model.hasBenefit}"
             bind:transitionName="@{@string/shared_elt_benefit}"
             />

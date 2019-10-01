@@ -97,20 +97,20 @@
 
                 <TextView
                     style="@style/AppTheme.TextAppearance.productDetailsSectionsHeader"
-                    visible="@{model.hasBenefit}"
+                    visible="@{model.benefitCondition != null}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/product_details_benefits_header_title"/>
 
                 <TextView
-                    visible="@{model.hasBenefit}"
+                    visible="@{model.benefitCondition != null}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:paddingBottom="@dimen/value_8dp"
                     android:paddingEnd="@dimen/value_16dp"
                     android:paddingStart="@dimen/value_16dp"
                     android:paddingTop="@dimen/value_8dp"
-                    android:text="@{model.getBenefitConditions(context)}"
+                    android:text="@{model.getBenefitConditions()}"
                     tools:text="-60% sur le 2ème : pour la livraison d'un produit avant le 1 janvier 1970"
                     />
 

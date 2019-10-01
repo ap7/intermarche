@@ -197,7 +197,9 @@ fun Item.toUiCartItem(locale: Locale,
                                                                                benefit = getBenefit()?.toUiBenefit(resources,locale,currency),
                                                                                isAvailable = isAvailable, //don't have Stock
                                                                                importantPicto = product.chooseImportantPictoAsViewModel(),
-                                                                               marketPlaceSeller = product.marketPlace?.offers?.firstOrNull { it.offerId== offerId}?.seller?.name,
+                                                                               marketPlaceSeller =if(product.isMarketPlace){ product.marketPlace?.offers?.firstOrNull { it.offerId== offerId}?.seller?.name?:kotlin.run {
+                                                                                   product.marketPlace?.seller?.name
+                                                                               }}else null,
                                                                                marketPlaceDelivery =product.getDeliveryLabel(resources,offerId)
 )
 

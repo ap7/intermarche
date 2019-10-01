@@ -165,6 +165,11 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         if (!cameFromDoubleCart) {
             toolbar?.setNavigationIcon(R.drawable.ic_close)
         }
+        when(cartType){
+            ITM->setTitle(R.string.shopping_cart_intermarche_title)
+            MKP->setTitle(R.string.shopping_cart_partenair_title)
+            else -> return
+        }
         toolbar?.setNavigationOnClickListener { finish() }
         androidResources = AndroidResources(this)
         swipeRefresh.setOnRefreshListener(::refreshData)

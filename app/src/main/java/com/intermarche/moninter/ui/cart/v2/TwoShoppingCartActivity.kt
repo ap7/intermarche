@@ -8,6 +8,7 @@ import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.cart.ShouldLogoutListener
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
+import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.toast
@@ -49,6 +50,10 @@ class TwoShoppingCartActivity : BaseActivity(R.layout.shopping_carts_types_activ
         if (finish) {
             finish()
         }
+    }
+
+    override fun goToUsualProducts() {
+        goTo(FavouriteActivity.createIntent(this))
     }
 
     override fun onShouldLogout() {

@@ -165,7 +165,8 @@ class CartItemView(override val view: View, private val callbacks: Callbacks, va
             }
             totalInitialPriceView.apply {
                 if (totalInitialPrice == null) {
-                    hide()
+                    text=""
+                    go()
                 } else {
                     text = totalInitialPrice
                     show()

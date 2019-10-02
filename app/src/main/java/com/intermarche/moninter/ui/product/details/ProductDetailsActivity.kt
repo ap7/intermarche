@@ -60,7 +60,7 @@ class ProductDetailsActivity : BaseActivity(
         private const val EXTRA_PRODUCTDETAILS = "EXTRA_PRODUCTDETAILS"
         private const val OPENED_FROM = "OPENED_FROM"
 
-        fun createIntent(context: Context, product: Product, from: OpenedFrom): Intent =
+        fun createIntent(context: Context, product: Product, from: OpenedFrom?): Intent =
                 context.intentFor<ProductDetailsActivity>()
                         .putExtra(EXTRA_PRODUCT, product)
                         .putExtra(OPENED_FROM, from)
@@ -116,7 +116,7 @@ class ProductDetailsActivity : BaseActivity(
         }
         product = intent.getParcelableExtra(EXTRA_PRODUCT)
 
-        val openedFrom: OpenedFrom = intent.getSerializableExtra(OPENED_FROM) as OpenedFrom
+        val openedFrom: OpenedFrom? = intent.getSerializableExtra(OPENED_FROM) as OpenedFrom?
 
         viewModel = getViewModel { productDetailsViewModelFactory.supply(product, productDetails, tagManager) }
         signOutViewModel = getViewModel { signOutViewModelFactory.supply() }
@@ -140,7 +140,7 @@ class ProductDetailsActivity : BaseActivity(
                                             })
             }
             FROM_PROMOTION -> tagManager.sendProductDetailsFromProductsListInPromotion()
-        }
+         }
 
         toolbar?.setNavigationOnClickListener {
             handleBack()
@@ -246,5 +246,5 @@ enum class OpenedFrom {
     FROM_PRODUCT_FAMILY,
     FROM_SHOP,
     FROM_PROMOTION,
-    FROM_FAVOURITE
-}
+    FROM_FAVOURITE,
+ }

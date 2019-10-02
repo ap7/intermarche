@@ -57,6 +57,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         bind:isVisible="@{model.isEmptyCarts}"
+                        bind:model="@{model.emptyStateCartViewModel}"
                         />
 
                     <!-- NO E-COMMERCE VIEW -->

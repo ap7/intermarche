@@ -33,7 +33,7 @@ import io.reactivex.rxkotlin.Observables
 import timber.log.Timber
 import java.util.Locale
 
-const val STORE_MKP_CODE_DELIVERY_MODE = "RETPDV"
+const val STORE_MKP_CODE_PDV_DELIVERY_MODE = "RETPDV"
 fun List<Product>.combineWithShoppingCart(shoppingCart: ShoppingCart, locale: Locale, resources: AndroidResources): Observable<List<ProductCellLayout.Model>> {
     val shoppingCartObservable = shoppingCart.observeItems(ALL).map { items -> items.associateBy { it.product.idProduit } }
             .doOnNext { Timber.i("New ShoppingCart ") }
@@ -101,14 +101,14 @@ fun Product.toCellModel(item: ShoppingCart.Item? = null, locale: Locale, resourc
 fun Delivery.getLabel (resources: AndroidResources):String?{
     return shippingPrice?.let {
         return if (it == 0.0) {
-            resources.getString(if (this.shippingMode == STORE_MKP_CODE_DELIVERY_MODE) R.string.market_place_free_delivery_store else R.string.market_place_free_delivery_house)
+            resources.getString(if (this.shippingMode == STORE_MKP_CODE_PDV_DELIVERY_MODE) R.string.market_place_free_delivery_store else R.string.market_place_free_delivery_house)
         } else {
             resources.getString(R.string.market_place_delivery, PriceFormatter.format(Locale.FRANCE, currency, it))
         }
     }
 }
 fun Product.getDeliveryLabel(resources: AndroidResources,offerId:String?=marketPlace?.offerId): String? {
-    return marketPlace?.offers?.firstOrNull { it.offerId==offerId}?.delivery?.getLabel(resources)
+    return marketPlace?.offers?.firstOrNull { it.offerId==offerId}?.delivery?.getLabel(resources)?:marketPlace?.delivery?.getLabel(resources)
 }
 
 fun Product.chooseImportantPictoAsViewModel(): ImportantPictoViewModel? {

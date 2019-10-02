@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.product.details
 
-import android.content.Context
 import android.text.Spannable
 import android.text.Spanned
 import androidx.databinding.ObservableArrayList
@@ -21,7 +20,6 @@ import com.intermarche.moninter.core.toPricePerUnitLabel
 import com.intermarche.moninter.core.toVolumeLabel
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.UserSession
-import com.intermarche.moninter.domain.cart.CART_TYPE.ALL
 import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
 import com.intermarche.moninter.domain.cart.CART_TYPE.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -55,7 +53,9 @@ import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model.UnavailableCart
 import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.ui.shared.views.benefit.toUiBenefit
+import com.intermarche.moninter.ui.shared.views.product.STORE_MKP_CODE_PDV_DELIVERY_MODE
 import com.intermarche.moninter.ui.shared.views.product.chooseImportantPictoAsViewModel
+import com.intermarche.moninter.ui.shared.views.product.getDeliveryLabel
 import com.intermarche.moninter.ui.shared.views.product.getLabel
 import com.intermarche.moninter.ui.shared.views.product.toDescription
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
@@ -203,9 +203,17 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         } ?: false)
         deliveryModesMarketPlaceViewModel.clear()
         deliveryModesMarketPlaceViewModel.add(DeliveryModeSeparatorItemView())
-        delivery?.modes?.map {
-            deliveryModesMarketPlaceViewModel.add(DeliveryModeItemViewModel(it, resources))
+        delivery?.modes?.filter {
+            it.code == delivery.shippingMode
+        }?.map {
+            deliveryModesMarketPlaceViewModel.add(DeliveryModeItemViewModel(it, shippingPrice = delivery.shippingPrice, shippingMode = delivery.shippingMode, androidResources = resources))
         }
+        delivery?.modes?.filterNot {
+            it.code == delivery.shippingMode
+        }?.map {
+            deliveryModesMarketPlaceViewModel.add(DeliveryModeItemViewModel(it, shippingPrice = delivery.shippingPrice, shippingMode = delivery.shippingMode, androidResources = resources))
+        }
+
     }
 
     var marketPlaceSeller: Vendeur? = product.marketPlace?.seller
@@ -473,13 +481,25 @@ class QualityPictogramItemViewModel(layoutWeight: Float, picto: Pictogram, overr
     val pictogramWeightValue = layoutWeight
 }
 
-class DeliveryModeItemViewModel(val mode: Mode, androidResources: AndroidResources, override val layout: Int = R.layout.delivery_mode_item_layout, override val variable: Int = BR.model) : AutobindedViewModel {
-    val isFree = mode.price == 0.0
-    val freeText = if (isFree) androidResources.getString(R.string.gratuit) else ""
-    val fromText = mode.isPriceFixed?.let {
-        if (!it) androidResources.getString(R.string.from_price) else ""
-    } ?: ""
-    val price = mode.price?.formatPrice() ?: ""
+class DeliveryModeItemViewModel(val mode: Mode, val shippingPrice: Double?, val shippingMode: String?, val androidResources: AndroidResources, override val layout: Int = R.layout.delivery_mode_item_layout, override val variable: Int = BR.model) : AutobindedViewModel {
+    val freeText = getFreeTextLabel()
+    val picto = if (mode.code == STORE_MKP_CODE_PDV_DELIVERY_MODE) R.drawable.ic_retait_pdv else R.drawable.ic_delivery_house
+
+    private fun getFreeTextLabel(): Spanned? {
+        return if (shippingPrice != null && shippingMode != null) {
+            if (mode.code == shippingMode) {
+                if (shippingPrice == 0.0) {
+                    androidResources.getString(R.string.market_place_free_mode).toHtmlSpanned()
+                } else {
+                    androidResources.getString(R.string.market_place_from_price_mode, PriceFormatter.format(locale = Locale.FRANCE, price = shippingPrice)).toHtmlSpanned()
+                }
+            } else {
+                null
+            }
+        } else {
+            null
+        }
+    }
 }
 
 class SimilarOffersItemViewModel(private val androidResources: AndroidResources, val similarOffer: SimilarOffer, override val layout: Int = R.layout.similar_offer_market_place_item_view, override val variable: Int = BR.model, val onSimilarOfferClicked: (similarOffer: SimilarOffer) -> Unit) : AutobindedViewModel {

@@ -11,9 +11,12 @@ import com.intermarche.moninter.databinding.FavouriteListDetailsActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.price
+import com.intermarche.moninter.domain.product.round
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.account.management.SignOutViewModel
+import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ListDetailsListener
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.UsualProductsListener
 import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus
@@ -41,6 +44,11 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
     @Inject
     lateinit var vmFactory: FavouriteProductsViewModelFactory
 
+    @Inject
+    lateinit var signOutViewModelFactory: SignOutViewModelFactory
+
+    lateinit var signOutViewModel: SignOutViewModel
+
     lateinit var viewModel: FavouriteProductsViewModel
 
     private var dialog: AlertDialog? = null
@@ -59,7 +67,11 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         viewModel = getViewModel { vmFactory.supply() }
-        viewModel.listId.set(intent.extras?.getInt(SELECTED_LIST_ID_KEY) ?: 0)
+        signOutViewModel = getViewModel { signOutViewModelFactory.supply() }
+        signOutViewModel.setShouldLoggoutBehaviorSubscriber {
+            showLogoutTab()
+        }
+        viewModel.listId = intent.extras?.getInt(SELECTED_LIST_ID_KEY) ?: 0
         viewModel.isFavouriteListDetails = true
         bindings.model = viewModel
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
@@ -70,7 +82,6 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
         super.onResume()
         viewModel.listener = this
         viewModel.listDetailsListener = this
-        tagManager.sendFavouritesBottomBarNavigationTag()
     }
 
     override fun onPause() {
@@ -94,7 +105,6 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
 
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
-        tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
     }
 
     override fun onShoppingCartClick(model: ProductCellLayout.Model) {
@@ -102,13 +112,10 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
             viewModel.updateItemQuantity(model.product, quantity)
 
         }
-        tagManager.sendAddToCartFromFavourites(model.product)
-        tagManager.sendAdjustAddToCartEvent()
     }
 
     override fun onShoppingCartQuantityClick(model: ProductCellLayout.Model) {
         showQuantityPicker(model.product)
-        tagManager.sendAddToCartFromFavourites(model.product)
     }
 
 
@@ -126,8 +133,8 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
         dialog = showAlertDialog {
             setTitle(R.string.add_all_items_popup_title)
             setMessage(getString(R.string.add_all_items_popup_value, viewModel.availableProducts.size,
-                                 viewModel.productsViewModel.filter { it is UsualProductViewModel }.size,
-                                 viewModel.availableProducts.map { it.price }.sum().toString()))
+                                 viewModel.productsViewModel.filterIsInstance<UsualProductViewModel>().size,
+                                 viewModel.availableProducts.map { it.price }.sum().round().toString()))
             setPositiveButton(R.string.add_all_items_popup_button_add) { dialog, _ ->
                 dialog.dismiss()
                 viewModel.availableProducts.map {
@@ -135,6 +142,12 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
                 }
             }
             setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
+        }
+    }
+
+    override fun needReLogging() {
+        signOutViewModel.signOut { ->
+            showLogoutTab()
         }
     }
 
@@ -163,10 +176,6 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
     }
 
     override fun sendScreenStatus(status: ScreenStatus) {
-        //Nothing to do
-    }
-
-    override fun needReLogging() {
         //Nothing to do
     }
 

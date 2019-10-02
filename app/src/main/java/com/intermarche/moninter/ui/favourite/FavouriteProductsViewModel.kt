@@ -144,7 +144,7 @@ class FavouriteProductsViewModel(
     var nbrProducts = 0
 
     //Product List Details
-    val listId = ObservableInt()
+    var listId = 0
     var isFavouriteListDetails: Boolean = false
     val listDetailsVisibility = ObservableBoolean(false)
     private val totalListProductsNumber = ObservableInt()
@@ -291,8 +291,7 @@ class FavouriteProductsViewModel(
     }
 
     private fun fetchListDetailsProducts(): Observable<List<ProductCellLayout.Model>> {
-        return favouriteListsRepository.getFavouriteShoppingListDetails(listId.get().toString(), Query())
-                .subscribeOn(ItmSchedulers.io())
+        return favouriteListsRepository.getFavouriteShoppingListDetails(listId.toString(), Query())
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .doOnSubscribe {
@@ -350,14 +349,6 @@ class FavouriteProductsViewModel(
     private fun observeStore() = storesManager.observeStoreStatus()
 
     private fun updateContent(pair: Pair<List<ProductCellLayout.Model>, List<ProductCategory>>) {
-
-        if (pair.first.isEmpty() && isFavouriteListDetails) {
-            listDetailsVisibility.set(false)
-            emptyStateViewModel.set(EmptyStateViewModel(titleRes = R.string.favourite_shopping_empty_lists_title,
-                                                        imageRes = R.drawable.ic_empty_list_details,
-                                                        infoRes = R.string.favourite_shopping_empty_list_details))
-            return
-        }
         if (pair.first.isEmpty()) {
             displayEmptyState()
             headerListViewModel.set(null)
@@ -492,13 +483,20 @@ class FavouriteProductsViewModel(
 
     private fun displayEmptyState() {
         productsViewModel.clear()
-        emptyStateViewModel.set(EmptyStateViewModel(titleRes = R.string.usual_products_empty_state_title,
-                                                    imageRes = R.drawable.img_usual_products,
-                                                    infoRes = R.string.usual_products_empty_state_msg,
-                                                    actions = listOf(ActionViewModel(actionRes = R.string.usual_products_empty_state_action,
-                                                                                     onClick = { listener?.onStartShoppingClick() },
-                                                                                     isPrimary = true))))
-        listener?.sendScreenStatus(USER_CONNECTED_WITH_ECOMMERCE_LIST_EMPTY)
+        if (isFavouriteListDetails) {
+            listDetailsVisibility.set(false)
+            emptyStateViewModel.set(EmptyStateViewModel(titleRes = R.string.favourite_shopping_empty_lists_title,
+                                                        imageRes = R.drawable.ic_empty_list_details,
+                                                        infoRes = R.string.favourite_shopping_empty_list_details))
+        } else {
+            emptyStateViewModel.set(EmptyStateViewModel(titleRes = R.string.usual_products_empty_state_title,
+                                                        imageRes = R.drawable.img_usual_products,
+                                                        infoRes = R.string.usual_products_empty_state_msg,
+                                                        actions = listOf(ActionViewModel(actionRes = R.string.usual_products_empty_state_action,
+                                                                                         onClick = { listener?.onStartShoppingClick() },
+                                                                                         isPrimary = true))))
+            listener?.sendScreenStatus(USER_CONNECTED_WITH_ECOMMERCE_LIST_EMPTY)
+        }
     }
 
     private fun displayNotSignedInState(sendTag: Boolean = true) {

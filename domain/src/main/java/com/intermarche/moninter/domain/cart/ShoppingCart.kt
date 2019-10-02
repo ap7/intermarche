@@ -10,6 +10,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SynchronizedItems.DetailsPaniers
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.SimilarOffer
 import com.intermarche.moninter.domain.product.computePrice
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -72,14 +73,21 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                     return localPrice
                 } else {
                     val snapshot = shoppingCartRepository.snapshot
-                    val snapshotItemsPerEans = snapshot?.syncedItems?.associate { it.productId to it }
+                    val listOfOffer: ArrayList<SimilarOffer> = arrayListOf()
+
+                    snapshot?.syncedItems?.forEach {
+                        it.offers?.forEach {
+                            listOfOffer.add(it)
+                        }
+                    }
 
                     val additionalPrice: Double = localItem.sumByDouble { item ->
 
-                        val snapshotItem = snapshotItemsPerEans?.get(item.product.idProduit)?.offers?.firstOrNull()
+                        val snapshotItem = listOfOffer.firstOrNull { item.offerId == it.offerId }
                         Timber.e("Mkp additional Price $snapshotItem")
                         when {
-                            snapshotItem == null -> item.price
+                            snapshotItem == null -> (item.product.marketPlace?.offers?.firstOrNull { item.offerId == it.offerId }?.amount
+                                    ?: 0.0) * item.quantityIncrementCount
                             snapshotItem.quantity == item.quantityIncrementCount -> 0.0
                             snapshotItem.quantity < item.quantityIncrementCount -> snapshotItem.price * (item.quantityIncrementCount - snapshotItem.quantity)
                             else -> 0.0
@@ -232,38 +240,41 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
         return syncer.forceSyncNow(valorisationNeeded = true)
                 .map { syncedItems ->
                     if (syncedItems is FilledSynchronizedItems) {
-                        val syncedDetailsPaniers = syncedItems.detailPaniers
-                        if (syncedDetailsPaniers != null) {
-                            detailsPaniers.onNext(Optional(syncedDetailsPaniers))
-                            val valorisationItm = syncedDetailsPaniers.pdvCar?.valorisation
-                            valorisationItm?.let {
-                                lastValorisationITM.onNext(some(PreOrderStatus(totalLoyaltyBenefit = it.montantTotalFID, totalDiscount = it.montantTotalBRI, animations = syncedItems.animations, collectors = syncedItems.collectors)))
-                            } ?: kotlin.run {
-                                lastValorisationITM.onNext(some(PreOrderStatus(null, null, syncedItems.animations, syncedItems.collectors)))
-                            }
-                            val valorisationMkp = syncedDetailsPaniers.markertPlaceCart?.valorisation
-                            valorisationMkp?.let {
-                                lastValorisationMKP.onNext(some(PreOrderStatus(totalLoyaltyBenefit = it.montantTotalFID, totalDiscount = it.montantTotalBRI, animations = null, collectors = emptyList())))
-                            } ?: kotlin.run {
-                                lastValorisationMKP.onNext(empty())
-                            }
-                        } else {
-                            lastValorisationITM.onNext(some(PreOrderStatus(syncedItems.totalLoyaltyCardBenefit, syncedItems.totalDiscount, syncedItems.animations, syncedItems.collectors)))
-                            lastValorisationMKP.onNext(empty())
-
-                        }
-
+                        updateValorisationValue(syncedItems)
                     } else {
                         throw EmptyShoppingCartException()
                     }
                 }.toCompletable()
     }
 
+    fun updateValorisationValue(syncedItems: FilledSynchronizedItems) {
+        val syncedDetailsPaniers = syncedItems.detailPaniers
+        if (syncedDetailsPaniers != null) {
+            detailsPaniers.onNext(Optional(syncedDetailsPaniers))
+            val valorisationItm = syncedDetailsPaniers.pdvCar?.valorisation
+            valorisationItm?.let {
+                lastValorisationITM.onNext(some(PreOrderStatus(totalLoyaltyBenefit = it.montantTotalFID, totalDiscount = it.montantTotalBRI, animations = syncedItems.animations, collectors = syncedItems.collectors)))
+            } ?: kotlin.run {
+                lastValorisationITM.onNext(some(PreOrderStatus(null, null, syncedItems.animations, syncedItems.collectors)))
+            }
+            val valorisationMkp = syncedDetailsPaniers.markertPlaceCart?.valorisation
+            valorisationMkp?.let {
+                lastValorisationMKP.onNext(some(PreOrderStatus(totalLoyaltyBenefit = it.montantTotalFID, totalDiscount = it.montantTotalBRI, animations = null, collectors = emptyList())))
+            } ?: kotlin.run {
+                lastValorisationMKP.onNext(empty())
+            }
+        } else {
+            lastValorisationITM.onNext(some(PreOrderStatus(syncedItems.totalLoyaltyCardBenefit, syncedItems.totalDiscount, syncedItems.animations, syncedItems.collectors)))
+            lastValorisationMKP.onNext(empty())
+
+        }
+    }
+
     fun syncBlocking(): Completable {
         return syncer.forceSyncNowBlocking(true)
                 .map { syncedItems ->
                     if (syncedItems is FilledSynchronizedItems) {
-                        lastValorisationITM.onNext(some(PreOrderStatus(syncedItems.totalLoyaltyCardBenefit, syncedItems.totalDiscount, syncedItems.animations, syncedItems.collectors)))
+                        updateValorisationValue(syncedItems)
                     } else {
                         throw EmptyShoppingCartException()
                     }

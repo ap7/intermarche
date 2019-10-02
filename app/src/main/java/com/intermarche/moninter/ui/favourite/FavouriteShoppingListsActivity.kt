@@ -7,6 +7,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.utils.getViewModel
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
@@ -33,7 +34,7 @@ class FavouriteShoppingListsActivity : ShoppingCartToolbarActivity(R.layout.favo
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         favouriteListsViewModel = getViewModel {
             favouriteListsViewModelFactory.supply {
-                //GOTO details
+                goTo(FavouriteShoppingListDetailsActivity.createIntent(this, it.listId, it.libelle))
             }
         }
         bindings.model = favouriteListsViewModel

@@ -405,8 +405,8 @@ class DataModule {
     }
 
     @Provides
-    fun provideFavouriteListsRepository(favouriteListsApi: FavouriteListsApi, onlinePreferences: OnlinePreferences): FavouriteListsRepository {
-        return NetworkFavouriteListsRepository(favouriteListsApi, onlinePreferences)
+    fun provideFavouriteListsRepository(favouriteListsApi: FavouriteListsApi, onlinePreferences: OnlinePreferences, userStoresManager: UserStoresManager): FavouriteListsRepository {
+        return NetworkFavouriteListsRepository(favouriteListsApi, onlinePreferences, userStoresManager)
     }
 
 

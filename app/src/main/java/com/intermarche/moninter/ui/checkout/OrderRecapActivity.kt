@@ -8,8 +8,6 @@ import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.transition.TransitionManager
-import com.crashlytics.android.Crashlytics
-import com.dynatrace.android.agent.CrashReporter
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.fullAddress
 import com.intermarche.moninter.core.fullStoreName
@@ -17,16 +15,12 @@ import com.intermarche.moninter.databinding.OrderRecapActivityBinding
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
-import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter.Companion
 import com.intermarche.moninter.tools.log.ExceptionReporter
-import com.intermarche.moninter.ui.favourite.UsualProductsViewModel
-import com.intermarche.moninter.ui.favourite.UsualProductsViewModelFactory
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.addEventToCalendar
 import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -43,7 +37,6 @@ import javax.inject.Inject
 
 class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity, false) {
     @Inject override lateinit var viewModel: CheckoutViewModel
-    @Inject lateinit var vmFactoryUsualProductViewModel: UsualProductsViewModelFactory
     @Inject lateinit var exceptionReporter: ExceptionReporter
 
     companion object {

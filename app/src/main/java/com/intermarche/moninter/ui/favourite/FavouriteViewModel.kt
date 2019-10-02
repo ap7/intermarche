@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.favourite
 
+import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.lifecycle.Lifecycle.Event.ON_RESUME
 import androidx.lifecycle.Lifecycle.Event.ON_STOP
@@ -22,6 +23,8 @@ import timber.log.Timber
 class FavouriteViewModel(private val storesManager: UserStoresManager,
                          private val userSession: UserSession) : ViewModel(), LifecycleObserver {
 
+    val layoutVisibility = ObservableBoolean(false)
+
     val emptyStateViewModel = ObservableField<EmptyStateViewModel>()
 
     fun onFavouriteProductsClick() = callback?.launchFavouriteProductsActivity()
@@ -37,6 +40,7 @@ class FavouriteViewModel(private val storesManager: UserStoresManager,
                 .subscribe({
                                if (it.eCommerceIsAvailable()) {
                                    emptyStateViewModel.set(null)
+                                   layoutVisibility.set(true)
                                } else showNotEcomEmptyState()
                            }, {
                                Timber.e(it)

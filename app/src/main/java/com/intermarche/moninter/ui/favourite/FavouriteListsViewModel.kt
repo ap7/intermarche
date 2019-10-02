@@ -26,7 +26,7 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 
-class FavouriteListsViewModel(private val favouriteListsRepository: FavouriteListsRepository, val onItemClick: ((Int) -> Unit)? = null) : ViewModel(), LifecycleObserver {
+class FavouriteListsViewModel(private val favouriteListsRepository: FavouriteListsRepository, val onItemClick: ((ShoppingListItem) -> Unit)? = null) : ViewModel(), LifecycleObserver {
 
     val isLoading = ObservableBoolean(false)
     var visibilityPullToRefresh = ObservableBoolean(true)
@@ -78,7 +78,7 @@ class FavouriteListsViewModel(private val favouriteListsRepository: FavouriteLis
     }
 }
 
-class FavouriteListItemViewModel(val item: ShoppingListItem, val onItemClick: ((Int) -> Unit)? = null,
+class FavouriteListItemViewModel(val item: ShoppingListItem, val onItemClick: ((ShoppingListItem) -> Unit)? = null,
                                  override val layout: Int = R.layout.favourite_lists_item_layout,
                                  override val variable: Int = BR.model) : AutobindedViewModel {
     val listTitle = item.libelle
@@ -88,10 +88,10 @@ class FavouriteListItemViewModel(val item: ShoppingListItem, val onItemClick: ((
     }
 
     fun onItemClick(view: View) {
-        onItemClick?.invoke(item.listId)
+        onItemClick?.invoke(item)
     }
 }
 
 class FavouriteListsViewModelFactory(private val favouriteListsRepository: FavouriteListsRepository) {
-    fun supply(onItemClick: ((Int) -> Unit)? = null) = FavouriteListsViewModel(favouriteListsRepository, onItemClick)
+    fun supply(onItemClick: ((ShoppingListItem) -> Unit)? = null) = FavouriteListsViewModel(favouriteListsRepository, onItemClick)
 }

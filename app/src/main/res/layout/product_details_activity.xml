@@ -97,7 +97,7 @@
                     android:paddingEnd="@dimen/value_16dp"
                     android:paddingStart="@dimen/value_16dp"
                     android:paddingTop="@dimen/value_8dp"
-                    android:text="@{model.getBenefitConditions(context)}"
+                    android:text="@{model.getBenefitConditions()}"
                     tools:text="-60% sur le 2ème : pour la livraison d'un produit avant le 1 janvier 1970"
                     />
 

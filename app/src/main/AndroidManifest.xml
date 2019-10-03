@@ -215,9 +215,19 @@
             android:theme="@style/AppTheme.ColorAccent"
             android:windowSoftInputMode="adjustPan"/>
         <activity
+            android:name=".ui.favourite.FavouriteProductsActivity"
+            android:theme="@style/AppTheme.NavigableActivity"/>
+        <activity
+            android:name=".ui.favourite.FavouriteShoppingListDetailsActivity"
+            android:theme="@style/AppTheme.NavigableActivity"/>
+        <activity
             android:name=".ui.favourite.FavouriteActivity"
             android:label="@string/favourite_title"
             android:launchMode="singleTask"
+            android:theme="@style/AppTheme.NavigableActivity"/>
+        <activity
+            android:name=".ui.favourite.FavouriteShoppingListsActivity"
+            android:label="@string/favourite_shopping_lists_title"
             android:theme="@style/AppTheme.NavigableActivity"/>
         <activity
 
@@ -381,8 +391,8 @@
             android:name=".ui.search.SearchBarCodeScannerActivity"
             android:label="@string/scan_bar_title"
             android:parentActivityName=".ui.search.view.SearchActivity"/>
-		<activity android:name=".ui.SignOutActivity"/>
+        <activity android:name=".ui.SignOutActivity"/>
 
-	</application>
+    </application>
 
 </manifest>

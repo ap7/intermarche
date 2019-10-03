@@ -22,7 +22,7 @@ import com.intermarche.moninter.ui.CallbackActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
-import com.intermarche.moninter.ui.favourite.FavouriteActivity
+import com.intermarche.moninter.ui.favourite.FavouriteProductsActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.prospectus.view.ProspectusActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
@@ -141,7 +141,7 @@ internal class UriToIntentMapperTest {
         //when
         intentMapper.dispatchIntent(intent)
         //then
-        verify(activity).startActivity(argThat { it.component.className == FavouriteActivity::class.java.canonicalName })
+        verify(activity).startActivity(argThat { it.component.className == FavouriteProductsActivity::class.java.canonicalName })
     }
 
     @Test

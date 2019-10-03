@@ -57,6 +57,8 @@ import com.intermarche.moninter.data.network.checkout.CheckoutApi
 import com.intermarche.moninter.data.network.checkout.NetworkDeliveryMethodsRepository
 import com.intermarche.moninter.data.network.discount.DiscountCodeApi
 import com.intermarche.moninter.data.network.discount.NetworkDiscountCodeRepository
+import com.intermarche.moninter.data.network.favourite.FavouriteListsApi
+import com.intermarche.moninter.data.network.favourite.NetworkFavouriteListsRepository
 import com.intermarche.moninter.data.network.loyalty.LoyaltyApi
 import com.intermarche.moninter.data.network.loyalty.NetworkLoyaltyRepository
 import com.intermarche.moninter.data.network.loyalty.voucher.CatalinaEncrypter
@@ -99,6 +101,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
+import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.feedback.FeedbackManager
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
@@ -231,8 +234,8 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideLocalShoppingCartRepository(localShoppingCartDao: LocalShoppingCartDao, converter: ProductToDatabaseEntityConverter,onlinePreferences: OnlinePreferences): ShoppingCartRepository {
-        return LocalShoppingCartRepository(localShoppingCartDao, converter,isUserConnectedInit = onlinePreferences.containsAccount())
+    fun provideLocalShoppingCartRepository(localShoppingCartDao: LocalShoppingCartDao, converter: ProductToDatabaseEntityConverter, onlinePreferences: OnlinePreferences): ShoppingCartRepository {
+        return LocalShoppingCartRepository(localShoppingCartDao, converter, isUserConnectedInit = onlinePreferences.containsAccount())
     }
 
     @Provides
@@ -400,6 +403,12 @@ class DataModule {
     fun provideDiscountCodeRepository(discountCodeApi: DiscountCodeApi): DiscountCodeRepository {
         return NetworkDiscountCodeRepository(discountCodeApi)
     }
+
+    @Provides
+    fun provideFavouriteListsRepository(favouriteListsApi: FavouriteListsApi, onlinePreferences: OnlinePreferences, userStoresManager: UserStoresManager): FavouriteListsRepository {
+        return NetworkFavouriteListsRepository(favouriteListsApi, onlinePreferences, userStoresManager)
+    }
+
 
     @Provides
     @Singleton

@@ -1,12 +1,17 @@
 package com.intermarche.moninter.data.network.product.details
 
 import com.google.gson.annotations.SerializedName
+import com.intermarche.moninter.data.network.product.CatalogProduct.MKP
+import com.intermarche.moninter.data.network.product.CatalogProduct.PDV
 import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.data.network.product.ProductJson.BenefitJson
 import com.intermarche.moninter.data.network.product.ProductJson.PictogramJson
 import com.intermarche.moninter.data.network.product.ProductJson.ProductTypeJson
 import com.intermarche.moninter.data.network.product.ProductJson.UnitSalesPriceTypeJson
+import com.intermarche.moninter.data.network.product.ProductMarketPlaceJson
+import com.intermarche.moninter.data.network.product.SimilarOfferJson
 import com.intermarche.moninter.domain.product.ProductMarketPlace
+import com.intermarche.moninter.domain.product.SimilarOffer
 
 data class ProductDetailsJson(
         @SerializedName("categories") val categories: ProductCategoriesJson?,
@@ -41,7 +46,7 @@ data class ProductDetailsJson(
         @SerializedName("origine") val productOrigin: String? = null,
         @SerializedName("idUnivers") val universeId: Int?,
         @SerializedName("dispoCataloguePdv") val isAvailableInStore: Boolean = true,
-        @SerializedName("marketplace") val marketPlace: ProductMarketPlace?)
+        @SerializedName("marketplace") val marketPlace: ProductMarketPlaceJson?)
 
 data class ProductNutritionFactsJson(@SerializedName("valEnergieKcal") val energyKCal: Double?,
                                      @SerializedName("valEnergieKj") val energyKJ: Double?,
@@ -116,6 +121,7 @@ data class ProductOriginJson(@SerializedName("eleveEn") val raisedAt: String?,
                              @SerializedName("variete") val specie: String?,
                              @SerializedName("origine") val origin: String?)
 
+
 fun ProductDetailsJson.toProductJson(): ProductJson {
     return ProductJson(
             productId = productId,
@@ -148,6 +154,8 @@ fun ProductDetailsJson.toProductJson(): ProductJson {
             unitSalesPriceType = unitSalesPriceType,
             universeId = universeId,
             weightVolume = weightVolume,
-            marketPlace = marketPlace
+            marketPlace = marketPlace,
+            catalog =marketPlace?.let { MKP }?:PDV
+
     )
 }

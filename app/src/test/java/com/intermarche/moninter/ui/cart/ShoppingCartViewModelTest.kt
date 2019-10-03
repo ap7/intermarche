@@ -378,7 +378,7 @@ class ShoppingCartViewModelTest {
         shoppingCart.setupWith(product1, product2, product3)
         given(shoppingCart.totalPriceItm).willReturn(22.29)
         given(shoppingCart.countUniqueItm).willReturn(3)
-        given(shoppingCart.lastValorisation).willReturn(BehaviorSubject.createDefault(empty()))
+        given(shoppingCart.lastValorisationITM).willReturn(BehaviorSubject.createDefault(empty()))
         given(shoppingCart.detailsPaniers).willReturn(BehaviorSubject.createDefault(empty()))
 
         val expectedUiCart = UiCart(price = "22,29 €",
@@ -412,7 +412,7 @@ class ShoppingCartViewModelTest {
         val product3 = productData.product.copy(idProduit = "product3", isSubstitutable = true)
 
         shoppingCart.setupWith(product1, product2, product3)
-        given(shoppingCart.lastValorisation).willReturn(BehaviorSubject.createDefault(empty()))
+        given(shoppingCart.lastValorisationITM).willReturn(BehaviorSubject.createDefault(empty()))
         given(shoppingCart.detailsPaniers).willReturn(BehaviorSubject.createDefault(empty()))
 
         // When
@@ -438,7 +438,7 @@ class ShoppingCartViewModelTest {
         val product3 = productData.product.copy(idProduit = "product3", isSubstitutable = true)
 
         shoppingCart.setupWith(product1, product2, product3)
-        given(shoppingCart.lastValorisation).willReturn(BehaviorSubject.createDefault(empty()))
+        given(shoppingCart.lastValorisationITM).willReturn(BehaviorSubject.createDefault(empty()))
         given(shoppingCart.detailsPaniers).willReturn(BehaviorSubject.createDefault(empty()))
 
         // When
@@ -464,7 +464,7 @@ class ShoppingCartViewModelTest {
         val product3 = productData.product.copy(idProduit = "product3", isSubstitutable = false)
 
         shoppingCart.setupWith(product1, product2, product3)
-        given(shoppingCart.lastValorisation).willReturn(BehaviorSubject.createDefault(empty()))
+        given(shoppingCart.lastValorisationITM).willReturn(BehaviorSubject.createDefault(empty()))
         given(shoppingCart.detailsPaniers).willReturn(BehaviorSubject.createDefault(empty()))
 
         val uiCart = UiCart(price = "22,29 €",
@@ -499,7 +499,7 @@ class ShoppingCartViewModelTest {
         val product3 = productData.product.copy(idProduit = "product3", isSubstitutable = false)
 
         shoppingCart.setupWith(product1, product2, product3)
-        given(shoppingCart.lastValorisation).willReturn(BehaviorSubject.createDefault(empty()))
+        given(shoppingCart.lastValorisationITM).willReturn(BehaviorSubject.createDefault(empty()))
         given(shoppingCart.detailsPaniers).willReturn(BehaviorSubject.createDefault(empty()))
 
         val uiCart = UiCart(price = "22,29 €",

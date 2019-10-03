@@ -10,6 +10,7 @@ import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
@@ -22,7 +23,7 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.ui.favourite.UsualProductsViewModel.UsualProductsListener
+import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.UsualProductsListener
 import com.intermarche.moninter.ui.shared.viewmodel.ProductHeaderViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.TutorialViewModel
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
@@ -53,7 +54,7 @@ import com.intermarche.moninter.ui.store.Data as StoreData
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class)
-class UsualProductsViewModelTest {
+class FavouriteProductsViewModelTest {
 
     @Mock
     private lateinit var usualProductsRepository: ProductSearchRepository
@@ -67,11 +68,13 @@ class UsualProductsViewModelTest {
     private lateinit var productLocalPreferences: ProductLocalPreferences
     @Mock
     private lateinit var storesManager: UserStoresManager
+    @Mock
+    private lateinit var favouriteListsRepository: FavouriteListsRepository
 
     private val resources = AndroidResources(RuntimeEnvironment.application)
     private val context = RuntimeEnvironment.application
     private lateinit var shoppingCart: ShoppingCart
-    private lateinit var viewModel: UsualProductsViewModel
+    private lateinit var viewModel: FavouriteProductsViewModel
     private val product = ProductData().domain.product
     private val store = StoreData().domain.store
 
@@ -100,6 +103,7 @@ class UsualProductsViewModelTest {
         given(shoppingCart.observeItems(ITM)).willReturn(Observable.just(emptyList()))
 
         viewModel = instantiateUsualProductsViewModel()
+        viewModel.isFavouriteListDetails = false
 
     }
 
@@ -325,17 +329,18 @@ class UsualProductsViewModelTest {
         verify(listener).onSelectStoreClick()
     }
 
-    private fun instantiateUsualProductsViewModel(): UsualProductsViewModel {
-        return UsualProductsViewModel(context = context,
-                                      resources = resources,
-                                      userProfile = userProfile,
-                                      userSession = userSession,
-                                      shoppingCart = shoppingCart,
-                                      usualProductsRepository = usualProductsRepository,
-                                      productCategoryRepository = productCategoryRepository,
-                                      locale = Locale.FRANCE,
-                                      productLocalPreferences = productLocalPreferences,
-                                      storesManager = storesManager)
+    private fun instantiateUsualProductsViewModel(): FavouriteProductsViewModel {
+        return FavouriteProductsViewModel(context = context,
+                                          resources = resources,
+                                          userProfile = userProfile,
+                                          userSession = userSession,
+                                          shoppingCart = shoppingCart,
+                                          usualProductsRepository = usualProductsRepository,
+                                          productCategoryRepository = productCategoryRepository,
+                                          locale = Locale.FRANCE,
+                                          productLocalPreferences = productLocalPreferences,
+                                          storesManager = storesManager,
+                                          favouriteListsRepository = favouriteListsRepository)
     }
 
 }

@@ -31,8 +31,8 @@ data class ShopJson(
     data class CategoryJson(
             @SerializedName("id") val id: String,
             @SerializedName("titre") val title: String,
-            @SerializedName("produits") val products: List<ProductJson>,
-            @SerializedName("filtres") val filters: List<ProductSearchFilterJson>,
+            @SerializedName("produits") val products: List<ProductJson>? = emptyList(),
+            @SerializedName("filtres") val filters: List<ProductSearchFilterJson>? = emptyList(),
             @SerializedName("searchResultsMetaData") val metadata: ProductsSearchResponseJson.MetadataJson?)
 }
 

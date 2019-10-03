@@ -20,7 +20,6 @@ import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
-import com.intermarche.moninter.ui.favourite.UsualProductsViewModelFactory
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.utils.PriceFormatter
@@ -44,7 +43,6 @@ import javax.inject.Inject
 
 class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity, false) {
     @Inject override lateinit var viewModel: CheckoutViewModel
-    @Inject lateinit var vmFactoryUsualProductViewModel: UsualProductsViewModelFactory
     @Inject lateinit var exceptionReporter: ExceptionReporter
 
     companion object {
@@ -158,9 +156,7 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity, f
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ listOfItems ->
                                if (listOfItems.isNotEmpty()) {
-                                   remainingOrderSection.apply {
-                                       show()
-                                   }
+                                   remainingOrderSection.show()
                                    val numberOfProducts = listOfItems.size
                                    val total = listOfItems.sumByDouble { item ->
                                        item.price
@@ -176,6 +172,7 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity, f
                                }
                            }, {
                                Timber.e(it)
+                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${OrderRecapActivity::class.java.simpleName} manageRemainingOrderProducts")
                            })
     }
 

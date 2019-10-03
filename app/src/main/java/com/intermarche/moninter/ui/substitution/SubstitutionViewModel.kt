@@ -246,7 +246,7 @@ class SubstituableProductViewModel(private val cartItem: Item,
     val priceOrigin: CharSequence? = if (product.hasUnitDiscount) product.decoratePriceBeforeDiscount(locale,
                                                                                                       currency,
                                                                                                       1) else null
-    val pricePerUnit: CharSequence = product.toPricePerUnitLabel(locale)
+    val pricePerUnit: CharSequence? = product.toPricePerUnitLabel(locale)
     val benefit: UiBenefit? = product.benefit?.toUiBenefit(resources, locale, currency)
     val hasBenefit: Boolean = product.benefit != null
     val imageUrl: String? = product.imageUrl

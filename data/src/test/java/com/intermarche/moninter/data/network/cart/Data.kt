@@ -4,6 +4,7 @@ import com.intermarche.moninter.data.network.cart.EventJson.CartSubstitutionEven
 import com.intermarche.moninter.data.network.cart.EventJson.ProductSubstitutionEventJson
 import com.intermarche.moninter.data.network.cart.EventJson.QuantityEventJson
 import com.intermarche.moninter.data.network.cart.LastSynchronizedShoppingCartJson.ItemJson
+import com.intermarche.moninter.data.network.product.CatalogProduct.PDV
 import com.intermarche.moninter.data.network.product.Data
 import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -88,6 +89,8 @@ class Data {
                             isAvailableInStore = true,
                             isCollectorPartners = false,
                             offers = null,
+                            marketPlace = null,
+                            catalog = PDV,
                             collectorPoint = 0),
                     quantity = 4,
                     acceptsSubstitution = true,
@@ -126,7 +129,9 @@ class Data {
                             isAvailableInStore = true,
                             isCollectorPartners = false,
                             offers = null,
-                            collectorPoint = 0),
+                            collectorPoint = 0,
+                            marketPlace = null,
+                            catalog = PDV),
                     quantity = 1,
                     acceptsSubstitution = true,
                     price = 2.0,

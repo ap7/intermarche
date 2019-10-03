@@ -34,6 +34,7 @@ data class Product(
         val isAvailableInStore: Boolean?,
         val collector: Collector?,
         var marketPlace: ProductMarketPlace? = null,
+        var isMarketPlace: Boolean = false,
         var offers: List<SimilarOffer>? = emptyList()) : Parcelable {
 
     @IgnoredOnParcel
@@ -75,20 +76,12 @@ data class Product(
     data class Collector(val collectorLabel: String, val collectorIcon: String, val collectorPoint: Int) : Parcelable
 }
 
-@Parcelize
-data class ProductMarketPlace(
-        val delivery: Delivery?,
-        val offerId: String,
-        val offers: List<SimilarOffer>?,
-        val state: String?,
-        val seller: Vendeur?
-) : Parcelable
 
 @Parcelize
 data class Mode(
         val isPriceFixed: Boolean? = true,
         val label: String?,
-        val picto: String?,
+        val code: String,
         val price: Double?
 ) : Parcelable
 
@@ -101,6 +94,8 @@ data class Description(
 @Parcelize
 data class Delivery(
         val label: String?,
+        val shippingPrice: Double?,
+        val shippingMode: String?,
         val modes: List<Mode>?,
         val type: String?
 ) : Parcelable
@@ -108,7 +103,8 @@ data class Delivery(
 @Parcelize
 data class Vendeur(
         val name: String? = "",
-        val ratings: Ratings?
+        @SerializedName("rating") val ratings: Ratings?,
+        @SerializedName("url") val detailSeller: String?
 ) : Parcelable
 
 @Parcelize
@@ -118,16 +114,28 @@ data class Ratings(
 ) : Parcelable
 
 @Parcelize
+data class ProductMarketPlace(
+        val delivery: Delivery?,
+        var offerId: String?,
+        val offers: List<SimilarOffer>?,
+        val state: String?,
+        @SerializedName("avantages") val benefits: List<Benefit>?,
+        val seller: Vendeur?
+) : Parcelable
+
+@Parcelize
 data class SimilarOffer(
         val bestOffer: Boolean,
         val delivery: Delivery?,
         @SerializedName("offerId", alternate = arrayOf("offer_id")) val offerId: String?,
         @SerializedName("unit_price", alternate = arrayOf("prix")) val price: Double,
+        @SerializedName("price") val amount: Double?,
         val state: String?,
         val seller: Vendeur?,
         val prixBarre: Double?,
         val quantity: Int = 0,
-        val stock: Int?
+        val stock: Int?,
+        @SerializedName("avantages") val benefits: List<Benefit>?
 ) : Parcelable
 
 @Parcelize

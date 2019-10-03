@@ -58,6 +58,7 @@
     "idFamille": 18,
     "idSousFamille": 0,
     "compatibleConsigne": true,
-    "titreCategorie": "Dans mon congélo"
+    "titreCategorie": "Dans mon congélo",
+    "catalog": "PDV"
   }
 ]

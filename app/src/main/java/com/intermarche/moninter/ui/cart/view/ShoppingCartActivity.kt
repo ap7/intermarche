@@ -47,7 +47,7 @@ import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity
 import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity.Companion.DELETE_CLOSED_RAYON_RESULT_CODE
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationActivity
 import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictActivity
-import com.intermarche.moninter.ui.favourite.FavouriteActivity
+import com.intermarche.moninter.ui.favourite.FavouriteProductsActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
@@ -126,7 +126,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                                             ::onCommentClicked,
                                             deleteUnavailableItems = ::onDeleteUnavailableItems,
                                             typeCart = cartType),
-                             EmptyCartView(rootView) { goTo(FavouriteActivity.createIntent(this)) },
+                             EmptyCartView(rootView) { goTo(FavouriteProductsActivity.createIntent(this)) },
                              NoEcommerceCartView(rootView) { goTo(StoreLocatorActivity.createIntent(this)) },
                              FooterCartView(rootView.findViewById(R.id.shopping_cart_footer),
                                             actionNameResource = R.string.shopping_cart_footer_validate_action)
@@ -164,6 +164,11 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         }
         if (!cameFromDoubleCart) {
             toolbar?.setNavigationIcon(R.drawable.ic_close)
+        }
+        when (cartType) {
+            ITM -> setTitle(R.string.shopping_cart_intermarche_title)
+            MKP -> setTitle(R.string.shopping_cart_partenair_title)
+            else -> return
         }
         toolbar?.setNavigationOnClickListener { handleBack() }
         androidResources = AndroidResources(this)

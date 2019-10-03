@@ -126,8 +126,11 @@ class CartItemView(override val view: View, private val callbacks: Callbacks, va
             }
 
             if (isAvailable) {
-
-                productPriceView.text = if (productPrice.trim().equals("null")) "" else productPrice.replace("null", "")
+                productPrice?.let {
+                    productPriceView.text = if (productPrice.trim() == "null") "" else productPrice.replace("null", "")
+                } ?: kotlin.run {
+                    productPriceView.go()
+                }
                 availableView.show()
                 if (typeCart == ITM) {
                     moreMenuCartPictoIcon.show()
@@ -160,7 +163,8 @@ class CartItemView(override val view: View, private val callbacks: Callbacks, va
             }
             totalInitialPriceView.apply {
                 if (totalInitialPrice == null) {
-                    hide()
+                    text = ""
+                    go()
                 } else {
                     text = totalInitialPrice
                     show()

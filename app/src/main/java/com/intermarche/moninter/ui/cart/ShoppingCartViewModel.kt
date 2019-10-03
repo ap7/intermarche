@@ -63,7 +63,7 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                 shoppingCart.observeItems(cartType = carType).distinctUntilChanged(),
                 productCategoryRepository.observeUniverses(),
                 observeStoreEcommerceStatus(),
-                shoppingCart.lastValorisation) { items, universes, eCommerceStatus, preOrderStatus ->
+                if (carType==ITM) shoppingCart.lastValorisationITM else shoppingCart.lastValorisationMKP) { items, universes, eCommerceStatus, preOrderStatus ->
             mapToCartUi(items, universes, eCommerceStatus, preOrderStatus, carType)
         }
     }

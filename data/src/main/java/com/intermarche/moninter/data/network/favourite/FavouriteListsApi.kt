@@ -1,0 +1,20 @@
+package com.intermarche.moninter.data.network.favourite
+
+import com.intermarche.moninter.data.network.product.shops.ShopJson
+import io.reactivex.Single
+import retrofit2.http.Body
+import retrofit2.http.GET
+import retrofit2.http.POST
+import retrofit2.http.Path
+import retrofit2.http.Query
+
+interface FavouriteListsApi {
+    @GET("{rcId}/listes_courses")
+    fun getShoppingList(@Path("rcId") rcId: String): Single<ShoppingListJson>
+
+    @POST("{rcId}/listes_courses/{listId}")
+    fun getShoppingListDetails(@Path("rcId") rcId: String,
+                               @Path("listId") listId: String,
+                               @Query("numero_pdv") pdvId: String,
+                               @Body body: ListItemDetailsRequestJson): Single<ShopJson.CategoryJson>
+}

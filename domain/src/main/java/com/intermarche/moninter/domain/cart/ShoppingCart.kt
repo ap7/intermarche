@@ -49,6 +49,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
             }
 
             // Complex case : combine server global price with individual items in basket
+
             val snapshotPrice = snapshot.price
             val additionalPrice = allItems.sumByDouble { item ->
                 val snapshotItem = snapshotItemsPerEans?.get(item.product.idProduit)
@@ -140,6 +141,13 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                     .startWith(getItems(cartType))
                     .distinctUntilChanged()
                     .subscribeOn(ItmSchedulers.computation())
+    fun observeToolbar():Observable<Int> = shoppingCartRepository
+        .changes
+            .map {
+                shoppingCartRepository.getTotalItems()
+            }
+            .startWith(shoppingCartRepository.getTotalItems())
+            .distinctUntilChanged()
 
     fun addProductIntoCart(product: Product, units: Int, withSync: Boolean, action: (() -> Unit)? = null, offerId: String?) {
         if (withSync) {

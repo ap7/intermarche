@@ -24,6 +24,7 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems.Empty
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.SimilarOffer
+import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
@@ -447,7 +448,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
             is FilledSynchronizedItems -> tuple(synchronizedItems.items.map { it.toSnapshotEvent(synchronizedItems.lastSynchronizedDateTime) },
                                                 synchronizedItems.lastSynchronizedDateTime,
                                                 synchronizedItems.acceptsSubstitution,
-                                                synchronizedItems.amount - cartMkp.values.sumByDouble { it.price },
+                                                synchronizedItems.amount,
                                                 synchronizedItems.detailPaniers)
         }
 
@@ -512,6 +513,10 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
         return uuid.randomUUID().also {
             dao.cartId = it
         }
+    }
+
+    override fun getTotalItems(): Int {
+        return cart.filter { it.value.product.isAvailable }.count() +cartMkp.filter { it.value.product.isAvailable }.count()
     }
 
 }

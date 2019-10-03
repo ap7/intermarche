@@ -65,6 +65,7 @@ interface UserShoppingCartRepository {
      * Clear the basket.
      */
     fun clearBasketItm(isUserConnected: Boolean)
+    fun getTotalItems ():Int
 
 }
 

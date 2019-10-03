@@ -47,8 +47,9 @@ import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity
 import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity.Companion.DELETE_CLOSED_RAYON_RESULT_CODE
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationActivity
 import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictActivity
-import com.intermarche.moninter.ui.favourite.FavouriteActivity
+import com.intermarche.moninter.ui.favourite.FavouriteProductsActivity
 import com.intermarche.moninter.ui.openCustomTab
+import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
@@ -60,7 +61,15 @@ import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.substitution.SubstitutionActivity
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
-import com.intermarche.moninter.utils.*
+import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.displaySnackbar
+import com.intermarche.moninter.utils.getViewModel
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.rootView
+import com.intermarche.moninter.utils.toast
+import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.CompletableObserver
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
@@ -117,8 +126,11 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                                             ::onSubstitutionClicked,
                                             ::onCommentClicked,
                                             deleteUnavailableItems = ::onDeleteUnavailableItems,
+                                            onProductClicked = {
+                                                goTo(ProductDetailsActivity.createIntent(this,product = it,from = null))
+                                            },
                                             typeCart = cartType),
-                             EmptyCartView(rootView) { goTo(FavouriteActivity.createIntent(this)) },
+                             EmptyCartView(rootView) { goTo(FavouriteProductsActivity.createIntent(this)) },
                              NoEcommerceCartView(rootView) { goTo(StoreLocatorActivity.createIntent(this)) },
                              FooterCartView(rootView.findViewById(R.id.shopping_cart_footer),
                                             actionNameResource = R.string.shopping_cart_footer_validate_action)
@@ -144,7 +156,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         signOutViewModel.setShouldLoggoutBehaviorSubscriber() {
             showLogoutTab()
         }
-         initToolbar()
+        initToolbar()
         displayUpAsBack(true)
         intent?.getBooleanExtra(CAME_FROM_DOUBLE_CART, false)?.let {
             cameFromDoubleCart = it
@@ -156,6 +168,11 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         }
         if (!cameFromDoubleCart) {
             toolbar?.setNavigationIcon(R.drawable.ic_close)
+        }
+        when(cartType){
+            ITM->setTitle(R.string.shopping_cart_intermarche_title)
+            MKP->setTitle(R.string.shopping_cart_partenair_title)
+            else -> return
         }
         toolbar?.setNavigationOnClickListener { finish() }
         androidResources = AndroidResources(this)
@@ -483,30 +500,30 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         if (cartType == MKP) {
             openCustomTab(uri = Uri.parse(urlEnvConfig.mkpStep1Cart))
         } else {
-        val observable = if (isRetry) {
-            viewModel.shoppingCart.retryStepOne()
-        } else {
-            viewModel.observeDeliverySlots()
+            val observable = if (isRetry) {
+                viewModel.shoppingCart.retryStepOne()
+            } else {
+                viewModel.observeDeliverySlots()
+                        .subscribeOn(ItmSchedulers.io())
+                        .observeOn(ItmSchedulers.mainThread())
+            }
+            disposables += observable
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
-        }
-        disposables += observable
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .flatMap {
-                    if (viewModel.shouldShowCheckoutConflictScreen()) {
-                        return@flatMap Single.error<DeliveryMethods>(CheckoutConflictFoundException(viewModel.buildFilledSynchronizedItems(), null, Throwable()))
-                    } else {
-                        return@flatMap Single.just(it)
+                    .flatMap {
+                        if (viewModel.shouldShowCheckoutConflictScreen()) {
+                            return@flatMap Single.error<DeliveryMethods>(CheckoutConflictFoundException(viewModel.buildFilledSynchronizedItems(), null, Throwable()))
+                        } else {
+                            return@flatMap Single.just(it)
+                        }
                     }
-                }
-                .doOnSubscribe { view.startLoading() }
-                .doFinally { view.stopLoading() }
-                .subscribe(
-                        {
-                            goTo(DeliveryMethodsActivity.createIntent(source = this,
-                                    deliveryMethods = it,
-                                    cartSummary = viewModel.getCartSummary(ITM)), CHECKOUT_REQUEST_CODE)
+                    .doOnSubscribe { view.startLoading() }
+                    .doFinally { view.stopLoading() }
+                    .subscribe(
+                            {
+                                goTo(DeliveryMethodsActivity.createIntent(source = this,
+                                                                          deliveryMethods = it,
+                                                                          cartSummary = viewModel.getCartSummary(ITM)), CHECKOUT_REQUEST_CODE)
                             },
                             { throwable ->
                                 retryStepOne = false

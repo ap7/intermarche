@@ -162,6 +162,7 @@
             android:layout_marginEnd="@dimen/value_8dp"
             android:layout_marginStart="@dimen/value_8dp"
             android:gravity="end"
+            visible="@{model.pricePerUnit!=null}"
             android:text="@{model.pricePerUnit}"
             app:layout_constraintBottom_toBottomOf="@id/cart_item_image"
             app:layout_constraintEnd_toEndOf="parent"

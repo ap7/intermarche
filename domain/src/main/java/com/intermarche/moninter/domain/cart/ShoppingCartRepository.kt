@@ -56,7 +56,7 @@ interface UserShoppingCartRepository {
     fun updateSubstitution(product: Product, substitutable: Boolean, onSuccess: (() -> Unit)? = null): Item
 
     fun addProductToCart(product: Product, units: Int, onSuccess: (() -> Unit)? = null): Item
-    fun addMkpProductToCart(product: Product, offerId: String, quantityDiff: Int, onSuccess: (() -> Unit)?): Item
+    fun addMkpProductToCart(product: Product, offerId: String, quantityDiff: Int, onSuccess: (() -> Unit)?,isUserConnected: Boolean): Item
 
     fun deleteListOfProductsToCart(products: List<Product>): Completable
 

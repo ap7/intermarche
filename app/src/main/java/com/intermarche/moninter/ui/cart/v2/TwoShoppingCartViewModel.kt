@@ -35,6 +35,7 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.Observables
 import timber.log.Timber
 import java.util.Locale
+import javax.security.auth.callback.Callback
 
 class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                                userSession: UserSession,
@@ -50,6 +51,7 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
     val visibilityMarketPlaceCartPlace = ObservableBoolean(false)
     val visibilityItmCart = ObservableBoolean(false)
     val discountInterMarche = ObservableField<Spannable>()
+    val discountMkp = ObservableField<Spannable>()
     val eCommerceServiceLabel = ObservableString("")
     val eCommerceServiceImageRes = ObservableInt()
     val numberProductMarketPlace = ObservableString("")
@@ -59,7 +61,7 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
     val firstStart = ObservableBoolean(true)
     val compositeDisposable = CompositeDisposable()
     var shouldLogoutListener: ShouldLogoutListener? = null
-
+    var emptyStateCartViewModel: ObservableField<EmptyStateCartViewModel> = ObservableField()
     fun observeShoppingCart(isFirstStart: Boolean = false) {
         if (isFirstStart) {
             firstStart.set(true)
@@ -80,19 +82,23 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                     Observables.combineLatest(
                             shoppingCart.observeItems(ITM).distinctUntilChanged(),
                             observeStoreEcommerceStatus(),
-                            shoppingCart.lastValorisation,
+                            shoppingCart.lastValorisationITM,
+                            shoppingCart.lastValorisationMKP,
                             shoppingCart.detailsPaniers,
                             userStoresManager.getStoreOrError()
                                     .flatMapObservable {
                                         Observable.just(it.eCommerceServices)
                                     })
 
-                    { items, eCommerceStatus, preOrderStatus, detailsPaniers, eCommerceServices ->
+                    { items, eCommerceStatus, preOrderStatusItm, preOrderStatusMkp, detailsPaniers, eCommerceServices ->
 
-                        val discount = preOrderStatus.value?.let {
+                        val discountItm = preOrderStatusItm.value?.let {
                             it.totalDiscount ?: 0.0
                         } ?: 0.0
-                        UiTwoShopping(isEcommerce = eCommerceStatus, numberProductIntermarche = items.size, detailsPaniers = detailsPaniers.value, eCommerceServices = eCommerceServices, discount = discount)
+                        val discountMkp = preOrderStatusMkp.value?.let {
+                            it.totalDiscount ?: 0.0
+                        } ?: 0.0
+                        UiTwoShopping(isEcommerce = eCommerceStatus, numberProductIntermarche = items.size, detailsPaniers = detailsPaniers.value, eCommerceServices = eCommerceServices, discountItm = discountItm, discountMkp = discountMkp)
                     }
                 }
                 .firstOrError()
@@ -107,6 +113,7 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                                val stateCart = getStateCart(uiTwoShopping)
                                when (stateCart) {
                                    NOT_ECOMERCE -> {
+                                       emptyStateCartViewModel.set(null)
                                        firstStart.set(false)
                                        isNotECommerce.set(true)
                                        isEmptyCarts.set(false)
@@ -114,6 +121,7 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                                        visibilityMarketPlaceCartPlace.set(false)
                                    }
                                    DOUBLE -> {
+                                       emptyStateCartViewModel.set(null)
                                        firstStart.set(false)
                                        isNotECommerce.set(false)
                                        isEmptyCarts.set(false)
@@ -123,8 +131,11 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                                        eCommerceServiceImageRes.set(getECommerceServiceImageRes(uiTwoShopping.eCommerceServices))
                                        priceCartInterMarche.set(decorateTotalCartPrice(shoppingCart.totalPriceItm, locale))
                                        numberProductIntermarche.set(androidResources.getPluralString(R.plurals.product_list_header_results_nbr, uiTwoShopping.numberProductIntermarche, uiTwoShopping.numberProductIntermarche))
-                                       if (uiTwoShopping.discount > 0) {
-                                           discountInterMarche.set(decorateDiscountTwoShoppingCart(uiTwoShopping.discount, locale, resources = androidResources))
+                                       if (uiTwoShopping.discountItm > 0) {
+                                           discountInterMarche.set(decorateDiscountTwoShoppingCart(uiTwoShopping.discountItm, locale, resources = androidResources))
+                                       }
+                                       if (uiTwoShopping.discountMkp > 0) {
+                                           discountMkp.set(decorateDiscountTwoShoppingCart(uiTwoShopping.discountMkp, locale, resources = androidResources))
                                        }
                                        priceCartMarketPlace.set(decorateTotalCartPrice(shoppingCart.totalPriceMkp, locale))
 
@@ -134,9 +145,11 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
 
                                    }
                                    MKP_ONLY -> {
+                                       emptyStateCartViewModel.set(null)
                                        listener?.onMarketPlaceCartClick(true)
                                    }
                                    PDV_ONLY -> {
+                                       emptyStateCartViewModel.set(null)
                                        listener?.showInterMarcheShoppingCart(true)
                                    }
 
@@ -146,7 +159,9 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                                        visibilityMarketPlaceCartPlace.set(false)
                                        isNotECommerce.set(false)
                                        isEmptyCarts.set(true)
-
+                                       emptyStateCartViewModel.set(EmptyStateCartViewModel {
+                                           listener?.goToUsualProducts()
+                                       })
                                    }
                                }
 
@@ -154,6 +169,11 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                            }, {
                                Timber.e(it.toString())
                                isEmptyCarts.set(true)
+                               visibilityItmCart.set(false)
+                               visibilityMarketPlaceCartPlace.set(false)
+                               emptyStateCartViewModel .set(EmptyStateCartViewModel {
+                                   listener?.goToUsualProducts()
+                               })
                                firstStart.set(false)
                                if (it is NeedReLoggingException) {
                                    signOut()
@@ -227,6 +247,13 @@ enum class STATE_CART {
 interface TwoShoppingCartListener {
     fun showInterMarcheShoppingCart(finish: Boolean = false)
     fun onMarketPlaceCartClick(finish: Boolean = false)
+    fun goToUsualProducts()
 }
 
-class UiTwoShopping(val isEcommerce: Boolean, val numberProductIntermarche: Int, val detailsPaniers: DetailsPaniers?, val eCommerceServices: List<ECommerceService>, val discount: Double)
+class EmptyStateCartViewModel(val callback: () -> Unit) {
+    fun onActionEmptyClicked() {
+        callback.invoke()
+    }
+}
+
+class UiTwoShopping(val isEcommerce: Boolean, val numberProductIntermarche: Int, val detailsPaniers: DetailsPaniers?, val eCommerceServices: List<ECommerceService>, val discountItm: Double, val discountMkp: Double)

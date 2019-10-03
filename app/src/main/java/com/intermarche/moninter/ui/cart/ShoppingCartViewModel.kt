@@ -20,7 +20,6 @@ import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
-import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImageType.BACKGROUND
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
@@ -42,8 +41,7 @@ import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.rxkotlin.Observables
 import timber.log.Timber
-import java.util.*
-import kotlin.collections.ArrayList
+import java.util.Locale
 
 class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                             private val userProfile: UserProfile,
@@ -65,7 +63,7 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                 shoppingCart.observeItems(cartType = carType).distinctUntilChanged(),
                 productCategoryRepository.observeUniverses(),
                 observeStoreEcommerceStatus(),
-                shoppingCart.lastValorisation) { items, universes, eCommerceStatus, preOrderStatus ->
+                if (carType==ITM) shoppingCart.lastValorisationITM else shoppingCart.lastValorisationMKP) { items, universes, eCommerceStatus, preOrderStatus ->
             mapToCartUi(items, universes, eCommerceStatus, preOrderStatus, carType)
         }
     }
@@ -244,7 +242,7 @@ abstract class BaseShoppingCartViewModel(override val shoppingCart: ShoppingCart
     var uiCartBenefits: UiCartBenefits? = null
     fun getCartSummary(carType: CART_TYPE): ShoppingCartSummary {
         return ShoppingCartSummary(if (carType == ITM) shoppingCart.totalPriceItm else shoppingCart.totalPriceMkp,
-                                   shoppingCart.countUnique,
+                                   shoppingCart.countUniqueItm,
                                    uiCartBenefits)
     }
 

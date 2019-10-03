@@ -13,6 +13,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ui.cart.BenefitItemView
 import com.intermarche.moninter.ui.cart.BenefitItemView.BenefitType.CARD_BENEFIT
@@ -45,6 +46,7 @@ class FilledCartView(private val view: RecyclerView,
                      onSubstitutionClicked: () -> Unit,
                      addCommentClicked: (ShoppingCart.Item) -> Unit,
                      deleteUnavailableItems: () -> Unit,
+                     onProductClicked: (Product) -> Unit,
                      val typeCart: CartType) {
 
     private val cartAdapter by unsafeLazy {
@@ -53,6 +55,7 @@ class FilledCartView(private val view: RecyclerView,
             override fun onQuantityClick(item: ShoppingCart.Item) = modifyItemQuantity(item)
             override fun onDeleteClick(item: ShoppingCart.Item) = deleteItem(item)
             override fun onReplaceClick(item: ShoppingCart.Item) = replaceItem(item)
+            override fun onProductClick(item: ShoppingCart.Item) = onProductClicked(item.product)
         }
         val headerViewCallback = object : HeaderView.Callbacks {
             override fun deleteAllUnavailableItems() {

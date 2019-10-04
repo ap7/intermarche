@@ -304,6 +304,9 @@ class SearchViewModelTest {
         }
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(storeData.domain.store)))
         searchViewModel.setSearchQuery("Any Query", emptyList())
+        com.intermarche.moninter.utils.given(shoppingCart.observeToolbar()).willReturn(Observable.create {
+            it.onNext(0)
+        })
         // When
         val observer = searchViewModel.observeShoppingCart().test()
         // Then

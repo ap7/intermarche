@@ -23,7 +23,7 @@
         android:layout_marginTop="@dimen/value_20"/>
 
     <TextView
-        android:id="@+id/txt_number_products"
+        android:id="@+id/valorition_itm"
         app:layout_constraintStart_toEndOf="@+id/iconNumbersProductMkp"
         app:layout_constraintBottom_toBottomOf="@+id/iconNumbersProductMkp"
         app:layout_constraintTop_toTopOf="@+id/iconNumbersProductMkp"
@@ -61,7 +61,7 @@
         <TextView
             android:id="@+id/txt_valorisation_value"
             tools:text="280,99€ d’économies"
-            style="@style/labelShoppingCartValorisation"/>
+            style="@style/labelShoppingCartNumberProduct"/>
 
 
         <TextView

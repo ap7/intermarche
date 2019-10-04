@@ -64,7 +64,7 @@ class HomeCustomisationViewModel(private val localPreferences: LocalPreferences)
     }
 
     fun swipeItem(from: Int, to: Int) {
-        val toItem = HomeCustomisation.items.get(to)
+        val toItem = HomeCustomisation.items[to]
         val fromItem = HomeCustomisation.items[from]
         HomeCustomisation.items[from] = toItem
         HomeCustomisation.items[to] = fromItem
@@ -91,9 +91,7 @@ class HomeCustomisationViewModel(private val localPreferences: LocalPreferences)
     }
 
     fun onSaveParamsClicked() {
-
         localPreferences.rearrangeHomeCustomisationPreferences(homeCustomisationItemViewModels.map { it.itemKey })
-
     }
 }
 

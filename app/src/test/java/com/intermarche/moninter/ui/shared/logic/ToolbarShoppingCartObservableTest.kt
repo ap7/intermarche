@@ -38,8 +38,8 @@ class ToolbarShoppingCartObservableTest {
         // Given
         val store = storeData.domain.store
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = listOf(mock())))))
-        given(shoppingCart.observeItems(ALL)).willReturn(Observable.create {
-            it.onNext(emptyList())
+        given(shoppingCart.observeToolbar()).willReturn(Observable.create {
+            it.onNext(0)
         })
 
         // Then
@@ -59,7 +59,9 @@ class ToolbarShoppingCartObservableTest {
         given(shoppingCart.observeItems(ALL)).willReturn(Observable.create { emitter ->
             emitter.onNext(listOf(Item(product, 1, true, true)))
         })
-
+        given(shoppingCart.observeToolbar()).willReturn(Observable.create { emitter ->
+            emitter.onNext(1)
+        })
         // Then
         observeShoppingCartForToolbar(storesManager, shoppingCart).test()
                 .assertNotComplete()

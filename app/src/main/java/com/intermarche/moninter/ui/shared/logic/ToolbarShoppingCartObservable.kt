@@ -1,9 +1,7 @@
 package com.intermarche.moninter.ui.shared.logic
 
 import com.intermarche.moninter.core.currency
-import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -23,10 +21,10 @@ fun observeShoppingCartForToolbar(storesManager: UserStoresManager,
                 .observeStoreStatus()
                 .flatMap { storeStatus ->
                     if ((storeStatus as? StorePresent)?.store?.eCommerceIsAvailable() == true) {
-                        shoppingCart.observeItems(ALL)
-                                .map { items ->
-                                    if (items.isEmpty()) EmptyCart
-                                    else FilledCart(PriceFormatter.format(locale, currency, shoppingCart.totalPriceItm + shoppingCart.totalPriceMkp), items.filter { it.product.isAvailable }.size)
+                        shoppingCart.observeToolbar()
+                                .map { total ->
+                                    if (total == 0) EmptyCart
+                                    else FilledCart(PriceFormatter.format(locale, currency, shoppingCart.totalPriceItm + shoppingCart.totalPriceMkp), total)
                                 }
                     } else {
                         Observable.just(UnavailableCart)

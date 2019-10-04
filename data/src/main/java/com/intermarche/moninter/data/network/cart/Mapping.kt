@@ -62,7 +62,7 @@ internal fun ShoppingCartSynchronizeResponseJson.ShoppingCartJson.toSynchronized
         totalLoyaltyCardBenefit = if (valorization?.totalLoyaltyCardBenefitStatus == VALORIZATION_STATUS_SUCCESS) valorization.totalLoyaltyCardBenefit else null,
         totalDiscount = if (valorization?.totalDiscountStatus == VALORIZATION_STATUS_SUCCESS) valorization.totalDiscount else null,
         acceptsSubstitution = acceptsSubstitution ?: true,
-        amount = totalPrice ?: 0.0,
+        amount = detailPaniers?.pdvCartJson?.montantTotalPanier?:totalPrice ?: 0.0,
         invalid = metaData?.invalid?.toCheckoutConflicts() ?: CheckoutConflicts(ArrayList(), ArrayList(), ArrayList()),
         animations = animations?.map { it.toShopAnimation() },
         collectors = valorization?.collectors?.map {

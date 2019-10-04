@@ -852,11 +852,12 @@
     <string name="shopping_cart_menu_empty">Vider mon panier</string>
     <string name="shopping_cart_summary_empty">Panier</string>
     <string name="shopping_cart_title">Panier</string>
+    <string name="two_shopping_cart_title">Mes panier</string>
     <string name="shopping_cart_validation_warning_dialog_title">Attention</string>
     <string name="shopping_cart_validation_warning_dialog_msg">Le minimum de commande pour ce point de vente est de %s</string>
 
     <string name="shopping_cart_item_zero_count">0 produit</string>
-    <string name="shopping_cart_intermarche_title">Mon Panier Intermarché</string>
+    <string name="shopping_cart_intermarche_title">Mon panier Intermarché</string>
     <string name="shopping_cart_partenair_title">Mon panier Partenaires</string>
 
     <string name="shopping_cart_intermarche_title_view">Panier Intermarché</string>
@@ -1409,8 +1410,8 @@
 
     <!--marketPlace-->
     <string name="solde_by"><![CDATA[<font color="#1A171B">Vendu par </font><font color="#EF1033">%s</font>]]></string>
-    <string name="market_place_free_delivery_store">Livraison gratuit en magasin</string>
-    <string name="market_place_free_delivery_house">Livraison gratuit à domicile</string>
+    <string name="market_place_free_delivery_store">Livraison gratuite en magasin</string>
+    <string name="market_place_free_delivery_house">Livraison gratuite à domicile</string>
     <string name="market_place_free_mode"><![CDATA[<font face="Open Sans Bold">Gratuit</font>]]></string>
     <string name="market_place_from_price_mode"><![CDATA[<font face="Open Sans">À partir de<br/><b>%s</b></font>]]></string>
     <string name="market_place_delivery">Livraison à partir %s</string>

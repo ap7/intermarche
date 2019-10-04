@@ -204,6 +204,7 @@ class FavouriteProductsViewModelTest {
 
     @Test
     fun should_toolbar_shopping_cart_be_empty() {
+        given(shoppingCart.observeToolbar()).willReturn(Observable.just(0))
         //when
         viewModel.initContent()
 
@@ -228,7 +229,7 @@ class FavouriteProductsViewModelTest {
         val product = product.copy(initialPrice = 5.0, type = PU)
         val items = listOf(Item(product, 2, false, true))
         given(shoppingCart.getItems()).willReturn(items)
-        given(shoppingCart.observeItems(ALL)).willReturn(Observable.just(items))
+        given(shoppingCart.observeToolbar()).willReturn(Observable.just(items.size))
         given(shoppingCart.totalPriceItm).willReturn(10.0)
 
         //when

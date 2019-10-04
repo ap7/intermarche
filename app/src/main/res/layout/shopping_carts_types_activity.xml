@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:bind="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:bind="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <data>
 
@@ -62,9 +62,9 @@
 
                     <!-- NO E-COMMERCE VIEW -->
                     <include layout="@layout/binded_shopping_cart_no_ecommerce"
-                             android:layout_width="match_parent"
-                             android:layout_height="wrap_content"
-                             bind:isVisible="@{model.isNotECommerce}"/>
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        bind:isVisible="@{model.isNotECommerce}"/>
 
 
                     <TextView
@@ -109,15 +109,17 @@
                                 android:layout_width="@dimen/value_16dp"
                                 android:layout_height="@dimen/value_16dp"
                                 android:layout_marginTop="@dimen/value_20"
+                                visible="@{model.discountInterMarche!=null}"
                                 android:contentDescription="@string/shopping_cart_number_product"
                                 app:layout_constraintStart_toStartOf="@+id/txt_type_panier"
                                 app:layout_constraintTop_toBottomOf="@+id/txt_type_panier"
-                                app:srcCompat="@drawable/ic_nbr_products"/>
+                                app:srcCompat="@drawable/ic_wallet"/>
 
                             <TextView
-                                android:id="@+id/txt_number_products"
+                                android:id="@+id/valorization_itm"
                                 style="@style/labelNumberProducts"
-                                android:text="@{model.numberProductIntermarche}"
+                                visible="@{model.discountInterMarche!=null}"
+                                android:text="@{model.discountInterMarche}"
                                 app:layout_constraintBottom_toBottomOf="@+id/iconNumbersProductItm"
                                 app:layout_constraintStart_toEndOf="@+id/iconNumbersProductItm"
                                 app:layout_constraintTop_toTopOf="@+id/iconNumbersProductItm"/>
@@ -157,8 +159,8 @@
 
                                 <TextView
                                     android:id="@+id/txt_valorisation_value"
-                                    style="@style/labelShoppingCartValorisation"
-                                    android:text="@{model.discountInterMarche}"
+                                    style="@style/labelShoppingCartNumberProduct"
+                                    android:text="@{model.numberProductIntermarche}"
                                     tools:text="280,99€ d’économies"/>
 
 
@@ -202,23 +204,24 @@
                                 app:layout_constraintTop_toTopOf="parent"/>
 
                             <ImageView
-                                android:id="@+id/iconNumbersProduct_Mkp"
+                                android:id="@+id/iconDiscount_Mkp"
                                 android:layout_width="@dimen/value_16dp"
                                 android:layout_height="@dimen/value_16dp"
                                 android:layout_marginTop="@dimen/value_20"
                                 android:contentDescription="@string/shopping_cart_number_product"
-
+                                visible="@{model.discountMkp!=null}"
                                 app:layout_constraintStart_toStartOf="@id/title_market_place"
                                 app:layout_constraintTop_toBottomOf="@id/title_market_place"
-                                app:srcCompat="@drawable/ic_nbr_products"/>
+                                app:srcCompat="@drawable/ic_wallet"/>
 
                             <TextView
-                                android:id="@+id/txt_number_products_mkp"
+                                android:id="@+id/valorization_mkp"
                                 style="@style/labelNumberProducts"
-                                android:text="@{model.numberProductMarketPlace}"
-                                app:layout_constraintBottom_toBottomOf="@id/iconNumbersProduct_Mkp"
-                                app:layout_constraintStart_toEndOf="@id/iconNumbersProduct_Mkp"
-                                app:layout_constraintTop_toTopOf="@id/iconNumbersProduct_Mkp"/>
+                                visible="@{model.discountMkp!=null}"
+                                android:text="@{model.discountMkp}"
+                                app:layout_constraintBottom_toBottomOf="@id/iconDiscount_Mkp"
+                                app:layout_constraintStart_toEndOf="@id/iconDiscount_Mkp"
+                                app:layout_constraintTop_toTopOf="@id/iconDiscount_Mkp"/>
 
                             <ImageView
                                 android:id="@+id/iconAccessMode_mkp"
@@ -228,7 +231,7 @@
                                 android:contentDescription="@string/store_detail_access_mode_title"
                                 android:visibility="gone"
                                 app:layout_constraintStart_toStartOf="@+id/title_market_place"
-                                app:layout_constraintTop_toBottomOf="@+id/txt_number_products_mkp"/>
+                                app:layout_constraintTop_toBottomOf="@+id/valorization_mkp"/>
 
                             <TextView
                                 android:id="@+id/txt_access_mode_mkp"
@@ -254,9 +257,8 @@
                                 app:layout_constraintTop_toBottomOf="@+id/txt_access_mode_mkp">
 
                                 <TextView
-                                    android:id="@+id/txt_valorisation_value_mkp"
-                                    style="@style/labelShoppingCartValorisation"
-                                    android:text="@{model.discountMkp}"
+                                    style="@style/labelShoppingCartNumberProduct"
+                                    android:text="@{model.numberProductMarketPlace}"
                                     tools:text="280,99€ d’économies"/>
 
 
@@ -280,14 +282,14 @@
         </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
         <FrameLayout visible="@{model.firstStart}"
-                     whenNotVisible='@{"gone"}'
-                     android:layout_width="0dp"
-                     android:layout_height="0dp"
-                     android:background="@color/white"
-                     app:layout_constraintBottom_toBottomOf="parent"
-                     app:layout_constraintEnd_toEndOf="parent"
-                     app:layout_constraintStart_toStartOf="parent"
-                     app:layout_constraintTop_toBottomOf="@id/toolbar">
+            whenNotVisible='@{"gone"}'
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:background="@color/white"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/toolbar">
 
             <com.airbnb.lottie.LottieAnimationView
                 android:id="@+id/splash_image"

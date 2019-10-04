@@ -116,7 +116,7 @@
                                 app:srcCompat="@drawable/ic_wallet"/>
 
                             <TextView
-                                android:id="@+id/valorition_itm"
+                                android:id="@+id/valorization_itm"
                                 style="@style/labelNumberProducts"
                                 visible="@{model.discountInterMarche!=null}"
                                 android:text="@{model.discountInterMarche}"
@@ -215,7 +215,7 @@
                                 app:srcCompat="@drawable/ic_wallet"/>
 
                             <TextView
-                                android:id="@+id/valorisation_mkp"
+                                android:id="@+id/valorization_mkp"
                                 style="@style/labelNumberProducts"
                                 visible="@{model.discountMkp!=null}"
                                 android:text="@{model.discountMkp}"
@@ -231,7 +231,7 @@
                                 android:contentDescription="@string/store_detail_access_mode_title"
                                 android:visibility="gone"
                                 app:layout_constraintStart_toStartOf="@+id/title_market_place"
-                                app:layout_constraintTop_toBottomOf="@+id/valorisation_mkp"/>
+                                app:layout_constraintTop_toBottomOf="@+id/valorization_mkp"/>
 
                             <TextView
                                 android:id="@+id/txt_access_mode_mkp"

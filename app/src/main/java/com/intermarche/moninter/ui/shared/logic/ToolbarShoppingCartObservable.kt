@@ -23,10 +23,10 @@ fun observeShoppingCartForToolbar(storesManager: UserStoresManager,
                 .observeStoreStatus()
                 .flatMap { storeStatus ->
                     if ((storeStatus as? StorePresent)?.store?.eCommerceIsAvailable() == true) {
-                        shoppingCart.observeItems(ALL)
-                                .map { items ->
-                                    if (items.isEmpty()) EmptyCart
-                                    else FilledCart(PriceFormatter.format(locale, currency, shoppingCart.totalPriceItm+shoppingCart.totalPriceMkp), items.filter { it.product.isAvailable }.size)
+                        shoppingCart.observeToolbar()
+                                .map { total ->
+                                    if (total == 0) EmptyCart
+                                    else FilledCart(PriceFormatter.format(locale, currency, shoppingCart.totalPriceItm + shoppingCart.totalPriceMkp), total)
                                 }
                     } else {
                         Observable.just(UnavailableCart)

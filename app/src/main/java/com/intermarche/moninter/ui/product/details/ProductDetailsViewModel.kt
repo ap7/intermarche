@@ -375,7 +375,6 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         benefitCondition.set(getBenefitConditions())
         updateMarketPlaceDelivery(product.marketPlace?.delivery)
         compositeDisposable += shoppingCart.observeItems(if (isMarketPlace) MKP else ITM)
-                .subscribeOn(ItmSchedulers.computation())
                 .subscribe({ cart ->
                                val myProductInCart = cart.firstOrNull {
                                    return@firstOrNull if (isMarketPlace) {

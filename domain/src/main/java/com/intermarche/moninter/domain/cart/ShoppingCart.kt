@@ -147,7 +147,6 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                 shoppingCartRepository.getTotalItems()
             }
             .startWith(shoppingCartRepository.getTotalItems())
-            .distinctUntilChanged()
 
     fun addProductIntoCart(product: Product, units: Int, withSync: Boolean, action: (() -> Unit)? = null, offerId: String?) {
         if (withSync) {

@@ -67,8 +67,8 @@ class UrlEnvConfig private constructor(
                                loyaltyBasePath = "/cartefidelite/ReferentielMetaService/card/env/postprod/v1/",
                                catalinaUrl = "https://itm-preprod.intermarche.uat.couponnetwork.fr",
                                catalinaKey = "1320686422602744",
-                               mkpStep1Cart = "",
-                               mkpOrders = "",
+                               mkpStep1Cart = "https://ppr-mkt.mousquetaires.com/op/order/delivery?connect=true",
+                               mkpOrders = "https://ppr-mkt.mousquetaires.com/op/orders?connect=true",
                                favouriteListsUrl = "/consommateur/v1/consommateurs/")
 
         val PROD = wsConfig(baseUrl = "https://api-red.mousquetaires.com",

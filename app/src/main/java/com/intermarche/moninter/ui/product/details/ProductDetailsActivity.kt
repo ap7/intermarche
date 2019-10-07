@@ -7,6 +7,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
 import android.view.View.VISIBLE
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.LinearLayoutCompat.SHOW_DIVIDER_NONE
 import androidx.appcompat.widget.Toolbar
 import com.intermarche.moninter.R
@@ -15,8 +16,13 @@ import com.intermarche.moninter.databinding.ProductDetailsActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.tools.databinding.bind
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isProductDetailsV3Enabled
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.account.management.SignOutViewModel
+import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
+import com.intermarche.moninter.ui.home.v2.HomeActivity
+import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PRODUCT_FAMILY
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PROMOTION
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SEARCH
@@ -32,17 +38,10 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.into
-import timber.log.Timber
-import javax.inject.Inject
-import androidx.appcompat.app.AlertDialog
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isProductDetailsV3Enabled
-import com.intermarche.moninter.ui.account.management.AccountActivity
-import com.intermarche.moninter.ui.account.management.SignOutViewModel
-import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
-import com.intermarche.moninter.ui.home.v2.HomeActivity
-import com.intermarche.moninter.ui.openCustomTab
 import kotlinx.android.synthetic.main.product_details_activity.*
 import kotlinx.android.synthetic.main.state_marketplace_dialog.view.*
+import timber.log.Timber
+import javax.inject.Inject
 
 
 class ProductDetailsActivity : BaseActivity(
@@ -140,7 +139,7 @@ class ProductDetailsActivity : BaseActivity(
                                             })
             }
             FROM_PROMOTION -> tagManager.sendProductDetailsFromProductsListInPromotion()
-         }
+        }
 
         toolbar?.setNavigationOnClickListener {
             handleBack()
@@ -226,7 +225,7 @@ class ProductDetailsActivity : BaseActivity(
     }
 
     override fun onDetailSellerClick(url: String?) {
-        if (url != null){
+        if (url != null) {
             openCustomTab(url)
         }
     }
@@ -247,4 +246,4 @@ enum class OpenedFrom {
     FROM_SHOP,
     FROM_PROMOTION,
     FROM_FAVOURITE,
- }
+}

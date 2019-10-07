@@ -7,8 +7,8 @@ import com.intermarche.moninter.data.network.checkout.CheckoutApi
 import com.intermarche.moninter.data.network.checkout.toJson
 import com.intermarche.moninter.data.network.checkout.toOrderPaymentRedirection
 import com.intermarche.moninter.data.network.checkout.toOrderRecap
-import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
 import com.intermarche.moninter.domain.cart.CartSnapshot
+import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
@@ -35,7 +35,7 @@ class PlaceOrderService(private val shoppingCartRepository: ShoppingCartReposito
                         }
                     }
                     .flatMap { orderRecap ->
-                        cartSyncer.clearData()
+                        cartSyncer.clearData(ITM)
                                 .toSingleDefault(orderRecap)
                     }
 
@@ -50,7 +50,7 @@ class PlaceOrderService(private val shoppingCartRepository: ShoppingCartReposito
                         }
                     }
 
-    fun orderWasPaid(): Completable = cartSyncer.clearData()
+    fun orderWasPaid(): Completable = cartSyncer.clearData(ITM)
 
 }
 

@@ -8,7 +8,7 @@ import com.intermarche.moninter.core.decoratePriceBeforeDiscount
 import com.intermarche.moninter.core.getQuantityLabel
 import com.intermarche.moninter.core.pictosToQuickView
 import com.intermarche.moninter.core.toPricePerUnitLabel
-import com.intermarche.moninter.domain.cart.CART_TYPE.ALL
+import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Benefit
 import com.intermarche.moninter.domain.product.BenefitType
@@ -56,27 +56,33 @@ fun Benefit.toDescription(locale: Locale, resources: AndroidResources): String =
                 BenefitType.AMOUNT -> resources.getString(R.string.benefit_immediate_reduction_amount_description,
                                                           DateFormatter.format(it))
             }
-        }?:""
+        } ?: ""
 
-    is LoyaltyCardBenefit ->  expirationDate?.let {resources.getString(R.string.benefit_loyalty_card_description,
-                                                 PriceFormatter.format(locale, currency, amount),
-                                                 DateFormatter.format(it))}?:""
-    is BundleDiscount ->  expirationDate?.let {
+    is LoyaltyCardBenefit -> expirationDate?.let {
+        resources.getString(R.string.benefit_loyalty_card_description,
+                            PriceFormatter.format(locale, currency, amount),
+                            DateFormatter.format(it))
+    } ?: ""
+    is BundleDiscount -> expirationDate?.let {
         when (type) {
-        BundleDiscount.Type.PERCENTAGE -> resources.getString(R.string.benefit_bundle_discount_percentage_description,
-                                                              PriceFormatter.format(locale, currency, amount),
+            BundleDiscount.Type.PERCENTAGE -> resources.getString(R.string.benefit_bundle_discount_percentage_description,
+                                                                  PriceFormatter.format(locale, currency, amount),
+                                                                  bundleSize,
+                                                                  DateFormatter.format(it))
+            BundleDiscount.Type.AMOUNT -> resources.getString(R.string.benefit_bundle_discount_amount_description,
                                                               bundleSize,
                                                               DateFormatter.format(it))
-        BundleDiscount.Type.AMOUNT -> resources.getString(R.string.benefit_bundle_discount_amount_description,
-                                                          bundleSize,
-                                                          DateFormatter.format(it))
-        BundleDiscount.Type.UNIT -> resources.getString(R.string.benefit_bundle_discount_unit_description,
-                                                        PriceFormatter.format(locale, currency, amount),
-                                                        bundleSize,
-                                                        DateFormatter.format(it))}}?:""
+            BundleDiscount.Type.UNIT -> resources.getString(R.string.benefit_bundle_discount_unit_description,
+                                                            PriceFormatter.format(locale, currency, amount),
+                                                            bundleSize,
+                                                            DateFormatter.format(it))
+        }
+    } ?: ""
 
-    is ProspectusBenefit ->  expirationDate?.let {resources.getString(R.string.benefit_prospectus_description,
-                                                DateFormatter.format(it))}?:""
+    is ProspectusBenefit -> expirationDate?.let {
+        resources.getString(R.string.benefit_prospectus_description,
+                            DateFormatter.format(it))
+    } ?: ""
     else -> throw IllegalArgumentException("Unknown Benefit type $this")
 }
 
@@ -96,9 +102,10 @@ fun Product.toCellModel(item: ShoppingCart.Item? = null, locale: Locale, resourc
                                    productOrigin = productOrigin,
                                    marketPlaceSeller = marketPlace?.seller?.name,
                                    offerId = marketPlace?.offerId,
-                                   marketPlaceDelivery =getDeliveryLabel(resources))
+                                   marketPlaceDelivery = getDeliveryLabel(resources))
 }
-fun Delivery.getLabel (resources: AndroidResources):String?{
+
+fun Delivery.getLabel(resources: AndroidResources): String? {
     return shippingPrice?.let {
         return if (it == 0.0) {
             resources.getString(if (this.shippingMode == STORE_MKP_CODE_PDV_DELIVERY_MODE) R.string.market_place_free_delivery_store else R.string.market_place_free_delivery_house)
@@ -107,8 +114,10 @@ fun Delivery.getLabel (resources: AndroidResources):String?{
         }
     }
 }
-fun Product.getDeliveryLabel(resources: AndroidResources,offerId:String?=marketPlace?.offerId): String? {
-    return marketPlace?.offers?.firstOrNull { it.offerId==offerId}?.delivery?.getLabel(resources)?:marketPlace?.delivery?.getLabel(resources)
+
+fun Product.getDeliveryLabel(resources: AndroidResources, offerId: String? = marketPlace?.offerId): String? {
+    return marketPlace?.offers?.firstOrNull { it.offerId == offerId }?.delivery?.getLabel(resources)
+            ?: marketPlace?.delivery?.getLabel(resources)
 }
 
 fun Product.chooseImportantPictoAsViewModel(): ImportantPictoViewModel? {

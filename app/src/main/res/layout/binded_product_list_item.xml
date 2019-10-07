@@ -305,7 +305,6 @@
             tools:text="36,00 €/Kg"/>
 
 
-
         <RelativeLayout
             android:id="@+id/quantityContainer"
             android:layout_width="wrap_content"
@@ -328,8 +327,8 @@
                 android:onClick="@{model::onShoppingCartClick}"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintBottom_toBottomOf="parent"
-            app:srcCompat="@drawable/ic_cart_add"
-            tools:visibility="gone"/>
+                app:srcCompat="@drawable/ic_cart_add"
+                tools:visibility="gone"/>
 
             <!-- Shopping Cart Button / Quantity -->
             <Button

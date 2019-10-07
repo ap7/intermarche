@@ -461,6 +461,11 @@
     <string name="order_recap_number">N°%s</string>
     <string name="order_recap_footer">*La préparation des produits frais à la coupe ainsi que les substitutions (si vous les avez acceptées) peuvent faire varier le montant final de votre commande ainsi que le montant déduit de vos avantages fidélité.\n\nUn email récapitulatif avec le montant réellement débité vous sera envoyé dès la fin de la préparations par nos équipes.</string>
     <string name="order_recap_total_commande">Total commande* : %s</string>
+    <string name="order_recap_remaining_cart_validation_title">Terminez vos courses en validant votre deuxième panier.</string>
+    <string name="order_recap_see_remaining_cart">Voir mon panier</string>
+    <string name="order_recap_remaining_cart_details">%s produits - <b>%s€</b></string>
+    <!-- Order Recap content description -->
+    <string name="cart_image_content_description">image de panier</string>
 
     <!-- Order Status-->
     <string name="order_status_pending_validation">En attente de validation</string>
@@ -1404,23 +1409,13 @@
     <string name="scan_sub_title">Scannez le code-barre d’un produit</string>
 
     <!--marketPlace-->
-    <string name="solde_by"><![CDATA[
-       <font color="#1A171B">Vendu par </font><font color="#EF1033">%s</font>
-    ]]></string>
+    <string name="solde_by"><![CDATA[<font color="#1A171B">Vendu par </font><font color="#EF1033">%s</font>]]></string>
     <string name="market_place_free_delivery_store">Livraison gratuite en magasin</string>
     <string name="market_place_free_delivery_house">Livraison gratuite à domicile</string>
-    <string name="market_place_free_mode"><![CDATA[
-    <font face="Open Sans Bold">Gratuit</font>
-    ]]></string>
-    <string name="market_place_from_price_mode"><![CDATA[
-<font face="Open Sans">À partir de<br/><b>%s</b></font>
-    ]]></string>
+    <string name="market_place_free_mode"><![CDATA[<font face="Open Sans Bold">Gratuit</font>]]></string>
+    <string name="market_place_from_price_mode"><![CDATA[<font face="Open Sans">À partir de<br/><b>%s</b></font>]]></string>
     <string name="market_place_delivery">Livraison à partir %s</string>
-    <string name="marketplace_state">
-        <![CDATA[
-Etat du produit : <b>%s</b>
-        ]]>
-    </string>
+    <string name="marketplace_state"><![CDATA[Etat du produit : <b>%s</b>]]></string>
     <string name="marketplace_state_guide">
        <![CDATA[
  <font face="Open Sans"><big><b>NEUF</b></big><br/><br/>

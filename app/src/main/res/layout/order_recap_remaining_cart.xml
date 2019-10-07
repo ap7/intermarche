@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              xmlns:app="http://schemas.android.com/apk/res-auto"
+              xmlns:tools="http://schemas.android.com/tools"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:background="@color/white"
+              android:orientation="vertical">
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/grey_border"/>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/value_16dp">
+
+        <ImageView
+            android:id="@+id/remaining_cart_image"
+            android:layout_width="@dimen/value_16dp"
+            android:layout_height="@dimen/value_16dp"
+            android:layout_marginTop="@dimen/value_4dp"
+            android:contentDescription="@string/cart_image_content_description"
+            android:src="@drawable/ic_mini_panier"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"/>
+
+        <TextView
+            android:id="@+id/remaining_cart_title"
+            style="@style/AppTheme.TextAppearance.IntermarcheBoldTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/value_16dp"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:text="@string/order_recap_remaining_cart_validation_title"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/remaining_cart_image"
+            app:layout_constraintTop_toTopOf="parent"/>
+
+        <TextView
+            android:id="@+id/remaining_cart_total"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/value_8dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@+id/remaining_cart_title"
+            app:layout_constraintTop_toBottomOf="@+id/remaining_cart_title"
+            tools:text="2 produits - 1 249,45€"/>
+
+        <TextView
+            android:id="@+id/remaining_cart_go_to_cart"
+            style="@style/AppTheme.TextAppearance.Link"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/value_8dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:text="@string/order_recap_see_remaining_cart"
+            app:layout_constraintStart_toStartOf="@+id/remaining_cart_title"
+            app:layout_constraintTop_toBottomOf="@+id/remaining_cart_total"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/grey_border"/>
+
+</LinearLayout>

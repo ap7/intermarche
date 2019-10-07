@@ -35,56 +35,65 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:background="@color/off_white"
                 android:fillViewport="true"
                 android:focusableInTouchMode="true">
 
-                <ImageView
-                    android:id="@+id/order_recap_picto"
-                    android:layout_width="@dimen/value_80dp"
-                    android:layout_height="@dimen/value_80dp"
-                    android:layout_marginBottom="@dimen/value_16dp"
-                    android:layout_marginStart="@dimen/value_32dp"
-                    android:layout_marginTop="@dimen/value_16dp"
-                    android:src="@drawable/ic_recap_order"
-                    app:layout_constraintBottom_toTopOf="@+id/first_separtor"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"/>
-
-                <TextView
-                    android:id="@+id/order_recap_title_bold"
-                    android:layout_width="0dp"
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/order_recap_title_section"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="@dimen/value_16dp"
-                    android:layout_marginStart="@dimen/value_32dp"
-                    android:layout_marginTop="@dimen/value_16dp"
-                    android:fontFamily="@font/opensans_bold"
-                    android:text="@string/order_recap_title_validation_bold"
-                    android:textSize="13sp"
+                    android:background="@color/off_white"
+                    android:paddingBottom="@dimen/value_16dp"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toEndOf="@id/order_recap_picto"
-                    app:layout_constraintTop_toTopOf="parent"/>
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
 
-                <TextView
-                    android:id="@+id/order_recap_title_regular"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/opensans_regular"
-                    android:text="@string/order_recap_title_validation_regular"
-                    android:textSize="13sp"
-                    app:layout_constraintBottom_toTopOf="@id/first_separtor"
-                    app:layout_constraintEnd_toEndOf="@+id/order_recap_title_bold"
-                    app:layout_constraintStart_toStartOf="@id/order_recap_title_bold"
-                    app:layout_constraintTop_toBottomOf="@id/order_recap_title_bold"/>
+                    <ImageView
+                        android:id="@+id/order_recap_picto"
+                        android:layout_width="@dimen/value_80dp"
+                        android:layout_height="@dimen/value_80dp"
+                        android:layout_marginBottom="@dimen/value_16dp"
+                        android:layout_marginStart="@dimen/value_32dp"
+                        android:layout_marginTop="@dimen/value_16dp"
+                        android:src="@drawable/ic_recap_order"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"/>
+
+                    <TextView
+                        android:id="@+id/order_recap_title_bold"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/value_16dp"
+                        android:layout_marginStart="@dimen/value_32dp"
+                        android:layout_marginTop="@dimen/value_16dp"
+                        android:fontFamily="@font/opensans_bold"
+                        android:text="@string/order_recap_title_validation_bold"
+                        android:textSize="13sp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/order_recap_picto"
+                        app:layout_constraintTop_toTopOf="parent"/>
+
+                    <TextView
+                        android:id="@+id/order_recap_title_regular"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/opensans_regular"
+                        android:text="@string/order_recap_title_validation_regular"
+                        android:textSize="13sp"
+                        app:layout_constraintEnd_toEndOf="@+id/order_recap_title_bold"
+                        app:layout_constraintStart_toStartOf="@id/order_recap_title_bold"
+                        app:layout_constraintTop_toBottomOf="@id/order_recap_title_bold"/>
+                </androidx.constraintlayout.widget.ConstraintLayout>
 
                 <View
                     android:id="@+id/first_separtor"
                     android:layout_width="0dp"
                     android:layout_height="1dp"
-                    android:layout_marginTop="@dimen/value_16dp"
                     android:background="@color/grey_border"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/order_recap_title_regular"/>
+                    app:layout_constraintTop_toBottomOf="@id/order_recap_title_section"/>
 
                 <LinearLayout
                     android:id="@+id/shop_animations_layout"
@@ -100,7 +109,7 @@
                     android:id="@+id/info_order_background"
                     android:layout_width="0dp"
                     android:layout_height="0dp"
-                    android:background="@color/off_white"
+                    android:background="@color/white"
                     app:layout_constraintBottom_toTopOf="@id/second_separator"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
@@ -243,6 +252,17 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/order_recap_add_reminder_button"/>
 
+                <FrameLayout
+                    android:id="@+id/show_more"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:background="@color/white"
+                    android:foreground="?android:attr/selectableItemBackground"
+                    app:layout_constraintBottom_toBottomOf="@id/order_recap_price_list"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/order_total"/>
+
                 <TextView
                     android:id="@+id/order_total"
                     style="@style/AppTheme.TextAppearance.Title.H4"
@@ -299,18 +319,8 @@
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="@id/order_total"
                     app:layout_constraintTop_toBottomOf="@id/see_more_order_total"
-                    bind:paymentDetails="@{paymentDetails}"/>
-
-                <FrameLayout
-                    android:id="@+id/show_more"
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
-                    android:elevation="@dimen/value_2dp"
-                    android:foreground="?android:attr/selectableItemBackground"
-                    app:layout_constraintBottom_toBottomOf="@id/see_more_order_total"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="@id/second_separator"/>
+                    bind:paymentDetails="@{paymentDetails}"
+                    tools:visibility="visible"/>
 
 
                 <View
@@ -326,7 +336,7 @@
                     android:id="@+id/benefit_container"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:background="@color/off_white"
+                    android:background="@color/white"
                     android:orientation="vertical"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
@@ -393,10 +403,25 @@
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/value_1dp"
                         android:background="@color/grey_border"/>
+
                 </LinearLayout>
+
+                <include
+                    android:id="@+id/order_recap_remaining_cart"
+                    layout="@layout/order_recap_remaining_cart"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/value_16dp"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/benefit_container"
+                    tools:visibility="visible"
+                    />
 
                 <TextView android:layout_width="0dp"
                           android:layout_height="wrap_content"
+                          android:background="@color/off_white"
                           android:fontFamily="@font/opensans_regular"
                           android:paddingBottom="@dimen/value_8dp"
                           android:paddingEnd="@dimen/value_16dp"
@@ -408,7 +433,7 @@
                           app:layout_constraintBottom_toBottomOf="parent"
                           app:layout_constraintEnd_toEndOf="parent"
                           app:layout_constraintStart_toStartOf="parent"
-                          app:layout_constraintTop_toBottomOf="@id/benefit_container"/>
+                          app:layout_constraintTop_toBottomOf="@id/order_recap_remaining_cart"/>
 
 
             </androidx.constraintlayout.widget.ConstraintLayout>

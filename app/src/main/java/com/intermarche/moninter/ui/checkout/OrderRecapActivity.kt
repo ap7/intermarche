@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.view.View
 import android.widget.Button
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.transition.TransitionManager
 import com.intermarche.moninter.R
@@ -14,12 +15,16 @@ import com.intermarche.moninter.core.fullStoreName
 import com.intermarche.moninter.databinding.OrderRecapActivityBinding
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.bind
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MARKET_PLACE
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
+import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.addEventToCalendar
+import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
@@ -29,6 +34,7 @@ import com.intermarche.moninter.utils.show
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import kotlinx.android.synthetic.main.order_recap_activity.*
+import kotlinx.android.synthetic.main.order_recap_remaining_cart.*
 import kotlinx.android.synthetic.main.payment_recap_infos_details.*
 import timber.log.Timber
 import java.util.Currency
@@ -53,6 +59,8 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity, f
     private val storeAddressView by bindView<TextView>(R.id.order_recap_store_address)
     private val paymentMethodView by bindView<TextView>(R.id.order_recap_payment)
     private val addReminderButton by bindView<Button>(R.id.order_recap_add_reminder_button)
+    private val remainingOrderSection by bindView<LinearLayout>(R.id.order_recap_remaining_cart)
+    private val goToCartView by bindView<TextView>(R.id.remaining_cart_go_to_cart)
 
     val disposable = CompositeDisposable()
 
@@ -137,6 +145,42 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity, f
             }
         }
         setupBenefitsCart()
+        if (LocalFeatureFlipping.isFeatureActivated(MARKET_PLACE)) {
+            manageRemainingOrderProducts()
+        }
+    }
+
+    private fun manageRemainingOrderProducts() {
+        disposable += viewModel.observeMkpItems()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({ listOfItems ->
+                               if (listOfItems.isNotEmpty()) {
+                                   remainingOrderSection.show()
+                                   val numberOfProducts = listOfItems.size
+                                   val total = listOfItems.sumByDouble { item ->
+                                       item.price
+                                   }
+                                   remaining_cart_total.text = this.getString(R.string.order_recap_remaining_cart_details, numberOfProducts.toString(), total.toString()).toHtmlSpanned()
+                               } else {
+                                   remainingOrderSection.apply {
+                                       go()
+                                   }
+                               }
+                               goToCartView.setOnClickListener {
+                                   goToShoppingCart()
+                               }
+                           }, {
+                               Timber.e(it)
+                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${OrderRecapActivity::class.java.simpleName} manageRemainingOrderProducts")
+                           })
+    }
+
+    private fun goToShoppingCart() {
+        goTo(ShoppingCartActivity.createIntent(this).apply {
+            addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+        }
+        )
     }
 
     private fun setupBenefitsCart() {

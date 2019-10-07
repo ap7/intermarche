@@ -6,6 +6,8 @@ import android.content.Intent
 import android.net.Uri
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.cart.CartType.MKP
+import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
@@ -48,7 +50,8 @@ class UriToIntentMapper(private val activity: Activity,
                         private val shopRepository: ShopRepository,
                         private val prospectusRepository: ProspectusRepository,
                         private val userSession: UserSession,
-                        private val getProductDetailsInteractor: GetProductDetailsInteractor) {
+                        private val getProductDetailsInteractor: GetProductDetailsInteractor,
+                        private val syncer: ShoppingCartSyncer) {
 
     companion object {
         private const val HTTP_SCHEME = "http"
@@ -107,9 +110,23 @@ class UriToIntentMapper(private val activity: Activity,
                 uri.encodedPath.matches(SHOPS_PATH_PATTERN.toRegex()) -> shopIntent(uri, emitter)
                 uri.encodedPath.matches(PROSPECTUS_PATH_PATTERN.toRegex()) -> prospectusIntent(uri, emitter)
                 uri.encodedPath.matches(ACCOUNT_VALIDATION_PATH.toRegex()) -> emitter.onSuccess(EmailActivationActivity.createIntentWithUri(activity, uri))
+                uri.encodedPath.matches(MKP_RECAP_PATH.toRegex()) -> manageRemainingItmCart(emitter)
                 else -> emitter.onSuccess(splashScreenIntent)
             }
         }
+    }
+
+    @SuppressLint("CheckResult")
+    private fun manageRemainingItmCart(emitter: SingleEmitter<Intent>) {
+        syncer.clearData(MKP)
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .doFinally {
+                    emitter.onSuccess(ShoppingCartActivity.createIntent(activity))
+                }
+                .subscribe({}, {
+                    Timber.e(it)
+                })
     }
 
     private fun shopIntent(uri: Uri, emitter: SingleEmitter<Intent>) {

@@ -1,9 +1,7 @@
 package com.intermarche.moninter.ui.shared.logic
 
 import com.intermarche.moninter.core.currency
-import com.intermarche.moninter.domain.cart.CART_TYPE.ALL
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager

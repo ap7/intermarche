@@ -19,9 +19,9 @@ import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.data.network.CheckoutConflictFoundException
 import com.intermarche.moninter.domain.NeedReLoggingException
 import com.intermarche.moninter.domain.account.isMinimal
-import com.intermarche.moninter.domain.cart.CART_TYPE
-import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
-import com.intermarche.moninter.domain.cart.CART_TYPE.MKP
+import com.intermarche.moninter.domain.cart.CartType
+import com.intermarche.moninter.domain.cart.CartType.ITM
+import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
@@ -94,7 +94,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         private const val CART_TYPE_EXTRA_KEY = "cart_type"
         private const val CAME_FROM_DOUBLE_CART = "come_from_double_cart"
         fun createIntent(source: Context) = if (isDoublePanierActivated()) source.intentFor<TwoShoppingCartActivity>() else source.intentFor<ShoppingCartActivity>()
-        fun createIntent(source: Context, doubleCart: Boolean, cartType: CART_TYPE) =
+        fun createIntent(source: Context, doubleCart: Boolean, cartType: CartType) =
                 source.intentFor<ShoppingCartActivity>().apply {
                     putExtra(CAME_FROM_DOUBLE_CART, doubleCart)
                     putExtra(CART_TYPE_EXTRA_KEY, cartType)
@@ -127,7 +127,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                                             ::onCommentClicked,
                                             deleteUnavailableItems = ::onDeleteUnavailableItems,
                                             onProductClicked = {
-                                                goTo(ProductDetailsActivity.createIntent(this,product = it,from = null))
+                                                goTo(ProductDetailsActivity.createIntent(this, product = it, from = null))
                                             },
                                             typeCart = cartType),
                              EmptyCartView(rootView) { goTo(FavouriteProductsActivity.createIntent(this)) },
@@ -162,19 +162,19 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
             cameFromDoubleCart = it
         }
         intent?.getSerializableExtra(CART_TYPE_EXTRA_KEY)?.let {
-            if (it is CART_TYPE) {
+            if (it is CartType) {
                 cartType = it
             }
         }
         if (!cameFromDoubleCart) {
             toolbar?.setNavigationIcon(R.drawable.ic_close)
         }
-        when(cartType){
-            ITM->setTitle(R.string.shopping_cart_intermarche_title)
-            MKP->setTitle(R.string.shopping_cart_partenair_title)
+        when (cartType) {
+            ITM -> setTitle(R.string.shopping_cart_intermarche_title)
+            MKP -> setTitle(R.string.shopping_cart_partenair_title)
             else -> return
         }
-        toolbar?.setNavigationOnClickListener { finish() }
+        toolbar?.setNavigationOnClickListener { handleBack() }
         androidResources = AndroidResources(this)
         swipeRefresh.setOnRefreshListener(::refreshData)
     }
@@ -361,7 +361,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 /*  Dialogs & SnackBars  */
 /* ********************* */
 
-    private fun showClearCartConfirmDialog(cartType: CART_TYPE) {
+    private fun showClearCartConfirmDialog(cartType: CartType) {
         tagManager.sendClickOnCTAClearCart()
         dialog = showAlertDialog {
             setIcon(R.drawable.img_delete)

@@ -4,8 +4,8 @@ import android.os.Parcelable
 import com.intermarche.moninter.data.cart.EmptyShoppingCartException
 import com.intermarche.moninter.domain.NeedReLoggingException
 import com.intermarche.moninter.domain.UserSession
-import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
-import com.intermarche.moninter.domain.cart.CART_TYPE.MKP
+import com.intermarche.moninter.domain.cart.CartType.ITM
+import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SynchronizedItems.DetailsPaniers
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
@@ -128,13 +128,13 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
         }
     }
 
-    private fun filterItems(includeNoStock: Boolean, cartType: CART_TYPE) = shoppingCartRepository
+    private fun filterItems(includeNoStock: Boolean, cartType: CartType) = shoppingCartRepository
             .getAll(cartType)
             .keepRelevant(includeNoStock)
 
-    fun getItems(cartType: CART_TYPE = ITM): Collection<Item> = filterItems(includeNoStock = true, cartType = cartType)
+    fun getItems(cartType: CartType = ITM): Collection<Item> = filterItems(includeNoStock = true, cartType = cartType)
 
-    fun observeItems(cartType: CART_TYPE): Observable<Collection<Item>> =
+    fun observeItems(cartType: CartType): Observable<Collection<Item>> =
             shoppingCartRepository
                     .changes
                     .map { getItems(cartType = cartType) }
@@ -376,6 +376,6 @@ val Collection<Item>.substitutables: List<Item>
 val Collection<Item>.isSubstituteAll: Boolean
     get() = substitutables.let { list -> if (list.isEmpty()) false else !list.any { !it.acceptsSubstitution } }
 
-enum class CART_TYPE {
+enum class CartType {
     MKP, ITM, ALL
 }

@@ -4,7 +4,8 @@
     <data>
 
         <variable name="isVisible" type="Boolean"/>
-        <variable name="model" type="com.intermarche.moninter.ui.cart.v2.EmptyStateCartViewModel" />
+
+        <variable name="model" type="com.intermarche.moninter.ui.cart.v2.EmptyStateCartViewModel"/>
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -17,51 +18,51 @@
         android:layout_height="match_parent">
 
         <ImageView android:id="@+id/empty_image"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/value_16dp"
-            android:layout_marginEnd="@dimen/shopping_cart_empty_margin_horizontal"
-            android:layout_marginStart="@dimen/shopping_cart_empty_margin_horizontal"
-            android:layout_marginTop="@dimen/value_16dp"
-            android:contentDescription="@null"
-            android:src="@drawable/img_cart"
-            app:layout_constraintBottom_toTopOf="@+id/empty_title"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.1"
-            app:layout_constraintVertical_chainStyle="packed"/>
+                   android:layout_width="match_parent"
+                   android:layout_height="wrap_content"
+                   android:layout_marginBottom="@dimen/value_16dp"
+                   android:layout_marginEnd="@dimen/shopping_cart_empty_margin_horizontal"
+                   android:layout_marginStart="@dimen/shopping_cart_empty_margin_horizontal"
+                   android:layout_marginTop="@dimen/value_16dp"
+                   android:contentDescription="@null"
+                   android:src="@drawable/img_cart"
+                   app:layout_constraintBottom_toTopOf="@+id/empty_title"
+                   app:layout_constraintTop_toTopOf="parent"
+                   app:layout_constraintVertical_bias="0.1"
+                   app:layout_constraintVertical_chainStyle="packed"/>
 
         <TextView android:id="@+id/empty_title"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/value_16dp"
-            android:layout_marginEnd="@dimen/shopping_cart_empty_margin_horizontal"
-            android:layout_marginStart="@dimen/shopping_cart_empty_margin_horizontal"
-            android:text="@string/shopping_cart_empty_title"
-            android:textAlignment="center"
-            android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
-            app:layout_constraintBottom_toTopOf="@+id/empty_message"
-            app:layout_constraintTop_toBottomOf="@+id/empty_image"/>
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:layout_marginBottom="@dimen/value_16dp"
+                  android:layout_marginEnd="@dimen/shopping_cart_empty_margin_horizontal"
+                  android:layout_marginStart="@dimen/shopping_cart_empty_margin_horizontal"
+                  android:text="@string/shopping_cart_empty_title"
+                  android:textAlignment="center"
+                  android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
+                  app:layout_constraintBottom_toTopOf="@+id/empty_message"
+                  app:layout_constraintTop_toBottomOf="@+id/empty_image"/>
 
         <TextView android:id="@+id/empty_message"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="@dimen/shopping_cart_empty_margin_horizontal"
-            android:layout_marginStart="@dimen/shopping_cart_empty_margin_horizontal"
-            android:layout_marginTop="@dimen/value_8dp"
-            android:text="@string/shopping_cart_empty_message"
-            android:textAlignment="center"
-            app:layout_constraintBottom_toTopOf="@+id/empty_action"
-            app:layout_constraintTop_toBottomOf="@+id/empty_title"/>
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:layout_marginEnd="@dimen/shopping_cart_empty_margin_horizontal"
+                  android:layout_marginStart="@dimen/shopping_cart_empty_margin_horizontal"
+                  android:layout_marginTop="@dimen/value_8dp"
+                  android:text="@string/shopping_cart_empty_message"
+                  android:textAlignment="center"
+                  app:layout_constraintBottom_toTopOf="@+id/empty_action"
+                  app:layout_constraintTop_toBottomOf="@+id/empty_title"/>
 
         <Button android:id="@+id/empty_action"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="@dimen/shopping_cart_empty_margin_horizontal"
-            android:layout_marginStart="@dimen/shopping_cart_empty_margin_horizontal"
-            android:layout_marginTop="@dimen/value_40dp"
-            android:onClick="@{()->model.onActionEmptyClicked()}"
-            android:text="@string/shopping_cart_empty_action_label"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/empty_message"/>
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/shopping_cart_empty_margin_horizontal"
+                android:layout_marginStart="@dimen/shopping_cart_empty_margin_horizontal"
+                android:layout_marginTop="@dimen/value_40dp"
+                android:onClick="@{()->model.onActionEmptyClicked()}"
+                android:text="@string/shopping_cart_empty_action_label"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/empty_message"/>
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

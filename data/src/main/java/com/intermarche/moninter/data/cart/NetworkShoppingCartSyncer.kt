@@ -27,6 +27,7 @@ import com.intermarche.moninter.domain.cart.CartEventType.QUANTITY
 import com.intermarche.moninter.domain.cart.CartEventType.QUANTITY_MKP
 import com.intermarche.moninter.domain.cart.CartEventType.SUBSTITUTION
 import com.intermarche.moninter.domain.cart.CartSnapshot
+import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.ElementsForSync
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.cart.SnapshotItem
@@ -90,8 +91,8 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
         needsUpdate.onNext(Unit)
     }
 
-    override fun clearData(): Completable {
-        return cartRepository.drop()
+    override fun clearData(cartType: CartType): Completable {
+        return cartRepository.drop(cartType)
     }
 
 

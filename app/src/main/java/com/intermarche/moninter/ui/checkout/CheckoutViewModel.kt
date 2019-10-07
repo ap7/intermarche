@@ -144,7 +144,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
     }
 
     fun loyaltyBenefitExpirationItemList(timeSlotStart: ZonedDateTime) = shoppingCart.getItems().filter {
-        it.product.benefits.any { benefit -> benefit is LoyaltyCardBenefit && benefit.expirationDate?.isBefore(timeSlotStart)?:false }
+        it.product.benefits.any { benefit -> benefit is LoyaltyCardBenefit && benefit.expirationDate?.isBefore(timeSlotStart) ?: false }
     }
 
     fun loyaltyBenefitAmountExpired(timeSlot: ZonedDateTime) =
@@ -351,9 +351,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
 
     fun observeMkpItems(): Observable<Collection<Item>> {
         val items = shoppingCart.getItems(cartType = MKP)
-        return Observable.create {
-            it.onNext(items)
-        }
+        return Observable.just(items)
     }
 
     fun orderWasPaid(): Completable = placeOrderService.orderWasPaid()

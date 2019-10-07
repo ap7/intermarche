@@ -98,7 +98,7 @@ class Data {
                     productId = 1,
                     label = "Saumon Labeyrie",
                     brand = "Labeyrie",
-                    price = 12.5,
+                    price = "12.5",
                     oldPrice = null,
                     universeId = 53,
                     universeName = "Saumon fumé",
@@ -116,7 +116,7 @@ class Data {
                     slug = "39-saumon-frais-bio-sous-emballage-plastique",
                     advantageDetails = ProspectusBenefitDetailsJson(
                             type = "PCT",
-                            amount = 30.0,
+                            amount = "30.0",
                             value = null,
                             bundleQuantity = null
                     )

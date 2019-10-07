@@ -35,6 +35,8 @@ open class SignOutViewModel(private val itmConnectProvider: ItmConnectProvider, 
                 .subscribe({
                                if (it && userSession.isSignedIn()) {
                                    signOut(showLogoutTabListener)
+                                   shoppingCart.shouldLoggoutBehaviorSubject.onNext(false)
+
                                }
                            }, {
                                Timber.e(it)

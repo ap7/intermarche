@@ -36,7 +36,7 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
 
         numberOf401 += 1
 
-        if (numberOf401 > 1) {
+        if (numberOf401 > 2) {
             throw  NeedReLoggingException()
         }
         // Manage 401, try a new call with a new token (because token may have been invalidated for other reasons)

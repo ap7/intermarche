@@ -14,8 +14,6 @@ import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.data.analytics.trackers.adjust.AdjustTagManager
 import com.intermarche.moninter.data.analytics.trackers.adjust.AdjustTagManagerConfig
 import com.intermarche.moninter.data.analytics.trackers.apptentive.ApptentiveTagManager
-import com.intermarche.moninter.data.analytics.trackers.atinternet.AtTagManager
-import com.intermarche.moninter.data.analytics.trackers.atinternet.AtTagSender
 import com.intermarche.moninter.data.analytics.trackers.batch.BatchTagManager
 import com.intermarche.moninter.data.analytics.trackers.batch.BatchTagSender
 import com.intermarche.moninter.data.analytics.trackers.contentsquare.ContentSquareTagManager
@@ -537,19 +535,9 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideAtTagSender(): AtTagSender {
-        return AtTagSender(BuildConfig.AT_SITE_ID, BuildConfig.AT_SECURED_LOG, BuildConfig.AT_LOG)
-    }
-
-    @Provides
-    @Singleton
     fun provideAdjustTagManager(): AdjustTagManager {
         return AdjustTagManager(AdjustTagManagerConfig(BuildConfig.ADJUST_ORDER_RECAP_EVENT, BuildConfig.ADJUST_REVENUE_EVENT, BuildConfig.ADJUST_SIGN_UP_EVENT, BuildConfig.ADJUST_SIGN_IN_EVENT, BuildConfig.ADJUST_ADD_TO_CART_EVENT))
     }
-
-    @Provides
-    @Singleton
-    fun provideATTagManager(atTagSender: AtTagSender, tagContext: TagContext) = AtTagManager(atTagSender, tagContext)
 
     @Provides
     @Singleton
@@ -582,11 +570,10 @@ class DataModule {
 
     @Singleton
     @Provides
-    fun provideTagManager(tagLooper: TagLooper, atTagManager: AtTagManager, batchTagManager: BatchTagManager, apptentiveTagManager: ApptentiveTagManager, dynatraceTagManager: DynatraceTagManager, adjustTagManager: AdjustTagManager, contentSquareTagManager: ContentSquareTagManager): TagManager {
+    fun provideTagManager(tagLooper: TagLooper, batchTagManager: BatchTagManager, apptentiveTagManager: ApptentiveTagManager, dynatraceTagManager: DynatraceTagManager, adjustTagManager: AdjustTagManager, contentSquareTagManager: ContentSquareTagManager): TagManager {
         return TagManager(
                 tagLooper = tagLooper,
                 batchTagManager = batchTagManager,
-                atTagManager = atTagManager,
                 dynatraceTagManager = dynatraceTagManager,
                 apptentiveTagManager = apptentiveTagManager,
                 adjustTagManager = adjustTagManager,

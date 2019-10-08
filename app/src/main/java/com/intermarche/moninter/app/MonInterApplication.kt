@@ -110,7 +110,7 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
         }
 
         fun init() {
-            if (isInitialized) {
+            if (!isInitialized) {
                 productCategoryRefreshStrategy.refreshProductCategories()
                 registerActivityLifecycleCallbacks(AppLifecycleTracker(tagManager))
                 registerActivityLifecycleCallbacks(BatchActivityLifecycleHelper())

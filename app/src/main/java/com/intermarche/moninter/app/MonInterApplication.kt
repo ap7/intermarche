@@ -24,6 +24,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.analytics.TagTasks
 import com.intermarche.moninter.tools.environmentswitch.DynatraceEnvConfig
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.userfeedback.ApptentiveService
 import com.intermarche.moninter.utils.unsafeLazy
 import com.jakewharton.threetenabp.AndroidThreeTen
@@ -35,7 +36,31 @@ import timber.log.Timber.DebugTree
 import java.lang.Exception
 import javax.inject.Inject
 
-class MonInterApplication : BuildTypeApplication() {
+class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
+    override fun onActivityPaused(activity: Activity?) {
+
+    }
+
+    override fun onActivityResumed(activity: Activity?) {
+    }
+
+    override fun onActivityStarted(activity: Activity?) {
+        Timber.e("onActivityStarted AppInit")
+        appInitializer.init()
+    }
+
+    override fun onActivityDestroyed(activity: Activity?) {
+    }
+
+    override fun onActivitySaveInstanceState(activity: Activity?, outState: Bundle?) {
+    }
+
+    override fun onActivityStopped(activity: Activity?) {
+    }
+
+    override fun onActivityCreated(activity: Activity?, savedInstanceState: Bundle?) {
+
+    }
 
     val injector by unsafeLazy { DaggerComponentInjector(this) }
 
@@ -52,9 +77,7 @@ class MonInterApplication : BuildTypeApplication() {
         AndroidThreeTen.init(this)
         ItmSchedulers.init(mainThread = AndroidSchedulers.mainThread())
         if (BuildConfig.DEBUG) Timber.plant(DebugTree())
-
-        appInitializer = AppInitializer()
-        appInitializer.init()
+        LocalFeatureFlipping.init(this)
         // for tests
         try {
             initGlide()
@@ -63,6 +86,8 @@ class MonInterApplication : BuildTypeApplication() {
         }catch (e:Exception){
             Timber.e(e.toString())
         }
+        appInitializer = AppInitializer()
+        registerActivityLifecycleCallbacks(this)
     }
 
 
@@ -78,20 +103,24 @@ class MonInterApplication : BuildTypeApplication() {
         @Inject lateinit var cartSyncer: ShoppingCartSyncer
         @Inject @JvmField var dynatraceEnvConfig: DynatraceEnvConfig? = null
         @Inject lateinit var apptentiveService: ApptentiveService
+        var isInitialized = false
 
         init {
             injector.appComponent().inject(this)
         }
 
         fun init() {
-            productCategoryRefreshStrategy.refreshProductCategories()
-            registerActivityLifecycleCallbacks(AppLifecycleTracker(tagManager))
-            registerActivityLifecycleCallbacks(BatchActivityLifecycleHelper())
-            initDynatrace()
-            initApptentive()
-            initAdjust()
-            tagTasks.init()
-            cartSyncer.initialize()
+            if (!isInitialized) {
+                productCategoryRefreshStrategy.refreshProductCategories()
+                registerActivityLifecycleCallbacks(AppLifecycleTracker(tagManager))
+                registerActivityLifecycleCallbacks(BatchActivityLifecycleHelper())
+                initDynatrace()
+                initApptentive()
+                initAdjust()
+                tagTasks.init()
+                cartSyncer.initialize()
+                isInitialized = true
+            }
         }
 
         @Suppress("ConstantConditionIf")

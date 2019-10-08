@@ -1,44 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.cardview.widget.CardView
+
+<RelativeLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="@dimen/value_2dp"
-    android:layout_marginTop="@dimen/value_2dp"
-    app:cardCornerRadius="@dimen/value_4dp"
-    app:cardElevation="@dimen/value_2dp">
+    android:layout_marginTop="@dimen/value_2dp">
 
-    <RelativeLayout
+    <!-- Image -->
+    <ImageView
+        android:id="@+id/universe_image"
         android:layout_width="match_parent"
+        android:layout_height="90dp"
+        android:layout_centerInParent="true"
+        android:contentDescription="@null"
+        android:scaleType="centerCrop"
+        tools:background="@color/intermarche_grey"/>
+
+    <!-- Text -->
+    <TextView
+        android:id="@+id/universe_name"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:foreground="@drawable/ripple_white"
-        tools:context=".ui.product.universes.view.ProductUniversesActivity">
+        android:layout_centerVertical="true"
+        android:layout_marginEnd="@dimen/value_16dp"
+        android:layout_marginStart="@dimen/value_16dp"
+        android:ellipsize="end"
+        android:maxLines="2"
+        android:textAppearance="@style/AppTheme.TextAppearance.Title.H3"
+        android:textColor="@color/intermarche_black"
+        tools:text="whatever"/>
 
-        <!-- Image -->
-        <ImageView
-            android:id="@+id/universe_image"
-            android:layout_width="match_parent"
-            android:layout_height="90dp"
-            android:layout_centerInParent="true"
-            android:contentDescription="@null"
-            android:scaleType="centerCrop"
-            tools:background="@color/intermarche_grey"/>
-
-        <!-- Text -->
-        <TextView
-            android:id="@+id/universe_name"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_centerVertical="true"
-            android:layout_marginEnd="@dimen/value_16dp"
-            android:layout_marginStart="@dimen/value_16dp"
-            android:ellipsize="end"
-            android:maxLines="2"
-            android:textAppearance="@style/AppTheme.TextAppearance.Title.H3"
-            android:textColor="@color/white"
-            tools:text="whatever"/>
-
-    </RelativeLayout>
-</androidx.cardview.widget.CardView>
+</RelativeLayout>

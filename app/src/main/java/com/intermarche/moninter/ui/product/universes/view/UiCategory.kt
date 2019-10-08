@@ -12,35 +12,35 @@ data class UiCategory(val category: ProductCategory) : MixedDelegate.Item {
 
 val ProductCategory.localImageResId: Int?
     get() = when (id) {
-        3516 -> R.drawable.bg_universe_bio
-        288 -> R.drawable.bg_universe_baby
-        2212 -> R.drawable.bg_universe_milk_products
-        2214 -> R.drawable.bg_universe_fruits_vegetables
-        2217 -> R.drawable.bg_universe_fresh_food
-        262 -> R.drawable.bg_universe_frozen
-        2213 -> R.drawable.bg_universe_savory_grocery
-        2874 -> R.drawable.bg_universe_sweet_groceries
-        159 -> R.drawable.bg_universe_drinks
-        486 -> R.drawable.bg_universe_animals
-        2875 -> R.drawable.bg_universe_beauty
-        2215 -> R.drawable.bg_universe_housekeeping
-        637 -> R.drawable.bg_universe_home
-        else -> null
+        3516 -> R.drawable.bg_rayon_tout_le_bio
+        288 -> R.drawable.bg_rayon_bebe
+        2212 -> R.drawable.bg_rayon_produits_laitiers
+        2214 -> R.drawable.bg_rayon_fruits_legumes
+        2217 -> R.drawable.bg_rayon_marchefrais
+        262 -> R.drawable.bg_rayon_surgeles
+        2213 -> R.drawable.bg_rayon_epicerie_sale
+        2874 -> R.drawable.bg_rayon_epicerie_sucree
+        159 -> R.drawable.bg_rayon_boissons
+        486 -> R.drawable.bg_rayon_animaux
+        2875 -> R.drawable.bg_rayon_beaute
+        2215 -> R.drawable.bg_rayon_entretien
+        637 -> R.drawable.bg_rayon_maison
+        else -> R.drawable.bg_empty
     }
 val ProductCategory.localSmallImageResId: Int?
     get() = when (id) {
-        3516 -> R.drawable.bg_universe_bio_small
-        288 -> R.drawable.bg_universe_baby_small
-        2212 -> R.drawable.bg_universe_milk_products_small
-        2214 -> R.drawable.bg_universe_fruits_vegetables_small
-        2217 -> R.drawable.bg_universe_fresh_food_small
-        262 -> R.drawable.bg_universe_frozen_small
-        2213 -> R.drawable.bg_universe_savory_grocery_small
-        2874 -> R.drawable.bg_universe_sweet_groceries_small
-        159 -> R.drawable.bg_universe_drinks_small
-        486 -> R.drawable.bg_universe_animals_small
-        2875 -> R.drawable.bg_universe_beauty_small
-        2215 -> R.drawable.bg_universe_housekeeping_small
-        637 -> R.drawable.bg_universe_home_small
+        3516 -> R.drawable.bg_rayon_tout_le_bio_small
+        288 -> R.drawable.bg_rayon_bebe_small
+        2212 -> R.drawable.bg_rayon_produits_laitiers_small
+        2214 -> R.drawable.bg_rayon_fruits_legumes_small
+        2217 -> R.drawable.bg_rayon_marchefrais_small
+        262 -> R.drawable.bg_rayon_surgeles_small
+        2213 -> R.drawable.bg_rayon_epicerie_sale_small
+        2874 -> R.drawable.bg_rayon_epicerie_sucree_small
+        159 -> R.drawable.bg_rayon_boissons_small
+        486 -> R.drawable.bg_rayon_animaux_small
+        2875 -> R.drawable.bg_rayon_beaute_small
+        2215 -> R.drawable.bg_rayon_entretien_small
+        637 -> R.drawable.bg_rayon_maison_small
         else -> null
     }

@@ -1,11 +1,12 @@
 package com.intermarche.moninter.ui.product.universes.view
 
-import androidx.recyclerview.widget.LinearLayoutManager
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.core.content.ContextCompat
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.product.universes.UiShop
@@ -94,6 +95,7 @@ class ProductUniversesViewManager(view: View,
         override fun bindItem(item: UiShop) {
             item.apply {
                 nameView.setText(labelResId)
+                nameView.setTextColor(ContextCompat.getColor(view.context, R.color.white))
                 val context = imageView.context
                 if (imageUrl != null && context != null) {
                     Glide.with(context).load(imageUrl).into(imageView)

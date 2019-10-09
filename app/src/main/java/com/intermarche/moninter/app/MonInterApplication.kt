@@ -77,8 +77,9 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
         AndroidThreeTen.init(this)
         ItmSchedulers.init(mainThread = AndroidSchedulers.mainThread())
         if (BuildConfig.DEBUG) Timber.plant(DebugTree())
-        LocalFeatureFlipping.init(this)
         // for tests
+        LocalFeatureFlipping.init(this)
+
         try {
             initGlide()
             Fresco.initialize(this)

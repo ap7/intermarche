@@ -192,13 +192,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
 
 
     private fun handleError(throwable: Throwable) {
-        if (throwable is NeedReLoggingException) {
-            signOutViewModel.signOut {
-                showLogoutTab()
-            }
-            Toast.makeText(this, throwable.toCommonErrorStringRes(), Toast.LENGTH_LONG).show()
-            leaveFlow(LEAVE_FLOW_RESULT_CODE)
-        } else if (throwable is CheckoutConflictFoundException) {
+        if (throwable is CheckoutConflictFoundException) {
             dialog = showAlertDialog {
                 setTitle(R.string.checkout_conflict_dialog_tunel2_title)
                 setMessage(R.string.checkout_conflict_dialog_tunel2_msg)

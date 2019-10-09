@@ -77,7 +77,6 @@ class RxJava2ErrorHandlingCallAdapterFactory private constructor(private val ori
                 else -> UnexpectedHttpException(t.response().errorBody()?.string(), t, "Unknown error code ${t.code()}")
             }
             is UnknownHostException -> ServiceUnavailableException(t)
-            is NeedReLoggingException -> t
             else -> UnexpectedException(t)
         }
 

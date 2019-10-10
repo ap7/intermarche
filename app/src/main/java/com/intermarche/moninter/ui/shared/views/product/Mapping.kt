@@ -35,12 +35,23 @@ import java.util.Locale
 
 const val STORE_MKP_CODE_PDV_DELIVERY_MODE = "RETPDV"
 fun List<Product>.combineWithShoppingCart(shoppingCart: ShoppingCart, locale: Locale, resources: AndroidResources): Observable<List<ProductCellLayout.Model>> {
-    val shoppingCartObservable = shoppingCart.observeItems(ALL).map { items -> items.associateBy { it.product.idProduit } }
+    val shoppingCartObservable = shoppingCart.observeItems(ALL)
             .doOnNext { Timber.i("New ShoppingCart ") }
+            .map {
+                it.toList()
+            }
     return Observables.combineLatest(shoppingCartObservable, Observable.just(this))
             .flatMap { (shoppingCart, products) ->
-                val models = products.map {
-                    it.toCellModel(shoppingCart[it.idProduit], locale = locale, resources = resources)
+                val models = products.map { product ->
+                    val item = shoppingCart.firstOrNull {
+                        if (product.isMarketPlace) {
+                            product.idProduit == it.product.idProduit && product.marketPlace?.offerId == it.offerId
+                        } else {
+                            product.idProduit == it.product.idProduit
+                        }
+                    }
+                    val offerId = product.marketPlace?.offerId
+                    product.toCellModel(item, locale = locale, resources = resources)
                 }
                 Observable.just(models)
             }

@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.cart.v2
 
+import android.content.Context
 import android.text.Spannable
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
@@ -22,6 +23,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.ObservableString
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.cart.BaseShoppingCartViewModel
 import com.intermarche.moninter.ui.cart.ShouldLogoutListener
 import com.intermarche.moninter.ui.cart.v2.STATE_CART.DOUBLE
@@ -35,7 +37,6 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.Observables
 import timber.log.Timber
 import java.util.Locale
-import javax.security.auth.callback.Callback
 
 class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                                userSession: UserSession,
@@ -159,8 +160,8 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                                        visibilityMarketPlaceCartPlace.set(false)
                                        isNotECommerce.set(false)
                                        isEmptyCarts.set(true)
-                                       emptyStateCartViewModel.set(EmptyStateCartViewModel {
-                                           listener?.goToUsualProducts()
+                                       emptyStateCartViewModel.set(EmptyStateCartViewModel(userSession.isSignedIn()) {
+                                           listener?.onEmptyCartStateClick(userSession.isSignedIn())
                                        })
                                    }
                                }
@@ -171,8 +172,8 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                                isEmptyCarts.set(true)
                                visibilityItmCart.set(false)
                                visibilityMarketPlaceCartPlace.set(false)
-                               emptyStateCartViewModel .set(EmptyStateCartViewModel {
-                                   listener?.goToUsualProducts()
+                               emptyStateCartViewModel.set(EmptyStateCartViewModel(userSession.isSignedIn()) {
+                                   listener?.onEmptyCartStateClick(userSession.isSignedIn())
                                })
                                firstStart.set(false)
                                if (it is NeedReLoggingException) {
@@ -247,10 +248,31 @@ enum class STATE_CART {
 interface TwoShoppingCartListener {
     fun showInterMarcheShoppingCart(finish: Boolean = false)
     fun onMarketPlaceCartClick(finish: Boolean = false)
-    fun goToUsualProducts()
+    fun onEmptyCartStateClick(isUserConnected: Boolean)
 }
 
-class EmptyStateCartViewModel(val callback: () -> Unit) {
+class EmptyStateCartViewModel(private val isUserConnected: Boolean, val callback: () -> Unit) {
+
+    fun getEmptyStateDescription(context: Context): String {
+        return if (!isUserConnected) {
+            context.getString(R.string.shopping_cart_not_connected_empty_message)
+        } else {
+            if (LocalFeatureFlipping.isFavouriteProductsListEnabled()) {
+                context.getString(R.string.shopping_cart_empty_message)
+            } else context.getString(R.string.shopping_cart_empty_message_legacy)
+        }
+    }
+
+    fun getEmptyStateActionButtonText(context: Context): String {
+        return if (!isUserConnected) {
+            context.getString(R.string.shopping_cart_empty_not_connected_action_label)
+        } else {
+            if (LocalFeatureFlipping.isFavouriteProductsListEnabled()) {
+                context.getString(R.string.shopping_cart_empty_action_label)
+            } else context.getString(R.string.shopping_cart_empty_action_label_legacy)
+        }
+    }
+
     fun onActionEmptyClicked() {
         callback.invoke()
     }

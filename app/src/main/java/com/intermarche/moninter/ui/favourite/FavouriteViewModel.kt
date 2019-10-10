@@ -61,9 +61,9 @@ class FavouriteViewModel(private val storesManager: UserStoresManager,
     }
 
     private fun showNotEcomEmptyState() {
-        emptyStateViewModel.set(EmptyStateViewModel(titleRes = string.not_an_ecommerce_store,
+        emptyStateViewModel.set(EmptyStateViewModel(titleRes = string.favourite_activity_not_ecommerce_pdv_title,
                                                     imageRes = drawable.img_usual_products,
-                                                    infoRes = string.not_an_ecommerce_explain,
+                                                    infoRes = string.favourite_activity_not_ecommerce_pdv_description,
                                                     actions = listOf(
                                                             ActionViewModel(actionRes = string.home_change_store,
                                                                             onClick = {
@@ -74,7 +74,7 @@ class FavouriteViewModel(private val storesManager: UserStoresManager,
     }
 
     private fun showNotConnectedEmptyState() {
-        emptyStateViewModel.set(EmptyStateViewModel(titleRes = R.string.usual_products_not_signed_state_title,
+        emptyStateViewModel.set(EmptyStateViewModel(titleRes = R.string.favourite_activity_not_connected_title,
                                                     imageRes = R.drawable.img_usual_products,
                                                     infoRes = R.string.favourite_activity_not_connected_description,
                                                     actions = listOf(ActionViewModel(actionRes = string.usual_products_not_signed_state_sign_up,

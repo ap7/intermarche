@@ -31,6 +31,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isDoublePanierActivated
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
@@ -47,10 +48,12 @@ import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity
 import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity.Companion.DELETE_CLOSED_RAYON_RESULT_CODE
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationActivity
 import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictActivity
+import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.favourite.FavouriteProductsActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
+import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
@@ -130,12 +133,24 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                                                 goTo(ProductDetailsActivity.createIntent(this, product = it, from = null))
                                             },
                                             typeCart = cartType),
-                             EmptyCartView(rootView) { goTo(FavouriteProductsActivity.createIntent(this)) },
+                             EmptyCartView(viewModel.isUserSignedIn, rootView) { manageEmtyCartButtonClick() },
                              NoEcommerceCartView(rootView) { goTo(StoreLocatorActivity.createIntent(this)) },
                              FooterCartView(rootView.findViewById(R.id.shopping_cart_footer),
                                             actionNameResource = R.string.shopping_cart_footer_validate_action)
                              { validateUserStatus() },
                              onStateChange = { invalidateOptionsMenu() })
+        }
+    }
+
+    private fun manageEmtyCartButtonClick() {
+        if (!viewModel.isUserSignedIn) {
+            goTo(ProductUniversesActivity.createIntent(this))
+        } else {
+            if (LocalFeatureFlipping.isFavouriteProductsListEnabled()) {
+                goTo(FavouriteActivity.createIntent(this))
+            } else {
+                goTo(FavouriteProductsActivity.createIntent(this))
+            }
         }
     }
 

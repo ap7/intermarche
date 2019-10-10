@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout>
+<layout xmlns:tools="http://schemas.android.com/tools">
 
     <data>
 
@@ -49,10 +49,11 @@
                   android:layout_marginEnd="@dimen/shopping_cart_empty_margin_horizontal"
                   android:layout_marginStart="@dimen/shopping_cart_empty_margin_horizontal"
                   android:layout_marginTop="@dimen/value_8dp"
-                  android:text="@string/shopping_cart_empty_message"
+                  android:text="@{model.getEmptyStateDescription(context)}"
                   android:textAlignment="center"
                   app:layout_constraintBottom_toTopOf="@+id/empty_action"
-                  app:layout_constraintTop_toBottomOf="@+id/empty_title"/>
+                  app:layout_constraintTop_toBottomOf="@+id/empty_title"
+                  tools:text="@string/shopping_cart_empty_message_legacy"/>
 
         <Button android:id="@+id/empty_action"
                 android:layout_width="match_parent"
@@ -61,8 +62,9 @@
                 android:layout_marginStart="@dimen/shopping_cart_empty_margin_horizontal"
                 android:layout_marginTop="@dimen/value_40dp"
                 android:onClick="@{()->model.onActionEmptyClicked()}"
-                android:text="@string/shopping_cart_empty_action_label"
+                android:text="@{model.getEmptyStateActionButtonText(context)}"
                 app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/empty_message"/>
+                app:layout_constraintTop_toBottomOf="@id/empty_message"
+                tools:text="@string/shopping_cart_empty_message_legacy"/>
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

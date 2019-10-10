@@ -79,8 +79,8 @@ class LoyaltyDeleteViewModel @Inject constructor(private val loyaltyRepository: 
                                                  private val userProfile: UserProfile) {
 
     fun deleteLoyaltyCard(): Observable<LoyaltyDeleteState> {
-        return loyaltyRepository
-                .deleteLoyaltyCard(userProfile.getAuthProfile()!!.accountId)
+         return loyaltyRepository
+                .deleteLoyaltyCard(userProfile.getAuthProfile()!!.accountId,firstName =  userProfile.getAccount()?.firstName, lastName = userProfile.getAccount()?.lastName,oldCartNumber = userProfile.getAccount()?.loyaltyCard?.cardNumber)
                 .delay(2, SECONDS)
                 .andThen(Observable.fromCallable { LoyaltyDeleteState(false, true, false) })
                 .onErrorReturn { LoyaltyDeleteState(false, false, true) }

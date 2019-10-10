@@ -24,9 +24,13 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
         return getLoyaltyInfos(loyaltyNumber, firstName, lastName, null, dateTime, forceLoad)
     }
 
-    override fun deleteLoyaltyCard(accountId: String): Completable {
+    override fun deleteLoyaltyCard(accountId: String, firstName: String?, lastName: String?, oldCartNumber: String?): Completable {
         return accountService
                 .updateAccount(accountId, AccountRequestBuilder.createAccount { loyaltyCardNumber = "" })
+                .doOnComplete {
+                    val cacheKey ="$oldCartNumber:$firstName:$lastName"
+                    cache.drop(cacheKey)
+                }
     }
 
     override fun verifyLoyaltyCard(quadruplet: Quadruplet, dateTime: ZonedDateTime): Completable {
@@ -50,6 +54,10 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
                         response.code() == HTTP_UNAVAILABLE -> throw ServiceUnavailableException()
                         else -> throw response.parseError(gson).toException()
                     }
+                }.onErrorResumeNext {
+                    cache.get(cacheKey)?.let {
+                        Single.just(it)
+                    } ?: Single.error(it)
                 }
                 .doOnSuccess {
                     cache.put(cacheKey, it)

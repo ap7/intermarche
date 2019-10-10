@@ -3,9 +3,11 @@
     android:id="@+id/empty_layout"
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:visibility="gone">
+    android:visibility="gone"
+    tools:visibility="visible">
 
     <ImageView android:id="@+id/empty_image"
                android:layout_width="match_parent"
@@ -39,7 +41,7 @@
               android:layout_marginEnd="@dimen/shopping_cart_empty_margin_horizontal"
               android:layout_marginStart="@dimen/shopping_cart_empty_margin_horizontal"
               android:layout_marginTop="@dimen/value_8dp"
-              android:text="@string/shopping_cart_empty_message"
+              android:text="@string/shopping_cart_empty_message_legacy"
               android:textAlignment="center"
               app:layout_constraintBottom_toTopOf="@+id/empty_action"
               app:layout_constraintTop_toBottomOf="@+id/empty_title"/>
@@ -50,7 +52,7 @@
             android:layout_marginEnd="@dimen/shopping_cart_empty_margin_horizontal"
             android:layout_marginStart="@dimen/shopping_cart_empty_margin_horizontal"
             android:layout_marginTop="@dimen/value_40dp"
-            android:text="@string/shopping_cart_empty_action_label"
+            android:text="@string/shopping_cart_empty_action_label_legacy"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintTop_toBottomOf="@id/empty_message"/>
 </androidx.constraintlayout.widget.ConstraintLayout>

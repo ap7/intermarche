@@ -5,17 +5,19 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.tools.databinding.bind
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.cart.ShouldLogoutListener
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
+import com.intermarche.moninter.ui.favourite.FavouriteProductsActivity
+import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.toast
 import javax.inject.Inject
 
 class TwoShoppingCartActivity : BaseActivity(R.layout.shopping_carts_types_activity), TwoShoppingCartListener, ShouldLogoutListener {
-
 
     @Inject lateinit var viewModel: TwoShoppingCartViewModel
     private val binding by bind<com.intermarche.moninter.databinding.ShoppingCartsTypesActivityBinding>(R.id.root)
@@ -52,8 +54,16 @@ class TwoShoppingCartActivity : BaseActivity(R.layout.shopping_carts_types_activ
         }
     }
 
-    override fun goToUsualProducts() {
-        goTo(FavouriteActivity.createIntent(this))
+    override fun onEmptyCartStateClick(isUserConnected: Boolean) {
+        if (!isUserConnected) {
+            goTo(ProductUniversesActivity.createIntent(this))
+        } else {
+            if (LocalFeatureFlipping.isFavouriteProductsListEnabled()) {
+                goTo(FavouriteActivity.createIntent(this))
+            } else {
+                goTo(FavouriteProductsActivity.createIntent(this))
+            }
+        }
     }
 
     override fun onShouldLogout() {

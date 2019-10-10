@@ -291,7 +291,7 @@ class FavouriteProductsViewModel(
     }
 
     private fun fetchListDetailsProducts(): Observable<List<ProductCellLayout.Model>> {
-        return favouriteListsRepository.getFavouriteShoppingListDetails(listId.toString(), Query())
+        return favouriteListsRepository.getFavouriteShoppingListDetails(listId.toString(), Query(pageSize = 200))
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .doOnSubscribe {

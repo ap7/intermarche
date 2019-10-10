@@ -21,8 +21,8 @@ internal fun Query.toJson() = ProductSearchRequestJson(keyword = text,
 internal fun Query.toListItemDetailsRequestJson() = ListItemDetailsRequestJson(filters = filters.map { it.toListItemDetailsFilterJson() },
                                                                                page = pageIndex,
                                                                                pageSize = pageSize,
-                                                                               sortCriteria = "1",
-                                                                               sortOrder = "0")
+                                                                               sortCriteria = sortCriteria.toJson(),
+                                                                               sortOrder = sortOrder.toJson())
 
 internal fun Query.Filter.toListItemDetailsFilterJson() = ListItemDetailsFilterJson(id, type.toJson(), name, productCount)
 

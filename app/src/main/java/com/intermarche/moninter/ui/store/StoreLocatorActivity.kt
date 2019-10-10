@@ -21,10 +21,8 @@ import androidx.core.content.ContextCompat.checkSelfPermission
 import androidx.core.view.GravityCompat
 import androidx.drawerlayout.widget.DrawerLayout
 import com.google.android.gms.common.ConnectionResult
-import com.google.android.gms.common.api.GoogleApiClient
 import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListener
 import com.google.android.gms.location.LocationServices
-import com.google.android.gms.location.places.Places
 import com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_COLLAPSED
 import com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_HIDDEN
 import com.google.android.material.snackbar.Snackbar
@@ -59,7 +57,16 @@ import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
 import com.intermarche.moninter.ui.store.restricted.PrivateStorePasswordDialogFragment
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.ui.widget.LoadingButton
-import com.intermarche.moninter.utils.*
+import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.displaySnackbar
+import com.intermarche.moninter.utils.getColorCompat
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.hideKeyboard
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.monInterApplication
+import com.intermarche.moninter.utils.tint
+import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.Observables
@@ -113,12 +120,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         StoreLocatorViewModel(
                 locationSource = AndroidLocationSource(this,
                                                        AndroidLocationProvider(LocationServices.getFusedLocationProviderClient(this))),
-                placeSearch = GooglePlaceSearch(Places.GeoDataApi,
-                                                GoogleApiClient.Builder(this)
-                                                        .addApi(Places.GEO_DATA_API)
-                                                        .enableAutoManage(this, this)
-                                                        .build(),
-                                                Geocoder(this, Locale.getDefault())),
+                placeSearch = GooglePlaceSearch(geocoder = Geocoder(this, Locale.getDefault()), client = monInterApplication.placesClient),
                 storeRepository = networkStoreRepository,
                 userProfile = userProfile,
                 userStoreType = storeType,
@@ -371,7 +373,9 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                                shouldCollapseStoresBottomSheet = true
                                searchLayoutManager.setQuery(name)
                                searchLayoutManager.clearFocus()
-                               storeMapManager.centerMap(latLon, LOCAL_ZOOM)
+                               latLon?.let {
+                                   storeMapManager.centerMap(it, LOCAL_ZOOM)
+                               }
                            }, {
                                Timber.e(it)
                                CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observePlaceSearchResult()")

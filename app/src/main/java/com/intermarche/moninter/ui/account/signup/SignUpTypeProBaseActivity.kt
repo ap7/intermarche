@@ -14,10 +14,8 @@ import android.widget.ScrollView
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import com.google.android.gms.common.ConnectionResult
-import com.google.android.gms.common.api.GoogleApiClient.Builder
 import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListener
 import com.google.android.gms.location.LocationServices
-import com.google.android.gms.location.places.Places
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.account.Account
@@ -52,6 +50,7 @@ import com.intermarche.moninter.ui.store.SearchLayoutManager.PlaceQuery
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.monInterApplication
 import com.intermarche.moninter.utils.text
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
@@ -235,12 +234,7 @@ abstract class SignUpTypeProBaseActivity : SignUpFlowActivity(R.layout.signup_ty
 
         formValidator.getNextEmptyField()?.requestFocus()
 
-        val placeSearch = GooglePlaceSearch(Places.GeoDataApi,
-                                            Builder(this)
-                                                    .addApi(Places.GEO_DATA_API)
-                                                    .enableAutoManage(this, this)
-                                                    .build(),
-                                            Geocoder(this, Locale.getDefault()))
+        val placeSearch = GooglePlaceSearch(geocoder = Geocoder(this, Locale.getDefault()), client = monInterApplication.placesClient)
 
         val localSource = AndroidLocationSource(this,
                                                 AndroidLocationProvider(LocationServices.getFusedLocationProviderClient(this)))

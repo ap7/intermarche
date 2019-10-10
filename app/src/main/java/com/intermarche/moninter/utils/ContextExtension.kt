@@ -100,6 +100,9 @@ val Fragment.injector
 val Activity.monInterApplication
     get() = (application as MonInterApplication)
 
+val Fragment.monInterApplication
+    get() = (requireContext().applicationContext as MonInterApplication)
+
 /**
  * Apply screen brightness to the new value (between 0f and 1f)
  */

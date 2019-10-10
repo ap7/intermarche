@@ -1,16 +1,12 @@
 package com.intermarche.moninter.ui.account.management.address
 
-import androidx.lifecycle.ViewModel
 import android.content.Context
-import android.util.Log
 import androidx.databinding.Observable
 import androidx.databinding.Observable.OnPropertyChangedCallback
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
+import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import com.google.android.gms.location.places.AutocompleteFilter
-import com.google.android.gms.location.places.Place
-import com.google.android.gms.location.places.Places
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Floor

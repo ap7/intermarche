@@ -15,6 +15,8 @@ import com.dynatrace.android.agent.Dynatrace
 import com.dynatrace.android.agent.comm.CommunicationProblemListener
 import com.dynatrace.android.agent.conf.DynatraceConfigurationBuilder
 import com.facebook.drawee.backends.pipeline.Fresco
+import com.google.android.libraries.places.api.Places
+import com.google.android.libraries.places.api.net.PlacesClient
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
@@ -33,7 +35,6 @@ import io.reactivex.android.schedulers.AndroidSchedulers
 import org.json.JSONObject
 import timber.log.Timber
 import timber.log.Timber.DebugTree
-import java.lang.Exception
 import javax.inject.Inject
 
 class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
@@ -63,6 +64,7 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
     }
 
     val injector by unsafeLazy { DaggerComponentInjector(this) }
+    lateinit var placesClient: PlacesClient
 
     private lateinit var appInitializer: AppInitializer
 
@@ -74,6 +76,8 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
                                     .build()
                     ).build())
         Batch.setConfig(Config(BuildConfig.BATCH_API_KEY))
+        Places.initialize(this, BuildConfig.GOOGLE_PLACES_KEY)
+        placesClient = Places.createClient(this)
         AndroidThreeTen.init(this)
         ItmSchedulers.init(mainThread = AndroidSchedulers.mainThread())
         if (BuildConfig.DEBUG) Timber.plant(DebugTree())
@@ -84,7 +88,7 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
             initGlide()
             Fresco.initialize(this)
 
-        }catch (e:Exception){
+        } catch (e: Exception) {
             Timber.e(e.toString())
         }
         appInitializer = AppInitializer()

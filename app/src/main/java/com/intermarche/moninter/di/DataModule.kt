@@ -414,7 +414,7 @@ class DataModule {
                                   type = LoyaltyState::class.java,
                                   diskLruCache = diskLruCache,
                                   defaultTtl = TTL.expiringAfter(Duration.of(1, ChronoUnit.DAYS)),
-                                  neverExpire = true)
+                                  shouldExpire = false)
     }
 
     @Provides

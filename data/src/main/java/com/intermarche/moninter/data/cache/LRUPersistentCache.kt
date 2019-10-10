@@ -12,7 +12,7 @@ class LRUPersistentCache<T>(private val gson: Gson,
                             private val type: Class<T>,
                             private val diskLruCache: DiskLruCache,
                             override val defaultTtl: TTL,
-                            val neverExpire: Boolean = false) : Cache<T> {
+                            val shouldExpire: Boolean = true) : Cache<T> {
 
     companion object {
         private const val VALUE_INDEX = 0
@@ -23,7 +23,7 @@ class LRUPersistentCache<T>(private val gson: Gson,
         val lruKey = key.toLruCacheKey()
         val snapshot: Snapshot = diskLruCache[lruKey]
                 ?: return null.also { Timber.i("LRU cache not found for type '${type.canonicalName}' and key '$lruKey' (mapped from '$key')") }
-        if (!neverExpire) {
+        if (shouldExpire) {
             val expiration = snapshot.getString(EXPIRATION_INDEX).toLong()
             if (expiration < System.currentTimeMillis()) {
                 Timber.d("LRU cache for type '${type.canonicalName}' and key '$lruKey' (mapped from '$key') was removed because ttl was expired ($expiration)")

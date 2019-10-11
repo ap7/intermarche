@@ -21,6 +21,8 @@ import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.CallbackActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
+import com.intermarche.moninter.ui.cart.v2.TwoShoppingCartActivity
+import com.intermarche.moninter.ui.cart.v2.TwoShoppingCartActivity_MembersInjector
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.favourite.FavouriteProductsActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
@@ -110,7 +112,7 @@ internal class UriToIntentMapperTest {
         //when
         intentMapper.dispatchIntent(intent)
         //then
-        verify(activity).startActivity(argThat { it.component.className == ShoppingCartActivity::class.java.canonicalName })
+        verify(activity).startActivity(argThat { it.component.className == TwoShoppingCartActivity::class.java.canonicalName })
     }
 
     @Test
@@ -121,7 +123,7 @@ internal class UriToIntentMapperTest {
         //when
         intentMapper.dispatchIntent(intent)
         //then
-        verify(activity).startActivity(argThat { it.component.className == ShoppingCartActivity::class.java.canonicalName })
+        verify(activity).startActivity(argThat { it.component.className == TwoShoppingCartActivity::class.java.canonicalName })
     }
 
     @Test

@@ -103,7 +103,8 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                                                                                      acceptsSubstitution = false,
                                                                                                      isSynced = true,
                                                                                                      price = if (isUserConnected) {
-                                                                                                         it.amount ?: it.price * it.quantity
+                                                                                                         it.amount
+                                                                                                                 ?: it.price* it.quantity
                                                                                                      } else {
                                                                                                          it.price * it.quantity
                                                                                                      },
@@ -520,7 +521,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
     }
 
     override fun getTotalItems(): Int {
-        return cart.filter { it.value.product.isAvailable }.count() + cartMkp.filter { it.value.product.isAvailable }.count()
+        return cart.filter { it.value.product.isAvailable && it.value.quantityIncrementCount > 0 }.count() + cartMkp.filter { it.value.product.isAvailable && it.value.quantityIncrementCount > 0 }.count()
     }
 
 }

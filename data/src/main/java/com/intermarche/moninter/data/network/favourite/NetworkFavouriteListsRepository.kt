@@ -1,6 +1,6 @@
 package com.intermarche.moninter.data.network.favourite
 
-import com.intermarche.moninter.data.network.product.search.toListItemDetailsRequestJson
+import com.intermarche.moninter.data.network.product.search.toJson
 import com.intermarche.moninter.data.network.product.shops.toProductList
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
@@ -22,7 +22,7 @@ class NetworkFavouriteListsRepository(private val favouriteListsApi: FavouriteLi
         val rcId = onlinePreferences.getAuthProfile()?.accountId ?: ""
         return storesManager.getStoreOrError()
                 .flatMap {
-                    favouriteListsApi.getShoppingListDetails(rcId = rcId, listId = listId, pdvId = it.id, body = query.toListItemDetailsRequestJson())
+                    favouriteListsApi.getShoppingListDetails(rcId = rcId, listId = listId, pdvId = it.id, body = query.toJson(true))
                 }.map { category ->
                     category.toProductList(withFilter = false).products
                 }

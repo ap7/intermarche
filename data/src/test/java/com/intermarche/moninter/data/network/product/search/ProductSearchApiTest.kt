@@ -192,4 +192,4 @@ class ProductSearchApiTest {
     }
 }
 
-val anyRequestBody = ProductSearchRequestJson(null, null, 0, 0, "PRIX", "CROISSANT", listOf())
+val anyRequestBody = ProductSearchRequestJson(null, null, 0, 0, "PRIX", "CROISSANT", listOf(), emptyList())

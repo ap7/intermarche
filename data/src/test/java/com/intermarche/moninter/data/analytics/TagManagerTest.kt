@@ -17,7 +17,7 @@ class TagManagerTest {
     @Before
     fun setUp() {
         tagLooper = mock()
-        tagManager = TagManager(tagLooper, mock(), mock(), mock(), mock(), mock(), false, false)
+        tagManager = TagManager(tagLooper, mock(), mock(), mock(), mock(), mock(), isDynatraceEnabled = false, isApptentiveEnabled = false)
     }
 
     @Test

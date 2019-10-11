@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.favourite
 
+import com.intermarche.moninter.data.network.product.search.ProductSearchRequestJson
 import com.intermarche.moninter.data.network.product.shops.ShopJson
 import io.reactivex.Single
 import retrofit2.http.Body
@@ -16,5 +17,5 @@ interface FavouriteListsApi {
     fun getShoppingListDetails(@Path("rcId") rcId: String,
                                @Path("listId") listId: String,
                                @Query("numero_pdv") pdvId: String,
-                               @Body body: ListItemDetailsRequestJson): Single<ShopJson.CategoryJson>
+                               @Body body: ProductSearchRequestJson): Single<ShopJson.CategoryJson>
 }

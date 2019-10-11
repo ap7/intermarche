@@ -1,7 +1,7 @@
 package com.intermarche.moninter.data.network.product.search
 
-import com.intermarche.moninter.data.network.favourite.ListItemDetailsFilterJson
-import com.intermarche.moninter.data.network.favourite.ListItemDetailsRequestJson
+import com.intermarche.moninter.data.network.cart.Catalogue.MKP
+import com.intermarche.moninter.data.network.cart.Catalogue.PDV
 import com.intermarche.moninter.data.network.product.toProduct
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.Query
@@ -10,21 +10,14 @@ import com.intermarche.moninter.domain.product.search.Query.Filter.Type.CATEGORY
 import com.intermarche.moninter.domain.product.search.Query.Filter.Type.CRITERIA
 import com.intermarche.moninter.domain.product.search.Query.Filter.Type.PROMO
 
-internal fun Query.toJson() = ProductSearchRequestJson(keyword = text,
-                                                       filters = filters.map { it.toJson() },
-                                                       sortCriteria = sortCriteria.toJson(),
-                                                       sortOrder = sortOrder.toJson(),
-                                                       page = pageIndex,
-                                                       pageSize = pageSize,
-                                                       category = categoryId)
-
-internal fun Query.toListItemDetailsRequestJson() = ListItemDetailsRequestJson(filters = filters.map { it.toListItemDetailsFilterJson() },
-                                                                               page = pageIndex,
-                                                                               pageSize = pageSize,
-                                                                               sortCriteria = sortCriteria.toJson(),
-                                                                               sortOrder = sortOrder.toJson())
-
-internal fun Query.Filter.toListItemDetailsFilterJson() = ListItemDetailsFilterJson(id, type.toJson(), name, productCount)
+internal fun Query.toJson(isList: Boolean = false) = ProductSearchRequestJson(keyword = if (isList) null else text,
+                                                                              filters = filters.map { it.toJson() },
+                                                                              sortCriteria = sortCriteria.toJson(),
+                                                                              sortOrder = sortOrder.toJson(),
+                                                                              page = pageIndex,
+                                                                              pageSize = pageSize,
+                                                                              category = if (isList) null else categoryId,
+                                                                              catalog = if (isList) null else listOf(PDV.value, MKP.value))
 
 internal fun Query.SortOrder.toJson(): String = when (this) {
     Query.SortOrder.ASCENDING -> "CROISSANT"

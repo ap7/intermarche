@@ -69,12 +69,7 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
         compositeDisposable += shoppingCart.syncForCheckout()
                 .toSingleDefault(true)
                 .onErrorResumeNext {
-                    if (it is NeedReLoggingException) {
-                        Single.error(it)
-                    } else {
-                        return@onErrorResumeNext Single.just(true)
-                    }
-
+                    return@onErrorResumeNext Single.just(true)
                 }
                 .flatMapObservable {
                     Observables.combineLatest(

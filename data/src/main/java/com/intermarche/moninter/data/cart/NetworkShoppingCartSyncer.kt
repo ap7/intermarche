@@ -114,9 +114,6 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
     private fun processSync(): Single<Unit> = forceSyncNow(valorizationNeeded.value)
             .map { Unit }
             .onErrorReturn {
-                if (it is NeedReLoggingException) {
-                    needReLoggingNeed.onNext(true)
-                }
                 Unit
             }
 

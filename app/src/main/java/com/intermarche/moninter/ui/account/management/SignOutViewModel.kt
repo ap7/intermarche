@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.account.management
 
 import android.annotation.SuppressLint
 import androidx.lifecycle.ViewModel
+import com.intermarche.moninter.app.NeedReLoggingManager
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -9,40 +10,44 @@ import io.reactivex.Completable
 import net.openid.appauth.AppAuthConfiguration
 import timber.log.Timber
 
-open class SignOutViewModel(private val itmConnectProvider: ItmConnectProvider, private val userSession: UserSession, private val shoppingCart: ShoppingCart,val authConfig: AppAuthConfiguration) : ViewModel() {
+open class SignOutViewModel(private val itmConnectProvider: ItmConnectProvider, private val userSession: UserSession, private val shoppingCart: ShoppingCart, val authConfig: AppAuthConfiguration) : ViewModel() {
     val endSessionUrl
         get() = itmConnectProvider.authStateManager.getEndSessionUrl()
 
     fun signOutObsevable(): Completable {
         return Completable.fromCallable { userSession.signOut() }
     }
+
     @SuppressLint("CheckResult")
-    fun signOut(showLogoutTabListener: () -> Unit){
+    fun signOut(showLogoutTabListener: () -> Unit) {
         signOutObsevable().subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
-                    showLogoutTabListener.invoke()
-                }, { error ->
-                    showLogoutTabListener.invoke()
-                    Timber.w(error)
-                })
+                               showLogoutTabListener.invoke()
+                           }, { error ->
+                               showLogoutTabListener.invoke()
+                               Timber.w(error)
+                           })
     }
+
     @SuppressLint("CheckResult")
     fun setShouldLoggoutBehaviorSubscriber(showLogoutTabListener: () -> Unit) {
-        shoppingCart.shouldLoggoutBehaviorSubject
+        NeedReLoggingManager.needReLoggingBehaviorSubject
                 .subscribe({
-                    if (it) {
-                       signOut(showLogoutTabListener)
-                    }
-                }, {
+                               if (it && userSession.isSignedIn()) {
+                                   signOut(showLogoutTabListener)
+                                   NeedReLoggingManager.needReLoggingBehaviorSubject.onNext(false)
 
-                })
+                               }
+                           }, {
+                               Timber.e(it)
+                           })
     }
 
 
 }
 
-class SignOutViewModelFactory(private val itmConnectProvider: ItmConnectProvider, private val userSession: UserSession, private val shoppingCart: ShoppingCart,private val authConfig: AppAuthConfiguration) {
-    fun supply(): SignOutViewModel = SignOutViewModel(itmConnectProvider, userSession, shoppingCart,authConfig = authConfig)
+class SignOutViewModelFactory(private val itmConnectProvider: ItmConnectProvider, private val userSession: UserSession, private val shoppingCart: ShoppingCart, private val authConfig: AppAuthConfiguration) {
+    fun supply(): SignOutViewModel = SignOutViewModel(itmConnectProvider, userSession, shoppingCart, authConfig = authConfig)
 }
 

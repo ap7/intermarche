@@ -97,13 +97,13 @@
 
                 <TextView
                     style="@style/AppTheme.TextAppearance.productDetailsSectionsHeader"
-                    visible="@{model.benefitCondition != null}"
+                    visible="@{model.hasBenefit}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/product_details_benefits_header_title"/>
 
                 <TextView
-                    visible="@{model.benefitCondition != null}"
+                    visible="@{model.hasBenefit}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:paddingBottom="@dimen/value_8dp"
@@ -118,17 +118,17 @@
                 <androidx.constraintlayout.widget.ConstraintLayout
                     visible="@{model.hasMarketPlaceSeller}"
                     android:layout_width="match_parent"
-                    android:onClick="@{() -> model.onDetailSellerClick()}"
                     android:layout_height="wrap_content"
+                    android:onClick="@{() -> model.onDetailSellerClick()}"
                     android:paddingBottom="@dimen/value_16dp">
 
                     <TextView android:id="@+id/about_seller_title"
-                        style="@style/AppTheme.TextAppearance.productDetailsSectionsHeader"
-                         android:layout_width="match_parent"
+                              style="@style/AppTheme.TextAppearance.productDetailsSectionsHeader"
+                              android:layout_width="match_parent"
                               android:layout_height="wrap_content"
                               android:background="@drawable/background_about_seller"
-                                android:textAllCaps="true"
-                                android:text="@string/about_seller_title"
+                              android:text="@string/about_seller_title"
+                              android:textAllCaps="true"
                               app:layout_constraintEnd_toEndOf="parent"
                               app:layout_constraintStart_toStartOf="parent"
                               app:layout_constraintTop_toTopOf="parent"/>

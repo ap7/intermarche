@@ -59,15 +59,18 @@ fun List<Product>.combineWithShoppingCart(shoppingCart: ShoppingCart, locale: Lo
 
 fun Benefit.toDescription(locale: Locale, resources: AndroidResources): String = when (this) {
     is ImmediateReduction ->
-        expirationDate?.let {
-            when (type) {
-                BenefitType.PERCENTAGE -> resources.getString(R.string.benefit_immediate_reduction_percentage_description,
-                                                              PriceFormatter.format(locale, currency, unitAmount),
-                                                              DateFormatter.format(it))
-                BenefitType.AMOUNT -> resources.getString(R.string.benefit_immediate_reduction_amount_description,
-                                                          DateFormatter.format(it))
-            }
-        } ?: ""
+        when (type) {
+            BenefitType.PERCENTAGE -> expirationDate?.let {
+                resources.getString(R.string.benefit_immediate_reduction_percentage_description,
+                                    PriceFormatter.format(locale, currency, unitAmount),
+                                    DateFormatter.format(it))
+            } ?: resources.getString(R.string.benefit_immediate_reduction_percentage_description_without_end_date,
+                                     PriceFormatter.format(locale, currency, unitAmount))
+            BenefitType.AMOUNT -> expirationDate?.let {
+                resources.getString(R.string.benefit_immediate_reduction_amount_description,
+                                    DateFormatter.format(it))
+            } ?: ""
+        }
 
     is LoyaltyCardBenefit -> expirationDate?.let {
         resources.getString(R.string.benefit_loyalty_card_description,

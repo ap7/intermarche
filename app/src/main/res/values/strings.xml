@@ -859,7 +859,7 @@
     <string name="shopping_cart_menu_empty">Vider mon panier</string>
     <string name="shopping_cart_summary_empty">Panier</string>
     <string name="shopping_cart_title">Panier</string>
-    <string name="two_shopping_cart_title">Mes panier</string>
+    <string name="two_shopping_cart_title">Mes paniers</string>
     <string name="shopping_cart_validation_warning_dialog_title">Attention</string>
     <string name="shopping_cart_validation_warning_dialog_msg">Le minimum de commande pour ce point de vente est de %s</string>
 

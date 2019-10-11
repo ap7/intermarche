@@ -176,7 +176,7 @@
             android:theme="@style/AppTheme.Modal.ShoppingCart"/>
         <activity
             android:name=".ui.cart.v2.TwoShoppingCartActivity"
-            android:label="@string/shopping_cart_title"
+            android:label="@string/two_shopping_cart_title"
             android:launchMode="singleTask"
             android:theme="@style/AppTheme.Modal"/>
         <activity

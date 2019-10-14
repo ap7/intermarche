@@ -10,11 +10,15 @@
 
     <LinearLayout android:layout_width="match_parent"
                   android:layout_height="wrap_content"
+                android:gravity="center_vertical"
                   android:layout_marginTop="@dimen/value_16dp"
                   android:orientation="horizontal">
 
         <ImageView
-            imageUrl="@{model.mode.picto}"
+            drawableRes="@{model.picto}"
+            android:layout_marginEnd="@dimen/value_16dp"
+            android:layout_marginStart="@dimen/value_16dp"
+            tools:src="@drawable/ic_delivery_house"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"/>
 
@@ -29,25 +33,6 @@
                   android:layout_height="wrap_content"
                   android:text="@{model.freeText}"/>
 
-        <LinearLayout
-            visible="@{!model.isFree}"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="vertical">
-
-            <TextView style="@style/AppTheme.TextAppearance.opensans_small"
-                      visible="@{!model.mode.isPriceFixed}"
-                      android:layout_width="wrap_content"
-                      android:layout_height="wrap_content"
-                      android:text="@{model.fromText}"/>
-
-            <TextView style="@style/AppTheme.TextAppearance.black"
-                      android:layout_width="match_parent"
-                      android:layout_height="wrap_content"
-                      android:gravity="end"
-                      android:text="@{model.price}"
-                      tools:text="7.99$"/>
-        </LinearLayout>
 
 
     </LinearLayout>

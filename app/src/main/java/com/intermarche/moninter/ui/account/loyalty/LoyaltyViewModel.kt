@@ -126,7 +126,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
     private val compositeDisposable = CompositeDisposable()
 
     @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)
-    fun refresh() = refreshData(force = false)
+    fun refresh() = refreshData(force = true)
 
     fun refreshData(force: Boolean) {
         val localAccount = userProfile.getAccount()
@@ -178,9 +178,6 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
 
     private fun manageLoyalty(account: Account, loyaltyCard: LoyaltyCard, force: Boolean) {
         loadVouchers(force)
-
-        if (!force && hasData.get() && cardNumber.get() == loyaltyCard.cardNumber) return
-
         compositeDisposable += loyaltyRepository.getLoyaltyInfos(
                 loyaltyNumber = loyaltyCard.cardNumber,
                 firstName = account.firstName!!,

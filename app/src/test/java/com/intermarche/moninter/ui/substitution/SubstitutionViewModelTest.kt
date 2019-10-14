@@ -3,7 +3,7 @@ package com.intermarche.moninter.ui.substitution
 import androidx.appcompat.widget.AppCompatCheckBox
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.app.TestApplication
-import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
+import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
@@ -489,7 +489,6 @@ class SubstitutionViewModelTest {
         //then
         assertThat(substituableProductViewModel.isChecked.get()).isFalse()
     }
-
 
 
     @Test

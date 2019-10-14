@@ -1,9 +1,6 @@
 package com.intermarche.moninter.ui
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
-import com.google.android.gms.location.places.AutocompleteFilter
-import com.google.android.gms.location.places.Place
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.LatLonBounds
 import com.intermarche.moninter.domain.utils.LocationSource
@@ -17,7 +14,6 @@ import io.reactivex.Maybe
 import io.reactivex.Observable
 import io.reactivex.Scheduler
 import io.reactivex.functions.BiFunction
-import timber.log.Timber
 import java.util.Locale
 import kotlin.properties.Delegates
 
@@ -30,7 +26,7 @@ open class PlacesViewModel(private val placeSearch: PlaceSearch, private val loc
     val autocompleteQueryRelay = PublishRelay.create<String>()
     val geocodeQueryRelay = PublishRelay.create<PlaceQuery>()
     val errorsRelay = PublishRelay.create<Throwable>()
-    var countryAutoCompleteFilter: AutocompleteFilter? = AutocompleteFilter.Builder().setTypeFilter(Place.TYPE_COUNTRY).setCountry("FR").build()
+    var countryAutoCompleteFilter: String? = "FR"
 
     var countryFilterCode by Delegates.observable("") { property, oldValue, newValue ->
         Locale.getISOCountries()
@@ -41,7 +37,7 @@ open class PlacesViewModel(private val placeSearch: PlaceSearch, private val loc
                 }
                 .map { locale ->
                     locale.country?.let {
-                        countryAutoCompleteFilter = AutocompleteFilter.Builder().setTypeFilter(Place.TYPE_COUNTRY).setCountry(it).build()
+                        countryAutoCompleteFilter = it
                     }
 
                 }

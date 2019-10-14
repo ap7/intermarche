@@ -269,8 +269,32 @@
     <string name="error_operation_failed_title">Aie !Aie !Aie !</string>
     <string name="error_not_authorized">Oups! Il semblerait que vous soyez déconnecté, essayez de vous reconnecter</string>
 
+    <!-- favourite Products -->
     <string name="favourite_title">Mes produits habituels</string>
     <string name="favourite_deeplink_title">Mes produits habituels</string>
+    <string name="favourite_activity_not_ecommerce_pdv_title">Vos listes ne sont pas disponibles dans ce magasin.</string>
+    <string name="favourite_activity_not_ecommerce_pdv_description">Sélectionnez un magasin proposant le service de courses en ligne pour accéder à vos listes de courses et vos produits habituels.</string>
+    <string name="favourite_activity_title">Simplifiez-vous les courses !</string>
+    <string name="favourite_activity_description">Organisez vos listes de courses pour faciliter votre achat en ligne et retrouvez les produits de vos commandes passées pour commander plus rapidement à nouveau ! </string>
+    <string name="favourite_activity_image_content_description">favourite activity image</string>
+    <string name="favourite_activity_list_title">Mes listes de courses</string>
+    <string name="favourite_activity_list_description">Mes listes de courses pour faciliter mon quotidien</string>
+    <string name="favourite_activity_product_title">Mes produits habituels</string>
+    <string name="favourite_activity_product_description">Les produits de mes dernières commandes passées</string>
+    <string name="favourite_activity_not_connected_title">Nouveau client\u00a0?</string>
+    <string name="favourite_activity_not_connected_description">Faites vos courses plus rapidement en retrouvant ici toutes vos listes déjà créées et les produits que vous achetez le plus souvent.</string>
+    <string name="favourite_activity_create_account">Déjà enregistré\u00a0?</string>
+    <string name="favourite_shopping_lists_title">Mes listes de courses</string>
+    <string name="favourite_shopping_lists_description">Consultez vos listes de courses déjà créées et ajoutez les produits directement à votre panier. De nouvelles fonctionnalités sont en cours de développement et seront bientôt disponibles.</string>
+    <string name="favourite_shopping_lists_product_number">%d produits</string>
+    <string name="favourite_shopping_empty_lists_title">C\'est bien vide ici !</string>
+    <string name="favourite_shopping_empty_lists_description">Vous n\'avez pas de listes de courses. Un peu de patience, vous pourrez en créer très prochainement.</string>
+    <string name="favourite_shopping_list_details_add_all">Tout ajouter au panier</string>
+    <string name="favourite_shopping_list_details_total_products_number"><![CDATA[<font face="Open Sans"><b>%d/</b>%d \nproduits disponibles</font>]]></string>
+    <string name="favourite_shopping_empty_list_details">Vous n\'avez pas enregistré de produits dans cette liste. Un peu de patience, vous pourrez en ajouter très bientôt.</string>
+    <string name="add_all_items_popup_title">Tout ajouter au panier</string>
+    <string name="add_all_items_popup_value">%d produits disponibles sur %d pour un total de %s€. </string>
+    <string name="add_all_items_popup_button_add">Tout ajouter</string>
 
     <string name="order_info">Mes infos commande</string>
     <string name="see_more_order_details">Voir le détail</string>
@@ -403,7 +427,8 @@
 
     <string name="nav_bar_account">Compte</string>
     <string name="nav_bar_loyalty">Fidélité</string>
-    <string name="nav_bar_my_products">Mes produits</string>
+    <string name="nav_bar_my_products">Mes listes</string>
+    <string name="nav_bar_my_products_legacy">Mes produits</string>
     <string name="nav_bar_shelves">Rayons</string>
     <string name="nav_bar_store">Magasin</string>
 
@@ -439,6 +464,11 @@
     <string name="order_recap_number">N°%s</string>
     <string name="order_recap_footer">*La préparation des produits frais à la coupe ainsi que les substitutions (si vous les avez acceptées) peuvent faire varier le montant final de votre commande ainsi que le montant déduit de vos avantages fidélité.\n\nUn email récapitulatif avec le montant réellement débité vous sera envoyé dès la fin de la préparations par nos équipes.</string>
     <string name="order_recap_total_commande">Total commande* : %s</string>
+    <string name="order_recap_remaining_cart_validation_title">Terminez vos courses en validant votre deuxième panier.</string>
+    <string name="order_recap_see_remaining_cart">Voir mon panier</string>
+    <string name="order_recap_remaining_cart_details">%s produits - <b>%s€</b></string>
+    <!-- Order Recap content description -->
+    <string name="cart_image_content_description">image de panier</string>
 
     <!-- Order Status-->
     <string name="order_status_pending_validation">En attente de validation</string>
@@ -761,6 +791,7 @@
 
     <string name="universe_products_list_header_other_categories">Autres (%1$d)</string>
     <string name="universe_products_list_header">%1$s (%2$d)</string>
+    <string name="universe_products_list_header_with_availability">%1$s (%2$d/%3$d)</string>
     <string name="label_to_remove_from_store_name">Intermarche</string>
 
     <!-- Usual products -->
@@ -808,8 +839,12 @@
     <string name="shopping_cart_dialog_empty_action_delete">@string/delete</string>
     <string name="shopping_cart_dialog_empty_action_cancel">@string/cancel</string>
     <string name="shopping_cart_empty_title">Votre panier est vide</string>
-    <string name="shopping_cart_empty_message">Et si vous commenciez par faire un tour du côté de vos produits habituels\u00a0?</string>
-    <string name="shopping_cart_empty_action_label">Mes produits habituels</string>
+    <string name="shopping_cart_empty_message_legacy">Et si vous commenciez par faire un tour du côté de vos produits habituels\u00a0?</string>
+    <string name="shopping_cart_empty_message">Et si vous commenciez par faire un tour du côté de vos listes\u00a0?</string>
+    <string name="shopping_cart_not_connected_empty_message">Et si vous commenciez par faire un tour dans nos rayons\u00a0?</string>
+    <string name="shopping_cart_empty_not_connected_action_label">Voir les rayons</string>
+    <string name="shopping_cart_empty_action_label_legacy">Mes produits habituels</string>
+    <string name="shopping_cart_empty_action_label">Mes listes</string>
     <string name="shopping_cart_footer_validate_action">@string/validate</string>
     <string name="shopping_cart_list_header_available">%1$s (%2$d)</string>
     <string name="shopping_cart_list_header_unavailable">Produits indisponibles (%d)</string>
@@ -824,11 +859,12 @@
     <string name="shopping_cart_menu_empty">Vider mon panier</string>
     <string name="shopping_cart_summary_empty">Panier</string>
     <string name="shopping_cart_title">Panier</string>
+    <string name="two_shopping_cart_title">Mes paniers</string>
     <string name="shopping_cart_validation_warning_dialog_title">Attention</string>
     <string name="shopping_cart_validation_warning_dialog_msg">Le minimum de commande pour ce point de vente est de %s</string>
 
     <string name="shopping_cart_item_zero_count">0 produit</string>
-    <string name="shopping_cart_intermarche_title">Mon Panier Intermarché</string>
+    <string name="shopping_cart_intermarche_title">Mon panier Intermarché</string>
     <string name="shopping_cart_partenair_title">Mon panier Partenaires</string>
 
     <string name="shopping_cart_intermarche_title_view">Panier Intermarché</string>
@@ -1046,6 +1082,7 @@
     <string name="benefit_unit_format"><![CDATA[%1$s+<font color="#fff35f">%2$s</font>]]></string>
     <string name="benefit_immediate_reduction_text">DE REMISE\nIMMÉDIATE</string>
     <string name="benefit_immediate_reduction_percentage_description">"Soit %1$s de remise immédiate jusqu'au %2$s. Le prix affiché tient compte de la réduction."</string>
+    <string name="benefit_immediate_reduction_percentage_description_without_end_date">"Soit %s de remise immédiate. Le prix affiché tient compte de la réduction."</string>
     <string name="benefit_immediate_reduction_amount_description">"Pour l'achat de ce produit jusqu'au %1$s. Le prix affiché tient compte de la réduction."</string>
     <string name="benefit_loyalty_card_description">Soit %1$s en avantage carte pour une commande récupérée avant le %2$s.</string>
     <plurals name="benefit_loyalty_card_text">
@@ -1380,14 +1417,13 @@
     <string name="scan_sub_title">Scannez le code-barre d’un produit</string>
 
     <!--marketPlace-->
-    <string name="solde_by"><![CDATA[
-       <font color="#1A171B">Vendu par </font><font color="#EF1033">%s</font>
-    ]]></string>
-    <string name="marketplace_state">
-        <![CDATA[
-Etat du produit : <b>%s</b>
-        ]]>
-    </string>
+    <string name="solde_by"><![CDATA[<font color="#1A171B">Vendu par </font><font color="#EF1033">%s</font>]]></string>
+    <string name="market_place_free_delivery_store">Livraison gratuite en magasin</string>
+    <string name="market_place_free_delivery_house">Livraison gratuite à domicile</string>
+    <string name="market_place_free_mode"><![CDATA[<font face="Open Sans Bold">Gratuit</font>]]></string>
+    <string name="market_place_from_price_mode"><![CDATA[<font face="Open Sans">À partir de<br/><b>%s</b></font>]]></string>
+    <string name="market_place_delivery">Livraison à partir %s</string>
+    <string name="marketplace_state"><![CDATA[Etat du produit : <b>%s</b>]]></string>
     <string name="marketplace_state_guide">
        <![CDATA[
  <font face="Open Sans"><big><b>NEUF</b></big><br/><br/>
@@ -1472,5 +1508,6 @@ Etat du produit : <b>%s</b>
     <string name="feature_fid_order_date">Fid en date de commande</string>
     <string name="usual_product_update">modifier produits habituels</string>
     <string name="feature_jackpot">Jackpot</string>
+    <string name="feature_favourite_products_list">favourite products list</string>
 
 </resources>

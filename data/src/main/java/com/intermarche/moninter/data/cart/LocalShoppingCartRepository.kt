@@ -6,14 +6,14 @@ import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY
 import com.intermarche.moninter.data.cart.DaoCartEventType.SNAPSHOT
 import com.intermarche.moninter.data.cart.DaoCartEventType.SUBSTITUTION
 import com.intermarche.moninter.data.util.UUIDWrapper
-import com.intermarche.moninter.domain.cart.CART_TYPE
-import com.intermarche.moninter.domain.cart.CART_TYPE.ALL
-import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
-import com.intermarche.moninter.domain.cart.CART_TYPE.MKP
 import com.intermarche.moninter.domain.cart.CartEvent
 import com.intermarche.moninter.domain.cart.CartEventType
 import com.intermarche.moninter.domain.cart.CartEventType.QUANTITY_MKP
 import com.intermarche.moninter.domain.cart.CartSnapshot
+import com.intermarche.moninter.domain.cart.CartType
+import com.intermarche.moninter.domain.cart.CartType.ALL
+import com.intermarche.moninter.domain.cart.CartType.ITM
+import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.ElementsForSync
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
@@ -24,10 +24,9 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems.Empty
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.SimilarOffer
-import com.intermarche.moninter.domain.product.price
+import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.utils.isNullOrEmpty
 import com.intermarche.moninter.utils.toEpochMilli
 import com.intermarche.moninter.utils.toZonedDateTime
 import com.intermarche.moninter.utils.tuple
@@ -96,8 +95,8 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                 when (event.type) {
                                     SNAPSHOT -> {
                                         val product = productConverter.fromJson(event.productJson)
-                                        if (!product.offers.isNullOrEmpty()) {
-                                            product.offers?.forEach {
+                                        if (product.marketPlace != null) {
+                                            product.marketPlace?.offers?.forEach {
                                                 cartMkp["${product.idProduit}.${it.offerId}"] = Item(product = productConverter.fromJson(event.productJson),
                                                                                                      quantityIncrementCount = it.quantity,
                                                                                                      offerId = it.offerId,
@@ -126,7 +125,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                                             comment = event.comment ?: "")
 
                                         }
-                                        snapshotItems.add(event.toItem(product.offers))
+                                        snapshotItems.add(event.toItem(product.marketPlace?.offers))
                                     }
                                     QUANTITY -> {
                                         val existing = cart[event.productId]
@@ -358,13 +357,13 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
         }
     }
 
-    override fun getAll(cartType: CART_TYPE): Collection<Item> = when (cartType) {
+    override fun getAll(cartType: CartType): Collection<Item> = when (cartType) {
         MKP -> cartMkp.values.filter { it.quantityIncrementCount != 0 }
         ITM -> cart.values.filter { it.quantityIncrementCount != 0 }
         ALL -> {
             val collection: MutableCollection<Item> = mutableListOf()
             collection.addAll(cart.values.filter { it.quantityIncrementCount != 0 })
-            collection.addAll(cartMkp.values)
+            collection.addAll(cartMkp.values.filter { it.quantityIncrementCount != 0 })
             collection
         }
     }
@@ -447,7 +446,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
             is FilledSynchronizedItems -> tuple(synchronizedItems.items.map { it.toSnapshotEvent(synchronizedItems.lastSynchronizedDateTime) },
                                                 synchronizedItems.lastSynchronizedDateTime,
                                                 synchronizedItems.acceptsSubstitution,
-                                                synchronizedItems.amount - cartMkp.values.sumByDouble { it.price },
+                                                synchronizedItems.amount,
                                                 synchronizedItems.detailPaniers)
         }
 
@@ -480,12 +479,18 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
     /**
      * Drop the basket (on disconnect). Clear the database.
      */
-    override fun drop(): Completable {
+    override fun drop(cartType: CartType): Completable {
         return dao.clear()
                 .subscribeOn(ItmSchedulers.computation())
                 .doFinally {
-                    cart.clear()
-                    cartMkp.clear()
+                    when (cartType) {
+                        MKP -> cartMkp.clear()
+                        ITM -> cart.clear()
+                        ALL -> {
+                            cartMkp.clear()
+                            cart.clear()
+                        }
+                    }
                     onChange.onNext(Unit)
                 }
     }
@@ -512,6 +517,10 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
         return uuid.randomUUID().also {
             dao.cartId = it
         }
+    }
+
+    override fun getTotalItems(): Int {
+        return cart.filter { it.value.product.isAvailable && it.value.quantityIncrementCount > 0 }.count() + cartMkp.filter { it.value.product.isAvailable && it.value.quantityIncrementCount > 0 }.count()
     }
 
 }

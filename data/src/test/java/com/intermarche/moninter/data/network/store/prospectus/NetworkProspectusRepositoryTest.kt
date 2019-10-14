@@ -293,7 +293,7 @@ class NetworkProspectusRepositoryTest {
 
 private fun List<ProspectusProduct>.toProducts(): ProspectusProducts = ProspectusProducts(this, ProspectusFilters(
         brands = this.mapNotNull { it.brand }.distinct(),
-        universes = this.map { ProspectusUniverse(it.universeId, it.universe ?: "") }.distinct()
+        universes = this.map { ProspectusUniverse(it.universeId?:0, it.universe ?: "") }.distinct()
 ))
 
 private fun List<ProspectusProductJson>.toResponse(): ProspectusProductListResponseJson = ProspectusProductListResponseJson(

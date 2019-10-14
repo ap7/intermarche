@@ -4,7 +4,7 @@ import com.google.common.truth.Truth
 import com.intermarche.moninter.data.cart.LocalShoppingCartRepository
 import com.intermarche.moninter.data.network.checkout.CheckoutApi
 import com.intermarche.moninter.data.network.store.delivery.OrderResponseJson
-import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
+import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ElementsForSync
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.checkout.OrderPlacement
@@ -60,7 +60,7 @@ class PlaceOrderServiceTest {
         service.placeOrder(orderPlacement).test()
 
         // Then
-        verify(cartSyncer).clearData()
+        verify(cartSyncer).clearData(ITM)
     }
 
     @Test
@@ -80,14 +80,14 @@ class PlaceOrderServiceTest {
     @Test
     fun should_simply_clear_data_on_syncer_when_order_was_paid() {
         // Given
-        given(cartSyncer.clearData()).willReturn(Completable.complete())
+        given(cartSyncer.clearData(ITM)).willReturn(Completable.complete())
 
         // When
         val test = service.orderWasPaid().test()
 
         // Then
         test.assertComplete()
-        verify(cartSyncer).clearData()
+        verify(cartSyncer).clearData(ITM)
     }
 }
 

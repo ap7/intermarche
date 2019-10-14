@@ -8,7 +8,10 @@ import com.intermarche.moninter.data.network.product.ProductJson.BenefitJson
 import com.intermarche.moninter.data.network.product.ProductJson.PictogramJson
 import com.intermarche.moninter.data.network.product.ProductJson.ProductTypeJson
 import com.intermarche.moninter.data.network.product.ProductJson.UnitSalesPriceTypeJson
+import com.intermarche.moninter.data.network.product.ProductMarketPlaceJson
+import com.intermarche.moninter.data.network.product.SimilarOfferJson
 import com.intermarche.moninter.domain.product.ProductMarketPlace
+import com.intermarche.moninter.domain.product.SimilarOffer
 
 data class ProductDetailsJson(
         @SerializedName("categories") val categories: ProductCategoriesJson?,
@@ -43,7 +46,7 @@ data class ProductDetailsJson(
         @SerializedName("origine") val productOrigin: String? = null,
         @SerializedName("idUnivers") val universeId: Int?,
         @SerializedName("dispoCataloguePdv") val isAvailableInStore: Boolean = true,
-        @SerializedName("marketplace") val marketPlace: ProductMarketPlace?)
+        @SerializedName("marketplace") val marketPlace: ProductMarketPlaceJson?)
 
 data class ProductNutritionFactsJson(@SerializedName("valEnergieKcal") val energyKCal: Double?,
                                      @SerializedName("valEnergieKj") val energyKJ: Double?,
@@ -117,6 +120,7 @@ data class ProductOriginJson(@SerializedName("eleveEn") val raisedAt: String?,
                              @SerializedName("abattuEn") val killedAt: String?,
                              @SerializedName("variete") val specie: String?,
                              @SerializedName("origine") val origin: String?)
+
 
 fun ProductDetailsJson.toProductJson(): ProductJson {
     return ProductJson(

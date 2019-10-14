@@ -126,12 +126,6 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     @Inject lateinit var homeCustomisationViewModelFactory: HomeCustomisationViewModelFactory
     private lateinit var homeCustomisationViewModel: HomeCustomisationViewModel
     private val binding by bind<com.intermarche.moninter.databinding.HomeActivityBinding>(R.id.cl_root_content)
-    private var isProspectusEnabled = true
-    private var isRayonsEnabled = true
-    private var isGalleryEnabled = true
-    private var is50AnsEnabled = true
-    private var isPendingOrderEnabled = true
-    private var isLoyaltyEnabled = true
     var isSearchAvailabe = false
 
 
@@ -294,39 +288,32 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
             HomeCustomisation.items.forEach {
                 when (it.keyLocal) {
                     PROSPECTUS -> {
-                        isProspectusEnabled = it.isEnabled
-                        rearrangeItemView(R.id.home_prospectuses, index)
+                         rearrangeItemView(R.id.home_prospectuses, index)
 
                     }
                     RAYONS -> {
-                        isRayonsEnabled = it.isEnabled
-                        rearrangeItemView(R.id.products_categories, index)
+                         rearrangeItemView(R.id.products_categories, index)
                     }
                     GALLERIES -> {
-                        isGalleryEnabled = it.isEnabled
-                        rearrangeItemView(R.id.home_galleries, index)
+                         rearrangeItemView(R.id.home_galleries, index)
                     }
                     SHOPANIMATION -> {
-                        is50AnsEnabled = it.isEnabled
-                        rearrangeItemView(R.id.shop_animations, index)
+                         rearrangeItemView(R.id.shop_animations, index)
 
                     }
                     COMMANDES -> {
-                        isPendingOrderEnabled = it.isEnabled
-                        rearrangeItemView(R.id.home_pending_order, index)
+                         rearrangeItemView(R.id.home_pending_order_container, index)
 
                     }
                     LOYALTY -> {
-                        isLoyaltyEnabled = it.isEnabled
-                        rearrangeItemView(R.id.home_loyalty_container, index)
-
+                         rearrangeItemView(R.id.home_loyalty_container, index)
                     }
 
                 }
                 index += 1
             }
         }
-        if (isProspectusEnabled) {
+
             disposables += viewModel.observeProspectuses()
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
@@ -341,21 +328,14 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                                    prospectusesViewManager.onError()
                                    exceptionReporter.reportException(error)
                                })
-            prospectusesViewManager.hideProspectuses(false)
-        } else {
-            prospectusesViewManager.hideProspectuses(true)
-        }
 
-        if (isRayonsEnabled) {
             if (binding.productUniversesViewModel == null) {
                 binding.productUniversesViewModel = productUniversesViewModel
             }
             productUniversesViewModel.setHomeUniverse()
-        } else {
-            binding.productUniversesViewModel = null
-        }
 
-        if (isGalleryEnabled) {
+
+
             viewModel.hideGalleries(false)
             if (homeGalleries == null) {
                 homeGalleries = viewModel.homeGalleries as HomeGalleryViewModelV2
@@ -367,12 +347,9 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
             }
             viewModel.retryGalleries()
 
-        } else {
-            viewModel.hideGalleries(true)
-            homeGalleries = null
-        }
 
-        if (is50AnsEnabled) {
+
+
             disposables += viewModel.observeHomeShopAnimations()
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
@@ -390,30 +367,23 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
                                })
 
-        } else {
-            shop_animations.go(true)
-        }
-        val pendingOrdersMaybe = if (isPendingOrderEnabled)
-            viewModel.observePendingOrders()
+
+        val pendingOrdersMaybe =  viewModel.observePendingOrders()
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
                     .onErrorReturn {
                         Timber.e(it)
                         empty()
                     }
-        else
-            Observable.just(empty())
 
-        val loyaltyMaybe = if (isLoyaltyEnabled)
-            viewModel.observeLoyalty()
+
+        val loyaltyMaybe = viewModel.observeLoyalty()
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
                     .onErrorReturn {
                         Timber.e(it)
                         LoyaltyState(null, NOT_CONNECTED)
                     }
-        else
-            Observable.just(LoyaltyState(null, HIDE))
 
         disposables += Observable.zip(pendingOrdersMaybe,
                                       loyaltyMaybe,
@@ -430,7 +400,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                         CrashlyticsExceptionReporter.reportNotFatalException(it, "${HomeActivity::class.java.simpleName}OnResume")
                     })
 
-        var welcomeMsg = viewModel.getWelcomeMsg(viewModel.userFirstName, this.applicationContext, Calendar.getInstance())
+        val welcomeMsg = viewModel.getWelcomeMsg(viewModel.userFirstName, this.applicationContext, Calendar.getInstance())
         binding.txtUserName.text = welcomeMsg
     }
 
@@ -508,20 +478,12 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
     private fun onRefreshAll() {
         viewModel.apply {
-            if (isProspectusEnabled) {
-                retryProspectusesLoad()
-            }
+            retryProspectusesLoad()
             retryNextSlots()
-            if (isLoyaltyEnabled)
-                retryLoyalty()
-            if (isPendingOrderEnabled)
-                retryPendingOrders()
-            if (is50AnsEnabled) {
-                retryShopAnimationsLoad()
-            }
-            if (isGalleryEnabled) {
-                retryGalleries()
-            }
+            retryLoyalty()
+            retryPendingOrders()
+            retryShopAnimationsLoad()
+            retryGalleries()
         }
         swipeRefresh.isRefreshing = false
     }

@@ -3,7 +3,7 @@ package com.intermarche.moninter.domain.cart
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.data.cart.EmptyShoppingCartException
 import com.intermarche.moninter.domain.UserSession
-import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
+import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Empty
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
@@ -216,7 +216,7 @@ class ShoppingCartTest {
 
         //When
         val test = localShoppingCart.syncForCheckout().test()
-        val lastValorisationTest = localShoppingCart.lastValorisation.test()
+        val lastValorisationTest = localShoppingCart.lastValorisationITM.test()
 
         //Then
         verify(syncer).forceSyncNow(eq(true))
@@ -261,16 +261,10 @@ class ShoppingCartTest {
 
         //When
         val test = localShoppingCart.syncForCheckout().test()
-        val lastValorisationTest = localShoppingCart.lastValorisation.test()
+        val lastValorisationTest = localShoppingCart.lastValorisationITM.test()
 
         //Then
         verify(syncer).forceSyncNow(eq(true))
-        lastValorisationTest.check(0) { status ->
-            assertThat(status.get().items).hasSize(3)
-            assertThat(status.get().items).withPredicates().contains { it is Item && it.product.idProduit == "ean2" }
-            assertThat(status.get().items).withPredicates().contains { it is Item && it.product.idProduit == "ean3" }
-            assertThat(status.get().items).withPredicates().contains { it is Item && it.product.idProduit == "ean4" }
-        }
     }
 
     /* *********************************************

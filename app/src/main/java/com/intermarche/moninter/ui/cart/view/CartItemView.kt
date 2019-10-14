@@ -5,10 +5,8 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.core.toPricePerUnitLabel
-import com.intermarche.moninter.domain.cart.CART_TYPE
-import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
-import com.intermarche.moninter.domain.cart.CART_TYPE.MKP
+import com.intermarche.moninter.domain.cart.CartType
+import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ui.cart.UiCartItem
@@ -25,7 +23,7 @@ import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.showPopupMenu
 
 
-class CartItemView(override val view: View, private val callbacks: Callbacks, val typeCart: CART_TYPE) : ViewHolderDelegate<UiCartItem> {
+class CartItemView(override val view: View, private val callbacks: Callbacks, val typeCart: CartType) : ViewHolderDelegate<UiCartItem> {
 
     private val descriptionView = view.findViewById<TextView>(R.id.cart_item_description)
     private val conditioningView = view.findViewById<TextView>(R.id.cart_item_conditioning)
@@ -53,8 +51,11 @@ class CartItemView(override val view: View, private val callbacks: Callbacks, va
     private val marketPlaceDeliveryView = view.findViewById<TextView>(R.id.market_place_delivery)
 
     override fun bindItem(item: UiCartItem) {
-        item.apply {
 
+        item.apply {
+            view.setOnClickListener {
+                callbacks.onProductClick(item = this.cartItem)
+            }
             if (typeCart == ITM) {
                 moreMenuCartPictoIcon.show()
             } else {
@@ -128,8 +129,11 @@ class CartItemView(override val view: View, private val callbacks: Callbacks, va
             }
 
             if (isAvailable) {
-
-                productPriceView.text = if (productPrice.trim().equals("null")) "" else productPrice.replace("null","")
+                productPrice?.let {
+                    productPriceView.text = if (productPrice.trim() == "null") "" else productPrice.replace("null", "")
+                } ?: kotlin.run {
+                    productPriceView.go()
+                }
                 availableView.show()
                 if (typeCart == ITM) {
                     moreMenuCartPictoIcon.show()
@@ -162,7 +166,8 @@ class CartItemView(override val view: View, private val callbacks: Callbacks, va
             }
             totalInitialPriceView.apply {
                 if (totalInitialPrice == null) {
-                    hide()
+                    text = ""
+                    go()
                 } else {
                     text = totalInitialPrice
                     show()
@@ -213,5 +218,6 @@ class CartItemView(override val view: View, private val callbacks: Callbacks, va
         fun onDeleteClick(item: Item)
         fun onReplaceClick(item: Item)
         fun onAddCommentClick(item: Item)
+        fun onProductClick(item: Item)
     }
 }

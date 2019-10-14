@@ -16,7 +16,6 @@ import com.intermarche.moninter.data.network.cart.toSynchronizedItems
 import com.intermarche.moninter.data.network.checkout.CheckoutApi
 import com.intermarche.moninter.data.network.checkout.CheckoutRequestJson
 import com.intermarche.moninter.data.network.store.delivery.toCheckoutMethods
-import com.intermarche.moninter.domain.NeedReLoggingException
 import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.CartEvent
@@ -27,6 +26,7 @@ import com.intermarche.moninter.domain.cart.CartEventType.QUANTITY
 import com.intermarche.moninter.domain.cart.CartEventType.QUANTITY_MKP
 import com.intermarche.moninter.domain.cart.CartEventType.SUBSTITUTION
 import com.intermarche.moninter.domain.cart.CartSnapshot
+import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.ElementsForSync
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.cart.SnapshotItem
@@ -90,8 +90,8 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
         needsUpdate.onNext(Unit)
     }
 
-    override fun clearData(): Completable {
-        return cartRepository.drop()
+    override fun clearData(cartType: CartType): Completable {
+        return cartRepository.drop(cartType)
     }
 
 
@@ -114,9 +114,6 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
     private fun processSync(): Single<Unit> = forceSyncNow(valorizationNeeded.value)
             .map { Unit }
             .onErrorReturn {
-                if (it is NeedReLoggingException) {
-                    needReLoggingNeed.onNext(true)
-                }
                 Unit
             }
 

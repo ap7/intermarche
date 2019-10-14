@@ -50,7 +50,8 @@ class Data {
                 offerId =offerId,
                 offers = emptyList(),
                 seller = Vendeur("Test", Ratings(3.5F,12),""),
-                state = "Neuf"
+                state = "Neuf",
+                benefits = emptyList()
         )
 
         val productDetails = ProductDetails(

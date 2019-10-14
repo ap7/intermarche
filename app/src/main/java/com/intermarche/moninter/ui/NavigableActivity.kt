@@ -9,6 +9,7 @@ import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
 import com.google.android.material.tabs.TabLayout.Tab
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFavouriteProductsListEnabled
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.findById
 import com.intermarche.moninter.utils.getColorCompat
@@ -77,7 +78,9 @@ abstract class NavigableActivity(private val layoutId: Int,
         bottomNavigationTab.apply {
             addOnTabSelectedListener(this@NavigableActivity)
         }
-
+        if (!isFavouriteProductsListEnabled()) {
+            bottomNavigationTab.getTabAt(2)?.text = this.resources.getString(R.string.nav_bar_my_products_legacy)
+        }
         bottomNavigationTab.getTabAt(type.index)?.decorateWithSelectedDrawable()
     }
 

@@ -9,7 +9,7 @@ apply plugin: 'com.google.gms.google-services'
 apply from: "$rootDir/gradle/jacoco.gradle"
 
 ext.versionMajor = 5
-ext.versionMinor = 2
+ext.versionMinor = 3
 ext.versionPatch = 0
 ext.versionClassifier = ""
 
@@ -17,6 +17,7 @@ ext.versionClassifier = ""
 /* API KEYS */
 def batch_dev_api_key = "5B5B3212C5EEC9A0E9F5A68AE9A8BD"
 def batch_live_api_key = "5A1EDD91B7CF4C03F63AEE97057CDB"
+def google_places_api_key = "AIzaSyCOPGWZUbfUiPwM8YYSu5HFfn2afrGPpO8"
 /* ======== */
 
 def buildNumber = project.properties['build_number'] ?: "XX"
@@ -198,6 +199,7 @@ android {
             buildConfigField "String", "AT_LOG", "\"logc187\""
             buildConfigField "String", "AT_SECURED_LOG", "\"logs1187\""
 
+            buildConfigField "String", "GOOGLE_PLACES_KEY", "\"${google_places_api_key}\""
         }
 
         auto {
@@ -231,7 +233,7 @@ android {
             buildConfigField "String", "BATCH_API_KEY", "\"${batch_live_api_key}\""
             buildConfigField "String", "CRITIZR_KEY", "\"b0838318040e151e2bf189b12a86c7c5\""
 
-
+            buildConfigField "String", "GOOGLE_PLACES_KEY", "\"${google_places_api_key}\""
         }
 
 
@@ -292,7 +294,7 @@ dependencies {
     kapt "com.github.bumptech.glide:compiler:$glide_version"
     implementation "com.google.android.gms:play-services-location:$play_services_location_version"
     implementation "com.google.android.gms:play-services-maps:$play_services_maps_version"
-    implementation "com.google.android.gms:play-services-places:$play_services_places_version"
+    implementation "com.google.android.libraries.places:places:$google_places_version"
     implementation "com.google.android.gms:play-services-vision:$play_services_vision_version"
     implementation "com.google.android.gms:play-services-ads:$play_services_ads_version"
     implementation "com.google.maps.android:android-maps-utils:$android_maps_utils_version"

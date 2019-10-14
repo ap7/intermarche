@@ -5,7 +5,6 @@ import android.text.TextUtils
 import com.intermarche.moninter.data.analytics.data.favourites.UsualProductsStats
 import com.intermarche.moninter.data.analytics.trackers.adjust.AdjustTagManager
 import com.intermarche.moninter.data.analytics.trackers.apptentive.ApptentiveTagManager
-import com.intermarche.moninter.data.analytics.trackers.atinternet.AtTagManager
 import com.intermarche.moninter.data.analytics.trackers.batch.BatchTagManager
 import com.intermarche.moninter.data.analytics.trackers.contentsquare.ContentSquareTagManager
 import com.intermarche.moninter.data.analytics.trackers.dynatrace.DynatraceErrorName
@@ -42,7 +41,6 @@ import java.io.InputStream
 
 class TagManager(private val tagLooper: TagLooper,
                  private val batchTagManager: BatchTagManager,
-                 private val atTagManager: AtTagManager,
                  private val dynatraceTagManager: DynatraceTagManager,
                  private val apptentiveTagManager: ApptentiveTagManager,
                  private val adjustTagManager: AdjustTagManager,
@@ -52,10 +50,6 @@ class TagManager(private val tagLooper: TagLooper,
 
     private fun withBatch(closure: BatchTagManager.() -> Unit) {
         tagLooper.sendTag { batchTagManager.closure() }
-    }
-
-    private fun withAT(closure: AtTagManager.() -> Unit) {
-        tagLooper.sendTag { atTagManager.closure() }
     }
 
     private fun withDynatrace(closure: DynatraceTagManager.() -> Unit) {
@@ -81,9 +75,7 @@ class TagManager(private val tagLooper: TagLooper,
     //================================================
 
     fun sendAppLaunchTag() {
-        withAT {
-            appLaunch()
-        }
+
         withBatch {
             appLaunch()
         }
@@ -95,71 +87,96 @@ class TagManager(private val tagLooper: TagLooper,
         }
     }
 
-    fun sendAppGoesBackgroundTag() = withAT { appGoesBackground() }
+    fun sendAppGoesBackgroundTag() = {}
 
-    fun sendAppGoesForegroundTag() = withAT { appGoesForeground() }
+    fun sendAppGoesForegroundTag() = {}
 
-    fun sendAccountAuthenticationViewTag() = withAT { accountAuthentication() }
+    fun sendAccountAuthenticationViewTag() = {}
 
-    fun sendAuthenticationViewTag() = withAT { authentication() }
+    fun sendAuthenticationViewTag() = {}
 
     fun sendAccountHomeViewTag() {
-        withAT { accountHome() }
         withApptentive { accountHomeShown() }
     }
 
-    fun sendAccountAuthenticationTouchTag() = withAT { accountAuthenticationConnectTouch() }
+    fun sendAccountAuthenticationTouchTag() = {}
+    fun sendAccountLogOutTouchTag() = {}
 
-    fun sendAccountLogOutTouchTag() = withAT { accountLogOutTouch() }
+    fun sendAccountInfoViewTag() = {}
 
-    fun sendAccountInfoViewTag() = withAT { accountInfo() }
+    fun sendAccountProfileViewTag() = {}
 
-    fun sendAccountProfileViewTag() = withAT { accountProfile() }
+    fun sendAccountAddressesViewTag() = {}
+    fun sendAccountCredentialsViewTag() = {}
+    fun sendAccountOrdersViewTag() = {}
 
-    fun sendAccountAddressesViewTag() = withAT { accountAddresses() }
+    fun sendAccountOrdersEmptyViewTag() = {}
 
-    fun sendAccountCredentialsViewTag() = withAT { accountCredentials() }
+    fun sendAccountOrderDetailViewTag() = {}
 
-    fun sendAccountOrdersViewTag() = withAT { accountOrders() }
+    fun sendAccountHelpAndContactViewTag() = {}
 
-    fun sendAccountOrdersEmptyViewTag() = withAT { accountOrdersEmpty() }
+    fun sendPartAccountCreationPartViewTag() = {}
 
-    fun sendAccountOrderDetailViewTag() = withAT { accountOrdersDetail() }
+    fun sendStep1ProAccountCreationViewTag() = {}
 
-    fun sendAccountHelpAndContactViewTag() = withAT { accountHelpContact() }
-
-    fun sendPartAccountCreationPartViewTag() = withAT { partAccountCreation() }
-
-    fun sendStep1ProAccountCreationViewTag() = withAT { accountSignupProStep1() }
-
-    fun sendStep2ProAccountCreationViewTag() = withAT { accountSignupProStep2() }
+    fun sendStep2ProAccountCreationViewTag() = {}
 
     fun sendAccountCreationAborted() = withApptentive { accountCreationAborted() }
 
     fun sendAccountCompletionAborted() = withApptentive { accountCompletionAborted() }
 
-    fun sendCartViewTag() = withAT { cartDisplayed() }
+    fun sendCartViewTag() = {}
 
-    fun sendEmptyCartViewTag() = withAT { cartEmptyView() }
+    fun sendEmptyCartViewTag() = {}
 
     fun sendStoreDetailViewTag(id: String,
                                name: String,
                                zipCode: String?,
                                pickupModes: List<Store.AccessMode>) {
-        withAT { storeDetailView(id, name, zipCode, pickupModes) }
+
         withBatch { storeDetailView() }
     }
 
-    fun sendStoreBottomBarNavigationTag() = withAT { bottomBarStoreNavigation() }
-    fun sendShelvesBottomBarNavigationTag() = withAT { bottomBarShelvesNavigation() }
-    fun sendFavouritesBottomBarNavigationTag() = withAT { bottomBarFavouritesNavigation() }
-    fun sendLoyaltyBottomBarNavigationTag() = withAT { bottomBarLoyaltyNavigation() }
-    fun sendAccountBottomBarNavigationTag() = withAT { bottomBarAccountNavigation() }
-    fun sendFirstSignUpCredentialsViewTag() = withAT { accountSignupCredentialsFirst() }
-    fun sendSignUpCredentialsViewTag() = withAT { accountSignupCredentials() }
-    fun sendExistingSignUpCredentialsViewTag() = withAT { accountSignupCredentialsExisting() }
-    fun sendFirstValidSignUpCredentialsViewTag() = withAT { accountSignupCredentialsValidFirst() }
-    fun sendValidSignUpCredentialsViewTag() = withAT { accountSignupCredentialsValid() }
+    fun sendStoreBottomBarNavigationTag() {
+
+    }
+
+    fun sendShelvesBottomBarNavigationTag() {
+
+    }
+
+    fun sendFavouritesBottomBarNavigationTag() {
+
+    }
+
+    fun sendLoyaltyBottomBarNavigationTag() {
+
+    }
+
+    fun sendAccountBottomBarNavigationTag() {
+
+    }
+
+    fun sendFirstSignUpCredentialsViewTag() {
+
+    }
+
+    fun sendSignUpCredentialsViewTag() {
+
+    }
+
+    fun sendExistingSignUpCredentialsViewTag() {
+
+    }
+
+    fun sendFirstValidSignUpCredentialsViewTag() {
+
+    }
+
+    fun sendValidSignUpCredentialsViewTag() {
+
+    }
 
     fun sendSignInSuccess() = withAdjust { signInSuccess() }
 
@@ -175,15 +192,6 @@ class TagManager(private val tagLooper: TagLooper,
                       benefitCodeWasUsed: Boolean,
                       couponWasUsed: Boolean,
                       paymentMethod: PaymentOption?) {
-        withAT {
-            orderRecap(timeSlot = timeSlot,
-                    method = method,
-                    orderId = orderId,
-                    cartTotalQuantity = cartTotalQuantity,
-                    totalPrice = totalPrice
-
-            )
-        }
 
         withBatch {
             orderRecap(timeSlot.start.toLocalDate(),
@@ -201,17 +209,6 @@ class TagManager(private val tagLooper: TagLooper,
     }
 
     fun sendOrderConfirmation(method: Store.AccessMode, timeSlot: DeliveryMethod.TimeSlot, orderId: String, orderPlacement: OrderPlacement, shippingFees: Double, cartId: String, cartItems: List<Item>, totalPrice: Double) {
-        withAT {
-            orderConfirmation(timeSlot = timeSlot,
-                    method = method,
-                    orderId = orderId,
-                    orderPlacement = orderPlacement,
-                    shippingFees = shippingFees,
-                    cartItems = cartItems,
-                    cartId = cartId,
-                    totalPrice = totalPrice)
-        }
-
         withContentSquare {
             orderRecap(totalPrice.toFloat(), orderId)
         }
@@ -234,9 +231,6 @@ class TagManager(private val tagLooper: TagLooper,
             quickViewVisited(product.label, product.brand)
         }
 
-        withAT {
-            showQuickViewFromSearch(product.idProduit, product.label)
-        }
     }
 
     fun sendQuickViewOpenedFromFavourites(product: Product) = withBatch { favouriteQuickViewVisited(product.label) }
@@ -247,7 +241,6 @@ class TagManager(private val tagLooper: TagLooper,
 
     fun sendQuickViewOpenedFromFamily(product: Product, universe: String, shelf: String, family: String) {
         withBatch { quickViewVisited(product.label, product.brand) }
-        withAT { showQuickViewFromFamily(product, universe, shelf, family) }
     }
 
     /**
@@ -313,7 +306,6 @@ class TagManager(private val tagLooper: TagLooper,
     }
 
     fun sendPlaceOrderWithPayment() {
-        withAT { placeOrderWithPayment() }
         withDynatrace {
             finishCheckoutPayment()
             launchCheckoutPaymentCB()
@@ -355,10 +347,6 @@ class TagManager(private val tagLooper: TagLooper,
 
     fun sendShowProspectus(homeProspectus: HomeProspectus, position: Int) {
         withBatch { showProspectus(homeProspectus.name) }
-        withAT {
-            clickOnProspectus(homeProspectus, position + 1)
-            prospectusView(homeProspectus)
-        }
         withApptentive {
             this.prospectusShown()
         }
@@ -378,13 +366,11 @@ class TagManager(private val tagLooper: TagLooper,
 
 
     fun chooseProspectusDisplayType(homeProspectus: HomeProspectus, mode: String) {
-        withAT { selectProspectusMode(homeProspectus, mode) }
         withApptentive { prospectusModeChanged() }
     }
 
     fun sendSignupSuccessFromAccountCompletion() {
         withBatch { signupSuccessFromAccountCompletion() }
-        withAT { signupSuccessFromAccountCompletion() }
         withApptentive { signupSuccess() }
         withAdjust { signUpSuccess() }
     }
@@ -419,29 +405,21 @@ class TagManager(private val tagLooper: TagLooper,
 
     fun sendProductSearch() = withBatch { searchProduct() }
 
-    fun sendMinimumOrderDeliveryMethodMessageView(deliveryMethod: DeliveryMethod?, message: String) =
-            withAT {
-                when (deliveryMethod?.accessMode) {
-                    SHIPPING -> shippingMinimumOrderMessage(message)
-                    DRIVE -> driveMinimumOrderMessage(message)
-                    DRIVE24 -> drive24MinimumOrderMessage(message)
-                    PICKUP -> pickupMinimumOrderMessage(message)
-                }
-            }
+    fun sendMinimumOrderDeliveryMethodMessageView(deliveryMethod: DeliveryMethod?, message: String) {
 
-    fun sendShippingAddressSelectionView() = withAT { shippingAddressSelection() }
-
-    fun sendPaymentView(method: Store.AccessMode, timeSlot: DeliveryMethod.TimeSlot, isFollowingOrder: Boolean?) = withAT {
-        paymentView(
-                deliveryDate = timeSlot.start.toLocalDate(),
-                startTimeSlot = timeSlot.start.toLocalTime(),
-                endTimeSlot = timeSlot.end.toLocalTime(),
-                pickupMode = method,
-                isFollowingOrder = isFollowingOrder ?: false
-        )
     }
 
-    fun sendEditBillingAddressView() = withAT { editBillingAddress() }
+    fun sendShippingAddressSelectionView() {
+
+    }
+
+    fun sendPaymentView(method: Store.AccessMode, timeSlot: DeliveryMethod.TimeSlot, isFollowingOrder: Boolean?) {
+
+    }
+
+    fun sendEditBillingAddressView()  {
+
+    }
 
     fun sendLoyaltyTermsConfirmed(isCreation: Boolean) {
         withBatch { loyaltyTermsConfirmed() }
@@ -451,36 +429,41 @@ class TagManager(private val tagLooper: TagLooper,
     fun sendLeaveLoyalty() = withApptentive { loyaltyVisited() }
 
     fun sendLoyaltyVouchersZonePressed() {
-        withAT { loyaltyVouchersZonePressed() }
-    }
+     }
 
 
     fun sendEnterCheckout(price: Double, itemCount: Int, cartId: String, cartItems: List<Item>) {
-        withAT {
-            val totalQuantityProducts = cartItems.sumBy { it.quantityIncrementCount }
-            val hasSubstitutableItem = cartItems.any { it.acceptsSubstitution }
-            enterCheckout(price, totalQuantityProducts, itemCount, hasSubstitutableItem, cartItems, cartId)
-        }
+
     }
 
-    fun sendShowTimeSlotsFromCheckout(deliveryMethod: DeliveryMethod) = withAT { showTimeSlots(deliveryMethod) }
-
-    fun sendTerminate() = withAT { closeApp() }
-
-    fun sendNoDeliveryAddressOnCheckoutSlots() = withAT { noDeliveryAddressOnTimeslots() }
-
-    fun sendAddressNotServedOnCheckoutSlots() = withAT { addressNotServedOnTimeSlots() }
-
-    fun sendCumbersomeNotAvailableForDrive24() = withAT { cumbersomeNotAvailableForDrive24() }
-
-    fun sendLoyaltyHomeScreenWhenUserIsPro() = withAT { loyaltyHomeWhenUserIsPro() }
-
-    fun sendCheckoutDeliveryAndSlot(method: Store.AccessMode, timeSlot: DeliveryMethod.TimeSlot) = withAT {
-        checkoutModeAndSlots(timeSlot.start.toLocalDate(), timeSlot.start.toLocalTime(), timeSlot.end.toLocalTime(), method)
+    fun sendShowTimeSlotsFromCheckout(deliveryMethod: DeliveryMethod) {
     }
 
-    fun sendItineraryToStore(storeId: String) = withAT {
-        itineraryToStore(storeId)
+    fun sendTerminate(){
+    }
+
+    fun sendNoDeliveryAddressOnCheckoutSlots(){
+
+    }
+
+    fun sendAddressNotServedOnCheckoutSlots(){
+
+    }
+
+    fun sendCumbersomeNotAvailableForDrive24() {
+
+    }
+
+    fun sendLoyaltyHomeScreenWhenUserIsPro() {
+
+    }
+
+    fun sendCheckoutDeliveryAndSlot(method: Store.AccessMode, timeSlot: DeliveryMethod.TimeSlot)  {
+
+    }
+
+    fun sendItineraryToStore(storeId: String)  {
+
     }
 
     fun sendErrorLaunchCheckout(errorType: TagError, throwable: Throwable) = withDynatrace {
@@ -648,27 +631,12 @@ class TagManager(private val tagLooper: TagLooper,
     }
 
     fun sendLoadedVouchersShown(hasLoadedVouchers: Boolean) {
-        withAT {
-            if (hasLoadedVouchers) {
-                loadedVouchersShown()
-            } else {
-                emptyLoadedVoucherShown()
-            }
-        }
     }
 
     fun sendAvailableVouchersShown(isFull: Boolean) {
-        withAT {
-            if (isFull) {
-                maxVouchersDownloadedShown()
-            } else {
-                availableVouchersShown()
-            }
-        }
     }
 
     fun sendVoucherDetailsShown() {
-        withAT { voucherDetails() }
     }
 
     fun sendVouchersLeft() {
@@ -676,21 +644,23 @@ class TagManager(private val tagLooper: TagLooper,
     }
 
     fun sendAddOneVoucher() {
-        withAT { addOneVoucher() }
-    }
+     }
 
     fun sendVouchersLoaded() {
         withApptentive { vouchersLoaded() }
-        withAT { loadVouchersOnCard() }
+     }
+
+    fun sendTooManyVouchersAdded() {
+
     }
 
-    fun sendTooManyVouchersAdded() = withAT {
-        tooManyVouchersAdded()
+    fun sendHasNotConfirmedPreLoadedVouchers() {
+
     }
 
-    fun sendHasNotConfirmedPreLoadedVouchers() = withAT { hasNotConfirmedPreLoadedVouchers() }
+    fun sendHasNotConfirmedPreloadedVouchersAndQuit() {
 
-    fun sendHasNotConfirmedPreloadedVouchersAndQuit() = withAT { hasNotConfirmedPreLoadedVouchersAndQuit() }
+    }
 
     fun sendFeedbackVisited() {
         withApptentive {
@@ -698,41 +668,74 @@ class TagManager(private val tagLooper: TagLooper,
         }
     }
 
-    fun sendDownloadInfo(adjustData: JSONObject) = withAT { downloadInfo(adjustData) }
+    fun sendDownloadInfo(adjustData: JSONObject) {
+
+    }
 
     fun sendOrderRecap(price: Float, orderNumber: String) = withContentSquare { orderRecap(price, orderNumber) }
 
-    fun sendDelevrySlot() = withAT { hasOpenedDeleverySlots() }
+    fun sendDelevrySlot()  {
 
-    fun sendDeleveryOrWithdrawalSlots() = withAT { hasOpenedDeleveryOrWithdrawalSlots() }
+    }
 
-    fun sendFavouriteProductsViewWhenUserNotConnected() = withAT { favouriteProductsViewWhenUserNotConnected() }
+    fun sendDeleveryOrWithdrawalSlots() {
 
-    fun sendFavouriteProductsViewWhenUserConnectedAndPdvWithoutEcommerce() = withAT { favouriteProductsViewWhenUserConnectedAndPdvWithoutEcommerce() }
+    }
 
-    fun sendFavouriteProductsViewWhenUserConnectedAndListEmpty() = withAT { favouriteProductsViewWhenUserConnectedAndListEmpty() }
+    fun sendFavouriteProductsViewWhenUserNotConnected(){
 
-    fun sendFavouriteProductsViewWhenUserConnectedAndListNotEmpty() = withAT { favouriteProductsViewWhenUserConnectedAndListNotEmpty() }
+    }
 
-    fun sendSecondViewCreateAccountParticular() = withAT { secondViewCreateAccountParticular() }
+    fun sendFavouriteProductsViewWhenUserConnectedAndPdvWithoutEcommerce(){
 
-    fun sendProductDetailsOutOfAllPromotions() = withAT { productDetailsOutOfAllPromotions() }
+    }
 
-    fun sendProductDetailsFromSearch() = withAT { productDetailsFromSearch() }
+    fun sendFavouriteProductsViewWhenUserConnectedAndListEmpty(){
 
-    fun sendProductListOfFamilyInAllProduct() = withAT { productListOfFamilyInAllProduct() }
+    }
 
-    fun sendProductDetailsFromProductsListInPromotion() = withAT { productDetailsFromProductsListInPromotion() }
+    fun sendFavouriteProductsViewWhenUserConnectedAndListNotEmpty() {
 
-    fun sendProductDetailsFromProductsListOfStore(idPDV: String) = withAT { productDetailsFromProductsListOfStore(idPDV) }
+    }
 
-    fun sendStoreSelector() = withAT { storeSelector() }
+    fun sendSecondViewCreateAccountParticular() {
 
-    fun sendFilterStoreSelector() = withAT { FilterStoreSelector() }
+    }
 
-    fun sendStoreSelectorWithoutSearch() = withAT { storeSelectorWithoutSearch() }
+    fun sendProductDetailsOutOfAllPromotions(){
 
-    fun sendListProductsOfStore(idPDV: String) = withAT { listProductsOfStore(idPDV) }
+    }
+    fun sendProductDetailsFromSearch() {
+
+    }
+
+    fun sendProductListOfFamilyInAllProduct(){
+
+    }
+
+    fun sendProductDetailsFromProductsListInPromotion() {
+
+    }
+
+    fun sendProductDetailsFromProductsListOfStore(idPDV: String) {
+
+    }
+
+    fun sendStoreSelector()  {
+
+    }
+
+    fun sendFilterStoreSelector() {
+
+    }
+
+    fun sendStoreSelectorWithoutSearch() {
+
+    }
+
+    fun sendListProductsOfStore(idPDV: String){
+
+    }
 
     fun tagScreenView(appellant: String) {
         val screenName = getScreenName(appellant)

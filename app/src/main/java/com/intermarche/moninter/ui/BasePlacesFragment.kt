@@ -11,16 +11,15 @@ import android.widget.ArrayAdapter
 import android.widget.AutoCompleteTextView
 import androidx.fragment.app.Fragment
 import com.google.android.gms.common.ConnectionResult
-import com.google.android.gms.common.api.GoogleApiClient.Builder
 import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListener
 import com.google.android.gms.location.LocationServices
-import com.google.android.gms.location.places.Places
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.store.AndroidLocationProvider
 import com.intermarche.moninter.ui.store.AndroidLocationSource
 import com.intermarche.moninter.ui.store.GooglePlaceSearch
 import com.intermarche.moninter.ui.store.SearchLayoutManager.PlaceQuery
+import com.intermarche.moninter.utils.monInterApplication
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
@@ -39,12 +38,8 @@ abstract class BasePlacesFragment : Fragment(), OnConnectionFailedListener {
     var showAutoComplete = true
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val placeSearch = GooglePlaceSearch(Places.GeoDataApi,
-                                            Builder(requireContext())
-                                                    .addApi(Places.GEO_DATA_API)
-                                                    .enableAutoManage(requireActivity(), this)
-                                                    .build(),
-                                            Geocoder(requireContext(), Locale.getDefault()))
+
+        val placeSearch = GooglePlaceSearch(geocoder = Geocoder(requireContext(), Locale.getDefault()), client = monInterApplication.placesClient)
 
         val localSource = AndroidLocationSource(requireContext(),
                                                 AndroidLocationProvider(LocationServices.getFusedLocationProviderClient(requireActivity())))

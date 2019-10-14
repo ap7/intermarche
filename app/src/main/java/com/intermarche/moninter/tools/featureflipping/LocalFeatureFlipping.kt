@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.CUSTOMISATION_HOME
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.DOUBLE_PANIER
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.FAVOURITE_PRODUCTS_LIST
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.FID_ORDER_DATE
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.JACKPOT
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.PRODUCT_DETAILS_V3
@@ -29,6 +30,7 @@ object LocalFeatureFlipping : FeatureFlipping {
     fun isFidOrderDateEnabled() = isFeatureActivated(FID_ORDER_DATE)
     fun isJackpotEnabled() = isFeatureActivated(JACKPOT)
     fun isUsualProductsUpdateEnabled() = isFeatureActivated(USUAL_PRODUCTS_UPADTE)
+    fun isFavouriteProductsListEnabled() = isFeatureActivated(FAVOURITE_PRODUCTS_LIST)
 
 }
 

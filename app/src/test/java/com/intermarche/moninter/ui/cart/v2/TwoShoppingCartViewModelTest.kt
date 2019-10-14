@@ -41,7 +41,8 @@ class TwoShoppingCartViewModelTest {
         )
         val uiTwoShopping = UiTwoShopping(
                 isEcommerce = true,
-                discount = 0.0,
+                discountMkp = 0.0,
+                discountItm = 0.0,
                 eCommerceServices = emptyList(),
                 detailsPaniers = detailsPaniers,
                 numberProductIntermarche = 0
@@ -60,7 +61,8 @@ class TwoShoppingCartViewModelTest {
         val detailsPaniers = null
         val uiTwoShopping = UiTwoShopping(
                 isEcommerce = true,
-                discount = 0.0,
+                discountMkp = 0.0,
+                discountItm = 0.0,
                 eCommerceServices = emptyList(),
                 detailsPaniers = detailsPaniers,
                 numberProductIntermarche = 0
@@ -82,7 +84,8 @@ class TwoShoppingCartViewModelTest {
         )
         val uiTwoShopping = UiTwoShopping(
                 isEcommerce = true,
-                discount = 0.0,
+                discountMkp = 0.0,
+                discountItm = 0.0,
                 eCommerceServices = emptyList(),
                 detailsPaniers = detailsPaniers,
                 numberProductIntermarche = 1
@@ -101,7 +104,8 @@ class TwoShoppingCartViewModelTest {
         val detailsPaniers = null
         val uiTwoShopping = UiTwoShopping(
                 isEcommerce = true,
-                discount = 0.0,
+                discountMkp = 0.0,
+                discountItm = 0.0,
                 eCommerceServices = emptyList(),
                 detailsPaniers = detailsPaniers,
                 numberProductIntermarche = 1
@@ -124,7 +128,8 @@ class TwoShoppingCartViewModelTest {
         )
         val uiTwoShopping = UiTwoShopping(
                 isEcommerce = true,
-                discount = 0.0,
+                discountMkp = 0.0,
+                discountItm = 0.0,
                 eCommerceServices = emptyList(),
                 detailsPaniers = detailsPaniers,
                 numberProductIntermarche = 1
@@ -146,7 +151,8 @@ class TwoShoppingCartViewModelTest {
         )
         val uiTwoShopping = UiTwoShopping(
                 isEcommerce = false,
-                discount = 0.0,
+                discountMkp = 0.0,
+                discountItm = 0.0,
                 eCommerceServices = emptyList(),
                 detailsPaniers = detailsPaniers,
                 numberProductIntermarche = 1

@@ -34,7 +34,6 @@ import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.Mockito.never
 import org.mockito.Mockito.verify
-import org.mockito.Mockito.verifyZeroInteractions
 import org.mockito.junit.MockitoJUnitRunner
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
@@ -348,7 +347,7 @@ class NetworkLoyaltyRepositoryTest {
         given(accountService.updateAccount(any(), any())).willReturn(Completable.complete())
         val loyaltyRepository = NetworkLoyaltyRepository(loyaltyApi, Gson(), accountService, cache)
         // When
-        loyaltyRepository.deleteLoyaltyCard("").test()
+        loyaltyRepository.deleteLoyaltyCard("", "", "", "").test()
         // Then
         then(accountService).should(once()).updateAccount(any(), any())
     }

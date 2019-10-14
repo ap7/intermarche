@@ -5,13 +5,10 @@ import android.content.Context
 import android.content.Intent
 import android.location.Geocoder
 import android.os.Bundle
-import android.util.Log
 import android.widget.ArrayAdapter
 import com.google.android.gms.common.ConnectionResult
-import com.google.android.gms.common.api.GoogleApiClient.Builder
 import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListener
 import com.google.android.gms.location.LocationServices
-import com.google.android.gms.location.places.Places
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
@@ -28,10 +25,10 @@ import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.monInterApplication
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import kotlinx.android.synthetic.main.account_address_billing_edit_activity.*
-import kotlinx.android.synthetic.main.full_form_layout.*
 import timber.log.Timber
 import java.util.Locale
 import javax.inject.Inject
@@ -71,12 +68,7 @@ class AccountEditBillingAddressActivity : BaseActivity(R.layout.account_address_
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
-        val placeSearch = GooglePlaceSearch(Places.GeoDataApi,
-                                            Builder(this)
-                                                    .addApi(Places.GEO_DATA_API)
-                                                    .enableAutoManage(this, this)
-                                                    .build(),
-                                            Geocoder(this, Locale.getDefault()))
+        val placeSearch = GooglePlaceSearch(geocoder = Geocoder(this, Locale.getDefault()), client = monInterApplication.placesClient)
         val locationSource = AndroidLocationSource(this,
                                                    AndroidLocationProvider(LocationServices.getFusedLocationProviderClient(this)))
         viewModel = AccountEditBillingAddressViewModelPlacesFactory(editBillingAddressViewModelAssets = vmAssets, placeSearch = placeSearch, locationSource = locationSource).supply(initialAddress = intent.getParcelableExtra(INITIAL_BILLING_ADDRESS_EXTRA))

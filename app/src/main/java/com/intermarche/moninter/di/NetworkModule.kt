@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.annotation.Nullable
 import com.google.gson.Gson
 import com.intermarche.moninter.BuildConfig
+import com.intermarche.moninter.app.NeedReLoggingManager
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.local.account.ItmConnectTokenProvider
 import com.intermarche.moninter.data.network.ItmInterceptor
@@ -20,6 +21,7 @@ import com.intermarche.moninter.data.network.account.util.GeolocationApi
 import com.intermarche.moninter.data.network.cart.ShoppingCartApi
 import com.intermarche.moninter.data.network.checkout.CheckoutApi
 import com.intermarche.moninter.data.network.discount.DiscountCodeApi
+import com.intermarche.moninter.data.network.favourite.FavouriteListsApi
 import com.intermarche.moninter.data.network.loyalty.LoyaltyApi
 import com.intermarche.moninter.data.network.loyalty.voucher.VoucherApi
 import com.intermarche.moninter.data.network.order.OrdersPlacedApi
@@ -69,7 +71,7 @@ class NetworkModule {
 
     @Provides
     fun provideTokenProvider(authStateManager: AuthStateManager, authorizationService: AuthorizationService): TokenProvider {
-        return ItmConnectTokenProvider(authStateManager, authorizationService)
+        return ItmConnectTokenProvider(authStateManager, authorizationService, NeedReLoggingManager.needReLoggingExceptionListener)
     }
 
     @Provides
@@ -274,6 +276,13 @@ class NetworkModule {
     fun provideNewsletterPostApi(okHttpClient: OkHttpClient, urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory): NewsletterPostApi {
         return buildRetrofit(okHttpClient, urlEnvConfig.newsletterApiBaseUrl, gsonConverterFactory)
                 .create(NewsletterPostApi::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideFavouriteListsApi(okHttpClient: OkHttpClient, urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory): FavouriteListsApi {
+        return buildRetrofit(okHttpClient, urlEnvConfig.favouriteListsUrl, gsonConverterFactory)
+                .create(FavouriteListsApi::class.java)
     }
 
 

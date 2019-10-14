@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.network.product.search
 
 import com.intermarche.moninter.data.network.HttpApiFactory
+import com.intermarche.moninter.data.network.product.CatalogProduct.PDV
 import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.data.network.product.ProductJson.ProductTypeJson
 import com.intermarche.moninter.data.network.product.ProductJson.UnitSalesPriceTypeJson
@@ -80,7 +81,9 @@ class ProductSearchApiTest {
                                                      isAvailableInStore = true,
                                                      isCollectorPartners = false,
                                                      offers = null,
-                                                     collectorPoint = 0
+                                                     collectorPoint = 0,
+                                                     marketPlace = null,
+                                                     catalog = PDV
                     )
                 }.assertComplete()
     }
@@ -136,7 +139,9 @@ class ProductSearchApiTest {
                             isAvailableInStore = true,
                             isCollectorPartners = false,
                             offers = null,
-                            collectorPoint = 0
+                            collectorPoint = 0,
+                            marketPlace = null,
+                            catalog = PDV
                     )
 
                 }
@@ -187,4 +192,4 @@ class ProductSearchApiTest {
     }
 }
 
-val anyRequestBody = ProductSearchRequestJson(null, null, 0, 0, "PRIX", "CROISSANT", listOf())
+val anyRequestBody = ProductSearchRequestJson(null, null, 0, 0, "PRIX", "CROISSANT", listOf(), emptyList())

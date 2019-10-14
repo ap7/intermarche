@@ -48,7 +48,6 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
     // Fields
     //================================================
 
-    @Inject override lateinit var tagManager: TagManager
     @Inject lateinit var viewModelFactory: LoyaltyViewModelFactory
     @Inject lateinit var userSession: UserSession
     @Inject lateinit var urlEnvConfig: UrlEnvConfig

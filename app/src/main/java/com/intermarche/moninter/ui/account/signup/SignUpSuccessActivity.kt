@@ -14,8 +14,6 @@ import javax.inject.Inject
 class SignUpSuccessActivity : SignUpSuccessBaseActivity(signUpMessageRes = R.string.signup_success_loyalty_message,
                                                         actionLabel = R.string.signup_success_cta) {
 
-    @Inject lateinit var tagManager: TagManager
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)

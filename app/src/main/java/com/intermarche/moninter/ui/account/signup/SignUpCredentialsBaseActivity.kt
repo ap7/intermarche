@@ -72,8 +72,6 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
 
     @Inject
     override lateinit var viewModel: SignUpViewModel
-    @Inject
-    lateinit var tagManager: TagManager
     protected var isFirstStartup = false
 
     //================================================

@@ -95,7 +95,6 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     @Inject lateinit var viewModel: ShoppingCartViewModel
     @Inject lateinit var locale: Locale
-    @Inject lateinit var tagManager: TagManager
     @Inject lateinit var urlEnvConfig: UrlEnvConfig
 
     @Inject lateinit var signOutViewModelFactory: SignOutViewModelFactory

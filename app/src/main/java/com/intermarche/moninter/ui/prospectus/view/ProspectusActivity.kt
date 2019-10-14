@@ -35,7 +35,6 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener 
     @Inject lateinit var viewModelFactory: ProspectusViewModelFactory
     private lateinit var viewModel: ProspectusViewModel
     private val bindings by bind<ProspectusActivityBinding>(R.id.prospectus_activity)
-    @Inject lateinit var tagManager: TagManager
     private lateinit var homeProspectus: HomeProspectus
 
     //================================================

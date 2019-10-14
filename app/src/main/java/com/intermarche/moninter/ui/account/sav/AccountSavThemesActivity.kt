@@ -24,7 +24,6 @@ class AccountSavThemesActivity : NavigableActivity(R.layout.account_sav_themes_a
         fun createIntent(source: Context) = source.intentFor<AccountSavThemesActivity>()
     }
 
-    @Inject override lateinit var tagManager: TagManager
     @Inject lateinit var factory: AccountSavThemesViewModelFactory
 
     lateinit var viewModel: AccountSavThemesViewModel

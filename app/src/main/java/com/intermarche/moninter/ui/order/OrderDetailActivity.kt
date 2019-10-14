@@ -43,9 +43,6 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
 
     @Inject
     lateinit var viewModel: OrderDetailViewModel
-    @Inject
-    lateinit var tagManager: TagManager
-
 
     private val disposables = CompositeDisposable()
     private var dialog: AlertDialog? = null

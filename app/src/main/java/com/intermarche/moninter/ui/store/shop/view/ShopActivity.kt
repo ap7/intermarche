@@ -65,7 +65,6 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
         }
     }
 
-    @Inject override lateinit var tagManager: TagManager
     @Inject lateinit var viewModel: ShopViewModel
     private val binding by bind<ProductShopActivityBinding>(R.id.product_shop_activity)
     private val viewManager by unsafeLazy { ShopViewManager(rootView, supportFragmentManager, tagManager) }

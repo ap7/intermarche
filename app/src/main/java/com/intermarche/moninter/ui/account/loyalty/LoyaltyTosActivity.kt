@@ -47,7 +47,7 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
 
     @Inject override lateinit var viewModel: LoyaltyFlowViewModel
     @Inject lateinit var urlEnvConfig: UrlEnvConfig
-    @Inject lateinit var tagManager: TagManager
+    //@Inject lateinit var tagManager: TagManager
 
     private val webView by bindView<ToSWebView>(R.id.loyalty_tos_webview)
     private val button by bindView<LoadingButton>(R.id.loyalty_tos_accept_button)

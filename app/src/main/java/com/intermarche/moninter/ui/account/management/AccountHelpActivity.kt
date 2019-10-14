@@ -35,8 +35,6 @@ class AccountHelpActivity : NavigableActivity(R.layout.account_help_activity, Ty
     // Field
     //================================================
 
-    @Inject override lateinit var tagManager: TagManager
-
     //================================================
     // Lifecycle
     //================================================

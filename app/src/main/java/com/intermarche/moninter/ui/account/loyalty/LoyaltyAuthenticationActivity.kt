@@ -33,8 +33,6 @@ class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.account_not_con
     //================================================
     // Fields
     //================================================
-    //TODO no tags are sent from here, useless dependency
-    @Inject override lateinit var tagManager: TagManager
 
     private val signUpImage by bindView<ImageView>(R.id.sign_up_image)
     private val singInButton by bindView<Button>(R.id.sign_in_button)

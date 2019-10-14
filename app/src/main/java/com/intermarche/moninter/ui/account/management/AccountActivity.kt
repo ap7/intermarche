@@ -45,7 +45,6 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
     // Lifecycle
     //================================================
 
-    @Inject override lateinit var tagManager: TagManager
     @Inject lateinit var viewModel: AccountViewModel
 
     private val disposable = CompositeDisposable()

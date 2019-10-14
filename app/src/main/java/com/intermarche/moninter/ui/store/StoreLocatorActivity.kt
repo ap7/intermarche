@@ -107,7 +107,6 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
     @Inject lateinit var storesOrFavoriteInteractor: StoresFromSearchOrFavoritesInteractor
     @Inject lateinit var productSearchRepository: ProductSearchRepository
 
-    @Inject lateinit var tagManager: TagManager
 
     private val viewModel by unsafeLazy {
         StoreLocatorViewModel(

@@ -16,8 +16,6 @@ import javax.inject.Inject
 
 class PreferencesActivity : NavigableActivity(R.layout.account_preferences_activity, Type.ACCOUNT, false) {
 
-    @Inject override lateinit var tagManager: TagManager
-
     private val notificationView by unsafeLazy {
         findViewById<View>(R.id.account_preferences_notifications).apply {
             setOnClickListener { goTo(NotificationsActivity.createIntent(this@PreferencesActivity)) }

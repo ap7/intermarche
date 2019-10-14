@@ -60,8 +60,6 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity), Privat
 
     private val bindings by bind<StoreDetailActivityBinding>(R.id.store_details)
 
-    @Inject lateinit var tagManager: TagManager
-
     private lateinit var storeMapManager: StoreMapManager
 
     private lateinit var store: Store

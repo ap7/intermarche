@@ -56,8 +56,6 @@ class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FA
     @Inject
     lateinit var vmFactory: UsualProductsViewModelFactory
 
-    @Inject
-    override lateinit var tagManager: TagManager
 
     @Inject
     lateinit var signOutViewModelFactory: SignOutViewModelFactory

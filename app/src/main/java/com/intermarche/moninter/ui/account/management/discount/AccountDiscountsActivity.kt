@@ -20,7 +20,6 @@ import javax.inject.Inject
 class AccountDiscountsActivity : NavigableActivity(layoutId = R.layout.account_discount_activity, type = NavigableActivity.Type.ACCOUNT, isRootActivity = false),
         AccountDiscountsViewModel.Listener {
 
-    @Inject override lateinit var tagManager: TagManager
     @Inject lateinit var viewModelFactory: AccountDiscountsViewModelFactory
     lateinit var viewModel: AccountDiscountsViewModel
 

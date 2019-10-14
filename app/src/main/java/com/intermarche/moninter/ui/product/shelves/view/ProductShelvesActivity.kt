@@ -36,7 +36,6 @@ class ProductShelvesActivity : NavigableActivity(R.layout.product_shelves_activi
         }
     }
 
-    @Inject override lateinit var tagManager: TagManager
     @Inject lateinit var viewModel: ProductShelvesViewModel
     private val viewManager by unsafeLazy {
         ProductShelvesViewManager(rootView,

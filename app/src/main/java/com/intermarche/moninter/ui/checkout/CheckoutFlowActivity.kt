@@ -24,8 +24,6 @@ abstract class CheckoutFlowActivity(layoutId: Int, val checkUserInActivity: Bool
 
     protected var footerView: FooterCartView? = null
 
-    @Inject lateinit var tagManager: TagManager
-
     private var isOnForeground = true
     private var mustShowPopupInactivity = false
 

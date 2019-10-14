@@ -47,7 +47,7 @@ class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity)
     }
 
     @Inject lateinit var viewModel: EmailActivationViewModel
-    @Inject lateinit var tagManager: TagManager
+ //   @Inject lateinit var tagManager: TagManager
 
     var email: String = ""
     var token: String = ""

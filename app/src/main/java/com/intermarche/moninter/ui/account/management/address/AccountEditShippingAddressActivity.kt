@@ -48,7 +48,6 @@ class AccountEditShippingAddressActivity : BaseActivity(R.layout.account_address
                 }
     }
 
-    @Inject lateinit var tagManager: TagManager
     @Inject lateinit var vmFactory: EditShippingAddressAssets
     lateinit var sharedViewModel: AccountEditShippingAddressViewModel
     private var initialAddress: UserAddress? = null

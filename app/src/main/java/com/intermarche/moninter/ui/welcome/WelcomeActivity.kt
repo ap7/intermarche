@@ -25,8 +25,6 @@ import javax.inject.Inject
 
 class WelcomeActivity : BaseActivity(R.layout.welcome_activity), SignInDialog.Callbacks {
 
-    @Inject lateinit var tagManager: TagManager
-
     companion object {
         private const val STORE_LOCATOR_REQUEST_CODE = 350
         fun createIntent(source: Activity) = source.intentFor<WelcomeActivity>()

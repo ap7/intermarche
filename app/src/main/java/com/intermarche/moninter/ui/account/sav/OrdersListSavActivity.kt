@@ -35,7 +35,6 @@ class OrdersListSavActivity : NavigableActivity(R.layout.orders_list_activity, T
     //================================================
     private var savTheme: SavTheme? = null
 
-    @Inject override lateinit var tagManager: TagManager
     @Inject lateinit var accountOrdersViewModelFactory: AccountOrdersViewModelFactory
 
     private lateinit var accountOrderViewModel: AccountOrdersViewModel

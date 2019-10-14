@@ -34,7 +34,6 @@ class AccountAddressesActivity : NavigableActivity(R.layout.account_addresses_ac
     //================================================
 
     @Inject lateinit var vmFactory: AccountAddressesViewModelFactory
-    @Inject override lateinit var tagManager: TagManager
 
     private lateinit var viewModel: AccountAddressesViewModel
     private val bindings by bind<AccountAddressesActivityBinding>(R.id.account_addresses)

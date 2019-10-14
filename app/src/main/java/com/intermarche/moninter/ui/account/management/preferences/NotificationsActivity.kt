@@ -24,8 +24,6 @@ import javax.inject.Inject
 class NotificationsActivity : NavigableActivity(R.layout.account_preferences_notifications_activity, Type.ACCOUNT, false),
         RequestCellPhoneDialogFragment.Callbacks, Listener {
 
-    @Inject
-    override lateinit var tagManager: TagManager
 
     @Inject
     lateinit var viewModelFactory: NotificationsViewModelFactory

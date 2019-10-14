@@ -53,7 +53,6 @@ class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity), U
     @Inject lateinit var userVouchersViewModelFactory: UserVouchersViewModelFactory
     private lateinit var viewModel: UserVouchersViewModel
 
-    @Inject lateinit var tagManager: TagManager
 
     /* *********************************************
      * Lifecycle

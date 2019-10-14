@@ -19,7 +19,6 @@ import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
 class GalleriesActivity : NavigableActivity(layoutId = R.layout.galleries_activity, type = NavigableActivity.Type.STORE, isRootActivity = false) {
-    @Inject override lateinit var tagManager: TagManager
 
     @Inject lateinit var viewModelFactory: GalleriesViewModelFactory
     lateinit var viewModel: GalleriesViewModel

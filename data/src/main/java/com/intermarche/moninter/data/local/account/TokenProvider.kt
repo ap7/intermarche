@@ -24,6 +24,7 @@ class ItmConnectTokenProvider(val authStateManager: AuthStateManager, private va
             try {
                 authStateManager.currentState.performActionWithFreshTokens(authorizationService) { accessToken, idToken, authException ->
                     if (authException != null) {
+
                         Timber.e(authException, "Error when refreshing token")
                         return@performActionWithFreshTokens
                     } else {

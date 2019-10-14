@@ -19,9 +19,6 @@ import javax.inject.Inject
 class CheckoutSignUpSuccessActivity : SignUpSuccessBaseActivity(signUpMessageRes = R.string.checkout_sign_up_success_message,
                                                                 actionLabel = R.string.checkout_sign_up_success_action), SignInDialog.Callbacks {
 
-    @Inject
-    lateinit var tagManager: TagManager
-
     companion object {
 
         fun createIntent(source: Activity, email: String): Intent {

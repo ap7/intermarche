@@ -37,7 +37,6 @@ class ProductUniversesActivity : NavigableActivity(R.layout.product_universes_ac
         fun createIntent(source: Activity) = source.intentFor<ProductUniversesActivity>()
     }
 
-    @Inject override lateinit var tagManager: TagManager
     @Inject lateinit var viewModel: ProductUniversesViewModel
     private lateinit var viewManager: ProductUniversesViewManager
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)

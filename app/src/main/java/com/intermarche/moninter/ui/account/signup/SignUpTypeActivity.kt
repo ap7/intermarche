@@ -24,7 +24,6 @@ class SignUpTypeActivity : SignUpFlowActivity(R.layout.signup_type_activity), On
     private val tabLayout by bindView<TabLayout>(R.id.signup_identity_tablayout)
 
     @Inject override lateinit var viewModel: SignUpViewModel
-    @Inject lateinit var tagManager: TagManager
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.signUpComponent().inject(this)

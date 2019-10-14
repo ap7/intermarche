@@ -13,8 +13,6 @@ import javax.inject.Inject
 
 class AccountCompletionActivity : BaseActivity(R.layout.full_form_activity) {
 
-    @Inject lateinit var tagManager: TagManager
-
     companion object {
         fun createIntent(source: Context) = source.intentFor<AccountCompletionActivity>()
     }

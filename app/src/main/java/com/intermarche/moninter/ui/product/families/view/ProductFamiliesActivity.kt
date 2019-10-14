@@ -49,8 +49,6 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
     }
 
     @Inject
-    override lateinit var tagManager: TagManager
-    @Inject
     lateinit var viewModel: ProductFamiliesViewModel
     @Inject
     lateinit var signOutViewModelFactory: SignOutViewModelFactory

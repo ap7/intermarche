@@ -52,8 +52,6 @@ class ProductDetailsActivity : BaseActivity(
             R.layout.product_details_activity
         }), Listener, QuantityPickerDialog.OnDialogInteractionListener {
 
-    @Inject lateinit var tagManager: TagManager
-
     companion object {
 
         private const val EXTRA_PRODUCT = "EXTRA_PRODUCT"

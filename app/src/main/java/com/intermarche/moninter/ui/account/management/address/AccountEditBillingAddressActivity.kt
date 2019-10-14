@@ -54,7 +54,6 @@ class AccountEditBillingAddressActivity : BaseActivity(R.layout.account_address_
         }
     }
 
-    @Inject lateinit var tagManager: TagManager
     @Inject lateinit var vmAssets: EditBillingAddressViewModelAssets
     lateinit var viewModel: AccountEditBillingAddressViewModel
     private val bindings by bind<AccountAddressBillingEditActivityBinding>(R.id.account_address_edit)

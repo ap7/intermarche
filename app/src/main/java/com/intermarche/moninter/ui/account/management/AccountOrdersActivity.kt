@@ -37,7 +37,6 @@ class AccountOrdersActivity : NavigableActivity(R.layout.account_orders_activity
     // Fields
     //================================================
 
-    @Inject override lateinit var tagManager: TagManager
     @Inject lateinit var accountOrdersViewModelFactory: AccountOrdersViewModelFactory
 
     private lateinit var accountOrderViewModel: AccountOrdersViewModel

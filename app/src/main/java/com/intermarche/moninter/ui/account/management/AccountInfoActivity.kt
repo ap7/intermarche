@@ -27,7 +27,6 @@ class AccountInfoActivity : NavigableActivity(R.layout.account_info_activity, Ty
     // Fields
     //================================================
 
-    @Inject override lateinit var tagManager: TagManager
 
     //================================================
     // Lifecycle

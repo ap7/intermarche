@@ -23,8 +23,6 @@ class AccountOrdersListWithMarketPlaceActivity : NavigableActivity(R.layout.acti
     }
 
 
-    @Inject override lateinit var tagManager: TagManager
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)

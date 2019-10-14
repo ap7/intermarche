@@ -1,0 +1,40 @@
+{
+  "screens": [
+    {
+      "name": "SplashScreenActivity",
+      "value": {
+        "name": "SplashScreen",
+        "params": [
+          {
+            "key": "page_name",
+            "value": "splash_screen"
+          }
+        ]
+      }
+    },
+    {
+      "name": "HomeActivity",
+      "value": {
+        "name": "Home",
+        "params": [
+          {
+            "key": "page_name",
+            "value": "home"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ProductUniversesActivity",
+      "value": {
+        "name": "ProductUniverses",
+        "params": [
+          {
+            "key": "page_name",
+            "value": "product_universes"
+          }
+        ]
+      }
+    }
+  ]
+}

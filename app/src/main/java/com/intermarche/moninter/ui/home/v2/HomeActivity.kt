@@ -95,8 +95,6 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
     }
 
-    @Inject
-    override lateinit var tagManager: TagManager
     private var homeGalleries: HomeGalleryViewModelV2? = null
 
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)

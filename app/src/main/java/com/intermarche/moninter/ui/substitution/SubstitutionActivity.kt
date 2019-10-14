@@ -21,7 +21,6 @@ class SubstitutionActivity : BaseActivity(R.layout.substitution_activity) {
     }
 
     @Inject lateinit var vmFactory: SubstitutionViewModelFactory
-    @Inject lateinit var tagManager: TagManager
 
     lateinit var viewModel: SubstitutionViewModel
     private val bindings by bind<SubstitutionActivityBinding>(R.id.substitution_activity)

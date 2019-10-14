@@ -22,7 +22,7 @@ abstract class NavigableActivity(private val layoutId: Int,
                                  private val isRootActivity: Boolean = false,
                                  private val useNavigableCoordinatorLayout: Boolean = true) : BaseActivity(R.layout.navigable_activity), OnTabSelectedListener {
 
-    protected abstract var tagManager: TagManager
+    //protected abstract var tagManager: TagManager
     private val bottomNavigationTab by bindView<TabLayout>(R.id.nav_bar_navigation_tab)
     protected val contentView by bindView<CoordinatorLayout>(R.id.navigable_coordinator_layout)
     protected val drawerLayout by bindView<DrawerLayout>(R.id.navigable_drawer_layout)

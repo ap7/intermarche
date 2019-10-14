@@ -53,8 +53,6 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
     }
 
     @Inject
-    lateinit var tagManager: TagManager
-    @Inject
     lateinit var viewModel: ProductListViewModel
 
     private val disposables = CompositeDisposable()

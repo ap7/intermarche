@@ -24,7 +24,6 @@ import javax.inject.Inject
 
 class VoucherDetailsActivity : BaseActivity(R.layout.voucher_details_activity) {
     @Inject lateinit var voucherDetailsViewModelFactory: VoucherDetailsViewModelFactory
-    @Inject lateinit var tagManager: TagManager
 
     private lateinit var voucherViewModel: VoucherDetailsViewModel
 

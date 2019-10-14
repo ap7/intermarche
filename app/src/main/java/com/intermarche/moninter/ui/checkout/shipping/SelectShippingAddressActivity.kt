@@ -40,7 +40,6 @@ class SelectShippingAddressActivity : BaseActivity(R.layout.delivery_shipping_ad
     }
 
     @Inject lateinit var viewModelFactory: SelectShippingAddressViewModelFactory
-    @Inject lateinit var tagManager: TagManager
 
     lateinit var viewModel: SelectShippingAddressViewModel
     private val bindings by bind<DeliveryShippingAddressesActivityBinding>(R.id.delivery_shipping_addresses)

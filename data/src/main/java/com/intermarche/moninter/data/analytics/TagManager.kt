@@ -1,5 +1,7 @@
 package com.intermarche.moninter.data.analytics
 
+import android.content.Context
+import android.text.TextUtils
 import com.intermarche.moninter.data.analytics.data.favourites.UsualProductsStats
 import com.intermarche.moninter.data.analytics.trackers.adjust.AdjustTagManager
 import com.intermarche.moninter.data.analytics.trackers.apptentive.ApptentiveTagManager
@@ -8,6 +10,7 @@ import com.intermarche.moninter.data.analytics.trackers.batch.BatchTagManager
 import com.intermarche.moninter.data.analytics.trackers.contentsquare.ContentSquareTagManager
 import com.intermarche.moninter.data.analytics.trackers.dynatrace.DynatraceErrorName
 import com.intermarche.moninter.data.analytics.trackers.dynatrace.DynatraceTagManager
+import com.intermarche.moninter.data.util.TagAnalyticsResponseJson
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.CANCEL
@@ -33,6 +36,8 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOpti
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import org.json.JSONObject
+import timber.log.Timber
+import java.io.InputStream
 
 
 class TagManager(private val tagLooper: TagLooper,
@@ -172,17 +177,17 @@ class TagManager(private val tagLooper: TagLooper,
                       paymentMethod: PaymentOption?) {
         withAT {
             orderRecap(timeSlot = timeSlot,
-                       method = method,
-                       orderId = orderId,
-                       cartTotalQuantity = cartTotalQuantity,
-                       totalPrice = totalPrice
+                    method = method,
+                    orderId = orderId,
+                    cartTotalQuantity = cartTotalQuantity,
+                    totalPrice = totalPrice
 
             )
         }
 
         withBatch {
             orderRecap(timeSlot.start.toLocalDate(),
-                       timeSlot.start.toLocalTime())
+                    timeSlot.start.toLocalTime())
         }
 
         withApptentive {
@@ -198,13 +203,13 @@ class TagManager(private val tagLooper: TagLooper,
     fun sendOrderConfirmation(method: Store.AccessMode, timeSlot: DeliveryMethod.TimeSlot, orderId: String, orderPlacement: OrderPlacement, shippingFees: Double, cartId: String, cartItems: List<Item>, totalPrice: Double) {
         withAT {
             orderConfirmation(timeSlot = timeSlot,
-                              method = method,
-                              orderId = orderId,
-                              orderPlacement = orderPlacement,
-                              shippingFees = shippingFees,
-                              cartItems = cartItems,
-                              cartId = cartId,
-                              totalPrice = totalPrice)
+                    method = method,
+                    orderId = orderId,
+                    orderPlacement = orderPlacement,
+                    shippingFees = shippingFees,
+                    cartItems = cartItems,
+                    cartId = cartId,
+                    totalPrice = totalPrice)
         }
 
         withContentSquare {
@@ -728,5 +733,31 @@ class TagManager(private val tagLooper: TagLooper,
     fun sendStoreSelectorWithoutSearch() = withAT { storeSelectorWithoutSearch() }
 
     fun sendListProductsOfStore(idPDV: String) = withAT { listProductsOfStore(idPDV) }
+
+    fun tagScreenView(appellant: String) {
+        val screenName = getScreenName(appellant)
+        withContentSquare {
+            sendScreenView(screenName)
+        }
+    }
+
+    companion object PDMData {
+        lateinit var screenMap: Map<String, TagAnalyticsResponseJson.ValueJson>
+
+        fun updatePDMScreens(map: Map<String, TagAnalyticsResponseJson.ValueJson>) {
+            screenMap = map
+        }
+
+        fun getScreenName(name: String): String? {
+
+            var screenName = screenMap.get(name)?.name
+            if (TextUtils.isEmpty(screenName)) {
+                screenName = name
+                Timber.e("No screen name found in PDM for " + name)
+            }
+
+            return screenName
+        }
+    }
 
 }

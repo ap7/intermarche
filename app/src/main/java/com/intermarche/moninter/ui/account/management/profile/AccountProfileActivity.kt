@@ -42,7 +42,6 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
     @Inject lateinit var factory: AccountProfileViewModelFactory
     lateinit var viewModel: AccountProfileViewModel
     @Inject lateinit var locale: Locale
-    @Inject override lateinit var tagManager: TagManager
 
     private val formValidator = FormValidator()
     private val compositeDisposable = CompositeDisposable()

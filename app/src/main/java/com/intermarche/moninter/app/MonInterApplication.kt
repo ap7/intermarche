@@ -19,6 +19,7 @@ import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
 import com.intermarche.moninter.data.analytics.TagManager
+import com.intermarche.moninter.data.util.readFileFromAssets
 import com.intermarche.moninter.di.DaggerComponentInjector
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -64,6 +65,8 @@ class MonInterApplication : BuildTypeApplication() {
         } catch (e: Exception) {
             Timber.e(e.toString())
         }
+
+        readFileFromAssets(this.applicationContext!!,"PDM.json")
     }
 
 

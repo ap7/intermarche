@@ -105,8 +105,6 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     data class DeepLinkOptions(val keyword: String, val filters: List<Int>) : Parcelable
 
     @Inject
-    override lateinit var tagManager: TagManager
-    @Inject
     lateinit var viewModel: SearchViewModel
     @Inject
     lateinit var autocompleteViewModelFactory: ProductSearchAutocompleteViewModelFactory

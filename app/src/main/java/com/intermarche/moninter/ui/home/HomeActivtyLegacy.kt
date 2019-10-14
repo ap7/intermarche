@@ -69,9 +69,6 @@ class HomeActivityLegacy : NavigableActivity(R.layout.home_activity_legacy, Type
         fun createIntent(source: Context) = source.intentFor<HomeActivityLegacy>()
     }
 
-    @Inject
-    override lateinit var tagManager: TagManager
-
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
     private val swipeRefresh by bindView<SwipeRefreshLayout>(R.id.swipe_refresh_home)
 

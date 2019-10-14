@@ -94,7 +94,6 @@ abstract class SignUpTypeProBaseActivity : SignUpFlowActivity(R.layout.signup_ty
     private var alertDialog: AlertDialog? = null
 
     @Inject override lateinit var viewModel: SignUpViewModel
-    @Inject lateinit var tagManager: TagManager
 
     lateinit var addressSearchViewModel: PlacesViewModel
     private var placesQueryList = mutableMapOf<String, PlaceQuery>()

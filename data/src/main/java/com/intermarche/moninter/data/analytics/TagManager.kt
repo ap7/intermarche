@@ -10,6 +10,7 @@ import com.intermarche.moninter.data.analytics.trackers.contentsquare.ContentSqu
 import com.intermarche.moninter.data.analytics.trackers.dynatrace.DynatraceErrorName
 import com.intermarche.moninter.data.analytics.trackers.dynatrace.DynatraceTagManager
 import com.intermarche.moninter.data.util.TagAnalyticsResponseJson
+import com.intermarche.moninter.data.util.readFileFromAssets
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.CANCEL
@@ -417,7 +418,7 @@ class TagManager(private val tagLooper: TagLooper,
 
     }
 
-    fun sendEditBillingAddressView()  {
+    fun sendEditBillingAddressView() {
 
     }
 
@@ -429,7 +430,7 @@ class TagManager(private val tagLooper: TagLooper,
     fun sendLeaveLoyalty() = withApptentive { loyaltyVisited() }
 
     fun sendLoyaltyVouchersZonePressed() {
-     }
+    }
 
 
     fun sendEnterCheckout(price: Double, itemCount: Int, cartId: String, cartItems: List<Item>) {
@@ -439,14 +440,14 @@ class TagManager(private val tagLooper: TagLooper,
     fun sendShowTimeSlotsFromCheckout(deliveryMethod: DeliveryMethod) {
     }
 
-    fun sendTerminate(){
+    fun sendTerminate() {
     }
 
-    fun sendNoDeliveryAddressOnCheckoutSlots(){
+    fun sendNoDeliveryAddressOnCheckoutSlots() {
 
     }
 
-    fun sendAddressNotServedOnCheckoutSlots(){
+    fun sendAddressNotServedOnCheckoutSlots() {
 
     }
 
@@ -458,11 +459,11 @@ class TagManager(private val tagLooper: TagLooper,
 
     }
 
-    fun sendCheckoutDeliveryAndSlot(method: Store.AccessMode, timeSlot: DeliveryMethod.TimeSlot)  {
+    fun sendCheckoutDeliveryAndSlot(method: Store.AccessMode, timeSlot: DeliveryMethod.TimeSlot) {
 
     }
 
-    fun sendItineraryToStore(storeId: String)  {
+    fun sendItineraryToStore(storeId: String) {
 
     }
 
@@ -644,11 +645,11 @@ class TagManager(private val tagLooper: TagLooper,
     }
 
     fun sendAddOneVoucher() {
-     }
+    }
 
     fun sendVouchersLoaded() {
         withApptentive { vouchersLoaded() }
-     }
+    }
 
     fun sendTooManyVouchersAdded() {
 
@@ -674,7 +675,7 @@ class TagManager(private val tagLooper: TagLooper,
 
     fun sendOrderRecap(price: Float, orderNumber: String) = withContentSquare { orderRecap(price, orderNumber) }
 
-    fun sendDelevrySlot()  {
+    fun sendDelevrySlot() {
 
     }
 
@@ -682,15 +683,15 @@ class TagManager(private val tagLooper: TagLooper,
 
     }
 
-    fun sendFavouriteProductsViewWhenUserNotConnected(){
+    fun sendFavouriteProductsViewWhenUserNotConnected() {
 
     }
 
-    fun sendFavouriteProductsViewWhenUserConnectedAndPdvWithoutEcommerce(){
+    fun sendFavouriteProductsViewWhenUserConnectedAndPdvWithoutEcommerce() {
 
     }
 
-    fun sendFavouriteProductsViewWhenUserConnectedAndListEmpty(){
+    fun sendFavouriteProductsViewWhenUserConnectedAndListEmpty() {
 
     }
 
@@ -702,14 +703,15 @@ class TagManager(private val tagLooper: TagLooper,
 
     }
 
-    fun sendProductDetailsOutOfAllPromotions(){
+    fun sendProductDetailsOutOfAllPromotions() {
 
     }
+
     fun sendProductDetailsFromSearch() {
 
     }
 
-    fun sendProductListOfFamilyInAllProduct(){
+    fun sendProductListOfFamilyInAllProduct() {
 
     }
 
@@ -721,7 +723,7 @@ class TagManager(private val tagLooper: TagLooper,
 
     }
 
-    fun sendStoreSelector()  {
+    fun sendStoreSelector() {
 
     }
 
@@ -733,18 +735,23 @@ class TagManager(private val tagLooper: TagLooper,
 
     }
 
-    fun sendListProductsOfStore(idPDV: String){
+    fun sendListProductsOfStore(idPDV: String) {
 
     }
 
     fun tagScreenView(appellant: String) {
         val screenName = getScreenName(appellant)
         withContentSquare {
-            sendScreenView(screenName)
+            contentSquareTagManager.sendScreenView(screenName)
         }
     }
 
+    fun initPDMData(context: Context) {
+        readFileFromAssets(context, PDM_FILE_NAME)
+    }
+
     companion object PDMData {
+        const val PDM_FILE_NAME = "PDM.json"
         lateinit var screenMap: Map<String, TagAnalyticsResponseJson.ValueJson>
 
         fun updatePDMScreens(map: Map<String, TagAnalyticsResponseJson.ValueJson>) {

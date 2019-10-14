@@ -187,11 +187,6 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
 
     }
 
-    fun read() {
-        val inputStream: InputStream = assets.open("PDM.json")
-        inputStream.bufferedReader().use { it.readText() }
-    }
-
 }
 
 

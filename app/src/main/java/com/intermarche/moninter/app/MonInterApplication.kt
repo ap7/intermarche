@@ -47,7 +47,6 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
     }
 
     override fun onActivityStarted(activity: Activity?) {
-        Timber.e("onActivityStarted AppInit")
         appInitializer.init()
     }
 
@@ -72,10 +71,10 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
     override fun onCreate() {
         super.onCreate()
         Fabric.with(this,
-                    Crashlytics.Builder().core(
-                            CrashlyticsCore.Builder()
-                                    .build()
-                    ).build())
+                Crashlytics.Builder().core(
+                        CrashlyticsCore.Builder()
+                                .build()
+                ).build())
         Batch.setConfig(Config(BuildConfig.BATCH_API_KEY))
         Places.initialize(this, BuildConfig.GOOGLE_PLACES_KEY)
         placesClient = Places.createClient(this)
@@ -95,7 +94,6 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
 
         appInitializer = AppInitializer()
         registerActivityLifecycleCallbacks(this)
-        readFileFromAssets(this.applicationContext!!,"PDM.json")
     }
 
 
@@ -105,12 +103,19 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
     }
 
     inner class AppInitializer {
-        @Inject lateinit var productCategoryRefreshStrategy: ProductCategoryRefreshStrategy
-        @Inject lateinit var tagManager: TagManager
-        @Inject lateinit var tagTasks: TagTasks
-        @Inject lateinit var cartSyncer: ShoppingCartSyncer
-        @Inject @JvmField var dynatraceEnvConfig: DynatraceEnvConfig? = null
-        @Inject lateinit var apptentiveService: ApptentiveService
+        @Inject
+        lateinit var productCategoryRefreshStrategy: ProductCategoryRefreshStrategy
+        @Inject
+        lateinit var tagManager: TagManager
+        @Inject
+        lateinit var tagTasks: TagTasks
+        @Inject
+        lateinit var cartSyncer: ShoppingCartSyncer
+        @Inject
+        @JvmField
+        var dynatraceEnvConfig: DynatraceEnvConfig? = null
+        @Inject
+        lateinit var apptentiveService: ApptentiveService
         var isInitialized = false
 
         init {
@@ -126,6 +131,7 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
                 initApptentive()
                 initAdjust()
                 tagTasks.init()
+                tagManager.initPDMData(applicationContext)
                 cartSyncer.initialize()
                 isInitialized = true
             }
@@ -142,20 +148,20 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
 
             dynatraceEnvConfig?.let {
                 Dynatrace.startup(this@MonInterApplication,
-                                  DynatraceConfigurationBuilder(it.dynatraceAppId, it.dynatraceEnvId, it.dynatraceCluster, true)
-                                          .withCommunicationProblemListener(object : CommunicationProblemListener {
-                                              override fun onFailure(p0: Int, p1: String?, p2: String?) {
-                                                  Timber.e("Dynatrace failure : $p0::$p1::$p2")
-                                              }
+                        DynatraceConfigurationBuilder(it.dynatraceAppId, it.dynatraceEnvId, it.dynatraceCluster, true)
+                                .withCommunicationProblemListener(object : CommunicationProblemListener {
+                                    override fun onFailure(p0: Int, p1: String?, p2: String?) {
+                                        Timber.e("Dynatrace failure : $p0::$p1::$p2")
+                                    }
 
-                                              override fun onError(p0: Throwable?) {
-                                                  Timber.e(p0, "Dynatrace failure")
-                                              }
-                                          })
-                                          .withCrashReporting(true)
-                                          .loadDefaultProperties(this@MonInterApplication)
-                                          .withDebugLogging(BuildConfig.DEBUG)
-                                          .buildConfiguration())
+                                    override fun onError(p0: Throwable?) {
+                                        Timber.e(p0, "Dynatrace failure")
+                                    }
+                                })
+                                .withCrashReporting(true)
+                                .loadDefaultProperties(this@MonInterApplication)
+                                .withDebugLogging(BuildConfig.DEBUG)
+                                .buildConfiguration())
                 Timber.d("Dynatrace Started EnvId : ${it.dynatraceEnvId} ")
             }
         }

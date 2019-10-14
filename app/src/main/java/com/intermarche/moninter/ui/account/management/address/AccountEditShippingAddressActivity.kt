@@ -5,28 +5,24 @@ import android.content.Context
 import android.content.Intent
 import android.location.Geocoder
 import android.os.Bundle
-import com.google.android.material.snackbar.Snackbar
 import android.view.View
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModelProviders
 import com.google.android.gms.common.ConnectionResult
-import com.google.android.gms.common.api.GoogleApiClient.Builder
 import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListener
 import com.google.android.gms.location.LocationServices
-import com.google.android.gms.location.places.Places
+import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.ui.BaseActivity
-import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressMainFragment.Companion
 import com.intermarche.moninter.ui.store.AndroidLocationProvider
 import com.intermarche.moninter.ui.store.AndroidLocationSource
 import com.intermarche.moninter.ui.store.GooglePlaceSearch
-import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.monInterApplication
 import java.util.Locale
 import javax.inject.Inject
 
@@ -66,16 +62,13 @@ class AccountEditShippingAddressActivity : BaseActivity(R.layout.account_address
         val restrictToCurrentStore = intent.getBooleanExtra(RESTRICT_TO_STORE_EXTRA, false)
 
 
-        val placeSearch = GooglePlaceSearch(Places.GeoDataApi,
-                                            Builder(this)
-                                                    .addApi(Places.GEO_DATA_API)
-                                                    .enableAutoManage(this, this)
-                                                    .build(),
-                                            Geocoder(this, Locale.getDefault()))
+        val placeSearch = GooglePlaceSearch(geocoder = Geocoder(this, Locale.getDefault()), client = monInterApplication.placesClient)
         val locationSource = AndroidLocationSource(this,
                                                    AndroidLocationProvider(LocationServices.getFusedLocationProviderClient(this)))
 
-        sharedViewModel = ViewModelProviders.of(this, AccountEditShippingAddressViewModelPlacesFactory(vmFactory, intent?.getParcelableExtra(INITIAL_ADDRESS_EXTRA), intent?.getBooleanExtra(MARK_AS_FAVORITE_EXTRA, false) ?: false, intent?.getBooleanExtra(RESTRICT_TO_STORE_EXTRA, false) ?: false, placeSearch, locationSource))
+        sharedViewModel = ViewModelProviders.of(this, AccountEditShippingAddressViewModelPlacesFactory(vmFactory, intent?.getParcelableExtra(INITIAL_ADDRESS_EXTRA), intent?.getBooleanExtra(MARK_AS_FAVORITE_EXTRA, false)
+                ?: false, intent?.getBooleanExtra(RESTRICT_TO_STORE_EXTRA, false)
+                                                                                                               ?: false, placeSearch, locationSource))
                 .get(AccountEditShippingAddressViewModel::class.java)
 
 
@@ -115,7 +108,6 @@ class AccountEditShippingAddressActivity : BaseActivity(R.layout.account_address
     override fun onDeleteFailed(throwable: Throwable) {
         displaySnackbar(throwable.toCommonErrorStringRes(isWriteOperation = true), Snackbar.LENGTH_LONG)
     }
-
 
 
     override fun onBackToZipcodeRestrictedPart() {

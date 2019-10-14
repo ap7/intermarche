@@ -3,13 +3,19 @@ package com.intermarche.moninter.ui.store
 import android.location.Address
 import android.location.Geocoder
 import android.util.Log
-import com.google.android.gms.common.api.GoogleApiClient
-import com.google.android.gms.location.places.AutocompleteFilter
-import com.google.android.gms.location.places.AutocompletePrediction
-import com.google.android.gms.location.places.AutocompletePredictionBuffer
-import com.google.android.gms.location.places.GeoDataApi
-import com.google.android.gms.location.places.Place
-import com.google.android.gms.location.places.PlaceBuffer
+import com.google.android.gms.maps.model.LatLng
+import com.google.android.gms.maps.model.LatLngBounds
+import com.google.android.gms.tasks.Task
+import com.google.android.libraries.places.api.model.AutocompleteSessionToken
+import com.google.android.libraries.places.api.model.Place
+import com.google.android.libraries.places.api.model.RectangularBounds
+import com.google.android.libraries.places.api.model.TypeFilter.ADDRESS
+import com.google.android.libraries.places.api.net.FetchPlaceRequest
+import com.google.android.libraries.places.api.net.FetchPlaceResponse
+import com.google.android.libraries.places.api.net.FindAutocompletePredictionsRequest
+import com.google.android.libraries.places.api.net.FindAutocompletePredictionsResponse
+import com.google.android.libraries.places.api.net.PlacesClient
+import com.google.maps.android.SphericalUtil
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.LatLonBounds
 import io.reactivex.Maybe
@@ -17,9 +23,7 @@ import io.reactivex.Observable
 import io.reactivex.Single
 import timber.log.Timber
 import java.io.IOException
-import com.google.android.gms.maps.model.LatLngBounds
-import com.google.maps.android.SphericalUtil
-import com.google.android.gms.maps.model.LatLng
+import java.util.Arrays
 
 
 interface PlaceSearch {
@@ -30,24 +34,33 @@ interface PlaceSearch {
                                       val secondaryText: CharSequence)
 
     data class Address(val name: String,
-                       val latLon: LatLon)
+                       val latLon: LatLon?)
 
 
-    fun autocomplete(query: String, bounds: LatLonBounds, filter: AutocompleteFilter? = null): List<AutocompletePrediction>
+    fun autocomplete(query: String, bounds: LatLonBounds, country: String? = "FR"): Task<FindAutocompletePredictionsResponse>
     fun geocode(locationName: String, bounds: LatLonBounds): PlaceSearch.Address?
-    fun getPlaceAddressById(id: String): PlaceSearch.Address
-    fun getPlaceById(id: String): Place?
+    fun getPlaceAddressById(id: String): Task<FetchPlaceResponse>
     fun getCityZipCodeByLatLng(latLong: LatLon): Pair<String, String>?
     fun getCityBounds(city: String): LatLonBounds?
-    fun autocompleteSingle(query: String, bounds: LatLonBounds, filter: AutocompleteFilter? = null): Single<List<AutocompletePrediction>> {
+    fun autocompleteSingle(query: String, bounds: LatLonBounds, country: String? = "FR"): Single<List<PlaceSearch.AutocompletePrediction>> {
         return Single.create { emitter ->
             try {
-                emitter.onSuccess(autocomplete(query, bounds, filter))
+                autocomplete(query, bounds, country).addOnSuccessListener {
+                    emitter.onSuccess(it.autocompletePredictions.map { it.toAutoCompletePrediction() })
+                }.addOnFailureListener {
+                    emitter.onError(it)
+                }
             } catch (e: Throwable) {
                 emitter.onError(e)
             }
         }
     }
+
+    fun com.google.android.libraries.places.api.model.AutocompletePrediction.toAutoCompletePrediction() = PlaceSearch.AutocompletePrediction(placeId,
+                                                                                                                                             getFullText(null),
+                                                                                                                                             getPrimaryText(null),
+                                                                                                                                             getSecondaryText(null))
+
 
     fun geocodeSingle(locationName: String, bounds: LatLonBounds): Maybe<Address> {
         return Maybe.create { emitter ->
@@ -62,7 +75,12 @@ interface PlaceSearch {
     fun getPlaceByIdSingle(id: String): Single<Address> {
         return Single.create { emitter ->
             try {
-                emitter.onSuccess(getPlaceAddressById(id))
+                getPlaceAddressById(id).addOnSuccessListener {
+                    val place = it.place
+                    emitter.onSuccess(PlaceSearch.Address("${place.name}, ${place.address}", place.latLng?.toLatLon()))
+                }.addOnFailureListener {
+                    emitter.onError(it)
+                }
             } catch (e: Exception) {
                 emitter.onError(e)
             }
@@ -74,27 +92,17 @@ interface PlaceSearch {
 
     }
 
-    fun getFullAddress(latLon: LatLon): Observable<android.location.Address?>
+    fun getFullAddress(latLon: LatLon?): Observable<android.location.Address?>
 }
 
-class GooglePlaceSearch(private val geoDataApi: GeoDataApi,
-                        private val googleApiClient: GoogleApiClient,
-                        private val geocoder: Geocoder) : PlaceSearch {
+class GooglePlaceSearch(private val token: AutocompleteSessionToken = AutocompleteSessionToken.newInstance(),
+                        private val geocoder: Geocoder,
+                        private val client: PlacesClient) : PlaceSearch {
 
-    override fun getFullAddress(latLon: LatLon): Observable<Address?> =
+    override fun getFullAddress(latLon: LatLon?): Observable<Address?> =
             Observable.fromCallable {
-                geocoder.getFromLocation(latLon.latitude, latLon.longitude, 1).first()
+                geocoder.getFromLocation(latLon?.latitude ?: 0.0, latLon?.longitude ?: 0.0, 1).first()
             }
-
-    override fun getPlaceById(id: String): Place? {
-        return geoDataApi
-                .getPlaceById(googleApiClient, id)
-                .await()
-                .use {
-                    it[0]
-                }
-
-    }
 
 
     override fun geocode(locationName: String, bounds: LatLonBounds): PlaceSearch.Address? {
@@ -105,22 +113,23 @@ class GooglePlaceSearch(private val geoDataApi: GeoDataApi,
 
     }
 
-    override fun autocomplete(query: String, bounds: LatLonBounds, filter: AutocompleteFilter?): List<PlaceSearch.AutocompletePrediction> {
-        return geoDataApi
-                .getAutocompletePredictions(googleApiClient, query, bounds.toLatLngBounds(), filter)
-                .await()
-                .use { buffer -> buffer.filter { it.placeId != null }.map { it.toAutoCompletePrediction() } }
+    override fun autocomplete(query: String, bounds: LatLonBounds, country: String?): Task<FindAutocompletePredictionsResponse> {
+        val request = FindAutocompletePredictionsRequest.builder()
+                .setLocationBias(RectangularBounds.newInstance(bounds.toLatLngBounds()))
+                .setCountry(country)
+                .setTypeFilter(ADDRESS)
+                .setSessionToken(token)
+                .setQuery(query)
+                .build()
+
+        return client.findAutocompletePredictions(request)
     }
 
-    override fun getPlaceAddressById(id: String): PlaceSearch.Address {
-        return geoDataApi
-                .getPlaceById(googleApiClient, id)
-                .await()
-                .use { buffer ->
-                    buffer[0].let {
-                        PlaceSearch.Address("${it.name}, ${it.address}", it.latLng.toLatLon())
-                    }
-                }
+    override fun getPlaceAddressById(id: String): Task<FetchPlaceResponse> {
+        val placeFields = Arrays.asList(Place.Field.ADDRESS, Place.Field.LAT_LNG)
+        val request = FetchPlaceRequest.builder(id, placeFields)
+                .build()
+        return client.fetchPlace(request)
     }
 
     override fun getCityZipCodeByLatLng(latLong: LatLon): Pair<String, String> {
@@ -160,20 +169,6 @@ class GooglePlaceSearch(private val geoDataApi: GeoDataApi,
                 }.first()
 
 
-    }
-
-
-    private fun <R> AutocompletePredictionBuffer.use(block: (AutocompletePredictionBuffer) -> R): R {
-        return let { block(it).apply { release() } }
-    }
-
-    private fun AutocompletePrediction.toAutoCompletePrediction() = PlaceSearch.AutocompletePrediction(placeId!!,
-                                                                                                       getFullText(null),
-                                                                                                       getPrimaryText(null),
-                                                                                                       getSecondaryText(null))
-
-    private fun <R> PlaceBuffer.use(block: (PlaceBuffer) -> R): R {
-        return let { block(it).apply { release() } }
     }
 
     private fun Address.toAddress(): PlaceSearch.Address {

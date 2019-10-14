@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.account.management
 
 import android.annotation.SuppressLint
 import androidx.lifecycle.ViewModel
+import com.intermarche.moninter.app.NeedReLoggingManager
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -31,11 +32,11 @@ open class SignOutViewModel(private val itmConnectProvider: ItmConnectProvider, 
 
     @SuppressLint("CheckResult")
     fun setShouldLoggoutBehaviorSubscriber(showLogoutTabListener: () -> Unit) {
-        shoppingCart.shouldLoggoutBehaviorSubject
+        NeedReLoggingManager.needReLoggingBehaviorSubject
                 .subscribe({
                                if (it && userSession.isSignedIn()) {
                                    signOut(showLogoutTabListener)
-                                   shoppingCart.shouldLoggoutBehaviorSubject.onNext(false)
+                                   NeedReLoggingManager.needReLoggingBehaviorSubject.onNext(false)
 
                                }
                            }, {

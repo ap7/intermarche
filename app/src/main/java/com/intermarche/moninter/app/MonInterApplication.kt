@@ -15,6 +15,8 @@ import com.dynatrace.android.agent.Dynatrace
 import com.dynatrace.android.agent.comm.CommunicationProblemListener
 import com.dynatrace.android.agent.conf.DynatraceConfigurationBuilder
 import com.facebook.drawee.backends.pipeline.Fresco
+import com.google.android.libraries.places.api.Places
+import com.google.android.libraries.places.api.net.PlacesClient
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
@@ -35,9 +37,34 @@ import timber.log.Timber
 import timber.log.Timber.DebugTree
 import javax.inject.Inject
 
-class MonInterApplication : BuildTypeApplication() {
+class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
+    override fun onActivityPaused(activity: Activity?) {
+
+    }
+
+    override fun onActivityResumed(activity: Activity?) {
+    }
+
+    override fun onActivityStarted(activity: Activity?) {
+        Timber.e("onActivityStarted AppInit")
+        appInitializer.init()
+    }
+
+    override fun onActivityDestroyed(activity: Activity?) {
+    }
+
+    override fun onActivitySaveInstanceState(activity: Activity?, outState: Bundle?) {
+    }
+
+    override fun onActivityStopped(activity: Activity?) {
+    }
+
+    override fun onActivityCreated(activity: Activity?, savedInstanceState: Bundle?) {
+
+    }
 
     val injector by unsafeLazy { DaggerComponentInjector(this) }
+    lateinit var placesClient: PlacesClient
 
     private lateinit var appInitializer: AppInitializer
 
@@ -49,14 +76,14 @@ class MonInterApplication : BuildTypeApplication() {
                                     .build()
                     ).build())
         Batch.setConfig(Config(BuildConfig.BATCH_API_KEY))
+        Places.initialize(this, BuildConfig.GOOGLE_PLACES_KEY)
+        placesClient = Places.createClient(this)
         AndroidThreeTen.init(this)
         ItmSchedulers.init(mainThread = AndroidSchedulers.mainThread())
         if (BuildConfig.DEBUG) Timber.plant(DebugTree())
+        // for tests
         LocalFeatureFlipping.init(this)
 
-        appInitializer = AppInitializer()
-        appInitializer.init()
-        // for tests
         try {
             initGlide()
             Fresco.initialize(this)
@@ -64,6 +91,8 @@ class MonInterApplication : BuildTypeApplication() {
         } catch (e: Exception) {
             Timber.e(e.toString())
         }
+        appInitializer = AppInitializer()
+        registerActivityLifecycleCallbacks(this)
     }
 
 
@@ -79,20 +108,24 @@ class MonInterApplication : BuildTypeApplication() {
         @Inject lateinit var cartSyncer: ShoppingCartSyncer
         @Inject @JvmField var dynatraceEnvConfig: DynatraceEnvConfig? = null
         @Inject lateinit var apptentiveService: ApptentiveService
+        var isInitialized = false
 
         init {
             injector.appComponent().inject(this)
         }
 
         fun init() {
-            productCategoryRefreshStrategy.refreshProductCategories()
-            registerActivityLifecycleCallbacks(AppLifecycleTracker(tagManager))
-            registerActivityLifecycleCallbacks(BatchActivityLifecycleHelper())
-            initDynatrace()
-            initApptentive()
-            initAdjust()
-            tagTasks.init()
-            cartSyncer.initialize()
+            if (!isInitialized) {
+                productCategoryRefreshStrategy.refreshProductCategories()
+                registerActivityLifecycleCallbacks(AppLifecycleTracker(tagManager))
+                registerActivityLifecycleCallbacks(BatchActivityLifecycleHelper())
+                initDynatrace()
+                initApptentive()
+                initAdjust()
+                tagTasks.init()
+                cartSyncer.initialize()
+                isInitialized = true
+            }
         }
 
         @Suppress("ConstantConditionIf")

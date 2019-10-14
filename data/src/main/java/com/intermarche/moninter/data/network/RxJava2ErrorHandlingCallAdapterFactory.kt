@@ -4,7 +4,6 @@ import com.google.gson.Gson
 import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponseJson.ShoppingCartJson
 import com.intermarche.moninter.data.network.cart.toSynchronizedItems
 import com.intermarche.moninter.data.util.buildGson
-import com.intermarche.moninter.domain.NeedReLoggingException
 import io.reactivex.Completable
 import io.reactivex.Flowable
 import io.reactivex.Maybe
@@ -77,7 +76,6 @@ class RxJava2ErrorHandlingCallAdapterFactory private constructor(private val ori
                 else -> UnexpectedHttpException(t.response().errorBody()?.string(), t, "Unknown error code ${t.code()}")
             }
             is UnknownHostException -> ServiceUnavailableException(t)
-            is NeedReLoggingException -> t
             else -> UnexpectedException(t)
         }
 

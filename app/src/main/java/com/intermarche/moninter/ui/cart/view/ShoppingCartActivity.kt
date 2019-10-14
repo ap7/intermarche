@@ -17,7 +17,6 @@ import com.intermarche.moninter.data.analytics.TagError.ERROR_UNKOWN
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.data.network.CheckoutConflictFoundException
-import com.intermarche.moninter.domain.NeedReLoggingException
 import com.intermarche.moninter.domain.account.isMinimal
 import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.CartType.ITM
@@ -306,14 +305,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                 .doFinally { swipeRefresh.isRefreshing = false }
                 .subscribe({}, {
                     Timber.e(it)
-                    if (it is NeedReLoggingException) {
-                        Timber.d("Token initialize failed, user will be logged out")
-                        signOutViewModel.signOut {
-                            showLogoutTab()
-                        }
-                    } else {
-                        displaySnackbar(it.toCommonErrorStringRes())
-                    }
+                    displaySnackbar(it.toCommonErrorStringRes())
                 })
     }
 
@@ -449,11 +441,6 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                 }
 
                 override fun onError(e: Throwable) {
-                    if (e is NeedReLoggingException) {
-                        signOutViewModel.signOut {
-                            showLogoutTab()
-                        }
-                    }
                     footer_button?.setLoading(false)
                     Timber.e(e.toString())
                 }
@@ -572,13 +559,6 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     }
 
     private fun handleError(throwable: Throwable) {
-        if (throwable is NeedReLoggingException) {
-            Timber.d("Token initialize failed, user will be logged out")
-            signOutViewModel.signOut {
-                showLogoutTab()
-            }
-            return
-        }
         when (throwable) {
             is BusinessException -> {
                 val message: String = when (throwable) {

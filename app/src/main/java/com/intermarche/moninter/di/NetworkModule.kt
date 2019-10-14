@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.annotation.Nullable
 import com.google.gson.Gson
 import com.intermarche.moninter.BuildConfig
+import com.intermarche.moninter.app.NeedReLoggingManager
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.local.account.ItmConnectTokenProvider
 import com.intermarche.moninter.data.network.ItmInterceptor
@@ -70,7 +71,7 @@ class NetworkModule {
 
     @Provides
     fun provideTokenProvider(authStateManager: AuthStateManager, authorizationService: AuthorizationService): TokenProvider {
-        return ItmConnectTokenProvider(authStateManager, authorizationService)
+        return ItmConnectTokenProvider(authStateManager, authorizationService, NeedReLoggingManager.needReLoggingExceptionListener)
     }
 
     @Provides

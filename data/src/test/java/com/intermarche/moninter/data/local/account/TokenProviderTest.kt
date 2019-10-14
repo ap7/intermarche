@@ -12,7 +12,6 @@ import net.openid.appauth.AuthorizationException
 import net.openid.appauth.AuthorizationService
 import org.junit.Assert.assertNull
 import org.junit.Assume.assumeNoException
-import org.junit.Assume.assumeThat
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -42,7 +41,7 @@ class TokenProviderTest {
             assumeNoException(e)
         }
 
-        tokenProvider = ItmConnectTokenProvider(authStateManager, authorizationService)
+        tokenProvider = ItmConnectTokenProvider(authStateManager, authorizationService) {}
 
         given(authStateManager.containsState()).willReturn(true)
         given(authStateManager.currentState).willReturn(currentState)

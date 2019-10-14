@@ -420,7 +420,8 @@ class DataModule {
         return LRUPersistentCache(gson = gson,
                                   type = LoyaltyState::class.java,
                                   diskLruCache = diskLruCache,
-                                  defaultTtl = TTL.expiringAfter(Duration.of(1, ChronoUnit.DAYS)))
+                                  defaultTtl = TTL.expiringAfter(Duration.of(1, ChronoUnit.DAYS)),
+                                  shouldExpire = false)
     }
 
     @Provides

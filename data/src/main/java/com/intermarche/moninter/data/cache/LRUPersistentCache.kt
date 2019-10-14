@@ -11,7 +11,8 @@ import java.security.MessageDigest
 class LRUPersistentCache<T>(private val gson: Gson,
                             private val type: Class<T>,
                             private val diskLruCache: DiskLruCache,
-                            override val defaultTtl: TTL) : Cache<T> {
+                            override val defaultTtl: TTL,
+                            val shouldExpire: Boolean = true) : Cache<T> {
 
     companion object {
         private const val VALUE_INDEX = 0
@@ -22,11 +23,13 @@ class LRUPersistentCache<T>(private val gson: Gson,
         val lruKey = key.toLruCacheKey()
         val snapshot: Snapshot = diskLruCache[lruKey]
                 ?: return null.also { Timber.i("LRU cache not found for type '${type.canonicalName}' and key '$lruKey' (mapped from '$key')") }
-        val expiration = snapshot.getString(EXPIRATION_INDEX).toLong()
-        if (expiration < System.currentTimeMillis()) {
-            Timber.d("LRU cache for type '${type.canonicalName}' and key '$lruKey' (mapped from '$key') was removed because ttl was expired ($expiration)")
-            diskLruCache.remove(lruKey)
-            return null
+        if (shouldExpire) {
+            val expiration = snapshot.getString(EXPIRATION_INDEX).toLong()
+            if (expiration < System.currentTimeMillis()) {
+                Timber.d("LRU cache for type '${type.canonicalName}' and key '$lruKey' (mapped from '$key') was removed because ttl was expired ($expiration)")
+                diskLruCache.remove(lruKey)
+                return null
+            }
         }
         val source = snapshot.getInputStream(VALUE_INDEX)
         return try {

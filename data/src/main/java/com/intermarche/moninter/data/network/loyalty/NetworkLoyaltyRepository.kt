@@ -24,18 +24,25 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
         return getLoyaltyInfos(loyaltyNumber, firstName, lastName, null, dateTime, forceLoad)
     }
 
-    override fun deleteLoyaltyCard(accountId: String): Completable {
+    override fun deleteLoyaltyCard(accountId: String, firstName: String?, lastName: String?, oldCartNumber: String?): Completable {
         return accountService
                 .updateAccount(accountId, AccountRequestBuilder.createAccount { loyaltyCardNumber = "" })
+                .doOnComplete {
+                    val cacheKey = buildCacheKey(firstName, lastName, oldCartNumber)
+                    cache.drop(cacheKey)
+                }
     }
 
     override fun verifyLoyaltyCard(quadruplet: Quadruplet, dateTime: ZonedDateTime): Completable {
         return getLoyaltyInfos(quadruplet.cardNumber, quadruplet.firstName, quadruplet.lastName, quadruplet.birthDate, dateTime, true).toCompletable()
     }
 
-    private fun getLoyaltyInfos(loyaltyNumber: String, firstName: String, lastName: String, birthDate: LocalDate?, dateTime: ZonedDateTime, forceLoad: Boolean): Single<LoyaltyState> {
-        val cacheKey = "$loyaltyNumber:$firstName:$lastName"
+    private fun buildCacheKey(firstName: String?, lastName: String?, cardNumber: String?): String {
+        return "$cardNumber:$firstName:$lastName"
+    }
 
+    private fun getLoyaltyInfos(loyaltyNumber: String, firstName: String, lastName: String, birthDate: LocalDate?, dateTime: ZonedDateTime, forceLoad: Boolean): Single<LoyaltyState> {
+        val cacheKey = buildCacheKey(firstName, lastName, cardNumber = loyaltyNumber)
         if (!forceLoad) {
             cache.get(cacheKey)?.let {
                 return Single.just(it)
@@ -50,6 +57,10 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
                         response.code() == HTTP_UNAVAILABLE -> throw ServiceUnavailableException()
                         else -> throw response.parseError(gson).toException()
                     }
+                }.onErrorResumeNext {
+                    cache.get(cacheKey)?.let {
+                        Single.just(it)
+                    } ?: Single.error(it)
                 }
                 .doOnSuccess {
                     cache.put(cacheKey, it)

@@ -5,18 +5,11 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.Menu
-import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagError.ERROR_CHECKOUT_MIN_CART
-import com.intermarche.moninter.data.analytics.TagError.ERROR_TIME_SLOTS_REQUEST
-import com.intermarche.moninter.data.analytics.TagError.ERROR_UNKOWN
-import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.data.network.CheckoutConflictFoundException
-import com.intermarche.moninter.data.network.UnauthorizedException
 import com.intermarche.moninter.databinding.PaymentActivityBinding
-import com.intermarche.moninter.domain.NeedReLoggingException
 import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.ERROR
@@ -32,14 +25,9 @@ import com.intermarche.moninter.ui.AlertDialogHelper
 import com.intermarche.moninter.ui.account.management.SignOutViewModel
 import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
-import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
-import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
-import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
-import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity.Companion
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
 import com.intermarche.moninter.ui.checkout.OrderRecapActivity
-import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictActivity
 import com.intermarche.moninter.ui.checkout.payment.PaymentViewModel.Listener
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.showAlertDialog
@@ -51,7 +39,6 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.rootView
 import io.reactivex.disposables.CompositeDisposable
-import kotlinx.android.synthetic.main.shopping_cart_activity.*
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -192,13 +179,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
 
 
     private fun handleError(throwable: Throwable) {
-        if (throwable is NeedReLoggingException) {
-            signOutViewModel.signOut {
-                showLogoutTab()
-            }
-            Toast.makeText(this, throwable.toCommonErrorStringRes(), Toast.LENGTH_LONG).show()
-            leaveFlow(LEAVE_FLOW_RESULT_CODE)
-        } else if (throwable is CheckoutConflictFoundException) {
+        if (throwable is CheckoutConflictFoundException) {
             dialog = showAlertDialog {
                 setTitle(R.string.checkout_conflict_dialog_tunel2_title)
                 setMessage(R.string.checkout_conflict_dialog_tunel2_msg)

@@ -305,6 +305,7 @@
     <!-- Home -->
     <string name="home_hello_title">Bonjour %s</string>
     <string name="home_loyltiy_title">Mon solde fidélité</string>
+    <string name="home_loyltiy_title_customisation">Ma fidélité</string>
     <string name="home_action_search">Rechercher</string>
     <string name="home_change_store">Changer de magasin</string>
     <string name="home_pick_store">Sélectionner un magasin</string>
@@ -1464,6 +1465,7 @@
     <string name="label_search_product">Rechercher un produit...</string>
     <string name="shop_animation_title">Les 50 ans d’Intermarché</string>
     <string name="my_order_home_title">Ma commande</string>
+    <string name="my_order_home_title_customisation">Ma commande en cours</string>
     <string name="promo_gallery_title">Toutes nos promotions</string>
     <string name="feature_home_v_2">Home v2</string>
 
@@ -1485,7 +1487,7 @@
     <string name="label_produits">%s Produits</string>
     <string name="label_economits">%s € d\'économies</string>
     <!--customisation home-->
-    <string name="home_customisation_section_disabled">Cette section n\'est pas disponible actuellement</string>
+    <string name="home_customisation_section_disabled">Cette information n\'est pas applicable</string>
     <string name="rayon_title">Nos Rayons</string>
     <string name="commande_title">Nos Rayons</string>
     <string name="customisation_home_title">Personnalisation de l\'accueil</string>

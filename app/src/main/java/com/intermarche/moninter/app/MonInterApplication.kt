@@ -81,7 +81,6 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
         AndroidThreeTen.init(this)
         ItmSchedulers.init(mainThread = AndroidSchedulers.mainThread())
         if (BuildConfig.DEBUG) Timber.plant(DebugTree())
-        // for tests
         LocalFeatureFlipping.init(this)
 
         try {

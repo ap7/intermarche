@@ -11,5 +11,5 @@ object FeatureFlippingDefaultsValues {
     const val FID_ORDER_DATE = false
     const val USUAL_PRODUCT_UPDATE = false
     const val JACKPOT_DEFAULT_VALUE = true
-    const val FAVOURITE_PRODUCTS_LIST_DEFAULT_VALUE = false
+    const val FAVOURITE_PRODUCTS_LIST_DEFAULT_VALUE = true
 }

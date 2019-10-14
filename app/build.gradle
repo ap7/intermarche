@@ -22,7 +22,7 @@ def google_places_api_key = "AIzaSyCOPGWZUbfUiPwM8YYSu5HFfn2afrGPpO8"
 
 def buildNumber = project.properties['build_number'] ?: "XX"
 def sprintNumber = project.properties['sprint_number'] ?: "XX"
-def releaseCandidate = 1
+def releaseCandidate = project.properties['rc_number'] ?: 1
 
 def app_scheme_V1 = "monintermarchev1"
 def app_scheme_V2 = "monintermarche"

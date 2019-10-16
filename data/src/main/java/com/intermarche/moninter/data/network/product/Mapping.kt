@@ -29,7 +29,9 @@ internal fun ProductJson.toProduct(): Product {
         Timber.w(e)
         null
     } ?: emptyList()
-    val initialPrice = strikethroughPrice.nullIfZero() ?: price
+    val initialPrice = marketPlace?.offers?.firstOrNull {
+        marketPlace.offerId == it.offerId
+    }?.prixBarre ?: strikethroughPrice.nullIfZero() ?: price
 
     val pictogram = pictograms?.map { it.toPictogram() }.orEmpty()
 

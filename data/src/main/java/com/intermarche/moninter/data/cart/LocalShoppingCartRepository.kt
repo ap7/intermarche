@@ -288,8 +288,6 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
         var price = product.initialPrice * globalQuantity
         if (isUserConnected) {
             offer?.price?.let {
-                Timber.e("offer price $it")
-                Timber.e("offer amout ${offer.amount}")
                 if (it != 0.0) {
                     price = it * globalQuantity
                 }else{

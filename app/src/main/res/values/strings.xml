@@ -859,7 +859,7 @@
     <string name="shopping_cart_menu_empty">Vider mon panier</string>
     <string name="shopping_cart_summary_empty">Panier</string>
     <string name="shopping_cart_title">Panier</string>
-    <string name="two_shopping_cart_title">Mes paniers</string>
+    <string name="two_shopping_cart_title">Paniers</string>
     <string name="shopping_cart_validation_warning_dialog_title">Attention</string>
     <string name="shopping_cart_validation_warning_dialog_msg">Le minimum de commande pour ce point de vente est de %s</string>
 
@@ -897,7 +897,7 @@
     <string name="shopping_cart_number_product">nombre des produits</string>
 
 
-    <string name="label_choose_shooping_cart">Pour terminer votre commande, sélectionnez l\'un de vos paniers et choisissez votre créneaux ainsi que votre mode de retrait.</string>
+    <string name="label_choose_shooping_cart">Pour chaque panier, choisissez votre mode de retrait et votre mode de paiement afin de terminer votre commande.</string>
 
 
     <string name="substitution_all_title">Produits remplaçables (%d)</string>
@@ -1423,34 +1423,34 @@
     <string name="market_place_free_mode"><![CDATA[<font face="Open Sans Bold">Gratuit</font>]]></string>
     <string name="market_place_from_price_mode"><![CDATA[<font face="Open Sans">À partir de<br/><b>%s</b></font>]]></string>
     <string name="market_place_delivery">Livraison à partir %s</string>
-    <string name="marketplace_state"><![CDATA[Etat du produit : <b>%s</b>]]></string>
+    <string name="marketplace_state"><![CDATA[État du produit : <b>%s</b>]]></string>
     <string name="marketplace_state_guide">
        <![CDATA[
  <font face="Open Sans"><big><b>NEUF</b></big><br/><br/>
  <big><b>RECONDITIONNÉ</b></big><br/>
-<b>Article</b> : Article pouvant avoir déjà été utilisé, et réparé selon les standards du fabriquant<br/>
-<b>Si accessoires fournis :</b> En parfait état de marche<br/>
+<b>Article</b> : article pouvant avoir déjà été utilisé, et réparé selon les standards du fabriquant.<br/>
+<b>Si accessoires fournis :</b> en parfait état de marche.<br/>
 
 <br/><big><b>OCCASION – COMME NEUF</b></big><br/>
-<b>Article :</b> Etat optimal<br/>
-<b>Si accessoires fournis :</b> Eléments en parfait état<br/>
+<b>Article :</b> état optimal.<br/>
+<b>Si accessoires fournis :</b> éléments en parfait état.<br/>
 
  <br/><big> <b>OCCASION – TRÈS BON ETAT</b></big>  <br/>
-<b>Article:</b> A déjà été utilisé et reste parfaitement fonctionnel<br/>
-<b>Si accessoires fournis :</b> Eléments pouvant présenter quelques légers défauts esthétiques mais restant fonctionnels<br/>
+<b>Article :</b> a déjà été utilisé et reste parfaitement fonctionnel.<br/>
+<b>Si accessoires fournis :</b> éléments pouvant présenter quelques légers défauts esthétiques mais restant fonctionnels.<br/>
 
  <br/> <big><b>OCCASION – BON ETAT</b></big>    <br/>
-<b>Article:</b> A déjà servi et peut présenter quelques rayures, mais étant parfaitement fonctionnel<br/>
-<b>Si accessoires fournis :</b> Eléments pouvant présenter quelques marques d’utilisation mais restant fonctionnels<br/>
+<b>Article :</b> a déjà servi et peut présenter quelques rayures, mais étant parfaitement fonctionnel.<br/>
+<b>Si accessoires fournis :</b> éléments pouvant présenter quelques marques d’utilisation mais restant fonctionnels.<br/>
 
  <br/><big><b>OCCASION – ETAT CORRECT</b></big> <br/>
-<b>Article :</b>Fonctionnel malgré des marques d’usures plus prononcées<br/>
-<b>Si accessoires fournis :</b> Eléments pouvant être utilisés malgré des défauts esthétiques marqués<br/>
+<b>Article :</b> fonctionnel malgré des marques d’usures plus prononcées.<br/>
+<b>Si accessoires fournis :</b> éléments pouvant être utilisés malgré des défauts esthétiques marqués.<br/>
 </font>
        ]]>
     </string>
     <string name="states_popup_title">Guide des états</string>
-    <string name="about_seller_title">A propos du vendeur</string>
+    <string name="about_seller_title">À propos du vendeur partenaire</string>
     <string name="similar_offer_title_plural">%s offres disponibles</string>
     <string name="similar_offer_title_one">1 offre disponible</string>
     <string name="from_price">À partir de</string>

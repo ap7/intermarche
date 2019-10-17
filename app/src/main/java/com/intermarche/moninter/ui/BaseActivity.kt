@@ -61,7 +61,7 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         super.onResume()
         if (LocalFeatureFlipping.isFeatureActivated(AT_DEBUGGER)) Debugger.create(this, ATInternet.getInstance().defaultTracker)
 
-        tagManager.tagScreenView(javaClass.simpleName)
+        tagManager.tagScreenView(this,javaClass.simpleName)
     }
 
     override fun onPause() {

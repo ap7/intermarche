@@ -739,11 +739,27 @@ class TagManager(private val tagLooper: TagLooper,
 
     }
 
-    fun tagScreenView(appellant: String) {
+    fun sendContentSquareTag(appellant: String) {
         val screenName = getScreenName(appellant)
         withContentSquare {
             contentSquareTagManager.sendScreenView(screenName)
         }
+    }
+
+    @SuppressLint("CheckResult")
+    fun tagScreenView(context: Context, appellant: String) {
+        if (screenMap.isEmpty()) {
+            initPDMData(context)
+                    .subscribe({
+                                   sendContentSquareTag(appellant)
+
+                               }, {
+                                   Timber.e(it.toString())
+                               })
+        } else {
+            sendContentSquareTag(appellant)
+        }
+
     }
 
     fun initPDMData(context: Context) {

@@ -130,9 +130,11 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
     }
 
     override fun onAddAllItems(availableProducts: ObservableArrayList<Product>) {
+        val availableProductsNumber = viewModel.availableProducts.size
         dialog = showAlertDialog {
             setTitle(R.string.add_all_items_popup_title)
-            setMessage(getString(R.string.add_all_items_popup_value, viewModel.availableProducts.size,
+            setMessage(getString(if (availableProductsNumber > 1) R.string.add_all_items_popup_value_plural else R.string.add_all_items_popup_value,
+                                 availableProductsNumber,
                                  viewModel.productsViewModel.filterIsInstance<UsualProductViewModel>().size,
                                  viewModel.availableProducts.map { it.price }.sum().round().toString()))
             setPositiveButton(R.string.add_all_items_popup_button_add) { dialog, _ ->

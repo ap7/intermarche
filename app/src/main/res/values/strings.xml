@@ -275,25 +275,28 @@
     <string name="favourite_activity_not_ecommerce_pdv_title">Vos listes ne sont pas disponibles dans ce magasin.</string>
     <string name="favourite_activity_not_ecommerce_pdv_description">Sélectionnez un magasin proposant le service de courses en ligne pour accéder à vos listes de courses et vos produits habituels.</string>
     <string name="favourite_activity_title">Simplifiez-vous les courses !</string>
-    <string name="favourite_activity_description">Organisez vos listes de courses pour faciliter votre achat en ligne et retrouvez les produits de vos commandes passées pour commander plus rapidement à nouveau ! </string>
+    <string name="favourite_activity_description">Faites vos courses plus rapidement en retrouvant ici toutes vos listes déjà créées et les produits que vous achetez le plus souvent.</string>
     <string name="favourite_activity_image_content_description">favourite activity image</string>
     <string name="favourite_activity_list_title">Mes listes de courses</string>
-    <string name="favourite_activity_list_description">Mes listes de courses pour faciliter mon quotidien</string>
+    <string name="favourite_activity_list_description">Consulter mes listes de courses déjà créées</string>
     <string name="favourite_activity_product_title">Mes produits habituels</string>
-    <string name="favourite_activity_product_description">Les produits de mes dernières commandes passées</string>
+    <string name="favourite_activity_product_description">Les produits de mes dernières commandes</string>
     <string name="favourite_activity_not_connected_title">Nouveau client\u00a0?</string>
     <string name="favourite_activity_not_connected_description">Faites vos courses plus rapidement en retrouvant ici toutes vos listes déjà créées et les produits que vous achetez le plus souvent.</string>
     <string name="favourite_activity_create_account">Déjà enregistré\u00a0?</string>
     <string name="favourite_shopping_lists_title">Mes listes de courses</string>
     <string name="favourite_shopping_lists_description">Consultez vos listes de courses déjà créées et ajoutez les produits directement à votre panier. De nouvelles fonctionnalités sont en cours de développement et seront bientôt disponibles.</string>
-    <string name="favourite_shopping_lists_product_number">%d produits</string>
+    <string name="favourite_shopping_lists_product_number_plural">%d produits</string>
+    <string name="favourite_shopping_lists_product_number">%d produit</string>
     <string name="favourite_shopping_empty_lists_title">C\'est bien vide ici !</string>
     <string name="favourite_shopping_empty_lists_description">Vous n\'avez pas de listes de courses. Un peu de patience, vous pourrez en créer très prochainement.</string>
     <string name="favourite_shopping_list_details_add_all">Tout ajouter au panier</string>
-    <string name="favourite_shopping_list_details_total_products_number"><![CDATA[<font face="Open Sans"><b>%d/</b>%d \nproduits disponibles</font>]]></string>
+    <string name="favourite_shopping_list_details_total_products_number_plural"><![CDATA[<font face="Open Sans"><b>%d/</b>%d </br>produits disponibles</font>]]></string>
+    <string name="favourite_shopping_list_details_total_products_number"><![CDATA[<font face="Open Sans"><b>%d/</b>%d <br/>produit disponible</font>]]></string>
     <string name="favourite_shopping_empty_list_details">Vous n\'avez pas enregistré de produits dans cette liste. Un peu de patience, vous pourrez en ajouter très bientôt.</string>
     <string name="add_all_items_popup_title">Tout ajouter au panier</string>
-    <string name="add_all_items_popup_value">%d produits disponibles sur %d pour un total de %s€. </string>
+    <string name="add_all_items_popup_value_plural">%d produits disponibles sur %d pour un total de %s€. </string>
+    <string name="add_all_items_popup_value">%d produit disponible sur %d pour un total de %s€. </string>
     <string name="add_all_items_popup_button_add">Tout ajouter</string>
 
     <string name="order_info">Mes infos commande</string>

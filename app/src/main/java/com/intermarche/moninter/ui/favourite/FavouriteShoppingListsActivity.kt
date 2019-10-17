@@ -4,7 +4,6 @@ import android.content.Context
 import android.os.Bundle
 import android.view.MenuItem
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo

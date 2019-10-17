@@ -2,12 +2,11 @@ package com.intermarche.moninter.ui.account.signup
 
 import android.content.Context
 import android.os.Bundle
+import androidx.viewpager.widget.ViewPager
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
 import com.google.android.material.tabs.TabLayout.Tab
-import androidx.viewpager.widget.ViewPager
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor

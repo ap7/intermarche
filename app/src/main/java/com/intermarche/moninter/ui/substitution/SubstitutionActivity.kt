@@ -5,7 +5,6 @@ import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.SubstitutionActivityBinding
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity

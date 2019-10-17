@@ -4,7 +4,6 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.GalleriesActivityBinding
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.tools.databinding.bind

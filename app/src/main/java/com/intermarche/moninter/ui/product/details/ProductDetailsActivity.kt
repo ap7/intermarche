@@ -11,7 +11,6 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.LinearLayoutCompat.SHOW_DIVIDER_NONE
 import androidx.appcompat.widget.Toolbar
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.ProductDetailsActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.ProductDetails

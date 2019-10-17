@@ -6,7 +6,6 @@ import android.view.MenuItem
 import androidx.appcompat.app.AlertDialog
 import androidx.databinding.ObservableArrayList
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.FavouriteListDetailsActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory

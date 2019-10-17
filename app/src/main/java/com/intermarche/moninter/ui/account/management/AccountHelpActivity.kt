@@ -6,7 +6,6 @@ import android.content.Intent
 import android.os.Bundle
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.system.createDialerIntent
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.sav.AccountSavThemesActivity
@@ -17,7 +16,6 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.show
 import kotlinx.android.synthetic.main.account_help_activity.*
-import javax.inject.Inject
 
 
 class AccountHelpActivity : NavigableActivity(R.layout.account_help_activity, Type.ACCOUNT) {

@@ -13,7 +13,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.core.product.toSelectedFilters
 import com.intermarche.moninter.data.analytics.TagError
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.SearchActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
@@ -278,12 +277,12 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                                CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeNetworkInfo()")
                            })
         if (!blockReload) {
-        disposables += viewModel.searchResults
+            disposables += viewModel.searchResults
 
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ state ->
-                               snackbars.forEach { it.dismiss() }
-                               searchViewManager.publishFilter(state.map { products -> Pair(products.filters, products.totalProductCount) })
+                    .observeOn(ItmSchedulers.mainThread())
+                    .subscribe({ state ->
+                                   snackbars.forEach { it.dismiss() }
+                                   searchViewManager.publishFilter(state.map { products -> Pair(products.filters, products.totalProductCount) })
 
                                    when {
                                        state.success -> state.asSuccess().data.let { productList ->
@@ -446,14 +445,15 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     private fun showQuantityPicker(product: Product) {
         product.marketPlace?.let {
             val offerId = it.offerId
-            if (offerId!=null) {
+            if (offerId != null) {
                 QuantityPickerDialog.show(this, product, viewModel.getMKPCartItem(idPdrouct = product.idProduit, offerId = offerId)?.quantityIncrementCount, offerId = it.offerId)
             }
         } ?: kotlin.run {
             QuantityPickerDialog.show(this, product, viewModel.getShoppingCartItem(product.idProduit)?.quantityIncrementCount, offerId = null)
         }
     }
-    private fun updateMarketPlacePriceLocal(product:Product){
+
+    private fun updateMarketPlacePriceLocal(product: Product) {
         val marketPlacePrice = product.marketPlace?.offers?.firstOrNull()?.price
         if (marketPlacePrice != null) {
             product.pricePerUnit = marketPlacePrice

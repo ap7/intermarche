@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.account.loyalty
 
 import android.content.Context
 import android.os.Bundle
-import androidx.appcompat.app.AlertDialog
 import android.util.AttributeSet
 import android.view.View
 import android.webkit.WebResourceRequest
@@ -10,9 +9,9 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.LinearLayout
 import android.widget.ProgressBar
+import androidx.appcompat.app.AlertDialog
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
@@ -47,7 +46,6 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
 
     @Inject override lateinit var viewModel: LoyaltyFlowViewModel
     @Inject lateinit var urlEnvConfig: UrlEnvConfig
-    //@Inject lateinit var tagManager: TagManager
 
     private val webView by bindView<ToSWebView>(R.id.loyalty_tos_webview)
     private val button by bindView<LoadingButton>(R.id.loyalty_tos_accept_button)

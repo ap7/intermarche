@@ -3,18 +3,14 @@ package com.intermarche.moninter.ui.account.ordersListMarketPlace
 import android.content.Context
 import android.os.Bundle
 import android.view.MenuItem
-import com.google.android.material.tabs.TabLayout
 import androidx.viewpager.widget.ViewPager
+import com.google.android.material.tabs.TabLayout
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
-import com.intermarche.moninter.ui.account.management.AccountOrdersActivity
-import com.intermarche.moninter.ui.account.ordersListMarketPlace.SectionsPagerAdapter
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import javax.inject.Inject
 
 class AccountOrdersListWithMarketPlaceActivity : NavigableActivity(R.layout.activity_account_orderds_list_with_market_place, Type.ACCOUNT), TagManagerInterfaceOrderList {
 

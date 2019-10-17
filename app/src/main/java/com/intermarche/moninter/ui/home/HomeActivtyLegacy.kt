@@ -8,7 +8,6 @@ import android.view.View
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.id
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.HomeActivityLegacyBinding
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.loyalty.LoyaltyState

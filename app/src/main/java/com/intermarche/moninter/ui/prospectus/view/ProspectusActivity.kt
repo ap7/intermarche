@@ -7,7 +7,6 @@ import androidx.drawerlayout.widget.DrawerLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.anim
 import com.intermarche.moninter.R.id
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.ProspectusActivityBinding
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.tools.databinding.bind
@@ -23,7 +22,7 @@ import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.unsafeLazy
-import kotlinx.android.synthetic.main.prospectus_activity.prospectus_drawer_filter_layout
+import kotlinx.android.synthetic.main.prospectus_activity.*
 import javax.inject.Inject
 
 class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener {

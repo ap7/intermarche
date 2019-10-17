@@ -10,7 +10,6 @@ import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.DeliveryShippingAddressesActivityBinding
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.tools.databinding.bind

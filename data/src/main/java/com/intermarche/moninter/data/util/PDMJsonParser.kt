@@ -2,21 +2,19 @@ package com.intermarche.moninter.data.util
 
 import com.google.gson.GsonBuilder
 import com.google.gson.annotations.SerializedName
-import com.intermarche.moninter.data.analytics.TagManager
-import com.intermarche.moninter.data.analytics.TagManager.PDMData.updatePDMScreens
-import timber.log.Timber
+import com.intermarche.moninter.data.util.TagAnalyticsResponseJson.ValueJson
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import io.reactivex.Observable
 
-fun parsePDM(jsonFile: String): Map<String, TagAnalyticsResponseJson.ValueJson> {
-    val gson = GsonBuilder().create()
-    val responseObject: TagAnalyticsResponseJson = gson.fromJson(jsonFile, TagAnalyticsResponseJson::class.java)
-    val screens = responseObject.screens
-    var screensMap: Map<String, TagAnalyticsResponseJson.ValueJson> = screens.map { it.name to it.value }.toMap()
-    return screensMap
-}
+fun parsePDM(jsonFile: String): io.reactivex.Observable<Map<String, ValueJson>> {
+    return Observable.fromCallable {
+        val gson = GsonBuilder().create()
+        val responseObject: TagAnalyticsResponseJson = gson.fromJson(jsonFile, TagAnalyticsResponseJson::class.java)
+        val screens = responseObject.screens
+        return@fromCallable screens.map { it.name to it.value }.toMap()
+    }.subscribeOn(ItmSchedulers.io())
 
-fun updatePDM(pdmStr: String) {
-    var pdmMap = parsePDM(pdmStr)
-    updatePDMScreens(pdmMap)
+
 }
 
 data class TagAnalyticsResponseJson(@SerializedName("screens")

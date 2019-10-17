@@ -6,7 +6,6 @@ import android.view.View
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.store.NotECommerceStoreException
 import com.intermarche.moninter.domain.store.user.StoreStatusException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -64,7 +63,7 @@ class ProductUniversesActivity : NavigableActivity(R.layout.product_universes_ac
                                                       goTo(ProductShelvesActivity.createIntent(this, uiCategory.category))
                                                   },
                                                   onPromotionsClick = { uiShop ->
-                                                      goTo(GalleriesActivity.createIntent(this,isFromUniverses = true))
+                                                      goTo(GalleriesActivity.createIntent(this, isFromUniverses = true))
 
                                                   },
                                                   onChangeStore = { goTo(StoreLocatorActivity.createIntent(this)) })

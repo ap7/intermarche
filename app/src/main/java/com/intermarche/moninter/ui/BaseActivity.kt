@@ -25,14 +25,11 @@ import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.goTo
 import io.reactivex.disposables.Disposable
 import timber.log.Timber
-import java.io.InputStream
 import java.util.concurrent.TimeUnit.SECONDS
 import javax.inject.Inject
 
 
 abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity() {
-
-    //abstract fun getScreenName():String
 
     @Inject
     lateinit var appVersionManager: AppVersionManager
@@ -133,10 +130,10 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
                                 when (appVersionInfo.status) {
                                     AppVersionInfos.Status.BLOCKED -> displayBlockedDialog(appVersionInfo.message!!)
                                     AppVersionInfos.Status.OPTIONAL_UPDATE -> displayOptionalUpdateDialog(appVersionInfo.message!!,
-                                            appVersionInfo.lastAppUrl,
-                                            appAvailableAction)
+                                                                                                          appVersionInfo.lastAppUrl,
+                                                                                                          appAvailableAction)
                                     AppVersionInfos.Status.MANDATORY_UPDATE -> displayMandatoryUpdateDialog(appVersionInfo.message!!,
-                                            appVersionInfo.lastAppUrl)
+                                                                                                            appVersionInfo.lastAppUrl)
                                     else -> appAvailableAction.invoke()
                                 }
                             },

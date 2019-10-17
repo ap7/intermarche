@@ -4,8 +4,6 @@ import android.content.Intent
 import android.os.Bundle
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
-import com.intermarche.moninter.data.util.readFileFromAssets
 import com.intermarche.moninter.system.createIntent
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.MandatoryUpdateDialog
@@ -48,7 +46,6 @@ class SplashScreenActivity : BaseActivity(R.layout.splash_screen_layout), Mandat
             disposables += checkApplicationStatus(appAvailableAction = ::openApplication)
         }
         tagManager.sendAppLaunchTag()
-
     }
 
     override fun onDestroy() {

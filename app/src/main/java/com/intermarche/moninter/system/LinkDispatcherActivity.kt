@@ -30,7 +30,6 @@ class LinkDispatcherActivity : BaseActivity(R.layout.splash_screen_layout), Mand
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         splash_app_version_text.text = resources.getString(R.string.app_version, BuildConfig.HEADER_VERSION)
-        checkApplicationStatus(appAvailableAction = ::mapIntent)
     }
 
     private fun mapIntent() {

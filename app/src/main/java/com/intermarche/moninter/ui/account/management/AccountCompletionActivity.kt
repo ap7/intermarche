@@ -3,12 +3,10 @@ package com.intermarche.moninter.ui.account.management
 import android.content.Context
 import android.os.Bundle
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import javax.inject.Inject
 
 
 class AccountCompletionActivity : BaseActivity(R.layout.full_form_activity) {

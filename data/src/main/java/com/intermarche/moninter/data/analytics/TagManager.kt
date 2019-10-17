@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.analytics
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.text.TextUtils
 import com.intermarche.moninter.data.analytics.data.favourites.UsualProductsStats
@@ -10,6 +11,7 @@ import com.intermarche.moninter.data.analytics.trackers.contentsquare.ContentSqu
 import com.intermarche.moninter.data.analytics.trackers.dynatrace.DynatraceErrorName
 import com.intermarche.moninter.data.analytics.trackers.dynatrace.DynatraceTagManager
 import com.intermarche.moninter.data.util.TagAnalyticsResponseJson
+import com.intermarche.moninter.data.util.parsePDM
 import com.intermarche.moninter.data.util.readFileFromAssets
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus
@@ -27,17 +29,16 @@ import com.intermarche.moninter.domain.product.search.Query.Filter.Type.CRITERIA
 import com.intermarche.moninter.domain.product.search.Query.Filter.Type.PROMO
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
-import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
-import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
-import com.intermarche.moninter.domain.store.Store.AccessMode.PICKUP
-import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import io.reactivex.Observable
+import io.reactivex.Scheduler
+import io.reactivex.schedulers.Schedulers
 import org.json.JSONObject
 import timber.log.Timber
-import java.io.InputStream
 
 
 class TagManager(private val tagLooper: TagLooper,
@@ -196,7 +197,7 @@ class TagManager(private val tagLooper: TagLooper,
 
         withBatch {
             orderRecap(timeSlot.start.toLocalDate(),
-                    timeSlot.start.toLocalTime())
+                       timeSlot.start.toLocalTime())
         }
 
         withApptentive {
@@ -762,28 +763,34 @@ class TagManager(private val tagLooper: TagLooper,
 
     }
 
-    fun initPDMData(context: Context) {
-        readFileFromAssets(context, PDM_FILE_NAME)
+    fun initPDMData(context: Context): Observable<Unit> {
+        return Observable.fromCallable {
+            readFileFromAssets(context, PDM_FILE_NAME)
+        }.subscribeOn(Schedulers.io())
+                .flatMap {
+                    parsePDM(it)
+                }
+                .observeOn(ItmSchedulers.mainThread())
+                .map {
+                    screenMap = it
+                }
     }
+
+    private var screenMap: Map<String, TagAnalyticsResponseJson.ValueJson> = emptyMap()
+
+
+    private fun getScreenName(name: String): String? {
+        var screenName = screenMap[name]?.name
+        if (TextUtils.isEmpty(screenName)) {
+            screenName = name
+            Timber.e("No screen name found in PDM for $name")
+        }
+
+        return screenName
+    }
+
 
     companion object PDMData {
         const val PDM_FILE_NAME = "PDM.json"
-        lateinit var screenMap: Map<String, TagAnalyticsResponseJson.ValueJson>
-
-        fun updatePDMScreens(map: Map<String, TagAnalyticsResponseJson.ValueJson>) {
-            screenMap = map
-        }
-
-        fun getScreenName(name: String): String? {
-
-            var screenName = screenMap.get(name)?.name
-            if (TextUtils.isEmpty(screenName)) {
-                screenName = name
-                Timber.e("No screen name found in PDM for " + name)
-            }
-
-            return screenName
-        }
     }
-
 }

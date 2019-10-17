@@ -8,19 +8,16 @@ import android.view.View.OnClickListener
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.data.network.account.activation.EmailAlreadyActivatedException
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.activation.Step.AccountAlreadyActivatedErrorCase
 import com.intermarche.moninter.ui.account.activation.Step.FirstStep
 import com.intermarche.moninter.ui.account.activation.Step.OtherErrorCase
 import com.intermarche.moninter.ui.account.activation.Step.SecondStep
-import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.go
-import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.launchSignInFragment
@@ -47,7 +44,6 @@ class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity)
     }
 
     @Inject lateinit var viewModel: EmailActivationViewModel
- //   @Inject lateinit var tagManager: TagManager
 
     var email: String = ""
     var token: String = ""

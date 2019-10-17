@@ -35,8 +35,6 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.Observable
-import io.reactivex.Scheduler
-import io.reactivex.schedulers.Schedulers
 import org.json.JSONObject
 import timber.log.Timber
 
@@ -763,10 +761,10 @@ class TagManager(private val tagLooper: TagLooper,
 
     }
 
-    fun initPDMData(context: Context): Observable<Unit> {
+    private fun initPDMData(context: Context): Observable<Unit> {
         return Observable.fromCallable {
             readFileFromAssets(context, PDM_FILE_NAME)
-        }.subscribeOn(Schedulers.io())
+        }.subscribeOn(ItmSchedulers.io())
                 .flatMap {
                     parsePDM(it)
                 }

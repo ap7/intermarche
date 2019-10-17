@@ -312,7 +312,7 @@ class FavouriteProductsViewModel(
         totalListProductsNumber.set(it.size)
         availableProducts.addAll(it.filter { it.isAvailable && (it.isAvailableInStore ?: false) })
         totalAvailableListProductsNumber.set(availableProducts.size)
-        availableItemsNumberText.set(resources.getString(R.string.favourite_shopping_list_details_total_products_number,
+        availableItemsNumberText.set(resources.getString(if (totalAvailableListProductsNumber.get() > 1) R.string.favourite_shopping_list_details_total_products_number_plural else R.string.favourite_shopping_list_details_total_products_number,
                                                          totalAvailableListProductsNumber.get(),
                                                          totalListProductsNumber.get()).toHtmlSpanned())
         disableAddAllButton.set(availableProducts.size == 0)

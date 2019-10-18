@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.analytics
 
+import com.batch.android.Batch
 import com.intermarche.moninter.data.analytics.data.favourites.UsualProductsStats
 import com.intermarche.moninter.data.analytics.trackers.adjust.AdjustTagManager
 import com.intermarche.moninter.data.analytics.trackers.apptentive.ApptentiveTagManager
@@ -172,17 +173,17 @@ class TagManager(private val tagLooper: TagLooper,
                       paymentMethod: PaymentOption?) {
         withAT {
             orderRecap(timeSlot = timeSlot,
-                       method = method,
-                       orderId = orderId,
-                       cartTotalQuantity = cartTotalQuantity,
-                       totalPrice = totalPrice
+                    method = method,
+                    orderId = orderId,
+                    cartTotalQuantity = cartTotalQuantity,
+                    totalPrice = totalPrice
 
             )
         }
 
         withBatch {
             orderRecap(timeSlot.start.toLocalDate(),
-                       timeSlot.start.toLocalTime())
+                    timeSlot.start.toLocalTime())
         }
 
         withApptentive {
@@ -198,13 +199,13 @@ class TagManager(private val tagLooper: TagLooper,
     fun sendOrderConfirmation(method: Store.AccessMode, timeSlot: DeliveryMethod.TimeSlot, orderId: String, orderPlacement: OrderPlacement, shippingFees: Double, cartId: String, cartItems: List<Item>, totalPrice: Double) {
         withAT {
             orderConfirmation(timeSlot = timeSlot,
-                              method = method,
-                              orderId = orderId,
-                              orderPlacement = orderPlacement,
-                              shippingFees = shippingFees,
-                              cartItems = cartItems,
-                              cartId = cartId,
-                              totalPrice = totalPrice)
+                    method = method,
+                    orderId = orderId,
+                    orderPlacement = orderPlacement,
+                    shippingFees = shippingFees,
+                    cartItems = cartItems,
+                    cartId = cartId,
+                    totalPrice = totalPrice)
         }
 
         withContentSquare {
@@ -728,5 +729,17 @@ class TagManager(private val tagLooper: TagLooper,
     fun sendStoreSelectorWithoutSearch() = withAT { storeSelectorWithoutSearch() }
 
     fun sendListProductsOfStore(idPDV: String) = withAT { listProductsOfStore(idPDV) }
+
+    fun tagLogin() {
+        withBatch { login() }
+    }
+
+    fun tagLogout() {
+        withBatch { logout() }
+    }
+
+    fun setBatchDoNotDisturbMode(isActivated: Boolean) {
+        batchTagManager.setBatchDoNotDisturbMode(isActivated)
+    }
 
 }

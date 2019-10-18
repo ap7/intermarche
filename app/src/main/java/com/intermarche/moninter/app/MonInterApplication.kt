@@ -75,7 +75,9 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
                             CrashlyticsCore.Builder()
                                     .build()
                     ).build())
-        Batch.setConfig(Config(BuildConfig.BATCH_API_KEY))
+
+        initBatch()
+
         Places.initialize(this, BuildConfig.GOOGLE_PLACES_KEY)
         placesClient = Places.createClient(this)
         AndroidThreeTen.init(this)
@@ -93,6 +95,14 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
         }
         appInitializer = AppInitializer()
         registerActivityLifecycleCallbacks(this)
+        appInitializer.tagManager.setBatchDoNotDisturbMode(true)
+
+    }
+
+    private fun initBatch(){
+        Batch.setConfig(Config(BuildConfig.BATCH_API_KEY))
+        Batch.Push.setSmallIconResourceId(R.drawable.push_icon)
+        Batch.Push.setNotificationsColor(R.color.intermarche_red_picto_push)
     }
 
 

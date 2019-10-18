@@ -94,6 +94,7 @@ class ItmConnectActivity : AppCompatActivity() {
                 if (tokenResponse != null) {
                     itmConnectProvider.authStateManager.replace(itmConnectProvider.authStateManager.currentState)
                     loadUserInfo()
+                    tagManager.tagLogin()
                 } else {
                     finishWithResult(Activity.RESULT_CANCELED)
                 }

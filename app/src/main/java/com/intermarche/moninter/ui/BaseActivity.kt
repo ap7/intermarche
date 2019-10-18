@@ -31,6 +31,12 @@ import net.openid.appauth.browser.BrowserSelector
 import timber.log.Timber
 import java.util.concurrent.TimeUnit.SECONDS
 import javax.inject.Inject
+import android.R.id.edit
+import com.batch.android.Batch.User.editor
+import android.content.SharedPreferences
+import com.batch.android.Batch
+import com.intermarche.moninter.data.analytics.TagContext
+import com.intermarche.moninter.data.analytics.TagManager
 
 
 abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity() {
@@ -38,9 +44,13 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
     @Inject
     lateinit var appVersionManager: AppVersionManager
 
+    //FixMe inject TagManger instead
+    @Inject
+    lateinit var tagContext: TagContext
+
     companion object {
         private const val SPLASH_DELAY: Long = 2
-        private const val REQUEST_SIGN_OUT=3
+        private const val REQUEST_SIGN_OUT = 3
     }
 
     var toolbar: Toolbar? = null
@@ -69,6 +79,20 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
     override fun onDestroy() {
         dialog?.dismiss()
         super.onDestroy()
+    }
+
+    override fun onStart() {
+        super.onStart()
+        val batchAlreadyResetPrefKey = "batch_already_reset"
+        val prefs = getSharedPreferences("batch_migration", Context.MODE_PRIVATE)
+
+        val editor = Batch.User.editor()
+        if (!prefs.getBoolean(batchAlreadyResetPrefKey, false)) {
+            editor.clearAttributes().clearTags()
+            prefs.edit().putBoolean(batchAlreadyResetPrefKey, true).apply()
+        }
+        editor.setIdentifier(tagContext.clientID)
+        editor.save()
     }
 
     override fun setContentView(layoutResID: Int) {
@@ -130,10 +154,10 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
                                 when (appVersionInfo.status) {
                                     AppVersionInfos.Status.BLOCKED -> displayBlockedDialog(appVersionInfo.message!!)
                                     AppVersionInfos.Status.OPTIONAL_UPDATE -> displayOptionalUpdateDialog(appVersionInfo.message!!,
-                                                                                                          appVersionInfo.lastAppUrl,
-                                                                                                          appAvailableAction)
+                                            appVersionInfo.lastAppUrl,
+                                            appAvailableAction)
                                     AppVersionInfos.Status.MANDATORY_UPDATE -> displayMandatoryUpdateDialog(appVersionInfo.message!!,
-                                                                                                            appVersionInfo.lastAppUrl)
+                                            appVersionInfo.lastAppUrl)
                                     else -> appAvailableAction.invoke()
                                 }
                             },
@@ -180,7 +204,7 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
     }
 
     fun showLogoutTab() {
-        goTo(Intent(this,SignOutActivity::class.java),REQUEST_SIGN_OUT)
+        goTo(Intent(this, SignOutActivity::class.java), REQUEST_SIGN_OUT)
 
     }
 }

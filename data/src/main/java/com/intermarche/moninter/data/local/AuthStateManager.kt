@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.local
 
+import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.PreferencesStorage
 import io.reactivex.Observable
 import io.reactivex.subjects.BehaviorSubject
@@ -10,12 +11,12 @@ import net.openid.appauth.RegistrationResponse
 import net.openid.appauth.TokenResponse
 import timber.log.Timber
 import java.util.concurrent.atomic.AtomicReference
+import javax.inject.Inject
 
 
 class AuthStateManager(private val preferencesStorage: PreferencesStorage) {
 
     private var currentAuthState: AtomicReference<AuthState> = AtomicReference()
-
     val currentState: AuthState
         get() {
             return currentAuthState.get() ?: readState().also { currentAuthState.set(it) }

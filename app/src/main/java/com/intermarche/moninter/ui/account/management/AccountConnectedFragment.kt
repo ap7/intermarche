@@ -229,7 +229,9 @@ class AccountConnectedFragment : Fragment() {
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
-                               context?.let { customTabsLogoutHelper.startCustomTabsForLogout(it) }
+                               context?.let { customTabsLogoutHelper.startCustomTabsForLogout(it)
+                               tagManager.tagLogout()
+                               }
                            },
                            { error ->
                                Timber.w(error)
@@ -292,7 +294,9 @@ class CustomTabsLogoutHelper(val activity: Activity,
                     }
                     NAVIGATION_FINISHED -> {
                         Timber.d("Navigation Finished")
-                        if (!navigationFailed) onSuccessCallback()
+                        if (!navigationFailed) {
+                            onSuccessCallback()
+                        }
                         else onErrorCallback()
                     }
                     NAVIGATION_FAILED -> {

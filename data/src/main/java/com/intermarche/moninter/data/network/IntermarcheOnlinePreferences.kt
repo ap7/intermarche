@@ -135,31 +135,45 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
     }
 
     override fun isAnimationConsentAccepted(animationId: Int): Boolean {
-
         val savedValue = preferencesStorage.get(ANIMATION_CONSENT_KEY)
         return if (savedValue.isNullOrEmpty()) {
             false
         } else {
-            animationId.toString() == savedValue
+            return savedValue?.split(ANIMATION_CONSENT_KEY_DELIMITER)?.any {
+                it == animationId.toString()
+            } ?: false
         }
     }
 
 
     override fun saveConsentAnimation(animationId: Int, accepted: Boolean) {
-
+        val savedValue = preferencesStorage.get(ANIMATION_CONSENT_KEY)
+        val newValue = animationId.toString()
         if (accepted) {
-            preferencesStorage.save(ANIMATION_CONSENT_KEY, animationId.toString())
+            if (savedValue.isNullOrEmpty()) {
+                preferencesStorage.save(ANIMATION_CONSENT_KEY, newValue)
+            } else {
+                val filterValues = savedValue?.split(ANIMATION_CONSENT_KEY_DELIMITER)?.filter {
+                    it != newValue
+                }
+                preferencesStorage.save(ANIMATION_CONSENT_KEY, filterValues?.joinToString(separator = ANIMATION_CONSENT_KEY_DELIMITER) + "$ANIMATION_CONSENT_KEY_DELIMITER${newValue}")
+            }
         } else {
-            preferencesStorage.remove(ANIMATION_CONSENT_KEY)
-        }
+            val filterValues = savedValue?.split(ANIMATION_CONSENT_KEY_DELIMITER)?.filter {
+                it != newValue
+            }
 
+            preferencesStorage.save(ANIMATION_CONSENT_KEY, filterValues?.joinToString(separator = ANIMATION_CONSENT_KEY_DELIMITER)
+                    ?: "")
+
+        }
     }
 
     override fun removeConsentAnimation() {
         preferencesStorage.remove(ANIMATION_CONSENT_KEY)
     }
 
-    override fun getAnimationAcceptedId(): Int? {
-        return preferencesStorage.get(ANIMATION_CONSENT_KEY)?.toInt()
+    override fun getAnimationAcceptedId(): List<Int>? {
+        return preferencesStorage.get(ANIMATION_CONSENT_KEY)?.split(ANIMATION_CONSENT_KEY_DELIMITER)?.map { it.toInt() }
     }
 }

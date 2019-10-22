@@ -149,20 +149,16 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
     override fun saveConsentAnimation(animationId: Int, accepted: Boolean) {
         val savedValue = preferencesStorage.get(ANIMATION_CONSENT_KEY)
         val newValue = animationId.toString()
+        val filterValues = savedValue?.split(ANIMATION_CONSENT_KEY_DELIMITER)?.filter {
+            it != newValue
+        }
         if (accepted) {
             if (savedValue.isNullOrEmpty()) {
                 preferencesStorage.save(ANIMATION_CONSENT_KEY, newValue)
             } else {
-                val filterValues = savedValue?.split(ANIMATION_CONSENT_KEY_DELIMITER)?.filter {
-                    it != newValue
-                }
                 preferencesStorage.save(ANIMATION_CONSENT_KEY, filterValues?.joinToString(separator = ANIMATION_CONSENT_KEY_DELIMITER) + "$ANIMATION_CONSENT_KEY_DELIMITER${newValue}")
             }
         } else {
-            val filterValues = savedValue?.split(ANIMATION_CONSENT_KEY_DELIMITER)?.filter {
-                it != newValue
-            }
-
             preferencesStorage.save(ANIMATION_CONSENT_KEY, filterValues?.joinToString(separator = ANIMATION_CONSENT_KEY_DELIMITER)
                     ?: "")
 

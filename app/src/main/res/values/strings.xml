@@ -470,7 +470,7 @@
     <string name="order_recap_total_commande">Total commande* : %s</string>
     <string name="order_recap_remaining_cart_validation_title">Terminez vos courses en validant votre deuxième panier.</string>
     <string name="order_recap_see_remaining_cart">Voir mon panier</string>
-    <string name="order_recap_remaining_cart_details">%s produits : <b>%s€</b></string>
+    <string name="order_recap_remaining_cart_details">%s produits : <b>%s</b></string>
     <!-- Order Recap content description -->
     <string name="cart_image_content_description">image de panier</string>
 

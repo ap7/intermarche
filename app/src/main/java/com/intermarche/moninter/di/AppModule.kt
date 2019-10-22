@@ -311,8 +311,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideAccountViewModel(userSession: UserSession, storesManager: UserStoresManager, userProfile: UserProfile, itmConnectProvider: ItmConnectProvider, syncAccountInteractor: SyncAccountInteractor, shoppingCart: ShoppingCart, appAuthConfiguration: AppAuthConfiguration): AccountViewModel {
-        return AccountViewModel(userSession, userProfile, storesManager, itmConnectProvider, syncAccountInteractor, shoppingCart = shoppingCart, appAuthConfiguration = appAuthConfiguration)
+    fun provideAccountViewModel(userSession: UserSession, storesManager: UserStoresManager, userProfile: UserProfile, itmConnectProvider: ItmConnectProvider, syncAccountInteractor: SyncAccountInteractor, appAuthConfiguration: AppAuthConfiguration): AccountViewModel {
+        return AccountViewModel(userSession, userProfile, storesManager, itmConnectProvider, syncAccountInteractor, appAuthConfiguration = appAuthConfiguration)
     }
 
     @Provides
@@ -713,8 +713,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideSignOutViewModelFactory(itmConnectProvider: ItmConnectProvider, shoppingCart: ShoppingCart, appAuthConfiguration: AppAuthConfiguration, userSession: UserSession): SignOutViewModelFactory {
-        return SignOutViewModelFactory(itmConnectProvider, shoppingCart = shoppingCart, authConfig = appAuthConfiguration, userSession = userSession)
+    fun provideSignOutViewModelFactory(itmConnectProvider: ItmConnectProvider, appAuthConfiguration: AppAuthConfiguration, syncAccountInteractor: SyncAccountInteractor, userSession: UserSession): SignOutViewModelFactory {
+        return SignOutViewModelFactory(itmConnectProvider, syncAccountInteractor = syncAccountInteractor, authConfig = appAuthConfiguration, userSession = userSession)
     }
 
     @Provides

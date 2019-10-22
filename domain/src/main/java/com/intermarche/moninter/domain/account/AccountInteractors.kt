@@ -13,7 +13,8 @@ import java.util.concurrent.atomic.AtomicReference
 /**
  * Process an account synchronization : fetch data from network, store it inside local storage.
  */
-class SyncAccountInteractor(private val syncAccountService: SyncAccountService) {
+class SyncAccountInteractor(private val syncAccountService: SyncAccountService,
+                            private val cacheDuration: Duration = Duration.of(30, ChronoUnit.SECONDS)) {
 
     private val lastTry = AtomicReference<Pair<Long, Completable>>(Pair(0, Completable.complete()))
 
@@ -24,11 +25,22 @@ class SyncAccountInteractor(private val syncAccountService: SyncAccountService) 
      * - In any other case, will trigger a new sync
      */
     fun doSync(): Completable {
+        val (lastTryTimestamp, lastCompletable) = lastTry.get()
+
+        if (lastTryTimestamp + cacheDuration.toMillis() > System.currentTimeMillis()) {
+            Timber.i("Attaching to last completable as last invocation is recent")
+            return lastCompletable
+        }
+
         return syncAccountService.syncUserInfo(squashDataOnFailure = false)
                 .cache() // When user attaches to this completable
                 .also { lastTry.set(Pair(System.currentTimeMillis(), it)) }
     }
+    fun reinitCache(){
+        lastTry.set(Pair(0, Completable.complete()))
+    }
 }
+
 
 /**
  * Interactor to submit at the same time :

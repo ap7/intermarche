@@ -26,6 +26,6 @@ interface OnlinePreferences {
 
     fun isAnimationConsentAccepted (animationId:Int):Boolean
     fun saveConsentAnimation (animationId: Int, accepted:Boolean)
-    fun getAnimationAcceptedId():Int?
+    fun getAnimationAcceptedId():List<Int>?
     fun removeConsentAnimation ()
 }

@@ -288,4 +288,28 @@ class IntermarcheOnlinePreferencesTest {
         assertThat(accounts[0]).isEqualTo(account)
         verify(preferenceStorage, never()).get(any())
     }
+
+    @Test
+    fun should_have_two_animations_when_two_activited() {
+        val preferenceStorage = MemoryPreferenceStorage()
+        preferenceStorage.save("animation_consent_key", "1309")
+        val onlinePreferences = IntermarcheOnlinePreferences(preferenceStorage, Gson())
+        //when
+        onlinePreferences.saveConsentAnimation(animationId = 1203, accepted = true)
+        // Then
+        assertThat(preferenceStorage.get("animation_consent_key")).isEqualTo("1309.1203")
+        assertThat(onlinePreferences.getAnimationAcceptedId()).containsExactly(1203,1309)
+    }
+    @Test
+    fun should_have_one_animations_when_remove_one_from_two() {
+        val preferenceStorage = MemoryPreferenceStorage()
+        preferenceStorage.save("animation_consent_key", "1309")
+        val onlinePreferences = IntermarcheOnlinePreferences(preferenceStorage, Gson())
+        //when
+        onlinePreferences.saveConsentAnimation(animationId = 1203, accepted = true)
+        onlinePreferences.saveConsentAnimation(animationId=1309,accepted = false)
+        // Then
+        assertThat(preferenceStorage.get("animation_consent_key")).isEqualTo("1203")
+        assertThat(onlinePreferences.getAnimationAcceptedId()).containsExactly(1203)
+    }
 }

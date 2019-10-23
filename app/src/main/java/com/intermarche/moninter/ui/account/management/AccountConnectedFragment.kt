@@ -230,12 +230,12 @@ class AccountConnectedFragment : Fragment() {
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
                                context?.let { customTabsLogoutHelper.startCustomTabsForLogout(it)
-                               tagManager.tagLogout()
                                }
                            },
                            { error ->
                                Timber.w(error)
                            })
+        tagManager.tagLogout()
     }
 }
 

@@ -102,7 +102,7 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
     private fun initBatch(){
         Batch.setConfig(Config(BuildConfig.BATCH_API_KEY))
         Batch.Push.setSmallIconResourceId(R.drawable.push_icon)
-        Batch.Push.setNotificationsColor(R.color.intermarche_red_picto_push)
+        Batch.Push.setNotificationsColor(R.color.intermarche_black)
     }
 
 

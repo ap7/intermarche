@@ -4,14 +4,12 @@ import android.app.Dialog
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ActivityInfo
-import android.net.Uri
 import android.os.Bundle
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.Toolbar
 import androidx.fragment.app.DialogFragment
 import com.atinternet.tracker.ATInternet
 import com.atinternet.tracker.Debugger
-import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.id
 import com.intermarche.moninter.domain.versioning.AppVersionInfos
@@ -20,26 +18,24 @@ import com.intermarche.moninter.system.AppVersionManager
 import com.intermarche.moninter.system.createIntent
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.AT_DEBUGGER
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
-import com.intermarche.moninter.ui.account.management.CustomTabsLogoutHelper
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.goTo
 import io.reactivex.disposables.Disposable
-import net.openid.appauth.AppAuthConfiguration
-import net.openid.appauth.browser.BrowserSelector
 import timber.log.Timber
 import java.util.concurrent.TimeUnit.SECONDS
 import javax.inject.Inject
-import android.R.id.edit
-import com.batch.android.Batch.User.editor
 import android.content.SharedPreferences
 import com.batch.android.Batch
 import com.intermarche.moninter.data.analytics.TagContext
-import com.intermarche.moninter.data.analytics.TagManager
 
 
 abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity() {
+
+    val batchAlreadyResetPrefKey = "batch_already_reset"
+    lateinit var batchSharedPefs:SharedPreferences
+
 
     @Inject
     lateinit var appVersionManager: AppVersionManager
@@ -63,12 +59,19 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         super.onCreate(savedInstanceState)
         if (shouldLockOrientation()) requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         if (layoutId > 0) setContentView(layoutId)
+        batchSharedPefs = getSharedPreferences("batch_migration", Context.MODE_PRIVATE)
+
     }
 
 
     override fun onResume() {
         super.onResume()
         if (LocalFeatureFlipping.isFeatureActivated(AT_DEBUGGER)) Debugger.create(this, ATInternet.getInstance().defaultTracker)
+
+        if (!batchSharedPefs.getBoolean(batchAlreadyResetPrefKey, false)) {
+            Batch.User.editor().clearAttributes().clearTags().save()
+            batchSharedPefs.edit().putBoolean(batchAlreadyResetPrefKey, true).apply()
+        }
     }
 
     override fun onPause() {
@@ -81,19 +84,7 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         super.onDestroy()
     }
 
-    override fun onStart() {
-        super.onStart()
-        val batchAlreadyResetPrefKey = "batch_already_reset"
-        val prefs = getSharedPreferences("batch_migration", Context.MODE_PRIVATE)
 
-        val editor = Batch.User.editor()
-        if (!prefs.getBoolean(batchAlreadyResetPrefKey, false)) {
-            editor.clearAttributes().clearTags()
-            prefs.edit().putBoolean(batchAlreadyResetPrefKey, true).apply()
-        }
-        editor.setIdentifier(tagContext.clientID)
-        editor.save()
-    }
 
     override fun setContentView(layoutResID: Int) {
         super.setContentView(layoutResID)

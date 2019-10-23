@@ -181,6 +181,7 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
         if (carType == ITM) {
             shoppingCart.clearItm()
         } else {
+            shoppingCart.reinitDetailsPaniers()
             deleteListItems(items = shoppingCart.getItems(MKP).toList())
         }
     }

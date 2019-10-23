@@ -11,8 +11,8 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.GravityCompat
-import androidx.fragment.app.Fragment
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService.DELIVERY
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService.DRIVE
@@ -23,7 +23,7 @@ import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.injector
 
 
-class FilterStoreLocatorFragment : Fragment(), OnClickListener {
+class FilterStoreLocatorFragment : BaseFragment(), OnClickListener {
 
     companion object {
 

@@ -3,20 +3,17 @@ package com.intermarche.moninter.ui.account.ordersListMarketPlace
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
+import androidx.fragment.app.Fragment
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
-import com.intermarche.moninter.databinding.AccountOrdersActivityBinding
 import com.intermarche.moninter.databinding.FragmentInterMarcheOrderListBinding
 import com.intermarche.moninter.domain.order.OrderPlaced
-import com.intermarche.moninter.tools.databinding.bind
+import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.account.management.AccountOrdersActivity
 import com.intermarche.moninter.ui.account.management.AccountOrdersActivity.Companion
 import com.intermarche.moninter.ui.account.management.AccountOrdersViewModel
@@ -40,11 +37,10 @@ import javax.inject.Inject
  * create an instance of this fragment.
  *
  */
-class InterMarcheOrderListFragment : Fragment() {
+class InterMarcheOrderListFragment : BaseFragment() {
 
     private lateinit var binding: FragmentInterMarcheOrderListBinding
     @Inject lateinit var accountOrdersViewModelFactory: AccountOrdersViewModelFactory
-    @Inject lateinit var tagManager: TagManager
     var listener: TagManagerInterfaceOrderList? = null
     private lateinit var accountOrderViewModel: AccountOrdersViewModel
 
@@ -58,7 +54,6 @@ class InterMarcheOrderListFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        injector.appComponent().inject(this)
         accountOrderViewModel = getViewModel {
             accountOrdersViewModelFactory.supply()
         }
@@ -81,8 +76,9 @@ class InterMarcheOrderListFragment : Fragment() {
 
     }
 
-    override fun onAttach(context: Context) {
+    override fun onAttach(context: Context?) {
         super.onAttach(context)
+        injector.appComponent().inject(this)
         if (context is TagManagerInterfaceOrderList) {
             listener = context
         }

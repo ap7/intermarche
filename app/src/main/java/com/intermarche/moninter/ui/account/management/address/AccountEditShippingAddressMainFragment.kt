@@ -9,12 +9,12 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import androidx.databinding.DataBindingUtil
-import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProviders
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountAddressEditMainFragmentBinding
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressViewModel.Listener
 import com.intermarche.moninter.ui.store.SearchLayoutManager.PlaceQuery
 import io.reactivex.Observable
@@ -24,7 +24,7 @@ import io.reactivex.rxkotlin.plusAssign
 import kotlinx.android.synthetic.main.account_address_edit_main_fragment.view.*
 import timber.log.Timber
 
-class AccountEditShippingAddressMainFragment : Fragment(), Listener {
+class AccountEditShippingAddressMainFragment : BaseFragment(), Listener {
 
     companion object {
         private const val ARG_INITIAL_ADDRESS = "INITIAL_ADDRESS"

@@ -2,7 +2,6 @@ package com.intermarche.moninter.data.analytics
 
 import android.annotation.SuppressLint
 import android.content.Context
-import android.text.TextUtils
 import com.intermarche.moninter.data.analytics.data.favourites.UsualProductsStats
 import com.intermarche.moninter.data.analytics.trackers.adjust.AdjustTagManager
 import com.intermarche.moninter.data.analytics.trackers.apptentive.ApptentiveTagManager
@@ -738,7 +737,7 @@ class TagManager(private val tagLooper: TagLooper,
 
     }
 
-    fun sendContentSquareTag(appellant: String) {
+    private fun sendScreenNameTag(appellant: String) {
         val screenName = getScreenName(appellant)
         withContentSquare {
             contentSquareTagManager.sendScreenView(screenName)
@@ -750,13 +749,13 @@ class TagManager(private val tagLooper: TagLooper,
         if (screenMap.isEmpty()) {
             initPDMData(context)
                     .subscribe({
-                                   sendContentSquareTag(appellant)
+                                   sendScreenNameTag(appellant)
 
                                }, {
                                    Timber.e(it.toString())
                                })
         } else {
-            sendContentSquareTag(appellant)
+            sendScreenNameTag(appellant)
         }
 
     }
@@ -777,15 +776,12 @@ class TagManager(private val tagLooper: TagLooper,
     private var screenMap: Map<String, TagAnalyticsResponseJson.ValueJson> = emptyMap()
 
 
-    private fun getScreenName(name: String): String? {
-        var screenName = screenMap[name]?.name
-        if (TextUtils.isEmpty(screenName)) {
-            screenName = name
-            Timber.e("No screen name found in PDM for $name")
-        }
-
-        return screenName
+    private fun getScreenName(name: String): ScreenName {
+        val pdmScreenName = screenMap[name]?.name
+        return ScreenName(pdmName = pdmScreenName, technicalName = name)
     }
+
+    data class ScreenName(val pdmName: String?, val technicalName: String)
 
 
     companion object PDMData {

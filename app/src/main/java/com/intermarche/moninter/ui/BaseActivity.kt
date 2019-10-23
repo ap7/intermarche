@@ -31,10 +31,8 @@ import javax.inject.Inject
 
 abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity() {
 
-    @Inject
-    lateinit var appVersionManager: AppVersionManager
-    @Inject
-    lateinit var tagManager: TagManager
+    @Inject lateinit var appVersionManager: AppVersionManager
+    @Inject lateinit var tagManager: TagManager
 
     companion object {
         private const val SPLASH_DELAY: Long = 2
@@ -57,8 +55,11 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
     override fun onResume() {
         super.onResume()
         if (LocalFeatureFlipping.isFeatureActivated(AT_DEBUGGER)) Debugger.create(this, ATInternet.getInstance().defaultTracker)
+        sendScreenTag()
+    }
 
-        tagManager.tagScreenView(this,javaClass.simpleName)
+    open fun sendScreenTag() {
+        tagManager.tagScreenView(this, javaClass.simpleName)
     }
 
     override fun onPause() {

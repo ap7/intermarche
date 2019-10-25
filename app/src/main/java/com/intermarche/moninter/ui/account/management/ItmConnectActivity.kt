@@ -3,13 +3,10 @@ package com.intermarche.moninter.ui.account.management
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
-import androidx.appcompat.app.AppCompatActivity
-import com.crashlytics.android.core.CrashlyticsCore
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
@@ -18,7 +15,7 @@ import net.openid.appauth.AuthorizationResponse
 import javax.inject.Inject
 
 
-class ItmConnectActivity : AppCompatActivity() {
+class ItmConnectActivity : BaseActivity() {
 
     //===============================================
     // Companion object
@@ -36,7 +33,6 @@ class ItmConnectActivity : AppCompatActivity() {
     //===============================================
 
     @Inject lateinit var itmConnectProvider: ItmConnectProvider
-    @Inject lateinit var tagManager: TagManager
     @Inject lateinit var crashlyticsExceptionReporter: ExceptionReporter
 
 

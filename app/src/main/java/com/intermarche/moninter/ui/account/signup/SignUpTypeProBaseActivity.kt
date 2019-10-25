@@ -59,6 +59,8 @@ import java.util.Locale
 import javax.inject.Inject
 
 abstract class SignUpTypeProBaseActivity : SignUpFlowActivity(R.layout.signup_type_pro_activity), OnConnectionFailedListener, OnAddressResolved {
+    override var id: Int? = null
+    override var screenNamesList: List<String>? = null
 
     abstract val onSuccessValidation: () -> Unit
 

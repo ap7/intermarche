@@ -9,6 +9,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.android.toHtmlSpanned
+import com.intermarche.moninter.utils.injector
 import kotlinx.android.synthetic.main.onboarding_step.view.*
 
 
@@ -31,14 +32,11 @@ class OnboardingFragment : BaseFragment() {
     //================================================
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        injector.appComponent().inject(this)
         super.onCreate(savedInstanceState)
         requiredArguments {
             viewModel = getParcelable(VIEW_MODEL)
         }
-    }
-
-    override fun sendScreenTag() {
-
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,

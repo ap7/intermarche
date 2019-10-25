@@ -81,8 +81,8 @@ class UrlEnvConfig private constructor(
                             loyaltyBasePath = "/cartefidelite/ReferentielMetaService/card/v1/",
                             catalinaUrl = "https://www.bons.intermarche.com",
                             catalinaKey = "1320686422602744",
-                            mkpStep1Cart = "",
-                            mkpOrders = "",
+                            mkpStep1Cart = "https://www.intermarche-shopping.fr/op/order/delivery?connect=true",
+                            mkpOrders = "https://www.intermarche-shopping.fr/op/orders?connect=true",
                             favouriteListsUrl = "/consommateur/v1/consommateurs/")
 
         private fun wsConfig(baseUrl: String,

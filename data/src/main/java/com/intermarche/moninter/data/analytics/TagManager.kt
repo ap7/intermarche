@@ -746,7 +746,7 @@ class TagManager(private val tagLooper: TagLooper,
 
     @SuppressLint("CheckResult")
     fun tagScreenView(context: Context, appellant: String) {
-        if (screenMap.isEmpty()) {
+        if (screenList.isEmpty()) {
             initPDMData(context)
                     .subscribe({
                                    sendScreenNameTag(appellant)
@@ -769,15 +769,17 @@ class TagManager(private val tagLooper: TagLooper,
                 }
                 .observeOn(ItmSchedulers.mainThread())
                 .map {
-                    screenMap = it
+                    screenList = it
                 }
     }
 
-    private var screenMap: Map<String, TagAnalyticsResponseJson.ValueJson> = emptyMap()
+    private var screenList: List<TagAnalyticsResponseJson.ScreenJson> = emptyList()
 
 
     private fun getScreenName(name: String): ScreenName {
-        val pdmScreenName = screenMap[name]?.name
+        val pdmScreenName = screenList.firstOrNull {
+            it.technicalName == name
+        }?.name
         return ScreenName(pdmName = pdmScreenName, technicalName = name)
     }
 

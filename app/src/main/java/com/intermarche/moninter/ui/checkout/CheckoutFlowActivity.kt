@@ -8,7 +8,7 @@ import android.view.ViewGroup
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.di.DaggerComponentInjector
-import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.PagerViewBaseActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.shared.views.FooterCartView
 import com.intermarche.moninter.ui.showAlertDialog
@@ -16,7 +16,7 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import timber.log.Timber
 
-abstract class CheckoutFlowActivity(layoutId: Int, val checkUserInActivity: Boolean = true) : BaseActivity(layoutId) {
+abstract class CheckoutFlowActivity(layoutId: Int, val checkUserInActivity: Boolean = true) : PagerViewBaseActivity(layoutId) {
 
     abstract var viewModel: CheckoutViewModel
 

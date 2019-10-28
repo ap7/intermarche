@@ -298,5 +298,4 @@ class FilterStoreLocatorFragment : BaseFragment(), OnClickListener {
             btnShowPDVList.setText(getString(R.string.btn_show_pdv_filtred_part1) + " " + nbrPDV + " " + getString(R.string.btn_show_pdv_filtred_part2))
     }
 
-
 }

@@ -746,7 +746,7 @@ class TagManager(private val tagLooper: TagLooper,
 
     @SuppressLint("CheckResult")
     fun tagScreenView(context: Context, appellant: String) {
-        if (screenMap.isEmpty()) {
+        if (screenList.isEmpty()) {
             initPDMData(context)
                     .subscribe({
                                    sendScreenNameTag(appellant)
@@ -769,15 +769,17 @@ class TagManager(private val tagLooper: TagLooper,
                 }
                 .observeOn(ItmSchedulers.mainThread())
                 .map {
-                    screenMap = it
+                    screenList = it
                 }
     }
 
-    private var screenMap: Map<String, TagAnalyticsResponseJson.ValueJson> = emptyMap()
+    private var screenList: List<TagAnalyticsResponseJson.ScreenJson> = emptyList()
 
 
     private fun getScreenName(name: String): ScreenName {
-        val pdmScreenName = screenMap[name]?.name
+        val pdmScreenName = screenList.firstOrNull {
+            it.technicalName == name
+        }?.name
         return ScreenName(pdmName = pdmScreenName, technicalName = name)
     }
 
@@ -786,5 +788,15 @@ class TagManager(private val tagLooper: TagLooper,
 
     companion object PDMData {
         const val PDM_FILE_NAME = "PDM.json"
+        const val SCREEN_EVENT_PROFESSIONAL_STEP = "creation_compte_identifiants_professionnel"
+        const val SCREEN_EVENT_PARTICULAR_STEP = "creation_compte_identifiants_particulier"
+        const val SCREEN_EVENT_CONFIRMATION = "creation_compte_confirmation"
+        const val SCREEN_EVENT_SUCCESS = "creation_compte_activation"
+        const val SCREEN_EVENT_ALREADY_ACTIVATED = "creation_compte_error_already_activated"
+        const val SCREEN_EVENT_DRIVE_STEP = "screen_drive_timeslot"
+        const val SCREEN_EVENT_LIVRAISON_STEP = "screen_livraison_timeslot"
+        const val SCREEN_EVENT_STEP_ONE = "onboarding_bienvenue"
+        const val SCREEN_EVENT_STEP_TWO = "onboarding_prospectus"
+        const val SCREEN_EVENT_STEP_THREE = "onboarding_fid"
     }
 }

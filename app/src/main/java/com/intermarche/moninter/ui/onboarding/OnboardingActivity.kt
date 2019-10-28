@@ -7,8 +7,11 @@ import android.widget.Button
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentPagerAdapter
-import androidx.viewpager.widget.PagerAdapter
+import androidx.viewpager.widget.ViewPager.OnPageChangeListener
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.analytics.TagManager.PDMData.SCREEN_EVENT_STEP_ONE
+import com.intermarche.moninter.data.analytics.TagManager.PDMData.SCREEN_EVENT_STEP_THREE
+import com.intermarche.moninter.data.analytics.TagManager.PDMData.SCREEN_EVENT_STEP_TWO
 import com.intermarche.moninter.ui.PagerViewBaseActivity
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.hide
@@ -20,47 +23,17 @@ import javax.inject.Inject
 
 
 class OnboardingActivity : PagerViewBaseActivity(R.layout.onboarding_activity) {
-    override var id: Int = R.id.onboarding_pager
-    override var pagerAdapter: PagerAdapter = OnboardingFragmentPagerAdapter(this@OnboardingActivity, supportFragmentManager)
-    override var screenNamesList: List<String> = listOf(SCREEN_EVENT_STEP_ONE, SCREEN_EVENT_STEP_TWO, SCREEN_EVENT_STEP_THREE)
+    override var id: Int? = R.id.onboarding_pager
+    override var screenNamesList: List<String>? = listOf(SCREEN_EVENT_STEP_ONE, SCREEN_EVENT_STEP_TWO, SCREEN_EVENT_STEP_THREE)
 
     companion object {
         fun createIntent(source: Activity) = source.intentFor<OnboardingActivity>()
         const val SHOW_ON_BOARDING_REQUEST = 1300
-        const val SCREEN_EVENT_STEP_ONE = "onboarding_bienvenue"
-        const val SCREEN_EVENT_STEP_TWO = "onboarding_prospectus"
-        const val SCREEN_EVENT_STEP_THREE = "onboarding_fid"
     }
 
     //================================================
     // Fields
     //================================================
-
-    override var listener: PagerListener = object : PagerListener {
-        override fun onPageScrollStateChanged(state: Int) {
-        }
-
-        override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) {
-        }
-
-        override fun onPageSelected(position: Int) {
-            if (isLastElement(position)) {
-                skipButton.hide(true)
-                actionButton.apply {
-                    text = getString(R.string.onboarding_cta_done)
-                    setOnClickListener {
-                        finish()
-                    }
-                }
-            } else {
-                skipButton.show(true)
-                actionButton.apply {
-                    text = getString(R.string.onboarding_cta_next)
-                    setOnClickListener { pagerView.currentItem++ }
-                }
-            }
-        }
-    }
 
     private val pagerIndicator by bindView<InkPageIndicator>(R.id.onboarding_indicator)
     private val actionButton by bindView<Button>(R.id.onboarding_action_button)
@@ -75,12 +48,48 @@ class OnboardingActivity : PagerViewBaseActivity(R.layout.onboarding_activity) {
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.appComponent().inject(this)
         super.onCreate(savedInstanceState)
-        actionButton.setOnClickListener { pagerView.currentItem++ }
-        skipButton.setOnClickListener { finish() }
-        pagerIndicator.setViewPager(pagerView)
+        pagerView?.apply {
+            adapter = OnboardingFragmentPagerAdapter(this@OnboardingActivity, supportFragmentManager)
+            addOnPageChangeListener(object : OnPageChangeListener {
+                override fun onPageScrollStateChanged(state: Int) {
+                }
+
+                override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) {
+                }
+
+                override fun onPageSelected(position: Int) {
+                    if (isLastElement(position)) {
+                        skipButton.hide(true)
+                        actionButton.apply {
+                            text = getString(R.string.onboarding_cta_done)
+                            setOnClickListener {
+                                finish()
+                            }
+                        }
+                    } else {
+                        skipButton.show(true)
+                        actionButton.apply {
+                            text = getString(R.string.onboarding_cta_next)
+                            setOnClickListener {
+                                pagerView?.let {
+                                    it.currentItem++
+                                }
+                            }
+                        }
+                    }
+                }
+            })
+            actionButton.setOnClickListener {
+                pagerView?.let {
+                    it.currentItem++
+                }
+            }
+            skipButton.setOnClickListener { finish() }
+            pagerIndicator.setViewPager(pagerView)
+        }
     }
 
-    private fun isLastElement(position: Int) = position == pagerView.adapter!!.count - 1
+    private fun isLastElement(position: Int) = position == pagerView?.adapter!!.count - 1
 }
 
 class OnboardingFragmentPagerAdapter(val context: Context, fragmentManager: FragmentManager) : FragmentPagerAdapter(fragmentManager) {

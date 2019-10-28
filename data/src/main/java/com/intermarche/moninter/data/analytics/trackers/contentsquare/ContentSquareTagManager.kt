@@ -10,7 +10,7 @@ class ContentSquareTagManager {
 
     fun sendScreenView(screenName: ScreenName) {
         screenName.pdmName?.let {
-            ContentSquare.send(screenName.pdmName)
+            ContentSquare.send(it)
         } ?: ContentSquare.send(screenName.technicalName)
     }
 

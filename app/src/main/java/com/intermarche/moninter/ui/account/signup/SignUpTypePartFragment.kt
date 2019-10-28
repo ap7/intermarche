@@ -121,7 +121,5 @@ class SignUpTypePartFragment : BasePlacesFragment(), Listener, OnConnectionFaile
             setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
         }
     }
-
-
 }
 

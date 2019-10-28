@@ -1,7 +1,5 @@
 package com.intermarche.moninter.ui.account.signup
 
-import com.intermarche.moninter.utils.goTo
-
 
 class SignUpTypeProFragment : SignUpTypeProBaseFragment() {
 

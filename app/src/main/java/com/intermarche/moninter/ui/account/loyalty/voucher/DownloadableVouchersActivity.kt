@@ -265,5 +265,4 @@ class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity), U
             showFilterListFragment()
     }
 
-
 }

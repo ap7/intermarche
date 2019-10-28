@@ -44,6 +44,9 @@ import javax.inject.Inject
 
 class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
 
+    override var id: Int? = null
+    override var screenNamesList: List<String>? = listOf(javaClass.simpleName)
+
     companion object {
         fun createIntent(source: Context) = source.intentFor<PaymentActivity>()
 

@@ -17,6 +17,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressViewModel.Listener
 import com.intermarche.moninter.ui.store.SearchLayoutManager.PlaceQuery
+import com.intermarche.moninter.utils.injector
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
@@ -159,6 +160,7 @@ class AccountEditShippingAddressMainFragment : BaseFragment(), Listener {
 
     override fun onAttach(context: Context?) {
         super.onAttach(context)
+        injector.appComponent().inject(this)
         callbacks = context as? Callbacks
     }
 

@@ -257,8 +257,8 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     }
 
     override fun onResume() {
-        super.onResume()
         tagContext.updateCheckoutStep(CART)
+        super.onResume()
         disposables += viewModel.observeStore()
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribeOn(ItmSchedulers.io())

@@ -84,5 +84,5 @@ class ProductShelvesViewModelTest {
     }
 }
 
-private val category2 = ProductCategory(2, "key", "url", 2, false)
-private val category1 = ProductCategory(1, "key", "url", 0, false)
+private val category2 = ProductCategory(2, "name", "url", 2, false)
+private val category1 = ProductCategory(1, "name", "url", 0, false)

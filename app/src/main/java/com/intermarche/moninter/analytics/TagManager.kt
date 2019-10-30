@@ -803,6 +803,9 @@ class TagManager(private val tagLooper: TagLooper,
                 if (isVariable) {
                     newParams.add(FieldJson(key = it.key, value = tagContext.screensVariables[it.key]
                             ?: "undefined", values = null))
+                } else {
+                    newParams.add(FieldJson(key = it.key, value = it.value,values = null))
+
                 }
             }
             return ScreenTAG(name = tag.name, technicalName = tag.technicalName, value = ValueJson(name = tag.value.name, params = newParams))

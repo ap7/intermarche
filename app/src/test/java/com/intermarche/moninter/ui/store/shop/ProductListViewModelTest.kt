@@ -47,7 +47,7 @@ class ProductListViewModelTest {
         ItmSchedulers.initForTests()
         resources = AndroidResources(RuntimeEnvironment.application)
         givenCart(emptyList())
-        viewModel = ProductListViewModel(productsByCategoryUseCase, shoppingCart, locale, resources, mock(), mock())
+        viewModel = ProductListViewModel(productsByCategoryUseCase, shoppingCart, locale, resources, mock(), mock(),userSession = mock())
     }
 
     @Test
@@ -240,7 +240,7 @@ class ProductListViewModelTest {
 
 private val shop = Shop("id", "title", "imageUrl", emptyList(), emptyList(), ShopImg("imageUrl", "imageUrl"))
 private val category = ProductCategory(id = 12,
-                                       name = "key",
+                                       name = "name",
                                        imageUrl = "url",
                                        productCount = 23,
                                        hasSubCategories = true)

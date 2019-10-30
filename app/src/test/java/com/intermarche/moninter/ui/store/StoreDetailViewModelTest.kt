@@ -281,5 +281,5 @@ class StoreDetailViewModelTest {
                                      storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor = this.storeNextTimeSlotInteractor,
                                      store: Store = this.store,
                                      storeType: StoreType = DRIVE) =
-            StoreDetailViewModel(locationSource, storesManager, userProfile, saveUserDriveStoreInteractor, saveUserLoyaltyStoreInteractor, syncAccountInteractor, storeNextTimeSlotInteractor, store, storeType)
+            StoreDetailViewModel(locationSource, storesManager, userProfile, saveUserDriveStoreInteractor, saveUserLoyaltyStoreInteractor, syncAccountInteractor, storeNextTimeSlotInteractor, store, storeType, mock())
 }

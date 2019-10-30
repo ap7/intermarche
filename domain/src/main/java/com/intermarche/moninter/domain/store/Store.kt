@@ -18,7 +18,7 @@ data class Store(
         val distance: Int?,
         val isPrivate: Boolean = false,
         val isEcommerceOnly: Boolean = false,
-        val geoIdentity: GeoIdentity?) : Parcelable {
+        val geoIdentity: GeoIdentity? = null) : Parcelable {
     @Parcelize
     enum class AccessMode(val value: String) : Parcelable {
         DRIVE("drive"),

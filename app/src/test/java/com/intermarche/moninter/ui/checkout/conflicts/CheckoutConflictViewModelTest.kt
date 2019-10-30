@@ -29,7 +29,8 @@ class CheckoutConflictViewModelTest {
 
     private val model: CheckoutConflictViewModel by lazy {
         CheckoutConflictViewModel(shoppingCart, resources, locale, filledSynchronizedItems,
-                                  footerCartView, mock())
+                                  footerCartView, mock(),
+                                  tagContext = mock())
     }
 
 

@@ -204,8 +204,8 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity, f
     }
 
     override fun onResume() {
-        super.onResume()
         tagContext.updateCheckoutStep(RECAP)
+        super.onResume()
     }
 
     private fun gotToHomeActivity() {

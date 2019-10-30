@@ -101,9 +101,9 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
     }
 
     override fun onResume() {
+        tagContext.updateCheckoutStep(PAIMENT)
         super.onResume()
         paymentViewModel.listener = paymentListener
-        tagContext.updateCheckoutStep(PAIMENT)
     }
 
     override fun onPause() {

@@ -12,6 +12,7 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.domain.store.Store.Contact
 import com.intermarche.moninter.domain.store.Store.Service
+import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.now
 import org.threeten.bp.LocalDate
 
@@ -47,7 +48,9 @@ object Data {
                       listOf(Service("serviceCode", "serviceName")),
                       emptyList(),
                       emptyList(),
-                      1)
+                      1,
+                      isPrivate = false,
+                      isEcommerceOnly = false)
 
     private val country = Account.Country(Country.FRANCE_CODE, "France Métropolitaine et Corse")
     private val gender = Account.Gender(0, "gender")

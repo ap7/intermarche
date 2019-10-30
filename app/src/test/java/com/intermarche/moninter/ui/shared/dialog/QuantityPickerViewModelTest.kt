@@ -13,7 +13,7 @@ import org.mockito.Mockito.verify
 
 class QuantityPickerViewModelTest {
     private val viewModel: QuantityPickerViewModel by unsafeLazy {
-        QuantityPickerViewModel(shoppingCart, mock())
+        QuantityPickerViewModel(shoppingCart, mock(),tagContext = mock())
     }
     private lateinit var shoppingCart: ShoppingCart
 

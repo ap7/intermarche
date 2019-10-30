@@ -109,9 +109,8 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     }
 
     override fun onResume() {
-        super.onResume()
         tagContext.updateCheckoutStep(TUNNEL_STEP_1)
-
+        super.onResume()
     }
 
     override fun onStop() {

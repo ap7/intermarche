@@ -112,5 +112,9 @@ class ItmConnectActivity : BaseActivity() {
         setResult(resultCode)
         finish()
     }
+
+    override fun shouldLockOrientation(): Boolean {
+        return false
+    }
 }
 

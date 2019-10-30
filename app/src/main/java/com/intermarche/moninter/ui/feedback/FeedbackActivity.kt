@@ -17,7 +17,7 @@ import androidx.appcompat.app.AppCompatActivity
 import com.batch.android.Batch
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.data.local.feedback.urlSuffix
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.UserProfile

@@ -13,7 +13,7 @@ class Data {
     val json by lazy { Json(productData) }
 
     class Json(productData: productData) {
-        val filter = ProductSearchFilterJson(3, 1, "name", 2)
+        val filter = ProductSearchFilterJson(3, 1, "key", 2)
         val response = ProductsSearchResponseJson(ProductsSearchResponseJson.MetadataJson(1, 2, 3, 4),
                                                   listOf(productData.json.product),
                                                   listOf(filter))
@@ -23,7 +23,7 @@ class Data {
     }
 
     class Domain(productData: productData) {
-        val filter = Query.Filter(3, Query.Filter.Type.BRAND, "name", 2)
+        val filter = Query.Filter(3, Query.Filter.Type.BRAND, "key", 2)
         val productList = ProductList(1,
                                       3,
                                       4,

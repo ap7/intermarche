@@ -52,9 +52,7 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
         }
     }
 
-    @Inject
-    lateinit var viewModel: ProductListViewModel
-
+    @Inject lateinit var viewModel: ProductListViewModel
     private val disposables = CompositeDisposable()
 
     private val filterData = BehaviorSubject.create<State<Pair<List<UiFilterGroup>, Int>>>()
@@ -106,7 +104,8 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
                                                         view.findViewById(R.id.product_list_emptyview),
                                                         view.findViewById(R.id.product_list_header),
                                                         view.findViewById(R.id.product_list_progressbar),
-                                                        this).apply { onLoading() }
+                                                        this,
+                                                        tagContext = tagContext).apply { onLoading() }
     }
 
     override fun onResume() {

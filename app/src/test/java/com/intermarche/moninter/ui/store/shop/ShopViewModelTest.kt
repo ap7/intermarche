@@ -19,7 +19,6 @@ import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
 import org.mockito.ArgumentMatchers
-import org.mockito.Mockito.isNull
 import org.mockito.Mockito.verify
 import java.util.Locale
 import com.intermarche.moninter.ui.product.Data as productData
@@ -84,7 +83,7 @@ class ShopViewModelTest {
         viewModel.updateItemQuantity(product, 2)
 
         // Then
-        verify(shoppingCart).addProductIntoCart(eq(product), eq(2), eq(true), ArgumentMatchers.isNull(),ArgumentMatchers.isNull())
+        verify(shoppingCart).addProductIntoCart(eq(product), eq(2), eq(true), ArgumentMatchers.isNull(), ArgumentMatchers.isNull())
     }
 
     @Test
@@ -113,5 +112,5 @@ class ShopViewModelTest {
 }
 
 
-private val category2 = ProductCategory(2, "name", "url", 2, false)
-private val category1 = ProductCategory(1, "name", "url", 0, false)
+private val category2 = ProductCategory(2, "key", "url", 2, false)
+private val category1 = ProductCategory(1, "key", "url", 0, false)

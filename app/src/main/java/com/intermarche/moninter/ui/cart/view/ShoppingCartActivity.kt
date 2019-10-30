@@ -11,9 +11,10 @@ import androidx.appcompat.app.AlertDialog
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagError.ERROR_CHECKOUT_MIN_CART
-import com.intermarche.moninter.data.analytics.TagError.ERROR_TIME_SLOTS_REQUEST
-import com.intermarche.moninter.data.analytics.TagError.ERROR_UNKOWN
+import com.intermarche.moninter.analytics.TagError.ERROR_CHECKOUT_MIN_CART
+import com.intermarche.moninter.analytics.TagError.ERROR_TIME_SLOTS_REQUEST
+import com.intermarche.moninter.analytics.TagError.ERROR_UNKOWN
+import com.intermarche.moninter.analytics.trackers.google.CHEKOUT_STEP.CART
 import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.data.network.CheckoutConflictFoundException
 import com.intermarche.moninter.domain.account.isMinimal
@@ -257,7 +258,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     override fun onResume() {
         super.onResume()
-
+        tagContext.updateCheckoutStep(CART)
         disposables += viewModel.observeStore()
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribeOn(ItmSchedulers.io())

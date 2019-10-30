@@ -5,7 +5,7 @@
               android:layout_height="wrap_content"
               android:orientation="vertical">
 
-    <!-- Company name -->
+    <!-- Company key -->
     <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
         android:id="@+id/account_profil_textinput_company_name"
         android:layout_width="match_parent"

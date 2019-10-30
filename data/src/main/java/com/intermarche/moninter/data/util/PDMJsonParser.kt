@@ -2,11 +2,11 @@ package com.intermarche.moninter.data.util
 
 import com.google.gson.GsonBuilder
 import com.google.gson.annotations.SerializedName
-import com.intermarche.moninter.data.util.TagAnalyticsResponseJson.ScreenJson
+import com.intermarche.moninter.data.util.TagAnalyticsResponseJson.ScreenTAG
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.Observable
 
-fun parsePDM(jsonFile: String): Observable<List<ScreenJson>> {
+fun parsePDM(jsonFile: String): Observable<List<ScreenTAG>> {
     return Observable.fromCallable {
         val gson = GsonBuilder().create()
         val responseObject: TagAnalyticsResponseJson = gson.fromJson(jsonFile, TagAnalyticsResponseJson::class.java)
@@ -17,9 +17,9 @@ fun parsePDM(jsonFile: String): Observable<List<ScreenJson>> {
 }
 
 data class TagAnalyticsResponseJson(@SerializedName("screens")
-                                    val screens: List<ScreenJson>) {
+                                    val screens: List<ScreenTAG>) {
 
-    data class ScreenJson(
+    data class ScreenTAG(
             @SerializedName("name")
             val name: String,
             @SerializedName("technicalName")
@@ -37,9 +37,9 @@ data class TagAnalyticsResponseJson(@SerializedName("screens")
 
     data class FieldJson(
             @SerializedName("key")
-            val name: String,
+            val key: String,
             @SerializedName("value")
-            val value: String?,
+            var value: Any,
             @SerializedName("values")
             val values: List<ParamJson>?
     )

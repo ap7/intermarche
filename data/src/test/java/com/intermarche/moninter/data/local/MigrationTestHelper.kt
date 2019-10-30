@@ -76,11 +76,11 @@ class MigrationHelper(private val dbName: String) : ExternalResource() {
         if (validateDroppedTables) {
             // now ensure tables that should be removed are removed.
             jdbcHelper.executeQuery(
-                    "SELECT name FROM sqlite_master WHERE type='table'" +
-                            " AND name NOT IN('${Room.MASTER_TABLE_NAME}', 'android_metadata', 'sqlite_sequence')").use {
+                    "SELECT key FROM sqlite_master WHERE type='table'" +
+                            " AND key NOT IN('${Room.MASTER_TABLE_NAME}', 'android_metadata', 'sqlite_sequence')").use {
 
                 it.forEach { rs ->
-                    val tableName = rs.getString("name")
+                    val tableName = rs.getString("key")
                     if (!tables.containsKey(tableName)) {
                         throw IllegalStateException("Migration failed. Unexpected table $tableName")
                     }
@@ -211,7 +211,7 @@ private fun ResultSet.readForeignKeyFieldMappings(): List<ForeignKeyWithSequence
 private fun Connection.readColumns(tableName: String): Map<String, Column> {
     return executeQuery("PRAGMA table_info('$tableName')").use {
         it.fold(hashMapOf()) { columns, cursor ->
-            val name = cursor.getString("name")
+            val name = cursor.getString("key")
             val type = cursor.getString("type")
             val notNull = 0 != cursor.getInt("notnull")
             val primaryKeyPosition = cursor.getInt("pk")
@@ -224,7 +224,7 @@ private fun Connection.readIndices(tableName: String): Set<Index>? {
     return executeQuery("PRAGMA index_list('$tableName')").use {
         it.fold(hashSetOf()) { indices, cursor ->
             val origin = cursor.getString("origin")
-            val name = cursor.getString("name")
+            val name = cursor.getString("key")
             val unique = cursor.getInt("unique") == 1
             indices.apply { if (origin == "c") add(readIndex(name, unique)) }
         }
@@ -236,7 +236,7 @@ private fun Connection.readIndex(name: String, unique: Boolean): Index {
         val columns = it.fold(TreeMap<Int, String>()) { results, cursor ->
             val cid = cursor.getInt("cid")
             val seq = cursor.getInt("seqno")
-            val columnName = cursor.getString("name")
+            val columnName = cursor.getString("key")
             results.apply { if (cid >= 0) put(seq, columnName) }
         }.values.toList()
         Index(name, unique, columns)

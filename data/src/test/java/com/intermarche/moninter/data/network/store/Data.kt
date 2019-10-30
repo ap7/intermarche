@@ -379,7 +379,7 @@ class Data {
                           openingDays = listOf(OpeningDay(MONDAY, mutableListOf(Store.TimeSlot(LocalTime.parse("09:00"), LocalTime.parse("20:00")))),
                                                OpeningDay(TUESDAY, mutableListOf(Store.TimeSlot(LocalTime.parse("09:00"), LocalTime.parse("20:00")))),
                                                OpeningDay(WEDNESDAY, mutableListOf(Store.TimeSlot(LocalTime.parse("09:00"), LocalTime.parse("20:00")))))
-        )
+                          , geoIdentity = null)
 
         val date = LocalDate.of(2018, 1, 1)
         val nextSlot: NextTimeSlot = NextTimeSlot(TimeSlot(date.atTime(11, 0).atZone(ZONE_ID_PARIS), date.atTime(12, 0).atZone(ZONE_ID_PARIS), 1, 0.0, NORMAL, AVAILABLE, emptyList(), true), SHIPPING)

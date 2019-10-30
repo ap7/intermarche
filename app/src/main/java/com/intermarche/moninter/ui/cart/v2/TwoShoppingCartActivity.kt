@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.cart.v2
 
 import android.os.Bundle
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.trackers.google.CHEKOUT_STEP.CART
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.tools.databinding.bind
@@ -33,6 +34,7 @@ class TwoShoppingCartActivity : BaseActivity(R.layout.shopping_carts_types_activ
 
     override fun onResume() {
         super.onResume()
+        tagContext.updateCheckoutStep(CART)
         viewModel.observeShoppingCart(true)
 
     }

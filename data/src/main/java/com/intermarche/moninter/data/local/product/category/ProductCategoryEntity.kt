@@ -13,7 +13,7 @@ import androidx.room.PrimaryKey
         indices = [Index("parent_category_id"), Index("sequence")])
 data class ProductCategoryEntity(
         @PrimaryKey @ColumnInfo(name = "category_id") val categoryId: Int,
-        @ColumnInfo(name = "name") val name: String,
+        @ColumnInfo(name = "key") val name: String,
         @ColumnInfo(name = "image_url") val imageUrl: String?,
         @ColumnInfo(name = "product_count") val productCount: Int,
         @ColumnInfo(name = "has_children") val hasChildren: Boolean,

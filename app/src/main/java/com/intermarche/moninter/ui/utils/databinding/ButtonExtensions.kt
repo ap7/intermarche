@@ -20,7 +20,7 @@ import com.intermarche.moninter.utils.setDrawableRight
  * ```
  *     toggleView="@{refOfMyView}"
  * ```
- * ...where `refOfMyView` is the R.id name of the referenced view in camelCase. In case of doubt, use AndroidStudio
+ * ...where `refOfMyView` is the R.id key of the referenced view in camelCase. In case of doubt, use AndroidStudio
  * completion.
  */
 @BindingAdapter("toggleView", "buttonToggleDrawableLeftUrl", requireAll = false)

@@ -1,17 +1,16 @@
 package com.intermarche.moninter.ui.checkout
 
 import android.content.Context
-import com.google.android.material.tabs.TabLayout
+import android.view.View
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
-import androidx.fragment.app.FragmentPagerAdapter
-import androidx.viewpager.widget.ViewPager
-import androidx.viewpager.widget.ViewPager.OnPageChangeListener
-import android.view.View
 import androidx.fragment.app.FragmentStatePagerAdapter
 import androidx.viewpager.widget.PagerAdapter
+import androidx.viewpager.widget.ViewPager
+import androidx.viewpager.widget.ViewPager.OnPageChangeListener
+import com.google.android.material.tabs.TabLayout
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.store.Store
@@ -21,7 +20,6 @@ import com.intermarche.moninter.ui.store.delivery.toTitle
 import com.intermarche.moninter.utils.PagerAware
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.go
-import com.intermarche.moninter.utils.toJavaArrayList
 import org.threeten.bp.ZonedDateTime
 import java.util.WeakHashMap
 

@@ -50,9 +50,7 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
         }
     }
 
-    @Inject
-    lateinit var viewModel: ProductListViewModel
-
+    @Inject lateinit var viewModel: ProductListViewModel
     private val disposables = CompositeDisposable()
 
     private val lastFilledFilterData = BehaviorSubject.create<State<Pair<List<UiFilterGroup>, Int>>>()
@@ -104,7 +102,8 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
                                                         this,
                                                         filterEnabled = true,
                                                         sortOrderEnabled = true,
-                                                        headerEnabled = true)
+                                                        headerEnabled = true,
+                                                        tagContext = tagContext)
     }
 
     override fun onResume() {

@@ -7,7 +7,7 @@ import androidx.viewpager.widget.ViewPager.OnPageChangeListener
 abstract class PagerViewBaseActivity(layoutId: Int = 0) : BaseActivity(layoutId) {
     var pagerView: ViewPager? = null
     abstract var id: Int?
-    //Add class name in the list when there is no pager view in the activity.
+    //Add class key in the list when there is no pager view in the activity.
     abstract var screenNamesList: List<String>?
 
     private var currentPagerItemPosition = 0

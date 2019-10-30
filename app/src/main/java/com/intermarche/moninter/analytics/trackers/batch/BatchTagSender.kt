@@ -1,4 +1,4 @@
-package com.intermarche.moninter.data.analytics.trackers.batch
+package com.intermarche.moninter.analytics.trackers.batch
 
 import com.batch.android.Batch
 import com.batch.android.json.JSONObject

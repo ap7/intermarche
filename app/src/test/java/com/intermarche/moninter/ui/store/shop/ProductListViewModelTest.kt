@@ -240,7 +240,7 @@ class ProductListViewModelTest {
 
 private val shop = Shop("id", "title", "imageUrl", emptyList(), emptyList(), ShopImg("imageUrl", "imageUrl"))
 private val category = ProductCategory(id = 12,
-                                       name = "name",
+                                       name = "key",
                                        imageUrl = "url",
                                        productCount = 23,
                                        hasSubCategories = true)

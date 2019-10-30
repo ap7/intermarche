@@ -12,7 +12,8 @@ import com.atinternet.tracker.ATInternet
 import com.atinternet.tracker.Debugger
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.id
-import com.intermarche.moninter.data.analytics.TagManager
+import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.versioning.AppVersionInfos
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AppVersionManager
@@ -33,6 +34,7 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
 
     @Inject lateinit var appVersionManager: AppVersionManager
     @Inject lateinit var tagManager: TagManager
+    @Inject lateinit var tagContext: TagContext
 
     companion object {
         private const val SPLASH_DELAY: Long = 2

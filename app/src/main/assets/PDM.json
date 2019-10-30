@@ -5550,7 +5550,7 @@
     },
     {
       "name": "commandes_creneau",
-      "technicalName": "screen_drive_timeslot",
+      "technicalName": "screen_payment_drive_timeslot",
       "value": {
         "name": "screen",
         "params": [
@@ -5937,6 +5937,103 @@
       }
     },
     {
+      "name": "commandes_adresse_livraison_choix",
+      "technicalName": "SelectShippingAddressActivity",
+      "value": {
+        "name": "screen",
+        "params": [
+          {
+            "key": "basket_id",
+            "value": "%basket_id%"
+          },
+          {
+            "key": "user_session_id",
+            "value": "%session_id%"
+          },
+          {
+            "key": "store_id_itm",
+            "value": "%store_id_itm%"
+          },
+          {
+            "key": "store_id_ntf",
+            "value": "%store_id_ntf%"
+          },
+          {
+            "key": "store_id_ntf_tech",
+            "value": "%store_id_ntf_tech%"
+          },
+          {
+            "key": "store_name",
+            "value": "%store_name%"
+          },
+          {
+            "key": "store_vocation",
+            "value": "%store_vocation%"
+          },
+          {
+            "key": "store_itm_region",
+            "value": "%store_itm_region%"
+          },
+          {
+            "key": "store_postalcode",
+            "value": "%store_postalcode%"
+          },
+          {
+            "key": "store_city",
+            "value": "%store_city%"
+          },
+          {
+            "key": "store_area",
+            "value": "%store_area%"
+          },
+          {
+            "key": "store_area_segmentation",
+            "value": "%store_area_segmentation%"
+          },
+          {
+            "key": "store_ecommerce_status",
+            "value": "%store_ecommerce_status%"
+          },
+          {
+            "key": "store_order_services",
+            "value": "%store_order_services%"
+          },
+          {
+            "key": "store_next_slots",
+            "value": "%store_next_slots%"
+          },
+          {
+            "key": "store_minimum_order_values",
+            "value": "%store_minimum_order_values%"
+          },
+          {
+            "key": "store_online_payment_services",
+            "value": "%store_online_payment_services%"
+          },
+          {
+            "key": "store_performance_score",
+            "value": "%store_performance_score%"
+          },
+          {
+            "key": "store_critizr_global_score",
+            "value": "%store_critizr_global_score%"
+          },
+          {
+            "key": "store_critizr_ecommerce_score",
+            "value": "%store_critizr_ecommerce_score%"
+          },
+          {
+            "key": "page_name",
+            "value": "commandes_adresse_livraison_choix"
+          },
+          {
+            "key": "page_type",
+            "value": "paiement"
+          }
+        ]
+      }
+    },
+    {
       "name": "commandes_paiement",
       "technicalName": "PaymentActivity",
       "value": {
@@ -6126,6 +6223,103 @@
           {
             "key": "page_type",
             "value": "confirmation"
+          }
+        ]
+      }
+    },
+    {
+      "name": "creneau_consultation",
+      "technicalName": "screen_drive_timeslot",
+      "value": {
+        "name": "screen",
+        "params": [
+          {
+            "key": "basket_id",
+            "value": "%basket_id%"
+          },
+          {
+            "key": "user_session_id",
+            "value": "%session_id%"
+          },
+          {
+            "key": "store_id_itm",
+            "value": "%store_id_itm%"
+          },
+          {
+            "key": "store_id_ntf",
+            "value": "%store_id_ntf%"
+          },
+          {
+            "key": "store_id_ntf_tech",
+            "value": "%store_id_ntf_tech%"
+          },
+          {
+            "key": "store_name",
+            "value": "%store_name%"
+          },
+          {
+            "key": "store_vocation",
+            "value": "%store_vocation%"
+          },
+          {
+            "key": "store_itm_region",
+            "value": "%store_itm_region%"
+          },
+          {
+            "key": "store_postalcode",
+            "value": "%store_postalcode%"
+          },
+          {
+            "key": "store_city",
+            "value": "%store_city%"
+          },
+          {
+            "key": "store_area",
+            "value": "%store_area%"
+          },
+          {
+            "key": "store_area_segmentation",
+            "value": "%store_area_segmentation%"
+          },
+          {
+            "key": "store_ecommerce_status",
+            "value": "%store_ecommerce_status%"
+          },
+          {
+            "key": "store_order_services",
+            "value": "%store_order_services%"
+          },
+          {
+            "key": "store_next_slots",
+            "value": "%store_next_slots%"
+          },
+          {
+            "key": "store_minimum_order_values",
+            "value": "%store_minimum_order_values%"
+          },
+          {
+            "key": "store_online_payment_services",
+            "value": "%store_online_payment_services%"
+          },
+          {
+            "key": "store_performance_score",
+            "value": "%store_performance_score%"
+          },
+          {
+            "key": "store_critizr_global_score",
+            "value": "%store_critizr_global_score%"
+          },
+          {
+            "key": "store_critizr_ecommerce_score",
+            "value": "%store_critizr_ecommerce_score%"
+          },
+          {
+            "key": "page_name",
+            "value": "creneau_consultation"
+          },
+          {
+            "key": "page_type",
+            "value": "%page_type%"
           }
         ]
       }

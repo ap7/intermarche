@@ -1,7 +1,7 @@
-package com.intermarche.moninter.data.analytics.trackers.adjust
+package com.intermarche.moninter.analytics.trackers.adjust
 
-import com.adjust.sdk.AdjustEvent
 import com.adjust.sdk.Adjust
+import com.adjust.sdk.AdjustEvent
 
 
 class AdjustTagManager(val configuration: AdjustTagManagerConfig) {

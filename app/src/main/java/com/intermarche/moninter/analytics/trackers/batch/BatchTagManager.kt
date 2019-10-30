@@ -1,6 +1,6 @@
-package com.intermarche.moninter.data.analytics.trackers.batch
+package com.intermarche.moninter.analytics.trackers.batch
 
-import com.intermarche.moninter.data.analytics.TagContext
+import com.intermarche.moninter.analytics.TagContext
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime
 import timber.log.Timber

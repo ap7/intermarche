@@ -1,14 +1,15 @@
 package com.intermarche.moninter.ui
 
 import androidx.fragment.app.Fragment
-import com.intermarche.moninter.data.analytics.TagManager
+import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.analytics.TagManager
 import timber.log.Timber
 import javax.inject.Inject
 
 abstract class BaseFragment : Fragment() {
 
     @Inject lateinit var tagManager: TagManager
-
+    @Inject lateinit var tagContext: TagContext
     override fun onResume() {
         super.onResume()
         sendScreenTag()

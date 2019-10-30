@@ -7,15 +7,11 @@ import android.os.Bundle
 import android.view.MenuItem
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.AccountOrdersActivityBinding
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
-import com.intermarche.moninter.ui.NavigationBehaviour
-import com.intermarche.moninter.ui.account.ordersListMarketPlace.AccountOrdersListWithMarketPlaceActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
-import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.order.OrderDetailActivity
 import com.intermarche.moninter.utils.SnackbarType.ERROR
 import com.intermarche.moninter.utils.displaySnackbar
@@ -71,8 +67,7 @@ class AccountOrdersActivity : NavigableActivity(R.layout.account_orders_activity
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (item.itemId == android.R.id.home)
-        {
+        if (item.itemId == android.R.id.home) {
             if (isTaskRoot) {
                 goTo(AccountActivity.createIntent(this))
                 finish()

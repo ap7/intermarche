@@ -1,4 +1,4 @@
-package com.intermarche.moninter.data.analytics.trackers.dynatrace
+package com.intermarche.moninter.analytics.trackers.dynatrace
 
 import com.dynatrace.android.agent.DTXAction
 import com.dynatrace.android.agent.Dynatrace

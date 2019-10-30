@@ -1,15 +1,18 @@
-package com.intermarche.moninter.data.analytics
+package com.intermarche.moninter.analytics
 
 import android.annotation.SuppressLint
 import android.content.Context
-import com.intermarche.moninter.data.analytics.data.favourites.UsualProductsStats
-import com.intermarche.moninter.data.analytics.trackers.adjust.AdjustTagManager
-import com.intermarche.moninter.data.analytics.trackers.apptentive.ApptentiveTagManager
-import com.intermarche.moninter.data.analytics.trackers.batch.BatchTagManager
-import com.intermarche.moninter.data.analytics.trackers.contentsquare.ContentSquareTagManager
-import com.intermarche.moninter.data.analytics.trackers.dynatrace.DynatraceErrorName
-import com.intermarche.moninter.data.analytics.trackers.dynatrace.DynatraceTagManager
-import com.intermarche.moninter.data.util.TagAnalyticsResponseJson
+import com.intermarche.moninter.analytics.data.favourites.UsualProductsStats
+import com.intermarche.moninter.analytics.trackers.adjust.AdjustTagManager
+import com.intermarche.moninter.analytics.trackers.apptentive.ApptentiveTagManager
+import com.intermarche.moninter.analytics.trackers.batch.BatchTagManager
+import com.intermarche.moninter.analytics.trackers.contentsquare.ContentSquareTagManager
+import com.intermarche.moninter.analytics.trackers.dynatrace.DynatraceErrorName
+import com.intermarche.moninter.analytics.trackers.dynatrace.DynatraceTagManager
+import com.intermarche.moninter.analytics.trackers.google.FireBaseTagManager
+import com.intermarche.moninter.data.util.TagAnalyticsResponseJson.FieldJson
+import com.intermarche.moninter.data.util.TagAnalyticsResponseJson.ScreenTAG
+import com.intermarche.moninter.data.util.TagAnalyticsResponseJson.ValueJson
 import com.intermarche.moninter.data.util.parsePDM
 import com.intermarche.moninter.data.util.readFileFromAssets
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
@@ -45,7 +48,9 @@ class TagManager(private val tagLooper: TagLooper,
                  private val adjustTagManager: AdjustTagManager,
                  private val contentSquareTagManager: ContentSquareTagManager,
                  private val isDynatraceEnabled: Boolean,
-                 private val isApptentiveEnabled: Boolean) {
+                 private val isApptentiveEnabled: Boolean,
+                 private val fireBaseTagManager: FireBaseTagManager,
+                 private val tagContext: TagContext) {
 
     private fun withBatch(closure: BatchTagManager.() -> Unit) {
         tagLooper.sendTag { batchTagManager.closure() }
@@ -67,6 +72,10 @@ class TagManager(private val tagLooper: TagLooper,
 
     private fun withContentSquare(closure: ContentSquareTagManager.() -> Unit) {
         tagLooper.sendTag { contentSquareTagManager.closure() }
+    }
+
+    private fun withFireBaseAnalytics(closure: FireBaseTagManager.() -> Unit) {
+        tagLooper.sendTag { fireBaseTagManager.closure() }
     }
 
     //================================================
@@ -738,9 +747,14 @@ class TagManager(private val tagLooper: TagLooper,
     }
 
     private fun sendScreenNameTag(appellant: String) {
-        val screenName = getScreenName(appellant)
+        val screenTAG = getScreenTAG(appellant)
         withContentSquare {
-            contentSquareTagManager.sendScreenView(screenName)
+            contentSquareTagManager.sendScreenView(screenName = screenTAG?.name, technicalName = appellant)
+        }
+        withFireBaseAnalytics {
+            screenTAG?.let {
+                fireBaseTagManager.sendScreenTag(it)
+            }
         }
     }
 
@@ -773,18 +787,31 @@ class TagManager(private val tagLooper: TagLooper,
                 }
     }
 
-    private var screenList: List<TagAnalyticsResponseJson.ScreenJson> = emptyList()
+    private var screenList: List<ScreenTAG> = emptyList()
 
 
-    private fun getScreenName(name: String): ScreenName {
-        val pdmScreenName = screenList.firstOrNull {
+    private fun getScreenTAG(name: String): ScreenTAG? {
+        val screenTAG = screenList.firstOrNull {
             it.technicalName == name
-        }?.name
-        return ScreenName(pdmName = pdmScreenName, technicalName = name)
+        }
+        screenTAG?.let { tag ->
+
+            val newParams: ArrayList<FieldJson> = ArrayList()
+
+            tag.value.params.forEach {
+                val isVariable = (it.value as String).startsWith("%")
+                if (isVariable) {
+                    newParams.add(FieldJson(key = it.key, value = tagContext.screensVariables[it.key]
+                            ?: "undefined", values = null))
+                }
+            }
+            return ScreenTAG(name = tag.name, technicalName = tag.technicalName, value = ValueJson(name = tag.value.name, params = newParams))
+
+        } ?: kotlin.run {
+            return null
+        }
+
     }
-
-    data class ScreenName(val pdmName: String?, val technicalName: String)
-
 
     companion object PDMData {
         const val PDM_FILE_NAME = "PDM.json"

@@ -17,7 +17,8 @@ data class Store(
         val openingDays: List<OpeningDay>,
         val distance: Int?,
         val isPrivate: Boolean = false,
-        val isEcommerceOnly: Boolean = false) : Parcelable {
+        val isEcommerceOnly: Boolean = false,
+        val geoIdentity: GeoIdentity?) : Parcelable {
     @Parcelize
     enum class AccessMode(val value: String) : Parcelable {
         DRIVE("drive"),
@@ -39,7 +40,8 @@ data class Store(
                        val townLabel: String? = "",
                        val region: String? = null) : Parcelable {
 
-        override fun toString() = "$address ${additionalAddress ?: ""}\n${postCode ?: ""}  ${townLabel ?: ""}"
+        override fun toString() = "$address ${additionalAddress ?: ""}\n${postCode
+                ?: ""}  ${townLabel ?: ""}"
 
     }
 
@@ -63,5 +65,11 @@ data class Store(
     @Parcelize
     data class TimeSlot(val from: LocalTime,
                         val to: LocalTime) : Parcelable
+
+    @Parcelize
+    data class GeoIdentity(val region: String,
+                           val departmentCode: String,
+                           val department: String,
+                           val countryCode: String) : Parcelable
 }
 

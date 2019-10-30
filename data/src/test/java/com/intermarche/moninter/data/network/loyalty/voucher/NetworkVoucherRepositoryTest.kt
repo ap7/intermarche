@@ -364,7 +364,7 @@ class NetworkVoucherRepositoryTest {
                         end: Long = 0,
                         amount: Double = 0.0,
                         imageUrl: String? = null,
-                        name: String = "name",
+                        name: String = "key",
                         thumbUrl: String? = null,
                         headline: String? = null,
                         description: String? = null,

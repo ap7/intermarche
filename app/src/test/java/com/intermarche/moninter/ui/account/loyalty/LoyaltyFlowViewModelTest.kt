@@ -146,7 +146,7 @@ class LoyaltyFlowViewModelTest {
     @Test
     fun should_obtain_new_barcode_when_changed() {
         // Given
-        val observer = barcodeViewModel .observeBarcode().test()
+        val observer = barcodeViewModel.observeBarcode().test()
         val barcode = Barcode()
 
         // When
@@ -236,8 +236,8 @@ class LoyaltyFlowViewModelTest {
 }
 
 private fun FullFormModel.configure(loyaltyCardNumber: String? = "1234567890123456789",
-                                    firstName: String? = "first name",
-                                    lastName: String? = "last name",
+                                    firstName: String? = "first key",
+                                    lastName: String? = "last key",
                                     birthDate: LocalDate? = LocalDate.of(11, 11, 1970)) = let {
     this.loyaltyCardNumber = loyaltyCardNumber
     this.firstName = firstName

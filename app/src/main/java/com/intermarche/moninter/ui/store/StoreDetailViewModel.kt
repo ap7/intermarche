@@ -16,6 +16,7 @@ import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.core.fullStoreName
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
@@ -57,10 +58,12 @@ class StoreDetailViewModelFactory(private val locationSource: LocationSource,
                                   private val syncAccountInteractor: SyncAccountInteractor,
                                   private val saveDriveStore: SaveUserDriveStoreInteractor,
                                   private val saveLoyaltyStore: SaveUserLoyaltyStoreInteractor,
-                                  private val storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor) {
+                                  private val storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
+                                  private val tagContext: TagContext) {
     fun supply(store: Store, storeType: StoreType) = StoreDetailViewModel(locationSource, storesManager,
                                                                           userProfile, saveDriveStore, saveLoyaltyStore, syncAccountInteractor,
-                                                                          storeNextTimeSlotInteractor, store, storeType)
+                                                                          storeNextTimeSlotInteractor, store, storeType,
+                                                                          tagContext)
 }
 
 /**
@@ -74,7 +77,8 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
                            private val syncAccountInteractor: SyncAccountInteractor,
                            private val storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
                            private val store: Store,
-                           private val storeType: StoreType) : ViewModel(), LifecycleObserver {
+                           private val storeType: StoreType,
+                           private val tagContext: TagContext) : ViewModel(), LifecycleObserver {
 
     /* *********************************************
      * Listeners
@@ -223,10 +227,12 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe(
                         { nextTimeSlots ->
+                            tagContext.updateNextSlot(nextTimeSlots.firstOrNull())
                             eCommerceViewModel.set(StoreECommerceServicesViewModel(store.eCommerceServices, nextTimeSlots, ::onTimeSlotsRequested))
                         },
                         {
                             Timber.e(it)
+                            tagContext.updateNextSlot(null)
                             eCommerceViewModel.set(StoreECommerceServicesViewModel(store.eCommerceServices, onTimesSlotsRequested = ::onTimeSlotsRequested))
                         })
     }

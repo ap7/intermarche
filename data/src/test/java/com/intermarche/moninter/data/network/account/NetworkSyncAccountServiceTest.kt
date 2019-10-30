@@ -369,7 +369,7 @@ class NetworkSyncAccountServiceTest {
   "requalif": "false",
   "pdv": "01171",
   "ecomToken": "5bc42631-b5b1-4603-b784-0a0f4f7ffcfa",
-  "name": "Sylvain RED",
+  "key": "Sylvain RED",
   "rcId": "0fff7a7c-2200-4b34-8435-60ea9807ed2f",
   "preferred_username": "sylvain@yopmail.com",
   "given_name": "Sylvain",

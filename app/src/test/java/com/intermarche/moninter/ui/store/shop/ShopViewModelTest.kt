@@ -45,7 +45,7 @@ class ShopViewModelTest {
         shoppingCart = mock()
         localPreferences = mock()
         storesManager = mock()
-        viewModel = ShopViewModel(useCase, shoppingCart, mock(), storesManager)
+        viewModel = ShopViewModel(useCase, shoppingCart, mock(), storesManager,tagContext = mock())
     }
 
     @Test
@@ -112,5 +112,5 @@ class ShopViewModelTest {
 }
 
 
-private val category2 = ProductCategory(2, "key", "url", 2, false)
-private val category1 = ProductCategory(1, "key", "url", 0, false)
+private val category2 = ProductCategory(2, "name", "url", 2, false)
+private val category1 = ProductCategory(1, "name", "url", 0, false)

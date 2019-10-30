@@ -35,7 +35,7 @@
                 app:isRequired="true"/>
 
 
-            <!-- First key -->
+            <!-- First name -->
             <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                 android:id="@+id/account_profil_textinput_firstname"
                 android:layout_width="match_parent"
@@ -56,7 +56,7 @@
                     android:maxLines="1"/>
             </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
-            <!-- Last key -->
+            <!-- Last name -->
             <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                 android:id="@+id/account_profil_textinput_lastname"
                 android:layout_width="match_parent"

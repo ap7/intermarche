@@ -27,7 +27,7 @@ interface VoucherApi {
 
 class VoucherFilterJson(
         @SerializedName("id") val id: String,
-        @SerializedName("key") val name: String,
+        @SerializedName("name") val name: String,
         @SerializedName("count_offers") val countOffers: Int
 )
 
@@ -48,7 +48,7 @@ data class VoucherJson(
         @SerializedName("dtp_code") val internalDptCode: String,
         @SerializedName("amount") val amount: Double,
         @SerializedName("uri") val uri: String?,
-        @SerializedName("key") val name: String,
+        @SerializedName("name") val name: String,
         @SerializedName("headline") val headline: String?,
         @SerializedName("description") val description: String?,
         @SerializedName("text_cart") val textCart: String?,

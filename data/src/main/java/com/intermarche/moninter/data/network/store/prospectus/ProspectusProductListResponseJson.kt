@@ -34,13 +34,13 @@ data class ProspectusBenefitJson(@SerializedName("categorie") val category: Stri
 
 data class ProspectusBenefitDetailsJson(
         @SerializedName("code") val type: String?,
-        @SerializedName("value") val value: Int? = 0,
+        @SerializedName("value") val value: Int?=0,
         @SerializedName("quantiteLot") val bundleQuantity: Int?,
         @SerializedName("remise") val amount: String?
 )
 
 data class ProspectusUniverseJson(@SerializedName("id") val id: Int?,
-                                  @SerializedName("key") val name: String?)
+                                  @SerializedName("name") val name: String?)
 
 data class ProspectusImageJson(
         @SerializedName("zoom") val zoom: String?,

@@ -46,7 +46,7 @@ class ProductFamiliesViewModelTest {
         shoppingCart = mock()
         localPreferences = mock()
         storesManager = mock()
-        viewModel = ProductFamiliesViewModel(repository, shoppingCart, storesManager, userSession = mock())
+        viewModel = ProductFamiliesViewModel(repository, shoppingCart, storesManager, userSession = mock(),tagContext = mock())
     }
 
     @Test
@@ -110,7 +110,7 @@ class ProductFamiliesViewModelTest {
         val product = productData.domain.product.copy(marketPlace = productData.domain.marketPlace)
 
         // When
-        viewModel.updateItemQuantity(product, 2, offerId = productData.domain.marketPlace.offerId)
+        viewModel.updateItemQuantity(product, 2,offerId = productData.domain.marketPlace.offerId)
 
         // Then
         verify(shoppingCart).addProductIntoCart(eq(product), eq(2), eq(true), ArgumentMatchers.isNull(), eq(productData.domain.offerId))
@@ -145,5 +145,5 @@ class ProductFamiliesViewModelTest {
 }
 
 
-private val category2 = ProductCategory(2, "key", "url", 2, false)
-private val category1 = ProductCategory(1, "key", "url", 0, false)
+private val category2 = ProductCategory(2, "name", "url", 2, false)
+private val category1 = ProductCategory(1, "name", "url", 0, false)

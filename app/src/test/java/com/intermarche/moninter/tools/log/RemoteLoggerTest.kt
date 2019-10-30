@@ -16,7 +16,7 @@ class RemoteLoggerTest {
         // Given
         val answers = mock<Answers>()
         // When
-        RemoteLogger(answers).log(RemoteLogger.Event("key"))
+        RemoteLogger(answers).log(RemoteLogger.Event("name"))
         // Then
         then(answers).should(once()).logCustom(any())
     }
@@ -24,8 +24,8 @@ class RemoteLoggerTest {
     @Test
     fun should_convert_event_to_custom_event() {
         // Given
-        val event = RemoteLogger.Event("key")
-        val expected = CustomEvent("key")
+        val event = RemoteLogger.Event("name")
+        val expected = CustomEvent("name")
         // Then
         Truth.assertThat(event.toCustomEvent().toString()).isEqualTo(expected.toString())
     }
@@ -33,9 +33,9 @@ class RemoteLoggerTest {
     @Test
     fun should_convert_event_with_attributes_to_custom_event() {
         // Given
-        val event = RemoteLogger.Event("key", listOf(RemoteLogger.Event.Attribute.StringAttribute("param1", "value1"),
-                                                     RemoteLogger.Event.Attribute.NumberAttribute("param2", 2)))
-        val expected = CustomEvent("key").putCustomAttribute("param1", "value1").putCustomAttribute("param2", 2)
+        val event = RemoteLogger.Event("name", listOf(RemoteLogger.Event.Attribute.StringAttribute("param1", "value1"),
+                                                      RemoteLogger.Event.Attribute.NumberAttribute("param2", 2)))
+        val expected = CustomEvent("name").putCustomAttribute("param1", "value1").putCustomAttribute("param2", 2)
         // Then
         Truth.assertThat(event.toCustomEvent().toString()).isEqualTo(expected.toString())
     }

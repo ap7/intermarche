@@ -86,4 +86,4 @@ class ProductUniversesViewModelTest {
     }
 }
 
-private val category = ProductCategory(2, "key", "url", 2, false)
+private val category = ProductCategory(2, "name", "url", 2, false)

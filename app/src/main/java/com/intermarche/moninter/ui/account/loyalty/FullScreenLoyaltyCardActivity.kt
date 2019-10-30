@@ -44,4 +44,8 @@ class FullScreenLoyaltyCardActivity : BaseActivity() {
         super.onStart()
         setLocalBrightness(1f)
     }
+
+    override fun shouldLockOrientation(): Boolean {
+        return false
+    }
 }

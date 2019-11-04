@@ -75,6 +75,9 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
                             CrashlyticsCore.Builder()
                                     .build()
                     ).build())
+        Batch.setConfig(Config(BuildConfig.BATCH_API_KEY))
+        Places.initialize(this, BuildConfig.GOOGLE_PLACES_KEY)
+        placesClient = Places.createClient(this)
 
         initBatch()
 
@@ -83,8 +86,8 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
         AndroidThreeTen.init(this)
         ItmSchedulers.init(mainThread = AndroidSchedulers.mainThread())
         if (BuildConfig.DEBUG) Timber.plant(DebugTree())
-        // for tests
         LocalFeatureFlipping.init(this)
+
 
         try {
             initGlide()

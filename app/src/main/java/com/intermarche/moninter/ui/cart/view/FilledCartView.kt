@@ -10,9 +10,10 @@ import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.cart.CART_TYPE
-import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
+import com.intermarche.moninter.domain.cart.CartType
+import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ui.cart.BenefitItemView
 import com.intermarche.moninter.ui.cart.BenefitItemView.BenefitType.CARD_BENEFIT
@@ -45,7 +46,8 @@ class FilledCartView(private val view: RecyclerView,
                      onSubstitutionClicked: () -> Unit,
                      addCommentClicked: (ShoppingCart.Item) -> Unit,
                      deleteUnavailableItems: () -> Unit,
-                     val typeCart: CART_TYPE) {
+                     onProductClicked: (Product) -> Unit,
+                     val typeCart: CartType) {
 
     private val cartAdapter by unsafeLazy {
         val itemViewCallbacks = object : CartItemView.Callbacks {
@@ -53,6 +55,7 @@ class FilledCartView(private val view: RecyclerView,
             override fun onQuantityClick(item: ShoppingCart.Item) = modifyItemQuantity(item)
             override fun onDeleteClick(item: ShoppingCart.Item) = deleteItem(item)
             override fun onReplaceClick(item: ShoppingCart.Item) = replaceItem(item)
+            override fun onProductClick(item: ShoppingCart.Item) = onProductClicked(item.product)
         }
         val headerViewCallback = object : HeaderView.Callbacks {
             override fun deleteAllUnavailableItems() {
@@ -100,7 +103,8 @@ class FilledCartView(private val view: RecyclerView,
             )).attachToRecyclerView(this)
         }
     }
-    var firstScrolled =true
+
+    var firstScrolled = true
 
     fun hide() {
         view.go()
@@ -117,14 +121,14 @@ class FilledCartView(private val view: RecyclerView,
                 uiBenefit: UiCartBenefits?,
                 animations: ShoppingCartAnimationsViewModel?) {
         processList(shoppingCart, universes, view.context, uiBenefit, animations, typeCart).let { list ->
-            val needScrollTop=animations?.hasAnimations?:false&&firstScrolled
+            val needScrollTop = animations?.hasAnimations ?: false && firstScrolled
             cartAdapter.apply {
                 val diff = DiffUtil.calculateDiff(DiffUtilCallback(getItems(), list))
                 setItems(list, notifyChanges = false)
                 diff.dispatchUpdatesTo(this)
-                if (needScrollTop){
+                if (needScrollTop) {
                     view.scrollToPosition(0)
-                    firstScrolled=false
+                    firstScrolled = false
                 }
             }
         }
@@ -151,7 +155,7 @@ internal fun processList(shoppingCart: UiCart,
                          context: Context,
                          uiBenefit: UiCartBenefits?,
                          animations: ShoppingCartAnimationsViewModel?,
-                         typeCart: CART_TYPE): List<Item> {
+                         typeCart: CartType): List<Item> {
 
     shoppingCart.items.partition { it.isAvailable }.let { (available, notAvailable) ->
 

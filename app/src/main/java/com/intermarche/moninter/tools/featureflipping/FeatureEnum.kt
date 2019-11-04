@@ -2,6 +2,7 @@ package com.intermarche.moninter.tools.featureflipping
 
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
+import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.FAVOURITE_PRODUCTS_LIST_DEFAULT_VALUE
 
 /**
  * Enum which contains list of flippable features with their id in feature_flipping_menu
@@ -18,8 +19,9 @@ enum class FeatureEnum(val featureId: Int, val isActivatedByDefault: Boolean = f
     DOUBLE_PANIER(R.id.feature_double_panier, isActivatedByDefault = FeatureFlippingDefaultsValues.DOUBLE_PANIER_DEFAULT_VALUE),
     CUSTOMISATION_HOME(R.id.feature_customisation_home, isActivatedByDefault = FeatureFlippingDefaultsValues.CUSTOMISATION_HOME_DEFAULT_VALUE),
     FID_ORDER_DATE(R.id.feature_fid_order_date, isActivatedByDefault = FeatureFlippingDefaultsValues.FID_ORDER_DATE),
-    USUAL_PRODUCTS_UPADTE (R.id.usual_products_update,isActivatedByDefault = FeatureFlippingDefaultsValues.USUAL_PRODUCT_UPDATE),
-    JACKPOT(R.id.feature_jackpot, isActivatedByDefault = FeatureFlippingDefaultsValues.JACKPOT_DEFAULT_VALUE);
+    USUAL_PRODUCTS_UPADTE(R.id.usual_products_update, isActivatedByDefault = FeatureFlippingDefaultsValues.USUAL_PRODUCT_UPDATE),
+    JACKPOT(R.id.feature_jackpot, isActivatedByDefault = FeatureFlippingDefaultsValues.JACKPOT_DEFAULT_VALUE),
+    FAVOURITE_PRODUCTS_LIST(R.id.feature_favourite_products_list, isActivatedByDefault = FAVOURITE_PRODUCTS_LIST_DEFAULT_VALUE);
 
 
     companion object {

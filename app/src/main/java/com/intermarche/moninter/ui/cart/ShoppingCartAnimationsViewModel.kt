@@ -5,6 +5,8 @@ import android.content.Context
 import android.text.Layout
 import android.text.Spanned
 import android.view.ViewGroup
+import androidx.databinding.Bindable
+import androidx.databinding.Observable.OnPropertyChangedCallback
 import androidx.databinding.ObservableBoolean
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.StaggeredGridLayoutManager
@@ -39,12 +41,24 @@ class ShoppingCartAnimationViewModel(private val animation: ShopAnimation,
                                      override val variable: Int = BR.model) : AutobindedViewModel {
 
 
-    val backgroundUrl = if (animation.isJackpotGame) null else {animation.images.firstOrNull { it.type == BACKGROUND }?.url}
+    val backgroundUrl = if (animation.isJackpotGame) null else {
+        animation.images.firstOrNull { it.type == BACKGROUND }?.url
+    }
     val imageUrl = animation.images.firstOrNull { it.type == FOREGROUND }?.url
     val isJackpot = if (isJackpotEnabled()) animation.isJackpotGame else false
-    val isChecked :ObservableBoolean= ObservableBoolean(animation.consentChecked)
+    val isChecked: ObservableBoolean = ObservableBoolean(animation.consentChecked)
     private val cta = animation.actions.find {
         it.type != URL_JACKPOT
+    }
+
+    init {
+        isChecked.addOnPropertyChangedCallback(object : OnPropertyChangedCallback() {
+            override fun onPropertyChanged(sender: androidx.databinding.Observable?, propertyId: Int) {
+                animation.consentChecked = isChecked.get()
+                listener.onJackpotChecked(isChecked.get(), animation.id)
+            }
+
+        })
     }
 
     val hasCta: Boolean = cta != null
@@ -70,13 +84,15 @@ class ShoppingCartAnimationViewModel(private val animation: ShopAnimation,
             listener.onGotoUrl(urlJackpot)
         }
     }
-    private fun getTextAnimation():Spanned{
-        return if (isJackpot){
-            "<b>${animation.text}</b> ${animation.footerText?:""}".toHtmlSpanned()
-        }else{
+
+    private fun getTextAnimation(): Spanned {
+        return if (isJackpot) {
+            "<b>${animation.text}</b> ${animation.footerText ?: ""}".toHtmlSpanned()
+        } else {
             animation.text.toHtmlSpanned()
         }
     }
+
     val text: CharSequence = getTextAnimation()
 
     fun onCta() {
@@ -88,8 +104,6 @@ class ShoppingCartAnimationViewModel(private val animation: ShopAnimation,
 
     fun onJackpotChecked(checked: Boolean) {
         Timber.e("Jackpot Checked $checked")
-        listener.onJackpotChecked(checked, animation.id)
-        animation.consentChecked=checked
         isChecked.set(checked)
 
     }

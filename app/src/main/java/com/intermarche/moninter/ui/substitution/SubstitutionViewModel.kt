@@ -17,7 +17,7 @@ import com.intermarche.moninter.core.decoratePrice
 import com.intermarche.moninter.core.decoratePriceBeforeDiscount
 import com.intermarche.moninter.core.toPricePerUnitLabel
 import com.intermarche.moninter.core.toVolumeLabel
-import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
+import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.isSubstituteAll
@@ -246,7 +246,7 @@ class SubstituableProductViewModel(private val cartItem: Item,
     val priceOrigin: CharSequence? = if (product.hasUnitDiscount) product.decoratePriceBeforeDiscount(locale,
                                                                                                       currency,
                                                                                                       1) else null
-    val pricePerUnit: CharSequence = product.toPricePerUnitLabel(locale)
+    val pricePerUnit: CharSequence? = product.toPricePerUnitLabel(locale)
     val benefit: UiBenefit? = product.benefit?.toUiBenefit(resources, locale, currency)
     val hasBenefit: Boolean = product.benefit != null
     val imageUrl: String? = product.imageUrl

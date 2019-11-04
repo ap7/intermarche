@@ -110,7 +110,7 @@
                     android:paddingEnd="@dimen/value_16dp"
                     android:paddingStart="@dimen/value_16dp"
                     android:paddingTop="@dimen/value_8dp"
-                    android:text="@{model.getBenefitConditions(context)}"
+                    android:text="@{model.getBenefitConditions()}"
                     tools:text="-60% sur le 2ème : pour la livraison d'un produit avant le 1 janvier 1970"
                     />
 
@@ -119,15 +119,16 @@
                     visible="@{model.hasMarketPlaceSeller}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:onClick="@{() -> model.onDetailSellerClick()}"
                     android:paddingBottom="@dimen/value_16dp">
 
                     <TextView android:id="@+id/about_seller_title"
-                        style="@style/AppTheme.TextAppearance.productDetailsSectionsHeader"
-                         android:layout_width="match_parent"
+                              style="@style/AppTheme.TextAppearance.productDetailsSectionsHeader"
+                              android:layout_width="match_parent"
                               android:layout_height="wrap_content"
                               android:background="@drawable/background_about_seller"
-                                android:textAllCaps="true"
-                                android:text="@string/about_seller_title"
+                              android:text="@string/about_seller_title"
+                              android:textAllCaps="true"
                               app:layout_constraintEnd_toEndOf="parent"
                               app:layout_constraintStart_toStartOf="parent"
                               app:layout_constraintTop_toTopOf="parent"/>

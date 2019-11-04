@@ -31,7 +31,7 @@ data class LoyaltyCardBenefit(val type: BenefitType,
                               val value: Double,
                               val amount: Double,
                               private val maxAllowedCount: Int?,
-                              val expirationDate: ZonedDateTime) : Benefit {
+                              val expirationDate: ZonedDateTime?) : Benefit {
     override val maxAllowedProductCount: Int?
         get() = maxAllowedCount
 }
@@ -39,7 +39,7 @@ data class LoyaltyCardBenefit(val type: BenefitType,
 // Vu en prospectus
 @Parcelize
 data class ProspectusBenefit(private val maxAllowedCount: Int?,
-                             val expirationDate: ZonedDateTime) : Benefit {
+                             val expirationDate: ZonedDateTime?) : Benefit {
 
     override val maxAllowedProductCount: Int?
         get() = maxAllowedCount
@@ -51,7 +51,7 @@ data class ImmediateReduction(val type: BenefitType,
                               val value: Double,
                               val amount: Double,
                               private val maxAllowedCount: Int?,
-                              val expirationDate: ZonedDateTime) : Discount {
+                              val expirationDate: ZonedDateTime?) : Discount {
     override val maxAllowedProductCount: Int?
         get() = maxAllowedCount
 
@@ -68,7 +68,7 @@ data class BundleDiscount(val type: Type,
                           val amount: Double,
                           val bundleSize: Int,
                           val maxAllowedCount: Int?,
-                          val expirationDate: ZonedDateTime) : Discount {
+                          val expirationDate: ZonedDateTime?) : Discount {
 
     override val maxAllowedProductCount: Int?
         get() = if (maxAllowedCount == null) null else maxAllowedCount * bundleSize

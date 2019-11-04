@@ -7,10 +7,13 @@ import com.intermarche.moninter.data.cart.BenefitCategoryEntity.IMMEDIATE_REDUCT
 import com.intermarche.moninter.data.cart.BenefitCategoryEntity.LOYALTY_CARD_BENEFIT
 import com.intermarche.moninter.data.cart.BenefitCategoryEntity.PROSPECTUS_BENEFIT
 import com.intermarche.moninter.data.cart.BenefitTypeEntity.AMOUNT
+import com.intermarche.moninter.data.network.cart.Catalogue
+import com.intermarche.moninter.data.network.product.CatalogProduct
 import com.intermarche.moninter.domain.product.Benefit
 import com.intermarche.moninter.domain.product.BenefitType
 import com.intermarche.moninter.domain.product.BundleDiscount
 import com.intermarche.moninter.domain.product.BundleDiscount.Type
+import com.intermarche.moninter.domain.product.Delivery
 import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.product.Product
@@ -20,6 +23,7 @@ import com.intermarche.moninter.domain.product.Product.ProductType
 import com.intermarche.moninter.domain.product.ProductMarketPlace
 import com.intermarche.moninter.domain.product.ProspectusBenefit
 import com.intermarche.moninter.domain.product.SimilarOffer
+import com.intermarche.moninter.domain.product.Vendeur
 import org.threeten.bp.ZonedDateTime
 
 class ProductToDatabaseEntityConverter(private val gson: Gson) {
@@ -55,7 +59,8 @@ private fun ProductEntity.asDomain() = Product(
         volume = volume,
         productOrigin = productOrigin,
         offers = offers,
-        marketPlace = marketPlace
+        isMarketPlace = marketPlace!=null,
+        marketPlace = marketPlace?.asDomaine()
 )
 
 private fun Product.asEntity() = ProductEntity(
@@ -85,10 +90,42 @@ private fun Product.asEntity() = ProductEntity(
         volume = volume,
         productOrigin = productOrigin,
         offers = offers,
-        marketPlace = marketPlace
+        catalog = if (marketPlace!=null) "MKP" else "PDV",
+        marketPlace = marketPlace?.asEntity()
 
 )
+data class SimilarOfferEntity (val bestOffer: Boolean,
+                               val delivery: Delivery?,
+                               val offerId: String?,
+                               val price: Double,
+                               val amount:Double?,
+                               val state: String?,
+                               val seller: Vendeur?,
+                               val prixBarre: Double?,
+                               val quantity: Int = 0,
+                               val stock: Int?,
+                               val benefits: List<BenefitEntity>?)
+data class ProductMarketPlaceEntity( val delivery: Delivery?,
+                                     val offerId: String?,
+                                     val offers: List<SimilarOfferEntity>?,
+                                     val state: String?,
+                                     val benefits: List<BenefitEntity>?,
+                                     val seller: Vendeur?)
 
+fun SimilarOffer.asEntity():SimilarOfferEntity{
+    return SimilarOfferEntity(bestOffer,delivery,offerId,price,amount,state,seller,prixBarre,quantity,stock,benefits?.map { it.toBenefitEntity() })
+}
+fun ProductMarketPlace.asEntity():ProductMarketPlaceEntity{
+    return ProductMarketPlaceEntity(delivery, offerId, offers=offers?.map { it.asEntity() }, seller = seller,state = state,benefits = benefits?.map { it.toBenefitEntity() })
+}
+fun SimilarOfferEntity.asDomaine():SimilarOffer{
+    return SimilarOffer(bestOffer,delivery,offerId,price,amount,state,seller,prixBarre,quantity,stock,benefits?.map { it.fromBenefitEntity() })
+
+}
+fun ProductMarketPlaceEntity.asDomaine ():ProductMarketPlace{
+    return ProductMarketPlace(delivery, offerId, offers=offers?.map { it.asDomaine() }, seller = seller,state = state,benefits = benefits?.map { it.fromBenefitEntity() })
+
+}
 private fun Pictogram.toPictogramEntity() = PictogramEntity(
         id = id,
         imageUrl = imageUrl,
@@ -217,7 +254,8 @@ data class ProductEntity(
         @SerializedName("collector") val collector: CollectorEntity?,
         @SerializedName("productOrigin") val productOrigin: String?,
         @SerializedName("offers") val offers: List<SimilarOffer>? = emptyList(),
-        @SerializedName("marketplace") val marketPlace: ProductMarketPlace?)
+        @SerializedName("catalog") val catalog : String,
+        @SerializedName("marketplace") val marketPlace: ProductMarketPlaceEntity?)
 
 data class CollectorEntity(
         @SerializedName("collectorLabel") val collectorLabel: String,
@@ -239,7 +277,7 @@ data class BenefitEntity(
         @SerializedName("type") val type: BenefitTypeEntity = AMOUNT,
         @SerializedName("value") val value: Double = 0.0,
         @SerializedName("discount") val amount: Double = 0.0,
-        @SerializedName("endDate") val expirationDate: ZonedDateTime,
+        @SerializedName("endDate") val expirationDate: ZonedDateTime?,
         @SerializedName("bundleSize") val bundleSize: Int = 0,
         @SerializedName("maxAllowedCount") val maxAllowedProductCount: Int? = null
 )

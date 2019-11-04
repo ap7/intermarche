@@ -4,18 +4,21 @@ import android.annotation.SuppressLint
 import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.app.NeedReLoggingManager
 import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.Completable
 import net.openid.appauth.AppAuthConfiguration
 import timber.log.Timber
 
-open class SignOutViewModel(private val itmConnectProvider: ItmConnectProvider, private val userSession: UserSession, private val shoppingCart: ShoppingCart, val authConfig: AppAuthConfiguration) : ViewModel() {
+open class SignOutViewModel(private val itmConnectProvider: ItmConnectProvider, private val userSession: UserSession, private val syncAccountInteractor: SyncAccountInteractor, val authConfig: AppAuthConfiguration) : ViewModel() {
     val endSessionUrl
         get() = itmConnectProvider.authStateManager.getEndSessionUrl()
 
     fun signOutObsevable(): Completable {
-        return Completable.fromCallable { userSession.signOut() }
+        return Completable.fromCallable { userSession.signOut() }.doFinally {
+            syncAccountInteractor.reinitCache()
+        }
     }
 
     @SuppressLint("CheckResult")
@@ -47,7 +50,7 @@ open class SignOutViewModel(private val itmConnectProvider: ItmConnectProvider, 
 
 }
 
-class SignOutViewModelFactory(private val itmConnectProvider: ItmConnectProvider, private val userSession: UserSession, private val shoppingCart: ShoppingCart, private val authConfig: AppAuthConfiguration) {
-    fun supply(): SignOutViewModel = SignOutViewModel(itmConnectProvider, userSession, shoppingCart, authConfig = authConfig)
+class SignOutViewModelFactory(private val itmConnectProvider: ItmConnectProvider, private val userSession: UserSession, private val syncAccountInteractor: SyncAccountInteractor, private val authConfig: AppAuthConfiguration) {
+    fun supply(): SignOutViewModel = SignOutViewModel(itmConnectProvider, userSession, syncAccountInteractor, authConfig = authConfig)
 }
 

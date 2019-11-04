@@ -1,6 +1,6 @@
 package com.intermarche.moninter.domain.cart
 
-import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
 import io.reactivex.Completable
@@ -43,12 +43,12 @@ interface UserShoppingCartRepository {
     /**
      * Get all items in the basket.
      */
-    fun getAll(cartType: CART_TYPE): Collection<Item>
+    fun getAll(cartType: CartType): Collection<Item>
 
     /**
      * Delete an element in the basket if it is present. Otherwise does nothing.
      */
-    fun delete(productId: String, offerId: String?, onSuccess: (() -> Unit)?=null)
+    fun delete(productId: String, offerId: String?, onSuccess: (() -> Unit)? = null)
 
     /**
      * Add products into cart.
@@ -56,7 +56,7 @@ interface UserShoppingCartRepository {
     fun updateSubstitution(product: Product, substitutable: Boolean, onSuccess: (() -> Unit)? = null): Item
 
     fun addProductToCart(product: Product, units: Int, onSuccess: (() -> Unit)? = null): Item
-    fun addMkpProductToCart(product: Product, offerId: String, quantityDiff: Int, onSuccess: (() -> Unit)?): Item
+    fun addMkpProductToCart(product: Product, offerId: String, quantityDiff: Int, onSuccess: (() -> Unit)?,isUserConnected: Boolean): Item
 
     fun deleteListOfProductsToCart(products: List<Product>): Completable
 
@@ -65,6 +65,7 @@ interface UserShoppingCartRepository {
      * Clear the basket.
      */
     fun clearBasketItm(isUserConnected: Boolean)
+    fun getTotalItems ():Int
 
 }
 
@@ -90,5 +91,5 @@ interface SyncingCartRepository {
     /**
      * Drop the contents of the basket (because account requested a disconnect).
      */
-    fun drop(): Completable
+    fun drop(cartType: CartType = ALL): Completable
 }

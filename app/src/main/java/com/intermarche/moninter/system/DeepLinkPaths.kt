@@ -12,7 +12,7 @@ internal const val SEARCH_PATH_PATTERN = "/recherche/.*"
 internal const val SHOPS_PATH_PATTERN = "/boutique/.*"
 internal const val PROSPECTUS_PATH_PATTERN = "/prospectus/.*"
 internal const val ACCOUNT_VALIDATION_PATH = "/activationcompte/.*"
-
+internal const val MKP_RECAP_PATH = "/recap"
 internal const val FEEDBACK_CALLBACK_PATH = "/feedback"
 
 internal const val ORDER_HISTORY_PATH = "/commandes"

@@ -50,8 +50,6 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     val pictogramView by bindView<ImageView>(R.id.cart_item_product_quality_picto)
     val unavailableProductTextView by bindView<TextView>(R.id.search_result_cell_unavailable_product)
     val benefitView by bindView<BenefitView>(R.id.search_result_cell_benefit)
-    val benefitDescriptionView by bindView<TextView>(R.id.search_result_cell_benefit_description)
-
     val importantPictoContainer by bindView<LinearLayout>(R.id.search_result_cell_important_picto)
     val importantPictoForAnimations by bindView<ImageView>(R.id.product_important_picto_icon_animations)
     val importantPictoIcon by bindView<ImageView>(R.id.product_important_picto_icon)
@@ -107,7 +105,11 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             descriptionTextView.text = description
             conditioningTextView.text = product.conditioning
             priceTextView.text = price
-            volumePriceTextView.text = pricePerUnit
+            if (pricePerUnit!=null){
+                volumePriceTextView.text = pricePerUnit
+            }else{
+                volumePriceTextView.go()
+            }
             product.toVolumeLabel()?.let {
                 volumeTextView.apply {
                     text = it
@@ -280,7 +282,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                      val description: CharSequence,
                      val price: CharSequence,
                      val priceOrigin: CharSequence?,
-                     val pricePerUnit: CharSequence,
+                     val pricePerUnit: CharSequence?,
                      val benefit: UiBenefit?,
                      val benefitDescription: String?,
                      val importantPictoViewModel: ImportantPictoViewModel?,

@@ -36,7 +36,11 @@ class SyncAccountInteractor(private val syncAccountService: SyncAccountService,
                 .cache() // When user attaches to this completable
                 .also { lastTry.set(Pair(System.currentTimeMillis(), it)) }
     }
+    fun reinitCache(){
+        lastTry.set(Pair(0, Completable.complete()))
+    }
 }
+
 
 /**
  * Interactor to submit at the same time :

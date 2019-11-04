@@ -1,11 +1,8 @@
 package com.intermarche.moninter.data.local.account
 
-import com.apptentive.android.sdk.Apptentive.AuthenticationFailedListener
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.network.ItmInterceptor.TokenProvider
 import com.intermarche.moninter.domain.OnlinePreferences
-import net.openid.appauth.AuthorizationException
-import net.openid.appauth.AuthorizationException.TYPE_GENERAL_ERROR
 import net.openid.appauth.AuthorizationService
 import timber.log.Timber
 

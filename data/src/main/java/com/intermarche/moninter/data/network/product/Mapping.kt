@@ -1,7 +1,9 @@
 package com.intermarche.moninter.data.network.product
 
+import com.intermarche.moninter.data.network.product.CatalogProduct.MKP
 import com.intermarche.moninter.domain.product.BenefitType
 import com.intermarche.moninter.domain.product.BundleDiscount
+import com.intermarche.moninter.domain.product.Delivery
 import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.product.Product
@@ -11,7 +13,9 @@ import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import com.intermarche.moninter.domain.product.Product.ProductType.PUP
 import com.intermarche.moninter.domain.product.Product.ProductType.PUV
 import com.intermarche.moninter.domain.product.Product.ProductType.PVI
+import com.intermarche.moninter.domain.product.ProductMarketPlace
 import com.intermarche.moninter.domain.product.ProspectusBenefit
+import com.intermarche.moninter.domain.product.SimilarOffer
 import com.intermarche.moninter.utils.nullIfEmpty
 import com.intermarche.moninter.utils.toZonedDateTime
 import timber.log.Timber
@@ -20,12 +24,14 @@ import timber.log.Timber
 internal fun ProductJson.toProduct(): Product {
     // Clean Data : in json, product price is strikethroughPrice when discount is applied
     val benefits = try {
-        benefits?.map { it.toBenefit(strikethroughPrice ?: 0.0) }
+        benefits?.map { it.toBenefit() }
     } catch (e: IllegalArgumentException) {
         Timber.w(e)
         null
     } ?: emptyList()
-    val initialPrice = strikethroughPrice.nullIfZero() ?: price
+    val initialPrice = marketPlace?.offers?.firstOrNull {
+        marketPlace.offerId == it.offerId
+    }?.prixBarre ?: strikethroughPrice.nullIfZero() ?: price
 
     val pictogram = pictograms?.map { it.toPictogram() }.orEmpty()
 
@@ -58,8 +64,9 @@ internal fun ProductJson.toProduct(): Product {
                    isAvailableInStore = isAvailableInStore,
                    collector = toCollector(isCollectorPartners ?: false, collectorLabel, collectorPoint
                            ?: 0, collectorIcon),
-                   offers = offers ?: emptyList(),
-                   marketPlace = marketPlace)
+                   offers = offers?.map { it.toDomaine() } ?: emptyList(),
+                   isMarketPlace = marketPlace!=null ,
+                   marketPlace = marketPlace?.toDomaine())
 
 }
 
@@ -67,7 +74,6 @@ private fun Double?.nullIfZero(): Double? = when (this) {
     null, 0.0 -> null
     else -> this
 }
-
 
 fun toCollector(isCollectorPartner: Boolean, collectorLabel: String?, collectorPoint: Int, collectorIcon: String?): Collector? {
     var collector: Collector? = null
@@ -85,7 +91,32 @@ internal fun ProductJson.ProductTypeJson.toType() = when (code) {
     "PPV" -> PPV
     else -> throw IllegalArgumentException("Product type code not known $code")
 }
+fun SimilarOfferJson.toDomaine():SimilarOffer{
+  return  SimilarOffer(
+            bestOffer=bestOffer,
+            benefits = benefits?.map { it.toBenefit() },
+            price = price,
+            amount = amount,
+            offerId = offerId,
+            delivery = delivery,
+            prixBarre = prixBarre,
+            quantity = quantity,
+            seller = seller,
+            state = state,
+            stock = stock
+    )
+}
+fun ProductMarketPlaceJson.toDomaine():ProductMarketPlace{
+    return ProductMarketPlace(
+            delivery = delivery,
+            state = state,
+            seller = seller,
+            offerId = offerId,
+            benefits = benefits?.map { it.toBenefit() },
+            offers = offers?.map { it.toDomaine() }
 
+    )
+}
 internal fun ProductJson.PictogramJson.toPictogram() = Product.Pictogram(id = idPicto,
                                                                          idCategory = idCategory,
                                                                          labelCategory = labelCategory ?: "",
@@ -93,37 +124,37 @@ internal fun ProductJson.PictogramJson.toPictogram() = Product.Pictogram(id = id
                                                                          idZone = idZone,
                                                                          tooltip = tooltip ?: "")
 
-internal fun ProductJson.BenefitJson.toBenefit(productPrice: Double) = when (category) {
-    BENEFIT_CATEGORY_IMMEDIATE_REDUCTION -> toImmediateReduction(productPrice)
-    BENEFIT_CATEGORY_LOYALTY -> toLoyaltyCardBenefit(productPrice)
-    BENEFIT_CATEGORY_BUNDLE -> toBundleDiscount(productPrice)
+internal fun ProductJson.BenefitJson.toBenefit() = when (category) {
+    BENEFIT_CATEGORY_IMMEDIATE_REDUCTION -> toImmediateReduction()
+    BENEFIT_CATEGORY_LOYALTY -> toLoyaltyCardBenefit()
+    BENEFIT_CATEGORY_BUNDLE -> toBundleDiscount()
     BENEFIT_CATEGORY_PROSPECTUS -> toProspectusBenefit()
     else -> throw IllegalArgumentException("Benefit type not known $this")
 }
 
-private fun ProductJson.BenefitJson.toImmediateReduction(productPrice: Double) = ImmediateReduction(type = type.toBenefitType(),
+private fun ProductJson.BenefitJson.toImmediateReduction( ) = ImmediateReduction(type = type.toBenefitType(),
                                                                                                     value = value
                                                                                                             ?: discount,
                                                                                                     amount = discount,
                                                                                                     maxAllowedCount = maxAllowedCount,
-                                                                                                    expirationDate = endDate.toZonedDateTime())
+                                                                                                    expirationDate = endDate?.toZonedDateTime())
 
-private fun ProductJson.BenefitJson.toLoyaltyCardBenefit(productPrice: Double) = LoyaltyCardBenefit(type = type.toBenefitType(),
+private fun ProductJson.BenefitJson.toLoyaltyCardBenefit( ) = LoyaltyCardBenefit(type = type.toBenefitType(),
                                                                                                     value = value
                                                                                                             ?: discount,
                                                                                                     amount = discount,
                                                                                                     maxAllowedCount = maxAllowedCount,
-                                                                                                    expirationDate = endDate.toZonedDateTime())
+                                                                                                    expirationDate = endDate?.toZonedDateTime())
 
-private fun ProductJson.BenefitJson.toBundleDiscount(productPrice: Double) = BundleDiscount(type = type.toBundleDiscountType(),
+private fun ProductJson.BenefitJson.toBundleDiscount() = BundleDiscount(type = type.toBundleDiscountType(),
                                                                                             value = value ?: discount,
                                                                                             amount = discount,
                                                                                             bundleSize = bundleSize!!,
                                                                                             maxAllowedCount = maxAllowedCount?.div(bundleSize),
-                                                                                            expirationDate = endDate.toZonedDateTime())
+                                                                                            expirationDate = endDate?.toZonedDateTime())
 
 private fun ProductJson.BenefitJson.toProspectusBenefit() = ProspectusBenefit(maxAllowedCount = maxAllowedCount,
-                                                                              expirationDate = endDate.toZonedDateTime())
+                                                                              expirationDate = endDate?.toZonedDateTime())
 
 internal fun String.toBenefitType() = when (this) {
     BENEFIT_TYPE_AMOUNT -> BenefitType.AMOUNT

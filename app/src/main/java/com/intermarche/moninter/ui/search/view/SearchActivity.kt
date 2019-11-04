@@ -447,7 +447,10 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
     private fun showQuantityPicker(product: Product) {
         product.marketPlace?.let {
-            QuantityPickerDialog.show(this, product, viewModel.getMKPCartItem(idPdrouct = product.idProduit, offerId = it.offerId)?.quantityIncrementCount, offerId = it.offerId)
+            val offerId = it.offerId
+            if (offerId!=null) {
+                QuantityPickerDialog.show(this, product, viewModel.getMKPCartItem(idPdrouct = product.idProduit, offerId = offerId)?.quantityIncrementCount, offerId = it.offerId)
+            }
         } ?: kotlin.run {
             QuantityPickerDialog.show(this, product, viewModel.getShoppingCartItem(product.idProduit)?.quantityIncrementCount, offerId = null)
         }

@@ -7,6 +7,7 @@ import android.text.style.RelativeSizeSpan
 import android.text.style.StyleSpan
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.SimilarOffer
 import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.computeInitialPrice
 import com.intermarche.moninter.domain.product.discount
@@ -58,6 +59,16 @@ fun decoratePrice(price: Double, locale: Locale, currency: Currency = defaultCur
     }
 }
 
+fun decoratePriceMkp(price: Double, locale: Locale, currency: Currency = defaultCurrency, resources: AndroidResources, hasDiscount:Boolean): Spannable {
+    return PriceFormatter.format(locale, currency, price).let {
+        val floatIndex = it.indexOf(DecimalFormatSymbols(locale).decimalSeparator)
+        SpannableStringBuilder(it).apply {
+            setSpan(RelativeSizeSpan(1.55f), 0, if (floatIndex != -1) floatIndex else 0, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
+            if (hasDiscount) { withColor(resources.getColor(R.color.intermarche_red)) }
+        }
+    }
+}
+
 fun decorateDiscountTwoShoppingCart(price: Double, locale: Locale, currency: Currency = defaultCurrency, resources: AndroidResources): Spannable {
     return PriceFormatter.format(locale, currency, price).let {
         val floatIndex = it.indexOf(DecimalFormatSymbols(locale).decimalSeparator)
@@ -81,8 +92,8 @@ fun decorateTotalCartPrice(price: Double?, locale: Locale, currency: Currency = 
     }
 }
 
-fun Product.toPricePerUnitLabel(locale: Locale): String {
-    return "${PriceFormatter.format(locale, pricePerUnit)} $priceUnitLabel"
+fun Product.toPricePerUnitLabel(locale: Locale): String? {
+    return if (isMarketPlace) null else "${PriceFormatter.format(locale, pricePerUnit)} $priceUnitLabel"
 }
 
 fun Product.toVolumeLabel(locale: Locale = Locale.getDefault()): String? {
@@ -97,8 +108,8 @@ fun Product.toVolumeLabel(locale: Locale = Locale.getDefault()): String? {
     }
 }
 
-fun Product.decoratePriceBeforeDiscount(locale: Locale, currency: Currency, quantity: Int): Spannable? = discount?.let {
-    val initialPrice = computeInitialPrice(quantity)
+fun Product.decoratePriceBeforeDiscount(locale: Locale, currency: Currency, quantity: Int,inCart:Boolean=false): Spannable? = discount?.let {
+    val initialPrice = computeInitialPrice(quantity,inCart)
     if (initialPrice == 0.0) {
         return@let null
     }

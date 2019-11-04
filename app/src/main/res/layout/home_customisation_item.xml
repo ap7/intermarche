@@ -61,6 +61,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_below="@+id/nameSection"
+                style="@style/AppTheme.TextAppearance.Warning"
                 android:layout_alignStart="@+id/nameSection"
                 android:text="@string/home_customisation_section_disabled"/>
 

@@ -15,8 +15,10 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddress
-import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
+import com.intermarche.moninter.domain.cart.CartType.ITM
+import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
 import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
 import com.intermarche.moninter.domain.checkout.OrderPlacement
@@ -53,10 +55,10 @@ import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import io.reactivex.Completable
 import io.reactivex.Maybe
+import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.functions.BiFunction
-import io.reactivex.functions.Function3
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 import java.util.Locale
@@ -127,7 +129,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
 
     var loyaltyBenefitExpirationDate = shoppingCart.getItems().mapNotNull { item ->
         item.product.benefits.filter { it is LoyaltyCardBenefit }
-                .map { (it as LoyaltyCardBenefit).expirationDate }.min()
+                .map { (it as LoyaltyCardBenefit).expirationDate as ZonedDateTime }.min()
     }.min()//TODO Test unitaire CF PR 694
 
     fun closedRayonsItemList(listEan: List<String>): List<ShoppingCart.Item> {
@@ -142,7 +144,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
     }
 
     fun loyaltyBenefitExpirationItemList(timeSlotStart: ZonedDateTime) = shoppingCart.getItems().filter {
-        it.product.benefits.any { benefit -> benefit is LoyaltyCardBenefit && benefit.expirationDate.isBefore(timeSlotStart) }
+        it.product.benefits.any { benefit -> benefit is LoyaltyCardBenefit && benefit.expirationDate?.isBefore(timeSlotStart) ?: false }
     }
 
     fun loyaltyBenefitAmountExpired(timeSlot: ZonedDateTime) =
@@ -308,7 +310,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
         var useCoupons: Boolean = false
     }
 
-    private fun CheckoutFormModel.toOrderPlacement(driveStoreId: String, idJackPotAccepted: Int?) = OrderPlacement(
+    private fun CheckoutFormModel.toOrderPlacement(driveStoreId: String, idJackPotAccepted: List<Int>?) = OrderPlacement(
             storeId = driveStoreId,
             slotId = pickedSlot!!.timeSlot.id,
             smsInfos = OrderPlacement.SmsInfos(orderPhoneOptin?.let { it }
@@ -318,7 +320,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
             usingLoyalty = cashbackAmount,
             discountCode = currentBenefitCode?.code,
             paymentCard = paymentCard,
-            idJackpotAccepted = if (idJackPotAccepted == null) null else listOf(idJackPotAccepted),
+            idJackpotAccepted = idJackPotAccepted,
             useCoupons = useCoupons)
 
     //TODO: Test
@@ -345,6 +347,11 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
 
     fun tearDown() {
         compositeDisposable.clear()
+    }
+
+    fun observeMkpItems(): Observable<Collection<Item>> {
+        val items = shoppingCart.getItems(cartType = MKP)
+        return Observable.just(items)
     }
 
     fun orderWasPaid(): Completable = placeOrderService.orderWasPaid()

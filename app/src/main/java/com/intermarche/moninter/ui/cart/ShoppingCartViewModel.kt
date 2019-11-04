@@ -6,9 +6,9 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account
-import com.intermarche.moninter.domain.cart.CART_TYPE
-import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
-import com.intermarche.moninter.domain.cart.CART_TYPE.MKP
+import com.intermarche.moninter.domain.cart.CartType
+import com.intermarche.moninter.domain.cart.CartType.ITM
+import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.PreOrderStatus
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
@@ -20,7 +20,6 @@ import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
-import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImageType.BACKGROUND
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
@@ -35,6 +34,7 @@ import com.intermarche.moninter.ui.shared.dialog.QuantityPickerViewModel
 import com.intermarche.moninter.utils.FiveUple
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.utils.isNullOrEmpty
 import com.intermarche.moninter.utils.now
 import com.intermarche.moninter.utils.toJavaArrayList
 import io.reactivex.Completable
@@ -42,8 +42,7 @@ import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.rxkotlin.Observables
 import timber.log.Timber
-import java.util.*
-import kotlin.collections.ArrayList
+import java.util.Locale
 
 class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                             private val userProfile: UserProfile,
@@ -60,39 +59,40 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
 
     fun syncCart(): Completable = shoppingCart.syncForCheckout()
 
-    fun observeShoppingCart(carType: CART_TYPE = ITM): Observable<FiveUple<UiCart, List<ProductCategory>, Boolean, UiCartBenefits?, ShoppingCartAnimationsViewModel?>> {
+    fun observeShoppingCart(carType: CartType = ITM): Observable<FiveUple<UiCart, List<ProductCategory>, Boolean, UiCartBenefits?, ShoppingCartAnimationsViewModel?>> {
         return Observables.combineLatest(
                 shoppingCart.observeItems(cartType = carType).distinctUntilChanged(),
                 productCategoryRepository.observeUniverses(),
                 observeStoreEcommerceStatus(),
-                shoppingCart.lastValorisation) { items, universes, eCommerceStatus, preOrderStatus ->
+                if (carType == ITM) shoppingCart.lastValorisationITM else shoppingCart.lastValorisationMKP) { items, universes, eCommerceStatus, preOrderStatus ->
             mapToCartUi(items, universes, eCommerceStatus, preOrderStatus, carType)
         }
     }
 
-    fun mapToCartUi(items: Collection<Item>, universes: List<ProductCategory>, eCommerceStatus: Boolean, preOrderStatus: Optional<PreOrderStatus>, carType: CART_TYPE):
+    fun mapToCartUi(items: Collection<Item>, universes: List<ProductCategory>, eCommerceStatus: Boolean, preOrderStatus: Optional<PreOrderStatus>, carType: CartType):
             FiveUple<UiCart, List<ProductCategory>, Boolean, UiCartBenefits?, ShoppingCartAnimationsViewModel?> {
         uiCartBenefits = getBenefitsFromStatus(preOrderStatus)
         val animationsList: MutableList<ShopAnimation> = mutableListOf()
         val preOrderStatusAnimations = preOrderStatus.value?.animations
-        val jackpotAnimation = preOrderStatus.value?.animations?.firstOrNull {
+        val jackpotAnimations = preOrderStatus.value?.animations?.filter {
             it.isJackpotGame
         }
-        if (jackpotAnimation != null) {
-            val consentChecked = onlinePreferences.isAnimationConsentAccepted(animationId = jackpotAnimation.id)
-            jackpotAnimation.consentChecked = consentChecked
-            animationsList.add(jackpotAnimation)
-            preOrderStatusAnimations?.filter {
-                it.id != jackpotAnimation.id
-            }?.map {
+        val regularAnimations = preOrderStatus.value?.animations?.filter { !it.isJackpotGame }
+        if (!jackpotAnimations.isNullOrEmpty()) {
+            jackpotAnimations?.forEach { shopAnimation ->
+                val consentChecked = onlinePreferences.isAnimationConsentAccepted(animationId = shopAnimation.id)
+                shopAnimation.consentChecked = consentChecked
+                animationsList.add(shopAnimation)
+            }
+            regularAnimations?.map {
                 animationsList.add(it)
             }
-
         } else {
             preOrderStatusAnimations?.map {
                 animationsList.add(it)
             }
         }
+
         val animations = animationsList.let { list ->
             ShoppingCartAnimationsViewModel(list, object : ShoppingCartAnimationsListener {
                 override fun onJackpotChecked(checked: Boolean, animationId: Int) {
@@ -177,10 +177,11 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
         onlinePreferences.removeConsentAnimation()
     }
 
-    fun clearShoppingCart(carType: CART_TYPE) {
+    fun clearShoppingCart(carType: CartType) {
         if (carType == ITM) {
             shoppingCart.clearItm()
         } else {
+            shoppingCart.reinitDetailsPaniers()
             deleteListItems(items = shoppingCart.getItems(MKP).toList())
         }
     }
@@ -242,9 +243,9 @@ abstract class BaseShoppingCartViewModel(override val shoppingCart: ShoppingCart
     }
 
     var uiCartBenefits: UiCartBenefits? = null
-    fun getCartSummary(carType: CART_TYPE): ShoppingCartSummary {
+    fun getCartSummary(carType: CartType): ShoppingCartSummary {
         return ShoppingCartSummary(if (carType == ITM) shoppingCart.totalPriceItm else shoppingCart.totalPriceMkp,
-                                   shoppingCart.countUnique,
+                                   shoppingCart.countUniqueItm,
                                    uiCartBenefits)
     }
 

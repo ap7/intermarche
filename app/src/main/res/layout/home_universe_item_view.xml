@@ -21,21 +21,36 @@
 
         <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
 
-            <ImageView android:layout_width="match_parent"
-                       android:layout_height="match_parent"
-                       android:adjustViewBounds="true"
-                       android:scaleType="fitXY"
-                       bind:imageCategoryHomeRes="@{model.image}"
-                       tools:src="@drawable/bg_universe_bio"/>
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
 
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                      android:layout_gravity="center"
-                      android:layout_marginEnd="@dimen/value_2dp"
-                      android:layout_marginStart="@dimen/value_2dp"
-                      android:fontFamily="@font/intermarche_bold"
-                      android:text="@{model.title}"
-                      android:textColor="@color/white"
-                      android:textSize="13sp"/>
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:adjustViewBounds="true"
+                    android:scaleType="fitXY"
+                    bind:imageCategoryHomeRes="@{model.image}"
+                    tools:src="@drawable/bg_rayon_tout_le_bio_small"/>
+
+                <TextView android:layout_width="match_parent"
+                          android:layout_height="wrap_content"
+                          android:layout_marginEnd="@dimen/value_16dp"
+                          android:layout_marginStart="@dimen/value_16dp"
+                          android:ellipsize="end"
+                          android:fontFamily="@font/intermarche_bold"
+                          android:gravity="center"
+                          android:maxLines="2"
+                          android:text="@{model.title}"
+                          android:textColor="@color/black"
+                          android:textSize="13sp"
+                          app:layout_constraintBottom_toBottomOf="parent"
+                          app:layout_constraintEnd_toEndOf="parent"
+                          app:layout_constraintStart_toStartOf="parent"
+                          app:layout_constraintTop_toTopOf="parent"
+                          app:layout_constraintVertical_bias="0.2"
+                          tools:text="Épicerie salée"/>
+            </androidx.constraintlayout.widget.ConstraintLayout>
         </FrameLayout>
 
     </androidx.cardview.widget.CardView>

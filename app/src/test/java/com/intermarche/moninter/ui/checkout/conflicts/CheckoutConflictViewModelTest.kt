@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.checkout.conflicts
 
-import com.google.common.truth.Truth
-import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
+import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
@@ -14,7 +13,6 @@ import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.toJavaArrayList
 import io.reactivex.Observable
 import org.junit.Before
-import org.junit.Test
 import org.mockito.Mock
 import org.mockito.MockitoAnnotations
 import org.robolectric.RuntimeEnvironment

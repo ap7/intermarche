@@ -1,18 +1,9 @@
 package com.intermarche.moninter.data.network
 
-import com.intermarche.moninter.domain.NeedReLoggingException
-import net.openid.appauth.AuthState
-import net.openid.appauth.AuthorizationService
-import okhttp3.Authenticator
 import okhttp3.Interceptor
 import okhttp3.Interceptor.Chain
 import okhttp3.Request
 import okhttp3.Response
-import okhttp3.Route
-import timber.log.Timber
-import java.util.concurrent.CompletableFuture
-import java.util.concurrent.Future
-import java.util.concurrent.FutureTask
 
 
 class ItmInterceptor(private val tokenProvider: TokenProvider,
@@ -62,3 +53,5 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
         abstract fun getAccessToken(forceNewToken: Boolean = false): String?
     }
 }
+
+

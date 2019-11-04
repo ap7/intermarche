@@ -3,8 +3,8 @@ package com.intermarche.moninter.ui.product.details
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.data.analytics.TagManager
-import com.intermarche.moninter.domain.cart.CART_TYPE.ALL
-import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
+import com.intermarche.moninter.domain.cart.CartType.ALL
+import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
@@ -65,7 +65,7 @@ class ProductDetailsViewModelTest {
         given(productDetailsInteractor.get(any())).willReturn(Single.error(RuntimeException("test error")))
     }
 
-    fun viewModel() = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails= null, tagManager = tagManager,resources = mock())
+    fun viewModel() = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = null, tagManager = tagManager, resources = mock())
 
 
     /* ****************************************
@@ -143,7 +143,7 @@ class ProductDetailsViewModelTest {
         viewModel.addToCart()
 
         // Then
-        verify(shoppingCart).addProductIntoCart(same(product), eq(1), eq(true), ArgumentMatchers.isNull(),ArgumentMatchers.isNull())
+        verify(shoppingCart).addProductIntoCart(same(product), eq(1), eq(true), ArgumentMatchers.isNull(), ArgumentMatchers.isNull())
 
     }
 
@@ -201,7 +201,7 @@ class ProductDetailsViewModelTest {
         val collector = Product.Collector("label", "url", 2)
 
         val product = product.copy(collector = collector)
-        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails=productDetails,tagManager = tagManager,resources = mock())
+        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock())
         //Then
         assertThat(viewModel.importantPictoViewModel).isNotNull()
     }
@@ -211,7 +211,7 @@ class ProductDetailsViewModelTest {
         //given
         LocalFeatureFlipping.init(application = RuntimeEnvironment.application)
         val product = product.copy(collector = null)
-        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails=productDetails,tagManager = tagManager,resources = mock())
+        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock())
         //Then
         assertThat(viewModel.importantPictoViewModel).isNull()
     }

@@ -73,7 +73,7 @@ open class AccountOrdersViewModel(val resources: AndroidResources, context: Cont
     fun refreshData() {
         compositeDisposable.clear()
         compositeDisposable +=
-                ordersPlacedRepository.placedOrders(userProfile.getAuthProfile()!!.accountId,
+                ordersPlacedRepository.placedOrders(userProfile.getAuthProfile()?.accountId ?: "",
                                                     withOnGoing = true,
                                                     withFulfilled = true,
                                                     withProductDetails = true,

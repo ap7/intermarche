@@ -117,7 +117,7 @@ class StoreLocatorViewModelTest {
         given(locationSource.observeCurrentLocation())
                 .willReturn((Maybe.just(LatLon(2.23, 45.54))))
 
-        given(placeSearch.autocompleteSingle(Mockito.anyString(), any(LatLonBounds.create(LatLon(2.23, 45.54), 1000)), any()))
+        given(placeSearch.autocompleteSingle(Mockito.anyString(), any(LatLonBounds.create(LatLon(2.23, 45.54), 1000)), any(), any()))
                 .willReturn(Single.just(expected))
 
         val testObserver = TestObserver<List<AutocompletePrediction>>()
@@ -138,7 +138,7 @@ class StoreLocatorViewModelTest {
         given(locationSource.observeCurrentLocation())
                 .willReturn((Maybe.just(LatLon(2.23, 45.54))))
 
-        given(placeSearch.autocompleteSingle(Mockito.anyString(), any(LatLonBounds.create(LatLon(2.23, 45.54), 1000)), any()))
+        given(placeSearch.autocompleteSingle(Mockito.anyString(), any(LatLonBounds.create(LatLon(2.23, 45.54), 1000)), any(), any()))
                 .willReturn(Single.just(expected))
 
         val testObserver = TestObserver<List<AutocompletePrediction>>()
@@ -157,7 +157,7 @@ class StoreLocatorViewModelTest {
         given(locationSource.observeCurrentLocation())
                 .willReturn(Maybe.create { it.onComplete() })
 
-        given(placeSearch.autocompleteSingle(Mockito.anyString(), any(LatLonBounds.create(LatLon(2.23, 45.54), 1000)), any()))
+        given(placeSearch.autocompleteSingle(Mockito.anyString(), any(LatLonBounds.create(LatLon(2.23, 45.54), 1000)), any(), any()))
                 .willReturn(Single.just(expected))
 
         val testObserver = TestObserver<List<AutocompletePrediction>>()

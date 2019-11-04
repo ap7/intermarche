@@ -3,7 +3,7 @@ package com.intermarche.moninter.ui.cart
 import android.content.Context
 import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
-import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
+import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ui.cart.view.Header
@@ -11,7 +11,6 @@ import com.intermarche.moninter.ui.cart.view.processList
 import com.intermarche.moninter.ui.product.Data
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.utils.mock
-import com.intermarche.moninter.utils.toJavaArrayList
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith

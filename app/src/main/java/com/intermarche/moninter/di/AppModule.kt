@@ -53,6 +53,7 @@ import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.coupon.GetUserCouponsInteractor
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.discount.GetUserDiscountCodesInteractor
+import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
 import com.intermarche.moninter.domain.loyalty.voucher.SubmitUserVouchersInteractor
@@ -115,7 +116,10 @@ import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictViewModelF
 import com.intermarche.moninter.ui.checkout.payment.PaymentViewModelFactory
 import com.intermarche.moninter.ui.checkout.shipping.DeliveryShippingViewModelFactory
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressViewModelFactory
-import com.intermarche.moninter.ui.favourite.UsualProductsViewModelFactory
+import com.intermarche.moninter.ui.favourite.FavouriteListsViewModelFactory
+import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModelFactory
+import com.intermarche.moninter.ui.favourite.FavouriteViewModelFactory
+import com.intermarche.moninter.ui.favourite.ShoppingCartToolbarViewModel
 import com.intermarche.moninter.ui.galleries.GalleriesViewModel.GalleriesViewModelFactory
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.home.v2.HomeCustomisationViewModelFactory
@@ -307,8 +311,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideAccountViewModel(userSession: UserSession, storesManager: UserStoresManager, userProfile: UserProfile, itmConnectProvider: ItmConnectProvider, syncAccountInteractor: SyncAccountInteractor, shoppingCart: ShoppingCart, appAuthConfiguration: AppAuthConfiguration): AccountViewModel {
-        return AccountViewModel(userSession, userProfile, storesManager, itmConnectProvider, syncAccountInteractor, shoppingCart = shoppingCart, appAuthConfiguration = appAuthConfiguration)
+    fun provideAccountViewModel(userSession: UserSession, storesManager: UserStoresManager, userProfile: UserProfile, itmConnectProvider: ItmConnectProvider, syncAccountInteractor: SyncAccountInteractor, appAuthConfiguration: AppAuthConfiguration): AccountViewModel {
+        return AccountViewModel(userSession, userProfile, storesManager, itmConnectProvider, syncAccountInteractor, appAuthConfiguration = appAuthConfiguration)
     }
 
     @Provides
@@ -345,6 +349,12 @@ class AppModule(private val application: Application) {
                                        shoppingCart: ShoppingCart,
                                        storesManager: UserStoresManager): ProductShelvesViewModel {
         return ProductShelvesViewModel(productCategoryRepository, shoppingCart, storesManager)
+    }
+
+    @Provides
+    fun provideShoppingCartToolbarViewModel(shoppingCart: ShoppingCart,
+                                            storesManager: UserStoresManager): ShoppingCartToolbarViewModel {
+        return ShoppingCartToolbarViewModel(shoppingCart, storesManager)
     }
 
     @Provides
@@ -484,24 +494,37 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideUsualProductsViewModelFactory(resources: AndroidResources,
-                                             context: Context,
-                                             userProfile: UserProfile,
-                                             userSession: UserSession,
-                                             shoppingCart: ShoppingCart,
-                                             storesManager: UserStoresManager,
-                                             productCategoryRepository: ProductCategoryRepository,
-                                             usualProductsRepository: ProductSearchRepository,
-                                             productLocalPreferences: ProductLocalPreferences): UsualProductsViewModelFactory {
-        return UsualProductsViewModelFactory(resources = resources,
-                                             context = context,
-                                             userProfile = userProfile,
-                                             userSession = userSession,
-                                             storesManager = storesManager,
-                                             shoppingCart = shoppingCart,
-                                             productCategoryRepository = productCategoryRepository,
-                                             usualProductsRepository = usualProductsRepository,
-                                             productLocalPreferences = productLocalPreferences)
+    fun provideFavouriteProductsViewModelFactory(resources: AndroidResources,
+                                                 context: Context,
+                                                 userProfile: UserProfile,
+                                                 userSession: UserSession,
+                                                 shoppingCart: ShoppingCart,
+                                                 storesManager: UserStoresManager,
+                                                 productCategoryRepository: ProductCategoryRepository,
+                                                 usualProductsRepository: ProductSearchRepository,
+                                                 productLocalPreferences: ProductLocalPreferences,
+                                                 favouriteListsRepository: FavouriteListsRepository): FavouriteProductsViewModelFactory {
+        return FavouriteProductsViewModelFactory(resources = resources,
+                                                 context = context,
+                                                 userProfile = userProfile,
+                                                 userSession = userSession,
+                                                 storesManager = storesManager,
+                                                 shoppingCart = shoppingCart,
+                                                 productCategoryRepository = productCategoryRepository,
+                                                 usualProductsRepository = usualProductsRepository,
+                                                 productLocalPreferences = productLocalPreferences,
+                                                 favouriteListsRepository = favouriteListsRepository
+        )
+    }
+
+    @Provides
+    fun provideFavouriteViewModelFactory(storesManager: UserStoresManager, userSession: UserSession): FavouriteViewModelFactory {
+        return FavouriteViewModelFactory(storesManager = storesManager, userSession = userSession)
+    }
+
+    @Provides
+    fun provideFavouriteListsViewModelFactory(favouriteListsRepository: FavouriteListsRepository): FavouriteListsViewModelFactory {
+        return FavouriteListsViewModelFactory(favouriteListsRepository)
     }
 
     @Provides
@@ -690,8 +713,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideSignOutViewModelFactory(itmConnectProvider: ItmConnectProvider, shoppingCart: ShoppingCart, appAuthConfiguration: AppAuthConfiguration, userSession: UserSession): SignOutViewModelFactory {
-        return SignOutViewModelFactory(itmConnectProvider, shoppingCart = shoppingCart, authConfig = appAuthConfiguration, userSession = userSession)
+    fun provideSignOutViewModelFactory(itmConnectProvider: ItmConnectProvider, appAuthConfiguration: AppAuthConfiguration, syncAccountInteractor: SyncAccountInteractor, userSession: UserSession): SignOutViewModelFactory {
+        return SignOutViewModelFactory(itmConnectProvider, syncAccountInteractor = syncAccountInteractor, authConfig = appAuthConfiguration, userSession = userSession)
     }
 
     @Provides

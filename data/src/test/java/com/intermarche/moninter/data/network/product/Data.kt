@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.product
 
+import com.intermarche.moninter.data.network.product.CatalogProduct.PDV
 import com.intermarche.moninter.domain.product.BenefitType
 import com.intermarche.moninter.domain.product.BundleDiscount
 import com.intermarche.moninter.domain.product.ImmediateReduction
@@ -58,7 +59,9 @@ class Data {
                                   familyId = 18,
                                   isAvailableInStore = true,
                                   isCollectorPartners = false,
-                                  collectorPoint = 0)
+                                  marketPlace = null,
+                                  collectorPoint = 0,
+                                  catalog = PDV)
     }
 
     class Domain {
@@ -100,6 +103,7 @@ class Data {
                                 isAvailableInStore = true,
                                 marketPlace = null,
                                 offers = emptyList(),
+                                isMarketPlace = false,
                                 collector = null)
 
 

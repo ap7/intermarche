@@ -5,8 +5,7 @@ import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.data.network.NetworkUnavailableException
 import com.intermarche.moninter.domain.NetworkInfo
 import com.intermarche.moninter.domain.NetworkInfoStream
-import com.intermarche.moninter.domain.cart.CART_TYPE.ALL
-import com.intermarche.moninter.domain.cart.CART_TYPE.ITM
+import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
@@ -85,7 +84,7 @@ class SearchViewModelTest {
                                           storesManager,
                                           Locale.FRANCE,
                                           resources,
-                                          errorReporter,userSession = mock())
+                                          errorReporter, userSession = mock())
     }
 
     @Test
@@ -305,6 +304,9 @@ class SearchViewModelTest {
         }
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(storeData.domain.store)))
         searchViewModel.setSearchQuery("Any Query", emptyList())
+        com.intermarche.moninter.utils.given(shoppingCart.observeToolbar()).willReturn(Observable.create {
+            it.onNext(0)
+        })
         // When
         val observer = searchViewModel.observeShoppingCart().test()
         // Then

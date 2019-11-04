@@ -25,7 +25,7 @@ import com.intermarche.moninter.ui.product.Data as ProductData
 @Config(application = TestApplication::class)
 class UsualProductViewModelTest {
 
-    @Mock private lateinit var listener: UsualProductsViewModel.UsualProductsListener
+    @Mock private lateinit var listener: FavouriteProductsViewModel.UsualProductsListener
     private val product = ProductData().domain.product
     private val productCellModel: ProductCellLayout.Model = product.toCellModel(locale = Locale.FRANCE,
                                                                                 resources = AndroidResources(RuntimeEnvironment.application))

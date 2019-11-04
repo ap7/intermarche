@@ -76,8 +76,6 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
                                     .build()
                     ).build())
         Batch.setConfig(Config(BuildConfig.BATCH_API_KEY))
-        Places.initialize(this, BuildConfig.GOOGLE_PLACES_KEY)
-        placesClient = Places.createClient(this)
 
         initBatch()
 

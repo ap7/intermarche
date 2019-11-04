@@ -22,8 +22,7 @@ class AccountViewModel(val userSession: UserSession,
                        private val storesManager: UserStoresManager,
                        itmConnectProvider: ItmConnectProvider,
                        private val syncAccountInteractor: SyncAccountInteractor,
-                       appAuthConfiguration: AppAuthConfiguration,
-                       shoppingCart:ShoppingCart) : SignOutViewModel(itmConnectProvider, userSession, authConfig = appAuthConfiguration,shoppingCart = shoppingCart) {
+                       appAuthConfiguration: AppAuthConfiguration) : SignOutViewModel(itmConnectProvider, userSession, authConfig = appAuthConfiguration,syncAccountInteractor = syncAccountInteractor) {
 
     val isConnected: Boolean
         get() = userSession.isSignedIn()

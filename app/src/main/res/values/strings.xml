@@ -124,7 +124,7 @@
     <string name="full_form_optin_body">Acceptez-vous de recevoir les bons plans d\'Intermaché ?</string>
     <string name="full_form_optin_email">Par E-mail*\u00a0:</string>
     <string name="full_form_optin_mail">Par courrier*\u00a0:</string>
-    <string name="full_form_optin_groupement">Acceptez-vous de recevoir par Email les bons plans des autres enseignes du Groupement (notamment Bricomarché, Bricorama, Bricocash, Poivre Rouge, Roady, Netto) ?*</string>
+    <string name="full_form_optin_groupement">Acceptez-vous de recevoir par Email les bons plans des autres enseignes du Groupement (notamment Bricomarché, Bricorama, Bricocash, Roady, Netto) ?*</string>
     <string name="full_form_optin_partenaire">Acceptez-vous de recevoir par Email les bons plans de la part de nos partenaires ?*</string>
     <string name="full_form_optin_sms">Par SMS*\u00a0:</string>
     <string name="full_form_optin_spinner_hint">Sélectionner</string>
@@ -275,25 +275,28 @@
     <string name="favourite_activity_not_ecommerce_pdv_title">Vos listes ne sont pas disponibles dans ce magasin.</string>
     <string name="favourite_activity_not_ecommerce_pdv_description">Sélectionnez un magasin proposant le service de courses en ligne pour accéder à vos listes de courses et vos produits habituels.</string>
     <string name="favourite_activity_title">Simplifiez-vous les courses !</string>
-    <string name="favourite_activity_description">Organisez vos listes de courses pour faciliter votre achat en ligne et retrouvez les produits de vos commandes passées pour commander plus rapidement à nouveau ! </string>
+    <string name="favourite_activity_description">Faites vos courses plus rapidement en retrouvant ici toutes vos listes déjà créées et les produits que vous achetez le plus souvent.</string>
     <string name="favourite_activity_image_content_description">favourite activity image</string>
     <string name="favourite_activity_list_title">Mes listes de courses</string>
-    <string name="favourite_activity_list_description">Mes listes de courses pour faciliter mon quotidien</string>
+    <string name="favourite_activity_list_description">Consulter mes listes de courses déjà créées</string>
     <string name="favourite_activity_product_title">Mes produits habituels</string>
-    <string name="favourite_activity_product_description">Les produits de mes dernières commandes passées</string>
+    <string name="favourite_activity_product_description">Les produits de mes dernières commandes</string>
     <string name="favourite_activity_not_connected_title">Nouveau client\u00a0?</string>
     <string name="favourite_activity_not_connected_description">Faites vos courses plus rapidement en retrouvant ici toutes vos listes déjà créées et les produits que vous achetez le plus souvent.</string>
     <string name="favourite_activity_create_account">Déjà enregistré\u00a0?</string>
     <string name="favourite_shopping_lists_title">Mes listes de courses</string>
     <string name="favourite_shopping_lists_description">Consultez vos listes de courses déjà créées et ajoutez les produits directement à votre panier. De nouvelles fonctionnalités sont en cours de développement et seront bientôt disponibles.</string>
-    <string name="favourite_shopping_lists_product_number">%d produits</string>
+    <string name="favourite_shopping_lists_product_number_plural">%d produits</string>
+    <string name="favourite_shopping_lists_product_number">%d produit</string>
     <string name="favourite_shopping_empty_lists_title">C\'est bien vide ici !</string>
     <string name="favourite_shopping_empty_lists_description">Vous n\'avez pas de listes de courses. Un peu de patience, vous pourrez en créer très prochainement.</string>
     <string name="favourite_shopping_list_details_add_all">Tout ajouter au panier</string>
-    <string name="favourite_shopping_list_details_total_products_number"><![CDATA[<font face="Open Sans"><b>%d/</b>%d \nproduits disponibles</font>]]></string>
+    <string name="favourite_shopping_list_details_total_products_number_plural"><![CDATA[<font face="Open Sans"><b>%d/</b>%d </br>produits disponibles</font>]]></string>
+    <string name="favourite_shopping_list_details_total_products_number"><![CDATA[<font face="Open Sans"><b>%d/</b>%d <br/>produit disponible</font>]]></string>
     <string name="favourite_shopping_empty_list_details">Vous n\'avez pas enregistré de produits dans cette liste. Un peu de patience, vous pourrez en ajouter très bientôt.</string>
     <string name="add_all_items_popup_title">Tout ajouter au panier</string>
-    <string name="add_all_items_popup_value">%d produits disponibles sur %d pour un total de %s€. </string>
+    <string name="add_all_items_popup_value_plural">%d produits disponibles sur %d pour un total de %s€. </string>
+    <string name="add_all_items_popup_value">%d produit disponible sur %d pour un total de %s€. </string>
     <string name="add_all_items_popup_button_add">Tout ajouter</string>
 
     <string name="order_info">Mes infos commande</string>
@@ -467,7 +470,7 @@
     <string name="order_recap_total_commande">Total commande* : %s</string>
     <string name="order_recap_remaining_cart_validation_title">Terminez vos courses en validant votre deuxième panier.</string>
     <string name="order_recap_see_remaining_cart">Voir mon panier</string>
-    <string name="order_recap_remaining_cart_details">%s produits - <b>%s€</b></string>
+    <string name="order_recap_remaining_cart_details">%s produits : <b>%s</b></string>
     <!-- Order Recap content description -->
     <string name="cart_image_content_description">image de panier</string>
 
@@ -860,7 +863,7 @@
     <string name="shopping_cart_menu_empty">Vider mon panier</string>
     <string name="shopping_cart_summary_empty">Panier</string>
     <string name="shopping_cart_title">Panier</string>
-    <string name="two_shopping_cart_title">Mes paniers</string>
+    <string name="two_shopping_cart_title">Paniers</string>
     <string name="shopping_cart_validation_warning_dialog_title">Attention</string>
     <string name="shopping_cart_validation_warning_dialog_msg">Le minimum de commande pour ce point de vente est de %s</string>
 
@@ -898,7 +901,7 @@
     <string name="shopping_cart_number_product">nombre des produits</string>
 
 
-    <string name="label_choose_shooping_cart">Pour terminer votre commande, sélectionnez l\'un de vos paniers et choisissez votre créneaux ainsi que votre mode de retrait.</string>
+    <string name="label_choose_shooping_cart">Pour chaque panier, choisissez votre mode de retrait et votre mode de paiement afin de terminer votre commande.</string>
 
 
     <string name="substitution_all_title">Produits remplaçables (%d)</string>
@@ -1424,34 +1427,34 @@
     <string name="market_place_free_mode"><![CDATA[<font face="Open Sans Bold">Gratuit</font>]]></string>
     <string name="market_place_from_price_mode"><![CDATA[<font face="Open Sans">À partir de<br/><b>%s</b></font>]]></string>
     <string name="market_place_delivery">Livraison à partir %s</string>
-    <string name="marketplace_state"><![CDATA[Etat du produit : <b>%s</b>]]></string>
+    <string name="marketplace_state"><![CDATA[État du produit : <b>%s</b>]]></string>
     <string name="marketplace_state_guide">
        <![CDATA[
  <font face="Open Sans"><big><b>NEUF</b></big><br/><br/>
  <big><b>RECONDITIONNÉ</b></big><br/>
-<b>Article</b> : Article pouvant avoir déjà été utilisé, et réparé selon les standards du fabriquant<br/>
-<b>Si accessoires fournis :</b> En parfait état de marche<br/>
+<b>Article</b> : article pouvant avoir déjà été utilisé, et réparé selon les standards du fabriquant.<br/>
+<b>Si accessoires fournis :</b> en parfait état de marche.<br/>
 
 <br/><big><b>OCCASION – COMME NEUF</b></big><br/>
-<b>Article :</b> Etat optimal<br/>
-<b>Si accessoires fournis :</b> Eléments en parfait état<br/>
+<b>Article :</b> état optimal.<br/>
+<b>Si accessoires fournis :</b> éléments en parfait état.<br/>
 
  <br/><big> <b>OCCASION – TRÈS BON ETAT</b></big>  <br/>
-<b>Article:</b> A déjà été utilisé et reste parfaitement fonctionnel<br/>
-<b>Si accessoires fournis :</b> Eléments pouvant présenter quelques légers défauts esthétiques mais restant fonctionnels<br/>
+<b>Article :</b> a déjà été utilisé et reste parfaitement fonctionnel.<br/>
+<b>Si accessoires fournis :</b> éléments pouvant présenter quelques légers défauts esthétiques mais restant fonctionnels.<br/>
 
  <br/> <big><b>OCCASION – BON ETAT</b></big>    <br/>
-<b>Article:</b> A déjà servi et peut présenter quelques rayures, mais étant parfaitement fonctionnel<br/>
-<b>Si accessoires fournis :</b> Eléments pouvant présenter quelques marques d’utilisation mais restant fonctionnels<br/>
+<b>Article :</b> a déjà servi et peut présenter quelques rayures, mais étant parfaitement fonctionnel.<br/>
+<b>Si accessoires fournis :</b> éléments pouvant présenter quelques marques d’utilisation mais restant fonctionnels.<br/>
 
  <br/><big><b>OCCASION – ETAT CORRECT</b></big> <br/>
-<b>Article :</b>Fonctionnel malgré des marques d’usures plus prononcées<br/>
-<b>Si accessoires fournis :</b> Eléments pouvant être utilisés malgré des défauts esthétiques marqués<br/>
+<b>Article :</b> fonctionnel malgré des marques d’usures plus prononcées.<br/>
+<b>Si accessoires fournis :</b> éléments pouvant être utilisés malgré des défauts esthétiques marqués.<br/>
 </font>
        ]]>
     </string>
     <string name="states_popup_title">Guide des états</string>
-    <string name="about_seller_title">A propos du vendeur</string>
+    <string name="about_seller_title">À propos du vendeur partenaire</string>
     <string name="similar_offer_title_plural">%s offres disponibles</string>
     <string name="similar_offer_title_one">1 offre disponible</string>
     <string name="from_price">À partir de</string>

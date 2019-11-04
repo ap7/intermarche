@@ -85,6 +85,7 @@ class UriToIntentMapper(private val activity: Activity,
     private fun reachActivity(intent: Intent) {
         activity.startActivity(intent.apply {
             //If account validation then don't apply flags.
+            activity.overridePendingTransition(0, 0)
             if (this.data?.encodedPath?.matches(ACCOUNT_VALIDATION_PATH.toRegex()) == true) {
                 return@apply
             }

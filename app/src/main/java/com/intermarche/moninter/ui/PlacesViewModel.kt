@@ -47,7 +47,7 @@ open class PlacesViewModel(private val placeSearch: PlaceSearch, private val loc
         return locationSource.observeCurrentLocation()
     }
 
-    fun observeAutoCompletePlaceResult(scheduler: Scheduler = ItmSchedulers.io()): Observable<List<AutocompletePrediction>> {
+    fun observeAutoCompletePlaceResult(scheduler: Scheduler = ItmSchedulers.io(), withAddressFilter: Boolean = true): Observable<List<AutocompletePrediction>> {
         return autocompleteQueryRelay
                 .observeOn(scheduler)
                 .filter {
@@ -58,7 +58,7 @@ open class PlacesViewModel(private val placeSearch: PlaceSearch, private val loc
                                         .defaultIfEmpty(DEFAULT_BOUNDARIES)
                                         .toObservable(),
                                 BiFunction<String, LatLonBounds, Pair<String, LatLonBounds>> { query, bounds -> query to bounds })
-                .switchMap { (text, bounds) -> placeSearch.autocompleteSingle(text, bounds, countryAutoCompleteFilter).toObservable() }
+                .switchMap { (text, bounds) -> placeSearch.autocompleteSingle(text, bounds, countryAutoCompleteFilter, withAddressFilter).toObservable() }
     }
 
     fun observeAutoCompletePlaceResultRestrictedByCity(scheduler: Scheduler = ItmSchedulers.io(), latLonBounds: LatLonBounds): Observable<List<AutocompletePrediction>> {

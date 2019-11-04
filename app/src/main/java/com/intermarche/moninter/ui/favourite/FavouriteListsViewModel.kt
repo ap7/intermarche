@@ -84,7 +84,10 @@ class FavouriteListItemViewModel(val item: ShoppingListItem, val onItemClick: ((
     val listTitle = item.libelle
 
     fun getProductsNumber(context: Context): String {
-        return context.resources.getString(R.string.favourite_shopping_lists_product_number, item.nbProduct)
+        val productsNumber = item.nbProduct
+        return if (productsNumber > 1) {
+            context.resources.getString(R.string.favourite_shopping_lists_product_number_plural, productsNumber)
+        } else context.resources.getString(R.string.favourite_shopping_lists_product_number, productsNumber)
     }
 
     fun onItemClick(view: View) {

@@ -103,7 +103,8 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                                                                                      acceptsSubstitution = false,
                                                                                                      isSynced = true,
                                                                                                      price = if (isUserConnected) {
-                                                                                                         it.amount ?: it.price* it.quantity
+                                                                                                         it.amount
+                                                                                                                 ?: it.price* it.quantity
                                                                                                      } else {
                                                                                                          it.price * it.quantity
                                                                                                      },
@@ -287,8 +288,16 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
         var price = product.initialPrice * globalQuantity
         if (isUserConnected) {
             offer?.price?.let {
+                if (it != 0.0) {
+                    price = it * globalQuantity
+                }else{
+                    offer.amount?.let {
+                        price = it * globalQuantity
+                    } ?: 0.0
+                }
+            } ?: offer?.amount?.let {
                 price = it * globalQuantity
-            }
+            } ?: 0.0
         } else {
             offer?.amount?.let {
                 price = it * globalQuantity

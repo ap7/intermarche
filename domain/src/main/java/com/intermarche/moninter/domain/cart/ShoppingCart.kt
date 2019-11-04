@@ -121,12 +121,16 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
 
     val detailsPaniers: BehaviorSubject<Optional<DetailsPaniers?>> = BehaviorSubject.createDefault(empty())
 
+    fun reinitDetailsPaniers (){
+        detailsPaniers.onNext(empty())
+    }
     fun clearItm() {
         shoppingCartRepository.clearBasketItm(isUserConnected = userSession.isSignedIn())
         if (userSession.isSignedIn()) {
             syncCart()
         }
     }
+
 
     private fun filterItems(includeNoStock: Boolean, cartType: CartType) = shoppingCartRepository
             .getAll(cartType)

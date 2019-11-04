@@ -50,7 +50,7 @@ class HomeCustomisationViewModel(private val localPreferences: LocalPreferences)
             PROSPECTUS -> R.string.home_prospectus_title
             GALLERIES -> R.string.home_shop_title
             SHOPANIMATION -> R.string.shop_animation_title
-            COMMANDES -> R.string.my_order_home_title
+            COMMANDES -> R.string.my_order_home_title_customisation
             LOYALTY -> R.string.home_loyltiy_title
         }
     }

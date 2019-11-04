@@ -27,7 +27,7 @@ class TwoShoppingCartActivity : BaseActivity(R.layout.shopping_carts_types_activ
         injector.appComponent().inject(this)
         binding.model = viewModel
         viewModel.listener = this
-        toolbar?.setNavigationOnClickListener { finish() }
+        toolbar?.setNavigationOnClickListener { onBackPressed() }
 
     }
 
@@ -64,6 +64,10 @@ class TwoShoppingCartActivity : BaseActivity(R.layout.shopping_carts_types_activ
                 goTo(FavouriteProductsActivity.createIntent(this))
             }
         }
+    }
+
+    override fun onBackPressed() {
+        handleBack()
     }
 
     override fun onShouldLogout() {

@@ -379,7 +379,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                                CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observePlaceSearchResult()")
                            })
 
-        compositeDisposable += viewModel.observeAutoCompletePlaceResult()
+        compositeDisposable += viewModel.observeAutoCompletePlaceResult(withAddressFilter = false)
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe(searchLayoutManager::setPredictions)
 

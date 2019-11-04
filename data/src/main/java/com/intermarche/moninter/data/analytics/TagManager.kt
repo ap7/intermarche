@@ -207,7 +207,7 @@ class TagManager(private val tagLooper: TagLooper,
 
     }
 
-    fun sendOrderConfirmation(method: Store.AccessMode, timeSlot: DeliveryMethod.TimeSlot, orderId: String, orderPlacement: OrderPlacement, shippingFees: Double, cartId: String, cartItems: List<Item>, totalPrice: Double) {
+    fun sendOrderConfirmation(orderId: String,totalPrice: Double) {
         withContentSquare {
             orderRecap(totalPrice.toFloat(), orderId)
         }
@@ -431,7 +431,7 @@ class TagManager(private val tagLooper: TagLooper,
     }
 
 
-    fun sendEnterCheckout(price: Double, itemCount: Int, cartId: String, cartItems: List<Item>) {
+    fun sendEnterCheckout(price: Double, itemCount: Int, cartId: String?, cartItems: List<Item>) {
 
     }
 

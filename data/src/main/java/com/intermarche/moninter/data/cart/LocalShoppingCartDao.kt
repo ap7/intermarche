@@ -110,16 +110,17 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
                         substitutionStatus: Boolean,
                         snapshotPrice: Double?,
                         detailsPaniers: DetailsPaniers?,
-                        isUserConnected: Boolean) = Completable.create { emitter ->
+                        isUserConnected: Boolean,
+                        basketId: String?) = Completable.create { emitter ->
 
         wrappedDao.replaceSnapshot(validatedEventIds, newEvents, isUserConnected)
         writeDetailsPaniers(detailsPaniers)
         writeLastSnapshotDate(lastSnapshotDate)
         writeSubstitutable(substitutionStatus)
         writeSnapshotPrice(snapshotPrice)
+        if (basketId != null) cartId=basketId
         emitter.onComplete()
     }
-
 
     fun clear(): Completable = Completable.create { emitter ->
         wrappedDao.deleteAll()
@@ -133,8 +134,10 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
     }
 
     private fun writeLastSnapshotDate(lastSnapshotDate: ZonedDateTime?) {
-        sharedPref.edit().putLong(LAST_SNAPSHOT_DATE, lastSnapshotDate?.toEpochMilli() ?: -1).apply()
+        sharedPref.edit().putLong(LAST_SNAPSHOT_DATE, lastSnapshotDate?.toEpochMilli()
+                ?: -1).apply()
     }
+
 
     fun writeSnapshotPrice(snapshotPrice: Double?) {
         if (snapshotPrice == null) {

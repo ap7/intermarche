@@ -38,6 +38,9 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.subjects.PublishSubject
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicReference
 
@@ -68,8 +71,17 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
         get() = syncedSnapshot.get()
 
     override val cartId: String
-        get() = dao.cartId ?: generateAndStoreUUID()
+        get() = dao.cartId?: kotlin.run {
+            val anonymousCartId = getAnonymousCartId()
+                dao.cartId =anonymousCartId
+            return@run anonymousCartId
+        }
 
+     fun getAnonymousCartId() :String{
+        val currentDate = Calendar.getInstance().time
+        val simpleDateFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSZZZZZ", Locale.FRANCE)
+        return "Anonymous -${simpleDateFormat.format(currentDate)}"
+    }
 
     /* *********************************************
      * Internal
@@ -79,6 +91,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
         compositeDisposable += reloadDataCompletable().subscribe({}, {
             Timber.e(it)
         })
+
     }
 
     private fun reloadDataCompletable(isUserConnected: Boolean = isUserConnectedInit): Completable {
@@ -104,7 +117,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                                                                                      isSynced = true,
                                                                                                      price = if (isUserConnected) {
                                                                                                          it.amount
-                                                                                                                 ?: it.price* it.quantity
+                                                                                                                 ?: it.price * it.quantity
                                                                                                      } else {
                                                                                                          it.price * it.quantity
                                                                                                      },
@@ -413,7 +426,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                 }
     }
 
-    override fun setSnapshotAfterSync(validatedItems: List<CartEvent>, synchronizedItems: SynchronizedItems, isUserConnected: Boolean) {
+    override fun setSnapshotAfterSync(validatedItems: List<CartEvent>, synchronizedItems: SynchronizedItems, isUserConnected: Boolean, basketId: String?) {
         val (newEvents, lastSnapshotDate, isSubstitutable, snapshotPrice, detailsPanier: DetailsPaniers?) = when (synchronizedItems) {
             is Empty -> tuple(emptyList<DaoCartEvent>(),
                               null,
@@ -435,7 +448,8 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                  substitutionStatus = isSubstitutable,
                                  snapshotPrice = snapshotPrice,
                                  isUserConnected = isUserConnected,
-                                 detailsPaniers = detailsPanier)
+                                 detailsPaniers = detailsPanier,
+                                 basketId = basketId)
                 .andThen(reloadDataCompletable(isUserConnected))
                 .doOnComplete { onChange.onNext(Unit) }
                 .subscribeOn(ItmSchedulers.computation())
@@ -444,7 +458,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                 })
     }
 
-    override fun setSnapshotAfterSyncBlocking(validatedItems: List<CartEvent>, synchronizedItems: SynchronizedItems, isUserConnected: Boolean): Completable {
+    override fun setSnapshotAfterSyncBlocking(validatedItems: List<CartEvent>, synchronizedItems: SynchronizedItems, isUserConnected: Boolean, basketId: String?): Completable {
 
         val (newEvents, lastSnapshotDate, isSubstitutable, snapshotPrice, detailsPanier: DetailsPaniers?) = when (synchronizedItems) {
             is Empty -> tuple(emptyList<DaoCartEvent>(),
@@ -466,7 +480,8 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                  substitutionStatus = isSubstitutable,
                                  snapshotPrice = snapshotPrice,
                                  detailsPaniers = detailsPanier,
-                                 isUserConnected = isUserConnected
+                                 isUserConnected = isUserConnected,
+                                 basketId = basketId
                 )
                 .andThen(reloadDataCompletable(isUserConnected))
                 .doOnComplete { onChange.onNext(Unit) }
@@ -489,6 +504,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
      * Drop the basket (on disconnect). Clear the database.
      */
     override fun drop(cartType: CartType): Completable {
+        dao.cartId=getAnonymousCartId()
         return dao.clear()
                 .subscribeOn(ItmSchedulers.computation())
                 .doFinally {

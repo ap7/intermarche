@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.cart
 
+import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.domain.OnlinePreferences
@@ -52,7 +53,8 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                             deliveryMethodsRepository: DeliveryMethodsRepository,
                             private val productCategoryRepository: ProductCategoryRepository,
                             private val onlinePreferences: OnlinePreferences,
-                            private val androidResources: AndroidResources) : BaseShoppingCartViewModel(shoppingCart = shoppingCart, userStoresManager = userStoresManager, deliveryMethodsRepository = deliveryMethodsRepository, locale = locale, userSession = userSession) {
+                            private val androidResources: AndroidResources,
+                            tagContext: TagContext) : BaseShoppingCartViewModel(shoppingCart = shoppingCart, userStoresManager = userStoresManager, deliveryMethodsRepository = deliveryMethodsRepository, locale = locale, userSession = userSession, tagContext = tagContext) {
 
 
     var listener: Listener? = null
@@ -217,7 +219,7 @@ interface ShouldLogoutListener {
     fun onShouldLogout()
 }
 
-abstract class BaseShoppingCartViewModel(override val shoppingCart: ShoppingCart, val locale: Locale, val userStoresManager: UserStoresManager, val deliveryMethodsRepository: DeliveryMethodsRepository, userSession: UserSession) : QuantityPickerViewModel(shoppingCart, userSession) {
+abstract class BaseShoppingCartViewModel(override val shoppingCart: ShoppingCart, val locale: Locale, val userStoresManager: UserStoresManager, val deliveryMethodsRepository: DeliveryMethodsRepository, userSession: UserSession, tagContext: TagContext) : QuantityPickerViewModel(shoppingCart, userSession, tagContext) {
     fun observeDeliverySlots(): Single<DeliveryMethods> {
         return userStoresManager.getStoreOrError()
                 .flatMap { deliveryMethodsRepository.getDeliveryMethods(it.id) }

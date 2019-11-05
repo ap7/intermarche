@@ -11,13 +11,13 @@ import org.mockito.Mockito
 
 class TagManagerTest {
 
-    private lateinit var tagManager: TagManager
-    private lateinit var tagLooper: TagLooper
+    private lateinit var tagManager: com.intermarche.moninter.analytics.TagManager
+    private lateinit var tagLooper: com.intermarche.moninter.analytics.TagLooper
 
     @Before
     fun setUp() {
         tagLooper = mock()
-        tagManager = TagManager(tagLooper, mock(), mock(), mock(), mock(), mock(), isDynatraceEnabled = false, isApptentiveEnabled = false)
+        tagManager = com.intermarche.moninter.analytics.TagManager(tagLooper, mock(), mock(), mock(), mock(), mock(), isDynatraceEnabled = false, isApptentiveEnabled = false)
     }
 
     @Test

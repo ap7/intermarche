@@ -47,7 +47,7 @@ class ProductListViewModelTest {
         ItmSchedulers.initForTests()
         resources = AndroidResources(RuntimeEnvironment.application)
         givenCart(emptyList())
-        viewModel = ProductListViewModel(productsByCategoryUseCase, shoppingCart, locale, resources, mock(), mock())
+        viewModel = ProductListViewModel(productsByCategoryUseCase, shoppingCart, locale, resources, mock(), mock(),userSession = mock())
     }
 
     @Test

@@ -1,4 +1,4 @@
-package com.intermarche.moninter.data.analytics
+package com.intermarche.moninter.analytics
 
 enum class TagError {
     ERROR_TIME_SLOTS_REQUEST,

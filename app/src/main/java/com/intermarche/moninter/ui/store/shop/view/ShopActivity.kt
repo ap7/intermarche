@@ -192,6 +192,7 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
                                when {
                                    state.success -> state.asSuccess().data.let { shop ->
                                        title = shop.title
+                                       tagContext.updatePageShopName(shop.title)
                                        binding.isGlobalLoading = false
                                        if (shop.defaultCategoryProducts.isNullOrEmpty()) {
                                            shopImageView.go()
@@ -211,7 +212,6 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
                                    state.error -> {
                                        val error = state.asError()
                                        shopImageView.go()
-
                                        if (!isEcomAvailable) {
                                            binding.isEcommerceAvailable = false
                                        } else {

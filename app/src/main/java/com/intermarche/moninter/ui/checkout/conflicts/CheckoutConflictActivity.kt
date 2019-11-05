@@ -10,7 +10,6 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.id
-import com.intermarche.moninter.R.string
 import com.intermarche.moninter.databinding.CheckoutConflictActivityBinding
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
@@ -29,8 +28,6 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import kotlinx.android.synthetic.main.shopping_cart_activity.*
-import kotlinx.android.synthetic.main.shopping_cart_footer.*
-import kotlinx.android.synthetic.main.shopping_cart_footer.view.*
 import javax.inject.Inject
 
 class CheckoutConflictActivity : BaseActivity(R.layout.checkout_conflict_activity), OnDialogInteractionListener, shouldFinishActivityListener {
@@ -55,7 +52,7 @@ class CheckoutConflictActivity : BaseActivity(R.layout.checkout_conflict_activit
     /*   Quantity Picker   */
     /* ******************* */
 
-    private fun showQuantityPicker(item: Item) = QuantityPickerDialog.show(this, item.product, item.quantityIncrementCount,offerId = null)
+    private fun showQuantityPicker(item: Item) = QuantityPickerDialog.show(this, item.product, item.quantityIncrementCount, offerId = null)
 
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
         if (newQuantity == 0) {
@@ -85,7 +82,8 @@ class CheckoutConflictActivity : BaseActivity(R.layout.checkout_conflict_activit
                 vmFactory.supply(filledSynchronizedItems = filledSynchronizedItems,
                                  footerCartView = FooterCartView(findViewById(id.shopping_cart_footer),
                                                                  actionNameResource = R.string.checkout_conflict_validation,
-                                                                 actionCart = ::onNextButtonClick))
+                                                                 actionCart = ::onNextButtonClick),
+                                 tagContext = tagContext)
             }
             bindings.model = viewModel
             viewModel.shouldFinishActivityListener = this

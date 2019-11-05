@@ -25,7 +25,7 @@ class ProductListAdapter(private val context: Context,
 
     override fun onBindViewHolder(holder: ProductCellViewHolder, position: Int) {
         holder.view.apply {
-            bind(getItem(position), holder.isExpanded,isProductReplace)
+            bind(getItem(position), holder.isExpanded, isProductReplace)
             setOnProductClickListener(object : ProductCellLayout.ProductClickListener {
                 override fun onQuickViewClose(model: ProductCellLayout.Model) {
                     viewsExpanded.remove(model.product.idProduit)
@@ -48,7 +48,7 @@ class ProductListAdapter(private val context: Context,
                 }
 
                 override fun onShowDetails(product: Product) {
-                    itemClickListener.onShowDetails(product, holder.view)
+                    itemClickListener.onShowDetails(product, holder.view, position)
                 }
             })
         }
@@ -91,7 +91,7 @@ class ProductListAdapter(private val context: Context,
         fun onShoppingCartQuantityClick(model: ProductCellLayout.Model)
         fun onQuickViewOpen(position: Int, product: Product)
         fun onQuickViewClose(position: Int)
-        fun onShowDetails(product: Product, view: ProductCellLayout)
+        fun onShowDetails(product: Product, view: ProductCellLayout, position: Int)
     }
 
 

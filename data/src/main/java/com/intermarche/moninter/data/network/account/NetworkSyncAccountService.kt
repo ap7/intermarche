@@ -25,7 +25,9 @@ class NetworkSyncAccountService(private val accountService: AccountService,
     @VisibleForTesting
     fun reloadUponTokenChanges(): Observable<Unit> =
             authStateManager.observeState()
-                    .flatMapMaybe { it.accessToken?.let { Maybe.just(it.toToken()) } ?: Maybe.empty() }
+                    .flatMapMaybe {
+                        it.accessToken?.let { Maybe.just(it.toToken()) } ?: Maybe.empty()
+                    }
                     .distinctUntilChanged()
                     .flatMap { (accountId, storeId) ->
                         if (onlinePreferences.containsAuthProfile() && (accountId != onlinePreferences.getAuthProfile()?.accountId || storeId != onlinePreferences.getAccount()?.storeId)) {

@@ -148,6 +148,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
             }
 
             override fun onCategoryClicked(productCategory: ProductCategory) {
+                tagContext.updatePageCategory(productCategory)
                 goTo(ProductShelvesActivity.createIntent(this@HomeActivity, productCategory))
             }
 
@@ -417,10 +418,15 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                 .subscribe(
                         { nextTimeSlot ->
                             if (nextTimeSlot.isNotEmpty()) {
+                                tagContext.updateNextSlot(nextTimeSlot = nextTimeSlot.first())
                                 homeStoreLayout.updateNextTimeSlot(nextTimeSlot.first())
-                            } else homeStoreLayout.displayTimeSlotErrorValues()
+                            } else {
+                                homeStoreLayout.displayTimeSlotErrorValues()
+                                tagContext.updateNextSlot(null)
+                            }
                         },
                         {
+                            tagContext.updateNextSlot(null)
                             Timber.e(it)
                             homeStoreLayout.displayTimeSlotErrorValues()
                         }

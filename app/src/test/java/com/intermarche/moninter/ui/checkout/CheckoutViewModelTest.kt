@@ -932,7 +932,8 @@ class CheckoutViewModelTest {
                                  deliveryMethodsRepository = mock(),
                                  usualProductsRepository = mock(),
                                  userSession = mock(),
-                                 onlinePreferences = mock())
+                                 onlinePreferences = mock(),
+                                 tagContext = mock())
     }
 
     private val amountImmediateReduction = ImmediateReduction(AMOUNT, 2.5, 2.5, 3, ZonedDateTime.now())

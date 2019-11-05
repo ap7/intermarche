@@ -4,7 +4,7 @@ import android.app.Activity
 import android.os.Bundle
 import android.view.View
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagError
+import com.intermarche.moninter.analytics.TagError
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -59,7 +59,7 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
     @Inject
     lateinit var signOutViewModelFactory: SignOutViewModelFactory
     lateinit var signOutViewModel: SignOutViewModel
-    private val viewManager by unsafeLazy { ProductFamiliesViewManager(rootView, supportFragmentManager, tagManager, shelf, universe) }
+    private val viewManager by unsafeLazy { ProductFamiliesViewManager(rootView, supportFragmentManager, tagManager, shelf, universe, tagContext) }
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
     private val searchView by lazy {
         findViewById<View>(R.id.toolbar_search).apply {

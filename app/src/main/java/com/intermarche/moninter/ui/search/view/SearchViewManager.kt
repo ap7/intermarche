@@ -10,6 +10,7 @@ import android.widget.TextView
 import androidx.appcompat.widget.SearchView
 import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.map
@@ -33,7 +34,8 @@ import io.reactivex.subjects.BehaviorSubject
 class SearchViewManager(rootView: View,
                         callbacks: ProductListViewManager.Callbacks,
                         initalQuery: String = "",
-                        firstSubmit: Boolean = true) {
+                        firstSubmit: Boolean = true,
+                        tagContext: TagContext) {
 
     private val searchView by rootView.bindView<SearchView>(R.id.search_toolbar_searchview)
     private val shoppingCartView by rootView.bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
@@ -53,7 +55,8 @@ class SearchViewManager(rootView: View,
                                emptyView,
                                headerView,
                                progressBar,
-                               callbacks)
+                               callbacks,
+                               tagContext = tagContext)
     }
 
     private lateinit var sortOrderDrawerManager: SortOrderDrawerManager

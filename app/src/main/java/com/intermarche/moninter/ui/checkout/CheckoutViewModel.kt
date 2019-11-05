@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.checkout
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
+import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.fullAddress
 import com.intermarche.moninter.core.toImageRes
@@ -78,7 +79,8 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                         country: Account.Country,
                         private val usualProductsRepository: ProductSearchRepository,
                         deliveryMethodsRepository: DeliveryMethodsRepository,
-                        val onlinePreferences: OnlinePreferences) : BaseShoppingCartViewModel(shoppingCart, deliveryMethodsRepository = deliveryMethodsRepository, locale = Locale.FRANCE, userStoresManager = storesManager, userSession = userSession) {
+                        val onlinePreferences: OnlinePreferences,
+                        tagContext: TagContext) : BaseShoppingCartViewModel(shoppingCart, deliveryMethodsRepository = deliveryMethodsRepository, locale = Locale.FRANCE, userStoresManager = storesManager, userSession = userSession, tagContext = tagContext) {
 
     val form = CheckoutFormModel(orderPhoneNumber = userProfile.getAccount()!!.cellPhone,
                                  country = country)

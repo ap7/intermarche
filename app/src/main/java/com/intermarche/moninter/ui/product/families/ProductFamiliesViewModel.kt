@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.product.families
 
+import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.category.ProductCategory
@@ -14,7 +15,8 @@ import io.reactivex.Observable
 class ProductFamiliesViewModel(private val repository: ProductCategoryRepository,
                                override val shoppingCart: ShoppingCart,
                                private val storesManager: UserStoresManager,
-                               userSession: UserSession) : QuantityPickerViewModel(shoppingCart, userSession) {
+                               userSession: UserSession,
+                               tagContext: TagContext) : QuantityPickerViewModel(shoppingCart, userSession, tagContext) {
 
     fun observeFamilies(parent: ProductCategory): Observable<List<UiCategory>> = repository.observeCategories(parent)
             .map { categories -> categories.map { UiCategory(it) } }
@@ -23,6 +25,6 @@ class ProductFamiliesViewModel(private val repository: ProductCategoryRepository
 
     fun observeSearchAvailability() = observeSearchAvailability(storesManager)
 
-    fun getShoppingCartItem(ean13: String, offerId: String?): ShoppingCart.Item? =if(offerId==null) shoppingCart[ean13] else shoppingCart[ean13,offerId]
+    fun getShoppingCartItem(ean13: String, offerId: String?): ShoppingCart.Item? = if (offerId == null) shoppingCart[ean13] else shoppingCart[ean13, offerId]
 
 }

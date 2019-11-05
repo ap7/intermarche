@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.store.shop
 
 import androidx.databinding.ObservableBoolean
+import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
@@ -25,7 +26,8 @@ import timber.log.Timber
 class ShopViewModel(private val getShopUseCase: GetShopUseCase,
                     override val shoppingCart: ShoppingCart,
                     userSession: UserSession,
-                    private val storesManager: UserStoresManager) : QuantityPickerViewModel(shoppingCart, userSession) {
+                    private val storesManager: UserStoresManager,
+                    tagContext: TagContext) : QuantityPickerViewModel(shoppingCart, userSession, tagContext) {
 
     private val retry = PublishRelay.create<Unit>()
     val isSearchAvailable = ObservableBoolean(false)

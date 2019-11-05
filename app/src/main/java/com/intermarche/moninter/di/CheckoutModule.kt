@@ -1,6 +1,7 @@
 package com.intermarche.moninter.di
 
 import android.content.Context
+import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.data.order.PlaceOrderService
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
@@ -43,7 +44,8 @@ class CheckoutModule {
                                  usualProductsRepository: ProductSearchRepository,
                                  deliveryMethodsRepository: DeliveryMethodsRepository,
                                  userSession: UserSession,
-                                 onlinePreferences:OnlinePreferences): CheckoutViewModel {
+                                 onlinePreferences: OnlinePreferences,
+                                 tagContext: TagContext): CheckoutViewModel {
 
         return CheckoutViewModel(checkoutMethods = deliveryMethods,
                                  couponRepository = couponRepository,
@@ -60,7 +62,8 @@ class CheckoutModule {
                                  usualProductsRepository = usualProductsRepository,
                                  deliveryMethodsRepository = deliveryMethodsRepository,
                                  userSession = userSession,
-                                 onlinePreferences = onlinePreferences)
+                                 onlinePreferences = onlinePreferences,
+                                 tagContext = tagContext)
     }
 
     @Provides

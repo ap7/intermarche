@@ -91,8 +91,7 @@ class ProductDetailsActivity : BaseActivity(
         }
     }
 
-    @Inject
-    lateinit var productDetailsViewModelFactory: ProductDetailsViewModelFactory
+    @Inject lateinit var productDetailsViewModelFactory: ProductDetailsViewModelFactory
     @Inject lateinit var signOutViewModelFactory: SignOutViewModelFactory
     lateinit var signOutViewModel: SignOutViewModel
     private val bindingsLegacy by bind<ProductDetailsActivityBinding>(R.id.product_details_activity_legacy)
@@ -111,10 +110,10 @@ class ProductDetailsActivity : BaseActivity(
 
         }
         product = intent.getParcelableExtra(EXTRA_PRODUCT)
-
+        tagContext.updatePageBrand(product.brand)
         val openedFrom: OpenedFrom? = intent.getSerializableExtra(OPENED_FROM) as OpenedFrom?
 
-        viewModel = getViewModel { productDetailsViewModelFactory.supply(product, productDetails, tagManager) }
+        viewModel = getViewModel { productDetailsViewModelFactory.supply(product, productDetails, tagManager, tagContext) }
         signOutViewModel = getViewModel { signOutViewModelFactory.supply() }
         signOutViewModel.setShouldLoggoutBehaviorSubscriber() { ->
             showLogoutTab()

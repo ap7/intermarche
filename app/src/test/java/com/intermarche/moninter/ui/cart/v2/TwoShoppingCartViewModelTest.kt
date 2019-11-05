@@ -29,7 +29,7 @@ class TwoShoppingCartViewModelTest {
     @Before
     fun before() {
         MockitoAnnotations.initMocks(this)
-        viewModel = TwoShoppingCartViewModel(mock(), userSession, mock(), mock(), mock(), mock())
+        viewModel = TwoShoppingCartViewModel(mock(), userSession, mock(), mock(), mock(), mock(), mock())
     }
 
     @Test

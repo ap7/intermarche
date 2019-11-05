@@ -10,6 +10,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.transition.TransitionManager
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.RECAP
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.fullAddress
 import com.intermarche.moninter.core.fullStoreName
@@ -196,6 +197,11 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity, f
                     ?: PriceFormatter.format(Locale.FRANCE, Currency.getInstance("EUR"), 0.0)
         } ?: benefit_container.go()
 
+    }
+
+    override fun onResume() {
+        tagContext.updateCheckoutStep(RECAP)
+        super.onResume()
     }
 
     private fun gotToHomeActivity() {

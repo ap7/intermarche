@@ -15,9 +15,10 @@ import androidx.lifecycle.OnLifecycleEvent
 import androidx.recyclerview.widget.DividerItemDecoration
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.analytics.data.favourites.UsualProductsStats
 import com.intermarche.moninter.core.quantityLabel
 import com.intermarche.moninter.core.toVolumeLabel
-import com.intermarche.moninter.data.analytics.data.favourites.UsualProductsStats
 import com.intermarche.moninter.domain.NeedReLoggingException
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
@@ -87,7 +88,8 @@ class FavouriteProductsViewModel(
         private val usualProductsRepository: ProductSearchRepository,
         private val productCategoryRepository: ProductCategoryRepository,
         private val locale: Locale = Locale.getDefault(),
-        private val favouriteListsRepository: FavouriteListsRepository) : QuantityPickerViewModel(shoppingCart = shoppingCart, userSession = userSession), LifecycleObserver {
+        private val favouriteListsRepository: FavouriteListsRepository,
+        tagContext: TagContext) : QuantityPickerViewModel(shoppingCart = shoppingCart, userSession = userSession, tagContext = tagContext), LifecycleObserver {
 
     //================================================
     // Listener
@@ -569,7 +571,8 @@ class FavouriteProductsViewModelFactory(private val resources: AndroidResources,
                                         private val productLocalPreferences: ProductLocalPreferences,
                                         private val productCategoryRepository: ProductCategoryRepository,
                                         private val usualProductsRepository: ProductSearchRepository,
-                                        private val favouriteListsRepository: FavouriteListsRepository) {
+                                        private val favouriteListsRepository: FavouriteListsRepository,
+                                        private val tagContext: TagContext) {
     fun supply() = FavouriteProductsViewModel(context = context,
                                               resources = resources,
                                               userProfile = userProfile,
@@ -579,7 +582,8 @@ class FavouriteProductsViewModelFactory(private val resources: AndroidResources,
                                               usualProductsRepository = usualProductsRepository,
                                               productLocalPreferences = productLocalPreferences,
                                               storesManager = storesManager,
-                                              favouriteListsRepository = favouriteListsRepository
+                                              favouriteListsRepository = favouriteListsRepository,
+                                              tagContext = tagContext
     )
 }
 

@@ -11,6 +11,7 @@ import android.widget.TextView
 import androidx.transition.TransitionManager
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.RECAP
+import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.fullAddress
 import com.intermarche.moninter.core.fullStoreName
 import com.intermarche.moninter.databinding.OrderRecapActivityBinding
@@ -165,7 +166,7 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity, f
                                    val total = listOfItems.sumByDouble { item ->
                                        item.price
                                    }
-                                   remaining_cart_total.text = this.getString(R.string.order_recap_remaining_cart_details, numberOfProducts.toString(), total.toString()).toHtmlSpanned()
+                                   remaining_cart_total.text = this.getString(R.string.order_recap_remaining_cart_details, numberOfProducts.toString(), PriceFormatter.format(Locale.getDefault(), currency = currency, price = total)).toHtmlSpanned()
                                } else {
                                    remainingOrderSection.apply {
                                        go()

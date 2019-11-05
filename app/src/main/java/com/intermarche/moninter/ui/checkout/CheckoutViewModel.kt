@@ -312,7 +312,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
         var useCoupons: Boolean = false
     }
 
-    private fun CheckoutFormModel.toOrderPlacement(driveStoreId: String, idJackPotAccepted: Int?) = OrderPlacement(
+    private fun CheckoutFormModel.toOrderPlacement(driveStoreId: String, idJackPotAccepted: List<Int>?) = OrderPlacement(
             storeId = driveStoreId,
             slotId = pickedSlot!!.timeSlot.id,
             smsInfos = OrderPlacement.SmsInfos(orderPhoneOptin?.let { it }
@@ -322,7 +322,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
             usingLoyalty = cashbackAmount,
             discountCode = currentBenefitCode?.code,
             paymentCard = paymentCard,
-            idJackpotAccepted = if (idJackPotAccepted == null) null else listOf(idJackPotAccepted),
+            idJackpotAccepted = idJackPotAccepted,
             useCoupons = useCoupons)
 
     //TODO: Test

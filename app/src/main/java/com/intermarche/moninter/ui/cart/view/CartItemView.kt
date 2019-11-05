@@ -9,6 +9,7 @@ import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.ui.cart.UiCartItem
 import com.intermarche.moninter.ui.shared.views.ImageOption
 import com.intermarche.moninter.ui.shared.views.benefit.BenefitView
@@ -54,7 +55,9 @@ class CartItemView(override val view: View, private val callbacks: Callbacks, va
 
         item.apply {
             view.setOnClickListener {
-                callbacks.onProductClick(item = this.cartItem)
+                if (this.cartItem.product.isAvailable) {
+                    callbacks.onProductClick(item = this.cartItem)
+                }
             }
             if (typeCart == ITM) {
                 moreMenuCartPictoIcon.show()

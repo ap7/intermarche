@@ -5,6 +5,7 @@ import android.text.Spanned
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
+import androidx.lifecycle.Lifecycle.Event.ON_DESTROY
 import androidx.lifecycle.Lifecycle.Event.ON_PAUSE
 import androidx.lifecycle.Lifecycle.Event.ON_RESUME
 import androidx.lifecycle.LifecycleObserver
@@ -469,7 +470,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         }
     }
 
-    @OnLifecycleEvent(ON_PAUSE)
+    @OnLifecycleEvent(ON_DESTROY)
     fun onStop() = compositeDisposable.clear()
 
 

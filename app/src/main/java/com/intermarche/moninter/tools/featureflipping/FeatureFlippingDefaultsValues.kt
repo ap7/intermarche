@@ -7,9 +7,9 @@ object FeatureFlippingDefaultsValues {
     const val SEARCH_WITH_SCAN_DEFAULT_VALUE = true
     const val PRODUCT_DETAILS_V3_DEFAULT_VALUE = true
     const val DOUBLE_PANIER_DEFAULT_VALUE = true
-    const val CUSTOMISATION_HOME_DEFAULT_VALUE = false
+    const val CUSTOMISATION_HOME_DEFAULT_VALUE = true
     const val FID_ORDER_DATE = false
-    const val USUAL_PRODUCT_UPDATE = false
+    const val USUAL_PRODUCT_UPDATE = true
     const val JACKPOT_DEFAULT_VALUE = true
     const val FAVOURITE_PRODUCTS_LIST_DEFAULT_VALUE = true
 }

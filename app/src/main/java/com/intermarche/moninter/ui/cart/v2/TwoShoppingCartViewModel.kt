@@ -207,10 +207,10 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
         var countMkp: Int = 0
         var countItm: Int = 0
         if (!userSession.isSignedIn()) {
-            countMkp = shoppingCart.getItems(MKP).count()
+            countMkp = shoppingCart.countUniqueMkp
             countItm = uiTwoShopping.numberProductIntermarche
         } else {
-            countMkp = detailsPaniers?.markertPlaceCart?.nombreArticles ?: 0
+            countMkp = detailsPaniers?.markertPlaceCart?.nombreArticles ?: shoppingCart.countUniqueMkp
             countItm = uiTwoShopping.numberProductIntermarche
         }
         return if (!uiTwoShopping.isEcommerce) NOT_ECOMERCE else {

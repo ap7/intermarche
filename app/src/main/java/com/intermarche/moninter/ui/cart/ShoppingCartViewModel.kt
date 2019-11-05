@@ -35,6 +35,7 @@ import com.intermarche.moninter.ui.shared.dialog.QuantityPickerViewModel
 import com.intermarche.moninter.utils.FiveUple
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.utils.isNullOrEmpty
 import com.intermarche.moninter.utils.now
 import com.intermarche.moninter.utils.toJavaArrayList
 import io.reactivex.Completable
@@ -75,24 +76,25 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
         uiCartBenefits = getBenefitsFromStatus(preOrderStatus)
         val animationsList: MutableList<ShopAnimation> = mutableListOf()
         val preOrderStatusAnimations = preOrderStatus.value?.animations
-        val jackpotAnimation = preOrderStatus.value?.animations?.firstOrNull {
+        val jackpotAnimations = preOrderStatus.value?.animations?.filter {
             it.isJackpotGame
         }
-        if (jackpotAnimation != null) {
-            val consentChecked = onlinePreferences.isAnimationConsentAccepted(animationId = jackpotAnimation.id)
-            jackpotAnimation.consentChecked = consentChecked
-            animationsList.add(jackpotAnimation)
-            preOrderStatusAnimations?.filter {
-                it.id != jackpotAnimation.id
-            }?.map {
+        val regularAnimations = preOrderStatus.value?.animations?.filter { !it.isJackpotGame }
+        if (!jackpotAnimations.isNullOrEmpty()) {
+            jackpotAnimations?.forEach { shopAnimation ->
+                val consentChecked = onlinePreferences.isAnimationConsentAccepted(animationId = shopAnimation.id)
+                shopAnimation.consentChecked = consentChecked
+                animationsList.add(shopAnimation)
+            }
+            regularAnimations?.map {
                 animationsList.add(it)
             }
-
         } else {
             preOrderStatusAnimations?.map {
                 animationsList.add(it)
             }
         }
+
         val animations = animationsList.let { list ->
             ShoppingCartAnimationsViewModel(list, object : ShoppingCartAnimationsListener {
                 override fun onJackpotChecked(checked: Boolean, animationId: Int) {
@@ -181,6 +183,7 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
         if (carType == ITM) {
             shoppingCart.clearItm()
         } else {
+            shoppingCart.reinitDetailsPaniers()
             deleteListItems(items = shoppingCart.getItems(MKP).toList())
         }
     }

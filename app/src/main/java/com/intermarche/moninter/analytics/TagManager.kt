@@ -795,19 +795,17 @@ class TagManager(private val tagLooper: TagLooper,
             it.technicalName == name
         }
         screenTAG?.let { tag ->
-
             val newParams: ArrayList<FieldJson> = ArrayList()
-
             tag.value.params.forEach {
-                val isVariable = (it.value as String).startsWith("%")
-                if (isVariable) {
+                val value = it.value
+                if (value is String && value.startsWith("%")) {
                     newParams.add(FieldJson(key = it.key, value = tagContext.screensVariables[it.key]
                             ?: "undefined", values = null))
                 } else {
-                    newParams.add(FieldJson(key = it.key, value = it.value,values = null))
-
+                    newParams.add(FieldJson(key = it.key, value = it.value, values = null))
                 }
             }
+
             return ScreenTAG(name = tag.name, technicalName = tag.technicalName, value = ValueJson(name = tag.value.name, params = newParams))
 
         } ?: kotlin.run {

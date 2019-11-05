@@ -10,7 +10,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.transition.TransitionManager
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.trackers.google.CHEKOUT_STEP.RECAP
+import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.RECAP
 import com.intermarche.moninter.core.fullAddress
 import com.intermarche.moninter.core.fullStoreName
 import com.intermarche.moninter.databinding.OrderRecapActivityBinding

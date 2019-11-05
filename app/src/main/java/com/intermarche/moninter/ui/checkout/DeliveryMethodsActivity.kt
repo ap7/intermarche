@@ -8,7 +8,7 @@ import androidx.fragment.app.DialogFragment
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_DRIVE_STEP
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_LIVRAISON_STEP
-import com.intermarche.moninter.analytics.trackers.google.CHEKOUT_STEP.TUNNEL_STEP_1
+import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.TUNNEL_STEP_1
 import com.intermarche.moninter.data.cart.EmptyShoppingCartException
 import com.intermarche.moninter.data.network.UnauthorizedException
 import com.intermarche.moninter.domain.cart.ShoppingCart

@@ -1,6 +1,6 @@
 package com.intermarche.moninter.analytics
 
-import com.intermarche.moninter.analytics.trackers.google.CHEKOUT_STEP
+import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP
 import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserSession
@@ -75,7 +75,7 @@ class TagContext(private val storesManager: UserStoresManager,
     }
 
     fun updateShopProprieties(shop: HomeShop, postion: Int, fromHome: Boolean) {
-        screensVariables[AUTOPROMO_NAME_KEY] = shop.title.toSlugify()
+        screensVariables[AUTOPROMO_NAME_KEY] = shop.title
         screensVariables[AUTOPROMO_NAME_KEY] = if (fromHome) {
             "homepage::slider"
         } else {
@@ -84,7 +84,7 @@ class TagContext(private val storesManager: UserStoresManager,
         screensVariables[AUTOPROMO_POSITION_KEY] = postion
     }
 
-    fun updateCheckoutStep(step: CHEKOUT_STEP) {
+    fun updateCheckoutStep(step: CHECKOUT_STEP) {
         screensVariables[CHECKOUT_STEP_KEY] = step.step
     }
 
@@ -103,7 +103,7 @@ class TagContext(private val storesManager: UserStoresManager,
     }
 
     fun updatePageSubSubCategory(subSubCategory: String) {
-        screensVariables[PAGE_SUB_CATEGORY_KEY] = subSubCategory.toSlugify()
+        screensVariables[PAGE_SUB_SUB_CATEGORY_KEY] = subSubCategory.toSlugify()
     }
 
     fun updatePageName(pageName: String) {

@@ -14,7 +14,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagError.ERROR_CHECKOUT_MIN_CART
 import com.intermarche.moninter.analytics.TagError.ERROR_TIME_SLOTS_REQUEST
 import com.intermarche.moninter.analytics.TagError.ERROR_UNKOWN
-import com.intermarche.moninter.analytics.trackers.google.CHEKOUT_STEP.CART
+import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.CART
 import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.data.network.CheckoutConflictFoundException
 import com.intermarche.moninter.domain.account.isMinimal

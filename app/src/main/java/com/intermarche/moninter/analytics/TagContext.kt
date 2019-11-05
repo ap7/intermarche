@@ -76,7 +76,7 @@ class TagContext(private val storesManager: UserStoresManager,
 
     fun updateShopProprieties(shop: HomeShop, postion: Int, fromHome: Boolean) {
         screensVariables[AUTOPROMO_NAME_KEY] = shop.title
-        screensVariables[AUTOPROMO_NAME_KEY] = if (fromHome) {
+        screensVariables[AUTOPROMO_TYPE_KEY] = if (fromHome) {
             "homepage::slider"
         } else {
             "rayon::tuile"

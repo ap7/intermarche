@@ -1,7 +1,6 @@
 package com.intermarche.moninter.data.cart
 
 import android.content.Context
-import android.provider.Settings.Global
 import androidx.room.ColumnInfo
 import androidx.room.Dao
 import androidx.room.Entity
@@ -111,14 +110,14 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
                         snapshotPrice: Double?,
                         detailsPaniers: DetailsPaniers?,
                         isUserConnected: Boolean,
-                        basketId: String?) = Completable.create { emitter ->
+                        cartId: String?) = Completable.create { emitter ->
 
         wrappedDao.replaceSnapshot(validatedEventIds, newEvents, isUserConnected)
         writeDetailsPaniers(detailsPaniers)
         writeLastSnapshotDate(lastSnapshotDate)
         writeSubstitutable(substitutionStatus)
         writeSnapshotPrice(snapshotPrice)
-        if (basketId != null) cartId=basketId
+        if (cartId != null) this.cartId = cartId
         emitter.onComplete()
     }
 

@@ -426,7 +426,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                 }
     }
 
-    override fun setSnapshotAfterSync(validatedItems: List<CartEvent>, synchronizedItems: SynchronizedItems, isUserConnected: Boolean, basketId: String?) {
+    override fun setSnapshotAfterSync(validatedItems: List<CartEvent>, synchronizedItems: SynchronizedItems, isUserConnected: Boolean, cartId: String?) {
         val (newEvents, lastSnapshotDate, isSubstitutable, snapshotPrice, detailsPanier: DetailsPaniers?) = when (synchronizedItems) {
             is Empty -> tuple(emptyList<DaoCartEvent>(),
                               null,
@@ -449,7 +449,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                  snapshotPrice = snapshotPrice,
                                  isUserConnected = isUserConnected,
                                  detailsPaniers = detailsPanier,
-                                 basketId = basketId)
+                                 cartId = cartId)
                 .andThen(reloadDataCompletable(isUserConnected))
                 .doOnComplete { onChange.onNext(Unit) }
                 .subscribeOn(ItmSchedulers.computation())
@@ -458,7 +458,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                 })
     }
 
-    override fun setSnapshotAfterSyncBlocking(validatedItems: List<CartEvent>, synchronizedItems: SynchronizedItems, isUserConnected: Boolean, basketId: String?): Completable {
+    override fun setSnapshotAfterSyncBlocking(validatedItems: List<CartEvent>, synchronizedItems: SynchronizedItems, isUserConnected: Boolean, cartId: String?): Completable {
 
         val (newEvents, lastSnapshotDate, isSubstitutable, snapshotPrice, detailsPanier: DetailsPaniers?) = when (synchronizedItems) {
             is Empty -> tuple(emptyList<DaoCartEvent>(),
@@ -481,7 +481,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                  snapshotPrice = snapshotPrice,
                                  detailsPaniers = detailsPanier,
                                  isUserConnected = isUserConnected,
-                                 basketId = basketId
+                                 cartId = cartId
                 )
                 .andThen(reloadDataCompletable(isUserConnected))
                 .doOnComplete { onChange.onNext(Unit) }

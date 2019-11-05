@@ -231,7 +231,7 @@ class LocalShoppingCartRepositoryTest {
         val synchronizedItems = FilledSynchronizedItems(lastSynchronizedDateTime, items.toJavaArrayList(), null, null, true, 127.5, emptyList(), emptyList(), mock())
 
         // When
-        repository.setSnapshotAfterSync(validatedItems, synchronizedItems, isUserConnected, basketId = "CART_ID")
+        repository.setSnapshotAfterSync(validatedItems, synchronizedItems, isUserConnected, cartId = "CART_ID")
 
         // FIXME also verify that contents of repository are up to date, and change is notified
 

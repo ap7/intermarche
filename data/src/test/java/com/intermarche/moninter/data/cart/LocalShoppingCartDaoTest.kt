@@ -51,7 +51,7 @@ class LocalShoppingCartDaoTest {
                             snapshotPrice = 27.3,
                             detailsPaniers = null,
                             isUserConnected = isUserConnected,
-                            basketId = "CART_ID").test()
+                            cartId = "CART_ID").test()
 
         //Then
         verify(wrappedDao, once()).replaceSnapshot(eq(validateIds), eq(newEvents), eq(isUserConnected))

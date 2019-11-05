@@ -129,7 +129,7 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
                                         validatedItems = events,
                                         synchronizedItems = it.toSynchronizedItems(),
                                         isUserConnected = isUserConnected,
-                                        basketId = it.basketId
+                                        cartId = it.cartId
                                         )
                             }
                 }
@@ -156,7 +156,7 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
                                         validatedItems = events,
                                         synchronizedItems = it.toSynchronizedItems(),
                                         isUserConnected = isUserConnected,
-                                        basketId = it.basketId)
+                                        cartId = it.cartId)
                                 it
                             }
                 }
@@ -177,7 +177,7 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
                                         validatedItems = events,
                                         synchronizedItems = it.toSynchronizedItems(),
                                         isUserConnected = isUserConnected,
-                                        basketId = it.basketId)
+                                        cartId = it.cartId)
                                 it
                             }
                 }

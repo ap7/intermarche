@@ -1,5 +1,7 @@
 package com.intermarche.moninter.tools.environmentswitch
 
+import com.intermarche.moninter.data.network.datalayer.DataLayerApi
+
 class UrlEnvConfig private constructor(
         val signInApiBaseUrl: String,
         val accountApiBaseUrl: String,
@@ -23,8 +25,9 @@ class UrlEnvConfig private constructor(
         val catalinaKey: String,
         val mkpStep1Cart: String,
         val mkpOrders: String,
-        val favouriteListsUrl: String
-) {
+        val favouriteListsUrl: String,
+        val dataLayerUrl: String
+ ) {
 
 
     companion object {
@@ -119,6 +122,7 @@ class UrlEnvConfig private constructor(
                                                                        catalinaKey = catalinaKey,
                                                                        mkpStep1Cart = mkpStep1Cart,
                                                                        mkpOrders = mkpOrders,
-                                                                       favouriteListsUrl = baseUrl + favouriteListsUrl)
+                                                                       favouriteListsUrl = baseUrl + favouriteListsUrl,
+                                                                       dataLayerUrl = baseUrl)
     }
 }

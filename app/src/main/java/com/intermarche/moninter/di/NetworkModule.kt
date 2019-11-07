@@ -20,6 +20,7 @@ import com.intermarche.moninter.data.network.account.signin.SignInApi
 import com.intermarche.moninter.data.network.account.util.GeolocationApi
 import com.intermarche.moninter.data.network.cart.ShoppingCartApi
 import com.intermarche.moninter.data.network.checkout.CheckoutApi
+import com.intermarche.moninter.data.network.datalayer.DataLayerApi
 import com.intermarche.moninter.data.network.discount.DiscountCodeApi
 import com.intermarche.moninter.data.network.favourite.FavouriteListsApi
 import com.intermarche.moninter.data.network.loyalty.LoyaltyApi
@@ -306,5 +307,12 @@ class NetworkModule {
     fun provideSavApi(okHttpClient: OkHttpClient, urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory): SavApi {
         return buildRetrofit(okHttpClient, urlEnvConfig.accountApiBaseUrl, gsonConverterFactory)
                 .create(SavApi::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideDataLayerApi(okHttpClient: OkHttpClient, urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory): DataLayerApi {
+        return buildRetrofit(okHttpClient, urlEnvConfig.dataLayerUrl, gsonConverterFactory)
+                .create(DataLayerApi::class.java)
     }
 }

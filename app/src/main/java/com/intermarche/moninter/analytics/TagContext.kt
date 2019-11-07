@@ -1,9 +1,12 @@
 package com.intermarche.moninter.analytics
 
+import android.annotation.SuppressLint
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP
 import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.datalayer.DataLayer
+import com.intermarche.moninter.domain.datalayer.DataLayerRepository
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
@@ -14,8 +17,10 @@ import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.user.StorePresent
+import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import io.reactivex.Single
 import org.threeten.bp.format.DateTimeFormatter
 import timber.log.Timber
 import java.util.Locale
@@ -23,17 +28,21 @@ import java.util.Locale
 class TagContext(private val storesManager: UserStoresManager,
                  private val onlinePreferences: OnlinePreferences,
                  private val productCategoryRepository: ProductCategoryRepository,
-                 private val userSession: UserSession) {
+                 private val userSession: UserSession,
+                 private val dataLayerRepository: DataLayerRepository) {
 
     init {
-        observePdv()
+        observeChangePdv()
         observeCategories()
     }
+
+    var updateUserPropertiesListener: UpdateUserPropertiesListener? = null
 
     //================================================
     // Exposed data
     //================================================
     val screensVariables: MutableMap<String, Any?> = mutableMapOf()
+    val userProperties: MutableMap<String, Any?> = mutableMapOf()
 
     val isConnected: Int
         get() = if (userSession.isSignedIn()) 1 else 0
@@ -45,8 +54,6 @@ class TagContext(private val storesManager: UserStoresManager,
         private set
     val hasLoyalty: Boolean
         get() = onlinePreferences.getAccount()?.loyaltyCard != null
-    var pdvName: String? = null
-        private set
 
     val clientID: String?
         get() = onlinePreferences.getAuthProfile()?.accountId
@@ -110,10 +117,6 @@ class TagContext(private val storesManager: UserStoresManager,
         screensVariables[PAGE_NAME_KEY] = pageName
     }
 
-    fun updatePageType(pageType: PAGE_TYPE) {
-        screensVariables[PAGE_TYPE_KEY] = pageType.name.replace("_", " ").toUpperCase(Locale.FRANCE)
-    }
-
     fun updatePageBrand(brand: String?) {
         screensVariables[PRODUCT_BRAND_KEY] = brand?.toSlugify() ?: ""
     }
@@ -139,30 +142,67 @@ class TagContext(private val storesManager: UserStoresManager,
     // Private method
     //================================================
 
-    private fun observePdv() {
+    private fun observeChangePdv() {
+        Timber.e("observeChangePdv")
         storesManager.observeStoreStatus()
+                .flatMapSingle { status ->
+                    getDataLayerByStoreStatus(status)
+                }
                 .subscribeOn(ItmSchedulers.io())
-                .subscribe({ status ->
-                               when (status) {
-                                   is StorePresent -> {
-                                       pdvId = status.store.id
-                                       pdvZipCode = status.store.address.postCode
-                                       pdvName = status.store.tradeNameLabel
-                                       screensVariables[STORE_ID_ITM_KEY] = status.store.id
-                                       screensVariables[STORE_NAME_KEY] = status.store.tradeNameLabel
-                                       screensVariables[STORE_VOCATION_KEY] = status.store.modelLabel
-                                       screensVariables[STORE_CITY_KEY] = status.store.address.townLabel
-                                       screensVariables[STORE_ECOMMERCE_STATUS_KEY] = if (status.store.eCommerceIsAvailable()) 1 else 0
-                                       screensVariables[STORE_NEXT_SLOTS_KEY] = status
-                                       screensVariables[STORE_ORDER_SERVICES_KEY] = status.store.services.map { it.serviceName }.joinToString("::")
-                                   }
-                               }
-                           }, {
+                .subscribe({
+                               updateProperties(it)
+                           }
+                           , {
                                Timber.e(it)
                            })
     }
 
+    private fun updateProperties(dataLayer: DataLayer) {
+        pdvId = dataLayer.storeIdITM
+        pdvZipCode = dataLayer.storePostalcode
+        screensVariables[STORE_ID_ITM_KEY] = pdvId
+        screensVariables[STORE_NAME_KEY] = dataLayer.storeName
+        screensVariables[STORE_VOCATION_KEY] = dataLayer.storeVocation
+        screensVariables[STORE_CITY_KEY] = dataLayer.storeCity
+        screensVariables[STORE_ECOMMERCE_STATUS_KEY] = dataLayer.storeEcommerceStatus
+        screensVariables[STORE_NEXT_SLOTS_KEY] = dataLayer.storeNextSlots
+        screensVariables[STORE_ORDER_SERVICES_KEY] = dataLayer.storeOrderServices
+        screensVariables[STORE_MINIMUM_ORDER_VALUES_KEY] = dataLayer.storeMinimumOrderValues
+        screensVariables[STORE_POSTALCODE_KEY] = pdvZipCode
+        screensVariables[STORE_ID_NTF_KEY] = dataLayer.storeIdNTF
+        userProperties[USER_LOGIN_KEY] = dataLayer.userLogin
+        userProperties[USER_ID_KEY] = dataLayer.userId
+        userProperties[USER_ID_WEB_KEY] = dataLayer.userIdWeb
+        userProperties[USER_CARD_HOLDER_KEY] = dataLayer.userCardHolder
+        userProperties[USER_ACCOUNT_TYPE_KEY] = dataLayer.userAccountType
+        userProperties[USER_ECUSTOMER_STAT_KEY] = dataLayer.userEcustomerStat
+        userProperties[USER_NEWSLETTER_SUB_key] = dataLayer.userNewsletterSubscription
+        userProperties[USER_SEG_RFM_KEY] = dataLayer.userSegRfm
+        updateUserPropertiesListener?.onUpdateUserProperties()
+    }
+
+    private fun getDataLayerByStoreStatus(status: StoreStatus): Single<DataLayer> {
+        return if (status is StorePresent) {
+            dataLayerRepository.getDataLayer(status.store.id)
+                    .retry(2)
+                    .onErrorReturn {
+                        Timber.e(it.toString())
+                        return@onErrorReturn DataLayer(
+                                storeIdITM = status.store.id,
+                                storePostalcode = status.store.address.postCode,
+                                storeVocation = status.store.modelLabel,
+                                storeOrderServices = status.store.services.map { it.serviceName }.joinToString("::"),
+                                storeEcommerceStatus = if (status.store.eCommerceIsAvailable()) 1 else 0,
+                                storeCity = status.store.address.townLabel)
+                    }
+        } else {
+            Single.error<DataLayer>(Throwable("store Not Present"))
+        }
+    }
+
+
     private fun TimeSlot.formatSlotDateTAG() = start.format(DateTimeFormatter.ofPattern("yyyymmdd_hh:mm:ss", Locale.FRANCE))
+
     private fun observeCategories() {
         productCategoryRepository.observeCategories()
                 .subscribeOn(ItmSchedulers.io())
@@ -258,32 +298,19 @@ class TagContext(private val storesManager: UserStoresManager,
         const val SEARCH_KEYWORDS_KEY = "search_keywords"
         const val SEARCH_PAGE_NUMBER_KEY = "search_page_number"
         const val SEARCH_RESULTS_NUMBER_KEY = "search_results_number"
-
-        enum class PAGE_TYPE {
-            ONBOARDING,
-            IDENTIFICATION,
-            STORE_SELECTOR,
-            CREATION_COMPTE,
-            HOMEPAGE,
-            MAGASIN,
-            BOUTIQUE,
-            BONS_PLANS,
-            PROSPECTUS,
-            RECHERCHE,
-            RAYONS,
-            PRODUIT,
-            VENDEUR,
-            MES_PRODUITS,
-            AVANTAGES_FID,
-            RATTACHEMENT_CARTE_FID,
-            CREATION_CARTE_FID,
-            MON_COMPTE,
-            INFOS,
-            PANIER,
-            CRENEAU,
-            PAIEMENT,
-            CONFIRMATION
-        }
+        const val USER_LOGIN_KEY = "user_login"
+        const val USER_ID_KEY = "user_id"
+        const val USER_ID_WEB_KEY = "user_id_web"
+        const val USER_ACCOUNT_TYPE_KEY = "user_account_type"
+        const val USER_ECUSTOMER_STAT_KEY = "user_ecustomer_stat"
+        const val USER_ORDER_CHANNELS_KEY = "user_order_channels"
+        const val USER_SEG_RFM_KEY = "user_seg_rfm"
+        const val USER_NEWSLETTER_SUB_key = "user_newsletter_sub"
+        const val USER_CONTACTCHAN_OPT_KEY = "user_ana_cookie_opt"
+        const val USER_CARD_HOLDER_KEY = "user_card_holder"
     }
 }
 
+interface UpdateUserPropertiesListener {
+    fun onUpdateUserProperties()
+}

@@ -186,6 +186,7 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     }
 
     private fun showBenefitExpirationDialog(item: UiTimeSlotItem) {
+        tagManager.tagEvent(this, getString(R.string.interaction_advantages_expired), null)
         benefitExpirationDialog = LoyaltyBenefitExpirationDialogFragment.newInstance(viewModel.loyaltyBenefitExpirationItemList(item.slot.start),
                                                                                      viewModel.loyaltyBenefitAmountExpired(item.slot.start),
                                                                                      item.slot)
@@ -194,6 +195,8 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     }
 
     private fun showClosedRayonDialog(item: UiTimeSlotItem, accessMode: AccessMode?) {
+        tagManager.tagEvent(this, getString(R.string.interaction_advantages_expired), null)
+
         val listOfEan = item.closedRayons.flatMap { it.productsIds ?: emptyList() }.distinct()
         val listOfLabels = item.closedRayons.map { it.labelRayon ?: "" }.distinct()
         closedRayonAlertDialog = ClosedRayonDialogAlert.newInstance(listOfLabels,

@@ -213,6 +213,10 @@ class AccountConnectedFragment : BaseFragment() {
             setCancelable(false)
             setPositiveButton(R.string.confirm) { dialog, _ ->
                 tagManager.sendAccountLogOutTouchTag()
+                requireActivity().let {
+                    tagManager.tagEvent(it.applicationContext,eventLabel = getString(R.string.event_label_succes),appellant = getString(R.string.interaction_signin_logout))
+
+                }
                 signOut()
                 dialog.dismiss()
 

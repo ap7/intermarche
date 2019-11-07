@@ -2,6 +2,7 @@ package com.intermarche.moninter.analytics
 
 import android.annotation.SuppressLint
 import android.content.Context
+import com.intermarche.moninter.analytics.TagContext.Companion.PAGE_NAME_KEY
 import com.intermarche.moninter.analytics.data.favourites.UsualProductsStats
 import com.intermarche.moninter.analytics.trackers.adjust.AdjustTagManager
 import com.intermarche.moninter.analytics.trackers.apptentive.ApptentiveTagManager
@@ -10,6 +11,7 @@ import com.intermarche.moninter.analytics.trackers.contentsquare.ContentSquareTa
 import com.intermarche.moninter.analytics.trackers.dynatrace.DynatraceErrorName
 import com.intermarche.moninter.analytics.trackers.dynatrace.DynatraceTagManager
 import com.intermarche.moninter.analytics.trackers.google.FireBaseTagManager
+import com.intermarche.moninter.data.util.TagAnalyticsResponseJson.EventTag
 import com.intermarche.moninter.data.util.TagAnalyticsResponseJson.FieldJson
 import com.intermarche.moninter.data.util.TagAnalyticsResponseJson.ScreenTAG
 import com.intermarche.moninter.data.util.TagAnalyticsResponseJson.ValueJson
@@ -51,6 +53,7 @@ class TagManager(private val tagLooper: TagLooper,
                  private val isApptentiveEnabled: Boolean,
                  private val fireBaseTagManager: FireBaseTagManager,
                  private val tagContext: TagContext) {
+
 
     private fun withBatch(closure: BatchTagManager.() -> Unit) {
         tagLooper.sendTag { batchTagManager.closure() }
@@ -216,7 +219,7 @@ class TagManager(private val tagLooper: TagLooper,
 
     }
 
-    fun sendOrderConfirmation(orderId: String,totalPrice: Double) {
+    fun sendOrderConfirmation(orderId: String, totalPrice: Double) {
         withContentSquare {
             orderRecap(totalPrice.toFloat(), orderId)
         }
@@ -746,8 +749,20 @@ class TagManager(private val tagLooper: TagLooper,
 
     }
 
+    private fun sendEventTag(appellant: String, eventLabel: String?) {
+        val eventTag = getEventTag(appellant, eventLabel)
+        withFireBaseAnalytics {
+            eventTag?.let {
+                fireBaseTagManager.sendEventTag(it)
+            }
+        }
+    }
+
     private fun sendScreenNameTag(appellant: String) {
         val screenTAG = getScreenTAG(appellant)
+        screenTAG?.name?.let {
+            tagContext.updateEventScreen(it)
+        }
         withContentSquare {
             contentSquareTagManager.sendScreenView(screenName = screenTAG?.name, technicalName = appellant)
         }
@@ -760,11 +775,11 @@ class TagManager(private val tagLooper: TagLooper,
 
     @SuppressLint("CheckResult")
     fun tagScreenView(context: Context, appellant: String) {
+        tagContext.updateEventScreen(appellant)
         if (screenList.isEmpty()) {
             initPDMData(context)
                     .subscribe({
                                    sendScreenNameTag(appellant)
-
                                }, {
                                    Timber.e(it.toString())
                                })
@@ -773,6 +788,23 @@ class TagManager(private val tagLooper: TagLooper,
         }
 
     }
+
+
+    @SuppressLint("CheckResult")
+    fun tagEvent(context: Context, appellant: String, eventLabel: String?) {
+        if (eventsTagList.isEmpty()) {
+            initPDMData(context)
+                    .subscribe({
+                                   sendEventTag(appellant, eventLabel)
+                               }, {
+                                   Timber.e(it.toString())
+                               })
+        } else {
+            sendEventTag(appellant, eventLabel)
+        }
+
+    }
+
 
     private fun initPDMData(context: Context): Observable<Unit> {
         return Observable.fromCallable {
@@ -783,12 +815,47 @@ class TagManager(private val tagLooper: TagLooper,
                 }
                 .observeOn(ItmSchedulers.mainThread())
                 .map {
-                    screenList = it
+                    screenList = it.screens
+                    eventsTagList = it.events
+
                 }
     }
 
     private var screenList: List<ScreenTAG> = emptyList()
+    private var eventsTagList: List<EventTag> = emptyList()
 
+    private fun getEventTag(name: String, eventLabel: String?): EventTag? {
+        val eventTag = eventsTagList.firstOrNull {
+            it.technicalName == name
+        }
+        eventTag?.let { tag ->
+            val newParams: ArrayList<FieldJson> = ArrayList()
+            tag.value.params.forEach {
+                val value = it.value
+                when {
+                    it.key == EVENT_LABEL_KEY -> newParams.add(FieldJson(it.key,
+                                                                         value = if (value is String) {
+                                                                             if (value.startsWith("%")) {
+                                                                                 eventLabel
+                                                                                         ?: "undefined"
+                                                                             } else {
+                                                                                 value
+                                                                             }
+                                                                         } else {
+                                                                             "undefined"
+                                                                         }, values = null))
+                    it.key == EVENT_SCREEN_KEY -> newParams.add(FieldJson(it.key, value = tagContext.screensVariables[EVENT_SCREEN_KEY]
+                            ?: "undefined", values = null))
+                    else -> newParams.add(FieldJson(key = it.key, value = it.value, values = null))
+                }
+
+            }
+            val newValue = tag.value.copy(params = newParams)
+            return tag.copy(value = newValue)
+        } ?: kotlin.run {
+            return null
+        }
+    }
 
     private fun getScreenTAG(name: String): ScreenTAG? {
         val screenTAG = screenList.firstOrNull {
@@ -815,7 +882,7 @@ class TagManager(private val tagLooper: TagLooper,
     }
 
     companion object PDMData {
-        const val PDM_FILE_NAME = "PDM.json"
+        const val PDM_FILE_NAME = "pdm.json"
         const val SCREEN_EVENT_PROFESSIONAL_STEP = "creation_compte_identifiants_professionnel"
         const val SCREEN_EVENT_PARTICULAR_STEP = "creation_compte_identifiants_particulier"
         const val SCREEN_EVENT_CONFIRMATION = "creation_compte_confirmation"
@@ -828,5 +895,7 @@ class TagManager(private val tagLooper: TagLooper,
         const val SCREEN_EVENT_STEP_ONE = "onboarding_bienvenue"
         const val SCREEN_EVENT_STEP_TWO = "onboarding_prospectus"
         const val SCREEN_EVENT_STEP_THREE = "onboarding_fid"
+        const val EVENT_LABEL_KEY = "event_label"
+        const val EVENT_SCREEN_KEY = "event_screen"
     }
 }

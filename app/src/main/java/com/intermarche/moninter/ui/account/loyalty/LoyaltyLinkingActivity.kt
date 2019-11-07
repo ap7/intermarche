@@ -131,6 +131,7 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
                     .doFinally { button.post { button.revertAnimation() } }
                     .subscribe(
                             {
+                                tagManager.tagEvent(this, getString(R.string.interaction_loyalty_link_validate), getString(R.string.event_label_succes))
                                 if (viewModel.isAccountMinimal()) {
                                     goTo(LoyaltyFormActivity.createIntent(this))
                                 } else {
@@ -138,6 +139,7 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
                                 }
                             },
                             { error ->
+                                tagManager.tagEvent(this, getString(R.string.interaction_loyalty_link_validate), getString(R.string.event_label_fail))
                                 Timber.e(error)
                                 alertDialog = showAlertDialog {
                                     setTitle(R.string.loyalty_form_error_dialog_unkown_title)

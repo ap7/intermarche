@@ -17,7 +17,7 @@ import net.openid.appauth.AuthorizationResponse
 import javax.inject.Inject
 
 
-class ItmConnectActivity : AppCompatActivity() {
+class ItmConnectActivity : BaseActivity() {
 
     //===============================================
     // Companion object
@@ -35,7 +35,6 @@ class ItmConnectActivity : AppCompatActivity() {
     //===============================================
 
     @Inject lateinit var itmConnectProvider: ItmConnectProvider
-    @Inject lateinit var tagManager: TagManager
     @Inject lateinit var crashlyticsExceptionReporter: ExceptionReporter
     private val disposable = CompositeDisposable()
 

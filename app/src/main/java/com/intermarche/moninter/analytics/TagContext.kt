@@ -4,6 +4,7 @@ import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP
 import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
@@ -23,7 +24,8 @@ import java.util.Locale
 class TagContext(private val storesManager: UserStoresManager,
                  private val onlinePreferences: OnlinePreferences,
                  private val productCategoryRepository: ProductCategoryRepository,
-                 private val userSession: UserSession) {
+                 private val userSession: UserSession,
+                 private val shoppingCartRepository: ShoppingCartRepository) {
 
     init {
         observePdv()
@@ -51,12 +53,14 @@ class TagContext(private val storesManager: UserStoresManager,
     val clientID: String?
         get() = onlinePreferences.getAuthProfile()?.accountId
 
+    val cartId: String?
+        get() = shoppingCartRepository.cartId
+
     var categoriesById: Map<Int, ProductCategory> = HashMap()
 
     fun updateProductQuantity(quantity: Int) {
         screensVariables[PRODUCT_QUANTITY_KEY] = quantity.toString()
     }
-
 
     fun updateProductProperties(product: Product, position: Int) {
         screensVariables[PRODUCT_AVAIBILITY_KEY] = if (product.isAvailable) 1 else 0
@@ -73,6 +77,7 @@ class TagContext(private val storesManager: UserStoresManager,
         screensVariables[PRODUCT_OFFER_NUMBER_KEY] = product.marketPlace?.offers?.size
         screensVariables[PRODUCT_LIST_POSITION_KEY] = position
     }
+
 
     fun updateShopProprieties(shop: HomeShop, postion: Int, fromHome: Boolean) {
         screensVariables[AUTOPROMO_NAME_KEY] = shop.title
@@ -106,16 +111,9 @@ class TagContext(private val storesManager: UserStoresManager,
         screensVariables[PAGE_SUB_SUB_CATEGORY_KEY] = subSubCategory.toSlugify()
     }
 
-    fun updatePageName(pageName: String) {
-        screensVariables[PAGE_NAME_KEY] = pageName
-    }
-
-    fun updatePageType(pageType: PAGE_TYPE) {
-        screensVariables[PAGE_TYPE_KEY] = pageType.name.replace("_", " ").toUpperCase(Locale.FRANCE)
-    }
-
     fun updatePageBrand(brand: String?) {
         screensVariables[PRODUCT_BRAND_KEY] = brand?.toSlugify() ?: ""
+        screensVariables[PAGE_BRAND_KEY] = brand?.toSlugify() ?: ""
     }
 
     fun updatePageProspectusName(prospectusName: String) {
@@ -133,6 +131,10 @@ class TagContext(private val storesManager: UserStoresManager,
     fun updateSearchResult(totalPageNumber: Int, totalResult: Int) {
         screensVariables[SEARCH_RESULTS_NUMBER_KEY] = totalResult
         screensVariables[SEARCH_PAGE_NUMBER_KEY] = totalPageNumber
+    }
+
+    fun updateEventScreen(screenName: String) {
+        screensVariables[EVENT_SCREEN_KEY] = screenName
     }
 
     //================================================
@@ -250,6 +252,7 @@ class TagContext(private val storesManager: UserStoresManager,
         const val PAGE_SUB_SUB_CATEGORY_KEY = "page_sub_sub_category"
         const val PAGE_BRAND_KEY = "page_brand"
         const val PAGE_NAME_KEY = "page_name"
+        const val EVENT_SCREEN_KEY = "event_screen"
         const val PAGE_SHOP_NAME_KEY = "page_shop_name"
         const val PAGE_TYPE_KEY = "page_type"
         const val PAGE_PROSPECTUS_NAME_KEY = "page_prospectus_name"
@@ -259,31 +262,6 @@ class TagContext(private val storesManager: UserStoresManager,
         const val SEARCH_PAGE_NUMBER_KEY = "search_page_number"
         const val SEARCH_RESULTS_NUMBER_KEY = "search_results_number"
 
-        enum class PAGE_TYPE {
-            ONBOARDING,
-            IDENTIFICATION,
-            STORE_SELECTOR,
-            CREATION_COMPTE,
-            HOMEPAGE,
-            MAGASIN,
-            BOUTIQUE,
-            BONS_PLANS,
-            PROSPECTUS,
-            RECHERCHE,
-            RAYONS,
-            PRODUIT,
-            VENDEUR,
-            MES_PRODUITS,
-            AVANTAGES_FID,
-            RATTACHEMENT_CARTE_FID,
-            CREATION_CARTE_FID,
-            MON_COMPTE,
-            INFOS,
-            PANIER,
-            CRENEAU,
-            PAIEMENT,
-            CONFIRMATION
-        }
     }
 }
 

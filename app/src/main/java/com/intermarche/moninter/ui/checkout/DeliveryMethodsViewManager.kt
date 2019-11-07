@@ -47,6 +47,20 @@ class DeliveryMethodsViewManager(view: View,
                                                           benefitExpirationDate)
 
         viewpager.addOnPageChangeListener(adapter)
+        viewpager.addOnPageChangeListener(object : OnPageChangeListener {
+            override fun onPageScrollStateChanged(state: Int) {
+            }
+
+            override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) {
+            }
+
+            override fun onPageSelected(position: Int) {
+                view.context?.let {
+                    tagManager.tagEvent(it, it.getString(R.string.interaction_checkout_shipping_tab), sortedDeliveryMethods[position].toTitle(it))
+                }
+            }
+
+        })
         viewpager.adapter = adapter
 
         //Never more than 3 delivery methods

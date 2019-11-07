@@ -5,6 +5,9 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.os.Bundle
+import android.view.MotionEvent
+import android.view.View
+import android.view.View.OnClickListener
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.Toolbar
 import androidx.fragment.app.DialogFragment
@@ -23,7 +26,9 @@ import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.utils.requiredArguments
+import com.intermarche.moninter.utils.children
 import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.rootView
 import io.reactivex.disposables.Disposable
 import timber.log.Timber
 import java.util.concurrent.TimeUnit.SECONDS
@@ -31,7 +36,6 @@ import javax.inject.Inject
 
 
 abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity() {
-
     @Inject lateinit var appVersionManager: AppVersionManager
     @Inject lateinit var tagManager: TagManager
     @Inject lateinit var tagContext: TagContext

@@ -60,6 +60,8 @@ class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity)
                 image.setImageResource(R.drawable.img_mail_step_1)
                 header.setText(R.string.signup_success_header)
                 body.text = getString(R.string.signup_success_body, email).toHtmlSpanned()
+                principal_action.eventName=null
+                principal_action.eventLabel=null
                 with(principal_action) {
                     setText(R.string.go_to_mail_button_label)
                     setOnClickListener(showEmailClients)
@@ -75,6 +77,8 @@ class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity)
                 image.setImageResource(R.drawable.img_mail_step_2)
                 header.setText(R.string.email_activation_header_account_already_activated)
                 body.text = getString(R.string.email_activation_body_already_activated)
+                principal_action.eventName=getString(string.interaction_create_account_activate)
+                principal_action.eventLabel = getString(string.event_label_succes)
                 with(principal_action) {
                     setText(R.string.email_acitvation_siginup)
                     setOnClickListener(connectAction)
@@ -87,6 +91,8 @@ class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity)
                 setTitle(R.string.email_activation_activity_lablel_error)
                 header.text = getString(R.string.email_activation_error_header)
                 body.text = getString(R.string.email_activation_error_body)
+                principal_action.eventName=getString(string.interaction_create_account_activate)
+                principal_action.eventLabel = getString(string.event_label_succes)
                 with(principal_action) {
                     setText(R.string.email_error_rety)
                     setOnClickListener(retryActivation)

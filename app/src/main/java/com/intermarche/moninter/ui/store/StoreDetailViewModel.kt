@@ -42,6 +42,7 @@ import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.LOYALTY
 import com.intermarche.moninter.ui.store.UIStoreType.BOTH
 import com.intermarche.moninter.ui.store.UIStoreType.ECOMMERCE
 import com.intermarche.moninter.ui.store.UIStoreType.PHYSICAL
+import com.intermarche.moninter.ui.widget.LoadingButton
 import io.reactivex.Completable
 import io.reactivex.Maybe
 import io.reactivex.disposables.CompositeDisposable
@@ -84,6 +85,7 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
      * Listeners
      * *********************************************/
     var listener: Listener? = null
+    var eventLabelChooseStore: String = "${store.id}::${store.fullStoreName}"
 
     interface Listener {
         fun onPhoneCall(phoneNumber: String)
@@ -155,6 +157,9 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
     }
 
     fun onChoose(view: View) {
+        if (view is LoadingButton) {
+            Timber.e(view.eventLabel)
+        }
         compositeDisposables += saveStore(store, storeType)
                 .subscribe(
                         {

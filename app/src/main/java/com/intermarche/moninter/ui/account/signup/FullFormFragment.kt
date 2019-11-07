@@ -45,6 +45,7 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
 
     abstract val validationAction: () -> Completable
     abstract val validationCallback: () -> Unit
+    abstract val errorCallback: () -> Unit
 
     abstract val form: FullFormModel
     private val scrollView by bindView<ScrollView>(R.id.full_form_scrollview)
@@ -232,6 +233,7 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
                                    validationCallback()
                                },
                                { throwable ->
+                                   errorCallback()
                                    Timber.w(throwable)
                                    activity?.displaySnackbar(R.string.full_form_submit_error_message,
                                                              R.string.full_form_submit_error_retry,

@@ -146,6 +146,8 @@ class CheckoutConflictActivity : BaseActivity(R.layout.checkout_conflict_activit
     }
 
     private fun onNextButtonClick() {
+        tagManager.tagEvent(this, appellant = getString(R.string.interaction_cart_continue_without_replace), eventLabel = viewModel.unavailableProductsList.value?.filterIsInstance<UiConflictCartItem>()?.map { it.cartItem.product.idProduit }?.joinToString { "::" }
+                ?: "")
         onDeleteUnavailableItems()
     }
 

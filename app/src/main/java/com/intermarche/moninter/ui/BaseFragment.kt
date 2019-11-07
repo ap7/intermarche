@@ -16,7 +16,7 @@ abstract class BaseFragment : Fragment() {
     }
 
     open fun sendScreenTag() {
-        tagManager.tagScreenView(requireContext(), this.javaClass.simpleName)
+        tagManager.tagScreenView(requireContext(),this.javaClass.simpleName)
         Timber.e("called tagScreenView ${this.javaClass.simpleName}")
     }
 }

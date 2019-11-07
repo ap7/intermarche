@@ -9,6 +9,7 @@ import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.apptentive.android.sdk.model.EventPayload.EventLabel
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.CartType.ITM
@@ -33,6 +34,7 @@ import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate.Item
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
 import com.intermarche.moninter.ui.utils.SwipeDismissCallbacks
+import com.intermarche.moninter.ui.widget.GATagTextView
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.show
@@ -210,7 +212,7 @@ internal fun processList(shoppingCart: UiCart,
 
         with(notAvailable.size) {
             if (this > 0) {
-                result.add(Header(id = HEADER_UNAVAILABLE_ID, text = context.computeUnavailableHeaderLabel(this), productCategory = null, isAvailable = false, actionLabel = context.getString(R.string.delete_all)))
+                result.add(Header(id = HEADER_UNAVAILABLE_ID, text = context.computeUnavailableHeaderLabel(this), productCategory = null, isAvailable = false, actionLabel = context.getString(R.string.delete_all), eventLabel = notAvailable.map { it.id }.joinToString("::")))
                 result.addAll(notAvailable)
             }
         }
@@ -304,17 +306,20 @@ data class Header(val id: String,
                   val productCategory: ProductCategory?,
                   val text: CharSequence,
                   val isAvailable: Boolean,
-                  val actionLabel: String?) : Item {
+                  val actionLabel: String?,
+                  var eventLabel: String? = null) : Item {
     override val viewType = R.id.type_shopping_cart_header
 }
 
 class HeaderView(override val view: View, val callbacks: Callbacks?) : ViewHolderDelegate<Header> {
     private val labelHeader = view.findViewById<TextView>(R.id.label_header)
-    private val action = view.findViewById<TextView>(R.id.action_header)
+    private val action = view.findViewById<GATagTextView>(R.id.action_header)
     override fun bindItem(item: Header) {
         labelHeader.text = item.text
         action.text = item.actionLabel
+        action.eventLabel = item.eventLabel
         if (!item.isAvailable) {
+            action.eventName = action?.context?.getString(R.string.interaction_cart_delete_all_unavailable_products)
             action.setOnClickListener {
                 callbacks?.deleteAllUnavailableItems()
             }

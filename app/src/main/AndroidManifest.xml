@@ -392,9 +392,6 @@
             android:label="@string/scan_bar_title"
             android:parentActivityName=".ui.search.view.SearchActivity"/>
         <activity android:name=".ui.SignOutActivity"/>
-        <activity android:name=".ui.TagDetailActivity"
-            android:screenOrientation="portrait"
-        android:theme="@style/AppTheme.Modal"/>
 
     </application>
 

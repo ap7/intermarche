@@ -28,4 +28,6 @@
     <string name="interaction_home_show_shop_details">interaction_home_show_shop_details</string>
     <string name="interaction_cart_continue_without_replace">interaction_cart_continue_without_replace</string>
     <string name="interaction_seller_mkp">interaction_seller_mkp</string>
+    <string name="interaction_advantages_expired_event_label">avantages expires</string>
+    <string name="interaction_shelfs_closed_event_label">rayon trad ferme</string>
 </resources>

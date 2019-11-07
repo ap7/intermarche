@@ -749,7 +749,7 @@ class TagManager(private val tagLooper: TagLooper,
 
     }
 
-    private fun sendEventTag(appellant: String, eventLabel: String?) {
+    private fun sendEventTag(appellant: String, eventLabel: String) {
         val eventTag = getEventTag(appellant, eventLabel)
         withFireBaseAnalytics {
             eventTag?.let {
@@ -791,7 +791,7 @@ class TagManager(private val tagLooper: TagLooper,
 
 
     @SuppressLint("CheckResult")
-    fun tagEvent(context: Context, appellant: String, eventLabel: String?) {
+    fun tagEvent(context: Context, appellant: String, eventLabel: String) {
         if (eventsTagList.isEmpty()) {
             initPDMData(context)
                     .subscribe({
@@ -834,16 +834,7 @@ class TagManager(private val tagLooper: TagLooper,
                 val value = it.value
                 when {
                     it.key == EVENT_LABEL_KEY -> newParams.add(FieldJson(it.key,
-                                                                         value = if (value is String) {
-                                                                             if (value.startsWith("%")) {
-                                                                                 eventLabel
-                                                                                         ?: "undefined"
-                                                                             } else {
-                                                                                 value
-                                                                             }
-                                                                         } else {
-                                                                             "undefined"
-                                                                         }, values = null))
+                                                                         value =eventLabel?:"undefined", values = null))
                     it.key == EVENT_SCREEN_KEY -> newParams.add(FieldJson(it.key, value = tagContext.screensVariables[EVENT_SCREEN_KEY]
                             ?: "undefined", values = null))
                     else -> newParams.add(FieldJson(key = it.key, value = it.value, values = null))

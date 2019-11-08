@@ -55,6 +55,8 @@ import com.intermarche.moninter.data.network.account.sav.SavApi
 import com.intermarche.moninter.data.network.cart.ShoppingCartApi
 import com.intermarche.moninter.data.network.checkout.CheckoutApi
 import com.intermarche.moninter.data.network.checkout.NetworkDeliveryMethodsRepository
+import com.intermarche.moninter.data.network.datalayer.DataLayerApi
+import com.intermarche.moninter.data.network.datalayer.ImpDataLayerRepository
 import com.intermarche.moninter.data.network.discount.DiscountCodeApi
 import com.intermarche.moninter.data.network.discount.NetworkDiscountCodeRepository
 import com.intermarche.moninter.data.network.favourite.FavouriteListsApi
@@ -100,6 +102,7 @@ import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
+import com.intermarche.moninter.domain.datalayer.DataLayerRepository
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.feedback.FeedbackManager
@@ -394,6 +397,12 @@ class DataModule {
     }
 
     @Provides
+    @Singleton
+    fun provideDataLayerRepository(dataLayerApi: DataLayerApi): DataLayerRepository {
+        return ImpDataLayerRepository(dataLayerApi)
+    }
+
+    @Provides
     fun provideProductLocalPreferences(application: Application): ProductLocalPreferences {
         return ProductLocalSharedPreferences(application)
     }
@@ -529,8 +538,8 @@ class DataModule {
      * ****************************************/
     @Singleton
     @Provides
-    fun provideTagContext(storesManager: UserStoresManager, onlinePreferences: OnlinePreferences, productCategoryRepository: ProductCategoryRepository, userSession: UserSession) =
-            TagContext(storesManager, onlinePreferences, productCategoryRepository, userSession)
+    fun provideTagContext(storesManager: UserStoresManager, onlinePreferences: OnlinePreferences, productCategoryRepository: ProductCategoryRepository, userSession: UserSession,dataLayerRepository: DataLayerRepository) =
+            TagContext(storesManager, onlinePreferences, productCategoryRepository, userSession,dataLayerRepository = dataLayerRepository)
 
     @Singleton
     @Provides

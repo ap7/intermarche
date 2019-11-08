@@ -22,7 +22,6 @@ import com.intermarche.moninter.domain.checkout.CBPaymentStatus.ERROR
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL_SECURITY
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.TIMEOUT
-import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.domain.product.search.Query.Filter.Type.BRAND
@@ -50,7 +49,12 @@ class TagManager(private val tagLooper: TagLooper,
                  private val isDynatraceEnabled: Boolean,
                  private val isApptentiveEnabled: Boolean,
                  private val fireBaseTagManager: FireBaseTagManager,
-                 private val tagContext: TagContext) {
+                 private val tagContext: TagContext) : UpdateUserPropertiesListener {
+
+
+    init {
+        tagContext.updateUserPropertiesListener = this
+    }
 
     private fun withBatch(closure: BatchTagManager.() -> Unit) {
         tagLooper.sendTag { batchTagManager.closure() }
@@ -216,7 +220,7 @@ class TagManager(private val tagLooper: TagLooper,
 
     }
 
-    fun sendOrderConfirmation(orderId: String,totalPrice: Double) {
+    fun sendOrderConfirmation(orderId: String, totalPrice: Double) {
         withContentSquare {
             orderRecap(totalPrice.toFloat(), orderId)
         }
@@ -758,6 +762,10 @@ class TagManager(private val tagLooper: TagLooper,
         }
     }
 
+    override fun onUpdateUserProperties() {
+        fireBaseTagManager.sendUserPropriety(tagContext.userProperties)
+    }
+
     @SuppressLint("CheckResult")
     fun tagScreenView(context: Context, appellant: String) {
         if (screenList.isEmpty()) {
@@ -799,8 +807,7 @@ class TagManager(private val tagLooper: TagLooper,
             tag.value.params.forEach {
                 val value = it.value
                 if (value is String && value.startsWith("%")) {
-                    newParams.add(FieldJson(key = it.key, value = tagContext.screensVariables[it.key]
-                            ?: "undefined", values = null))
+                    newParams.add(FieldJson(key = it.key, value = tagContext.screensVariables[it.key], values = null))
                 } else {
                     newParams.add(FieldJson(key = it.key, value = it.value, values = null))
                 }

@@ -1,0 +1,26 @@
+package com.intermarche.moninter.domain.datalayer
+
+
+data class DataLayer(
+        val storeCity: String? = null,
+        val storeEcommerceStatus: Int? = null,
+        val storeIdITM: String? = null,
+        val storeIdNTF: String? = null,
+        val storeItmRegion: String? = null,
+        val storeMinimumOrderValues: String? = null,
+        val storeNextSlots: String? = null,
+        val storeOnlinePaymentServices: String? = null,
+        val storeOrderServices: String? = null,
+        val storePostalcode: String? = null,
+        val storeName: String? = null,
+        val storeVocation: String? = null,
+        val userAccountType: Int? = null,
+        val userCardHolder: Int? = null,
+        val userContactChannelOptin: String? = null,
+        val userEcustomerStat: Int? = null,
+        val userId: String? = null,
+        val userIdWeb: Int? = null,
+        val userLogin: String? = null,
+        val userNewsletterSubscription: String? = null,
+        val userSegRfm: Int? = null
+)

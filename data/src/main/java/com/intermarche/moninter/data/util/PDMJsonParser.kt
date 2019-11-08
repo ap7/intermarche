@@ -49,7 +49,7 @@ data class TagAnalyticsResponseJson(@SerializedName("screens")
             @SerializedName("key")
             val key: String,
             @SerializedName("value")
-            var value: Any,
+            var value: Any?,
             @SerializedName("values")
             val values: List<ParamJson>?
     ) : Serializable

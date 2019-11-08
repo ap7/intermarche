@@ -39,7 +39,7 @@ class FireBaseTagManager(private val fireBaseAnalytics: FirebaseAnalytics) {
         eventTag.value.params.forEach {
             bundle.putString(it.key, it.value.toString().toSlugify())
         }
-        firebaseAnalytics.logEvent(eventTag.value.name, bundle)
+        fireBaseAnalytics.logEvent(eventTag.value.name, bundle)
     }
 
 }

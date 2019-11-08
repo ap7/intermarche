@@ -359,6 +359,7 @@ abstract class SignUpTypeProBaseActivity : SignUpFlowActivity(R.layout.signup_ty
                                                 setTitle(R.string.signup_email_error_dialog_already_exist_title)
                                                 setMessage(R.string.signup_email_error_dialog_already_exist_message)
                                                 setPositiveButton(R.string.signup_email_error_dialog_already_exist_action) { dialog, _ -> dialog.dismiss() }
+                                                setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
                                             }
                                         }
                                         is InactiveAccountException -> {
@@ -366,6 +367,7 @@ abstract class SignUpTypeProBaseActivity : SignUpFlowActivity(R.layout.signup_ty
                                                 setTitle(R.string.signup_email_error_dialog_inactive_account_title)
                                                 setMessage(R.string.signup_email_error_dialog_inactive_account_message)
                                                 setPositiveButton(R.string.signup_email_error_dialog_inactive_account_action) { dialog, _ -> dialog.dismiss() }
+                                                setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
                                             }
                                         }
                                         else -> {

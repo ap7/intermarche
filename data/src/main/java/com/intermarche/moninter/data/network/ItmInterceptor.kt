@@ -14,6 +14,7 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
         const val PLATFORM_HEADER = "X-Red-Device"
         const val VERSION_HEADER = "X-Red-Version"
         val CODES_NEEDING_REAUTH = arrayOf(401, 403)
+        const val MAX_TIME_BLOCKING = 1500
 
     }
 
@@ -42,9 +43,10 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
             tokenProvider.refreshToken()
             isRefreshing = true
         }
-
-        while (isRefreshing) {
-            Timber.e("is Rershing")
+        val startTime = System.currentTimeMillis()
+        var diffTime = System.currentTimeMillis() - startTime
+        while (isRefreshing || diffTime < MAX_TIME_BLOCKING) {
+            diffTime = System.currentTimeMillis() - startTime
         }
 
         val newToken = tokenProvider.getAccessToken()

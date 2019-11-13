@@ -8,20 +8,24 @@ import timber.log.Timber
 
 
 class ItmConnectTokenProvider(val authStateManager: AuthStateManager, private val authorizationService: AuthorizationService, needReLoggingListener: (() -> Unit)) : TokenProvider(needReLoggingListener) {
+    override fun refreshToken() {
+        authStateManager.currentState.needsTokenRefresh = true
+        refreshTokenIfNeeded()
+    }
+
+    override fun getAccessToken(): String? {
+        return if (authStateManager.containsState()) {
+            authStateManager.currentState.accessToken
+        } else {
+            null
+        }
+    }
+
     var numberOfFail = 0
 
     companion object {
         const val NETWORK_ERROR_TYPE = TYPE_GENERAL_ERROR
         const val NETWORK_ERROR_CODE = 3
-    }
-
-    override fun getAccessToken(forceNewToken: Boolean): String? {
-        return if (authStateManager.containsState()) {
-            if (forceNewToken) authStateManager.currentState.needsTokenRefresh = true
-            refreshTokenIfNeeded()
-            authStateManager.currentState.accessToken
-        } else
-            null
     }
 
 
@@ -30,6 +34,8 @@ class ItmConnectTokenProvider(val authStateManager: AuthStateManager, private va
             Timber.d("Need refresh token")
             try {
                 authStateManager.currentState.performActionWithFreshTokens(authorizationService) { accessToken, idToken, authException ->
+                    Timber.e("refreshTokenIfNeeded Ended")
+                    onEndRefresh?.invoke()
                     if (authException != null) {
                         Timber.e(authException, "Error when refreshing token")
                         if (!(authException.type == NETWORK_ERROR_TYPE && authException.code == NETWORK_ERROR_CODE)) {
@@ -46,10 +52,12 @@ class ItmConnectTokenProvider(val authStateManager: AuthStateManager, private va
                     }
                 }
             } catch (e: Exception) {
+                onEndRefresh?.invoke()
                 numberOfFail += 1
                 Timber.e(e)
             }
         } else {
+            onEndRefresh?.invoke()
             numberOfFail = 0
             Timber.d("Don't need refresh token")
             return

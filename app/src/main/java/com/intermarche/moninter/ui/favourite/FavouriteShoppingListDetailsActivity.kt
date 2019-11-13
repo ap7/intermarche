@@ -6,7 +6,6 @@ import android.os.Bundle
 import android.view.MenuItem
 import androidx.appcompat.app.AlertDialog
 import androidx.databinding.ObservableArrayList
-import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.FavouriteListDetailsActivityBinding
@@ -19,6 +18,7 @@ import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.management.SignOutViewModel
 import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
+import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ListDetailsListener
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.UsualProductsListener
 import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus
@@ -31,8 +31,6 @@ import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
-import com.intermarche.moninter.utils.SnackbarType.ERROR
-import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -40,7 +38,7 @@ import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
 class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourite_list_details_activity, Type.FAVOURITES),
-        QuantityPickerDialog.OnDialogInteractionListener, UsualProductsListener, ListDetailsListener {
+        QuantityPickerDialog.OnDialogInteractionListener, UsualProductsListener, ListDetailsListener, ChooseBetweenShoppingListsDialogFragmentCallback {
 
     @Inject
     override lateinit var tagManager: TagManager
@@ -203,16 +201,11 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
     }
 
     override fun onAddToFavouriteListClick(product: Product) {
-        ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = supportFragmentManager) { item ->
-            displaySnackbar(messageResId = R.string.favourite_shopping_update_list_snackbar_message,
-                            actionResId = R.string.favourite_shopping_update_list_snackbar_action,
-                            snackbarType = ERROR,
-                            duration = Snackbar.LENGTH_LONG) { launchListDetailsActivity(item) }
-        }
+        ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = supportFragmentManager, callback = this)
     }
 
-    private fun launchListDetailsActivity(listItem: ListItemViewModel) {
-        goTo(FavouriteShoppingListDetailsActivity.createIntent(this, listItem.listId, listItem.name))
+    override fun onAddToListSuccess(shoppingListItem: ListItemViewModel) {
+        displayConfirmationSnackBar(this@FavouriteShoppingListDetailsActivity, shoppingListItem)
     }
 
 }

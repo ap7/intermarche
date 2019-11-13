@@ -7,7 +7,6 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
-import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.core.product.Sort
@@ -22,8 +21,9 @@ import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
-import com.intermarche.moninter.ui.favourite.FavouriteShoppingListDetailsActivity
+import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
 import com.intermarche.moninter.ui.favourite.ListItemViewModel
+import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
 import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
@@ -33,9 +33,6 @@ import com.intermarche.moninter.ui.store.shop.ProductListViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
-import com.intermarche.moninter.utils.SnackbarType.ERROR
-import com.intermarche.moninter.utils.displaySnackbar
-import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
@@ -44,7 +41,7 @@ import io.reactivex.subjects.BehaviorSubject
 import timber.log.Timber
 import javax.inject.Inject
 
-class ShopCategoryFragment : Fragment(), ProductListViewManager.Callbacks {
+class ShopCategoryFragment : Fragment(), ProductListViewManager.Callbacks, ChooseBetweenShoppingListsDialogFragmentCallback {
 
     companion object {
         private const val ARG_SHOP = "x-shop"
@@ -186,16 +183,11 @@ class ShopCategoryFragment : Fragment(), ProductListViewManager.Callbacks {
     }
 
     override fun onAddToShoppingListClick(product: Product) {
-        ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = fragmentManager) { item ->
-            requireActivity().displaySnackbar(messageResId = R.string.favourite_shopping_update_list_snackbar_message,
-                                              actionResId = R.string.favourite_shopping_update_list_snackbar_action,
-                                              snackbarType = ERROR,
-                                              duration = Snackbar.LENGTH_LONG) { launchListDetailsActivity(item) }
-        }
+        ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = fragmentManager, callback = this)
     }
 
-    private fun launchListDetailsActivity(item: ListItemViewModel) {
-        goTo(FavouriteShoppingListDetailsActivity.createIntent(requireContext(), item.listId, item.name))
+    override fun onAddToListSuccess(shoppingListItem: ListItemViewModel) {
+        displayConfirmationSnackBar(requireActivity(), shoppingListItem)
     }
 
     override fun onSortClick() {

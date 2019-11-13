@@ -33,8 +33,9 @@ import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
-import com.intermarche.moninter.ui.favourite.FavouriteShoppingListDetailsActivity
+import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
 import com.intermarche.moninter.ui.favourite.ListItemViewModel
+import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
 import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SEARCH
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
@@ -53,7 +54,6 @@ import com.intermarche.moninter.ui.shared.views.product.sort.SortOrderDrawerMana
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
-import com.intermarche.moninter.utils.SnackbarType.ERROR
 import com.intermarche.moninter.utils.addView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
@@ -74,7 +74,7 @@ import javax.inject.Inject
 
 class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                                          useNavigableCoordinatorLayout = false),
-        ProductListViewManager.Callbacks, OnDialogInteractionListener, Listener {
+        ProductListViewManager.Callbacks, OnDialogInteractionListener, Listener, ChooseBetweenShoppingListsDialogFragmentCallback {
 
     companion object {
         fun createIntent(source: Activity, query: String? = null, startScan: Boolean = false) = source.intentFor<SearchActivity>().apply {
@@ -515,16 +515,11 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     }
 
     override fun onAddToShoppingListClick(product: Product) {
-        ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = supportFragmentManager) { item ->
-            displaySnackbar(messageResId = R.string.favourite_shopping_update_list_snackbar_message,
-                            actionResId = R.string.favourite_shopping_update_list_snackbar_action,
-                            snackbarType = ERROR,
-                            duration = Snackbar.LENGTH_LONG) { launchListDetailsActivity(item) }
-        }
+        ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = supportFragmentManager, callback = this)
     }
 
-    private fun launchListDetailsActivity(listItem: ListItemViewModel) {
-        goTo(FavouriteShoppingListDetailsActivity.createIntent(this, listItem.listId, listItem.name))
+    override fun onAddToListSuccess(shoppingListItem: ListItemViewModel) {
+        displayConfirmationSnackBar(this, shoppingListItem)
     }
 
     private fun onFilterClosed() = tagManager.sendFilterButtonPressed()

@@ -22,16 +22,14 @@ class ChooseBetweenShoppingListsDialogFragment : DialogFragment(), ShoppingListC
 
     companion object {
         const val PRODUCT_KEY = "PRODUCT_KEY"
-        fun newInstance(product: Product, fragmentManager: FragmentManager?, onSuccess: ((ListItemViewModel) -> Unit)) = ChooseBetweenShoppingListsDialogFragment().apply {
+        fun newInstance(product: Product, fragmentManager: FragmentManager?, callback: ChooseBetweenShoppingListsDialogFragmentCallback) = ChooseBetweenShoppingListsDialogFragment().apply {
             arguments = Bundle().apply {
                 putParcelable(PRODUCT_KEY, product)
             }
-            onCallSuccess = onSuccess
+            chooseBetweenShoppingListsDialogFragmentCallback = callback
         }.show(fragmentManager, this::class.java.simpleName)
 
     }
-
-    var onCallSuccess: ((ListItemViewModel) -> Unit)? = null
 
     @Inject
     lateinit var factory: ChooseBetweenShoppingListsDialogViewModelFactory
@@ -84,7 +82,6 @@ class ChooseBetweenShoppingListsDialogFragment : DialogFragment(), ShoppingListC
 
     override fun onSuccessfullCall(shoppingListItem: ListItemViewModel) {
         closePopup()
-        onCallSuccess?.invoke(shoppingListItem)
         chooseBetweenShoppingListsDialogFragmentCallback?.onAddToListSuccess(shoppingListItem)
     }
 

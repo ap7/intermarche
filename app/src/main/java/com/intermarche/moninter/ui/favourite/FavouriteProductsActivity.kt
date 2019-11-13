@@ -19,6 +19,7 @@ import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.management.SignOutViewModel
 import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
+import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
 import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus
 import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus.USER_CONNECTED_WITHOUT_ECOMMERCE
 import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus.USER_CONNECTED_WITH_ECOMMERCE_LIST_EMPTY
@@ -36,7 +37,6 @@ import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.utils.SnackbarType
-import com.intermarche.moninter.utils.SnackbarType.ERROR
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
@@ -48,7 +48,7 @@ import com.intermarche.moninter.utils.retrieveSignInFragment
 import javax.inject.Inject
 
 class FavouriteProductsActivity : NavigableActivity(R.layout.favourite_products_activity, Type.FAVOURITES, !isFavouriteProductsListEnabled()),
-        QuantityPickerDialog.OnDialogInteractionListener, SignInDialog.Callbacks {
+        QuantityPickerDialog.OnDialogInteractionListener, SignInDialog.Callbacks, ChooseBetweenShoppingListsDialogFragmentCallback {
 
     companion object {
 
@@ -155,17 +155,9 @@ class FavouriteProductsActivity : NavigableActivity(R.layout.favourite_products_
      * ViewModel Listeners
      * *********************************************/
     val listener = object : FavouriteProductsViewModel.UsualProductsListener {
-        override fun onAddToFavouriteListClick(product: Product) {
-            ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = supportFragmentManager) { item ->
-                displaySnackbar(messageResId = R.string.favourite_shopping_update_list_snackbar_message,
-                                actionResId = R.string.favourite_shopping_update_list_snackbar_action,
-                                snackbarType = ERROR,
-                                duration = Snackbar.LENGTH_LONG) { launchListDetailsActivity(item) }
-            }
-        }
 
-        private fun launchListDetailsActivity(listItem: ListItemViewModel) {
-            goTo(FavouriteShoppingListDetailsActivity.createIntent(this@FavouriteProductsActivity, listItem.listId, listItem.name))
+        override fun onAddToFavouriteListClick(product: Product) {
+            ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = supportFragmentManager, callback = this@FavouriteProductsActivity)
         }
 
         override fun onDeleteProductsError() {
@@ -248,5 +240,7 @@ class FavouriteProductsActivity : NavigableActivity(R.layout.favourite_products_
         }
     }
 
-
+    override fun onAddToListSuccess(shoppingListItem: ListItemViewModel) {
+        displayConfirmationSnackBar(this@FavouriteProductsActivity, shoppingListItem)
+    }
 }

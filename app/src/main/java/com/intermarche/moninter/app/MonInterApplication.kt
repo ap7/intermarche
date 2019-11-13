@@ -23,6 +23,7 @@ import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.di.DaggerComponentInjector
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
+import com.intermarche.moninter.domain.utils.RefreshTokenService
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.analytics.TagTasks
 import com.intermarche.moninter.tools.environmentswitch.DynatraceEnvConfig
@@ -107,6 +108,7 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
         @Inject lateinit var cartSyncer: ShoppingCartSyncer
         @Inject @JvmField var dynatraceEnvConfig: DynatraceEnvConfig? = null
         @Inject lateinit var apptentiveService: ApptentiveService
+        @Inject lateinit var refreshTokenService: RefreshTokenService
         var isInitialized = false
 
         init {
@@ -123,6 +125,7 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
                 initAdjust()
                 tagTasks.init()
                 cartSyncer.initialize()
+                refreshTokenService.refreshToken()
                 isInitialized = true
             }
         }

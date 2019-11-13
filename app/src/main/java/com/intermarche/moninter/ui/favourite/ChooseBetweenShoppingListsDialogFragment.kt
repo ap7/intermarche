@@ -8,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.DialogFragment
+import androidx.fragment.app.FragmentManager
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogViewModel.ShoppingListChooserPopupListener
@@ -21,12 +22,12 @@ class ChooseBetweenShoppingListsDialogFragment : DialogFragment(), ShoppingListC
 
     companion object {
         const val PRODUCT_KEY = "PRODUCT_KEY"
-        fun newInstance(product: Product, onSuccess: ((ListItemViewModel) -> Unit)) = ChooseBetweenShoppingListsDialogFragment().apply {
+        fun newInstance(product: Product, fragmentManager: FragmentManager?, onSuccess: ((ListItemViewModel) -> Unit)) = ChooseBetweenShoppingListsDialogFragment().apply {
             arguments = Bundle().apply {
                 putParcelable(PRODUCT_KEY, product)
             }
             onCallSuccess = onSuccess
-        }
+        }.show(fragmentManager, this::class.java.simpleName)
 
     }
 

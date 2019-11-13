@@ -186,12 +186,12 @@ class ShopCategoryFragment : Fragment(), ProductListViewManager.Callbacks {
     }
 
     override fun onAddToShoppingListClick(product: Product) {
-        ChooseBetweenShoppingListsDialogFragment.newInstance(product) { item ->
+        ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = fragmentManager) { item ->
             requireActivity().displaySnackbar(messageResId = R.string.favourite_shopping_update_list_snackbar_message,
                                               actionResId = R.string.favourite_shopping_update_list_snackbar_action,
                                               snackbarType = ERROR,
                                               duration = Snackbar.LENGTH_LONG) { launchListDetailsActivity(item) }
-        }.show(fragmentManager, ChooseBetweenShoppingListsDialogFragment::class.java.simpleName)
+        }
     }
 
     private fun launchListDetailsActivity(item: ListItemViewModel) {

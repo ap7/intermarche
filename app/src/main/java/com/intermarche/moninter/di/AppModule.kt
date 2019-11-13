@@ -27,7 +27,7 @@ import com.intermarche.moninter.data.network.account.signin.SignInApi
 import com.intermarche.moninter.data.network.account.util.GeolocationApi
 import com.intermarche.moninter.data.network.coupon.NetworkCouponRepository
 import com.intermarche.moninter.data.network.store.StoreApi
-import com.intermarche.moninter.data.network.util.RefreshTokenService
+import com.intermarche.moninter.data.network.util.NetworkRefreshTokenService
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.NetworkInfoSource
 import com.intermarche.moninter.domain.NetworkInfoStream
@@ -82,6 +82,7 @@ import com.intermarche.moninter.domain.store.shop.GetShopUseCase
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.LocationSource
+import com.intermarche.moninter.domain.utils.RefreshTokenService
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.AppVersionManager
@@ -735,6 +736,6 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideRefreshTokenService(authStateManager: AuthStateManager): RefreshTokenService {
-        return RefreshTokenService(authStateManager)
+        return NetworkRefreshTokenService(authStateManager)
     }
 }

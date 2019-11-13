@@ -42,6 +42,8 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.ObservableString
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFavouriteProductsListSecondPartEnabled
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isUsualProductsUpdateEnabled
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.UsualProductsHeaderListener
@@ -108,6 +110,7 @@ class FavouriteProductsViewModel(
         fun sendScreenStatus(status: ScreenStatus)
         fun needReLogging()
         fun onDeleteProductsError()
+        fun onAddToFavouriteListClick(product: Product)
     }
 
 
@@ -145,6 +148,7 @@ class FavouriteProductsViewModel(
 
     //Product List Details
     var listId = 0
+    var listName = ""
     var isFavouriteListDetails: Boolean = false
     val listDetailsVisibility = ObservableBoolean(false)
     private val totalListProductsNumber = ObservableInt()
@@ -179,13 +183,15 @@ class FavouriteProductsViewModel(
         }
 
         override fun onRemoveClicked() {
-            val products = arrayListOf<String>()
+            val products = mutableListOf<Product>()
             productsViewModel.forEach {
                 if (it is UsualProductViewModel && it.isEnabled.get()) {
-                    products.add(it.cellModel.product.idProduit)
+                    products.add(it.cellModel.product)
                 }
             }
-            removeUsualProductsByID(products)
+            if (isFavouriteListDetails) {
+                deleteProductsFromShoppingList(products)
+            } else removeUsualProductsByID(products.map { it.idProduit })
         }
     }
 
@@ -357,12 +363,24 @@ class FavouriteProductsViewModel(
             emptyStateViewModel.set(null)
             productsViewModel.clear()
             nbrProducts = pair.first.size
-            headerListViewModel.set(UsualProductHeaderViewModel(nbrProducts, true, headerListener))
+            headerListViewModel.set(UsualProductHeaderViewModel(nbrProducts, true, headerListener, isFavouriteListDetails, listName))
             productsViewModel.addAll(computeItemList(pair.first, pair.second))
             listener?.sendScreenStatus(USER_CONNECTED_WITH_ECOMMERCE_LIST_NOT_EMPTY)
         }
         productsDisposable.clear()
+    }
 
+    private fun deleteProductsFromShoppingList(products: List<Product>) {
+        compositeDisposable += favouriteListsRepository.updateProductsInList(listId = listId.toString(), productList = products, isAddCall = false)
+                .doOnSubscribe { isLoading.set(true) }
+                .doFinally { isLoading.set(false) }
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribeOn(ItmSchedulers.io())
+                .subscribe({
+                               onRefresh()
+                           }, {
+                               listener?.onDeleteProductsError()
+                           })
     }
 
     private fun removeUsualProductsByID(products: List<String>) {
@@ -583,15 +601,17 @@ class FavouriteProductsViewModelFactory(private val resources: AndroidResources,
     )
 }
 
-class UsualProductHeaderViewModel(val nbrProducts: Int,
-                                  val showHeader: Boolean,
+class UsualProductHeaderViewModel(nbrProducts: Int,
+                                  showHeader: Boolean,
                                   var listener: UsualProductsHeaderListener,
+                                  isFavouriteListDetails: Boolean,
+                                  listName: String,
                                   override val layout: Int = R.layout.usual_product_list_header,
                                   override val variable: Int = BR.model) : AutobindedViewModel, BaseObservable() {
 
-    var labelNbrProducts: ObservableString = ObservableString("$nbrProducts Produits")
+    var labelNbrProducts: ObservableString = ObservableString(if (isFavouriteListDetails) listName else "$nbrProducts Produits")
     var isEditMode: ObservableBoolean = ObservableBoolean(false)
-    var shouldShowHeader: ObservableBoolean = ObservableBoolean(if (!isUsualProductsUpdateEnabled()) false else showHeader)
+    var shouldShowHeader: ObservableBoolean = ObservableBoolean(if (!isUsualProductsUpdateEnabled() || (isFavouriteListDetails && !isFavouriteProductsListSecondPartEnabled())) false else showHeader)
 
 
     fun onEditClicked() {
@@ -653,6 +673,11 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
         return cellModel.productOrigin?.toOriginFormat(context)
     }
 
+    fun onAddToShoppingListCLick() {
+        listener?.onAddToFavouriteListClick(cellModel.product)
+    }
+
+    val isAddToListVisible = LocalFeatureFlipping.isFavouriteProductsListSecondPartEnabled()
 
     val soldByText =
             cellModel.marketPlaceSeller?.let {

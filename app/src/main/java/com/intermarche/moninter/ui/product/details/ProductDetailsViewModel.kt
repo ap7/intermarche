@@ -6,7 +6,6 @@ import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.lifecycle.Lifecycle.Event.ON_DESTROY
-import androidx.lifecycle.Lifecycle.Event.ON_PAUSE
 import androidx.lifecycle.Lifecycle.Event.ON_RESUME
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.OnLifecycleEvent
@@ -45,6 +44,7 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MARKET_PLACE
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFavouriteProductsListSecondPartEnabled
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isProductDetailsV3Enabled
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerViewModel
@@ -109,6 +109,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         fun onSimilarOfferUpdated()
         fun onDetailSellerClick(url: String?)
         fun onEcoTaxClick()
+        fun onAddToShoppingListClick()
     }
 
 
@@ -146,6 +147,10 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         }
     }
 
+    fun onAddToListCLickListener() {
+        listener?.onAddToShoppingListClick()
+    }
+
     val originPrice: ObservableField<Spannable?> = ObservableField(getOriginPriceSpannable())
 
     val pricePerUnit = if (product.isMarketPlace) null else product.toPricePerUnitLabel(Locale.getDefault())
@@ -160,6 +165,8 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val benefitCondition: ObservableField<String> = ObservableField()
     fun getBenefit() = benefit?.toUiBenefit(resources, Locale.getDefault(), currency)
     fun getBenefitConditions() = benefit?.toDescription(Locale.getDefault(), resources)
+
+    var isAddToListVisible = !product.isMarketPlace && userSession.isSignedIn() && isFavouriteProductsListSecondPartEnabled()
 
     // Shopping cart (for toolbar)
     val shoppingCartInfo = ObservableField<ToolbarShoppingCartSummary.Model>()

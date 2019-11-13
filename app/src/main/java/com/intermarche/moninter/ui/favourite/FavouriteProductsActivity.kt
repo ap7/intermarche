@@ -36,6 +36,7 @@ import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.utils.SnackbarType
+import com.intermarche.moninter.utils.SnackbarType.ERROR
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
@@ -154,6 +155,19 @@ class FavouriteProductsActivity : NavigableActivity(R.layout.favourite_products_
      * ViewModel Listeners
      * *********************************************/
     val listener = object : FavouriteProductsViewModel.UsualProductsListener {
+        override fun onAddToFavouriteListClick(product: Product) {
+            ChooseBetweenShoppingListsDialogFragment.newInstance(product) { item ->
+                displaySnackbar(messageResId = R.string.favourite_shopping_update_list_snackbar_message,
+                                actionResId = R.string.favourite_shopping_update_list_snackbar_action,
+                                snackbarType = ERROR,
+                                duration = Snackbar.LENGTH_LONG) { launchListDetailsActivity(item) }
+            }.show(supportFragmentManager, ChooseBetweenShoppingListsDialogFragment::class.java.simpleName)
+        }
+
+        private fun launchListDetailsActivity(listItem: ListItemViewModel) {
+            goTo(FavouriteShoppingListDetailsActivity.createIntent(this@FavouriteProductsActivity, listItem.listId, listItem.name))
+        }
+
         override fun onDeleteProductsError() {
             displaySnackbar(R.string.ws_error_delete_usual_product,
                             R.string.retry, Snackbar.LENGTH_LONG, SnackbarType.ERROR) { viewModel.headerListViewModel.get()?.onRemoveClicked() }

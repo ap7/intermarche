@@ -6,15 +6,14 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.view.WindowId
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
+import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.product.toSelectedFilters
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.SimilarOffer
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.Query.Filter
@@ -22,6 +21,9 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
+import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
+import com.intermarche.moninter.ui.favourite.FavouriteShoppingListDetailsActivity
+import com.intermarche.moninter.ui.favourite.ListItemViewModel
 import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.product.families.ProductListViewModel
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
@@ -31,6 +33,9 @@ import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
+import com.intermarche.moninter.utils.SnackbarType.ERROR
+import com.intermarche.moninter.utils.displaySnackbar
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
@@ -111,7 +116,8 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
                                                         view.findViewById(R.id.product_list_emptyview),
                                                         view.findViewById(R.id.product_list_header),
                                                         view.findViewById(R.id.product_list_progressbar),
-                                                        this).apply { onLoading() }
+                                                        this,
+                                                        isUserConnected = viewModel.userSession.isSignedIn()).apply { onLoading() }
     }
 
     override fun onResume() {
@@ -152,7 +158,7 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
 
     override fun onShoppingCartClick(model: ProductCellLayout.Model) {
         dialog = requireActivity().addToShoppingCart(model.product) { quantity ->
-            viewModel.updateItemQuantity(model.product, quantity,offerId = model.product.marketPlace?.offerId)
+            viewModel.updateItemQuantity(model.product, quantity, offerId = model.product.marketPlace?.offerId)
         }
         tagManager.sendAddToCartFromUniverses(product = model.product,
                                               familyName = family.name,
@@ -163,7 +169,7 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
     }
 
     override fun onShoppingCartQuantityClick(model: ProductCellLayout.Model) {
-        delegate!!.showQuantityPicker(model.product,model.offerId)
+        delegate!!.showQuantityPicker(model.product, model.offerId)
         tagManager.sendUsedQuantityPicker()
         tagManager.sendAddToCartFromUniverses(product = model.product,
                                               familyName = family.name,
@@ -206,6 +212,19 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
         tagManager.sendProductDetailsOutOfAllPromotions()
     }
 
+    override fun onAddToShoppingListClick(product: Product) {
+        ChooseBetweenShoppingListsDialogFragment.newInstance(product) { item ->
+            requireActivity().displaySnackbar(messageResId = R.string.favourite_shopping_update_list_snackbar_message,
+                                              actionResId = R.string.favourite_shopping_update_list_snackbar_action,
+                                              snackbarType = ERROR,
+                                              duration = Snackbar.LENGTH_LONG) { launchListDetailsActivity(item) }
+        }.show(fragmentManager, ChooseBetweenShoppingListsDialogFragment::class.java.simpleName)
+    }
+
+    private fun launchListDetailsActivity(item: ListItemViewModel) {
+        goTo(FavouriteShoppingListDetailsActivity.createIntent(requireContext(), item.listId, item.name))
+    }
+
     /* ***************** */
     /*      Filters      */
     /* ***************** */
@@ -235,7 +254,7 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
     /* ***************** */
 
     interface Delegate {
-        fun showQuantityPicker(product: Product,offerId: String?)
+        fun showQuantityPicker(product: Product, offerId: String?)
         fun showFilters(data: Observable<State<Pair<List<UiFilterGroup>, Int>>>)
         fun showSort()
         fun onShowDetails(product: Product, view: ProductCellLayout)

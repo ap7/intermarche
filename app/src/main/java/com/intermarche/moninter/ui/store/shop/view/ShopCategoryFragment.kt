@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
+import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.core.product.Sort
@@ -20,6 +21,9 @@ import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
+import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
+import com.intermarche.moninter.ui.favourite.FavouriteShoppingListDetailsActivity
+import com.intermarche.moninter.ui.favourite.ListItemViewModel
 import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
@@ -29,6 +33,9 @@ import com.intermarche.moninter.ui.store.shop.ProductListViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
+import com.intermarche.moninter.utils.SnackbarType.ERROR
+import com.intermarche.moninter.utils.displaySnackbar
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
@@ -107,7 +114,8 @@ class ShopCategoryFragment : Fragment(), ProductListViewManager.Callbacks {
                                                         this,
                                                         filterEnabled = true,
                                                         sortOrderEnabled = true,
-                                                        headerEnabled = true)
+                                                        headerEnabled = true,
+                                                        isUserConnected = viewModel.userSession.isSignedIn())
     }
 
     override fun onResume() {
@@ -175,6 +183,19 @@ class ShopCategoryFragment : Fragment(), ProductListViewManager.Callbacks {
 
     override fun onQuickViewOpened(product: Product) {
         // TODO tag
+    }
+
+    override fun onAddToShoppingListClick(product: Product) {
+        ChooseBetweenShoppingListsDialogFragment.newInstance(product) { item ->
+            requireActivity().displaySnackbar(messageResId = R.string.favourite_shopping_update_list_snackbar_message,
+                                              actionResId = R.string.favourite_shopping_update_list_snackbar_action,
+                                              snackbarType = ERROR,
+                                              duration = Snackbar.LENGTH_LONG) { launchListDetailsActivity(item) }
+        }.show(fragmentManager, ChooseBetweenShoppingListsDialogFragment::class.java.simpleName)
+    }
+
+    private fun launchListDetailsActivity(item: ListItemViewModel) {
+        goTo(FavouriteShoppingListDetailsActivity.createIntent(requireContext(), item.listId, item.name))
     }
 
     override fun onSortClick() {

@@ -5,13 +5,13 @@ import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.app.NeedReLoggingManager
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
-import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.Completable
 import net.openid.appauth.AppAuthConfiguration
 import timber.log.Timber
 
-open class SignOutViewModel(private val itmConnectProvider: ItmConnectProvider, private val userSession: UserSession, private val syncAccountInteractor: SyncAccountInteractor, val authConfig: AppAuthConfiguration) : ViewModel() {
+open class SignOutViewModel(private val itmConnectProvider: ItmConnectProvider, private val userSession: UserSession, private val syncAccountInteractor: SyncAccountInteractor, val authConfig: AppAuthConfiguration, var favouriteListsRepository: FavouriteListsRepository) : ViewModel() {
     val endSessionUrl
         get() = itmConnectProvider.authStateManager.getEndSessionUrl()
 
@@ -26,6 +26,7 @@ open class SignOutViewModel(private val itmConnectProvider: ItmConnectProvider, 
         signOutObsevable().subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
+                               favouriteListsRepository.dropFavouriteShoppingListsCache()
                                showLogoutTabListener.invoke()
                            }, { error ->
                                showLogoutTabListener.invoke()
@@ -50,7 +51,7 @@ open class SignOutViewModel(private val itmConnectProvider: ItmConnectProvider, 
 
 }
 
-class SignOutViewModelFactory(private val itmConnectProvider: ItmConnectProvider, private val userSession: UserSession, private val syncAccountInteractor: SyncAccountInteractor, private val authConfig: AppAuthConfiguration) {
-    fun supply(): SignOutViewModel = SignOutViewModel(itmConnectProvider, userSession, syncAccountInteractor, authConfig = authConfig)
+class SignOutViewModelFactory(private val itmConnectProvider: ItmConnectProvider, private val userSession: UserSession, private val syncAccountInteractor: SyncAccountInteractor, private val authConfig: AppAuthConfiguration, var favouriteListsRepository: FavouriteListsRepository) {
+    fun supply(): SignOutViewModel = SignOutViewModel(itmConnectProvider, userSession, syncAccountInteractor, authConfig = authConfig, favouriteListsRepository = favouriteListsRepository)
 }
 

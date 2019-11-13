@@ -1,10 +1,12 @@
 package com.intermarche.moninter.ui.favourite
 
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
 import androidx.appcompat.app.AlertDialog
 import androidx.databinding.ObservableArrayList
+import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.FavouriteListDetailsActivityBinding
@@ -29,6 +31,8 @@ import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
+import com.intermarche.moninter.utils.SnackbarType.ERROR
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -60,6 +64,7 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
         fun createIntent(source: Context, selectedListId: Int, selectedListName: String) = source.intentFor<FavouriteShoppingListDetailsActivity>().apply {
             this.putExtra(SELECTED_LIST_ID_KEY, selectedListId)
             this.putExtra(SELECTED_LIST_NAME_KEY, selectedListName)
+            addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
         }
     }
 
@@ -73,9 +78,13 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
         }
         viewModel.listId = intent.extras?.getInt(SELECTED_LIST_ID_KEY) ?: 0
         viewModel.isFavouriteListDetails = true
+        val listName = intent.extras?.getString(SELECTED_LIST_NAME_KEY)
         bindings.model = viewModel
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        supportActionBar?.title = intent.extras?.getString(SELECTED_LIST_NAME_KEY)
+        listName?.let {
+            viewModel.listName = it
+            supportActionBar?.title = it
+        }
     }
 
     override fun onResume() {
@@ -191,6 +200,19 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
 
     override fun onQuickViewClose(productId: String) {
         //Nothing to do
+    }
+
+    override fun onAddToFavouriteListClick(product: Product) {
+        ChooseBetweenShoppingListsDialogFragment.newInstance(product) { item ->
+            displaySnackbar(messageResId = R.string.favourite_shopping_update_list_snackbar_message,
+                            actionResId = R.string.favourite_shopping_update_list_snackbar_action,
+                            snackbarType = ERROR,
+                            duration = Snackbar.LENGTH_LONG) { launchListDetailsActivity(item) }
+        }.show(supportFragmentManager, ChooseBetweenShoppingListsDialogFragment::class.java.simpleName)
+    }
+
+    private fun launchListDetailsActivity(listItem: ListItemViewModel) {
+        goTo(FavouriteShoppingListDetailsActivity.createIntent(this, listItem.listId, listItem.name))
     }
 
 }

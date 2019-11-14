@@ -16,6 +16,7 @@ import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.isPhysical
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.widget.GATagCardView
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.drawableBottom
 import com.intermarche.moninter.utils.getColorCompat
@@ -29,7 +30,7 @@ import com.intermarche.moninter.utils.show
 import java.lang.System.currentTimeMillis
 import java.util.LinkedList
 
-class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : CardView(context, attrs) {
+class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : GATagCardView(context, attrs) {
     private val storeNameTextView by bindView<TextView>(R.id.store_locator_store_cell_name)
     private val storeDetail by bindView<TextView>(R.id.store_locator_store_cell_detail)
     private val storeAdress by bindView<TextView>(R.id.store_locator_store_cell_adress)
@@ -40,7 +41,9 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : CardView(
 
     var onStoreClickListener: OnStoreClickListener? = null
 
-    fun bind(model: Model) {
+    fun bind(model: Model,position:Int?) {
+        eventLabel=position.toString()
+        eventName=context.getString(R.string.interaction_store_locator_list_choose)
         accessModeViews = LinkedList(mutableListOf(findViewById<TextView>(R.id.store_locator_store_cell_mode1).apply { hide() },
                                                    findViewById<TextView>(R.id.store_locator_store_cell_mode2).apply { hide() },
                                                    findViewById<TextView>(R.id.store_locator_store_cell_mode3).apply { hide() }))

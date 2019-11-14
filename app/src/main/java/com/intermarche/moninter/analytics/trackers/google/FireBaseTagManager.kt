@@ -2,6 +2,7 @@ package com.intermarche.moninter.analytics.trackers.google
 
 import android.os.Bundle
 import com.google.firebase.analytics.FirebaseAnalytics
+import com.intermarche.moninter.data.util.TagAnalyticsResponseJson.EventTag
 import com.intermarche.moninter.data.util.TagAnalyticsResponseJson.ScreenTAG
 import com.intermarche.moninter.data.util.toSlugify
 
@@ -33,5 +34,12 @@ class FireBaseTagManager(private val fireBaseAnalytics: FirebaseAnalytics) {
 
     }
 
+    fun sendEventTag(eventTag: EventTag) {
+        val bundle = Bundle()
+        eventTag.value.params.forEach {
+            bundle.putString(it.key, it.value.toString().toSlugify())
+        }
+        fireBaseAnalytics.logEvent(eventTag.value.name, bundle)
+    }
 
 }

@@ -31,7 +31,6 @@ import javax.inject.Inject
 
 
 abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity() {
-
     @Inject lateinit var appVersionManager: AppVersionManager
     @Inject lateinit var tagManager: TagManager
     @Inject lateinit var tagContext: TagContext

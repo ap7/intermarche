@@ -44,7 +44,8 @@ class DeliveryMethodsViewManager(view: View,
                                                           isInSingleMode,
                                                           cartSummary,
                                                           cumbersome,
-                                                          benefitExpirationDate)
+                                                          benefitExpirationDate,
+                                                          tagManager)
 
         viewpager.addOnPageChangeListener(adapter)
         viewpager.adapter = adapter
@@ -63,7 +64,8 @@ class DeliveryMethodsViewManager(view: View,
                                               private val isInSingleMode: Boolean,
                                               private val cartSummary: ShoppingCartSummary,
                                               private val cumbersome: List<Item>,
-                                              private val benefitExpirationDate: ZonedDateTime?) : FragmentStatePagerAdapter(fm), OnPageChangeListener {
+                                              private val benefitExpirationDate: ZonedDateTime?,
+                                              private val tagManager: TagManager) : FragmentStatePagerAdapter(fm), OnPageChangeListener {
 
         private val weakRefs = WeakHashMap<Int, PagerAware>()
 
@@ -98,6 +100,8 @@ class DeliveryMethodsViewManager(view: View,
 
         override fun onPageSelected(position: Int) {
             weakRefs[position]?.onPageSelected()
+            tagManager.tagEvent(context, context.getString(R.string.interaction_checkout_shipping_tab), deliverMethodsList[position].toTitle(context))
+
         }
 
         override fun getItemPosition(`object`: Any): Int {

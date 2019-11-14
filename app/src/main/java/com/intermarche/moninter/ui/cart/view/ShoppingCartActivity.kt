@@ -135,8 +135,9 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                              EmptyCartView(viewModel.isUserSignedIn, rootView) { manageEmtyCartButtonClick() },
                              NoEcommerceCartView(rootView) { goTo(StoreLocatorActivity.createIntent(this)) },
                              FooterCartView(rootView.findViewById(R.id.shopping_cart_footer),
-                                            actionNameResource = R.string.shopping_cart_footer_validate_action)
-                             { validateUserStatus() },
+                                            actionNameResource = R.string.shopping_cart_footer_validate_action,
+                                            actionCart = { validateUserStatus() })
+                             ,
                              onStateChange = { invalidateOptionsMenu() })
         }
     }
@@ -490,7 +491,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     private fun validateUserStatus() {
         if (viewModel.isUserSignedIn) {
-
+            tagManager.tagEvent(this, appellant = getString(R.string.interaction_cart_validate), eventLabel = "validation::${tagContext.cartId}")
             disposables += viewModel.observeAccount()
                     .subscribe({ account ->
                                    if (account.isMinimal) {

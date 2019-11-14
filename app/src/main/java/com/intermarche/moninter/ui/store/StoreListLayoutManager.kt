@@ -151,7 +151,7 @@ class StoreListLayoutManager(private val rootView: View) {
         storeHeaderBottom.hide(50)
 
         storeCell.apply {
-            bind(store)
+            bind(store,null)
             if (visibility != View.VISIBLE)
                 startAnimation(AnimationUtils.loadAnimation(rootView.context, R.anim.bottom_up))
             show()

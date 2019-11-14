@@ -8,6 +8,10 @@ import android.view.View
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.id
+import com.intermarche.moninter.R.string
+import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.analytics.TagContext.Companion
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.home.HomeCustomisation
 import com.intermarche.moninter.domain.home.KeyHomeItems.COMMANDES
@@ -279,8 +283,12 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                         is StorePresent -> {
                             homeStoreLayout.bindStore(storeStatus.store,
                                                       onChangeStoreClickListener = { goTo(StoreLocatorActivity.createIntent(this), REQUEST_CODE_LOCATOR) },
-                                                      onStoreDetailsClickListener = { goTo(StoreDetailActivity.createIntent(this, storeStatus.store, DRIVE)) },
-                                                      onTimeSlotsClickListener = { goTo(TimeSlotsActivity.createIntent(this)) })
+                                                      onStoreDetailsClickListener = {
+                                                          tagManager.tagEvent(context = this, eventLabel = "${tagContext.screensVariables[TagContext.STORE_ID_ITM_KEY]}::${tagContext.screensVariables.get(TagContext.STORE_CITY_KEY)}", appellant = getString(string.interaction_home_show_shop_details))
+                                                          goTo(StoreDetailActivity.createIntent(this, storeStatus.store, DRIVE)) },
+                                                      onTimeSlotsClickListener = {
+                                                          goTo(TimeSlotsActivity.createIntent(this))
+                                                      })
                             if (storeStatus.store.eCommerceIsAvailable()) {
                                 manageNextTimeSlot()
                             } else {

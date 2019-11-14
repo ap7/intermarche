@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 
-<androidx.constraintlayout.widget.ConstraintLayout
+<com.intermarche.moninter.ui.widget.GATagConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -10,6 +10,7 @@
     android:layout_margin="@dimen/value_8dp"
     android:foreground="@drawable/rectangle_with_grey_stroke_and_radius"
     android:gravity="center_horizontal"
+    app:eventName="@string/interaction_home_prospectus"
     android:orientation="vertical">
 
     <ImageView
@@ -47,4 +48,4 @@
             android:layout_centerHorizontal="true"
             tools:text="Les 4 semaines les moins chères de France"/>
     </RelativeLayout>
-</androidx.constraintlayout.widget.ConstraintLayout>
+</com.intermarche.moninter.ui.widget.GATagConstraintLayout>

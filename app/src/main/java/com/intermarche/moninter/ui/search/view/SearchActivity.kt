@@ -157,6 +157,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         searchViewManager.setOnQueryTextListener(object : OnQueryTextListener {
             override fun onQueryTextSubmit(text: String): Boolean {
                 tagManager.sendProductSearch()
+                tagManager.tagEvent(this@SearchActivity, getString(R.string.interaction_search_product_completion), eventLabel = text)
                 autocompleteViewModel.saveLastQuery(text)
                 setResultsMode(text)
                 return true

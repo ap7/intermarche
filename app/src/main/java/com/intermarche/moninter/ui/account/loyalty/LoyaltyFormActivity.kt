@@ -98,7 +98,6 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
         if (viewModel.flowType == FlowType.CREATION) {
             setTitle(R.string.loyalty_form_title)
             button.setText(R.string.loyalty_form_create_cta)
-
             birthDate.date = viewModel.form.birthDate
             birthDate.onDateChanged = { viewModel.form.birthDate = it }
             birthDate.maxDate = legalSubscriptionBirthDate
@@ -237,6 +236,7 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
 
     private fun attemptNext() {
         if (formValidator.validateForm()) {
+            tagManager.tagEvent(this,eventLabel = getString(R.string.event_label_succes),appellant = getString(R.string.interaction_loyalty_create_validate) )
             goTo(LoyaltyTosActivity.createIntent(this))
         }
     }

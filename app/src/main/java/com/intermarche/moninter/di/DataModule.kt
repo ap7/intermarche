@@ -538,8 +538,8 @@ class DataModule {
      * ****************************************/
     @Singleton
     @Provides
-    fun provideTagContext(storesManager: UserStoresManager, onlinePreferences: OnlinePreferences, productCategoryRepository: ProductCategoryRepository, userSession: UserSession,dataLayerRepository: DataLayerRepository) =
-            TagContext(storesManager, onlinePreferences, productCategoryRepository, userSession,dataLayerRepository = dataLayerRepository)
+    fun provideTagContext(storesManager: UserStoresManager, onlinePreferences: OnlinePreferences, productCategoryRepository: ProductCategoryRepository, userSession: UserSession,shoppingCartRepository: ShoppingCartRepository,dataLayerRepository: DataLayerRepository) =
+            TagContext(storesManager, onlinePreferences, productCategoryRepository, userSession,shoppingCartRepository,dataLayerRepository = dataLayerRepository)
 
     @Singleton
     @Provides

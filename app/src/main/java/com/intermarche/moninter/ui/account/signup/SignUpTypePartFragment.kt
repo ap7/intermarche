@@ -105,12 +105,18 @@ class SignUpTypePartFragment : BasePlacesFragment(), Listener, OnConnectionFaile
     }
 
     override fun onAccountCreated() {
+        if (isAdded) {
+            tagManager.tagEvent(activity, eventLabel = getString(R.string.event_label_succes), appellant = getString(R.string.interaction_account_creation_identity_create))
+        }
         activity.goTo(EmailActivationActivity.createFirstStepIntent(activity, viewModel.form.email!!))
         activity.injector.releaseSignUpComponent()
         activity.finish()
     }
 
     override fun onError(error: Throwable) {
+        if (isAdded) {
+            tagManager.tagEvent(activity, eventLabel = getString(R.string.event_label_fail), appellant = getString(R.string.interaction_account_creation_identity_create))
+        }
         activity.displaySnackbar(error.toCommonErrorStringRes(true))
     }
 

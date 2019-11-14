@@ -5,6 +5,7 @@ import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP
 import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.datalayer.DataLayer
 import com.intermarche.moninter.domain.datalayer.DataLayerRepository
 import com.intermarche.moninter.domain.product.Product
@@ -29,6 +30,7 @@ class TagContext(private val storesManager: UserStoresManager,
                  private val onlinePreferences: OnlinePreferences,
                  private val productCategoryRepository: ProductCategoryRepository,
                  private val userSession: UserSession,
+                 private val shoppingCartRepository: ShoppingCartRepository,
                  private val dataLayerRepository: DataLayerRepository) {
 
     init {
@@ -57,6 +59,9 @@ class TagContext(private val storesManager: UserStoresManager,
 
     val clientID: String?
         get() = onlinePreferences.getAuthProfile()?.accountId
+
+    val cartId: String?
+        get() = shoppingCartRepository.cartId
 
     var categoriesById: Map<Int, ProductCategory> = HashMap()
 
@@ -119,6 +124,7 @@ class TagContext(private val storesManager: UserStoresManager,
 
     fun updatePageBrand(brand: String?) {
         screensVariables[PRODUCT_BRAND_KEY] = brand?.toSlugify() ?: ""
+        screensVariables[PAGE_BRAND_KEY] = brand?.toSlugify() ?: ""
     }
 
     fun updatePageProspectusName(prospectusName: String) {
@@ -136,6 +142,10 @@ class TagContext(private val storesManager: UserStoresManager,
     fun updateSearchResult(totalPageNumber: Int, totalResult: Int) {
         screensVariables[SEARCH_RESULTS_NUMBER_KEY] = totalResult
         screensVariables[SEARCH_PAGE_NUMBER_KEY] = totalPageNumber
+    }
+
+    fun updateEventScreen(screenName: String) {
+        screensVariables[EVENT_SCREEN_KEY] = screenName
     }
 
     //================================================
@@ -202,7 +212,6 @@ class TagContext(private val storesManager: UserStoresManager,
 
 
     private fun TimeSlot.formatSlotDateTAG() = start.format(DateTimeFormatter.ofPattern("yyyymmdd_hh:mm:ss", Locale.FRANCE))
-
     private fun observeCategories() {
         productCategoryRepository.observeCategories()
                 .subscribeOn(ItmSchedulers.io())
@@ -290,6 +299,7 @@ class TagContext(private val storesManager: UserStoresManager,
         const val PAGE_SUB_SUB_CATEGORY_KEY = "page_sub_sub_category"
         const val PAGE_BRAND_KEY = "page_brand"
         const val PAGE_NAME_KEY = "page_name"
+        const val EVENT_SCREEN_KEY = "event_screen"
         const val PAGE_SHOP_NAME_KEY = "page_shop_name"
         const val PAGE_TYPE_KEY = "page_type"
         const val PAGE_PROSPECTUS_NAME_KEY = "page_prospectus_name"

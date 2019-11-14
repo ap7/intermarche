@@ -26,9 +26,9 @@ open class GATagButtonView @JvmOverloads constructor(context: Context, attribute
         eventName = eventParams.second
     }
 
-    override fun setOnClickListener(l: OnClickListener?) {
-        if (l !is GaClickListener) {
-            super.setOnClickListener(GATAGUtils.warpClickListener(l))
+    override fun setOnClickListener(listener: OnClickListener?) {
+        if (listener !is GaClickListener) {
+            super.setOnClickListener(GATAGUtils.warpClickListener(listener))
         }
     }
 }

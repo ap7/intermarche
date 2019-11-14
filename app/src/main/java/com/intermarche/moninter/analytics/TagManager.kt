@@ -839,11 +839,11 @@ class TagManager(private val tagLooper: TagLooper,
         eventTag?.let { tag ->
             val newParams: ArrayList<FieldJson> = ArrayList()
             tag.value.params.forEach {
-                val value = it.value
-                when {
-                    it.key == EVENT_LABEL_KEY -> newParams.add(FieldJson(it.key,
-                                                                         value =eventLabel?:"undefined", values = null))
-                    it.key == EVENT_SCREEN_KEY -> newParams.add(FieldJson(it.key, value = tagContext.screensVariables[EVENT_SCREEN_KEY]
+                when (it.key) {
+                    EVENT_LABEL_KEY -> newParams.add(FieldJson(it.key,
+                                                               value = eventLabel
+                                                                       ?: "undefined", values = null))
+                    EVENT_SCREEN_KEY -> newParams.add(FieldJson(it.key, value = tagContext.screensVariables[EVENT_SCREEN_KEY]
                             ?: "undefined", values = null))
                     else -> newParams.add(FieldJson(key = it.key, value = it.value, values = null))
                 }

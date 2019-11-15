@@ -117,6 +117,7 @@ import com.intermarche.moninter.ui.checkout.payment.PaymentViewModelFactory
 import com.intermarche.moninter.ui.checkout.shipping.DeliveryShippingViewModelFactory
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressViewModelFactory
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogViewModelFactory
+import com.intermarche.moninter.ui.favourite.FavouriteListCreationDialogViewModelFactory
 import com.intermarche.moninter.ui.favourite.FavouriteListsViewModelFactory
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModelFactory
 import com.intermarche.moninter.ui.favourite.FavouriteViewModelFactory
@@ -531,6 +532,11 @@ class AppModule(private val application: Application) {
     @Provides
     fun provideChooseBetweenShoppingListsDialogViewModelFactory(favouriteListsRepository: FavouriteListsRepository): ChooseBetweenShoppingListsDialogViewModelFactory {
         return ChooseBetweenShoppingListsDialogViewModelFactory(favouriteListsRepository)
+    }
+
+    @Provides
+    fun provideFavouriteListCreationDialogViewModelFactory(favouriteListsRepository: FavouriteListsRepository): FavouriteListCreationDialogViewModelFactory {
+        return FavouriteListCreationDialogViewModelFactory(favouriteListsRepository)
     }
 
     @Provides

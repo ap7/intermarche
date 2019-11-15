@@ -26,7 +26,7 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 
-class FavouriteListsViewModel(private val favouriteListsRepository: FavouriteListsRepository, val onItemClick: ((ShoppingListItem) -> Unit)? = null) : ViewModel(), LifecycleObserver {
+class FavouriteListsViewModel(private val favouriteListsRepository: FavouriteListsRepository) : ViewModel(), LifecycleObserver {
 
     val isLoading = ObservableBoolean(false)
     var visibilityPullToRefresh = ObservableBoolean(true)
@@ -55,6 +55,7 @@ class FavouriteListsViewModel(private val favouriteListsRepository: FavouriteLis
         shoppingList.clear()
         visibilityPullToRefresh.set(true)
         if (list.isEmpty()) {
+            listVisibility.set(false)
             emptyState.set(EmptyStateViewModel(titleRes = R.string.favourite_shopping_empty_lists_title,
                                                imageRes = R.drawable.ic_shopping_empty_list_error,
                                                infoRes = R.string.favourite_shopping_empty_lists_description))
@@ -63,7 +64,7 @@ class FavouriteListsViewModel(private val favouriteListsRepository: FavouriteLis
             emptyState.set(null)
             shoppingList.addAll(list.map { shoppingListItem ->
                 FavouriteListItemViewModel(shoppingListItem, {
-                    onItemClick?.invoke(it)
+                    callback?.onListItemClick(it)
                 })
             })
         }
@@ -71,10 +72,22 @@ class FavouriteListsViewModel(private val favouriteListsRepository: FavouriteLis
 
     private fun onFailure(throwable: Throwable) {
         Timber.e(throwable)
+        listVisibility.set(false)
         visibilityPullToRefresh.set(false)
         emptyState.set(EmptyStateViewModel(titleRes = throwable.toCommonErrorStringRes(), imageRes = drawable.img_warning_connect, actions = listOf(
                 ActionViewModel(actionRes = string.retry, onClick = ::refreshShoppingList, isPrimary = false)
         )))
+    }
+
+    fun onCreateListClick() {
+        callback?.onCreateListClick()
+    }
+
+    var callback: FavouriteListsViewModelCallback? = null
+
+    interface FavouriteListsViewModelCallback {
+        fun onListItemClick(shoppingListItem: ShoppingListItem)
+        fun onCreateListClick()
     }
 }
 
@@ -96,5 +109,5 @@ class FavouriteListItemViewModel(val item: ShoppingListItem, val onItemClick: ((
 }
 
 class FavouriteListsViewModelFactory(private val favouriteListsRepository: FavouriteListsRepository) {
-    fun supply(onItemClick: ((ShoppingListItem) -> Unit)? = null) = FavouriteListsViewModel(favouriteListsRepository, onItemClick)
+    fun supply() = FavouriteListsViewModel(favouriteListsRepository)
 }

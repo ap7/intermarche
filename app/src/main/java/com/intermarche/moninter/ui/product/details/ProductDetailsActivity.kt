@@ -243,7 +243,7 @@ class ProductDetailsActivity : BaseActivity(
     }
 
     override fun onAddToShoppingListClick() {
-        ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = supportFragmentManager, callback = this)
+        ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = supportFragmentManager)
     }
 
     override fun onAddToListSuccess(shoppingListItem: ListItemViewModel) {

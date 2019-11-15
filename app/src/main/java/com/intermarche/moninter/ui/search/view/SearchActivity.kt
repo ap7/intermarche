@@ -515,7 +515,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     }
 
     override fun onAddToShoppingListClick(product: Product) {
-        ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = supportFragmentManager, callback = this)
+        ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = supportFragmentManager)
     }
 
     override fun onAddToListSuccess(shoppingListItem: ListItemViewModel) {

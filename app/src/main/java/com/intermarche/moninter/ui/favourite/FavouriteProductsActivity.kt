@@ -20,11 +20,11 @@ import com.intermarche.moninter.ui.account.management.SignOutViewModel
 import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
-import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus
-import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus.USER_CONNECTED_WITHOUT_ECOMMERCE
-import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus.USER_CONNECTED_WITH_ECOMMERCE_LIST_EMPTY
-import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus.USER_CONNECTED_WITH_ECOMMERCE_LIST_NOT_EMPTY
-import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus.USER_NOT_CONNECTED
+import com.intermarche.moninter.ui.favourite.FavouriteProductsItemViewModel.ScreenStatus
+import com.intermarche.moninter.ui.favourite.FavouriteProductsItemViewModel.ScreenStatus.USER_CONNECTED_WITHOUT_ECOMMERCE
+import com.intermarche.moninter.ui.favourite.FavouriteProductsItemViewModel.ScreenStatus.USER_CONNECTED_WITH_ECOMMERCE_LIST_EMPTY
+import com.intermarche.moninter.ui.favourite.FavouriteProductsItemViewModel.ScreenStatus.USER_CONNECTED_WITH_ECOMMERCE_LIST_NOT_EMPTY
+import com.intermarche.moninter.ui.favourite.FavouriteProductsItemViewModel.ScreenStatus.USER_NOT_CONNECTED
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_FAVOURITE
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
@@ -154,10 +154,10 @@ class FavouriteProductsActivity : NavigableActivity(R.layout.favourite_products_
     /* *********************************************
      * ViewModel Listeners
      * *********************************************/
-    val listener = object : FavouriteProductsViewModel.UsualProductsListener {
+    val listener = object : FavouriteProductsViewModel.FavouriteProductsListener {
 
         override fun onAddToFavouriteListClick(product: Product) {
-            ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = supportFragmentManager, callback = this@FavouriteProductsActivity)
+            ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = supportFragmentManager)
         }
 
         override fun onDeleteProductsError() {

@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.view.MenuItem
 import androidx.appcompat.app.AlertDialog
 import androidx.databinding.ObservableArrayList
+import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.FavouriteListDetailsActivityBinding
@@ -19,9 +20,9 @@ import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.management.SignOutViewModel
 import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
+import com.intermarche.moninter.ui.favourite.FavouriteProductsItemViewModel.ScreenStatus
+import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.FavouriteProductsListener
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ListDetailsListener
-import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.UsualProductsListener
-import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_FAVOURITE
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
@@ -31,6 +32,8 @@ import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
+import com.intermarche.moninter.utils.SnackbarType
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -38,7 +41,7 @@ import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
 class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourite_list_details_activity, Type.FAVOURITES),
-        QuantityPickerDialog.OnDialogInteractionListener, UsualProductsListener, ListDetailsListener, ChooseBetweenShoppingListsDialogFragmentCallback {
+        QuantityPickerDialog.OnDialogInteractionListener, FavouriteProductsListener, ListDetailsListener, ChooseBetweenShoppingListsDialogFragmentCallback {
 
     @Inject
     override lateinit var tagManager: TagManager
@@ -142,7 +145,7 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
             setTitle(R.string.add_all_items_popup_title)
             setMessage(getString(if (availableProductsNumber > 1) R.string.add_all_items_popup_value_plural else R.string.add_all_items_popup_value,
                                  availableProductsNumber,
-                                 viewModel.productsViewModel.filterIsInstance<UsualProductViewModel>().size,
+                                 viewModel.productsViewModel.filterIsInstance<FavouriteProductsItemViewModel>().size,
                                  viewModel.availableProducts.map { it.price }.sum().round().toString()))
             setPositiveButton(R.string.add_all_items_popup_button_add) { dialog, _ ->
                 dialog.dismiss()
@@ -189,7 +192,8 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
     }
 
     override fun onDeleteProductsError() {
-        //Nothing to do
+        displaySnackbar(R.string.ws_error_delete_usual_product,
+                        R.string.retry, Snackbar.LENGTH_LONG, SnackbarType.ERROR) { viewModel.headerListViewModel.get()?.onRemoveClicked() }
     }
 
     override fun onQuickViewOpen(product: Product) {
@@ -201,7 +205,7 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
     }
 
     override fun onAddToFavouriteListClick(product: Product) {
-        ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = supportFragmentManager, callback = this)
+        ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = supportFragmentManager)
     }
 
     override fun onAddToListSuccess(shoppingListItem: ListItemViewModel) {

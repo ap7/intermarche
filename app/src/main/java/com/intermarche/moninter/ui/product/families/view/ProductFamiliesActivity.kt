@@ -14,7 +14,9 @@ import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.account.management.SignOutViewModel
 import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
-import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
+import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
+import com.intermarche.moninter.ui.favourite.ListItemViewModel
+import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
 import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PRODUCT_FAMILY
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
@@ -28,7 +30,15 @@ import com.intermarche.moninter.ui.shared.views.product.filter.SearchFilterViewM
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.shared.views.product.sort.SortOrderDrawerManager
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
-import com.intermarche.moninter.utils.*
+import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.getViewModel
+import com.intermarche.moninter.utils.go
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.rootView
+import com.intermarche.moninter.utils.show
+import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
@@ -36,7 +46,8 @@ import javax.inject.Inject
 
 class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_activity, Type.SHELVES),
         QuantityPickerDialog.OnDialogInteractionListener,
-        ProductFamilyFragment.Delegate {
+        ProductFamilyFragment.Delegate,
+        ChooseBetweenShoppingListsDialogFragmentCallback {
 
     companion object {
         private val ARG_SHELF_CATEGORY = "x-shelf-category"
@@ -90,10 +101,10 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
         universe = intent.extras.getParcelable(ProductFamiliesActivity.ARG_UNIVERSE_CATEGORY)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         title = shelf.name
-        signOutViewModel=getViewModel { signOutViewModelFactory.supply() }
-        signOutViewModel.setShouldLoggoutBehaviorSubscriber(){
+        signOutViewModel = getViewModel { signOutViewModelFactory.supply() }
+        signOutViewModel.setShouldLoggoutBehaviorSubscriber() {
             showLogoutTab()
-            }
+        }
 
         tagManager.sendShelfVisited(shelf.name)
     }
@@ -179,5 +190,7 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
         startActivity(ProductDetailsActivity.createIntent(this, product, FROM_PRODUCT_FAMILY), activityOptions.toBundle())
     }
 
-
+    override fun onAddToListSuccess(shoppingListItem: ListItemViewModel) {
+        displayConfirmationSnackBar(this, shoppingListItem)
+    }
 }

@@ -18,6 +18,7 @@ open class SignOutViewModel(private val itmConnectProvider: ItmConnectProvider, 
     fun signOutObsevable(): Completable {
         return Completable.fromCallable { userSession.signOut() }.doFinally {
             syncAccountInteractor.reinitCache()
+            favouriteListsRepository.dropFavouriteShoppingListsCache()
         }
     }
 
@@ -26,7 +27,6 @@ open class SignOutViewModel(private val itmConnectProvider: ItmConnectProvider, 
         signOutObsevable().subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
-                               favouriteListsRepository.dropFavouriteShoppingListsCache()
                                showLogoutTabListener.invoke()
                            }, { error ->
                                showLogoutTabListener.invoke()

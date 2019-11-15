@@ -22,11 +22,10 @@ class ChooseBetweenShoppingListsDialogFragment : DialogFragment(), ShoppingListC
 
     companion object {
         const val PRODUCT_KEY = "PRODUCT_KEY"
-        fun newInstance(product: Product, fragmentManager: FragmentManager?, callback: ChooseBetweenShoppingListsDialogFragmentCallback) = ChooseBetweenShoppingListsDialogFragment().apply {
+        fun newInstance(product: Product, fragmentManager: FragmentManager?) = ChooseBetweenShoppingListsDialogFragment().apply {
             arguments = Bundle().apply {
                 putParcelable(PRODUCT_KEY, product)
             }
-            chooseBetweenShoppingListsDialogFragmentCallback = callback
         }.show(fragmentManager, this::class.java.simpleName)
 
     }
@@ -40,6 +39,12 @@ class ChooseBetweenShoppingListsDialogFragment : DialogFragment(), ShoppingListC
     override fun onAttach(context: Context?) {
         super.onAttach(context)
         injector.appComponent().inject(this)
+        if (context is ChooseBetweenShoppingListsDialogFragmentCallback) chooseBetweenShoppingListsDialogFragmentCallback = context
+    }
+
+    override fun onDetach() {
+        super.onDetach()
+        chooseBetweenShoppingListsDialogFragmentCallback = null
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

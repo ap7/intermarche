@@ -21,9 +21,6 @@ import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
-import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
-import com.intermarche.moninter.ui.favourite.ListItemViewModel
-import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
 import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.product.families.ProductListViewModel
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
@@ -41,7 +38,7 @@ import io.reactivex.subjects.BehaviorSubject
 import timber.log.Timber
 import javax.inject.Inject
 
-class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks, ChooseBetweenShoppingListsDialogFragmentCallback {
+class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
 
     companion object {
         private const val ARG_FAMILY_CATEGORY = "x-family-category"
@@ -210,11 +207,7 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks, Choo
     }
 
     override fun onAddToShoppingListClick(product: Product) {
-        ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = fragmentManager, callback = this)
-    }
-
-    override fun onAddToListSuccess(shoppingListItem: ListItemViewModel) {
-        displayConfirmationSnackBar(requireActivity(), shoppingListItem)
+        ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = fragmentManager)
     }
 
     /* ***************** */

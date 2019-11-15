@@ -80,9 +80,13 @@
                 style="@style/AppTheme.TextAppearance.Warning"
                 textRes="@{model.error}"
                 visible="@{model.isError}"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/value_16dp"
+                android:ellipsize="end"
+                android:lines="1"
+                app:layout_constraintEnd_toStartOf="@+id/retry"
+                app:layout_constraintHorizontal_bias="0.0"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/popup_body"
                 tools:text="Une erreur est survenue"/>
@@ -97,7 +101,7 @@
                 android:onClick="@{() -> model.onRetryClick()}"
                 android:text="@string/retry"
                 app:layout_constraintBaseline_toBaselineOf="@+id/error"
-                app:layout_constraintStart_toEndOf="@+id/error"
+                app:layout_constraintEnd_toEndOf="parent"
                 />
 
             <com.intermarche.moninter.ui.widget.LoadingButton

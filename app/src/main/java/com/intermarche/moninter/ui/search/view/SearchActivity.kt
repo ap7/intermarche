@@ -32,6 +32,10 @@ import com.intermarche.moninter.ui.account.management.SignOutViewModel
 import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
+import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
+import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
+import com.intermarche.moninter.ui.favourite.ListItemViewModel
+import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
 import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SEARCH
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
@@ -70,8 +74,7 @@ import javax.inject.Inject
 
 class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                                          useNavigableCoordinatorLayout = false),
-        ProductListViewManager.Callbacks, OnDialogInteractionListener, Listener {
-
+        ProductListViewManager.Callbacks, OnDialogInteractionListener, Listener, ChooseBetweenShoppingListsDialogFragmentCallback {
 
     companion object {
         fun createIntent(source: Activity, query: String? = null, startScan: Boolean = false) = source.intentFor<SearchActivity>().apply {
@@ -144,7 +147,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         if (intent.hasExtra(PARAM_SHOULD_SHOW_SCAN_BAR)) {
             showScan = intent.getBooleanExtra(PARAM_SHOULD_SHOW_SCAN_BAR, true)
         }
-        searchViewManager = SearchViewManager(rootView, this, initialQuery)
+        searchViewManager = SearchViewManager(rootView, this, initialQuery, isUserConnected = viewModel.userSession.isSignedIn())
 
         autocompleteViewModel = getViewModel { autocompleteViewModelFactory.supply() }
 
@@ -280,12 +283,12 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                                CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeNetworkInfo()")
                            })
         if (!blockReload) {
-        disposables += viewModel.searchResults
+            disposables += viewModel.searchResults
 
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ state ->
-                               snackbars.forEach { it.dismiss() }
-                               searchViewManager.publishFilter(state.map { products -> Pair(products.filters, products.totalProductCount) })
+                    .observeOn(ItmSchedulers.mainThread())
+                    .subscribe({ state ->
+                                   snackbars.forEach { it.dismiss() }
+                                   searchViewManager.publishFilter(state.map { products -> Pair(products.filters, products.totalProductCount) })
 
                                    when {
                                        state.success -> state.asSuccess().data.let { productList ->
@@ -448,14 +451,15 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     private fun showQuantityPicker(product: Product) {
         product.marketPlace?.let {
             val offerId = it.offerId
-            if (offerId!=null) {
+            if (offerId != null) {
                 QuantityPickerDialog.show(this, product, viewModel.getMKPCartItem(idPdrouct = product.idProduit, offerId = offerId)?.quantityIncrementCount, offerId = it.offerId)
             }
         } ?: kotlin.run {
             QuantityPickerDialog.show(this, product, viewModel.getShoppingCartItem(product.idProduit)?.quantityIncrementCount, offerId = null)
         }
     }
-    private fun updateMarketPlacePriceLocal(product:Product){
+
+    private fun updateMarketPlacePriceLocal(product: Product) {
         val marketPlacePrice = product.marketPlace?.offers?.firstOrNull()?.price
         if (marketPlacePrice != null) {
             product.pricePerUnit = marketPlacePrice
@@ -508,6 +512,14 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view, toolbar!!)
         this.window.applyDefaultTransitions()
         startActivity(ProductDetailsActivity.createIntent(this, product, FROM_SEARCH), activityOptions.toBundle())
+    }
+
+    override fun onAddToShoppingListClick(product: Product) {
+        ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = supportFragmentManager)
+    }
+
+    override fun onAddToListSuccess(shoppingListItem: ListItemViewModel) {
+        displayConfirmationSnackBar(this, shoppingListItem)
     }
 
     private fun onFilterClosed() = tagManager.sendFilterButtonPressed()

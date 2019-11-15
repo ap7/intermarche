@@ -4,7 +4,6 @@ import android.app.Activity
 import android.os.Bundle
 import android.view.MenuItem
 import android.view.View
-import android.view.ViewGroup
 import android.widget.Button
 import android.widget.ImageView
 import com.intermarche.moninter.R
@@ -23,11 +22,13 @@ import com.intermarche.moninter.ui.account.management.SignOutViewModel
 import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
+import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
+import com.intermarche.moninter.ui.favourite.ListItemViewModel
+import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
 import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PROMOTION
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SHOP
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
-import com.intermarche.moninter.ui.product.families.view.ProductFamiliesActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
@@ -44,7 +45,16 @@ import com.intermarche.moninter.ui.store.shop.ShopViewModel
 import com.intermarche.moninter.ui.store.shop.ShopViewModelListener
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
-import com.intermarche.moninter.utils.*
+import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.getViewModel
+import com.intermarche.moninter.utils.go
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.isNullOrEmpty
+import com.intermarche.moninter.utils.rootView
+import com.intermarche.moninter.utils.show
+import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
@@ -52,7 +62,8 @@ import javax.inject.Inject
 
 class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHELVES, useNavigableCoordinatorLayout = false),
         QuantityPickerDialog.OnDialogInteractionListener,
-        ShopCategoryFragment.Delegate, ShopViewModelListener {
+        ShopCategoryFragment.Delegate, ShopViewModelListener,
+        ChooseBetweenShoppingListsDialogFragmentCallback {
 
 
     companion object {
@@ -134,8 +145,8 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
         noEcommerceView.go()
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         observeShop()
-        signOutViewModel=getViewModel { signOutViewModelFactory.supply() }
-        signOutViewModel.setShouldLoggoutBehaviorSubscriber(){   ->
+        signOutViewModel = getViewModel { signOutViewModelFactory.supply() }
+        signOutViewModel.setShouldLoggoutBehaviorSubscriber() { ->
             showLogoutTab()
         }
     }
@@ -268,7 +279,7 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
     }
 
     override fun showQuantityPicker(product: Product) {
-        QuantityPickerDialog.show(this, product, viewModel.getShoppingCartItem(product.idProduit)?.quantityIncrementCount,offerId = null)
+        QuantityPickerDialog.show(this, product, viewModel.getShoppingCartItem(product.idProduit)?.quantityIncrementCount, offerId = null)
     }
 
 
@@ -299,5 +310,9 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
     override fun onSearch() {
         goTo(SearchActivity.createIntent(this))
 
+    }
+
+    override fun onAddToListSuccess(shoppingListItem: ListItemViewModel) {
+        displayConfirmationSnackBar(this, shoppingListItem)
     }
 }

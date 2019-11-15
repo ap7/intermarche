@@ -33,7 +33,8 @@ import io.reactivex.subjects.BehaviorSubject
 class SearchViewManager(rootView: View,
                         callbacks: ProductListViewManager.Callbacks,
                         initalQuery: String = "",
-                        firstSubmit: Boolean = true) {
+                        firstSubmit: Boolean = true,
+                        isUserConnected: Boolean) {
 
     private val searchView by rootView.bindView<SearchView>(R.id.search_toolbar_searchview)
     private val shoppingCartView by rootView.bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
@@ -53,7 +54,8 @@ class SearchViewManager(rootView: View,
                                emptyView,
                                headerView,
                                progressBar,
-                               callbacks)
+                               callbacks,
+                               isUserConnected = isUserConnected)
     }
 
     private lateinit var sortOrderDrawerManager: SortOrderDrawerManager

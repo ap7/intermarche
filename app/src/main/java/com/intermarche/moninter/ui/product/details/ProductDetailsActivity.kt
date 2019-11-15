@@ -21,6 +21,10 @@ import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.SignOutViewModel
 import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
+import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
+import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
+import com.intermarche.moninter.ui.favourite.ListItemViewModel
+import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PRODUCT_FAMILY
@@ -49,7 +53,7 @@ class ProductDetailsActivity : BaseActivity(
             R.layout.product_details_activity_v_3
         } else {
             R.layout.product_details_activity
-        }), Listener, QuantityPickerDialog.OnDialogInteractionListener {
+        }), Listener, QuantityPickerDialog.OnDialogInteractionListener, ChooseBetweenShoppingListsDialogFragmentCallback {
 
     @Inject lateinit var tagManager: TagManager
 
@@ -236,6 +240,14 @@ class ProductDetailsActivity : BaseActivity(
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = viewModel.currentOfferId)
         tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
+    }
+
+    override fun onAddToShoppingListClick() {
+        ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = supportFragmentManager)
+    }
+
+    override fun onAddToListSuccess(shoppingListItem: ListItemViewModel) {
+        displayConfirmationSnackBar(this@ProductDetailsActivity, shoppingListItem)
     }
 }
 

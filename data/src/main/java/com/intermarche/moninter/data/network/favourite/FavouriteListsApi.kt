@@ -2,9 +2,11 @@ package com.intermarche.moninter.data.network.favourite
 
 import com.intermarche.moninter.data.network.product.search.ProductSearchRequestJson
 import com.intermarche.moninter.data.network.product.shops.ShopJson
+import io.reactivex.Completable
 import io.reactivex.Single
 import retrofit2.http.Body
 import retrofit2.http.GET
+import retrofit2.http.PATCH
 import retrofit2.http.POST
 import retrofit2.http.Path
 import retrofit2.http.Query
@@ -18,4 +20,10 @@ interface FavouriteListsApi {
                                @Path("listId") listId: String,
                                @Query("numero_pdv") pdvId: String,
                                @Body body: ProductSearchRequestJson): Single<ShopJson.CategoryJson>
+
+    @PATCH("{rcId}/listes_courses/{listId}/produits")
+    fun updateShoppingListProducts(@Path("rcId") rcId: String,
+                                   @Path("listId") listId: String,
+                                   @Query("numero_pdv") pdvId: String,
+                                   @Body request: ProductListRequestJson): Completable
 }

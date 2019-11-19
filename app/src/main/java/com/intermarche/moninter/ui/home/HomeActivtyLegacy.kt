@@ -8,7 +8,6 @@ import android.view.View
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.id
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.HomeActivityLegacyBinding
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
@@ -68,9 +67,6 @@ class HomeActivityLegacy : NavigableActivity(R.layout.home_activity_legacy, Type
 
         fun createIntent(source: Context) = source.intentFor<HomeActivityLegacy>()
     }
-
-    @Inject
-    override lateinit var tagManager: TagManager
 
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
     private val swipeRefresh by bindView<SwipeRefreshLayout>(R.id.swipe_refresh_home)

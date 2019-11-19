@@ -9,7 +9,6 @@ import android.text.TextWatcher
 import android.util.Log
 import android.widget.ArrayAdapter
 import android.widget.AutoCompleteTextView
-import androidx.fragment.app.Fragment
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListener
 import com.google.android.gms.location.LocationServices
@@ -25,7 +24,7 @@ import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 import java.util.Locale
 
-abstract class BasePlacesFragment : Fragment(), OnConnectionFailedListener {
+abstract class BasePlacesFragment : BaseFragment(), OnConnectionFailedListener {
     override fun onConnectionFailed(connectionResult: ConnectionResult) {
 
     }

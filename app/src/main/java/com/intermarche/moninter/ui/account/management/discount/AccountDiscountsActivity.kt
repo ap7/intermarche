@@ -5,7 +5,6 @@ import android.content.Intent
 import android.os.Bundle
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.discount.BenefitCode
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.utils.bindTitleToFragment
@@ -20,7 +19,6 @@ import javax.inject.Inject
 class AccountDiscountsActivity : NavigableActivity(layoutId = R.layout.account_discount_activity, type = NavigableActivity.Type.ACCOUNT, isRootActivity = false),
         AccountDiscountsViewModel.Listener {
 
-    @Inject override lateinit var tagManager: TagManager
     @Inject lateinit var viewModelFactory: AccountDiscountsViewModelFactory
     lateinit var viewModel: AccountDiscountsViewModel
 

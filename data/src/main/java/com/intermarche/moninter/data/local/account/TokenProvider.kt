@@ -37,6 +37,7 @@ class ItmConnectTokenProvider(val authStateManager: AuthStateManager, private va
                     Timber.e("refreshTokenIfNeeded Ended")
                     onEndRefresh?.invoke()
                     if (authException != null) {
+
                         Timber.e(authException, "Error when refreshing token")
                         if (!(authException.type == NETWORK_ERROR_TYPE && authException.code == NETWORK_ERROR_CODE)) {
                             numberOfFail += 1

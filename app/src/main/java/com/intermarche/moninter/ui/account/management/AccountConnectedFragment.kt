@@ -18,9 +18,7 @@ import androidx.browser.customtabs.CustomTabsCallback
 import androidx.browser.customtabs.CustomTabsClient
 import androidx.browser.customtabs.CustomTabsIntent.Builder
 import androidx.browser.customtabs.CustomTabsServiceConnection
-import androidx.fragment.app.Fragment
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.account.fullName
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.store.user.StoreStatus
@@ -29,6 +27,7 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MARKET_PLACE
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
+import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsActivity
 import com.intermarche.moninter.ui.account.management.preferences.PreferencesActivity
 import com.intermarche.moninter.ui.account.ordersListMarketPlace.AccountOrdersListWithMarketPlaceActivity
@@ -41,7 +40,7 @@ import net.openid.appauth.browser.BrowserSelector
 import timber.log.Timber
 import javax.inject.Inject
 
-class AccountConnectedFragment : Fragment() {
+class AccountConnectedFragment : BaseFragment() {
 
     companion object {
         private const val ACCOUNT_DELETION_REQUEST_CODE = 1002
@@ -74,7 +73,6 @@ class AccountConnectedFragment : Fragment() {
     private val disposable = CompositeDisposable()
 
     @Inject lateinit var viewModel: AccountViewModel
-    @Inject lateinit var tagManager: TagManager
     @Inject lateinit var authConfig: AppAuthConfiguration
     @Inject lateinit var shoppingCart: ShoppingCart
 

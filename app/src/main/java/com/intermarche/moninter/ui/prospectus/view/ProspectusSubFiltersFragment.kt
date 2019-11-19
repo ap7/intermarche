@@ -6,10 +6,10 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
-import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.DividerItemDecoration
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.ProspectusSubFiltersFragmentBinding
+import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModel
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModelFactory
 import com.intermarche.moninter.ui.prospectus.view.ProspectusSubFiltersFragment.FilterKind.BRANDS
@@ -19,7 +19,7 @@ import com.intermarche.moninter.utils.getActivityViewModel
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
 
-class ProspectusSubFiltersFragment : Fragment() {
+class ProspectusSubFiltersFragment : BaseFragment() {
 
     enum class FilterKind {
         BRANDS, UNIVERSES

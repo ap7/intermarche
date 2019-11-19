@@ -5,9 +5,9 @@ import android.os.Bundle
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
 import com.google.android.material.tabs.TabLayout.Tab
-import androidx.viewpager.widget.ViewPager
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
+import com.intermarche.moninter.data.analytics.TagManager.PDMData.SCREEN_EVENT_PARTICULAR_STEP
+import com.intermarche.moninter.data.analytics.TagManager.PDMData.SCREEN_EVENT_PROFESSIONAL_STEP
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -15,25 +15,23 @@ import javax.inject.Inject
 
 
 class SignUpTypeActivity : SignUpFlowActivity(R.layout.signup_type_activity), OnTabSelectedListener {
+    override var id: Int? = R.id.signup_identity_viewpager
+    override var screenNamesList: List<String>? = listOf(SCREEN_EVENT_PARTICULAR_STEP, SCREEN_EVENT_PROFESSIONAL_STEP)
 
     companion object {
         fun createIntent(source: Context) = source.intentFor<SignUpTypeActivity>()
     }
 
-    private val viewpager by bindView<ViewPager>(R.id.signup_identity_viewpager)
     private val tabLayout by bindView<TabLayout>(R.id.signup_identity_tablayout)
 
     @Inject override lateinit var viewModel: SignUpViewModel
-    @Inject lateinit var tagManager: TagManager
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.signUpComponent().inject(this)
         super.onCreate(savedInstanceState)
-
+        pagerView?.adapter = SignUpTypeFragmentPagerAdapter(this@SignUpTypeActivity, supportFragmentManager)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-
-        viewpager.adapter = SignUpTypeFragmentPagerAdapter(this, supportFragmentManager)
-        tabLayout.setupWithViewPager(viewpager)
+        tabLayout.setupWithViewPager(pagerView)
     }
 
     override fun onResume() {

@@ -7,7 +7,6 @@ import android.widget.TextView.OnEditorActionListener
 import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.textfield.TextInputEditText
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.account.UpdateAccountException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
@@ -40,7 +39,6 @@ class AccountCredentialsActivity : NavigableActivity(R.layout.account_credential
     //================================================
 
     @Inject lateinit var viewModel: AccountCredentialsViewModel
-    @Inject override lateinit var tagManager: TagManager
 
     private val modifyEmailButton by bindView<LoadingButton>(R.id.account_credentials_email_submit)
     private val emailLayout by bindView<FormTextInputLayout>(R.id.account_credentials_email_input_layout)

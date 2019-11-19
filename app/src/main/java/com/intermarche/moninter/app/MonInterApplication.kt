@@ -47,7 +47,6 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
     }
 
     override fun onActivityStarted(activity: Activity?) {
-        Timber.e("onActivityStarted AppInit")
         appInitializer.init()
     }
 
@@ -91,6 +90,8 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
         } catch (e: Exception) {
             Timber.e(e.toString())
         }
+
+
         appInitializer = AppInitializer()
         registerActivityLifecycleCallbacks(this)
     }

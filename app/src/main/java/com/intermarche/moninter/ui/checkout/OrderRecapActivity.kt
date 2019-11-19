@@ -46,6 +46,9 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity, f
     @Inject override lateinit var viewModel: CheckoutViewModel
     @Inject lateinit var exceptionReporter: ExceptionReporter
 
+    override var id: Int? = null
+    override var screenNamesList: List<String>? = listOf(javaClass.simpleName)
+
     companion object {
         fun createIntent(source: Context) = source.intentFor<OrderRecapActivity>()
     }

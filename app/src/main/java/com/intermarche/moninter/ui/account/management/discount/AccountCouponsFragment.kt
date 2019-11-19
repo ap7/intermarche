@@ -6,15 +6,15 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
-import androidx.fragment.app.Fragment
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountCouponsFragmentBinding
+import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.utils.TitledFragment
 import com.intermarche.moninter.utils.getActivityViewModel
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
 
-class AccountCouponsFragment : Fragment() , TitledFragment {
+class AccountCouponsFragment : BaseFragment(), TitledFragment {
 
     override val title: String by lazy {
         getString(R.string.account_coupons_title)

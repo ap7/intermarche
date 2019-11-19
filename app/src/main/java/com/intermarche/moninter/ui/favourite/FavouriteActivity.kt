@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.favourite
 import android.app.Activity
 import android.os.Bundle
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.FavouriteActivityBinding
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
@@ -19,8 +18,6 @@ import javax.inject.Inject
 
 class FavouriteActivity : ShoppingCartToolbarActivity(R.layout.favourite_activity, Type.FAVOURITES, true), Callback {
 
-    @Inject
-    override lateinit var tagManager: TagManager
 
     @Inject lateinit var favouriteViewModelFactory: FavouriteViewModelFactory
 

@@ -44,7 +44,7 @@ import javax.inject.Inject
 
 abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signup_email_activity), SignInDialog.Callbacks {
     override var id: Int? = null
-    override var screenNamesList: List<String>? = null
+    override var screenNamesList: List<String>? = listOf(SignUpCredentialsBaseActivity::class.java.simpleName)
 
     companion object {
         private const val SIGN_IN_REQUEST_CODE = 1001

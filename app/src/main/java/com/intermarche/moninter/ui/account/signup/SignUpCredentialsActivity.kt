@@ -7,7 +7,6 @@ import com.intermarche.moninter.utils.intentFor
 
 
 class SignUpCredentialsActivity : SignUpCredentialsBaseActivity() {
-    override var screenNamesList: List<String>? = listOf(javaClass.simpleName)
 
     companion object {
         fun createIntent(source: Context,

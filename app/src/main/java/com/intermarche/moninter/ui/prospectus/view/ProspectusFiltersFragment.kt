@@ -6,16 +6,16 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
+import androidx.fragment.app.Fragment
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.ProspectusFiltersFragmentBinding
-import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModel
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModelFactory
 import com.intermarche.moninter.utils.getActivityViewModel
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
 
-class ProspectusFiltersFragment : BaseFragment() {
+class ProspectusFiltersFragment : Fragment() {
     companion object {
         private const val ARG_NAME = "ARG_NAME"
         private const val ARG_ID = "ARG_ID"

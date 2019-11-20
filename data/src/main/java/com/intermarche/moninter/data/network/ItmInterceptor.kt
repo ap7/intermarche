@@ -45,7 +45,7 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
         }
         val startTime = System.currentTimeMillis()
         var diffTime = System.currentTimeMillis() - startTime
-        while (isRefreshing || diffTime < MAX_TIME_BLOCKING) {
+        while (isRefreshing && diffTime < MAX_TIME_BLOCKING) {
             diffTime = System.currentTimeMillis() - startTime
         }
 

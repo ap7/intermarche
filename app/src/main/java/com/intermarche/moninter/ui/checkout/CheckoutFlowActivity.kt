@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.di.DaggerComponentInjector
+import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.ui.PagerViewBaseActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.shared.views.FooterCartView
@@ -57,6 +58,7 @@ abstract class CheckoutFlowActivity(layoutId: Int, val checkUserInActivity: Bool
 
     override fun onResume() {
         super.onResume()
+        tagManager.sendCheckoutStepECom(this,viewModel.shoppingCart.getItems(ITM).toList())
         isOnForeground = true
         if (footerView?.isDisplayingCartSummary == true)
             viewModel.cartFooter().apply {

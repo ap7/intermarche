@@ -8,9 +8,9 @@ import android.os.Bundle
 import android.view.MenuItem
 import android.view.View.VISIBLE
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.widget.LinearLayoutCompat.SHOW_DIVIDER_NONE
 import androidx.appcompat.widget.Toolbar
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.toBundle
 import com.intermarche.moninter.databinding.ProductDetailsActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.ProductDetails
@@ -41,6 +41,7 @@ import kotlinx.android.synthetic.main.product_details_activity.*
 import kotlinx.android.synthetic.main.state_marketplace_dialog.view.*
 import timber.log.Timber
 import javax.inject.Inject
+import androidx.appcompat.widget.LinearLayoutCompat.SHOW_DIVIDER_NONE as SHOW_DIVIDER_NONE
 
 
 class ProductDetailsActivity : BaseActivity(
@@ -49,6 +50,7 @@ class ProductDetailsActivity : BaseActivity(
         } else {
             R.layout.product_details_activity
         }), Listener, QuantityPickerDialog.OnDialogInteractionListener {
+
 
     companion object {
 
@@ -146,6 +148,7 @@ class ProductDetailsActivity : BaseActivity(
     override fun onResume() {
         super.onResume()
         viewModel.listener = this
+        tagManager.sendProductDetailECom(this, product, viewModel.currentQuantity.get().toString().toInt())
     }
 
     override fun onPause() {
@@ -202,6 +205,10 @@ class ProductDetailsActivity : BaseActivity(
         }
     }
 
+    override fun onAddToCart() {
+        tagManager.sendAddToCartECom(product, this, 1, 0)
+    }
+
     override fun onShowStatePopup() {
 
         val alertDialogBuilder = AlertDialog.Builder(this)
@@ -227,10 +234,12 @@ class ProductDetailsActivity : BaseActivity(
     }
 
     /* ****************************************
+
      * Quantity picker callbacks
      * ****************************************/
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = viewModel.currentOfferId)
+        tagManager.sendAddToCartECom(product, this, newQuantity, oldQuantity)
         tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
     }
 }

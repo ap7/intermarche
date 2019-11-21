@@ -141,6 +141,8 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
     override fun onShoppingCartClick(model: ProductCellLayout.Model) {
         QuantityPickerDialog.show(this, model.product, model.quantity, true, offerId = null)
         tagManager.sendAdjustAddToCartEvent()
+        tagManager.sendAddToCartECom(model.product,this,1,0)
+
     }
 
     override fun onShoppingCartQuantityClick(model: ProductCellLayout.Model) {

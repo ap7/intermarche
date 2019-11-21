@@ -18,9 +18,11 @@ fun parsePDM(jsonFile: String): Observable<TagAnalyticsResponseJson> {
 }
 
 data class TagAnalyticsResponseJson(@SerializedName("screens")
-                                    val screens: List<ScreenTAG>,
+                                    val screens: List<ScreenTAG>?,
                                     @SerializedName("interactions")
-                                    val events:List<EventTag>) {
+                                    val events: List<EventTag>?,
+                                    @SerializedName("ecoms")
+                                    val eComTag: List<EventTag>?) {
 
     data class ScreenTAG(
             @SerializedName("name")

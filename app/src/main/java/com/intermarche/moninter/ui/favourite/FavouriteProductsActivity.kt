@@ -123,6 +123,7 @@ class FavouriteProductsActivity : NavigableActivity(R.layout.favourite_products_
 
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
+        tagManager.sendAddToCartECom(product,this,newQuantity,oldQuantity)
         tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
     }
 
@@ -203,6 +204,7 @@ class FavouriteProductsActivity : NavigableActivity(R.layout.favourite_products_
 
             }
             tagManager.sendAddToCartFromFavourites(model.product)
+            tagManager.sendAddToCartECom(model.product,this@FavouriteProductsActivity,1,0)
             tagManager.sendAdjustAddToCartEvent()
         }
 

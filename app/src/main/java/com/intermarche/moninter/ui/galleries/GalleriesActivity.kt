@@ -4,10 +4,13 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.HOME
+import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.RAYON
 import com.intermarche.moninter.databinding.GalleriesActivityBinding
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.NavigableActivity.Type.SHELVES
 import com.intermarche.moninter.ui.galleries.GalleriesViewModel.GalleriesViewModelFactory
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
@@ -39,7 +42,7 @@ class GalleriesActivity : NavigableActivity(layoutId = R.layout.galleries_activi
         intent?.extras?.let {
             val isFromUniverses = it.getBoolean(EXTRAS_IS_FROM_UNIVERSES, false)
             if (isFromUniverses) {
-                updateType(NavigableActivity.Type.SHELVES)
+                updateType(SHELVES)
                 initBottomBar()
             }
 
@@ -62,7 +65,12 @@ class GalleriesActivity : NavigableActivity(layoutId = R.layout.galleries_activi
     }
 
     val listener = object : GalleriesViewModel.Listener {
+        override fun onLoadFinished(shops: List<HomeShop>) {
+            tagManager.sendGalleriesECom(this@GalleriesActivity, shops, RAYON)
+        }
+
         override fun openNewShop(shop: HomeShop) {
+            tagManager.sendGallerieClickECom(this@GalleriesActivity,shop,RAYON)
             goTo(ShopActivity.createIntent(this@GalleriesActivity, shop.shopId, shop.images.headerImageUrl))
         }
 

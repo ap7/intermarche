@@ -270,6 +270,8 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = offerId)
         tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
+        tagManager.sendAddToCartECom(product, this, 1, 0)
+
     }
 
     override fun showQuantityPicker(product: Product) {
@@ -295,6 +297,8 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
      * Details
      * ****************************************/
     override fun onShowDetails(product: Product, view: ProductCellLayout) {
+        tagManager.sendProductClickECom(product = product, context = this, quantity = viewModel.getShoppingCartItem(product.idProduit)?.quantityIncrementCount
+                ?: 0)
         val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view, toolbar!!)
         this.window.applyDefaultTransitions()
         val openFrom = if (isPromotionsById(shopId)) FROM_PROMOTION else FROM_SHOP

@@ -50,6 +50,7 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         super.onCreate(savedInstanceState)
         if (shouldLockOrientation()) requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         if (layoutId > 0) setContentView(layoutId)
+
     }
 
 

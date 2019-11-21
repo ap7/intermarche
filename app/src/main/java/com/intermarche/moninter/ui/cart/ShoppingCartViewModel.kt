@@ -58,6 +58,7 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
 
 
     var listener: Listener? = null
+    var onClearListener: ClearCartListener? = null
 
     fun syncCart(): Completable = shoppingCart.syncForCheckout()
 
@@ -180,6 +181,7 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
     }
 
     fun clearShoppingCart(carType: CartType) {
+        onClearListener?.onClearCart(shoppingCart.getItems(carType).map { it.product })
         if (carType == ITM) {
             shoppingCart.clearItm()
         } else {
@@ -213,6 +215,11 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
 
     interface Listener : ShoppingCartAnimationsListener
 
+
+}
+
+interface ClearCartListener {
+    fun onClearCart(items: List<Product>)
 }
 
 interface ShouldLogoutListener {

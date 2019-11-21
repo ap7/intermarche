@@ -170,11 +170,11 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
     }
 
     override fun getAnimationAcceptedId(): List<Int>? {
-        return preferencesStorage.get(ANIMATION_CONSENT_KEY)?.let { s ->
-            return if (s.isEmpty()) {
+        return preferencesStorage.get(ANIMATION_CONSENT_KEY)?.let { localAnimationsId ->
+            return if (localAnimationsId.isEmpty()) {
                 emptyList()
             } else {
-                s.split(ANIMATION_CONSENT_KEY_DELIMITER).map {
+                localAnimationsId.split(ANIMATION_CONSENT_KEY_DELIMITER).map {
                     it.toInt()
 
                 }

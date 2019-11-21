@@ -16,10 +16,11 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.BDDMockito
+import org.mockito.Mock
 import org.mockito.Mockito.never
 import org.mockito.junit.MockitoJUnitRunner
 
-@RunWith(MockitoJUnitRunner::class)
+@RunWith(MockitoJUnitRunner.Silent::class)
 class TokenProviderTest {
 
     private val authStateManager: AuthStateManager = mock()
@@ -45,7 +46,6 @@ class TokenProviderTest {
 
         given(authStateManager.containsState()).willReturn(true)
         given(authStateManager.currentState).willReturn(currentState)
-        given(authStateManager.currentState).willReturn(currentState)
         given(currentState.accessToken).willReturn(any())
         given(currentState.performActionWithFreshTokens(authorizationService, any()))
                 .willAnswer { invocation -> (invocation.arguments[1] as AuthState.AuthStateAction).execute("accessToken", "123", null) }
@@ -62,7 +62,7 @@ class TokenProviderTest {
     fun should_refresh_token() {
         given(currentState.needsTokenRefresh).willReturn(true)
 
-        tokenProvider.getAccessToken()
+        tokenProvider.refreshToken()
 
         BDDMockito.verify(authStateManager.currentState, once()).performActionWithFreshTokens(any(), any())
     }
@@ -70,9 +70,6 @@ class TokenProviderTest {
     @Test
     fun should_not_refresh_token() {
         given(currentState.needsTokenRefresh).willReturn(false)
-
-        tokenProvider.getAccessToken()
-
         BDDMockito.verify(authStateManager.currentState, never()).performActionWithFreshTokens(any(), any())
 
     }
@@ -81,7 +78,7 @@ class TokenProviderTest {
     fun should_save_current_auth_state() {
         given(currentState.needsTokenRefresh).willReturn(true)
 
-        tokenProvider.getAccessToken()
+        tokenProvider.refreshToken()
 
         BDDMockito.verify(authStateManager, once()).saveCurrent()
     }
@@ -93,7 +90,7 @@ class TokenProviderTest {
                 .willAnswer({ invocation -> (invocation.arguments[1] as AuthState.AuthStateAction).execute(null, null, mock(AuthorizationException::class.java)) })
         given(currentState.needsTokenRefresh).willReturn(true)
 
-        tokenProvider.getAccessToken()
+        tokenProvider.refreshToken()
 
         BDDMockito.verify(authStateManager, never()).saveCurrent()
     }

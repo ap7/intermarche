@@ -361,7 +361,7 @@
     },
     {
       "name": "creation_compte",
-      "technicalName": "SignUpCredentialsActivity",
+      "technicalName": "SignUpCredentialsBaseActivity",
       "value": {
         "name": "screen",
         "params": [
@@ -1747,7 +1747,7 @@
     },
     {
       "name": "rayons",
-      "technicalName": "ProductFamiliesActivity",
+      "technicalName": "ProductFamilyFragment",
       "value": {
         "name": "screen",
         "params": [
@@ -6422,7 +6422,944 @@
       }
     }
   ],
-  "interactions": [],
+  "interactions": [
+    {
+      "technicalName": "interaction_app_entry",
+      "value": {
+        "name": "entry",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "%timestamp_entry%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_first_product",
+      "value": {
+        "name": "firstadd",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "%timestamp_firstadd%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_first_order",
+      "value": {
+        "name": "order",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "%timestamp_order%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_account_creation_identity_create",
+      "value": {
+        "name": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "compte"
+          },
+          {
+            "key": "event_action",
+            "value": "creation"
+          },
+          {
+            "key": "event_label",
+            "value": "%account_creation_status%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_signin_log",
+      "value": {
+        "name": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "compte"
+          },
+          {
+            "key": "event_action",
+            "value": "connexion"
+          },
+          {
+            "key": "event_label",
+            "value": "%login_status%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_signin_logout",
+      "value": {
+        "name": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "compte"
+          },
+          {
+            "key": "event_action",
+            "value": "deconnexion"
+          },
+          {
+            "key": "event_label",
+            "value": "%logout_status%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_delete_account",
+      "value": {
+        "name": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "compte"
+          },
+          {
+            "key": "event_action",
+            "value": "suppression"
+          },
+          {
+            "key": "event_label",
+            "value": "%account_delete_status%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_create_account_activate",
+      "value": {
+        "name": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "compte"
+          },
+          {
+            "key": "event_action",
+            "value": "activation"
+          },
+          {
+            "key": "event_label",
+            "value": "%account_activation_status%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_search_product_search",
+      "value": {
+        "name": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "recherche produit"
+          },
+          {
+            "key": "event_action",
+            "value": "classique::mot cle"
+          },
+          {
+            "key": "event_label",
+            "value": "%search_keyword%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_search_product_completion",
+      "value": {
+        "name": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "recherche produit"
+          },
+          {
+            "key": "event_action",
+            "value": "autocompletion::mot cle"
+          },
+          {
+            "key": "event_label",
+            "value": "%search_suggested_keyword%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_search_scan_product",
+      "value": {
+        "name": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "recherche produit"
+          },
+          {
+            "key": "event_action",
+            "value": "scan::produit"
+          },
+          {
+            "key": "event_label",
+            "value": "%product_id%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_search_product_history",
+      "value": {
+        "name": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "recherche produit"
+          },
+          {
+            "key": "event_action",
+            "value": "historique::mot cle"
+          },
+          {
+            "key": "event_label",
+            "value": "%search_keyword%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "product_add_to_favorite",
+      "value": {
+        "name": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "engagement"
+          },
+          {
+            "key": "event_action",
+            "value": "ajout aux favoris"
+          },
+          {
+            "key": "event_label",
+            "value": "%product_id%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "produt_add_to_list",
+      "value": {
+        "name": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "engagement"
+          },
+          {
+            "key": "event_action",
+            "value": "ajout liste de course"
+          },
+          {
+            "key": "event_label",
+            "value": "%product_id%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_home_prospectus",
+      "value": {
+        "name": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "engagement"
+          },
+          {
+            "key": "event_action",
+            "value": "voir les prospectus"
+          },
+          {
+            "key": "event_label",
+            "value": "%page_prospectus_name%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_check_jackpot",
+      "value": {
+        "name": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "engagement"
+          },
+          {
+            "key": "event_action",
+            "value": "participation jeu"
+          },
+          {
+            "key": "event_label",
+            "value": "%game_name%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_store_locator_list_choose",
+      "value": {
+        "name": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "recherche pdv"
+          },
+          {
+            "key": "event_action",
+            "value": "store selector::position pdv clique"
+          },
+          {
+            "key": "event_label",
+            "value": "%numero_position%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_store_locator_detail_choose",
+      "value": {
+        "name": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "recherche pdv"
+          },
+          {
+            "key": "event_action",
+            "value": "store selector::choix pdv"
+          },
+          {
+            "key": "event_label",
+            "value": "%store_id_itm%::%store_name%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_store_locator_geolocate",
+      "value": {
+        "name": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "recherche pdv"
+          },
+          {
+            "key": "event_action",
+            "value": "store selector::geolocalisation"
+          },
+          {
+            "key": "event_label",
+            "value": "%id_pdv%::%distance(m)%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_store_locator_search",
+      "value": {
+        "name": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "recherche pdv"
+          },
+          {
+            "key": "event_action",
+            "value": "store selector::recherche pdv"
+          },
+          {
+            "key": "event_label",
+            "value": "%search_keywords%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_home_show_shop_details",
+      "value": {
+        "name": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "infiormation pdv"
+          },
+          {
+            "key": "event_action",
+            "value": "voir fiche pdv"
+          },
+          {
+            "key": "event_label",
+            "value": "%store_id_itm%::%store_name%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_loyalty_link_validate",
+      "value": {
+        "name": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "fid"
+          },
+          {
+            "key": "event_action",
+            "value": "rattachement carte"
+          },
+          {
+            "key": "event_label",
+            "value": "%loyalty_link_status%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_loyalty_create_validate",
+      "value": {
+        "name": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "fid"
+          },
+          {
+            "key": "event_action",
+            "value": "creation carte"
+          },
+          {
+            "key": "event_label",
+            "value": "%loyalty_create_status%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_loyalty_unlink_validate",
+      "value": {
+        "name": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "fid"
+          },
+          {
+            "key": "event_action",
+            "value": "dissociation carte"
+          },
+          {
+            "key": "event_label",
+            "value": "%loyalty_unlink_status%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_loyalty_show_card",
+      "value": {
+        "name": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "fid"
+          },
+          {
+            "key": "event_action",
+            "value": "affichage carte fid"
+          },
+          {
+            "key": "event_label",
+            "value": "%device_orientation%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_cart_unavailable_replace",
+      "value": {
+        "name": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "checkout"
+          },
+          {
+            "key": "event_action",
+            "value": "substitution produits"
+          },
+          {
+            "key": "event_label",
+            "value": "%nombre_produits_coches%::%nombre_produits_substituables%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_checkout_loyalty_used",
+      "value": {
+        "name": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "checkout"
+          },
+          {
+            "key": "event_action",
+            "value": "utilisation decagnotage"
+          },
+          {
+            "key": "event_label",
+            "value": "%checkout_refund_value%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_checkout_voucher_used",
+      "value": {
+        "name": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "checkout"
+          },
+          {
+            "key": "event_action",
+            "value": "utilisation bon dachat"
+          },
+          {
+            "key": "event_label",
+            "value": "%checkout_coupon_value%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_checkout_discount_code_used",
+      "value": {
+        "name": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "checkout"
+          },
+          {
+            "key": "event_action",
+            "value": "utilisation code reduction"
+          },
+          {
+            "key": "event_label",
+            "value": "%checkout_vaucher_code_value%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_cart_replace_products_deselect_all",
+      "value": {
+        "name": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "checkout"
+          },
+          {
+            "key": "event_action",
+            "value": "decochage optin substitution"
+          },
+          {
+            "key": "event_label",
+            "value": "%basket_id%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_cart_continue_without_replace",
+      "value": {
+        "name": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "checkout"
+          },
+          {
+            "key": "event_action",
+            "value": "continuer sans remplacer"
+          },
+          {
+            "key": "event_label",
+            "value": "%product_id%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_cart_delete_all_unavailable_products",
+      "value": {
+        "name": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "checkout"
+          },
+          {
+            "key": "event_action",
+            "value": "suppression produits indisponibles"
+          },
+          {
+            "key": "event_label",
+            "value": "%product_id%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_cart_add_comment_product",
+      "value": {
+        "name": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "checkout"
+          },
+          {
+            "key": "event_action",
+            "value": "commentaire panier"
+          },
+          {
+            "key": "event_label",
+            "value": "%product_id%::%product_id%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_cart_validate",
+      "value": {
+        "name": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "checkout"
+          },
+          {
+            "key": "event_action",
+            "value": "validation panier"
+          },
+          {
+            "key": "event_label",
+            "value": "validation::%basket_id%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_checkout_inform_sms",
+      "value": {
+        "name": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "checkout"
+          },
+          {
+            "key": "event_action",
+            "value": "retrait"
+          },
+          {
+            "key": "event_label",
+            "value": "optin information sms"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_checkout_choose_time_slot",
+      "value": {
+        "name": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "checkout"
+          },
+          {
+            "key": "event_action",
+            "value": "choix creneau"
+          },
+          {
+            "key": "event_label",
+            "value": "%checkout_slot_time%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_checkout_shipping_tab",
+      "value": {
+        "name": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "checkout"
+          },
+          {
+            "key": "event_action",
+            "value": "choix livraison"
+          },
+          {
+            "key": "event_label",
+            "value": "%checkout_delivery_option%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_shelfs_closed",
+      "value": {
+        "name": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "checkout"
+          },
+          {
+            "key": "event_action",
+            "value": "affichage popin"
+          },
+          {
+            "key": "event_label",
+            "value": "rayon trad ferme"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_advantages_expired",
+      "value": {
+        "name": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "checkout"
+          },
+          {
+            "key": "event_action",
+            "value": "affichage popin"
+          },
+          {
+            "key": "event_label",
+            "value": "avantages expires"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_seller_mkp",
+      "value": {
+        "name": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "interactions utilisateur"
+          },
+          {
+            "key": "event_action",
+            "value": "affichage fiche vendeur"
+          },
+          {
+            "key": "event_label",
+            "value": "%seller_name%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    }
+  ],
   "purchases": [
     {
       "technicalName": "purchase",
@@ -6965,7 +7902,7 @@
               },
               {
                 "key": "PAGE_NAME",
-                "value": "%page_name%"
+                "value": "fiche_produit"
               }
             ]
           },
@@ -7924,7 +8861,7 @@
               },
               {
                 "key": "PAGE_NAME",
-                "value": "%page_name%"
+                "value": "commandes_mon_panier"
               }
             ]
           },
@@ -8011,7 +8948,7 @@
             "values": [
               {
                 "key": "CHECKOUT_STEP",
-                "value": "2|3|4|5"
+                "value": "%checkout_step%"
               },
               {
                 "key": "EVENT_ACTION",
@@ -8022,7 +8959,7 @@
                 "value": "ecommerce"
               },
               {
-                "key": "EVENT_LABEL",
+                "key": "CHECKOUT_STEP",
                 "value": "%checkout_step%"
               },
               {

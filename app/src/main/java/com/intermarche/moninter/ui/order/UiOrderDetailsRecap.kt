@@ -51,7 +51,12 @@ internal fun OrderPlaced.toCartDetails(androidResources: AndroidResources, local
 }
 
 val OrderPlaced.storeLabel: String
-    get() = fullStoreName(store?.model, store?.city)
+    get() {
+        val name = fullStoreName(store?.model, store?.city)
+        return if (name.trim().isEmpty()) {
+            "Intermarché $storeName"
+        } else name
+    }
 
 val OrderPlaced.storeAddress: String?
     get() = fullAddress(store?.address, postCodeCity(store?.zipCode, store?.city))

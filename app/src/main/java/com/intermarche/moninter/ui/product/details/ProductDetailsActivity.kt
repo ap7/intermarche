@@ -249,6 +249,9 @@ class ProductDetailsActivity : BaseActivity(
     override fun onAddToListSuccess(shoppingListItem: ListItemViewModel) {
         displayConfirmationSnackBar(this@ProductDetailsActivity, shoppingListItem)
     }
+    override fun onGoToProductHeterogeneous(product: Product) {
+        goTo(createIntent(this, product =product, from = null))    }
+
 }
 
 

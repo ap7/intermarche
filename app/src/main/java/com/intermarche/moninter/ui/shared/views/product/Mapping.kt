@@ -7,6 +7,7 @@ import com.intermarche.moninter.core.decoratePrice
 import com.intermarche.moninter.core.decoratePriceBeforeDiscount
 import com.intermarche.moninter.core.getQuantityLabel
 import com.intermarche.moninter.core.pictosToQuickView
+import com.intermarche.moninter.core.quantityLabel
 import com.intermarche.moninter.core.toPricePerUnitLabel
 import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -20,6 +21,7 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.Pictogram.CategoryType.FIFTY_YEARS
 import com.intermarche.moninter.domain.product.ProspectusBenefit
 import com.intermarche.moninter.domain.product.benefit
+import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.hasUnitDiscount
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.viewmodel.CollectorViewModel
@@ -64,8 +66,9 @@ fun Benefit.toDescription(locale: Locale, resources: AndroidResources): String =
                 resources.getString(R.string.benefit_immediate_reduction_percentage_description,
                                     PriceFormatter.format(locale, currency, unitAmount),
                                     DateFormatter.format(it))
-            } ?: resources.getString(R.string.benefit_immediate_reduction_percentage_description_without_end_date,
-                                     PriceFormatter.format(locale, currency, unitAmount))
+            }
+                    ?: resources.getString(R.string.benefit_immediate_reduction_percentage_description_without_end_date,
+                                           PriceFormatter.format(locale, currency, unitAmount))
             BenefitType.AMOUNT -> expirationDate?.let {
                 resources.getString(R.string.benefit_immediate_reduction_amount_description,
                                     DateFormatter.format(it))
@@ -117,6 +120,24 @@ fun Product.toCellModel(item: ShoppingCart.Item? = null, locale: Locale, resourc
                                    marketPlaceSeller = marketPlace?.seller?.name,
                                    offerId = marketPlace?.offerId,
                                    marketPlaceDelivery = getDeliveryLabel(resources))
+}
+
+fun productHeterogeneousToCellModel(product: Product, locale: Locale, resources: AndroidResources): ProductCellLayout.Model {
+    return ProductCellLayout.Model(product,
+                                   quantity = 1,
+                                   quantityLabel = quantityLabel(product, locale = locale, quantityIncrementCount = 1),
+                                   price = product.decoratePrice(resources, locale),
+                                   priceOrigin = if (product.hasUnitDiscount) product.decoratePriceBeforeDiscount(locale, currency, 1) else null,
+                                   pricePerUnit = product.toPricePerUnitLabel(locale),
+                                   benefit = product.benefit?.toUiBenefit(resources, locale, currency),
+                                   benefitDescription = product.benefit?.toDescription(locale, resources),
+                                   pictogramsToQuickView = product.pictosToQuickView(),
+                                   importantPictoViewModel = product.chooseImportantPictoAsViewModel(),
+                                   productOrigin = product.productOrigin,
+                                   marketPlaceSeller = null,
+                                   offerId = null,
+                                   marketPlaceDelivery = null,
+                                   description = product.decorateLabel)
 }
 
 fun Delivery.getLabel(resources: AndroidResources): String? {

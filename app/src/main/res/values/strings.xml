@@ -1202,6 +1202,7 @@
     <string name="product_details_origin_raised_at">\nÉlevé en %1$s</string>
     <string name="product_details_benefits_header_title">Détails de la promotion</string>
     <string name="product_details_header_title">Détails du produit</string>
+    <string name="products_heterogeneous_header_title">Ce lot est composé de</string>
     <string name="product_scan_not_found">Aucun produit ne correspond à votre recherche</string>
     <string name="product_details_nutriscore_less_than_one">&lt; 1</string>
     <string name="product_details_add_to_shopping_list">Ajouter à ma liste de courses</string>

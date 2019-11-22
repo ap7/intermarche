@@ -10,12 +10,12 @@ apply from: "$rootDir/gradle/jacoco.gradle"
 
 ext.versionMajor = 5
 ext.versionMinor = 3
-ext.versionPatch = 1
+ext.versionPatch = 2
 ext.versionClassifier = ""
 
 
 /* API KEYS */
-//def batch_dev_api_key = "5B5B3212C5EEC9A0E9F5A68AE9A8BD"
+def batch_dev_api_key = "5DD2C2471B6F675D2395EAAD38C4AB"
 def batch_live_api_key = "5D678497DF84D1C462285830939A8A"
 def google_places_api_key = "AIzaSyCOPGWZUbfUiPwM8YYSu5HFfn2afrGPpO8"
 /* ======== */
@@ -187,7 +187,7 @@ android {
 
             buildConfigField "String", "DEFAULT_ENVIRONMENT", "\"${getDefaultEnvironmentOr("PREPROD")}\""
             buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "false"
-            buildConfigField "String", "BATCH_API_KEY", "\"${batch_live_api_key}\""
+            buildConfigField "String", "BATCH_API_KEY", "\"${batch_dev_api_key}\""
             buildConfigField "Boolean", "OKHTTP_LOGS_DEFAULT", "true"
             buildConfigField "Boolean", "ADJUST_PRODUCTION_ENABLED", "false"
 

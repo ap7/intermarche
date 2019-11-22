@@ -33,10 +33,6 @@ import com.intermarche.moninter.data.analytics.TagContext
 
 abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity() {
 
-    val batchAlreadyResetPrefKey = "batch_already_reset"
-    lateinit var batchSharedPefs:SharedPreferences
-
-
     @Inject
     lateinit var appVersionManager: AppVersionManager
 
@@ -59,8 +55,6 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         super.onCreate(savedInstanceState)
         if (shouldLockOrientation()) requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         if (layoutId > 0) setContentView(layoutId)
-        batchSharedPefs = getSharedPreferences("batch_migration", Context.MODE_PRIVATE)
-
     }
 
 
@@ -68,10 +62,6 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         super.onResume()
         if (LocalFeatureFlipping.isFeatureActivated(AT_DEBUGGER)) Debugger.create(this, ATInternet.getInstance().defaultTracker)
 
-        if (!batchSharedPefs.getBoolean(batchAlreadyResetPrefKey, false)) {
-            Batch.User.editor().clearAttributes().clearTags().save()
-            batchSharedPefs.edit().putBoolean(batchAlreadyResetPrefKey, true).apply()
-        }
     }
 
     override fun onPause() {

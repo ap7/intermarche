@@ -1,7 +1,10 @@
 package com.intermarche.moninter.ui.splash.view
 
+import android.content.Context
 import android.content.Intent
+import android.content.SharedPreferences
 import android.os.Bundle
+import com.batch.android.Batch
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
@@ -23,7 +26,8 @@ class SplashScreenActivity : BaseActivity(R.layout.splash_screen_layout), Mandat
 
     @Inject lateinit var viewModel: SplashViewModel
     @Inject lateinit var tagManager: TagManager
-
+    val batchAlreadyResetPrefKey = "batch_already_reset"
+    lateinit var batchSharedPefs: SharedPreferences
     private val disposables = CompositeDisposable()
 
     companion object {
@@ -48,10 +52,13 @@ class SplashScreenActivity : BaseActivity(R.layout.splash_screen_layout), Mandat
             disposables += checkApplicationStatus(appAvailableAction = ::openApplication)
         }
         tagManager.sendAppLaunchTag()
+        tagManager.setBatchDoNotDisturbMode(true)
+        batchSharedPefs = getSharedPreferences("batch_migration", Context.MODE_PRIVATE)
     }
 
     override fun onDestroy() {
         disposables.clear()
+        tagManager.setBatchDoNotDisturbMode(false)
         super.onDestroy()
     }
 
@@ -98,4 +105,14 @@ class SplashScreenActivity : BaseActivity(R.layout.splash_screen_layout), Mandat
     override fun onCancel() {
         finish()
     }
+
+    override fun onResume() {
+        super.onResume()
+
+        if (!batchSharedPefs.getBoolean(batchAlreadyResetPrefKey, false)) {
+            Batch.User.editor().clearAttributes().clearTags().save()
+            batchSharedPefs.edit().putBoolean(batchAlreadyResetPrefKey, true).apply()
+        }
+    }
+
 }

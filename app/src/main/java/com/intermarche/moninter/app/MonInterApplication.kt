@@ -75,8 +75,6 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
                             CrashlyticsCore.Builder()
                                     .build()
                     ).build())
-        Batch.setConfig(Config(BuildConfig.BATCH_API_KEY))
-
         initBatch()
 
         Places.initialize(this, BuildConfig.GOOGLE_PLACES_KEY)
@@ -95,13 +93,12 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
             Timber.e(e.toString())
         }
         appInitializer = AppInitializer()
-        registerActivityLifecycleCallbacks(this)
-        appInitializer.tagManager.setBatchDoNotDisturbMode(true)
 
     }
 
     private fun initBatch(){
         Batch.setConfig(Config(BuildConfig.BATCH_API_KEY))
+        registerActivityLifecycleCallbacks(BatchActivityLifecycleHelper())
         Batch.Push.setSmallIconResourceId(R.drawable.push_icon)
         Batch.Push.setNotificationsColor(R.color.intermarche_black)
     }
@@ -129,7 +126,6 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
             if (!isInitialized) {
                 productCategoryRefreshStrategy.refreshProductCategories()
                 registerActivityLifecycleCallbacks(AppLifecycleTracker(tagManager))
-                registerActivityLifecycleCallbacks(BatchActivityLifecycleHelper())
                 initDynatrace()
                 initApptentive()
                 initAdjust()

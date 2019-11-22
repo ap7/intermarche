@@ -1489,6 +1489,7 @@
     <string name="goto_partners_orders_cta">Voir mes commandes partenaires</string>
     <string name="label_produits">%s Produits</string>
     <string name="label_economits">%s € d\'économies</string>
+    <string name="store_label">Intermarché %s</string>
     <!--customisation home-->
     <string name="home_customisation_section_disabled">Cette information n\'est pas applicable</string>
     <string name="rayon_title">Nos Rayons</string>

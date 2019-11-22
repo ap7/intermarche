@@ -50,13 +50,12 @@ internal fun OrderPlaced.toCartDetails(androidResources: AndroidResources, local
             PriceFormatter.format(locale, currency, totalPayable)
 }
 
-val OrderPlaced.storeLabel: String
-    get() {
-        val name = fullStoreName(store?.model, store?.city)
-        return if (name.trim().isEmpty()) {
-            "Intermarché $storeName"
-        } else name
-    }
+fun OrderPlaced.getStoreLabel(resources: AndroidResources): String {
+    val name = fullStoreName(store?.model, store?.city)
+    return if (name.trim().isEmpty()) {
+        resources.getString(R.string.store_label, storeName)
+    } else name
+}
 
 val OrderPlaced.storeAddress: String?
     get() = fullAddress(store?.address, postCodeCity(store?.zipCode, store?.city))

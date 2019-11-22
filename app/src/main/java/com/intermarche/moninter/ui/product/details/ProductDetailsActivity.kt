@@ -241,6 +241,11 @@ class ProductDetailsActivity : BaseActivity(
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = viewModel.currentOfferId)
         tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
     }
+
+    override fun onGoToProductHeterogeneous(product: Product) {
+        goTo(createIntent(this, product =product, from = null))
+    }
+
 }
 
 

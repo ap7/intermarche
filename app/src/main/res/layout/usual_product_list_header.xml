@@ -28,7 +28,7 @@
         <TextView
             android:id="@+id/txt_editList"
             style="@style/AppTheme.TextAppearance.Link"
-            visible="@{!model.isEditMode}"
+            visible="@{!model.isReadOnly}"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_alignParentEnd="true"
@@ -42,7 +42,7 @@
         <TextView
             android:id="@+id/txt_cancelEdit"
             style="@style/AppTheme.TextAppearance.Link"
-            visible="@{model.isEditMode}"
+            visible="@{model.isReadOnly}"
             android:layout_toStartOf="@+id/txt_removeSelectedProducts"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -55,7 +55,7 @@
         <TextView
             android:id="@+id/txt_removeSelectedProducts"
             style="@style/AppTheme.TextAppearance.Link"
-            visible="@{model.isEditMode}"
+            visible="@{model.isReadOnly}"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"

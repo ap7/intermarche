@@ -8,6 +8,7 @@ import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.favourite.ShoppingListItem
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.favourite.FavouriteListsViewModel.FavouriteListsViewModelCallback
+import com.intermarche.moninter.ui.favourite.GeneralFormDialogFragment.GeneralFormDialogFragmentListener
 import com.intermarche.moninter.ui.favourite.GeneralFormDialogFragment.PopupContext
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
@@ -15,7 +16,7 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
-class FavouriteShoppingListsActivity : ShoppingCartToolbarActivity(R.layout.favourite_shopping_lists_activity, Type.FAVOURITES), FavouriteListsViewModelCallback {
+class FavouriteShoppingListsActivity : ShoppingCartToolbarActivity(R.layout.favourite_shopping_lists_activity, Type.FAVOURITES), FavouriteListsViewModelCallback, GeneralFormDialogFragmentListener {
 
     @Inject
     override lateinit var tagManager: TagManager
@@ -60,5 +61,9 @@ class FavouriteShoppingListsActivity : ShoppingCartToolbarActivity(R.layout.favo
 
     override fun onCreateListClick() {
         GeneralFormDialogFragment.newInstance(fragmentManager = supportFragmentManager, popupContext = PopupContext.CREATE_LIST)
+    }
+
+    override fun onSuccessfulListCreation() {
+        favouriteListsViewModel.refreshShoppingList()
     }
 }

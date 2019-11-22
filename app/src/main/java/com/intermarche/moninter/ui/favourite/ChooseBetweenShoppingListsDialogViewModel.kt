@@ -72,6 +72,11 @@ class ChooseBetweenShoppingListsDialogViewModel(private val favouriteListsReposi
         isValid.set(true)
     }
 
+    fun onCreateNewListClick() {
+        listener?.closePopup()
+        listener?.displayListCreationPopup()
+    }
+
     fun onAddToListClick() {
         val selectedListItem = shoppingList.firstOrNull { it.isChosen.get() }
         selectedListItem?.listId?.let {
@@ -104,6 +109,7 @@ class ChooseBetweenShoppingListsDialogViewModel(private val favouriteListsReposi
     interface ShoppingListChooserPopupListener {
         fun closePopup()
         fun onSuccessfullCall(shoppingListItem: ListItemViewModel)
+        fun displayListCreationPopup()
     }
 }
 

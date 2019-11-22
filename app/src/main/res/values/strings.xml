@@ -301,6 +301,9 @@
     <string name="shopping_lists_popup_add_list">Créer une liste de courses</string>
     <string name="favourite_shopping_update_list_snackbar_message">Votre liste de courses est à jour</string>
     <string name="favourite_shopping_update_list_snackbar_action">Voir ma liste</string>
+    <string name="add_shopping_list_popup_title">Créer une liste de courses​</string>
+    <string name="add_shopping_list_popup_hint">Ex : Mes courses de la semaine…​</string>
+    <string name="add_shopping_list_popup_submit_button_name">Créer ma liste​​</string>
 
     <string name="order_info">Mes infos commande</string>
     <string name="see_more_order_details">Voir le détail</string>

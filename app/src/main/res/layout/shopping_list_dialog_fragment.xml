@@ -46,12 +46,12 @@
                     android:drawablePadding="@dimen/value_8dp"
                     android:drawableStart="@drawable/ic_create_list"
                     android:focusable="true"
+                    android:onClick="@{() -> model.onCreateNewListClick()}"
                     android:paddingBottom="@dimen/value_16dp"
                     android:paddingEnd="@dimen/value_16dp"
                     android:paddingStart="@dimen/value_8dp"
                     android:paddingTop="@dimen/value_16dp"
                     android:text="@string/shopping_lists_popup_add_list"
-                    android:visibility="gone"
                     />
 
                 <androidx.core.widget.NestedScrollView
@@ -69,7 +69,7 @@
                         android:divider="@drawable/divider_grey"
                         android:onCheckedChanged="@{() -> model.onCheckChanged()}"
                         android:orientation="vertical"
-                        android:showDividers="middle"
+                        android:showDividers="middle|end"
                         />
                 </androidx.core.widget.NestedScrollView>
 

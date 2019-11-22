@@ -1,42 +1,78 @@
 package com.intermarche.moninter.ui.favourite
 
+import android.content.Context
 import android.text.Editable
+import androidx.databinding.ObservableBoolean
+import androidx.databinding.ObservableField
+import androidx.databinding.ObservableInt
+import com.intermarche.moninter.R
+import com.intermarche.moninter.data.network.ConflictFoundException
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 
 class FavouriteListCreationDialogViewModelFactory(val favouriteListsRepository: FavouriteListsRepository) {
     fun supply() = FavouriteListCreationDialogViewModel(favouriteListsRepository = favouriteListsRepository)
 }
 
 class FavouriteListCreationDialogViewModel(val favouriteListsRepository: FavouriteListsRepository) : GeneralDialogViewModel() {
-    override var popupTitle: String
-        get() = TODO("not implemented") //To change initializer of created properties use File | Settings | File Templates.
-        set(value) {}
-    override var editTextHint: String
-        get() = TODO("not implemented") //To change initializer of created properties use File | Settings | File Templates.
-        set(value) {}
-    override var errorRes: Int
-        get() = TODO("not implemented") //To change initializer of created properties use File | Settings | File Templates.
-        set(value) {}
-    override var showError: Boolean
-        get() = TODO("not implemented") //To change initializer of created properties use File | Settings | File Templates.
-        set(value) {}
-    override var isButtonLoading: Boolean
-        get() = TODO("not implemented") //To change initializer of created properties use File | Settings | File Templates.
-        set(value) {}
-    override var isSubmitButtonEnabled: Boolean
-        get() = TODO("not implemented") //To change initializer of created properties use File | Settings | File Templates.
-        set(value) {}
+
+    private val newListName = ObservableField<String>()
+
+    override fun getEditTextHint(context: Context): String {
+        return context.resources.getString(R.string.add_shopping_list_popup_hint)
+    }
+
+    override fun getSubmitButtonName(context: Context): String {
+        return context.resources.getString(R.string.add_shopping_list_popup_submit_button_name)
+    }
+
+    override fun getPopupTitle(context: Context): String {
+        return context.resources.getString(R.string.add_shopping_list_popup_title)
+    }
+
+    override var errorRes = ObservableInt()
+    override var showError = ObservableBoolean(false)
+    override var isButtonLoading = ObservableBoolean(false)
+    override var isSubmitButtonEnabled = ObservableBoolean(false)
+    override var errorText = ObservableField<String>()
 
     override fun afterTextChanged(text: Editable?) {
-        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+        text?.toString()?.let {
+            if (it.isEmpty()) {
+                isSubmitButtonEnabled.set(false)
+            } else {
+                newListName.set(it)
+                isSubmitButtonEnabled.set(true)
+            }
+        }
     }
 
     override fun onSubmitButtonClick() {
-        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+        newListName.get()?.let {
+            favouriteListsRepository.createNewFavouriteShoppingList(it)
+                    .subscribeOn(ItmSchedulers.io())
+                    .observeOn(ItmSchedulers.mainThread())
+                    .doOnSubscribe {
+                        isButtonLoading.set(true)
+                    }
+                    .doFinally {
+                        isButtonLoading.set(false)
+                    }
+                    .subscribe({
+                                   showError.set(false)
+                                   callback?.closePopup()
+                                   callback?.launchChooseBetweenShoppingListsDialog()
+                               }, { throwable ->
+                                   showError.set(true)
+                                   if (throwable is ConflictFoundException) {
+                                       errorText.set(throwable.message)
+                                   } else errorRes.set(throwable.toCommonErrorStringRes())
+                               })
+        }
     }
 
     override fun onCancelButtonClick() {
-        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+        callback?.closePopup()
     }
-
 }

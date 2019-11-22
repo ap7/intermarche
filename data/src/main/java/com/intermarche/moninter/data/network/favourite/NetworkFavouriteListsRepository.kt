@@ -1,18 +1,23 @@
 package com.intermarche.moninter.data.network.favourite
 
+import com.google.gson.Gson
 import com.intermarche.moninter.data.cache.Cache
+import com.intermarche.moninter.data.network.ConflictFoundException
+import com.intermarche.moninter.data.network.favourite.FavouriteListsApi.ErrorJson
 import com.intermarche.moninter.data.network.product.search.toJson
 import com.intermarche.moninter.data.network.product.shops.toProductList
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
+import com.intermarche.moninter.domain.favourite.NameShoppingListRequest
 import com.intermarche.moninter.domain.favourite.ShoppingListItem
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import io.reactivex.Completable
 import io.reactivex.Single
+import timber.log.Timber
 
-class NetworkFavouriteListsRepository(private val favouriteListsApi: FavouriteListsApi, val onlinePreferences: OnlinePreferences, private val storesManager: UserStoresManager, val cache: Cache<Array<ShoppingListItem>>) : FavouriteListsRepository {
+class NetworkFavouriteListsRepository(private val favouriteListsApi: FavouriteListsApi, val onlinePreferences: OnlinePreferences, private val storesManager: UserStoresManager, val cache: Cache<Array<ShoppingListItem>>, val gson: Gson) : FavouriteListsRepository {
 
     companion object {
         const val FAVOURITE_SHOPPING_LISTS_CACHE_KEY = "FAVOURITE_SHOPPING_LISTS_CACHE_KEY"
@@ -57,5 +62,69 @@ class NetworkFavouriteListsRepository(private val favouriteListsApi: FavouriteLi
 
     override fun dropFavouriteShoppingListsCache() {
         cache.drop(FAVOURITE_SHOPPING_LISTS_CACHE_KEY)
+    }
+
+    override fun createNewFavouriteShoppingList(name: String): Completable {
+        val rcId = onlinePreferences.getAuthProfile()?.accountId ?: ""
+        return favouriteListsApi.createNewShoppingList(rcId,
+                                                       NameShoppingListRequest(name).toJson())
+                .flatMapCompletable { itemJson ->
+                    val newListElement = itemJson.toDomain()
+                    val favouriteLists = cache.get(FAVOURITE_SHOPPING_LISTS_CACHE_KEY)?.toMutableList()
+                    favouriteLists?.let {
+                        it.add(0, newListElement)
+                        cache.drop(FAVOURITE_SHOPPING_LISTS_CACHE_KEY)
+                        cache.put(FAVOURITE_SHOPPING_LISTS_CACHE_KEY, it.toTypedArray())
+                    }
+                    return@flatMapCompletable Completable.complete()
+                }.onErrorResumeNext {
+                    handleError(it)
+                }
+    }
+
+    private fun handleError(throwable: Throwable): Completable {
+        if (throwable is ConflictFoundException) {
+            throwable.errorBody?.let { errorBody ->
+                try {
+                    gson.fromJson(errorBody, ErrorJson::class.java).message.let { apiMessage ->
+                        apiMessage?.let {
+                            return Completable.error(ConflictFoundException(message = it, throwable = throwable, errorBody = errorBody))
+                        }
+                    }
+                } catch (e: Exception) {
+                    Timber.e(e)
+                }
+            }
+        }
+        return Completable.error(throwable)
+    }
+
+    override fun updateNameFavouriteShoppingList(name: String, listId: Int): Completable {
+        val rcId = onlinePreferences.getAuthProfile()?.accountId ?: ""
+
+        return favouriteListsApi.updateShoppingListName(rcId = rcId,
+                                                        listId = listId.toString(),
+                                                        request = NameShoppingListRequest(name).toJson())
+                .andThen {
+                    Completable.fromAction {
+                        val favouriteLists = cache.get(FAVOURITE_SHOPPING_LISTS_CACHE_KEY)?.toMutableList()
+                        favouriteLists?.let { cacheList ->
+                            val indexedValue = cacheList.indexOfFirst {
+                                it.listId == listId
+                            }
+                            if (indexedValue != -1) {
+                                val oldItem = cacheList[indexedValue]
+                                cacheList[indexedValue] = oldItem.copy(libelle = name)
+                            }
+                            cache.drop(FAVOURITE_SHOPPING_LISTS_CACHE_KEY)
+                            cache.put(FAVOURITE_SHOPPING_LISTS_CACHE_KEY, cacheList.toTypedArray())
+                        }
+
+                    }
+                }
+    }
+
+    override fun deleteFavouriteShoppingList(listId: String): Completable {
+        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
     }
 }

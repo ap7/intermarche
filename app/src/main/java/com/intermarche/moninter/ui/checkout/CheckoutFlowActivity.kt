@@ -7,24 +7,20 @@ import android.view.MenuItem
 import android.view.ViewGroup
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.di.DaggerComponentInjector
-import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.PagerViewBaseActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.shared.views.FooterCartView
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import timber.log.Timber
-import javax.inject.Inject
 
-abstract class CheckoutFlowActivity(layoutId: Int, val checkUserInActivity: Boolean = true) : BaseActivity(layoutId) {
+abstract class CheckoutFlowActivity(layoutId: Int, val checkUserInActivity: Boolean = true) : PagerViewBaseActivity(layoutId) {
 
     abstract var viewModel: CheckoutViewModel
 
     protected var footerView: FooterCartView? = null
-
-    @Inject lateinit var tagManager: TagManager
 
     private var isOnForeground = true
     private var mustShowPopupInactivity = false

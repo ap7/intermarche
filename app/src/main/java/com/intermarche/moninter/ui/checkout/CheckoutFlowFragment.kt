@@ -1,14 +1,14 @@
 package com.intermarche.moninter.ui.checkout
 
 import android.content.Context
-import androidx.fragment.app.Fragment
 import com.intermarche.moninter.di.DaggerComponentInjector
+import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.startActivity
 import timber.log.Timber
 
-abstract class CheckoutFlowFragment : Fragment() {
+abstract class CheckoutFlowFragment : BaseFragment() {
 
     override fun onAttach(context: Context) {
         super.onAttach(context)

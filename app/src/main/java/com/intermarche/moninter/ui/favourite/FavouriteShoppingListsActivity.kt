@@ -4,7 +4,6 @@ import android.content.Context
 import android.os.Bundle
 import android.view.MenuItem
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
@@ -13,9 +12,6 @@ import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
 class FavouriteShoppingListsActivity : ShoppingCartToolbarActivity(R.layout.favourite_shopping_lists_activity, Type.FAVOURITES) {
-
-    @Inject
-    override lateinit var tagManager: TagManager
 
     @Inject
     lateinit var favouriteListsViewModelFactory: FavouriteListsViewModelFactory

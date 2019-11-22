@@ -6,7 +6,6 @@ import android.view.Menu
 import android.view.MenuItem
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
@@ -45,7 +44,6 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
     // Lifecycle
     //================================================
 
-    @Inject override lateinit var tagManager: TagManager
     @Inject lateinit var viewModel: AccountViewModel
 
     private val disposable = CompositeDisposable()

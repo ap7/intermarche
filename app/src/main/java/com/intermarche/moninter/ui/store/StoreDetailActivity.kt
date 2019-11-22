@@ -10,7 +10,6 @@ import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.fullStoreName
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.StoreDetailActivityBinding
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.PrivateStoreException
@@ -59,8 +58,6 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity), Privat
     private lateinit var storeDetailViewModel: StoreDetailViewModel
 
     private val bindings by bind<StoreDetailActivityBinding>(R.id.store_details)
-
-    @Inject lateinit var tagManager: TagManager
 
     private lateinit var storeMapManager: StoreMapManager
 

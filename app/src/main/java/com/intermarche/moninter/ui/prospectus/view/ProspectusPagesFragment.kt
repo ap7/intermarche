@@ -1,14 +1,14 @@
 package com.intermarche.moninter.ui.prospectus.view
 
 import android.content.Context
-import androidx.databinding.DataBindingUtil
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.databinding.DataBindingUtil
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.ProspectusPagesFragmentBinding
+import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModel
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModelFactory
 import com.intermarche.moninter.utils.getActivityViewModel
@@ -19,7 +19,7 @@ import javax.inject.Inject
 private const val PROSPECTUS_NAME_EXTRA = "PROSPECTUS_NAME_EXTRA"
 private const val PROSPECTUS_ID_EXTRA = "PROSPECTUS_ID_EXTRA"
 
-class ProspectusPagesFragment : Fragment() {
+class ProspectusPagesFragment : BaseFragment() {
     companion object {
         fun newInstance(title: String, id: Int): ProspectusPagesFragment {
             val prospectusPagesFragment = ProspectusPagesFragment()

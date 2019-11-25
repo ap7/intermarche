@@ -17,6 +17,8 @@ import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PRODUCT_FAMILY
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
+import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
+import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
@@ -47,10 +49,17 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
     companion object {
         private val ARG_SHELF_CATEGORY = "x-shelf-category"
         private val ARG_UNIVERSE_CATEGORY = "x-universe-category"
+        private val ARG_FAMILY_ID = "x-family-id"
 
         fun createIntent(source: Activity, category: ProductCategory, universe: ProductCategory) = source.intentFor<ProductFamiliesActivity>().apply {
             putExtra(ARG_SHELF_CATEGORY, category)
             putExtra(ARG_UNIVERSE_CATEGORY, universe)
+        }
+
+        fun createIntent(source: Activity, category: ProductCategory, universe: ProductCategory, familyId: Int) = source.intentFor<ProductFamiliesActivity>().apply {
+            putExtra(ARG_SHELF_CATEGORY, category)
+            putExtra(ARG_UNIVERSE_CATEGORY, universe)
+            putExtra(ARG_FAMILY_ID, familyId)
         }
     }
 
@@ -82,6 +91,7 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
     private val disposables = CompositeDisposable()
     private lateinit var shelf: ProductCategory
     private lateinit var universe: ProductCategory
+    private var familyId: Int? = null
 
     /* ***************** */
     /*     Life cycle    */
@@ -92,6 +102,9 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
         injector.appComponent().inject(this)
         shelf = intent.extras.getParcelable(ProductFamiliesActivity.ARG_SHELF_CATEGORY)
         universe = intent.extras.getParcelable(ProductFamiliesActivity.ARG_UNIVERSE_CATEGORY)
+        if (intent.hasExtra(ARG_FAMILY_ID)) {
+            familyId = intent?.extras?.getInt(ARG_FAMILY_ID)
+        }
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         title = shelf.name
         signOutViewModel = getViewModel { signOutViewModelFactory.supply() }
@@ -109,7 +122,11 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ categories ->
                                if (categories.isNotEmpty()) {
-                                   viewManager.setFamilies(categories)
+                                   viewManager.setFamilies(categories, familyId)
+                                   if (familyId != null) {
+                                       intent.removeExtra(ARG_FAMILY_ID)
+                                       familyId = null
+                                   }
                                    tagManager.sendFinishDisplayProductsByCategory()
                                } else {
                                    tagManager.sendErrorDisplayProductsByCategory(TagError.ERROR_NO_CATEGORY)
@@ -139,12 +156,23 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
         super.onPause()
     }
 
-    override fun onBackPressed() {
-        if (filterDrawerManager.isOpen()) filterDrawerManager.close()
-        else super.onBackPressed()
+    private fun handelBack() {
+        if (isTaskRoot) {
+            goTo(ProductShelvesActivity.createIntent(this, universe))
+            finish()
+        } else {
+            super.onBackPressed()
+        }
     }
 
-    override fun onSupportNavigateUp() = finish().let { true }
+    override fun onBackPressed() {
+        if (filterDrawerManager.isOpen()) filterDrawerManager.close()
+        else {
+            handelBack()
+        }
+    }
+
+    override fun onSupportNavigateUp() = handelBack().let { true }
 
 
     /* ***************** */

@@ -11,6 +11,7 @@ import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.product.families.view.ProductFamiliesActivity
 import com.intermarche.moninter.ui.product.shelves.ProductShelvesViewModel
+import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.utils.bindView
@@ -96,5 +97,14 @@ class ProductShelvesActivity : NavigableActivity(R.layout.product_shelves_activi
         super.onPause()
     }
 
-    override fun onSupportNavigateUp() = finish().let { true }
+    override fun onBackPressed() {
+        if (isTaskRoot) {
+            goTo(ProductUniversesActivity.createIntent(this))
+            finish()
+        } else {
+            super.onBackPressed()
+        }
+    }
+
+    override fun onSupportNavigateUp() = onBackPressed().let { true }
 }

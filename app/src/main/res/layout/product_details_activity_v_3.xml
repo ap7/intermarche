@@ -288,6 +288,7 @@
                           visible="@{model.hasSimilarOffer}"
                           android:layout_width="match_parent"
                           android:layout_height="wrap_content"
+                          tools:visibility="gone"
                           android:paddingBottom="@dimen/value_8dp"
                           android:paddingEnd="@dimen/value_16dp"
                           android:paddingStart="@dimen/value_16dp"
@@ -302,6 +303,21 @@
                               android:layout_height="wrap_content"
                               android:background="#FFD8D8D8"
                               android:orientation="vertical"/>
+
+                <TextView
+                    style="@style/AppTheme.TextAppearance.productDetailsSectionsHeader"
+                    visible="@{model.hasProductsHeterogeneous}"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/products_heterogeneous_header_title"/>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:orientation="vertical"
+                    visible="@{model.hasProductsHeterogeneous}"
+                    autobind="@{model.productHeterogeneousViewModels}"
+                    android:divider="@drawable/divider_grey"
+                    android:showDividers="beginning|middle"
+                    android:layout_height="wrap_content"/>
 
             </LinearLayout>
 

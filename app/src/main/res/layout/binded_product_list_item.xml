@@ -328,12 +328,12 @@
             android:layout_height="wrap_content"
             app:layout_constraintBottom_toTopOf="@id/search_result_cell_benefit_description"
             app:layout_constraintEnd_toEndOf="parent"
-            tools:visibility="gone">
+            tools:visibility="visible">
 
             <!-- Shopping Cart Button -->
             <ImageButton
                 android:id="@+id/search_result_cell_cart_button"
-                visible="@{!model.isProductInCart &amp;&amp; @{!model.isEditMode}}"
+                visible="@{!model.isProductInCart &amp;&amp; !model.isEditMode &amp;&amp; !model.isProductHeterogeneous}"
                 whenNotVisible='@{"gone"}'
                 android:layout_width="44dp"
                 android:layout_height="40dp"
@@ -351,7 +351,7 @@
             <Button
                 android:id="@+id/search_result_cell_quantity"
                 style="@style/AppTheme.TextAppearence.ProductCell.Quantity"
-                visible="@{model.isProductInCart &amp;&amp; @{!model.isEditMode}}"
+                visible="@{model.isProductInCart &amp;&amp;!model.isEditMode  &amp;&amp; !model.isProductHeterogeneous}"
                 whenNotVisible='@{"gone"}'
                 android:layout_width="44dp"
                 android:layout_height="40dp"
@@ -368,6 +368,14 @@
                 app:layout_constraintEnd_toEndOf="@+id/search_result_cell_cart_button"
                 tools:text="10"
                 tools:visibility="visible"/>
+            <TextView
+                visible="@{model.isProductHeterogeneous }"
+                android:text="@{model.quantityLabel}"
+                style="@style/AppTheme.TextAppearence.ProductCell.Quantity.ReadOnly"
+                android:layout_width="@dimen/cart_item_quantity_unavailable_conflict"
+                android:layout_height="@dimen/value_40dp"
+                app:layout_constraintEnd_toEndOf="@+id/search_result_cell_cart_button"
+                tools:text="10"/>
 
         </RelativeLayout>
 
@@ -384,7 +392,7 @@
             app:layout_constraintBottom_toBottomOf="@+id/quantityContainer"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="@+id/search_result_cell_description"
-            tools:visibility="visible"/>
+            tools:visibility="gone"/>
 
 
         <!-- PROMO DESCRIPTION -->

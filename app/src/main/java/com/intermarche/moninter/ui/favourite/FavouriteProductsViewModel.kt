@@ -51,7 +51,9 @@ import com.intermarche.moninter.ui.favourite.FavouriteProductsItemViewModel.Scre
 import com.intermarche.moninter.ui.favourite.FavouriteProductsItemViewModel.ScreenStatus.USER_CONNECTED_WITH_ECOMMERCE_LIST_EMPTY
 import com.intermarche.moninter.ui.favourite.FavouriteProductsItemViewModel.ScreenStatus.USER_CONNECTED_WITH_ECOMMERCE_LIST_NOT_EMPTY
 import com.intermarche.moninter.ui.favourite.FavouriteProductsItemViewModel.ScreenStatus.USER_NOT_CONNECTED
+import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.BaseProductsListListener
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.FavouriteProductsHeaderListener
+import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.FavouriteProductsListener
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerViewModel
 import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
@@ -95,7 +97,7 @@ class FavouriteProductsViewModel(
     // Listener
     //================================================
 
-    interface FavouriteProductsListener {
+    interface FavouriteProductsListener : BaseProductsListListener {
         fun onQuickViewOpen(product: Product)
         fun onQuickViewClose(productId: String)
         fun onShoppingCartClick(model: ProductCellLayout.Model)
@@ -104,13 +106,17 @@ class FavouriteProductsViewModel(
         fun onSignUpClick()
         fun onStartShoppingClick()
         fun onSelectStoreClick()
-        fun onShowDetails(product: Product, productCellLayout: ProductCellLayout)
         fun onStoreStatus(storeStatus: StoreStatus)
         fun onSearch()
         fun sendScreenStatus(status: ScreenStatus)
         fun needReLogging()
         fun onDeleteProductsError()
         fun onAddToFavouriteListClick(product: Product)
+    }
+
+    interface BaseProductsListListener {
+        fun onShowDetails(product: Product, productCellLayout: ProductCellLayout)
+
     }
 
 
@@ -632,9 +638,10 @@ class UsualProductHeaderViewModel(nbrProducts: Int,
 
 class FavouriteProductsItemViewModel(val cellModel: ProductCellLayout.Model,
                                      val resources: AndroidResources,
-                                     val listener: FavouriteProductsViewModel.FavouriteProductsListener?,
+                                     val listener: BaseProductsListListener?,
                                      val expandedViews: MutableSet<String>,
-                                     var isEditable: Boolean = false,
+                                     val isEditable: Boolean = false,
+                                     val isProductHeterogeneous: Boolean = false,
                                      override val layout: Int = R.layout.binded_product_list_item,
                                      override val variable: Int = BR.model) : AutobindedViewModel, BaseObservable() {
 
@@ -672,10 +679,12 @@ class FavouriteProductsItemViewModel(val cellModel: ProductCellLayout.Model,
     }
 
     fun onAddToShoppingListCLick() {
-        listener?.onAddToFavouriteListClick(cellModel.product)
+        if (listener is FavouriteProductsListener) {
+            listener.onAddToFavouriteListClick(cellModel.product)
+        }
     }
 
-    val isAddToListVisible = LocalFeatureFlipping.isFavouriteProductsListSecondPartEnabled()
+    var isAddToListVisible = LocalFeatureFlipping.isFavouriteProductsListSecondPartEnabled()
 
     val soldByText =
             cellModel.marketPlaceSeller?.let {
@@ -705,11 +714,15 @@ class FavouriteProductsItemViewModel(val cellModel: ProductCellLayout.Model,
     val hasImportantPicto = cellModel.importantPictoViewModel != null
 
     fun onShoppingCartQuantityClick(view: View? = null) {
-        listener?.onShoppingCartQuantityClick(cellModel)
+        if (listener is FavouriteProductsListener) {
+            listener.onShoppingCartQuantityClick(cellModel)
+        }
     }
 
     fun onShoppingCartClick(view: View? = null) {
-        listener?.onShoppingCartClick(cellModel)
+        if (listener is FavouriteProductsListener) {
+            listener.onShoppingCartClick(cellModel)
+        }
     }
 
     fun onProductClicked(view: View) {

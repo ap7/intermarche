@@ -29,6 +29,7 @@ import com.intermarche.moninter.ui.product.details.ProductDetailsViewModel.Liste
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
+import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.utils.android.toHtmlSpanned
@@ -183,6 +184,12 @@ class ProductDetailsActivity : BaseActivity(
     /* ****************************************
      * ViewModel listeners
      * ****************************************/
+    override fun onAddToCart() {
+        addToShoppingCart(product) {
+            viewModel.updateItemQuantity(product, it)
+        }
+    }
+
     override fun onGotoShoppingCart() {
         goTo(ShoppingCartActivity.createIntent(this))
     }

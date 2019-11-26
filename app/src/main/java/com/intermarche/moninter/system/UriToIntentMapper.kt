@@ -134,7 +134,7 @@ class UriToIntentMapper(private val activity: Activity,
             val universeId = pathSegments[1].toIntOrNull()
             when (pathSegments.size) {
                 2 -> {
-                   fetchUniverseId(universeId,emitter)
+                    fetchUniverse(universeId,emitter)
                 }
                 3 -> {
                     val rayonId = pathSegments[2].toIntOrNull()
@@ -180,7 +180,7 @@ class UriToIntentMapper(private val activity: Activity,
                                            })
 
                     } else {
-                        fetchUniverseId(universeId, emitter)
+                        fetchUniverse(universeId, emitter)
                     }
 
                 }
@@ -194,7 +194,7 @@ class UriToIntentMapper(private val activity: Activity,
     }
 
     @SuppressLint("CheckResult")
-    private fun fetchUniverseId(universeId: Int?, emitter: SingleEmitter<Intent>) {
+    private fun fetchUniverse(universeId: Int?, emitter: SingleEmitter<Intent>) {
         if (universeId != null) {
             getUniverseById(universeId)
                     .observeOn(AndroidSchedulers.mainThread())

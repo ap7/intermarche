@@ -109,7 +109,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         fun onSimilarOfferUpdated()
         fun onDetailSellerClick(url: String?)
         fun onEcoTaxClick()
-        fun onAddToCart()
+        fun onAddToCart(offerId: String?)
     }
 
 
@@ -302,7 +302,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
  * ****************************************/
 
     fun addToCart() {
-        listener?.onAddToCart()
+        listener?.onAddToCart(currentOfferId)
         tagManager.sendAdjustAddToCartEvent(0, 1)
     }
 

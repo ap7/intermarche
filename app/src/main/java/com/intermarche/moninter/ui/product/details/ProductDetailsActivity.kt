@@ -184,9 +184,9 @@ class ProductDetailsActivity : BaseActivity(
     /* ****************************************
      * ViewModel listeners
      * ****************************************/
-    override fun onAddToCart() {
+    override fun onAddToCart(offerId: String?) {
         addToShoppingCart(product) {
-            viewModel.updateItemQuantity(product, it)
+            viewModel.updateItemQuantity(product, it,offerId = offerId)
         }
     }
 

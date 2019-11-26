@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.analytics
 
-import com.batch.android.Batch
+import android.annotation.SuppressLint
+import android.content.Context
 import com.intermarche.moninter.data.analytics.data.favourites.UsualProductsStats
 import com.intermarche.moninter.data.analytics.trackers.adjust.AdjustTagManager
 import com.intermarche.moninter.data.analytics.trackers.apptentive.ApptentiveTagManager
@@ -8,6 +9,9 @@ import com.intermarche.moninter.data.analytics.trackers.batch.BatchTagManager
 import com.intermarche.moninter.data.analytics.trackers.contentsquare.ContentSquareTagManager
 import com.intermarche.moninter.data.analytics.trackers.dynatrace.DynatraceErrorName
 import com.intermarche.moninter.data.analytics.trackers.dynatrace.DynatraceTagManager
+import com.intermarche.moninter.data.util.TagAnalyticsResponseJson
+import com.intermarche.moninter.data.util.parsePDM
+import com.intermarche.moninter.data.util.readFileFromAssets
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.CANCEL
@@ -24,15 +28,14 @@ import com.intermarche.moninter.domain.product.search.Query.Filter.Type.CRITERIA
 import com.intermarche.moninter.domain.product.search.Query.Filter.Type.PROMO
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
-import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
-import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
-import com.intermarche.moninter.domain.store.Store.AccessMode.PICKUP
-import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import io.reactivex.Observable
 import org.json.JSONObject
+import timber.log.Timber
 
 
 class TagManager(private val tagLooper: TagLooper,
@@ -413,7 +416,7 @@ class TagManager(private val tagLooper: TagLooper,
 
     }
 
-    fun sendEditBillingAddressView()  {
+    fun sendEditBillingAddressView() {
 
     }
 
@@ -425,7 +428,7 @@ class TagManager(private val tagLooper: TagLooper,
     fun sendLeaveLoyalty() = withApptentive { loyaltyVisited() }
 
     fun sendLoyaltyVouchersZonePressed() {
-     }
+    }
 
 
     fun sendEnterCheckout(price: Double, itemCount: Int, cartId: String, cartItems: List<Item>) {
@@ -435,14 +438,14 @@ class TagManager(private val tagLooper: TagLooper,
     fun sendShowTimeSlotsFromCheckout(deliveryMethod: DeliveryMethod) {
     }
 
-    fun sendTerminate(){
+    fun sendTerminate() {
     }
 
-    fun sendNoDeliveryAddressOnCheckoutSlots(){
+    fun sendNoDeliveryAddressOnCheckoutSlots() {
 
     }
 
-    fun sendAddressNotServedOnCheckoutSlots(){
+    fun sendAddressNotServedOnCheckoutSlots() {
 
     }
 
@@ -454,11 +457,11 @@ class TagManager(private val tagLooper: TagLooper,
 
     }
 
-    fun sendCheckoutDeliveryAndSlot(method: Store.AccessMode, timeSlot: DeliveryMethod.TimeSlot)  {
+    fun sendCheckoutDeliveryAndSlot(method: Store.AccessMode, timeSlot: DeliveryMethod.TimeSlot) {
 
     }
 
-    fun sendItineraryToStore(storeId: String)  {
+    fun sendItineraryToStore(storeId: String) {
 
     }
 
@@ -640,11 +643,11 @@ class TagManager(private val tagLooper: TagLooper,
     }
 
     fun sendAddOneVoucher() {
-     }
+    }
 
     fun sendVouchersLoaded() {
         withApptentive { vouchersLoaded() }
-     }
+    }
 
     fun sendTooManyVouchersAdded() {
 
@@ -670,7 +673,7 @@ class TagManager(private val tagLooper: TagLooper,
 
     fun sendOrderRecap(price: Float, orderNumber: String) = withContentSquare { orderRecap(price, orderNumber) }
 
-    fun sendDelevrySlot()  {
+    fun sendDelevrySlot() {
 
     }
 
@@ -678,15 +681,15 @@ class TagManager(private val tagLooper: TagLooper,
 
     }
 
-    fun sendFavouriteProductsViewWhenUserNotConnected(){
+    fun sendFavouriteProductsViewWhenUserNotConnected() {
 
     }
 
-    fun sendFavouriteProductsViewWhenUserConnectedAndPdvWithoutEcommerce(){
+    fun sendFavouriteProductsViewWhenUserConnectedAndPdvWithoutEcommerce() {
 
     }
 
-    fun sendFavouriteProductsViewWhenUserConnectedAndListEmpty(){
+    fun sendFavouriteProductsViewWhenUserConnectedAndListEmpty() {
 
     }
 
@@ -698,14 +701,15 @@ class TagManager(private val tagLooper: TagLooper,
 
     }
 
-    fun sendProductDetailsOutOfAllPromotions(){
+    fun sendProductDetailsOutOfAllPromotions() {
 
     }
+
     fun sendProductDetailsFromSearch() {
 
     }
 
-    fun sendProductListOfFamilyInAllProduct(){
+    fun sendProductListOfFamilyInAllProduct() {
 
     }
 
@@ -717,7 +721,7 @@ class TagManager(private val tagLooper: TagLooper,
 
     }
 
-    fun sendStoreSelector()  {
+    fun sendStoreSelector() {
 
     }
 
@@ -729,8 +733,54 @@ class TagManager(private val tagLooper: TagLooper,
 
     }
 
-    fun sendListProductsOfStore(idPDV: String){
+    fun sendListProductsOfStore(idPDV: String) {
 
+    }
+
+    private fun sendScreenNameTag(appellant: String) {
+        val screenName = getScreenName(appellant)
+        withContentSquare {
+            contentSquareTagManager.sendScreenView(screenName)
+        }
+    }
+
+    @SuppressLint("CheckResult")
+    fun tagScreenView(context: Context, appellant: String) {
+        if (screenList.isEmpty()) {
+            initPDMData(context)
+                    .subscribe({
+                                   sendScreenNameTag(appellant)
+
+                               }, {
+                                   Timber.e(it.toString())
+                               })
+        } else {
+            sendScreenNameTag(appellant)
+        }
+
+    }
+
+    private fun initPDMData(context: Context): Observable<Unit> {
+        return Observable.fromCallable {
+            readFileFromAssets(context, PDM_FILE_NAME)
+        }.subscribeOn(ItmSchedulers.io())
+                .flatMap {
+                    parsePDM(it)
+                }
+                .observeOn(ItmSchedulers.mainThread())
+                .map {
+                    screenList = it
+                }
+    }
+
+    private var screenList: List<TagAnalyticsResponseJson.ScreenJson> = emptyList()
+
+
+    private fun getScreenName(name: String): ScreenName {
+        val pdmScreenName = screenList.firstOrNull {
+            it.technicalName == name
+        }?.name
+        return ScreenName(pdmName = pdmScreenName, technicalName = name)
     }
 
     fun tagLogin() {
@@ -745,4 +795,22 @@ class TagManager(private val tagLooper: TagLooper,
         batchTagManager.setBatchDoNotDisturbMode(isActivated)
     }
 
+    data class ScreenName(val pdmName: String?, val technicalName: String)
+
+
+    companion object PDMData {
+        const val PDM_FILE_NAME = "PDM.json"
+        const val SCREEN_EVENT_PROFESSIONAL_STEP = "creation_compte_identifiants_professionnel"
+        const val SCREEN_EVENT_PARTICULAR_STEP = "creation_compte_identifiants_particulier"
+        const val SCREEN_EVENT_CONFIRMATION = "creation_compte_confirmation"
+        const val SCREEN_EVENT_SUCCESS = "creation_compte_activation"
+        const val SCREEN_EVENT_ALREADY_ACTIVATED = "creation_compte_error_already_activated"
+        const val SCREEN_EVENT_DRIVE_STEP = "screen_drive_timeslot"
+        const val SCREEN_EVENT_LIVRAISON_STEP = "screen_livraison_timeslot"
+        const val SCREEN_EVENT_CHECKOUT_DRIVE_STEP = "screen_payment_drive_timeslot"
+        const val SCREEN_EVENT_CHECKOUT_LIVRAISON_STEP = "screen_payment_livraison_timeslot"
+        const val SCREEN_EVENT_STEP_ONE = "onboarding_bienvenue"
+        const val SCREEN_EVENT_STEP_TWO = "onboarding_prospectus"
+        const val SCREEN_EVENT_STEP_THREE = "onboarding_fid"
+    }
 }

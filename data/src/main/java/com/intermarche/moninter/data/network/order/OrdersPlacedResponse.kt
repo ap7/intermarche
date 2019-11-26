@@ -9,7 +9,7 @@ data class OrdersPlacedResponse(@SerializedName("commandes") val orders: List<Or
     data class OrderPlacedJson(
             @SerializedName("numeroCommande") val orderNumber: String,
             @SerializedName("nomMagasin") val storeName: String,
-            @SerializedName("pdv") val store: StoreInfoJson,
+            @SerializedName("pdv") val store: StoreInfoJson?,
             @SerializedName("typeLivraison") val deliveryMethod: String,
             @SerializedName("statutCommande") val orderStatus: String,
             @SerializedName("dateCreation") val creationDateTime: ZonedDateTime,

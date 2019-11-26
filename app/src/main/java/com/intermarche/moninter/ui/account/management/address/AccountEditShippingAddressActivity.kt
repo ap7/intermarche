@@ -12,7 +12,6 @@ import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListe
 import com.google.android.gms.location.LocationServices
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.store.AndroidLocationProvider
@@ -44,7 +43,6 @@ class AccountEditShippingAddressActivity : BaseActivity(R.layout.account_address
                 }
     }
 
-    @Inject lateinit var tagManager: TagManager
     @Inject lateinit var vmFactory: EditShippingAddressAssets
     lateinit var sharedViewModel: AccountEditShippingAddressViewModel
     private var initialAddress: UserAddress? = null

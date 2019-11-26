@@ -25,7 +25,6 @@ import javax.inject.Inject
 class SplashScreenActivity : BaseActivity(R.layout.splash_screen_layout), MandatoryUpdateDialog.Delegate {
 
     @Inject lateinit var viewModel: SplashViewModel
-    @Inject lateinit var tagManager: TagManager
     val batchAlreadyResetPrefKey = "batch_already_reset"
     lateinit var batchSharedPefs: SharedPreferences
     private val disposables = CompositeDisposable()

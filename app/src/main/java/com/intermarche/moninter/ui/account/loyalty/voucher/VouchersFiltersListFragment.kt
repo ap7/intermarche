@@ -6,14 +6,14 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
-import androidx.fragment.app.Fragment
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.VouchersFiltersListFragmentBinding
+import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.utils.getActivityViewModel
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
 
-class VouchersFiltersListFragment : Fragment() {
+class VouchersFiltersListFragment : BaseFragment() {
 
     companion object {
         fun newInstance(): VouchersFiltersListFragment = VouchersFiltersListFragment()

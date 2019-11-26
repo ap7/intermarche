@@ -17,7 +17,6 @@ import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListener
 import com.google.android.gms.location.LocationServices
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
@@ -60,6 +59,8 @@ import java.util.Locale
 import javax.inject.Inject
 
 abstract class SignUpTypeProBaseActivity : SignUpFlowActivity(R.layout.signup_type_pro_activity), OnConnectionFailedListener, OnAddressResolved {
+    override var id: Int? = null
+    override var screenNamesList: List<String>? = null
 
     abstract val onSuccessValidation: () -> Unit
 
@@ -93,7 +94,6 @@ abstract class SignUpTypeProBaseActivity : SignUpFlowActivity(R.layout.signup_ty
     private var alertDialog: AlertDialog? = null
 
     @Inject override lateinit var viewModel: SignUpViewModel
-    @Inject lateinit var tagManager: TagManager
 
     lateinit var addressSearchViewModel: PlacesViewModel
     private var placesQueryList = mutableMapOf<String, PlaceQuery>()

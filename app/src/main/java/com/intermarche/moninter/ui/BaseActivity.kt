@@ -12,6 +12,7 @@ import com.atinternet.tracker.ATInternet
 import com.atinternet.tracker.Debugger
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.id
+import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.versioning.AppVersionInfos
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AppVersionManager
@@ -33,8 +34,8 @@ import com.intermarche.moninter.data.analytics.TagContext
 
 abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity() {
 
-    @Inject
-    lateinit var appVersionManager: AppVersionManager
+    @Inject lateinit var appVersionManager: AppVersionManager
+    @Inject lateinit var tagManager: TagManager
 
     //FixMe inject TagManger instead
     @Inject
@@ -61,7 +62,11 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
     override fun onResume() {
         super.onResume()
         if (LocalFeatureFlipping.isFeatureActivated(AT_DEBUGGER)) Debugger.create(this, ATInternet.getInstance().defaultTracker)
+        sendScreenTag()
+    }
 
+    open fun sendScreenTag() {
+        tagManager.tagScreenView(this, javaClass.simpleName)
     }
 
     override fun onPause() {
@@ -188,6 +193,7 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         goTo(Intent(this, SignOutActivity::class.java), REQUEST_SIGN_OUT)
 
     }
+
 }
 
 
@@ -241,11 +247,15 @@ class MandatoryUpdateDialog : DialogFragment() {
         (dialog as? AlertDialog)?.let { dialog ->
             dialog.getButton(Dialog.BUTTON_POSITIVE).setOnClickListener { delegate?.onUpdate(updateUrl) }
         }
+
+
     }
 
     interface Delegate {
         fun onUpdate(url: String)
         fun onCancel()
     }
+
+
 }
 

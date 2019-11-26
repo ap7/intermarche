@@ -3,10 +3,9 @@ package com.intermarche.moninter.ui.account.management.address
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
-import com.google.android.material.snackbar.Snackbar
 import androidx.recyclerview.widget.DividerItemDecoration
+import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.AccountAddressesActivityBinding
 import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.account.UserAddress
@@ -14,8 +13,6 @@ import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
 import com.intermarche.moninter.ui.account.management.address.AccountAddressesViewModel.Listener
-import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
-import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity.Companion
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
@@ -34,7 +31,6 @@ class AccountAddressesActivity : NavigableActivity(R.layout.account_addresses_ac
     //================================================
 
     @Inject lateinit var vmFactory: AccountAddressesViewModelFactory
-    @Inject override lateinit var tagManager: TagManager
 
     private lateinit var viewModel: AccountAddressesViewModel
     private val bindings by bind<AccountAddressesActivityBinding>(R.id.account_addresses)

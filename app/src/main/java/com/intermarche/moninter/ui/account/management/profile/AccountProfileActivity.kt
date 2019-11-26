@@ -3,10 +3,9 @@ package com.intermarche.moninter.ui.account.management.profile
 import android.app.Activity
 import android.app.DatePickerDialog
 import android.os.Bundle
-import androidx.appcompat.app.AlertDialog
 import android.view.View
+import androidx.appcompat.app.AlertDialog
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.account.UpdateProfileInteractor.WarningOnLostLoyaltyException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.NavigableActivity
@@ -42,7 +41,6 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
     @Inject lateinit var factory: AccountProfileViewModelFactory
     lateinit var viewModel: AccountProfileViewModel
     @Inject lateinit var locale: Locale
-    @Inject override lateinit var tagManager: TagManager
 
     private val formValidator = FormValidator()
     private val compositeDisposable = CompositeDisposable()

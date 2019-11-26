@@ -20,7 +20,7 @@ data class UiOrderDetailsRecap(val recapItem: OrderPlaced,
                                val accessModeLabel: String,
                                val accessModeImageRes: Int,
                                val storeLabel: String,
-                               val storeAddress: String,
+                               val storeAddress: String?,
                                val paymentLabel: String,
                                val cartDetails: String,
                                val shouldShowCancellationStatus: Boolean,
@@ -50,11 +50,15 @@ internal fun OrderPlaced.toCartDetails(androidResources: AndroidResources, local
             PriceFormatter.format(locale, currency, totalPayable)
 }
 
-val OrderPlaced.storeLabel: String
-    get() = fullStoreName(store.model, store.city)
+fun OrderPlaced.getStoreLabel(resources: AndroidResources): String {
+    val name = fullStoreName(store?.model, store?.city)
+    return if (name.trim().isEmpty()) {
+        resources.getString(R.string.store_label, storeName)
+    } else name
+}
 
-val OrderPlaced.storeAddress: String
-    get() = fullAddress(store.address, postCodeCity(store.zipCode, store.city))
+val OrderPlaced.storeAddress: String?
+    get() = fullAddress(store?.address, postCodeCity(store?.zipCode, store?.city))
 
 val OrderPlaced.canDisplayBarcode: Boolean
     get() = when (status) {

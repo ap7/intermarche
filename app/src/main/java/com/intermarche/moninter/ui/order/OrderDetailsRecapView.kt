@@ -40,12 +40,19 @@ class OrderDetailsRecapView(override val view: View,
     private val barcodeView = view.findViewById<BarcodeView>(R.id.order_detail_barcode)
     private val codeView = view.findViewById<TextView>(R.id.order_detail_code)
     private val relaunchOrderButton = view.findViewById<Button>(R.id.order_details_relaunch_order)
+    private val storeIcon = view.findViewById<ImageView>(R.id.order_detail_store_ic)
 
     override fun bindItem(item: UiOrderDetailsRecap) {
         pickupDateTimeView.text = item.pickUpDateTime
         accessModeImageView.setImageResource(item.accessModeImageRes)
         accessModeLabelView.text = item.accessModeLabel
-        storeLabelView.text = item.storeLabel
+        storeLabelView.apply {
+            if (item.storeLabel.trim().isEmpty()) {
+                go()
+                storeAddressView.go()
+                storeIcon.go()
+            } else text = item.storeLabel
+        }
         storeAddressView.text = item.storeAddress
         paymentLabelView.text = item.paymentLabel
         cartRecapView.text = item.cartDetails

@@ -7,7 +7,6 @@ import android.view.View
 import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
 import com.google.android.material.tabs.TabLayout.Tab
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.VouchersActivityBinding
 import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVoucher
 import com.intermarche.moninter.domain.loyalty.voucher.PartialLoadException
@@ -53,7 +52,6 @@ class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity), U
     @Inject lateinit var userVouchersViewModelFactory: UserVouchersViewModelFactory
     private lateinit var viewModel: UserVouchersViewModel
 
-    @Inject lateinit var tagManager: TagManager
 
     /* *********************************************
      * Lifecycle
@@ -266,6 +264,5 @@ class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity), U
         else
             showFilterListFragment()
     }
-
 
 }

@@ -14,7 +14,6 @@ import androidx.databinding.DataBindingUtil
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListener
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.FullFormLayoutBinding
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.ui.BasePlacesFragment
@@ -71,9 +70,6 @@ class SignUpTypePartFragment : BasePlacesFragment(), Listener, OnConnectionFaile
 
     @Inject lateinit var viewModel: SignUpViewModel
 
-    @Inject
-    lateinit var tagManager: TagManager
-
     private lateinit var binding: FullFormLayoutBinding
     private var alertDialog: AlertDialog? = null
 
@@ -125,7 +121,5 @@ class SignUpTypePartFragment : BasePlacesFragment(), Listener, OnConnectionFaile
             setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
         }
     }
-
-
 }
 

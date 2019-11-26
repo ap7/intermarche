@@ -8,7 +8,6 @@ import android.view.View
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.id
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.home.HomeCustomisation
 import com.intermarche.moninter.domain.home.KeyHomeItems.COMMANDES
@@ -18,7 +17,6 @@ import com.intermarche.moninter.domain.home.KeyHomeItems.PROSPECTUS
 import com.intermarche.moninter.domain.home.KeyHomeItems.RAYONS
 import com.intermarche.moninter.domain.home.KeyHomeItems.SHOPANIMATION
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
-import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.HIDE
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NOT_CONNECTED
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
@@ -38,7 +36,6 @@ import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel.Listener
 import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
-import com.intermarche.moninter.ui.account.management.ItmConnectActivity
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.galleries.GalleriesActivity
 import com.intermarche.moninter.ui.home.HomeActivityLegacy
@@ -69,8 +66,17 @@ import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.DRIVE
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsActivity
 import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
-import com.intermarche.moninter.utils.*
+import com.intermarche.moninter.utils.Optional
+import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.empty
 import com.intermarche.moninter.utils.getViewModel
+import com.intermarche.moninter.utils.go
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.hide
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.launchSignInFragment
+import com.intermarche.moninter.utils.show
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.functions.BiFunction
@@ -95,8 +101,6 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
     }
 
-    @Inject
-    override lateinit var tagManager: TagManager
     private var homeGalleries: HomeGalleryViewModelV2? = null
 
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
@@ -203,7 +207,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                 dialogInterface.dismiss()
                 launchSignInFragment()
             }
-            setNegativeButton(R.string.home_logout_popup_negative_action){ dialogInterface, _ ->
+            setNegativeButton(R.string.home_logout_popup_negative_action) { dialogInterface, _ ->
                 dialogInterface.dismiss()
             }
         }
@@ -292,25 +296,25 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
             HomeCustomisation.items.forEach {
                 when (it.keyLocal) {
                     PROSPECTUS -> {
-                         rearrangeItemView(R.id.home_prospectuses, index)
+                        rearrangeItemView(R.id.home_prospectuses, index)
 
                     }
                     RAYONS -> {
-                         rearrangeItemView(R.id.products_categories, index)
+                        rearrangeItemView(R.id.products_categories, index)
                     }
                     GALLERIES -> {
-                         rearrangeItemView(R.id.home_galleries, index)
+                        rearrangeItemView(R.id.home_galleries, index)
                     }
                     SHOPANIMATION -> {
-                         rearrangeItemView(R.id.shop_animations, index)
+                        rearrangeItemView(R.id.shop_animations, index)
 
                     }
                     COMMANDES -> {
-                         rearrangeItemView(R.id.home_pending_order_container, index)
+                        rearrangeItemView(R.id.home_pending_order_container, index)
 
                     }
                     LOYALTY -> {
-                         rearrangeItemView(R.id.home_loyalty_container, index)
+                        rearrangeItemView(R.id.home_loyalty_container, index)
                     }
 
                 }
@@ -318,76 +322,76 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
             }
         }
 
-            disposables += viewModel.observeProspectuses()
-                    .subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.mainThread())
-                    .subscribe({ state ->
-                                   when {
-                                       state.success -> prospectusesViewManager.bindProspectuses(state.asSuccess().data)
-                                       state.loading -> prospectusesViewManager.onLoading()
-                                       state.error -> prospectusesViewManager.onError()
-                                   }
-                               },
-                               { error ->
-                                   prospectusesViewManager.onError()
-                                   exceptionReporter.reportException(error)
-                               })
+        disposables += viewModel.observeProspectuses()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({ state ->
+                               when {
+                                   state.success -> prospectusesViewManager.bindProspectuses(state.asSuccess().data)
+                                   state.loading -> prospectusesViewManager.onLoading()
+                                   state.error -> prospectusesViewManager.onError()
+                               }
+                           },
+                           { error ->
+                               prospectusesViewManager.onError()
+                               exceptionReporter.reportException(error)
+                           })
 
-            if (binding.productUniversesViewModel == null) {
-                binding.productUniversesViewModel = productUniversesViewModel
-            }
-            productUniversesViewModel.setHomeUniverse()
+        if (binding.productUniversesViewModel == null) {
+            binding.productUniversesViewModel = productUniversesViewModel
+        }
+        productUniversesViewModel.setHomeUniverse()
 
 
 
-            viewModel.hideGalleries(false)
-            if (homeGalleries == null) {
-                homeGalleries = viewModel.homeGalleries as HomeGalleryViewModelV2
-                if (homeGalleries is HomeGalleryViewModelV2) {
-                    binding.homeGalleriesViewModel = homeGalleries?.apply {
-                        listener = this@HomeActivity
-                    }
+        viewModel.hideGalleries(false)
+        if (homeGalleries == null) {
+            homeGalleries = viewModel.homeGalleries as HomeGalleryViewModelV2
+            if (homeGalleries is HomeGalleryViewModelV2) {
+                binding.homeGalleriesViewModel = homeGalleries?.apply {
+                    listener = this@HomeActivity
                 }
             }
-            viewModel.retryGalleries()
+        }
+        viewModel.retryGalleries()
 
 
 
 
-            disposables += viewModel.observeHomeShopAnimations()
-                    .subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.mainThread())
-                    .subscribe({ animations ->
-                                   if (animations.isEmpty()) {
-                                       binding.shopAnimationsViewModel = null
-                                       shop_animations.go(true)
-                                   } else {
-                                       binding.shopAnimationsViewModel = viewModel.shopAnimations(animations, this@HomeActivity)
-                                       shop_animations.show(true)
-
-                                   }
-                               }, {
+        disposables += viewModel.observeHomeShopAnimations()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({ animations ->
+                               if (animations.isEmpty()) {
+                                   binding.shopAnimationsViewModel = null
                                    shop_animations.go(true)
+                               } else {
+                                   binding.shopAnimationsViewModel = viewModel.shopAnimations(animations, this@HomeActivity)
+                                   shop_animations.show(true)
 
-                               })
+                               }
+                           }, {
+                               shop_animations.go(true)
+
+                           })
 
 
-        val pendingOrdersMaybe =  viewModel.observePendingOrders()
-                    .subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.mainThread())
-                    .onErrorReturn {
-                        Timber.e(it)
-                        empty()
-                    }
+        val pendingOrdersMaybe = viewModel.observePendingOrders()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .onErrorReturn {
+                    Timber.e(it)
+                    empty()
+                }
 
 
         val loyaltyMaybe = viewModel.observeLoyalty()
-                    .subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.mainThread())
-                    .onErrorReturn {
-                        Timber.e(it)
-                        LoyaltyState(null, NOT_CONNECTED)
-                    }
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .onErrorReturn {
+                    Timber.e(it)
+                    LoyaltyState(null, NOT_CONNECTED)
+                }
 
         disposables += Observable.zip(pendingOrdersMaybe,
                                       loyaltyMaybe,

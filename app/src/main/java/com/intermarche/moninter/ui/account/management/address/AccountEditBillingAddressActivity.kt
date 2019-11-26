@@ -11,7 +11,6 @@ import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListe
 import com.google.android.gms.location.LocationServices
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.AccountAddressBillingEditActivityBinding
 import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -51,7 +50,6 @@ class AccountEditBillingAddressActivity : BaseActivity(R.layout.account_address_
         }
     }
 
-    @Inject lateinit var tagManager: TagManager
     @Inject lateinit var vmAssets: EditBillingAddressViewModelAssets
     lateinit var viewModel: AccountEditBillingAddressViewModel
     private val bindings by bind<AccountAddressBillingEditActivityBinding>(R.id.account_address_edit)

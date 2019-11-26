@@ -51,15 +51,13 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
         private val ARG_UNIVERSE_CATEGORY = "x-universe-category"
         private val ARG_FAMILY_ID = "x-family-id"
 
-        fun createIntent(source: Activity, category: ProductCategory, universe: ProductCategory) = source.intentFor<ProductFamiliesActivity>().apply {
+        fun createIntent(source: Activity, category: ProductCategory, universe: ProductCategory,familyId: Int?=null) = source.intentFor<ProductFamiliesActivity>().apply {
             putExtra(ARG_SHELF_CATEGORY, category)
             putExtra(ARG_UNIVERSE_CATEGORY, universe)
-        }
+            familyId?.let {
+                putExtra(ARG_FAMILY_ID, familyId)
+            }
 
-        fun createIntent(source: Activity, category: ProductCategory, universe: ProductCategory, familyId: Int) = source.intentFor<ProductFamiliesActivity>().apply {
-            putExtra(ARG_SHELF_CATEGORY, category)
-            putExtra(ARG_UNIVERSE_CATEGORY, universe)
-            putExtra(ARG_FAMILY_ID, familyId)
         }
     }
 

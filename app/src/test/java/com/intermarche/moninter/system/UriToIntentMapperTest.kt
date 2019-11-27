@@ -8,6 +8,7 @@ import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
+import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
@@ -62,6 +63,7 @@ internal class UriToIntentMapperTest {
     @Mock private lateinit var activity: Activity
     @Mock private lateinit var userSession: UserSession
     @Mock private lateinit var syncer: ShoppingCartSyncer
+    @Mock private lateinit var productCateRepository: ProductCategoryRepository
 
     private val store = Data().domain.store
 
@@ -90,7 +92,7 @@ internal class UriToIntentMapperTest {
         ItmSchedulers.initForTests()
         MockitoAnnotations.initMocks(this)
         LocalFeatureFlipping.init(application = RuntimeEnvironment.application)
-        intentMapper = UriToIntentMapper(activity, userStoreManager, shopRepository, prospectusRepository, userSession, getProductDetailsInteractor, syncer)
+        intentMapper = UriToIntentMapper(activity, userStoreManager, shopRepository, prospectusRepository, userSession, getProductDetailsInteractor, syncer,productCateRepository)
     }
 
     @Test

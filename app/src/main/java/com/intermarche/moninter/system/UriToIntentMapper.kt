@@ -8,6 +8,8 @@ import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
+import com.intermarche.moninter.domain.product.category.ProductCategory
+import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
@@ -32,6 +34,9 @@ import com.intermarche.moninter.ui.favourite.FavouriteProductsActivity
 import com.intermarche.moninter.ui.feedback.FeedbackActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
+import com.intermarche.moninter.ui.product.families.view.ProductFamiliesActivity
+import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
+import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.prospectus.view.ProspectusActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
@@ -40,8 +45,11 @@ import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.intentFor
+import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.SingleEmitter
+import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.schedulers.Schedulers
 import timber.log.Timber
 
 
@@ -51,7 +59,8 @@ class UriToIntentMapper(private val activity: Activity,
                         private val prospectusRepository: ProspectusRepository,
                         private val userSession: UserSession,
                         private val getProductDetailsInteractor: GetProductDetailsInteractor,
-                        private val syncer: ShoppingCartSyncer) {
+                        private val syncer: ShoppingCartSyncer,
+                        private val productCategoryRepository: ProductCategoryRepository) {
 
     companion object {
         private const val HTTP_SCHEME = "http"
@@ -112,9 +121,121 @@ class UriToIntentMapper(private val activity: Activity,
                 uri.encodedPath.matches(PROSPECTUS_PATH_PATTERN.toRegex()) -> prospectusIntent(uri, emitter)
                 uri.encodedPath.matches(ACCOUNT_VALIDATION_PATH.toRegex()) -> emitter.onSuccess(EmailActivationActivity.createIntentWithUri(activity, uri))
                 uri.encodedPath.matches(MKP_RECAP_PATH.toRegex()) -> manageRemainingItmCart(emitter)
+                uri.encodedPath.matches(RAYONS_PATH.toRegex()) -> manageNavigationToRayon(uri, emitter)
                 else -> emitter.onSuccess(splashScreenIntent)
             }
         }
+    }
+
+    private fun manageNavigationToRayon(uri: Uri, emitter: SingleEmitter<Intent>) {
+
+        uri.pathSegments?.let { pathSegments ->
+            Timber.e(pathSegments.toString())
+            val universeId = pathSegments[1].toIntOrNull()
+            when (pathSegments.size) {
+                2 -> {
+                    fetchUniverse(universeId,emitter)
+                }
+                3 -> {
+                    val rayonId = pathSegments[2].toIntOrNull()
+                    if (universeId != null && rayonId != null) {
+                        observeProductCategory(universeId, rayonId)
+                                .subscribe({
+                                               val universe = it.first
+                                               emitter.onSuccess(ProductFamiliesActivity.createIntent(activity, universe = universe, category = it.second))
+                                           }, {
+                                               Timber.e(it.toString())
+                                               emitter.onError(it)
+                                           })
+
+                    } else {
+                        if (universeId != null) {
+                            getUniverseById(universeId)
+                                    .observeOn(AndroidSchedulers.mainThread())
+                                    .subscribe({
+                                                   emitter.onSuccess(ProductShelvesActivity.createIntent(activity, it))
+                                               }, {
+                                                   emitter.onError(it)
+                                               })
+                        } else {
+                            emitter.onError(UniverseNotFound())
+
+                        }
+                    }
+                }
+
+                4 -> {
+                    val rayonId = pathSegments[2].toIntOrNull()
+                    val familyId = pathSegments[3].toIntOrNull()
+                    if (universeId != null && rayonId != null) {
+                        observeProductCategory(universeId, rayonId)
+                                .subscribe({ pair ->
+                                               val universe = pair.first
+                                               emitter.onSuccess(ProductFamiliesActivity.createIntent(activity, universe = universe, category = pair.second, familyId = familyId))
+                                           },
+                                           {
+                                               Timber.e(it.toString())
+                                               emitter.onError(it)
+
+                                           })
+
+                    } else {
+                        fetchUniverse(universeId, emitter)
+                    }
+
+                }
+                else -> {
+                    emitter.onError(UniverseNotFound())
+                }
+            }
+
+        }
+
+    }
+
+    @SuppressLint("CheckResult")
+    private fun fetchUniverse(universeId: Int?, emitter: SingleEmitter<Intent>) {
+        if (universeId != null) {
+            getUniverseById(universeId)
+                    .observeOn(AndroidSchedulers.mainThread())
+                    .subscribe({
+                                   emitter.onSuccess(ProductShelvesActivity.createIntent(activity, it))
+                               }, {
+                                   emitter.onError(it)
+                               })
+        } else {
+            emitter.onError(UniverseNotFound())
+        }
+    }
+
+    private fun getUniverseById(universeId: Int): Single<ProductCategory?> {
+        return productCategoryRepository.observeUniverses()
+                .flatMap {
+                    return@flatMap Observable.fromIterable(it)
+                }
+                .filter {
+                    it.id == universeId
+                }.firstOrError()
+                .subscribeOn(Schedulers.io())
+    }
+
+    private fun observeProductCategory(universeId: Int, rayonId: Int): Single<Pair<ProductCategory, ProductCategory>> {
+        return getUniverseById(universeId)
+                .flatMap { productCategory ->
+                    val univers = productCategory
+                    productCategoryRepository.observeCategories(productCategory)
+                            .flatMap {
+                                Observable.fromIterable(it)
+                            }
+                            .filter {
+                                it.id == rayonId
+                            }.firstOrError()
+                            .map {
+                                Pair(univers, it)
+                            }
+                            .subscribeOn(Schedulers.io())
+                            .observeOn(AndroidSchedulers.mainThread())
+                }
     }
 
     @SuppressLint("CheckResult")
@@ -264,3 +385,5 @@ class UriToIntentMapper(private val activity: Activity,
         if (this is StoreNotSelectedException) emitter.onSuccess(splashScreenIntent)
     }
 }
+
+class UniverseNotFound : Throwable("Universe not found")

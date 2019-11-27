@@ -146,7 +146,7 @@ class UriToIntentMapper(private val activity: Activity,
                                                listItem.listId == listId
                                            }?.libelle
                                            listName?.let { name ->
-                                               emitter.onSuccess(FavouriteShoppingListDetailsActivity.createIntent(source = activity, selectedListId = it.toInt(), selectedListName = name))
+                                               emitter.onSuccess(FavouriteShoppingListDetailsActivity.createIntent(source = activity, selectedListId = listId, selectedListName = name))
                                            } ?: emitter.onSuccess(FavouriteActivity.createIntent(activity))
                                        }, { throwable ->
                                            Timber.e(throwable)

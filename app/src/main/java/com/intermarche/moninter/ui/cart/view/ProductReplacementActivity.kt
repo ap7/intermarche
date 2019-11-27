@@ -92,7 +92,8 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
                                                         findViewById(R.id.product_list_header),
                                                         findViewById(R.id.product_list_progressbar),
                                                         this,
-                                                        isProductReplace = true).apply { onLoading() }
+                                                        isProductReplace = true,
+                                                        isUserConnected = viewModel.userSession.isSignedIn()).apply { onLoading() }
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
@@ -149,6 +150,10 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
     }
 
     override fun onQuickViewOpened(product: Product) {}
+
+    override fun onAddToShoppingListClick(product: Product) {
+        //Nothing to do. Button will be gone.
+    }
 
     /* *********************************************
          * Quantity picker callbacks

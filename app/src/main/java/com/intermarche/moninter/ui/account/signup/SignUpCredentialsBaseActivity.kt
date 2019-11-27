@@ -230,6 +230,7 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
                         dialog.dismiss()
                         launchSignInFragment()
                     }
+                    setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
                 }
                 if (isFirstStartup) tagManager.sendExistingSignUpCredentialsViewTag()
             }
@@ -238,6 +239,7 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
                     setTitle(R.string.signup_email_error_dialog_inactive_account_title)
                     setMessage(R.string.signup_email_error_dialog_inactive_account_message)
                     setPositiveButton(R.string.signup_email_error_dialog_inactive_account_action) { dialog, _ -> dialog.dismiss() }
+                    setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
                 }
             }
             is StoreNotSelectedException -> {

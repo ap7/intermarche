@@ -42,7 +42,8 @@ fun ProductDetailsJson.toDomain() =
                         producer = categories?.ingredients?.producer,
                         packaging = categories?.usefulInfo?.packaging
                 ),
-                nutritionFacts = categories?.nutritionFacts?.toDomain()
+                nutritionFacts = categories?.nutritionFacts?.toDomain(),
+                productHeterogeneous = productsHeterogeneous.map { it.toProduct() }
         )
 
 private fun ProductNutritionFactsJson.toDomain() = NutritionFacts(
@@ -105,7 +106,8 @@ fun ProductNutritionSectionsJson.toDomain() = ProductNutritionSection(type = typ
 
 
 fun ProductNutritionSectionsValuesJson.toDomain() = ProductNutritionSectionValue(label = label,
-                                                                                 value = value?.checkVal() ?: "")
+                                                                                 value = value?.checkVal()
+                                                                                         ?: "")
 
 private fun String.toAllergens(): List<String> = split(";")
 

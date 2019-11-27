@@ -36,6 +36,7 @@ class UnauthorizedException(errorBody: String?, throwable: Throwable, message: S
 
 class CheckoutConflictFoundException(val synchronizedItems: FilledSynchronizedItems, errorBody: String?, throwable: Throwable, message: String = "") : ApiException(errorBody, throwable, message)
 
+class ConflictFoundException(errorBody: String?, throwable: Throwable, message: String = "") : ApiException(errorBody, throwable, message)
 
 class NotModifiedException : Exception()
 

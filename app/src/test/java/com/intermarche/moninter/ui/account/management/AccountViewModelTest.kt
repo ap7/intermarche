@@ -15,7 +15,6 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
-import org.mockito.Mockito.mock
 import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
 
@@ -36,7 +35,7 @@ class AccountViewModelTest {
 
     @Before
     fun before() {
-        viewModel = AccountViewModel(userSession, userProfile, storesManager, itmConnectProvider, syncAccountInteractor, mock())
+        viewModel = AccountViewModel(userSession, userProfile, storesManager, itmConnectProvider, syncAccountInteractor, mock(), mock())
     }
 
     @Test

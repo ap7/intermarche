@@ -9,8 +9,8 @@ apply plugin: 'com.google.gms.google-services'
 apply from: "$rootDir/gradle/jacoco.gradle"
 
 ext.versionMajor = 5
-ext.versionMinor = 3
-ext.versionPatch = 2
+ext.versionMinor = 4
+ext.versionPatch = 0
 ext.versionClassifier = ""
 
 
@@ -200,20 +200,26 @@ android {
             buildConfigField "String", "AT_SECURED_LOG", "\"logs1187\""
 
             buildConfigField "String", "GOOGLE_PLACES_KEY", "\"${google_places_api_key}\""
+            manifestPlaceholders=[appIcon : "@mipmap/ic_launcher_debug"]
+
         }
 
         auto {
             initWith(buildTypes.debug)
             versionNameSuffix = checkVersionNumber("", buildNumber);
+            manifestPlaceholders=[appIcon : "@mipmap/ic_launcher_debug"]
+
         }
         sprint {
             initWith(buildTypes.debug)
             versionNameSuffix = checkVersionNumber("SP", sprintNumber);
+            manifestPlaceholders=[appIcon : "@mipmap/ic_launcher_debug"]
         }
 
         rc {
             initWith(buildTypes.debug)
             versionNameSuffix = checkVersionNumber("RC", releaseCandidate);
+            manifestPlaceholders=[appIcon : "@mipmap/ic_launcher_debug"]
         }
 
 
@@ -234,6 +240,8 @@ android {
             buildConfigField "String", "CRITIZR_KEY", "\"b0838318040e151e2bf189b12a86c7c5\""
 
             buildConfigField "String", "GOOGLE_PLACES_KEY", "\"${google_places_api_key}\""
+            manifestPlaceholders=[appIcon : "@mipmap/ic_launcher"]
+
         }
 
 

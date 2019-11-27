@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.product.details
 
+import android.widget.HeterogeneousExpandableList
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.data.network.product.CatalogProduct.MKP
 import com.intermarche.moninter.data.network.product.CatalogProduct.PDV
@@ -46,6 +47,7 @@ data class ProductDetailsJson(
         @SerializedName("origine") val productOrigin: String? = null,
         @SerializedName("idUnivers") val universeId: Int?,
         @SerializedName("dispoCataloguePdv") val isAvailableInStore: Boolean = true,
+        @SerializedName("produitsHeterogenes") val productsHeterogeneous: List<ProductJson> = emptyList(),
         @SerializedName("marketplace") val marketPlace: ProductMarketPlaceJson?)
 
 data class ProductNutritionFactsJson(@SerializedName("valEnergieKcal") val energyKCal: Double?,
@@ -87,7 +89,7 @@ data class ProductDetailsExtensionJson(@SerializedName("informations") val infor
 
 data class ProductInformationsJson(@SerializedName("label") val label: String,
                                    @SerializedName("picto") val pictoUrl: String?,
-                                   @SerializedName("section") val sections: List<ProductInfoSectionsJson>?= emptyList())
+                                   @SerializedName("section") val sections: List<ProductInfoSectionsJson>? = emptyList())
 
 data class ProductInfoSectionsJson(@SerializedName("id") val id: String,
                                    @SerializedName("type") val type: String,
@@ -155,7 +157,7 @@ fun ProductDetailsJson.toProductJson(): ProductJson {
             universeId = universeId,
             weightVolume = weightVolume,
             marketPlace = marketPlace,
-            catalog =marketPlace?.let { MKP }?:PDV
+            catalog = marketPlace?.let { MKP } ?: PDV
 
     )
 }

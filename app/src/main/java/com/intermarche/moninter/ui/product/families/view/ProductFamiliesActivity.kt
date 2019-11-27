@@ -13,6 +13,9 @@ import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.account.management.SignOutViewModel
 import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
+import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
+import com.intermarche.moninter.ui.favourite.ListItemViewModel
+import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
 import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PRODUCT_FAMILY
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
@@ -44,7 +47,8 @@ import javax.inject.Inject
 
 class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_activity, Type.SHELVES),
         QuantityPickerDialog.OnDialogInteractionListener,
-        ProductFamilyFragment.Delegate {
+        ProductFamilyFragment.Delegate,
+        ChooseBetweenShoppingListsDialogFragmentCallback {
 
     companion object {
         private val ARG_SHELF_CATEGORY = "x-shelf-category"
@@ -209,5 +213,8 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
         startActivity(ProductDetailsActivity.createIntent(this, product, FROM_PRODUCT_FAMILY), activityOptions.toBundle())
     }
 
+    override fun onAddToListSuccess(shoppingListItem: ListItemViewModel) {
+        displayConfirmationSnackBar(this, shoppingListItem)
+    }
 
 }

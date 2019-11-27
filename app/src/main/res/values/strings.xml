@@ -298,6 +298,12 @@
     <string name="add_all_items_popup_value_plural">%d produits disponibles sur %d pour un total de %s€. </string>
     <string name="add_all_items_popup_value">%d produit disponible sur %d pour un total de %s€. </string>
     <string name="add_all_items_popup_button_add">Tout ajouter</string>
+    <string name="shopping_lists_popup_add_list">Créer une liste de courses</string>
+    <string name="favourite_shopping_update_list_snackbar_message">Votre liste de courses est à jour</string>
+    <string name="favourite_shopping_update_list_snackbar_action">Voir ma liste</string>
+    <string name="add_shopping_list_popup_title">Créer une liste de courses​</string>
+    <string name="add_shopping_list_popup_hint">Ex : Mes courses de la semaine…​</string>
+    <string name="add_shopping_list_popup_submit_button_name">Créer ma liste​​</string>
 
     <string name="order_info">Mes infos commande</string>
     <string name="see_more_order_details">Voir le détail</string>
@@ -1197,10 +1203,12 @@
     <string name="product_details_origin_country">Pays d\'origine : %1$s</string>
     <string name="product_details_origin_killed_at">\nAbattu en %1$s</string>
     <string name="product_details_origin_raised_at">\nÉlevé en %1$s</string>
-    <string name="product_details_benefits_header_title">DÉTAILS PROMOTION</string>
-    <string name="product_details_header_title">DÉTAILS PRODUIT</string>
+    <string name="product_details_benefits_header_title">Détails de la promotion</string>
+    <string name="product_details_header_title">Détails du produit</string>
+    <string name="products_heterogeneous_header_title">Ce lot est composé de</string>
     <string name="product_scan_not_found">Aucun produit ne correspond à votre recherche</string>
     <string name="product_details_nutriscore_less_than_one">&lt; 1</string>
+    <string name="product_details_add_to_shopping_list">Ajouter à ma liste de courses</string>
     <!-- ecoParticipation-->
     <string name="product_details_eco_participation_amount_information">Dont %s€ d\'éco-part.(DEEE)</string>
     <string name="product_details_eco_participaiton_title">Eco participation</string>
@@ -1208,6 +1216,7 @@
     <!-- product details image views content desctription-->
     <string name="product_details_brand_image_content_description">image de la marque dans la fiche produit</string>
     <string name="product_details_picto_image_content_description">image du pictogramme dans la fiche produit</string>
+    <string name="product_details_add_to_list_image_content_description">image du boutton ajouter un produit à une liste de course</string>
 
     <string name="product_nutrition_energy">Énergie</string>
     <string name="product_nutrition_fat">Matières grasses</string>
@@ -1510,6 +1519,9 @@
     <string name="home_logout_popup_positve_action">Me reconnecter</string>
     <string name="home_logout_popup_negative_action">Annuler</string>
 
+    <!--Choose between shopping lists-->
+    <string name="add_product_to_shopping_list_text">Ajouter à ma liste</string>
+
     <!--Feature flipping titles-->
     <string name="feature_fid_order_date">Fid en date de commande</string>
     <string name="usual_product_update">modifier produits habituels</string>
@@ -1517,5 +1529,6 @@
     <string name="feature_favourite_products_list">favourite products list</string>
     <string name="alcohol_law_title">Interdiction de vente de boissons alcooliques aux mineurs de moins de 18 ans</string>
     <string name="alcohol_law_text">La preuve de majorité de l\'acheteur est exigée au moment de la vente en ligne. CODE DE LA SANTÉ PUBLIQUE, ART.L.3342-1 et L.3353-3</string>
+    <string name="feature_favourite_products_list_second_part">favourite products list (2)</string>
 
 </resources>

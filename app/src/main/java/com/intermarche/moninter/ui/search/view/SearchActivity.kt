@@ -13,7 +13,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.core.product.toSelectedFilters
 import com.intermarche.moninter.data.analytics.TagError
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.SearchActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
@@ -107,8 +106,6 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     @Parcelize
     data class DeepLinkOptions(val keyword: String, val filters: List<Int>) : Parcelable
 
-    @Inject
-    override lateinit var tagManager: TagManager
     @Inject
     lateinit var viewModel: SearchViewModel
     @Inject

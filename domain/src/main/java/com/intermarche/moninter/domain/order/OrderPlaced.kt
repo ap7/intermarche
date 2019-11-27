@@ -18,7 +18,7 @@ data class OrderPlaced(
         val pickupTimeSlot: TimeSlot,
         val deliveryDateTime: ZonedDateTime?,
         val paymentOption: PaymentOption,
-        val store: StoreInfo,
+        val store: StoreInfo?,
         val totalPayable: Double,
         val isCancelable: Boolean,
         val items: List<Item>,

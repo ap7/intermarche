@@ -5,7 +5,6 @@ import android.os.Bundle
 import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagError
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -66,8 +65,6 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
         }
     }
 
-    @Inject
-    override lateinit var tagManager: TagManager
     @Inject
     lateinit var viewModel: ProductFamiliesViewModel
     @Inject

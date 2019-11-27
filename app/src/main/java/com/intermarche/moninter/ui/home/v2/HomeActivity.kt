@@ -8,7 +8,6 @@ import android.view.View
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.id
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.home.HomeCustomisation
 import com.intermarche.moninter.domain.home.KeyHomeItems.COMMANDES
@@ -102,8 +101,6 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
     }
 
-    @Inject
-    override lateinit var tagManager: TagManager
     private var homeGalleries: HomeGalleryViewModelV2? = null
 
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)

@@ -4,7 +4,6 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.GalleriesActivityBinding
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.tools.databinding.bind
@@ -19,7 +18,6 @@ import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
 class GalleriesActivity : NavigableActivity(layoutId = R.layout.galleries_activity, type = NavigableActivity.Type.STORE, isRootActivity = false) {
-    @Inject override lateinit var tagManager: TagManager
 
     @Inject lateinit var viewModelFactory: GalleriesViewModelFactory
     lateinit var viewModel: GalleriesViewModel

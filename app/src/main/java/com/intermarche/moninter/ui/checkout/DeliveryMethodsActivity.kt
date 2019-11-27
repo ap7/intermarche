@@ -6,6 +6,8 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.fragment.app.DialogFragment
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.analytics.TagManager.PDMData.SCREEN_EVENT_CHECKOUT_DRIVE_STEP
+import com.intermarche.moninter.data.analytics.TagManager.PDMData.SCREEN_EVENT_CHECKOUT_LIVRAISON_STEP
 import com.intermarche.moninter.data.cart.EmptyShoppingCartException
 import com.intermarche.moninter.data.network.UnauthorizedException
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -35,7 +37,8 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
         DeliverySlotsDrive24Fragment.Callbacks,
         DeliverySlotsFragment.Callbacks,
         BaseDeliveryAlertDialogViewModel.OnDialogClickListener {
-
+    override var id: Int? = R.id.delivery_methods_viewpager
+    override var screenNamesList: List<String>? = listOf(SCREEN_EVENT_CHECKOUT_DRIVE_STEP, SCREEN_EVENT_CHECKOUT_LIVRAISON_STEP)
 
     companion object {
         private const val INSTRUCTIONS_REQUEST_CODE = 1601

@@ -5,7 +5,6 @@ import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.SubstitutionActivityBinding
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
@@ -21,7 +20,6 @@ class SubstitutionActivity : BaseActivity(R.layout.substitution_activity) {
     }
 
     @Inject lateinit var vmFactory: SubstitutionViewModelFactory
-    @Inject lateinit var tagManager: TagManager
 
     lateinit var viewModel: SubstitutionViewModel
     private val bindings by bind<SubstitutionActivityBinding>(R.id.substitution_activity)

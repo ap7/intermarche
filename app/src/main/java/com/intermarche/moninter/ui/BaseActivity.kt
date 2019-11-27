@@ -4,30 +4,26 @@ import android.app.Dialog
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ActivityInfo
-import android.net.Uri
 import android.os.Bundle
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.Toolbar
 import androidx.fragment.app.DialogFragment
 import com.atinternet.tracker.ATInternet
 import com.atinternet.tracker.Debugger
-import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.id
+import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.versioning.AppVersionInfos
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AppVersionManager
 import com.intermarche.moninter.system.createIntent
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.AT_DEBUGGER
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
-import com.intermarche.moninter.ui.account.management.CustomTabsLogoutHelper
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.goTo
 import io.reactivex.disposables.Disposable
-import net.openid.appauth.AppAuthConfiguration
-import net.openid.appauth.browser.BrowserSelector
 import timber.log.Timber
 import java.util.concurrent.TimeUnit.SECONDS
 import javax.inject.Inject
@@ -35,12 +31,12 @@ import javax.inject.Inject
 
 abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity() {
 
-    @Inject
-    lateinit var appVersionManager: AppVersionManager
+    @Inject lateinit var appVersionManager: AppVersionManager
+    @Inject lateinit var tagManager: TagManager
 
     companion object {
         private const val SPLASH_DELAY: Long = 2
-        private const val REQUEST_SIGN_OUT=3
+        private const val REQUEST_SIGN_OUT = 3
     }
 
     var toolbar: Toolbar? = null
@@ -59,6 +55,11 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
     override fun onResume() {
         super.onResume()
         if (LocalFeatureFlipping.isFeatureActivated(AT_DEBUGGER)) Debugger.create(this, ATInternet.getInstance().defaultTracker)
+        sendScreenTag()
+    }
+
+    open fun sendScreenTag() {
+        tagManager.tagScreenView(this, javaClass.simpleName)
     }
 
     override fun onPause() {
@@ -180,9 +181,10 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
     }
 
     fun showLogoutTab() {
-        goTo(Intent(this,SignOutActivity::class.java),REQUEST_SIGN_OUT)
+        goTo(Intent(this, SignOutActivity::class.java), REQUEST_SIGN_OUT)
 
     }
+
 }
 
 
@@ -236,11 +238,15 @@ class MandatoryUpdateDialog : DialogFragment() {
         (dialog as? AlertDialog)?.let { dialog ->
             dialog.getButton(Dialog.BUTTON_POSITIVE).setOnClickListener { delegate?.onUpdate(updateUrl) }
         }
+
+
     }
 
     interface Delegate {
         fun onUpdate(url: String)
         fun onCancel()
     }
+
+
 }
 

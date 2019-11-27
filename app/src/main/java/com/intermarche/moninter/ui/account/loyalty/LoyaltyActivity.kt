@@ -14,7 +14,6 @@ import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.tabs.TabLayout.Tab
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.LoyaltyActivityBinding
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.store.Store
@@ -48,7 +47,6 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
     // Fields
     //================================================
 
-    @Inject override lateinit var tagManager: TagManager
     @Inject lateinit var viewModelFactory: LoyaltyViewModelFactory
     @Inject lateinit var userSession: UserSession
     @Inject lateinit var urlEnvConfig: UrlEnvConfig

@@ -7,7 +7,6 @@ import android.view.View
 import android.widget.Button
 import android.widget.ImageView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.data.network.ServiceNotFoundException
 import com.intermarche.moninter.databinding.ProductShopActivityBinding
 import com.intermarche.moninter.domain.product.Product
@@ -76,7 +75,6 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
         }
     }
 
-    @Inject override lateinit var tagManager: TagManager
     @Inject lateinit var viewModel: ShopViewModel
     private val binding by bind<ProductShopActivityBinding>(R.id.product_shop_activity)
     private val viewManager by unsafeLazy { ShopViewManager(rootView, supportFragmentManager, tagManager) }

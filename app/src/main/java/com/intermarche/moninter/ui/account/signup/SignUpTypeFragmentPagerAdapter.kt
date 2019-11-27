@@ -8,7 +8,7 @@ import com.intermarche.moninter.R
 
 class SignUpTypeFragmentPagerAdapter(private val context: Context, fm: FragmentManager) : FragmentPagerAdapter(fm) {
 
-    private val forms = intArrayOf(R.string.signup_identity_form_part_title, R.string.signup_identity_form_pro_title)
+    val forms = intArrayOf(R.string.signup_identity_form_part_title, R.string.signup_identity_form_pro_title)
 
     override fun getItem(position: Int): Fragment {
         return when (forms[position]) {

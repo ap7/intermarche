@@ -120,6 +120,13 @@
 
                 <!-- PaymentCards -->
                 <include layout="@layout/payment_cards"/>
+                <include layout="@layout/alcohol_law_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/value_16dp"
+                    android:layout_marginEnd="@dimen/value_8dp"
+                    android:layout_marginStart="@dimen/value_8dp"
+                    android:layout_marginBottom="@dimen/value_16dp"/>
 
             </LinearLayout>
         </ScrollView>

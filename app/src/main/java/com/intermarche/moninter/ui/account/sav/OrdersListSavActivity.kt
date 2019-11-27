@@ -5,7 +5,6 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.OrdersListActivityBinding
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.sav.SavTheme
@@ -35,7 +34,6 @@ class OrdersListSavActivity : NavigableActivity(R.layout.orders_list_activity, T
     //================================================
     private var savTheme: SavTheme? = null
 
-    @Inject override lateinit var tagManager: TagManager
     @Inject lateinit var accountOrdersViewModelFactory: AccountOrdersViewModelFactory
 
     private lateinit var accountOrderViewModel: AccountOrdersViewModel

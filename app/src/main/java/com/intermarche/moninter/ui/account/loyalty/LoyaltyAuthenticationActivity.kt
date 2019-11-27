@@ -2,12 +2,11 @@ package com.intermarche.moninter.ui.account.loyalty
 
 import android.app.Activity
 import android.os.Bundle
-import com.google.android.material.snackbar.Snackbar
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
+import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.splash.view.SignInDialog
@@ -17,7 +16,6 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.launchSignInFragment
-import javax.inject.Inject
 
 
 class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.account_not_connected_fragment, Type.LOYALTY), SignInDialog.Callbacks {
@@ -33,8 +31,6 @@ class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.account_not_con
     //================================================
     // Fields
     //================================================
-    //TODO no tags are sent from here, useless dependency
-    @Inject override lateinit var tagManager: TagManager
 
     private val signUpImage by bindView<ImageView>(R.id.sign_up_image)
     private val singInButton by bindView<Button>(R.id.sign_in_button)

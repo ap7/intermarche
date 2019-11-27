@@ -34,9 +34,6 @@ import javax.inject.Inject
 class FavouriteShoppingListsActivity : ShoppingCartToolbarActivity(R.layout.favourite_shopping_lists_activity, Type.FAVOURITES), FavouriteListsViewModelCallback, GeneralFormDialogFragmentListener {
 
     @Inject
-    override lateinit var tagManager: TagManager
-
-    @Inject
     lateinit var favouriteListsViewModelFactory: FavouriteListsViewModelFactory
 
     private lateinit var favouriteListsViewModel: FavouriteListsViewModel

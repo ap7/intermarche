@@ -63,6 +63,7 @@ import com.intermarche.moninter.ui.home.HomeActivityLegacy
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.home.v2.HomeCustomisationActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingActivity
+import com.intermarche.moninter.ui.onboarding.OnboardingFragment
 import com.intermarche.moninter.ui.order.OrderDetailActivity
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.families.view.ProductFamiliesActivity
@@ -142,6 +143,7 @@ interface AppComponent {
     fun inject(activity: SignUpSuccessActivity)
     fun inject(activity: FullScreenLoyaltyCardActivity)
     fun inject(activity: OnboardingActivity)
+    fun inject(fragment: OnboardingFragment)
     fun inject(fragment: PrivateStorePasswordDialogFragment)
     fun inject(activity: FeedbackActivity)
     fun inject(activity: ProductReplacementActivity)

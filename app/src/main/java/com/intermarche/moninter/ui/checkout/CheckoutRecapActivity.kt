@@ -2,12 +2,10 @@ package com.intermarche.moninter.ui.checkout
 
 import android.content.Context
 import android.os.Bundle
-import android.util.Log
-import com.google.android.material.snackbar.Snackbar
-import androidx.appcompat.app.AlertDialog
 import android.view.Menu
+import androidx.appcompat.app.AlertDialog
+import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.string
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
@@ -24,6 +22,8 @@ import kotlinx.android.synthetic.main.checkout_recap_activity.*
 import javax.inject.Inject
 
 class CheckoutRecapActivity : CheckoutFlowActivity(R.layout.checkout_recap_activity) {
+    override var id: Int? = null
+    override var screenNamesList: List<String>? = null
 
     companion object {
         const val PAYMENT_REQUEST_CODE = 1602

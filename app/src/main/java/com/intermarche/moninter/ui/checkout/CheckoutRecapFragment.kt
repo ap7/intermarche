@@ -5,7 +5,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.checkout.CheckoutRecapActivity.OnValidationListener
@@ -20,7 +19,6 @@ import javax.inject.Inject
 open class CheckoutRecapFragment : CheckoutFlowFragment(), OnValidationListener {
 
     @Inject lateinit var viewModel: CheckoutViewModel
-    @Inject lateinit var tagManager: TagManager
 
     protected lateinit var viewManager: CheckoutRecapViewManager
 

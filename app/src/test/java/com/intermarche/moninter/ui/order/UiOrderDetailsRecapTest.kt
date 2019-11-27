@@ -38,7 +38,7 @@ class UiOrderDetailsRecapTest {
         //given
         val order = orderPlaced.copy(store = data.domain.store.copy(tradeName = "Intermarché", model = "Express", city = "Paris"))
         //then
-        Truth.assertThat(order.storeLabel).isEqualTo("Express Paris")
+        Truth.assertThat(order.getStoreLabel(resources)).isEqualTo("Express Paris")
     }
 
     @Test
@@ -92,7 +92,7 @@ class UiOrderDetailsRecapTest {
     }
 
     @Test
-    fun should_display_barcode_when_order_ready(){
+    fun should_display_barcode_when_order_ready() {
         //given
         val order = orderPlaced.copy(status = OrderPlaced.Status.READY)
         //then
@@ -100,28 +100,31 @@ class UiOrderDetailsRecapTest {
     }
 
     @Test
-    fun should_not_display_barcode_when_order_pending(){
+    fun should_not_display_barcode_when_order_pending() {
         //given
         val order = orderPlaced.copy(status = OrderPlaced.Status.PENDING_VALIDATION)
         //then
         Truth.assertThat(order.canDisplayBarcode).isFalse()
     }
+
     @Test
-    fun should_not_display_barcode_when_order_confirmed(){
+    fun should_not_display_barcode_when_order_confirmed() {
         //given
         val order = orderPlaced.copy(status = OrderPlaced.Status.CONFIRMED)
         //then
         Truth.assertThat(order.canDisplayBarcode).isFalse()
     }
+
     @Test
-    fun should_not_display_barcode_when_order_in_preparation(){
+    fun should_not_display_barcode_when_order_in_preparation() {
         //given
         val order = orderPlaced.copy(status = OrderPlaced.Status.IN_PREPARATION)
         //then
         Truth.assertThat(order.canDisplayBarcode).isFalse()
     }
+
     @Test
-    fun should_not_display_barcode_when_order_in_delivery(){
+    fun should_not_display_barcode_when_order_in_delivery() {
         //given
         val order = orderPlaced.copy(status = OrderPlaced.Status.IN_DELIVERY)
         //then
@@ -129,7 +132,7 @@ class UiOrderDetailsRecapTest {
     }
 
     @Test
-    fun should_not_display_barcode_when_order_delivered(){
+    fun should_not_display_barcode_when_order_delivered() {
         //given
         val order = orderPlaced.copy(status = OrderPlaced.Status.DELIVERED)
         //then
@@ -137,7 +140,7 @@ class UiOrderDetailsRecapTest {
     }
 
     @Test
-    fun should_not_display_barcode_when_order_denied(){
+    fun should_not_display_barcode_when_order_denied() {
         //given
         val order = orderPlaced.copy(status = OrderPlaced.Status.DENIED)
         //then
@@ -145,7 +148,7 @@ class UiOrderDetailsRecapTest {
     }
 
     @Test
-    fun should_not_display_barcode_when_order_canceled(){
+    fun should_not_display_barcode_when_order_canceled() {
         //given
         val order = orderPlaced.copy(status = OrderPlaced.Status.CANCELED)
         //then
@@ -153,7 +156,7 @@ class UiOrderDetailsRecapTest {
     }
 
     @Test
-    fun should_not_display_barcode_when_order_in_contact_store_state(){
+    fun should_not_display_barcode_when_order_in_contact_store_state() {
         //given
         val order = orderPlaced.copy(status = OrderPlaced.Status.CONTACT_STORE)
         //then

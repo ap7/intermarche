@@ -6,16 +6,16 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
-import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProviders
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountAddressEditZipcodeFragmentBinding
+import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.account.management.address.EditCityViewModel.Listener
 import com.intermarche.moninter.utils.injector
 import io.reactivex.disposables.CompositeDisposable
 import kotlinx.android.synthetic.main.account_address_edit_zipcode_fragment.*
 
-class AccountEditShippingAddressRestrictZipcodeFragment : Fragment(), Listener {
+class AccountEditShippingAddressRestrictZipcodeFragment : BaseFragment(), Listener {
 
     companion object {
         private const val ARG_FORCE_FAVORITE = "FORCE_FAVORITE"
@@ -60,8 +60,6 @@ class AccountEditShippingAddressRestrictZipcodeFragment : Fragment(), Listener {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        injector.appComponent().inject(this)
-
         // Depending on the situation, this viewModel may be shared with another fragment inside the same activity
         // => that's why getActivityViewModel()
         viewModel = ViewModelProviders.of(requireActivity()).get(AccountEditShippingAddressViewModel::class.java)
@@ -71,6 +69,7 @@ class AccountEditShippingAddressRestrictZipcodeFragment : Fragment(), Listener {
 
     override fun onAttach(context: Context?) {
         super.onAttach(context)
+        injector.appComponent().inject(this)
         callbacks = context as Callbacks
     }
 

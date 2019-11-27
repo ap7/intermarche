@@ -4,7 +4,6 @@ import android.app.Activity
 import android.os.Bundle
 import android.view.View
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
@@ -37,7 +36,6 @@ class ProductShelvesActivity : NavigableActivity(R.layout.product_shelves_activi
         }
     }
 
-    @Inject override lateinit var tagManager: TagManager
     @Inject lateinit var viewModel: ProductShelvesViewModel
     private val viewManager by unsafeLazy {
         ProductShelvesViewManager(rootView,

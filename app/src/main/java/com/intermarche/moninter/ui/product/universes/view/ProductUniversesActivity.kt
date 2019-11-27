@@ -6,7 +6,6 @@ import android.view.View
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.store.NotECommerceStoreException
 import com.intermarche.moninter.domain.store.user.StoreStatusException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -38,7 +37,6 @@ class ProductUniversesActivity : NavigableActivity(R.layout.product_universes_ac
         fun createIntent(source: Activity) = source.intentFor<ProductUniversesActivity>()
     }
 
-    @Inject override lateinit var tagManager: TagManager
     @Inject lateinit var viewModel: ProductUniversesViewModel
     private lateinit var viewManager: ProductUniversesViewManager
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)

@@ -10,7 +10,6 @@ import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.DeliveryShippingAddressesActivityBinding
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.tools.databinding.bind
@@ -40,7 +39,6 @@ class SelectShippingAddressActivity : BaseActivity(R.layout.delivery_shipping_ad
     }
 
     @Inject lateinit var viewModelFactory: SelectShippingAddressViewModelFactory
-    @Inject lateinit var tagManager: TagManager
 
     lateinit var viewModel: SelectShippingAddressViewModel
     private val bindings by bind<DeliveryShippingAddressesActivityBinding>(R.id.delivery_shipping_addresses)

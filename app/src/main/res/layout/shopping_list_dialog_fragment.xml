@@ -32,7 +32,7 @@
                 android:layout_marginTop="@dimen/value_16dp"
                 android:divider="@drawable/divider_grey"
                 android:orientation="vertical"
-                android:showDividers="beginning|middle|end"
+                android:showDividers="beginning|middle"
                 app:layout_constraintHeight_max="@dimen/value_304dp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/popup_title">

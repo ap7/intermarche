@@ -4,6 +4,8 @@ import android.content.Context
 import android.os.Bundle
 import android.view.MenuItem
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.analytics.TagManager
+import com.intermarche.moninter.domain.favourite.ShoppingListItem
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.favourite.FavouriteListsViewModel.FavouriteListsViewModelCallback
 import com.intermarche.moninter.ui.favourite.GeneralFormDialogFragment.GeneralFormDialogFragmentListener

@@ -9,19 +9,13 @@ import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.HOME
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.RAYON
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP
-import com.intermarche.moninter.core.quantityLabel
 import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.datalayer.DataLayer
 import com.intermarche.moninter.domain.datalayer.DataLayerRepository
-import com.intermarche.moninter.domain.product.BundleDiscount
-import com.intermarche.moninter.domain.product.ImmediateReduction
-import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.ProspectusBenefit
-import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.isAvailable
@@ -369,7 +363,7 @@ fun Product.toBundle(quantity: Int, index: Int? = null): Bundle {
     bundle.putString(FirebaseAnalytics.Param.ITEM_NAME, label.toSlugify())
     bundle.putString(FirebaseAnalytics.Param.ITEM_CATEGORY, "${universeId.toString()}/${shelveId.toString()}/${familyId.toString()}")
     bundle.putString(FirebaseAnalytics.Param.ITEM_VARIANT, if (isMarketPlace) "marketplace" else "classique")
-    bundle.putString(FirebaseAnalytics.Param.ITEM_BRAND, brand?.toSlugify() ?: TagManager.UNDEFIEND)
+    bundle.putString(FirebaseAnalytics.Param.ITEM_BRAND, brand?.toSlugify() ?: TagManager.UNDEFINED)
     bundle.putString(FirebaseAnalytics.Param.PRICE, price.toString().toSlugify())
     bundle.putString(FirebaseAnalytics.Param.QUANTITY, quantity.toString())
     if (index != null) {

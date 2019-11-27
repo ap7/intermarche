@@ -17,7 +17,6 @@ import com.intermarche.moninter.analytics.trackers.batch.BatchTagManager
 import com.intermarche.moninter.analytics.trackers.contentsquare.ContentSquareTagManager
 import com.intermarche.moninter.analytics.trackers.dynatrace.DynatraceErrorName
 import com.intermarche.moninter.analytics.trackers.dynatrace.DynatraceTagManager
-import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP
 import com.intermarche.moninter.analytics.trackers.google.FireBaseTagManager
 import com.intermarche.moninter.data.util.TagAnalyticsResponseJson.EventTag
 import com.intermarche.moninter.data.util.TagAnalyticsResponseJson.FieldJson
@@ -34,7 +33,6 @@ import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL_SECURITY
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.TIMEOUT
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.domain.product.search.Query.Filter.Type.BRAND
 import com.intermarche.moninter.domain.product.search.Query.Filter.Type.CATEGORY
@@ -926,7 +924,7 @@ class TagManager(private val tagLooper: TagLooper,
         return if (value.startsWith(PREFIX_GA) && value.endsWith(PREFIX_GA)) {
             val keyLocal = value.replace("%", "")
             tagContext.getScreenVariable(keyLocal)?.toString()
-                    ?: UNDEFIEND
+                    ?: UNDEFINED
 
         } else {
             value.toSlugify()
@@ -943,9 +941,9 @@ class TagManager(private val tagLooper: TagLooper,
                 when (it.key) {
                     EVENT_LABEL_KEY -> newParams.add(FieldJson(it.key,
                                                                value = eventLabel
-                                                                       ?: UNDEFIEND, values = null))
+                                                                       ?: UNDEFINED, values = null))
                     EVENT_SCREEN_KEY -> newParams.add(FieldJson(it.key, value = tagContext.screensVariables[EVENT_SCREEN_KEY]
-                            ?: UNDEFIEND, values = null))
+                            ?: UNDEFINED, values = null))
                     else -> newParams.add(FieldJson(key = it.key, value = it.value, values = null))
                 }
 
@@ -1084,7 +1082,7 @@ class TagManager(private val tagLooper: TagLooper,
         const val EVENT_LABEL_KEY = "event_label"
         const val EVENT_SCREEN_KEY = "event_screen"
         const val ECOM_BUNDLE_KEY = "ecommerceBundle"
-        const val UNDEFIEND = "undefined"
+        const val UNDEFINED = "undefined"
         const val PREFIX_GA = "%"
     }
 

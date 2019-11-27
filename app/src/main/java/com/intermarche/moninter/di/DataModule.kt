@@ -409,8 +409,8 @@ class DataModule {
     }
 
     @Provides
-    fun provideFavouriteListsRepository(favouriteListsApi: FavouriteListsApi, onlinePreferences: OnlinePreferences, userStoresManager: UserStoresManager, cache: Cache<Array<ShoppingListItem>>): FavouriteListsRepository {
-        return NetworkFavouriteListsRepository(favouriteListsApi, onlinePreferences, userStoresManager, cache = cache)
+    fun provideFavouriteListsRepository(favouriteListsApi: FavouriteListsApi, onlinePreferences: OnlinePreferences, userStoresManager: UserStoresManager, cache: Cache<Array<ShoppingListItem>>, gson: Gson): FavouriteListsRepository {
+        return NetworkFavouriteListsRepository(favouriteListsApi, onlinePreferences, userStoresManager, cache = cache, gson = gson)
     }
 
 

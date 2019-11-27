@@ -211,5 +211,4 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
     override fun onAddToListSuccess(shoppingListItem: ListItemViewModel) {
         displayConfirmationSnackBar(this@FavouriteShoppingListDetailsActivity, shoppingListItem)
     }
-
 }

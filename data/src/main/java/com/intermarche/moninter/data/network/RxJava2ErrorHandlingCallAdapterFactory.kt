@@ -63,15 +63,13 @@ class RxJava2ErrorHandlingCallAdapterFactory private constructor(private val ori
                 401, 403 -> UnauthorizedException(t.response().errorBody()?.string(), t, "Unauthorized")
                 404 -> ServiceNotFoundException(t.response().errorBody()?.string(), t, "Not Found")
                 409 -> {
-                    t.response().errorBody()?.let {
-                        try {
-                            val error = buildGson().fromJson(it.string(), ShoppingCartJson::class.java)
-                            CheckoutConflictFoundException(error.toSynchronizedItems(), t.response().errorBody()?.string(), t, "Conflict")
-                        } catch (e: Exception) {
-                            UnexpectedHttpException(t.response().errorBody()?.string(), t, "Unknown error code ${t.code()}")
-                        }
+                    val errorBody = t.response().errorBody()?.string()
+                    try {
+                        val error = buildGson().fromJson(errorBody, ShoppingCartJson::class.java)
+                        CheckoutConflictFoundException(error.toSynchronizedItems(), errorBody, t, "Conflict")
+                    } catch (e: Exception) {
+                        ConflictFoundException(errorBody, t, t.message())
                     }
-                            ?: UnexpectedHttpException(t.response().errorBody()?.string(), t, "Unknown error code ${t.code()}")
                 }
                 else -> UnexpectedHttpException(t.response().errorBody()?.string(), t, "Unknown error code ${t.code()}")
             }

@@ -56,6 +56,7 @@ import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.favourite.FavouriteProductsActivity
 import com.intermarche.moninter.ui.favourite.FavouriteShoppingListDetailsActivity
 import com.intermarche.moninter.ui.favourite.FavouriteShoppingListsActivity
+import com.intermarche.moninter.ui.favourite.GeneralFormDialogFragment
 import com.intermarche.moninter.ui.feedback.FeedbackActivity
 import com.intermarche.moninter.ui.galleries.GalleriesActivity
 import com.intermarche.moninter.ui.home.HomeActivityLegacy
@@ -124,6 +125,7 @@ interface AppComponent {
     fun inject(activity: FavouriteShoppingListDetailsActivity)
     fun inject(activity: FavouriteActivity)
     fun inject(fragment: ChooseBetweenShoppingListsDialogFragment)
+    fun inject(fragment: GeneralFormDialogFragment)
     fun inject(activity: CheckoutAuthenticationActivity)
     fun inject(activity: CheckoutSignUpSuccessActivity)
     fun inject(fragment: ProductFamilyFragment)

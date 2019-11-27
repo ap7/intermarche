@@ -15,7 +15,7 @@ class FavouriteListCreationDialogViewModelFactory(val favouriteListsRepository: 
     fun supply() = FavouriteListCreationDialogViewModel(favouriteListsRepository = favouriteListsRepository)
 }
 
-class FavouriteListCreationDialogViewModel(val favouriteListsRepository: FavouriteListsRepository) : GeneralDialogViewModel() {
+class FavouriteListCreationDialogViewModel(val favouriteListsRepository: FavouriteListsRepository) : GeneralEditTextDialogViewModel() {
 
     private val newListName = ObservableField<String>()
 

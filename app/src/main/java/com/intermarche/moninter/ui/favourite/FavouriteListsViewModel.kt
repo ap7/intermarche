@@ -43,7 +43,7 @@ class FavouriteListsViewModel(private val favouriteListsRepository: FavouriteLis
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribeOn(ItmSchedulers.io())
                 .doFinally { isLoading.set(false) }
-                .subscribe({ onSuccess(it) }, { onFailure(it) })
+                .subscribe({ onRefreshSuccess(it) }, { onRefreshFailure(it) })
     }
 
     @OnLifecycleEvent(ON_STOP)
@@ -51,7 +51,7 @@ class FavouriteListsViewModel(private val favouriteListsRepository: FavouriteLis
         disposable.clear()
     }
 
-    private fun onSuccess(list: List<ShoppingListItem>) {
+    private fun onRefreshSuccess(list: List<ShoppingListItem>) {
         shoppingList.clear()
         visibilityPullToRefresh.set(true)
         if (list.isEmpty()) {
@@ -63,14 +63,21 @@ class FavouriteListsViewModel(private val favouriteListsRepository: FavouriteLis
             listVisibility.set(true)
             emptyState.set(null)
             shoppingList.addAll(list.map { shoppingListItem ->
-                FavouriteListItemViewModel(shoppingListItem, {
+                FavouriteListItemViewModel(shoppingListItem, onItemClick = {
                     callback?.onListItemClick(it)
+                }, onMoreMenuClick = { view: View, item: ShoppingListItem ->
+                    val itemPosition = shoppingList.indexOfFirst {
+                        (it as FavouriteListItemViewModel).item == item
+                    }
+                    if (itemPosition != -1) {
+                        callback?.onMoreMenuCLick(view, itemPosition)
+                    }
                 })
             })
         }
     }
 
-    private fun onFailure(throwable: Throwable) {
+    private fun onRefreshFailure(throwable: Throwable) {
         Timber.e(throwable)
         listVisibility.set(false)
         visibilityPullToRefresh.set(false)
@@ -83,15 +90,42 @@ class FavouriteListsViewModel(private val favouriteListsRepository: FavouriteLis
         callback?.onCreateListClick()
     }
 
+    fun deleteShoppingList(listId: Int) {
+        disposable += favouriteListsRepository.deleteFavouriteShoppingList(listId)
+                .doOnSubscribe { isLoading.set(true) }
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribeOn(ItmSchedulers.io())
+                .doFinally {
+                    isLoading.set(false)
+                    callback?.notifyAdapter()
+                }
+                .subscribe({ onDeleteSuccess() }, { onDeleteFailure(it) })
+    }
+
+    private fun onDeleteFailure(it: Throwable) {
+        Timber.e(it)
+        callback?.displayErrorSnackBar(it)
+    }
+
+    private fun onDeleteSuccess() {
+        refreshShoppingList()
+        callback?.onSuccessfulListDelete()
+    }
+
     var callback: FavouriteListsViewModelCallback? = null
 
     interface FavouriteListsViewModelCallback {
         fun onListItemClick(shoppingListItem: ShoppingListItem)
         fun onCreateListClick()
+        fun notifyAdapter()
+        fun displayErrorSnackBar(it: Throwable)
+        fun onSuccessfulListDelete()
+        fun onMoreMenuCLick(view: View, itemPosition: Int)
     }
 }
 
 class FavouriteListItemViewModel(val item: ShoppingListItem, val onItemClick: ((ShoppingListItem) -> Unit)? = null,
+                                 val onMoreMenuClick: ((View, ShoppingListItem) -> Unit)? = null,
                                  override val layout: Int = R.layout.favourite_lists_item_layout,
                                  override val variable: Int = BR.model) : AutobindedViewModel {
     val listTitle = item.libelle
@@ -105,6 +139,10 @@ class FavouriteListItemViewModel(val item: ShoppingListItem, val onItemClick: ((
 
     fun onItemClick(view: View) {
         onItemClick?.invoke(item)
+    }
+
+    fun onMoreMenuClick(view: View) {
+        onMoreMenuClick?.invoke(view, item)
     }
 }
 

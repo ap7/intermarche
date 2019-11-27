@@ -12,6 +12,8 @@ import com.intermarche.moninter.R.drawable
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
+import com.intermarche.moninter.domain.store.user.StorePresent
+import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
@@ -33,26 +35,32 @@ class FavouriteViewModel(private val storesManager: UserStoresManager,
 
     private var disposable = CompositeDisposable()
 
-    private fun observeStoreState() {
-        disposable += storesManager.getStoreOrError()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({
-                               if (it.eCommerceIsAvailable()) {
-                                   emptyStateViewModel.set(null)
-                                   layoutVisibility.set(true)
-                               } else showNotEcomEmptyState()
-                           }, {
-                               Timber.e(it)
-                           })
-
-    }
-
     @OnLifecycleEvent(ON_RESUME)
     fun onResume() {
         if (!userSession.isSignedIn()) {
             showNotConnectedEmptyState()
         } else observeStoreState()
+    }
+
+
+    private fun observeStoreState() {
+        disposable += storesManager.observeStoreStatus()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({
+                               when (it) {
+                                   is StorePresent -> {
+                                       if (it.store.eCommerceIsAvailable()) {
+                                           emptyStateViewModel.set(null)
+                                           layoutVisibility.set(true)
+                                       } else showNotEcomEmptyState()
+                                   }
+                                   else -> callback?.handleStoreState(it)
+                               }
+                           }, {
+                               Timber.e(it)
+                           })
+
     }
 
     @OnLifecycleEvent(ON_STOP)
@@ -94,6 +102,7 @@ class FavouriteViewModel(private val storesManager: UserStoresManager,
         fun onChangePdv()
         fun onSignUpClick()
         fun onSignInClick()
+        fun handleStoreState(storeStatus: StoreStatus)
     }
 }
 

@@ -25,6 +25,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.domain.NetworkInfo
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity
+import com.intermarche.moninter.ui.account.signup.hintSubscriptionBirthDate
 import com.intermarche.moninter.ui.account.signup.legalSubscriptionBirthDate
 import com.intermarche.moninter.ui.splash.view.SignInDialog
 import org.threeten.bp.LocalDate
@@ -188,7 +189,7 @@ fun Context.addEventToCalendar(title: String, startDate: ZonedDateTime, endDate:
 }
 
 fun Context.showLegalBirthDatePicker(listener: DatePickerDialog.OnDateSetListener, birthDate: LocalDate? = null): DatePickerDialog {
-    return (birthDate ?: legalSubscriptionBirthDate).let { date ->
+    return (birthDate ?: hintSubscriptionBirthDate).let { date ->
         DatePickerDialog(this,
                          R.style.custom_datepicker_spinner_style,
                          listener,
@@ -196,7 +197,7 @@ fun Context.showLegalBirthDatePicker(listener: DatePickerDialog.OnDateSetListene
                          date.monthValue.minus(1),
                          date.dayOfMonth).apply {
             setTitle(R.string.full_form_field_birthdate)
-            datePicker.maxDate = legalSubscriptionBirthDate.toEpochMilli()
+             datePicker.maxDate = legalSubscriptionBirthDate.toEpochMilli()
             show()
         }
     }

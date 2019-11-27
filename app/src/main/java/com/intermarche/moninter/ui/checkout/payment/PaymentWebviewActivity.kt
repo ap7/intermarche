@@ -18,7 +18,6 @@ import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL_SECURITY
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.SUCCESS
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.TIMEOUT
 import com.intermarche.moninter.domain.checkout.OrderRecap
-import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
@@ -31,6 +30,9 @@ import javax.inject.Inject
 
 
 class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_activity) {
+
+    override var id: Int? = null
+    override var screenNamesList: List<String>? = null
 
     companion object {
         fun createIntent(source: Activity, url: String, useCashback: Boolean = false, cartItemsSnap: List<Item>, cartId: String) = source.intentFor<PaymentWebViewActivity>().apply {

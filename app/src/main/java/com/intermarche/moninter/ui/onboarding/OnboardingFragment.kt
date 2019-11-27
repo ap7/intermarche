@@ -5,19 +5,15 @@ import android.text.method.LinkMovementMethod
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
-import androidx.core.content.ContextCompat
-import androidx.databinding.DataBindingUtil
-import androidx.fragment.app.Fragment
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.android.toHtmlSpanned
-import kotlinx.android.synthetic.main.email_activation_activity.*
-import kotlinx.android.synthetic.main.onboarding_step.*
+import com.intermarche.moninter.utils.injector
 import kotlinx.android.synthetic.main.onboarding_step.view.*
 
 
-class OnboardingFragment : Fragment() {
+class OnboardingFragment : BaseFragment() {
 
     companion object {
         fun newInstance(viewModel: OnBoardingFragmentViewModel) = OnboardingFragment().apply { arguments = Bundle().apply { putParcelable(VIEW_MODEL, viewModel) } }
@@ -36,6 +32,7 @@ class OnboardingFragment : Fragment() {
     //================================================
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        injector.appComponent().inject(this)
         super.onCreate(savedInstanceState)
         requiredArguments {
             viewModel = getParcelable(VIEW_MODEL)

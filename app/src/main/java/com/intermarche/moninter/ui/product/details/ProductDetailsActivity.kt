@@ -11,7 +11,6 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.LinearLayoutCompat.SHOW_DIVIDER_NONE
 import androidx.appcompat.widget.Toolbar
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.ProductDetailsActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.ProductDetails
@@ -34,6 +33,7 @@ import com.intermarche.moninter.ui.product.details.ProductDetailsViewModel.Liste
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
+import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.utils.android.toHtmlSpanned
@@ -54,8 +54,6 @@ class ProductDetailsActivity : BaseActivity(
         } else {
             R.layout.product_details_activity
         }), Listener, QuantityPickerDialog.OnDialogInteractionListener, ChooseBetweenShoppingListsDialogFragmentCallback {
-
-    @Inject lateinit var tagManager: TagManager
 
     companion object {
 
@@ -190,6 +188,12 @@ class ProductDetailsActivity : BaseActivity(
     /* ****************************************
      * ViewModel listeners
      * ****************************************/
+    override fun onAddToCart(offerId: String?) {
+        addToShoppingCart(product) {
+            viewModel.updateItemQuantity(product, it,offerId = offerId)
+        }
+    }
+
     override fun onGotoShoppingCart() {
         goTo(ShoppingCartActivity.createIntent(this))
     }

@@ -5,7 +5,6 @@ import android.content.Intent
 import android.os.Bundle
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.ui.account.signup.SignUpSuccessBaseActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.splash.view.SignInDialog
@@ -14,13 +13,9 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.launchSignInFragment
-import javax.inject.Inject
 
 class CheckoutSignUpSuccessActivity : SignUpSuccessBaseActivity(signUpMessageRes = R.string.checkout_sign_up_success_message,
                                                                 actionLabel = R.string.checkout_sign_up_success_action), SignInDialog.Callbacks {
-
-    @Inject
-    lateinit var tagManager: TagManager
 
     companion object {
 

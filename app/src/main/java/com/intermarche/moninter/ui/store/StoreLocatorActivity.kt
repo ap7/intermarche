@@ -27,7 +27,6 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_COLLAPS
 import com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_HIDDEN
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
@@ -114,7 +113,6 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
     @Inject lateinit var storesOrFavoriteInteractor: StoresFromSearchOrFavoritesInteractor
     @Inject lateinit var productSearchRepository: ProductSearchRepository
 
-    @Inject lateinit var tagManager: TagManager
 
     private val viewModel by unsafeLazy {
         StoreLocatorViewModel(

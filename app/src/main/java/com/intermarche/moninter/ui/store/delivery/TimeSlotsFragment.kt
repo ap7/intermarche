@@ -5,18 +5,14 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.fragment.app.Fragment
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
-import javax.inject.Inject
 
-class TimeSlotsFragment : Fragment() {
-
-    @Inject lateinit var tagManager: TagManager
+class TimeSlotsFragment : BaseFragment() {
 
     companion object {
         private const val DELIVERY_METHOD_ARG = "DELIVERY_METHOD_ARG"

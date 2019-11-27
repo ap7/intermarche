@@ -10,7 +10,6 @@ import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
@@ -44,6 +43,8 @@ import javax.inject.Inject
 
 
 abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signup_email_activity), SignInDialog.Callbacks {
+    override var id: Int? = null
+    override var screenNamesList: List<String>? = listOf(SignUpCredentialsBaseActivity::class.java.simpleName)
 
     companion object {
         private const val SIGN_IN_REQUEST_CODE = 1001
@@ -72,8 +73,6 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
 
     @Inject
     override lateinit var viewModel: SignUpViewModel
-    @Inject
-    lateinit var tagManager: TagManager
     protected var isFirstStartup = false
 
     //================================================

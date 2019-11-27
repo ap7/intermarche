@@ -8,7 +8,6 @@ import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.product.toSelectedFilters
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.Query.Filter
@@ -52,8 +51,6 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
         }
     }
 
-    @Inject
-    lateinit var tagManager: TagManager
     @Inject
     lateinit var viewModel: ProductListViewModel
 

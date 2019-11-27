@@ -1463,7 +1463,7 @@
        ]]>
     </string>
     <string name="states_popup_title">Guide des états</string>
-    <string name="about_seller_title">À propos du vendeur</string>
+    <string name="about_seller_title">À propos du vendeur partenaire</string>
     <string name="similar_offer_title_plural">%s offres disponibles</string>
     <string name="similar_offer_title_one">1 offre disponible</string>
     <string name="from_price">À partir de</string>
@@ -1498,6 +1498,7 @@
     <string name="goto_partners_orders_cta">Voir mes commandes partenaires</string>
     <string name="label_produits">%s Produits</string>
     <string name="label_economits">%s € d\'économies</string>
+    <string name="store_label">Intermarché %s</string>
     <!--customisation home-->
     <string name="home_customisation_section_disabled">Cette information n\'est pas applicable</string>
     <string name="rayon_title">Nos Rayons</string>
@@ -1526,6 +1527,8 @@
     <string name="usual_product_update">modifier produits habituels</string>
     <string name="feature_jackpot">Jackpot</string>
     <string name="feature_favourite_products_list">favourite products list</string>
+    <string name="alcohol_law_title">Interdiction de vente de boissons alcooliques aux mineurs de moins de 18 ans</string>
+    <string name="alcohol_law_text">La preuve de majorité de l\'acheteur est exigée au moment de la vente en ligne. CODE DE LA SANTÉ PUBLIQUE, ART.L.3342-1 et L.3353-3</string>
     <string name="feature_favourite_products_list_second_part">favourite products list (2)</string>
 
 </resources>

@@ -70,6 +70,7 @@ class NetworkModule {
     }
 
     @Provides
+    @Singleton
     fun provideTokenProvider(authStateManager: AuthStateManager, authorizationService: AuthorizationService): TokenProvider {
         return ItmConnectTokenProvider(authStateManager, authorizationService, NeedReLoggingManager.needReLoggingExceptionListener)
     }

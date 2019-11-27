@@ -7,16 +7,15 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.AlertDialog
-import androidx.fragment.app.Fragment
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.product.toSelectedFilters
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
@@ -38,7 +37,7 @@ import io.reactivex.subjects.BehaviorSubject
 import timber.log.Timber
 import javax.inject.Inject
 
-class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
+class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
 
     companion object {
         private const val ARG_FAMILY_CATEGORY = "x-family-category"
@@ -54,8 +53,6 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
         }
     }
 
-    @Inject
-    lateinit var tagManager: TagManager
     @Inject
     lateinit var viewModel: ProductListViewModel
 

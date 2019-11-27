@@ -350,22 +350,12 @@
                                 android:contentDescription="@string/home_animations_content_desc"/>
                         </LinearLayout>
 
-                        <androidx.cardview.widget.CardView
-                            style="@style/AppTheme.CardView"
-                            visible="@{vouchersViewModel != null}"
+                        <include layout="@layout/alcohol_law_layout"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginBottom="@dimen/value_4dp"
                             android:layout_marginEnd="@dimen/value_8dp"
                             android:layout_marginStart="@dimen/value_8dp"
-                            android:layout_marginTop="@dimen/value_4dp"
-                            android:visibility="gone"
-                            tools:visibility="visible">
-
-                            <include
-                                layout="@layout/loyalty_downloadable_vouchers"
-                                bind:model="@{vouchersViewModel}"/>
-                        </androidx.cardview.widget.CardView>
+                            android:layout_marginBottom="@dimen/value_8dp"/>
 
                     </LinearLayout>
                 </androidx.core.widget.NestedScrollView>

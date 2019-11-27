@@ -59,7 +59,7 @@ class FullFormModel(defaultCountry: Country?,
     val lastNameValidator = LastNameField
 
     @get:Bindable
-    var birthDate: LocalDate? by bindable(legalSubscriptionBirthDate, BR.birthDate)
+    var birthDate: LocalDate? by bindable(hintSubscriptionBirthDate, BR.birthDate)
 
     @get:Bindable
     var email: String? by bindable(null, BR.email)

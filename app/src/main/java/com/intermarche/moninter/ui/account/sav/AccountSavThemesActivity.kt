@@ -5,7 +5,6 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.databinding.AccountSavThemesActivityBinding
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
@@ -24,7 +23,6 @@ class AccountSavThemesActivity : NavigableActivity(R.layout.account_sav_themes_a
         fun createIntent(source: Context) = source.intentFor<AccountSavThemesActivity>()
     }
 
-    @Inject override lateinit var tagManager: TagManager
     @Inject lateinit var factory: AccountSavThemesViewModelFactory
 
     lateinit var viewModel: AccountSavThemesViewModel

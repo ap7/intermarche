@@ -4,7 +4,6 @@ import android.content.Intent
 import android.os.Bundle
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.system.createIntent
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.MandatoryUpdateDialog
@@ -22,7 +21,6 @@ import javax.inject.Inject
 class SplashScreenActivity : BaseActivity(R.layout.splash_screen_layout), MandatoryUpdateDialog.Delegate {
 
     @Inject lateinit var viewModel: SplashViewModel
-    @Inject lateinit var tagManager: TagManager
 
     private val disposables = CompositeDisposable()
 

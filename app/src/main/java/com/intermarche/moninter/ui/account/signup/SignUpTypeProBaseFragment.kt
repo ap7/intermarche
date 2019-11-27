@@ -9,9 +9,9 @@ import android.view.ViewGroup
 import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
-import androidx.fragment.app.Fragment
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.shared.views.OptionalSpinner
 import com.intermarche.moninter.ui.shared.views.form.Field.CompanyNameField
 import com.intermarche.moninter.ui.shared.views.form.Field.FirstNameField
@@ -25,7 +25,7 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.text
 import javax.inject.Inject
 
-abstract class SignUpTypeProBaseFragment : Fragment() {
+abstract class SignUpTypeProBaseFragment : BaseFragment() {
 
     abstract val onSuccessValidation: () -> Unit
 

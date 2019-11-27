@@ -93,8 +93,8 @@ class FavouriteListsViewModel(private val favouriteListsRepository: FavouriteLis
     fun deleteShoppingList(listId: Int) {
         disposable += favouriteListsRepository.deleteFavouriteShoppingList(listId)
                 .doOnSubscribe { isLoading.set(true) }
-                .observeOn(ItmSchedulers.mainThread())
                 .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
                 .doFinally {
                     isLoading.set(false)
                     callback?.notifyAdapter()

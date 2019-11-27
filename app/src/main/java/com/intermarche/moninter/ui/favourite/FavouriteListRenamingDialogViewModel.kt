@@ -9,7 +9,9 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.data.network.ConflictFoundException
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import io.reactivex.disposables.CompositeDisposable
 
 class FavouriteListRenamingDialogViewModelFactory(val favouriteListsRepository: FavouriteListsRepository) {
     fun supply(listId: Int) = FavouriteListRenamingDialogViewModel(favouriteListsRepository = favouriteListsRepository, listId = listId)
@@ -17,7 +19,9 @@ class FavouriteListRenamingDialogViewModelFactory(val favouriteListsRepository: 
 
 class FavouriteListRenamingDialogViewModel(val favouriteListsRepository: FavouriteListsRepository, val listId: Int) : GeneralEditTextDialogViewModel() {
 
-    private val newListName = ObservableField<String>()
+    private val compositeDisposable = CompositeDisposable()
+
+    private var newListName = ""
 
     override fun getEditTextHint(context: Context): String {
         return context.resources.getString(R.string.add_shopping_list_popup_hint)
@@ -42,37 +46,41 @@ class FavouriteListRenamingDialogViewModel(val favouriteListsRepository: Favouri
             if (it.isEmpty()) {
                 isSubmitButtonEnabled.set(false)
             } else {
-                newListName.set(it)
+                newListName = it
                 isSubmitButtonEnabled.set(true)
             }
         }
     }
 
     override fun onSubmitButtonClick() {
-        newListName.get()?.let {
-            favouriteListsRepository.updateNameFavouriteShoppingList(it, listId = listId)
-                    .subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.mainThread())
-                    .doOnSubscribe {
-                        isButtonLoading.set(true)
-                    }
-                    .doFinally {
-                        isButtonLoading.set(false)
-                    }
-                    .subscribe({
-                                   showError.set(false)
-                                   callback?.closePopup()
-                                   callback?.showSuccessfulRenamingSnackbar()
-                               }, { throwable ->
-                                   showError.set(true)
-                                   if (throwable is ConflictFoundException) {
-                                       errorText.set(throwable.message)
-                                   } else errorRes.set(throwable.toCommonErrorStringRes())
-                               })
-        }
+        compositeDisposable += favouriteListsRepository.updateNameFavouriteShoppingList(name = newListName, listId = listId)
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .doOnSubscribe {
+                    isButtonLoading.set(true)
+                }
+                .doFinally {
+                    isButtonLoading.set(false)
+                }
+                .subscribe({
+                               showError.set(false)
+                               callback?.closePopup()
+                               callback?.showSuccessfulRenamingSnackbar()
+                           }, { throwable ->
+                               showError.set(true)
+                               if (throwable is ConflictFoundException) {
+                                   errorText.set(throwable.message)
+                               } else errorRes.set(throwable.toCommonErrorStringRes())
+                           })
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        compositeDisposable.clear()
     }
 
     override fun onCancelButtonClick() {
         callback?.closePopup()
     }
 }
+

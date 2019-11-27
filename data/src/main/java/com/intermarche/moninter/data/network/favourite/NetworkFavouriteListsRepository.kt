@@ -12,7 +12,7 @@ import io.reactivex.Single
 
 class NetworkFavouriteListsRepository(private val favouriteListsApi: FavouriteListsApi, val onlinePreferences: OnlinePreferences, private val storesManager: UserStoresManager) : FavouriteListsRepository {
 
-    override fun getFavouriteShoppingList(): Single<List<ShoppingListItem>> {
+    override fun getFavouriteShoppingLists(): Single<List<ShoppingListItem>> {
         val rcId = onlinePreferences.getAuthProfile()?.accountId ?: ""
         return favouriteListsApi.getShoppingList(rcId)
                 .map { it.toDomain().shoppingList }

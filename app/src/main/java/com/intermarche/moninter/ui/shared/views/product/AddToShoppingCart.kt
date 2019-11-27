@@ -17,11 +17,11 @@ import java.util.Locale
 fun Context.addToShoppingCart(product: Product,
                               action: (Int) -> Unit): AlertDialog? {
     with(product.discount) {
-        if (this is BundleDiscount) {
-            return showBundleDiscountDialog(this, action)
+        return if (this is BundleDiscount) {
+            showBundleDiscountDialog(this, action)
         } else {
             action(1)
-            return null
+            null
         }
     }
 }

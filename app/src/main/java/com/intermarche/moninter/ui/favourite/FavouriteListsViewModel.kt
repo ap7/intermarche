@@ -38,7 +38,7 @@ class FavouriteListsViewModel(private val favouriteListsRepository: FavouriteLis
 
     @OnLifecycleEvent(ON_RESUME)
     fun refreshShoppingList() {
-        disposable += favouriteListsRepository.getFavouriteShoppingList()
+        disposable += favouriteListsRepository.getFavouriteShoppingLists()
                 .doOnSubscribe { isLoading.set(true) }
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribeOn(ItmSchedulers.io())

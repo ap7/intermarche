@@ -8,6 +8,7 @@ import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
+import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
@@ -30,13 +31,15 @@ import com.intermarche.moninter.ui.account.management.AccountOrdersActivity
 import com.intermarche.moninter.ui.account.ordersListMarketPlace.AccountOrdersListWithMarketPlaceActivity
 import com.intermarche.moninter.ui.account.signup.StoreNotSelectedException
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
+import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.favourite.FavouriteProductsActivity
+import com.intermarche.moninter.ui.favourite.FavouriteShoppingListDetailsActivity
+import com.intermarche.moninter.ui.favourite.FavouriteShoppingListsActivity
 import com.intermarche.moninter.ui.feedback.FeedbackActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.families.view.ProductFamiliesActivity
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
-import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.prospectus.view.ProspectusActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
@@ -60,7 +63,8 @@ class UriToIntentMapper(private val activity: Activity,
                         private val userSession: UserSession,
                         private val getProductDetailsInteractor: GetProductDetailsInteractor,
                         private val syncer: ShoppingCartSyncer,
-                        private val productCategoryRepository: ProductCategoryRepository) {
+                        private val productCategoryRepository: ProductCategoryRepository,
+                        private val favouriteListsRepository: FavouriteListsRepository) {
 
     companion object {
         private const val HTTP_SCHEME = "http"
@@ -109,12 +113,15 @@ class UriToIntentMapper(private val activity: Activity,
                 uri.encodedPath.startsWith(HOME_PATH, ignoreCase = true) -> emitter.onSuccess(HomeActivity.createIntent(activity))
                 uri.encodedPath.startsWith(STORE_LOCATOR_PATH, ignoreCase = true) -> emitter.onSuccess(StoreLocatorActivity.createIntent(activity))
                 uri.encodedPath.startsWith(FEEDBACK_PATH, ignoreCase = true) -> emitter.onSuccess(FeedbackActivity.createIntent(activity))
-                uri.encodedPath.startsWith(FAVOURITE_PATH, ignoreCase = true) -> emitter.onSuccess(FavouriteProductsActivity.createIntent(activity))
                 uri.encodedPath.startsWith(CART_PATH, ignoreCase = true) -> emitter.onSuccess(ShoppingCartActivity.createIntent(activity))
                 uri.encodedPath.startsWith(LOYALTY_PATH, ignoreCase = true) -> emitter.onSuccess(LoyaltyActivity.createIntent(activity))
                 uri.encodedPath.startsWith(ACCOUNT_PATH, ignoreCase = true) -> emitter.onSuccess(AccountActivity.createIntent(activity))
                 uri.encodedPath.startsWith(STORE_DETAIL_PATH, ignoreCase = true) -> storeDetailIntent(emitter)
                 uri.encodedPath.startsWith(ORDER_HISTORY_PATH, ignoreCase = true) -> ordersIntent(emitter)
+                uri.encodedPath.matches(FAVOURITE_PATH.toRegex()) -> manageFavouritePath(emitter)
+                uri.encodedPath.matches(FAVOURITE_USUAL_PRODUCTS_PATH.toRegex()) -> manageUsualProductsPath(emitter)
+                uri.encodedPath.matches(FAVOURITE_SHOPPING_LISTS_PATH.toRegex()) -> manageFavouriteShoppingListPath(emitter)
+                uri.encodedPath.matches(FAVOURITE_SHOPPING_LIST_DETAILS_PATH.toRegex()) -> manageFavouriteShoppingListDetailsPath(uri, emitter)
                 uri.encodedPath.matches(DETAILS_PRODUCT_PATH.toRegex()) -> productDetailsIntent(uri, emitter)
                 uri.encodedPath.matches(SEARCH_PATH_PATTERN.toRegex()) -> emitter.onSuccess(searchIntent(uri))
                 uri.encodedPath.matches(SHOPS_PATH_PATTERN.toRegex()) -> shopIntent(uri, emitter)
@@ -127,6 +134,45 @@ class UriToIntentMapper(private val activity: Activity,
         }
     }
 
+    private fun manageFavouriteShoppingListDetailsPath(uri: Uri, emitter: SingleEmitter<Intent>) {
+        if (userSession.isSignedIn()) {
+            uri.lastPathSegment?.let {
+                it.toIntOrNull()?.let { listId ->
+                    favouriteListsRepository.getFavouriteShoppingList()
+                            .subscribeOn(ItmSchedulers.io())
+                            .observeOn(ItmSchedulers.mainThread())
+                            .subscribe({ list ->
+                                           val listName = list.firstOrNull { listItem ->
+                                               listItem.listId == listId
+                                           }?.libelle
+                                           listName?.let { name ->
+                                               emitter.onSuccess(FavouriteShoppingListDetailsActivity.createIntent(source = activity, selectedListId = it.toInt(), selectedListName = name))
+                                           } ?: emitter.onSuccess(FavouriteActivity.createIntent(activity))
+                                       }, { throwable ->
+                                           Timber.e(throwable)
+                                           emitter.onSuccess(FavouriteActivity.createIntent(activity))
+                                       })
+                }
+            } ?: emitter.onSuccess(FavouriteActivity.createIntent(activity))
+        } else emitter.onSuccess(FavouriteActivity.createIntent(activity))
+    }
+
+    private fun manageFavouriteShoppingListPath(emitter: SingleEmitter<Intent>) {
+        if (userSession.isSignedIn()) {
+            emitter.onSuccess(FavouriteShoppingListsActivity.createIntent(activity))
+        } else emitter.onSuccess(FavouriteActivity.createIntent(activity))
+    }
+
+    private fun manageUsualProductsPath(emitter: SingleEmitter<Intent>) {
+        if (userSession.isSignedIn()) {
+            emitter.onSuccess(FavouriteProductsActivity.createIntent(activity))
+        } else emitter.onSuccess(FavouriteActivity.createIntent(activity))
+    }
+
+    private fun manageFavouritePath(emitter: SingleEmitter<Intent>) {
+        emitter.onSuccess(FavouriteActivity.createIntent(activity))
+    }
+
     private fun manageNavigationToRayon(uri: Uri, emitter: SingleEmitter<Intent>) {
 
         uri.pathSegments?.let { pathSegments ->
@@ -134,7 +180,7 @@ class UriToIntentMapper(private val activity: Activity,
             val universeId = pathSegments[1].toIntOrNull()
             when (pathSegments.size) {
                 2 -> {
-                    fetchUniverse(universeId,emitter)
+                    fetchUniverse(universeId, emitter)
                 }
                 3 -> {
                     val rayonId = pathSegments[2].toIntOrNull()

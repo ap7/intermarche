@@ -100,9 +100,18 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         if (item.itemId == android.R.id.home) {
-            finish()
+            onBackPressed()
         }
         return true
+    }
+
+    override fun onBackPressed() {
+        if (isTaskRoot) {
+            goTo(FavouriteActivity.createIntent(this))
+            finish()
+        } else {
+            super.onBackPressed()
+        }
     }
 
     private fun showQuantityPicker(product: Product) {

@@ -8,6 +8,7 @@ import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
+import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
@@ -23,9 +24,7 @@ import com.intermarche.moninter.ui.CallbackActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.cart.v2.TwoShoppingCartActivity
-import com.intermarche.moninter.ui.cart.v2.TwoShoppingCartActivity_MembersInjector
-import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
-import com.intermarche.moninter.ui.favourite.FavouriteProductsActivity
+import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.prospectus.view.ProspectusActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
@@ -64,6 +63,7 @@ internal class UriToIntentMapperTest {
     @Mock private lateinit var userSession: UserSession
     @Mock private lateinit var syncer: ShoppingCartSyncer
     @Mock private lateinit var productCateRepository: ProductCategoryRepository
+    @Mock private lateinit var favouriteListsRepository: FavouriteListsRepository
 
     private val store = Data().domain.store
 
@@ -75,7 +75,7 @@ internal class UriToIntentMapperTest {
     private val cartLink = "${BuildConfig.APP_SCHEME}://intermarche.com/panier"
     private val recapCartLink = "${BuildConfig.APP_SCHEME}://intermarche.com/recap"
     private val loyaltyLink = "${BuildConfig.APP_SCHEME}://intermarche.com/fidelite"
-    private val usualProductsLink = "${BuildConfig.APP_SCHEME}://intermarche.com/mesproduits"
+    private val favouriteLink = "${BuildConfig.APP_SCHEME}://intermarche.com/mesproduits"
     private val accountLink = "${BuildConfig.APP_SCHEME}://intermarche.com/moncompte"
     private val storeLocatorLink = "${BuildConfig.APP_SCHEME}://intermarche.com/magasins"
     private val storeDetailLink = "${BuildConfig.APP_SCHEME}://intermarche.com/monmagasin"
@@ -92,7 +92,7 @@ internal class UriToIntentMapperTest {
         ItmSchedulers.initForTests()
         MockitoAnnotations.initMocks(this)
         LocalFeatureFlipping.init(application = RuntimeEnvironment.application)
-        intentMapper = UriToIntentMapper(activity, userStoreManager, shopRepository, prospectusRepository, userSession, getProductDetailsInteractor, syncer,productCateRepository)
+        intentMapper = UriToIntentMapper(activity, userStoreManager, shopRepository, prospectusRepository, userSession, getProductDetailsInteractor, syncer, productCateRepository, favouriteListsRepository)
     }
 
     @Test
@@ -139,13 +139,13 @@ internal class UriToIntentMapperTest {
     }
 
     @Test
-    fun should_dispatch_link_to_usual_products() {
+    fun should_dispatch_link_to_Favourite_activity() {
         //given
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(usualProductsLink))
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(favouriteLink))
         //when
         intentMapper.dispatchIntent(intent)
         //then
-        verify(activity).startActivity(argThat { it.component.className == FavouriteProductsActivity::class.java.canonicalName })
+        verify(activity).startActivity(argThat { it.component.className == FavouriteActivity::class.java.canonicalName })
     }
 
     @Test

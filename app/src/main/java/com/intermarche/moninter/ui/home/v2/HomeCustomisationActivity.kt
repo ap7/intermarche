@@ -133,6 +133,6 @@ class HomeCustomisationActivity : BaseActivity(layoutId = R.layout.activity_home
                                              }, {
                                                  viewModel.updateIsDisabledNowItem(true, GALLERIES)
 
-                                             })
+                                             }, isForCheck = true)
     }
 }

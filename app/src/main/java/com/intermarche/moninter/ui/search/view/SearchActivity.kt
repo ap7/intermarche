@@ -157,6 +157,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         searchViewManager.setOnQueryTextListener(object : OnQueryTextListener {
             override fun onQueryTextSubmit(text: String): Boolean {
                 tagManager.sendProductSearch()
+                tagContext.updateListName(text)
                 tagManager.tagEvent(this@SearchActivity, getString(R.string.interaction_search_product_completion), eventLabel = text)
                 autocompleteViewModel.saveLastQuery(text)
                 setResultsMode(text)
@@ -440,6 +441,8 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = product.marketPlace?.offerId)
         tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
+        tagManager.sendAddToCartECom(product, this, newQuantity, oldQuantity)
+
     }
 
     private fun showQuantityPicker(product: Product) {
@@ -470,6 +473,8 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         }
         tagManager.sendAddToCartFromSearch(model.product)
         tagManager.sendAdjustAddToCartEvent()
+        tagManager.sendAddToCartECom(model.product, this, 1, 0)
+
     }
 
     override fun onShoppingCartQuantityClick(model: ProductCellLayout.Model) {
@@ -505,6 +510,8 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     override fun onShowDetails(product: Product, view: ProductCellLayout) {
         val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view, toolbar!!)
         this.window.applyDefaultTransitions()
+        val quantity = viewModel.getShoppingCartItem(product.idProduit)?.quantityIncrementCount ?: 0
+        tagManager.sendProductClickECom(this, product, quantity)
         startActivity(ProductDetailsActivity.createIntent(this, product, FROM_SEARCH), activityOptions.toBundle())
     }
 

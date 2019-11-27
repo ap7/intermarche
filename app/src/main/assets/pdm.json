@@ -361,7 +361,7 @@
     },
     {
       "name": "creation_compte",
-      "technicalName": "SignUpCredentialsActivity",
+      "technicalName": "SignUpCredentialsBaseActivity",
       "value": {
         "name": "screen",
         "params": [
@@ -1747,7 +1747,7 @@
     },
     {
       "name": "rayons",
-      "technicalName": "ProductFamiliesActivity",
+      "technicalName": "ProductFamilyFragment",
       "value": {
         "name": "screen",
         "params": [
@@ -6486,7 +6486,7 @@
           },
           {
             "key": "event_label",
-            "value": "succes | erreur"
+            "value": "%account_creation_status%"
           },
           {
             "key": "event_screen",
@@ -6510,7 +6510,7 @@
           },
           {
             "key": "event_label",
-            "value": "succes | erreur"
+            "value": "%login_status%"
           },
           {
             "key": "event_screen",
@@ -6534,7 +6534,7 @@
           },
           {
             "key": "event_label",
-            "value": "succes | erreur"
+            "value": "%logout_status%"
           },
           {
             "key": "event_screen",
@@ -6558,7 +6558,7 @@
           },
           {
             "key": "event_label",
-            "value": "succes | erreur"
+            "value": "%account_delete_status%"
           },
           {
             "key": "event_screen",
@@ -6582,7 +6582,7 @@
           },
           {
             "key": "event_label",
-            "value": "succes | erreur"
+            "value": "%account_activation_status%"
           },
           {
             "key": "event_screen",
@@ -6598,7 +6598,7 @@
         "params": [
           {
             "key": "event_category",
-            "value": "recherche"
+            "value": "recherche produit"
           },
           {
             "key": "event_action",
@@ -6622,7 +6622,7 @@
         "params": [
           {
             "key": "event_category",
-            "value": "recherche"
+            "value": "recherche produit"
           },
           {
             "key": "event_action",
@@ -6646,7 +6646,7 @@
         "params": [
           {
             "key": "event_category",
-            "value": "recherche"
+            "value": "recherche produit"
           },
           {
             "key": "event_action",
@@ -6670,7 +6670,7 @@
         "params": [
           {
             "key": "event_category",
-            "value": "recherche"
+            "value": "recherche produit"
           },
           {
             "key": "event_action",
@@ -6846,7 +6846,7 @@
           },
           {
             "key": "event_label",
-            "value": "%postal_code%"
+            "value": "%id_pdv%::%distance(m)%"
           },
           {
             "key": "event_screen",
@@ -6918,7 +6918,7 @@
           },
           {
             "key": "event_label",
-            "value": "succes | erreur"
+            "value": "%loyalty_link_status%"
           },
           {
             "key": "event_screen",
@@ -6942,7 +6942,7 @@
           },
           {
             "key": "event_label",
-            "value": "succes | erreur"
+            "value": "%loyalty_create_status%"
           },
           {
             "key": "event_screen",
@@ -6966,7 +6966,7 @@
           },
           {
             "key": "event_label",
-            "value": "succes | erreur"
+            "value": "%loyalty_unlink_status%"
           },
           {
             "key": "event_screen",
@@ -6990,7 +6990,7 @@
           },
           {
             "key": "event_label",
-            "value": "paysage | clic"
+            "value": "%device_orientation%"
           },
           {
             "key": "event_screen",
@@ -7134,7 +7134,7 @@
           },
           {
             "key": "event_label",
-            "value": "%product_id%::%product_id%"
+            "value": "%product_id%"
           },
           {
             "key": "event_screen",
@@ -7158,7 +7158,7 @@
           },
           {
             "key": "event_label",
-            "value": "%product_id%::%product_id%"
+            "value": "%product_id%"
           },
           {
             "key": "event_screen",
@@ -7902,7 +7902,7 @@
               },
               {
                 "key": "PAGE_NAME",
-                "value": "%page_name%"
+                "value": "fiche_produit"
               }
             ]
           },
@@ -8861,7 +8861,7 @@
               },
               {
                 "key": "PAGE_NAME",
-                "value": "%page_name%"
+                "value": "commandes_mon_panier"
               }
             ]
           },
@@ -8948,7 +8948,7 @@
             "values": [
               {
                 "key": "CHECKOUT_STEP",
-                "value": "2|3|4|5"
+                "value": "%checkout_step%"
               },
               {
                 "key": "EVENT_ACTION",
@@ -8959,7 +8959,7 @@
                 "value": "ecommerce"
               },
               {
-                "key": "EVENT_LABEL",
+                "key": "CHECKOUT_STEP",
                 "value": "%checkout_step%"
               },
               {

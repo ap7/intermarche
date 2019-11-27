@@ -1,6 +1,13 @@
 package com.intermarche.moninter.analytics
 
 import android.annotation.SuppressLint
+import android.os.Bundle
+import com.google.firebase.analytics.FirebaseAnalytics
+import com.intermarche.moninter.analytics.TagContext.Companion.GALLERY_FROM_HOME
+import com.intermarche.moninter.analytics.TagContext.Companion.GALLERY_FROM_RAYON
+import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED
+import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.HOME
+import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.RAYON
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP
 import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.OnlinePreferences
@@ -76,7 +83,7 @@ class TagContext(private val storesManager: UserStoresManager,
         screensVariables[PRODUCT_ID_KEY] = product.idProduit
         screensVariables[PRODUCT_NAME_KEY] = product.label.toSlugify()
         screensVariables[PRODUCT_BRAND_KEY] = product.brand?.toSlugify() ?: ""
-        screensVariables[PRODUCT_TYPE_KEY] = if (product.marketPlace != null) "marketplace" else "classique"
+        screensVariables[PRODUCT_TYPE_KEY] = if (product.marketPlace != null) MARKETPLACE else CLASSIC
         screensVariables[PRODUCT_CATEGORY_KEY] = product.universeId.toString().toSlugify()
         screensVariables[PRODUCT_sub_CATEGORY_KEY] = product.shelveId.toString().toSlugify()
         screensVariables[PRODUCT_sub_sub_CATEGORY_KEY] = product.familyId.toString().toSlugify()
@@ -86,18 +93,20 @@ class TagContext(private val storesManager: UserStoresManager,
         screensVariables[PRODUCT_LIST_POSITION_KEY] = position
     }
 
+
     fun updateShopProprieties(shop: HomeShop, postion: Int, fromHome: Boolean) {
         screensVariables[AUTOPROMO_NAME_KEY] = shop.title
         screensVariables[AUTOPROMO_TYPE_KEY] = if (fromHome) {
-            "homepage::slider"
+            GALLERY_FROM_HOME
         } else {
-            "rayon::tuile"
+            GALLERY_FROM_RAYON
         }
         screensVariables[AUTOPROMO_POSITION_KEY] = postion
     }
 
     fun updateCheckoutStep(step: CHECKOUT_STEP) {
         screensVariables[CHECKOUT_STEP_KEY] = step.step
+        screensVariables[FirebaseAnalytics.Param.CHECKOUT_STEP] = step.step
     }
 
     fun updateNextSlot(nextTimeSlot: NextTimeSlot?) {
@@ -120,6 +129,10 @@ class TagContext(private val storesManager: UserStoresManager,
 
     fun updatePageName(pageName: String) {
         screensVariables[PAGE_NAME_KEY] = pageName
+    }
+
+    fun updatePageType(pageType: String) {
+        screensVariables[PAGE_TYPE_KEY] = pageType
     }
 
     fun updatePageBrand(brand: String?) {
@@ -148,10 +161,23 @@ class TagContext(private val storesManager: UserStoresManager,
         screensVariables[EVENT_SCREEN_KEY] = screenName
     }
 
+    fun updateListName(listName: String) {
+        screensVariables[LIST_NAME_KEY] = listName.toSlugify()
+    }
+
+    fun getScreenVariable(key: String): Any? {
+        return if (key == BASKET_ID_KEY) {
+            cartId.toString()
+        } else {
+            screensVariables[key]
+        }
+    }
+
     //================================================
     // Private method
     //================================================
 
+    @SuppressLint("CheckResult")
     private fun observeChangePdv() {
         Timber.e("observeChangePdv")
         storesManager.observeStoreStatus()
@@ -318,9 +344,40 @@ class TagContext(private val storesManager: UserStoresManager,
         const val USER_NEWSLETTER_SUB_key = "user_newsletter_sub"
         const val USER_CONTACTCHAN_OPT_KEY = "user_ana_cookie_opt"
         const val USER_CARD_HOLDER_KEY = "user_card_holder"
+        const val GALLERY_FROM_HOME = "homepage::slider"
+        const val GALLERY_FROM_RAYON = "rayon::tuile"
+        const val MARKETPLACE = "marketplace"
+        const val CLASSIC = "classique"
+        const val LIST_NAME_KEY = "list_name"
+        const val BASKET_ID_KEY = "basket_id"
     }
 }
 
 interface UpdateUserPropertiesListener {
     fun onUpdateUserProperties()
+}
+
+fun Product.toBundle(quantity: Int, index: Int? = null): Bundle {
+    val bundle = Bundle()
+    bundle.putString(FirebaseAnalytics.Param.ITEM_ID, idProduit)
+    bundle.putString(FirebaseAnalytics.Param.ITEM_NAME, label.toSlugify())
+    bundle.putString(FirebaseAnalytics.Param.ITEM_CATEGORY, "${universeId.toString()}/${shelveId.toString()}/${familyId.toString()}")
+    bundle.putString(FirebaseAnalytics.Param.ITEM_VARIANT, if (isMarketPlace) "marketplace" else "classique")
+    bundle.putString(FirebaseAnalytics.Param.ITEM_BRAND, brand?.toSlugify() ?: TagManager.UNDEFINED)
+    bundle.putString(FirebaseAnalytics.Param.PRICE, price.toString().toSlugify())
+    bundle.putString(FirebaseAnalytics.Param.QUANTITY, quantity.toString())
+    if (index != null) {
+        bundle.putString(FirebaseAnalytics.Param.INDEX, index.toString().toSlugify())
+    }
+    return bundle
+}
+
+fun HomeShop.toBundle(from: GALLERIES_FROM_CALLED): Bundle {
+    val bundle = Bundle()
+    bundle.putString(FirebaseAnalytics.Param.ITEM_ID, this.title)
+    bundle.putString(FirebaseAnalytics.Param.ITEM_NAME, when (from) {
+        HOME -> GALLERY_FROM_HOME
+        RAYON -> GALLERY_FROM_RAYON
+    })
+    return bundle
 }

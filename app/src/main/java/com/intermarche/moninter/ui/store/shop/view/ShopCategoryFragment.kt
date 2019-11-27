@@ -161,6 +161,7 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
         }
         tagManager.sendAddToCartFromShop(model.product)
         tagManager.sendAdjustAddToCartEvent()
+        tagManager.sendAddToCartECom(model.product, requireContext(), 1, 0)
     }
 
     override fun onShoppingCartQuantityClick(model: ProductCellLayout.Model) {

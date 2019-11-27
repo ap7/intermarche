@@ -1,20 +1,35 @@
 package com.intermarche.moninter.ui.favourite
 
 import android.content.Context
+import android.content.DialogInterface
 import android.os.Bundle
 import android.view.MenuItem
+import android.view.View
+import androidx.appcompat.app.AlertDialog
+import androidx.recyclerview.widget.ItemTouchHelper
+import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.favourite.ShoppingListItem
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.favourite.FavouriteListsViewModel.FavouriteListsViewModelCallback
-import com.intermarche.moninter.ui.favourite.GeneralFormDialogFragment.GeneralFormDialogFragmentListener
-import com.intermarche.moninter.ui.favourite.GeneralFormDialogFragment.PopupContext
+import com.intermarche.moninter.ui.favourite.GeneralEditTextDialogFragment.GeneralFormDialogFragmentListener
+import com.intermarche.moninter.ui.favourite.GeneralEditTextDialogFragment.PopupContext
+import com.intermarche.moninter.ui.favourite.GeneralEditTextDialogFragment.PopupContext.CREATE_LIST
+import com.intermarche.moninter.ui.favourite.GeneralEditTextDialogFragment.PopupContext.RENAME_LIST
+import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.ui.utils.SwipeLeftRightCallbacks
+import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import com.intermarche.moninter.utils.SnackbarType.ERROR
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.showPopupMenu
+import kotlinx.android.synthetic.main.favourite_shopping_lists_activity.*
 import javax.inject.Inject
+
 
 class FavouriteShoppingListsActivity : ShoppingCartToolbarActivity(R.layout.favourite_shopping_lists_activity, Type.FAVOURITES), FavouriteListsViewModelCallback, GeneralFormDialogFragmentListener {
 
@@ -24,6 +39,18 @@ class FavouriteShoppingListsActivity : ShoppingCartToolbarActivity(R.layout.favo
     private lateinit var favouriteListsViewModel: FavouriteListsViewModel
 
     private val bindings by bind<com.intermarche.moninter.databinding.FavouriteShoppingListsActivityBinding>(R.id.shopping_list_layout)
+
+    private var alertDialog: AlertDialog? = null
+
+    private var listIdToDelete: Int = 0
+
+    private val itemTouchHelper by lazy {
+        ItemTouchHelper(SwipeLeftRightCallbacks(context = this, leftImageRes = R.drawable.ic_trash_white, rightImageRes = R.drawable.ic_edit, onLeftSwipe = {
+            deleteShoppingList(it)
+        }, onRightSwipe = {
+            renameShoppingList(it)
+        }))
+    }
 
     companion object {
         fun createIntent(source: Context) = source.intentFor<FavouriteShoppingListsActivity>()
@@ -38,11 +65,17 @@ class FavouriteShoppingListsActivity : ShoppingCartToolbarActivity(R.layout.favo
         }
         bindings.model = favouriteListsViewModel
         favouriteListsViewModel.callback = this
+        itemTouchHelper.attachToRecyclerView(bindings.shoppingListRecycler)
     }
 
     override fun onDestroy() {
         super.onDestroy()
         favouriteListsViewModel.callback = null
+    }
+
+    override fun onPause() {
+        super.onPause()
+        alertDialog?.dismiss()
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
@@ -57,10 +90,64 @@ class FavouriteShoppingListsActivity : ShoppingCartToolbarActivity(R.layout.favo
     }
 
     override fun onCreateListClick() {
-        GeneralFormDialogFragment.newInstance(fragmentManager = supportFragmentManager, popupContext = PopupContext.CREATE_LIST)
+        notifyAdapter()
+        GeneralEditTextDialogFragment.newInstance(fragmentManager = supportFragmentManager, popupContext = PopupContext.CREATE_LIST)
     }
 
-    override fun onSuccessfulListCreation() {
+    override fun onSuccessfulListOperation(popupContext: PopupContext) {
+        displaySnackbar(view = shopping_list_layout, messageResId = if (popupContext == CREATE_LIST) R.string.add_shopping_list_snackbar_success else R.string.rename_shopping_list_snackbar_success, duration = Snackbar.LENGTH_LONG)
         favouriteListsViewModel.refreshShoppingList()
+    }
+
+    private fun renameShoppingList(adapterPosition: Int) {
+        GeneralEditTextDialogFragment.newInstance(fragmentManager = supportFragmentManager, popupContext = RENAME_LIST, listId = (favouriteListsViewModel.shoppingList[adapterPosition] as FavouriteListItemViewModel).item.listId)
+    }
+
+    private fun deleteShoppingList(adapterPosition: Int) {
+        alertDialog = showAlertDialog {
+            setTitle(R.string.delete_shopping_list_popup_title)
+            setMessage(R.string.delete_shopping_list_popup_body)
+            setOnDismissListener(DialogInterface.OnDismissListener {
+                notifyAdapter()
+            })
+            setPositiveButton(R.string.delete) { dialog, _ ->
+                dialog.dismiss()
+                listIdToDelete = (favouriteListsViewModel.shoppingList[adapterPosition] as FavouriteListItemViewModel).item.listId
+                favouriteListsViewModel.deleteShoppingList(listId = listIdToDelete)
+            }
+            setNegativeButton(R.string.cancel) { dialog, _ ->
+                dialog.dismiss()
+            }
+        }
+    }
+
+    override fun displayErrorSnackBar(it: Throwable) {
+        displaySnackbar(view = shopping_list_layout,
+                        messageResId = it.toCommonErrorStringRes(),
+                        actionResId = R.string.retry,
+                        snackbarType = ERROR,
+                        duration = Snackbar.LENGTH_LONG) { favouriteListsViewModel.deleteShoppingList(listIdToDelete) }
+    }
+
+    override fun notifyAdapter() {
+        shopping_list_recycler.adapter?.notifyDataSetChanged()
+    }
+
+    override fun notifyListAdapter() {
+        notifyAdapter()
+    }
+
+    override fun onSuccessfulListDelete() {
+        displaySnackbar(view = shopping_list_layout, messageResId = R.string.delete_shopping_list_snackbar_success, duration = Snackbar.LENGTH_LONG)
+    }
+
+    override fun onMoreMenuCLick(view: View, itemPosition: Int) {
+        val menu = R.menu.favourite_shopping_list_item_menu
+        view.showPopupMenu(menu) { item ->
+            when (item.itemId) {
+                R.id.favourite_shopping_list_menu_delete -> deleteShoppingList(itemPosition)
+                R.id.favourite_shopping_list_menu_rename -> renameShoppingList(itemPosition)
+            }
+        }
     }
 }

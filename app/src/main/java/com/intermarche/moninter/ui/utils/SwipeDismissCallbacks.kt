@@ -6,10 +6,10 @@ import android.graphics.Paint
 import android.graphics.Paint.Style.FILL_AND_STROKE
 import android.graphics.Rect
 import androidx.core.content.ContextCompat
-import androidx.recyclerview.widget.RecyclerView
-import androidx.recyclerview.widget.RecyclerView.ViewHolder
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.ItemTouchHelper.Callback
+import androidx.recyclerview.widget.RecyclerView
+import androidx.recyclerview.widget.RecyclerView.ViewHolder
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.dimen
 import com.intermarche.moninter.R.drawable
@@ -27,13 +27,13 @@ class SwipeDismissCallbacks(context: Context,
                             private val isDismissable: (Int) -> Boolean,
                             private val deleteItem: (Int) -> Unit) : Callback() {
 
-    private val dismissDrawable = context.getDrawable(drawable.ic_trash)
+    private val dismissDrawable = context.getDrawable(drawable.ic_trash_white)
     private val drawableHeight = context.resources.getDimensionPixelSize(dimen.swipe_dismiss_trash_icon_height)
     private val drawableWidth = context.resources.getDimensionPixelSize(dimen.swipe_dismiss_trash_icon_width)
     private val hMargins = context.resources.getDimensionPixelSize(dimen.swipe_dismiss_trash_icon_hmargins)
     private val bgRect = Rect()
     private val bgPaint = Paint().apply {
-        color = ContextCompat.getColor(context, R.color.background_grey)
+        color = ContextCompat.getColor(context, R.color.intermarche_red)
         style = FILL_AND_STROKE
     }
 

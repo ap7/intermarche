@@ -80,7 +80,7 @@ class QuantityRecyclerViewAdapter(private val context: Context,
     private fun TextView.setItem(item: Item) {
         if (item === Item.DeleteItem) {
             setText(string.delete)
-            setCompoundDrawablesWithIntrinsicBounds(0, 0, drawable.ic_trash, 0)
+            setCompoundDrawablesWithIntrinsicBounds(0, 0, drawable.ic_trash_query, 0)
         } else {
             text = item.label
             setCompoundDrawablesWithIntrinsicBounds(0, 0, 0, 0)

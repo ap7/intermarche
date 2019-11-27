@@ -8,7 +8,7 @@ import androidx.databinding.ObservableInt
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.ViewModel
 
-abstract class GeneralDialogViewModel : ViewModel(), LifecycleObserver {
+abstract class GeneralEditTextDialogViewModel : ViewModel(), LifecycleObserver {
 
     abstract var errorText: ObservableField<String>
     abstract fun getPopupTitle(context: Context): String
@@ -28,5 +28,6 @@ abstract class GeneralDialogViewModel : ViewModel(), LifecycleObserver {
     interface ShoppingListCreationCallback {
         fun closePopup()
         fun launchChooseBetweenShoppingListsDialog()
+        fun showSuccessfulRenamingSnackbar()
     }
 }

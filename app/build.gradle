@@ -162,8 +162,7 @@ android {
 
             manifestPlaceholders = [appAuthRedirectScheme: "com.intermarche.moninter",
                                     appScheme            : "${app_scheme_V2}",
-                                    hostName             : "${app_host}",
-                                    appIcon              : "@mipmap/ic_launcher"]
+                                    hostName             : "${app_host}"]
 
             buildConfigField "String", "ADJUST_ORDER_RECAP_EVENT", "\"op9k3a\""
             buildConfigField "String", "ADJUST_REVENUE_EVENT", "\"n8xs0u\""

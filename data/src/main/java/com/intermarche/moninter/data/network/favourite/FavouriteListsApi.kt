@@ -40,7 +40,7 @@ interface FavouriteListsApi {
 
     @DELETE("{rcId}/listes_courses/{listId}")
     fun deleteShoppingList(@Path("rcId") rcId: String,
-                           @Path("listId") listId: String)
+                           @Path("listId") listId: String): Completable
 
     data class ErrorJson(@SerializedName("code") val code: String?,
                          @SerializedName("message") val message: String?)

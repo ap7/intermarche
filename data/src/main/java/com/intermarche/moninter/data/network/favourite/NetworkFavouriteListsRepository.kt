@@ -105,26 +105,41 @@ class NetworkFavouriteListsRepository(private val favouriteListsApi: FavouriteLi
         return favouriteListsApi.updateShoppingListName(rcId = rcId,
                                                         listId = listId.toString(),
                                                         request = NameShoppingListRequest(name).toJson())
-                .andThen {
-                    Completable.fromAction {
-                        val favouriteLists = cache.get(FAVOURITE_SHOPPING_LISTS_CACHE_KEY)?.toMutableList()
-                        favouriteLists?.let { cacheList ->
-                            val indexedValue = cacheList.indexOfFirst {
-                                it.listId == listId
-                            }
-                            if (indexedValue != -1) {
-                                val oldItem = cacheList[indexedValue]
-                                cacheList[indexedValue] = oldItem.copy(libelle = name)
-                            }
-                            cache.drop(FAVOURITE_SHOPPING_LISTS_CACHE_KEY)
-                            cache.put(FAVOURITE_SHOPPING_LISTS_CACHE_KEY, cacheList.toTypedArray())
+                .onErrorResumeNext { handleError(throwable = it) }
+                .doOnComplete {
+                    val favouriteLists = cache.get(FAVOURITE_SHOPPING_LISTS_CACHE_KEY)?.toMutableList()
+                    favouriteLists?.let { cacheList ->
+                        val indexedValue = cacheList.indexOfFirst {
+                            it.listId == listId
                         }
-
+                        if (indexedValue != -1) {
+                            val oldItem = cacheList[indexedValue]
+                            cacheList[indexedValue] = oldItem.copy(libelle = name)
+                        }
+                        cache.drop(FAVOURITE_SHOPPING_LISTS_CACHE_KEY)
+                        cache.put(FAVOURITE_SHOPPING_LISTS_CACHE_KEY, cacheList.toTypedArray())
                     }
                 }
     }
 
-    override fun deleteFavouriteShoppingList(listId: String): Completable {
-        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+    override fun deleteFavouriteShoppingList(listId: Int): Completable {
+        val rcId = onlinePreferences.getAuthProfile()?.accountId ?: ""
+
+        return favouriteListsApi.deleteShoppingList(rcId = rcId,
+                                                    listId = listId.toString())
+                .onErrorResumeNext { handleError(throwable = it) }
+                .doOnComplete {
+                    val favouriteLists = cache.get(FAVOURITE_SHOPPING_LISTS_CACHE_KEY)?.toMutableList()
+                    favouriteLists?.let { cacheList ->
+                        val indexedValue = cacheList.indexOfFirst {
+                            it.listId == listId
+                        }
+                        if (indexedValue != -1) {
+                            cacheList.removeAt(indexedValue)
+                        }
+                        cache.drop(FAVOURITE_SHOPPING_LISTS_CACHE_KEY)
+                        cache.put(FAVOURITE_SHOPPING_LISTS_CACHE_KEY, cacheList.toTypedArray())
+                    }
+                }
     }
 }

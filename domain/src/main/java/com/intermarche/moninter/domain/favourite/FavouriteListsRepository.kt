@@ -18,5 +18,5 @@ interface FavouriteListsRepository {
 
     fun updateNameFavouriteShoppingList(name: String, listId: Int): Completable
 
-    fun deleteFavouriteShoppingList(listId: String): Completable
+    fun deleteFavouriteShoppingList(listId: Int): Completable
 }

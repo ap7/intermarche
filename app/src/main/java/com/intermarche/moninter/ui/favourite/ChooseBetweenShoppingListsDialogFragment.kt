@@ -12,7 +12,7 @@ import androidx.fragment.app.FragmentManager
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogViewModel.ShoppingListChooserPopupListener
-import com.intermarche.moninter.ui.favourite.GeneralFormDialogFragment.PopupContext.CREATE_LIST
+import com.intermarche.moninter.ui.favourite.GeneralEditTextDialogFragment.PopupContext.CREATE_LIST
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
@@ -93,7 +93,7 @@ class ChooseBetweenShoppingListsDialogFragment : DialogFragment(), ShoppingListC
 
     override fun displayListCreationPopup() {
         fragmentManager?.let {
-            GeneralFormDialogFragment.newInstance(fragmentManager = it, popupContext = CREATE_LIST, product = product)
+            GeneralEditTextDialogFragment.newInstance(fragmentManager = it, popupContext = CREATE_LIST, product = product)
         }
     }
 

@@ -4,11 +4,13 @@ import android.app.Activity
 import android.os.Bundle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.FavouriteActivityBinding
+import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.favourite.FavouriteViewModel.Callback
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
+import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -74,5 +76,9 @@ class FavouriteActivity : ShoppingCartToolbarActivity(R.layout.favourite_activit
 
     override fun onSignInClick() {
         launchSignInFragment()
+    }
+
+    override fun handleStoreState(storeStatus: StoreStatus) {
+        handleStoreStatus(storeStatus)
     }
 }

@@ -273,22 +273,24 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         disposables += viewModel.observeStore()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { storeStatus ->
-                    when (storeStatus) {
-                        is StorePresent -> {
-                            homeStoreLayout.bindStore(storeStatus.store,
-                                                      onChangeStoreClickListener = { goTo(StoreLocatorActivity.createIntent(this), REQUEST_CODE_LOCATOR) },
-                                                      onStoreDetailsClickListener = { goTo(StoreDetailActivity.createIntent(this, storeStatus.store, DRIVE)) },
-                                                      onTimeSlotsClickListener = { goTo(TimeSlotsActivity.createIntent(this)) })
-                            if (storeStatus.store.eCommerceIsAvailable()) {
-                                manageNextTimeSlot()
-                            } else {
-                                homeStoreLayout.hideNextTimeSlot()
-                            }
-                        }
-                        else -> handleStoreStatus(storeStatus)
-                    }
-                }
+                .subscribe({ storeStatus ->
+                               when (storeStatus) {
+                                   is StorePresent -> {
+                                       homeStoreLayout.bindStore(storeStatus.store,
+                                                                 onChangeStoreClickListener = { goTo(StoreLocatorActivity.createIntent(this), REQUEST_CODE_LOCATOR) },
+                                                                 onStoreDetailsClickListener = { goTo(StoreDetailActivity.createIntent(this, storeStatus.store, DRIVE)) },
+                                                                 onTimeSlotsClickListener = { goTo(TimeSlotsActivity.createIntent(this)) })
+                                       if (storeStatus.store.eCommerceIsAvailable()) {
+                                           manageNextTimeSlot()
+                                       } else {
+                                           homeStoreLayout.hideNextTimeSlot()
+                                       }
+                                   }
+                                   else -> handleStoreStatus(storeStatus)
+                               }
+                           }, {
+                               Timber.e(it)
+                           })
         if (isCustomisationHomeEnabled()) {
             var index = 1
             HomeCustomisation.items.forEach {

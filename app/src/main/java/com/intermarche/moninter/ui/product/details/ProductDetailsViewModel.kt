@@ -1,5 +1,7 @@
 package com.intermarche.moninter.ui.product.details
 
+import android.os.Handler
+import android.os.Looper
 import android.text.Spannable
 import android.text.Spanned
 import androidx.databinding.ObservableArrayList
@@ -349,6 +351,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
      * Async fetched productInfo
      * ****************************************/
     val isLoading = ObservableBoolean(false)
+    val handler = Handler(Looper.getMainLooper())
     val productInfo = ObservableField<ProductInfoViewModel>()
     val productInfoLegacy = ObservableField<ProductInfoViewModelLegacy>()
     val nutritionFacts = ObservableField<ProductNutritionFactsViewModel>()
@@ -406,8 +409,16 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
         compositeDisposable += productDetailsInteractor.get(product)
                 .subscribeOn(ItmSchedulers.io())
-                .doOnSubscribe { isLoading.set(true) }
-                .doFinally { isLoading.set(false) }
+                .doOnSubscribe {
+                    handler.post {
+                        isLoading.set(true)
+                    }
+                }
+                .doFinally {
+                    handler.post {
+                        isLoading.set(false)
+                    }
+                }
                 .subscribe(::setDetails, Timber::w)
 
         if (productDetails != null) {

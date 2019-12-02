@@ -172,12 +172,11 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
     }.also { dialog = it }
 
     fun handleBack() {
+        supportFinishAfterTransition()
         if (isTaskRoot) {
             goTo(HomeActivity.createIntent(this))
-            finish()
-        } else {
-            finish()
         }
+        super.onBackPressed()
     }
 
     fun showLogoutTab() {

@@ -1,0 +1,316 @@
+{
+    "exportFormatVersion": 2,
+    "exportTime": "2019-11-20 10:52:10",
+    "containerVersion": {
+        "path": "accounts/4701963724/containers/12091169/versions/0",
+        "accountId": "4701963724",
+        "containerId": "12091169",
+        "containerVersionId": "0",
+        "container": {
+            "path": "accounts/4701963724/containers/12091169",
+            "accountId": "4701963724",
+            "containerId": "12091169",
+            "name": "Intermarché - RED - APP - Android",
+            "publicId": "GTM-W55BBG2",
+            "usageContext": [
+                "ANDROID_SDK_5"
+            ],
+            "fingerprint": "1574159397539",
+            "tagManagerUrl": "https://tagmanager.google.com/#/container/accounts/4701963724/containers/12091169/workspaces?apiLink=container"
+        },
+        "tag": [
+            {
+                "accountId": "4701963724",
+                "containerId": "12091169",
+                "tagId": "3",
+                "name": "UA-140041241-3_Interaction_DEV",
+                "type": "ua",
+                "parameter": [
+                    {
+                        "type": "BOOLEAN",
+                        "key": "nonInteraction",
+                        "value": "false"
+                    },
+                    {
+                        "type": "BOOLEAN",
+                        "key": "overrideGaSettings",
+                        "value": "false"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "eventCategory",
+                        "value": "{{category}}"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "trackType",
+                        "value": "TRACK_EVENT"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "gaSettings",
+                        "value": "{{UA - DEV}}"
+                    },
+                    {
+                        "type": "BOOLEAN",
+                        "key": "sendFirebaseCampaignData",
+                        "value": "true"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "eventAction",
+                        "value": "{{action}}"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "eventLabel",
+                        "value": "{{label}}"
+                    }
+                ],
+                "fingerprint": "1574159397539",
+                "firingTriggerId": [
+                    "7"
+                ],
+                "tagFiringOption": "ONCE_PER_EVENT"
+            },
+            {
+                "accountId": "4701963724",
+                "containerId": "12091169",
+                "tagId": "2",
+                "name": "UA-140041241-3_Screenview_DEV",
+                "type": "ua",
+                "parameter": [
+                    {
+                        "type": "BOOLEAN",
+                        "key": "overrideGaSettings",
+                        "value": "false"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "trackType",
+                        "value": "TRACK_SCREENVIEW"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "gaSettings",
+                        "value": "{{UA - DEV}}"
+                    }
+                ],
+                "fingerprint": "1574159110557",
+                "firingTriggerId": [
+                    "6"
+                ],
+                "tagFiringOption": "ONCE_PER_EVENT"
+            }
+        ],
+        "trigger": [
+            {
+                "accountId": "4701963724",
+                "containerId": "12091169",
+                "triggerId": "7",
+                "name": "Interaction - DEV",
+                "type": "ALWAYS",
+                "filter": [
+                    {
+                        "type": "MATCH_REGEX",
+                        "parameter": [
+                            {
+                                "type": "TEMPLATE",
+                                "key": "arg0",
+                                "value": "{{Event Name}}"
+                            },
+                            {
+                                "type": "TEMPLATE",
+                                "key": "arg1",
+                                "value": "(.+)"
+                            }
+                        ]
+                    },
+                    {
+                        "type": "EQUALS",
+                        "parameter": [
+                            {
+                                "type": "TEMPLATE",
+                                "key": "arg0",
+                                "value": "{{Event Name}}"
+                            },
+                            {
+                                "type": "TEMPLATE",
+                                "key": "arg1",
+                                "value": "screen"
+                            },
+                            {
+                                "type": "BOOLEAN",
+                                "key": "negate",
+                                "value": "true"
+                            }
+                        ]
+                    }
+                ],
+                "fingerprint": "1574159393194"
+            },
+            {
+                "accountId": "4701963724",
+                "containerId": "12091169",
+                "triggerId": "6",
+                "name": "screen - DEV",
+                "type": "ALWAYS",
+                "filter": [
+                    {
+                        "type": "EQUALS",
+                        "parameter": [
+                            {
+                                "type": "TEMPLATE",
+                                "key": "arg0",
+                                "value": "{{App Name}}"
+                            },
+                            {
+                                "type": "TEMPLATE",
+                                "key": "arg1",
+                                "value": "screen"
+                            }
+                        ]
+                    }
+                ],
+                "fingerprint": "1574159102382"
+            }
+        ],
+        "variable": [
+            {
+                "accountId": "4701963724",
+                "containerId": "12091169",
+                "variableId": "1",
+                "name": "UA - DEV",
+                "type": "gas",
+                "parameter": [
+                    {
+                        "type": "BOOLEAN",
+                        "key": "collectAdid",
+                        "value": "false"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "trackingId",
+                        "value": "UA-140041241-3"
+                    }
+                ],
+                "fingerprint": "1574159046923"
+            },
+            {
+                "accountId": "4701963724",
+                "containerId": "12091169",
+                "variableId": "3",
+                "name": "action",
+                "type": "md",
+                "parameter": [
+                    {
+                        "type": "BOOLEAN",
+                        "key": "setDefaultValue",
+                        "value": "true"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "defaultValue"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "eventType",
+                        "value": "CUSTOM"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "key",
+                        "value": "action"
+                    }
+                ],
+                "fingerprint": "1574159257691"
+            },
+            {
+                "accountId": "4701963724",
+                "containerId": "12091169",
+                "variableId": "2",
+                "name": "category",
+                "type": "md",
+                "parameter": [
+                    {
+                        "type": "BOOLEAN",
+                        "key": "setDefaultValue",
+                        "value": "true"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "defaultValue"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "eventType",
+                        "value": "CUSTOM"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "key",
+                        "value": "category"
+                    }
+                ],
+                "fingerprint": "1574159228353"
+            },
+            {
+                "accountId": "4701963724",
+                "containerId": "12091169",
+                "variableId": "4",
+                "name": "label",
+                "type": "md",
+                "parameter": [
+                    {
+                        "type": "BOOLEAN",
+                        "key": "setDefaultValue",
+                        "value": "true"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "defaultValue"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "eventType",
+                        "value": "CUSTOM"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "key",
+                        "value": "label"
+                    }
+                ],
+                "fingerprint": "1574159282450"
+            }
+        ],
+        "builtInVariable": [
+            {
+                "accountId": "4701963724",
+                "containerId": "12091169",
+                "type": "EVENT_NAME",
+                "name": "Event Name"
+            },
+            {
+                "accountId": "4701963724",
+                "containerId": "12091169",
+                "type": "APP_ID",
+                "name": "App ID"
+            },
+            {
+                "accountId": "4701963724",
+                "containerId": "12091169",
+                "type": "APP_NAME",
+                "name": "App Name"
+            },
+            {
+                "accountId": "4701963724",
+                "containerId": "12091169",
+                "type": "APP_VERSION_CODE",
+                "name": "App Version Code"
+            }
+        ],
+        "fingerprint": "0",
+        "tagManagerUrl": "https://tagmanager.google.com/#/versions/accounts/4701963724/containers/12091169/versions/0?apiLink=version"
+    }
+}

@@ -148,7 +148,7 @@ class ProductDetailsActivity : BaseActivity(
     override fun onResume() {
         super.onResume()
         viewModel.listener = this
-        tagManager.sendProductDetailECom(this, product, viewModel.currentQuantity.get().toString().toInt())
+        tagManager.sendProductDetailECom(this, product, viewModel.currentQuantity.get().toString().toIntOrNull()?:0)
     }
 
     override fun onPause() {

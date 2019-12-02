@@ -1066,7 +1066,7 @@ class TagManager(private val tagLooper: TagLooper,
     }
 
     companion object PDMData {
-        const val PDM_FILE_NAME = "pdm.json"
+        const val PDM_FILE_NAME = "tag.json"
         const val SCREEN_EVENT_PROFESSIONAL_STEP = "creation_compte_identifiants_professionnel"
         const val SCREEN_EVENT_PARTICULAR_STEP = "creation_compte_identifiants_particulier"
         const val SCREEN_EVENT_CONFIRMATION = "creation_compte_confirmation"

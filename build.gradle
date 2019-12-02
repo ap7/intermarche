@@ -103,6 +103,7 @@ ext {
     installreferer_version = '1.0'
     contentsquare_version = '2.2'
     lottie_version = '3.0.1'
+    google_tag_manager_version='17.0.0'
 }
 
 allprojects {

@@ -339,6 +339,7 @@ dependencies {
 
     implementation "me.relex:photodraweeview:$photodraweeview_version"
     implementation "com.facebook.fresco:fresco:$fresco_version"
+    implementation "com.google.android.gms:play-services-tagmanager:$google_tag_manager_version"
 
     storeV1Implementation(name: 'comintermarchemoninter-adjust-android-signaturev2-v0.3.13-s4', ext: 'aar')
     storeV2Implementation(name: 'frstimemcommerce-adjust-android-signaturev2-v0.3.13-s3', ext: 'aar')

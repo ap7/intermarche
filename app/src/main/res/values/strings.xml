@@ -894,7 +894,7 @@
         <item quantity="other">%d produits</item>
     </plurals>
 
-    <string name="shopping_cart_add_bundle_dialog_message">Pour profiter de %1$s de réduction, achetez ce produit par lot de %2$s.</string>
+    <string name="shopping_cart_add_bundle_dialog_message">Pour profiter de %1$s de réduction, achetez ce produit par lot de %2$d.</string>
     <string name="shopping_cart_add_bundle_dialog_button_yes">@string/yes</string>
     <string name="shopping_cart_add_bundle_dialog_button_no">@string/no</string>
 

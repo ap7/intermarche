@@ -139,15 +139,16 @@ class UriToIntentMapper(private val activity: Activity,
             uri.lastPathSegment?.let {
                 it.toIntOrNull()?.let { listId ->
                     favouriteListsRepository.getFavouriteShoppingList()
+                            .flatMapObservable { shoppingLists ->
+                                Observable.fromIterable(shoppingLists)
+                            }
+                            .filter { item ->
+                                item.listId == listId
+                            }.firstOrError()
                             .subscribeOn(ItmSchedulers.io())
                             .observeOn(ItmSchedulers.mainThread())
-                            .subscribe({ list ->
-                                           val listName = list.firstOrNull { listItem ->
-                                               listItem.listId == listId
-                                           }?.libelle
-                                           listName?.let { name ->
-                                               emitter.onSuccess(FavouriteShoppingListDetailsActivity.createIntent(source = activity, selectedListId = listId, selectedListName = name))
-                                           } ?: emitter.onSuccess(FavouriteActivity.createIntent(activity))
+                            .subscribe({ listItem ->
+                                           emitter.onSuccess(FavouriteShoppingListDetailsActivity.createIntent(source = activity, selectedListId = listId, selectedListName = listItem.libelle))
                                        }, { throwable ->
                                            Timber.e(throwable)
                                            emitter.onSuccess(FavouriteActivity.createIntent(activity))

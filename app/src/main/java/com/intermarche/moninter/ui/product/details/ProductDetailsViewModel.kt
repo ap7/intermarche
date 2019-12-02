@@ -419,8 +419,11 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                         setDetails(it)
                         isLoading.set(false)
                     }
-                }, {
-                    Timber.w(it)
+                }, { error ->
+                    handler.post {
+                        Timber.w(error)
+                        isLoading.set(false)
+                    }
                 })
 
         if (productDetails != null) {

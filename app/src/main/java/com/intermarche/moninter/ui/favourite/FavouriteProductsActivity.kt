@@ -86,7 +86,7 @@ class FavouriteProductsActivity : NavigableActivity(R.layout.favourite_products_
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         if (item.itemId == android.R.id.home && isFavouriteProductsListEnabled()) {
-            finish()
+            handleBack(FavouriteActivity.createIntent(this))
         }
         return true
     }

@@ -44,7 +44,9 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isUsualProductsUpdateEnabled
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
+import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.BaseProductsListListener
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.UsualProductsHeaderListener
+import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.UsualProductsListener
 import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus
 import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus.USER_CONNECTED_WITHOUT_ECOMMERCE
 import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus.USER_CONNECTED_WITH_ECOMMERCE_LIST_EMPTY
@@ -93,7 +95,7 @@ class FavouriteProductsViewModel(
     // Listener
     //================================================
 
-    interface UsualProductsListener {
+    interface UsualProductsListener : BaseProductsListListener {
         fun onQuickViewOpen(product: Product)
         fun onQuickViewClose(productId: String)
         fun onShoppingCartClick(model: ProductCellLayout.Model)
@@ -102,12 +104,16 @@ class FavouriteProductsViewModel(
         fun onSignUpClick()
         fun onStartShoppingClick()
         fun onSelectStoreClick()
-        fun onShowDetails(product: Product, productCellLayout: ProductCellLayout)
         fun onStoreStatus(storeStatus: StoreStatus)
         fun onSearch()
-        fun sendScreenStatus(status: ScreenStatus)
         fun needReLogging()
         fun onDeleteProductsError()
+        fun sendScreenStatus(status: ScreenStatus)
+    }
+
+    interface BaseProductsListListener {
+        fun onShowDetails(product: Product, productCellLayout: ProductCellLayout)
+
     }
 
 
@@ -583,8 +589,8 @@ class FavouriteProductsViewModelFactory(private val resources: AndroidResources,
     )
 }
 
-class UsualProductHeaderViewModel(val nbrProducts: Int,
-                                  val showHeader: Boolean,
+class UsualProductHeaderViewModel(nbrProducts: Int,
+                                  showHeader: Boolean,
                                   var listener: UsualProductsHeaderListener,
                                   override val layout: Int = R.layout.usual_product_list_header,
                                   override val variable: Int = BR.model) : AutobindedViewModel, BaseObservable() {
@@ -613,9 +619,10 @@ class UsualProductHeaderViewModel(val nbrProducts: Int,
 
 class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
                             val resources: AndroidResources,
-                            val listener: FavouriteProductsViewModel.UsualProductsListener?,
+                            val listener: BaseProductsListListener?,
                             val expandedViews: MutableSet<String>,
                             var isEditable: Boolean = false,
+                            val isProductHeterogeneous: Boolean = false,
                             var shouldRemove: Boolean = false,
                             override val layout: Int = R.layout.binded_product_list_item,
                             override val variable: Int = BR.model) : AutobindedViewModel, BaseObservable() {
@@ -682,11 +689,15 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
     val hasImportantPicto = cellModel.importantPictoViewModel != null
 
     fun onShoppingCartQuantityClick(view: View? = null) {
-        listener?.onShoppingCartQuantityClick(cellModel)
+        if (listener is UsualProductsListener) {
+            listener.onShoppingCartQuantityClick(cellModel)
+        }
     }
 
     fun onShoppingCartClick(view: View? = null) {
-        listener?.onShoppingCartClick(cellModel)
+        if (listener is UsualProductsListener) {
+            listener.onShoppingCartClick(cellModel)
+        }
     }
 
     fun onProductClicked(view: View) {

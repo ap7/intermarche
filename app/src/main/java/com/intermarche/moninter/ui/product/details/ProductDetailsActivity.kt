@@ -146,6 +146,11 @@ class ProductDetailsActivity : BaseActivity(
 
     }
 
+    override fun handleBack(intent: Intent) {
+        supportFinishAfterTransition()
+        super.handleBack(intent)
+    }
+
     override fun onResume() {
         super.onResume()
         viewModel.listener = this
@@ -167,7 +172,7 @@ class ProductDetailsActivity : BaseActivity(
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         if (item.itemId == android.R.id.home) {
-            handleBack()
+            handleBack(HomeActivity.createIntent(this))
         }
         return true
     }

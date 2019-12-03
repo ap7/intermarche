@@ -171,8 +171,7 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         setCancelable(false)
     }.also { dialog = it }
 
-    fun handleBack(intent: Intent = HomeActivity.createIntent(this)) {
-        supportFinishAfterTransition()
+    open fun handleBack(intent: Intent = HomeActivity.createIntent(this)) {
         if (isTaskRoot) {
             goTo(intent)
         }

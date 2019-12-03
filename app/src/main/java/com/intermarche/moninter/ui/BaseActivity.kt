@@ -10,6 +10,7 @@ import androidx.appcompat.widget.Toolbar
 import androidx.fragment.app.DialogFragment
 import com.atinternet.tracker.ATInternet
 import com.atinternet.tracker.Debugger
+import com.batch.android.Batch
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.id
 import com.intermarche.moninter.data.analytics.TagManager
@@ -27,8 +28,6 @@ import io.reactivex.disposables.Disposable
 import timber.log.Timber
 import java.util.concurrent.TimeUnit.SECONDS
 import javax.inject.Inject
-import android.content.SharedPreferences
-import com.batch.android.Batch
 import com.intermarche.moninter.data.analytics.TagContext
 
 
@@ -63,6 +62,8 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         super.onResume()
         if (LocalFeatureFlipping.isFeatureActivated(AT_DEBUGGER)) Debugger.create(this, ATInternet.getInstance().defaultTracker)
         sendScreenTag()
+        tagManager.setBatchDoNotDisturbMode(false)
+        Batch.User.editor().setIdentifier(tagContext.clientID).save()
     }
 
     open fun sendScreenTag() {

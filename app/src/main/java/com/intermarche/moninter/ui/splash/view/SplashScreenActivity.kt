@@ -50,9 +50,7 @@ class SplashScreenActivity : BaseActivity(R.layout.splash_screen_layout), Mandat
         if (savedInstanceState == null) {
             disposables += checkApplicationStatus(appAvailableAction = ::openApplication)
         }
-        tagManager.sendAppLaunchTag()
-        tagManager.setBatchDoNotDisturbMode(true)
-        batchSharedPefs = getSharedPreferences("batch_migration", Context.MODE_PRIVATE)
+          batchSharedPefs = getSharedPreferences("batch_migration", Context.MODE_PRIVATE)
     }
 
     override fun onDestroy() {
@@ -112,6 +110,9 @@ class SplashScreenActivity : BaseActivity(R.layout.splash_screen_layout), Mandat
             Batch.User.editor().clearAttributes().clearTags().save()
             batchSharedPefs.edit().putBoolean(batchAlreadyResetPrefKey, true).apply()
         }
+        tagManager.sendAppLaunchTag()
+        tagManager.setBatchDoNotDisturbMode(true)
+
     }
 
 }

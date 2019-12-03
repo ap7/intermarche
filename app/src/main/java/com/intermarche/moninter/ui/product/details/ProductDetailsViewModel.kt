@@ -48,6 +48,8 @@ import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isProductDetailsV3Enabled
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
+import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.BaseProductsListListener
+import com.intermarche.moninter.ui.favourite.UsualProductViewModel
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerViewModel
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
@@ -355,7 +357,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val brandImageVisibility = ObservableBoolean(false)
     //Picto Section
     val layoutWeightSum = ObservableField<Float>()
-    val productHeterogeneousViewModels = ObservableArrayList<FavouriteProductsItemViewModel>()
+    val productHeterogeneousViewModels = ObservableArrayList<UsualProductViewModel>()
     val hasProductsHeterogeneous = ObservableBoolean(false)
 
 
@@ -408,19 +410,18 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
     private fun setDetails(productDetails: ProductDetails) {
         productDetails.productHeterogeneous.map {
-            FavouriteProductsItemViewModel(cellModel = productHeterogeneousToCellModel(it, locale = Locale.getDefault(), resources = resources),
+            UsualProductViewModel(cellModel = productHeterogeneousToCellModel(it, locale = Locale.getDefault(), resources = resources),
                                            resources = resources,
                                            isEditable = false,
                                            isProductHeterogeneous = true,
                                            expandedViews = mutableSetOf(),
-                                           listener = object : FavouriteProductsViewModel.BaseProductsListListener {
+                                           listener = object : BaseProductsListListener {
                                                override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout) {
                                                    listener?.onGoToProductHeterogeneous(product)
                                                }
                                            })
         }.map {
-            it.isAddToListVisible = false
-            productHeterogeneousViewModels.add(it)
+             productHeterogeneousViewModels.add(it)
         }
         hasProductsHeterogeneous.set(productHeterogeneousViewModels.isNotEmpty())
         hasSimilarOffer.set(productDetails.product.marketPlace?.offers?.any { !it.bestOffer }?.let {

@@ -63,7 +63,6 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         if (LocalFeatureFlipping.isFeatureActivated(AT_DEBUGGER)) Debugger.create(this, ATInternet.getInstance().defaultTracker)
         sendScreenTag()
         tagManager.setBatchDoNotDisturbMode(false)
-        Batch.User.editor().setIdentifier(tagContext.clientID).save()
     }
 
     open fun sendScreenTag() {

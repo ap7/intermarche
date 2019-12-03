@@ -79,18 +79,9 @@ class FavouriteShoppingListsActivity : ShoppingCartToolbarActivity(R.layout.favo
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         if (item.itemId == android.R.id.home) {
-            onBackPressed()
+            handleBack(FavouriteActivity.createIntent(this))
         }
         return true
-    }
-
-    override fun onBackPressed() {
-        if (isTaskRoot) {
-            goTo(FavouriteActivity.createIntent(this))
-            finish()
-        } else {
-            super.onBackPressed()
-        }
     }
 
     override fun onListItemClick(shoppingListItem: ShoppingListItem) {

@@ -85,7 +85,7 @@ class FavouriteProductsActivity : NavigableActivity(R.layout.favourite_products_
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         if (item.itemId == android.R.id.home && isFavouriteProductsListEnabled()) {
-            onBackPressed()
+            handleBack(FavouriteActivity.createIntent(this))
         }
         return true
     }
@@ -102,15 +102,6 @@ class FavouriteProductsActivity : NavigableActivity(R.layout.favourite_products_
         dialog = null
         viewModel.listener = null
         super.onPause()
-    }
-
-    override fun onBackPressed() {
-        if (isTaskRoot) {
-            goTo(FavouriteActivity.createIntent(this))
-            finish()
-        } else {
-            super.onBackPressed()
-        }
     }
 
     private fun manageToolbar() {

@@ -5,7 +5,7 @@ import com.intermarche.moninter.domain.product.search.Query
 import io.reactivex.Single
 
 interface FavouriteListsRepository {
-    fun getFavouriteShoppingList(): Single<List<ShoppingListItem>>
+    fun getFavouriteShoppingLists(): Single<List<ShoppingListItem>>
 
     fun getFavouriteShoppingListDetails(listId: String, query: Query): Single<List<Product>>
 }

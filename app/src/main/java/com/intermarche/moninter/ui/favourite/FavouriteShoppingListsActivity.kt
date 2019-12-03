@@ -38,10 +38,8 @@ class FavouriteShoppingListsActivity : ShoppingCartToolbarActivity(R.layout.favo
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         if (item.itemId == android.R.id.home) {
-            finish()
+            handleBack(FavouriteActivity.createIntent(this))
         }
         return true
     }
-
-
 }

@@ -100,7 +100,7 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         if (item.itemId == android.R.id.home) {
-            finish()
+            handleBack(FavouriteShoppingListsActivity.createIntent(this))
         }
         return true
     }

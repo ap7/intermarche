@@ -9,7 +9,6 @@ import androidx.appcompat.app.AlertDialog
 import androidx.recyclerview.widget.ItemTouchHelper
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.favourite.ShoppingListItem
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.favourite.FavouriteListsViewModel.FavouriteListsViewModelCallback
@@ -80,7 +79,7 @@ class FavouriteShoppingListsActivity : ShoppingCartToolbarActivity(R.layout.favo
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         if (item.itemId == android.R.id.home) {
-            finish()
+            handleBack(FavouriteActivity.createIntent(this))
         }
         return true
     }

@@ -7,6 +7,8 @@ import android.os.Bundle
 import androidx.fragment.app.DialogFragment
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_CHECKOUT_DRIVE_STEP
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_CHECKOUT_LIVRAISON_STEP
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_DRIVE_STEP
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_LIVRAISON_STEP
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.TUNNEL_STEP_1

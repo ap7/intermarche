@@ -7,6 +7,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
 import android.view.View.VISIBLE
+import android.widget.LinearLayout.SHOW_DIVIDER_NONE
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.Toolbar
 import com.intermarche.moninter.R
@@ -46,7 +47,6 @@ import kotlinx.android.synthetic.main.product_details_activity.*
 import kotlinx.android.synthetic.main.state_marketplace_dialog.view.*
 import timber.log.Timber
 import javax.inject.Inject
-import androidx.appcompat.widget.LinearLayoutCompat.SHOW_DIVIDER_NONE as SHOW_DIVIDER_NONE
 
 
 class ProductDetailsActivity : BaseActivity(
@@ -54,7 +54,7 @@ class ProductDetailsActivity : BaseActivity(
             R.layout.product_details_activity_v_3
         } else {
             R.layout.product_details_activity
-        }), Listener, QuantityPickerDialog.OnDialogInteractionListener {
+        }), Listener, QuantityPickerDialog.OnDialogInteractionListener, ChooseBetweenShoppingListsDialogFragmentCallback {
 
 
     companion object {
@@ -193,6 +193,7 @@ class ProductDetailsActivity : BaseActivity(
     override fun onAddToCart(offerId: String?) {
         addToShoppingCart(product) {
             viewModel.updateItemQuantity(product, it,offerId = offerId)
+            tagManager.sendAddToCartECom(product, this,it, 0)
         }
     }
 
@@ -216,9 +217,6 @@ class ProductDetailsActivity : BaseActivity(
         }
     }
 
-    override fun onAddToCart() {
-        tagManager.sendAddToCartECom(product, this, 1, 0)
-    }
 
     override fun onShowStatePopup() {
 

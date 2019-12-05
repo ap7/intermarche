@@ -48,13 +48,22 @@ class ProductFamiliesViewManager(private val view: View,
     val currentFragment: ProductFamilyFragment?
         get() = familiesAdapter.currentFragment
 
-    fun setFamilies(items: List<UiCategory>) {
+    fun setFamilies(items: List<UiCategory>, familyId: Int? = null) {
         if (items == familiesAdapter.families) return // Do not reload pager when nothing changed
 
         PagerAdapter(view.context, supportFragmentManager, items, shelf, universe).let {
             familiesAdapter = it
             viewPager.adapter = it
         }
+        if (familyId!=null){
+            val indexOfFamily = items.map {
+                it.category.id
+            }.indexOf(familyId)
+            if (indexOfFamily!=-1){
+                viewPager.setCurrentItem(indexOfFamily,true)
+            }
+        }
+
         tagContext.updatePageSubSubCategory(items[viewPager.currentItem].name)
         tagManager.sendFamilyVisited(items[viewPager.currentItem].name)
     }

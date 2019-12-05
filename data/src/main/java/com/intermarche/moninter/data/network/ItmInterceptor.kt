@@ -4,6 +4,7 @@ import okhttp3.Interceptor
 import okhttp3.Interceptor.Chain
 import okhttp3.Request
 import okhttp3.Response
+import timber.log.Timber
 
 
 class ItmInterceptor(private val tokenProvider: TokenProvider,
@@ -13,9 +14,20 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
         const val PLATFORM_HEADER = "X-Red-Device"
         const val VERSION_HEADER = "X-Red-Version"
         val CODES_NEEDING_REAUTH = arrayOf(401, 403)
+        const val MAX_TIME_BLOCKING = 3000
 
     }
 
+    init {
+        tokenProvider.onEndRefresh = {
+            Timber.e("onEnd refresh")
+            if (isRefreshing) {
+                isRefreshing = false
+            }
+        }
+    }
+
+    var isRefreshing = false
     override fun intercept(chain: Chain): Response {
         val baseRequest = chain.request()
         // Get a first token from token provider
@@ -26,12 +38,18 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
         val firstResponse = chain.proceed(ongoingRequest)
         if (firstResponse.code() !in CODES_NEEDING_REAUTH) {
             return firstResponse
-        } // Success or errors unrelated to Authentication issues
-        // Manage 401, try a new call with a new token (because token may have been invalidated for other reasons)
-        val newToken = tokenProvider.getAccessToken(forceNewToken = true)
+        }
+        if (!isRefreshing) {
+            tokenProvider.refreshToken()
+            isRefreshing = true
+        }
+        val startTime = System.currentTimeMillis()
+        var diffTime = System.currentTimeMillis() - startTime
+        while (isRefreshing && diffTime < MAX_TIME_BLOCKING) {
+            diffTime = System.currentTimeMillis() - startTime
+        }
 
-        if (newToken == firstToken) return firstResponse // Response may not change, proceed to a new call is useless
-
+        val newToken = tokenProvider.getAccessToken()
         val newRequest = addHeaders(baseRequest, newToken)
         return chain.proceed(newRequest)
     }
@@ -50,7 +68,9 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
 
     abstract class TokenProvider(val needReLoggingListener: (() -> Unit)?) {
         val numberRetryFail = 3
-        abstract fun getAccessToken(forceNewToken: Boolean = false): String?
+        var onEndRefresh: (() -> Unit)? = null
+        abstract fun refreshToken()
+        abstract fun getAccessToken(): String?
     }
 }
 

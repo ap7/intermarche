@@ -35,6 +35,7 @@ class SearchViewManager(rootView: View,
                         callbacks: ProductListViewManager.Callbacks,
                         initalQuery: String = "",
                         firstSubmit: Boolean = true,
+                        isUserConnected: Boolean,
                         tagContext: TagContext) {
 
     private val searchView by rootView.bindView<SearchView>(R.id.search_toolbar_searchview)
@@ -56,6 +57,7 @@ class SearchViewManager(rootView: View,
                                headerView,
                                progressBar,
                                callbacks,
+                               isUserConnected = isUserConnected,
                                tagContext = tagContext)
     }
 

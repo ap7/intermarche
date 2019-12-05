@@ -1,17 +1,15 @@
 package com.intermarche.moninter.ui.account.management
 
-import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
-import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.utils.Optional
-import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import net.openid.appauth.AppAuthConfiguration
@@ -22,7 +20,8 @@ class AccountViewModel(val userSession: UserSession,
                        private val storesManager: UserStoresManager,
                        itmConnectProvider: ItmConnectProvider,
                        private val syncAccountInteractor: SyncAccountInteractor,
-                       appAuthConfiguration: AppAuthConfiguration) : SignOutViewModel(itmConnectProvider, userSession, authConfig = appAuthConfiguration,syncAccountInteractor = syncAccountInteractor) {
+                       appAuthConfiguration: AppAuthConfiguration,
+                       favouriteListsRepository: FavouriteListsRepository) : SignOutViewModel(itmConnectProvider, userSession, authConfig = appAuthConfiguration, syncAccountInteractor = syncAccountInteractor, favouriteListsRepository = favouriteListsRepository) {
 
     val isConnected: Boolean
         get() = userSession.isSignedIn()

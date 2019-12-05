@@ -12,6 +12,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.galleries.GalleriesActivity
+import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
 import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel
 import com.intermarche.moninter.ui.search.view.SearchActivity
@@ -65,7 +66,6 @@ class ProductUniversesActivity : NavigableActivity(R.layout.product_universes_ac
                                                   },
                                                   onPromotionsClick = { uiShop ->
                                                       goTo(GalleriesActivity.createIntent(this, isFromUniverses = true))
-
                                                   },
                                                   onChangeStore = { goTo(StoreLocatorActivity.createIntent(this)) })
 
@@ -125,4 +125,13 @@ class ProductUniversesActivity : NavigableActivity(R.layout.product_universes_ac
         viewModel.reloadUniverses()
         swipeRefresh.isRefreshing = false
     }
+    override fun onBackPressed() {
+        if (isTaskRoot) {
+            goTo(HomeActivity.createIntent(this))
+            finish()
+        } else {
+            super.onBackPressed()
+        }
+    }
+
 }

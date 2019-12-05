@@ -439,7 +439,7 @@ data class UiOrderSummary(val orderNumber: String,
                           val accessModeLabel: String,
                           val accesModeImageRes: Int,
                           val storeLabel: String,
-                          val storeAddressLabel: String,
+                          val storeAddressLabel: String?,
                           val paymentOptionLabel: String,
                           val store: Store,
         //Tag Infos

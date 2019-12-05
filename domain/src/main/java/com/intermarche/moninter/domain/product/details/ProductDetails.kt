@@ -14,7 +14,8 @@ data class ProductDetails(val productInfo: ProductInfo?,
                           val origin: ProductOrigin?,
                           val product: Product,
                           val ecoparticipationDeee: Double?,
-                          val productBrandImage: String?) : Parcelable
+                          val productBrandImage: String?,
+                          val productHeterogeneous:List<Product> = emptyList()) : Parcelable
 
 @Parcelize
 data class ProductNutriscore(val id: String?,

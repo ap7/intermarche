@@ -19,6 +19,7 @@ import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
+import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
@@ -103,6 +104,7 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
                                                         filterEnabled = true,
                                                         sortOrderEnabled = true,
                                                         headerEnabled = true,
+                                                        isUserConnected = viewModel.userSession.isSignedIn(),
                                                         tagContext = tagContext)
     }
 
@@ -172,6 +174,10 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
 
     override fun onQuickViewOpened(product: Product) {
         // TODO tag
+    }
+
+    override fun onAddToShoppingListClick(product: Product) {
+        ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = fragmentManager)
     }
 
     override fun onSortClick() {

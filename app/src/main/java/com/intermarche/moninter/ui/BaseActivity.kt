@@ -173,9 +173,9 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         setCancelable(false)
     }.also { dialog = it }
 
-    fun handleBack() {
+    fun handleBack(intent: Intent = HomeActivity.createIntent(this)) {
         if (isTaskRoot) {
-            goTo(HomeActivity.createIntent(this))
+            goTo(intent)
             finish()
         } else {
             finish()

@@ -23,14 +23,12 @@ import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
-import com.intermarche.moninter.utils.same
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.mockito.ArgumentMatchers
 import org.mockito.Mock
 import org.mockito.Mockito.never
 import org.mockito.Mockito.verify
@@ -138,13 +136,13 @@ class ProductDetailsViewModelTest {
     fun should_set_product_to_1_unit_when_add_to_cart() {
         // Given
         val viewModel = viewModel()
+        viewModel.listener = mock()
 
         // When
         viewModel.addToCart()
 
         // Then
-        verify(shoppingCart).addProductIntoCart(same(product), eq(1), eq(true), ArgumentMatchers.isNull(), ArgumentMatchers.isNull())
-
+        verify(viewModel.listener)?.onAddToCart(any())
     }
 
     @Test

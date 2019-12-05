@@ -15,7 +15,7 @@ import javax.inject.Inject
 
 
 class CheckoutSignUpTypeActivity : SignUpFlowActivity(R.layout.signup_type_activity), OnTabSelectedListener {
-    override var id: Int? = null
+    override var id: Int? = R.id.signup_identity_viewpager
     override var screenNamesList: List<String>? = null
 
     companion object {

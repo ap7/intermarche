@@ -13,6 +13,7 @@ import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.favourite.FavouriteProductsActivity
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
+import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.toast
@@ -48,6 +49,10 @@ class TwoShoppingCartActivity : BaseActivity(R.layout.shopping_carts_types_activ
         super.onResume()
         viewModel.observeShoppingCart(true)
 
+    }
+
+    override fun onStoreSelectorClick() {
+        goTo(StoreLocatorActivity.createIntent(this))
     }
 
 

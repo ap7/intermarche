@@ -264,6 +264,4 @@ abstract class BaseShoppingCartViewModel(override val shoppingCart: ShoppingCart
 }
 
 
-enum class ShoppingCartType {
-    TWO_PANIER, INTERMARCHE, PARTENAIRES, EMPTY
-}
+

@@ -64,7 +64,7 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
     var shouldLogoutListener: ShouldLogoutListener? = null
     var emptyStateCartViewModel: ObservableField<EmptyStateCartViewModel> = ObservableField()
     var shouldSendScreenTag: BehaviorSubject<Boolean> = BehaviorSubject.create<Boolean>().apply { this.onNext(false) }
-
+    var notECommerceViewModel :ObservableField<NotECommerceViewModel> = ObservableField()
     fun observeShoppingCart(isFirstStart: Boolean = false) {
         if (isFirstStart) {
             firstStart.set(true)
@@ -112,6 +112,9 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                                when (stateCart) {
                                    NOT_ECOMERCE -> {
                                        emptyStateCartViewModel.set(null)
+                                       notECommerceViewModel.set(NotECommerceViewModel {
+                                           listener?.onStoreSelectorClick()
+                                       })
                                        firstStart.set(false)
                                        isNotECommerce.set(true)
                                        isEmptyCarts.set(false)
@@ -250,8 +253,14 @@ interface TwoShoppingCartListener {
     fun showInterMarcheShoppingCart(finish: Boolean = false)
     fun onMarketPlaceCartClick(finish: Boolean = false)
     fun onEmptyCartStateClick(isUserConnected: Boolean)
+    fun onStoreSelectorClick()
 }
 
+class NotECommerceViewModel(val callback: () -> Unit){
+    fun onStoreSelectorClick(){
+        callback.invoke()
+    }
+}
 class EmptyStateCartViewModel(private val isUserConnected: Boolean, val callback: () -> Unit) {
 
     fun getEmptyStateDescription(context: Context): String {

@@ -181,7 +181,7 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
     }
 
     fun clearShoppingCart(carType: CartType) {
-        onClearListener?.onClearCart(shoppingCart.getItems(carType).map { it.product })
+        onClearListener?.onClearCart(shoppingCart.getItems(carType).toList())
         if (carType == ITM) {
             shoppingCart.clearItm()
         } else {
@@ -219,7 +219,7 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
 }
 
 interface ClearCartListener {
-    fun onClearCart(items: List<Product>)
+    fun onClearCart(items: List<Item>)
 }
 
 interface ShouldLogoutListener {

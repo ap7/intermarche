@@ -82,6 +82,9 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity, f
         supportActionBar?.setDisplayShowTitleEnabled(true)
         order_recap_price_list.go()
         tagManager.openOrderSummary()
+        viewModel.orderTag?.let {
+            tagManager.sendOrderRecapECom(this, it)
+        }
         disposable += viewModel.orderSummary({ url -> openCustomTab(url) })
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())

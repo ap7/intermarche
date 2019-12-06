@@ -20,7 +20,7 @@ class FireBaseTagManager(private val fireBaseAnalytics: FirebaseAnalytics) {
             screenTAG.value.params.forEach {
                 val value = it.value
                 when (value) {
-                    is String -> bundle.putString(it.key, value.toSlugify())
+                    is String -> bundle.putString(it.key, value)
                     is Double -> bundle.putDouble(it.key, value)
                     is Int -> bundle.putInt(it.key, value)
                     is Float -> bundle.putFloat(it.key, value)

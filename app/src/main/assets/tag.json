@@ -9067,7 +9067,7 @@
               },
               {
                 "key": "PAGE_NAME",
-                "value": "%page_name%"
+                "value": "commandes_confirmation"
               },
               {
                 "key": "SHIPPING",

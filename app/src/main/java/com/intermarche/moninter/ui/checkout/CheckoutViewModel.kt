@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.checkout
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
+import com.intermarche.moninter.analytics.OrderTag
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.fullAddress
@@ -41,6 +42,8 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.delivery.Fee
+import com.intermarche.moninter.domain.store.delivery.Fee.Type.DELIVERY
+import com.intermarche.moninter.domain.store.delivery.Fee.Type.PREPARATION
 import com.intermarche.moninter.domain.store.delivery.getFees
 import com.intermarche.moninter.domain.store.delivery.toSortedList
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -115,6 +118,9 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
 
     var orderPaymentRedirection: OrderPaymentRedirection? = null
 
+
+    var orderTag: OrderTag? = null
+
     var pickedShippingAddress: UserAddress? = null
 
     var shippingInstructions: String? = null
@@ -165,11 +171,23 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
         return storesManager.getStoreOrError()
                 .flatMap {
                     placeOrderService.placeOrder(form.toOrderPlacement(it.id, idJackPotAccepted))
-                }.doOnSuccess {
+                }.map {
                     orderRecap = it
+                    orderTag = OrderTag(orderId = it.orderId,
+                                        orderShipping = getShippingFees(),
+                                        shoppingCartItems = it.cartItemsSnap,
+                                        orderTotal = paymentDetailsViewModel?.totalPriceWithoutLoyalty,
+                                        orderCoupon =paymentDetailsViewModel?.couponDiscount
+                    )
                     onlinePreferences.removeConsentAnimation()
                 }
                 .toCompletable()
+    }
+
+    private fun getShippingFees(): Double {
+        return fees.filter {
+            it.type == DELIVERY || it.type == PREPARATION
+        }.sumByDouble { it.amount.value }
     }
 
     fun observePlacingOrderWithPayment(): Completable {
@@ -180,6 +198,12 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                 }
                 .doOnSuccess {
                     orderPaymentRedirection = it
+                    orderTag = OrderTag(
+                                        orderShipping = getShippingFees(),
+                                        shoppingCartItems = it.cartItemsSnap,
+                                        orderTotal = paymentDetailsViewModel?.totalPriceWithoutLoyalty,
+                                        orderCoupon =paymentDetailsViewModel?.couponDiscount
+                    )
                 }
                 .toCompletable()
     }

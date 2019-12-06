@@ -158,12 +158,11 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
     }
 
     override fun onShoppingCartClick(model: ProductCellLayout.Model) {
-        dialog = activity!!.addToShoppingCart(model.product) { quantity ->
+        dialog = activity!!.addToShoppingCart(model.product, tagManager = tagManager, action = { quantity ->
             viewModel.updateItemQuantity(model.product, quantity)
-        }
+        })
         tagManager.sendAddToCartFromShop(model.product)
         tagManager.sendAdjustAddToCartEvent()
-        tagManager.sendAddToCartECom(model.product, requireContext(), 1, 0)
     }
 
     override fun onShoppingCartQuantityClick(model: ProductCellLayout.Model) {

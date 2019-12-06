@@ -12,12 +12,14 @@ import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP
 import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.datalayer.DataLayer
 import com.intermarche.moninter.domain.datalayer.DataLayerRepository
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
+import com.intermarche.moninter.domain.product.getQuantity
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
@@ -28,6 +30,7 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.utils.toJavaArrayList
 import io.reactivex.Single
 import org.threeten.bp.format.DateTimeFormatter
 import timber.log.Timber
@@ -371,6 +374,20 @@ fun Product.toBundle(quantity: Int, index: Int? = null): Bundle {
     }
     return bundle
 }
+
+fun OrderTag.toBundle(): Bundle {
+    val bundle = Bundle()
+    bundle.putString(FirebaseAnalytics.Param.TRANSACTION_ID, orderId ?: TagManager.UNDEFINED)
+    bundle.putDouble(FirebaseAnalytics.Param.VALUE, orderTotal ?: 0.0)
+    bundle.putDouble(FirebaseAnalytics.Param.SHIPPING, orderShipping)
+    if (orderCoupon != null) {
+        bundle.putString(FirebaseAnalytics.Param.COUPON, orderCoupon)
+    }
+    bundle.putParcelableArrayList("items", shoppingCartItems.map { it.product.toBundle(it.product.getQuantity(it.quantityIncrementCount)) }.toJavaArrayList())
+    return bundle
+}
+
+data class OrderTag(val orderId: String? = null, val orderTotal: Double?, val orderShipping: Double = 0.0, val orderCoupon: String?, val shoppingCartItems: List<ShoppingCart.Item> = emptyList())
 
 fun HomeShop.toBundle(from: GALLERIES_FROM_CALLED): Bundle {
     val bundle = Bundle()

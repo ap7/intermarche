@@ -114,10 +114,10 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
     }
 
     override fun onShoppingCartClick(model: ProductCellLayout.Model) {
-        dialog = addToShoppingCart(model.product) { quantity ->
+        dialog = addToShoppingCart(model.product, tagManager = tagManager, action = { quantity ->
             viewModel.updateItemQuantity(model.product, quantity)
 
-        }
+        })
     }
 
     override fun onShoppingCartQuantityClick(model: ProductCellLayout.Model) {

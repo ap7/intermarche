@@ -147,9 +147,9 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
     /* ***************** */
 
     override fun onShoppingCartClick(model: ProductCellLayout.Model) {
-        dialog = requireActivity().addToShoppingCart(model.product) { quantity ->
+        dialog = requireActivity().addToShoppingCart(model.product, tagManager = tagManager, action = { quantity ->
             viewModel.updateItemQuantity(model.product, quantity, offerId = model.product.marketPlace?.offerId)
-        }
+        })
         tagManager.sendAddToCartFromUniverses(product = model.product,
                                               familyName = family.name,
                                               shelfName = shelf.name,

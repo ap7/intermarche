@@ -153,7 +153,8 @@ class ProductDetailsActivity : BaseActivity(
     override fun onResume() {
         super.onResume()
         viewModel.listener = this
-        tagManager.sendProductDetailECom(this, product, viewModel.currentQuantity.get().toString().toIntOrNull()?:0)
+        tagManager.sendProductDetailECom(this, product, viewModel.currentQuantity.get().toString().toIntOrNull()
+                ?: 0)
     }
 
     override fun onPause() {
@@ -191,10 +192,9 @@ class ProductDetailsActivity : BaseActivity(
      * ViewModel listeners
      * ****************************************/
     override fun onAddToCart(offerId: String?) {
-        addToShoppingCart(product) {
-            viewModel.updateItemQuantity(product, it,offerId = offerId)
-            tagManager.sendAddToCartECom(product, this,it, 0)
-        }
+        addToShoppingCart(product, tagManager = tagManager, action = {
+            viewModel.updateItemQuantity(product, it, offerId = offerId)
+        })
     }
 
     override fun onGotoShoppingCart() {
@@ -259,8 +259,10 @@ class ProductDetailsActivity : BaseActivity(
     override fun onAddToListSuccess(shoppingListItem: ListItemViewModel) {
         displayConfirmationSnackBar(this@ProductDetailsActivity, shoppingListItem)
     }
+
     override fun onGoToProductHeterogeneous(product: Product) {
-        goTo(createIntent(this, product =product, from = null))    }
+        goTo(createIntent(this, product = product, from = null))
+    }
 
 }
 

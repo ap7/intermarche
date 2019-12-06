@@ -471,12 +471,11 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
     override fun onShoppingCartClick(model: ProductCellLayout.Model) {
         updateMarketPlacePriceLocal(model.product)
-        dialog = addToShoppingCart(model.product) { quantity ->
+        dialog = addToShoppingCart(model.product, tagManager = tagManager, action = { quantity ->
             viewModel.updateItemQuantity(model.product, quantity, offerId = model.product.marketPlace?.offerId)
-        }
+        })
         tagManager.sendAddToCartFromSearch(model.product)
         tagManager.sendAdjustAddToCartEvent()
-        tagManager.sendAddToCartECom(model.product, this, 1, 0)
 
     }
 

@@ -321,41 +321,25 @@
                             layout="@layout/home_galleries"
                             bind:model="@{homeGalleriesViewModel}"/>
 
-                        <LinearLayout
+                        <androidx.recyclerview.widget.RecyclerView
                             android:id="@+id/shop_animations"
-                            android:layout_width="match_parent"
+                            autobind="@{shopAnimationsViewModel.animations}"
+                            layoutManager="@{shopAnimationsViewModel.getAvailableLayoutManager(context)}"
+                            visible="@{shopAnimationsViewModel != null}"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginBottom="@dimen/value_16dp"
                             android:layout_marginTop="@dimen/value_16dp"
-                            android:orientation="vertical"
+                            android:contentDescription="@string/home_animations_content_desc"
                             android:paddingEnd="@dimen/value_4dp"
-                            android:paddingStart="@dimen/value_4dp"
-                            android:visibility="gone"
-                            tools:visibility="visible">
-
-                            <TextView
-                                style="@style/AppTheme.TextAppearance.Title.H3"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginBottom="@dimen/value_8dp"
-                                android:layout_marginStart="@dimen/value_4dp"
-                                android:text="@string/shop_animation_title"/>
-
-                            <androidx.recyclerview.widget.RecyclerView
-                                autobind="@{shopAnimationsViewModel.animations}"
-                                layoutManager="@{shopAnimationsViewModel.getAvailableLayoutManager(context)}"
-                                visible="@{shopAnimationsViewModel != null}"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:contentDescription="@string/home_animations_content_desc"/>
-                        </LinearLayout>
+                            android:paddingStart="@dimen/value_4dp"/>
 
                         <include layout="@layout/alcohol_law_layout"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginEnd="@dimen/value_8dp"
-                            android:layout_marginStart="@dimen/value_8dp"
-                            android:layout_marginBottom="@dimen/value_8dp"/>
+                                 android:layout_width="match_parent"
+                                 android:layout_height="wrap_content"
+                                 android:layout_marginBottom="@dimen/value_8dp"
+                                 android:layout_marginEnd="@dimen/value_8dp"
+                                 android:layout_marginStart="@dimen/value_8dp"/>
 
                     </LinearLayout>
                 </androidx.core.widget.NestedScrollView>

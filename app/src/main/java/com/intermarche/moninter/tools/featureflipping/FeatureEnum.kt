@@ -6,6 +6,7 @@ import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsVal
 import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.DATA_DOME_USER_AGENT_DEFAULT_VALUE
 import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.FAVOURITE_PRODUCTS_LIST_DEFAULT_VALUE
 import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.FAVOURITE_PRODUCTS_LIST_SECOND_PART_DEFAULT_VALUE
+import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.GOOGLE_ANALYTICS_DEFAULT_VALUE
 
 /**
  * Enum which contains list of flippable features with their id in feature_flipping_menu
@@ -27,7 +28,8 @@ enum class FeatureEnum(val featureId: Int, val isActivatedByDefault: Boolean = f
     FAVOURITE_PRODUCTS_LIST(R.id.feature_favourite_products_list, isActivatedByDefault = FAVOURITE_PRODUCTS_LIST_DEFAULT_VALUE),
     FAVOURITE_PRODUCTS_LIST_SECOND_PART(R.id.feature_favourite_products_list_second_part, isActivatedByDefault = FAVOURITE_PRODUCTS_LIST_SECOND_PART_DEFAULT_VALUE),
     DATA_DOME(R.id.feature_data_dome, isActivatedByDefault = DATA_DOME_DEFAULT_VALUE),
-    DATA_DOME_USER_AGENT(R.id.feature_data_dome_user_agent, isActivatedByDefault = DATA_DOME_USER_AGENT_DEFAULT_VALUE);
+    DATA_DOME_USER_AGENT(R.id.feature_data_dome_user_agent, isActivatedByDefault = DATA_DOME_USER_AGENT_DEFAULT_VALUE),
+    GOOGLE_ANALYTICS(R.id.feature_ga,isActivatedByDefault = GOOGLE_ANALYTICS_DEFAULT_VALUE);
 
 
     companion object {

@@ -82,7 +82,8 @@ class CheckoutConflictActivity : BaseActivity(R.layout.checkout_conflict_activit
                 vmFactory.supply(filledSynchronizedItems = filledSynchronizedItems,
                                  footerCartView = FooterCartView(findViewById(id.shopping_cart_footer),
                                                                  actionNameResource = R.string.checkout_conflict_validation,
-                                                                 actionCart = ::onNextButtonClick))
+                                                                 actionCart = ::onNextButtonClick),
+                                 tagContext = tagContext)
             }
             bindings.model = viewModel
             viewModel.shouldFinishActivityListener = this
@@ -145,6 +146,8 @@ class CheckoutConflictActivity : BaseActivity(R.layout.checkout_conflict_activit
     }
 
     private fun onNextButtonClick() {
+        tagManager.tagEvent(this, appellant = getString(R.string.interaction_cart_continue_without_replace), eventLabel = viewModel.unavailableProductsList.value?.filterIsInstance<UiConflictCartItem>()?.map { it.cartItem.product.idProduit }?.joinToString { "::" }
+                ?: "")
         onDeleteUnavailableItems()
     }
 

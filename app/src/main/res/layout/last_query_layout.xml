@@ -14,7 +14,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
-        <TextView
+        <com.intermarche.moninter.ui.widget.GATagTextView
             android:id="@+id/last_query"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -22,6 +22,8 @@
             android:drawablePadding="@dimen/value_8dp"
             android:drawableStart="@drawable/ic_last_query"
             android:padding="@dimen/value_16dp"
+            app:eventLabel="@{model.lastSearchQuery.query}"
+            app:eventName="@string/interaction_search_product_history"
             android:text="@{model.lastSearchQuery.query}"
             android:onClick="@{()->model.onQueryClicked()}"
             app:layout_constraintEnd_toStartOf="@id/remove_query"

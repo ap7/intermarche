@@ -58,7 +58,7 @@ class ProductSearchAutocompleteViewModel(private val productSearchRepository: Pr
             field = value
             currentTermsBehavior.onNext(value)
         }
-    val onClickLastQueryBehaviorSubject = BehaviorRelay.create<String>()
+    val onClickLastQueryBehaviorSubject: BehaviorRelay<String> = BehaviorRelay.create<String>()
     fun getDecorations(context: Context): Collection<ItemDecoration> = listOf(
             DividerItemDecoration(context, VERTICAL).apply {
                 setDrawable(context.getDrawable(R.drawable.recyclerview_horizontal_divider))

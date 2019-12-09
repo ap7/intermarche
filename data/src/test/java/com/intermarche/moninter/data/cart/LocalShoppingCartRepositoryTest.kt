@@ -63,7 +63,7 @@ class LocalShoppingCartRepositoryTest {
     fun init() {
         given(converter.toJson(any())).willReturn("____product____")
         given(dao.getAllEvents()).willReturn(Single.just(emptyList()))
-        given(dao.replaceSnapshot(any(), any(), any(), any(), any(), any(), any())).willReturn(Completable.complete())
+        given(dao.replaceSnapshot(any(), any(), any(), any(), any(), any(), any(), any())).willReturn(Completable.complete())
         given(dao.insert(any())).willReturn(Completable.complete())
         ItmSchedulers.initForTests()
     }
@@ -231,7 +231,7 @@ class LocalShoppingCartRepositoryTest {
         val synchronizedItems = FilledSynchronizedItems(lastSynchronizedDateTime, items.toJavaArrayList(), null, null, true, 127.5, emptyList(), emptyList(), mock())
 
         // When
-        repository.setSnapshotAfterSync(validatedItems, synchronizedItems, isUserConnected)
+        repository.setSnapshotAfterSync(validatedItems, synchronizedItems, isUserConnected, cartId = "CART_ID")
 
         // FIXME also verify that contents of repository are up to date, and change is notified
 
@@ -243,7 +243,9 @@ class LocalShoppingCartRepositoryTest {
                 eq(true),
                 eq(127.5),
                 ArgumentMatchers.isNull(),
-                eq(isUserConnected)
+                eq(isUserConnected),
+                eq("CART_ID")
+
         )
 
     }
@@ -552,14 +554,12 @@ class LocalShoppingCartRepositoryTest {
     fun should_set_a_new_UUID_into_dao_when_it_is_not_present() {
         // Given
         given(dao.cartId).willReturn(null)
-        given(uuid.randomUUID()).willReturn("RANDOM_UUID")
-
         // When
         val cartId = repository.cartId
 
         // Then
-        assertThat(cartId).isEqualTo("RANDOM_UUID")
-        verify(dao).cartId = eq("RANDOM_UUID")
+        assertThat(cartId).startsWith("Anonymous")
+        verify(dao).cartId?.isNotEmpty()
     }
 
     @Test

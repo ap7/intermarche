@@ -3,6 +3,8 @@ package com.intermarche.moninter.ui.account.management
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.log.ExceptionReporter
@@ -34,8 +36,6 @@ class ItmConnectActivity : BaseActivity() {
 
     @Inject lateinit var itmConnectProvider: ItmConnectProvider
     @Inject lateinit var crashlyticsExceptionReporter: ExceptionReporter
-
-
     private val disposable = CompositeDisposable()
 
     //===============================================

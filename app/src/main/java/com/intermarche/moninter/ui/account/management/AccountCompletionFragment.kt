@@ -11,6 +11,7 @@ import javax.inject.Inject
 
 class AccountCompletionFragment : FullFormFragment(isDisplayingTermsOfService = false, actionLabel = R.string.account_completion_cta) {
 
+
     companion object {
         fun newInstance() = AccountCompletionFragment()
     }
@@ -28,6 +29,8 @@ class AccountCompletionFragment : FullFormFragment(isDisplayingTermsOfService = 
         activity.finish()
     }
 
+    override val errorCallback: () -> Unit = {
+    }
     val activity: Activity
         get() = requireActivity()
 

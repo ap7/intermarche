@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.search
 
 import androidx.databinding.ObservableBoolean
+import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.product.addPage
@@ -40,7 +41,8 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
                       private val locale: Locale,
                       private val resources: AndroidResources,
                       private val exceptionReporter: ExceptionReporter,
-                      userSession: UserSession) : QuantityPickerViewModel(shoppingCart, userSession) {
+                      userSession: UserSession,
+                      tagContext: TagContext) : QuantityPickerViewModel(shoppingCart, userSession, tagContext) {
 
     /**
      * Observe the product list for the given category. Resilient to subscribe/unsubscribe, will
@@ -66,7 +68,10 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
                                 productSearchRepository.searchProduct(it.id, query, withSearchCache.get())
                             }.toObservable()
                                     .subscribeOn(ItmSchedulers.io())
-                                    .map { lastResults.addPage(it, exceptionReporter) }
+                                    .map {
+                                        tagContext.updateSearchResult(totalPageNumber = it.totalPageCount, totalResult = it.totalCount)
+                                        lastResults.addPage(it, exceptionReporter)
+                                    }
                                     .doOnNext { productList -> lastResults = productList }
                                     .switchMap { productList ->
                                         productList.products
@@ -116,7 +121,7 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
     }
 
     fun getShoppingCartItem(ean13: String): ShoppingCart.Item? = shoppingCart[ean13]
-    fun getMKPCartItem (idPdrouct:String,offerId:String):ShoppingCart.Item?=shoppingCart[idPdrouct,offerId]
+    fun getMKPCartItem(idPdrouct: String, offerId: String): ShoppingCart.Item? = shoppingCart[idPdrouct, offerId]
     fun observeShoppingCart() = observeShoppingCartForToolbar(storesManager, shoppingCart)
 
     fun nextPage(): Unit = queryParams.onNext(queryParams.value.copy(page = lastResults.lastPageIndex + 1))

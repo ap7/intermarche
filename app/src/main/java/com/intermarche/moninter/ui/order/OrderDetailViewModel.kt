@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.order
 
+import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -21,8 +22,10 @@ class OrderDetailViewModel(private val userProfile: UserProfile,
                            private val orderPlacedRepository: OrdersPlacedRepository,
                            private val userStoresManager: UserStoresManager,
                            override val shoppingCart: ShoppingCart,
-                           userSession: UserSession) : QuantityPickerViewModel(shoppingCart,
-                                                                               userSession = userSession) {
+                           userSession: UserSession,
+                           tagContext: TagContext) : QuantityPickerViewModel(shoppingCart,
+                                                                             userSession = userSession,
+                                                                             tagContext = tagContext) {
 
     private var fullScreenWasShown = false
 
@@ -52,7 +55,7 @@ class OrderDetailViewModel(private val userProfile: UserProfile,
     fun getAvailableProductsTotalPrice(order: OrderPlaced): Observable<Double> {
         val totalAvailableProductsPrice = order.items.filter {
             it.product?.let { product ->
-                product.isAvailable && (product.isAvailableInStore?:false)
+                product.isAvailable && (product.isAvailableInStore ?: false)
             } ?: false
         }.map {
             it.product!!.computePrice(it.quantityIncrementCount)

@@ -1,4 +1,4 @@
-package com.intermarche.moninter.data.analytics
+package com.intermarche.moninter.analytics
 
 import java.util.concurrent.LinkedBlockingQueue
 import kotlin.concurrent.thread

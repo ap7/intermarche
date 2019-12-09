@@ -8,10 +8,11 @@ import com.google.android.gms.location.LocationServices
 import com.google.android.gms.vision.barcode.Barcode
 import com.google.gson.Gson
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.AndroidNetworkInfoSource
 import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
 import com.intermarche.moninter.data.IntermarcheUserProfile
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.data.local.AndroidSharedPreferencesStorage
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
@@ -277,8 +278,9 @@ class AppModule(private val application: Application) {
                                locale: Locale,
                                resources: AndroidResources,
                                exceptionReporter: ExceptionReporter,
-                               userSession: UserSession): SearchViewModel {
-        return SearchViewModel(networkInfoStream, productSearchRepository, shoppingCart, storesManager, locale, resources, exceptionReporter, userSession = userSession)
+                               userSession: UserSession,
+                               tagContext: TagContext): SearchViewModel {
+        return SearchViewModel(networkInfoStream, productSearchRepository, shoppingCart, storesManager, locale, resources, exceptionReporter, userSession = userSession, tagContext = tagContext)
     }
 
     @Provides
@@ -291,7 +293,8 @@ class AppModule(private val application: Application) {
                                      storesManager: UserStoresManager,
                                      productCategoryRepository: ProductCategoryRepository,
                                      androidResources: AndroidResources,
-                                     onlinePreferences: OnlinePreferences): ShoppingCartViewModel {
+                                     onlinePreferences: OnlinePreferences,
+                                     tagContext: TagContext): ShoppingCartViewModel {
         return ShoppingCartViewModel(shoppingCart = shoppingCart,
                                      userProfile = userProfile,
                                      userSession = userSession,
@@ -300,18 +303,22 @@ class AppModule(private val application: Application) {
                                      deliveryMethodsRepository = deliveryMethodsRepository,
                                      productCategoryRepository = productCategoryRepository,
                                      androidResources = androidResources,
-                                     onlinePreferences = onlinePreferences)
+                                     onlinePreferences = onlinePreferences,
+                                     tagContext = tagContext)
     }
 
     @Provides
     fun provideOrderDetailViewModel(userProfile: UserProfile,
                                     ordersPlacedRepository: OrdersPlacedRepository,
                                     userStoresManager: UserStoresManager,
-                                    shoppingCart: ShoppingCart, userSession: UserSession): OrderDetailViewModel {
+                                    shoppingCart: ShoppingCart, userSession: UserSession,
+                                    tagContext: TagContext): OrderDetailViewModel {
         return OrderDetailViewModel(userProfile = userProfile,
                                     orderPlacedRepository = ordersPlacedRepository,
                                     userStoresManager = userStoresManager,
-                                    shoppingCart = shoppingCart, userSession = userSession)
+                                    shoppingCart = shoppingCart,
+                                    userSession = userSession,
+                                    tagContext = tagContext)
     }
 
     @Provides
@@ -366,8 +373,8 @@ class AppModule(private val application: Application) {
     fun provideProductFamiliesViewModel(productCategoryRepository: ProductCategoryRepository,
                                         shoppingCart: ShoppingCart,
                                         storesManager: UserStoresManager,
-                                        userSession: UserSession): ProductFamiliesViewModel {
-        return ProductFamiliesViewModel(productCategoryRepository, shoppingCart, storesManager, userSession = userSession)
+                                        userSession: UserSession, tagContext: TagContext): ProductFamiliesViewModel {
+        return ProductFamiliesViewModel(productCategoryRepository, shoppingCart, storesManager, userSession = userSession, tagContext = tagContext)
     }
 
     @Provides
@@ -377,8 +384,9 @@ class AppModule(private val application: Application) {
                                           storesManager: UserStoresManager,
                                           resources: AndroidResources,
                                           exceptionReporter: ExceptionReporter,
-                                          userSession: UserSession): ProductListViewModel {
-        return ProductListViewModel(productSearchRepository, shoppingCart, locale, storesManager, resources, exceptionReporter = exceptionReporter, userSession = userSession)
+                                          userSession: UserSession,
+                                          tagContext: TagContext): ProductListViewModel {
+        return ProductListViewModel(productSearchRepository, shoppingCart, locale, storesManager, resources, exceptionReporter = exceptionReporter, userSession = userSession, tagContext = tagContext)
     }
 
     @Singleton
@@ -465,8 +473,9 @@ class AppModule(private val application: Application) {
                                             syncAccountInteractor: SyncAccountInteractor,
                                             saveDriveStore: SaveUserDriveStoreInteractor,
                                             saveLoyaltyStore: SaveUserLoyaltyStoreInteractor,
-                                            storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor): StoreDetailViewModelFactory {
-        return StoreDetailViewModelFactory(locationSource, storesManager, userProfile, syncAccountInteractor, saveDriveStore, saveLoyaltyStore, storeNextTimeSlotInteractor)
+                                            storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
+                                            tagContext: TagContext): StoreDetailViewModelFactory {
+        return StoreDetailViewModelFactory(locationSource, storesManager, userProfile, syncAccountInteractor, saveDriveStore, saveLoyaltyStore, storeNextTimeSlotInteractor, tagContext)
     }
 
     @Provides
@@ -508,7 +517,8 @@ class AppModule(private val application: Application) {
                                                  productCategoryRepository: ProductCategoryRepository,
                                                  usualProductsRepository: ProductSearchRepository,
                                                  productLocalPreferences: ProductLocalPreferences,
-                                                 favouriteListsRepository: FavouriteListsRepository): FavouriteProductsViewModelFactory {
+                                                 favouriteListsRepository: FavouriteListsRepository,
+                                                 tagContext: TagContext): FavouriteProductsViewModelFactory {
         return FavouriteProductsViewModelFactory(resources = resources,
                                                  context = context,
                                                  userProfile = userProfile,
@@ -518,7 +528,8 @@ class AppModule(private val application: Application) {
                                                  productCategoryRepository = productCategoryRepository,
                                                  usualProductsRepository = usualProductsRepository,
                                                  productLocalPreferences = productLocalPreferences,
-                                                 favouriteListsRepository = favouriteListsRepository
+                                                 favouriteListsRepository = favouriteListsRepository,
+                                                 tagContext = tagContext
         )
     }
 
@@ -561,8 +572,10 @@ class AppModule(private val application: Application) {
     @Provides
     fun provideShopViewModel(getShopUseCase: GetShopUseCase,
                              shoppingCart: ShoppingCart,
-                             storesManager: UserStoresManager, userSession: UserSession): ShopViewModel {
-        return ShopViewModel(getShopUseCase, shoppingCart, userSession, storesManager)
+                             storesManager: UserStoresManager,
+                             userSession: UserSession,
+                             tagContext: TagContext): ShopViewModel {
+        return ShopViewModel(getShopUseCase, shoppingCart, userSession, storesManager, tagContext)
     }
 
     @Provides
@@ -571,8 +584,9 @@ class AppModule(private val application: Application) {
                                         locale: Locale,
                                         resources: AndroidResources,
                                         exceptionReporter: ExceptionReporter,
-                                        userSession: UserSession): com.intermarche.moninter.ui.store.shop.ProductListViewModel {
-        return com.intermarche.moninter.ui.store.shop.ProductListViewModel(productsByCategoryUseCase, shoppingCart, locale, resources, exceptionReporter, userSession = userSession)
+                                        userSession: UserSession,
+                                        tagContext: TagContext): com.intermarche.moninter.ui.store.shop.ProductListViewModel {
+        return com.intermarche.moninter.ui.store.shop.ProductListViewModel(productsByCategoryUseCase, shoppingCart, locale, resources, exceptionReporter, userSession = userSession, tagContext = tagContext)
     }
 
     @Provides
@@ -743,13 +757,15 @@ class AppModule(private val application: Application) {
                                         userStoresManager: UserStoresManager,
                                         locale: Locale,
                                         deliveryMethodsRepository: DeliveryMethodsRepository,
-                                        androidResources: AndroidResources): TwoShoppingCartViewModel {
+                                        androidResources: AndroidResources,
+                                        tagContext: TagContext): TwoShoppingCartViewModel {
         return TwoShoppingCartViewModel(shoppingCart,
                                         userSession,
                                         userStoresManager,
                                         locale,
                                         deliveryMethodsRepository,
-                                        androidResources)
+                                        androidResources,
+                                        tagContext)
     }
 
     @Provides

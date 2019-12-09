@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.store.shop
 
+import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.product.addPage
@@ -33,7 +34,8 @@ class ProductListViewModel(private val productsByCategoryUseCase: GetProductsByC
                            private val locale: Locale,
                            private val resources: AndroidResources,
                            private val exceptionReporter: ExceptionReporter,
-                           userSession: UserSession) : QuantityPickerViewModel(shoppingCart, userSession) {
+                           tagContext: TagContext,
+                           userSession: UserSession) : QuantityPickerViewModel(shoppingCart, userSession, tagContext) {
 
     /**
      * Observe the product list for the given category. Resilient to subscribe/unsubscribe, will

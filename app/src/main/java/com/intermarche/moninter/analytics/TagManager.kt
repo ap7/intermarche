@@ -1,17 +1,34 @@
-package com.intermarche.moninter.data.analytics
+package com.intermarche.moninter.analytics
 
 import android.annotation.SuppressLint
+import android.app.Activity
 import android.content.Context
-import com.intermarche.moninter.data.analytics.data.favourites.UsualProductsStats
-import com.intermarche.moninter.data.analytics.trackers.adjust.AdjustTagManager
-import com.intermarche.moninter.data.analytics.trackers.apptentive.ApptentiveTagManager
-import com.intermarche.moninter.data.analytics.trackers.batch.BatchTagManager
-import com.intermarche.moninter.data.analytics.trackers.contentsquare.ContentSquareTagManager
-import com.intermarche.moninter.data.analytics.trackers.dynatrace.DynatraceErrorName
-import com.intermarche.moninter.data.analytics.trackers.dynatrace.DynatraceTagManager
-import com.intermarche.moninter.data.util.TagAnalyticsResponseJson
+import android.os.Bundle
+import com.intermarche.moninter.analytics.TagContext.Companion.GALLERY_FROM_HOME
+import com.intermarche.moninter.analytics.TagContext.Companion.GALLERY_FROM_RAYON
+import com.intermarche.moninter.analytics.TagContext.Companion.PAGE_NAME_KEY
+import com.intermarche.moninter.analytics.TagContext.Companion.PAGE_TYPE_KEY
+import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.CLASSIC
+import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.HISTORIC
+import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.POP_DISCOUNT
+import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.HOME
+import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.RAYON
+import com.intermarche.moninter.analytics.data.favourites.UsualProductsStats
+import com.intermarche.moninter.analytics.trackers.adjust.AdjustTagManager
+import com.intermarche.moninter.analytics.trackers.apptentive.ApptentiveTagManager
+import com.intermarche.moninter.analytics.trackers.batch.BatchTagManager
+import com.intermarche.moninter.analytics.trackers.contentsquare.ContentSquareTagManager
+import com.intermarche.moninter.analytics.trackers.dynatrace.DynatraceErrorName
+import com.intermarche.moninter.analytics.trackers.dynatrace.DynatraceTagManager
+import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP
+import com.intermarche.moninter.analytics.trackers.google.FireBaseTagManager
+import com.intermarche.moninter.data.util.TagAnalyticsResponseJson.EventTag
+import com.intermarche.moninter.data.util.TagAnalyticsResponseJson.FieldJson
+import com.intermarche.moninter.data.util.TagAnalyticsResponseJson.ScreenTAG
+import com.intermarche.moninter.data.util.TagAnalyticsResponseJson.ValueJson
 import com.intermarche.moninter.data.util.parsePDM
 import com.intermarche.moninter.data.util.readFileFromAssets
+import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.CANCEL
@@ -19,8 +36,9 @@ import com.intermarche.moninter.domain.checkout.CBPaymentStatus.ERROR
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL_SECURITY
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.TIMEOUT
-import com.intermarche.moninter.domain.checkout.OrderPlacement
+import com.intermarche.moninter.domain.checkout.OrderRecap
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.getQuantity
 import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.domain.product.search.Query.Filter.Type.BRAND
 import com.intermarche.moninter.domain.product.search.Query.Filter.Type.CATEGORY
@@ -32,10 +50,14 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
+import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.utils.toJavaArrayList
+import com.intermarche.moninter.utils.toList
 import io.reactivex.Observable
 import org.json.JSONObject
 import timber.log.Timber
+import java.util.Locale
 
 
 class TagManager(private val tagLooper: TagLooper,
@@ -45,7 +67,15 @@ class TagManager(private val tagLooper: TagLooper,
                  private val adjustTagManager: AdjustTagManager,
                  private val contentSquareTagManager: ContentSquareTagManager,
                  private val isDynatraceEnabled: Boolean,
-                 private val isApptentiveEnabled: Boolean) {
+                 private val isApptentiveEnabled: Boolean,
+                 private val fireBaseTagManager: FireBaseTagManager,
+                 private val tagContext: TagContext) : UpdateUserPropertiesListener {
+
+
+    init {
+        tagContext.updateUserPropertiesListener = this
+    }
+
 
     private fun withBatch(closure: BatchTagManager.() -> Unit) {
         tagLooper.sendTag { batchTagManager.closure() }
@@ -67,6 +97,10 @@ class TagManager(private val tagLooper: TagLooper,
 
     private fun withContentSquare(closure: ContentSquareTagManager.() -> Unit) {
         tagLooper.sendTag { contentSquareTagManager.closure() }
+    }
+
+    private fun withFireBaseAnalytics(closure: FireBaseTagManager.() -> Unit) {
+        tagLooper.sendTag { fireBaseTagManager.closure() }
     }
 
     //================================================
@@ -207,7 +241,7 @@ class TagManager(private val tagLooper: TagLooper,
 
     }
 
-    fun sendOrderConfirmation(method: Store.AccessMode, timeSlot: DeliveryMethod.TimeSlot, orderId: String, orderPlacement: OrderPlacement, shippingFees: Double, cartId: String, cartItems: List<Item>, totalPrice: Double) {
+    fun sendOrderConfirmation(orderId: String, totalPrice: Double) {
         withContentSquare {
             orderRecap(totalPrice.toFloat(), orderId)
         }
@@ -431,7 +465,7 @@ class TagManager(private val tagLooper: TagLooper,
     }
 
 
-    fun sendEnterCheckout(price: Double, itemCount: Int, cartId: String, cartItems: List<Item>) {
+    fun sendEnterCheckout(price: Double, itemCount: Int, cartId: String?, cartItems: List<Item>) {
 
     }
 
@@ -737,20 +771,60 @@ class TagManager(private val tagLooper: TagLooper,
 
     }
 
-    private fun sendScreenNameTag(appellant: String) {
-        val screenName = getScreenName(appellant)
-        withContentSquare {
-            contentSquareTagManager.sendScreenView(screenName)
+
+    private fun sendEComTag(appellant: String, eventLabel: String?, extra: ArrayList<Bundle>?) {
+        val eComTag = getEComTag(appellant, extra, eventLabel)
+        if (eComTag != null) {
+            withFireBaseAnalytics {
+                fireBaseTagManager.sendEcomTag(eComTag)
+            }
         }
+    }
+
+    private fun sendEventTag(appellant: String, eventLabel: String) {
+        val eventTag = getEventTag(appellant, eventLabel)
+        withFireBaseAnalytics {
+            eventTag?.let {
+                fireBaseTagManager.sendEventTag(it)
+            }
+        }
+    }
+
+    private fun sendScreenNameTag(appellant: String) {
+        val screenTAG = getScreenTAG(appellant)
+        screenTAG?.value?.params?.firstOrNull {
+            it.key == PAGE_TYPE_KEY
+        }?.value.toString().let {
+            tagContext.screensVariables[PAGE_TYPE_KEY] = it
+        }
+        screenTAG?.name?.let {
+            tagContext.updateEventScreen(it)
+            tagContext.updatePageName(pageName = it)
+        } ?: kotlin.run {
+            tagContext.updateEventScreen(appellant)
+            tagContext.updatePageName(pageName = appellant)
+        }
+        withContentSquare {
+            contentSquareTagManager.sendScreenView(screenName = screenTAG?.name, technicalName = appellant)
+        }
+        withFireBaseAnalytics {
+            screenTAG?.let {
+                fireBaseTagManager.sendScreenTag(it)
+            }
+        }
+    }
+
+    override fun onUpdateUserProperties() {
+        fireBaseTagManager.sendUserPropriety(tagContext.userProperties)
     }
 
     @SuppressLint("CheckResult")
     fun tagScreenView(context: Context, appellant: String) {
-        if (screenList.isEmpty()) {
+        tagContext.updateEventScreen(appellant)
+        if (!isPdmParsed) {
             initPDMData(context)
                     .subscribe({
                                    sendScreenNameTag(appellant)
-
                                }, {
                                    Timber.e(it.toString())
                                })
@@ -759,6 +833,37 @@ class TagManager(private val tagLooper: TagLooper,
         }
 
     }
+
+
+    @SuppressLint("CheckResult")
+    fun tagEvent(context: Context, appellant: String, eventLabel: String) {
+        if (!isPdmParsed) {
+            initPDMData(context)
+                    .subscribe({
+                                   sendEventTag(appellant, eventLabel)
+                               }, {
+                                   Timber.e(it.toString())
+                               })
+        } else {
+            sendEventTag(appellant, eventLabel)
+        }
+    }
+
+    @SuppressLint("CheckResult")
+    private fun tagEComEvent(context: Context, appellant: String, extraBundle: ArrayList<Bundle>?, eventLabel: String? = null) {
+        if (!isPdmParsed) {
+            initPDMData(context)
+                    .subscribe({
+                                   sendEComTag(appellant, extra = extraBundle, eventLabel = eventLabel)
+                               }, {
+
+                                   Timber.e(it.toString())
+                               })
+        } else {
+            sendEComTag(appellant, extra = extraBundle, eventLabel = eventLabel)
+        }
+    }
+
 
     private fun initPDMData(context: Context): Observable<Unit> {
         return Observable.fromCallable {
@@ -769,25 +874,233 @@ class TagManager(private val tagLooper: TagLooper,
                 }
                 .observeOn(ItmSchedulers.mainThread())
                 .map {
-                    screenList = it
+                    screenList = it.screens ?: emptyList()
+                    eventsTagList = it.events ?: emptyList()
+                    eComTagList = it.eComTag ?: emptyList()
+                    isPdmParsed = true
+
                 }
     }
 
-    private var screenList: List<TagAnalyticsResponseJson.ScreenJson> = emptyList()
+    private var screenList: List<ScreenTAG> = emptyList()
+    private var eventsTagList: List<EventTag> = emptyList()
+    private var eComTagList: List<EventTag> = emptyList()
+    private var isPdmParsed = false
+
+    data class EComTag(val eComBundle: Bundle, val name: String)
+
+    private fun getEComTag(appellant: String, extra: ArrayList<Bundle>?, eventLabel: String?): EComTag? {
+        val eComTag = eComTagList.firstOrNull {
+            it.technicalName == appellant
+        }
+        return eComTag?.value?.let { valueJson ->
+            val name = valueJson.name.toSlugify()
+            val ecomBundleJson = valueJson.params.firstOrNull {
+                it.key == ECOM_BUNDLE_KEY
+            }
+            val eComBundle = Bundle()
+            ecomBundleJson?.values?.forEach { json ->
+                if (json.key == EVENT_LABEL_KEY.toUpperCase(Locale.getDefault())) {
+                    if (eventLabel != null) {
+                        eComBundle.putString(json.key, eventLabel.toSlugify())
+                    } else {
+                        eComBundle.putString(json.key, defineValue(json.value))
+                    }
+                } else {
+                    eComBundle.putString(json.key, defineValue(json.value))
+                }
+            }
+            val extraJson = valueJson.params.firstOrNull {
+                it.key != ECOM_BUNDLE_KEY
+            }
+            extraJson?.key?.let { key ->
+                extra?.let {
+                    if (extra.isNotEmpty()) {
+                        eComBundle.putParcelableArrayList(key, extra)
+                    }
+                }
+            }
+            EComTag(eComBundle = eComBundle, name = name)
+
+        }
 
 
-    private fun getScreenName(name: String): ScreenName {
-        val pdmScreenName = screenList.firstOrNull {
-            it.technicalName == name
-        }?.name
-        return ScreenName(pdmName = pdmScreenName, technicalName = name)
     }
 
-    data class ScreenName(val pdmName: String?, val technicalName: String)
+    private fun defineValue(value: String): String {
+        return if (value.startsWith(PREFIX_GA) && value.endsWith(PREFIX_GA)) {
+            val keyLocal = value.replace("%", "")
+            tagContext.getScreenVariable(keyLocal)?.toString()?.toSlugify()
+                    ?: UNDEFINED
 
+        } else {
+            value
+        }
+    }
+
+    private fun getEventTag(name: String, eventLabel: String?): EventTag? {
+        val eventTag = eventsTagList.firstOrNull {
+            it.technicalName == name
+        }
+        eventTag?.let { tag ->
+            val newParams: ArrayList<FieldJson> = ArrayList()
+            tag.value.params.forEach {
+                when (it.key) {
+                    EVENT_LABEL_KEY -> newParams.add(FieldJson(it.key,
+                                                               value = eventLabel
+                                                                       ?: UNDEFINED, values = null))
+                    EVENT_SCREEN_KEY -> newParams.add(FieldJson(it.key, value = tagContext.screensVariables[EVENT_SCREEN_KEY]
+                            ?: UNDEFINED, values = null))
+                    else -> newParams.add(FieldJson(key = it.key, value = it.value, values = null))
+                }
+
+            }
+            val newValue = tag.value.copy(params = newParams)
+            return tag.copy(value = newValue)
+        } ?: kotlin.run {
+            return null
+        }
+    }
+
+    private fun getScreenTAG(name: String): ScreenTAG? {
+        val screenTAG = screenList.firstOrNull {
+            it.technicalName == name
+        }
+        screenTAG?.let { tag ->
+            val newParams: ArrayList<FieldJson> = ArrayList()
+            tag.value.params.forEach {
+                val value = it.value
+                if (value is String && value.startsWith(PREFIX_GA)) {
+                    newParams.add(FieldJson(key = it.key, value = tagContext.getScreenVariable(it.key).toString().toSlugify(), values = null))
+                } else {
+                    newParams.add(FieldJson(key = it.key, value = it.value, values = null))
+                }
+            }
+
+            return ScreenTAG(name = tag.name, technicalName = tag.technicalName, value = ValueJson(name = tag.value.name, params = newParams))
+
+        } ?: kotlin.run {
+            return null
+        }
+
+
+    }
+
+    fun sendAddToCartECom(product: Product, context: Context, newQuantity: Int, oldQuantity: Int, form: ADD_TO_CART_FROM = CLASSIC) {
+        if (newQuantity > oldQuantity) {
+            val bundleArray = ArrayList<Bundle>()
+            bundleArray.add(product.toBundle(newQuantity))
+            updatePageProperties(context)
+            tagEComEvent(context, extraBundle = bundleArray, appellant = when (form) {
+                CLASSIC -> "ecom_add_to_cart"
+                HISTORIC -> "ecom_add_to_cart_from_order"
+                POP_DISCOUNT -> "ecom_add_to_cart_from_promo_popin"
+            })
+        } else {
+            sendRemoveFromCartECom(product, context, quantityToRemove = oldQuantity - newQuantity)
+        }
+    }
+
+
+    fun sendRemoveFromCartECom(product: Product, context: Context, quantityToRemove: Int) {
+        val bundleArray = ArrayList<Bundle>()
+        bundleArray.add(product.toBundle(quantityToRemove))
+        updatePageProperties(context)
+        tagEComEvent(context, extraBundle = bundleArray, appellant = "ecom_remove_from_cart")
+    }
+
+    fun sendClearCartECOM(context: Context, items: List<Item>) {
+        updatePageProperties(context)
+        tagEComEvent(context, extraBundle = items.map {
+            it.product.toBundle(it.product.getQuantity(it.quantityIncrementCount))
+        }.toJavaArrayList()
+                     , appellant = "ecom_clear_cart")
+    }
+
+    fun sendGalleriesECom(context: Context, homeShop: List<HomeShop>, from: GALLERIES_FROM_CALLED) {
+        homeShop.map {
+            tagEComEvent(context,
+                         extraBundle = arrayListOf(it.toBundle(from)),
+                         eventLabel = it.title.toSlugify(),
+                         appellant = "ecom_autopromo_print")
+        }
+
+    }
+
+    fun sendGallerieClickECom(context: Context, homeShop: HomeShop, from: GALLERIES_FROM_CALLED) {
+        updatePageProperties(context)
+        tagEComEvent(context,
+                     extraBundle = arrayListOf(homeShop.toBundle(from)),
+                     eventLabel = homeShop.title,
+                     appellant = "ecom_autopromo_selected")
+    }
+
+    fun sendProductClickECom(context: Context, product: Product, quantity: Int) {
+        updatePageProperties(context)
+        tagEComEvent(context,
+                     extraBundle = arrayListOf(product.toBundle(quantity)),
+                     appellant = "ecom_product_selected")
+    }
+
+    fun sendProductDetailECom(context: Context, product: Product, quantity: Int) {
+        tagEComEvent(context, appellant = "ecom_product_detail", extraBundle = arrayListOf(product.toBundle(quantity)))
+    }
+
+    fun sendDisplayCartECom(context: Context, items: List<Item>) {
+        tagEComEvent(context, appellant = "ecom_cart_display", extraBundle = items.map {
+            it.product.toBundle(quantity = it.product.getQuantity(it.quantityIncrementCount))
+        }.toJavaArrayList(),
+                     eventLabel = CHECKOUT_STEP.CART.step.toString())
+    }
+
+    fun sendCheckoutStepECom(context: Context, items: List<Item>) {
+        tagEComEvent(context, appellant = "ecom_checkout_step", extraBundle = items.map {
+            it.product.toBundle(quantity = it.quantityIncrementCount)
+        }.toJavaArrayList())
+    }
+
+    fun sendOrderRecapECom(context: Context, orderTag: OrderTag) {
+        val orderBundle = orderTag.toBundle()
+        eComTagList.filter {
+            it.technicalName == "ecom_checkout_complete"
+        }.firstOrNull()?.let { eventTag ->
+            val name = eventTag.value.name
+            eventTag.value.params.forEach { param ->
+                if (param.key.toUpperCase(Locale.FRANCE) == EVENT_LABEL_KEY.toUpperCase(Locale.FRANCE)) {
+                    orderBundle.putString(param.key, orderTag.orderId ?: UNDEFINED)
+                } else {
+                    if (!param.value.toString().startsWith(PREFIX_GA)) {
+                        orderBundle.putString(param.key, param.value.toString())
+                    }
+                }
+            }
+            withFireBaseAnalytics {
+                fireBaseTagManager.sendEcomTag(EComTag(name = name, eComBundle = orderBundle))
+            }
+        }
+
+    }
+
+    private fun updatePageProperties(context: Context) {
+        if (context is Activity) {
+            val screenTAG = screenList.firstOrNull {
+                it.technicalName == context.javaClass.simpleName
+            }
+            screenTAG?.value?.params?.firstOrNull {
+                it.key == PAGE_NAME_KEY
+            }?.value?.let {
+                tagContext.updatePageName(it.toString())
+            }
+            screenTAG?.value?.params?.firstOrNull {
+                it.key == PAGE_TYPE_KEY
+            }?.value?.let {
+                tagContext.updatePageType(it.toString())
+            }
+        }
+    }
 
     companion object PDMData {
-        const val PDM_FILE_NAME = "PDM.json"
+        const val PDM_FILE_NAME = "tag.json"
         const val SCREEN_EVENT_PROFESSIONAL_STEP = "creation_compte_identifiants_professionnel"
         const val SCREEN_EVENT_PARTICULAR_STEP = "creation_compte_identifiants_particulier"
         const val SCREEN_EVENT_CONFIRMATION = "creation_compte_confirmation"
@@ -800,5 +1113,18 @@ class TagManager(private val tagLooper: TagLooper,
         const val SCREEN_EVENT_STEP_ONE = "onboarding_bienvenue"
         const val SCREEN_EVENT_STEP_TWO = "onboarding_prospectus"
         const val SCREEN_EVENT_STEP_THREE = "onboarding_fid"
+        const val EVENT_LABEL_KEY = "event_label"
+        const val EVENT_SCREEN_KEY = "event_screen"
+        const val ECOM_BUNDLE_KEY = "ecommerceBundle"
+        const val UNDEFINED = "undefined"
+        const val PREFIX_GA = "%"
+    }
+
+    enum class GALLERIES_FROM_CALLED {
+        HOME, RAYON
+    }
+
+    enum class ADD_TO_CART_FROM {
+        CLASSIC, HISTORIC, POP_DISCOUNT
     }
 }

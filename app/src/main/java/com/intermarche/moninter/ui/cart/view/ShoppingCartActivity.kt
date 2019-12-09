@@ -11,9 +11,10 @@ import androidx.appcompat.app.AlertDialog
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagError.ERROR_CHECKOUT_MIN_CART
-import com.intermarche.moninter.data.analytics.TagError.ERROR_TIME_SLOTS_REQUEST
-import com.intermarche.moninter.data.analytics.TagError.ERROR_UNKOWN
+import com.intermarche.moninter.analytics.TagError.ERROR_CHECKOUT_MIN_CART
+import com.intermarche.moninter.analytics.TagError.ERROR_TIME_SLOTS_REQUEST
+import com.intermarche.moninter.analytics.TagError.ERROR_UNKOWN
+import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.CART
 import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.data.network.CheckoutConflictFoundException
 import com.intermarche.moninter.domain.account.isMinimal
@@ -37,6 +38,7 @@ import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
 import com.intermarche.moninter.ui.account.management.SignOutViewModel
 import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
+import com.intermarche.moninter.ui.cart.ClearCartListener
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.Listener
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
@@ -82,7 +84,9 @@ import timber.log.Timber
 import java.util.Locale
 import javax.inject.Inject
 
-class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDialogInteractionListener, Listener, ShouldLogoutListener {
+class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDialogInteractionListener, Listener, ShouldLogoutListener, ClearCartListener {
+
+
     override fun onShouldLogout() {
         tokenRefreshFailedLogOutUser()
     }
@@ -134,8 +138,9 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                              EmptyCartView(viewModel.isUserSignedIn, rootView) { manageEmtyCartButtonClick() },
                              NoEcommerceCartView(rootView) { goTo(StoreLocatorActivity.createIntent(this)) },
                              FooterCartView(rootView.findViewById(R.id.shopping_cart_footer),
-                                            actionNameResource = R.string.shopping_cart_footer_validate_action)
-                             { validateUserStatus() },
+                                            actionNameResource = R.string.shopping_cart_footer_validate_action,
+                                            actionCart = { validateUserStatus() })
+                             ,
                              onStateChange = { invalidateOptionsMenu() })
         }
     }
@@ -165,6 +170,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
+        viewModel.onClearListener = this
         signOutViewModel = getViewModel { signOutViewModelFactory.supply() }
         signOutViewModel.setShouldLoggoutBehaviorSubscriber() {
             showLogoutTab()
@@ -257,8 +263,8 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     }
 
     override fun onResume() {
+        tagContext.updateCheckoutStep(CART)
         super.onResume()
-
         disposables += viewModel.observeStore()
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribeOn(ItmSchedulers.io())
@@ -282,6 +288,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                                    tagManager.sendCartViewTag()
 
                                isEcommerceAvailable = eCommerceAvailable
+                               tagManager.sendDisplayCartECom(this, shoppingCart.items.map { it.cartItem })
 
                            },
                            {
@@ -437,6 +444,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
         tagManager.sendUsedQuantityPickerOnShoppingCart()
         tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
+        tagManager.sendAddToCartECom(product, this, newQuantity, oldQuantity)
         if (newQuantity == 0) {
             cancellableRemoveFromShoppingCart(product, oldQuantity, offerId)
         } else {
@@ -466,6 +474,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                         actionResId = R.string.shopping_cart_cancel_deletion_action,
                         duration = Snackbar.LENGTH_LONG) {
             viewModel.updateItemQuantity(product, oldQuantity, offerId = offerId)
+            tagManager.sendRemoveFromCartECom(product, this,oldQuantity)
         }
     }
 
@@ -474,13 +483,17 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
  * Callbacks on delete
  * *********************************************/
 
-    private fun onDeleteProduct(shoppingCartItem: ShoppingCart.Item) {
+    private fun onDeleteProduct(shoppingCartItem: Item) {
         tagManager.sendSwipeDeleteProductOnShoppingCart()
         cancellableRemoveFromShoppingCart(shoppingCartItem.product, shoppingCartItem.quantityIncrementCount, shoppingCartItem.offerId)
     }
 
-    private fun replaceProduct(shoppingCartItem: ShoppingCart.Item) {
+    private fun replaceProduct(shoppingCartItem: Item) {
         goTo(ProductReplacementActivity.createIntent(this, shoppingCartItem.product), REPLACE_REQUEST_CODE)
+    }
+
+    override fun onClearCart(items: List<Item>) {
+        tagManager.sendClearCartECOM(this, items)
     }
 
 /* ******************* */
@@ -489,7 +502,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     private fun validateUserStatus() {
         if (viewModel.isUserSignedIn) {
-
+            tagManager.tagEvent(this, appellant = getString(R.string.interaction_cart_validate), eventLabel = "validation::${tagContext.cartId}")
             disposables += viewModel.observeAccount()
                     .subscribe({ account ->
                                    if (account.isMinimal) {

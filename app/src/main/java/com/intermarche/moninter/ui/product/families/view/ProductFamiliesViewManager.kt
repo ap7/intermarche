@@ -10,7 +10,8 @@ import androidx.viewpager.widget.ViewPager
 import androidx.viewpager.widget.ViewPager.OnPageChangeListener
 import com.google.android.material.tabs.TabLayout
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
+import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ui.product.UiCategory
 import com.intermarche.moninter.utils.bindView
@@ -20,7 +21,8 @@ class ProductFamiliesViewManager(private val view: View,
                                  private val supportFragmentManager: FragmentManager,
                                  private val tagManager: TagManager,
                                  private val shelf: ProductCategory,
-                                 private val universe: ProductCategory) {
+                                 private val universe: ProductCategory,
+                                 private val tagContext: TagContext) {
 
     private val tabs by view.bindView<TabLayout>(R.id.families_tabs)
     private val viewPager by unsafeLazy {
@@ -35,6 +37,7 @@ class ProductFamiliesViewManager(private val view: View,
                         }
 
                         override fun onPageSelected(position: Int) {
+                            tagContext.updatePageSubSubCategory(familiesAdapter.families[position].name)
                             tagManager.sendFamilyVisited(familiesAdapter.families[position].name)
                         }
                     })
@@ -61,6 +64,7 @@ class ProductFamiliesViewManager(private val view: View,
             }
         }
 
+        tagContext.updatePageSubSubCategory(items[viewPager.currentItem].name)
         tagManager.sendFamilyVisited(items[viewPager.currentItem].name)
     }
 

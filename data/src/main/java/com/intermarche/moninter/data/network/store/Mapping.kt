@@ -10,6 +10,7 @@ import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.domain.store.Store.Contact
 import com.intermarche.moninter.domain.store.Store.ECommerceService
+import com.intermarche.moninter.domain.store.Store.GeoIdentity
 import com.intermarche.moninter.domain.store.Store.OpeningDay
 import com.intermarche.moninter.domain.store.Store.Service
 import com.intermarche.moninter.domain.store.Store.TimeSlot
@@ -30,7 +31,10 @@ internal fun StoreJson.toStore(): Store {
                  openingDays = openingDays,
                  distance = distance,
                  isPrivate = eCommerce?.isPrivate ?: false,
-                 isEcommerceOnly = isPhysical?.not() ?: false)
+                 isEcommerceOnly = isPhysical?.not() ?: false,
+                 geoIdentity = geoIdentity?.let {
+                     GeoIdentity(region = it.region, countryCode = it.countryCode, department = it.department, departmentCode = it.departmentCode)
+                 })
 
 }
 
@@ -47,7 +51,7 @@ private fun List<ContactJson>.toContact(): Contact {
 
 private fun StoreJson.extractAddress(): Address {
 
-    val mainAddress = addresses.filter {it.typeAddress == 1}.firstOrNull()
+    val mainAddress = addresses.filter { it.typeAddress == 1 }.firstOrNull()
     return Address(address = mainAddress?.address ?: "",
                    additionalAddress = mainAddress?.additionalAddress,
                    latLon = LatLon(mainAddress?.latitude ?: .0, mainAddress?.longitude ?: .0),

@@ -196,6 +196,7 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
                                when {
                                    state.success -> state.asSuccess().data.let { shop ->
                                        title = shop.title
+                                       tagContext.updatePageShopName(shop.title)
                                        binding.isGlobalLoading = false
                                        if (shop.defaultCategoryProducts.isNullOrEmpty()) {
                                            shopImageView.go()
@@ -215,7 +216,6 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
                                    state.error -> {
                                        val error = state.asError()
                                        shopImageView.go()
-
                                        if (!isEcomAvailable) {
                                            binding.isEcommerceAvailable = false
                                        } else {
@@ -274,6 +274,8 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = offerId)
         tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
+        tagManager.sendAddToCartECom(product, this, 1, 0)
+
     }
 
     override fun showQuantityPicker(product: Product) {
@@ -299,6 +301,8 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
      * Details
      * ****************************************/
     override fun onShowDetails(product: Product, view: ProductCellLayout) {
+        tagManager.sendProductClickECom(product = product, context = this, quantity = viewModel.getShoppingCartItem(product.idProduit)?.quantityIncrementCount
+                ?: 0)
         val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view, toolbar!!)
         this.window.applyDefaultTransitions()
         val openFrom = if (isPromotionsById(shopId)) FROM_PROMOTION else FROM_SHOP

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="interaction_account_creation_identity_create">interaction_account_creation_identity_create</string>
+    <string name="interaction_store_locator_detail_choose">interaction_store_locator_detail_choose</string>
+    <string name="interaction_store_locator_list_choose">interaction_store_locator_list_choose</string>
+    <string name="interaction_search_product_completion">interaction_search_product_completion</string>
+    <string name="interaction_search_product_search">interaction_search_product_search</string>
+    <string name="interaction_home_prospectus">interaction_home_prospectus</string>
+    <string name="interaction_cart_delete_all_unavailable_products">interaction_cart_delete_all_unavailable_products</string>
+    <string name="interaction_cart_unavailable_replace">interaction_cart_unavailable_replace</string>
+    <string name="interaction_checkout_choose_time_slot">interaction_checkout_choose_time_slot</string>
+    <string name="interaction_create_account_activate">interaction_create_account_activate</string>
+    <string name="interaction_search_product_history">interaction_search_product_history</string>
+    <string name="interaction_signin_logout">interaction_signin_logout</string>
+    <string name="interaction_delete_account">interaction_delete_account</string>
+    <string name="interaction_loyalty_create_validate">interaction_loyalty_create_validate</string>
+    <string name="interaction_loyalty_unlink_validate">interaction_loyalty_unlink_validate</string>
+    <string name="interaction_checkout_shipping_tab">interaction_checkout_shipping_tab</string>
+    <string name="interaction_loyalty_link_validate">interaction_loyalty_link_validate</string>
+    <string name="interaction_advantages_expired">interaction_advantages_expired</string>
+    <string name="interaction_loyalty_show_card">interaction_loyalty_show_card</string>
+    <string name="interaction_shelfs_closed">interaction_shelfs_closed</string>
+     <string name="interaction_loyalty_show_card_paysage">paysage</string>
+    <string name="interaction_loyalty_show_card_click">clic</string>
+    <string name="event_label_succes">succes</string>
+    <string name="event_label_fail">error</string>
+    <string name="interaction_cart_validate">interaction_cart_validate</string>
+    <string name="interaction_home_show_shop_details">interaction_home_show_shop_details</string>
+    <string name="interaction_cart_continue_without_replace">interaction_cart_continue_without_replace</string>
+    <string name="interaction_seller_mkp">interaction_seller_mkp</string>
+    <string name="interaction_advantages_expired_event_label">avantages expires</string>
+    <string name="interaction_shelfs_closed_event_label">rayon trad ferme</string>
+</resources>

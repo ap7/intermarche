@@ -31,7 +31,7 @@ interface UserShoppingCartRepository {
     /**
      * Get the current identifier of the cart
      */
-    val cartId: String
+    val cartId: String?
 
     /**
      * Obtain the item in cart with the given identifier (or null if it is absent from shoppingCart)
@@ -56,7 +56,7 @@ interface UserShoppingCartRepository {
     fun updateSubstitution(product: Product, substitutable: Boolean, onSuccess: (() -> Unit)? = null): Item
 
     fun addProductToCart(product: Product, units: Int, onSuccess: (() -> Unit)? = null): Item
-    fun addMkpProductToCart(product: Product, offerId: String, quantityDiff: Int, onSuccess: (() -> Unit)?,isUserConnected: Boolean): Item
+    fun addMkpProductToCart(product: Product, offerId: String, quantityDiff: Int, onSuccess: (() -> Unit)?, isUserConnected: Boolean): Item
 
     fun deleteListOfProductsToCart(products: List<Product>): Completable
 
@@ -65,7 +65,8 @@ interface UserShoppingCartRepository {
      * Clear the basket.
      */
     fun clearBasketItm(isUserConnected: Boolean)
-    fun getTotalItems ():Int
+
+    fun getTotalItems(): Int
 
 }
 
@@ -84,9 +85,9 @@ interface SyncingCartRepository {
      * @param validatedItems the items that were acknowledged by the server (and integrated into the snapshot)
      * @param synchronizedItems the contents of the snapshot
      */
-    fun setSnapshotAfterSync(validatedItems: List<CartEvent>, synchronizedItems: SynchronizedItems, isUserConnected: Boolean)
+    fun setSnapshotAfterSync(validatedItems: List<CartEvent>, synchronizedItems: SynchronizedItems, isUserConnected: Boolean, cartId: String? = null)
 
-    fun setSnapshotAfterSyncBlocking(validatedItems: List<CartEvent>, synchronizedItems: SynchronizedItems, isUserConnected: Boolean): Completable
+    fun setSnapshotAfterSyncBlocking(validatedItems: List<CartEvent>, synchronizedItems: SynchronizedItems, isUserConnected: Boolean, cartId: String? = null): Completable
 
     /**
      * Drop the contents of the basket (because account requested a disconnect).

@@ -27,11 +27,13 @@
             android:importantForAccessibility="no"
             app:layout_constraintWidth_percent=".4"/>
 
-        <ImageButton
+        <com.intermarche.moninter.ui.widget.GATagImageButtonView
             android:layout_width="@dimen/value_72dp"
             android:layout_height="@dimen/value_72dp"
             android:adjustViewBounds="true"
             android:scaleType="fitEnd"
+            app:eventName="@string/interaction_loyalty_show_card"
+            app:eventLabel="@string/interaction_loyalty_show_card_click"
             style="@style/AppTheme.Button.Borderless.NoPadding"
             android:src="@drawable/bg_button_rotate"
             app:layout_constraintEnd_toEndOf="@+id/loyalty_card_image"

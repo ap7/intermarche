@@ -38,8 +38,11 @@ class ProductShelvesActivity : NavigableActivity(R.layout.product_shelves_activi
 
     @Inject lateinit var viewModel: ProductShelvesViewModel
     private val viewManager by unsafeLazy {
-        ProductShelvesViewManager(rootView,
-                                  { uiCategory -> goTo(ProductFamiliesActivity.createIntent(this, uiCategory.category, parentCategory)) })
+        ProductShelvesViewManager(rootView
+        ) { uiCategory ->
+            tagContext.updatePageSubCategory(uiCategory.name)
+            goTo(ProductFamiliesActivity.createIntent(this, uiCategory.category, parentCategory))
+        }
     }
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
     private val searchView by lazy {

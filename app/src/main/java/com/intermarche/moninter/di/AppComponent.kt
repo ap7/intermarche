@@ -89,6 +89,7 @@ import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.store.shop.view.ShopCategoryFragment
 import com.intermarche.moninter.ui.store.status.ChooseBetweenStoresDialogFragment
 import com.intermarche.moninter.ui.substitution.SubstitutionActivity
+import com.intermarche.moninter.ui.widget.GaClickListener
 import dagger.Component
 import javax.inject.Singleton
 
@@ -190,4 +191,5 @@ interface AppComponent {
     fun inject(activity: TwoShoppingCartActivity)
     fun inject(activity: HomeCustomisationActivity)
     fun inject(activity: SignOutActivity)
+    fun inject(gaClickListener: GaClickListener)
 }

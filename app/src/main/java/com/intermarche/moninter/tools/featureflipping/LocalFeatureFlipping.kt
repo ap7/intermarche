@@ -28,6 +28,7 @@ object LocalFeatureFlipping : FeatureFlipping {
     fun isFavouriteProductsListSecondPartEnabled() = isFeatureActivated(FAVOURITE_PRODUCTS_LIST_SECOND_PART)
     fun isDataDomeEnabled()= isFeatureActivated(DATA_DOME)
     fun isDataDomeForced()= isFeatureActivated(DATA_DOME_USER_AGENT)
+    fun isGoogleAnalyticsEnabled()= isFeatureActivated(GOOGLE_ANALYTICS)
 
 }
 

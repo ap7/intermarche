@@ -10,6 +10,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.transition.TransitionManager
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.RECAP
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.fullAddress
 import com.intermarche.moninter.core.fullStoreName
@@ -81,6 +82,9 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity, f
         supportActionBar?.setDisplayShowTitleEnabled(true)
         order_recap_price_list.go()
         tagManager.openOrderSummary()
+        viewModel.orderTag?.let {
+            tagManager.sendOrderRecapECom(this, it)
+        }
         disposable += viewModel.orderSummary({ url -> openCustomTab(url) })
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
@@ -126,14 +130,9 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity, f
                                      couponWasUsed = viewModel.userCoupons.isNotEmpty(),
                                      paymentMethod = viewModel.form.paymentMethod?.value)
 
-            tagManager.sendOrderConfirmation(timeSlot = timeSlot,
-                                             method = method,
-                                             orderId = orderSummary.orderRecap.orderId,
-                                             orderPlacement = orderSummary.orderPlacement,
-                                             shippingFees = orderSummary.totalFees,
-                                             cartItems = orderSummary.orderRecap.cartItemsSnap,
-                                             totalPrice = orderSummary.totalPayable,
-                                             cartId = orderSummary.orderRecap.cartId)
+            tagManager.sendOrderConfirmation(orderId = orderSummary.orderRecap.orderId,
+                                             totalPrice = orderSummary.totalPayable
+            )
         }
         show_more.setOnClickListener {
             val currentVisibility = order_recap_price_list.visibility
@@ -201,6 +200,11 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity, f
                     ?: PriceFormatter.format(Locale.FRANCE, Currency.getInstance("EUR"), 0.0)
         } ?: benefit_container.go()
 
+    }
+
+    override fun onResume() {
+        tagContext.updateCheckoutStep(RECAP)
+        super.onResume()
     }
 
     private fun gotToHomeActivity() {

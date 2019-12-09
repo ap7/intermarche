@@ -11,6 +11,7 @@ import com.intermarche.moninter.tools.featureflipping.FeatureEnum.HOME_V2
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.home.UiHomeProspectus
 import com.intermarche.moninter.ui.shared.views.loadUrl
+import com.intermarche.moninter.ui.widget.GATagConstraintLayout
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.expand
 import com.intermarche.moninter.utils.go
@@ -108,6 +109,9 @@ private class ProspectusViewManager(val view: View,
 
     fun initialize(position: Int) {
         if (LocalFeatureFlipping.isFeatureActivated(HOME_V2)) {
+            if (view is GATagConstraintLayout){
+                view.eventLabel=uiHomeProspectus.name
+            }
             thumbnailView.post {
                 Glide.with(thumbnailView.context).load(uiHomeProspectus.thumbnailUrl).apply(RequestOptions().override(thumbnailView.width, thumbnailView.height)).into(thumbnailView)
             }
@@ -118,6 +122,9 @@ private class ProspectusViewManager(val view: View,
         }
         validityView.text = uiHomeProspectus.validity
         nameView.text = uiHomeProspectus.name
+        if (view is GATagConstraintLayout){
+            view.eventLabel=uiHomeProspectus.homeProspectus.name
+        }
         view.setOnClickListener { onProspectusSelected(uiHomeProspectus, position) }
     }
 }

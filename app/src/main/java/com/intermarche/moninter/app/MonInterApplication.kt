@@ -19,8 +19,8 @@ import com.google.android.libraries.places.api.Places
 import com.google.android.libraries.places.api.net.PlacesClient
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.di.DaggerComponentInjector
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.utils.RefreshTokenService
@@ -103,12 +103,19 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
     }
 
     inner class AppInitializer {
-        @Inject lateinit var productCategoryRefreshStrategy: ProductCategoryRefreshStrategy
-        @Inject lateinit var tagManager: TagManager
-        @Inject lateinit var tagTasks: TagTasks
-        @Inject lateinit var cartSyncer: ShoppingCartSyncer
-        @Inject @JvmField var dynatraceEnvConfig: DynatraceEnvConfig? = null
-        @Inject lateinit var apptentiveService: ApptentiveService
+        @Inject
+        lateinit var productCategoryRefreshStrategy: ProductCategoryRefreshStrategy
+        @Inject
+        lateinit var tagManager: TagManager
+        @Inject
+        lateinit var tagTasks: TagTasks
+        @Inject
+        lateinit var cartSyncer: ShoppingCartSyncer
+        @Inject
+        @JvmField
+        var dynatraceEnvConfig: DynatraceEnvConfig? = null
+        @Inject
+        lateinit var apptentiveService: ApptentiveService
         @Inject lateinit var refreshTokenService: RefreshTokenService
         var isInitialized = false
 

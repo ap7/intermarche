@@ -7,6 +7,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.signup.FullFormFragment
 import com.intermarche.moninter.ui.account.signup.FullFormModel
@@ -17,7 +18,6 @@ import javax.inject.Inject
 
 
 class CheckoutSignUpTypePartFragment : FullFormFragment(isDisplayingTermsOfService = true, actionLabel = R.string.signup_create_account_cta) {
-
 
     companion object {
         fun newInstance() = CheckoutSignUpTypePartFragment()
@@ -31,12 +31,19 @@ class CheckoutSignUpTypePartFragment : FullFormFragment(isDisplayingTermsOfServi
 
     override val validationCallback = {
         requireActivity().let {
+            tagManager.tagEvent(it.applicationContext, eventLabel = getString(R.string.event_label_fail), appellant = getString(R.string.interaction_account_creation_identity_create))
             it.goTo(EmailActivationActivity.createFirstStepIntent(it, form.email!!).apply {
                 addFlags(Intent.FLAG_ACTIVITY_FORWARD_RESULT)
             })
             it.injector.releaseSignUpComponent()
             it.finish()
 
+        }
+    }
+
+    override val errorCallback: () -> Unit = {
+        requireActivity().let {
+            tagManager.tagEvent(it, eventLabel = getString(R.string.event_label_fail), appellant = getString(R.string.interaction_account_creation_identity_create))
         }
     }
 

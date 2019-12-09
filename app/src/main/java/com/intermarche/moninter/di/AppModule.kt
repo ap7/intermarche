@@ -28,6 +28,7 @@ import com.intermarche.moninter.data.network.account.signin.SignInApi
 import com.intermarche.moninter.data.network.account.util.GeolocationApi
 import com.intermarche.moninter.data.network.coupon.NetworkCouponRepository
 import com.intermarche.moninter.data.network.store.StoreApi
+import com.intermarche.moninter.data.network.util.NetworkRefreshTokenService
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.NetworkInfoSource
 import com.intermarche.moninter.domain.NetworkInfoStream
@@ -82,6 +83,7 @@ import com.intermarche.moninter.domain.store.shop.GetShopUseCase
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.LocationSource
+import com.intermarche.moninter.domain.utils.RefreshTokenService
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.AppVersionManager
@@ -117,6 +119,9 @@ import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictViewModelF
 import com.intermarche.moninter.ui.checkout.payment.PaymentViewModelFactory
 import com.intermarche.moninter.ui.checkout.shipping.DeliveryShippingViewModelFactory
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressViewModelFactory
+import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogViewModelFactory
+import com.intermarche.moninter.ui.favourite.FavouriteListCreationDialogViewModelFactory
+import com.intermarche.moninter.ui.favourite.FavouriteListRenamingDialogViewModelFactory
 import com.intermarche.moninter.ui.favourite.FavouriteListsViewModelFactory
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModelFactory
 import com.intermarche.moninter.ui.favourite.FavouriteViewModelFactory
@@ -318,8 +323,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideAccountViewModel(userSession: UserSession, storesManager: UserStoresManager, userProfile: UserProfile, itmConnectProvider: ItmConnectProvider, syncAccountInteractor: SyncAccountInteractor, appAuthConfiguration: AppAuthConfiguration): AccountViewModel {
-        return AccountViewModel(userSession, userProfile, storesManager, itmConnectProvider, syncAccountInteractor, appAuthConfiguration = appAuthConfiguration)
+    fun provideAccountViewModel(userSession: UserSession, storesManager: UserStoresManager, userProfile: UserProfile, itmConnectProvider: ItmConnectProvider, syncAccountInteractor: SyncAccountInteractor, appAuthConfiguration: AppAuthConfiguration, favouriteListsRepository: FavouriteListsRepository): AccountViewModel {
+        return AccountViewModel(userSession, userProfile, storesManager, itmConnectProvider, syncAccountInteractor, appAuthConfiguration = appAuthConfiguration, favouriteListsRepository = favouriteListsRepository)
     }
 
     @Provides
@@ -539,6 +544,21 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
+    fun provideChooseBetweenShoppingListsDialogViewModelFactory(favouriteListsRepository: FavouriteListsRepository): ChooseBetweenShoppingListsDialogViewModelFactory {
+        return ChooseBetweenShoppingListsDialogViewModelFactory(favouriteListsRepository)
+    }
+
+    @Provides
+    fun provideFavouriteListCreationDialogViewModelFactory(favouriteListsRepository: FavouriteListsRepository): FavouriteListCreationDialogViewModelFactory {
+        return FavouriteListCreationDialogViewModelFactory(favouriteListsRepository)
+    }
+
+    @Provides
+    fun provideFavouriteListRenamingDialogViewModelFactory(favouriteListsRepository: FavouriteListsRepository): FavouriteListRenamingDialogViewModelFactory {
+        return FavouriteListRenamingDialogViewModelFactory(favouriteListsRepository)
+    }
+
+    @Provides
     fun provideSubstitutionViewModelFactory(resources: AndroidResources,
                                             shoppingCart: ShoppingCart,
                                             productCategoryRepository: ProductCategoryRepository,
@@ -727,8 +747,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideSignOutViewModelFactory(itmConnectProvider: ItmConnectProvider, appAuthConfiguration: AppAuthConfiguration, syncAccountInteractor: SyncAccountInteractor, userSession: UserSession): SignOutViewModelFactory {
-        return SignOutViewModelFactory(itmConnectProvider, syncAccountInteractor = syncAccountInteractor, authConfig = appAuthConfiguration, userSession = userSession)
+    fun provideSignOutViewModelFactory(itmConnectProvider: ItmConnectProvider, appAuthConfiguration: AppAuthConfiguration, syncAccountInteractor: SyncAccountInteractor, userSession: UserSession, favouriteListsRepository: FavouriteListsRepository): SignOutViewModelFactory {
+        return SignOutViewModelFactory(itmConnectProvider, syncAccountInteractor = syncAccountInteractor, authConfig = appAuthConfiguration, userSession = userSession, favouriteListsRepository = favouriteListsRepository)
     }
 
     @Provides
@@ -746,5 +766,10 @@ class AppModule(private val application: Application) {
                                         deliveryMethodsRepository,
                                         androidResources,
                                         tagContext)
+    }
+
+    @Provides
+    fun provideRefreshTokenService(authStateManager: AuthStateManager): RefreshTokenService {
+        return NetworkRefreshTokenService(authStateManager)
     }
 }

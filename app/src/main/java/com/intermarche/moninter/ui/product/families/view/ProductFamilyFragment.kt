@@ -19,6 +19,7 @@ import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
+import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.product.families.ProductListViewModel
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
@@ -105,6 +106,7 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
                                                         view.findViewById(R.id.product_list_header),
                                                         view.findViewById(R.id.product_list_progressbar),
                                                         this,
+                                                        isUserConnected = viewModel.userSession.isSignedIn(),
                                                         tagContext = tagContext).apply { onLoading() }
     }
 
@@ -145,9 +147,9 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
     /* ***************** */
 
     override fun onShoppingCartClick(model: ProductCellLayout.Model) {
-        dialog = requireActivity().addToShoppingCart(model.product) { quantity ->
+        dialog = requireActivity().addToShoppingCart(model.product, tagManager = tagManager, action = { quantity ->
             viewModel.updateItemQuantity(model.product, quantity, offerId = model.product.marketPlace?.offerId)
-        }
+        })
         tagManager.sendAddToCartFromUniverses(product = model.product,
                                               familyName = family.name,
                                               shelfName = shelf.name,
@@ -201,6 +203,10 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
     override fun onShowDetails(product: Product, view: ProductCellLayout) {
         delegate?.onShowDetails(product, view)
         tagManager.sendProductDetailsOutOfAllPromotions()
+    }
+
+    override fun onAddToShoppingListClick(product: Product) {
+        ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = fragmentManager)
     }
 
     /* ***************** */

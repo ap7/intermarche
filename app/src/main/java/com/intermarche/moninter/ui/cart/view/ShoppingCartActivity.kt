@@ -474,7 +474,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                         actionResId = R.string.shopping_cart_cancel_deletion_action,
                         duration = Snackbar.LENGTH_LONG) {
             viewModel.updateItemQuantity(product, oldQuantity, offerId = offerId)
-            tagManager.sendRemoveFromCartECom(product, this)
+            tagManager.sendRemoveFromCartECom(product, this,oldQuantity)
         }
     }
 
@@ -492,7 +492,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         goTo(ProductReplacementActivity.createIntent(this, shoppingCartItem.product), REPLACE_REQUEST_CODE)
     }
 
-    override fun onClearCart(items: List<Product>) {
+    override fun onClearCart(items: List<Item>) {
         tagManager.sendClearCartECOM(this, items)
     }
 

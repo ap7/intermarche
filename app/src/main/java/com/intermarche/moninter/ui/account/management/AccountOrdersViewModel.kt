@@ -24,7 +24,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.account.management.AccountOrdersViewModel.Listener
-import com.intermarche.moninter.ui.order.storeLabel
+import com.intermarche.moninter.ui.order.getStoreLabel
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ListHeaderViewModel
@@ -163,7 +163,7 @@ class AccountOrderViewModel(val order: OrderPlaced, resources: AndroidResources,
                                            order.orderNumber,
                                            resources.getPluralString(R.plurals.account_orders_item_count, order.itemCount, order.itemCount),
                                            PriceFormatter.format(Locale.FRANCE, Currency.getInstance("EUR"), order.totalPayable))
-    val orderStoreName = order.storeLabel
+    val orderStoreName = order.getStoreLabel(resources)
     val orderStatus = order.toStatusLabel(resources)
     val orderStatusColor = order.toStatusColorRes()
     val deliveryMethodDrawable = order.deliveryMethod.toImageRes()

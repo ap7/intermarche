@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable name="model" type="com.intermarche.moninter.ui.favourite.GeneralEditTextDialogViewModel"/>
+    </data>
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/value_16dp">
+
+        <TextView
+            android:id="@+id/popup_title"
+            style="@style/AppTheme.TextAppearance.Title.H3"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@{model.getPopupTitle(context)}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Créer une liste de courses​"/>
+
+        <EditText
+            android:id="@+id/text_to_submit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/value_32dp"
+            android:afterTextChanged="@{(text) -> model.afterTextChanged(text)}"
+            android:hint="@{model.getEditTextHint(context)}"
+            android:inputType="text"
+            android:maxLength="40"
+            android:maxLines="1"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/popup_title"/>
+
+        <TextView
+            android:id="@+id/error"
+            style="@style/AppTheme.TextAppearance.Warning"
+            textRes="@{model.errorRes}"
+            visible="@{model.showError}"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/value_16dp"
+            android:text="@{model.errorText}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/text_to_submit"
+            tools:text="Une erreur est survenue"/>
+
+        <com.intermarche.moninter.ui.widget.LoadingButton
+            android:id="@+id/add_to_list_button"
+            style="@style/AppTheme.Button.Borderless"
+            loading="@{model.isButtonLoading}"
+            visible="!model.isError"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/value_16dp"
+            android:enabled="@{model.isSubmitButtonEnabled}"
+            android:onClick="@{() -> model.onSubmitButtonClick()}"
+            android:text="@{model.getSubmitButtonName(context)}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/error"
+            />
+
+        <Button
+            android:id="@+id/cancel"
+            style="@style/AppTheme.Button.Borderless"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/value_16dp"
+            android:layout_marginTop="@dimen/value_16dp"
+            android:onClick="@{() -> model.onCancelButtonClick()}"
+            android:text="@string/cancel"
+            app:layout_constraintEnd_toStartOf="@+id/add_to_list_button"
+            app:layout_constraintTop_toBottomOf="@id/error"
+            />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

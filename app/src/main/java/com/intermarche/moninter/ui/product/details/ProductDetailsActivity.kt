@@ -7,6 +7,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
 import android.view.View.VISIBLE
+import android.widget.LinearLayout.SHOW_DIVIDER_NONE
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.Toolbar
 import com.intermarche.moninter.R
@@ -20,6 +21,10 @@ import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.SignOutViewModel
 import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
+import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
+import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
+import com.intermarche.moninter.ui.favourite.ListItemViewModel
+import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PRODUCT_FAMILY
@@ -29,6 +34,7 @@ import com.intermarche.moninter.ui.product.details.ProductDetailsViewModel.Liste
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
+import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.utils.android.toHtmlSpanned
@@ -41,7 +47,6 @@ import kotlinx.android.synthetic.main.product_details_activity.*
 import kotlinx.android.synthetic.main.state_marketplace_dialog.view.*
 import timber.log.Timber
 import javax.inject.Inject
-import androidx.appcompat.widget.LinearLayoutCompat.SHOW_DIVIDER_NONE as SHOW_DIVIDER_NONE
 
 
 class ProductDetailsActivity : BaseActivity(
@@ -49,7 +54,7 @@ class ProductDetailsActivity : BaseActivity(
             R.layout.product_details_activity_v_3
         } else {
             R.layout.product_details_activity
-        }), Listener, QuantityPickerDialog.OnDialogInteractionListener {
+        }), Listener, QuantityPickerDialog.OnDialogInteractionListener, ChooseBetweenShoppingListsDialogFragmentCallback {
 
 
     companion object {
@@ -148,7 +153,8 @@ class ProductDetailsActivity : BaseActivity(
     override fun onResume() {
         super.onResume()
         viewModel.listener = this
-        tagManager.sendProductDetailECom(this, product, viewModel.currentQuantity.get().toString().toIntOrNull()?:0)
+        tagManager.sendProductDetailECom(this, product, viewModel.currentQuantity.get().toString().toIntOrNull()
+                ?: 0)
     }
 
     override fun onPause() {
@@ -185,6 +191,12 @@ class ProductDetailsActivity : BaseActivity(
     /* ****************************************
      * ViewModel listeners
      * ****************************************/
+    override fun onAddToCart(offerId: String?) {
+        addToShoppingCart(product, tagManager = tagManager, action = {
+            viewModel.updateItemQuantity(product, it, offerId = offerId)
+        })
+    }
+
     override fun onGotoShoppingCart() {
         goTo(ShoppingCartActivity.createIntent(this))
     }
@@ -205,9 +217,6 @@ class ProductDetailsActivity : BaseActivity(
         }
     }
 
-    override fun onAddToCart() {
-        tagManager.sendAddToCartECom(product, this, 1, 0)
-    }
 
     override fun onShowStatePopup() {
 
@@ -242,6 +251,19 @@ class ProductDetailsActivity : BaseActivity(
         tagManager.sendAddToCartECom(product, this, newQuantity, oldQuantity)
         tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
     }
+
+    override fun onAddToShoppingListClick() {
+        ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = supportFragmentManager)
+    }
+
+    override fun onAddToListSuccess(shoppingListItem: ListItemViewModel) {
+        displayConfirmationSnackBar(this@ProductDetailsActivity, shoppingListItem)
+    }
+
+    override fun onGoToProductHeterogeneous(product: Product) {
+        goTo(createIntent(this, product = product, from = null))
+    }
+
 }
 
 

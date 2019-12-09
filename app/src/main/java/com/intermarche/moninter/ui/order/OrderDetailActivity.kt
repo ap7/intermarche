@@ -7,6 +7,7 @@ import android.os.Bundle
 import androidx.appcompat.app.AlertDialog
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.HISTORIC
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
@@ -192,6 +193,8 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
         order.items.map {
             it.product?.let { prod ->
                 viewModel.updateItemQuantity(prod, it.quantityIncrementCount, withSync = false)
+                tagManager.sendAddToCartECom(product = prod,newQuantity = it.quantityIncrementCount,oldQuantity = 0,context = this,form = HISTORIC)
+
             }
         }
         synchronizeCart()

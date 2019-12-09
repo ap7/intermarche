@@ -14,6 +14,10 @@
             android:id="@+id/feature_okhttp_logs"
             android:checkable="true"
             android:title="@string/feature_flipping_okhttp_logs"/>
+        <item
+            android:id="@+id/feature_ga"
+            android:checkable="true"
+            android:title="@string/feature_flipping_google_analytics"/>
     </group>
     <group android:id="@+id/env_group">
         <item
@@ -78,6 +82,10 @@
             android:id="@+id/feature_favourite_products_list"
             android:checkable="true"
             android:title="@string/feature_favourite_products_list"/>
+        <item
+            android:id="@+id/feature_favourite_products_list_second_part"
+            android:checkable="true"
+            android:title="@string/feature_favourite_products_list_second_part"/>
 
     </group>
 </menu>

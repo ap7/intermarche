@@ -8,6 +8,9 @@ import com.intermarche.moninter.analytics.TagContext.Companion.GALLERY_FROM_HOME
 import com.intermarche.moninter.analytics.TagContext.Companion.GALLERY_FROM_RAYON
 import com.intermarche.moninter.analytics.TagContext.Companion.PAGE_NAME_KEY
 import com.intermarche.moninter.analytics.TagContext.Companion.PAGE_TYPE_KEY
+import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.CLASSIC
+import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.HISTORIC
+import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.POP_DISCOUNT
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.HOME
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.RAYON
 import com.intermarche.moninter.analytics.data.favourites.UsualProductsStats
@@ -17,6 +20,7 @@ import com.intermarche.moninter.analytics.trackers.batch.BatchTagManager
 import com.intermarche.moninter.analytics.trackers.contentsquare.ContentSquareTagManager
 import com.intermarche.moninter.analytics.trackers.dynatrace.DynatraceErrorName
 import com.intermarche.moninter.analytics.trackers.dynatrace.DynatraceTagManager
+import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP
 import com.intermarche.moninter.analytics.trackers.google.FireBaseTagManager
 import com.intermarche.moninter.data.util.TagAnalyticsResponseJson.EventTag
 import com.intermarche.moninter.data.util.TagAnalyticsResponseJson.FieldJson
@@ -32,7 +36,9 @@ import com.intermarche.moninter.domain.checkout.CBPaymentStatus.ERROR
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL_SECURITY
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.TIMEOUT
+import com.intermarche.moninter.domain.checkout.OrderRecap
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.getQuantity
 import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.domain.product.search.Query.Filter.Type.BRAND
 import com.intermarche.moninter.domain.product.search.Query.Filter.Type.CATEGORY
@@ -47,6 +53,7 @@ import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.utils.toJavaArrayList
+import com.intermarche.moninter.utils.toList
 import io.reactivex.Observable
 import org.json.JSONObject
 import timber.log.Timber
@@ -900,7 +907,7 @@ class TagManager(private val tagLooper: TagLooper,
                         eComBundle.putString(json.key, defineValue(json.value))
                     }
                 } else {
-                    eComBundle.putString(json.key, defineValue(json.value.toString()))
+                    eComBundle.putString(json.key, defineValue(json.value))
                 }
             }
             val extraJson = valueJson.params.firstOrNull {
@@ -923,11 +930,11 @@ class TagManager(private val tagLooper: TagLooper,
     private fun defineValue(value: String): String {
         return if (value.startsWith(PREFIX_GA) && value.endsWith(PREFIX_GA)) {
             val keyLocal = value.replace("%", "")
-            tagContext.getScreenVariable(keyLocal)?.toString()
+            tagContext.getScreenVariable(keyLocal)?.toString()?.toSlugify()
                     ?: UNDEFINED
 
         } else {
-            value.toSlugify()
+            value
         }
     }
 
@@ -964,7 +971,7 @@ class TagManager(private val tagLooper: TagLooper,
             tag.value.params.forEach {
                 val value = it.value
                 if (value is String && value.startsWith(PREFIX_GA)) {
-                    newParams.add(FieldJson(key = it.key, value = tagContext.getScreenVariable(it.key), values = null))
+                    newParams.add(FieldJson(key = it.key, value = tagContext.getScreenVariable(it.key).toString().toSlugify(), values = null))
                 } else {
                     newParams.add(FieldJson(key = it.key, value = it.value, values = null))
                 }
@@ -979,48 +986,52 @@ class TagManager(private val tagLooper: TagLooper,
 
     }
 
-    fun sendAddToCartECom(product: Product, context: Context, newQuantity: Int, oldQuantity: Int) {
+    fun sendAddToCartECom(product: Product, context: Context, newQuantity: Int, oldQuantity: Int, form: ADD_TO_CART_FROM = CLASSIC) {
         if (newQuantity > oldQuantity) {
             val bundleArray = ArrayList<Bundle>()
             bundleArray.add(product.toBundle(newQuantity))
             updatePageProperties(context)
-            tagEComEvent(context, extraBundle = bundleArray, appellant = "ecom_add_to_cart")
+            tagEComEvent(context, extraBundle = bundleArray, appellant = when (form) {
+                CLASSIC -> "ecom_add_to_cart"
+                HISTORIC -> "ecom_add_to_cart_from_order"
+                POP_DISCOUNT -> "ecom_add_to_cart_from_promo_popin"
+            })
+        } else {
+            sendRemoveFromCartECom(product, context, quantityToRemove = oldQuantity - newQuantity)
         }
     }
 
-    fun sendRemoveFromCartECom(product: Product, context: Context) {
+
+    fun sendRemoveFromCartECom(product: Product, context: Context, quantityToRemove: Int) {
         val bundleArray = ArrayList<Bundle>()
-        bundleArray.add(product.toBundle(0))
+        bundleArray.add(product.toBundle(quantityToRemove))
         updatePageProperties(context)
         tagEComEvent(context, extraBundle = bundleArray, appellant = "ecom_remove_from_cart")
     }
 
-    fun sendClearCartECOM(context: Context, products: List<Product>) {
+    fun sendClearCartECOM(context: Context, items: List<Item>) {
         updatePageProperties(context)
-        tagEComEvent(context, extraBundle = products.map {
-            it.toBundle(0)
+        tagEComEvent(context, extraBundle = items.map {
+            it.product.toBundle(it.product.getQuantity(it.quantityIncrementCount))
         }.toJavaArrayList()
                      , appellant = "ecom_clear_cart")
     }
 
     fun sendGalleriesECom(context: Context, homeShop: List<HomeShop>, from: GALLERIES_FROM_CALLED) {
-        tagEComEvent(context,
-                     extraBundle = homeShop.map { it.toBundle(from) }.toJavaArrayList(),
-                     eventLabel = when (from) {
-                         HOME -> GALLERY_FROM_HOME
-                         RAYON -> GALLERY_FROM_RAYON
-                     },
-                     appellant = "ecom_autopromo_print")
+        homeShop.map {
+            tagEComEvent(context,
+                         extraBundle = arrayListOf(it.toBundle(from)),
+                         eventLabel = it.title.toSlugify(),
+                         appellant = "ecom_autopromo_print")
+        }
+
     }
 
     fun sendGallerieClickECom(context: Context, homeShop: HomeShop, from: GALLERIES_FROM_CALLED) {
         updatePageProperties(context)
         tagEComEvent(context,
                      extraBundle = arrayListOf(homeShop.toBundle(from)),
-                     eventLabel = when (from) {
-                         HOME -> GALLERY_FROM_HOME
-                         RAYON -> GALLERY_FROM_RAYON
-                     },
+                     eventLabel = homeShop.title,
                      appellant = "ecom_autopromo_selected")
     }
 
@@ -1037,14 +1048,37 @@ class TagManager(private val tagLooper: TagLooper,
 
     fun sendDisplayCartECom(context: Context, items: List<Item>) {
         tagEComEvent(context, appellant = "ecom_cart_display", extraBundle = items.map {
-            it.product.toBundle(quantity = it.quantityIncrementCount)
-        }.toJavaArrayList())
+            it.product.toBundle(quantity = it.product.getQuantity(it.quantityIncrementCount))
+        }.toJavaArrayList(),
+                     eventLabel = CHECKOUT_STEP.CART.step.toString())
     }
 
     fun sendCheckoutStepECom(context: Context, items: List<Item>) {
         tagEComEvent(context, appellant = "ecom_checkout_step", extraBundle = items.map {
             it.product.toBundle(quantity = it.quantityIncrementCount)
         }.toJavaArrayList())
+    }
+
+    fun sendOrderRecapECom(context: Context, orderTag: OrderTag) {
+        val orderBundle = orderTag.toBundle()
+        eComTagList.filter {
+            it.technicalName == "ecom_checkout_complete"
+        }.firstOrNull()?.let { eventTag ->
+            val name = eventTag.value.name
+            eventTag.value.params.forEach { param ->
+                if (param.key.toUpperCase(Locale.FRANCE) == EVENT_LABEL_KEY.toUpperCase(Locale.FRANCE)) {
+                    orderBundle.putString(param.key, orderTag.orderId ?: UNDEFINED)
+                } else {
+                    if (!param.value.toString().startsWith(PREFIX_GA)) {
+                        orderBundle.putString(param.key, param.value.toString())
+                    }
+                }
+            }
+            withFireBaseAnalytics {
+                fireBaseTagManager.sendEcomTag(EComTag(name = name, eComBundle = orderBundle))
+            }
+        }
+
     }
 
     private fun updatePageProperties(context: Context) {
@@ -1088,5 +1122,9 @@ class TagManager(private val tagLooper: TagLooper,
 
     enum class GALLERIES_FROM_CALLED {
         HOME, RAYON
+    }
+
+    enum class ADD_TO_CART_FROM {
+        CLASSIC, HISTORIC, POP_DISCOUNT
     }
 }

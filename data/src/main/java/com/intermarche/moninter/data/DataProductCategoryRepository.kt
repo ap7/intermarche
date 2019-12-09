@@ -30,7 +30,7 @@ class DataProductCategoryRepository(private val networkRepository: NetworkProduc
         localRepository.clear()
     }
 
-    override fun observeUniverses(): Observable<List<ProductCategory>> = localRepository.observeRootCategories()
+    override fun observeUniverses(): Observable<List<ProductCategory>> =  localRepository.observeRootCategories()
 
     override fun observeCategories(parent: ProductCategory): Observable<List<ProductCategory>> = localRepository.observeCategories(parent)
 

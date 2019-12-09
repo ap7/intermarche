@@ -17,6 +17,7 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MARKET_PLACE
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFavouriteProductsListSecondPartEnabled
 import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
 import com.intermarche.moninter.ui.shared.views.ImageOption
 import com.intermarche.moninter.ui.shared.views.benefit.BenefitView
@@ -57,6 +58,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     val importantPictoLabel by bindView<TextView>(R.id.product_important_picto_label)
     val marketPlaceSellerView by bindView<TextView>(R.id.market_place_seller)
     val marketPlaceDeliveryView by bindView<TextView>(R.id.market_place_delivery)
+    val addToShoppingListButton by bindView<ImageView>(R.id.add_product_to_list_button)
 
     private var listener: ProductClickListener? = null
 
@@ -79,7 +81,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     }
 
 
-    fun bind(model: Model, isExpanded: Boolean, isProductReplace: Boolean) {
+    fun bind(model: Model, isExpanded: Boolean, isProductReplace: Boolean, isUserConnected: Boolean) {
         shoppingCartView.setImageResource(if (isProductReplace) R.drawable.ic_substitution else R.drawable.ic_cart_add)
         model.apply {
             if (LocalFeatureFlipping.isFeatureActivated(MARKET_PLACE)) {
@@ -105,9 +107,9 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             descriptionTextView.text = description
             conditioningTextView.text = product.conditioning
             priceTextView.text = price
-            if (pricePerUnit!=null){
+            if (pricePerUnit != null) {
                 volumePriceTextView.text = pricePerUnit
-            }else{
+            } else {
                 volumePriceTextView.go()
             }
             product.toVolumeLabel()?.let {
@@ -162,6 +164,14 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                     bindBenefit(benefit)
                     show()
                 }
+            }
+
+            addToShoppingListButton.apply {
+                visibility = if (!model.product.isMarketPlace && isUserConnected && !isProductReplace && isFavouriteProductsListSecondPartEnabled()) {
+                    View.VISIBLE
+                } else View.GONE
+            }.setOnClickListener {
+                listener?.onAddToShoppingListClick(product)
             }
 
         }
@@ -274,6 +284,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
         fun onShoppingCartClick(view: ProductCellLayout, model: Model)
         fun onShoppingCartQuantityClick(view: ProductCellLayout, model: Model)
         fun onShowDetails(product: Product)
+        fun onAddToShoppingListClick(product: Product)
     }
 
     data class Model(val product: Product,
@@ -289,7 +300,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                      val pictogramsToQuickView: List<Product.Pictogram>,
                      val productOrigin: String?,
                      val marketPlaceSeller: String?,
-                     val offerId :String?=null,
+                     val offerId: String? = null,
                      val marketPlaceDelivery: String?) {
 
         override fun equals(other: Any?): Boolean {

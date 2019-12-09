@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:focusableInTouchMode="true"
-	android:paddingBottom="@dimen/value_8dp">
+    android:paddingBottom="@dimen/value_8dp">
 
     <!-- BARCODE -->
     <androidx.constraintlayout.widget.Group
@@ -50,6 +50,7 @@
         style="@style/AppTheme.TextAppearance.White"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/value_16dp"
         android:background="@color/order_status_confirmed"
         android:drawablePadding="@dimen/value_16dp"
         android:drawableStart="@drawable/ic_cart"
@@ -67,7 +68,6 @@
         android:src="@drawable/ic_pickup"
         android:tint="@color/black"
         app:layout_constraintBottom_toBottomOf="@id/order_detail_access_mode_label"
-        app:layout_constraintEnd_toStartOf="@id/order_detail_slot"
         app:layout_constraintStart_toStartOf="@id/guideline_left"
         app:layout_constraintTop_toTopOf="@id/order_detail_slot"/>
 
@@ -77,8 +77,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/value_16dp"
-        android:paddingTop="@dimen/value_16dp"
-        app:layout_constraintBottom_toTopOf="@id/order_detail_access_mode_label"
+        android:layout_marginTop="@dimen/value_16dp"
         app:layout_constraintEnd_toEndOf="@id/guideline_right"
         app:layout_constraintStart_toEndOf="@id/order_detail_access_mode_img"
         app:layout_constraintTop_toBottomOf="@id/order_detail_status"
@@ -88,9 +87,9 @@
         android:id="@+id/order_detail_access_mode_label"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:paddingBottom="@dimen/value_16dp"
-        app:layout_constraintEnd_toEndOf="@id/order_detail_slot"
-        app:layout_constraintStart_toStartOf="@id/order_detail_slot"
+        android:layout_marginStart="@dimen/value_16dp"
+        app:layout_constraintEnd_toEndOf="@id/guideline_right"
+        app:layout_constraintStart_toEndOf="@id/order_detail_access_mode_img"
         app:layout_constraintTop_toBottomOf="@id/order_detail_slot"
         tools:text="Drive piéton"/>
 
@@ -104,7 +103,6 @@
         android:src="@drawable/ic_store"
         android:tint="@color/black"
         app:layout_constraintBottom_toBottomOf="@id/order_detail_store_address"
-        app:layout_constraintEnd_toStartOf="@id/order_detail_store_label"
         app:layout_constraintStart_toStartOf="@id/guideline_left"
         app:layout_constraintTop_toTopOf="@id/order_detail_store_label"/>
 
@@ -114,7 +112,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/value_16dp"
-        android:paddingTop="@dimen/value_16dp"
+        android:layout_marginTop="@dimen/value_16dp"
         app:layout_constraintEnd_toEndOf="@id/guideline_right"
         app:layout_constraintStart_toEndOf="@id/order_detail_store_ic"
         app:layout_constraintTop_toBottomOf="@id/order_detail_access_mode_label"
@@ -125,9 +123,9 @@
         style="@style/AppTheme.TextAppearance"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:paddingBottom="@dimen/value_16dp"
-        app:layout_constraintEnd_toEndOf="@id/order_detail_store_label"
-        app:layout_constraintStart_toStartOf="@id/order_detail_store_label"
+        android:layout_marginStart="@dimen/value_16dp"
+        app:layout_constraintEnd_toEndOf="@id/guideline_right"
+        app:layout_constraintStart_toEndOf="@id/order_detail_store_ic"
         app:layout_constraintTop_toBottomOf="@id/order_detail_store_label"
         tools:text="33 rue du Chemin pourpre, 750011 Paris"/>
 
@@ -141,7 +139,6 @@
         android:src="@drawable/ic_wallet"
         android:tint="@color/black"
         app:layout_constraintBottom_toBottomOf="@id/order_detail_cart_recap"
-        app:layout_constraintEnd_toStartOf="@id/order_detail_cart_payment"
         app:layout_constraintStart_toStartOf="@id/guideline_left"
         app:layout_constraintTop_toTopOf="@id/order_detail_cart_payment"/>
 
@@ -151,7 +148,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/value_16dp"
-        android:paddingTop="@dimen/value_16dp"
+        android:layout_marginTop="@dimen/value_16dp"
         app:layout_constraintEnd_toEndOf="@id/guideline_right"
         app:layout_constraintStart_toEndOf="@id/order_detail_cart_ic"
         app:layout_constraintTop_toBottomOf="@id/order_detail_store_address"
@@ -162,9 +159,10 @@
         style="@style/AppTheme.TextAppearance"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:paddingBottom="@dimen/value_16dp"
-        app:layout_constraintEnd_toEndOf="@id/order_detail_cart_payment"
-        app:layout_constraintStart_toStartOf="@id/order_detail_cart_payment"
+        android:layout_marginBottom="@dimen/value_16dp"
+        android:layout_marginStart="@dimen/value_16dp"
+        app:layout_constraintEnd_toEndOf="@id/guideline_right"
+        app:layout_constraintStart_toEndOf="@id/order_detail_cart_ic"
         app:layout_constraintTop_toBottomOf="@id/order_detail_cart_payment"
         tools:text="17 articles - 101,89 €"/>
 
@@ -177,6 +175,7 @@
         android:layout_height="wrap_content"
         android:layout_marginEnd="@dimen/value_16dp"
         android:layout_marginStart="@dimen/value_16dp"
+        android:layout_marginTop="@dimen/value_16dp"
         android:text="@string/order_reminder_add_event"
         app:layout_constraintEnd_toEndOf="@id/guideline_right"
         app:layout_constraintStart_toStartOf="@id/guideline_left"
@@ -207,12 +206,13 @@
         android:layout_height="wrap_content"
         android:layout_marginEnd="@dimen/value_16dp"
         android:layout_marginStart="@dimen/value_16dp"
+        android:layout_marginTop="@dimen/value_16dp"
         android:text="@string/order_relaunch_order"
         android:visibility="gone"
         app:layout_constraintEnd_toEndOf="@id/guideline_right"
         app:layout_constraintStart_toStartOf="@id/guideline_left"
         app:layout_constraintTop_toBottomOf="@id/order_details_add_reminder_button"
-        tools:visibility="gone"/>
+        tools:visibility="visible"/>
     <!-- relaunch order -->
 
     <!-- CANCELING ORDER -->
@@ -247,10 +247,11 @@
         style="@style/AppTheme.TextAppearance.Warning"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/value_16dp"
         android:text="@string/order_details_non_cancelable_title"
         app:layout_constraintEnd_toEndOf="@id/order_details_non_cancellable_group"
         app:layout_constraintStart_toStartOf="@id/order_details_non_cancellable_group"
-        app:layout_constraintTop_toBottomOf="@id/order_details_add_reminder_button"/>
+        app:layout_constraintTop_toBottomOf="@id/order_details_relaunch_order"/>
 
     <TextView
         android:id="@+id/order_details_non_cancellable_msg"

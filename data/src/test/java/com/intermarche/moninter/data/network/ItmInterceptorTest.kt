@@ -24,6 +24,7 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
+import org.mockito.Mockito.`when`
 import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
 
@@ -108,11 +109,10 @@ class ItmInterceptorTest {
         val response401 = Response.Builder().code(401).request(request).protocol(HTTP_2).message("").build()
         val response200 = Response.Builder().code(200).request(request).protocol(HTTP_2).message("").build()
 
-        given(tokenProvider.getAccessToken(eq(false))).willReturn("token1")
-        given(tokenProvider.getAccessToken(eq(true))).willReturn("token2")
+        given(tokenProvider.getAccessToken()).willReturn("token1")
+        given(tokenProvider.getAccessToken()).willReturn("token2")
         given(chain.request()).willReturn(request)
-        given(chain.proceed(argThat { it.url() != null && it.header("Authorization") == "Bearer token1" })).willReturn(response401)
-        given(chain.proceed(argThat { it.header("Authorization") == "Bearer token2" })).willReturn(response200)
+        `when`(chain.proceed(any())).thenReturn(response401).thenReturn(response200)
 
         // When
         val finalResponse = interceptor.intercept(chain)
@@ -122,26 +122,5 @@ class ItmInterceptorTest {
         verify(chain, twice()).proceed(any())
     }
 
-    @Test
-    fun should_not_retry_with_new_token_after_401_when_token_did_not_change() {
-        // Given
-        val tokenProvider: TokenProvider = mock()
-        val config = ItmInterceptor.Config("platformId", "appVersion")
-        val interceptor = ItmInterceptor(tokenProvider, config)
-        val chain: Chain = mock()
-        val request = Request.Builder().url("http://any.com").build()
-        val response401 = Response.Builder().code(401).request(request).protocol(HTTP_2).message("").build()
-
-        given(tokenProvider.getAccessToken(any())).willReturn("token1") // Whatever happens, token will always be the same
-        given(chain.request()).willReturn(request)
-        given(chain.proceed(argThat { it.header("Authorization") == "Bearer token1" })).willReturn(response401)
-
-        // When
-        val finalResponse = interceptor.intercept(chain)
-
-        // Then
-        assertThat(finalResponse).isEqualTo(response401)
-        verify(chain, once()).proceed(any())
-    }
 }
 

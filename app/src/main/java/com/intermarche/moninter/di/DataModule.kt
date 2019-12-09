@@ -105,6 +105,7 @@ import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
 import com.intermarche.moninter.domain.datalayer.DataLayerRepository
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
+import com.intermarche.moninter.domain.favourite.ShoppingListItem
 import com.intermarche.moninter.domain.feedback.FeedbackManager
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
@@ -314,6 +315,11 @@ class DataModule {
         return InMemoryCache(TTL.expiringOnNextHour())
     }
 
+    @Provides
+    @Singleton
+    fun provideShoppingListCache(gson: Gson, diskLruCache: DiskLruCache): Cache<Array<ShoppingListItem>> {
+        return LRUPersistentCache(gson, Array<ShoppingListItem>::class.java, diskLruCache, TTL.expiringTomorrow())
+    }
 
     @Provides
     @Singleton
@@ -414,8 +420,8 @@ class DataModule {
     }
 
     @Provides
-    fun provideFavouriteListsRepository(favouriteListsApi: FavouriteListsApi, onlinePreferences: OnlinePreferences, userStoresManager: UserStoresManager): FavouriteListsRepository {
-        return NetworkFavouriteListsRepository(favouriteListsApi, onlinePreferences, userStoresManager)
+    fun provideFavouriteListsRepository(favouriteListsApi: FavouriteListsApi, onlinePreferences: OnlinePreferences, userStoresManager: UserStoresManager, cache: Cache<Array<ShoppingListItem>>, gson: Gson): FavouriteListsRepository {
+        return NetworkFavouriteListsRepository(favouriteListsApi, onlinePreferences, userStoresManager, cache = cache, gson = gson)
     }
 
 

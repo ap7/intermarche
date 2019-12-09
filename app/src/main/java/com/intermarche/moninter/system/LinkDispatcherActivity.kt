@@ -5,6 +5,8 @@ import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
+import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
+import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.store.shop.ShopRepository
@@ -23,6 +25,8 @@ class LinkDispatcherActivity : BaseActivity(R.layout.splash_screen_layout), Mand
     @Inject lateinit var prospectusRepository: ProspectusRepository
     @Inject lateinit var userSession: UserSession
     @Inject lateinit var getProductDetailsInteractor: GetProductDetailsInteractor
+    @Inject lateinit var productCategoryRepository: ProductCategoryRepository
+    @Inject lateinit var favouriteListsRepository: FavouriteListsRepository
     @Inject lateinit var syncer: ShoppingCartSyncer
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -40,7 +44,9 @@ class LinkDispatcherActivity : BaseActivity(R.layout.splash_screen_layout), Mand
                                           prospectusRepository,
                                           userSession,
                                           getProductDetailsInteractor,
-                                          syncer)
+                                          syncer,
+                                          productCategoryRepository,
+                                          favouriteListsRepository)
         try {
             uriMapper.dispatchIntent(intent)
         } catch (e: IllegalArgumentException) {

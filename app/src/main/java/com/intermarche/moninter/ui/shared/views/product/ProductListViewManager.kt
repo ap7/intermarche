@@ -36,7 +36,8 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
                              sortOrderEnabled: Boolean = true,
                              private val headerEnabled: Boolean = true,
                              private val tagContext: TagContext,
-                             private val isProductReplace: Boolean = false) : ProductListAdapter.OnItemClickListener, RefreshCallbacks {
+                             private val isProductReplace: Boolean = false,
+                             private val isUserConnected: Boolean) : ProductListAdapter.OnItemClickListener, RefreshCallbacks {
 
     companion object {
         private const val STATE_RECYCLER_VIEW = "ProductListViewManager-recycler.view"
@@ -56,7 +57,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
     }
 
     private val productsAdapter by unsafeLazy {
-        ProductListAdapter(recyclerView.context, this, isProductReplace)
+        ProductListAdapter(recyclerView.context, this, isProductReplace, isUserConnected)
     }
 
     init {
@@ -147,6 +148,10 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
         callbacks.onShowDetails(product, view)
     }
 
+    override fun onAddToShoppingListClick(product: Product) {
+        callbacks.onAddToShoppingListClick(product)
+    }
+
     /* ***************** */
     /*     Callbacks     */
     /* ***************** */
@@ -161,6 +166,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
         fun onRetryRequested()
         fun onShowDetails(product: Product, view: ProductCellLayout)
         fun onQuickViewOpened(product: Product)
+        fun onAddToShoppingListClick(product: Product)
     }
 
 

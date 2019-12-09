@@ -55,6 +55,13 @@ import retrofit2.converter.gson.GsonConverterFactory
 import java.io.File
 import java.util.concurrent.TimeUnit.SECONDS
 import javax.inject.Singleton
+import co.datadome.sdk.DataDomeInterceptor
+import co.datadome.sdk.DataDomeSDK
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isDataDomeEnabled
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isDataDomeForced
+import okhttp3.Interceptor
+import okhttp3.Response
+
 
 @Module
 class NetworkModule {
@@ -83,8 +90,14 @@ class NetworkModule {
 
     @Provides
     @Singleton
-    fun provideOkHttpClient(cache: Cache, itmInterceptor: ItmInterceptor): OkHttpClient {
-        return Builder()
+    fun provideDataDomeInterceptor(application: Application) =
+            DataDomeInterceptor(application, DataDomeSDK.with(application, BuildConfig.DATA_DOME_API_KEY, BuildConfig.VERSION_NAME))
+
+    @Provides
+    @Singleton
+    fun provideOkHttpClient(cache: Cache, itmInterceptor: ItmInterceptor, dataDomeInterceptor: DataDomeInterceptor): OkHttpClient {
+
+        val builder = Builder()
                 .connectTimeout(CONNECTION_TIMEOUT, SECONDS)
                 .readTimeout(READ_TIMEOUT, SECONDS)
                 .addInterceptor(HttpLoggingInterceptor().apply {
@@ -92,7 +105,24 @@ class NetworkModule {
                 })
                 .addInterceptor(itmInterceptor)
                 .cache(cache)
-                .build()
+
+        if(isDataDomeEnabled()){
+            builder.addInterceptor(dataDomeInterceptor)
+            if(isDataDomeForced()){
+                builder.addNetworkInterceptor(this@NetworkModule::addDatadomeHeader)
+            }
+        }
+
+        return builder.build()
+    }
+
+    private fun addDatadomeHeader(chain: Interceptor.Chain): Response {
+        return chain.proceed(
+                chain.request()
+                        .newBuilder()
+                        .header("User-Agent", "BLOCKUA")
+                        .build()
+        )
     }
 
     @Provides
@@ -137,16 +167,16 @@ class NetworkModule {
     @Singleton
     fun provideSignInApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): SignInApi {
         return buildRetrofit(okHttpClient = okHttpClient,
-                             baseUrl = urlEnvConfig.signInApiBaseUrl,
-                             gsonConverterFactory = gsonConverterFactory).create(SignInApi::class.java)
+                baseUrl = urlEnvConfig.signInApiBaseUrl,
+                gsonConverterFactory = gsonConverterFactory).create(SignInApi::class.java)
     }
 
     @Provides
     @Singleton
     fun provideAccountApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): AccountApi {
         return buildRetrofit(okHttpClient = okHttpClient,
-                             baseUrl = urlEnvConfig.accountApiBaseUrl,
-                             gsonConverterFactory = gsonConverterFactory).create(AccountApi::class.java)
+                baseUrl = urlEnvConfig.accountApiBaseUrl,
+                gsonConverterFactory = gsonConverterFactory).create(AccountApi::class.java)
     }
 
     @Provides
@@ -163,56 +193,56 @@ class NetworkModule {
     @Singleton
     fun provideProductApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): ProductSearchApi {
         return buildRetrofit(okHttpClient = okHttpClient,
-                             baseUrl = urlEnvConfig.productApiBaseUrl,
-                             gsonConverterFactory = gsonConverterFactory).create(ProductSearchApi::class.java)
+                baseUrl = urlEnvConfig.productApiBaseUrl,
+                gsonConverterFactory = gsonConverterFactory).create(ProductSearchApi::class.java)
     }
 
     @Provides
     @Singleton
     fun provideStoreApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): StoreApi {
         return buildRetrofit(okHttpClient = okHttpClient,
-                             baseUrl = urlEnvConfig.storeApiBaseUrl,
-                             gsonConverterFactory = gsonConverterFactory).create(StoreApi::class.java)
+                baseUrl = urlEnvConfig.storeApiBaseUrl,
+                gsonConverterFactory = gsonConverterFactory).create(StoreApi::class.java)
     }
 
     @Provides
     @Singleton
     fun provideShoppingCartApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): ShoppingCartApi {
         return buildRetrofit(okHttpClient = okHttpClient,
-                             baseUrl = urlEnvConfig.shoppingCartApiBaseUrl,
-                             gsonConverterFactory = gsonConverterFactory).create(ShoppingCartApi::class.java)
+                baseUrl = urlEnvConfig.shoppingCartApiBaseUrl,
+                gsonConverterFactory = gsonConverterFactory).create(ShoppingCartApi::class.java)
     }
 
     @Provides
     @Singleton
     fun provideCheckoutApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): CheckoutApi {
         return buildRetrofit(okHttpClient = okHttpClient,
-                             baseUrl = urlEnvConfig.checkoutApiBaseUrl,
-                             gsonConverterFactory = gsonConverterFactory).create(CheckoutApi::class.java)
+                baseUrl = urlEnvConfig.checkoutApiBaseUrl,
+                gsonConverterFactory = gsonConverterFactory).create(CheckoutApi::class.java)
     }
 
     @Provides
     @Singleton
     fun provideProductCategoryApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): ProductCategoryApi {
         return buildRetrofit(okHttpClient = okHttpClient,
-                             baseUrl = urlEnvConfig.productCategoryApiBaseUrl,
-                             gsonConverterFactory = gsonConverterFactory).create(ProductCategoryApi::class.java)
+                baseUrl = urlEnvConfig.productCategoryApiBaseUrl,
+                gsonConverterFactory = gsonConverterFactory).create(ProductCategoryApi::class.java)
     }
 
     @Provides
     @Singleton
     fun provideLoyaltyApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): LoyaltyApi {
         return buildRetrofit(okHttpClient = okHttpClient,
-                             baseUrl = urlEnvConfig.loyaltyApiBaseUrl,
-                             gsonConverterFactory = gsonConverterFactory).create(LoyaltyApi::class.java)
+                baseUrl = urlEnvConfig.loyaltyApiBaseUrl,
+                gsonConverterFactory = gsonConverterFactory).create(LoyaltyApi::class.java)
     }
 
     @Provides
     @Singleton
     fun provideAppVersioningApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): AppVersioningApi {
         return buildRetrofit(okHttpClient = okHttpClient,
-                             baseUrl = urlEnvConfig.appVersionApiBaseUrl,
-                             gsonConverterFactory = gsonConverterFactory).create(AppVersioningApi::class.java)
+                baseUrl = urlEnvConfig.appVersionApiBaseUrl,
+                gsonConverterFactory = gsonConverterFactory).create(AppVersioningApi::class.java)
 
     }
 
@@ -220,8 +250,8 @@ class NetworkModule {
     @Singleton
     fun provideProspectusApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): ProspectusApi {
         return buildRetrofit(okHttpClient = okHttpClient,
-                             baseUrl = urlEnvConfig.appProspectusApiBaseUrl,
-                             gsonConverterFactory = gsonConverterFactory).create(ProspectusApi::class.java)
+                baseUrl = urlEnvConfig.appProspectusApiBaseUrl,
+                gsonConverterFactory = gsonConverterFactory).create(ProspectusApi::class.java)
 
     }
 
@@ -229,8 +259,8 @@ class NetworkModule {
     @Singleton
     fun provideOrdersPlacedApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): OrdersPlacedApi {
         return buildRetrofit(okHttpClient = okHttpClient,
-                             baseUrl = urlEnvConfig.ordersPlacedApiBaseUrl,
-                             gsonConverterFactory = gsonConverterFactory).create(OrdersPlacedApi::class.java)
+                baseUrl = urlEnvConfig.ordersPlacedApiBaseUrl,
+                gsonConverterFactory = gsonConverterFactory).create(OrdersPlacedApi::class.java)
 
     }
 
@@ -238,8 +268,8 @@ class NetworkModule {
     @Singleton
     fun provideDicountCodeApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): DiscountCodeApi {
         return buildRetrofit(okHttpClient = okHttpClient,
-                             baseUrl = urlEnvConfig.ordersPlacedApiBaseUrl,
-                             gsonConverterFactory = gsonConverterFactory).create(DiscountCodeApi::class.java)
+                baseUrl = urlEnvConfig.ordersPlacedApiBaseUrl,
+                gsonConverterFactory = gsonConverterFactory).create(DiscountCodeApi::class.java)
 
     }
 
@@ -247,16 +277,16 @@ class NetworkModule {
     @Singleton
     fun provideCouponApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): CouponApi {
         return buildRetrofit(okHttpClient = okHttpClient,
-                             baseUrl = urlEnvConfig.couponApiBaseUrl,
-                             gsonConverterFactory = gsonConverterFactory).create(CouponApi::class.java)
+                baseUrl = urlEnvConfig.couponApiBaseUrl,
+                gsonConverterFactory = gsonConverterFactory).create(CouponApi::class.java)
     }
 
     @Provides
     @Singleton
     fun provideTermsOfServiceApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): TermsOfServiceApi {
         return buildRetrofit(okHttpClient = okHttpClient,
-                             baseUrl = urlEnvConfig.termsOfServiceUrl,
-                             gsonConverterFactory = gsonConverterFactory).create(TermsOfServiceApi::class.java)
+                baseUrl = urlEnvConfig.termsOfServiceUrl,
+                gsonConverterFactory = gsonConverterFactory).create(TermsOfServiceApi::class.java)
     }
 
     @Provides

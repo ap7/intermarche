@@ -35,7 +35,7 @@ class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_act
     override var screenNamesList: List<String>? = null
 
     companion object {
-        fun createIntent(source: Activity, url: String, useCashback: Boolean = false, cartItemsSnap: List<Item>, cartId: String) = source.intentFor<PaymentWebViewActivity>().apply {
+        fun createIntent(source: Activity, url: String, useCashback: Boolean = false, cartItemsSnap: List<Item>, cartId: String?) = source.intentFor<PaymentWebViewActivity>().apply {
             putExtra(URL_PARAM, url)
             putExtra(USE_CASHBACK_PARAM, useCashback)
 

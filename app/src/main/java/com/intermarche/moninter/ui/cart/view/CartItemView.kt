@@ -15,6 +15,7 @@ import com.intermarche.moninter.ui.shared.views.ImageOption
 import com.intermarche.moninter.ui.shared.views.benefit.BenefitView
 import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
+import com.intermarche.moninter.ui.widget.GATagButtonView
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.android.toOriginFormat
 import com.intermarche.moninter.utils.go
@@ -40,7 +41,7 @@ class CartItemView(override val view: View, private val callbacks: Callbacks, va
     private val quantityReadOnlyView = view.findViewById<TextView>(R.id.cart_item_quantity_unavailable)
     private val availableView = view.findViewById<View>(R.id.cart_item_available)
     private val unavailableView = view.findViewById<View>(R.id.cart_item_unavailable)
-    private val replaceView = view.findViewById<View>(R.id.cart_item_unavailable_replace)
+    private val replaceView = view.findViewById<GATagButtonView>(R.id.cart_item_unavailable_replace)
     private val importantPictoContainer = view.findViewById<LinearLayout>(R.id.cart_item_important_picto)
     private val importantPictoForAnimations = view.findViewById<ImageView>(R.id.product_important_picto_icon_animations)
     private val importantPictoIcon = view.findViewById<ImageView>(R.id.product_important_picto_icon)

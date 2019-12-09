@@ -61,10 +61,11 @@ class ProductUniversesActivity : NavigableActivity(R.layout.product_universes_ac
         injector.appComponent().inject(this)
         viewManager = ProductUniversesViewManager(view = rootView,
                                                   onCategoryClick = { uiCategory ->
+                                                      tagContext.updatePageCategory(uiCategory.category)
                                                       goTo(ProductShelvesActivity.createIntent(this, uiCategory.category))
                                                   },
                                                   onPromotionsClick = { uiShop ->
-                                                      goTo(GalleriesActivity.createIntent(this,isFromUniverses = true))
+                                                      goTo(GalleriesActivity.createIntent(this, isFromUniverses = true))
                                                   },
                                                   onChangeStore = { goTo(StoreLocatorActivity.createIntent(this)) })
 

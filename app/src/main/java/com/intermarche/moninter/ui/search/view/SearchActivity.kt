@@ -10,9 +10,9 @@ import androidx.appcompat.widget.SearchView.OnQueryTextListener
 import androidx.recyclerview.widget.DefaultItemAnimator
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagError
 import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.core.product.toSelectedFilters
-import com.intermarche.moninter.data.analytics.TagError
 import com.intermarche.moninter.databinding.SearchActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
@@ -106,10 +106,8 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     @Parcelize
     data class DeepLinkOptions(val keyword: String, val filters: List<Int>) : Parcelable
 
-    @Inject
-    lateinit var viewModel: SearchViewModel
-    @Inject
-    lateinit var autocompleteViewModelFactory: ProductSearchAutocompleteViewModelFactory
+    @Inject lateinit var viewModel: SearchViewModel
+    @Inject lateinit var autocompleteViewModelFactory: ProductSearchAutocompleteViewModelFactory
     private lateinit var autocompleteViewModel: ProductSearchAutocompleteViewModel
     private val bindings by bind<SearchActivityBinding>(R.id.search_activity)
 
@@ -144,7 +142,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         if (intent.hasExtra(PARAM_SHOULD_SHOW_SCAN_BAR)) {
             showScan = intent.getBooleanExtra(PARAM_SHOULD_SHOW_SCAN_BAR, true)
         }
-        searchViewManager = SearchViewManager(rootView, this, initialQuery, isUserConnected = viewModel.userSession.isSignedIn())
+        searchViewManager = SearchViewManager(rootView, this, initialQuery, isUserConnected = viewModel.userSession.isSignedIn(), tagContext = tagContext)
 
         autocompleteViewModel = getViewModel { autocompleteViewModelFactory.supply() }
 
@@ -162,6 +160,8 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         searchViewManager.setOnQueryTextListener(object : OnQueryTextListener {
             override fun onQueryTextSubmit(text: String): Boolean {
                 tagManager.sendProductSearch()
+                tagContext.updateListName(text)
+                tagManager.tagEvent(this@SearchActivity, getString(R.string.interaction_search_product_completion), eventLabel = text)
                 autocompleteViewModel.saveLastQuery(text)
                 setResultsMode(text)
                 return true
@@ -414,6 +414,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
      * Autocomplete listeners
      * *********************************************/
     override fun onSuggestionChosen(suggestion: String) {
+        tagContext.updateSearchKeyword(suggestion)
         searchViewManager.setQuery(suggestion)
     }
 
@@ -443,6 +444,8 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = product.marketPlace?.offerId)
         tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
+        tagManager.sendAddToCartECom(product, this, newQuantity, oldQuantity)
+
     }
 
     private fun showQuantityPicker(product: Product) {
@@ -468,11 +471,12 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
     override fun onShoppingCartClick(model: ProductCellLayout.Model) {
         updateMarketPlacePriceLocal(model.product)
-        dialog = addToShoppingCart(model.product) { quantity ->
+        dialog = addToShoppingCart(model.product, tagManager = tagManager, action = { quantity ->
             viewModel.updateItemQuantity(model.product, quantity, offerId = model.product.marketPlace?.offerId)
-        }
+        })
         tagManager.sendAddToCartFromSearch(model.product)
         tagManager.sendAdjustAddToCartEvent()
+
     }
 
     override fun onShoppingCartQuantityClick(model: ProductCellLayout.Model) {
@@ -508,6 +512,8 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     override fun onShowDetails(product: Product, view: ProductCellLayout) {
         val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view, toolbar!!)
         this.window.applyDefaultTransitions()
+        val quantity = viewModel.getShoppingCartItem(product.idProduit)?.quantityIncrementCount ?: 0
+        tagManager.sendProductClickECom(this, product, quantity)
         startActivity(ProductDetailsActivity.createIntent(this, product, FROM_SEARCH), activityOptions.toBundle())
     }
 

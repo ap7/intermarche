@@ -1,33 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<layout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <data>
-        <variable
-            name="model"
-            type="com.intermarche.moninter.ui.store.StoreDetailViewModel"/>
-    </data>
-
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="match_parent"
+    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/off_white"
         tools:showIn="@layout/store_detail_activity">
 
-        <fragment
-            android:id="@+id/store_map"
-            class="com.intermarche.moninter.ui.store.TouchableMapFragment"
-            android:layout_width="match_parent"
-            android:layout_height="160dp"
+        <Button android:id="@+id/store_tel"
+            style="@style/AppTheme.Button.Borderless"
+            visible="@{model.hasPhoneNumber}"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:drawablePadding="@dimen/value_4dp"
+            android:drawableStart="@drawable/ic_phone"
+            android:onClick="@{model::onPhone}"
+            android:text="@{model.phoneNumber}"
             app:layout_constraintLeft_toLeftOf="parent"
-            app:layout_constraintRight_toRightOf="parent"
-            app:layout_constraintTop_toTopOf="parent"/>
+            app:layout_constraintTop_toBottomOf="@+id/store_address"
+            tools:text="0101010101" />
 
-        <TextView
-            android:id="@+id/store_label"
+        <Button android:id="@+id/store_cta_goto"
+            style="@style/AppTheme.Button.FABWithText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/value_8dp"
+            android:drawableTop="@drawable/ic_directions"
+            android:onClick="@{model::onGoto}"
+            android:padding="@dimen/value_8dp"
+            android:text="@string/store_detail_cta_goto_label"
+            app:layout_constraintBottom_toBottomOf="@+id/store_map"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/store_map" />
+
+        <TextView android:id="@+id/store_label"
             style="@style/AppTheme.TextAppearance.Title.H4"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -39,11 +47,9 @@
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintRight_toLeftOf="@+id/store_cta_goto"
             app:layout_constraintTop_toBottomOf="@+id/store_map"
-            tools:text="Express Intermarché Paris - Super Alim. Gare de Lyon"
-            />
+            tools:text="Express Intermarché Paris - Super Alim. Gare de Lyon" />
 
-        <TextView
-            android:id="@+id/store_address"
+        <TextView android:id="@+id/store_address"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginLeft="@dimen/value_16dp"
@@ -53,56 +59,39 @@
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintRight_toRightOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/store_label"
-            tools:text="30 Rue du Chemin Vert\n75001 Paris"
             app:layout_goneMarginBottom="@dimen/value_16dp"
-            />
+            tools:text="30 Rue du Chemin Vert\n75001 Paris" />
 
-        <Button
-            android:id="@+id/store_tel"
-            style="@style/AppTheme.Button.Borderless"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:drawablePadding="@dimen/value_4dp"
-            android:drawableStart="@drawable/ic_phone"
-            android:onClick="@{model::onPhone}"
-            android:text="@{model.phoneNumber}"
-            app:layout_constraintLeft_toLeftOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/store_address"
-            visible="@{model.hasPhoneNumber}"
-            tools:text="0101010101"
-            />
-
-        <com.intermarche.moninter.ui.widget.LoadingButton
-            android:id="@+id/store_cta_choose"
+        <com.intermarche.moninter.ui.widget.LoadingButton android:id="@+id/store_cta_choose"
+            drawableEnd="@{model.isPrivate ? @drawable/ic_lock_inverse : null}"
+            loading="@{model.saveInProgress}"
+            visible="@{model.canChoose}"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:onClick="@{model::onChoose}"
-            android:text="@string/store_detail_cta_choose_label"
-            app:layout_constraintTop_toBottomOf="@+id/store_tel"
-            visible="@{model.canChoose}"
-            android:layout_marginStart="@dimen/value_8dp"
-            android:layout_marginEnd="@dimen/value_8dp"
-            loading="@{model.saveInProgress}"
             android:layout_marginBottom="@dimen/value_16dp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            drawableEnd="@{model.isPrivate ? @drawable/ic_lock_inverse : null}"
+            android:layout_marginEnd="@dimen/value_8dp"
+            android:layout_marginStart="@dimen/value_8dp"
+            android:onClick="@{model::onChoose}"
             android:paddingEnd="@dimen/value_24dp"
             android:paddingStart="@dimen/value_24dp"
-            />
+            android:text="@string/store_detail_cta_choose_label"
+            app:eventLabel="@{model.eventLabelChooseStore}"
+            app:eventName="@string/interaction_store_locator_detail_choose"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/store_tel" />
 
-        <Button
-            android:id="@+id/store_cta_goto"
-            style="@style/AppTheme.Button.FABWithText"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="@dimen/value_8dp"
-            android:padding="@dimen/value_8dp"
-            android:drawableTop="@drawable/ic_directions"
-            android:onClick="@{model::onGoto}"
-            android:text="@string/store_detail_cta_goto_label"
-            app:layout_constraintBottom_toBottomOf="@+id/store_map"
+        <fragment android:id="@+id/store_map"
+            class="com.intermarche.moninter.ui.store.TouchableMapFragment"
+            android:layout_width="match_parent"
+            android:layout_height="160dp"
+            app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintRight_toRightOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/store_map"/>
+            app:layout_constraintTop_toTopOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <data>
+
+        <variable name="model" type="com.intermarche.moninter.ui.store.StoreDetailViewModel" />
+    </data>
 
 </layout>

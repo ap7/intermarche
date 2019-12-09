@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.account.signup
 
 import androidx.databinding.ObservableBoolean
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.data.network.account.management.NetworkAccountService.FieldValidationException
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
@@ -112,6 +113,7 @@ class SignUpViewModel(private val accountService: AccountService,
                 groupement = form.optinGroupement ?: false
             }
         }
+
         return accountService.createAccount(account).onErrorResumeNext(this::handleError)
     }
 

@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.product.families
 
 import androidx.databinding.ObservableBoolean
+import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.product.addPage
@@ -37,7 +38,8 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
                            private val storesManager: UserStoresManager,
                            private val resources: AndroidResources,
                            userSession: UserSession,
-                           private val exceptionReporter: ExceptionReporter) : QuantityPickerViewModel(shoppingCart, userSession) {
+                           private val exceptionReporter: ExceptionReporter,
+                           tagContext: TagContext) : QuantityPickerViewModel(shoppingCart, userSession, tagContext) {
 
     /**
      * Observe the product list for the given category. Resilient to subscribe/unsubscribe, will
@@ -63,7 +65,10 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
                             .flatMap { productSearchRepository.searchProduct(it.id, query, withSearchCache.get()) }
                             .toObservable()
                             .subscribeOn(ItmSchedulers.io())
-                            .map { lastProductList.addPage(it, exceptionReporter) }
+                            .map {
+                                tagContext.updateSearchResult(it.totalPageCount, it.totalCount)
+                                lastProductList.addPage(it, exceptionReporter)
+                            }
                             .doOnNext { productList -> lastProductList = productList }
                             .switchMap { productList ->
                                 productList.products

@@ -53,9 +53,7 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
         }
     }
 
-    @Inject
-    lateinit var viewModel: ProductListViewModel
-
+    @Inject lateinit var viewModel: ProductListViewModel
     private val disposables = CompositeDisposable()
 
     private val filterData = BehaviorSubject.create<State<Pair<List<UiFilterGroup>, Int>>>()
@@ -108,7 +106,8 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
                                                         view.findViewById(R.id.product_list_header),
                                                         view.findViewById(R.id.product_list_progressbar),
                                                         this,
-                                                        isUserConnected = viewModel.userSession.isSignedIn()).apply { onLoading() }
+                                                        isUserConnected = viewModel.userSession.isSignedIn(),
+                                                        tagContext = tagContext).apply { onLoading() }
     }
 
     override fun onResume() {
@@ -148,14 +147,17 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
     /* ***************** */
 
     override fun onShoppingCartClick(model: ProductCellLayout.Model) {
-        dialog = requireActivity().addToShoppingCart(model.product) { quantity ->
+        dialog = requireActivity().addToShoppingCart(model.product, tagManager = tagManager, action = { quantity ->
             viewModel.updateItemQuantity(model.product, quantity, offerId = model.product.marketPlace?.offerId)
-        }
+        })
         tagManager.sendAddToCartFromUniverses(product = model.product,
                                               familyName = family.name,
                                               shelfName = shelf.name,
                                               universeName = universe.name
         )
+        if (isAdded) {
+            tagManager.sendAddToCartECom(model.product, requireContext(), 1, 0)
+        }
         tagManager.sendAdjustAddToCartEvent()
     }
 

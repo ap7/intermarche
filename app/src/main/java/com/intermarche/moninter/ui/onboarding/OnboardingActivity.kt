@@ -9,9 +9,9 @@ import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentPagerAdapter
 import androidx.viewpager.widget.ViewPager.OnPageChangeListener
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager.PDMData.SCREEN_EVENT_STEP_ONE
-import com.intermarche.moninter.data.analytics.TagManager.PDMData.SCREEN_EVENT_STEP_THREE
-import com.intermarche.moninter.data.analytics.TagManager.PDMData.SCREEN_EVENT_STEP_TWO
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_STEP_ONE
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_STEP_THREE
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_STEP_TWO
 import com.intermarche.moninter.ui.PagerViewBaseActivity
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.hide

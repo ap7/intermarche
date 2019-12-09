@@ -10,7 +10,7 @@ import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.france
 import com.intermarche.moninter.ext.rx.ItmSchedulers

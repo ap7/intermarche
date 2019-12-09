@@ -136,8 +136,6 @@
             </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
 
-
-
             <com.intermarche.moninter.ui.widget.LoadingButton
                 android:id="@+id/account_profil_save"
                 android:layout_width="match_parent"

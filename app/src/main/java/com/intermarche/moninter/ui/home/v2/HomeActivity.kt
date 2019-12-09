@@ -8,6 +8,12 @@ import android.view.View
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.id
+import com.intermarche.moninter.R.string
+import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.analytics.TagContext.Companion
+import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.HOME
+import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.RAYON
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.home.HomeCustomisation
 import com.intermarche.moninter.domain.home.KeyHomeItems.COMMANDES
@@ -148,6 +154,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
             }
 
             override fun onCategoryClicked(productCategory: ProductCategory) {
+                tagContext.updatePageCategory(productCategory)
                 goTo(ProductShelvesActivity.createIntent(this@HomeActivity, productCategory))
             }
 
@@ -278,8 +285,13 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                                    is StorePresent -> {
                                        homeStoreLayout.bindStore(storeStatus.store,
                                                                  onChangeStoreClickListener = { goTo(StoreLocatorActivity.createIntent(this), REQUEST_CODE_LOCATOR) },
-                                                                 onStoreDetailsClickListener = { goTo(StoreDetailActivity.createIntent(this, storeStatus.store, DRIVE)) },
-                                                                 onTimeSlotsClickListener = { goTo(TimeSlotsActivity.createIntent(this)) })
+                                                                 onStoreDetailsClickListener = {
+                                                          tagManager.tagEvent(context = this, eventLabel = "${tagContext.screensVariables[TagContext.STORE_ID_ITM_KEY]}::${tagContext.screensVariables.get(TagContext.STORE_CITY_KEY)}", appellant = getString(string.interaction_home_show_shop_details))
+                                                          goTo(StoreDetailActivity.createIntent(this, storeStatus.store, DRIVE))
+                                                      },
+                                                                 onTimeSlotsClickListener = {
+                                                          goTo(TimeSlotsActivity.createIntent(this))
+                                                      })
                                        if (storeStatus.store.eCommerceIsAvailable()) {
                                            manageNextTimeSlot()
                                        } else {
@@ -353,7 +365,11 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                 }
             }
         }
-        viewModel.retryGalleries()
+        viewModel.retryGalleries() { homeGalleries ->
+            homeGalleries.homeGallery?.shops?.let {
+                tagManager.sendGalleriesECom(this, homeShop = it, from = HOME)
+            }
+        }
 
 
 
@@ -419,10 +435,15 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                 .subscribe(
                         { nextTimeSlot ->
                             if (nextTimeSlot.isNotEmpty()) {
+                                tagContext.updateNextSlot(nextTimeSlot = nextTimeSlot.first())
                                 homeStoreLayout.updateNextTimeSlot(nextTimeSlot.first())
-                            } else homeStoreLayout.displayTimeSlotErrorValues()
+                            } else {
+                                homeStoreLayout.displayTimeSlotErrorValues()
+                                tagContext.updateNextSlot(null)
+                            }
                         },
                         {
+                            tagContext.updateNextSlot(null)
                             Timber.e(it)
                             homeStoreLayout.displayTimeSlotErrorValues()
                         }
@@ -466,6 +487,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     }
 
     override fun onShopSelected(homeShop: HomeShop) {
+        tagManager.sendGallerieClickECom(this, homeShop, HOME)
         goTo(ShopActivity.createIntent(this@HomeActivity, homeShop.shopId, homeShop.images.headerImageUrl))
     }
 
@@ -491,7 +513,11 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
             retryLoyalty()
             retryPendingOrders()
             retryShopAnimationsLoad()
-            retryGalleries()
+            retryGalleries() { homeGalleries ->
+                homeGalleries.homeGallery?.shops?.let {
+                    tagManager.sendGalleriesECom(this@HomeActivity, homeShop = it, from = HOME)
+                }
+            }
         }
         swipeRefresh.isRefreshing = false
     }

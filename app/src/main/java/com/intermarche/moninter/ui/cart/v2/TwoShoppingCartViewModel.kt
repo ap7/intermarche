@@ -6,6 +6,7 @@ import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.databinding.ObservableInt
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.core.decorateDiscountTwoShoppingCart
 import com.intermarche.moninter.core.decorateTotalCartPrice
 import com.intermarche.moninter.core.toImageRes
@@ -43,7 +44,8 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                                userStoresManager: UserStoresManager,
                                locale: Locale,
                                deliveryMethodsRepository: DeliveryMethodsRepository,
-                               private val androidResources: AndroidResources) : BaseShoppingCartViewModel(shoppingCart, locale, userStoresManager, deliveryMethodsRepository, userSession) {
+                               private val androidResources: AndroidResources,
+                               tagContext: TagContext) : BaseShoppingCartViewModel(shoppingCart, locale, userStoresManager, deliveryMethodsRepository, userSession, tagContext = tagContext) {
 
     val isLoading = ObservableBoolean()
     val numberProductIntermarche = ObservableString("")

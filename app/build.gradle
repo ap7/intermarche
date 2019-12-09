@@ -314,6 +314,9 @@ dependencies {
     implementation "com.squareup.okhttp3:okhttp:$okhttp_version"
     implementation "com.squareup.okhttp3:logging-interceptor:$okhttp_version"
     implementation "com.squareup.retrofit2:retrofit:$retrofit_version"
+    implementation "com.google.firebase:firebase-core:$firebase_core_version"
+    implementation "com.google.firebase:firebase-messaging:$firebase_messaging_version"
+    implementation 'com.google.firebase:firebase-analytics:17.2.1'
     implementation "com.squareup.retrofit2:adapter-rxjava2:$retrofit_version"
     implementation 'androidx.room:room-rxjava2:2.1.0'
     implementation "com.squareup.retrofit2:converter-gson:$retrofit_version"
@@ -343,6 +346,7 @@ dependencies {
 
     implementation "me.relex:photodraweeview:$photodraweeview_version"
     implementation "com.facebook.fresco:fresco:$fresco_version"
+    implementation "com.google.android.gms:play-services-tagmanager:$google_tag_manager_version"
 
     storeV1Implementation(name: 'comintermarchemoninter-adjust-android-signaturev2-v0.3.13-s4', ext: 'aar')
     storeV2Implementation(name: 'frstimemcommerce-adjust-android-signaturev2-v0.3.13-s3', ext: 'aar')
@@ -385,7 +389,6 @@ private boolean dynatraceEnabled() {
     }
     return isDynatraceEnabled
 }
-
 
 if (dynatraceEnabled()) {
     apply plugin: 'com.dynatrace.tools.android'

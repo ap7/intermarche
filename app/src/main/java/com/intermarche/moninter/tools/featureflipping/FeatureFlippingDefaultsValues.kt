@@ -13,4 +13,5 @@ object FeatureFlippingDefaultsValues {
     const val JACKPOT_DEFAULT_VALUE = true
     const val FAVOURITE_PRODUCTS_LIST_DEFAULT_VALUE = true
     const val FAVOURITE_PRODUCTS_LIST_SECOND_PART_DEFAULT_VALUE = true
+    const val GOOGLE_ANALYTICS_DEFAULT_VALUE = true
 }

@@ -78,7 +78,10 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
 
         if (forkWhenNotAuthenticated()) return
 
-        if (viewModel.shouldShowFullScreenCardOnCreate(isLandscape)) showFullScreen()
+        if (viewModel.shouldShowFullScreenCardOnCreate(isLandscape)) {
+            tagManager.tagEvent(this,eventLabel = getString(R.string.interaction_loyalty_show_card_paysage),appellant = getString(R.string.interaction_loyalty_show_card))
+            showFullScreen()
+        }
 
         if (viewModel.emptyState.get()?.titleRes == R.string.loyalty_pro_not_available) {
             tagManager.sendLoyaltyHomeScreenWhenUserIsPro()

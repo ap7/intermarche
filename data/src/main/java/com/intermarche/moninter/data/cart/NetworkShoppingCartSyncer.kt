@@ -128,7 +128,9 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
                                 cartRepository.setSnapshotAfterSync(
                                         validatedItems = events,
                                         synchronizedItems = it.toSynchronizedItems(),
-                                        isUserConnected = isUserConnected)
+                                        isUserConnected = isUserConnected,
+                                        cartId = it.cartId
+                                        )
                             }
                 }
                 .map {
@@ -153,7 +155,8 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
                                 cartRepository.setSnapshotAfterSync(
                                         validatedItems = events,
                                         synchronizedItems = it.toSynchronizedItems(),
-                                        isUserConnected = isUserConnected)
+                                        isUserConnected = isUserConnected,
+                                        cartId = it.cartId)
                                 it
                             }
                 }
@@ -173,7 +176,8 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
                                 cartRepository.setSnapshotAfterSync(
                                         validatedItems = events,
                                         synchronizedItems = it.toSynchronizedItems(),
-                                        isUserConnected = isUserConnected)
+                                        isUserConnected = isUserConnected,
+                                        cartId = it.cartId)
                                 it
                             }
                 }

@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.checkout.conflicts
 
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.MutableLiveData
+import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.ITM
@@ -33,8 +34,9 @@ class CheckoutConflictViewModel(shoppingCart: ShoppingCart,
                                 private val locale: Locale = Locale.getDefault(),
                                 private val filledSynchronizedItems: FilledSynchronizedItems,
                                 private val footerCartView: FooterCartView,
-                                userSession: UserSession
-) : QuantityPickerViewModel(shoppingCart, userSession), LifecycleObserver {
+                                userSession: UserSession,
+                                tagContext: TagContext
+) : QuantityPickerViewModel(shoppingCart, userSession, tagContext), LifecycleObserver {
 
 
     val compositeDisposable: CompositeDisposable = CompositeDisposable()
@@ -149,14 +151,14 @@ class CheckoutConflictViewModelFactory(private val shoppingCart: ShoppingCart,
                                        private val userSession: UserSession,
                                        private val locale: Locale = Locale.getDefault()) {
 
-    fun supply(filledSynchronizedItems: FilledSynchronizedItems, footerCartView: FooterCartView
-    ) = CheckoutConflictViewModel(
+    fun supply(filledSynchronizedItems: FilledSynchronizedItems, footerCartView: FooterCartView, tagContext: TagContext) = CheckoutConflictViewModel(
             shoppingCart = shoppingCart,
             androidResources = resources,
             locale = locale,
             footerCartView = footerCartView,
             filledSynchronizedItems = filledSynchronizedItems,
-            userSession = userSession
+            userSession = userSession,
+            tagContext = tagContext
     )
 }
 

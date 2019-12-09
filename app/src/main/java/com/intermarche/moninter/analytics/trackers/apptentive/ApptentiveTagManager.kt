@@ -1,9 +1,9 @@
-package com.intermarche.moninter.data.analytics.trackers.apptentive
+package com.intermarche.moninter.analytics.trackers.apptentive
 
 import android.content.Context
 import com.apptentive.android.sdk.Apptentive
+import com.intermarche.moninter.analytics.data.favourites.UsualProductsStats
 import com.intermarche.moninter.data.BuildConfig
-import com.intermarche.moninter.data.analytics.data.favourites.UsualProductsStats
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.hasBenefit
 import com.intermarche.moninter.domain.product.search.Query.Filter

@@ -189,7 +189,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             tools:text="10"/>
 
-        <Button
+        <com.intermarche.moninter.ui.widget.GATagButtonView
             android:id="@+id/cart_item_unavailable_replace"
             style="@style/AppTheme.Button.Primary.Small"
             android:minWidth="@dimen/cart_item_unavailable_replace_conflict"

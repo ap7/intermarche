@@ -341,7 +341,8 @@ class FavouriteProductsViewModelTest {
                                           locale = Locale.FRANCE,
                                           productLocalPreferences = productLocalPreferences,
                                           storesManager = storesManager,
-                                          favouriteListsRepository = favouriteListsRepository)
+                                          favouriteListsRepository = favouriteListsRepository,
+                                          tagContext = mock())
     }
 
 }

@@ -4,7 +4,8 @@ import android.app.Activity
 import android.os.Bundle
 import android.view.View
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagError
+import com.intermarche.moninter.analytics.TagError
+import com.intermarche.moninter.analytics.toBundle
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -70,7 +71,7 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
     @Inject
     lateinit var signOutViewModelFactory: SignOutViewModelFactory
     lateinit var signOutViewModel: SignOutViewModel
-    private val viewManager by unsafeLazy { ProductFamiliesViewManager(rootView, supportFragmentManager, tagManager, shelf, universe) }
+    private val viewManager by unsafeLazy { ProductFamiliesViewManager(rootView, supportFragmentManager, tagManager, shelf, universe, tagContext) }
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
     private val searchView by lazy {
         findViewById<View>(R.id.toolbar_search).apply {
@@ -115,6 +116,7 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
         }
 
         tagManager.sendShelfVisited(shelf.name)
+        tagContext.updateListName(shelf.name)
     }
 
     override fun onResume() {
@@ -183,6 +185,7 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
 
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = offerId)
+        tagManager.sendAddToCartECom(product, this, newQuantity, oldQuantity)
         tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
     }
 
@@ -210,6 +213,8 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
     override fun onShowDetails(product: Product, view: ProductCellLayout) {
         val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view, toolbar!!)
         this.window.applyDefaultTransitions()
+        tagManager.sendProductClickECom(this, product, viewModel.getShoppingCartItem(product.idProduit,product.marketPlace?.offerId)?.quantityIncrementCount
+                ?: 0)
         startActivity(ProductDetailsActivity.createIntent(this, product, FROM_PRODUCT_FAMILY), activityOptions.toBundle())
     }
 

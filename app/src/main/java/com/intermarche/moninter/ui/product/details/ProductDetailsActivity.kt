@@ -7,10 +7,11 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
 import android.view.View.VISIBLE
+import android.widget.LinearLayout.SHOW_DIVIDER_NONE
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.widget.LinearLayoutCompat.SHOW_DIVIDER_NONE
 import androidx.appcompat.widget.Toolbar
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.toBundle
 import com.intermarche.moninter.databinding.ProductDetailsActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.ProductDetails
@@ -55,6 +56,7 @@ class ProductDetailsActivity : BaseActivity(
             R.layout.product_details_activity
         }), Listener, QuantityPickerDialog.OnDialogInteractionListener, ChooseBetweenShoppingListsDialogFragmentCallback {
 
+
     companion object {
 
         private const val EXTRA_PRODUCT = "EXTRA_PRODUCT"
@@ -96,8 +98,7 @@ class ProductDetailsActivity : BaseActivity(
         }
     }
 
-    @Inject
-    lateinit var productDetailsViewModelFactory: ProductDetailsViewModelFactory
+    @Inject lateinit var productDetailsViewModelFactory: ProductDetailsViewModelFactory
     @Inject lateinit var signOutViewModelFactory: SignOutViewModelFactory
     lateinit var signOutViewModel: SignOutViewModel
     private val bindingsLegacy by bind<ProductDetailsActivityBinding>(R.id.product_details_activity_legacy)
@@ -116,10 +117,10 @@ class ProductDetailsActivity : BaseActivity(
 
         }
         product = intent.getParcelableExtra(EXTRA_PRODUCT)
-
+        tagContext.updatePageBrand(product.brand)
         val openedFrom: OpenedFrom? = intent.getSerializableExtra(OPENED_FROM) as OpenedFrom?
 
-        viewModel = getViewModel { productDetailsViewModelFactory.supply(product, productDetails, tagManager) }
+        viewModel = getViewModel { productDetailsViewModelFactory.supply(product, productDetails, tagManager, tagContext) }
         signOutViewModel = getViewModel { signOutViewModelFactory.supply() }
         signOutViewModel.setShouldLoggoutBehaviorSubscriber() { ->
             showLogoutTab()
@@ -152,6 +153,8 @@ class ProductDetailsActivity : BaseActivity(
     override fun onResume() {
         super.onResume()
         viewModel.listener = this
+        tagManager.sendProductDetailECom(this, product, viewModel.currentQuantity.get().toString().toIntOrNull()
+                ?: 0)
     }
 
     override fun onPause() {
@@ -189,9 +192,9 @@ class ProductDetailsActivity : BaseActivity(
      * ViewModel listeners
      * ****************************************/
     override fun onAddToCart(offerId: String?) {
-        addToShoppingCart(product) {
-            viewModel.updateItemQuantity(product, it,offerId = offerId)
-        }
+        addToShoppingCart(product, tagManager = tagManager, action = {
+            viewModel.updateItemQuantity(product, it, offerId = offerId)
+        })
     }
 
     override fun onGotoShoppingCart() {
@@ -213,6 +216,7 @@ class ProductDetailsActivity : BaseActivity(
             setPositiveButton(R.string.close_dialog) { dialog, _ -> dialog.dismiss() }
         }
     }
+
 
     override fun onShowStatePopup() {
 
@@ -239,10 +243,12 @@ class ProductDetailsActivity : BaseActivity(
     }
 
     /* ****************************************
+
      * Quantity picker callbacks
      * ****************************************/
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = viewModel.currentOfferId)
+        tagManager.sendAddToCartECom(product, this, newQuantity, oldQuantity)
         tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
     }
 
@@ -253,8 +259,10 @@ class ProductDetailsActivity : BaseActivity(
     override fun onAddToListSuccess(shoppingListItem: ListItemViewModel) {
         displayConfirmationSnackBar(this@ProductDetailsActivity, shoppingListItem)
     }
+
     override fun onGoToProductHeterogeneous(product: Product) {
-        goTo(createIntent(this, product =product, from = null))    }
+        goTo(createIntent(this, product = product, from = null))
+    }
 
 }
 

@@ -1,0 +1,400 @@
+package com.intermarche.moninter.analytics
+
+import android.annotation.SuppressLint
+import android.os.Bundle
+import com.google.firebase.analytics.FirebaseAnalytics
+import com.intermarche.moninter.analytics.TagContext.Companion.GALLERY_FROM_HOME
+import com.intermarche.moninter.analytics.TagContext.Companion.GALLERY_FROM_RAYON
+import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED
+import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.HOME
+import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.RAYON
+import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP
+import com.intermarche.moninter.data.util.toSlugify
+import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.ShoppingCartRepository
+import com.intermarche.moninter.domain.datalayer.DataLayer
+import com.intermarche.moninter.domain.datalayer.DataLayerRepository
+import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.category.ProductCategory
+import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
+import com.intermarche.moninter.domain.product.getQuantity
+import com.intermarche.moninter.domain.product.isAvailable
+import com.intermarche.moninter.domain.product.price
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
+import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
+import com.intermarche.moninter.domain.store.eCommerceIsAvailable
+import com.intermarche.moninter.domain.store.shop.HomeShop
+import com.intermarche.moninter.domain.store.user.StorePresent
+import com.intermarche.moninter.domain.store.user.StoreStatus
+import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.utils.toJavaArrayList
+import io.reactivex.Single
+import org.threeten.bp.format.DateTimeFormatter
+import timber.log.Timber
+import java.util.Locale
+
+class TagContext(private val storesManager: UserStoresManager,
+                 private val onlinePreferences: OnlinePreferences,
+                 private val productCategoryRepository: ProductCategoryRepository,
+                 private val userSession: UserSession,
+                 private val shoppingCartRepository: ShoppingCartRepository,
+                 private val dataLayerRepository: DataLayerRepository) {
+
+    init {
+        observeChangePdv()
+        observeCategories()
+    }
+
+    var updateUserPropertiesListener: UpdateUserPropertiesListener? = null
+
+    //================================================
+    // Exposed data
+    //================================================
+    val screensVariables: MutableMap<String, Any?> = mutableMapOf()
+    val userProperties: MutableMap<String, Any?> = mutableMapOf()
+
+    val isConnected: Int
+        get() = if (userSession.isSignedIn()) 1 else 0
+    val customerTypeCrm: Int
+        get() = if (onlinePreferences.getAccount()?.isPro == true) 1 else 0
+    var pdvId: String? = null
+        private set
+    var pdvZipCode: String? = null
+        private set
+    val hasLoyalty: Boolean
+        get() = onlinePreferences.getAccount()?.loyaltyCard != null
+
+    val clientID: String?
+        get() = onlinePreferences.getAuthProfile()?.accountId
+
+    val cartId: String?
+        get() = shoppingCartRepository.cartId
+
+    var categoriesById: Map<Int, ProductCategory> = HashMap()
+
+    fun updateProductQuantity(quantity: Int) {
+        screensVariables[PRODUCT_QUANTITY_KEY] = quantity.toString()
+    }
+
+
+    fun updateProductProperties(product: Product, position: Int) {
+        screensVariables[PRODUCT_AVAIBILITY_KEY] = if (product.isAvailable) 1 else 0
+        screensVariables[PRODUCT_PRICE_KEY] = product.price
+        screensVariables[PRODUCT_ID_KEY] = product.idProduit
+        screensVariables[PRODUCT_NAME_KEY] = product.label.toSlugify()
+        screensVariables[PRODUCT_BRAND_KEY] = product.brand?.toSlugify() ?: ""
+        screensVariables[PRODUCT_TYPE_KEY] = if (product.marketPlace != null) MARKETPLACE else CLASSIC
+        screensVariables[PRODUCT_CATEGORY_KEY] = product.universeId.toString().toSlugify()
+        screensVariables[PRODUCT_sub_CATEGORY_KEY] = product.shelveId.toString().toSlugify()
+        screensVariables[PRODUCT_sub_sub_CATEGORY_KEY] = product.familyId.toString().toSlugify()
+        screensVariables[PRODUCT_SELLER_NAME_KEY] = product.marketPlace?.seller?.name?.toSlugify()
+        screensVariables[PRODUCT_SELLER_RANKING_KEY] = product.marketPlace?.seller?.ratings
+        screensVariables[PRODUCT_OFFER_NUMBER_KEY] = product.marketPlace?.offers?.size
+        screensVariables[PRODUCT_LIST_POSITION_KEY] = position
+    }
+
+
+    fun updateShopProprieties(shop: HomeShop, postion: Int, fromHome: Boolean) {
+        screensVariables[AUTOPROMO_NAME_KEY] = shop.title
+        screensVariables[AUTOPROMO_TYPE_KEY] = if (fromHome) {
+            GALLERY_FROM_HOME
+        } else {
+            GALLERY_FROM_RAYON
+        }
+        screensVariables[AUTOPROMO_POSITION_KEY] = postion
+    }
+
+    fun updateCheckoutStep(step: CHECKOUT_STEP) {
+        screensVariables[CHECKOUT_STEP_KEY] = step.step
+        screensVariables[FirebaseAnalytics.Param.CHECKOUT_STEP] = step.step
+    }
+
+    fun updateNextSlot(nextTimeSlot: NextTimeSlot?) {
+        screensVariables[STORE_NEXT_SLOTS_KEY] = nextTimeSlot?.let { "${it.accessMode.value}:${it.timeSlot.formatSlotDateTAG()}" }
+                ?: ""
+    }
+
+    fun updatePageCategory(category: ProductCategory) {
+        screensVariables[PAGE_CATEGORY_ID_KEY] = category.id
+        screensVariables[PAGE_CATEGORY_KEY] = category.name.toSlugify()
+    }
+
+    fun updatePageSubCategory(subCategory: String) {
+        screensVariables[PAGE_SUB_CATEGORY_KEY] = subCategory.toSlugify()
+    }
+
+    fun updatePageSubSubCategory(subSubCategory: String) {
+        screensVariables[PAGE_SUB_SUB_CATEGORY_KEY] = subSubCategory.toSlugify()
+    }
+
+    fun updatePageName(pageName: String) {
+        screensVariables[PAGE_NAME_KEY] = pageName
+    }
+
+    fun updatePageType(pageType: String) {
+        screensVariables[PAGE_TYPE_KEY] = pageType
+    }
+
+    fun updatePageBrand(brand: String?) {
+        screensVariables[PRODUCT_BRAND_KEY] = brand?.toSlugify() ?: ""
+        screensVariables[PAGE_BRAND_KEY] = brand?.toSlugify() ?: ""
+    }
+
+    fun updatePageProspectusName(prospectusName: String) {
+        screensVariables[PAGE_PROSPECTUS_NAME_KEY] = prospectusName.toSlugify()
+    }
+
+    fun updatePageShopName(shopName: String?) {
+        screensVariables[PAGE_SHOP_NAME_KEY] = shopName?.toSlugify() ?: ""
+    }
+
+    fun updateSearchKeyword(keyWord: String) {
+        screensVariables[SEARCH_KEYWORDS_KEY] = keyWord
+    }
+
+    fun updateSearchResult(totalPageNumber: Int, totalResult: Int) {
+        screensVariables[SEARCH_RESULTS_NUMBER_KEY] = totalResult
+        screensVariables[SEARCH_PAGE_NUMBER_KEY] = totalPageNumber
+    }
+
+    fun updateEventScreen(screenName: String) {
+        screensVariables[EVENT_SCREEN_KEY] = screenName
+    }
+
+    fun updateListName(listName: String) {
+        screensVariables[LIST_NAME_KEY] = listName.toSlugify()
+    }
+
+    fun getScreenVariable(key: String): Any? {
+        return if (key == BASKET_ID_KEY) {
+            cartId.toString()
+        } else {
+            screensVariables[key]
+        }
+    }
+
+    //================================================
+    // Private method
+    //================================================
+
+    @SuppressLint("CheckResult")
+    private fun observeChangePdv() {
+        Timber.e("observeChangePdv")
+        storesManager.observeStoreStatus()
+                .flatMapSingle { status ->
+                    getDataLayerByStoreStatus(status)
+                }
+                .subscribeOn(ItmSchedulers.io())
+                .subscribe({
+                               updateProperties(it)
+                           }
+                           , {
+                               Timber.e(it)
+                           })
+    }
+
+    private fun updateProperties(dataLayer: DataLayer) {
+        pdvId = dataLayer.storeIdITM
+        pdvZipCode = dataLayer.storePostalcode
+        screensVariables[STORE_ID_ITM_KEY] = pdvId
+        screensVariables[STORE_NAME_KEY] = dataLayer.storeName
+        screensVariables[STORE_VOCATION_KEY] = dataLayer.storeVocation
+        screensVariables[STORE_CITY_KEY] = dataLayer.storeCity
+        screensVariables[STORE_ECOMMERCE_STATUS_KEY] = dataLayer.storeEcommerceStatus
+        screensVariables[STORE_NEXT_SLOTS_KEY] = dataLayer.storeNextSlots
+        screensVariables[STORE_ORDER_SERVICES_KEY] = dataLayer.storeOrderServices
+        screensVariables[STORE_MINIMUM_ORDER_VALUES_KEY] = dataLayer.storeMinimumOrderValues
+        screensVariables[STORE_POSTALCODE_KEY] = pdvZipCode
+        screensVariables[STORE_ID_NTF_KEY] = dataLayer.storeIdNTF
+        userProperties[USER_LOGIN_KEY] = dataLayer.userLogin
+        userProperties[USER_ID_KEY] = dataLayer.userId
+        userProperties[USER_ID_WEB_KEY] = dataLayer.userIdWeb
+        userProperties[USER_CARD_HOLDER_KEY] = dataLayer.userCardHolder
+        userProperties[USER_ACCOUNT_TYPE_KEY] = dataLayer.userAccountType
+        userProperties[USER_ECUSTOMER_STAT_KEY] = dataLayer.userEcustomerStat
+        userProperties[USER_NEWSLETTER_SUB_key] = dataLayer.userNewsletterSubscription
+        userProperties[USER_SEG_RFM_KEY] = dataLayer.userSegRfm
+        updateUserPropertiesListener?.onUpdateUserProperties()
+    }
+
+    private fun getDataLayerByStoreStatus(status: StoreStatus): Single<DataLayer> {
+        return if (status is StorePresent) {
+            dataLayerRepository.getDataLayer(status.store.id)
+                    .retry(2)
+                    .onErrorReturn {
+                        Timber.e(it.toString())
+                        return@onErrorReturn DataLayer(
+                                storeIdITM = status.store.id,
+                                storePostalcode = status.store.address.postCode,
+                                storeVocation = status.store.modelLabel,
+                                storeOrderServices = status.store.services.map { it.serviceName }.joinToString("::"),
+                                storeEcommerceStatus = if (status.store.eCommerceIsAvailable()) 1 else 0,
+                                storeCity = status.store.address.townLabel)
+                    }
+        } else {
+            Single.error<DataLayer>(Throwable("store Not Present"))
+        }
+    }
+
+
+    private fun TimeSlot.formatSlotDateTAG() = start.format(DateTimeFormatter.ofPattern("yyyymmdd_hh:mm:ss", Locale.FRANCE))
+    private fun observeCategories() {
+        productCategoryRepository.observeCategories()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.io())
+                .subscribe({ categories ->
+                               categoriesById = categories.associateBy { it.id }
+                           }, {
+                               Timber.e(it)
+                           })
+    }
+
+
+    companion object {
+        const val STORE_ID_ITM_KEY = "store_id_itm"
+        const val STORE_ID_NTF_KEY = "store_id_ntf"
+        const val STORE_ID_NTF_TECH_KEY = "store_id_ntf_tech"
+        const val STORE_NAME_KEY = "store_name"
+        const val STORE_VOCATION_KEY = "store_vocation"
+        const val STORE_ITM_REGION_KEY = "store_itm_region"
+        const val STORE_POSTALCODE_KEY = "store_postalcode"
+        const val STORE_CITY_KEY = "store_city"
+        const val STORE_AREA_KEY = "store_area"
+        const val STORE_AREA_SEGMENTATION_KEY = "store_area_segmentation"
+        const val STORE_ECOMMERCE_STATUS_KEY = "store_ecommerce_status"
+        const val STORE_ORDER_SERVICES_KEY = "store_order_services"
+        const val STORE_NEXT_SLOTS_KEY = "store_next_slots"
+        const val STORE_MINIMUM_ORDER_VALUES_KEY = "store_minimum_order_values"
+        const val STORE_ONLINE_PAYMENT_SERVICES_KEY = "store_online_payment_services"
+        const val STORE_PERFORMANCE_SCORE_KEY = "store_performance_score"
+        const val STORE_CRITIZR_GLOBAL_SCORE_KEY = "store_critizr_global_score"
+        const val STORE_CRITIZR_ECOMMERCE_SCORE_KEY = "store_critizr_ecommerce_score"
+        const val AUTOPROMO_NAME_KEY = "autopromo_name"
+        const val AUTOPROMO_TYPE_KEY = "autopromo_type"
+        const val AUTOPROMO_CREATIVE_KEY = "autopromo_creative"
+        const val AUTOPROMO_POSITION_KEY = "autopromo_position"
+        const val REGIE_NAME_KEY = "regie_name"
+        const val REGIE_TYPE_KEY = "regie_type"
+        const val REGIE_CREATIVE_KEY = "regie_creative"
+        const val REGIE_POSITION_KEY = "regie_position"
+        const val EDITO_NAME_KEY = "edito_name"
+        const val EDITO_TYPE_KEY = "edito_type"
+        const val EDITO_CREATIVE_KEY = "edito_creative"
+        const val EDITO_POSITION_KEY = "edito_position"
+        const val PRODUCT_ID_KEY = "product_id"
+        const val PRODUCT_NAME_KEY = "product_name"
+        const val PRODUCT_BRAND_KEY = "product_brand"
+        const val PRODUCT_TYPE_KEY = "product_type"
+        const val PRODUCT_CATEGORY_KEY = "product_category"
+        const val PRODUCT_sub_CATEGORY_KEY = "product_sub_category"
+        const val PRODUCT_sub_sub_CATEGORY_KEY = "product_sub_sub_category"
+        const val PRODUCT_sub_sub_sub_CATEGORY_KEY = "product_sub_sub_category"
+        const val PRODUCT_LIST_POSITION_KEY = "product_list_position"
+        const val PRODUCT_PRICE_KEY = "product_price_position"
+        const val PRODUCT_PROMO_TYPE_KEY = "product_promo_type"
+        const val PRODUCT_ADD_TO_BASKET_PAGE_CONTEXT_KEY = "product_add_to_basket_page_context"
+        const val PRODUCT_PROMO_MECHANICS_KEY = "product_promo_mechanics"
+        const val PRODUCT_QUANTITY_KEY = "product_quantity"
+        const val PRODUCT_AVAIBILITY_KEY = "product_avaibility"
+        const val PRODUCT_SUBSTITUABLE_KEY = "product_substituable"
+        const val PRODUCT_SELLER_NAME_KEY = "product_seller_name"
+        const val PRODUCT_SELLER_RANKING_KEY = "product_seller_ranking"
+        const val PRODUCT_OFFER_NUMBER_KEY = "product_offer_number"
+        const val CHECKOUT_STEP_KEY = "checkout_step"
+        const val CHECKOUT_DELIVERY_OPTION_KEY = "checkout_delivery_option"
+        const val CHECKOUT_DELIVERY_PARTNER_KEY = "checkout_delivery_partner"
+        const val ORDER_ID_KEY = "order_id"
+        const val ORDER_TOTAL_VALUE_KEY = "order_total_value"
+        const val ORDER_TAX_KEY = "order_tax_value"
+        const val ORDER_PREPARATION_VALUE_KEY = "order_preparation_value"
+        const val ORDER_DELIVERY_VALUE_KEY = "order_delivery_value"
+        const val ORDER_DELIVERY_EXTRACOST_KEY = "order_delivery_extracost"
+        const val ORDER_VOUCHER_CODE_VALUE_KEY = "order_voucher_code_value"
+        const val ORDER_COUPON_VALUE_KEY = "order_coupon_value"
+        const val ORDER_REFUND_VALUE_KEY = "order_refund_value"
+        const val ORDER_PAYMENT_OPTION_KEY = "order_payment_option"
+        const val ORDER_SLOT_TIME_KEY = "order_slot_time"
+        const val ORDER_SERVICE_TYPE_KEY = "order_service_type"
+        const val ORDER_DELIVERY_PARTNER_KEY = "order_delivery_partner"
+        const val ORDER_PRODUCT_QUANTITY_KEY = "order_product_quantity"
+        const val ORDER_ITEM_QUANTITY_KEY = "order_item_quantity"
+        const val ORDER_RANK_KEY = "order_rank"
+        const val PAGE_CATEGORY_ID_KEY = "page_category_id"
+        const val PAGE_CATEGORY_KEY = "page_category"
+        const val PAGE_SUB_CATEGORY_KEY = "page_sub_category"
+        const val PAGE_SUB_SUB_CATEGORY_KEY = "page_sub_sub_category"
+        const val PAGE_BRAND_KEY = "page_brand"
+        const val PAGE_NAME_KEY = "page_name"
+        const val EVENT_SCREEN_KEY = "event_screen"
+        const val PAGE_SHOP_NAME_KEY = "page_shop_name"
+        const val PAGE_TYPE_KEY = "page_type"
+        const val PAGE_PROSPECTUS_NAME_KEY = "page_prospectus_name"
+        const val PAGE_BOUTIQUE_NAME_KEY = "page_boutique_name"
+        const val PAGE_ARTICLE_NAME_KEY = "page_article_name"
+        const val SEARCH_KEYWORDS_KEY = "search_keywords"
+        const val SEARCH_PAGE_NUMBER_KEY = "search_page_number"
+        const val SEARCH_RESULTS_NUMBER_KEY = "search_results_number"
+        const val USER_LOGIN_KEY = "user_login"
+        const val USER_ID_KEY = "user_id"
+        const val USER_ID_WEB_KEY = "user_id_web"
+        const val USER_ACCOUNT_TYPE_KEY = "user_account_type"
+        const val USER_ECUSTOMER_STAT_KEY = "user_ecustomer_stat"
+        const val USER_ORDER_CHANNELS_KEY = "user_order_channels"
+        const val USER_SEG_RFM_KEY = "user_seg_rfm"
+        const val USER_NEWSLETTER_SUB_key = "user_newsletter_sub"
+        const val USER_CONTACTCHAN_OPT_KEY = "user_ana_cookie_opt"
+        const val USER_CARD_HOLDER_KEY = "user_card_holder"
+        const val GALLERY_FROM_HOME = "homepage::slider"
+        const val GALLERY_FROM_RAYON = "rayon::tuile"
+        const val MARKETPLACE = "marketplace"
+        const val CLASSIC = "classique"
+        const val LIST_NAME_KEY = "list_name"
+        const val BASKET_ID_KEY = "basket_id"
+    }
+}
+
+interface UpdateUserPropertiesListener {
+    fun onUpdateUserProperties()
+}
+
+fun Product.toBundle(quantity: Int, index: Int? = null): Bundle {
+    val bundle = Bundle()
+    bundle.putString(FirebaseAnalytics.Param.ITEM_ID, idProduit)
+    bundle.putString(FirebaseAnalytics.Param.ITEM_NAME, label.toSlugify())
+    bundle.putString(FirebaseAnalytics.Param.ITEM_CATEGORY, "${universeId.toString()}/${shelveId.toString()}/${familyId.toString()}")
+    bundle.putString(FirebaseAnalytics.Param.ITEM_VARIANT, if (isMarketPlace) "marketplace" else "classique")
+    bundle.putString(FirebaseAnalytics.Param.ITEM_BRAND, brand?.toSlugify() ?: TagManager.UNDEFINED)
+    bundle.putString(FirebaseAnalytics.Param.PRICE, price.toString().toSlugify())
+    bundle.putString(FirebaseAnalytics.Param.QUANTITY, quantity.toString())
+    if (index != null) {
+        bundle.putString(FirebaseAnalytics.Param.INDEX, index.toString().toSlugify())
+    }
+    return bundle
+}
+
+fun OrderTag.toBundle(): Bundle {
+    val bundle = Bundle()
+    bundle.putString(FirebaseAnalytics.Param.TRANSACTION_ID, orderId ?: TagManager.UNDEFINED)
+    bundle.putDouble(FirebaseAnalytics.Param.VALUE, orderTotal ?: 0.0)
+    bundle.putDouble(FirebaseAnalytics.Param.SHIPPING, orderShipping)
+    if (orderCoupon != null) {
+        bundle.putString(FirebaseAnalytics.Param.COUPON, orderCoupon)
+    }
+    bundle.putParcelableArrayList("items", shoppingCartItems.map { it.product.toBundle(it.product.getQuantity(it.quantityIncrementCount)) }.toJavaArrayList())
+    return bundle
+}
+
+data class OrderTag(val orderId: String? = null, val orderTotal: Double?, val orderShipping: Double = 0.0, val orderCoupon: String?, val shoppingCartItems: List<ShoppingCart.Item> = emptyList())
+
+fun HomeShop.toBundle(from: GALLERIES_FROM_CALLED): Bundle {
+    val bundle = Bundle()
+    bundle.putString(FirebaseAnalytics.Param.ITEM_ID, this.title)
+    bundle.putString(FirebaseAnalytics.Param.ITEM_NAME, when (from) {
+        HOME -> GALLERY_FROM_HOME
+        RAYON -> GALLERY_FROM_RAYON
+    })
+    return bundle
+}

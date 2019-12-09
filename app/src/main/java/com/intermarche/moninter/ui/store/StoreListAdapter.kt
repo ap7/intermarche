@@ -54,7 +54,7 @@ class StoreListAdapter(private val context: Context) : RecyclerView.Adapter<View
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         when (holder) {
             is StoreViewHolder -> holder.view.apply {
-                bind(stores[position - 1])
+                bind(stores[position - 1],position-1)
                 onStoreClickListener = this@StoreListAdapter.onStoreClickListener
             }
             is HeaderViewHolder -> holder.view.apply {

@@ -2,6 +2,8 @@ package com.intermarche.moninter.tools.featureflipping
 
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
+import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.DATA_DOME_DEFAULT_VALUE
+import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.DATA_DOME_USER_AGENT_DEFAULT_VALUE
 import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.FAVOURITE_PRODUCTS_LIST_DEFAULT_VALUE
 import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.FAVOURITE_PRODUCTS_LIST_SECOND_PART_DEFAULT_VALUE
 
@@ -23,7 +25,9 @@ enum class FeatureEnum(val featureId: Int, val isActivatedByDefault: Boolean = f
     USUAL_PRODUCTS_UPADTE(R.id.usual_products_update, isActivatedByDefault = FeatureFlippingDefaultsValues.USUAL_PRODUCT_UPDATE),
     JACKPOT(R.id.feature_jackpot, isActivatedByDefault = FeatureFlippingDefaultsValues.JACKPOT_DEFAULT_VALUE),
     FAVOURITE_PRODUCTS_LIST(R.id.feature_favourite_products_list, isActivatedByDefault = FAVOURITE_PRODUCTS_LIST_DEFAULT_VALUE),
-    FAVOURITE_PRODUCTS_LIST_SECOND_PART(R.id.feature_favourite_products_list_second_part, isActivatedByDefault = FAVOURITE_PRODUCTS_LIST_SECOND_PART_DEFAULT_VALUE);
+    FAVOURITE_PRODUCTS_LIST_SECOND_PART(R.id.feature_favourite_products_list_second_part, isActivatedByDefault = FAVOURITE_PRODUCTS_LIST_SECOND_PART_DEFAULT_VALUE),
+    DATA_DOME(R.id.feature_data_dome, isActivatedByDefault = DATA_DOME_DEFAULT_VALUE),
+    DATA_DOME_USER_AGENT(R.id.feature_data_dome_user_agent, isActivatedByDefault = DATA_DOME_USER_AGENT_DEFAULT_VALUE);
 
 
     companion object {

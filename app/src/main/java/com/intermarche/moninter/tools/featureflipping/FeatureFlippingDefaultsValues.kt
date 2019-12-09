@@ -13,4 +13,6 @@ object FeatureFlippingDefaultsValues {
     const val JACKPOT_DEFAULT_VALUE = true
     const val FAVOURITE_PRODUCTS_LIST_DEFAULT_VALUE = true
     const val FAVOURITE_PRODUCTS_LIST_SECOND_PART_DEFAULT_VALUE = true
+    const val DATA_DOME_DEFAULT_VALUE = true
+    const val DATA_DOME_USER_AGENT_DEFAULT_VALUE = false
 }

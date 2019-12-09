@@ -744,6 +744,7 @@
     <!-- Splash -->
     <string name="splash_dialog_update_ok">Ouvrir</string>
     <string name="splash_dialog_update_later">Plus tard</string>
+    <string name="splash_show_loyalty_card_text">Afficher ma carte fidélité</string>
 
     <!-- Store -->
     <string name="store_access_mode_drive">Drive</string>

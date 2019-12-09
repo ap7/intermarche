@@ -23,7 +23,7 @@ data class Product(
         val isSubstitutable: Boolean = true,
         val type: ProductType?,
         val imageUrl: String?,
-        val privateData: String?,
+        var privateData: String?,
         val benefits: List<Benefit> = emptyList(),
         val isCumbersome: Boolean = false,
         val shelveId: Int?,

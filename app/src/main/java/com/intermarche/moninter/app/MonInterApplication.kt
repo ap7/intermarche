@@ -19,18 +19,30 @@ import com.google.android.libraries.places.api.Places
 import com.google.android.libraries.places.api.net.PlacesClient
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.app.Vendors.AB_Tasty
+import com.intermarche.moninter.app.Vendors.Capital_Data
+import com.intermarche.moninter.app.Vendors.Content_Square
+import com.intermarche.moninter.app.Vendors.Criteo
+import com.intermarche.moninter.app.Vendors.FaceBook
+import com.intermarche.moninter.app.Vendors.Google
+import com.intermarche.moninter.app.Vendors.Lucky_cart
 import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
+import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.data.analytics.trackers.DidomiFeatureFlipping
 import com.intermarche.moninter.di.DaggerComponentInjector
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.utils.RefreshTokenService
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.analytics.TagTasks
 import com.intermarche.moninter.tools.environmentswitch.DynatraceEnvConfig
+import com.intermarche.moninter.tools.featureflipping.FeatureFlipping
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.userfeedback.ApptentiveService
 import com.intermarche.moninter.utils.unsafeLazy
 import com.jakewharton.threetenabp.AndroidThreeTen
+import io.didomi.sdk.Didomi
+import io.didomi.sdk.events.ConsentChangedEvent
+import io.didomi.sdk.events.EventListener
 import io.fabric.sdk.android.Fabric
 import io.reactivex.android.schedulers.AndroidSchedulers
 import org.json.JSONObject
@@ -39,6 +51,7 @@ import timber.log.Timber.DebugTree
 import javax.inject.Inject
 
 class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
+
     override fun onActivityPaused(activity: Activity?) {
 
     }
@@ -68,6 +81,8 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
 
     private lateinit var appInitializer: AppInitializer
 
+    val vendors = enumValues<Vendors>()
+
     override fun onCreate() {
         super.onCreate()
         Fabric.with(this,
@@ -83,6 +98,7 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
         if (BuildConfig.DEBUG) Timber.plant(DebugTree())
         LocalFeatureFlipping.init(this)
 
+
         try {
             initGlide()
             Fresco.initialize(this)
@@ -93,6 +109,20 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
 
 
         appInitializer = AppInitializer()
+        try {
+            Didomi.getInstance().initialize(this,
+                                            BuildConfig.Didomi_KEY,
+                                            null,
+                                            null,
+                                            null,
+                                            false)
+            Didomi.getInstance().onReady {
+                loadVendors()
+
+            }
+        } catch (e: Exception) {
+            Timber.e("Error while initializing the Didomi SDK ${e.message}")
+        }
         registerActivityLifecycleCallbacks(this)
     }
 
@@ -100,6 +130,78 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
     override fun onTerminate() {
         appInitializer.tearDown()
         super.onTerminate()
+    }
+
+    private fun loadVendors() {
+        vendors.forEach {
+            when (it) {
+                Criteo -> {
+                    checkVendorAndInit(it.idDidomi) {
+
+                    }
+                }
+                Lucky_cart -> {
+                    checkVendorAndInit(it.idDidomi) {
+
+                    }
+
+                }
+                Google -> {
+                    checkVendorAndInit(it.idDidomi) {
+                        DidomiFeatureFlipping.googleAnalyticsEnabled = true
+                    }
+
+                }
+                FaceBook -> {
+                    checkVendorAndInit(it.idDidomi) {
+
+                    }
+
+                }
+                Content_Square -> {
+                    checkVendorAndInit(it.idDidomi) {
+                        DidomiFeatureFlipping.contentSquareEnabled = true
+
+                    }
+
+                }
+                Capital_Data -> {
+                    checkVendorAndInit(it.idDidomi) {
+
+                    }
+
+                }
+                AB_Tasty -> {
+                    checkVendorAndInit(it.idDidomi) {
+
+                    }
+
+                }
+                Vendors.Adjust -> {
+                    checkVendorAndInit(it.idDidomi) {
+                        appInitializer.initAdjust()
+                        DidomiFeatureFlipping.adjustEnabled=true
+                    }
+
+                }
+            }
+        }
+    }
+
+    private fun checkVendorAndInit(idDidomi: String, initVendorBlock: () -> Unit) {
+        val status = Didomi.getInstance().getUserConsentStatusForVendorAndRequiredPurposes(idDidomi)
+        if (status) {
+            initVendorBlock.invoke()
+        } else {
+            Didomi.getInstance().addEventListener(object : EventListener() {
+                override fun consentChanged(event: ConsentChangedEvent?) {
+                    super.consentChanged(event)
+                    loadVendors()
+
+                }
+
+            })
+        }
     }
 
     inner class AppInitializer {
@@ -130,7 +232,6 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
                 registerActivityLifecycleCallbacks(BatchActivityLifecycleHelper())
                 initDynatrace()
                 initApptentive()
-                initAdjust()
                 tagTasks.init()
                 cartSyncer.initialize()
                 refreshTokenService.refreshToken()
@@ -168,7 +269,7 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
         }
 
         @Suppress("ConstantConditionIf")
-        private fun initAdjust() {
+        fun initAdjust() {
             val appToken = BuildConfig.ADJUST_TOKEN
             val environment = if (BuildConfig.ADJUST_PRODUCTION_ENABLED) AdjustConfig.ENVIRONMENT_PRODUCTION
             else AdjustConfig.ENVIRONMENT_SANDBOX
@@ -222,4 +323,16 @@ private class AdjustLifecycleCallbacks : ActivityLifecycleCallbacks {
     override fun onActivityPaused(activity: Activity) {
         Adjust.onPause()
     }
+}
+
+enum class Vendors(val idDidomi: String) {
+    Criteo("91"),
+    Lucky_cart("c:luckycart-LJbPFrSj"),
+    Google("google"),
+    FaceBook("facebook"),
+    Content_Square("c:contentsq-wUbifMCP"),
+    Capital_Data("c:capitalda-pHwaTZQJ"),
+    AB_Tasty("c:abtasty-iGwQfEXM"),
+    Adjust("c:adjustad4-B7mnaLDj")
+
 }

@@ -23,7 +23,6 @@ import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.goTo
-import io.reactivex.Single
 import io.reactivex.disposables.Disposable
 import timber.log.Timber
 import java.util.concurrent.TimeUnit.SECONDS
@@ -36,13 +35,11 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
     @Inject lateinit var tagManager: TagManager
 
     companion object {
-        private const val SPLASH_DELAY: Long = 3
+        private const val SPLASH_DELAY: Long = 2
         private const val REQUEST_SIGN_OUT = 3
     }
 
     var toolbar: Toolbar? = null
-
-    var isCheckVersionServiceEmitting: Boolean = false
 
     private var dialog: AlertDialog? = null
 
@@ -125,12 +122,8 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
     }
 
     protected fun checkApplicationStatus(appAvailableAction: () -> Unit, failureAction: () -> Unit = appAvailableAction): Disposable =
-            Single.timer(SPLASH_DELAY, SECONDS)
-                    .flatMap {
-                        appVersionManager.observeAppVersionInfo()
-                    }
-                    .doOnSubscribe { isCheckVersionServiceEmitting = true }
-                    .doFinally { isCheckVersionServiceEmitting = false }
+            appVersionManager.observeAppVersionInfo()
+                    .delay(SPLASH_DELAY, SECONDS)
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
                     .subscribe(

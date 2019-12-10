@@ -4,6 +4,7 @@ import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.FAVOURITE_PRODUCTS_LIST_DEFAULT_VALUE
 import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.FAVOURITE_PRODUCTS_LIST_SECOND_PART_DEFAULT_VALUE
+import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.LUCKY_CART_DEFAULT_VALUE
 
 /**
  * Enum which contains list of flippable features with their id in feature_flipping_menu
@@ -23,7 +24,8 @@ enum class FeatureEnum(val featureId: Int, val isActivatedByDefault: Boolean = f
     USUAL_PRODUCTS_UPADTE(R.id.usual_products_update, isActivatedByDefault = FeatureFlippingDefaultsValues.USUAL_PRODUCT_UPDATE),
     JACKPOT(R.id.feature_jackpot, isActivatedByDefault = FeatureFlippingDefaultsValues.JACKPOT_DEFAULT_VALUE),
     FAVOURITE_PRODUCTS_LIST(R.id.feature_favourite_products_list, isActivatedByDefault = FAVOURITE_PRODUCTS_LIST_DEFAULT_VALUE),
-    FAVOURITE_PRODUCTS_LIST_SECOND_PART(R.id.feature_favourite_products_list_second_part, isActivatedByDefault = FAVOURITE_PRODUCTS_LIST_SECOND_PART_DEFAULT_VALUE);
+    FAVOURITE_PRODUCTS_LIST_SECOND_PART(R.id.feature_favourite_products_list_second_part, isActivatedByDefault = FAVOURITE_PRODUCTS_LIST_SECOND_PART_DEFAULT_VALUE),
+    LUCKY_CART(R.id.feature_lucky_cart, isActivatedByDefault = LUCKY_CART_DEFAULT_VALUE);
 
 
     companion object {

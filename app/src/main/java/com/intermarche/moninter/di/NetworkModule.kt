@@ -5,6 +5,7 @@ import androidx.annotation.Nullable
 import com.google.gson.Gson
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.app.NeedReLoggingManager
+import com.intermarche.moninter.data.advertisement.LuckyCartApi
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.local.account.ItmConnectTokenProvider
 import com.intermarche.moninter.data.network.ItmInterceptor
@@ -307,5 +308,12 @@ class NetworkModule {
     fun provideSavApi(okHttpClient: OkHttpClient, urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory): SavApi {
         return buildRetrofit(okHttpClient, urlEnvConfig.accountApiBaseUrl, gsonConverterFactory)
                 .create(SavApi::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideLuckyCartApi(okHttpClient: OkHttpClient, urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory): LuckyCartApi {
+        return buildRetrofit(okHttpClient, urlEnvConfig.luckyCartBaseUrl, gsonConverterFactory)
+                .create(LuckyCartApi::class.java)
     }
 }

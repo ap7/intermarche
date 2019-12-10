@@ -8,6 +8,8 @@ import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.data.AppLifecycleRouter
 import com.intermarche.moninter.data.DataProductCategoryRepository
 import com.intermarche.moninter.data.ItmUserSession
+import com.intermarche.moninter.data.advertisement.AdsRepositoryImpl
+import com.intermarche.moninter.data.advertisement.LuckyCartApi
 import com.intermarche.moninter.data.analytics.TagContext
 import com.intermarche.moninter.data.analytics.TagLooper
 import com.intermarche.moninter.data.analytics.TagManager
@@ -94,6 +96,7 @@ import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.EmailActivationRepository
 import com.intermarche.moninter.domain.account.NewsletterService
 import com.intermarche.moninter.domain.account.SyncAccountService
+import com.intermarche.moninter.domain.advertisement.AdsRepository
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
@@ -617,4 +620,8 @@ class DataModule {
     fun provideUserLastSearchQueriesRepository(userQueryDao: UserQueryDao): UserLastSearchQueriesRepository {
         return LocalUserQueryRepository(userQueryDao)
     }
+
+    @Provides
+    @Singleton
+    fun provideAdsRepository(adsApi: LuckyCartApi) : AdsRepository = AdsRepositoryImpl(adsApi)
 }

@@ -1,5 +1,7 @@
 package com.intermarche.moninter.tools.environmentswitch
 
+import com.intermarche.moninter.BuildConfig
+
 class UrlEnvConfig private constructor(
         val signInApiBaseUrl: String,
         val accountApiBaseUrl: String,
@@ -23,7 +25,8 @@ class UrlEnvConfig private constructor(
         val catalinaKey: String,
         val mkpStep1Cart: String,
         val mkpOrders: String,
-        val favouriteListsUrl: String
+        val favouriteListsUrl: String,
+        val luckyCartBaseUrl: String
 ) {
 
 
@@ -40,8 +43,8 @@ class UrlEnvConfig private constructor(
                           catalinaKey = "1320686422602744",
                           mkpStep1Cart = "https://uat-mkt.mousquetaires.com/op/order/delivery?connect=true",
                           mkpOrders = "https://uat-mkt.mousquetaires.com/op/orders?connect=true",
-                          favouriteListsUrl = "/consommateur/v1/consommateurs/"
-        )
+                          favouriteListsUrl = "/consommateur/v1/consommateurs/",
+                          luckyCartUrl = "https://promomatching.luckycart.com/${BuildConfig.LUCKY_CART_KEY_CUST}")
 
         val INTEG = wsConfig(baseUrl = "https://int-api-red.mousquetaires.com",
                              newsletterEnv = "/gestiondecompte/ReferentielClient/env/8/v1/",
@@ -55,7 +58,8 @@ class UrlEnvConfig private constructor(
                              catalinaKey = "1320686422602744",
                              mkpStep1Cart = "https://int-mkt.mousquetaires.com/op/order/delivery?connect=true",
                              mkpOrders = "https://int-mkt.mousquetaires.com/op/order/delivery?connect=true",
-                             favouriteListsUrl = "/consommateur/v1/consommateurs/")
+                             favouriteListsUrl = "/consommateur/v1/consommateurs/",
+                             luckyCartUrl = "https://promomatching.luckycart.coluckycart.com/${BuildConfig.LUCKY_CART_KEY_CUST}")
 
         val PREPROD = wsConfig(baseUrl = "https://pp-api-red.mousquetaires.com",
                                newsletterEnv = "/gestiondecompte/ReferentielClient/env/postprod/v1/",
@@ -69,7 +73,8 @@ class UrlEnvConfig private constructor(
                                catalinaKey = "1320686422602744",
                                mkpStep1Cart = "https://ppr-www.intermarche-shopping.fr/op/order/delivery?connect=true",
                                mkpOrders = "https://ppr-www.intermarche-shopping.fr/op/orders?connect=true",
-                               favouriteListsUrl = "/consommateur/v1/consommateurs/")
+                               favouriteListsUrl = "/consommateur/v1/consommateurs/",
+                               luckyCartUrl = "https://promomatching.luckycart.com/${BuildConfig.LUCKY_CART_KEY_CUST}")
 
         val PROD = wsConfig(baseUrl = "https://api-red.mousquetaires.com",
                             newsletterEnv = "/gestiondecompte/ReferentielClient/v1/",
@@ -83,7 +88,8 @@ class UrlEnvConfig private constructor(
                             catalinaKey = "1320686422602744",
                             mkpStep1Cart = "https://www.intermarche-shopping.fr/op/order/delivery?connect=true",
                             mkpOrders = "https://www.intermarche-shopping.fr/op/orders?connect=true",
-                            favouriteListsUrl = "/consommateur/v1/consommateurs/")
+                            favouriteListsUrl = "/consommateur/v1/consommateurs/",
+                            luckyCartUrl = "https://promomatching.luckycart.com/${BuildConfig.LUCKY_CART_KEY_CUST}")
 
         private fun wsConfig(baseUrl: String,
                              appVersionApiBaseUrl: String,
@@ -97,28 +103,30 @@ class UrlEnvConfig private constructor(
                              newsletterEnv: String,
                              mkpStep1Cart: String,
                              mkpOrders: String,
-                             favouriteListsUrl: String) = UrlEnvConfig(signInApiBaseUrl = baseUrl,
-                                                                       accountApiBaseUrl = baseUrl,
-                                                                       newsletterApiBaseUrl = baseUrl + newsletterEnv,
-                                                                       geolocationApiBaseUrl = baseUrl,
-                                                                       loyaltyApiBaseUrl = baseUrl + loyaltyBasePath,
-                                                                       storeApiBaseUrl = baseUrl,
-                                                                       productApiBaseUrl = baseUrl,
-                                                                       productCategoryApiBaseUrl = baseUrl,
-                                                                       checkoutApiBaseUrl = baseUrl,
-                                                                       shoppingCartApiBaseUrl = baseUrl,
-                                                                       ordersPlacedApiBaseUrl = baseUrl,
-                                                                       animationsApiBaseUrl = baseUrl,
-                                                                       appVersionApiBaseUrl = appVersionApiBaseUrl,
-                                                                       appProspectusApiBaseUrl = appProspectusApiBaseUrl,
-                                                                       itmConnectDiscoveryUrl = itmConnectDiscoveryUrl,
-                                                                       loyaltyAdvantagesUrl = loyaltyAdvantagesUrl,
-                                                                       termsOfServiceUrl = termsOfServiceUrl,
-                                                                       couponApiBaseUrl = baseUrl,
-                                                                       catalinaBaseUrl = catalinaUrl,
-                                                                       catalinaKey = catalinaKey,
-                                                                       mkpStep1Cart = mkpStep1Cart,
-                                                                       mkpOrders = mkpOrders,
-                                                                       favouriteListsUrl = baseUrl + favouriteListsUrl)
+                             favouriteListsUrl: String,
+                             luckyCartUrl: String) = UrlEnvConfig(signInApiBaseUrl = baseUrl,
+                                                                  accountApiBaseUrl = baseUrl,
+                                                                  newsletterApiBaseUrl = baseUrl + newsletterEnv,
+                                                                  geolocationApiBaseUrl = baseUrl,
+                                                                  loyaltyApiBaseUrl = baseUrl + loyaltyBasePath,
+                                                                  storeApiBaseUrl = baseUrl,
+                                                                  productApiBaseUrl = baseUrl,
+                                                                  productCategoryApiBaseUrl = baseUrl,
+                                                                  checkoutApiBaseUrl = baseUrl,
+                                                                  shoppingCartApiBaseUrl = baseUrl,
+                                                                  ordersPlacedApiBaseUrl = baseUrl,
+                                                                  animationsApiBaseUrl = baseUrl,
+                                                                  appVersionApiBaseUrl = appVersionApiBaseUrl,
+                                                                  appProspectusApiBaseUrl = appProspectusApiBaseUrl,
+                                                                  itmConnectDiscoveryUrl = itmConnectDiscoveryUrl,
+                                                                  loyaltyAdvantagesUrl = loyaltyAdvantagesUrl,
+                                                                  termsOfServiceUrl = termsOfServiceUrl,
+                                                                  couponApiBaseUrl = baseUrl,
+                                                                  catalinaBaseUrl = catalinaUrl,
+                                                                  catalinaKey = catalinaKey,
+                                                                  mkpStep1Cart = mkpStep1Cart,
+                                                                  mkpOrders = mkpOrders,
+                                                                  favouriteListsUrl = baseUrl + favouriteListsUrl,
+                                                                  luckyCartBaseUrl = luckyCartUrl)
     }
 }

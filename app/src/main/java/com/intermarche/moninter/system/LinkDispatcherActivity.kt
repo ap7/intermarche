@@ -3,6 +3,7 @@ package com.intermarche.moninter.system
 import android.os.Bundle
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
@@ -53,7 +54,8 @@ class LinkDispatcherActivity : SplashFidHelperActivity(R.layout.splash_screen_la
                                           getProductDetailsInteractor,
                                           syncer,
                                           productCategoryRepository,
-                                          favouriteListsRepository)
+                                          favouriteListsRepository,
+                                          userProfile)
         try {
             uriMapper.dispatchIntent(intent)
         } catch (e: IllegalArgumentException) {

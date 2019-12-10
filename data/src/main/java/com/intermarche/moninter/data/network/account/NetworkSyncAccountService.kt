@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.network.account
 
 import androidx.annotation.VisibleForTesting
+import com.batch.android.Batch
 import com.google.gson.Gson
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.domain.OnlinePreferences
@@ -26,7 +27,9 @@ class NetworkSyncAccountService(private val accountService: AccountService,
     fun reloadUponTokenChanges(): Observable<Unit> =
             authStateManager.observeState()
                     .flatMapMaybe {
-                        it.accessToken?.let { Maybe.just(it.toToken()) } ?: Maybe.empty()
+                        val authTokenJson = it.accessToken?.toToken()
+                        Batch.User.editor().setIdentifier(authTokenJson?.accountId).save()
+                        it.accessToken?.let { Maybe.just(authTokenJson) } ?: Maybe.empty()
                     }
                     .distinctUntilChanged()
                     .flatMap { (accountId, storeId) ->

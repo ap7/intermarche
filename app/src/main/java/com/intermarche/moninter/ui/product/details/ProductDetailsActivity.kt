@@ -209,7 +209,6 @@ class ProductDetailsActivity : BaseActivity(
         }
     }
 
-
     override fun onShowStatePopup() {
 
         val alertDialogBuilder = AlertDialog.Builder(this)
@@ -235,7 +234,6 @@ class ProductDetailsActivity : BaseActivity(
     }
 
     /* ****************************************
-
      * Quantity picker callbacks
      * ****************************************/
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {

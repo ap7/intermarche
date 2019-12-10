@@ -61,7 +61,7 @@ import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model
 import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.ui.shared.views.benefit.toUiBenefit
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
-import com.intermarche.moninter.ui.shared.views.product.STORE_MKP_CODE_PDV_DELIVERY_MODE
+ import com.intermarche.moninter.ui.shared.views.product.STORE_MKP_CODE_PDV_DELIVERY_MODE
 import com.intermarche.moninter.ui.shared.views.product.chooseImportantPictoAsViewModel
 import com.intermarche.moninter.ui.shared.views.product.getLabel
 import com.intermarche.moninter.ui.shared.views.product.productHeterogeneousToCellModel

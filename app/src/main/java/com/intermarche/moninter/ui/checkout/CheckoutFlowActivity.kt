@@ -23,7 +23,6 @@ abstract class CheckoutFlowActivity(layoutId: Int, val checkUserInActivity: Bool
 
     protected var footerView: FooterCartView? = null
 
-    private var isOnForeground = true
     private var mustShowPopupInactivity = false
 
     companion object {
@@ -50,16 +49,9 @@ abstract class CheckoutFlowActivity(layoutId: Int, val checkUserInActivity: Bool
         }
     }
 
-    override fun onPause() {
-        super.onPause()
-        isOnForeground = false
-    }
-
-
     override fun onResume() {
         super.onResume()
-        tagManager.sendCheckoutStepECom(this,viewModel.shoppingCart.getItems(ITM).toList())
-        isOnForeground = true
+        tagManager.sendCheckoutStepECom(this, viewModel.shoppingCart.getItems(ITM).toList())
         if (footerView?.isDisplayingCartSummary == true)
             viewModel.cartFooter().apply {
                 footerView!!.update(viewModel.totalPayableLabel(), itemCountLabel)
@@ -69,16 +61,6 @@ abstract class CheckoutFlowActivity(layoutId: Int, val checkUserInActivity: Bool
         if (checkUserInActivity && mustShowPopupInactivity) {
             showPopupInActivity()
         }
-    }
-
-    override fun onUserInteraction() {
-        super.onUserInteraction()
-        mustShowPopupInactivity = viewModel.didUserSpendAnHourInTunnel()
-        Timber.e(mustShowPopupInactivity.toString())
-        if (mustShowPopupInactivity && isOnForeground && checkUserInActivity) {
-            showPopupInActivity()
-        }
-
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {

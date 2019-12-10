@@ -155,7 +155,7 @@ class UriToIntentMapper(private val activity: Activity,
         if (userSession.isSignedIn()) {
             uri.lastPathSegment?.let {
                 it.toIntOrNull()?.let { listId ->
-                    favouriteListsRepository.getFavouriteShoppingList()
+                    favouriteListsRepository.getFavouriteShoppingLists()
                             .flatMapObservable { shoppingLists ->
                                 Observable.fromIterable(shoppingLists)
                             }

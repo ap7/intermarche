@@ -66,7 +66,7 @@ class FilledCartViewTest {
                                    item1,
                                    item4,
                                    item6,
-                                   Header(id = "x-unavailable_products", text = "Produits indisponibles (2)", productCategory = null, isAvailable = false, actionLabel = "Tout supprimer"),
+                                   Header(id = "x-unavailable_products", text = "Produits indisponibles (2)", productCategory = null, isAvailable = false, actionLabel = "Tout supprimer",eventLabel = "2::5"),
                                    item2,
                                    item5)
         // When
@@ -111,7 +111,7 @@ class FilledCartViewTest {
                                    Header(id = "Autres", text = "Autres (2)", productCategory = null, isAvailable = true, actionLabel = ""),
                                    item3,
                                    item7,
-                                   Header(id = "x-unavailable_products", text = "Produits indisponibles (2)", productCategory = null, isAvailable = false, actionLabel = "Tout supprimer"),
+                                   Header(id = "x-unavailable_products", text = "Produits indisponibles (2)", productCategory = null, isAvailable = false, actionLabel = "Tout supprimer",eventLabel = "2::5"),
                                    item2,
                                    item5)
         // When

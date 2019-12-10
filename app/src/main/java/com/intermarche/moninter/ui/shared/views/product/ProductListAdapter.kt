@@ -12,7 +12,8 @@ import com.intermarche.moninter.utils.inflate
 
 class ProductListAdapter(private val context: Context,
                          onItemClickListener: OnItemClickListener,
-                         private val isProductReplace: Boolean) : RecyclerView.Adapter<ProductListAdapter.ProductCellViewHolder>() {
+                         private val isProductReplace: Boolean,
+                         private val isUserConnected: Boolean) : RecyclerView.Adapter<ProductListAdapter.ProductCellViewHolder>() {
 
     private var itemClickListener: OnItemClickListener = onItemClickListener
 
@@ -25,8 +26,9 @@ class ProductListAdapter(private val context: Context,
 
     override fun onBindViewHolder(holder: ProductCellViewHolder, position: Int) {
         holder.view.apply {
-            bind(getItem(position), holder.isExpanded,isProductReplace)
+            bind(getItem(position), holder.isExpanded, isProductReplace, isUserConnected = isUserConnected)
             setOnProductClickListener(object : ProductCellLayout.ProductClickListener {
+
                 override fun onQuickViewClose(model: ProductCellLayout.Model) {
                     viewsExpanded.remove(model.product.idProduit)
                     notifyItemChanged(holder.adapterPosition)
@@ -48,7 +50,11 @@ class ProductListAdapter(private val context: Context,
                 }
 
                 override fun onShowDetails(product: Product) {
-                    itemClickListener.onShowDetails(product, holder.view)
+                    itemClickListener.onShowDetails(product, holder.view, position)
+                }
+
+                override fun onAddToShoppingListClick(product: Product) {
+                    itemClickListener.onAddToShoppingListClick(product)
                 }
             })
         }
@@ -91,7 +97,8 @@ class ProductListAdapter(private val context: Context,
         fun onShoppingCartQuantityClick(model: ProductCellLayout.Model)
         fun onQuickViewOpen(position: Int, product: Product)
         fun onQuickViewClose(position: Int)
-        fun onShowDetails(product: Product, view: ProductCellLayout)
+        fun onShowDetails(product: Product, view: ProductCellLayout, position: Int)
+        fun onAddToShoppingListClick(product: Product)
     }
 
 

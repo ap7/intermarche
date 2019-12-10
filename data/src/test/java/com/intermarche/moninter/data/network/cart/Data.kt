@@ -46,7 +46,7 @@ class Data {
         val responseCart1 by lazy {
             ShoppingCartSynchronizeResponseJson.ShoppingCartJson(
                     lastSynchronizedDate = "2017-08-31T15:00:53+01:00".toDate(),
-                    products = listOf(responseCartItem1, responseCartItem2),
+                     products = listOf(responseCartItem1, responseCartItem2),
                     valorization = ShoppingCartSynchronizeResponseJson.ShoppingCartJson.ValorizationJson(totalDiscount = 2.02,
                                                                                                          totalDiscountStatus = "SUCCESS",
                                                                                                          totalLoyaltyCardBenefit = 1.01,

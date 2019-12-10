@@ -65,8 +65,8 @@ ext {
     constraint_layout_version = "2.0.0-alpha2"
     dagger_version = "2.11"
     databinding_version = "3.0.1"
-    firebase_core_version = "16.0.4"
-    firebase_messaging_version = "17.3.3"
+    firebase_core_version = "17.2.1"
+    firebase_messaging_version = "20.0.0"
     fresco_version = "0.12.0"
     glide_version = "4.0.0"
     gson_version = "2.8.0"
@@ -103,6 +103,7 @@ ext {
     installreferer_version = '1.0'
     contentsquare_version = '2.2.1'
     lottie_version = '3.0.1'
+    google_tag_manager_version='17.0.0'
 }
 
 allprojects {

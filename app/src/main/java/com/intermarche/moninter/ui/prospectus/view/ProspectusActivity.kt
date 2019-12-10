@@ -46,7 +46,7 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener 
         val prospectusId = intent.getIntExtra(PROSPECTUS_ID_EXTRA, -1)
         val prospectusName = intent.getStringExtra(PROSPECTUS_NAME_EXTRA)
         homeProspectus = intent.getParcelableExtra(HOME_PROSPECTUS_EXTRA)
-
+        tagContext.updatePageProspectusName(homeProspectus.name)
         supportActionBar?.apply {
             setDisplayHomeAsUpEnabled(true)
             title = prospectusName

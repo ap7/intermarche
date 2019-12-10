@@ -11,14 +11,18 @@ import com.intermarche.moninter.domain.product.details.GetProductDetailsInteract
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
-import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.MandatoryUpdateDialog
+import com.intermarche.moninter.ui.splash.view.SplashFidHelperActivity
 import com.intermarche.moninter.utils.injector
 import kotlinx.android.synthetic.main.splash_screen_layout.*
 import timber.log.Timber
 import javax.inject.Inject
 
-class LinkDispatcherActivity : BaseActivity(R.layout.splash_screen_layout), MandatoryUpdateDialog.Delegate {
+class LinkDispatcherActivity : SplashFidHelperActivity(R.layout.splash_screen_layout), MandatoryUpdateDialog.Delegate {
+    override val onFidClosed: () -> Unit
+        get() = {
+            mapIntent()
+        }
 
     @Inject lateinit var userStoresManager: UserStoresManager
     @Inject lateinit var shopRepository: ShopRepository
@@ -31,13 +35,16 @@ class LinkDispatcherActivity : BaseActivity(R.layout.splash_screen_layout), Mand
 
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(R.style.AppTheme)
-        super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
+        super.onCreate(savedInstanceState)
         splash_app_version_text.text = resources.getString(R.string.app_version, BuildConfig.HEADER_VERSION)
         checkApplicationStatus(appAvailableAction = ::mapIntent)
     }
 
     private fun mapIntent() {
+        if (!couldLaunchNextActivity || isCheckVersionServiceEmitting) {
+            return
+        }
         val uriMapper = UriToIntentMapper(this,
                                           userStoresManager,
                                           shopRepository,
@@ -55,7 +62,6 @@ class LinkDispatcherActivity : BaseActivity(R.layout.splash_screen_layout), Mand
             finish()
         }
     }
-
 
     /* *************************** */
     /*  Mandatory Update Delegate  */

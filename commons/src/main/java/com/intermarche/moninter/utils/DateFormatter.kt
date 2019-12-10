@@ -11,8 +11,10 @@ object DateFormatter {
 
     private const val DATE_PATTERN = "dd/MM/yyyy"
     private const val DATE_DAY_PATTERN = "E dd MMMM yyyy"
+    private const val DATE_SLOT_TAG_PATTERN = "yyyyMMdd_HH:mm:ss"
     private val formatter = DateTimeFormatter.ofPattern(DATE_PATTERN)
     private val formatterDayName = DateTimeFormatter.ofPattern(DATE_DAY_PATTERN)
+    private val slotTagFormatter = DateTimeFormatter.ofPattern(DATE_SLOT_TAG_PATTERN)
 
     fun format(year: Int, month: Month, dayOfMonth: Int, locale: Locale): String {
         return format(LocalDate.of(year, month, dayOfMonth))
@@ -24,6 +26,10 @@ object DateFormatter {
 
     fun format(dateTime: ZonedDateTime): String {
         return dateTime.withZoneSameInstant(ZoneId.systemDefault()).format(formatter)
+    }
+
+    fun formatSlotTag(dateTime: ZonedDateTime): String {
+        return dateTime.withZoneSameInstant(ZoneId.systemDefault()).format(slotTagFormatter)
     }
 
     fun parse(date: String): LocalDate {

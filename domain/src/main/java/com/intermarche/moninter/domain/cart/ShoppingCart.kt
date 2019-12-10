@@ -37,6 +37,12 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
      * - existence of a global cart price, computed by server for a given set of items
      * - existence of a local product/item price, computed locally
      */
+
+    init {
+        Timber.e("CARt_ID $cartId")
+    }
+
+
     val totalPriceItm: Double
         get() {
             val allItems = filterItems(includeNoStock = false, cartType = ITM)
@@ -112,7 +118,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
     val countUniqueMkp: Int
         get() = filterItems(includeNoStock = false, cartType = MKP).size
 
-    val cartId: String
+    val cartId: String?
         get() = shoppingCartRepository.cartId
 
     val lastValorisationITM: BehaviorSubject<Optional<PreOrderStatus>> = BehaviorSubject.createDefault(empty())
@@ -145,8 +151,9 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                     .startWith(getItems(cartType))
                     .distinctUntilChanged()
                     .subscribeOn(ItmSchedulers.computation())
-    fun observeToolbar():Observable<Int> = shoppingCartRepository
-        .changes
+
+    fun observeToolbar(): Observable<Int> = shoppingCartRepository
+            .changes
             .map {
                 shoppingCartRepository.getTotalItems()
             }

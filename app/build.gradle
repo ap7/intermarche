@@ -9,8 +9,8 @@ apply plugin: 'com.google.gms.google-services'
 apply from: "$rootDir/gradle/jacoco.gradle"
 
 ext.versionMajor = 5
-ext.versionMinor = 3
-ext.versionPatch = 2
+ext.versionMinor = 4
+ext.versionPatch = 0
 ext.versionClassifier = ""
 
 
@@ -162,8 +162,7 @@ android {
 
             manifestPlaceholders = [appAuthRedirectScheme: "com.intermarche.moninter",
                                     appScheme            : "${app_scheme_V2}",
-                                    hostName             : "${app_host}",
-                                    appIcon              : "@mipmap/ic_launcher"]
+                                    hostName             : "${app_host}"]
 
             buildConfigField "String", "ADJUST_ORDER_RECAP_EVENT", "\"op9k3a\""
             buildConfigField "String", "ADJUST_REVENUE_EVENT", "\"n8xs0u\""
@@ -200,20 +199,26 @@ android {
             buildConfigField "String", "AT_SECURED_LOG", "\"logs1187\""
 
             buildConfigField "String", "GOOGLE_PLACES_KEY", "\"${google_places_api_key}\""
+            manifestPlaceholders=[appIcon : "@mipmap/ic_launcher_debug"]
+
         }
 
         auto {
             initWith(buildTypes.debug)
             versionNameSuffix = checkVersionNumber("", buildNumber);
+            manifestPlaceholders=[appIcon : "@mipmap/ic_launcher_debug"]
+
         }
         sprint {
             initWith(buildTypes.debug)
             versionNameSuffix = checkVersionNumber("SP", sprintNumber);
+            manifestPlaceholders=[appIcon : "@mipmap/ic_launcher_debug"]
         }
 
         rc {
             initWith(buildTypes.debug)
             versionNameSuffix = checkVersionNumber("RC", releaseCandidate);
+            manifestPlaceholders=[appIcon : "@mipmap/ic_launcher_debug"]
         }
 
 
@@ -234,6 +239,8 @@ android {
             buildConfigField "String", "CRITIZR_KEY", "\"b0838318040e151e2bf189b12a86c7c5\""
 
             buildConfigField "String", "GOOGLE_PLACES_KEY", "\"${google_places_api_key}\""
+            manifestPlaceholders=[appIcon : "@mipmap/ic_launcher"]
+
         }
 
 
@@ -307,6 +314,9 @@ dependencies {
     implementation "com.squareup.okhttp3:okhttp:$okhttp_version"
     implementation "com.squareup.okhttp3:logging-interceptor:$okhttp_version"
     implementation "com.squareup.retrofit2:retrofit:$retrofit_version"
+    implementation "com.google.firebase:firebase-core:$firebase_core_version"
+    implementation "com.google.firebase:firebase-messaging:$firebase_messaging_version"
+    implementation 'com.google.firebase:firebase-analytics:17.2.1'
     implementation "com.squareup.retrofit2:adapter-rxjava2:$retrofit_version"
     implementation 'androidx.room:room-rxjava2:2.1.0'
     implementation "com.squareup.retrofit2:converter-gson:$retrofit_version"
@@ -336,6 +346,7 @@ dependencies {
 
     implementation "me.relex:photodraweeview:$photodraweeview_version"
     implementation "com.facebook.fresco:fresco:$fresco_version"
+    implementation "com.google.android.gms:play-services-tagmanager:$google_tag_manager_version"
 
     storeV1Implementation(name: 'comintermarchemoninter-adjust-android-signaturev2-v0.3.13-s4', ext: 'aar')
     storeV2Implementation(name: 'frstimemcommerce-adjust-android-signaturev2-v0.3.13-s3', ext: 'aar')
@@ -378,7 +389,6 @@ private boolean dynatraceEnabled() {
     }
     return isDynatraceEnabled
 }
-
 
 if (dynatraceEnabled()) {
     apply plugin: 'com.dynatrace.tools.android'

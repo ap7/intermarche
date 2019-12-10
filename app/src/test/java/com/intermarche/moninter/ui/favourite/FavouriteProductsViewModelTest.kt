@@ -23,7 +23,7 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.UsualProductsListener
+import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.FavouriteProductsListener
 import com.intermarche.moninter.ui.shared.viewmodel.ProductHeaderViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.TutorialViewModel
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
@@ -114,8 +114,8 @@ class FavouriteProductsViewModelTest {
 
         //then
         assertThat(viewModel.productsViewModel).hasSize(2)
-        assertThat(viewModel.productsViewModel[1]).isInstanceOf(UsualProductViewModel::class.java)
-        assertThat((viewModel.productsViewModel[1] as UsualProductViewModel).cellModel).isEqualTo(productCellModel)
+        assertThat(viewModel.productsViewModel[1]).isInstanceOf(FavouriteProductsItemViewModel::class.java)
+        assertThat((viewModel.productsViewModel[1] as FavouriteProductsItemViewModel).cellModel).isEqualTo(productCellModel)
         assertThat(viewModel.emptyStateViewModel.get()).isNull()
     }
 
@@ -275,7 +275,7 @@ class FavouriteProductsViewModelTest {
         viewModel.clearUsualProductsObserver()
         viewModel.updateItemQuantity(product, 6)
         //then
-        assertThat((viewModel.productsViewModel[1] as UsualProductViewModel).quantityLabel).isNotEqualTo("6")
+        assertThat((viewModel.productsViewModel[1] as FavouriteProductsItemViewModel).quantityLabel).isNotEqualTo("6")
     }
 
     @Test
@@ -312,7 +312,7 @@ class FavouriteProductsViewModelTest {
         val noEcommerceStore = store.copy(eCommerceServices = emptyList())
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(storeStatusPresent.copy(store = noEcommerceStore)))
         given(storesManager.getStoreOrError()).willReturn(Single.just(noEcommerceStore))
-        val listener = mock<UsualProductsListener>()
+        val listener = mock<FavouriteProductsListener>()
         viewModel.listener = listener
 
         // When
@@ -341,7 +341,8 @@ class FavouriteProductsViewModelTest {
                                           locale = Locale.FRANCE,
                                           productLocalPreferences = productLocalPreferences,
                                           storesManager = storesManager,
-                                          favouriteListsRepository = favouriteListsRepository)
+                                          favouriteListsRepository = favouriteListsRepository,
+                                          tagContext = mock())
     }
 
 }

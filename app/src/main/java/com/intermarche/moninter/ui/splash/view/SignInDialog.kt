@@ -4,10 +4,10 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import androidx.fragment.app.DialogFragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.fragment.app.DialogFragment
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity
 import com.intermarche.moninter.utils.launchSignInActivity
@@ -21,11 +21,11 @@ class SignInDialog : DialogFragment() {
     }
 
     private val callbacks: Callbacks?
-            get() = when {
-                activity is Callbacks -> activity as? Callbacks
-                parentFragment is Callbacks -> parentFragment as? Callbacks
-                else -> null
-            }
+        get() = when {
+            activity is Callbacks -> activity as? Callbacks
+            parentFragment is Callbacks -> parentFragment as? Callbacks
+            else -> null
+        }
 
     override fun onAttach(context: Context?) {
         super.onAttach(context)

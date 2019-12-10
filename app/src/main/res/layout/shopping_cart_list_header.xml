@@ -16,7 +16,7 @@
               android:gravity="start|center_vertical"
               tools:text="Produits FRAIS"/>
 
-    <TextView
+    <com.intermarche.moninter.ui.widget.GATagTextView
         style="@style/AppTheme.TextAppearance.Link"
         android:id="@+id/action_header"
         android:layout_width="wrap_content"

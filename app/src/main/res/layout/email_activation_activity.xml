@@ -62,8 +62,9 @@
             tools:text="@string/email_activation_body_sucess"/>
 
 
-        <Button
+        <com.intermarche.moninter.ui.widget.GATagButtonView
             android:id="@+id/principal_action"
+            style="@style/AppTheme.Button"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_above="@+id/later"

@@ -37,7 +37,7 @@ abstract class HomeGalleryViewModel(private val interactor: GetHomeGalleriesInte
 
     private val disposables = CompositeDisposable()
     abstract val onSubscribeAction: () -> Unit
-    fun loadGalleries(onSuccessListener: ((HomeGalleries) -> Unit)? = null, onErrorAction: ((Throwable) -> Unit)? = null) {
+    fun loadGalleries(onSuccessListener: ((HomeGalleries) -> Unit)? = null, onErrorAction: ((Throwable) -> Unit)? = null, isForCheck: Boolean = false) {
         disposables.clear()
         disposables += interactor.execute(true)
                 .subscribeOn(ItmSchedulers.io())
@@ -47,17 +47,17 @@ abstract class HomeGalleryViewModel(private val interactor: GetHomeGalleriesInte
                     onSubscribeAction.invoke()
                 }
                 .subscribe({
-                               if (onSuccessListener == null) {
+                               if (!isForCheck) {
                                    onSuccess(it)
-                               } else {
-                                   onSuccessListener.invoke(it)
                                }
+                               onSuccessListener?.invoke(it)
+
                            }, {
-                               if (onErrorAction == null) {
+                               if (!isForCheck) {
                                    onError(it)
-                               } else {
-                                   onErrorAction.invoke(it)
                                }
+                               onErrorAction?.invoke(it)
+
                            })
 
     }
@@ -93,7 +93,7 @@ abstract class HomeGalleryViewModel(private val interactor: GetHomeGalleriesInte
      * PROMO Gallery
      * *****************************************************/
     @get:Bindable
-    var promoImage: String  by bindable("", BR.promoImage)
+    var promoImage: String by bindable("", BR.promoImage)
         protected set
 
     @get:Bindable

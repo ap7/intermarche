@@ -82,7 +82,7 @@
     </style>
 
     <style name="AppTheme.TextAppearence.ProductCell.VolumePrice" parent="AppTheme">
-        <item name="android:textColor">@color/text_light</item>
+        <item name="android:textColor">@color/black</item>
         <item name="android:fontFamily">@font/intermarche_regular</item>
         <item name="android:textSize">10sp</item>
         <item name="android:maxLines">1</item>
@@ -231,10 +231,11 @@
         <item name="android:textSize">14sp</item>
     </style>
 
-    <style name="AppTheme.TextAppearance.productDetailsSectionsHeader" parent="AppTheme.TextAppearance.Title.H5">
+    <style name="AppTheme.TextAppearance.productDetailsSectionsHeader" parent="AppTheme.TextAppearance.Title.H3.Bold">
         <item name="android:textColor">@color/black_header_title</item>
         <item name="android:background">@color/grey_header</item>
         <item name="android:padding">@dimen/value_16dp</item>
+        <item name="android:textStyle">bold</item>
     </style>
 
     <style name="AppTheme.TextAppearance.productDetailsNutriscoreTabTextStyle">
@@ -856,6 +857,11 @@
         <item name="android:layout_marginEnd">@dimen/value_16dp</item>
         <item name="android:layout_centerVertical">true</item>
         <item name="android:layout_alignParentEnd">true</item>
+    </style>
+
+    <style name="AppTheme.TextAppearance.addShoppingList">
+        <item name="android:textColor">@color/intermarche_red</item>
+        <item name="android:fontFamily">@font/opensans_bold</item>
     </style>
 
 </resources>

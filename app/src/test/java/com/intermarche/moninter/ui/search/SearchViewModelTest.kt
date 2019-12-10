@@ -84,7 +84,7 @@ class SearchViewModelTest {
                                           storesManager,
                                           Locale.FRANCE,
                                           resources,
-                                          errorReporter, userSession = mock())
+                                          errorReporter, userSession = mock(),tagContext = mock())
     }
 
     @Test

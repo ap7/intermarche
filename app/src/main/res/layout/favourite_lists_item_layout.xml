@@ -1,35 +1,60 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:tools="http://schemas.android.com/tools">
+        xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools">
 
     <data>
 
         <variable name="model" type="com.intermarche.moninter.ui.favourite.FavouriteListItemViewModel"/>
     </data>
 
-    <LinearLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="@dimen/value_80dp"
-        android:background="?android:attr/selectableItemBackground"
+        android:background="@color/white"
         android:clickable="true"
         android:focusable="true"
         android:gravity="center"
         android:onClick="@{model::onItemClick}"
-        android:orientation="vertical"
-        android:padding="@dimen/value_16dp">
+        android:paddingBottom="@dimen/value_16dp"
+        android:paddingEnd="@dimen/zero"
+        android:paddingStart="@dimen/value_16dp">
 
-        <TextView android:layout_width="match_parent"
-                  android:layout_height="wrap_content"
-                  android:fontFamily="@font/opensans_bold"
-                  android:text="@{model.listTitle}"
-                  tools:text="Courses de la semaine"/>
+        <TextView
+            android:id="@+id/favourite_list_item_name"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/value_8dp"
+            android:layout_marginTop="@dimen/value_16dp"
+            android:fontFamily="@font/opensans_bold"
+            android:text="@{model.listTitle}"
+            app:layout_constraintEnd_toStartOf="@+id/favourite_list_item_more_menu"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Courses de la semaine"/>
 
-        <TextView android:layout_width="match_parent"
-                  android:layout_height="wrap_content"
-                  android:text="@{model.getProductsNumber(context)}"
-                  tools:text="30 produits"/>
+        <ImageView
+            android:id="@+id/favourite_list_item_more_menu"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="?android:attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:onClick="@{model::onMoreMenuClick}"
+            android:padding="@dimen/value_8dp"
+            android:src="@drawable/ic_more"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"/>
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@{model.getProductsNumber(context)}"
+            app:layout_constraintEnd_toEndOf="@+id/favourite_list_item_name"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/favourite_list_item_name"
+            tools:text="30 produits"/>
 
 
-    </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

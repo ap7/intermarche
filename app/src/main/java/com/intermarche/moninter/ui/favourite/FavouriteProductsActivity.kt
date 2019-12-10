@@ -18,11 +18,12 @@ import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.management.SignOutViewModel
 import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
-import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus
-import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus.USER_CONNECTED_WITHOUT_ECOMMERCE
-import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus.USER_CONNECTED_WITH_ECOMMERCE_LIST_EMPTY
-import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus.USER_CONNECTED_WITH_ECOMMERCE_LIST_NOT_EMPTY
-import com.intermarche.moninter.ui.favourite.UsualProductViewModel.ScreenStatus.USER_NOT_CONNECTED
+import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
+import com.intermarche.moninter.ui.favourite.FavouriteProductsItemViewModel.ScreenStatus
+import com.intermarche.moninter.ui.favourite.FavouriteProductsItemViewModel.ScreenStatus.USER_CONNECTED_WITHOUT_ECOMMERCE
+import com.intermarche.moninter.ui.favourite.FavouriteProductsItemViewModel.ScreenStatus.USER_CONNECTED_WITH_ECOMMERCE_LIST_EMPTY
+import com.intermarche.moninter.ui.favourite.FavouriteProductsItemViewModel.ScreenStatus.USER_CONNECTED_WITH_ECOMMERCE_LIST_NOT_EMPTY
+import com.intermarche.moninter.ui.favourite.FavouriteProductsItemViewModel.ScreenStatus.USER_NOT_CONNECTED
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_FAVOURITE
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
@@ -46,7 +47,7 @@ import com.intermarche.moninter.utils.retrieveSignInFragment
 import javax.inject.Inject
 
 class FavouriteProductsActivity : NavigableActivity(R.layout.favourite_products_activity, Type.FAVOURITES, !isFavouriteProductsListEnabled()),
-        QuantityPickerDialog.OnDialogInteractionListener, SignInDialog.Callbacks {
+        QuantityPickerDialog.OnDialogInteractionListener, SignInDialog.Callbacks, ChooseBetweenShoppingListsDialogFragmentCallback {
 
     companion object {
 
@@ -123,6 +124,7 @@ class FavouriteProductsActivity : NavigableActivity(R.layout.favourite_products_
 
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
+        tagManager.sendAddToCartECom(product, this, newQuantity, oldQuantity)
         tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
     }
 
@@ -149,7 +151,12 @@ class FavouriteProductsActivity : NavigableActivity(R.layout.favourite_products_
     /* *********************************************
      * ViewModel Listeners
      * *********************************************/
-    val listener = object : FavouriteProductsViewModel.UsualProductsListener {
+    val listener = object : FavouriteProductsViewModel.FavouriteProductsListener {
+
+        override fun onAddToFavouriteListClick(product: Product) {
+            ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = supportFragmentManager)
+        }
+
         override fun onDeleteProductsError() {
             displaySnackbar(R.string.ws_error_delete_usual_product,
                             R.string.retry, Snackbar.LENGTH_LONG, SnackbarType.ERROR) { viewModel.headerListViewModel.get()?.onRemoveClicked() }
@@ -198,10 +205,10 @@ class FavouriteProductsActivity : NavigableActivity(R.layout.favourite_products_
         }
 
         override fun onShoppingCartClick(model: ProductCellLayout.Model) {
-            dialog = addToShoppingCart(model.product) { quantity ->
+            dialog = addToShoppingCart(model.product, tagManager = tagManager, action = { quantity ->
                 viewModel.updateItemQuantity(model.product, quantity)
 
-            }
+            })
             tagManager.sendAddToCartFromFavourites(model.product)
             tagManager.sendAdjustAddToCartEvent()
         }
@@ -230,5 +237,7 @@ class FavouriteProductsActivity : NavigableActivity(R.layout.favourite_products_
         }
     }
 
-
+    override fun onAddToListSuccess(shoppingListItem: ListItemViewModel) {
+        displayConfirmationSnackBar(this@FavouriteProductsActivity, shoppingListItem)
+    }
 }

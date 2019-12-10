@@ -6,8 +6,12 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.fragment.app.DialogFragment
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager.PDMData.SCREEN_EVENT_CHECKOUT_DRIVE_STEP
-import com.intermarche.moninter.data.analytics.TagManager.PDMData.SCREEN_EVENT_CHECKOUT_LIVRAISON_STEP
+import com.intermarche.moninter.R.string
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_CHECKOUT_DRIVE_STEP
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_CHECKOUT_LIVRAISON_STEP
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_DRIVE_STEP
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_LIVRAISON_STEP
+import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.TUNNEL_STEP_1
 import com.intermarche.moninter.data.cart.EmptyShoppingCartException
 import com.intermarche.moninter.data.network.UnauthorizedException
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -107,6 +111,11 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
         super.onBackPressed()
     }
 
+    override fun onResume() {
+        tagContext.updateCheckoutStep(TUNNEL_STEP_1)
+        super.onResume()
+    }
+
     override fun onStop() {
         super.onStop()
         compositeDisposable.dispose()
@@ -180,6 +189,7 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     }
 
     private fun showBenefitExpirationDialog(item: UiTimeSlotItem) {
+        tagManager.tagEvent(this, getString(R.string.interaction_advantages_expired), getString(string.interaction_advantages_expired_event_label))
         benefitExpirationDialog = LoyaltyBenefitExpirationDialogFragment.newInstance(viewModel.loyaltyBenefitExpirationItemList(item.slot.start),
                                                                                      viewModel.loyaltyBenefitAmountExpired(item.slot.start),
                                                                                      item.slot)
@@ -188,6 +198,8 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     }
 
     private fun showClosedRayonDialog(item: UiTimeSlotItem, accessMode: AccessMode?) {
+        tagManager.tagEvent(this, getString(R.string.interaction_shelfs_closed), getString(string.interaction_shelfs_closed_event_label))
+
         val listOfEan = item.closedRayons.flatMap { it.productsIds ?: emptyList() }.distinct()
         val listOfLabels = item.closedRayons.map { it.labelRayon ?: "" }.distinct()
         closedRayonAlertDialog = ClosedRayonDialogAlert.newInstance(listOfLabels,

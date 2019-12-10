@@ -1,53 +1,57 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <attr name="progressButtonStyle" format="reference"/>
+    <attr name="progressButtonStyle" format="reference" />
 
     <declare-styleable name="GlobalCommonDeclaration">
-        <attr name="isRequired" format="boolean"/>
+        <attr name="isRequired" format="boolean" />
     </declare-styleable>
 
     <declare-styleable name="FormTextInputLayout">
-        <attr name="isRequired"/>
-        <attr name="hasStarSuffix" format="boolean"/>
+        <attr name="isRequired" />
+        <attr name="hasStarSuffix" format="boolean" />
     </declare-styleable>
 
     <declare-styleable name="LoadingButton">
-        <attr name="itm_spinner_width" format="dimension"/>
-        <attr name="itm_spinner_color" format="color"/>
-        <attr name="itm_spinner_padding" format="dimension"/>
+        <attr name="itm_spinner_width" format="dimension" />
+        <attr name="itm_spinner_color" format="color" />
+        <attr name="itm_spinner_padding" format="dimension" />
     </declare-styleable>
 
     <declare-styleable name="OngoingVisitsView">
-        <attr name="spacing" format="dimension"/>
-        <attr name="fontSize" format="dimension"/>
-        <attr name="drawableSpacing" format="dimension"/>
-        <attr name="cadisColumns" format="integer"/>
+        <attr name="spacing" format="dimension" />
+        <attr name="fontSize" format="dimension" />
+        <attr name="drawableSpacing" format="dimension" />
+        <attr name="cadisColumns" format="integer" />
     </declare-styleable>
 
     <declare-styleable name="OptionalSpinner">
-        <attr name="android:hint" format="string"/>
-        <attr name="isRequired"/>
-        <attr name="isEmptyAllowed" format="boolean"/>
+        <attr name="android:hint" format="string" />
+        <attr name="isRequired" />
+        <attr name="isEmptyAllowed" format="boolean" />
     </declare-styleable>
 
     <declare-styleable name="CircularProgressBar">
-        <attr name="bgColor" format="color"/>
-        <attr name="progressColor" format="color"/>
-        <attr name="progressBgColor" format="color"/>
-        <attr name="bgLineWidth" format="dimension"/>
-        <attr name="lineWidth" format="dimension"/>
+        <attr name="bgColor" format="color" />
+        <attr name="progressColor" format="color" />
+        <attr name="progressBgColor" format="color" />
+        <attr name="bgLineWidth" format="dimension" />
+        <attr name="lineWidth" format="dimension" />
     </declare-styleable>
 
     <declare-styleable name="BooleanRadioGroup">
-        <attr name="label" format="string"/>
-        <attr name="titleTextAppearance" format="reference"/>
-        <attr name="errorTextAppearance" format="reference"/>
+        <attr name="label" format="string" />
+        <attr name="titleTextAppearance" format="reference" />
+        <attr name="errorTextAppearance" format="reference" />
     </declare-styleable>
 
     <declare-styleable name="DateInputView">
-        <attr name="hint" format="string"/>
-        <attr name="calendarDrawable" format="reference"/>
-        <attr name="isRequired"/>
+        <attr name="hint" format="string" />
+        <attr name="calendarDrawable" format="reference" />
+        <attr name="isRequired" />
+    </declare-styleable>
+    <declare-styleable name="GaEvent">
+        <attr name="eventLabel" format="string" />
+        <attr name="eventName" format="string" />
     </declare-styleable>
 </resources>

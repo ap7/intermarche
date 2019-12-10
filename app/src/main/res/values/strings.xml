@@ -275,21 +275,21 @@
     <string name="favourite_activity_not_ecommerce_pdv_title">Vos listes ne sont pas disponibles dans ce magasin.</string>
     <string name="favourite_activity_not_ecommerce_pdv_description">Sélectionnez un magasin proposant le service de courses en ligne pour accéder à vos listes de courses et vos produits habituels.</string>
     <string name="favourite_activity_title">Simplifiez-vous les courses !</string>
-    <string name="favourite_activity_description">Faites vos courses plus rapidement en retrouvant ici toutes vos listes déjà créées et les produits que vous achetez le plus souvent.</string>
+    <string name="favourite_activity_description">Faites vos courses plus rapidement en retrouvant ici toutes vos listes de courses et les produits que vous achetez le plus souvent.</string>
     <string name="favourite_activity_image_content_description">favourite activity image</string>
     <string name="favourite_activity_list_title">Mes listes de courses</string>
-    <string name="favourite_activity_list_description">Consulter mes listes de courses déjà créées</string>
+    <string name="favourite_activity_list_description">Gérer mes listes de courses</string>
     <string name="favourite_activity_product_title">Mes produits habituels</string>
     <string name="favourite_activity_product_description">Les produits de mes dernières commandes</string>
     <string name="favourite_activity_not_connected_title">Nouveau client\u00a0?</string>
     <string name="favourite_activity_not_connected_description">Faites vos courses plus rapidement en retrouvant ici toutes vos listes déjà créées et les produits que vous achetez le plus souvent.</string>
     <string name="favourite_activity_create_account">Déjà enregistré\u00a0?</string>
     <string name="favourite_shopping_lists_title">Mes listes de courses</string>
-    <string name="favourite_shopping_lists_description">Consultez vos listes de courses déjà créées et ajoutez les produits directement à votre panier. De nouvelles fonctionnalités sont en cours de développement et seront bientôt disponibles.</string>
+    <string name="favourite_shopping_lists_description">Simplifiez l\'organisation de vos courses avec les listes de courses ! Modifiez, créez ou supprimez une liste en un clic et ajoutez de nouveaux produits à une liste depuis nos rayons .​</string>
     <string name="favourite_shopping_lists_product_number_plural">%d produits</string>
     <string name="favourite_shopping_lists_product_number">%d produit</string>
     <string name="favourite_shopping_empty_lists_title">C\'est bien vide ici !</string>
-    <string name="favourite_shopping_empty_lists_description">Vous n\'avez pas de listes de courses. Un peu de patience, vous pourrez en créer très prochainement.</string>
+    <string name="favourite_shopping_empty_lists_description">Créez votre première liste de courses et simplifiez-vous l\'organisation des courses ?</string>
     <string name="favourite_shopping_list_details_add_all">Tout ajouter au panier</string>
     <string name="favourite_shopping_list_details_total_products_number_plural"><![CDATA[<font face="Open Sans"><b>%d/</b>%d </br>produits disponibles</font>]]></string>
     <string name="favourite_shopping_list_details_total_products_number"><![CDATA[<font face="Open Sans"><b>%d/</b>%d <br/>produit disponible</font>]]></string>
@@ -298,6 +298,20 @@
     <string name="add_all_items_popup_value_plural">%d produits disponibles sur %d pour un total de %s€. </string>
     <string name="add_all_items_popup_value">%d produit disponible sur %d pour un total de %s€. </string>
     <string name="add_all_items_popup_button_add">Tout ajouter</string>
+    <string name="shopping_lists_popup_add_list">Créer une nouvelle liste</string>
+    <string name="favourite_shopping_update_list_snackbar_message">Produit ajouté</string>
+    <string name="favourite_shopping_update_list_snackbar_action">Voir ma liste de courses</string>
+    <string name="add_shopping_list_popup_title">Créer une liste de courses​</string>
+    <string name="add_shopping_list_popup_hint">Ex : Mes courses de la semaine…​</string>
+    <string name="add_shopping_list_popup_submit_button_name">Créer ma liste​​</string>
+    <string name="rename_shopping_list_popup_title">Changer le nom de ma liste​</string>
+    <string name="delete_shopping_list_popup_title">Souhaitez-vous supprimer cette liste ?​</string>
+    <string name="delete_shopping_list_popup_body">La suppression de la liste et des produits qu\'elle contient sera définitive.​</string>
+    <string name="delete_shopping_list_snackbar_success">Votre liste a bien été supprimée.​</string>
+    <string name="rename_shopping_list_snackbar_success">Votre liste a bien été renommée.​</string>
+    <string name="add_shopping_list_snackbar_success">Votre liste a bien été créée.​</string>
+    <string name="favourite_shopping_list_menu_delete">Supprimer la liste</string>
+    <string name="favourite_shopping_list_menu_rename">Renommer la liste</string>
 
     <string name="order_info">Mes infos commande</string>
     <string name="see_more_order_details">Voir le détail</string>
@@ -730,6 +744,7 @@
     <!-- Splash -->
     <string name="splash_dialog_update_ok">Ouvrir</string>
     <string name="splash_dialog_update_later">Plus tard</string>
+    <string name="splash_show_loyalty_card_text">Afficher ma carte fidélité</string>
 
     <!-- Store -->
     <string name="store_access_mode_drive">Drive</string>
@@ -1197,11 +1212,12 @@
     <string name="product_details_origin_country">Pays d\'origine : %1$s</string>
     <string name="product_details_origin_killed_at">\nAbattu en %1$s</string>
     <string name="product_details_origin_raised_at">\nÉlevé en %1$s</string>
-    <string name="product_details_benefits_header_title">DÉTAILS PROMOTION</string>
-    <string name="product_details_header_title">DÉTAILS PRODUIT</string>
+    <string name="product_details_benefits_header_title">Détails de la promotion</string>
+    <string name="product_details_header_title">Détails du produit</string>
     <string name="products_heterogeneous_header_title">Ce lot est composé de</string>
     <string name="product_scan_not_found">Aucun produit ne correspond à votre recherche</string>
     <string name="product_details_nutriscore_less_than_one">&lt; 1</string>
+    <string name="product_details_add_to_shopping_list">Ajouter à une liste de courses</string>
     <!-- ecoParticipation-->
     <string name="product_details_eco_participation_amount_information">Dont %s€ d\'éco-part.(DEEE)</string>
     <string name="product_details_eco_participaiton_title">Eco participation</string>
@@ -1209,6 +1225,7 @@
     <!-- product details image views content desctription-->
     <string name="product_details_brand_image_content_description">image de la marque dans la fiche produit</string>
     <string name="product_details_picto_image_content_description">image du pictogramme dans la fiche produit</string>
+    <string name="product_details_add_to_list_image_content_description">image du boutton ajouter un produit à une liste de course</string>
 
     <string name="product_nutrition_energy">Énergie</string>
     <string name="product_nutrition_fat">Matières grasses</string>
@@ -1511,6 +1528,10 @@
     <string name="home_logout_popup_positve_action">Me reconnecter</string>
     <string name="home_logout_popup_negative_action">Annuler</string>
 
+    <!--Choose between shopping lists-->
+    <string name="add_product_to_shopping_list_text">Ajouter ce produit à une liste</string>
+    <string name="add_product_to_shopping_list_button">Ajouter</string>
+
     <!--Feature flipping titles-->
     <string name="feature_fid_order_date">Fid en date de commande</string>
     <string name="usual_product_update">modifier produits habituels</string>
@@ -1518,5 +1539,6 @@
     <string name="feature_favourite_products_list">favourite products list</string>
     <string name="alcohol_law_title">Interdiction de vente de boissons alcooliques aux mineurs de moins de 18 ans</string>
     <string name="alcohol_law_text">La preuve de majorité de l\'acheteur est exigée au moment de la vente en ligne. CODE DE LA SANTÉ PUBLIQUE, ART.L.3342–1 et L.3353–3</string>
+    <string name="feature_favourite_products_list_second_part">favourite products list (2)</string>
 
 </resources>

@@ -6,7 +6,9 @@ import android.content.SharedPreferences
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.CUSTOMISATION_HOME
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.DOUBLE_PANIER
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.FAVOURITE_PRODUCTS_LIST
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.FAVOURITE_PRODUCTS_LIST_SECOND_PART
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.FID_ORDER_DATE
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.GOOGLE_ANALYTICS
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.JACKPOT
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.PRODUCT_DETAILS_V3
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.USUAL_PRODUCTS_UPADTE
@@ -31,6 +33,8 @@ object LocalFeatureFlipping : FeatureFlipping {
     fun isJackpotEnabled() = isFeatureActivated(JACKPOT)
     fun isUsualProductsUpdateEnabled() = isFeatureActivated(USUAL_PRODUCTS_UPADTE)
     fun isFavouriteProductsListEnabled() = isFeatureActivated(FAVOURITE_PRODUCTS_LIST)
+    fun isFavouriteProductsListSecondPartEnabled() = isFeatureActivated(FAVOURITE_PRODUCTS_LIST_SECOND_PART)
+    fun isGoogleAnalyticsEnabled()= isFeatureActivated(GOOGLE_ANALYTICS)
 
 }
 

@@ -19,6 +19,7 @@ import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
+import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
@@ -50,9 +51,7 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
         }
     }
 
-    @Inject
-    lateinit var viewModel: ProductListViewModel
-
+    @Inject lateinit var viewModel: ProductListViewModel
     private val disposables = CompositeDisposable()
 
     private val lastFilledFilterData = BehaviorSubject.create<State<Pair<List<UiFilterGroup>, Int>>>()
@@ -104,7 +103,9 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
                                                         this,
                                                         filterEnabled = true,
                                                         sortOrderEnabled = true,
-                                                        headerEnabled = true)
+                                                        headerEnabled = true,
+                                                        isUserConnected = viewModel.userSession.isSignedIn(),
+                                                        tagContext = tagContext)
     }
 
     override fun onResume() {
@@ -157,9 +158,9 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
     }
 
     override fun onShoppingCartClick(model: ProductCellLayout.Model) {
-        dialog = activity!!.addToShoppingCart(model.product) { quantity ->
+        dialog = activity!!.addToShoppingCart(model.product, tagManager = tagManager, action = { quantity ->
             viewModel.updateItemQuantity(model.product, quantity)
-        }
+        })
         tagManager.sendAddToCartFromShop(model.product)
         tagManager.sendAdjustAddToCartEvent()
     }
@@ -172,6 +173,10 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
 
     override fun onQuickViewOpened(product: Product) {
         // TODO tag
+    }
+
+    override fun onAddToShoppingListClick(product: Product) {
+        ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = fragmentManager)
     }
 
     override fun onSortClick() {

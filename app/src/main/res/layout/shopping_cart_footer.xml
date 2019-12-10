@@ -62,7 +62,8 @@
         app:itm_spinner_color="@color/white"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"/>
+        app:layout_constraintTop_toTopOf="parent"
+        app:eventName="@string/interaction_cart_validate"/>
 
     <androidx.constraintlayout.widget.Group
         android:id="@+id/footer_cart_summary"

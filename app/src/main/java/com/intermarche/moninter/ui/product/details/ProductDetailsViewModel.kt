@@ -119,7 +119,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         fun onDetailSellerClick(url: String?)
         fun onEcoTaxClick()
         fun onAddToCart(offerId: String?)
-        fun onAddToShoppingListClick()
+        fun onAddToShoppingListClick(product: Product)
         fun onGoToProductHeterogeneous(product: Product)
     }
 
@@ -159,7 +159,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     }
 
     fun onAddToListCLickListener() {
-        listener?.onAddToShoppingListClick()
+        listener?.onAddToShoppingListClick(product)
     }
 
     val originPrice: ObservableField<Spannable?> = ObservableField(getOriginPriceSpannable())
@@ -435,7 +435,8 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     }
 
     private fun setDetails(productDetails: ProductDetails) {
-        productDetails.productHeterogeneous.map {
+        product.privateData=productDetails.product.privateData
+         productDetails.productHeterogeneous.map {
             FavouriteProductsItemViewModel(cellModel = productHeterogeneousToCellModel(it, locale = Locale.getDefault(), resources = resources),
                                            resources = resources,
                                            isEditable = false,

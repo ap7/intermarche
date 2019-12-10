@@ -244,7 +244,7 @@ class ProductDetailsActivity : BaseActivity(
         tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
     }
 
-    override fun onAddToShoppingListClick() {
+    override fun onAddToShoppingListClick(product: Product) {
         ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = supportFragmentManager)
     }
 

@@ -15,38 +15,25 @@ class AdjustTagManager(private val configuration: AdjustTagManagerConfig) {
         val revenueEvent = AdjustEvent(configuration.revenueEventValue)
         revenueEvent.setRevenue(amount, "EUR")
         revenueEvent.setOrderId(orderId)
-        if (DidomiFeatureFlipping.adjustEnabled) {
-            Adjust.trackEvent(revenueEvent)
-        } else {
-            queueEvents.add(revenueEvent)
-        }
+        trackEvent(revenueEvent)
+
     }
 
     fun signUpSuccess() {
         val event = AdjustEvent(configuration.signUpEventValue)
-        if (DidomiFeatureFlipping.adjustEnabled) {
-            Adjust.trackEvent(event)
-        } else {
-            queueEvents.add(event)
-        }
+        trackEvent(event)
+
     }
 
     fun signInSuccess() {
         val event = AdjustEvent(configuration.signInEventValue)
-        if (DidomiFeatureFlipping.adjustEnabled) {
-            Adjust.trackEvent(event)
-        } else {
-            queueEvents.add(event)
-        }
+        trackEvent(event)
     }
 
     fun addToCart() {
         val event = AdjustEvent(configuration.addToCartEventValue)
-        if (DidomiFeatureFlipping.adjustEnabled) {
-            Adjust.trackEvent(event)
-        } else {
-            queueEvents.add(event)
-        }
+        trackEvent(event)
+
     }
 
     init {
@@ -57,6 +44,14 @@ class AdjustTagManager(private val configuration: AdjustTagManagerConfig) {
                 }
                 queueEvents.clear()
             }
+        }
+    }
+
+    private fun trackEvent(event: AdjustEvent) {
+        if (DidomiFeatureFlipping.adjustEnabled) {
+            Adjust.trackEvent(event)
+        } else {
+            queueEvents.add(event)
         }
     }
 

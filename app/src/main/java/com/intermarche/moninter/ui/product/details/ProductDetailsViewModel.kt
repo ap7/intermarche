@@ -412,17 +412,22 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
         compositeDisposable += productDetailsInteractor.get(product)
                 .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
                 .doOnSubscribe {
                     handler.post {
                         isLoading.set(true)
                     }
-                }
-                .doFinally {
+                }.subscribe({
                     handler.post {
+                        setDetails(it)
                         isLoading.set(false)
                     }
-                }
-                .subscribe(::setDetails, Timber::w)
+                }, { error ->
+                    handler.post {
+                        Timber.w(error)
+                        isLoading.set(false)
+                    }
+                })
 
         if (productDetails != null) {
             setDetails(productDetails)
@@ -482,8 +487,6 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
             nutritionFacts.set(productDetails.nutrition?.let { ProductNutritionFactsViewModel(it) })
         }
 
-
-        visibilityPictos.set(qualityPictogramItemViewModel.size > 0)
         productDetails.productBrandImage?.let {
             brandImageVisibility.set(true)
             brandImageUrl.set(it)

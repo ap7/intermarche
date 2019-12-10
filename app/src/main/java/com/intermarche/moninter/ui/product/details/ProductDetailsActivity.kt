@@ -88,7 +88,8 @@ class ProductDetailsActivity : BaseActivity(
                         view.quantityTextView into getString(R.string.shared_elt_picker_button),
                         view.shoppingCartView into getString(R.string.shared_elt_cart_button),
                         view.volumeTextView into getString(R.string.shared_elt_volume),
-                        view.importantPictoContainer into getString(R.string.shared_elt_important_picto),
+                        view.pictogramView into getString(R.string.shared_elt_important_picto),
+                        view.conditioningTextView into getString(R.string.shared_elt_conditioning),
                         toolbar into getString(R.string.shared_elt_toolbar)
                 ).filter { it.first.visibility == VISIBLE }
                         .toTypedArray()
@@ -144,10 +145,11 @@ class ProductDetailsActivity : BaseActivity(
             FROM_PROMOTION -> tagManager.sendProductDetailsFromProductsListInPromotion()
         }
 
-        toolbar?.setNavigationOnClickListener {
-            handleBack()
-        }
+    }
 
+    override fun handleBack(intent: Intent) {
+        supportFinishAfterTransition()
+        super.handleBack(intent)
     }
 
     override fun onResume() {
@@ -171,19 +173,9 @@ class ProductDetailsActivity : BaseActivity(
         return true
     }
 
-    override fun onBackPressed() {
-        handleBack()
-    }
-
-
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         if (item.itemId == android.R.id.home) {
-            if (isTaskRoot) {
-                goTo(HomeActivity.createIntent(this))
-                finish()
-            } else {
-                super.onBackPressed()
-            }
+            handleBack(HomeActivity.createIntent(this))
         }
         return true
     }

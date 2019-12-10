@@ -180,13 +180,11 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         setCancelable(false)
     }.also { dialog = it }
 
-    fun handleBack(intent: Intent = HomeActivity.createIntent(this)) {
+    open fun handleBack(intent: Intent = HomeActivity.createIntent(this)) {
         if (isTaskRoot) {
             goTo(intent)
-            finish()
-        } else {
-            finish()
         }
+        super.onBackPressed()
     }
 
     fun showLogoutTab() {

@@ -47,6 +47,7 @@ import com.intermarche.moninter.domain.account.UpdateOptInsUseCase
 import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteractor
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
+import com.intermarche.moninter.domain.advertisement.AdsRepository
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
@@ -724,7 +725,8 @@ class AppModule(private val application: Application) {
                              userSession: UserSession,
                              syncAccountInteractor: SyncAccountInteractor,
                              androidResources: AndroidResources,
-                             userLocalStoreRepo: UserLocalStoreRepository): HomeViewModel {
+                             userLocalStoreRepo: UserLocalStoreRepository,
+                             adsRepository: AdsRepository): HomeViewModel {
         return HomeViewModel(shoppingCart = shoppingCart,
                              userProfile = userProfile,
                              storesManager = storesManager,
@@ -738,7 +740,8 @@ class AppModule(private val application: Application) {
                              getUserVoucherInteractor = getUserVouchersInteractor,
                              syncAccountInteractor = syncAccountInteractor,
                              androidResources = androidResources,
-                             userLocalStoreRepository = userLocalStoreRepo)
+                             userLocalStoreRepository = userLocalStoreRepo,
+                             adsRepository = adsRepository)
     }
 
     @Provides

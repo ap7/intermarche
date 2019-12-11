@@ -23,10 +23,10 @@ class NetworkFavouriteListsRepository(private val favouriteListsApi: FavouriteLi
         const val FAVOURITE_SHOPPING_LISTS_CACHE_KEY = "FAVOURITE_SHOPPING_LISTS_CACHE_KEY"
     }
 
-    override fun getFavouriteShoppingLists(): Single<List<ShoppingListItem>> {
+    override fun getFavouriteShoppingLists(force:Boolean): Single<List<ShoppingListItem>> {
         val favouriteLists = cache.get(FAVOURITE_SHOPPING_LISTS_CACHE_KEY)
         val rcId = onlinePreferences.getAuthProfile()?.accountId ?: ""
-        return if (favouriteLists != null) {
+        return if (favouriteLists != null && !force) {
             Single.just(favouriteLists.toList())
         } else favouriteListsApi.getShoppingList(rcId)
                 .map { it.toDomain().shoppingList }

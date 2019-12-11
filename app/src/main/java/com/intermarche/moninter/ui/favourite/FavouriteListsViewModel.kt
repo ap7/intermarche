@@ -37,8 +37,16 @@ class FavouriteListsViewModel(private val favouriteListsRepository: FavouriteLis
     fun getItemDecoration(context: Context) = listOf(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
 
     @OnLifecycleEvent(ON_RESUME)
-    fun refreshShoppingList() {
-        disposable += favouriteListsRepository.getFavouriteShoppingLists()
+    fun reloadLists() {
+        refreshingLists(force = false)
+    }
+
+    fun onSwipeToRefresh() {
+        refreshingLists(force = true)
+    }
+
+    private fun refreshingLists(force: Boolean = false) {
+        disposable += favouriteListsRepository.getFavouriteShoppingLists(force = force)
                 .doOnSubscribe { isLoading.set(true) }
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribeOn(ItmSchedulers.io())
@@ -82,7 +90,10 @@ class FavouriteListsViewModel(private val favouriteListsRepository: FavouriteLis
         listVisibility.set(false)
         visibilityPullToRefresh.set(false)
         emptyState.set(EmptyStateViewModel(titleRes = throwable.toCommonErrorStringRes(), imageRes = drawable.img_warning_connect, actions = listOf(
-                ActionViewModel(actionRes = string.retry, onClick = ::refreshShoppingList, isPrimary = false)
+                ActionViewModel(actionRes = string.retry,
+                                onClick = {
+                                    refreshingLists(true)
+                                }, isPrimary = false)
         )))
     }
 
@@ -108,7 +119,7 @@ class FavouriteListsViewModel(private val favouriteListsRepository: FavouriteLis
     }
 
     private fun onDeleteSuccess() {
-        refreshShoppingList()
+        reloadLists()
         callback?.onSuccessfulListDelete()
     }
 

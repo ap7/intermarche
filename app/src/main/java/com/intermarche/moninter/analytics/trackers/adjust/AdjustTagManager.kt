@@ -2,9 +2,10 @@ package com.intermarche.moninter.analytics.trackers.adjust
 
 import com.adjust.sdk.Adjust
 import com.adjust.sdk.AdjustEvent
+import com.intermarche.moninter.data.analytics.trackers.DidomiFeatureFlipping
 
 
-class AdjustTagManager(val configuration: AdjustTagManagerConfig) {
+class AdjustTagManager(private val configuration: AdjustTagManagerConfig) {
 
 
     fun orderRecap(amount: Double, orderId: String) {
@@ -14,23 +15,47 @@ class AdjustTagManager(val configuration: AdjustTagManagerConfig) {
         val revenueEvent = AdjustEvent(configuration.revenueEventValue)
         revenueEvent.setRevenue(amount, "EUR")
         revenueEvent.setOrderId(orderId)
-        Adjust.trackEvent(revenueEvent)
+        trackEvent(revenueEvent)
+
     }
 
     fun signUpSuccess() {
         val event = AdjustEvent(configuration.signUpEventValue)
-        Adjust.trackEvent(event)
+        trackEvent(event)
+
     }
 
     fun signInSuccess() {
         val event = AdjustEvent(configuration.signInEventValue)
-        Adjust.trackEvent(event)
+        trackEvent(event)
     }
 
     fun addToCart() {
         val event = AdjustEvent(configuration.addToCartEventValue)
-        Adjust.trackEvent(event)
+        trackEvent(event)
+
     }
+
+    init {
+        DidomiFeatureFlipping.adjustEnabledListener = {
+            if (it) {
+                queueEvents.forEach {
+                    Adjust.trackEvent(it)
+                }
+                queueEvents.clear()
+            }
+        }
+    }
+
+    private fun trackEvent(event: AdjustEvent) {
+        if (DidomiFeatureFlipping.adjustEnabled) {
+            Adjust.trackEvent(event)
+        } else {
+            queueEvents.add(event)
+        }
+    }
+
+    private val queueEvents = ArrayList<AdjustEvent>()
 }
 
 data class AdjustTagManagerConfig(val orderRecapEventValue: String, val revenueEventValue: String, val signUpEventValue: String, val signInEventValue: String, val addToCartEventValue: String)

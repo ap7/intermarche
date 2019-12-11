@@ -88,6 +88,7 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.isNullOrEmpty
 import com.intermarche.moninter.utils.launchSignInFragment
 import com.intermarche.moninter.utils.show
 import io.reactivex.Observable
@@ -307,11 +308,15 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                 .subscribeOn(ItmSchedulers.io())
                 .flatMap {
                     viewModel.saveLuckyCartEmplacements(it)
-                    if (it.homepage != null && it.homepage!!.isNotEmpty()) {
-                        viewModel.observeLuckyCartHomeAd(it.homepage!![0]).toObservable()
-                    } else {
-                        Observable.error(Exception("No homepage in response"))
-                    }
+
+                    it.homepage?.run {
+                        if (isNotEmpty()){
+                            viewModel.observeLuckyCartHomeAd(get(0)).toObservable()
+                        } else {
+                            Observable.error(Exception("homepage is empty"))
+                        }
+                    } ?: Observable.error(Exception("No homepage in response"))
+
                 }
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({ ad ->

@@ -5,6 +5,7 @@ import android.content.Context
 import android.util.AttributeSet
 import android.view.View
 import android.view.View.OnClickListener
+import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.widget.AppCompatButton
@@ -32,7 +33,7 @@ open class GATagButtonView @JvmOverloads constructor(context: Context, attribute
         }
     }
 }
-open class GATagImageButtonView @JvmOverloads constructor(context: Context, attributeSet: AttributeSet? = null, defStyleAttr: Int = 0) : AppCompatButton(context, attributeSet, defStyleAttr) {
+open class GATagImageButtonView @JvmOverloads constructor(context: Context, attributeSet: AttributeSet? = null, defStyleAttr: Int = 0) : ImageButton(context, attributeSet, defStyleAttr) {
     var eventLabel: String? = null
     var eventName: String? = null
 

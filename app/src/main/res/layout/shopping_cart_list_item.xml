@@ -257,8 +257,8 @@
         style="@style/AppTheme.TextAppearence.ProductCell.Quantity.ReadOnly"
         android:layout_width="44dp"
         android:layout_height="40dp"
-        app:layout_constraintBottom_toBottomOf="@id/cart_item_quantity"
-        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="@id/cart_item_unavailable_replace"
+         app:layout_constraintEnd_toEndOf="parent"
         tools:text="10"/>
 
     <com.intermarche.moninter.ui.widget.GATagButtonView
@@ -266,7 +266,7 @@
         style="@style/AppTheme.Button.Primary.Small"
         android:minWidth="110dp"
         android:text="@string/shopping_cart_list_unavailable_replace"
-        app:layout_constraintBottom_toBottomOf="@id/cart_item_image"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="@id/cart_item_description"
         tools:visibility="gone"/>
 

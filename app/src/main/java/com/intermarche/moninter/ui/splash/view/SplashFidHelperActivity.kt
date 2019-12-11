@@ -7,6 +7,7 @@ import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardActivity
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.show
 import kotlinx.android.synthetic.main.splash_fid_layout.*
 import kotlinx.android.synthetic.main.splash_screen_layout.*
 import javax.inject.Inject
@@ -32,7 +33,10 @@ abstract class SplashFidHelperActivity(layoutId: Int) : BaseActivity(layoutId) {
         val cardNumber = userProfile.getAccount()?.loyaltyCard?.cardNumber
         if (cardNumber.isNullOrEmpty()) {
             loyalty_layout.go()
-        } else kiwi_barcode.code = cardNumber
+        } else {
+            loyalty_layout.show()
+            kiwi_barcode.code = cardNumber
+        }
         loyalty_layout.setOnClickListener {
             couldLaunchNextActivity = false
             goTo(FullScreenLoyaltyCardActivity.createIntent(this), LOYALTY_CLOSED)

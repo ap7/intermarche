@@ -34,7 +34,7 @@ class ChooseBetweenShoppingListsDialogViewModel(private val favouriteListsReposi
 
     @OnLifecycleEvent(ON_RESUME)
     fun refreshShoppingList() {
-        disposable += favouriteListsRepository.getFavouriteShoppingLists()
+        disposable += favouriteListsRepository.getFavouriteShoppingLists(force = false)
                 .doOnSubscribe { isLoading.set(true) }
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribeOn(ItmSchedulers.io())

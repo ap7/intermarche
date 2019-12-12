@@ -77,6 +77,7 @@ class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.account_not_con
     //================================================
 
     override fun onSignInSuccess() {
+        reloadDataLayer()
         tagManager.sendSignInSuccess()
         notifySuccessfulSignInAndFinish()
     }

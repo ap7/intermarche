@@ -36,16 +36,14 @@ import org.threeten.bp.format.DateTimeFormatter
 import timber.log.Timber
 import java.util.Locale
 
-class TagContext(private val storesManager: UserStoresManager,
-                 private val onlinePreferences: OnlinePreferences,
-                 private val productCategoryRepository: ProductCategoryRepository,
-                 private val userSession: UserSession,
+class TagContext(private val productCategoryRepository: ProductCategoryRepository,
                  private val shoppingCartRepository: ShoppingCartRepository,
                  private val dataLayerRepository: DataLayerRepository) {
 
     init {
         observeChangePdv()
         observeCategories()
+        getDataLayer()
     }
 
     var updateUserPropertiesListener: UpdateUserPropertiesListener? = null
@@ -56,20 +54,10 @@ class TagContext(private val storesManager: UserStoresManager,
     val screensVariables: MutableMap<String, Any?> = mutableMapOf()
     val userProperties: MutableMap<String, Any?> = mutableMapOf()
 
-    val isConnected: Int
-        get() = if (userSession.isSignedIn()) 1 else 0
-    val customerTypeCrm: Int
-        get() = if (onlinePreferences.getAccount()?.isPro == true) 1 else 0
     var pdvId: String? = null
         private set
     var pdvZipCode: String? = null
         private set
-    val hasLoyalty: Boolean
-        get() = onlinePreferences.getAccount()?.loyaltyCard != null
-
-    val clientID: String?
-        get() = onlinePreferences.getAuthProfile()?.accountId
-
     val cartId: String?
         get() = shoppingCartRepository.cartId
 
@@ -79,6 +67,15 @@ class TagContext(private val storesManager: UserStoresManager,
         screensVariables[PRODUCT_QUANTITY_KEY] = quantity.toString()
     }
 
+    fun getDataLayer() {
+        dataLayerRepository.getDataLayer()
+                .subscribe({
+                               updateProperties(it)
+
+                           }, {
+                               Timber.e("getDataLayer $it")
+                           })
+    }
 
     fun updateProductProperties(product: Product, position: Int) {
         screensVariables[PRODUCT_AVAIBILITY_KEY] = if (product.isAvailable) 1 else 0
@@ -182,18 +179,6 @@ class TagContext(private val storesManager: UserStoresManager,
 
     @SuppressLint("CheckResult")
     private fun observeChangePdv() {
-        Timber.e("observeChangePdv")
-        storesManager.observeStoreStatus()
-                .flatMapSingle { status ->
-                    getDataLayerByStoreStatus(status)
-                }
-                .subscribeOn(ItmSchedulers.io())
-                .subscribe({
-                               updateProperties(it)
-                           }
-                           , {
-                               Timber.e(it)
-                           })
     }
 
     private fun updateProperties(dataLayer: DataLayer) {
@@ -218,25 +203,6 @@ class TagContext(private val storesManager: UserStoresManager,
         userProperties[USER_NEWSLETTER_SUB_key] = dataLayer.userNewsletterSubscription
         userProperties[USER_SEG_RFM_KEY] = dataLayer.userSegRfm
         updateUserPropertiesListener?.onUpdateUserProperties()
-    }
-
-    private fun getDataLayerByStoreStatus(status: StoreStatus): Single<DataLayer> {
-        return if (status is StorePresent) {
-            dataLayerRepository.getDataLayer(status.store.id)
-                    .retry(2)
-                    .onErrorReturn {
-                        Timber.e(it.toString())
-                        return@onErrorReturn DataLayer(
-                                storeIdITM = status.store.id,
-                                storePostalcode = status.store.address.postCode,
-                                storeVocation = status.store.modelLabel,
-                                storeOrderServices = status.store.services.map { it.serviceName }.joinToString("::"),
-                                storeEcommerceStatus = if (status.store.eCommerceIsAvailable()) 1 else 0,
-                                storeCity = status.store.address.townLabel)
-                    }
-        } else {
-            Single.error<DataLayer>(Throwable("store Not Present"))
-        }
     }
 
 

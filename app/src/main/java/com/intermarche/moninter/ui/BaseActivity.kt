@@ -191,7 +191,9 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         goTo(Intent(this, SignOutActivity::class.java), REQUEST_SIGN_OUT)
 
     }
-
+    fun reloadDataLayer(){
+        tagContext.getDataLayer()
+    }
 }
 
 

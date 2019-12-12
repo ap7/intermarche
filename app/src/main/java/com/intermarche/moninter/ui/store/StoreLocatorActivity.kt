@@ -503,6 +503,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
 
     fun onSuccess(store: Store) {
         Timber.i("Store updated")
+        reloadDataLayer()
         setResult(Activity.RESULT_OK, Intent().apply { putExtra(StoreLocatorActivity.EXTRA_STORE, store) })
         tagManager.sendStoreChosenFromLocator()
         finish()

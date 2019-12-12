@@ -201,7 +201,9 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
     private fun setupBannerObservers() {
         viewModel.observeBanner(LUCKY_CART)?.let { observable ->
-            disposables += observable.subscribe {
+            disposables += observable
+                    .observeOn(ItmSchedulers.mainThread())
+                    .subscribe {
                 if (it.isOnNext) {
                     luckyCartBanner.removeAllViews()
                     luckyCartBanner.visibility = View.VISIBLE
@@ -215,7 +217,9 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
             }
 
             viewModel.observeBannerClick(LUCKY_CART)?.let { call ->
-                disposables += call.subscribe {
+                disposables += call
+                        .observeOn(ItmSchedulers.mainThread())
+                        .subscribe {
                     when(it.type){
                         AdClickAction.TYPE_BOUTIQUES -> {
                             goTo(ShopActivity.createIntent(this@HomeActivity, it.ref, it.src))

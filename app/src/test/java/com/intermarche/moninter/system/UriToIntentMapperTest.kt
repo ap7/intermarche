@@ -5,6 +5,7 @@ import android.content.Intent
 import android.net.Uri
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.app.TestApplication
+import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
@@ -64,6 +65,7 @@ internal class UriToIntentMapperTest {
     @Mock private lateinit var syncer: ShoppingCartSyncer
     @Mock private lateinit var productCateRepository: ProductCategoryRepository
     @Mock private lateinit var favouriteListsRepository: FavouriteListsRepository
+    @Mock private lateinit var userProfile: UserProfile
 
     private val store = Data().domain.store
 
@@ -92,7 +94,7 @@ internal class UriToIntentMapperTest {
         ItmSchedulers.initForTests()
         MockitoAnnotations.initMocks(this)
         LocalFeatureFlipping.init(application = RuntimeEnvironment.application)
-        intentMapper = UriToIntentMapper(activity, userStoreManager, shopRepository, prospectusRepository, userSession, getProductDetailsInteractor, syncer, productCateRepository, favouriteListsRepository)
+        intentMapper = UriToIntentMapper(activity, userStoreManager, shopRepository, prospectusRepository, userSession, getProductDetailsInteractor, syncer, productCateRepository, favouriteListsRepository, userProfile)
     }
 
     @Test

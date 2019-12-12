@@ -6,7 +6,7 @@ import io.reactivex.Completable
 import io.reactivex.Single
 
 interface FavouriteListsRepository {
-    fun getFavouriteShoppingList(): Single<List<ShoppingListItem>>
+    fun getFavouriteShoppingLists(force:Boolean): Single<List<ShoppingListItem>>
 
     fun getFavouriteShoppingListDetails(listId: String, query: Query): Single<List<Product>>
 

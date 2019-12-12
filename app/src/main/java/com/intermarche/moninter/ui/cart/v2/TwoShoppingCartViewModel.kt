@@ -14,7 +14,6 @@ import com.intermarche.moninter.core.toLabel
 import com.intermarche.moninter.domain.NeedReLoggingException
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.ITM
-import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.SynchronizedItems.DetailsPaniers
 import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
@@ -36,6 +35,7 @@ import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.Observables
+import io.reactivex.subjects.BehaviorSubject
 import timber.log.Timber
 import java.util.Locale
 
@@ -65,6 +65,8 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
     val compositeDisposable = CompositeDisposable()
     var shouldLogoutListener: ShouldLogoutListener? = null
     var emptyStateCartViewModel: ObservableField<EmptyStateCartViewModel> = ObservableField()
+    var shouldSendScreenTag: BehaviorSubject<Boolean> = BehaviorSubject.create<Boolean>().apply { this.onNext(false) }
+    var notECommerceViewModel :ObservableField<NotECommerceViewModel> = ObservableField()
     fun observeShoppingCart(isFirstStart: Boolean = false) {
         if (isFirstStart) {
             firstStart.set(true)
@@ -112,11 +114,15 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                                when (stateCart) {
                                    NOT_ECOMERCE -> {
                                        emptyStateCartViewModel.set(null)
+                                       notECommerceViewModel.set(NotECommerceViewModel {
+                                           listener?.onStoreSelectorClick()
+                                       })
                                        firstStart.set(false)
                                        isNotECommerce.set(true)
                                        isEmptyCarts.set(false)
                                        visibilityItmCart.set(false)
                                        visibilityMarketPlaceCartPlace.set(false)
+                                       shouldSendScreenTag.onNext(true)
                                    }
                                    DOUBLE -> {
                                        emptyStateCartViewModel.set(null)
@@ -140,18 +146,21 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                                        val numberItemsMkp: Int = detailsPaniers?.markertPlaceCart?.nombreArticles
                                                ?: shoppingCart.countUniqueMkp
                                        numberProductMarketPlace.set(androidResources.getPluralString(R.plurals.product_list_header_results_nbr, numberItemsMkp, numberItemsMkp))
-
+                                       shouldSendScreenTag.onNext(true)
                                    }
                                    MKP_ONLY -> {
                                        emptyStateCartViewModel.set(null)
                                        listener?.onMarketPlaceCartClick(true)
+                                       shouldSendScreenTag.onNext(false)
                                    }
                                    PDV_ONLY -> {
                                        emptyStateCartViewModel.set(null)
                                        listener?.showInterMarcheShoppingCart(true)
+                                       shouldSendScreenTag.onNext(false)
                                    }
 
                                    EMPTY -> {
+                                       shouldSendScreenTag.onNext(true)
                                        firstStart.set(false)
                                        visibilityItmCart.set(false)
                                        visibilityMarketPlaceCartPlace.set(false)
@@ -246,8 +255,14 @@ interface TwoShoppingCartListener {
     fun showInterMarcheShoppingCart(finish: Boolean = false)
     fun onMarketPlaceCartClick(finish: Boolean = false)
     fun onEmptyCartStateClick(isUserConnected: Boolean)
+    fun onStoreSelectorClick()
 }
 
+class NotECommerceViewModel(val callback: () -> Unit){
+    fun onStoreSelectorClick(){
+        callback.invoke()
+    }
+}
 class EmptyStateCartViewModel(private val isUserConnected: Boolean, val callback: () -> Unit) {
 
     fun getEmptyStateDescription(context: Context): String {

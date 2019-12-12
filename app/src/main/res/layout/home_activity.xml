@@ -321,7 +321,7 @@
                             layout="@layout/home_galleries"
                             bind:model="@{homeGalleriesViewModel}"/>
 
-                        <ImageView
+                        <FrameLayout
                             android:id="@+id/luckyCartBanner"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -329,7 +329,6 @@
                             android:layout_marginEnd="@dimen/value_8dp"
                             android:paddingTop="@dimen/value_4dp"
                             android:paddingBottom="@dimen/value_4dp"
-                            android:scaleType="centerInside"
                             android:visibility="gone" />
 
                         <androidx.recyclerview.widget.RecyclerView

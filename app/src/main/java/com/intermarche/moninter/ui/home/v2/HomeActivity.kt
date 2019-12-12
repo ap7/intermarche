@@ -5,16 +5,16 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
-import android.widget.ImageView
+import android.widget.FrameLayout
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.id
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.analytics.TagContext
-import com.intermarche.moninter.analytics.TagContext.Companion
-import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.HOME
-import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.RAYON
+import com.intermarche.moninter.data.advertisement.AdClickAction
+import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART
+import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.advertisement.Action
 import com.intermarche.moninter.domain.advertisement.AdsEmplacements
@@ -33,7 +33,6 @@ import com.intermarche.moninter.domain.store.shop.Gallery
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
-import com.intermarche.moninter.domain.store.user.StoreStatusException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.databinding.bind
@@ -71,13 +70,11 @@ import com.intermarche.moninter.ui.prospectus.view.ProspectusActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity.Companion.ARG_START_SCAN
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
-import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.StoreDetailActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.DRIVE
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsActivity
-import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.bindView
@@ -88,11 +85,9 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.isNullOrEmpty
 import com.intermarche.moninter.utils.launchSignInFragment
 import com.intermarche.moninter.utils.show
 import io.reactivex.Observable
-import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.functions.BiFunction
 import kotlinx.android.synthetic.main.home_activity.*
@@ -123,7 +118,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
     private val homeStoreLayout by bindView<HomeStoreLayout>(R.id.home_store_layout)
 
-    private val luckyCartBanner by bindView<ImageView>(R.id.luckyCartBanner)
+    private val luckyCartBanner by bindView<FrameLayout>(R.id.luckyCartBanner)
 
     private val prospectusesViewManager by lazy {
         ProspectusesViewManager(findViewById<View>(id.home_prospectuses),
@@ -204,6 +199,33 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
     }
 
+    private fun setupBannerObservers() {
+        viewModel.observeBanner(LUCKY_CART)?.let { observable ->
+            disposables += observable.subscribe {
+                if (it.isOnNext) {
+                    luckyCartBanner.removeAllViews()
+                    luckyCartBanner.visibility = View.VISIBLE
+                    luckyCartBanner.addView(it.value)
+                } else if (it.isOnError) {
+
+                    luckyCartBanner.visibility = View.GONE
+                    Timber.e(it.error)
+                }
+
+            }
+
+            viewModel.observeBannerClick(LUCKY_CART)?.let { call ->
+                disposables += call.subscribe {
+                    when(it.type){
+                        AdClickAction.TYPE_BOUTIQUES -> {
+                            goTo(ShopActivity.createIntent(this@HomeActivity, it.ref, it.src))
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     override fun onNewIntent(intent: Intent?) {
         super.onNewIntent(intent)
         handelFeatureFlippingScan()
@@ -257,6 +279,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
     override fun onResume() {
         super.onResume()
+        setupBannerObservers()
         disposables += viewModel.requestAccountSync()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
@@ -289,52 +312,15 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                            },
                            { error -> Timber.w(error) })
 
-
         disposables += viewModel.observeStore()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .flatMap {
-                    bindStore(it)
-                    if (isLuckyCartEnabled()) {
-                        when (it) {
-                            is StorePresent -> viewModel.observeLuckyCartEmplacements(it.store.id, true).subscribeOn(ItmSchedulers.io())
-                            else -> Observable.error<AdsEmplacements>(StoreStatusException(it))
-                        }
-                    } else {
-                        Observable.error<AdsEmplacements>(Exception("Lucky cart is disabled."))
-                    }
+                .subscribe({
+                               bindStore(it)
 
-                }
-                .subscribeOn(ItmSchedulers.io())
-                .flatMap {
-                    viewModel.saveLuckyCartEmplacements(it)
-
-                    it.homepage?.run {
-                        if (isNotEmpty()){
-                            viewModel.observeLuckyCartHomeAd(get(0)).toObservable()
-                        } else {
-                            Observable.error(Exception("homepage is empty"))
-                        }
-                    } ?: Observable.error(Exception("No homepage in response"))
-
-                }
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe({ ad ->
-                               luckyCartBanner.visibility = View.VISIBLE
-                               luckyCartBanner.loadUrl(ad.image_url)
-                               luckyCartBanner.setOnClickListener {
-                                   if (ad.isActionAvailable()) {
-                                       when (ad.action?.type) {
-                                           Action.TYPE_BOUTIQUES -> goTo(ShopActivity.createIntent(this@HomeActivity, ad.action?.ref!!, ad.image_url))
-                                       }
-                                   }
-                               }
                            }, {
-                               luckyCartBanner.visibility = View.GONE
-                               luckyCartBanner.setOnClickListener(null)
                                Timber.e(it)
                            })
-
 
 
 
@@ -485,6 +471,12 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                 } else {
                     homeStoreLayout.hideNextTimeSlot()
                 }
+                viewModel.loadBanner(LUCKY_CART, Bundle().apply {
+                    putString(AdsFactory.KEY_PDV_ID, storeStatus.store.id)
+                    putBoolean(AdsFactory.KEY_OPT_IN, true)
+                    putString(AdsFactory.KEY_PAGE, AdsEmplacements.PAGE_HOME)
+                    putBoolean(AdsFactory.KEY_RELOAD_CAMPAIGN, true)
+                })
             }
         }
     }
@@ -579,9 +571,9 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                     tagManager.sendGalleriesECom(this@HomeActivity, homeShop = it, from = HOME)
                 }
             }
-            if (isLuckyCartEnabled()) {
-                retryLuckyCart()
-            }
+            viewModel.loadBanner(LUCKY_CART, Bundle().apply {
+                putBoolean(AdsFactory.KEY_RELOAD_CAMPAIGN, true)
+            })
         }
         swipeRefresh.isRefreshing = false
     }

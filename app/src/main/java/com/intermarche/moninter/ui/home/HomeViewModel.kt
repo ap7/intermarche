@@ -1,15 +1,13 @@
 package com.intermarche.moninter.ui.home
 
 import android.content.Context
-import androidx.databinding.ObservableArrayList
-import com.google.android.gms.tasks.OnSuccessListener
+import android.os.Bundle
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.advertisement.AdPartner
+import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
-import com.intermarche.moninter.domain.advertisement.AdsEmplacements
-import com.intermarche.moninter.domain.advertisement.AdsRepository
-import com.intermarche.moninter.domain.advertisement.LuckyCartAd
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
@@ -72,14 +70,13 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
                     private val syncAccountInteractor: SyncAccountInteractor,
                     private val androidResources: AndroidResources,
                     private val userLocalStoreRepository: UserLocalStoreRepository,
-                    private val adsRepository: AdsRepository) {
+                    private val adsFactory: AdsFactory) {
 
     private val prospectusesRetry = PublishSubject.create<Unit>()
     private val nextSlotsRetry = PublishSubject.create<Unit>()
     private val loyaltyRetry = BehaviorSubject.create<Boolean>()
     private val pendingOrdersRetry = BehaviorSubject.createDefault(Unit)
     private val shopAnimationRetry = PublishSubject.create<Unit>()
-    private val luckyCartEmplacementRetry = PublishSubject.create<Unit>()
 
     val vouchers by lazy {
         LoyaltyDownloadableVouchersViewModel(getUserVoucherInteractor)
@@ -102,18 +99,12 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
 
     fun observeStore(): Observable<StoreStatus> = storesManager.observeStoreStatus()
 
-    fun observeLuckyCartEmplacements(pdvId: String, optIn: Boolean): Observable<AdsEmplacements> = adsRepository.getEmplacements(pdvId, optIn)
-            .toObservable()
-            .replayWhen(luckyCartEmplacementRetry)
-            .switchMap {
-                Observable.just(it.first).subscribeOn(ItmSchedulers.io())
-            }
+    fun observeBanner(adPartner: AdPartner) = adsFactory.getBannerObservable(adPartner)
 
-    fun saveLuckyCartEmplacements(adsEmplacements: AdsEmplacements){
-        adsRepository.setStoredEmplacements(adsEmplacements)
-    }
+    fun observeBannerClick(adPartner: AdPartner) = adsFactory.getClickObservable(adPartner)
 
-    fun observeLuckyCartHomeAd(bannerId : String): Single<LuckyCartAd> = adsRepository.getAd("homepage", bannerId)
+    fun loadBanner(adPartner: AdPartner, params: Bundle?) = adsFactory.loadBanner(adPartner, params)
+
 
     fun observeProspectuses(): Observable<State<List<UiHomeProspectus>>> = storesManager.observeStoreStatus()
             .replayWhen(prospectusesRetry)
@@ -234,7 +225,5 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
     fun retryPendingOrders(): Unit = pendingOrdersRetry.onNext(Unit)
     fun retryShopAnimationsLoad(): Unit = shopAnimationRetry.onNext(Unit)
     fun retryGalleries(onSuccessListener: ((HomeGalleries) -> Unit)?): Unit = homeGalleries.loadGalleries(onSuccessListener=onSuccessListener)
-
-    fun retryLuckyCart(): Unit = luckyCartEmplacementRetry.onNext(Unit)
 
 }

@@ -15,6 +15,6 @@ interface LuckyCartApi {
     @GET("banner/mobile/{page_type}/{banner_id}")
     fun getAd(@Path("page_type") pageType: String, @Path("banner_id") bannerId: String): Single<LuckyCartAd>
 
-    @GET("click/{campaign}/{space}")
-    fun trackClick(@Path("campaign") compain: String, @Path("space") space: String, pdvId: String): Single<List<String>>
+    @GET("click/{campaign}/{space}/{store}/?device=mobile")
+    fun trackClick(@Path("campaign") compain: String, @Path("space") space: String, @Path("store") pdvId: String): Single<List<String>>
 }

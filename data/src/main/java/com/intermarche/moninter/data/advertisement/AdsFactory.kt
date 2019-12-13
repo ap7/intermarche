@@ -12,7 +12,7 @@ import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.subjects.PublishSubject
 
-class AdsFactory(val applicationContext: Application) {
+class AdsFactory private constructor(val applicationContext: Application) {
 
 
     companion object {
@@ -20,14 +20,30 @@ class AdsFactory(val applicationContext: Application) {
         val KEY_OPT_IN = "key-opt-in"
         val KEY_PAGE = "key-page"
         val KEY_RELOAD_CAMPAIGN = "key-reload-campaign"
+
+        @Volatile private var instance: AdsFactory? = null
+
+        fun getInstance(applicationContext: Application): AdsFactory {
+            instance?.let {
+                return it
+            } ?: return synchronized(this) {
+                instance?.run {
+                    this
+                } ?: AdsFactory(applicationContext).also {
+                    instance = it
+                }
+            }
+        }
     }
 
-    val adapters = mutableMapOf<AdPartner, AdsAdapter>()
+    private val adapters = mutableMapOf<AdPartner, AdsAdapter>()
+
+    private val optInPartners = mutableSetOf<AdPartner>()
 
     fun addPartner(adPartner: AdPartner, adsRepository: AdsRepository) {
 
         when (adPartner) {
-            LUCKY_CART -> if (adsRepository is LuckyCartRepository) {
+            LUCKY_CART -> if (adsRepository is LuckyCartRepository && optInPartners.contains(adPartner)) {
 
                 adapters[adPartner] = LuckyCartAdapter(applicationContext, adsRepository)
 
@@ -35,24 +51,40 @@ class AdsFactory(val applicationContext: Application) {
         }
     }
 
+    fun optInPartner(adPartner: AdPartner, optIn: Boolean){
+        if (optIn) {
+            optInPartners.add(adPartner)
+        } else {
+            optInPartners.remove(adPartner)
+        }
+    }
+
     fun getBannerObservable(adPartner: AdPartner): Observable<Notification<View>>? {
         return adapters[adPartner]?.run {
-            this.getBannerObservable()
+            if (optInPartners.contains(adPartner)) {
+                this.getBannerObservable()
+            } else null
         }
     }
 
     fun getClickObservable(adPartner: AdPartner) : Observable<AdClickAction>?{
         return adapters[adPartner]?.run {
-            this.getClickObservable()
+            if (optInPartners.contains(adPartner)) {
+                this.getClickObservable()
+            } else null
         }
+
+
     }
 
     fun loadBanner(adPartner: AdPartner, params: Bundle?): Boolean {
         val adapter = adapters[adPartner]
 
         return adapter?.run {
-            this.loadBanner(params)
-            true
+            if (optInPartners.contains(adPartner)) {
+                this.loadBanner(params)
+                false
+            } else false
         } ?: false
 
     }

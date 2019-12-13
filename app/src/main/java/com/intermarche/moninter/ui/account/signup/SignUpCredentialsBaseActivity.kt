@@ -264,6 +264,7 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
     //================================================
 
     override fun onSignInSuccess() {
+        reloadDataLayer()
         goHomeAndFinish()
     }
 

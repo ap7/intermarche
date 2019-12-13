@@ -404,8 +404,8 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideDataLayerRepository(dataLayerApi: DataLayerApi): DataLayerRepository {
-        return ImpDataLayerRepository(dataLayerApi)
+    fun provideDataLayerRepository(dataLayerApi: DataLayerApi, onlinePreferences: OnlinePreferences, userStoresManager: UserStoresManager): DataLayerRepository {
+        return ImpDataLayerRepository(dataLayerApi, onlinePreferences, userStoresManager)
     }
 
     @Provides
@@ -544,8 +544,8 @@ class DataModule {
      * ****************************************/
     @Singleton
     @Provides
-    fun provideTagContext(storesManager: UserStoresManager, onlinePreferences: OnlinePreferences, productCategoryRepository: ProductCategoryRepository, userSession: UserSession,shoppingCartRepository: ShoppingCartRepository,dataLayerRepository: DataLayerRepository) =
-            TagContext(storesManager, onlinePreferences, productCategoryRepository, userSession,shoppingCartRepository,dataLayerRepository = dataLayerRepository)
+    fun provideTagContext(productCategoryRepository: ProductCategoryRepository, shoppingCartRepository: ShoppingCartRepository, dataLayerRepository: DataLayerRepository) =
+            TagContext(productCategoryRepository, shoppingCartRepository, dataLayerRepository = dataLayerRepository)
 
     @Singleton
     @Provides

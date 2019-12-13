@@ -138,6 +138,7 @@ class FavouriteProductsActivity : NavigableActivity(R.layout.favourite_products_
     //================================================
 
     override fun onSignInSuccess() {
+        reloadDataLayer()
         retrieveSignInFragment?.dismiss()
         viewModel.observeProducts()
         tagManager.sendSignInSuccess()

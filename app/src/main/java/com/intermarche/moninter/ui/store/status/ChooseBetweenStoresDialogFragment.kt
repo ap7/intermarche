@@ -11,6 +11,7 @@ import androidx.fragment.app.DialogFragment
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.StoreStatusChooseBetweenBinding
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.store.status.ChooseBetweenStoresDialogViewModel.Listener
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.getViewModel
@@ -76,6 +77,10 @@ class ChooseBetweenStoresDialogFragment : DialogFragment(), Listener {
      * ****************************************/
 
     override fun onStoreChosen() {
+        val baseActivity = activity
+        if (baseActivity is BaseActivity) {
+            baseActivity.reloadDataLayer()
+        }
         dismiss()
     }
 

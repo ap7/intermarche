@@ -26,7 +26,10 @@ class ImpDataLayerRepository(private val dataLayerApi: DataLayerApi, private val
                                         storeVocation = store.modelLabel,
                                         storeOrderServices = store.services.map { it.serviceName }.joinToString("::"),
                                         storeEcommerceStatus = if (store.eCommerceIsAvailable()) 1 else 0,
-                                        storeCity = store.address.townLabel)
+                                        storeCity = store.address.townLabel,
+                                        userLogin = if (onlinePreferences.getAccount() != null) "1" else "0",
+                                        userId = onlinePreferences.getAuthProfile()?.accountId,
+                                        userCardHolder = if (onlinePreferences.getAccount()?.loyaltyCard != null) 1 else 0)
                             }
                 }
 

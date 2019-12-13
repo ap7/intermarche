@@ -18,6 +18,8 @@ ext.versionClassifier = ""
 def batch_dev_api_key = "5B5B3212C5EEC9A0E9F5A68AE9A8BD"
 def batch_live_api_key = "5A1EDD91B7CF4C03F63AEE97057CDB"
 def google_places_api_key = "AIzaSyCOPGWZUbfUiPwM8YYSu5HFfn2afrGPpO8"
+def lucky_cart_dev_site_key_cust_id = "hpiU7HUV/31452286/"
+def lucky_cart_live_site_key_cust_id = ""
 def didomi_api_key="e2cf31bf-f047-457e-a30d-eb9c482e5e46"
 /* ======== */
 
@@ -204,6 +206,8 @@ android {
             buildConfigField "String", "GOOGLE_PLACES_KEY", "\"${google_places_api_key}\""
             manifestPlaceholders=[appIcon : "@mipmap/ic_launcher_debug"]
 
+            buildConfigField "String", "LUCKY_CART_KEY_CUST", "\"${lucky_cart_dev_site_key_cust_id}\""
+
         }
 
         auto {
@@ -243,6 +247,8 @@ android {
 
             buildConfigField "String", "GOOGLE_PLACES_KEY", "\"${google_places_api_key}\""
             manifestPlaceholders=[appIcon : "@mipmap/ic_launcher"]
+
+            buildConfigField "String", "LUCKY_CART_KEY_CUST", "\"${lucky_cart_live_site_key_cust_id}\""
 
         }
 

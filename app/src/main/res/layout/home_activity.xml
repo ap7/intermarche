@@ -321,6 +321,16 @@
                             layout="@layout/home_galleries"
                             bind:model="@{homeGalleriesViewModel}"/>
 
+                        <FrameLayout
+                            android:id="@+id/luckyCartBanner"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/value_8dp"
+                            android:layout_marginEnd="@dimen/value_8dp"
+                            android:paddingTop="@dimen/value_4dp"
+                            android:paddingBottom="@dimen/value_4dp"
+                            android:visibility="gone" />
+
                         <androidx.recyclerview.widget.RecyclerView
                             android:id="@+id/shop_animations"
                             autobind="@{shopAnimationsViewModel.animations}"

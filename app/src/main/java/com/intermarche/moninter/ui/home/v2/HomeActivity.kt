@@ -5,16 +5,19 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.FrameLayout
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.id
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.analytics.TagContext
-import com.intermarche.moninter.analytics.TagContext.Companion
-import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.HOME
-import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.RAYON
+import com.intermarche.moninter.data.advertisement.AdClickAction
+import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART
+import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
+import com.intermarche.moninter.domain.advertisement.Action
+import com.intermarche.moninter.domain.advertisement.AdsEmplacements
 import com.intermarche.moninter.domain.home.HomeCustomisation
 import com.intermarche.moninter.domain.home.KeyHomeItems.COMMANDES
 import com.intermarche.moninter.domain.home.KeyHomeItems.GALLERIES
@@ -29,6 +32,7 @@ import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.shop.Gallery
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.user.StorePresent
+import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.databinding.bind
@@ -36,6 +40,7 @@ import com.intermarche.moninter.tools.featureflipping.FeatureEnum.HOME_V2
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.SEARCH_WITH_SCAN
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isCustomisationHomeEnabled
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isLuckyCartEnabled
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.NavigableActivity
@@ -70,7 +75,6 @@ import com.intermarche.moninter.ui.store.StoreDetailActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.DRIVE
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsActivity
-import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.bindView
@@ -114,6 +118,9 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     private val swipeRefresh by bindView<SwipeRefreshLayout>(R.id.swipe_refresh_home)
 
     private val homeStoreLayout by bindView<HomeStoreLayout>(R.id.home_store_layout)
+
+    private val luckyCartBanner by bindView<FrameLayout>(R.id.luckyCartBanner)
+
     private val prospectusesViewManager by lazy {
         ProspectusesViewManager(findViewById<View>(id.home_prospectuses),
                                 ::showProspectus,
@@ -194,6 +201,37 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
     }
 
+    private fun setupBannerObservers() {
+        viewModel.observeBanner(LUCKY_CART)?.let { observable ->
+            disposables += observable
+                    .observeOn(ItmSchedulers.mainThread())
+                    .subscribe {
+                if (it.isOnNext) {
+                    luckyCartBanner.removeAllViews()
+                    luckyCartBanner.visibility = View.VISIBLE
+                    luckyCartBanner.addView(it.value)
+                } else if (it.isOnError) {
+
+                    luckyCartBanner.visibility = View.GONE
+                    Timber.e(it.error)
+                }
+
+            }
+
+            viewModel.observeBannerClick(LUCKY_CART)?.let { call ->
+                disposables += call
+                        .observeOn(ItmSchedulers.mainThread())
+                        .subscribe {
+                    when(it.type){
+                        AdClickAction.TYPE_BOUTIQUES -> {
+                            goTo(ShopActivity.createIntent(this@HomeActivity, it.ref, it.src))
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     override fun onNewIntent(intent: Intent?) {
         super.onNewIntent(intent)
         handelFeatureFlippingScan()
@@ -247,6 +285,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
     override fun onResume() {
         super.onResume()
+        setupBannerObservers()
         disposables += viewModel.requestAccountSync()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
@@ -282,32 +321,23 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         disposables += viewModel.observeStore()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ storeStatus ->
-                               when (storeStatus) {
-                                   is StorePresent -> {
-                                       homeStoreLayout.bindStore(storeStatus.store,
-                                                                 onChangeStoreClickListener = { goTo(StoreLocatorActivity.createIntent(this), REQUEST_CODE_LOCATOR) },
-                                                                 onStoreDetailsClickListener = {
-                                                          tagManager.tagEvent(context = this, eventLabel = "${tagContext.screensVariables[TagContext.STORE_ID_ITM_KEY]}::${tagContext.screensVariables.get(TagContext.STORE_CITY_KEY)}", appellant = getString(string.interaction_home_show_shop_details))
-                                                          goTo(StoreDetailActivity.createIntent(this, storeStatus.store, DRIVE))
-                                                      },
-                                                                 onTimeSlotsClickListener = {
-                                                          goTo(TimeSlotsActivity.createIntent(this))
-                                                      })
-                                       if (storeStatus.store.eCommerceIsAvailable()) {
-                                           manageNextTimeSlot()
-                                       } else {
-                                           homeStoreLayout.hideNextTimeSlot()
-                                       }
-                                   }
-                                   else -> handleStoreStatus(storeStatus)
-                               }
+                .subscribe({
+                               bindStore(it)
+
                            }, {
                                Timber.e(it)
                            })
+
+
+
+
         if (isCustomisationHomeEnabled()) {
             var index = 1
             HomeCustomisation.items.forEach {
+                if (isLuckyCartEnabled() && index == (HomeCustomisation.items.size)) {
+                    rearrangeItemView(R.id.luckyCartBanner, index)
+                    index++
+                }
                 when (it.keyLocal) {
                     PROSPECTUS -> {
                         rearrangeItemView(R.id.home_prospectuses, index)
@@ -430,6 +460,33 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         binding.txtUserName.text = welcomeMsg
     }
 
+    private fun bindStore(storeStatus: StoreStatus) {
+        when (storeStatus) {
+            is StorePresent -> {
+                homeStoreLayout.bindStore(storeStatus.store,
+                                          onChangeStoreClickListener = { goTo(StoreLocatorActivity.createIntent(this), REQUEST_CODE_LOCATOR) },
+                                          onStoreDetailsClickListener = {
+                                              tagManager.tagEvent(context = this, eventLabel = "${tagContext.screensVariables[TagContext.STORE_ID_ITM_KEY]}::${tagContext.screensVariables.get(TagContext.STORE_CITY_KEY)}", appellant = getString(string.interaction_home_show_shop_details))
+                                              goTo(StoreDetailActivity.createIntent(this, storeStatus.store, DRIVE))
+                                          },
+                                          onTimeSlotsClickListener = {
+                                              goTo(TimeSlotsActivity.createIntent(this))
+                                          })
+                if (storeStatus.store.eCommerceIsAvailable()) {
+                    manageNextTimeSlot()
+                } else {
+                    homeStoreLayout.hideNextTimeSlot()
+                }
+                viewModel.loadBanner(LUCKY_CART, Bundle().apply {
+                    putString(AdsFactory.KEY_PDV_ID, storeStatus.store.id)
+                    putBoolean(AdsFactory.KEY_OPT_IN, true)
+                    putString(AdsFactory.KEY_PAGE, AdsEmplacements.PAGE_HOME)
+                    putBoolean(AdsFactory.KEY_RELOAD_CAMPAIGN, true)
+                })
+            }
+        }
+    }
+
     private fun manageNextTimeSlot() {
         disposables += viewModel.observeStoreNextTimeSlot()
                 .subscribeOn(ItmSchedulers.io())
@@ -520,6 +577,9 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                     tagManager.sendGalleriesECom(this@HomeActivity, homeShop = it, from = HOME)
                 }
             }
+            viewModel.loadBanner(LUCKY_CART, Bundle().apply {
+                putBoolean(AdsFactory.KEY_RELOAD_CAMPAIGN, true)
+            })
         }
         swipeRefresh.isRefreshing = false
     }

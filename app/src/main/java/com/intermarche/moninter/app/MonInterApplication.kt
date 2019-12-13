@@ -28,6 +28,8 @@ import com.intermarche.moninter.app.Vendors.Google
 import com.intermarche.moninter.app.Vendors.Lucky_cart
 import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
 import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART
+import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.data.analytics.trackers.DidomiFeatureFlipping
 import com.intermarche.moninter.di.DaggerComponentInjector
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
@@ -143,6 +145,7 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
                 Lucky_cart -> {
                     checkVendorAndInit(it.idDidomi) {
 
+                        AdsFactory.getInstance(this).optInPartner(LUCKY_CART, true)
                     }
 
                 }

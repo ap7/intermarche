@@ -1,9 +1,10 @@
 package com.intermarche.moninter.ui.home
 
 import android.content.Context
-import androidx.databinding.ObservableArrayList
-import com.google.android.gms.tasks.OnSuccessListener
+import android.os.Bundle
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.advertisement.AdPartner
+import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
@@ -46,7 +47,6 @@ import com.intermarche.moninter.ui.loading
 import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.toState
-import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.Optional
 import io.reactivex.Completable
 import io.reactivex.Observable
@@ -69,7 +69,8 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
                     private val userSession: UserSession,
                     private val syncAccountInteractor: SyncAccountInteractor,
                     private val androidResources: AndroidResources,
-                    private val userLocalStoreRepository: UserLocalStoreRepository) {
+                    private val userLocalStoreRepository: UserLocalStoreRepository,
+                    private val adsFactory: AdsFactory) {
 
     private val prospectusesRetry = PublishSubject.create<Unit>()
     private val nextSlotsRetry = PublishSubject.create<Unit>()
@@ -97,6 +98,13 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
     fun observeSearchAvailability() = observeSearchAvailability(storesManager)
 
     fun observeStore(): Observable<StoreStatus> = storesManager.observeStoreStatus()
+
+    fun observeBanner(adPartner: AdPartner) = adsFactory.getBannerObservable(adPartner)
+
+    fun observeBannerClick(adPartner: AdPartner) = adsFactory.getClickObservable(adPartner)
+
+    fun loadBanner(adPartner: AdPartner, params: Bundle?) = adsFactory.loadBanner(adPartner, params)
+
 
     fun observeProspectuses(): Observable<State<List<UiHomeProspectus>>> = storesManager.observeStoreStatus()
             .replayWhen(prospectusesRetry)

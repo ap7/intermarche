@@ -25,16 +25,17 @@ class SignOutActivity : BaseActivity() {
         CustomTabsLogoutHelper(this,
                                signOutViewModel.endSessionUrl,
                                {
-                                   reloadDataLayer()
-                                   goTo(HomeActivity.createIntent(this, true))
-                                   finish()
+                                   onUserSignOut()
                                },
                                {
-                                   reloadDataLayer()
-                                   goTo(HomeActivity.createIntent(this, true))
-                                   finish()
+                                   onUserSignOut()
                                },
                                BrowserSelector.select(this, signOutViewModel.authConfig.browserMatcher)?.packageName,
                                true)
+    }
+    private fun onUserSignOut(){
+        reloadDataLayer()
+        goTo(HomeActivity.createIntent(this, true))
+        finish()
     }
 }

@@ -110,12 +110,10 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
      * *********************************************/
     override fun onAccountStatusChanged() {
         toggleFragment()
-
     }
 
     override fun onSigninSuccess() {
         toggleFragment()
-        
     }
     /* *********************************************
      * Internal

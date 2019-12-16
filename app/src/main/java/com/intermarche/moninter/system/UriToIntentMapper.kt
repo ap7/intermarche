@@ -4,7 +4,9 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Intent
 import android.net.Uri
+import com.adjust.sdk.Adjust
 import com.intermarche.moninter.BuildConfig
+import com.intermarche.moninter.data.analytics.trackers.DidomiFeatureFlipping
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.MKP
@@ -80,7 +82,9 @@ class UriToIntentMapper(private val activity: Activity,
     @SuppressLint("CheckResult")
     fun dispatchIntent(intent: Intent) {
         val uri = intent.data?.let { it } ?: throw IllegalArgumentException("Uri cannot be null")
-
+        if (DidomiFeatureFlipping.adjustEnabled) {
+            Adjust.appWillOpenUrl(uri, activity.applicationContext)
+        }
         val scheme = uri.scheme
         val host = uri.host.toLowerCase()
 
@@ -118,7 +122,7 @@ class UriToIntentMapper(private val activity: Activity,
                 uri.encodedPath.startsWith(STORE_LOCATOR_PATH, ignoreCase = true) -> emitter.onSuccess(StoreLocatorActivity.createIntent(activity))
                 uri.encodedPath.startsWith(FEEDBACK_PATH, ignoreCase = true) -> emitter.onSuccess(FeedbackActivity.createIntent(activity))
                 uri.encodedPath.startsWith(CART_PATH, ignoreCase = true) -> emitter.onSuccess(ShoppingCartActivity.createIntent(activity))
-                uri.encodedPath.startsWith(LOYALTY_PATH, ignoreCase = true) -> manageLoyalty(uri,emitter)
+                uri.encodedPath.startsWith(LOYALTY_PATH, ignoreCase = true) -> manageLoyalty(uri, emitter)
                 uri.encodedPath.startsWith(ACCOUNT_PATH, ignoreCase = true) -> emitter.onSuccess(AccountActivity.createIntent(activity))
                 uri.encodedPath.startsWith(STORE_DETAIL_PATH, ignoreCase = true) -> storeDetailIntent(emitter)
                 uri.encodedPath.startsWith(ORDER_HISTORY_PATH, ignoreCase = true) -> ordersIntent(emitter)

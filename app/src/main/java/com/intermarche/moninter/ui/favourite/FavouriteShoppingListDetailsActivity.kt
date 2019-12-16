@@ -31,12 +31,15 @@ import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
+import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.SnackbarType
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import java.util.Currency
+import java.util.Locale
 import javax.inject.Inject
 
 class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourite_list_details_activity, Type.FAVOURITES),
@@ -135,17 +138,14 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
         goTo(SearchActivity.createIntent(this))
     }
 
-    override fun onAddAllItems(availableProducts: ObservableArrayList<Product>) {
-        val availableProductsNumber = viewModel.availableProducts.size
+    override fun onAddAllItems(products: ObservableArrayList<Product>) {
+        val totalAmount = products.map { it.price }.sum()
         dialog = showAlertDialog {
             setTitle(R.string.add_all_items_popup_title)
-            setMessage(getString(if (availableProductsNumber > 1) R.string.add_all_items_popup_value_plural else R.string.add_all_items_popup_value,
-                                 availableProductsNumber,
-                                 viewModel.productsViewModel.filterIsInstance<FavouriteProductsItemViewModel>().size,
-                                 viewModel.availableProducts.map { it.price }.sum().round().toString()))
+            setMessage(getString(R.string.add_all_items_popup_value, PriceFormatter.format(locale = Locale.getDefault(), currency = Currency.getInstance("EUR"), price = totalAmount)))
             setPositiveButton(R.string.add_all_items_popup_button_add) { dialog, _ ->
                 dialog.dismiss()
-                viewModel.availableProducts.map {
+                products.map {
                     viewModel.updateItemQuantity(it, 1)
                 }
             }

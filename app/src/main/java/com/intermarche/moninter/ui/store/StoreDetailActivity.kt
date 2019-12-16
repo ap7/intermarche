@@ -137,6 +137,7 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity), Privat
     }
 
     override fun onStoreChosen(store: Store) {
+        reloadDataLayer()
         setResult(Activity.RESULT_OK, Intent().apply { putExtra(EXTRA_STORE, store) })
         finish()
     }

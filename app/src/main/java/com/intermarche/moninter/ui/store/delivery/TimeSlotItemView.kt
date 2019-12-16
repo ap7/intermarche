@@ -4,6 +4,8 @@ import android.view.View
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
+import com.intermarche.moninter.ui.widget.GATagLinearLayout
+import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.show
 
@@ -14,6 +16,9 @@ class TimeSlotItemView(override val view: View,
     private val timeSlotFeesView = view.findViewById<TextView>(R.id.delivery_slot_picker_fees)
 
     override fun bindItem(item: UiTimeSlotItem) {
+        if (view is GATagLinearLayout){
+            view.eventLabel=DateFormatter.formatSlotTag(item.slot.start)
+        }
         timeSlotView.text = item.label
         if (item.slot.fees > 0 && !item.slot.freeShipping) {
             timeSlotFeesView.apply {
@@ -24,6 +29,7 @@ class TimeSlotItemView(override val view: View,
             timeSlotFeesView.go()
         }
         onTimeSlotSelected?.let {
+
             view.setOnClickListener { it(item) }
         }
     }

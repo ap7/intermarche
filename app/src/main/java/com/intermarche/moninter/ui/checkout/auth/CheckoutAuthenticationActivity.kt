@@ -119,6 +119,7 @@ class CheckoutAuthenticationActivity : BaseActivity(R.layout.account_not_connect
     //================================================
 
     override fun onSignInSuccess() {
+        reloadDataLayer()
         checkForStoreAndCartUpdates()
     }
 

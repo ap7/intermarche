@@ -1,23 +1,19 @@
 package com.intermarche.moninter.ui.cart
 
-import android.app.ActionBar
 import android.content.Context
-import android.text.Layout
 import android.text.Spanned
-import android.view.ViewGroup
-import androidx.databinding.Bindable
 import androidx.databinding.Observable.OnPropertyChangedCallback
 import androidx.databinding.ObservableBoolean
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.StaggeredGridLayoutManager
-import com.google.android.gms.common.data.DataBufferObserver.Observable
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
-import com.intermarche.moninter.domain.shopAnimations.ShopAnimationActionType.*
+import com.intermarche.moninter.domain.shopAnimations.ShopAnimationActionType.SHOP
+import com.intermarche.moninter.domain.shopAnimations.ShopAnimationActionType.URL
+import com.intermarche.moninter.domain.shopAnimations.ShopAnimationActionType.URL_JACKPOT
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImageType.BACKGROUND
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImageType.FOREGROUND
-import com.intermarche.moninter.tools.featureflipping.FeatureFlipping
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isJackpotEnabled
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.android.toHtmlSpanned
@@ -99,6 +95,7 @@ class ShoppingCartAnimationViewModel(private val animation: ShopAnimation,
         when (cta?.type) {
             SHOP -> listener.onGotoShop(cta.value)
             URL -> listener.onGotoUrl(cta.value)
+            else -> Timber.e("no action for this animation type")
         }
     }
 

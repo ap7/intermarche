@@ -54,11 +54,13 @@ class AccountDeletionActivity : BaseActivity(R.layout.account_deletion_activity)
                     when {
                         state.loading -> button.startAnimation()
                         state.success -> {
+                            tagManager.tagEvent(context = this,appellant = getString(R.string.interaction_delete_account),eventLabel = getString(R.string.event_label_succes))
                             button.revertAnimation()
                             setResult(Activity.RESULT_OK)
                             finish()
                         }
                         state.error -> {
+                            tagManager.tagEvent(context = this,appellant = getString(R.string.interaction_delete_account),eventLabel = getString(R.string.event_label_fail))
                             button.revertAnimation()
                             displaySnackbar(R.string.error_ws, R.string.ok, Snackbar.LENGTH_INDEFINITE, SnackbarType.ERROR) { it.dismiss() }
                         }
@@ -81,7 +83,9 @@ class AccountDeletionViewModel @Inject constructor(val accountRepository: Accoun
     fun deleteAccount(): Observable<AccountDeletionState> {
         return accountRepository
                 .delete(userProfile.getAuthProfile()!!.accountId)
-                .doOnComplete { userSession.signOut() }
+                .doOnComplete {
+                    userSession.signOut()
+                }
                 .andThen(Observable.fromCallable { AccountDeletionState(false, true, false) })
                 .onErrorReturn { AccountDeletionState(false, false, true) }
                 .startWith(AccountDeletionState(true, false, false))

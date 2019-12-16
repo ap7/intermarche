@@ -1,6 +1,5 @@
 package com.intermarche.moninter.data.local
 
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.PreferencesStorage
 import io.reactivex.Observable
 import io.reactivex.subjects.BehaviorSubject

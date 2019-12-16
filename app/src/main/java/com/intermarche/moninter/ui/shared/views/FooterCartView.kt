@@ -4,6 +4,7 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.constraintlayout.widget.Group
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.hide

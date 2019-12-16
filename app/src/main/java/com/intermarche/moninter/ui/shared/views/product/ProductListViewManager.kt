@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ui.shared.views.product.filter.toColor
@@ -34,7 +35,9 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
                              filterEnabled: Boolean = true,
                              sortOrderEnabled: Boolean = true,
                              private val headerEnabled: Boolean = true,
-                             private val isProductReplace: Boolean = false) : ProductListAdapter.OnItemClickListener, RefreshCallbacks {
+                             private val tagContext: TagContext,
+                             private val isProductReplace: Boolean = false,
+                             private val isUserConnected: Boolean) : ProductListAdapter.OnItemClickListener, RefreshCallbacks {
 
     companion object {
         private const val STATE_RECYCLER_VIEW = "ProductListViewManager-recycler.view"
@@ -54,7 +57,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
     }
 
     private val productsAdapter by unsafeLazy {
-        ProductListAdapter(recyclerView.context, this, isProductReplace)
+        ProductListAdapter(recyclerView.context, this, isProductReplace, isUserConnected)
     }
 
     init {
@@ -140,8 +143,13 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
         callbacks.onRetryRequested()
     }
 
-    override fun onShowDetails(product: Product, view: ProductCellLayout) {
+    override fun onShowDetails(product: Product, view: ProductCellLayout, position: Int) {
+        tagContext.updateProductProperties(product, position)
         callbacks.onShowDetails(product, view)
+    }
+
+    override fun onAddToShoppingListClick(product: Product) {
+        callbacks.onAddToShoppingListClick(product)
     }
 
     /* ***************** */
@@ -158,6 +166,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
         fun onRetryRequested()
         fun onShowDetails(product: Product, view: ProductCellLayout)
         fun onQuickViewOpened(product: Product)
+        fun onAddToShoppingListClick(product: Product)
     }
 
 

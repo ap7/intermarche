@@ -33,6 +33,6 @@ abstract class PagerViewBaseActivity(layoutId: Int = 0) : BaseActivity(layoutId)
 
     override fun sendScreenTag() {
         val name = screenNamesList?.let { it[currentPagerItemPosition] }
-        name?.let { tagManager.tagScreenView(this, it) }
+        name?.let { tagManager.tagScreenView(this,it) }
     }
 }

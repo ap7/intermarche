@@ -1,17 +1,20 @@
 package com.intermarche.moninter.ui.product.details
 
+import android.os.Handler
+import android.os.Looper
 import android.text.Spannable
 import android.text.Spanned
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.lifecycle.Lifecycle.Event.ON_DESTROY
-import androidx.lifecycle.Lifecycle.Event.ON_PAUSE
 import androidx.lifecycle.Lifecycle.Event.ON_RESUME
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.OnLifecycleEvent
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.decoratePrice
 import com.intermarche.moninter.core.decoratePriceBeforeDiscount
@@ -19,7 +22,6 @@ import com.intermarche.moninter.core.decoratePriceMkp
 import com.intermarche.moninter.core.getQuantityLabel
 import com.intermarche.moninter.core.toPricePerUnitLabel
 import com.intermarche.moninter.core.toVolumeLabel
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.CartType.MKP
@@ -45,8 +47,12 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MARKET_PLACE
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFavouriteProductsListSecondPartEnabled
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isProductDetailsV3Enabled
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
+import com.intermarche.moninter.ui.favourite.FavouriteProductsItemViewModel
+import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
+import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.FavouriteProductsListener
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerViewModel
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
@@ -54,9 +60,11 @@ import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model.UnavailableCart
 import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.ui.shared.views.benefit.toUiBenefit
-import com.intermarche.moninter.ui.shared.views.product.STORE_MKP_CODE_PDV_DELIVERY_MODE
+import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
+ import com.intermarche.moninter.ui.shared.views.product.STORE_MKP_CODE_PDV_DELIVERY_MODE
 import com.intermarche.moninter.ui.shared.views.product.chooseImportantPictoAsViewModel
 import com.intermarche.moninter.ui.shared.views.product.getLabel
+import com.intermarche.moninter.ui.shared.views.product.productHeterogeneousToCellModel
 import com.intermarche.moninter.ui.shared.views.product.toDescription
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.PriceFormatter
@@ -73,14 +81,14 @@ class ProductDetailsViewModelFactory(private val storesManager: UserStoresManage
                                      private val userSession: UserSession,
                                      private val resources: AndroidResources,
                                      private val productDetailsInteractor: GetProductDetailsInteractor) {
-    fun supply(product: Product, productDetails: ProductDetails?, tagManager: TagManager): ProductDetailsViewModel {
+    fun supply(product: Product, productDetails: ProductDetails?, tagManager: TagManager, tagContext: TagContext): ProductDetailsViewModel {
 
         if (!LocalFeatureFlipping.isFeatureActivated(MARKET_PLACE)) {
             product.marketPlace = null
             product.isMarketPlace = false
         }
 
-        return ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product = product, resources = resources, productDetails = productDetails, tagManager = tagManager, userSession = userSession)
+        return ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product = product, resources = resources, productDetails = productDetails, tagManager = tagManager, userSession = userSession, tagContext = tagContext)
     }
 }
 
@@ -91,7 +99,8 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                               userSession: UserSession,
                               var tagManager: TagManager,
                               private val resources: AndroidResources,
-                              productDetails: ProductDetails?) : QuantityPickerViewModel(shoppingCart, userSession), LifecycleObserver {
+                              productDetails: ProductDetails?,
+                              tagContext: TagContext) : QuantityPickerViewModel(shoppingCart, userSession, tagContext), LifecycleObserver {
 
     companion object {
         const val NUMBER_OF_PICTOGRAM_TO_SHOW = 6
@@ -109,6 +118,9 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         fun onSimilarOfferUpdated()
         fun onDetailSellerClick(url: String?)
         fun onEcoTaxClick()
+        fun onAddToCart(offerId: String?)
+        fun onAddToShoppingListClick(product: Product)
+        fun onGoToProductHeterogeneous(product: Product)
     }
 
 
@@ -146,6 +158,10 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         }
     }
 
+    fun onAddToListCLickListener() {
+        listener?.onAddToShoppingListClick(product)
+    }
+
     val originPrice: ObservableField<Spannable?> = ObservableField(getOriginPriceSpannable())
 
     val pricePerUnit = if (product.isMarketPlace) null else product.toPricePerUnitLabel(Locale.getDefault())
@@ -160,6 +176,8 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val benefitCondition: ObservableField<String> = ObservableField()
     fun getBenefit() = benefit?.toUiBenefit(resources, Locale.getDefault(), currency)
     fun getBenefitConditions() = benefit?.toDescription(Locale.getDefault(), resources)
+
+    var isAddToListVisible = !product.isMarketPlace && userSession.isSignedIn() && isFavouriteProductsListSecondPartEnabled()
 
     // Shopping cart (for toolbar)
     val shoppingCartInfo = ObservableField<ToolbarShoppingCartSummary.Model>()
@@ -301,8 +319,9 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
  * ****************************************/
 
     fun addToCart() {
-        updateItemQuantity(product, 1, offerId = currentOfferId)
+        listener?.onAddToCart(currentOfferId)
         tagManager.sendAdjustAddToCartEvent(0, 1)
+
     }
 
     fun onSearch() {
@@ -335,6 +354,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
      * Async fetched productInfo
      * ****************************************/
     val isLoading = ObservableBoolean(false)
+    val handler = Handler(Looper.getMainLooper())
     val productInfo = ObservableField<ProductInfoViewModel>()
     val productInfoLegacy = ObservableField<ProductInfoViewModelLegacy>()
     val nutritionFacts = ObservableField<ProductNutritionFactsViewModel>()
@@ -350,6 +370,8 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val brandImageVisibility = ObservableBoolean(false)
     //Picto Section
     val layoutWeightSum = ObservableField<Float>()
+    val productHeterogeneousViewModels = ObservableArrayList<FavouriteProductsItemViewModel>()
+    val hasProductsHeterogeneous = ObservableBoolean(false)
 
 
 /* ****************************************
@@ -390,9 +412,22 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
         compositeDisposable += productDetailsInteractor.get(product)
                 .subscribeOn(ItmSchedulers.io())
-                .doOnSubscribe { isLoading.set(true) }
-                .doFinally { isLoading.set(false) }
-                .subscribe(::setDetails, Timber::w)
+                .observeOn(ItmSchedulers.mainThread())
+                .doOnSubscribe {
+                    handler.post {
+                        isLoading.set(true)
+                    }
+                }.subscribe({
+                    handler.post {
+                        setDetails(it)
+                        isLoading.set(false)
+                    }
+                }, { error ->
+                    handler.post {
+                        Timber.w(error)
+                        isLoading.set(false)
+                    }
+                })
 
         if (productDetails != null) {
             setDetails(productDetails)
@@ -400,6 +435,23 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     }
 
     private fun setDetails(productDetails: ProductDetails) {
+        product.privateData=productDetails.product.privateData
+         productDetails.productHeterogeneous.map {
+            FavouriteProductsItemViewModel(cellModel = productHeterogeneousToCellModel(it, locale = Locale.getDefault(), resources = resources),
+                                           resources = resources,
+                                           isEditable = false,
+                                           isProductHeterogeneous = true,
+                                           expandedViews = mutableSetOf(),
+                                           listener = object : FavouriteProductsViewModel.BaseProductsListListener {
+                                               override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout) {
+                                                   listener?.onGoToProductHeterogeneous(product)
+                                               }
+                                           })
+        }.map {
+            it.isAddToListVisible = false
+            productHeterogeneousViewModels.add(it)
+        }
+        hasProductsHeterogeneous.set(productHeterogeneousViewModels.isNotEmpty())
         hasSimilarOffer.set(productDetails.product.marketPlace?.offers?.any { !it.bestOffer }?.let {
             it
         } ?: false)
@@ -436,8 +488,6 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
             nutritionFacts.set(productDetails.nutrition?.let { ProductNutritionFactsViewModel(it) })
         }
 
-
-        visibilityPictos.set(qualityPictogramItemViewModel.size > 0)
         productDetails.productBrandImage?.let {
             brandImageVisibility.set(true)
             brandImageUrl.set(it)

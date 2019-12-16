@@ -6,8 +6,8 @@ import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
 import com.google.android.material.tabs.TabLayout.Tab
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager.PDMData.SCREEN_EVENT_PARTICULAR_STEP
-import com.intermarche.moninter.data.analytics.TagManager.PDMData.SCREEN_EVENT_PROFESSIONAL_STEP
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_PARTICULAR_STEP
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_PROFESSIONAL_STEP
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor

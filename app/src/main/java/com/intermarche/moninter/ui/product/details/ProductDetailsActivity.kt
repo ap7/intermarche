@@ -7,10 +7,11 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
 import android.view.View.VISIBLE
+import android.widget.LinearLayout.SHOW_DIVIDER_NONE
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.widget.LinearLayoutCompat.SHOW_DIVIDER_NONE
 import androidx.appcompat.widget.Toolbar
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.toBundle
 import com.intermarche.moninter.databinding.ProductDetailsActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.ProductDetails
@@ -20,6 +21,10 @@ import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.SignOutViewModel
 import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
+import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
+import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
+import com.intermarche.moninter.ui.favourite.ListItemViewModel
+import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PRODUCT_FAMILY
@@ -29,6 +34,7 @@ import com.intermarche.moninter.ui.product.details.ProductDetailsViewModel.Liste
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
+import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.utils.android.toHtmlSpanned
@@ -48,7 +54,8 @@ class ProductDetailsActivity : BaseActivity(
             R.layout.product_details_activity_v_3
         } else {
             R.layout.product_details_activity
-        }), Listener, QuantityPickerDialog.OnDialogInteractionListener {
+        }), Listener, QuantityPickerDialog.OnDialogInteractionListener, ChooseBetweenShoppingListsDialogFragmentCallback {
+
 
     companion object {
 
@@ -81,7 +88,8 @@ class ProductDetailsActivity : BaseActivity(
                         view.quantityTextView into getString(R.string.shared_elt_picker_button),
                         view.shoppingCartView into getString(R.string.shared_elt_cart_button),
                         view.volumeTextView into getString(R.string.shared_elt_volume),
-                        view.importantPictoContainer into getString(R.string.shared_elt_important_picto),
+                        view.pictogramView into getString(R.string.shared_elt_important_picto),
+                        view.conditioningTextView into getString(R.string.shared_elt_conditioning),
                         toolbar into getString(R.string.shared_elt_toolbar)
                 ).filter { it.first.visibility == VISIBLE }
                         .toTypedArray()
@@ -91,8 +99,7 @@ class ProductDetailsActivity : BaseActivity(
         }
     }
 
-    @Inject
-    lateinit var productDetailsViewModelFactory: ProductDetailsViewModelFactory
+    @Inject lateinit var productDetailsViewModelFactory: ProductDetailsViewModelFactory
     @Inject lateinit var signOutViewModelFactory: SignOutViewModelFactory
     lateinit var signOutViewModel: SignOutViewModel
     private val bindingsLegacy by bind<ProductDetailsActivityBinding>(R.id.product_details_activity_legacy)
@@ -111,10 +118,10 @@ class ProductDetailsActivity : BaseActivity(
 
         }
         product = intent.getParcelableExtra(EXTRA_PRODUCT)
-
+        tagContext.updatePageBrand(product.brand)
         val openedFrom: OpenedFrom? = intent.getSerializableExtra(OPENED_FROM) as OpenedFrom?
 
-        viewModel = getViewModel { productDetailsViewModelFactory.supply(product, productDetails, tagManager) }
+        viewModel = getViewModel { productDetailsViewModelFactory.supply(product, productDetails, tagManager, tagContext) }
         signOutViewModel = getViewModel { signOutViewModelFactory.supply() }
         signOutViewModel.setShouldLoggoutBehaviorSubscriber() { ->
             showLogoutTab()
@@ -138,15 +145,18 @@ class ProductDetailsActivity : BaseActivity(
             FROM_PROMOTION -> tagManager.sendProductDetailsFromProductsListInPromotion()
         }
 
-        toolbar?.setNavigationOnClickListener {
-            handleBack()
-        }
+    }
 
+    override fun handleBack(intent: Intent) {
+        supportFinishAfterTransition()
+        super.handleBack(intent)
     }
 
     override fun onResume() {
         super.onResume()
         viewModel.listener = this
+        tagManager.sendProductDetailECom(this, product, viewModel.currentQuantity.get().toString().toIntOrNull()
+                ?: 0)
     }
 
     override fun onPause() {
@@ -163,19 +173,9 @@ class ProductDetailsActivity : BaseActivity(
         return true
     }
 
-    override fun onBackPressed() {
-        handleBack()
-    }
-
-
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         if (item.itemId == android.R.id.home) {
-            if (isTaskRoot) {
-                goTo(HomeActivity.createIntent(this))
-                finish()
-            } else {
-                super.onBackPressed()
-            }
+            handleBack(HomeActivity.createIntent(this))
         }
         return true
     }
@@ -183,6 +183,12 @@ class ProductDetailsActivity : BaseActivity(
     /* ****************************************
      * ViewModel listeners
      * ****************************************/
+    override fun onAddToCart(offerId: String?) {
+        addToShoppingCart(product, tagManager = tagManager, action = {
+            viewModel.updateItemQuantity(product, it, offerId = offerId)
+        })
+    }
+
     override fun onGotoShoppingCart() {
         goTo(ShoppingCartActivity.createIntent(this))
     }
@@ -232,8 +238,22 @@ class ProductDetailsActivity : BaseActivity(
      * ****************************************/
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = viewModel.currentOfferId)
+        tagManager.sendAddToCartECom(product, this, newQuantity, oldQuantity)
         tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
     }
+
+    override fun onAddToShoppingListClick(product: Product) {
+        ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = supportFragmentManager)
+    }
+
+    override fun onAddToListSuccess(shoppingListItem: ListItemViewModel) {
+        displayConfirmationSnackBar(this@ProductDetailsActivity, shoppingListItem)
+    }
+
+    override fun onGoToProductHeterogeneous(product: Product) {
+        goTo(createIntent(this, product = product, from = null))
+    }
+
 }
 
 

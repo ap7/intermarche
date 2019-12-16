@@ -213,6 +213,10 @@ class AccountConnectedFragment : BaseFragment() {
             setCancelable(false)
             setPositiveButton(R.string.confirm) { dialog, _ ->
                 tagManager.sendAccountLogOutTouchTag()
+                requireActivity().let {
+                    tagManager.tagEvent(it.applicationContext, eventLabel = getString(R.string.event_label_succes), appellant = getString(R.string.interaction_signin_logout))
+
+                }
                 signOut()
                 dialog.dismiss()
 
@@ -227,8 +231,8 @@ class AccountConnectedFragment : BaseFragment() {
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
-                               context?.let { customTabsLogoutHelper.startCustomTabsForLogout(it)
-                               }
+                               tagContext.getDataLayer()
+                               context?.let { customTabsLogoutHelper.startCustomTabsForLogout(it) }
                            },
                            { error ->
                                Timber.w(error)
@@ -292,9 +296,7 @@ class CustomTabsLogoutHelper(val activity: Activity,
                     }
                     NAVIGATION_FINISHED -> {
                         Timber.d("Navigation Finished")
-                        if (!navigationFailed) {
-                            onSuccessCallback()
-                        }
+                        if (!navigationFailed) onSuccessCallback()
                         else onErrorCallback()
                     }
                     NAVIGATION_FAILED -> {

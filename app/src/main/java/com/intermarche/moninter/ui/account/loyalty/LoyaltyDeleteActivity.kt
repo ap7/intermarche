@@ -55,11 +55,13 @@ class LoyaltyDeleteActivity : BaseActivity(R.layout.loyalty_delete_activity) {
                     when {
                         state.loading -> button.startAnimation()
                         state.success -> {
+                            tagManager.tagEvent(this,eventLabel = getString(R.string.event_label_succes),appellant = getString(R.string.interaction_loyalty_unlink_validate))
                             button.revertAnimation()
                             setResult(Activity.RESULT_OK)
                             finish()
                         }
                         state.error -> {
+                            tagManager.tagEvent(this,eventLabel = getString(R.string.event_label_fail),appellant = getString(R.string.interaction_loyalty_unlink_validate))
                             button.revertAnimation()
                             displaySnackbar(R.string.error_ws, R.string.ok, Snackbar.LENGTH_INDEFINITE, SnackbarType.ERROR) { it.dismiss() }
                         }

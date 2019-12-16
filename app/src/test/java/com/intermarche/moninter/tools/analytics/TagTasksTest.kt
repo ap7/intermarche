@@ -1,6 +1,6 @@
 package com.intermarche.moninter.tools.analytics
 
-import com.intermarche.moninter.data.analytics.TagManager
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.StoreStatusUnknown

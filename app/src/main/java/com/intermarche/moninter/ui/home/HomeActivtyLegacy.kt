@@ -312,7 +312,7 @@ class HomeActivityLegacy : NavigableActivity(R.layout.home_activity_legacy, Type
             retryLoyalty()
             retryPendingOrders()
             retryShopAnimationsLoad()
-            retryGalleries()
+            retryGalleries(null)
         }
         swipeRefresh.isRefreshing = false
     }

@@ -7,9 +7,7 @@ import android.os.Bundle
 import com.batch.android.Batch
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.system.createIntent
-import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.MandatoryUpdateDialog
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingActivity
@@ -17,12 +15,16 @@ import com.intermarche.moninter.ui.splash.SplashViewModel
 import com.intermarche.moninter.ui.welcome.WelcomeActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
-import io.reactivex.disposables.CompositeDisposable
+ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import kotlinx.android.synthetic.main.splash_screen_layout.*
 import javax.inject.Inject
 
-class SplashScreenActivity : BaseActivity(R.layout.splash_screen_layout), MandatoryUpdateDialog.Delegate {
+class SplashScreenActivity : SplashFidHelperActivity(R.layout.splash_screen_layout), MandatoryUpdateDialog.Delegate {
+    override val onFidClosed: () -> Unit
+        get() = {
+            openApplication()
+        }
 
     @Inject lateinit var viewModel: SplashViewModel
     val batchAlreadyResetPrefKey = "batch_already_reset"
@@ -44,13 +46,12 @@ class SplashScreenActivity : BaseActivity(R.layout.splash_screen_layout), Mandat
 
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(R.style.AppTheme)
-        super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
+        super.onCreate(savedInstanceState)
         splash_app_version_text.text = resources.getString(R.string.app_version, BuildConfig.HEADER_VERSION)
-        if (savedInstanceState == null) {
-            disposables += checkApplicationStatus(appAvailableAction = ::openApplication)
-        }
-          batchSharedPefs = getSharedPreferences("batch_migration", Context.MODE_PRIVATE)
+        disposables += checkApplicationStatus(appAvailableAction = ::openApplication)
+        tagManager.sendAppLaunchTag()
+        batchSharedPefs = getSharedPreferences("batch_migration", Context.MODE_PRIVATE)
     }
 
     override fun onDestroy() {
@@ -74,6 +75,9 @@ class SplashScreenActivity : BaseActivity(R.layout.splash_screen_layout), Mandat
     /* ***************** */
 
     private fun openApplication() {
+        if (!couldLaunchNextActivity || isCheckVersionServiceEmitting) {
+            return
+        }
         splash_image.pauseAnimation()
         if (viewModel.shouldShowOnBoarding()) {
             goTo(OnboardingActivity.createIntent(this), OnboardingActivity.SHOW_ON_BOARDING_REQUEST)

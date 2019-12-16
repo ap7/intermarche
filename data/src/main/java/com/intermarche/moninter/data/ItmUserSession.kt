@@ -1,6 +1,5 @@
 package com.intermarche.moninter.data
 
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.network.account.newsletter.LocalNewsletterOptionsStorage
 import com.intermarche.moninter.domain.OnlinePreferences

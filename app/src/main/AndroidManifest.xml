@@ -323,8 +323,6 @@
                   android:parentActivityName=".ui.cart.view.ShoppingCartActivity"/>
         <activity
             android:name=".system.LinkDispatcherActivity"
-            android:launchMode="singleInstance"
-            android:noHistory="true"
             android:theme="@style/AppTheme.DeepLink"
             android:windowSoftInputMode="stateHidden|adjustResize">
             <intent-filter android:label="@string/app_entry_deeplink_title">
@@ -356,6 +354,7 @@
                 <data android:pathPattern="/boutique/.*"/>
                 <data android:pathPattern="/prospectus/.*"/>
                 <data android:pathPattern="/activationcompte/.*"/>
+                <data android:pathPattern="/rayons/.*"/>
             </intent-filter>
         </activity>
         <activity

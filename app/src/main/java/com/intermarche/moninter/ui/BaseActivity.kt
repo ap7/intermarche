@@ -10,10 +10,10 @@ import androidx.appcompat.widget.Toolbar
 import androidx.fragment.app.DialogFragment
 import com.atinternet.tracker.ATInternet
 import com.atinternet.tracker.Debugger
-import com.batch.android.Batch
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.id
-import com.intermarche.moninter.data.analytics.TagManager
+import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.versioning.AppVersionInfos
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AppVersionManager
@@ -24,28 +24,26 @@ import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.goTo
+import io.reactivex.Single
 import io.reactivex.disposables.Disposable
 import timber.log.Timber
 import java.util.concurrent.TimeUnit.SECONDS
 import javax.inject.Inject
-import com.intermarche.moninter.data.analytics.TagContext
 
 
 abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity() {
-
     @Inject lateinit var appVersionManager: AppVersionManager
     @Inject lateinit var tagManager: TagManager
-
-    //FixMe inject TagManger instead
-    @Inject
-    lateinit var tagContext: TagContext
+    @Inject lateinit var tagContext: TagContext
 
     companion object {
-        private const val SPLASH_DELAY: Long = 2
+        private const val SPLASH_DELAY: Long = 3
         private const val REQUEST_SIGN_OUT = 3
     }
 
     var toolbar: Toolbar? = null
+
+    var isCheckVersionServiceEmitting: Boolean = false
 
     private var dialog: AlertDialog? = null
 
@@ -55,6 +53,7 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         super.onCreate(savedInstanceState)
         if (shouldLockOrientation()) requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         if (layoutId > 0) setContentView(layoutId)
+
     }
 
 
@@ -131,8 +130,12 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
     }
 
     protected fun checkApplicationStatus(appAvailableAction: () -> Unit, failureAction: () -> Unit = appAvailableAction): Disposable =
-            appVersionManager.observeAppVersionInfo()
-                    .delay(SPLASH_DELAY, SECONDS)
+            Single.timer(SPLASH_DELAY, SECONDS)
+                    .flatMap {
+                        appVersionManager.observeAppVersionInfo()
+                    }
+                    .doOnSubscribe { isCheckVersionServiceEmitting = true }
+                    .doFinally { isCheckVersionServiceEmitting = false }
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
                     .subscribe(
@@ -180,20 +183,20 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         setCancelable(false)
     }.also { dialog = it }
 
-    fun handleBack() {
+    open fun handleBack(intent: Intent = HomeActivity.createIntent(this)) {
         if (isTaskRoot) {
-            goTo(HomeActivity.createIntent(this))
-            finish()
-        } else {
-            finish()
+            goTo(intent)
         }
+        super.onBackPressed()
     }
 
     fun showLogoutTab() {
         goTo(Intent(this, SignOutActivity::class.java), REQUEST_SIGN_OUT)
 
     }
-
+    fun reloadDataLayer(){
+        tagContext.getDataLayer()
+    }
 }
 
 

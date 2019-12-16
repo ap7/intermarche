@@ -21,6 +21,9 @@ import com.intermarche.moninter.ui.account.management.SignOutViewModel
 import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
+import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
+import com.intermarche.moninter.ui.favourite.ListItemViewModel
+import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
 import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PROMOTION
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SHOP
@@ -58,7 +61,8 @@ import javax.inject.Inject
 
 class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHELVES, useNavigableCoordinatorLayout = false),
         QuantityPickerDialog.OnDialogInteractionListener,
-        ShopCategoryFragment.Delegate, ShopViewModelListener {
+        ShopCategoryFragment.Delegate, ShopViewModelListener,
+        ChooseBetweenShoppingListsDialogFragmentCallback {
 
 
     companion object {
@@ -192,6 +196,7 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
                                when {
                                    state.success -> state.asSuccess().data.let { shop ->
                                        title = shop.title
+                                       tagContext.updatePageShopName(shop.title)
                                        binding.isGlobalLoading = false
                                        if (shop.defaultCategoryProducts.isNullOrEmpty()) {
                                            shopImageView.go()
@@ -211,7 +216,6 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
                                    state.error -> {
                                        val error = state.asError()
                                        shopImageView.go()
-
                                        if (!isEcomAvailable) {
                                            binding.isEcommerceAvailable = false
                                        } else {
@@ -270,6 +274,8 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = offerId)
         tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
+        tagManager.sendAddToCartECom(product, this, 1, 0)
+
     }
 
     override fun showQuantityPicker(product: Product) {
@@ -295,6 +301,8 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
      * Details
      * ****************************************/
     override fun onShowDetails(product: Product, view: ProductCellLayout) {
+        tagManager.sendProductClickECom(product = product, context = this, quantity = viewModel.getShoppingCartItem(product.idProduit)?.quantityIncrementCount
+                ?: 0)
         val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view, toolbar!!)
         this.window.applyDefaultTransitions()
         val openFrom = if (isPromotionsById(shopId)) FROM_PROMOTION else FROM_SHOP
@@ -304,5 +312,9 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
     override fun onSearch() {
         goTo(SearchActivity.createIntent(this))
 
+    }
+
+    override fun onAddToListSuccess(shoppingListItem: ListItemViewModel) {
+        displayConfirmationSnackBar(this, shoppingListItem)
     }
 }

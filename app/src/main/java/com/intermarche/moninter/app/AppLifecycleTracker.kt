@@ -3,7 +3,7 @@ package com.intermarche.moninter.app
 import android.app.Activity
 import android.app.Application
 import android.os.Bundle
-import com.intermarche.moninter.data.analytics.TagManager
+import com.intermarche.moninter.analytics.TagManager
 
 
 class AppLifecycleTracker(val tagManager: TagManager) : Application.ActivityLifecycleCallbacks {

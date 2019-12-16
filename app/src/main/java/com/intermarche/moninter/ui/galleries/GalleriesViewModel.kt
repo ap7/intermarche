@@ -85,10 +85,12 @@ class GalleriesViewModel(
     interface Listener {
         fun onSearch()
         fun openNewShop(shop: HomeShop)
+        fun onLoadFinished(shops: List<HomeShop>)
     }
 
     var listener: Listener? = null
     private fun onResult(gallery: Gallery) {
+        listener?.onLoadFinished(gallery.shops)
         emptyState = if (gallery.shops.isEmpty()) {
             EmptyStateViewModel(
                     titleRes = R.string.home_prospectus_empty,

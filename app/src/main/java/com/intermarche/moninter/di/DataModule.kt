@@ -3,22 +3,24 @@ package com.intermarche.moninter.di
 import android.app.Application
 import android.content.Context
 import androidx.room.Room
+import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.gson.Gson
 import com.intermarche.moninter.BuildConfig
+import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.analytics.TagLooper
+import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.analytics.trackers.adjust.AdjustTagManager
+import com.intermarche.moninter.analytics.trackers.adjust.AdjustTagManagerConfig
+import com.intermarche.moninter.analytics.trackers.apptentive.ApptentiveTagManager
+import com.intermarche.moninter.analytics.trackers.batch.BatchTagManager
+import com.intermarche.moninter.analytics.trackers.batch.BatchTagSender
+import com.intermarche.moninter.analytics.trackers.contentsquare.ContentSquareTagManager
+import com.intermarche.moninter.analytics.trackers.dynatrace.DynatraceActionSender
+import com.intermarche.moninter.analytics.trackers.dynatrace.DynatraceTagManager
+import com.intermarche.moninter.analytics.trackers.google.FireBaseTagManager
 import com.intermarche.moninter.data.AppLifecycleRouter
 import com.intermarche.moninter.data.DataProductCategoryRepository
 import com.intermarche.moninter.data.ItmUserSession
-import com.intermarche.moninter.data.analytics.TagContext
-import com.intermarche.moninter.data.analytics.TagLooper
-import com.intermarche.moninter.data.analytics.TagManager
-import com.intermarche.moninter.data.analytics.trackers.adjust.AdjustTagManager
-import com.intermarche.moninter.data.analytics.trackers.adjust.AdjustTagManagerConfig
-import com.intermarche.moninter.data.analytics.trackers.apptentive.ApptentiveTagManager
-import com.intermarche.moninter.data.analytics.trackers.batch.BatchTagManager
-import com.intermarche.moninter.data.analytics.trackers.batch.BatchTagSender
-import com.intermarche.moninter.data.analytics.trackers.contentsquare.ContentSquareTagManager
-import com.intermarche.moninter.data.analytics.trackers.dynatrace.DynatraceActionSender
-import com.intermarche.moninter.data.analytics.trackers.dynatrace.DynatraceTagManager
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.cache.InMemoryCache
 import com.intermarche.moninter.data.cache.LRUPersistentCache
@@ -53,6 +55,8 @@ import com.intermarche.moninter.data.network.account.sav.SavApi
 import com.intermarche.moninter.data.network.cart.ShoppingCartApi
 import com.intermarche.moninter.data.network.checkout.CheckoutApi
 import com.intermarche.moninter.data.network.checkout.NetworkDeliveryMethodsRepository
+import com.intermarche.moninter.data.network.datalayer.DataLayerApi
+import com.intermarche.moninter.data.network.datalayer.ImpDataLayerRepository
 import com.intermarche.moninter.data.network.discount.DiscountCodeApi
 import com.intermarche.moninter.data.network.discount.NetworkDiscountCodeRepository
 import com.intermarche.moninter.data.network.favourite.FavouriteListsApi
@@ -89,6 +93,7 @@ import com.intermarche.moninter.data.search.UserQueryDao
 import com.intermarche.moninter.data.util.buildGson
 import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.EmailActivationRepository
@@ -98,8 +103,10 @@ import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
+import com.intermarche.moninter.domain.datalayer.DataLayerRepository
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
+import com.intermarche.moninter.domain.favourite.ShoppingListItem
 import com.intermarche.moninter.domain.feedback.FeedbackManager
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
@@ -309,6 +316,11 @@ class DataModule {
         return InMemoryCache(TTL.expiringOnNextHour())
     }
 
+    @Provides
+    @Singleton
+    fun provideShoppingListCache(gson: Gson, diskLruCache: DiskLruCache): Cache<Array<ShoppingListItem>> {
+        return LRUPersistentCache(gson, Array<ShoppingListItem>::class.java, diskLruCache, TTL.expiringTomorrow())
+    }
 
     @Provides
     @Singleton
@@ -392,6 +404,12 @@ class DataModule {
     }
 
     @Provides
+    @Singleton
+    fun provideDataLayerRepository(dataLayerApi: DataLayerApi, onlinePreferences: OnlinePreferences, userStoresManager: UserStoresManager): DataLayerRepository {
+        return ImpDataLayerRepository(dataLayerApi, onlinePreferences, userStoresManager)
+    }
+
+    @Provides
     fun provideProductLocalPreferences(application: Application): ProductLocalPreferences {
         return ProductLocalSharedPreferences(application)
     }
@@ -403,8 +421,8 @@ class DataModule {
     }
 
     @Provides
-    fun provideFavouriteListsRepository(favouriteListsApi: FavouriteListsApi, onlinePreferences: OnlinePreferences, userStoresManager: UserStoresManager): FavouriteListsRepository {
-        return NetworkFavouriteListsRepository(favouriteListsApi, onlinePreferences, userStoresManager)
+    fun provideFavouriteListsRepository(favouriteListsApi: FavouriteListsApi, onlinePreferences: OnlinePreferences, userStoresManager: UserStoresManager, cache: Cache<Array<ShoppingListItem>>, gson: Gson): FavouriteListsRepository {
+        return NetworkFavouriteListsRepository(favouriteListsApi, onlinePreferences, userStoresManager, cache = cache, gson = gson)
     }
 
 
@@ -527,8 +545,8 @@ class DataModule {
      * ****************************************/
     @Singleton
     @Provides
-    fun provideTagContext(storesManager: UserStoresManager, onlinePreferences: OnlinePreferences, productCategoryRepository: ProductCategoryRepository, userSession: UserSession) =
-            TagContext(storesManager, onlinePreferences, productCategoryRepository, userSession)
+    fun provideTagContext(productCategoryRepository: ProductCategoryRepository, shoppingCartRepository: ShoppingCartRepository, dataLayerRepository: DataLayerRepository) =
+            TagContext(productCategoryRepository, shoppingCartRepository, dataLayerRepository = dataLayerRepository)
 
     @Singleton
     @Provides
@@ -548,13 +566,19 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideBatchTagManager(tagSender: BatchTagSender, tagContext: TagContext) = BatchTagManager(tagSender, tagContext)
+    fun provideBatchTagManager(tagSender: BatchTagSender) = BatchTagManager(tagSender)
 
 
     @Provides
     @Singleton
     fun provideDynatraceActionSender(): DynatraceActionSender {
         return DynatraceActionSender()
+    }
+
+    @Provides
+    @Singleton
+    fun provideFireBaseTagManager(firebaseAnalytics: FirebaseAnalytics): FireBaseTagManager {
+        return FireBaseTagManager(firebaseAnalytics)
     }
 
     @Provides
@@ -571,7 +595,7 @@ class DataModule {
 
     @Singleton
     @Provides
-    fun provideTagManager(tagLooper: TagLooper, batchTagManager: BatchTagManager, apptentiveTagManager: ApptentiveTagManager, dynatraceTagManager: DynatraceTagManager, adjustTagManager: AdjustTagManager, contentSquareTagManager: ContentSquareTagManager): TagManager {
+    fun provideTagManager(tagLooper: TagLooper, batchTagManager: BatchTagManager, apptentiveTagManager: ApptentiveTagManager, dynatraceTagManager: DynatraceTagManager, adjustTagManager: AdjustTagManager, contentSquareTagManager: ContentSquareTagManager, fireBaseTagManager: FireBaseTagManager, tagContext: TagContext): TagManager {
         return TagManager(
                 tagLooper = tagLooper,
                 batchTagManager = batchTagManager,
@@ -580,9 +604,9 @@ class DataModule {
                 adjustTagManager = adjustTagManager,
                 isDynatraceEnabled = BuildConfig.DYNATRACE_ENABLED,
                 isApptentiveEnabled = USE_APPTENTIVE,
-                contentSquareTagManager = contentSquareTagManager
-
-        )
+                contentSquareTagManager = contentSquareTagManager,
+                fireBaseTagManager = fireBaseTagManager,
+                tagContext = tagContext)
     }
 
     @Provides
@@ -610,5 +634,11 @@ class DataModule {
     @Singleton
     fun provideUserLastSearchQueriesRepository(userQueryDao: UserQueryDao): UserLastSearchQueriesRepository {
         return LocalUserQueryRepository(userQueryDao)
+    }
+
+    @Provides
+    @Singleton
+    fun provideFireBaseAnalytics(application: Context): FirebaseAnalytics {
+        return FirebaseAnalytics.getInstance(application)
     }
 }

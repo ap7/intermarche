@@ -4,7 +4,8 @@ import android.app.Activity
 import android.os.Bundle
 import android.view.View
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.analytics.TagError
+import com.intermarche.moninter.analytics.TagError
+import com.intermarche.moninter.analytics.toBundle
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -13,10 +14,15 @@ import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.account.management.SignOutViewModel
 import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
+import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
+import com.intermarche.moninter.ui.favourite.ListItemViewModel
+import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
 import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PRODUCT_FAMILY
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
+import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
+import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
@@ -42,15 +48,21 @@ import javax.inject.Inject
 
 class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_activity, Type.SHELVES),
         QuantityPickerDialog.OnDialogInteractionListener,
-        ProductFamilyFragment.Delegate {
+        ProductFamilyFragment.Delegate,
+        ChooseBetweenShoppingListsDialogFragmentCallback {
 
     companion object {
         private val ARG_SHELF_CATEGORY = "x-shelf-category"
         private val ARG_UNIVERSE_CATEGORY = "x-universe-category"
+        private val ARG_FAMILY_ID = "x-family-id"
 
-        fun createIntent(source: Activity, category: ProductCategory, universe: ProductCategory) = source.intentFor<ProductFamiliesActivity>().apply {
+        fun createIntent(source: Activity, category: ProductCategory, universe: ProductCategory,familyId: Int?=null) = source.intentFor<ProductFamiliesActivity>().apply {
             putExtra(ARG_SHELF_CATEGORY, category)
             putExtra(ARG_UNIVERSE_CATEGORY, universe)
+            familyId?.let {
+                putExtra(ARG_FAMILY_ID, familyId)
+            }
+
         }
     }
 
@@ -59,7 +71,7 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
     @Inject
     lateinit var signOutViewModelFactory: SignOutViewModelFactory
     lateinit var signOutViewModel: SignOutViewModel
-    private val viewManager by unsafeLazy { ProductFamiliesViewManager(rootView, supportFragmentManager, tagManager, shelf, universe) }
+    private val viewManager by unsafeLazy { ProductFamiliesViewManager(rootView, supportFragmentManager, tagManager, shelf, universe, tagContext) }
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
     private val searchView by lazy {
         findViewById<View>(R.id.toolbar_search).apply {
@@ -82,6 +94,7 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
     private val disposables = CompositeDisposable()
     private lateinit var shelf: ProductCategory
     private lateinit var universe: ProductCategory
+    private var familyId: Int? = null
 
     /* ***************** */
     /*     Life cycle    */
@@ -92,6 +105,9 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
         injector.appComponent().inject(this)
         shelf = intent.extras.getParcelable(ProductFamiliesActivity.ARG_SHELF_CATEGORY)
         universe = intent.extras.getParcelable(ProductFamiliesActivity.ARG_UNIVERSE_CATEGORY)
+        if (intent.hasExtra(ARG_FAMILY_ID)) {
+            familyId = intent?.extras?.getInt(ARG_FAMILY_ID)
+        }
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         title = shelf.name
         signOutViewModel = getViewModel { signOutViewModelFactory.supply() }
@@ -100,6 +116,7 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
         }
 
         tagManager.sendShelfVisited(shelf.name)
+        tagContext.updateListName(shelf.name)
     }
 
     override fun onResume() {
@@ -109,7 +126,11 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ categories ->
                                if (categories.isNotEmpty()) {
-                                   viewManager.setFamilies(categories)
+                                   viewManager.setFamilies(categories, familyId)
+                                   if (familyId != null) {
+                                       intent.removeExtra(ARG_FAMILY_ID)
+                                       familyId = null
+                                   }
                                    tagManager.sendFinishDisplayProductsByCategory()
                                } else {
                                    tagManager.sendErrorDisplayProductsByCategory(TagError.ERROR_NO_CATEGORY)
@@ -139,12 +160,23 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
         super.onPause()
     }
 
-    override fun onBackPressed() {
-        if (filterDrawerManager.isOpen()) filterDrawerManager.close()
-        else super.onBackPressed()
+    private fun handelBack() {
+        if (isTaskRoot) {
+            goTo(ProductShelvesActivity.createIntent(this, universe))
+            finish()
+        } else {
+            super.onBackPressed()
+        }
     }
 
-    override fun onSupportNavigateUp() = finish().let { true }
+    override fun onBackPressed() {
+        if (filterDrawerManager.isOpen()) filterDrawerManager.close()
+        else {
+            handelBack()
+        }
+    }
+
+    override fun onSupportNavigateUp() = handelBack().let { true }
 
 
     /* ***************** */
@@ -153,6 +185,7 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
 
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = offerId)
+        tagManager.sendAddToCartECom(product, this, newQuantity, oldQuantity)
         tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
     }
 
@@ -180,8 +213,13 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
     override fun onShowDetails(product: Product, view: ProductCellLayout) {
         val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view, toolbar!!)
         this.window.applyDefaultTransitions()
+        tagManager.sendProductClickECom(this, product, viewModel.getShoppingCartItem(product.idProduit,product.marketPlace?.offerId)?.quantityIncrementCount
+                ?: 0)
         startActivity(ProductDetailsActivity.createIntent(this, product, FROM_PRODUCT_FAMILY), activityOptions.toBundle())
     }
 
+    override fun onAddToListSuccess(shoppingListItem: ListItemViewModel) {
+        displayConfirmationSnackBar(this, shoppingListItem)
+    }
 
 }

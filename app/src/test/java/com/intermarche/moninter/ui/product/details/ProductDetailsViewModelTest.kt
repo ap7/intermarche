@@ -1,8 +1,8 @@
 package com.intermarche.moninter.ui.product.details
 
 import com.google.common.truth.Truth.assertThat
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.TestApplication
-import com.intermarche.moninter.data.analytics.TagManager
 import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -23,14 +23,12 @@ import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
-import com.intermarche.moninter.utils.same
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.mockito.ArgumentMatchers
 import org.mockito.Mock
 import org.mockito.Mockito.never
 import org.mockito.Mockito.verify
@@ -65,7 +63,7 @@ class ProductDetailsViewModelTest {
         given(productDetailsInteractor.get(any())).willReturn(Single.error(RuntimeException("test error")))
     }
 
-    fun viewModel() = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = null, tagManager = tagManager, resources = mock())
+    fun viewModel() = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = null, tagManager = tagManager, resources = mock(),tagContext = mock())
 
 
     /* ****************************************
@@ -138,13 +136,13 @@ class ProductDetailsViewModelTest {
     fun should_set_product_to_1_unit_when_add_to_cart() {
         // Given
         val viewModel = viewModel()
+        viewModel.listener = mock()
 
         // When
         viewModel.addToCart()
 
         // Then
-        verify(shoppingCart).addProductIntoCart(same(product), eq(1), eq(true), ArgumentMatchers.isNull(), ArgumentMatchers.isNull())
-
+        verify(viewModel.listener)?.onAddToCart(any())
     }
 
     @Test
@@ -201,7 +199,7 @@ class ProductDetailsViewModelTest {
         val collector = Product.Collector("label", "url", 2)
 
         val product = product.copy(collector = collector)
-        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock())
+        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock(),tagContext = mock())
         //Then
         assertThat(viewModel.importantPictoViewModel).isNotNull()
     }
@@ -211,7 +209,7 @@ class ProductDetailsViewModelTest {
         //given
         LocalFeatureFlipping.init(application = RuntimeEnvironment.application)
         val product = product.copy(collector = null)
-        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock())
+        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock(),tagContext = mock())
         //Then
         assertThat(viewModel.importantPictoViewModel).isNull()
     }

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?android:attr/selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true">
+
+    <ImageView
+        android:id="@+id/loyalty_show_more_image"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_expand_less"
+        app:layout_constraintBottom_toTopOf="@+id/loyalty_show_more_text"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        />
+
+    <TextView
+        android:id="@+id/loyalty_show_more_text"
+        style="@style/AppTheme.TextAppearance.IntermarcheBoldTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/value_16dp"
+        android:text="@string/splash_show_loyalty_card_text"
+        android:textSize="16sp"
+        app:layout_constraintBottom_toTopOf="@+id/kiwi_bg"
+        app:layout_constraintEnd_toEndOf="@id/kiwi_bg"
+        app:layout_constraintStart_toStartOf="@id/kiwi_bg"/>
+
+    <ImageView
+        android:id="@+id/kiwi_bg"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/value_40dp"
+        android:layout_marginStart="@dimen/value_40dp"
+        android:adjustViewBounds="true"
+        android:importantForAccessibility="no"
+        android:src="@drawable/img_kiwi"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/kiwi_barcode"
+        />
+
+    <FrameLayout
+        android:id="@+id/kiwi_white_square"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_margin="@dimen/value_24dp"
+        android:background="@color/white"
+        android:importantForAccessibility="no"
+        android:padding="@dimen/value_24dp"
+        app:layout_constraintBottom_toBottomOf="@+id/kiwi_bg"
+        app:layout_constraintEnd_toEndOf="@+id/kiwi_bg"
+        app:layout_constraintStart_toStartOf="@+id/kiwi_bg"
+        app:layout_constraintTop_toTopOf="@+id/kiwi_bg"
+        />
+
+    <com.intermarche.moninter.ui.shared.views.BarcodeView
+        android:id="@+id/kiwi_barcode"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginBottom="@dimen/value_8dp"
+        android:layout_marginEnd="@dimen/value_16dp"
+        android:layout_marginStart="@dimen/value_16dp"
+        android:layout_marginTop="@dimen/value_16dp"
+        android:contentDescription="@string/loyalty_barcode_content_desc"
+        android:importantForAccessibility="yes"
+        android:maxHeight="@dimen/value_64dp"
+        app:layout_constraintDimensionRatio="4"
+        app:layout_constraintEnd_toEndOf="@+id/kiwi_white_square"
+        app:layout_constraintStart_toStartOf="@+id/kiwi_white_square"
+        app:layout_constraintTop_toTopOf="@+id/kiwi_white_square"
+        />
+</androidx.constraintlayout.widget.ConstraintLayout>

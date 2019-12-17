@@ -27,12 +27,12 @@ class FireBaseTagManager(private val fireBaseAnalytics: FirebaseAnalytics) {
                     is Float -> bundle.putFloat(it.key, value)
                     null -> bundle.putString(it.key, UNDEFINED_VALUE)
                 }
+            }
 
-                if (DidomiFeatureFlipping.googleAnalyticsEnabled) {
-                    fireBaseAnalytics.logEvent(screenTAG.value.name, bundle)
-                } else {
-                    queueTag.add(EventTrace(screenTAG.value.name, bundle))
-                }
+            if (DidomiFeatureFlipping.googleAnalyticsEnabled) {
+                fireBaseAnalytics.logEvent(screenTAG.value.name, bundle)
+            } else {
+                queueTag.add(EventTrace(screenTAG.value.name, bundle))
             }
         }
     }
@@ -56,9 +56,9 @@ class FireBaseTagManager(private val fireBaseAnalytics: FirebaseAnalytics) {
         DidomiFeatureFlipping.googleAnalyticsEnableListener = {
             if (it) {
                 if (queueTag.isNotEmpty()) {
-                    queueTag.forEachIndexed{index, eventTrace ->
+                    queueTag.forEachIndexed { index, eventTrace ->
                         fireBaseAnalytics.logEvent(eventTrace.name, eventTrace.bundle)
-                     }
+                    }
                     queueTag.clear()
                 }
                 userPropertiesTrace.forEach { entry ->

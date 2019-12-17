@@ -17,6 +17,7 @@ import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.SynchronizedItems.DetailsPaniers
 import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
+import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.store.Store.ECommerceService
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -66,7 +67,7 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
     var shouldLogoutListener: ShouldLogoutListener? = null
     var emptyStateCartViewModel: ObservableField<EmptyStateCartViewModel> = ObservableField()
     var shouldSendScreenTag: BehaviorSubject<Boolean> = BehaviorSubject.create<Boolean>().apply { this.onNext(false) }
-    var notECommerceViewModel :ObservableField<NotECommerceViewModel> = ObservableField()
+    var notECommerceViewModel: ObservableField<NotECommerceViewModel> = ObservableField()
     fun observeShoppingCart(isFirstStart: Boolean = false) {
         if (isFirstStart) {
             firstStart.set(true)
@@ -98,7 +99,7 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                         val discountMkp = preOrderStatusMkp.value?.let {
                             it.totalDiscount ?: 0.0
                         } ?: 0.0
-                        UiTwoShopping(isEcommerce = eCommerceStatus, numberProductIntermarche = items.size, detailsPaniers = detailsPaniers.value, eCommerceServices = eCommerceServices, discountItm = discountItm, discountMkp = discountMkp)
+                        UiTwoShopping(isEcommerce = eCommerceStatus, numberProductIntermarche = items.filter { it.product.isAvailable }.size, detailsPaniers = detailsPaniers.value, eCommerceServices = eCommerceServices, discountItm = discountItm, discountMkp = discountMkp)
                     }
                 }
                 .firstOrError()
@@ -219,7 +220,8 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
             countMkp = shoppingCart.countUniqueMkp
             countItm = uiTwoShopping.numberProductIntermarche
         } else {
-            countMkp = detailsPaniers?.markertPlaceCart?.nombreArticles ?: shoppingCart.countUniqueMkp
+            countMkp = detailsPaniers?.markertPlaceCart?.nombreArticles
+                    ?: shoppingCart.countUniqueMkp
             countItm = uiTwoShopping.numberProductIntermarche
         }
         return if (!uiTwoShopping.isEcommerce) NOT_ECOMERCE else {
@@ -258,11 +260,12 @@ interface TwoShoppingCartListener {
     fun onStoreSelectorClick()
 }
 
-class NotECommerceViewModel(val callback: () -> Unit){
-    fun onStoreSelectorClick(){
+class NotECommerceViewModel(val callback: () -> Unit) {
+    fun onStoreSelectorClick() {
         callback.invoke()
     }
 }
+
 class EmptyStateCartViewModel(private val isUserConnected: Boolean, val callback: () -> Unit) {
 
     fun getEmptyStateDescription(context: Context): String {

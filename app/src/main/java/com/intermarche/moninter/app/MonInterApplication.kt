@@ -2,6 +2,8 @@ package com.intermarche.moninter.app
 
 import android.app.Activity
 import android.app.Application.ActivityLifecycleCallbacks
+import android.os.Build.VERSION
+import android.os.Build.VERSION_CODES
 import android.os.Bundle
 import com.adjust.sdk.Adjust
 import com.adjust.sdk.AdjustConfig
@@ -129,7 +131,12 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
         Batch.setConfig(Config(BuildConfig.BATCH_API_KEY))
         registerActivityLifecycleCallbacks(BatchActivityLifecycleHelper())
         Batch.Push.setSmallIconResourceId(R.drawable.push_icon)
-        Batch.Push.setNotificationsColor(R.color.intermarche_red)
+        if (VERSION.SDK_INT >= VERSION_CODES.M) {
+            Batch.Push.setNotificationsColor(resources.getColor(R.color.intermarche_red, null))
+        } else {
+            Batch.Push.setNotificationsColor(resources.getColor(R.color.intermarche_red))
+
+        }
     }
 
     override fun onTerminate() {

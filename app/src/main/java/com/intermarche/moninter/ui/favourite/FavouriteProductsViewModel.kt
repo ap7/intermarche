@@ -9,6 +9,7 @@ import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.databinding.ObservableInt
+import androidx.databinding.ObservableList.OnListChangedCallback
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.OnLifecycleEvent
@@ -53,6 +54,7 @@ import com.intermarche.moninter.ui.favourite.FavouriteProductsItemViewModel.Scre
 import com.intermarche.moninter.ui.favourite.FavouriteProductsItemViewModel.ScreenStatus.USER_CONNECTED_WITH_ECOMMERCE_LIST_NOT_EMPTY
 import com.intermarche.moninter.ui.favourite.FavouriteProductsItemViewModel.ScreenStatus.USER_NOT_CONNECTED
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.BaseProductsListListener
+import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.FavoriteCheckListener
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.FavouriteProductsHeaderListener
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.FavouriteProductsListener
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerViewModel
@@ -68,6 +70,7 @@ import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.combineWithShoppingCart
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
+import com.intermarche.moninter.ui.utils.databinding.observe
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.android.toOriginFormat
@@ -114,6 +117,10 @@ class FavouriteProductsViewModel(
         fun needReLogging()
         fun onDeleteProductsError()
         fun onAddToFavouriteListClick(product: Product)
+    }
+
+    interface FavoriteCheckListener {
+        fun onCheckStateChanged()
     }
 
     interface BaseProductsListListener {
@@ -200,6 +207,19 @@ class FavouriteProductsViewModel(
                 deleteProductsFromShoppingList(products)
             } else removeUsualProductsByID(products.map { it.idProduit })
         }
+    }
+
+    val checkedStateObserver = ObservableBoolean(false)
+
+    private val checkedStateListener = object : FavoriteCheckListener {
+        override fun onCheckStateChanged() {
+
+            checkedStateObserver.set(productsViewModel.filterIsInstance<FavouriteProductsItemViewModel>().any {
+                it.isEnabled.get()
+            })
+
+        }
+
     }
 
     @OnLifecycleEvent(Lifecycle.Event.ON_CREATE)
@@ -370,7 +390,8 @@ class FavouriteProductsViewModel(
             emptyStateViewModel.set(null)
             productsViewModel.clear()
             nbrProducts = pair.first.size
-            headerListViewModel.set(UsualProductHeaderViewModel(nbrProducts, true, headerListener, isFavouriteListDetails, listName))
+
+            headerListViewModel.set(UsualProductHeaderViewModel(nbrProducts, true, headerListener, isFavouriteListDetails, listName, checkedStateObserver))
             productsViewModel.addAll(computeItemList(pair.first, pair.second))
             listener?.sendScreenStatus(USER_CONNECTED_WITH_ECOMMERCE_LIST_NOT_EMPTY)
         }
@@ -471,6 +492,7 @@ class FavouriteProductsViewModel(
             FavouriteProductsItemViewModel(cellModel = it,
                                            expandedViews = viewsExpanded,
                                            listener = listener,
+                                           checkedStateListener = checkedStateListener,
                                            resources = resources)
         }
     }
@@ -615,6 +637,7 @@ class UsualProductHeaderViewModel(nbrProducts: Int,
                                   var listener: FavouriteProductsHeaderListener,
                                   isFavouriteListDetails: Boolean,
                                   listName: String,
+                                  val checkedStateObserver: ObservableBoolean,
                                   override val layout: Int = R.layout.usual_product_list_header,
                                   override val variable: Int = BR.model) : AutobindedViewModel, BaseObservable() {
 
@@ -646,6 +669,7 @@ class FavouriteProductsItemViewModel(val cellModel: ProductCellLayout.Model,
                                      val expandedViews: MutableSet<String>,
                                      val isEditable: Boolean = false,
                                      val isProductHeterogeneous: Boolean = false,
+                                     val checkedStateListener: FavoriteCheckListener? = null,
                                      override val layout: Int = R.layout.binded_product_list_item,
                                      override val variable: Int = BR.model) : AutobindedViewModel, BaseObservable() {
 
@@ -702,6 +726,7 @@ class FavouriteProductsItemViewModel(val cellModel: ProductCellLayout.Model,
 
     fun onCheckedChanged(checked: Boolean) {
         isEnabled.set(checked)
+        checkedStateListener?.onCheckStateChanged()
     }
 
 

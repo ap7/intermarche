@@ -58,12 +58,14 @@
             visible="@{model.isEditMode}"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:enabled="@{model.checkedStateObserver}"
+            android:clickable="@{model.checkedStateObserver}"
             android:layout_centerVertical="true"
             android:layout_marginEnd="@dimen/value_16dp"
             android:layout_alignParentEnd="true"
             android:onClick="@{()->model.onRemoveClicked()}"
             android:text="@string/remove"
-            android:textColor="@color/intermarche_red"/>
+            android:textColor="@color/text_filter_clear"/>
     </RelativeLayout>
 
 </layout>

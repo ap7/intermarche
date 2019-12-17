@@ -11,6 +11,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.FavouriteListDetailsActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
+import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.domain.product.round
 import com.intermarche.moninter.domain.store.user.StoreStatus
@@ -139,7 +140,9 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
     }
 
     override fun onAddAllItems(products: ObservableArrayList<Product>) {
-        val totalAmount = products.map { it.price }.sum()
+        val totalAmount = products.filter {
+            it.isAvailable
+        }.map { it.price }.sum()
         dialog = showAlertDialog {
             setTitle(R.string.add_all_items_popup_title)
             setMessage(getString(R.string.add_all_items_popup_value, PriceFormatter.format(locale = Locale.getDefault(), currency = Currency.getInstance("EUR"), price = totalAmount)))

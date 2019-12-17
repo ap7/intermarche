@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.favourite
 
 import android.content.Context
-import android.text.Spanned
 import android.view.View
 import androidx.databinding.BaseObservable
 import androidx.databinding.Bindable
@@ -136,7 +135,7 @@ class FavouriteProductsViewModel(
     }
 
     interface ListDetailsListener {
-        fun onAddAllItems(availableProducts: ObservableArrayList<Product>)
+        fun onAddAllItems(products : ObservableArrayList<Product>)
         fun onGoToUniverseClick(universe: ProductCategory)
     }
 
@@ -167,14 +166,12 @@ class FavouriteProductsViewModel(
     var isFavouriteListDetails: Boolean = false
     val listDetailsVisibility = ObservableBoolean(false)
     private val totalListProductsNumber = ObservableInt()
-    val totalAvailableListProductsNumber = ObservableInt()
-    val availableProducts = ObservableArrayList<Product>()
-    val availableItemsNumberText = ObservableField<Spanned>()
+    val totalItemsText = ObservableField<String>()
     val disableAddAllButton = ObservableBoolean(false)
-
+    private val allItems = ObservableArrayList<Product>()
     var listDetailsListener: ListDetailsListener? = null
     fun onAddAllItemsClick() {
-        listDetailsListener?.onAddAllItems(availableProducts)
+        listDetailsListener?.onAddAllItems(allItems)
     }
 
     var headerListener = object : FavouriteProductsHeaderListener {
@@ -341,14 +338,11 @@ class FavouriteProductsViewModel(
     }
 
     private fun manageAddAllItemsSection(it: List<Product>) {
-        availableProducts.clear()
+        allItems.clear()
+        allItems.addAll(it)
         totalListProductsNumber.set(it.size)
-        availableProducts.addAll(it.filter { it.isAvailable && (it.isAvailableInStore ?: false) })
-        totalAvailableListProductsNumber.set(availableProducts.size)
-        availableItemsNumberText.set(resources.getString(if (totalAvailableListProductsNumber.get() > 1) R.string.favourite_shopping_list_details_total_products_number_plural else R.string.favourite_shopping_list_details_total_products_number,
-                                                         totalAvailableListProductsNumber.get(),
-                                                         totalListProductsNumber.get()).toHtmlSpanned())
-        disableAddAllButton.set(availableProducts.size == 0)
+        totalItemsText.set(resources.getString(if (it.size > 1) R.string.favourite_shopping_list_details_total_products_number_plural else R.string.favourite_shopping_list_details_total_products_number, it.size))
+        disableAddAllButton.set(it.isEmpty())
     }
 
     fun observeProducts(noCache: Boolean = false) {

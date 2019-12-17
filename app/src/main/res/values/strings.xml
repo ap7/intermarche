@@ -291,13 +291,12 @@
     <string name="favourite_shopping_empty_lists_title">C\'est bien vide ici !</string>
     <string name="favourite_shopping_empty_lists_description">Créez votre première liste de courses et simplifiez-vous l\'organisation des courses ?</string>
     <string name="favourite_shopping_list_details_add_all">Tout ajouter au panier</string>
-    <string name="favourite_shopping_list_details_total_products_number_plural"><![CDATA[<font face="Open Sans"><b>%d/</b>%d </br>produits disponibles</font>]]></string>
-    <string name="favourite_shopping_list_details_total_products_number"><![CDATA[<font face="Open Sans"><b>%d/</b>%d <br/>produit disponible</font>]]></string>
+    <string name="favourite_shopping_list_details_total_products_number_plural">%d Produits</string>
+    <string name="favourite_shopping_list_details_total_products_number">%d Produit</string>
     <string name="favourite_shopping_empty_list_details">Vous n\'avez pas enregistré de produits dans cette liste. Un peu de patience, vous pourrez en ajouter très bientôt.</string>
     <string name="add_all_items_popup_title">Tout ajouter au panier</string>
-    <string name="add_all_items_popup_value_plural">%d produits disponibles sur %d pour un total de %s€. </string>
-    <string name="add_all_items_popup_value">%d produit disponible sur %d pour un total de %s€. </string>
-    <string name="add_all_items_popup_button_add">Tout ajouter</string>
+    <string name="add_all_items_popup_value"> Tous les produits de votre liste vont être ajoutés à votre panier pour un total de %s.\nCertains de ces produits sont indisponibles mais pas d\'inquiétude, vous pourrez effectuer le remplacement directement dans votre panier.</string>
+     <string name="add_all_items_popup_button_add">Tout ajouter</string>
     <string name="shopping_lists_popup_add_list">Créer une nouvelle liste</string>
     <string name="favourite_shopping_update_list_snackbar_message">Produit ajouté</string>
     <string name="favourite_shopping_update_list_snackbar_action">Voir ma liste de courses</string>

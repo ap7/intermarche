@@ -5,13 +5,24 @@ import android.os.Bundle
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.intermarche.moninter.analytics.TagContext.Companion.GALLERY_FROM_HOME
 import com.intermarche.moninter.analytics.TagContext.Companion.GALLERY_FROM_RAYON
+import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_COUPON_VALUE_KEY
+import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_DELIVERY_EXTRACOST_KEY
+import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_DELIVERY_VALUE_KEY
+import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_ID_KEY
+import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_ITEM_QUANTITY_KEY
+import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_PAYMENT_OPTION_KEY
+import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_PREPARATION_VALUE_KEY
+import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_PRODUCT_QUANTITY_KEY
+import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_REFUND_VALUE_KEY
+import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_SERVICE_TYPE_KEY
+import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_SLOT_TIME_KEY
+import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_TOTAL_VALUE_KEY
+import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_VOUCHER_CODE_VALUE_KEY
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.HOME
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.RAYON
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP
 import com.intermarche.moninter.data.util.toSlugify
-import com.intermarche.moninter.domain.OnlinePreferences
-import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.datalayer.DataLayer
@@ -24,16 +35,12 @@ import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
-import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.shop.HomeShop
-import com.intermarche.moninter.domain.store.user.StorePresent
-import com.intermarche.moninter.domain.store.user.StoreStatus
-import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.utils.toJavaArrayList
-import io.reactivex.Single
 import org.threeten.bp.format.DateTimeFormatter
 import timber.log.Timber
+import java.util.ArrayList
 import java.util.Locale
 
 class TagContext(private val productCategoryRepository: ProductCategoryRepository,
@@ -332,32 +339,58 @@ fun Product.toBundle(quantity: Int, index: Int? = null): Bundle {
     bundle.putString(FirebaseAnalytics.Param.ITEM_NAME, label.toSlugify())
     bundle.putString(FirebaseAnalytics.Param.ITEM_CATEGORY, "${universeId.toString()}/${shelveId.toString()}/${familyId.toString()}")
     bundle.putString(FirebaseAnalytics.Param.ITEM_VARIANT, if (isMarketPlace) "marketplace" else "classique")
-    bundle.putString(FirebaseAnalytics.Param.ITEM_BRAND, brand?.toSlugify() ?: TagManager.UNDEFINED)
-    bundle.putString(FirebaseAnalytics.Param.PRICE, price.toString().toSlugify())
-    bundle.putString(FirebaseAnalytics.Param.QUANTITY, quantity.toString())
+    bundle.putString(FirebaseAnalytics.Param.ITEM_BRAND, brand?.toSlugify()
+            ?: TagManager.UNDEFINED)
+    bundle.putDouble(FirebaseAnalytics.Param.PRICE, price)
+    bundle.putInt(FirebaseAnalytics.Param.QUANTITY, quantity)
     if (index != null) {
-        bundle.putString(FirebaseAnalytics.Param.INDEX, index.toString().toSlugify())
+        bundle.putLong(FirebaseAnalytics.Param.INDEX, index.toLong())
     }
     return bundle
 }
 
 fun OrderTag.toBundle(): Bundle {
     val bundle = Bundle()
-    bundle.putString(FirebaseAnalytics.Param.TRANSACTION_ID, orderId ?: TagManager.UNDEFINED)
-    bundle.putDouble(FirebaseAnalytics.Param.VALUE, orderTotal ?: 0.0)
+    bundle.putString(FirebaseAnalytics.Param.TRANSACTION_ID, orderId
+            ?: TagManager.UNDEFINED)
+    bundle.putDouble(FirebaseAnalytics.Param.VALUE, orderTotal
+            ?: 0.0)
     bundle.putDouble(FirebaseAnalytics.Param.SHIPPING, orderShipping)
     if (orderCoupon != null) {
         bundle.putString(FirebaseAnalytics.Param.COUPON, orderCoupon)
     }
-    bundle.putParcelableArrayList("items", shoppingCartItems.map { it.product.toBundle(it.product.getQuantity(it.quantityIncrementCount)) }.toJavaArrayList())
+    val productsBundle = ArrayList<Bundle>()
+    shoppingCartItems.forEach {
+        productsBundle.add(it.product.toBundle(it.quantityIncrementCount))
+    }
+    bundle.putParcelableArrayList("items", productsBundle)
     return bundle
 }
 
-data class OrderTag(val orderId: String? = null, val orderTotal: Double?, val orderShipping: Double = 0.0, val orderCoupon: String?, val shoppingCartItems: List<ShoppingCart.Item> = emptyList())
+fun OrderPurchaseTag.toBundlePurchase(): Bundle {
+    val bundle = Bundle()
+    bundle.putString(ORDER_ID_KEY, orderId ?: TagManager.UNDEFINED)
+    bundle.putString(ORDER_TOTAL_VALUE_KEY, orderTotalValue.toString())
+    bundle.putString(ORDER_PREPARATION_VALUE_KEY, orderPreparationFee.toString())
+    bundle.putString(ORDER_DELIVERY_VALUE_KEY, orderDeliveryValue.toString())
+    bundle.putString(ORDER_DELIVERY_EXTRACOST_KEY, orderDeliveryExtraCost.toString())
+    bundle.putString(ORDER_VOUCHER_CODE_VALUE_KEY, orderVoucherCodeValue.toString())
+    bundle.putString(ORDER_COUPON_VALUE_KEY, orderCouponValue.toString())
+    bundle.putString(ORDER_REFUND_VALUE_KEY, orderRefundValue.toString())
+    bundle.putString(ORDER_PAYMENT_OPTION_KEY, orderPaymentOption.toString())
+    bundle.putString(ORDER_SLOT_TIME_KEY, orderSlotTime.toString())
+    bundle.putString(ORDER_SERVICE_TYPE_KEY, orderServiceType.toString())
+    bundle.putString(ORDER_PRODUCT_QUANTITY_KEY, orderProductQuantity.toString())
+    bundle.putString(ORDER_ITEM_QUANTITY_KEY, orderItemQuantity.toString())
+    return bundle
+}
+
+data class OrderTag(var orderId: String? = null, val orderTotal: Double?, val orderShipping: Double = 0.0, val orderCoupon: String?, val shoppingCartItems: List<ShoppingCart.Item> = emptyList())
+data class OrderPurchaseTag(var orderId: String? = null, val orderTotalValue: Double?, val orderPreparationFee: Double?, val orderDeliveryValue: Double?, val orderDeliveryExtraCost: Double, val orderVoucherCodeValue: Double, val orderCouponValue: Double?, val orderRefundValue: Double?, val orderPaymentOption: String, val orderSlotTime: String?, val orderServiceType: String?, val orderProductQuantity: Int, val orderItemQuantity: Int)
 
 fun HomeShop.toBundle(from: GALLERIES_FROM_CALLED): Bundle {
     val bundle = Bundle()
-    bundle.putString(FirebaseAnalytics.Param.ITEM_ID, this.title)
+    bundle.putString(FirebaseAnalytics.Param.ITEM_ID, this.title.toSlugify())
     bundle.putString(FirebaseAnalytics.Param.ITEM_NAME, when (from) {
         HOME -> GALLERY_FROM_HOME
         RAYON -> GALLERY_FROM_RAYON

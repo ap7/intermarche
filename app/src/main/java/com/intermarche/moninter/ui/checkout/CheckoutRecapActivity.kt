@@ -6,6 +6,7 @@ import android.view.Menu
 import androidx.appcompat.app.AlertDialog
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.RECAP
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
@@ -75,6 +76,11 @@ class CheckoutRecapActivity : CheckoutFlowActivity(R.layout.checkout_recap_activ
         super.onPause()
     }
 
+    override fun onResume() {
+        tagContext.updateCheckoutStep(RECAP)
+        super.onResume()
+
+    }
     override fun onSupportNavigateUp(): Boolean {
         tagManager.sendCancelValidationCheckout()
         return finish().let { true }

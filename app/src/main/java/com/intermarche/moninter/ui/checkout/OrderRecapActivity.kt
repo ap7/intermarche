@@ -43,7 +43,7 @@ import java.util.Currency
 import java.util.Locale
 import javax.inject.Inject
 
-class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity, false) {
+class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity, false, sendEcomCheckoutProgress = false) {
     @Inject override lateinit var viewModel: CheckoutViewModel
     @Inject lateinit var exceptionReporter: ExceptionReporter
 
@@ -82,9 +82,6 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity, f
         supportActionBar?.setDisplayShowTitleEnabled(true)
         order_recap_price_list.go()
         tagManager.openOrderSummary()
-        viewModel.orderTag?.let {
-            tagManager.sendOrderRecapECom(this, it)
-        }
         disposable += viewModel.orderSummary({ url -> openCustomTab(url) })
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
@@ -118,6 +115,12 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity, f
                                startDate = viewModel.form.pickedSlot!!.startTime,
                                endDate = viewModel.form.pickedSlot!!.endTime,
                                location = orderSummary.store.fullAddress)
+        }
+        viewModel.orderTag?.let {
+            tagManager.sendOrderRecapECom(it)
+        }
+        viewModel.orderPurchaseTag?.let {
+            tagManager.sendOrderPurchaseTag(it)
         }
         viewModel.form.pickedSlot?.let { (method, timeSlot) ->
             tagManager.logOrderRecap(timeSlot = timeSlot,
@@ -203,7 +206,6 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity, f
     }
 
     override fun onResume() {
-        tagContext.updateCheckoutStep(RECAP)
         super.onResume()
     }
 

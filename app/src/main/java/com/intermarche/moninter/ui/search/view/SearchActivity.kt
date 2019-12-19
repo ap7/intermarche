@@ -122,6 +122,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     @Inject
     lateinit var signOutViewModelFactory: SignOutViewModelFactory
     lateinit var signOutViewModel: SignOutViewModel
+    lateinit var eventTechnicalName: String
     /* ***************** */
     /*     Life cycle    */
     /* ***************** */
@@ -156,12 +157,15 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
             scan.go()
             scan_divider.go()
         }
-
+        initEventTechnicalName()
         searchViewManager.setOnQueryTextListener(object : OnQueryTextListener {
             override fun onQueryTextSubmit(text: String): Boolean {
                 tagManager.sendProductSearch()
                 tagContext.updateListName(text)
-                tagManager.tagEvent(this@SearchActivity, getString(R.string.interaction_search_product_completion), eventLabel = text)
+                if (::eventTechnicalName.isInitialized) {
+                    tagManager.tagEvent(this@SearchActivity, eventTechnicalName, eventLabel = text)
+                }
+                initEventTechnicalName()
                 autocompleteViewModel.saveLastQuery(text)
                 setResultsMode(text)
                 return true
@@ -223,6 +227,11 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
             val options = intent.extras?.getParcelable<DeepLinkOptions>(PARAM_SEARCH_DEEP_LINK_OPTIONS)
             options?.let { setDeepLinkedMode(it) } ?: searchViewManager.setSearchMode()
         }
+
+    }
+
+    private fun initEventTechnicalName() {
+        eventTechnicalName = getString(R.string.interaction_search_product_classic)
 
     }
 
@@ -414,6 +423,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
      * Autocomplete listeners
      * *********************************************/
     override fun onSuggestionChosen(suggestion: String) {
+        eventTechnicalName = getString(R.string.interaction_search_product_completion)
         tagContext.updateSearchKeyword(suggestion)
         searchViewManager.setQuery(suggestion)
     }

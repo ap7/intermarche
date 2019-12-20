@@ -13,6 +13,8 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.data.advertisement.Banner
+import com.intermarche.moninter.data.advertisement.OnAdClickListener
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ui.shared.views.product.filter.toColor
@@ -71,6 +73,14 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
         productsAdapter.clear()
         headerViewManager.hide()
         pagingAdapter.maxItems = 0
+    }
+
+    fun setLuckyCartBanner(banner: Banner?) {
+        productsAdapter.luckyCartBanner = banner
+    }
+
+    fun setLuckyCartClick(onAdClickListener: OnAdClickListener) {
+        productsAdapter.luckyCartClick = onAdClickListener
     }
 
     fun setData(totalItemCount: Int,

@@ -10,6 +10,12 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.product.toSelectedFilters
+import com.intermarche.moninter.data.advertisement.AdClickAction
+import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART
+import com.intermarche.moninter.data.advertisement.Banner
+import com.intermarche.moninter.data.advertisement.OnAdClickListener
+import com.intermarche.moninter.data.advertisement.OnAdResultListener
+import com.intermarche.moninter.domain.advertisement.AdsEmplacements
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.shop.Shop
@@ -29,6 +35,7 @@ import com.intermarche.moninter.ui.store.shop.ProductListViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
@@ -42,6 +49,7 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
     companion object {
         private const val ARG_SHOP = "x-shop"
         private const val ARG_CATEGORY = "x-category"
+        private const val PROMOTIONS_ID = "1332"
 
         fun newInstance(shop: Shop, category: Shop.Category) = ShopCategoryFragment().apply {
             arguments = Bundle().apply {
@@ -53,6 +61,7 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
 
     @Inject lateinit var viewModel: ProductListViewModel
     private val disposables = CompositeDisposable()
+    private val luckyCartDisposable = CompositeDisposable()
 
     private val lastFilledFilterData = BehaviorSubject.create<State<Pair<List<UiFilterGroup>, Int>>>()
     private val filterData = BehaviorSubject.create<State<Pair<List<UiFilterGroup>, Int>>>()
@@ -106,6 +115,39 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
                                                         headerEnabled = true,
                                                         isUserConnected = viewModel.userSession.isSignedIn(),
                                                         tagContext = tagContext)
+
+        if (isPromotion()) loadBanner()
+    }
+
+    private fun isPromotion(): Boolean {
+        return parentShop.shopId == PROMOTIONS_ID
+    }
+
+    private fun loadBanner() {
+        viewModel.adsFactory.loadBanner(LUCKY_CART, parentShop.shopId, AdsEmplacements.PAGE_HOME, object : OnAdResultListener {
+            override fun onAdReady(banner: Banner) {
+                setupBanner(banner)
+            }
+
+            override fun onError(message: String) {
+                productListViewManager.setLuckyCartBanner(null)
+            }
+        })
+    }
+
+    private fun setupBanner(banner: Banner) {
+        productListViewManager.setLuckyCartBanner(banner)
+        productListViewManager.setLuckyCartClick(object : OnAdClickListener {
+            override fun onAdClicked(clickAction: AdClickAction) {
+                activity?.let { context ->
+                    when (clickAction.type) {
+                        AdClickAction.TYPE_BOUTIQUES -> {
+                            goTo(ShopActivity.createIntent(context, clickAction.ref, clickAction.src))
+                        }
+                    }
+                }
+            }
+        })
     }
 
     override fun onResume() {
@@ -136,6 +178,10 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
         super.onPause()
     }
 
+    override fun onDestroy() {
+        viewModel.adsFactory.dismissResults()
+        super.onDestroy()
+    }
 
     /* ***************** */
     /*    View Manager   */

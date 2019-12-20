@@ -145,7 +145,7 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
                 Lucky_cart -> {
                     checkVendorAndInit(it.idDidomi) {
 
-                        AdsFactory.getInstance(this).optInPartner(LUCKY_CART, true)
+                        AdsFactory.getInstance().optInPartner(LUCKY_CART, true)
                     }
 
                 }

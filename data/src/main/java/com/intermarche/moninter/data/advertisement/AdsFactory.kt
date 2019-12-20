@@ -1,57 +1,67 @@
 package com.intermarche.moninter.data.advertisement
 
-import android.app.Application
-import android.os.Bundle
-import android.view.View
 import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART
-import com.intermarche.moninter.domain.advertisement.Action
 import com.intermarche.moninter.domain.advertisement.AdsRepository
 import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
-import io.reactivex.Notification
-import io.reactivex.Observable
-import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.subjects.PublishSubject
 
-class AdsFactory private constructor(val applicationContext: Application) {
+/**
+ * A Factory that returns the specific adapter functions (if the adapter is available) for the selected partner
+ * An adapter is initialized by it's repository, so first thing to do is to call addPartner with its repository instance as argument.
+ * If a user opt in or opt out, you should pass that information to the factory by calling the optInPartner
+ *
+ * Steps to take after validation:
+ * - load a banner with the desired params and callback
+ * - once a banner is loaded you will receive a callback either with a banner object or with an error message indicating what went wrong
+ * - to display the ad view, simply call banner.getView, this will create a new instance of the banner view each time it's called
+ */
+class AdsFactory private constructor() {
 
 
     companion object {
-        val KEY_PDV_ID = "key-pdv-id"
-        val KEY_OPT_IN = "key-opt-in"
-        val KEY_PAGE = "key-page"
-        val KEY_RELOAD_CAMPAIGN = "key-reload-campaign"
-
         @Volatile private var instance: AdsFactory? = null
 
-        fun getInstance(applicationContext: Application): AdsFactory {
+        fun getInstance(): AdsFactory {
             instance?.let {
                 return it
             } ?: return synchronized(this) {
                 instance?.run {
                     this
-                } ?: AdsFactory(applicationContext).also {
+                } ?: AdsFactory().also {
                     instance = it
                 }
             }
         }
     }
 
-    private val adapters = mutableMapOf<AdPartner, AdsAdapter>()
+    private val partnersMap = mutableMapOf<AdPartner, AdsRepository>()
 
     private val optInPartners = mutableSetOf<AdPartner>()
 
+    private var adapters = mutableListOf<AdsAdapter>()
+
+    private var lastStoreId : String? = null
+
+
+    /**
+     * add a partner by creating it's repository instance
+     * this is by default blocked if the user did not opt in for this partner.
+     */
     fun addPartner(adPartner: AdPartner, adsRepository: AdsRepository) {
 
         when (adPartner) {
             LUCKY_CART -> if (adsRepository is LuckyCartRepository && optInPartners.contains(adPartner)) {
 
-                adapters[adPartner] = LuckyCartAdapter(applicationContext, adsRepository)
+                partnersMap[adPartner] = adsRepository
 
             }
         }
     }
 
-    fun optInPartner(adPartner: AdPartner, optIn: Boolean){
+    /**
+     * calling this function would either mean that the user opted in or opted out to the selected partner
+     * if the user opts out or does not opt in to this partner, it wouldn't be initialized and so would be ignored
+     */
+    fun optInPartner(adPartner: AdPartner, optIn: Boolean) {
         if (optIn) {
             optInPartners.add(adPartner)
         } else {
@@ -59,41 +69,44 @@ class AdsFactory private constructor(val applicationContext: Application) {
         }
     }
 
-    fun getBannerObservable(adPartner: AdPartner): Observable<Notification<View>>? {
-        return adapters[adPartner]?.run {
-            if (optInPartners.contains(adPartner)) {
-                this.getBannerObservable()
-            } else null
+    /**
+     * load a banner for the selected partner and parameters
+     */
+    fun loadBanner(adPartner: AdPartner, pdvId: String, pageType: String, onAdResultListener: OnAdResultListener) {
+        lastStoreId = pdvId
+        val repo = partnersMap[adPartner]
+
+        repo?.let { adRepository ->
+            if (optInPartners.contains(adPartner))
+                when (adPartner) {
+                    LUCKY_CART -> {
+                        val adapter = LuckyCartAdapter(adRepository as LuckyCartRepository)
+                        adapter.loadBanner(pdvId, pageType, onAdResultListener)
+                        adapters.add(adapter)
+                    }
+                }
         }
-    }
-
-    fun getClickObservable(adPartner: AdPartner) : Observable<AdClickAction>?{
-        return adapters[adPartner]?.run {
-            if (optInPartners.contains(adPartner)) {
-                this.getClickObservable()
-            } else null
-        }
-
 
     }
 
-    fun loadBanner(adPartner: AdPartner, params: Bundle?): Boolean {
-        val adapter = adapters[adPartner]
-
-        return adapter?.run {
-            if (optInPartners.contains(adPartner)) {
-                this.loadBanner(params)
-                false
-            } else false
-        } ?: false
-
+    fun loadBannerWithLastStoreId(adPartner: AdPartner, pageType: String, onAdResultListener: OnAdResultListener) {
+        lastStoreId?.let {
+            loadBanner(adPartner, it, pageType, onAdResultListener)
+        } ?: onAdResultListener.onError("There is no saved store id")
     }
 
-    fun clear() {
-        for ((partner, adapter) in adapters) {
+    fun dismissResults() {
+        for (adapter in adapters) {
             adapter.clear()
         }
         adapters.clear()
+    }
+
+    fun clear() {
+        dismissResults()
+        for ((partner, repo) in partnersMap) {
+            repo.clear()
+        }
     }
 
 

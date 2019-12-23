@@ -367,23 +367,22 @@ fun OrderTag.toBundle(): Bundle {
     return bundle
 }
 
-fun OrderPurchaseTag.toBundlePurchase(): Bundle {
-    val bundle = Bundle()
-    bundle.putString(ORDER_ID_KEY, orderId ?: TagManager.UNDEFINED)
-    bundle.putString(ORDER_TOTAL_VALUE_KEY, orderTotalValue.toString())
-    bundle.putString(ORDER_PREPARATION_VALUE_KEY, orderPreparationFee.toString())
-    bundle.putString(ORDER_DELIVERY_VALUE_KEY, orderDeliveryValue.toString())
-    bundle.putString(ORDER_DELIVERY_EXTRACOST_KEY, orderDeliveryExtraCost.toString())
-    bundle.putString(ORDER_VOUCHER_CODE_VALUE_KEY, orderVoucherCodeValue.toString())
-    bundle.putString(ORDER_COUPON_VALUE_KEY, orderCouponValue.toString())
-    bundle.putString(ORDER_REFUND_VALUE_KEY, orderRefundValue.toString())
-    bundle.putString(ORDER_PAYMENT_OPTION_KEY, orderPaymentOption.toString())
-    bundle.putString(ORDER_SLOT_TIME_KEY, orderSlotTime.toString())
-    bundle.putString(ORDER_SERVICE_TYPE_KEY, orderServiceType.toString())
-    bundle.putString(ORDER_PRODUCT_QUANTITY_KEY, orderProductQuantity.toString())
-    bundle.putString(ORDER_ITEM_QUANTITY_KEY, orderItemQuantity.toString())
-    return bundle
+fun OrderPurchaseTag.toBundlePurchase(): Bundle = Bundle().apply {
+    putString(ORDER_ID_KEY, orderId ?: TagManager.UNDEFINED)
+    putString(ORDER_TOTAL_VALUE_KEY, orderTotalValue.toString())
+    putString(ORDER_PREPARATION_VALUE_KEY, orderPreparationFee.toString())
+    putString(ORDER_DELIVERY_VALUE_KEY, orderDeliveryValue.toString())
+    putString(ORDER_DELIVERY_EXTRACOST_KEY, orderDeliveryExtraCost.toString())
+    putString(ORDER_VOUCHER_CODE_VALUE_KEY, orderVoucherCodeValue.toString())
+    putString(ORDER_COUPON_VALUE_KEY, orderCouponValue.toString())
+    putString(ORDER_REFUND_VALUE_KEY, orderRefundValue.toString())
+    putString(ORDER_PAYMENT_OPTION_KEY, orderPaymentOption)
+    putString(ORDER_SLOT_TIME_KEY, orderSlotTime.toString())
+    putString(ORDER_SERVICE_TYPE_KEY, orderServiceType.toString())
+    putString(ORDER_PRODUCT_QUANTITY_KEY, orderProductQuantity.toString())
+    putString(ORDER_ITEM_QUANTITY_KEY, orderItemQuantity.toString())
 }
+
 
 data class OrderTag(var orderId: String? = null, val orderTotal: Double?, val orderShipping: Double = 0.0, val orderCoupon: String?, val shoppingCartItems: List<ShoppingCart.Item> = emptyList())
 data class OrderPurchaseTag(var orderId: String? = null, val orderTotalValue: Double?, val orderPreparationFee: Double?, val orderDeliveryValue: Double?, val orderDeliveryExtraCost: Double, val orderVoucherCodeValue: Double, val orderCouponValue: Double?, val orderRefundValue: Double?, val orderPaymentOption: String, val orderSlotTime: String?, val orderServiceType: String?, val orderProductQuantity: Int, val orderItemQuantity: Int)

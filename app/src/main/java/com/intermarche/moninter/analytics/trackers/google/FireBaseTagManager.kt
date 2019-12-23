@@ -91,7 +91,7 @@ class FireBaseTagManager(private val fireBaseAnalytics: FirebaseAnalytics) {
     }
 
     fun sendEcomTag(eComTag: EComTag) {
-        if (LocalFeatureFlipping.isGoogleAnalyticsEnabled() && DidomiFeatureFlipping.googleAnalyticsEnabled) {
+        if (LocalFeatureFlipping.isGoogleAnalyticsEnabled()) {
             if (DidomiFeatureFlipping.googleAnalyticsEnabled) {
                 fireBaseAnalytics.logEvent(eComTag.name, eComTag.eComBundle)
             } else {
@@ -99,8 +99,9 @@ class FireBaseTagManager(private val fireBaseAnalytics: FirebaseAnalytics) {
             }
         }
     }
-    fun sendPurchaseTag(orderBundle : Bundle,name: String){
-        if (LocalFeatureFlipping.isGoogleAnalyticsEnabled() && DidomiFeatureFlipping.googleAnalyticsEnabled) {
+
+    fun sendPurchaseTag(orderBundle: Bundle, name: String) {
+        if (LocalFeatureFlipping.isGoogleAnalyticsEnabled()) {
             if (DidomiFeatureFlipping.googleAnalyticsEnabled) {
                 fireBaseAnalytics.logEvent(name, orderBundle)
             } else {

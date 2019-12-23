@@ -9,6 +9,7 @@ import com.intermarche.moninter.analytics.TagContext.Companion.PAGE_TYPE_KEY
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.CLASSIC
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.HISTORIC
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.POP_DISCOUNT
+import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.SHOPPING_LIST
 import com.intermarche.moninter.analytics.data.favourites.UsualProductsStats
 import com.intermarche.moninter.analytics.trackers.adjust.AdjustTagManager
 import com.intermarche.moninter.analytics.trackers.apptentive.ApptentiveTagManager
@@ -1004,6 +1005,8 @@ class TagManager(private val tagLooper: TagLooper,
                 CLASSIC -> "ecom_add_to_cart"
                 HISTORIC -> "ecom_add_to_cart_from_order"
                 POP_DISCOUNT -> "ecom_add_to_cart_from_promo_popin"
+                SHOPPING_LIST -> "ecom_add_to_cart_from_shopping_list"
+
             }, singleElement = true)
         } else {
             sendRemoveFromCartECom(product, context, quantityToRemove = oldQuantity - newQuantity)
@@ -1011,19 +1014,19 @@ class TagManager(private val tagLooper: TagLooper,
     }
 
 
-    fun sendRemoveFromCartECom(product: Product, context: Context, quantityToRemove: Int) {
+    fun sendRemoveFromCartECom(product: Product, context: Context, quantityToRemove: Int,appellant: String= "ecom_remove_from_cart") {
         val bundleArray = ArrayList<Bundle>()
         bundleArray.add(product.toBundle(quantityToRemove))
         updatePageProperties(context)
-        tagEComEvent(context, extraBundle = bundleArray, appellant = "ecom_remove_from_cart", singleElement = true)
+        tagEComEvent(context, extraBundle = bundleArray, appellant =appellant, singleElement = true)
     }
 
     fun sendClearCartECOM(context: Context, items: List<Item>) {
-        updatePageProperties(context)
-        tagEComEvent(context, extraBundle = items.map {
-            it.product.toBundle(it.product.getQuantity(it.quantityIncrementCount))
-        }.toJavaArrayList()
-                     , appellant = "ecom_clear_cart")
+        items.forEach {
+            updatePageProperties(context)
+            sendRemoveFromCartECom(product = it.product, context = context, quantityToRemove = it.quantityIncrementCount,appellant = "ecom_clear_cart")
+        }
+
     }
 
     fun sendGalleriesECom(context: Context, homeShop: List<HomeShop>, from: GALLERIES_FROM_CALLED) {
@@ -1048,11 +1051,12 @@ class TagManager(private val tagLooper: TagLooper,
         updatePageProperties(context)
         tagEComEvent(context,
                      extraBundle = arrayListOf(product.toBundle(quantity)),
-                     appellant = "ecom_product_selected")
+                     appellant = "ecom_product_selected",
+                     singleElement = true)
     }
 
     fun sendProductDetailECom(context: Context, product: Product, quantity: Int) {
-        tagEComEvent(context, appellant = "ecom_product_detail", extraBundle = arrayListOf(product.toBundle(quantity)),singleElement = true)
+        tagEComEvent(context, appellant = "ecom_product_detail", extraBundle = arrayListOf(product.toBundle(quantity)), singleElement = true)
     }
 
     fun sendDisplayCartECom(context: Context, items: List<Item>) {
@@ -1155,6 +1159,6 @@ class TagManager(private val tagLooper: TagLooper,
     }
 
     enum class ADD_TO_CART_FROM {
-        CLASSIC, HISTORIC, POP_DISCOUNT
+        CLASSIC, HISTORIC, POP_DISCOUNT, SHOPPING_LIST
     }
 }

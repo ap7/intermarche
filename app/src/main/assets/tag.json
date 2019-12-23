@@ -8173,7 +8173,7 @@
     {
       "technicalName": "ecom_product_selected",
       "value": {
-        "name": "SELECT_CONTENT",
+        "name": "select_content",
         "params": [
           {
             "key": "ecommerceBundle",
@@ -8807,7 +8807,7 @@
     {
       "technicalName": "ecom_add_to_cart_from_shopping_list",
       "value": {
-        "name": "ADD_TO_CART",
+        "name": "add_to_cart",
         "params": [
           {
             "key": "ecommerceBundle",

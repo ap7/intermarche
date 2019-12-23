@@ -10,6 +10,7 @@ import com.intermarche.moninter.data.advertisement.OnAdResultListener
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
+import com.intermarche.moninter.domain.advertisement.AdsEmplacements
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
@@ -222,5 +223,27 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
     fun retryPendingOrders(): Unit = pendingOrdersRetry.onNext(Unit)
     fun retryShopAnimationsLoad(): Unit = shopAnimationRetry.onNext(Unit)
     fun retryGalleries(onSuccessListener: ((HomeGalleries) -> Unit)?): Unit = homeGalleries.loadGalleries(onSuccessListener = onSuccessListener)
+
+    var previousLuckyCartParams : Bundle? = null
+
+    fun loadLuckyCartBanner(pdvId: String? = null, onAdResultListener: OnAdResultListener) {
+        pdvId?.let {
+            previousLuckyCartParams = Bundle().apply {
+                putString(AdsFactory.KEY_PDV_ID, pdvId)
+                putString(AdsFactory.KEY_PAGE, AdsEmplacements.PAGE_HOME)
+            }.also { params ->
+                adsFactory.loadBanner(LUCKY_CART, params, onAdResultListener)
+            }
+        } ?: loadPreviousLuckyCartBanner(onAdResultListener)
+
+
+    }
+
+    private fun loadPreviousLuckyCartBanner(onAdResultListener: OnAdResultListener) {
+        adsFactory.clearPartnerResults(LUCKY_CART)
+        previousLuckyCartParams?.let { params ->
+            adsFactory.loadBanner(LUCKY_CART, params, onAdResultListener)
+        }
+    }
 
 }

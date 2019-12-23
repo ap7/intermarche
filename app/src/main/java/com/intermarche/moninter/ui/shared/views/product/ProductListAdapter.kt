@@ -34,8 +34,6 @@ class ProductListAdapter(private val context: Context,
             notifyDataSetChanged()
         }
 
-    var luckyCartClick: OnAdClickListener? = null
-
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         if (holder is ProductCellViewHolder) {
             holder.view.apply {
@@ -89,7 +87,7 @@ class ProductListAdapter(private val context: Context,
 
         if (viewType == ViewType.LUCKY_CART.ordinal) {
             luckyCartBanner?.let {
-                return LuckyCartViewHolder(it.getView(context, luckyCartClick))
+                return LuckyCartViewHolder(it.getView(context))
             }
 
         }
@@ -100,7 +98,7 @@ class ProductListAdapter(private val context: Context,
     }
 
     override fun getItemViewType(position: Int): Int {
-        return if (luckyCartBanner != null && (position == 2 || (position > 0 && position % 30 == 0))) {
+        return if (luckyCartBanner != null && (position == 2 || (position > 0 && position % 32 == 0))) {
             ViewType.LUCKY_CART.ordinal
         } else if (viewsExpanded.contains(getItem(position).product.idProduit))
             ViewType.EXPANDED.ordinal
@@ -110,7 +108,7 @@ class ProductListAdapter(private val context: Context,
 
     private fun getItem(position: Int): ProductCellLayout.Model {
         return if (position > 2 && luckyCartBanner != null) {
-            models[position - 1 - position / 30]
+            models[position - 1 - position / 32]
         } else {
             models[position]
         }

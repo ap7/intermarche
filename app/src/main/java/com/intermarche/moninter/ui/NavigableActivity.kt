@@ -8,10 +8,15 @@ import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
 import com.google.android.material.tabs.TabLayout.Tab
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.advertisement.AdClickAction
+import com.intermarche.moninter.data.advertisement.Banner
+import com.intermarche.moninter.data.advertisement.OnAdClickListener
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFavouriteProductsListEnabled
+import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.findById
 import com.intermarche.moninter.utils.getColorCompat
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.inflate
 import com.intermarche.moninter.utils.tint
 import com.intermarche.moninter.utils.unsafeLazy
@@ -26,6 +31,7 @@ abstract class NavigableActivity(private val layoutId: Int,
     protected val contentView by bindView<CoordinatorLayout>(R.id.navigable_coordinator_layout)
     protected val drawerLayout by bindView<DrawerLayout>(R.id.navigable_drawer_layout)
     protected val navigationDrawerContentView by unsafeLazy { drawerLayout.findById<FrameLayout>(R.id.navigation_drawer_content) }
+    private val luckyCartBannerSubscriptions = mutableListOf<Banner>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -121,5 +127,26 @@ abstract class NavigableActivity(private val layoutId: Int,
 
     enum class Type(val index: Int) {
         STORE(0), SHELVES(1), FAVOURITES(2), LOYALTY(3), ACCOUNT(4)
+    }
+
+    fun subscribeLuckyCartBanner(banner: Banner) {
+        banner.setOnAdClickListener(object : OnAdClickListener {
+            override fun onAdClicked(clickAction: AdClickAction) {
+                when (clickAction.type) {
+                    AdClickAction.TYPE_BOUTIQUES -> {
+                        goTo(ShopActivity.createIntent(this@NavigableActivity, clickAction.ref, clickAction.src))
+                    }
+                }
+            }
+        })
+        luckyCartBannerSubscriptions.add(banner)
+    }
+
+    override fun onDestroy() {
+        for (banner in luckyCartBannerSubscriptions) {
+            banner.setOnAdClickListener(null)
+        }
+        luckyCartBannerSubscriptions.clear()
+        super.onDestroy()
     }
 }

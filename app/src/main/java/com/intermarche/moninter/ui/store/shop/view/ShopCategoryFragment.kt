@@ -22,6 +22,7 @@ import com.intermarche.moninter.domain.store.shop.Shop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseFragment
+import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
@@ -61,7 +62,6 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
 
     @Inject lateinit var viewModel: ProductListViewModel
     private val disposables = CompositeDisposable()
-    private val luckyCartDisposable = CompositeDisposable()
 
     private val lastFilledFilterData = BehaviorSubject.create<State<Pair<List<UiFilterGroup>, Int>>>()
     private val filterData = BehaviorSubject.create<State<Pair<List<UiFilterGroup>, Int>>>()
@@ -114,41 +114,26 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
                                                         sortOrderEnabled = true,
                                                         headerEnabled = true,
                                                         isUserConnected = viewModel.userSession.isSignedIn(),
-                                                        tagContext = tagContext)
+                                                        tagContext = tagContext,
+                                                        adsFactory = viewModel.adsFactory)
 
-        if (isPromotion()) loadBanner()
+        if (isPromotion()) setupBanner()
+    }
+
+    private fun setupBanner() {
+        productListViewManager.enableBanner(viewModel.adsFactory, parentShop.shopId) { banner ->
+            activity?.let { context ->
+                if (context is NavigableActivity) {
+                    context.subscribeLuckyCartBanner(banner)
+                }
+            }
+        }
     }
 
     private fun isPromotion(): Boolean {
         return parentShop.shopId == PROMOTIONS_ID
     }
 
-    private fun loadBanner() {
-        viewModel.adsFactory.loadBanner(LUCKY_CART, parentShop.shopId, AdsEmplacements.PAGE_HOME, object : OnAdResultListener {
-            override fun onAdReady(banner: Banner) {
-                setupBanner(banner)
-            }
-
-            override fun onError(message: String) {
-                productListViewManager.setLuckyCartBanner(null)
-            }
-        })
-    }
-
-    private fun setupBanner(banner: Banner) {
-        productListViewManager.setLuckyCartBanner(banner)
-        productListViewManager.setLuckyCartClick(object : OnAdClickListener {
-            override fun onAdClicked(clickAction: AdClickAction) {
-                activity?.let { context ->
-                    when (clickAction.type) {
-                        AdClickAction.TYPE_BOUTIQUES -> {
-                            goTo(ShopActivity.createIntent(context, clickAction.ref, clickAction.src))
-                        }
-                    }
-                }
-            }
-        })
-    }
 
     override fun onResume() {
         super.onResume()
@@ -176,11 +161,6 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
         dialog?.dismiss()
         dialog = null
         super.onPause()
-    }
-
-    override fun onDestroy() {
-        viewModel.adsFactory.dismissResults()
-        super.onDestroy()
     }
 
     /* ***************** */

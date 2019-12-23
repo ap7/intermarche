@@ -6,6 +6,7 @@ import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.product.addPage
 import com.intermarche.moninter.core.product.applySelections
 import com.intermarche.moninter.core.product.toSelectedFilters
+import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART
 import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -94,6 +95,11 @@ class ProductListViewModel(private val productsByCategoryUseCase: GetProductsByC
 
     fun removeFilter(filter: Query.Filter) {
         queryParams.accept(queryParams.value.copy(filters = queryParams.value.filters.removeFilter(filter), page = 1))
+    }
+
+    override fun onCleared() {
+        adsFactory.dismissPartnerResults(LUCKY_CART)
+        super.onCleared()
     }
 }
 

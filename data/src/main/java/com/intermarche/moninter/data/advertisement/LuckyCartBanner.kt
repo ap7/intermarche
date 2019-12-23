@@ -12,19 +12,25 @@ import timber.log.Timber
 
 class LuckyCartBanner(val luckyCartRepository: LuckyCartRepository, val pdvId: String, val ad: LuckyCartAd) : Banner {
 
-    override fun getView(context: Context, onAdClickListener: OnAdClickListener?): View {
+    private var onAdClickListener: OnAdClickListener? = null
+
+    override fun setOnAdClickListener(onAdClickListener: OnAdClickListener?) {
+        this.onAdClickListener = onAdClickListener
+    }
+
+    override fun getView(context: Context): View {
         val banner = ImageView(context)
         banner.layoutParams = LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT)
         Glide.with(context).load(ad.image_url).into(banner)
         banner.scaleType = CENTER_INSIDE
         banner.setOnClickListener {
             trackClick()
-            notifyClick(onAdClickListener)
+            notifyClick()
         }
         return banner
     }
 
-    private fun notifyClick(onAdClickListener: OnAdClickListener?) {
+    private fun notifyClick() {
         onAdClickListener?.let { callback ->
             ad.action?.let { banner ->
                 banner.type?.let { type ->

@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.advertisement
 
+import android.os.Bundle
 import com.intermarche.moninter.domain.advertisement.AdsEmplacements
 import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
 import io.reactivex.android.schedulers.AndroidSchedulers
@@ -18,13 +19,21 @@ class LuckyCartAdapter(val luckyCartRepository: LuckyCartRepository)
     private var onAdResultListener: OnAdResultListener? = null
 
 
-    override fun loadBanner(pdvId: String, pageType: String, onAdResultListener: OnAdResultListener?) {
+    override fun loadBanner(params: Bundle, onAdResultListener: OnAdResultListener?) {
 
-        this.pdvId = pdvId
-        this.pageType = pageType
-        this.onAdResultListener = onAdResultListener
+        params.getString(AdsFactory.KEY_PDV_ID, null)?.let { pdv ->
+            params.getString(AdsFactory.KEY_PAGE, null)?.let { type ->
+                pdvId = pdv
+                pageType = type
 
-        loadCampaign()
+                this.onAdResultListener = onAdResultListener
+
+                loadCampaign()
+                return
+            }
+        }
+
+        onAdResultListener?.onError("insufficient params")
 
     }
 
@@ -73,12 +82,8 @@ class LuckyCartAdapter(val luckyCartRepository: LuckyCartRepository)
                         .observeOn(AndroidSchedulers.mainThread())
                         .subscribe({ ad ->
                                        onAdResultListener?.let { result ->
-                                           if (ad.isValid()) {
-                                               luckyCartRepository.saveAd(pageType, ad)
-                                               result.onAdReady(LuckyCartBanner(luckyCartRepository, pdvId, ad))
-                                           } else {
-                                               result.onError("Error getting a valid ad")
-                                           }
+                                           luckyCartRepository.saveAd(pageType, ad)
+                                           result.onAdReady(LuckyCartBanner(luckyCartRepository, pdvId, ad))
                                        }
 
 

@@ -145,7 +145,7 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
                 Lucky_cart -> {
                     checkVendorAndInit(it.idDidomi) {
 
-                        AdsFactory.getInstance().optInPartner(LUCKY_CART, true)
+                        appInitializer.adsFactory.optInPartner(LUCKY_CART, true)
                     }
 
                 }
@@ -222,6 +222,7 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
         @Inject
         lateinit var apptentiveService: ApptentiveService
         @Inject lateinit var refreshTokenService: RefreshTokenService
+        @Inject lateinit var adsFactory: AdsFactory
         var isInitialized = false
 
         init {

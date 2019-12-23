@@ -4,5 +4,6 @@ import android.content.Context
 import android.view.View
 
 interface Banner {
-    fun getView(context: Context, onAdClickListener: OnAdClickListener? = null): View
+    fun getView(context: Context): View
+    fun setOnAdClickListener(onAdClickListener: OnAdClickListener? = null)
 }

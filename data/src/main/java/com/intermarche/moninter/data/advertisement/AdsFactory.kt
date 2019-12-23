@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.advertisement
 
+import android.os.Bundle
 import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART
 import com.intermarche.moninter.domain.advertisement.AdsRepository
 import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
@@ -14,33 +15,18 @@ import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
  * - once a banner is loaded you will receive a callback either with a banner object or with an error message indicating what went wrong
  * - to display the ad view, simply call banner.getView, this will create a new instance of the banner view each time it's called
  */
-class AdsFactory private constructor() {
-
+class AdsFactory {
 
     companion object {
-        @Volatile private var instance: AdsFactory? = null
-
-        fun getInstance(): AdsFactory {
-            instance?.let {
-                return it
-            } ?: return synchronized(this) {
-                instance?.run {
-                    this
-                } ?: AdsFactory().also {
-                    instance = it
-                }
-            }
-        }
+        val KEY_PDV_ID = "key-pdv-id"
+        val KEY_PAGE = "key-page"
     }
 
     private val partnersMap = mutableMapOf<AdPartner, AdsRepository>()
 
     private val optInPartners = mutableSetOf<AdPartner>()
 
-    private var adapters = mutableListOf<AdsAdapter>()
-
-    private var lastStoreId : String? = null
-
+    private var adapters = mutableMapOf<AdPartner, ArrayList<AdsAdapter>>()
 
     /**
      * add a partner by creating it's repository instance
@@ -49,7 +35,7 @@ class AdsFactory private constructor() {
     fun addPartner(adPartner: AdPartner, adsRepository: AdsRepository) {
 
         when (adPartner) {
-            LUCKY_CART -> if (adsRepository is LuckyCartRepository && optInPartners.contains(adPartner)) {
+            LUCKY_CART -> if (adsRepository is LuckyCartRepository) {
 
                 partnersMap[adPartner] = adsRepository
 
@@ -72,8 +58,7 @@ class AdsFactory private constructor() {
     /**
      * load a banner for the selected partner and parameters
      */
-    fun loadBanner(adPartner: AdPartner, pdvId: String, pageType: String, onAdResultListener: OnAdResultListener) {
-        lastStoreId = pdvId
+    fun loadBanner(adPartner: AdPartner, params: Bundle, onAdResultListener: OnAdResultListener) {
         val repo = partnersMap[adPartner]
 
         repo?.let { adRepository ->
@@ -81,32 +66,45 @@ class AdsFactory private constructor() {
                 when (adPartner) {
                     LUCKY_CART -> {
                         val adapter = LuckyCartAdapter(adRepository as LuckyCartRepository)
-                        adapter.loadBanner(pdvId, pageType, onAdResultListener)
-                        adapters.add(adapter)
+                        adapter.loadBanner(params, onAdResultListener)
+                        adapters[adPartner]?.add(adapter)
+                                ?: adapters.put(adPartner, ArrayList<AdsAdapter>().apply { add(adapter) })
                     }
                 }
         }
 
     }
 
-    fun loadBannerWithLastStoreId(adPartner: AdPartner, pageType: String, onAdResultListener: OnAdResultListener) {
-        lastStoreId?.let {
-            loadBanner(adPartner, it, pageType, onAdResultListener)
-        } ?: onAdResultListener.onError("There is no saved store id")
+    fun dismissPartnerResults(adPartner: AdPartner) {
+        adapters[adPartner]?.let {
+            for (adapter in it) {
+                adapter.clear()
+            }
+            it.clear()
+        }
+        adapters.remove(adPartner)
     }
 
-    fun dismissResults() {
-        for (adapter in adapters) {
-            adapter.clear()
+    fun clearPartnerResults(adPartner: AdPartner) {
+        dismissPartnerResults(adPartner)
+        for ((partner, repo) in partnersMap) {
+            if (partner == adPartner)
+                repo.clear()
+        }
+    }
+
+    fun dismissAll() {
+        for ((partner, adapters) in adapters) {
+            for (adapter in adapters) {
+                adapter.clear()
+            }
+            adapters.clear()
         }
         adapters.clear()
     }
 
-    fun clear() {
-        dismissResults()
-        for ((partner, repo) in partnersMap) {
-            repo.clear()
-        }
+    fun clearAll() {
+
     }
 
 

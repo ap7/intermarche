@@ -751,11 +751,11 @@ class AppModule(private val application: Application) {
     @Provides
     @Singleton
     fun provideAdsFactory(luckyCartRepository: LuckyCartRepository): AdsFactory {
-        val adsFactory = AdsFactory.getInstance()
-        if (LocalFeatureFlipping.isLuckyCartEnabled()){
-            adsFactory.addPartner(LUCKY_CART, luckyCartRepository)
+        return AdsFactory().apply {
+            if (LocalFeatureFlipping.isLuckyCartEnabled()) {
+                addPartner(LUCKY_CART, luckyCartRepository)
+            }
         }
-        return adsFactory
     }
 
     @Provides

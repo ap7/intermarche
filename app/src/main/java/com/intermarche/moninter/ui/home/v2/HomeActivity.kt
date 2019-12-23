@@ -463,24 +463,14 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
             }
         }
 
-        storeStatus?.let {
-            viewModel.adsFactory.loadBanner(LUCKY_CART, it.store.id, AdsEmplacements.PAGE_HOME, clickListener)
-        }
-                ?: viewModel.adsFactory.loadBannerWithLastStoreId(LUCKY_CART, AdsEmplacements.PAGE_HOME, clickListener)
+        viewModel.loadLuckyCartBanner(storeStatus?.store?.id, clickListener)
     }
 
     private fun displayBanner(banner: Banner) {
         removeBanner()
 
-        luckyCartBanner.addView(banner.getView(this, object : OnAdClickListener {
-            override fun onAdClicked(clickAction: AdClickAction) {
-                when (clickAction.type) {
-                    AdClickAction.TYPE_BOUTIQUES -> {
-                        goTo(ShopActivity.createIntent(this@HomeActivity, clickAction.ref, clickAction.src))
-                    }
-                }
-            }
-        }))
+        subscribeLuckyCartBanner(banner)
+        luckyCartBanner.addView(banner.getView(this))
     }
 
     private fun removeBanner() {
@@ -578,7 +568,6 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                     tagManager.sendGalleriesECom(this@HomeActivity, homeShop = it, from = HOME)
                 }
             }
-            adsFactory.clear()
             loadBanner()
         }
         swipeRefresh.isRefreshing = false

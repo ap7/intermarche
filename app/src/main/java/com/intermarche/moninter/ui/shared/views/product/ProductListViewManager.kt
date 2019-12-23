@@ -13,17 +13,24 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.data.advertisement.AdClickAction
+import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART
+import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.data.advertisement.Banner
 import com.intermarche.moninter.data.advertisement.OnAdClickListener
+import com.intermarche.moninter.data.advertisement.OnAdResultListener
+import com.intermarche.moninter.domain.advertisement.AdsEmplacements
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ui.shared.views.product.filter.toColor
+import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.widget.FilterChip
 import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter
 import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter.RefreshCallbacks
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.convertDpToPixel
 import com.intermarche.moninter.utils.go
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.removeOnClickListener
 import com.intermarche.moninter.utils.show
@@ -39,7 +46,8 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
                              private val headerEnabled: Boolean = true,
                              private val tagContext: TagContext,
                              private val isProductReplace: Boolean = false,
-                             private val isUserConnected: Boolean) : ProductListAdapter.OnItemClickListener, RefreshCallbacks {
+                             private val isUserConnected: Boolean,
+                             val adsFactory: AdsFactory? = null) : ProductListAdapter.OnItemClickListener, RefreshCallbacks {
 
     companion object {
         private const val STATE_RECYCLER_VIEW = "ProductListViewManager-recycler.view"
@@ -75,14 +83,6 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
         pagingAdapter.maxItems = 0
     }
 
-    fun setLuckyCartBanner(banner: Banner?) {
-        productsAdapter.luckyCartBanner = banner
-    }
-
-    fun setLuckyCartClick(onAdClickListener: OnAdClickListener) {
-        productsAdapter.luckyCartClick = onAdClickListener
-    }
-
     fun setData(totalItemCount: Int,
                 filterCount: Int,
                 selectedFilters: List<Query.Filter>,
@@ -102,6 +102,23 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
             if (headerEnabled) headerViewManager.bind(totalItemCount, filterCount, selectedFilters)
             emptyView.go()
         }
+    }
+
+    fun enableBanner(adsFactory: AdsFactory, shopId: String, subscribe: (Banner) -> Unit) {
+        adsFactory.loadBanner(LUCKY_CART, Bundle().apply {
+            putString(AdsFactory.KEY_PDV_ID, shopId)
+            putString(AdsFactory.KEY_PAGE, AdsEmplacements.PAGE_PROMOTIONS)
+        }
+                              , object : OnAdResultListener {
+            override fun onAdReady(banner: Banner) {
+                productsAdapter.luckyCartBanner = banner
+                subscribe(banner)
+            }
+
+            override fun onError(message: String) {
+                productsAdapter.luckyCartBanner = null
+            }
+        })
     }
 
     fun onLoading() {

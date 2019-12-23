@@ -3,13 +3,11 @@
     <domain-config cleartextTrafficPermitted="true">
         <domain includeSubdomains="true">mousquetaires.com</domain>
         <domain includeSubdomains="true">intermarche.com</domain>
-        <domain includeSubdomains="true">google-analytics.com</domain>
     </domain-config>
     <debug-overrides>
         <trust-anchors>
             <certificates src="system"/>
             <certificates src="user"/>
-            <certificates src="@raw/ga"/>
         </trust-anchors>
     </debug-overrides>
 </network-security-config>

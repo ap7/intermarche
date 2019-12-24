@@ -2,6 +2,8 @@ package com.intermarche.moninter.app
 
 import android.app.Activity
 import android.app.Application.ActivityLifecycleCallbacks
+import android.os.Build.VERSION
+import android.os.Build.VERSION_CODES
 import android.os.Bundle
 import com.adjust.sdk.Adjust
 import com.adjust.sdk.AdjustConfig
@@ -90,7 +92,8 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
                             CrashlyticsCore.Builder()
                                     .build()
                     ).build())
-        Batch.setConfig(Config(BuildConfig.BATCH_API_KEY))
+        initBatch()
+
         Places.initialize(this, BuildConfig.GOOGLE_PLACES_KEY)
         placesClient = Places.createClient(this)
         AndroidThreeTen.init(this)
@@ -106,8 +109,6 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
         } catch (e: Exception) {
             Timber.e(e.toString())
         }
-
-
         appInitializer = AppInitializer()
         try {
             Didomi.getInstance().initialize(this,
@@ -126,6 +127,17 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
         registerActivityLifecycleCallbacks(this)
     }
 
+    private fun initBatch() {
+        Batch.setConfig(Config(BuildConfig.BATCH_API_KEY))
+        registerActivityLifecycleCallbacks(BatchActivityLifecycleHelper())
+        Batch.Push.setSmallIconResourceId(R.drawable.push_icon)
+        if (VERSION.SDK_INT >= VERSION_CODES.M) {
+            Batch.Push.setNotificationsColor(resources.getColor(R.color.intermarche_red, null))
+        } else {
+            Batch.Push.setNotificationsColor(resources.getColor(R.color.intermarche_red))
+
+        }
+    }
 
     override fun onTerminate() {
         appInitializer.tearDown()
@@ -180,7 +192,7 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
                 Vendors.Adjust -> {
                     checkVendorAndInit(it.idDidomi) {
                         appInitializer.initAdjust()
-                        DidomiFeatureFlipping.adjustEnabled=true
+                        DidomiFeatureFlipping.adjustEnabled = true
                     }
 
                 }
@@ -229,7 +241,6 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
             if (!isInitialized) {
                 productCategoryRefreshStrategy.refreshProductCategories()
                 registerActivityLifecycleCallbacks(AppLifecycleTracker(tagManager))
-                registerActivityLifecycleCallbacks(BatchActivityLifecycleHelper())
                 initDynatrace()
                 initApptentive()
                 tagTasks.init()

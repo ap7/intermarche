@@ -192,6 +192,8 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         homeCustomisationViewModel = getViewModel { homeCustomisationViewModelFactory.supply() }
         home_pending_order_title.text = getString(R.string.my_order_home_title)
 
+        tagManager.setBatchDoNotDisturbMode(false)
+
     }
 
     override fun onNewIntent(intent: Intent?) {

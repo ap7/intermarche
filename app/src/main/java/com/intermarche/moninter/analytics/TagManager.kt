@@ -1059,6 +1059,14 @@ class TagManager(private val tagLooper: TagLooper,
         tagEComEvent(context, appellant = "ecom_product_detail", extraBundle = arrayListOf(product.toBundle(quantity)), singleElement = true)
     }
 
+
+    fun tagLogout() {
+        withBatch { logout() }
+    }
+
+    fun setBatchDoNotDisturbMode(isActivated: Boolean) {
+        batchTagManager.setBatchDoNotDisturbMode(isActivated)
+    }
     fun sendDisplayCartECom(context: Context, items: List<Item>) {
         tagEComEvent(context, appellant = "ecom_cart_display", extraBundle = items.map {
             it.product.toBundle(quantity = it.product.getQuantity(it.quantityIncrementCount))

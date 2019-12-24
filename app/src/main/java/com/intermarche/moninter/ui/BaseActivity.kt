@@ -62,6 +62,7 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         super.onResume()
         if (LocalFeatureFlipping.isFeatureActivated(AT_DEBUGGER)) Debugger.create(this, ATInternet.getInstance().defaultTracker)
         sendScreenTag()
+        tagManager.setBatchDoNotDisturbMode(false)
     }
 
     open fun sendScreenTag() {
@@ -77,6 +78,8 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         dialog?.dismiss()
         super.onDestroy()
     }
+
+
 
     override fun setContentView(layoutResID: Int) {
         super.setContentView(layoutResID)
@@ -141,10 +144,10 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
                                 when (appVersionInfo.status) {
                                     AppVersionInfos.Status.BLOCKED -> displayBlockedDialog(appVersionInfo.message!!)
                                     AppVersionInfos.Status.OPTIONAL_UPDATE -> displayOptionalUpdateDialog(appVersionInfo.message!!,
-                                                                                                          appVersionInfo.lastAppUrl,
-                                                                                                          appAvailableAction)
+                                            appVersionInfo.lastAppUrl,
+                                            appAvailableAction)
                                     AppVersionInfos.Status.MANDATORY_UPDATE -> displayMandatoryUpdateDialog(appVersionInfo.message!!,
-                                                                                                            appVersionInfo.lastAppUrl)
+                                            appVersionInfo.lastAppUrl)
                                     else -> appAvailableAction.invoke()
                                 }
                             },

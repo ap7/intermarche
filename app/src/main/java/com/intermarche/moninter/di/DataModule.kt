@@ -93,6 +93,7 @@ import com.intermarche.moninter.data.search.UserQueryDao
 import com.intermarche.moninter.data.util.buildGson
 import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.EmailActivationRepository
@@ -565,7 +566,7 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideBatchTagManager(tagSender: BatchTagSender, tagContext: TagContext) = BatchTagManager(tagSender, tagContext)
+    fun provideBatchTagManager(tagSender: BatchTagSender) = BatchTagManager(tagSender)
 
 
     @Provides

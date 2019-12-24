@@ -4,6 +4,7 @@
     <string name="interaction_store_locator_detail_choose">interaction_store_locator_detail_choose</string>
     <string name="interaction_store_locator_list_choose">interaction_store_locator_list_choose</string>
     <string name="interaction_search_product_completion">interaction_search_product_completion</string>
+    <string name="interaction_search_product_classic">interaction_search_product_search</string>
     <string name="interaction_search_product_search">interaction_search_product_search</string>
     <string name="interaction_home_prospectus">interaction_home_prospectus</string>
     <string name="interaction_cart_delete_all_unavailable_products">interaction_cart_delete_all_unavailable_products</string>

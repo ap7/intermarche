@@ -32,6 +32,9 @@ import com.intermarche.moninter.ui.cart.v2.STATE_CART.EMPTY
 import com.intermarche.moninter.ui.cart.v2.STATE_CART.MKP_ONLY
 import com.intermarche.moninter.ui.cart.v2.STATE_CART.NOT_ECOMERCE
 import com.intermarche.moninter.ui.cart.v2.STATE_CART.PDV_ONLY
+import com.intermarche.moninter.ui.cart.v2.TwoShoppingCartViewModel.Companion.SCREEN_NAME_EMPTY_STATE
+import com.intermarche.moninter.ui.cart.v2.TwoShoppingCartViewModel.Companion.SCREEN_NAME_NO_E_COMMERCE
+import com.intermarche.moninter.ui.cart.v2.TwoShoppingCartViewModel.Companion.SCREEN_NAME_TWO_SHOPPING_CART
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
@@ -67,7 +70,7 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
     var shouldLogoutListener: ShouldLogoutListener? = null
     var emptyStateCartViewModel: ObservableField<EmptyStateCartViewModel> = ObservableField()
     var shouldSendScreenTag: BehaviorSubject<Boolean> = BehaviorSubject.create<Boolean>().apply { this.onNext(false) }
-    var notECommerceViewModel :ObservableField<NotECommerceViewModel> = ObservableField()
+    var notECommerceViewModel: ObservableField<NotECommerceViewModel> = ObservableField()
     fun observeShoppingCart(isFirstStart: Boolean = false) {
         if (isFirstStart) {
             firstStart.set(true)
@@ -112,6 +115,9 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                 .subscribe({ uiTwoShopping ->
                                val detailsPaniers = uiTwoShopping.detailsPaniers
                                val stateCart = getStateCart(uiTwoShopping)
+                               stateCart.screenName?.let {
+                                   listener?.updateScreenName(it)
+                               }
                                when (stateCart) {
                                    NOT_ECOMERCE -> {
                                        emptyStateCartViewModel.set(null)
@@ -220,7 +226,8 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
             countMkp = shoppingCart.countUniqueMkp
             countItm = uiTwoShopping.numberProductIntermarche
         } else {
-            countMkp = detailsPaniers?.markertPlaceCart?.nombreArticles ?: shoppingCart.countUniqueMkp
+            countMkp = detailsPaniers?.markertPlaceCart?.nombreArticles
+                    ?: shoppingCart.countUniqueMkp
             countItm = uiTwoShopping.numberProductIntermarche
         }
         return if (!uiTwoShopping.isEcommerce) NOT_ECOMERCE else {
@@ -246,10 +253,16 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
         super.onCleared()
         compositeDisposable.clear()
     }
+
+    companion object {
+        const val SCREEN_NAME_EMPTY_STATE = "TwoShoppingCartActivity_empty_state"
+        const val SCREEN_NAME_NO_E_COMMERCE = "TwoShoppingCartActivity_no_ecommerce"
+        const val SCREEN_NAME_TWO_SHOPPING_CART = "TwoShoppingCartActivity"
+    }
 }
 
-enum class STATE_CART {
-    DOUBLE, MKP_ONLY, PDV_ONLY, EMPTY, NOT_ECOMERCE
+enum class STATE_CART(val screenName: String? = null) {
+    DOUBLE(screenName = SCREEN_NAME_TWO_SHOPPING_CART), MKP_ONLY, PDV_ONLY, EMPTY(SCREEN_NAME_EMPTY_STATE), NOT_ECOMERCE(SCREEN_NAME_NO_E_COMMERCE)
 }
 
 interface TwoShoppingCartListener {
@@ -257,13 +270,15 @@ interface TwoShoppingCartListener {
     fun onMarketPlaceCartClick(finish: Boolean = false)
     fun onEmptyCartStateClick(isUserConnected: Boolean)
     fun onStoreSelectorClick()
+    fun updateScreenName(screenName: String)
 }
 
-class NotECommerceViewModel(val callback: () -> Unit){
-    fun onStoreSelectorClick(){
+class NotECommerceViewModel(val callback: () -> Unit) {
+    fun onStoreSelectorClick() {
         callback.invoke()
     }
 }
+
 class EmptyStateCartViewModel(private val isUserConnected: Boolean, val callback: () -> Unit) {
 
     fun getEmptyStateDescription(context: Context): String {

@@ -35,6 +35,7 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
     @Inject lateinit var appVersionManager: AppVersionManager
     @Inject lateinit var tagManager: TagManager
     @Inject lateinit var tagContext: TagContext
+    var screenName: String = javaClass.simpleName
 
     companion object {
         private const val SPLASH_DELAY: Long = 3
@@ -64,7 +65,7 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
     }
 
     open fun sendScreenTag() {
-        tagManager.tagScreenView(this, javaClass.simpleName)
+        tagManager.tagScreenView(this, screenName)
     }
 
     override fun onPause() {
@@ -191,7 +192,8 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         goTo(Intent(this, SignOutActivity::class.java), REQUEST_SIGN_OUT)
 
     }
-    fun reloadDataLayer(){
+
+    fun reloadDataLayer() {
         tagContext.getDataLayer()
     }
 }

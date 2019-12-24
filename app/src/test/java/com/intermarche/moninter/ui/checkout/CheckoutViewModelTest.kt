@@ -8,6 +8,7 @@ import com.intermarche.moninter.data.order.PlaceOrderService
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
+import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
@@ -53,6 +54,7 @@ import com.intermarche.moninter.utils.fullMock
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.never
+import com.intermarche.moninter.utils.now
 import com.intermarche.moninter.utils.once
 import com.intermarche.moninter.utils.then
 import io.reactivex.Completable
@@ -575,7 +577,17 @@ class CheckoutViewModelTest {
         viewModel.form.paymentMethod = paymentOption
         viewModel.form.pickedSlot = pickedSlot
         viewModel.form.pickedDeliveryMethod = deliveryMethod
-        given(viewModel.onlinePreferences.getAnimationAcceptedId()).willReturn(null)
+
+        given(shoppingCart.getItems(ITM))
+                .willReturn(listOf(Item(product = product.copy(benefits = listOf(amountLoyaltyCardBenefit)),
+                                        quantityIncrementCount = 1,
+                                        acceptsSubstitution = product.isSubstitutable,
+                                        isSynced = true),
+                                   Item(product = product,
+                                        quantityIncrementCount = 1,
+                                        acceptsSubstitution = product.isSubstitutable,
+                                        isSynced = true)))
+         given(viewModel.onlinePreferences.getAnimationAcceptedId()).willReturn(null)
 
         val orderExpected = OrderPlacement(storeId = store.id,
                                            useCoupons = false,
@@ -671,8 +683,18 @@ class CheckoutViewModelTest {
         given(paymentOption.value.type).willAnswer { PaymentOption.Type.ONLINE }
         given(deliveryMethod.deliveryType).willAnswer { AccessMode.DRIVE.value }
         given(pickedSlot.timeSlot.id).willAnswer { 1234 }
+        given(pickedSlot.timeSlot.start).willAnswer { now() }
         given(viewModel.onlinePreferences.getAnimationAcceptedId()).willReturn(null)
 
+        given(shoppingCart.getItems(ITM))
+                .willReturn(listOf(Item(product = product.copy(benefits = listOf(amountLoyaltyCardBenefit)),
+                                        quantityIncrementCount = 1,
+                                        acceptsSubstitution = product.isSubstitutable,
+                                        isSynced = true),
+                                   Item(product = product,
+                                        quantityIncrementCount = 1,
+                                        acceptsSubstitution = product.isSubstitutable,
+                                        isSynced = true)))
         viewModel.form.orderPhoneOptin = true
         viewModel.form.orderPhoneNumber = "0712985212"
         viewModel.form.paymentMethod = paymentOption

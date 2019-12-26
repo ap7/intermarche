@@ -13,7 +13,6 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.price
-import com.intermarche.moninter.domain.product.round
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
@@ -26,6 +25,7 @@ import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ListDeta
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_FAVOURITE
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
+import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
@@ -164,6 +164,10 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
 
     override fun onGoToUniverseClick(universe: ProductCategory) {
         goTo(ProductShelvesActivity.createIntent(this, universe))
+    }
+
+    override fun onGoToShelvesClick() {
+        goTo(ProductUniversesActivity.createIntent(this))
     }
 
     override fun onSignInClick() {

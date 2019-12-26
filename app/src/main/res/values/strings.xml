@@ -1,5 +1,4 @@
-<resources xmlns:tools="http://schemas.android.com/tools"
-           tools:locale="fr">
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="fr">
 
     <!-- General -->
     <string name="app_name">Intermarché</string>
@@ -285,7 +284,7 @@
     <string name="favourite_activity_not_connected_description">Faites vos courses plus rapidement en retrouvant ici toutes vos listes déjà créées et les produits que vous achetez le plus souvent.</string>
     <string name="favourite_activity_create_account">Déjà enregistré\u00a0?</string>
     <string name="favourite_shopping_lists_title">Mes listes de courses</string>
-    <string name="favourite_shopping_lists_description">Simplifiez l\'organisation de vos courses avec les listes de courses ! Modifiez, créez ou supprimez une liste en un clic et ajoutez de nouveaux produits à une liste depuis nos rayons .​</string>
+    <string name="favourite_shopping_lists_description">Simplifiez l\'organisation de vos courses avec les listes de courses ! Modifiez, créez ou supprimez une liste en un clic et ajoutez de nouveaux produits à une liste depuis nos rayons.​</string>
     <string name="favourite_shopping_lists_product_number_plural">%d produits</string>
     <string name="favourite_shopping_lists_product_number">%d produit</string>
     <string name="favourite_shopping_empty_lists_title">C\'est bien vide ici !</string>
@@ -293,10 +292,11 @@
     <string name="favourite_shopping_list_details_add_all">Tout ajouter au panier</string>
     <string name="favourite_shopping_list_details_total_products_number_plural">%d Produits</string>
     <string name="favourite_shopping_list_details_total_products_number">%d Produit</string>
-    <string name="favourite_shopping_empty_list_details">Vous n\'avez pas enregistré de produits dans cette liste. Un peu de patience, vous pourrez en ajouter très bientôt.</string>
+    <string name="favourite_shopping_empty_list_details">Ajoutez des produits à votre liste de courses depuis nos rayons.</string>
+    <string name="favourite_shopping_empty_list_details_button_text">Voir les rayons</string>
     <string name="add_all_items_popup_title">Tout ajouter au panier</string>
     <string name="add_all_items_popup_value"> Tous les produits de votre liste vont être ajoutés à votre panier pour un total de %s.\nCertains de ces produits sont indisponibles mais pas d\'inquiétude, vous pourrez effectuer le remplacement directement dans votre panier.</string>
-     <string name="add_all_items_popup_button_add">Tout ajouter</string>
+    <string name="add_all_items_popup_button_add">Tout ajouter</string>
     <string name="shopping_lists_popup_add_list">Créer une nouvelle liste</string>
     <string name="favourite_shopping_update_list_snackbar_message">Produit ajouté</string>
     <string name="favourite_shopping_update_list_snackbar_action">Voir ma liste de courses</string>
@@ -1483,7 +1483,7 @@
     <string name="bonjour_home_screen">Bonjour</string>
     <string name="bonsoir_home_screen">Bonsoir</string>
     <string name="label_search_product">Rechercher un produit...</string>
-    <string name="shop_animation_title">Les 50 ans d’Intermarché</string>
+    <string name="shop_animation_title">Animations commerciales</string>
     <string name="my_order_home_title">Ma commande</string>
     <string name="my_order_home_title_customisation">Ma commande en cours</string>
     <string name="promo_gallery_title">Toutes nos promotions</string>

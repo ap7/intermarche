@@ -8,7 +8,6 @@ import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.databinding.ObservableInt
-import androidx.databinding.ObservableList.OnListChangedCallback
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.OnLifecycleEvent
@@ -69,7 +68,6 @@ import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.combineWithShoppingCart
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
-import com.intermarche.moninter.ui.utils.databinding.observe
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.android.toOriginFormat
@@ -135,8 +133,9 @@ class FavouriteProductsViewModel(
     }
 
     interface ListDetailsListener {
-        fun onAddAllItems(products : ObservableArrayList<Product>)
+        fun onAddAllItems(products: ObservableArrayList<Product>)
         fun onGoToUniverseClick(universe: ProductCategory)
+        fun onGoToShelvesClick()
     }
 
     //================================================
@@ -528,7 +527,10 @@ class FavouriteProductsViewModel(
             listDetailsVisibility.set(false)
             emptyStateViewModel.set(EmptyStateViewModel(titleRes = R.string.favourite_shopping_empty_lists_title,
                                                         imageRes = R.drawable.ic_empty_list_details,
-                                                        infoRes = R.string.favourite_shopping_empty_list_details))
+                                                        infoRes = R.string.favourite_shopping_empty_list_details,
+                                                        actions = listOf(ActionViewModel(actionRes = R.string.favourite_shopping_empty_list_details_button_text,
+                                                                                         onClick = { listDetailsListener?.onGoToShelvesClick() },
+                                                                                         isPrimary = true))))
         } else {
             emptyStateViewModel.set(EmptyStateViewModel(titleRes = R.string.usual_products_empty_state_title,
                                                         imageRes = R.drawable.img_usual_products,

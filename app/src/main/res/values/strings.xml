@@ -1,5 +1,4 @@
-<resources xmlns:tools="http://schemas.android.com/tools"
-           tools:locale="fr">
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="fr">
 
     <!-- General -->
     <string name="app_name">Intermarché</string>
@@ -285,7 +284,7 @@
     <string name="favourite_activity_not_connected_description">Faites vos courses plus rapidement en retrouvant ici toutes vos listes déjà créées et les produits que vous achetez le plus souvent.</string>
     <string name="favourite_activity_create_account">Déjà enregistré\u00a0?</string>
     <string name="favourite_shopping_lists_title">Mes listes de courses</string>
-    <string name="favourite_shopping_lists_description">Simplifiez l\'organisation de vos courses avec les listes de courses ! Modifiez, créez ou supprimez une liste en un clic et ajoutez de nouveaux produits à une liste depuis nos rayons .​</string>
+    <string name="favourite_shopping_lists_description">Simplifiez l\'organisation de vos courses avec les listes de courses ! Modifiez, créez ou supprimez une liste en un clic et ajoutez de nouveaux produits à une liste depuis nos rayons.​</string>
     <string name="favourite_shopping_lists_product_number_plural">%d produits</string>
     <string name="favourite_shopping_lists_product_number">%d produit</string>
     <string name="favourite_shopping_empty_lists_title">C\'est bien vide ici !</string>
@@ -293,7 +292,8 @@
     <string name="favourite_shopping_list_details_add_all">Tout ajouter au panier</string>
     <string name="favourite_shopping_list_details_total_products_number_plural"><![CDATA[<font face="Open Sans"><b>%d/</b>%d </br>produits disponibles</font>]]></string>
     <string name="favourite_shopping_list_details_total_products_number"><![CDATA[<font face="Open Sans"><b>%d/</b>%d <br/>produit disponible</font>]]></string>
-    <string name="favourite_shopping_empty_list_details">Vous n\'avez pas enregistré de produits dans cette liste. Un peu de patience, vous pourrez en ajouter très bientôt.</string>
+    <string name="favourite_shopping_empty_list_details">Ajoutez des produits à votre liste de courses depuis nos rayons.</string>
+    <string name="favourite_shopping_empty_list_details_button_text">Voir les rayons</string>
     <string name="add_all_items_popup_title">Tout ajouter au panier</string>
     <string name="add_all_items_popup_value_plural">%d produits disponibles sur %d pour un total de %s€. </string>
     <string name="add_all_items_popup_value">%d produit disponible sur %d pour un total de %s€. </string>

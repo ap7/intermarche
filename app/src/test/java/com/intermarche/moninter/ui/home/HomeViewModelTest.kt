@@ -115,7 +115,8 @@ class HomeViewModelTest {
                                   userSession = userSession,
                                   syncAccountInteractor = syncInteractor,
                                   androidResources = AndroidResources(RuntimeEnvironment.application),
-                                  userLocalStoreRepository = userLocalStoreRepository)
+                                  userLocalStoreRepository = userLocalStoreRepository,
+                                  adsFactory = mock())
     }
 
     @Test

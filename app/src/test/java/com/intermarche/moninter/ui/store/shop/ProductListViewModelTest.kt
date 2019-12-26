@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.store.shop
 
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.core.product.Sort
+import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.category.ProductCategory
@@ -41,13 +42,15 @@ class ProductListViewModelTest {
     private val productsByCategoryUseCase: GetProductsByCategoryUseCase = mock()
     private lateinit var viewModel: ProductListViewModel
     private lateinit var resources: AndroidResources
+    private lateinit var adsFactory: AdsFactory
 
     @Before
     fun before() {
         ItmSchedulers.initForTests()
         resources = AndroidResources(RuntimeEnvironment.application)
         givenCart(emptyList())
-        viewModel = ProductListViewModel(productsByCategoryUseCase, shoppingCart, locale, resources, mock(), mock(),userSession = mock())
+        adsFactory = mock()
+        viewModel = ProductListViewModel(productsByCategoryUseCase, shoppingCart, locale, resources, mock(), mock(),userSession = mock(), adsFactory = adsFactory)
     }
 
     @Test

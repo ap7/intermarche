@@ -31,7 +31,6 @@ abstract class NavigableActivity(private val layoutId: Int,
     protected val contentView by bindView<CoordinatorLayout>(R.id.navigable_coordinator_layout)
     protected val drawerLayout by bindView<DrawerLayout>(R.id.navigable_drawer_layout)
     protected val navigationDrawerContentView by unsafeLazy { drawerLayout.findById<FrameLayout>(R.id.navigation_drawer_content) }
-    private val luckyCartBannerSubscriptions = mutableListOf<Banner>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -129,7 +128,7 @@ abstract class NavigableActivity(private val layoutId: Int,
         STORE(0), SHELVES(1), FAVOURITES(2), LOYALTY(3), ACCOUNT(4)
     }
 
-    fun subscribeLuckyCartBanner(banner: Banner) {
+    fun addLuckyCartClick(banner: Banner) {
         banner.setOnAdClickListener(object : OnAdClickListener {
             override fun onAdClicked(clickAction: AdClickAction) {
                 when (clickAction.type) {
@@ -139,14 +138,6 @@ abstract class NavigableActivity(private val layoutId: Int,
                 }
             }
         })
-        luckyCartBannerSubscriptions.add(banner)
     }
 
-    override fun onDestroy() {
-        for (banner in luckyCartBannerSubscriptions) {
-            banner.setOnAdClickListener(null)
-        }
-        luckyCartBannerSubscriptions.clear()
-        super.onDestroy()
-    }
 }

@@ -12,13 +12,8 @@ import com.intermarche.moninter.R.id
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.HOME
-import com.intermarche.moninter.data.advertisement.AdClickAction
-import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART
 import com.intermarche.moninter.data.advertisement.Banner
-import com.intermarche.moninter.data.advertisement.OnAdClickListener
-import com.intermarche.moninter.data.advertisement.OnAdResultListener
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
-import com.intermarche.moninter.domain.advertisement.AdsEmplacements
 import com.intermarche.moninter.domain.home.HomeCustomisation
 import com.intermarche.moninter.domain.home.KeyHomeItems.COMMANDES
 import com.intermarche.moninter.domain.home.KeyHomeItems.GALLERIES
@@ -140,6 +135,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     }
 
     private val disposables = CompositeDisposable()
+    private val luckyCartDisposable = CompositeDisposable()
     @Inject lateinit var viewModel: HomeViewModel
     @Inject lateinit var productUniversesViewModel: ProductUniversesViewModel
     @Inject lateinit var exceptionReporter: ExceptionReporter
@@ -453,27 +449,22 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
     private fun loadBanner(storeStatus: StorePresent? = null) {
 
-        val clickListener = object : OnAdResultListener {
-            override fun onAdReady(banner: Banner) {
-                displayBanner(banner)
-            }
+        luckyCartDisposable.clear()
 
-            override fun onError(message: String) {
-                removeBanner()
-            }
-        }
-
-        viewModel.loadLuckyCartBanner(storeStatus?.store?.id, clickListener)
+        luckyCartDisposable += viewModel.loadLuckyCartBanner(storeStatus?.store?.id).subscribe(::displayBanner, ::removeBanner)
     }
 
     private fun displayBanner(banner: Banner) {
         removeBanner()
 
-        subscribeLuckyCartBanner(banner)
+        addLuckyCartClick(banner)
         luckyCartBanner.addView(banner.getView(this))
     }
 
-    private fun removeBanner() {
+    private fun removeBanner(error: Throwable? = null) {
+        error?.let {
+            Timber.e(it)
+        }
         luckyCartBanner.removeAllViews()
         luckyCartBanner.visibility = View.VISIBLE
     }
@@ -503,6 +494,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     override fun onPause() {
         super.onPause()
         disposables.clear()
+        luckyCartDisposable.clear()
     }
 
     private fun rearrangeItemView(id: Int, newPosition: Int) {

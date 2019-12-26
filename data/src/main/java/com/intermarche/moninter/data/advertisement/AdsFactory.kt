@@ -4,6 +4,8 @@ import android.os.Bundle
 import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART
 import com.intermarche.moninter.domain.advertisement.AdsRepository
 import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
+import io.reactivex.Single
+import java.lang.Exception
 
 /**
  * A Factory that returns the specific adapter functions (if the adapter is available) for the selected partner
@@ -11,8 +13,8 @@ import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
  * If a user opt in or opt out, you should pass that information to the factory by calling the optInPartner
  *
  * Steps to take after validation:
- * - load a banner with the desired params and callback
- * - once a banner is loaded you will receive a callback either with a banner object or with an error message indicating what went wrong
+ * - load a banner with the desired params
+ * - once a banner is loaded you will receive a banner object
  * - to display the ad view, simply call banner.getView, this will create a new instance of the banner view each time it's called
  */
 class AdsFactory {
@@ -20,13 +22,12 @@ class AdsFactory {
     companion object {
         val KEY_PDV_ID = "key-pdv-id"
         val KEY_PAGE = "key-page"
+        val KEY_RELOAD = "key-reload"
     }
 
-    private val partnersMap = mutableMapOf<AdPartner, AdsRepository>()
+    private val partnersMap = mutableMapOf<AdPartner, AdsAdapter>()
 
     private val optInPartners = mutableSetOf<AdPartner>()
-
-    private var adapters = mutableMapOf<AdPartner, ArrayList<AdsAdapter>>()
 
     /**
      * add a partner by creating it's repository instance
@@ -37,7 +38,7 @@ class AdsFactory {
         when (adPartner) {
             LUCKY_CART -> if (adsRepository is LuckyCartRepository) {
 
-                partnersMap[adPartner] = adsRepository
+                partnersMap[adPartner] = LuckyCartAdapter(adsRepository)
 
             }
         }
@@ -58,52 +59,14 @@ class AdsFactory {
     /**
      * load a banner for the selected partner and parameters
      */
-    fun loadBanner(adPartner: AdPartner, params: Bundle, onAdResultListener: OnAdResultListener) {
-        val repo = partnersMap[adPartner]
+    fun loadBanner(adPartner: AdPartner, params: Bundle): Single<Banner> {
 
-        repo?.let { adRepository ->
-            if (optInPartners.contains(adPartner))
-                when (adPartner) {
-                    LUCKY_CART -> {
-                        val adapter = LuckyCartAdapter(adRepository as LuckyCartRepository)
-                        adapter.loadBanner(params, onAdResultListener)
-                        adapters[adPartner]?.add(adapter)
-                                ?: adapters.put(adPartner, ArrayList<AdsAdapter>().apply { add(adapter) })
-                    }
-                }
+        if (optInPartners.contains(adPartner)){
+            return partnersMap[adPartner]?.loadBanner(params)
+                    ?: Single.error(Exception("$adPartner is not enabled."))
+        } else {
+            return Single.error(Exception("$adPartner is not enabled."))
         }
-
-    }
-
-    fun dismissPartnerResults(adPartner: AdPartner) {
-        adapters[adPartner]?.let {
-            for (adapter in it) {
-                adapter.clear()
-            }
-            it.clear()
-        }
-        adapters.remove(adPartner)
-    }
-
-    fun clearPartnerResults(adPartner: AdPartner) {
-        dismissPartnerResults(adPartner)
-        for ((partner, repo) in partnersMap) {
-            if (partner == adPartner)
-                repo.clear()
-        }
-    }
-
-    fun dismissAll() {
-        for ((partner, adapters) in adapters) {
-            for (adapter in adapters) {
-                adapter.clear()
-            }
-            adapters.clear()
-        }
-        adapters.clear()
-    }
-
-    fun clearAll() {
 
     }
 

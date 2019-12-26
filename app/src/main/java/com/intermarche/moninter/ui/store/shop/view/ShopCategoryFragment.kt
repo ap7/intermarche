@@ -10,11 +10,8 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.product.toSelectedFilters
-import com.intermarche.moninter.data.advertisement.AdClickAction
-import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART
-import com.intermarche.moninter.data.advertisement.Banner
-import com.intermarche.moninter.data.advertisement.OnAdClickListener
-import com.intermarche.moninter.data.advertisement.OnAdResultListener
+import com.intermarche.moninter.data.advertisement.AdPartner
+import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.domain.advertisement.AdsEmplacements
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
@@ -36,7 +33,6 @@ import com.intermarche.moninter.ui.store.shop.ProductListViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
-import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
@@ -114,20 +110,23 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
                                                         sortOrderEnabled = true,
                                                         headerEnabled = true,
                                                         isUserConnected = viewModel.userSession.isSignedIn(),
-                                                        tagContext = tagContext,
-                                                        adsFactory = viewModel.adsFactory)
+                                                        tagContext = tagContext)
 
-        if (isPromotion()) setupBanner()
     }
 
     private fun setupBanner() {
-        productListViewManager.enableBanner(viewModel.adsFactory, parentShop.shopId) { banner ->
-            activity?.let { context ->
-                if (context is NavigableActivity) {
-                    context.subscribeLuckyCartBanner(banner)
-                }
-            }
-        }
+
+        disposables += viewModel.loadLuckyCartBanner(parentShop.shopId)
+                .subscribe({ banner ->
+                    productListViewManager.setLuckyCartBanner(banner)
+                    activity?.let { context ->
+                        if (context is NavigableActivity) {
+                            context.addLuckyCartClick(banner)
+                        }
+                    }
+                }, {
+                    Timber.e(it)
+                })
     }
 
     private fun isPromotion(): Boolean {
@@ -154,6 +153,8 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
                                CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.productList()")
                            })
         viewModel.setCategory(parentShop, parentCategory.id)
+
+        if (isPromotion()) setupBanner()
     }
 
     override fun onPause() {

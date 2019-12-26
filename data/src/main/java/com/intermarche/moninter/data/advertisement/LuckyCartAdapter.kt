@@ -2,103 +2,59 @@ package com.intermarche.moninter.data.advertisement
 
 import android.os.Bundle
 import com.intermarche.moninter.domain.advertisement.AdsEmplacements
+import com.intermarche.moninter.domain.advertisement.LuckyCartAd
 import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
-import io.reactivex.android.schedulers.AndroidSchedulers
-import io.reactivex.schedulers.Schedulers
-import timber.log.Timber
+import io.reactivex.Single
+import java.lang.Exception
 
 class LuckyCartAdapter(val luckyCartRepository: LuckyCartRepository)
     : AdsAdapter() {
 
-    private lateinit var pdvId: String
 
-    private lateinit var pageType: String
-
-    private var adsEmplacements: AdsEmplacements? = null
-
-    private var onAdResultListener: OnAdResultListener? = null
-
-
-    override fun loadBanner(params: Bundle, onAdResultListener: OnAdResultListener?) {
+    override fun loadBanner(params: Bundle): Single<Banner> {
 
         params.getString(AdsFactory.KEY_PDV_ID, null)?.let { pdv ->
             params.getString(AdsFactory.KEY_PAGE, null)?.let { type ->
-                pdvId = pdv
-                pageType = type
 
-                this.onAdResultListener = onAdResultListener
-
-                loadCampaign()
-                return
+                return fetchBanner(pdv, type, params.getBoolean(AdsFactory.KEY_RELOAD, false))
             }
         }
-
-        onAdResultListener?.onError("insufficient params")
+        return Single.error(Exception("insufficient params"))
 
     }
 
-    private fun loadCampaign() {
-        addSubscription(
-                luckyCartRepository.getEmplacements(pageType, true)
-                        .subscribeOn(Schedulers.io())
-                        .observeOn(AndroidSchedulers.mainThread())
-                        .subscribe({
-                                       adsEmplacements = it
-                                       loadBanner()
-                                   }, { error ->
-                                       onAdResultListener?.let {
-                                           it.onError("could not load campaign")
-                                           Timber.e(error)
-                                       }
-                                   })
+    private fun fetchBanner(pdvId: String, pageType: String, reload: Boolean): Single<Banner> {
 
-        )
-    }
-
-    private fun loadBanner() {
-
-        onAdResultListener?.let { onAdResult ->
-
+        if (!reload) {
             luckyCartRepository.getSavedAd(pageType)?.let {
-                onAdResult.onAdReady(LuckyCartBanner(luckyCartRepository, pdvId, it))
-                return
+                return Single.just(LuckyCartBanner(luckyCartRepository, pdvId, it))
             }
-
-            when (pageType) {
-                AdsEmplacements.PAGE_HOME -> fetchAd(adsEmplacements?.homepage, pageType)
-                AdsEmplacements.PAGE_PROMOTIONS -> fetchAd(adsEmplacements?.promotions, pageType)
-                else -> onAdResult.onError("$pageType was not found")
-            }
+        } else {
+            luckyCartRepository.clear()
         }
 
+        return luckyCartRepository.getEmplacements(pdvId, true)
+                .flatMap { adsEmplacement ->
+                    when (pageType) {
+                        AdsEmplacements.PAGE_HOME -> fetchLuckyCartData(adsEmplacement.homepage, pageType)
+                        AdsEmplacements.PAGE_PROMOTIONS -> fetchLuckyCartData(adsEmplacement.promotions, pageType)
+                        else -> Single.error(Exception("unknown type"))
+                    }
+                }
+                .flatMap {
+                    luckyCartRepository.saveAd(pageType, it)
+                    Single.just(LuckyCartBanner(luckyCartRepository, pdvId, it))
+                }
     }
 
-    private fun fetchAd(adEmplacement: List<String>?, type: String) {
-        adEmplacement?.run {
+    private fun fetchLuckyCartData(emplacement: List<String>?, pageType: String): Single<LuckyCartAd> {
+
+        return emplacement?.run {
             if (isNotEmpty()) {
-                luckyCartRepository
-                        .getAd(type, get(0))
-                        .subscribeOn(Schedulers.io())
-                        .observeOn(AndroidSchedulers.mainThread())
-                        .subscribe({ ad ->
-                                       onAdResultListener?.let { result ->
-                                           luckyCartRepository.saveAd(pageType, ad)
-                                           result.onAdReady(LuckyCartBanner(luckyCartRepository, pdvId, ad))
-                                       }
-
-
-                                   }, {
-                                       onAdResultListener?.onError("error retrieving banner: $it")
-                                   })
+                luckyCartRepository.getAd(pageType, get(0))
             } else {
-                onAdResultListener?.onError("$type is empty")
+                Single.error(Exception("No ads"))
             }
-        }
-                ?: onAdResultListener?.onError("$type is not available.")
-    }
-
-    override fun clear() {
-        onAdResultListener = null
-        super.clear()
+        } ?: Single.error(Exception("No ads"))
     }
 }

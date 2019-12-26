@@ -3,10 +3,9 @@ package com.intermarche.moninter.ui.home
 import android.content.Context
 import android.os.Bundle
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.advertisement.AdPartner
 import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART
 import com.intermarche.moninter.data.advertisement.AdsFactory
-import com.intermarche.moninter.data.advertisement.OnAdResultListener
+import com.intermarche.moninter.data.advertisement.Banner
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
@@ -226,24 +225,20 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
 
     var previousLuckyCartParams : Bundle? = null
 
-    fun loadLuckyCartBanner(pdvId: String? = null, onAdResultListener: OnAdResultListener) {
-        pdvId?.let {
-            previousLuckyCartParams = Bundle().apply {
-                putString(AdsFactory.KEY_PDV_ID, pdvId)
+    fun loadLuckyCartBanner(pdvId: String? = null): Single<Banner> {
+
+        return adsFactory.loadBanner(LUCKY_CART, Bundle().apply {
+            pdvId?.let {
+                putString(AdsFactory.KEY_PDV_ID, it)
                 putString(AdsFactory.KEY_PAGE, AdsEmplacements.PAGE_HOME)
-            }.also { params ->
-                adsFactory.loadBanner(LUCKY_CART, params, onAdResultListener)
+                putBoolean(AdsFactory.KEY_RELOAD, true)
+                previousLuckyCartParams = this
+            } ?: previousLuckyCartParams?.let {
+                putAll(it)
             }
-        } ?: loadPreviousLuckyCartBanner(onAdResultListener)
-
-
-    }
-
-    private fun loadPreviousLuckyCartBanner(onAdResultListener: OnAdResultListener) {
-        adsFactory.clearPartnerResults(LUCKY_CART)
-        previousLuckyCartParams?.let { params ->
-            adsFactory.loadBanner(LUCKY_CART, params, onAdResultListener)
-        }
+        })
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
     }
 
 }

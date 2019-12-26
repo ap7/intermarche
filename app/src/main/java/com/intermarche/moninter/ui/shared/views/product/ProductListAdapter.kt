@@ -77,8 +77,8 @@ class ProductListAdapter(private val context: Context,
     fun getItems() = models.toList()
 
     override fun getItemCount(): Int {
-        if (luckyCartBanner != null) {
-            return models.size + if (models.size > 1) 1 else 0 + models.size / 30
+        if (luckyCartBanner != null && models.size > 1) {
+            return models.size + 1 + (models.size - 2) / 30
         }
         return models.size
     }
@@ -98,7 +98,7 @@ class ProductListAdapter(private val context: Context,
     }
 
     override fun getItemViewType(position: Int): Int {
-        return if (luckyCartBanner != null && (position == 2 || (position > 0 && position % 32 == 0))) {
+        return if (luckyCartBanner != null && position % 30 == 2) {
             ViewType.LUCKY_CART.ordinal
         } else if (viewsExpanded.contains(getItem(position).product.idProduit))
             ViewType.EXPANDED.ordinal
@@ -108,7 +108,8 @@ class ProductListAdapter(private val context: Context,
 
     private fun getItem(position: Int): ProductCellLayout.Model {
         return if (position > 2 && luckyCartBanner != null) {
-            models[position - 1 - position / 32]
+            val positionLc = position - 1 - (position - 2) / 30
+            models[positionLc]
         } else {
             models[position]
         }

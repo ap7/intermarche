@@ -1,5 +1,4 @@
-<resources xmlns:tools="http://schemas.android.com/tools"
-           tools:locale="fr">
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="fr">
 
     <!-- General -->
     <string name="app_name">Intermarché</string>
@@ -1033,6 +1032,7 @@
     <string name="account_empty_address_desc">Enregistrez votre première adresse\u00a0! Elle sera définie comme adresse de livraison par défaut.</string>
     <string name="account_empty_address_button">Compléter mon compte</string>
     <string name="account_empty_address_msg_dialog">Vous ne pourrez pas finaliser votre commande si votre compte n\'est pas complet. Êtes-vous sur de vouloir quitter cette page ?</string>
+    <string name="account_empty_address_reminder_msg_dialog">Prenez quelques secondes pour compléter votre compte. Et vous pourrez finaliser votre commande !</string>
 
     <string name="account_help_title">Aide et contact</string>
     <string name="account_help_need_help">Besoin d\'aide ou de conseils\u00a0?</string>

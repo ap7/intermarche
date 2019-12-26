@@ -1,11 +1,11 @@
 package com.intermarche.moninter.ui.account.management.address
 
+import androidx.databinding.ObservableArrayList
+import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ViewModel
-import androidx.databinding.ObservableArrayList
-import androidx.databinding.ObservableBoolean
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.drawable
 import com.intermarche.moninter.R.string
@@ -125,7 +125,7 @@ class AccountAddressesViewModel(private val addressesRepository: UserAddressesRe
     }
 
     fun onCompleateProfil() {
-        listener?.onCompleateProfil()
+        listener?.oncompleteProfile()
     }
 
     private fun onNewShippingAddress() {
@@ -160,7 +160,7 @@ class AccountAddressesViewModel(private val addressesRepository: UserAddressesRe
         fun onEditBillingAddress(billingAddress: BillingAddress)
         fun onEditShippingAddress(userAddress: UserAddress)
         fun onNewShippingAddress()
-        fun onCompleateProfil()
+        fun oncompleteProfile()
     }
 }
 

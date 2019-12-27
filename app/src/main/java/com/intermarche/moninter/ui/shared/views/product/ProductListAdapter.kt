@@ -16,6 +16,7 @@ import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.CHAQUE_JO
 import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.PLUSIEURS_HEURES
 import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.PLUSIEURS_JOURS
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFlashSaleEnabled
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.inflate
 import com.intermarche.moninter.utils.milliSecondsToTime
@@ -195,6 +196,7 @@ class ProductListAdapter(private val context: Context,
 
     companion object {
         fun bindFlashSale(hide: () -> Unit, show: () -> Unit, update: (Map<TimeUnit, Long>,needDay:Boolean) -> Unit, onFinished: () -> Unit, exprationDate: ZonedDateTime?, flashSale: FlashSale): CountDownTimer? {
+            if (!isFlashSaleEnabled()) return  null
             val endFlashSale = flashSale.endCalendar
             val now = Calendar.getInstance()
             val flashSaleBenefitExpirationDate = exprationDate?.toCalendar()

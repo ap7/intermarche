@@ -14,6 +14,9 @@ import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.CHAQUE_JOUR
+import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.PLUSIEURS_HEURES
+import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.PLUSIEURS_JOURS
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ui.shared.views.product.filter.toColor
 import com.intermarche.moninter.ui.widget.FilterChip
@@ -25,6 +28,7 @@ import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.removeOnClickListener
 import com.intermarche.moninter.utils.show
+import com.intermarche.moninter.utils.toCalendar
 import com.intermarche.moninter.utils.unsafeLazy
 
 class ProductListViewManager(private val recyclerView: RecyclerView,
@@ -79,7 +83,15 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
                 items: List<ProductCellLayout.Model>,
                 lastPageIndex: Int) {
         progressBar.hide()
-        productsAdapter.updateData(items, DiffUtil.calculateDiff(ProductListAdapter.DiffUtilCallback(productsAdapter.getItems(), items)))
+       val filteredItems =   items.toMutableList()
+                .filterNot {
+                    it.product.benefits.firstOrNull()?.let { benefit ->
+                        benefit.flashSale?.let { flashSale ->
+                            !flashSale.isValid(benefit.expirationDate?.toCalendar())
+                        } ?: false
+                    } ?: false
+                }
+        productsAdapter.updateData(filteredItems, DiffUtil.calculateDiff(ProductListAdapter.DiffUtilCallback(productsAdapter.getItems(), items)))
         if (shouldResetRecyclerPosition.get()) {
             recyclerView.scrollToPosition(0)
             shouldResetRecyclerPosition.set(false)

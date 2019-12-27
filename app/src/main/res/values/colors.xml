@@ -90,4 +90,6 @@
     <color name="text_color_cell_market_place">#1A171B</color>
     <color name="background_similar_offer">#FFD8D8D8</color>
     <color name="gray_animation">#f0f0f0</color>
+    <!--flashsale-->
+    <color name="flash_sale_background">#ff8b2a</color>
 </resources>

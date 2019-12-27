@@ -2,8 +2,12 @@ package com.intermarche.moninter.domain.product.details
 
 import android.os.Parcelable
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.ProductMarketPlace
+import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.CHAQUE_JOUR
+import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.PLUSIEURS_HEURES
+import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.PLUSIEURS_JOURS
 import kotlinx.android.parcel.Parcelize
+import timber.log.Timber
+import java.util.Calendar
 
 @Parcelize
 data class ProductDetails(val productInfo: ProductInfo?,
@@ -15,7 +19,7 @@ data class ProductDetails(val productInfo: ProductInfo?,
                           val product: Product,
                           val ecoparticipationDeee: Double?,
                           val productBrandImage: String?,
-                          val productHeterogeneous:List<Product> = emptyList()) : Parcelable
+                          val productHeterogeneous: List<Product> = emptyList()) : Parcelable
 
 @Parcelize
 data class ProductNutriscore(val id: String?,
@@ -101,3 +105,34 @@ fun ProductInfo.isNull(): Boolean {
             legal == null &&
             allergens == null
 }
+
+@Parcelize
+data class FlashSale(
+        val startCalendar: Calendar?,
+        val endCalendar: Calendar?,
+        val type: TYPE_FLASH_SALE?
+) : Parcelable {
+
+    fun isValid(expirationDate: Calendar?): Boolean {
+        val now = Calendar.getInstance()
+        Timber.e(expirationDate.toString())
+        Timber.e(endCalendar.toString())
+        Timber.e(startCalendar.toString())
+        if (expirationDate == null || endCalendar == null || startCalendar == null) return false
+        if (now.after(expirationDate)) return false
+        return when (type) {
+            PLUSIEURS_JOURS -> true
+            CHAQUE_JOUR -> endCalendar.after(now) && startCalendar.before(now)
+            PLUSIEURS_HEURES -> endCalendar.after(now) && startCalendar.before(now)
+            null -> false
+        }
+    }
+}
+
+
+enum class TYPE_FLASH_SALE {
+    PLUSIEURS_JOURS,
+    CHAQUE_JOUR,
+    PLUSIEURS_HEURES
+}
+

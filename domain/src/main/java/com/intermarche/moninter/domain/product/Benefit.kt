@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.product
 
 import android.os.Parcelable
+import com.intermarche.moninter.domain.product.details.FlashSale
 import kotlinx.android.parcel.Parcelize
 import org.threeten.bp.ZonedDateTime
 import kotlin.math.min
@@ -12,6 +13,8 @@ interface Benefit : Parcelable {
 
     val maxAllowedProductCount: Int?
         get() = null
+    val flashSale: FlashSale?
+    val expirationDate: ZonedDateTime?
 }
 
 interface Discount : Benefit {
@@ -31,7 +34,8 @@ data class LoyaltyCardBenefit(val type: BenefitType,
                               val value: Double,
                               val amount: Double,
                               private val maxAllowedCount: Int?,
-                              val expirationDate: ZonedDateTime?) : Benefit {
+                              override val expirationDate: ZonedDateTime?,
+                              override val flashSale: FlashSale? = null) : Benefit {
     override val maxAllowedProductCount: Int?
         get() = maxAllowedCount
 }
@@ -39,7 +43,8 @@ data class LoyaltyCardBenefit(val type: BenefitType,
 // Vu en prospectus
 @Parcelize
 data class ProspectusBenefit(private val maxAllowedCount: Int?,
-                             val expirationDate: ZonedDateTime?) : Benefit {
+                             override val expirationDate: ZonedDateTime?,
+                             override val flashSale: FlashSale? = null) : Benefit {
 
     override val maxAllowedProductCount: Int?
         get() = maxAllowedCount
@@ -51,7 +56,8 @@ data class ImmediateReduction(val type: BenefitType,
                               val value: Double,
                               val amount: Double,
                               private val maxAllowedCount: Int?,
-                              val expirationDate: ZonedDateTime?) : Discount {
+                              override val expirationDate: ZonedDateTime?,
+                              override val flashSale: FlashSale? = null) : Discount {
     override val maxAllowedProductCount: Int?
         get() = maxAllowedCount
 
@@ -68,7 +74,8 @@ data class BundleDiscount(val type: Type,
                           val amount: Double,
                           val bundleSize: Int,
                           val maxAllowedCount: Int?,
-                          val expirationDate: ZonedDateTime?) : Discount {
+                          override val expirationDate: ZonedDateTime?,
+                          override val flashSale: FlashSale? = null) : Discount {
 
     override val maxAllowedProductCount: Int?
         get() = if (maxAllowedCount == null) null else maxAllowedCount * bundleSize

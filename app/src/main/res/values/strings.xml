@@ -1532,6 +1532,9 @@
     <string name="add_product_to_shopping_list_text">Ajouter ce produit à une liste</string>
     <string name="add_product_to_shopping_list_button">Ajouter</string>
 
+    <!--Flash sal -->
+    <string name="flash_chrono_withoutDay">VENTE FLASH %02dH %02dM %02dS</string>
+    <string name="flash_chrono_withDay">VENTE FLASH %02dJ %02dH %02dM %02dS</string>
     <!--Feature flipping titles-->
     <string name="feature_fid_order_date">Fid en date de commande</string>
     <string name="usual_product_update">modifier produits habituels</string>

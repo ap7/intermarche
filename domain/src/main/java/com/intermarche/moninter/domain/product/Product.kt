@@ -2,6 +2,7 @@ package com.intermarche.moninter.domain.product
 
 import android.os.Parcelable
 import com.google.gson.annotations.SerializedName
+import com.intermarche.moninter.domain.product.details.FlashSale
 import kotlinx.android.parcel.IgnoredOnParcel
 import kotlinx.android.parcel.Parcelize
 

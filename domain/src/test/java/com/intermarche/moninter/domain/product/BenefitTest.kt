@@ -1,9 +1,11 @@
 package com.intermarche.moninter.domain.product
 
 import com.google.common.truth.Truth
+import com.intermarche.moninter.domain.product.details.FlashSale
 import kotlinx.android.parcel.Parcelize
 import org.junit.Before
 import org.junit.Test
+import org.threeten.bp.ZonedDateTime
 
 class BenefitTest {
 
@@ -260,4 +262,4 @@ class BenefitTest {
 }
 
 @Parcelize
-class TestBenefit : Benefit
+class TestBenefit(override val flashSale: FlashSale?=null, override val expirationDate: ZonedDateTime?=null) : Benefit

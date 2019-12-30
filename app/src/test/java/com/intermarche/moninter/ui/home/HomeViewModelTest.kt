@@ -4,6 +4,7 @@ import android.content.Context
 import com.google.common.truth.Truth
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
+import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account.LoyaltyCard
@@ -92,6 +93,7 @@ class HomeViewModelTest {
     @Mock private lateinit var userLocalStoreRepository: UserLocalStoreRepository
     @Mock private lateinit var context: Context
     @Mock private lateinit var currentTime: Calendar
+    @Mock private lateinit var adsFactory: AdsFactory
 
     @Before
     fun before() {
@@ -101,6 +103,7 @@ class HomeViewModelTest {
         storeData = storeData()
         orderData = orderData()
         shoppingCart = mock()
+        adsFactory = mock()
         given(getVouchersInteractor.getUserVouchers(any())).willReturn(Single.just(DownloadableVouchers(emptyList(), emptyList(), emptyList(), emptyList())))
         viewModel = HomeViewModel(shoppingCart = shoppingCart,
                                   userProfile = userProfile,
@@ -116,7 +119,7 @@ class HomeViewModelTest {
                                   syncAccountInteractor = syncInteractor,
                                   androidResources = AndroidResources(RuntimeEnvironment.application),
                                   userLocalStoreRepository = userLocalStoreRepository,
-                                  adsFactory = mock())
+                                  adsFactory = adsFactory)
     }
 
     @Test

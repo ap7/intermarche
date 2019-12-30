@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.product.details
 
+import android.os.CountDownTimer
 import android.os.Handler
 import android.os.Looper
 import android.text.Spannable
@@ -52,7 +53,6 @@ import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isPro
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.favourite.FavouriteProductsItemViewModel
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
-import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.FavouriteProductsListener
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerViewModel
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
@@ -61,7 +61,8 @@ import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model
 import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.ui.shared.views.benefit.toUiBenefit
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
- import com.intermarche.moninter.ui.shared.views.product.STORE_MKP_CODE_PDV_DELIVERY_MODE
+import com.intermarche.moninter.ui.shared.views.product.ProductListAdapter.Companion.bindFlashSale
+import com.intermarche.moninter.ui.shared.views.product.STORE_MKP_CODE_PDV_DELIVERY_MODE
 import com.intermarche.moninter.ui.shared.views.product.chooseImportantPictoAsViewModel
 import com.intermarche.moninter.ui.shared.views.product.getLabel
 import com.intermarche.moninter.ui.shared.views.product.productHeterogeneousToCellModel
@@ -75,6 +76,10 @@ import com.intermarche.moninter.utils.isNullOrEmpty
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
 import java.util.Locale
+import java.util.concurrent.TimeUnit.DAYS
+import java.util.concurrent.TimeUnit.HOURS
+import java.util.concurrent.TimeUnit.MINUTES
+import java.util.concurrent.TimeUnit.SECONDS
 
 class ProductDetailsViewModelFactory(private val storesManager: UserStoresManager,
                                      private val shoppingCart: ShoppingCart,
@@ -142,7 +147,8 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val qualityPictogramItemViewModel = ObservableArrayList<QualityPictogramItemViewModel>()
     val visibilityPictos = ObservableField<Boolean>(false)
     val price = ObservableField<Spannable>()
-    private var currentPrixBarreMarketPlace: Double? = null
+    val isFlashSale = ObservableBoolean(false)
+    val flashSaleChronoText = ObservableField<String>()
 
 
     fun getOriginPriceSpannable(): Spannable? {
@@ -303,7 +309,12 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
             }
         }
     }
+    /* ****************************************
+ * private dynamic vals
+ * ****************************************/
 
+    private var currentPrixBarreMarketPlace: Double? = null
+    private var countDownTimerFlashSale: CountDownTimer? = null
 
 /* ****************************************
  * Exposed dynamic vals
@@ -395,6 +406,27 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         benefitUi.set(getBenefit())
         benefitCondition.set(getBenefitConditions())
         updateMarketPlaceDelivery(product.marketPlace?.delivery)
+        benefit?.flashSale?.let {
+            countDownTimerFlashSale = bindFlashSale(hide =
+                                                    {
+                                                        isFlashSale.set(false)
+                                                    },
+                                                    show = {
+                                                        isFlashSale.set(true)
+                                                    },
+                                                    update = { remainingTime, needDay ->
+                                                        if (needDay) {
+                                                            flashSaleChronoText.set(resources.getString(R.string.flash_chrono_withDay, remainingTime[DAYS] as Long, remainingTime[HOURS] as Long, remainingTime[MINUTES] as Long, remainingTime[SECONDS] as Long))
+                                                        } else {
+                                                            flashSaleChronoText.set(resources.getString(R.string.flash_chrono_withoutDay, remainingTime[HOURS] as Long, remainingTime[MINUTES] as Long, remainingTime[SECONDS] as Long))
+                                                        }
+                                                    },
+                                                    exprationDate = benefit?.expirationDate,
+                                                    flashSale = it,
+                                                    onFinished = {
+                                                        isFlashSale.set(false)
+                                                    })
+        }
         compositeDisposable += shoppingCart.observeItems(if (isMarketPlace) MKP else ITM)
                 .subscribe({ cart ->
                                val myProductInCart = cart.firstOrNull {
@@ -418,25 +450,26 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                         isLoading.set(true)
                     }
                 }.subscribe({
-                    handler.post {
-                        setDetails(it)
-                        isLoading.set(false)
-                    }
-                }, { error ->
-                    handler.post {
-                        Timber.w(error)
-                        isLoading.set(false)
-                    }
-                })
+                                handler.post {
+                                    setDetails(it)
+                                    isLoading.set(false)
+                                }
+                            }, { error ->
+                                handler.post {
+                                    Timber.w(error)
+                                    isLoading.set(false)
+                                }
+                            })
 
         if (productDetails != null) {
             setDetails(productDetails)
         }
     }
 
+
     private fun setDetails(productDetails: ProductDetails) {
-        product.privateData=productDetails.product.privateData
-         productDetails.productHeterogeneous.map {
+        product.privateData = productDetails.product.privateData
+        productDetails.productHeterogeneous.map {
             FavouriteProductsItemViewModel(cellModel = productHeterogeneousToCellModel(it, locale = Locale.getDefault(), resources = resources),
                                            resources = resources,
                                            isEditable = false,
@@ -519,7 +552,10 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     }
 
     @OnLifecycleEvent(ON_DESTROY)
-    fun onStop() = compositeDisposable.clear()
+    fun onStop() {
+        countDownTimerFlashSale?.cancel()
+        compositeDisposable.clear()
+    }
 
 
 }

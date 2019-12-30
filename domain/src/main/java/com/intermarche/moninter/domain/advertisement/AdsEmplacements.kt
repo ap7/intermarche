@@ -20,7 +20,7 @@ data class LuckyCartAd(
         val image_url: String?,
         val space: String?
 ) {
-    fun isActionAvailable(): Boolean = action?.type != null && action.type.isNotEmpty() && action.ref != null && action.ref.isNotEmpty()
+    fun isValid(): Boolean = !image_url.isNullOrEmpty() && !action?.type.isNullOrEmpty() && !action?.ref.isNullOrEmpty()
 }
 
 data class Action(

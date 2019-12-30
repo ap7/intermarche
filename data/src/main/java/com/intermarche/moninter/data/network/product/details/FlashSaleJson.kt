@@ -44,7 +44,6 @@ private fun timeToCalender(time: String): Calendar? {
     return calendar
 }
 
-val flashSaleDateFormatter: DateTimeFormatter = DateTimeFormatter.ofPattern("hh:mm:ss")
 
 fun FlashSaleJson.toDomain(): FlashSale? {
     return if (heureDebut != null && heureFin != null) {

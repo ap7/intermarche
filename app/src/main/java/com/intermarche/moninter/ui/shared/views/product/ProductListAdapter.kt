@@ -59,6 +59,7 @@ class ProductListAdapter(private val context: Context,
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         if (holder is ProductCellViewHolder) {
+            val model = getItem(position)
             holder.view.apply {
                 bind(getItem(position), holder.isExpanded, isProductReplace, isUserConnected = isUserConnected)
                 if (holder.countDownTimer != null) {

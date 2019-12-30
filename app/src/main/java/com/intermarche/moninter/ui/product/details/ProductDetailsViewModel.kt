@@ -422,10 +422,10 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                                                         }
                                                     },
                                                     exprationDate = benefit?.expirationDate,
-                                                    flashSale = it
-                                                    , onFinished = {
-
-            })
+                                                    flashSale = it,
+                                                    onFinished = {
+                                                        isFlashSale.set(false)
+                                                    })
         }
         compositeDisposable += shoppingCart.observeItems(if (isMarketPlace) MKP else ITM)
                 .subscribe({ cart ->

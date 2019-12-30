@@ -68,11 +68,11 @@ class ProductListAdapter(private val context: Context,
                                                               flashSaleContainer.show(true)
                                                           },
                                                           exprationDate = benefit.expirationDate,
-                                                          update = { remainingTime,needDay ->
-                                                              if (needDay){
-                                                                  flashSaleContainer.flash_sell_chronometer.text = resources?.getString(R.string.flash_chrono_withDay,remainingTime[DAYS],remainingTime[HOURS], remainingTime[MINUTES], remainingTime[SECONDS])
+                                                          update = { remainingTime, needDay ->
+                                                              if (needDay) {
+                                                                  flashSaleContainer.flash_sell_chronometer.text = resources?.getString(R.string.flash_chrono_withDay, remainingTime[DAYS], remainingTime[HOURS], remainingTime[MINUTES], remainingTime[SECONDS])
                                                                           ?: ""
-                                                              }else{
+                                                              } else {
                                                                   flashSaleContainer.flash_sell_chronometer.text = resources?.getString(R.string.flash_chrono_withoutDay, remainingTime[HOURS], remainingTime[MINUTES], remainingTime[SECONDS])
                                                                           ?: ""
                                                               }
@@ -195,8 +195,11 @@ class ProductListAdapter(private val context: Context,
     }
 
     companion object {
-        fun bindFlashSale(hide: () -> Unit, show: () -> Unit, update: (Map<TimeUnit, Long>,needDay:Boolean) -> Unit, onFinished: () -> Unit, exprationDate: ZonedDateTime?, flashSale: FlashSale): CountDownTimer? {
-            if (!isFlashSaleEnabled()) return  null
+        fun bindFlashSale(hide: () -> Unit, show: () -> Unit, update: (Map<TimeUnit, Long>, needDay: Boolean) -> Unit, onFinished: () -> Unit, exprationDate: ZonedDateTime?, flashSale: FlashSale): CountDownTimer? {
+            if (!isFlashSaleEnabled()) {
+                hide.invoke()
+                return null
+            }
             val endFlashSale = flashSale.endCalendar
             val now = Calendar.getInstance()
             val flashSaleBenefitExpirationDate = exprationDate?.toCalendar()
@@ -214,7 +217,7 @@ class ProductListAdapter(private val context: Context,
 
                         override fun onTick(millisUntilFinished: Long) {
                             val remainingTime = millisUntilFinished.milliSecondsToTime(flashSale.type == PLUSIEURS_JOURS)
-                            update.invoke(remainingTime,flashSale.type == PLUSIEURS_JOURS)
+                            update.invoke(remainingTime, flashSale.type == PLUSIEURS_JOURS)
                         }
                     }.start()
 

@@ -1,3 +1,7 @@
 package com.intermarche.moninter.domain.advertisement
 
-interface AdsRepository
+interface AdsRepository {
+
+    fun clear()
+
+}

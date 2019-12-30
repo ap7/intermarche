@@ -23,7 +23,7 @@
         app:layout_constraintTop_toTopOf="parent">
 
         <TextView
-            android:id="@+id/flash_sell_chronometer"
+            android:id="@+id/flash_sale_chronometer"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:fontFamily="@font/intermarche_bold"

@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.shared.views.product
 
 import android.content.Context
 import android.view.View
-import android.content.res.Resources
 import android.os.CountDownTimer
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
@@ -10,16 +9,10 @@ import androidx.recyclerview.widget.DiffUtil.DiffResult
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.ViewHolder
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.advertisement.AdClickAction
 import com.intermarche.moninter.data.advertisement.Banner
-import com.intermarche.moninter.data.advertisement.OnAdClickListener
-import com.intermarche.moninter.domain.product.Benefit
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.FlashSale
-import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.CHAQUE_JOUR
-import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.PLUSIEURS_HEURES
 import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.PLUSIEURS_JOURS
-import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFlashSaleEnabled
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.inflate
@@ -29,7 +22,6 @@ import com.intermarche.moninter.utils.toCalendar
 import com.intermarche.moninter.utils.toJavaArrayList
 import kotlinx.android.synthetic.main.binded_product_list_item.view.*
 import org.threeten.bp.ZonedDateTime
-import java.text.NumberFormat
 import java.util.Calendar
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.TimeUnit.DAYS
@@ -82,10 +74,10 @@ class ProductListAdapter(private val context: Context,
                                                               exprationDate = benefit.expirationDate,
                                                               update = { remainingTime, needDay ->
                                                                   if (needDay) {
-                                                                      flashSaleContainer.flash_sell_chronometer.text = resources?.getString(R.string.flash_chrono_withDay, remainingTime[DAYS], remainingTime[HOURS], remainingTime[MINUTES], remainingTime[SECONDS])
+                                                                      flashSaleContainer.flash_sale_chronometer.text = resources?.getString(R.string.flash_chrono_withDay, remainingTime[DAYS], remainingTime[HOURS], remainingTime[MINUTES], remainingTime[SECONDS])
                                                                               ?: ""
                                                                   } else {
-                                                                      flashSaleContainer.flash_sell_chronometer.text = resources?.getString(R.string.flash_chrono_withoutDay, remainingTime[HOURS], remainingTime[MINUTES], remainingTime[SECONDS])
+                                                                      flashSaleContainer.flash_sale_chronometer.text = resources?.getString(R.string.flash_chrono_withoutDay, remainingTime[HOURS], remainingTime[MINUTES], remainingTime[SECONDS])
                                                                               ?: ""
                                                                   }
 

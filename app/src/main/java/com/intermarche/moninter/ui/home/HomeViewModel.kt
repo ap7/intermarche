@@ -3,11 +3,13 @@ package com.intermarche.moninter.ui.home
 import android.content.Context
 import android.os.Bundle
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.advertisement.AdPartner
+import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART
 import com.intermarche.moninter.data.advertisement.AdsFactory
+import com.intermarche.moninter.data.advertisement.Banner
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
+import com.intermarche.moninter.domain.advertisement.AdsEmplacements
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
@@ -70,7 +72,7 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
                     private val syncAccountInteractor: SyncAccountInteractor,
                     private val androidResources: AndroidResources,
                     private val userLocalStoreRepository: UserLocalStoreRepository,
-                    private val adsFactory: AdsFactory) {
+                    val adsFactory: AdsFactory) {
 
     private val prospectusesRetry = PublishSubject.create<Unit>()
     private val nextSlotsRetry = PublishSubject.create<Unit>()
@@ -99,13 +101,6 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
 
     fun observeStore(): Observable<StoreStatus> = storesManager.observeStoreStatus()
 
-    fun observeBanner(adPartner: AdPartner) = adsFactory.getBannerObservable(adPartner)
-
-    fun observeBannerClick(adPartner: AdPartner) = adsFactory.getClickObservable(adPartner)
-
-    fun loadBanner(adPartner: AdPartner, params: Bundle?) = adsFactory.loadBanner(adPartner, params)
-
-
     fun observeProspectuses(): Observable<State<List<UiHomeProspectus>>> = storesManager.observeStoreStatus()
             .replayWhen(prospectusesRetry)
             .switchMap { (storeStatus, force) ->
@@ -129,14 +124,16 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
                                                    withProductDetails = true,
                                                    withStoreDetails = true,
                                                    resultCount = 999,
-                                                   storeId = userLocalStoreRepository.getLocalStore()?.id ?: "")
+                                                   storeId = userLocalStoreRepository.getLocalStore()?.id
+                                                           ?: "")
                         .subscribeOn(ItmSchedulers.io())
                         .flatMap { orderList ->
                             orderList.nearestPickupTimeOrder()?.let { order ->
                                 Single.create<Optional<UiPendingOrder>> {
                                     it.onSuccess(Optional(order.toUiPendingOrder(androidResources, userProfile.getAccount()?.firstName)))
                                 }
-                            } ?: Single.create<Optional<UiPendingOrder>> { it.onSuccess(Optional()) }
+                            }
+                                    ?: Single.create<Optional<UiPendingOrder>> { it.onSuccess(Optional()) }
                         }
             } else {
                 Single.create<Optional<UiPendingOrder>> { it.onSuccess(Optional()) }
@@ -224,6 +221,24 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
     fun retryLoyalty(): Unit = loyaltyRetry.onNext(true)
     fun retryPendingOrders(): Unit = pendingOrdersRetry.onNext(Unit)
     fun retryShopAnimationsLoad(): Unit = shopAnimationRetry.onNext(Unit)
-    fun retryGalleries(onSuccessListener: ((HomeGalleries) -> Unit)?): Unit = homeGalleries.loadGalleries(onSuccessListener=onSuccessListener)
+    fun retryGalleries(onSuccessListener: ((HomeGalleries) -> Unit)?): Unit = homeGalleries.loadGalleries(onSuccessListener = onSuccessListener)
+
+    var previousLuckyCartParams : Bundle? = null
+
+    fun loadLuckyCartBanner(pdvId: String? = null): Single<Banner> {
+
+        return adsFactory.loadBanner(LUCKY_CART, Bundle().apply {
+            pdvId?.let {
+                putString(AdsFactory.KEY_PDV_ID, it)
+                putString(AdsFactory.KEY_PAGE, AdsEmplacements.PAGE_HOME)
+                putBoolean(AdsFactory.KEY_RELOAD, true)
+                previousLuckyCartParams = this
+            } ?: previousLuckyCartParams?.let {
+                putAll(it)
+            }
+        })
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+    }
 
 }

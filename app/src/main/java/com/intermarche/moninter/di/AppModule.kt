@@ -589,8 +589,9 @@ class AppModule(private val application: Application) {
                                         resources: AndroidResources,
                                         exceptionReporter: ExceptionReporter,
                                         userSession: UserSession,
-                                        tagContext: TagContext): com.intermarche.moninter.ui.store.shop.ProductListViewModel {
-        return com.intermarche.moninter.ui.store.shop.ProductListViewModel(productsByCategoryUseCase, shoppingCart, locale, resources, exceptionReporter, userSession = userSession, tagContext = tagContext)
+                                        tagContext: TagContext,
+                                        adsFactory: AdsFactory): com.intermarche.moninter.ui.store.shop.ProductListViewModel {
+        return com.intermarche.moninter.ui.store.shop.ProductListViewModel(productsByCategoryUseCase, shoppingCart, locale, resources, exceptionReporter, userSession = userSession, tagContext = tagContext, adsFactory = adsFactory)
     }
 
     @Provides
@@ -750,11 +751,11 @@ class AppModule(private val application: Application) {
     @Provides
     @Singleton
     fun provideAdsFactory(luckyCartRepository: LuckyCartRepository): AdsFactory {
-        val adsFactory = AdsFactory.getInstance(application)
-        if (LocalFeatureFlipping.isLuckyCartEnabled()){
-            adsFactory.addPartner(LUCKY_CART, luckyCartRepository)
+        return AdsFactory().apply {
+            if (LocalFeatureFlipping.isLuckyCartEnabled()) {
+                addPartner(LUCKY_CART, luckyCartRepository)
+            }
         }
-        return adsFactory
     }
 
     @Provides

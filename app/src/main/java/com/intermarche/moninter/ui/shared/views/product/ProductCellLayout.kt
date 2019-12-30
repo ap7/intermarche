@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.shared.views.product
 import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
+import android.os.CountDownTimer
 import android.util.AttributeSet
 import android.view.View
 import android.widget.Button
@@ -14,6 +15,9 @@ import androidx.constraintlayout.widget.ConstraintLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.toVolumeLabel
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.CHAQUE_JOUR
+import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.PLUSIEURS_HEURES
+import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.PLUSIEURS_JOURS
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MARKET_PLACE
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
@@ -30,7 +34,11 @@ import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.show
+import java.util.Calendar
 import kotlin.properties.Delegates
+import kotlinx.android.synthetic.main.binded_product_list_item.view.*
+import timber.log.Timber
+import java.util.concurrent.TimeUnit
 
 
 class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : ConstraintLayout(context, attrs) {
@@ -59,9 +67,9 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     val marketPlaceSellerView by bindView<TextView>(R.id.market_place_seller)
     val marketPlaceDeliveryView by bindView<TextView>(R.id.market_place_delivery)
     val addToShoppingListButton by bindView<ImageView>(R.id.add_product_to_list_button)
+    val flashSaleContainer by bindView<ConstraintLayout>(R.id.flash_sale_container)
 
     private var listener: ProductClickListener? = null
-
     var hasImportantPicto: Boolean = false
 
     var quantity: Int by Delegates.observable(0) { _, old, new ->
@@ -82,6 +90,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
 
 
     fun bind(model: Model, isExpanded: Boolean, isProductReplace: Boolean, isUserConnected: Boolean) {
+
         shoppingCartView.setImageResource(if (isProductReplace) R.drawable.ic_substitution else R.drawable.ic_cart_add)
         model.apply {
             if (LocalFeatureFlipping.isFeatureActivated(MARKET_PLACE)) {
@@ -313,5 +322,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
         }
 
     }
+
+
 }
 

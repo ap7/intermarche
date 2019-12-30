@@ -2,17 +2,32 @@ package com.intermarche.moninter.ui.shared.views.product
 
 import android.content.Context
 import android.view.View
+import android.os.CountDownTimer
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.DiffUtil.DiffResult
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.ViewHolder
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.advertisement.AdClickAction
 import com.intermarche.moninter.data.advertisement.Banner
-import com.intermarche.moninter.data.advertisement.OnAdClickListener
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.details.FlashSale
+import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.PLUSIEURS_JOURS
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFlashSaleEnabled
+import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.inflate
+import com.intermarche.moninter.utils.milliSecondsToTime
+import com.intermarche.moninter.utils.show
+import com.intermarche.moninter.utils.toCalendar
+import com.intermarche.moninter.utils.toJavaArrayList
+import kotlinx.android.synthetic.main.binded_product_list_item.view.*
+import org.threeten.bp.ZonedDateTime
+import java.util.Calendar
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.TimeUnit.DAYS
+import java.util.concurrent.TimeUnit.HOURS
+import java.util.concurrent.TimeUnit.MINUTES
+import java.util.concurrent.TimeUnit.SECONDS
 
 class ProductListAdapter(private val context: Context,
                          onItemClickListener: OnItemClickListener,
@@ -25,7 +40,7 @@ class ProductListAdapter(private val context: Context,
         EXPANDED, COLLAPSED, LUCKY_CART
     }
 
-    private var models: List<ProductCellLayout.Model> = listOf()
+    private var models: ArrayList<ProductCellLayout.Model> = ArrayList()
     private val viewsExpanded = mutableSetOf<String>()
 
     var luckyCartBanner: Banner? = null
@@ -36,8 +51,44 @@ class ProductListAdapter(private val context: Context,
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         if (holder is ProductCellViewHolder) {
+            val model = getItem(position)
             holder.view.apply {
                 bind(getItem(position), holder.isExpanded, isProductReplace, isUserConnected = isUserConnected)
+                if (holder.countDownTimer != null) {
+                    holder.countDownTimer?.cancel()
+                }
+                model.product.benefits.firstOrNull()?.let { benefit ->
+                    benefit.flashSale?.let {
+                        holder.countDownTimer = bindFlashSale(hide =
+                                                              {
+                                                                  flashSaleContainer.go()
+                                                              },
+                                                              onFinished = {
+                                                                  models.removeAt(position)
+                                                                  notifyDataSetChanged()
+                                                              },
+                                                              flashSale = it,
+                                                              show = {
+                                                                  flashSaleContainer.show(true)
+                                                              },
+                                                              exprationDate = benefit.expirationDate,
+                                                              update = { remainingTime, needDay ->
+                                                                  if (needDay) {
+                                                                      flashSaleContainer.flash_sale_chronometer.text = resources?.getString(R.string.flash_chrono_withDay, remainingTime[DAYS], remainingTime[HOURS], remainingTime[MINUTES], remainingTime[SECONDS])
+                                                                              ?: ""
+                                                                  } else {
+                                                                      flashSaleContainer.flash_sale_chronometer.text = resources?.getString(R.string.flash_chrono_withoutDay, remainingTime[HOURS], remainingTime[MINUTES], remainingTime[SECONDS])
+                                                                              ?: ""
+                                                                  }
+
+                                                              })
+
+                    } ?: kotlin.run {
+                        flashSaleContainer.go()
+                    }
+                } ?: kotlin.run {
+                    flashSaleContainer.go()
+                }
                 setOnProductClickListener(object : ProductCellLayout.ProductClickListener {
 
                     override fun onQuickViewClose(model: ProductCellLayout.Model) {
@@ -117,12 +168,13 @@ class ProductListAdapter(private val context: Context,
     }
 
     fun updateData(models: List<ProductCellLayout.Model>, diff: DiffResult? = null) {
-        this.models = models.toList()
+        this.models = models.toJavaArrayList()
         diff?.dispatchUpdatesTo(this) ?: notifyDataSetChanged()
     }
 
     fun clear() {
         updateData(listOf())
+
     }
 
 
@@ -144,7 +196,9 @@ class ProductListAdapter(private val context: Context,
     /*     ViewHolder    */
     /* ***************** */
 
-    class ProductCellViewHolder(val view: ProductCellLayout, var isExpanded: Boolean) : ViewHolder(view)
+    class ProductCellViewHolder(val view: ProductCellLayout, var isExpanded: Boolean) : ViewHolder(view) {
+        var countDownTimer: CountDownTimer? = null
+    }
 
     class LuckyCartViewHolder(val view: View) : ViewHolder(view)
 
@@ -173,4 +227,39 @@ class ProductListAdapter(private val context: Context,
         }
     }
 
+    companion object {
+        fun bindFlashSale(hide: () -> Unit, show: () -> Unit, update: (Map<TimeUnit, Long>, needDay: Boolean) -> Unit, onFinished: () -> Unit, exprationDate: ZonedDateTime?, flashSale: FlashSale): CountDownTimer? {
+            if (!isFlashSaleEnabled()) {
+                hide.invoke()
+                return null
+            }
+            val endFlashSale = flashSale.endCalendar
+            val now = Calendar.getInstance()
+            val flashSaleBenefitExpirationDate = exprationDate?.toCalendar()
+            if (flashSale.isValid(flashSaleBenefitExpirationDate)) {
+                val endDateInMillis = if (flashSale.type == PLUSIEURS_JOURS) flashSaleBenefitExpirationDate?.timeInMillis else endFlashSale?.timeInMillis
+                if (endDateInMillis == null) {
+                    hide.invoke()
+                    return null
+                } else {
+                    show.invoke()
+                    return object : CountDownTimer(endDateInMillis - now.timeInMillis, 1000) {
+                        override fun onFinish() {
+                            onFinished.invoke()
+                        }
+
+                        override fun onTick(millisUntilFinished: Long) {
+                            val remainingTime = millisUntilFinished.milliSecondsToTime(flashSale.type == PLUSIEURS_JOURS)
+                            update.invoke(remainingTime, flashSale.type == PLUSIEURS_JOURS)
+                        }
+                    }.start()
+
+                }
+            } else {
+                hide.invoke()
+                return null
+            }
+        }
+    }
 }
+

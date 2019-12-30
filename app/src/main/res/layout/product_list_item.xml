@@ -12,7 +12,41 @@
     android:paddingStart="@dimen/value_8dp"
     android:paddingTop="@dimen/value_8dp">
 
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/flash_sale_container"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_flash_sale"
+        android:padding="@dimen/value_8dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
 
+        <TextView
+            android:id="@+id/flash_sale_chronometer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/intermarche_bold"
+            android:textColor="@color/white"
+            android:textSize="12sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/flash_sell_number"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Vente flash 1j 7h 12m 14s"/>
+
+        <TextView
+            android:id="@+id/flash_sell_number"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/intermarche_bold"
+            android:textColor="@color/white"
+            android:textSize="12sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="1000 exemplaires" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
     <!-- IMAGE -->
 
     <!-- Product Image-->
@@ -24,7 +58,8 @@
         app:layout_constraintBottom_toBottomOf="@id/search_result_cell_image_hor_guideline"
         app:layout_constraintEnd_toEndOf="@id/search_result_cell_image_ver_guideline"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
+        android:layout_marginTop="@dimen/value_8dp"
+        app:layout_constraintTop_toBottomOf="@id/flash_sale_container"
         app:layout_goneMarginTop="10dp"
         tools:src="@drawable/ic_product_error"/>
 
@@ -74,9 +109,10 @@
         android:layout_height="wrap_content"
         android:layout_marginEnd="@dimen/value_8dp"
         android:layout_marginStart="@dimen/value_8dp"
+        android:layout_marginTop="@dimen/value_8dp"
         app:layout_constraintEnd_toStartOf="@+id/add_product_to_list_button"
         app:layout_constraintStart_toEndOf="@id/search_result_cell_image"
-        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/flash_sale_container"
         app:layout_constraintVertical_chainStyle="packed"
         tools:text="Boursin Roulé de jambon fumé échalotte &amp; ciboulette"/>
 

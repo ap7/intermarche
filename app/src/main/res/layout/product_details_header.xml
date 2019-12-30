@@ -16,24 +16,61 @@
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
 		android:paddingStart="@dimen/value_16dp"
-		android:paddingTop="@dimen/value_8dp"
-		android:paddingEnd="@dimen/value_16dp"
+ 		android:paddingEnd="@dimen/value_16dp"
 		android:paddingBottom="@dimen/value_8dp"
 		android:transitionGroup="false">
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/flash_sale_container"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/value_8dp"
+            visible="@{model.isFlashSale}"
+            android:background="@drawable/bg_flash_sale"
+            android:layout_marginTop="@dimen/value_8dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
 
-		<ImageView
-			android:id="@+id/product_details_image"
-			imageUrl="@{model.imageUrl}"
-			onError="@{@drawable/ic_product_error}"
-			placeholder="@{@drawable/ic_product_detail_no_visual}"
-			android:layout_width="0dp"
-			android:layout_height="@dimen/value_168dp"
-			android:contentDescription="@{model.description}"
-			android:transitionName="@string/shared_elt_product_image"
-			app:layout_constraintEnd_toEndOf="parent"
-			app:layout_constraintStart_toStartOf="parent"
-			app:layout_constraintTop_toTopOf="parent"
-			tools:src="@drawable/ic_product_error" />
+            <TextView
+                android:id="@+id/flash_sale_chronometer"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/intermarche_bold"
+                android:textColor="@color/white"
+                android:textSize="12sp"
+                android:text="@{model.flashSaleChronoText}"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@+id/flash_sell_number"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="Vente flash 1j 7h 12m 14s"/>
+
+            <TextView
+                android:id="@+id/flash_sell_number"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/intermarche_bold"
+                android:textColor="@color/white"
+                android:textSize="12sp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="1000 exemplaires" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <ImageView android:id="@+id/product_details_image"
+            imageUrl="@{model.imageUrl}"
+            onError="@{@drawable/ic_product_error}"
+            placeholder="@{@drawable/ic_product_detail_no_visual}"
+            android:layout_width="0dp"
+            android:layout_marginTop="@dimen/value_8dp"
+            android:layout_height="@dimen/value_168dp"
+            android:contentDescription="@{model.description}"
+            android:transitionName="@string/shared_elt_product_image"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/flash_sale_container"
+            tools:src="@drawable/ic_product_error" />
 
 		<!-- Brand Image-->
 		<ImageView

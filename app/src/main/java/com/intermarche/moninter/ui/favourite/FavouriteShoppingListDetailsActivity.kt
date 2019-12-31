@@ -5,15 +5,12 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
 import androidx.appcompat.app.AlertDialog
-import androidx.databinding.ObservableArrayList
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.FavouriteListDetailsActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
-import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.price
-import com.intermarche.moninter.domain.product.round
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
@@ -26,6 +23,7 @@ import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ListDeta
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_FAVOURITE
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
+import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
@@ -139,16 +137,16 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
         goTo(SearchActivity.createIntent(this))
     }
 
-    override fun onAddAllItems(products: ObservableArrayList<Product>) {
-        val totalAmount = products.filter {
-            it.isAvailable
-        }.map { it.price }.sum()
+    override fun onAddAllItems() {
+        val availableProducts = viewModel.availableShoppingListProducts
+        val totalAmount = availableProducts.map { it.price }.sum()
         dialog = showAlertDialog {
             setTitle(R.string.add_all_items_popup_title)
-            setMessage(getString(R.string.add_all_items_popup_value, PriceFormatter.format(locale = Locale.getDefault(), currency = Currency.getInstance("EUR"), price = totalAmount)))
+            setMessage(if (availableProducts.isEmpty()) getString(R.string.add_all_items_popup_value_only_unavailable_products)
+                       else getString(R.string.add_all_items_popup_value, PriceFormatter.format(locale = Locale.getDefault(), currency = Currency.getInstance("EUR"), price = totalAmount)))
             setPositiveButton(R.string.add_all_items_popup_button_add) { dialog, _ ->
                 dialog.dismiss()
-                products.map {
+                viewModel.allShoppingListProducts.map {
                     viewModel.updateItemQuantity(it, 1)
                 }
             }
@@ -164,6 +162,10 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
 
     override fun onGoToUniverseClick(universe: ProductCategory) {
         goTo(ProductShelvesActivity.createIntent(this, universe))
+    }
+
+    override fun onGoToShelvesClick() {
+        goTo(ProductUniversesActivity.createIntent(this))
     }
 
     override fun onSignInClick() {

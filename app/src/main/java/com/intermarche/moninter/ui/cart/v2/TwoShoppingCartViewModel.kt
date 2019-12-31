@@ -53,6 +53,7 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
 
     val isLoading = ObservableBoolean()
     val numberProductIntermarche = ObservableString("")
+    private var numberOfAvailableItmProducts: Int = 0
     val isNotECommerce = ObservableBoolean()
     val isEmptyCarts = ObservableBoolean()
     val visibilityMarketPlaceCartPlace = ObservableBoolean(false)
@@ -102,7 +103,8 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                         val discountMkp = preOrderStatusMkp.value?.let {
                             it.totalDiscount ?: 0.0
                         } ?: 0.0
-                        UiTwoShopping(isEcommerce = eCommerceStatus, numberProductIntermarche = items.filter { it.product.isAvailable }.size, detailsPaniers = detailsPaniers.value, eCommerceServices = eCommerceServices, discountItm = discountItm, discountMkp = discountMkp)
+                        numberOfAvailableItmProducts = items.filter { it.product.isAvailable }.size
+                        UiTwoShopping(isEcommerce = eCommerceStatus, numberProductIntermarche = items.size, detailsPaniers = detailsPaniers.value, eCommerceServices = eCommerceServices, discountItm = discountItm, discountMkp = discountMkp)
                     }
                 }
                 .firstOrError()
@@ -141,7 +143,7 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                                        eCommerceServiceLabel.set(getAccessModeLabel(uiTwoShopping.eCommerceServices))
                                        eCommerceServiceImageRes.set(getECommerceServiceImageRes(uiTwoShopping.eCommerceServices))
                                        priceCartInterMarche.set(decorateTotalCartPrice(shoppingCart.totalPriceItm, locale))
-                                       numberProductIntermarche.set(androidResources.getPluralString(R.plurals.product_list_header_results_nbr, uiTwoShopping.numberProductIntermarche, uiTwoShopping.numberProductIntermarche))
+                                       numberProductIntermarche.set(androidResources.getPluralString(R.plurals.product_list_header_results_nbr, numberOfAvailableItmProducts, uiTwoShopping.numberProductIntermarche))
                                        if (uiTwoShopping.discountItm > 0) {
                                            discountInterMarche.set(decorateDiscountTwoShoppingCart(uiTwoShopping.discountItm, locale, resources = androidResources))
                                        }
@@ -220,16 +222,13 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
 
     fun getStateCart(uiTwoShopping: UiTwoShopping): STATE_CART {
         val detailsPaniers = uiTwoShopping.detailsPaniers
-        var countMkp: Int = 0
-        var countItm: Int = 0
-        if (!userSession.isSignedIn()) {
-            countMkp = shoppingCart.countUniqueMkp
-            countItm = uiTwoShopping.numberProductIntermarche
+        val countMkp = if (!userSession.isSignedIn()) {
+            shoppingCart.countUniqueMkp
         } else {
-            countMkp = detailsPaniers?.markertPlaceCart?.nombreArticles
+            detailsPaniers?.markertPlaceCart?.nombreArticles
                     ?: shoppingCart.countUniqueMkp
-            countItm = uiTwoShopping.numberProductIntermarche
         }
+        val countItm = uiTwoShopping.numberProductIntermarche
         return if (!uiTwoShopping.isEcommerce) NOT_ECOMERCE else {
             if (countMkp == 0) {
                 if (countItm > 0) PDV_ONLY else EMPTY

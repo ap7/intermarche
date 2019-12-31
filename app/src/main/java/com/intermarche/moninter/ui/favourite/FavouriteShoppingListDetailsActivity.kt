@@ -142,7 +142,7 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
         val totalAmount = availableProducts.map { it.price }.sum()
         dialog = showAlertDialog {
             setTitle(R.string.add_all_items_popup_title)
-            setMessage(if (availableProducts.size == 0) getString(R.string.add_all_items_popup_value_only_unavailable_products)
+            setMessage(if (availableProducts.isEmpty()) getString(R.string.add_all_items_popup_value_only_unavailable_products)
                        else getString(R.string.add_all_items_popup_value, PriceFormatter.format(locale = Locale.getDefault(), currency = Currency.getInstance("EUR"), price = totalAmount)))
             setPositiveButton(R.string.add_all_items_popup_button_add) { dialog, _ ->
                 dialog.dismiss()

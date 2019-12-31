@@ -163,7 +163,7 @@ class FavouriteProductsViewModel(
     var isFavouriteListDetails: Boolean = false
     val listDetailsVisibility = ObservableBoolean(false)
     val totalItemsText = ObservableField<String>()
-    val allShoppingListProducts = ObservableArrayList<Product>()
+    val allShoppingListProducts = ArrayList<Product>()
     val availableShoppingListProducts = ObservableArrayList<Product>()
     var listDetailsListener: ListDetailsListener? = null
     fun onAddAllItemsClick() {

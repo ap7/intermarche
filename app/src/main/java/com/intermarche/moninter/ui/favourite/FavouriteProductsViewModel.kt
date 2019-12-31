@@ -7,7 +7,6 @@ import androidx.databinding.Bindable
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
-import androidx.databinding.ObservableInt
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.OnLifecycleEvent
@@ -133,7 +132,7 @@ class FavouriteProductsViewModel(
     }
 
     interface ListDetailsListener {
-        fun onAddAllItems(products: ObservableArrayList<Product>)
+        fun onAddAllItems()
         fun onGoToUniverseClick(universe: ProductCategory)
         fun onGoToShelvesClick()
     }
@@ -164,13 +163,11 @@ class FavouriteProductsViewModel(
     var listName = ""
     var isFavouriteListDetails: Boolean = false
     val listDetailsVisibility = ObservableBoolean(false)
-    private val totalListProductsNumber = ObservableInt()
     val totalItemsText = ObservableField<String>()
-    val disableAddAllButton = ObservableBoolean(false)
-    private val allItems = ObservableArrayList<Product>()
+    val availableShoppingListProducts = ObservableArrayList<Product>()
     var listDetailsListener: ListDetailsListener? = null
     fun onAddAllItemsClick() {
-        listDetailsListener?.onAddAllItems(allItems)
+        listDetailsListener?.onAddAllItems()
     }
 
     var headerListener = object : FavouriteProductsHeaderListener {
@@ -337,11 +334,11 @@ class FavouriteProductsViewModel(
     }
 
     private fun manageAddAllItemsSection(it: List<Product>) {
-        allItems.clear()
-        allItems.addAll(it)
-        totalListProductsNumber.set(it.size)
+        availableShoppingListProducts.clear()
+        availableShoppingListProducts.addAll(it.filter {
+            it.isAvailable && (it.isAvailableInStore ?: false)
+        })
         totalItemsText.set(resources.getString(if (it.size > 1) R.string.favourite_shopping_list_details_total_products_number_plural else R.string.favourite_shopping_list_details_total_products_number, it.size))
-        disableAddAllButton.set(it.isEmpty())
     }
 
     fun observeProducts(noCache: Boolean = false) {

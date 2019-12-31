@@ -1,28 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<layout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
 
-        <import type="android.view.View"/>
+        <import type="android.view.View" />
 
-        <variable
-            name="model"
-            type="com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel"/>
+        <variable name="model"
+            type="com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel" />
     </data>
 
 
-    <androidx.constraintlayout.widget.ConstraintLayout
-        visible="@{model.listDetailsVisibility}"
+    <androidx.constraintlayout.widget.ConstraintLayout visible="@{model.listDetailsVisibility}"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/available_items_text"
+        <TextView android:id="@+id/available_items_text"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginBottom="@dimen/value_16dp"
@@ -37,11 +33,9 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            tools:text="5/6 \nproduits disponibles"/>
+            tools:text="5 Produits" />
 
-        <androidx.appcompat.widget.AppCompatButton
-            disableButton="@{model.disableAddAllButton}"
-            android:layout_width="wrap_content"
+        <androidx.appcompat.widget.AppCompatButton android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/value_16dp"
             android:onClick="@{() -> model.onAddAllItemsClick()}"
@@ -50,20 +44,18 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="1"
             app:layout_constraintStart_toEndOf="@+id/available_items_text"
-            app:layout_constraintTop_toTopOf="parent"/>
+            app:layout_constraintTop_toTopOf="parent" />
 
-        <View
-            style="@style/separatorHorizontal"
+        <View style="@style/separatorHorizontal"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"/>
+            app:layout_constraintTop_toTopOf="parent" />
 
 
-        <View
-            style="@style/separatorHorizontal"
+        <View style="@style/separatorHorizontal"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"/>
+            app:layout_constraintStart_toStartOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

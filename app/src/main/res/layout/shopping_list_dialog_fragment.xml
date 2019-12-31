@@ -1,32 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <data>
 
-        <variable name="model" type="com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogViewModel"/>
+        <variable name="model"
+            type="com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogViewModel" />
     </data>
 
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="match_parent"
+    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
+        <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:padding="@dimen/value_16dp">
 
-            <TextView
-                android:id="@+id/popup_title"
+            <TextView android:id="@+id/popup_title"
                 style="@style/AppTheme.TextAppearance.Title.H3"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/add_product_to_shopping_list_text"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"/>
+                app:layout_constraintTop_toTopOf="parent" />
 
-            <LinearLayout
-                android:id="@+id/popup_body"
+            <LinearLayout android:id="@+id/popup_body"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_marginTop="@dimen/value_16dp"
@@ -37,13 +35,12 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/popup_title">
 
-                <TextView
-                    style="@style/AppTheme.TextAppearance.addShoppingList"
+                <TextView style="@style/AppTheme.TextAppearance.addShoppingList"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:background="?attr/selectableItemBackground"
                     android:clickable="true"
-                    android:drawablePadding="@dimen/value_8dp"
+                    android:drawablePadding="@dimen/value_16dp"
                     android:drawableStart="@drawable/ic_create_list"
                     android:focusable="true"
                     android:onClick="@{() -> model.onCreateNewListClick()}"
@@ -51,16 +48,13 @@
                     android:paddingEnd="@dimen/value_16dp"
                     android:paddingStart="@dimen/value_8dp"
                     android:paddingTop="@dimen/value_16dp"
-                    android:text="@string/shopping_lists_popup_add_list"
-                    />
+                    android:text="@string/shopping_lists_popup_add_list" />
 
-                <androidx.core.widget.NestedScrollView
-                    android:layout_width="match_parent"
+                <androidx.core.widget.NestedScrollView android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:scrollbars="vertical">
 
-                    <RadioGroup
-                        android:id="@+id/store_chooser_group"
+                    <RadioGroup android:id="@+id/store_chooser_group"
                         contentModels="@{model.shoppingList}"
                         contentViewLayout="@{@layout/choose_between_lists_popup_item}"
                         visible="@{!model.shoppingList.isEmpty()}"
@@ -69,14 +63,12 @@
                         android:divider="@drawable/divider_grey"
                         android:onCheckedChanged="@{() -> model.onCheckChanged()}"
                         android:orientation="vertical"
-                        android:showDividers="middle|end"
-                        />
+                        android:showDividers="middle|end" />
                 </androidx.core.widget.NestedScrollView>
 
             </LinearLayout>
 
-            <TextView
-                android:id="@+id/error"
+            <TextView android:id="@+id/error"
                 style="@style/AppTheme.TextAppearance.Warning"
                 textRes="@{model.error}"
                 visible="@{model.isError}"
@@ -89,10 +81,9 @@
                 app:layout_constraintHorizontal_bias="0.0"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/popup_body"
-                tools:text="Une erreur est survenue"/>
+                tools:text="Une erreur est survenue" />
 
-            <Button
-                android:id="@+id/retry"
+            <Button android:id="@+id/retry"
                 style="@style/AppTheme.Button.Borderless"
                 visible="@{model.isRetryVisible}"
                 android:layout_width="wrap_content"
@@ -101,11 +92,9 @@
                 android:onClick="@{() -> model.onRetryClick()}"
                 android:text="@string/retry"
                 app:layout_constraintBaseline_toBaselineOf="@+id/error"
-                app:layout_constraintEnd_toEndOf="parent"
-                />
+                app:layout_constraintEnd_toEndOf="parent" />
 
-            <com.intermarche.moninter.ui.widget.LoadingButton
-                android:id="@+id/add_to_list_button"
+            <com.intermarche.moninter.ui.widget.LoadingButton android:id="@+id/add_to_list_button"
                 style="@style/AppTheme.Button.Borderless"
                 loading="@{model.isButtonLoading}"
                 visible="!model.isError"
@@ -117,11 +106,9 @@
                 android:onClick="@{() -> model.onAddToListClick()}"
                 android:text="@string/add_product_to_shopping_list_button"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/error"
-                />
+                app:layout_constraintTop_toBottomOf="@+id/error" />
 
-            <Button
-                android:id="@+id/cancel"
+            <Button android:id="@+id/cancel"
                 style="@style/AppTheme.Button.Borderless"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -129,13 +116,11 @@
                 android:onClick="@{() -> model.onCancelClick()}"
                 android:text="@string/cancel"
                 app:layout_constraintEnd_toStartOf="@+id/add_to_list_button"
-                app:layout_constraintTop_toBottomOf="@id/error"
-                />
+                app:layout_constraintTop_toBottomOf="@id/error" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <FrameLayout
-            visible="@{model.isLoading}"
+        <FrameLayout visible="@{model.isLoading}"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:background="@color/white"
@@ -148,10 +133,9 @@
             app:layout_constraintTop_toTopOf="parent"
             tools:visibility="gone">
 
-            <ProgressBar
-                android:layout_width="wrap_content"
+            <ProgressBar android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center"/>
+                android:layout_gravity="center" />
         </FrameLayout>
 
     </androidx.constraintlayout.widget.ConstraintLayout>

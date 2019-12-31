@@ -146,7 +146,7 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
                        else getString(R.string.add_all_items_popup_value, PriceFormatter.format(locale = Locale.getDefault(), currency = Currency.getInstance("EUR"), price = totalAmount)))
             setPositiveButton(R.string.add_all_items_popup_button_add) { dialog, _ ->
                 dialog.dismiss()
-                availableProducts.map {
+                viewModel.allShoppingListProducts.map {
                     viewModel.updateItemQuantity(it, 1)
                 }
             }

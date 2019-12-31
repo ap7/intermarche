@@ -38,10 +38,8 @@ import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.StoreStatusException
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.ObservableString
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFavouriteProductsListSecondPartEnabled
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isUsualProductsUpdateEnabled
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
@@ -76,6 +74,7 @@ import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.Observables
+import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 import java.util.Locale
 
@@ -164,6 +163,7 @@ class FavouriteProductsViewModel(
     var isFavouriteListDetails: Boolean = false
     val listDetailsVisibility = ObservableBoolean(false)
     val totalItemsText = ObservableField<String>()
+    val allShoppingListProducts = ObservableArrayList<Product>()
     val availableShoppingListProducts = ObservableArrayList<Product>()
     var listDetailsListener: ListDetailsListener? = null
     fun onAddAllItemsClick() {
@@ -334,7 +334,9 @@ class FavouriteProductsViewModel(
     }
 
     private fun manageAddAllItemsSection(it: List<Product>) {
+        allShoppingListProducts.clear()
         availableShoppingListProducts.clear()
+        allShoppingListProducts.addAll(it)
         availableShoppingListProducts.addAll(it.filter {
             it.isAvailable && (it.isAvailableInStore ?: false)
         })
@@ -705,7 +707,7 @@ class FavouriteProductsItemViewModel(val cellModel: ProductCellLayout.Model,
         }
     }
 
-    var isAddToListVisible = LocalFeatureFlipping.isFavouriteProductsListSecondPartEnabled()
+    var isAddToListVisible = isFavouriteProductsListSecondPartEnabled()
 
     val soldByText =
             cellModel.marketPlaceSeller?.let {

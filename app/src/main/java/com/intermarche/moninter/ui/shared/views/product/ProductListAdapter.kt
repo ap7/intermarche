@@ -43,11 +43,17 @@ class ProductListAdapter(private val context: Context,
     private var models: ArrayList<ProductCellLayout.Model> = ArrayList()
     private val viewsExpanded = mutableSetOf<String>()
 
-    var luckyCartBanner: Banner? = null
-        set(value) {
-            field = value
-            notifyDataSetChanged()
-        }
+    private var bannerPosition = 100000
+    private var bannerRepeatAfterPosition = Int.MAX_VALUE
+
+    private var luckyCartBanner: Banner? = null
+
+    fun setLuckyCartBanner(banner: Banner, position: Int, repeatAfter: Int = Int.MAX_VALUE){
+        bannerPosition = position
+        bannerRepeatAfterPosition = repeatAfter
+        luckyCartBanner = banner
+        notifyDataSetChanged()
+    }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         if (holder is ProductCellViewHolder) {
@@ -128,8 +134,8 @@ class ProductListAdapter(private val context: Context,
     fun getItems() = models.toList()
 
     override fun getItemCount(): Int {
-        if (luckyCartBanner != null && models.size > 1) {
-            return models.size + 1 + (models.size - 2) / 30
+        if (luckyCartBanner != null && models.size >= bannerPosition) {
+            return models.size + 1 + (models.size - bannerPosition) / bannerRepeatAfterPosition
         }
         return models.size
     }
@@ -149,7 +155,7 @@ class ProductListAdapter(private val context: Context,
     }
 
     override fun getItemViewType(position: Int): Int {
-        return if (luckyCartBanner != null && position % 30 == 2) {
+        return if (luckyCartBanner != null && position % bannerRepeatAfterPosition == bannerPosition) {
             ViewType.LUCKY_CART.ordinal
         } else if (viewsExpanded.contains(getItem(position).product.idProduit))
             ViewType.EXPANDED.ordinal
@@ -158,8 +164,8 @@ class ProductListAdapter(private val context: Context,
     }
 
     private fun getItem(position: Int): ProductCellLayout.Model {
-        return if (position > 2 && luckyCartBanner != null) {
-            val positionLc = position - 1 - (position - 2) / 30
+        return if (position > bannerPosition && luckyCartBanner != null) {
+            val positionLc = position - 1 - (position - bannerPosition) / bannerRepeatAfterPosition
             models[positionLc]
         } else {
             models[position]

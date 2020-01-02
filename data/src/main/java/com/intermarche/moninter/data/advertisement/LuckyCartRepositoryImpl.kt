@@ -7,10 +7,16 @@ import io.reactivex.Single
 
 class LuckyCartRepositoryImpl(val luckyCartApi: LuckyCartApi) : LuckyCartRepository {
 
-    private val ads = mutableMapOf<String, LuckyCartAd>()
+    private var adsEmplacements: AdsEmplacements? = null
 
     override fun getEmplacements(pdvId: String, optIn: Boolean): Single<AdsEmplacements> {
-        return luckyCartApi.getEmplacements(pdvId, optIn)
+
+        return adsEmplacements?.run {
+            Single.just(this)
+        } ?: luckyCartApi.getEmplacements(pdvId, optIn).flatMap {
+            adsEmplacements = it
+            Single.just(it)
+        }
     }
 
     override fun getAd(pageType: String, bannerId: String): Single<LuckyCartAd> {
@@ -21,16 +27,8 @@ class LuckyCartRepositoryImpl(val luckyCartApi: LuckyCartApi) : LuckyCartReposit
         return luckyCartApi.trackClick(campaign, space, pdvId)
     }
 
-    override fun saveAd(pageType: String, ad: LuckyCartAd) {
-        ads.put(pageType, ad)
-    }
-
-    override fun getSavedAd(pageType: String): LuckyCartAd? {
-        return ads[pageType]
-    }
-
     override fun clear() {
-        ads.clear()
+        adsEmplacements = null
     }
 
 }

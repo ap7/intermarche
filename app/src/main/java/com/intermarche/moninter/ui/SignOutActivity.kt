@@ -34,6 +34,7 @@ class SignOutActivity : BaseActivity() {
                                true)
     }
     private fun onUserSignOut(){
+        signOutViewModel.clearLuckyCart()
         reloadDataLayer()
         goTo(HomeActivity.createIntent(this, true))
         finish()

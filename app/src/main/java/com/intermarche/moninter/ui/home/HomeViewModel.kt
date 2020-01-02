@@ -226,12 +226,11 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
     var previousLuckyCartParams : Bundle? = null
 
     fun loadLuckyCartBanner(pdvId: String? = null): Single<Banner> {
-
+        adsFactory.clear(LUCKY_CART)
         return adsFactory.loadBanner(LUCKY_CART, Bundle().apply {
             pdvId?.let {
                 putString(AdsFactory.KEY_PDV_ID, it)
                 putString(AdsFactory.KEY_PAGE, AdsEmplacements.PAGE_HOME)
-                putBoolean(AdsFactory.KEY_RELOAD, true)
                 previousLuckyCartParams = this
             } ?: previousLuckyCartParams?.let {
                 putAll(it)

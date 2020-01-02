@@ -231,6 +231,7 @@ class AccountConnectedFragment : BaseFragment() {
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
+                               viewModel.clearLuckyCart()
                                tagContext.getDataLayer()
                                context?.let { customTabsLogoutHelper.startCustomTabsForLogout(it) }
                            },

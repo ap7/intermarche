@@ -43,7 +43,9 @@ class ProductListAdapter(private val context: Context,
     private var models: ArrayList<ProductCellLayout.Model> = ArrayList()
     private val viewsExpanded = mutableSetOf<String>()
 
+    //Banner position, unreachable by default.
     private var bannerPosition = 100000
+    //Banner display period, unreachable by default.
     private var bannerRepeatAfterPosition = Int.MAX_VALUE
 
     private var luckyCartBanner: Banner? = null
@@ -134,7 +136,11 @@ class ProductListAdapter(private val context: Context,
     fun getItems() = models.toList()
 
     override fun getItemCount(): Int {
+        // if the list contains ads then item count should be products count + number of ads in list
+        // ads are only available after the first selected ad position
         if (luckyCartBanner != null && models.size >= bannerPosition) {
+            //ads could be repeated periodically, for example 2 .. 32 .. 62
+            //in that case 2 is the desired position, and 30 is the period
             return models.size + 1 + (models.size - bannerPosition) / bannerRepeatAfterPosition
         }
         return models.size
@@ -155,6 +161,8 @@ class ProductListAdapter(private val context: Context,
     }
 
     override fun getItemViewType(position: Int): Int {
+        // the ad position can be determined by it's period and the selected position: position % period = ad position
+        // for example 62 % 30 = 2 <- that's the position
         return if (luckyCartBanner != null && position % bannerRepeatAfterPosition == bannerPosition) {
             ViewType.LUCKY_CART.ordinal
         } else if (viewsExpanded.contains(getItem(position).product.idProduit))

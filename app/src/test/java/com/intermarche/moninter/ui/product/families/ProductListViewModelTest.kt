@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.product.families
 
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.core.product.Sort
+import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.data.network.NetworkUnavailableException
 import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -52,6 +53,7 @@ class ProductListViewModelTest {
     private lateinit var resources: AndroidResources
     private val exceptionReporter: ExceptionReporter = mock()
     private val storesManager: UserStoresManager = mock()
+    private val adsFactory: AdsFactory = mock()
 
     @Before
     fun before() {
@@ -62,7 +64,7 @@ class ProductListViewModelTest {
         given(shoppingCart.getItems()).willReturn(emptyList())
         given(shoppingCart.observeItems(ALL)).willReturn(Observable.just(emptyList()))
         resources = AndroidResources(RuntimeEnvironment.application)
-        viewModel = ProductListViewModel(repository, shoppingCart, locale, storesManager, resources, mock(), exceptionReporter,tagContext = mock())
+        viewModel = ProductListViewModel(repository, shoppingCart, locale, storesManager, resources, mock(), exceptionReporter,tagContext = mock(), adsFactory = adsFactory)
     }
 
     @Test

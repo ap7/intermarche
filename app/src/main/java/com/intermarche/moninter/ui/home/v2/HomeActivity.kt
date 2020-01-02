@@ -196,6 +196,11 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         homeCustomisationViewModel = getViewModel { homeCustomisationViewModelFactory.supply() }
         home_pending_order_title.text = getString(R.string.my_order_home_title)
 
+        homeGalleries = viewModel.homeGalleries as HomeGalleryViewModelV2
+        binding.homeGalleriesViewModel = homeGalleries?.apply {
+            listener = this@HomeActivity
+            this@HomeActivity.lifecycle.addObserver(this)
+        }
     }
 
     override fun onNewIntent(intent: Intent?) {
@@ -351,25 +356,11 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         }
         productUniversesViewModel.setHomeUniverse()
 
-
-
-        viewModel.hideGalleries(false)
-        if (homeGalleries == null) {
-            homeGalleries = viewModel.homeGalleries as HomeGalleryViewModelV2
-            if (homeGalleries is HomeGalleryViewModelV2) {
-                binding.homeGalleriesViewModel = homeGalleries?.apply {
-                    listener = this@HomeActivity
-                }
-            }
-        }
-        viewModel.retryGalleries() { homeGalleries ->
+        viewModel.retryGalleries { homeGalleries ->
             homeGalleries.homeGallery?.shops?.let {
                 tagManager.sendGalleriesECom(this, homeShop = it, from = HOME)
             }
         }
-
-
-
 
         disposables += viewModel.observeHomeShopAnimations()
                 .subscribeOn(ItmSchedulers.io())
@@ -555,7 +546,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
             retryLoyalty()
             retryPendingOrders()
             retryShopAnimationsLoad()
-            retryGalleries() { homeGalleries ->
+            retryGalleries { homeGalleries ->
                 homeGalleries.homeGallery?.shops?.let {
                     tagManager.sendGalleriesECom(this@HomeActivity, homeShop = it, from = HOME)
                 }

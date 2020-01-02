@@ -97,7 +97,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
     private fun reloadDataCompletable(isUserConnected: Boolean = isUserConnectedInit): Completable {
         return dao.getAllEvents()
                 .subscribeOn(ItmSchedulers.computation())
-                .doOnSuccess { events ->
+                .map { events ->
                     if (isUserConnected || firstInit) {
                         firstInit = false
                         synchronized(cart) {

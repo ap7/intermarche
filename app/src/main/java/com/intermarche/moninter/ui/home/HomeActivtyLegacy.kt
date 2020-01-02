@@ -227,7 +227,7 @@ class HomeActivityLegacy : NavigableActivity(R.layout.home_activity_legacy, Type
 
         }
 
-        viewModel.hideGalleries(false)
+        viewModel.homeGalleries.loadGalleries()
 
 
         disposables += viewModel.observeHomeShopAnimations()

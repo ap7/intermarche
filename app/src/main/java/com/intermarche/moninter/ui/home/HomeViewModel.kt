@@ -142,10 +142,6 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
         }
     }
 
-    fun hideGalleries(hide: Boolean) {
-        homeGalleries.hideGalleries(hide)
-    }
-
     fun observeStoreNextTimeSlot(): Observable<List<NextTimeSlot>> {
         return storeNextTimeSlotInteractor.execute(nextSlotsRetry)
     }
@@ -223,7 +219,7 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
     fun retryShopAnimationsLoad(): Unit = shopAnimationRetry.onNext(Unit)
     fun retryGalleries(onSuccessListener: ((HomeGalleries) -> Unit)?): Unit = homeGalleries.loadGalleries(onSuccessListener = onSuccessListener)
 
-    var previousLuckyCartParams : Bundle? = null
+    var previousLuckyCartParams: Bundle? = null
 
     fun loadLuckyCartBanner(pdvId: String? = null): Single<Banner> {
 

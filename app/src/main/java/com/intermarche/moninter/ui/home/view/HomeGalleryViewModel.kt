@@ -1,30 +1,25 @@
 package com.intermarche.moninter.ui.home.view
 
 import android.view.View
-import androidx.databinding.BaseObservable
-import androidx.databinding.Bindable
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
-import androidx.lifecycle.Lifecycle.Event.ON_CREATE
-import androidx.lifecycle.Lifecycle.Event.ON_DESTROY
+import androidx.lifecycle.Lifecycle.Event.ON_PAUSE
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.OnLifecycleEvent
-import com.google.android.gms.tasks.OnSuccessListener
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
 import com.intermarche.moninter.domain.store.shop.HomeGalleries
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.home.view.HomeGalleryViewModel.Listener
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
-import com.intermarche.moninter.utils.bindable
-import com.intermarche.moninter.utils.isNullOrEmpty
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 
-abstract class HomeGalleryViewModel(private val interactor: GetHomeGalleriesInteractor) : BaseObservable(), LifecycleObserver {
+abstract class HomeGalleryViewModel(private val interactor: GetHomeGalleriesInteractor) : LifecycleObserver {
     var listener: Listener? = null
     val error = ObservableBoolean(false)
 
@@ -38,7 +33,6 @@ abstract class HomeGalleryViewModel(private val interactor: GetHomeGalleriesInte
     private val disposables = CompositeDisposable()
     abstract val onSubscribeAction: () -> Unit
     fun loadGalleries(onSuccessListener: ((HomeGalleries) -> Unit)? = null, onErrorAction: ((Throwable) -> Unit)? = null, isForCheck: Boolean = false) {
-        disposables.clear()
         disposables += interactor.execute(true)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
@@ -63,7 +57,7 @@ abstract class HomeGalleryViewModel(private val interactor: GetHomeGalleriesInte
     }
 
 
-    @OnLifecycleEvent(ON_DESTROY)
+    @OnLifecycleEvent(ON_PAUSE)
     fun clear() {
         disposables.clear()
     }
@@ -78,40 +72,19 @@ abstract class HomeGalleryViewModel(private val interactor: GetHomeGalleriesInte
         listener?.onShopSelected(homeShop)
     }
 
-    fun hideGalleries(hide: Boolean) {
-        if (hide) {
-            homeGalleryList.clear()
-        } else {
-            if (homeGalleryList.isNullOrEmpty()) {
-                loadGalleries()
-            }
-        }
-
-    }
-
     /* *****************************************************
      * PROMO Gallery
      * *****************************************************/
-    @get:Bindable
-    var promoImage: String by bindable("", BR.promoImage)
-        protected set
-
-    @get:Bindable
-    var displayPromoGallery: Boolean by bindable(false, BR.displayPromoGallery)
-        protected set
-
-    @get:Bindable
-    var promoTitle: String by bindable("", BR.promoTitle)
+    var promoImage = ObservableString("")
+    var displayPromoGallery = ObservableBoolean(false)
+    var promoTitle = ObservableString("")
 
 
     /* *****************************************************
      * HomeGallery
      * *****************************************************/
 
-
-    @get:Bindable
-    var displayHomeGallery: Boolean by bindable(false, BR.displayHomeGallery)
-        set
+    var displayHomeGallery = ObservableBoolean(false)
 }
 
 class HomeGalleryViewModelV2(
@@ -127,16 +100,14 @@ class HomeGalleryViewModelV2(
 
         //Set list Home
         galleries.homeGallery?.let {
-            displayHomeGallery = true
+            displayHomeGallery.set(true)
             homeGalleryList.isNotEmpty()
             homeGalleryList.addAll(it.shops.map {
                 HomeGalleryItemViewModel(gallery = it, layout = R.layout.home_galleries_item, onItemClick = ::onShopSelected)
             })
         } ?: let {
-            displayHomeGallery = false
+            displayHomeGallery.set(false)
         }
-
-        notifyChange()
     }
 
 

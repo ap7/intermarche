@@ -126,7 +126,7 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
 
     fun nextPage(): Unit = queryParams.accept(queryParams.value.copy(page = lastProductList.lastPageIndex + 1))
 
-    fun luckyCartBanner(pdvId: String) = adsFactory.loadBanner(AdPartner.LUCKY_CART, Bundle().apply {
+    fun loadLuckyCartBanner(pdvId: String) = adsFactory.loadBanner(AdPartner.LUCKY_CART, Bundle().apply {
         putString(AdsFactory.KEY_PDV_ID, pdvId)
         putString(AdsFactory.KEY_PAGE, AdsEmplacements.PAGE_CATEGORIES)
     })

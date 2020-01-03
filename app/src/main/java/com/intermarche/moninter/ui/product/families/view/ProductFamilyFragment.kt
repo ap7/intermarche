@@ -129,7 +129,7 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
                            })
         viewModel.setCategory(family.id)
 
-        disposables += viewModel.luckyCartBanner(shelf.id.toString()).subscribe({ banner ->
+        disposables += viewModel.loadLuckyCartBanner(shelf.id.toString()).subscribe({ banner ->
             productListViewManager.setLuckyCartBanner(banner, 5)
             activity.let { context ->
                 if (context is NavigableActivity) {

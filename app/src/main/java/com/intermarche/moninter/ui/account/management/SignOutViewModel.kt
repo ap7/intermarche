@@ -21,6 +21,7 @@ open class SignOutViewModel(private val itmConnectProvider: ItmConnectProvider, 
         return Completable.fromCallable { userSession.signOut() }.doFinally {
             syncAccountInteractor.reinitCache()
             favouriteListsRepository.dropFavouriteShoppingListsCache()
+            adsFactory.clear(AdPartner.LUCKY_CART)
         }
     }
 
@@ -49,11 +50,6 @@ open class SignOutViewModel(private val itmConnectProvider: ItmConnectProvider, 
                                Timber.e(it)
                            })
     }
-
-    fun clearLuckyCart(){
-        adsFactory.clear(AdPartner.LUCKY_CART)
-    }
-
 
 }
 

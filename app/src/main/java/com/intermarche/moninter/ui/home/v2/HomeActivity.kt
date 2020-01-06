@@ -202,6 +202,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
             this@HomeActivity.lifecycle.addObserver(this)
         }
         binding.productUniversesViewModel = productUniversesViewModel
+        tagManager.setBatchDoNotDisturbMode(false)
     }
 
     override fun onNewIntent(intent: Intent?) {

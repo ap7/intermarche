@@ -155,9 +155,6 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
                                               shelfName = shelf.name,
                                               universeName = universe.name
         )
-        if (isAdded) {
-            tagManager.sendAddToCartECom(model.product, requireContext(), 1, 0)
-        }
         tagManager.sendAdjustAddToCartEvent()
     }
 

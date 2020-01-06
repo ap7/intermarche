@@ -2,6 +2,7 @@ package com.intermarche.moninter.analytics.trackers.google
 
 import android.os.Bundle
 import com.google.firebase.analytics.FirebaseAnalytics
+import com.intermarche.moninter.analytics.TagContext.Companion.USER_ID_KEY
 import com.intermarche.moninter.analytics.TagManager.EComTag
 import com.intermarche.moninter.data.analytics.trackers.DidomiFeatureFlipping
 import com.intermarche.moninter.data.util.TagAnalyticsResponseJson.EventTag
@@ -27,12 +28,12 @@ class FireBaseTagManager(private val fireBaseAnalytics: FirebaseAnalytics) {
                     is Float -> bundle.putFloat(it.key, value)
                     null -> bundle.putString(it.key, UNDEFINED_VALUE)
                 }
+            }
 
-                if (DidomiFeatureFlipping.googleAnalyticsEnabled) {
-                    fireBaseAnalytics.logEvent(screenTAG.value.name, bundle)
-                } else {
-                    queueTag.add(EventTrace(screenTAG.value.name, bundle))
-                }
+            if (DidomiFeatureFlipping.googleAnalyticsEnabled) {
+                fireBaseAnalytics.logEvent(screenTAG.value.name, bundle)
+            } else {
+                queueTag.add(EventTrace(screenTAG.value.name, bundle))
             }
         }
     }
@@ -42,8 +43,13 @@ class FireBaseTagManager(private val fireBaseAnalytics: FirebaseAnalytics) {
             userProperties.forEach {
                 val value = it.value
                 if (DidomiFeatureFlipping.googleAnalyticsEnabled) {
-                    fireBaseAnalytics.setUserProperty(it.key, value?.toString()
-                            ?: UNDEFINED_VALUE)
+                    if (it.key == USER_ID_KEY) {
+                        fireBaseAnalytics.setUserId(it.value.toString())
+                        fireBaseAnalytics.setUserProperty("user_id_itm", it.value.toString())
+                    } else {
+                        fireBaseAnalytics.setUserProperty(it.key, value?.toString()
+                                ?: UNDEFINED_VALUE)
+                    }
                 } else {
                     userPropertiesTrace[it.key] = value?.toString()
                             ?: UNDEFINED_VALUE
@@ -56,9 +62,9 @@ class FireBaseTagManager(private val fireBaseAnalytics: FirebaseAnalytics) {
         DidomiFeatureFlipping.googleAnalyticsEnableListener = {
             if (it) {
                 if (queueTag.isNotEmpty()) {
-                    queueTag.forEachIndexed{index, eventTrace ->
+                    queueTag.forEachIndexed { index, eventTrace ->
                         fireBaseAnalytics.logEvent(eventTrace.name, eventTrace.bundle)
-                     }
+                    }
                     queueTag.clear()
                 }
                 userPropertiesTrace.forEach { entry ->
@@ -74,7 +80,7 @@ class FireBaseTagManager(private val fireBaseAnalytics: FirebaseAnalytics) {
         if (LocalFeatureFlipping.isGoogleAnalyticsEnabled()) {
             val bundle = Bundle()
             eventTag.value.params.forEach {
-                bundle.putString(it.key, it.value.toString().toSlugify())
+                bundle.putString(it.key, it.value.toString())
             }
             if (DidomiFeatureFlipping.googleAnalyticsEnabled) {
                 fireBaseAnalytics.logEvent(eventTag.value.name, bundle)
@@ -85,11 +91,21 @@ class FireBaseTagManager(private val fireBaseAnalytics: FirebaseAnalytics) {
     }
 
     fun sendEcomTag(eComTag: EComTag) {
-        if (LocalFeatureFlipping.isGoogleAnalyticsEnabled() && DidomiFeatureFlipping.googleAnalyticsEnabled) {
+        if (LocalFeatureFlipping.isGoogleAnalyticsEnabled()) {
             if (DidomiFeatureFlipping.googleAnalyticsEnabled) {
                 fireBaseAnalytics.logEvent(eComTag.name, eComTag.eComBundle)
             } else {
                 queueTag.add(EventTrace(eComTag.name, eComTag.eComBundle))
+            }
+        }
+    }
+
+    fun sendPurchaseTag(orderBundle: Bundle, name: String) {
+        if (LocalFeatureFlipping.isGoogleAnalyticsEnabled()) {
+            if (DidomiFeatureFlipping.googleAnalyticsEnabled) {
+                fireBaseAnalytics.logEvent(name, orderBundle)
+            } else {
+                queueTag.add(EventTrace(name, orderBundle))
             }
         }
     }

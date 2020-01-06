@@ -3,17 +3,17 @@
 
     <data>
 
-        <variable name="model" type="com.intermarche.moninter.ui.product.details.ProductDetailsViewModel"/>
+        <variable name="model"
+            type="com.intermarche.moninter.ui.product.details.ProductDetailsViewModel" />
     </data>
 
-    <androidx.constraintlayout.widget.ConstraintLayout
-        xmlns:android="http://schemas.android.com/apk/res/android"
+    <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
         android:layout_width="match_parent"
         android:layout_height="@dimen/value_64dp"
-        android:layout_marginBottom="@dimen/value_8dp"
-        android:layout_marginEnd="@dimen/value_16dp"
         android:layout_marginStart="@dimen/value_16dp"
         android:layout_marginTop="@dimen/value_8dp"
+        android:layout_marginEnd="@dimen/value_16dp"
+        android:layout_marginBottom="@dimen/value_8dp"
         android:background="@drawable/rectangle_with_white_background_grey_stroke"
         android:clickable="true"
         android:focusable="true"
@@ -21,27 +21,19 @@
         android:onClick="@{() -> model.onAddToListCLickListener()}"
         android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/text"
-            style="@style/AppTheme.TextAppearance.Title.H3.OpenSansBold" android:layout_width="wrap_content"
+        <TextView android:id="@+id/text"
+            style="@style/AppTheme.TextAppearance.Title.H3.OpenSansBold"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:drawableStart="@drawable/ic_add_to_list"
+            android:drawablePadding="@dimen/value_8dp"
             android:gravity="center"
             android:text="@string/product_details_add_to_shopping_list"
             android:textSize="15sp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"/>
-
-        <ImageView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="@dimen/value_16dp"
-            android:contentDescription="@string/product_details_add_to_list_image_content_description"
-            android:src="@drawable/ic_add_to_list"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toStartOf="@+id/text"
-            app:layout_constraintTop_toTopOf="parent"/>
+            app:layout_constraintTop_toTopOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

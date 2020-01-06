@@ -11,6 +11,7 @@ import android.widget.LinearLayout.SHOW_DIVIDER_NONE
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.Toolbar
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.SHOPPING_LIST
 import com.intermarche.moninter.analytics.toBundle
 import com.intermarche.moninter.databinding.ProductDetailsActivityBinding
 import com.intermarche.moninter.domain.product.Product
@@ -243,6 +244,7 @@ class ProductDetailsActivity : BaseActivity(
     }
 
     override fun onAddToShoppingListClick(product: Product) {
+        tagManager.sendAddToCartECom(product, this, 1, 0, form = SHOPPING_LIST)
         ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = supportFragmentManager)
     }
 

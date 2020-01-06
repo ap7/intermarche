@@ -125,11 +125,12 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
     val lastValorisationMKP: BehaviorSubject<Optional<PreOrderStatus>> = BehaviorSubject.createDefault(empty())
 
 
-    val detailsPaniers: BehaviorSubject<Optional<DetailsPaniers?>> = BehaviorSubject.createDefault(empty())
+    var detailsPaniers: DetailsPaniers? = null
 
-    fun reinitDetailsPaniers (){
-        detailsPaniers.onNext(empty())
+    fun reinitDetailsPaniers() {
+        detailsPaniers = null
     }
+
     fun clearItm() {
         shoppingCartRepository.clearBasketItm(isUserConnected = userSession.isSignedIn())
         if (userSession.isSignedIn()) {
@@ -258,6 +259,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
         return syncer.forceSyncNow(valorisationNeeded = true)
                 .map { syncedItems ->
                     if (syncedItems is FilledSynchronizedItems) {
+                        detailsPaniers = syncedItems.detailPaniers
                         updateValorisationValue(syncedItems)
                     } else {
                         throw EmptyShoppingCartException()
@@ -266,25 +268,22 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
     }
 
     fun updateValorisationValue(syncedItems: FilledSynchronizedItems) {
-        val syncedDetailsPaniers = syncedItems.detailPaniers
-        if (syncedDetailsPaniers != null) {
-            detailsPaniers.onNext(Optional(syncedDetailsPaniers))
-            val valorisationItm = syncedDetailsPaniers.pdvCar?.valorisation
+        detailsPaniers?.let {
+            val valorisationItm = it.pdvCar?.valorisation
             valorisationItm?.let {
                 lastValorisationITM.onNext(some(PreOrderStatus(totalLoyaltyBenefit = it.montantTotalFID, totalDiscount = it.montantTotalBRI, animations = syncedItems.animations, collectors = syncedItems.collectors)))
             } ?: kotlin.run {
                 lastValorisationITM.onNext(some(PreOrderStatus(null, null, syncedItems.animations, syncedItems.collectors)))
             }
-            val valorisationMkp = syncedDetailsPaniers.markertPlaceCart?.valorisation
+            val valorisationMkp = it.markertPlaceCart?.valorisation
             valorisationMkp?.let {
                 lastValorisationMKP.onNext(some(PreOrderStatus(totalLoyaltyBenefit = it.montantTotalFID, totalDiscount = it.montantTotalBRI, animations = null, collectors = emptyList())))
             } ?: kotlin.run {
                 lastValorisationMKP.onNext(empty())
             }
-        } else {
+        } ?: kotlin.run {
             lastValorisationITM.onNext(some(PreOrderStatus(syncedItems.totalLoyaltyCardBenefit, syncedItems.totalDiscount, syncedItems.animations, syncedItems.collectors)))
             lastValorisationMKP.onNext(empty())
-
         }
     }
 
@@ -292,6 +291,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
         return syncer.forceSyncNowBlocking(true)
                 .map { syncedItems ->
                     if (syncedItems is FilledSynchronizedItems) {
+                        detailsPaniers = syncedItems.detailPaniers
                         updateValorisationValue(syncedItems)
                     } else {
                         throw EmptyShoppingCartException()

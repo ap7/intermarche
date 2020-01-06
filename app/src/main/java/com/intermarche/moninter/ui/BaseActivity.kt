@@ -35,6 +35,7 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
     @Inject lateinit var appVersionManager: AppVersionManager
     @Inject lateinit var tagManager: TagManager
     @Inject lateinit var tagContext: TagContext
+    var screenName: String = javaClass.simpleName
 
     companion object {
         private const val SPLASH_DELAY: Long = 3
@@ -61,10 +62,11 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         super.onResume()
         if (LocalFeatureFlipping.isFeatureActivated(AT_DEBUGGER)) Debugger.create(this, ATInternet.getInstance().defaultTracker)
         sendScreenTag()
+        tagManager.setBatchDoNotDisturbMode(false)
     }
 
     open fun sendScreenTag() {
-        tagManager.tagScreenView(this, javaClass.simpleName)
+        tagManager.tagScreenView(this, screenName)
     }
 
     override fun onPause() {
@@ -76,6 +78,8 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         dialog?.dismiss()
         super.onDestroy()
     }
+
+
 
     override fun setContentView(layoutResID: Int) {
         super.setContentView(layoutResID)
@@ -140,10 +144,10 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
                                 when (appVersionInfo.status) {
                                     AppVersionInfos.Status.BLOCKED -> displayBlockedDialog(appVersionInfo.message!!)
                                     AppVersionInfos.Status.OPTIONAL_UPDATE -> displayOptionalUpdateDialog(appVersionInfo.message!!,
-                                                                                                          appVersionInfo.lastAppUrl,
-                                                                                                          appAvailableAction)
+                                            appVersionInfo.lastAppUrl,
+                                            appAvailableAction)
                                     AppVersionInfos.Status.MANDATORY_UPDATE -> displayMandatoryUpdateDialog(appVersionInfo.message!!,
-                                                                                                            appVersionInfo.lastAppUrl)
+                                            appVersionInfo.lastAppUrl)
                                     else -> appAvailableAction.invoke()
                                 }
                             },
@@ -191,7 +195,8 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         goTo(Intent(this, SignOutActivity::class.java), REQUEST_SIGN_OUT)
 
     }
-    fun reloadDataLayer(){
+
+    fun reloadDataLayer() {
         tagContext.getDataLayer()
     }
 }

@@ -295,11 +295,12 @@
     <string name="favourite_shopping_empty_list_details">Ajoutez des produits à votre liste de courses depuis nos rayons.</string>
     <string name="favourite_shopping_empty_list_details_button_text">Voir les rayons</string>
     <string name="add_all_items_popup_title">Tout ajouter au panier</string>
-    <string name="add_all_items_popup_value"> Tous les produits de votre liste vont être ajoutés à votre panier pour un total de %s.\nCertains de ces produits sont indisponibles mais pas d\'inquiétude, vous pourrez effectuer le remplacement directement dans votre panier.</string>
+    <string name="add_all_items_popup_value"> Tous les produits de votre liste vont être ajoutés à votre panier pour un total de %s. Certains de ces produits sont indisponibles mais pas d\'inquiétude, vous pourrez effectuer le remplacement directement dans votre panier.</string>
+    <string name="add_all_items_popup_value_only_unavailable_products">Tous les produits de votre liste vont être ajoutés à votre panier. Ces produits sont indisponibles mais pas d\'inquiétude, vous pourrez effectuer le remplacement directement dans votre panier.</string>
     <string name="add_all_items_popup_button_add">Tout ajouter</string>
     <string name="shopping_lists_popup_add_list">Créer une nouvelle liste</string>
     <string name="favourite_shopping_update_list_snackbar_message">Produit ajouté</string>
-    <string name="favourite_shopping_update_list_snackbar_action">Voir ma liste de courses</string>
+    <string name="favourite_shopping_update_list_snackbar_action">Voir ma liste</string>
     <string name="add_shopping_list_popup_title">Créer une liste de courses​</string>
     <string name="add_shopping_list_popup_hint">Ex : Mes courses de la semaine…​</string>
     <string name="add_shopping_list_popup_submit_button_name">Créer ma liste​​</string>
@@ -1484,7 +1485,7 @@
     <string name="bonjour_home_screen">Bonjour</string>
     <string name="bonsoir_home_screen">Bonsoir</string>
     <string name="label_search_product">Rechercher un produit...</string>
-    <string name="shop_animation_title">Les 50 ans d’Intermarché</string>
+    <string name="shop_animation_title">Animations commerciales</string>
     <string name="my_order_home_title">Ma commande</string>
     <string name="my_order_home_title_customisation">Ma commande en cours</string>
     <string name="promo_gallery_title">Toutes nos promotions</string>
@@ -1540,7 +1541,7 @@
     <string name="usual_product_update">modifier produits habituels</string>
     <string name="feature_jackpot">Jackpot</string>
     <string name="feature_favourite_products_list">favourite products list</string>
-    <string name="alcohol_law_title">Interdiction de vente de boissons alcooliques aux mineurs de moins de 18 ans</string>
+    <string name="alcohol_law_title">Interdiction de vente de boissons alcoolisées aux mineurs de moins de 18 ans</string>
     <string name="alcohol_law_text">La preuve de majorité de l\'acheteur est exigée au moment de la vente en ligne. CODE DE LA SANTÉ PUBLIQUE, ART.L.3342–1 et L.3353–3</string>
     <string name="feature_favourite_products_list_second_part">favourite products list (2)</string>
     <string name="feature_lucky_cart">lucky cart</string>

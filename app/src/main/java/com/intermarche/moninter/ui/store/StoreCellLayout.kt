@@ -41,9 +41,9 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : GATagCard
 
     var onStoreClickListener: OnStoreClickListener? = null
 
-    fun bind(model: Model,position:Int?) {
-        eventLabel=position.toString()
-        eventName=context.getString(R.string.interaction_store_locator_list_choose)
+    fun bind(model: Model, position: Int?) {
+        eventLabel = "${position?.plus(1)?:0}"
+        eventName = context.getString(R.string.interaction_store_locator_list_choose)
         accessModeViews = LinkedList(mutableListOf(findViewById<TextView>(R.id.store_locator_store_cell_mode1).apply { hide() },
                                                    findViewById<TextView>(R.id.store_locator_store_cell_mode2).apply { hide() },
                                                    findViewById<TextView>(R.id.store_locator_store_cell_mode3).apply { hide() }))

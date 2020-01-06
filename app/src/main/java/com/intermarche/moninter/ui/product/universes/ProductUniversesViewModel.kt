@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.product.universes
 
 import android.annotation.SuppressLint
 import androidx.databinding.ObservableArrayList
-import androidx.databinding.ObservableBoolean
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
 import com.intermarche.moninter.domain.product.category.ProductCategory
@@ -18,7 +17,6 @@ import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.subjects.BehaviorSubject
 import timber.log.Timber
 
@@ -54,12 +52,13 @@ open class ProductUniversesViewModel(private val getUniverses: GetUniversesUseCa
     }
 
     @SuppressLint("CheckResult")
-    fun setHomeUniverse() {
+    fun setHomeUniverse(onCompleteAction: (() -> Unit)? = null) {
         getUniverses.execute(forceLoad = true)
                 .subscribeOn(ItmSchedulers.io())
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .first(Triple(null, emptyList(), false))
+                .doFinally(onCompleteAction)
                 .subscribe({ triple ->
                                homeUniverseItemViewModels.clear()
                                triple.first?.let { gallery ->

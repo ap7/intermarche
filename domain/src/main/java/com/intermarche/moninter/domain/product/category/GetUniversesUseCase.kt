@@ -1,19 +1,14 @@
 package com.intermarche.moninter.domain.product.category
 
-import android.graphics.Path.Op
 import com.intermarche.moninter.domain.store.NotECommerceStoreException
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.shop.Gallery
 import com.intermarche.moninter.domain.store.shop.HomeGalleries
-import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.user.StoreStatusException
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.store.user.toStoreOrException
-import com.intermarche.moninter.utils.Optional
-import com.intermarche.moninter.utils.TimeFormatter
 import io.reactivex.Observable
-import io.reactivex.ObservableSource
 import io.reactivex.Single
 import timber.log.Timber
 

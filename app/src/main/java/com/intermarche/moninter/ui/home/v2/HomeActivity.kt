@@ -201,6 +201,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
             listener = this@HomeActivity
             this@HomeActivity.lifecycle.addObserver(this)
         }
+        binding.productUniversesViewModel = productUniversesViewModel
     }
 
     override fun onNewIntent(intent: Intent?) {
@@ -351,15 +352,12 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                                exceptionReporter.reportException(error)
                            })
 
-        if (binding.productUniversesViewModel == null) {
-            binding.productUniversesViewModel = productUniversesViewModel
-        }
-        productUniversesViewModel.setHomeUniverse()
-
-        viewModel.retryGalleries { homeGalleries ->
-            homeGalleries.homeGallery?.shops?.let {
-                tagManager.sendGalleriesECom(this, homeShop = it, from = HOME)
-            }
+        productUniversesViewModel.setHomeUniverse {
+            viewModel.retryGalleries(forceLoad = false, onSuccessListener = { homeGalleries ->
+                homeGalleries.homeGallery?.shops?.let {
+                    tagManager.sendGalleriesECom(this, homeShop = it, from = HOME)
+                }
+            })
         }
 
         disposables += viewModel.observeHomeShopAnimations()
@@ -546,11 +544,11 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
             retryLoyalty()
             retryPendingOrders()
             retryShopAnimationsLoad()
-            retryGalleries { homeGalleries ->
+            retryGalleries(onSuccessListener = { homeGalleries ->
                 homeGalleries.homeGallery?.shops?.let {
                     tagManager.sendGalleriesECom(this@HomeActivity, homeShop = it, from = HOME)
                 }
-            }
+            })
             loadBanner()
         }
         swipeRefresh.isRefreshing = false

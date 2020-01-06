@@ -32,15 +32,15 @@ abstract class HomeGalleryViewModel(private val interactor: GetHomeGalleriesInte
 
     private val disposables = CompositeDisposable()
     abstract val onSubscribeAction: () -> Unit
-    fun loadGalleries(onSuccessListener: ((HomeGalleries) -> Unit)? = null, onErrorAction: ((Throwable) -> Unit)? = null, isForCheck: Boolean = false) {
-        disposables += interactor.execute(true)
+    fun loadGalleries(onSuccessListener: ((HomeGalleries) -> Unit)? = null, onErrorAction: ((Throwable) -> Unit)? = null, isForCheck: Boolean = false, forceLoad: Boolean = false) {
+        disposables += interactor.execute(force = forceLoad)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .doOnSubscribe {
-                    homeGalleryList.clear()
                     onSubscribeAction.invoke()
                 }
                 .subscribe({
+                               homeGalleryList.clear()
                                if (!isForCheck) {
                                    onSuccess(it)
                                }

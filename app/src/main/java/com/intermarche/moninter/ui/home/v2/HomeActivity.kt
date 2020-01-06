@@ -201,6 +201,8 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
             listener = this@HomeActivity
             this@HomeActivity.lifecycle.addObserver(this)
         }
+        tagManager.setBatchDoNotDisturbMode(false)
+
     }
 
     override fun onNewIntent(intent: Intent?) {

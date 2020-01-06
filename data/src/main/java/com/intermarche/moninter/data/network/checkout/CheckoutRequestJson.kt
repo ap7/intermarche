@@ -6,6 +6,7 @@ import com.intermarche.moninter.data.network.cart.LastSynchronizedShoppingCartJs
 import com.intermarche.moninter.data.network.cart.LastSynchronizedShoppingCartJson.ItemJson
 import com.intermarche.moninter.data.network.cart.LastSynchronizedShoppingCartJson.ItemJson.ProductJson
 import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponseJson
+import com.intermarche.moninter.data.network.product.CatalogProduct.MKP
 import com.intermarche.moninter.domain.cart.CartSnapshot
 
 data class CheckoutRequestJson(@SerializedName("panier") val shoppingCart: ShoppingCartJson,
@@ -14,7 +15,7 @@ data class CheckoutRequestJson(@SerializedName("panier") val shoppingCart: Shopp
         fun buildShoppingCartJson(shoppingCart: ShoppingCartSynchronizeResponseJson.ShoppingCartJson): ShoppingCartJson {
             val events = emptyList<EventJson>()
             val products = ArrayList<ItemJson>()
-            shoppingCart.products.forEach {
+            shoppingCart.products.filter { it.product.catalog!=MKP}.forEach {
                 products.add(ItemJson(acceptsSubstitution = it.acceptsSubstitution, product = ProductJson(it.product.productId
                                                                                                                   ?: "", emptyList(), it.product.privateData), comment = it.comment
                         ?: "", quantity = it.quantity))

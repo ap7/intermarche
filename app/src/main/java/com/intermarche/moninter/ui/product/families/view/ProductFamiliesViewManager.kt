@@ -23,6 +23,9 @@ class ProductFamiliesViewManager(private val view: View,
                                  private val shelf: ProductCategory,
                                  private val universe: ProductCategory,
                                  private val tagContext: TagContext) {
+    companion object {
+    const val SCREEN_NAME_FAMILIES="ProductFamiliesViewManager"
+    }
 
     private val tabs by view.bindView<TabLayout>(R.id.families_tabs)
     private val viewPager by unsafeLazy {
@@ -38,6 +41,7 @@ class ProductFamiliesViewManager(private val view: View,
 
                         override fun onPageSelected(position: Int) {
                             tagContext.updatePageSubSubCategory(familiesAdapter.families[position].name)
+                            tagManager.tagScreenView(context = view.context, appellant = SCREEN_NAME_FAMILIES)
                             tagManager.sendFamilyVisited(familiesAdapter.families[position].name)
                         }
                     })
@@ -50,21 +54,21 @@ class ProductFamiliesViewManager(private val view: View,
 
     fun setFamilies(items: List<UiCategory>, familyId: Int? = null) {
         if (items == familiesAdapter.families) return // Do not reload pager when nothing changed
-
         PagerAdapter(view.context, supportFragmentManager, items, shelf, universe).let {
             familiesAdapter = it
             viewPager.adapter = it
         }
-        if (familyId!=null){
+        if (familyId != null) {
             val indexOfFamily = items.map {
                 it.category.id
             }.indexOf(familyId)
-            if (indexOfFamily!=-1){
-                viewPager.setCurrentItem(indexOfFamily,true)
+            if (indexOfFamily != -1) {
+                viewPager.setCurrentItem(indexOfFamily, true)
             }
         }
 
         tagContext.updatePageSubSubCategory(items[viewPager.currentItem].name)
+        tagManager.tagScreenView(context = view.context, appellant = SCREEN_NAME_FAMILIES)
         tagManager.sendFamilyVisited(items[viewPager.currentItem].name)
     }
 

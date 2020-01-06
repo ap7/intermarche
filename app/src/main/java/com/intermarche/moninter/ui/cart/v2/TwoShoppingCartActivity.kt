@@ -37,7 +37,7 @@ class TwoShoppingCartActivity : BaseActivity(R.layout.shopping_carts_types_activ
         viewModel.shouldSendScreenTag.subscribe(
                 {
                     if (it) {
-                        tagManager.tagScreenView(this, this::class.java.simpleName)
+                        tagManager.tagScreenView(this, screenName)
                         viewModel.shouldSendScreenTag.onNext(false)
                     }
                 }, {
@@ -55,6 +55,10 @@ class TwoShoppingCartActivity : BaseActivity(R.layout.shopping_carts_types_activ
 
     override fun onStoreSelectorClick() {
         goTo(StoreLocatorActivity.createIntent(this))
+    }
+
+    override fun updateScreenName(screenName: String) {
+        this.screenName = screenName
     }
 
 

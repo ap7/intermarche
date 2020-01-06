@@ -17,7 +17,7 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import timber.log.Timber
 
-abstract class CheckoutFlowActivity(layoutId: Int, val checkUserInActivity: Boolean = true) : PagerViewBaseActivity(layoutId) {
+abstract class CheckoutFlowActivity(layoutId: Int, val checkUserInActivity: Boolean = true, val sendEcomCheckoutProgress: Boolean = true) : PagerViewBaseActivity(layoutId) {
 
     abstract var viewModel: CheckoutViewModel
 
@@ -51,7 +51,9 @@ abstract class CheckoutFlowActivity(layoutId: Int, val checkUserInActivity: Bool
 
     override fun onResume() {
         super.onResume()
-        tagManager.sendCheckoutStepECom(this, viewModel.shoppingCart.getItems(ITM).toList())
+        if (sendEcomCheckoutProgress) {
+            tagManager.sendCheckoutStepECom(this, viewModel.shoppingCart.getItems(ITM).toList())
+        }
         if (footerView?.isDisplayingCartSummary == true)
             viewModel.cartFooter().apply {
                 footerView!!.update(viewModel.totalPayableLabel(), itemCountLabel)

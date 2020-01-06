@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.os.Handler
 import android.provider.Settings
 import androidx.databinding.DataBindingUtil
 import com.google.android.material.snackbar.Snackbar
@@ -43,6 +44,20 @@ class NotificationsActivity : NavigableActivity(R.layout.account_preferences_not
         }
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        intent?.extras?.let {
+            // set delay to show to the user the optin change
+            Handler().postDelayed({
+                                      if (!isFinishing) {
+                                          if (it.getBoolean(EXTRA_FORCE_OPTIN, false)) {
+                                              viewModel.form.mobileNotifications = true
+                                          }
+                                          if (it.getBoolean(EXTRA_SHOW_APP_SETTING, false)) {
+                                              onGotoSystemPreferences()
+                                          }
+                                      }
+                                  }, 300)
+
+        }
 
     }
 
@@ -104,7 +119,17 @@ class NotificationsActivity : NavigableActivity(R.layout.account_preferences_not
     /* ***************** */
 
     companion object {
-        fun createIntent(source: Activity) = source.intentFor<NotificationsActivity>()
-        const val NOTIFICATION_SETTINGS_REQUEST_CODE = 10
+        fun createIntent(source: Activity, forceOptin: Boolean = false, showAppSettings: Boolean = false) = source.intentFor<NotificationsActivity>()
+                .apply {
+                    if (forceOptin) {
+                        putExtra(EXTRA_FORCE_OPTIN, true)
+                    }
+                    if (showAppSettings) {
+                        putExtra(EXTRA_SHOW_APP_SETTING, true)
+                    }
+                }
+
+        const val EXTRA_FORCE_OPTIN = "extra_force_optin"
+        const val EXTRA_SHOW_APP_SETTING = "extra_show_app_setting"
     }
 }

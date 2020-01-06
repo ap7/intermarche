@@ -2,9 +2,8 @@ package com.intermarche.moninter.data.network.product
 
 import android.os.Parcelable
 import com.google.gson.annotations.SerializedName
-import com.intermarche.moninter.data.network.cart.Catalogue
 import com.intermarche.moninter.data.network.product.ProductJson.BenefitJson
-import com.intermarche.moninter.domain.product.Benefit
+import com.intermarche.moninter.data.network.product.details.FlashSaleJson
 import com.intermarche.moninter.domain.product.Delivery
 
 import com.intermarche.moninter.domain.product.Vendeur
@@ -42,7 +41,7 @@ data class ProductJson(
         @SerializedName("origine") val productOrigin: String? = null,
         @SerializedName("idUnivers") val universeId: Int?,
         @SerializedName("dispoCataloguePdv") val isAvailableInStore: Boolean?,
-        @SerializedName("catalog")val catalog :CatalogProduct?,
+        @SerializedName("catalog") val catalog: CatalogProduct?,
         @SerializedName("offers") val offers: List<SimilarOfferJson>? = emptyList(),
         @SerializedName("marketplace") val marketPlace: ProductMarketPlaceJson? = null) : Parcelable {
 
@@ -59,7 +58,8 @@ data class ProductJson(
                            @SerializedName("remise") val discount: Double,
                            @SerializedName("dateFin") val endDate: String?,
                            @SerializedName("quantiteLot") val bundleSize: Int?,
-                           @SerializedName("maxDeclenchement") val maxAllowedCount: Int?) : Parcelable
+                           @SerializedName("maxDeclenchement") val maxAllowedCount: Int?,
+                           @SerializedName("venteFlash") val flashSaleJson: FlashSaleJson? = null) : Parcelable
 
     @Parcelize
     data class PictogramJson(
@@ -70,6 +70,7 @@ data class ProductJson(
             @SerializedName("idZone") val idZone: Int,
             @SerializedName("infoBulle") val tooltip: String?) : Parcelable
 }
+
 @Parcelize
 data class ProductMarketPlaceJson(
         val delivery: Delivery?,
@@ -79,22 +80,23 @@ data class ProductMarketPlaceJson(
         @SerializedName("avantages") val benefits: List<BenefitJson>?,
         val seller: Vendeur?
 ) : Parcelable
+
 @Parcelize
 data class SimilarOfferJson(
         val bestOffer: Boolean,
         val delivery: Delivery?,
         @SerializedName("offerId", alternate = arrayOf("offer_id")) val offerId: String?,
-        @SerializedName("unit_price", alternate = arrayOf("prix","unitPrice")) val price: Double,
-        @SerializedName("price")val amount:Double?,
+        @SerializedName("unit_price", alternate = arrayOf("prix", "unitPrice")) val price: Double,
+        @SerializedName("price") val amount: Double?,
         val state: String?,
         val seller: Vendeur?,
         val prixBarre: Double?,
         val quantity: Int = 0,
         val stock: Int?,
-        @SerializedName("avantages")val benefits: List<BenefitJson>?
+        @SerializedName("avantages") val benefits: List<BenefitJson>?
 ) : Parcelable
 
-enum class CatalogProduct(value: String){
+enum class CatalogProduct(value: String) {
     MKP(value = "MKP"),
     PDV(value = "PDV")
 }

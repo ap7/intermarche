@@ -86,6 +86,14 @@
             android:id="@+id/feature_favourite_products_list_second_part"
             android:checkable="true"
             android:title="@string/feature_favourite_products_list_second_part"/>
+        <item
+            android:id="@+id/feature_lucky_cart"
+            android:checkable="true"
+            android:title="@string/feature_lucky_cart"/>
+        <item
+            android:id="@+id/feature_flash_sale"
+            android:checkable="true"
+            android:title="@string/feature_flash_sale"/>
 
     </group>
 </menu>

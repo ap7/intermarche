@@ -21,6 +21,8 @@ import com.intermarche.moninter.analytics.trackers.google.FireBaseTagManager
 import com.intermarche.moninter.data.AppLifecycleRouter
 import com.intermarche.moninter.data.DataProductCategoryRepository
 import com.intermarche.moninter.data.ItmUserSession
+import com.intermarche.moninter.data.advertisement.LuckyCartRepositoryImpl
+import com.intermarche.moninter.data.advertisement.LuckyCartApi
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.cache.InMemoryCache
 import com.intermarche.moninter.data.cache.LRUPersistentCache
@@ -99,6 +101,7 @@ import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.EmailActivationRepository
 import com.intermarche.moninter.domain.account.NewsletterService
 import com.intermarche.moninter.domain.account.SyncAccountService
+import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
@@ -641,4 +644,7 @@ class DataModule {
     fun provideFireBaseAnalytics(application: Context): FirebaseAnalytics {
         return FirebaseAnalytics.getInstance(application)
     }
+    @Provides
+    @Singleton
+    fun provideLuckyCartRepository(adsApi: LuckyCartApi) : LuckyCartRepository = LuckyCartRepositoryImpl(adsApi)
 }

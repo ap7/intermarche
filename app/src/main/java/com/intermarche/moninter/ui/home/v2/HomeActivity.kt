@@ -5,15 +5,14 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.FrameLayout
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.id
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.analytics.TagContext
-import com.intermarche.moninter.analytics.TagContext.Companion
-import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.HOME
-import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.RAYON
+import com.intermarche.moninter.data.advertisement.Banner
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.home.HomeCustomisation
 import com.intermarche.moninter.domain.home.KeyHomeItems.COMMANDES
@@ -29,6 +28,7 @@ import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.shop.Gallery
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.user.StorePresent
+import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.databinding.bind
@@ -36,6 +36,7 @@ import com.intermarche.moninter.tools.featureflipping.FeatureEnum.HOME_V2
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.SEARCH_WITH_SCAN
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isCustomisationHomeEnabled
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isLuckyCartEnabled
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.NavigableActivity
@@ -70,7 +71,6 @@ import com.intermarche.moninter.ui.store.StoreDetailActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.DRIVE
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsActivity
-import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.bindView
@@ -114,6 +114,9 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     private val swipeRefresh by bindView<SwipeRefreshLayout>(R.id.swipe_refresh_home)
 
     private val homeStoreLayout by bindView<HomeStoreLayout>(R.id.home_store_layout)
+
+    private val luckyCartBanner by bindView<FrameLayout>(R.id.luckyCartBanner)
+
     private val prospectusesViewManager by lazy {
         ProspectusesViewManager(findViewById<View>(id.home_prospectuses),
                                 ::showProspectus,
@@ -132,6 +135,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     }
 
     private val disposables = CompositeDisposable()
+    private val luckyCartDisposable = CompositeDisposable()
     @Inject lateinit var viewModel: HomeViewModel
     @Inject lateinit var productUniversesViewModel: ProductUniversesViewModel
     @Inject lateinit var exceptionReporter: ExceptionReporter
@@ -192,6 +196,11 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         homeCustomisationViewModel = getViewModel { homeCustomisationViewModelFactory.supply() }
         home_pending_order_title.text = getString(R.string.my_order_home_title)
 
+        homeGalleries = viewModel.homeGalleries as HomeGalleryViewModelV2
+        binding.homeGalleriesViewModel = homeGalleries?.apply {
+            listener = this@HomeActivity
+            this@HomeActivity.lifecycle.addObserver(this)
+        }
         tagManager.setBatchDoNotDisturbMode(false)
 
     }
@@ -284,32 +293,23 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         disposables += viewModel.observeStore()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ storeStatus ->
-                               when (storeStatus) {
-                                   is StorePresent -> {
-                                       homeStoreLayout.bindStore(storeStatus.store,
-                                                                 onChangeStoreClickListener = { goTo(StoreLocatorActivity.createIntent(this), REQUEST_CODE_LOCATOR) },
-                                                                 onStoreDetailsClickListener = {
-                                                          tagManager.tagEvent(context = this, eventLabel = "${tagContext.screensVariables[TagContext.STORE_ID_ITM_KEY]}::${tagContext.screensVariables.get(TagContext.STORE_CITY_KEY)}", appellant = getString(string.interaction_home_show_shop_details))
-                                                          goTo(StoreDetailActivity.createIntent(this, storeStatus.store, DRIVE))
-                                                      },
-                                                                 onTimeSlotsClickListener = {
-                                                          goTo(TimeSlotsActivity.createIntent(this))
-                                                      })
-                                       if (storeStatus.store.eCommerceIsAvailable()) {
-                                           manageNextTimeSlot()
-                                       } else {
-                                           homeStoreLayout.hideNextTimeSlot()
-                                       }
-                                   }
-                                   else -> handleStoreStatus(storeStatus)
-                               }
+                .subscribe({
+                               bindStore(it)
+
                            }, {
                                Timber.e(it)
                            })
+
+
+
+
         if (isCustomisationHomeEnabled()) {
             var index = 1
             HomeCustomisation.items.forEach {
+                if (isLuckyCartEnabled() && index == (HomeCustomisation.items.size)) {
+                    rearrangeItemView(R.id.luckyCartBanner, index)
+                    index++
+                }
                 when (it.keyLocal) {
                     PROSPECTUS -> {
                         rearrangeItemView(R.id.home_prospectuses, index)
@@ -358,25 +358,11 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         }
         productUniversesViewModel.setHomeUniverse()
 
-
-
-        viewModel.hideGalleries(false)
-        if (homeGalleries == null) {
-            homeGalleries = viewModel.homeGalleries as HomeGalleryViewModelV2
-            if (homeGalleries is HomeGalleryViewModelV2) {
-                binding.homeGalleriesViewModel = homeGalleries?.apply {
-                    listener = this@HomeActivity
-                }
-            }
-        }
-        viewModel.retryGalleries() { homeGalleries ->
+        viewModel.retryGalleries { homeGalleries ->
             homeGalleries.homeGallery?.shops?.let {
                 tagManager.sendGalleriesECom(this, homeShop = it, from = HOME)
             }
         }
-
-
-
 
         disposables += viewModel.observeHomeShopAnimations()
                 .subscribeOn(ItmSchedulers.io())
@@ -432,6 +418,50 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         binding.txtUserName.text = welcomeMsg
     }
 
+    private fun bindStore(storeStatus: StoreStatus) {
+        when (storeStatus) {
+            is StorePresent -> {
+                homeStoreLayout.bindStore(storeStatus.store,
+                                          onChangeStoreClickListener = { goTo(StoreLocatorActivity.createIntent(this), REQUEST_CODE_LOCATOR) },
+                                          onStoreDetailsClickListener = {
+                                              tagManager.tagEvent(context = this, eventLabel = "${tagContext.screensVariables[TagContext.STORE_ID_ITM_KEY]}::${tagContext.screensVariables.get(TagContext.STORE_CITY_KEY)}", appellant = getString(string.interaction_home_show_shop_details))
+                                              goTo(StoreDetailActivity.createIntent(this, storeStatus.store, DRIVE))
+                                          },
+                                          onTimeSlotsClickListener = {
+                                              goTo(TimeSlotsActivity.createIntent(this))
+                                          })
+                if (storeStatus.store.eCommerceIsAvailable()) {
+                    manageNextTimeSlot()
+                } else {
+                    homeStoreLayout.hideNextTimeSlot()
+                }
+                loadBanner(storeStatus)
+            }
+        }
+    }
+
+    private fun loadBanner(storeStatus: StorePresent? = null) {
+
+        luckyCartDisposable.clear()
+
+        luckyCartDisposable += viewModel.loadLuckyCartBanner(storeStatus?.store?.id).subscribe(::displayBanner, ::removeBanner)
+    }
+
+    private fun displayBanner(banner: Banner) {
+        removeBanner()
+
+        addLuckyCartClick(banner)
+        luckyCartBanner.addView(banner.getView(this))
+    }
+
+    private fun removeBanner(error: Throwable? = null) {
+        error?.let {
+            Timber.e(it)
+        }
+        luckyCartBanner.removeAllViews()
+        luckyCartBanner.visibility = View.VISIBLE
+    }
+
     private fun manageNextTimeSlot() {
         disposables += viewModel.observeStoreNextTimeSlot()
                 .subscribeOn(ItmSchedulers.io())
@@ -457,6 +487,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     override fun onPause() {
         super.onPause()
         disposables.clear()
+        luckyCartDisposable.clear()
     }
 
     private fun rearrangeItemView(id: Int, newPosition: Int) {
@@ -517,11 +548,12 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
             retryLoyalty()
             retryPendingOrders()
             retryShopAnimationsLoad()
-            retryGalleries() { homeGalleries ->
+            retryGalleries { homeGalleries ->
                 homeGalleries.homeGallery?.shops?.let {
                     tagManager.sendGalleriesECom(this@HomeActivity, homeShop = it, from = HOME)
                 }
             }
+            loadBanner()
         }
         swipeRefresh.isRefreshing = false
     }

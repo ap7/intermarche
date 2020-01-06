@@ -26,6 +26,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MARKET_PLACE
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.CallbackActivity
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
@@ -33,6 +34,7 @@ import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersA
 import com.intermarche.moninter.ui.account.loyalty.voucher.VoucherDetailsActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountOrdersActivity
+import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
 import com.intermarche.moninter.ui.account.ordersListMarketPlace.AccountOrdersListWithMarketPlaceActivity
 import com.intermarche.moninter.ui.account.signup.StoreNotSelectedException
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
@@ -70,7 +72,8 @@ class UriToIntentMapper(private val activity: Activity,
                         private val syncer: ShoppingCartSyncer,
                         private val productCategoryRepository: ProductCategoryRepository,
                         private val favouriteListsRepository: FavouriteListsRepository,
-                        private val userProfile: UserProfile) {
+                        private val userProfile: UserProfile,
+                        private val notificationsManager: MobileNotificationsManager) {
 
     companion object {
         private const val HTTP_SCHEME = "http"
@@ -137,8 +140,26 @@ class UriToIntentMapper(private val activity: Activity,
                 uri.encodedPath.matches(ACCOUNT_VALIDATION_PATH.toRegex()) -> emitter.onSuccess(EmailActivationActivity.createIntentWithUri(activity, uri))
                 uri.encodedPath.matches(MKP_RECAP_PATH.toRegex()) -> manageRemainingItmCart(emitter)
                 uri.encodedPath.matches(RAYONS_PATH.toRegex()) -> manageNavigationToRayon(uri, emitter)
+                uri.encodedPath.matches(OPTIN_USER_PATH.toRegex()) -> manageUserOptin(uri, emitter)
                 else -> emitter.onSuccess(splashScreenIntent)
             }
+        }
+    }
+
+    private fun manageUserOptin(uri: Uri, emitter: SingleEmitter<Intent>) {
+        if (userSession.isSignedIn()) {
+            uri.lastPathSegment?.let {
+                if (it == PUSH) {
+                    emitter.onSuccess(NotificationsActivity.createIntent(source = activity,
+                                                                         forceOptin = !notificationsManager.isNotificationOptin(),
+                                                                         showAppSettings = !notificationsManager.isSystemNotificationEnabled()))
+
+                } else {
+                    emitter.onSuccess(NotificationsActivity.createIntent(source = activity))
+                }
+            } ?: emitter.onSuccess(NotificationsActivity.createIntent(source = activity))
+        } else {
+            emitter.onError(Throwable("User not connected"))
         }
     }
 

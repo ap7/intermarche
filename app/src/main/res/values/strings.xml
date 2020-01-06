@@ -1033,6 +1033,7 @@
     <string name="account_empty_address_desc">Enregistrez votre première adresse\u00a0! Elle sera définie comme adresse de livraison par défaut.</string>
     <string name="account_empty_address_button">Compléter mon compte</string>
     <string name="account_empty_address_msg_dialog">Vous ne pourrez pas finaliser votre commande si votre compte n\'est pas complet. Êtes-vous sur de vouloir quitter cette page ?</string>
+    <string name="account_empty_address_reminder_msg_dialog">Prenez quelques secondes pour compléter votre compte. Et vous pourrez finaliser votre commande !</string>
 
     <string name="account_help_title">Aide et contact</string>
     <string name="account_help_need_help">Besoin d\'aide ou de conseils\u00a0?</string>
@@ -1532,6 +1533,9 @@
     <string name="add_product_to_shopping_list_text">Ajouter ce produit à une liste</string>
     <string name="add_product_to_shopping_list_button">Ajouter</string>
 
+    <!--Flash sal -->
+    <string name="flash_chrono_withoutDay">VENTE FLASH %02dH %02dM %02dS</string>
+    <string name="flash_chrono_withDay">VENTE FLASH %02dJ %02dH %02dM %02dS</string>
     <!--Feature flipping titles-->
     <string name="feature_fid_order_date">Fid en date de commande</string>
     <string name="usual_product_update">modifier produits habituels</string>
@@ -1540,5 +1544,8 @@
     <string name="alcohol_law_title">Interdiction de vente de boissons alcoolisées aux mineurs de moins de 18 ans</string>
     <string name="alcohol_law_text">La preuve de majorité de l\'acheteur est exigée au moment de la vente en ligne. CODE DE LA SANTÉ PUBLIQUE, ART.L.3342–1 et L.3353–3</string>
     <string name="feature_favourite_products_list_second_part">favourite products list (2)</string>
+    <string name="feature_lucky_cart">lucky cart</string>
+    <string name="feature_flash_sale">Vente flash</string>
+
 
 </resources>

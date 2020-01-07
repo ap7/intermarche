@@ -20,10 +20,7 @@ import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
-import com.intermarche.moninter.ui.BaseFragment
-import com.intermarche.moninter.ui.State
-import com.intermarche.moninter.ui.asError
-import com.intermarche.moninter.ui.asSuccess
+import com.intermarche.moninter.ui.*
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.product.families.ProductListViewModel
@@ -81,7 +78,6 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks, 
     /* ***************** */
     /*     Life cycle    */
     /* ***************** */
-
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -141,6 +137,17 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks, 
                                Timber.e(it.toString())
                            })
         viewModel.setCategory(family.id)
+
+        disposables += viewModel.loadLuckyCartBanner(shelf.id.toString()).subscribe({ banner ->
+            productListViewManager.setLuckyCartBanner(banner, 5)
+            activity.let { context ->
+                if (context is NavigableActivity) {
+                    context.addLuckyCartClick(banner)
+                }
+            }
+        }, {
+            Timber.e(it)
+        })
     }
 
     override fun onPause() {

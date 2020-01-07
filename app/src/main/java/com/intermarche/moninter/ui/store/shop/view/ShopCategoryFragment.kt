@@ -118,7 +118,7 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
 
         disposables += viewModel.loadLuckyCartBanner(parentShop.shopId)
                 .subscribe({ banner ->
-                    productListViewManager.setLuckyCartBanner(banner)
+                    productListViewManager.setLuckyCartBanner(banner, 2, 30)
                     activity?.let { context ->
                         if (context is NavigableActivity) {
                             context.addLuckyCartClick(banner)

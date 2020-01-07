@@ -110,8 +110,12 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
         }
     }
 
-    fun setLuckyCartBanner(banner: Banner){
-        productsAdapter.luckyCartBanner = banner
+    fun setLuckyCartBanner(banner: Banner, position: Int, repeatAfter: Int){
+        productsAdapter.setLuckyCartBanner(banner, position, repeatAfter)
+    }
+
+    fun setLuckyCartBanner(banner: Banner, position: Int){
+        productsAdapter.setLuckyCartBanner(banner, position)
     }
 
     fun onLoading() {

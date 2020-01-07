@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.product.families
 
+import android.os.Bundle
 import androidx.databinding.ObservableBoolean
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.core.product.ProductListResult
@@ -7,7 +8,10 @@ import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.product.addPage
 import com.intermarche.moninter.core.product.applySelections
 import com.intermarche.moninter.core.product.toSelectedFilters
+import com.intermarche.moninter.data.advertisement.AdPartner
+import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.advertisement.AdsEmplacements
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.ProductList
@@ -39,7 +43,8 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
                            private val resources: AndroidResources,
                            userSession: UserSession,
                            private val exceptionReporter: ExceptionReporter,
-                           tagContext: TagContext) : QuantityPickerViewModel(shoppingCart, userSession, tagContext) {
+                           tagContext: TagContext,
+                           val adsFactory: AdsFactory) : QuantityPickerViewModel(shoppingCart, userSession, tagContext) {
 
     /**
      * Observe the product list for the given category. Resilient to subscribe/unsubscribe, will
@@ -120,6 +125,12 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
     }
 
     fun nextPage(): Unit = queryParams.accept(queryParams.value.copy(page = lastProductList.lastPageIndex + 1))
+
+    fun loadLuckyCartBanner(pdvId: String) = adsFactory.loadBanner(AdPartner.LUCKY_CART, Bundle().apply {
+        putString(AdsFactory.KEY_PDV_ID, pdvId)
+        putString(AdsFactory.KEY_PAGE, AdsEmplacements.PAGE_CATEGORIES)
+    })
+            .subscribeOn(ItmSchedulers.io()).observeOn(ItmSchedulers.mainThread())
 }
 
 private data class QueryParams(val page: Int = 1,

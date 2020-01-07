@@ -3,6 +3,7 @@ package com.intermarche.moninter.di
 import android.app.Application
 import android.content.Context
 import com.crashlytics.android.answers.Answers
+import com.criteo.storetailsdk.extras.interfaces.StoRetrieverInterface
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.vision.barcode.Barcode
@@ -93,6 +94,8 @@ import com.intermarche.moninter.system.AppVersionManager
 import com.intermarche.moninter.system.ApplicationInfo
 import com.intermarche.moninter.system.MobileNotificationsManager
 import com.intermarche.moninter.tools.analytics.TagTasks
+import com.intermarche.moninter.tools.criteo.CriteoSdkManager
+import com.intermarche.moninter.tools.criteo.StoRetrieverInterfaceImp
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
@@ -409,6 +412,12 @@ class AppModule(private val application: Application) {
     @Provides
     fun provideAuthorizationService(context: Context, authConfiguration: AppAuthConfiguration): AuthorizationService {
         return AuthorizationService(context, authConfiguration)
+    }
+
+    @Singleton
+    @Provides
+    fun provideCriteoSdkManager(userStoresManager: UserStoresManager, tagContext: TagContext, stoRetrieverInterface: StoRetrieverInterface): CriteoSdkManager {
+        return CriteoSdkManager(userStoresManager = userStoresManager, applicationContext = application, tagContext = tagContext, stoRetrieverInterface = stoRetrieverInterface)
     }
 
     @Provides
@@ -788,5 +797,11 @@ class AppModule(private val application: Application) {
     @Provides
     fun provideRefreshTokenService(authStateManager: AuthStateManager): RefreshTokenService {
         return NetworkRefreshTokenService(authStateManager)
+    }
+
+    @Provides
+    @Singleton
+    fun provideStoRetrieverInterface(shoppingCart: ShoppingCart, getProductDetailsInteractor: GetProductDetailsInteractor): StoRetrieverInterface {
+        return StoRetrieverInterfaceImp(shoppingCart, getProductDetailsInteractor)
     }
 }

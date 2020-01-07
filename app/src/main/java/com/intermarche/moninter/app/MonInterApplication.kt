@@ -151,12 +151,12 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
             when (it) {
                 Criteo -> {
                     checkVendorAndInit(it.idDidomi) {
-
+                        Timber.e("enable criteo")
+                        appInitializer.tagManager.initCriteo()
                     }
                 }
                 Lucky_cart -> {
                     checkVendorAndInit(it.idDidomi) {
-
                         appInitializer.adsFactory.optInPartner(LUCKY_CART, true)
                     }
 

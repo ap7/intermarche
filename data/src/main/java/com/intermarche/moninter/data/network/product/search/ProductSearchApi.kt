@@ -21,10 +21,9 @@ interface ProductSearchApi {
     fun search(@Path("storeId") storeId: String,
                @Body body: ProductSearchRequestJson): Single<ProductsSearchResponseJson>
 
-
     @DELETE("/produits/v2/consommateurs/{accountId}/produits-favoris")
     fun deleteUsualProducts(@Path("accountId") accountId: String,
-                            @Query ("eans") eans: List<String>): Completable
+                            @Query("eans") eans: List<String>): Completable
 
     @GET("produits/v2/consommateurs/{accountId}/produits-favoris")
     fun usualProducts(@Path("accountId") accountId: String): Single<List<ProductJson>>

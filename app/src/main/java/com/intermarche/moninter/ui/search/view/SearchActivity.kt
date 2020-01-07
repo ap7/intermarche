@@ -8,6 +8,7 @@ import android.view.View
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.SearchView.OnQueryTextListener
 import androidx.recyclerview.widget.DefaultItemAnimator
+import com.criteo.storetailsdk.view.managing.StoPageType.StoSearchPage
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagError
@@ -306,6 +307,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                                                                      items = productList.products,
                                                                      lastPageIndex = productList.lastPageIndex)
                                            tagManager.sendFinishDisplayProductsBySearch()
+                                           tagManager.trackScreenCriteo(StoSearchPage)
 
                                        }
                                        state.error -> handleError(state.asError())

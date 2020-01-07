@@ -7,6 +7,10 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.AlertDialog
+import com.criteo.storetailsdk.extras.StoEventCommunicator
+import com.criteo.storetailsdk.extras.StoFormatsListener
+import com.criteo.storetailsdk.view.models.StoButterfly
+import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.product.toSelectedFilters
@@ -15,6 +19,7 @@ import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.asError
@@ -37,7 +42,8 @@ import io.reactivex.subjects.BehaviorSubject
 import timber.log.Timber
 import javax.inject.Inject
 
-class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
+class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks, StoFormatsListener {
+
 
     companion object {
         private const val ARG_FAMILY_CATEGORY = "x-family-category"
@@ -54,6 +60,7 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
     }
 
     @Inject lateinit var viewModel: ProductListViewModel
+    @Inject lateinit var criteoSdkManager: CriteoSdkManager
     private val disposables = CompositeDisposable()
 
     private val filterData = BehaviorSubject.create<State<Pair<List<UiFilterGroup>, Int>>>()
@@ -74,6 +81,7 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
     /* ***************** */
     /*     Life cycle    */
     /* ***************** */
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -112,6 +120,7 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
 
     override fun onResume() {
         super.onResume()
+        StoEventCommunicator.addStoFormatsListener(this)
         disposables += viewModel.productList
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ state ->
@@ -139,8 +148,16 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
         dialog?.dismiss()
         dialog = null
         super.onPause()
+        StoEventCommunicator.removeStoFormatsListener(this)
     }
 
+    override fun onStoFormatsReceived(formats: MutableList<StoFormat>?, identifier: String?) {
+        Timber.e("onStoFormatsReceived ${formats.toString()}")
+    }
+
+    override fun onStoFailure(message: String?, identifier: String?) {
+        Timber.e(message.toString())
+    }
 
     /* ***************** */
     /*    View Manager   */
@@ -205,6 +222,7 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
     override fun onAddToShoppingListClick(product: Product) {
         ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = fragmentManager)
     }
+
 
     /* ***************** */
     /*      Filters      */

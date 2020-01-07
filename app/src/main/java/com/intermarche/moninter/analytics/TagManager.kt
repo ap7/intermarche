@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
 import android.os.Bundle
+import com.criteo.storetailsdk.view.managing.StoPageType
 import com.intermarche.moninter.analytics.TagContext.Companion.PAGE_NAME_KEY
 import com.intermarche.moninter.analytics.TagContext.Companion.PAGE_TYPE_KEY
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.CLASSIC
@@ -47,6 +48,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.utils.toJavaArrayList
 import io.reactivex.Observable
 import org.json.JSONObject
@@ -57,6 +59,7 @@ import java.util.Locale
 class TagManager(private val tagLooper: TagLooper,
                  private val batchTagManager: BatchTagManager,
                  private val dynatraceTagManager: DynatraceTagManager,
+                 private val criteoSdkManager: CriteoSdkManager,
                  private val apptentiveTagManager: ApptentiveTagManager,
                  private val adjustTagManager: AdjustTagManager,
                  private val contentSquareTagManager: ContentSquareTagManager,
@@ -65,6 +68,7 @@ class TagManager(private val tagLooper: TagLooper,
                  private val fireBaseTagManager: FireBaseTagManager,
                  private val tagContext: TagContext) : UpdateUserPropertiesListener {
 
+    var isCriteoEnabled = false
 
     init {
         tagContext.updateUserPropertiesListener = this
@@ -96,6 +100,23 @@ class TagManager(private val tagLooper: TagLooper,
     private fun withFireBaseAnalytics(closure: FireBaseTagManager.() -> Unit) {
         tagLooper.sendTag { fireBaseTagManager.closure() }
     }
+
+    fun initCriteo() {
+        criteoSdkManager.enableSdk()
+        criteoSdkManager.setStore(
+                onInitCallBack = {
+                    isCriteoEnabled = true
+                }, onErrorCallable = {
+            isCriteoEnabled = false
+        })
+    }
+
+    fun trackScreenCriteo(stoPageType: StoPageType, availableProducts: Int = 0, univers: String? = null, shelf: String? = null, family: String? = null, product: Product? = null) {
+        if (isCriteoEnabled) {
+            criteoSdkManager.trackScreen(stoPageType, availableProducts, univers, shelf, family, product)
+        }
+    }
+
 
     //================================================
     // Tags sending
@@ -1067,6 +1088,7 @@ class TagManager(private val tagLooper: TagLooper,
     fun setBatchDoNotDisturbMode(isActivated: Boolean) {
         batchTagManager.setBatchDoNotDisturbMode(isActivated)
     }
+
     fun sendDisplayCartECom(context: Context, items: List<Item>) {
         tagEComEvent(context, appellant = "ecom_cart_display", extraBundle = items.map {
             it.product.toBundle(quantity = it.product.getQuantity(it.quantityIncrementCount))

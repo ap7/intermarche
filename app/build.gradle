@@ -360,6 +360,7 @@ dependencies {
 
     storeV1Implementation(name: 'comintermarchemoninter-adjust-android-signaturev2-v0.3.13-s4', ext: 'aar')
     storeV2Implementation(name: 'frstimemcommerce-adjust-android-signaturev2-v0.3.13-s3', ext: 'aar')
+    implementation files('libs/Criteo-StoretailSDK-2.0.0-release.aar')
 
 }
 

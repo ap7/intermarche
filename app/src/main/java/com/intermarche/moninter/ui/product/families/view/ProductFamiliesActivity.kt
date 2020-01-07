@@ -176,6 +176,11 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
         }
     }
 
+    override fun onDestroy() {
+        tagContext.updatePageSubSubCategory("")
+        super.onDestroy()
+    }
+
     override fun onSupportNavigateUp() = handelBack().let { true }
 
 
@@ -221,5 +226,6 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
     override fun onAddToListSuccess(shoppingListItem: ListItemViewModel) {
         displayConfirmationSnackBar(this, shoppingListItem)
     }
+
 
 }

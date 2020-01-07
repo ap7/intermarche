@@ -17,7 +17,9 @@ object DidomiFeatureFlipping {
     var adjustEnabled by Delegates.observable<Boolean>(false, { _, oldValue, newValue ->
         if (oldValue != newValue) adjustEnabledListener?.invoke(newValue)
     })
+
     var contentSquareEnableListener: ((Boolean) -> Unit)? = null
     var googleAnalyticsEnableListener: ((Boolean) -> Unit)? = null
     var adjustEnabledListener: ((Boolean) -> Unit)? = null
+
 }

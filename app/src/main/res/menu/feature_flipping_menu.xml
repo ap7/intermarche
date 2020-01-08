@@ -1,99 +1,72 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <group android:id="@+id/technicals_feature_flipping_group">
-        <item
-            android:id="@+id/feature_cart"
+        <item android:id="@+id/feature_cart"
             android:checkable="true"
-            android:title="@string/feature_flipping_cart"/>
-        <item
-            android:id="@+id/feature_at_debugger"
+            android:title="@string/feature_flipping_cart" />
+        <item android:id="@+id/feature_at_debugger"
             android:checkable="true"
-            android:title="@string/feature_flipping_at_debugger"/>
+            android:title="@string/feature_flipping_at_debugger" />
 
-        <item
-            android:id="@+id/feature_okhttp_logs"
+        <item android:id="@+id/feature_okhttp_logs"
             android:checkable="true"
-            android:title="@string/feature_flipping_okhttp_logs"/>
-        <item
-            android:id="@+id/feature_ga"
+            android:title="@string/feature_flipping_okhttp_logs" />
+        <item android:id="@+id/feature_ga"
             android:checkable="true"
-            android:title="@string/feature_flipping_google_analytics"/>
+            android:title="@string/feature_flipping_google_analytics" />
     </group>
     <group android:id="@+id/env_group">
-        <item
-            android:id="@+id/env_int"
+        <item android:id="@+id/env_int"
             android:checkable="true"
-            android:title="@string/env_integ"/>
-        <item
-            android:id="@+id/env_qa"
+            android:title="@string/env_integ" />
+        <item android:id="@+id/env_qa" android:checkable="true" android:title="@string/env_qa" />
+        <item android:id="@+id/env_preprod"
             android:checkable="true"
-            android:title="@string/env_qa"/>
-        <item
-            android:id="@+id/env_preprod"
+            android:title="@string/env_preprod" />
+        <item android:id="@+id/env_prod"
             android:checkable="true"
-            android:title="@string/env_preprod"/>
-        <item
-            android:id="@+id/env_prod"
-            android:checkable="true"
-            android:title="@string/env_prod"/>
+            android:title="@string/env_prod" />
     </group>
     <group android:id="@+id/features_flipping_group">
-        <item
-            android:id="@+id/feature_home_v_2"
+        <item android:id="@+id/feature_market_place"
             android:checkable="true"
-            android:title="@string/feature_home_v_2"/>
-        <item
-            android:id="@+id/feature_market_place"
+            android:title="@string/marketplace" />
+        <item android:id="@+id/feature_search_historic"
             android:checkable="true"
-            android:title="@string/marketplace"/>
-        <item
-            android:id="@+id/feature_search_historic"
+            android:title="@string/search_historic" />
+        <item android:id="@+id/feature_search_with_scan"
             android:checkable="true"
-            android:title="@string/search_historic"/>
-        <item
-            android:id="@+id/feature_search_with_scan"
+            android:title="@string/search_with_scan" />
+        <item android:id="@+id/feature_product_details_V2"
             android:checkable="true"
-            android:title="@string/search_with_scan"/>
-        <item
-            android:id="@+id/feature_product_details_V2"
+            android:title="@string/product_details_V3" />
+        <item android:id="@+id/feature_double_panier"
             android:checkable="true"
-            android:title="@string/product_details_V3"/>
-        <item
-            android:id="@+id/feature_double_panier"
+            android:title="@string/feature_double_panier" />
+        <item android:id="@+id/feature_customisation_home"
             android:checkable="true"
-            android:title="@string/feature_double_panier"/>
-        <item
-            android:id="@+id/feature_customisation_home"
+            android:title="@string/customisation_home_title" />
+        <item android:id="@+id/feature_fid_order_date"
             android:checkable="true"
-            android:title="@string/customisation_home_title"/>
-        <item
-            android:id="@+id/feature_fid_order_date"
+            android:title="@string/feature_fid_order_date" />
+        <item android:id="@+id/usual_products_update"
             android:checkable="true"
-            android:title="@string/feature_fid_order_date"/>
-        <item
-            android:id="@+id/usual_products_update"
+            android:title="@string/usual_product_update" />
+        <item android:id="@+id/feature_jackpot"
             android:checkable="true"
-            android:title="@string/usual_product_update"/>
-        <item
-            android:id="@+id/feature_jackpot"
+            android:title="@string/feature_jackpot" />
+        <item android:id="@+id/feature_favourite_products_list"
             android:checkable="true"
-            android:title="@string/feature_jackpot"/>
-        <item
-            android:id="@+id/feature_favourite_products_list"
+            android:title="@string/feature_favourite_products_list" />
+        <item android:id="@+id/feature_favourite_products_list_second_part"
             android:checkable="true"
-            android:title="@string/feature_favourite_products_list"/>
-        <item
-            android:id="@+id/feature_favourite_products_list_second_part"
+            android:title="@string/feature_favourite_products_list_second_part" />
+        <item android:id="@+id/feature_lucky_cart"
             android:checkable="true"
-            android:title="@string/feature_favourite_products_list_second_part"/>
-        <item
-            android:id="@+id/feature_lucky_cart"
+            android:title="@string/feature_lucky_cart" />
+        <item android:id="@+id/feature_flash_sale"
             android:checkable="true"
-            android:title="@string/feature_lucky_cart"/>
-        <item
-            android:id="@+id/feature_flash_sale"
-            android:checkable="true"
-            android:title="@string/feature_flash_sale"/>
+            android:title="@string/feature_flash_sale" />
 
     </group>
 </menu>

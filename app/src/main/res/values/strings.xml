@@ -326,15 +326,12 @@
     <string name="home_action_search">Rechercher</string>
     <string name="home_change_store">Changer de magasin</string>
     <string name="home_pick_store">Sélectionner un magasin</string>
-    <string name="home_pending_order_info_drive_legacy">Vous avez une commande à retirer le %s</string>
-    <string name="home_pending_order_info_livraison_legacy">Vous avez une commande en livraison le %s</string>
     <string name="home_pending_order_info_drive">À retirer le %s</string>
     <string name="home_pending_order_info_livraison">En livraison le %s</string>
     <string name="home_prospectus_empty">Il n\'y a pas de prospectus en ce moment dans votre magasin.</string>
     <string name="home_prospectus_error">Nous sommes désolés, les prospectus n\'ont pas pu être affichés.</string>
     <string name="home_prospectus_error_retry">@string/retry</string>
     <string name="home_prospectus_list_item_validity">Du %1$s au %2$s</string>
-    <string name="home_prospectus_title_legacy">Prospectus</string>
     <string name="home_prospectus_title">Les prospectus de votre magasin</string>
     <string name="home_univers_title">Nos rayons</string>
     <string name="home_store_selected_not_found">Aucun magasin n\'est sélectionné</string>
@@ -1489,7 +1486,6 @@
     <string name="my_order_home_title">Ma commande</string>
     <string name="my_order_home_title_customisation">Ma commande en cours</string>
     <string name="promo_gallery_title">Toutes nos promotions</string>
-    <string name="feature_home_v_2">Home v2</string>
 
     <!-- Home Content Description-->
     <string name="promo_univer_card_item_content_desc">promo_univer_card_item</string>

@@ -22,7 +22,7 @@ class HomeGalleryViewModelTest {
 
     @Mock private lateinit var interactor: GetHomeGalleriesInteractor
     private val viewModel by lazy {
-        HomeGalleryViewModelLegacy(interactor = interactor)
+        HomeGalleryViewModel(interactor = interactor)
     }
 
     @Before
@@ -31,7 +31,7 @@ class HomeGalleryViewModelTest {
     }
 
     @Test
-    fun should_display_promotion_and_home_galleries_when_returned() {
+    fun should_display_home_galleries_when_returned() {
         //Given
         given(interactor.execute(any())).willReturn(Observable.just(galleries))
 
@@ -39,75 +39,12 @@ class HomeGalleryViewModelTest {
         viewModel.loadGalleries()
 
         //Then
-        assertThat(viewModel.promoImage.get()).isEqualTo(galleries.promoGallery!!.imageUrl)
-        assertThat(viewModel.promoTitle.get()).isEqualTo(galleries.promoGallery!!.title)
-        assertThat(viewModel.displayPromoGallery.get()).isTrue()
+        val galleriesList = viewModel.homeGalleryList.map {
+            (it as HomeGalleryItemViewModel)
+        }.toList()
+        assertThat(galleriesList[0].imageUrl).isEqualTo(galleries.homeGallery!!.shops.first().images.mainImageUrl)
+        assertThat(galleriesList[0].gallery.title).isEqualTo(galleries.homeGallery!!.shops.first().title)
         assertThat(viewModel.displayHomeGallery.get()).isTrue()
-        assertThat(viewModel.loading.get()).isFalse()
-        assertThat(viewModel.error.get()).isFalse()
-    }
-
-    @Test
-    fun should_display_promotion_when_returned_and_home_null() {
-        //Given
-        val galleries = HomeGalleries(
-                promoGallery = toGallery(id = "PROMOTIONS"),
-                homeGallery = null)
-
-        given(interactor.execute(any())).willReturn(Observable.just(galleries))
-
-        //When
-        viewModel.loadGalleries()
-
-        //Then
-        assertThat(viewModel.promoImage.get()).isEqualTo(galleries.promoGallery!!.imageUrl)
-        assertThat(viewModel.promoTitle.get()).isEqualTo(galleries.promoGallery!!.title)
-        assertThat(viewModel.displayPromoGallery.get()).isTrue()
-        assertThat(viewModel.displayHomeGallery.get()).isFalse()
-        assertThat(viewModel.loading.get()).isFalse()
-        assertThat(viewModel.error.get()).isFalse()
-    }
-
-    @Test
-    fun should_display_home_when_returned_and_promotions_null() {
-        //Given
-        val galleries = HomeGalleries(
-                promoGallery = null,
-                homeGallery = toGallery(id = "HOME", shops = emptyList()))
-
-        given(interactor.execute(any())).willReturn(Observable.just(galleries))
-
-        //When
-        viewModel.loadGalleries()
-
-        //Then
-        assertThat(viewModel.displayPromoGallery.get()).isFalse()
-        assertThat(viewModel.displayHomeGallery.get()).isTrue()
-        assertThat(viewModel.loading.get()).isFalse()
-        assertThat(viewModel.error.get()).isFalse()
-    }
-
-
-    @Test
-    fun should_not_display_block_when_home_and_promotions_null() {
-        //Given
-        val galleries = HomeGalleries(
-                promoGallery = null,
-                homeGallery = null)
-
-        given(interactor.execute(any())).willReturn(Observable.just(galleries))
-
-        //When
-        viewModel.loadGalleries()
-
-        //Then
-        assertThat(viewModel.displayPromoGallery.get()).isFalse()
-
-        assertThat(viewModel.displayHomeGallery.get()).isFalse()
-
-
-        assertThat(viewModel.loading.get()).isFalse()
-        assertThat(viewModel.error.get()).isTrue()
     }
 
 

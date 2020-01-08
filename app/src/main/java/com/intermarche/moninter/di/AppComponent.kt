@@ -59,7 +59,6 @@ import com.intermarche.moninter.ui.favourite.FavouriteShoppingListsActivity
 import com.intermarche.moninter.ui.favourite.GeneralEditTextDialogFragment
 import com.intermarche.moninter.ui.feedback.FeedbackActivity
 import com.intermarche.moninter.ui.galleries.GalleriesActivity
-import com.intermarche.moninter.ui.home.HomeActivityLegacy
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.home.v2.HomeCustomisationActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingActivity
@@ -118,7 +117,6 @@ interface AppComponent {
     fun inject(activity: ItmConnectActivity)
     fun inject(activity: ShoppingCartActivity)
     fun inject(activity: HomeActivity)
-    fun inject(activity: HomeActivityLegacy)
     fun inject(activity: ProductUniversesActivity)
     fun inject(activity: ProductShelvesActivity)
     fun inject(activity: ProductFamiliesActivity)

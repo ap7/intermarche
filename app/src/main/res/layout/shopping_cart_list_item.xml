@@ -7,7 +7,9 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:minHeight="@dimen/product_cell_min_height"
-    android:padding="@dimen/value_8dp"
+    android:paddingStart="@dimen/value_8dp"
+    android:paddingEnd="@dimen/value_8dp"
+    android:paddingTop="@dimen/value_8dp"
     android:paddingBottom="@dimen/value_4dp"
     tools:context=".ui.cart.view.ShoppingCartActivity">
 

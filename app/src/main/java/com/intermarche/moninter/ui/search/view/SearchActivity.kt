@@ -386,6 +386,11 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         tagManager.sendCancelDisplayProductsBySearch()
     }
 
+    override fun onDestroy() {
+        super.onDestroy()
+        searchViewManager.productListViewManager.clearTimersFlashSale()
+    }
+
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         searchViewManager.onSaveInstanceState(outState)
@@ -478,6 +483,9 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     /* ***************** */
     /*    View Manager   */
     /* ***************** */
+    override fun onFlashSaleFinished(productId: String) {
+        viewModel.removeFlashSaleFromShoppingCart(productId)
+    }
 
     override fun onShoppingCartClick(model: ProductCellLayout.Model) {
         updateMarketPlacePriceLocal(model.product)

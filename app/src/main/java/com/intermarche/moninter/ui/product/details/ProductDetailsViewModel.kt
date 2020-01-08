@@ -28,6 +28,7 @@ import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.product.Benefit
 import com.intermarche.moninter.domain.product.Delivery
 import com.intermarche.moninter.domain.product.Mode
 import com.intermarche.moninter.domain.product.Product
@@ -53,7 +54,7 @@ import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isPro
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.favourite.FavouriteProductsItemViewModel
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
-import com.intermarche.moninter.ui.shared.dialog.QuantityPickerViewModel
+import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
@@ -99,13 +100,13 @@ class ProductDetailsViewModelFactory(private val storesManager: UserStoresManage
 
 class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                               override val shoppingCart: ShoppingCart,
-                              productDetailsInteractor: GetProductDetailsInteractor,
+                              private val productDetailsInteractor: GetProductDetailsInteractor,
                               private val product: Product,
                               userSession: UserSession,
                               var tagManager: TagManager,
                               private val resources: AndroidResources,
                               productDetails: ProductDetails?,
-                              tagContext: TagContext) : QuantityPickerViewModel(shoppingCart, userSession, tagContext), LifecycleObserver {
+                              tagContext: TagContext) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext), LifecycleObserver {
 
     companion object {
         const val NUMBER_OF_PICTOGRAM_TO_SHOW = 6
@@ -149,6 +150,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val price = ObservableField<Spannable>()
     val isFlashSale = ObservableBoolean(false)
     val flashSaleChronoText = ObservableField<String>()
+    val flashSaleStockText = ObservableField<String>()
 
 
     fun getOriginPriceSpannable(): Spannable? {
@@ -180,7 +182,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     var hasBenefit: ObservableBoolean = ObservableBoolean(product.hasBenefit)
     val benefitUi: ObservableField<UiBenefit> = ObservableField()
     val benefitCondition: ObservableField<String> = ObservableField()
-    fun getBenefit() = benefit?.toUiBenefit(resources, Locale.getDefault(), currency)
+    fun getBenefitUi() = benefit?.toUiBenefit(resources, Locale.getDefault(), currency)
     fun getBenefitConditions() = benefit?.toDescription(Locale.getDefault(), resources)
 
     var isAddToListVisible = !product.isMarketPlace && userSession.isSignedIn() && isFavouriteProductsListSecondPartEnabled()
@@ -259,7 +261,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         currentPrixBarreMarketPlace = similarOffer.prixBarre
         benefit = similarOffer.benefits?.firstOrNull()
         hasBenefit.set(benefit != null)
-        benefitUi.set(getBenefit())
+        benefitUi.set(getBenefitUi())
         originPrice.set(getOriginPriceSpannable())
         benefitCondition.set(getBenefitConditions())
         state.set(getStateSpanned())
@@ -402,31 +404,9 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     }
 
     init {
-        price.set(product.decoratePrice(resources, Locale.getDefault()))
-        benefitUi.set(getBenefit())
-        benefitCondition.set(getBenefitConditions())
+        bindBenefit(product)
         updateMarketPlaceDelivery(product.marketPlace?.delivery)
-        benefit?.flashSale?.let {
-            countDownTimerFlashSale = bindFlashSale(hide =
-                                                    {
-                                                        isFlashSale.set(false)
-                                                    },
-                                                    show = {
-                                                        isFlashSale.set(true)
-                                                    },
-                                                    update = { remainingTime, needDay ->
-                                                        if (needDay) {
-                                                            flashSaleChronoText.set(resources.getString(R.string.flash_chrono_withDay, remainingTime[DAYS] as Long, remainingTime[HOURS] as Long, remainingTime[MINUTES] as Long, remainingTime[SECONDS] as Long))
-                                                        } else {
-                                                            flashSaleChronoText.set(resources.getString(R.string.flash_chrono_withoutDay, remainingTime[HOURS] as Long, remainingTime[MINUTES] as Long, remainingTime[SECONDS] as Long))
-                                                        }
-                                                    },
-                                                    exprationDate = benefit?.expirationDate,
-                                                    flashSale = it,
-                                                    onFinished = {
-                                                        isFlashSale.set(false)
-                                                    })
-        }
+        countDownTimerFlashSale = benefit?.getCountDownTimerFlashSale()
         compositeDisposable += shoppingCart.observeItems(if (isMarketPlace) MKP else ITM)
                 .subscribe({ cart ->
                                val myProductInCart = cart.firstOrNull {
@@ -442,6 +422,20 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                                CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.shoppingCart.observeItems()")
                            })
 
+        loadDetails()
+        if (productDetails != null) {
+            setDetails(productDetails, false)
+        }
+    }
+
+    private fun bindBenefit(product: Product) {
+        benefit = product.benefit
+        price.set(product.decoratePrice(resources, Locale.getDefault()))
+        benefitUi.set(getBenefitUi())
+        benefitCondition.set(getBenefitConditions())
+    }
+
+    private fun loadDetails(forceBenefit: Boolean = false) {
         compositeDisposable += productDetailsInteractor.get(product)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
@@ -451,7 +445,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                     }
                 }.subscribe({
                                 handler.post {
-                                    setDetails(it)
+                                    setDetails(it, forceBenefit)
                                     isLoading.set(false)
                                 }
                             }, { error ->
@@ -460,15 +454,47 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                                     isLoading.set(false)
                                 }
                             })
+    }
 
-        if (productDetails != null) {
-            setDetails(productDetails)
+    private fun Benefit?.getCountDownTimerFlashSale(): CountDownTimer? {
+        return this?.flashSale?.let {
+            bindFlashSale(hide =
+                          {
+                              isFlashSale.set(false)
+                              flashSaleStockText.set("")
+                          },
+                          show = {
+                              isFlashSale.set(true)
+                              flashSaleStockText.set(resources.getString(R.string.flash_sale_stock, product.stock))
+                          },
+                          update = { remainingTime, needDay ->
+                              if (needDay) {
+                                  flashSaleChronoText.set(resources.getString(R.string.flash_chrono_withDay, remainingTime[DAYS] as Long, remainingTime[HOURS] as Long, remainingTime[MINUTES] as Long, remainingTime[SECONDS] as Long))
+                              } else {
+                                  flashSaleChronoText.set(resources.getString(R.string.flash_chrono_withoutDay, remainingTime[HOURS] as Long, remainingTime[MINUTES] as Long, remainingTime[SECONDS] as Long))
+                              }
+                          },
+                          exprationDate = expirationDate,
+                          flashSale = it,
+                          onFinished = {
+                              isFlashSale.set(false)
+                              countDownTimerFlashSale = null
+                              removeFlashSaleFromShoppingCart(productId = product.idProduit)
+                              loadDetails(forceBenefit = true)
+
+                          })
         }
     }
 
 
-    private fun setDetails(productDetails: ProductDetails) {
+    private fun setDetails(productDetails: ProductDetails, forceBenefit: Boolean) {
         product.privateData = productDetails.product.privateData
+        if (countDownTimerFlashSale == null) {
+            countDownTimerFlashSale = productDetails.product.benefits.firstOrNull()?.getCountDownTimerFlashSale()
+        }
+        if (forceBenefit) {
+            bindBenefit(productDetails.product)
+        }
         productDetails.productHeterogeneous.map {
             FavouriteProductsItemViewModel(cellModel = productHeterogeneousToCellModel(it, locale = Locale.getDefault(), resources = resources),
                                            resources = resources,

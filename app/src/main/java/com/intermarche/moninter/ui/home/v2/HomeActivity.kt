@@ -346,13 +346,14 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                                exceptionReporter.reportException(error)
                            })
 
-        productUniversesViewModel.setHomeUniverse {
-            viewModel.retryGalleries(forceLoad = false, onSuccessListener = { homeGalleries ->
-                homeGalleries.homeGallery?.shops?.let {
-                    tagManager.sendGalleriesECom(this, homeShop = it, from = HOME)
-                }
-            })
-        }
+        productUniversesViewModel.setHomeUniverse(onSuccessHomeGalleries = {
+            viewModel.homeGalleries.onSuccess(it)
+            it.homeGallery?.shops?.let { homeShopsList ->
+                tagManager.sendGalleriesECom(this, homeShop = homeShopsList, from = HOME)
+            }
+        }, onFailureHomeGalleries = {
+            viewModel.homeGalleries.onError(it)
+        })
 
         disposables += viewModel.observeHomeShopAnimations()
                 .subscribeOn(ItmSchedulers.io())

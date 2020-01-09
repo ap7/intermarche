@@ -6,6 +6,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.store.shop.Gallery
+import com.intermarche.moninter.domain.store.shop.HomeGalleries
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.home.view.HomePromoGalleryItemViewModel
@@ -52,13 +53,12 @@ open class ProductUniversesViewModel(private val getUniverses: GetUniversesUseCa
     }
 
     @SuppressLint("CheckResult")
-    fun setHomeUniverse(onCompleteAction: (() -> Unit)? = null) {
-        getUniverses.execute(forceLoad = true)
+    fun setHomeUniverse(onSuccessHomeGalleries: ((HomeGalleries) -> Unit)? = null, onFailureHomeGalleries: ((Throwable) -> Unit)? = null) {
+        getUniverses.execute(forceLoad = true, onSuccessHomeGalleries = onSuccessHomeGalleries, onFailureHomeGalleries = onFailureHomeGalleries)
                 .subscribeOn(ItmSchedulers.io())
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .first(Triple(null, emptyList(), false))
-                .doFinally(onCompleteAction)
                 .subscribe({ triple ->
                                homeUniverseItemViewModels.clear()
                                triple.first?.let { gallery ->

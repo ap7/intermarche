@@ -32,7 +32,6 @@ class HomeGalleryViewModel(private val interactor: GetHomeGalleriesInteractor) :
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
-                               homeGalleryList.clear()
                                if (!isForCheck) {
                                    onSuccess(it)
                                }
@@ -55,11 +54,12 @@ class HomeGalleryViewModel(private val interactor: GetHomeGalleriesInteractor) :
     }
 
     fun onError(t: Throwable) {
+        homeGalleryList.clear()
         Timber.e(t)
     }
 
     fun onSuccess(galleries: HomeGalleries) {
-
+        homeGalleryList.clear()
         //Set list Home
         galleries.homeGallery?.let {
             displayHomeGallery.set(true)

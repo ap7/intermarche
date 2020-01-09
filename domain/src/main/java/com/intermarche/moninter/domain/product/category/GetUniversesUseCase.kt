@@ -16,7 +16,7 @@ class GetUniversesUseCase(private val categoryRepository: ProductCategoryReposit
                           private val shopRepository: ShopRepository,
                           private val storesManager: UserStoresManager) {
 
-    fun execute(forceLoad: Boolean = false): Observable<Triple<Gallery?, List<ProductCategory>, Boolean>> {
+    fun execute(forceLoad: Boolean = false, onSuccessHomeGalleries: ((HomeGalleries) -> Unit)? = null, onFailureHomeGalleries: ((Throwable) -> Unit)? = null): Observable<Triple<Gallery?, List<ProductCategory>, Boolean>> {
         var storeIdLocal = ""
         return storesManager.observeStoreStatus()
                 .map { storeStatus ->
@@ -28,7 +28,11 @@ class GetUniversesUseCase(private val categoryRepository: ProductCategoryReposit
                     shopRepository.getShopGalleries(storeId, forceLoad)
                             .onErrorReturn {
                                 Timber.e("getShopGalleries${it.toString()}")
+                                onFailureHomeGalleries?.invoke(it)
                                 return@onErrorReturn HomeGalleries(null, null)
+                            }
+                            .doOnSuccess {
+                                onSuccessHomeGalleries?.invoke(it)
                             }
                             .map {
                                 return@map storeId to it.promoGallery
@@ -37,6 +41,7 @@ class GetUniversesUseCase(private val categoryRepository: ProductCategoryReposit
                 }
                 .onErrorResumeNext { t: Throwable ->
                     if (t is NotECommerceStoreException || t is StoreStatusException) {
+                        onFailureHomeGalleries?.invoke(t)
                         return@onErrorResumeNext Observable.error<Pair<String, Gallery>>(t)
                     } else {
                         return@onErrorResumeNext Observable.just(Pair(storeIdLocal, null))

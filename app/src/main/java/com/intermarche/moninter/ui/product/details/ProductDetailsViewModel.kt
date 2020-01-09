@@ -422,9 +422,10 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                                CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.shoppingCart.observeItems()")
                            })
 
-        loadDetails()
         if (productDetails != null) {
             setDetails(productDetails, false)
+        } else {
+            loadDetails()
         }
     }
 

@@ -98,7 +98,9 @@ class PaymentViewModel(
                 .flatMapMaybe { it.address.toMaybe() }
                 .map { address -> BillingUserAddressViewModel(address, { listener?.onEditBillingAddress(address) }, R.string.payment_billing_address) }
                 .subscribeOn(ItmSchedulers.computation())
-                .subscribe(billingAddress::set)
+                .subscribe({ billingAddress.set(it) }, {
+                    Timber.e(it)
+                })
     }
 
     @VisibleForTesting

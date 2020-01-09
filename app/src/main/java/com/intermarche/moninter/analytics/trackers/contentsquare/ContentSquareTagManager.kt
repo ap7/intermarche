@@ -4,7 +4,7 @@ package com.intermarche.moninter.analytics.trackers.contentsquare
 import com.contentsquare.android.ContentSquare
 import com.contentsquare.android.api.Currencies
 import com.contentsquare.android.api.model.Transaction
-import com.intermarche.moninter.data.analytics.trackers.DidomiFeatureFlipping
+import com.intermarche.moninter.tools.featureflipping.DidomiFeatureFlipping
 
 class ContentSquareTagManager {
 

@@ -4,6 +4,7 @@ import android.app.Application
 import android.content.Context
 import android.content.SharedPreferences
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.CUSTOMISATION_HOME
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.DIDOMI
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.DOUBLE_PANIER
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.FAVOURITE_PRODUCTS_LIST
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.FAVOURITE_PRODUCTS_LIST_SECOND_PART
@@ -35,6 +36,7 @@ object LocalFeatureFlipping : FeatureFlipping {
     fun isFavouriteProductsListEnabled() = isFeatureActivated(FAVOURITE_PRODUCTS_LIST)
     fun isFavouriteProductsListSecondPartEnabled() = isFeatureActivated(FAVOURITE_PRODUCTS_LIST_SECOND_PART)
     fun isGoogleAnalyticsEnabled()= isFeatureActivated(GOOGLE_ANALYTICS)
+    fun isDidomiEnabled()= isFeatureActivated(DIDOMI)
 
 }
 

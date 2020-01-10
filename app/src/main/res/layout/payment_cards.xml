@@ -10,7 +10,7 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:visibility="gone"
-        app:constraint_referenced_ids="payment_card_paybox, payment_card_title, payment_cards_layout, payment_card_security_group"
+        app:constraint_referenced_ids="payment_card_title, payment_cards_layout, payment_card_security_group"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
@@ -37,18 +37,8 @@
         android:layout_height="wrap_content"
         android:text="@string/payment_choose_payment_card"
         app:layout_constraintLeft_toLeftOf="@id/guideline_left"
-        app:layout_constraintRight_toLeftOf="@+id/payment_card_paybox"
+        app:layout_constraintRight_toLeftOf="@+id/guideline_right"
         app:layout_constraintTop_toBottomOf="@+id/payment_tos"/>
-
-    <ImageView
-        android:id="@+id/payment_card_paybox"
-        android:layout_width="69dp"
-        android:layout_height="42dp"
-        android:src="@drawable/img_paybox_logo"
-        app:layout_constraintBottom_toBottomOf="@id/payment_card_title"
-        app:layout_constraintLeft_toRightOf="@id/payment_card_title"
-        app:layout_constraintRight_toRightOf="@id/guideline_right"
-        app:layout_constraintTop_toTopOf="@id/payment_card_title"/>
 
     <androidx.gridlayout.widget.GridLayout
         android:id="@+id/payment_cards_layout"
@@ -61,7 +51,7 @@
         app:columnCount="2"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/payment_card_paybox"/>
+        app:layout_constraintTop_toBottomOf="@id/payment_card_title"/>
 
     <TextView
         android:id="@+id/payment_card_error"
@@ -86,7 +76,7 @@
         style="@style/AppTheme.TextAppearance.Title.H4"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:drawableLeft="@drawable/ic_payment_secure"
+        android:drawableStart="@drawable/ic_payment_secure"
         android:drawablePadding="@dimen/value_16dp"
         android:gravity="center_vertical"
         android:paddingBottom="@dimen/value_16dp"
@@ -131,7 +121,7 @@
         style="@style/AppTheme.TextAppearance.Title.H4"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:drawableRight="@drawable/ic_keyboard_arrow_down"
+        android:drawableEnd="@drawable/ic_keyboard_arrow_down"
         android:paddingBottom="@dimen/value_16dp"
         android:paddingTop="@dimen/value_16dp"
         android:text="@string/payment_security_see_more"
@@ -166,7 +156,7 @@
         style="@style/AppTheme.TextAppearance.Title.H4"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:drawableLeft="@drawable/ic_payment_card"
+        android:drawableStart="@drawable/ic_payment_card"
         android:drawablePadding="@dimen/value_16dp"
         android:gravity="center_vertical"
         android:paddingTop="@dimen/value_16dp"

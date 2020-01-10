@@ -15,7 +15,7 @@ import com.intermarche.moninter.ui.splash.SplashViewModel
 import com.intermarche.moninter.ui.welcome.WelcomeActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
- import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import kotlinx.android.synthetic.main.splash_screen_layout.*
 import javax.inject.Inject
@@ -84,6 +84,7 @@ class SplashScreenActivity : SplashFidHelperActivity(R.layout.splash_screen_layo
         } else {
             redirectToApp()
         }
+        shouldShowDidomi = true
     }
 
     private fun redirectToApp() {

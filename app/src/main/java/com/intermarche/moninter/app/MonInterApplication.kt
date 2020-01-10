@@ -30,14 +30,13 @@ import com.intermarche.moninter.app.Vendors.Google
 import com.intermarche.moninter.app.Vendors.Lucky_cart
 import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
 import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.data.analytics.trackers.DidomiFeatureFlipping
+import com.intermarche.moninter.tools.featureflipping.DidomiFeatureFlipping
 import com.intermarche.moninter.di.DaggerComponentInjector
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.utils.RefreshTokenService
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.analytics.TagTasks
 import com.intermarche.moninter.tools.environmentswitch.DynatraceEnvConfig
-import com.intermarche.moninter.tools.featureflipping.FeatureFlipping
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.userfeedback.ApptentiveService
 import com.intermarche.moninter.utils.unsafeLazy
@@ -110,19 +109,23 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
             Timber.e(e.toString())
         }
         appInitializer = AppInitializer()
-        try {
-            Didomi.getInstance().initialize(this,
-                                            BuildConfig.Didomi_KEY,
-                                            null,
-                                            null,
-                                            null,
-                                            false)
-            Didomi.getInstance().onReady {
-                loadVendors()
+        if (LocalFeatureFlipping.isDidomiEnabled()) {
+            try {
+                Didomi.getInstance().initialize(this,
+                                                BuildConfig.Didomi_KEY,
+                                                null,
+                                                null,
+                                                null,
+                                                false)
+                Didomi.getInstance().onReady {
+                    loadVendors()
 
+                }
+            } catch (e: Exception) {
+                Timber.e("Error while initializing the Didomi SDK ${e.message}")
             }
-        } catch (e: Exception) {
-            Timber.e("Error while initializing the Didomi SDK ${e.message}")
+        } else {
+            appInitializer.initAdjust()
         }
         registerActivityLifecycleCallbacks(this)
     }
@@ -232,6 +235,7 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
         lateinit var apptentiveService: ApptentiveService
         @Inject lateinit var refreshTokenService: RefreshTokenService
         var isInitialized = false
+        var adjustInitialized = false
 
         init {
             injector.appComponent().inject(this)
@@ -281,6 +285,10 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
 
         @Suppress("ConstantConditionIf")
         fun initAdjust() {
+            //for Didomi
+            if (adjustInitialized) {
+                return;
+            }
             val appToken = BuildConfig.ADJUST_TOKEN
             val environment = if (BuildConfig.ADJUST_PRODUCTION_ENABLED) AdjustConfig.ENVIRONMENT_PRODUCTION
             else AdjustConfig.ENVIRONMENT_SANDBOX
@@ -298,8 +306,8 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
             }
 
             Adjust.onCreate(config)
-
             registerActivityLifecycleCallbacks(AdjustLifecycleCallbacks())
+            adjustInitialized = true
         }
 
         fun tearDown() {

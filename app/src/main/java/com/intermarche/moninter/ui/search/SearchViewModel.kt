@@ -21,7 +21,7 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.mapStateWithRetry
-import com.intermarche.moninter.ui.shared.dialog.QuantityPickerViewModel
+import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.shared.views.product.combineWithShoppingCart
@@ -42,7 +42,7 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
                       private val resources: AndroidResources,
                       private val exceptionReporter: ExceptionReporter,
                       userSession: UserSession,
-                      tagContext: TagContext) : QuantityPickerViewModel(shoppingCart, userSession, tagContext) {
+                      tagContext: TagContext) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext) {
 
     /**
      * Observe the product list for the given category. Resilient to subscribe/unsubscribe, will

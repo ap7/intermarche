@@ -131,6 +131,9 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
         disposables.clear()
         dialog?.dismiss()
         dialog = null
+        if (isFinishing){
+            productListViewManager.clearTimersFlashSale()
+        }
         super.onPause()
     }
 
@@ -142,7 +145,7 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
     override fun onShoppingCartClick(model: ProductCellLayout.Model) {
         QuantityPickerDialog.show(this, model.product, model.quantity, true, offerId = null)
         tagManager.sendAdjustAddToCartEvent()
-        tagManager.sendAddToCartECom(model.product,this,1,0)
+        tagManager.sendAddToCartECom(model.product, this, 1, 0)
 
     }
 
@@ -155,6 +158,10 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
 
     override fun onAddToShoppingListClick(product: Product) {
         //Nothing to do. Button will be gone.
+    }
+
+    override fun onFlashSaleFinished(productId: String) {
+        viewModel.removeFlashSaleFromShoppingCart(productId)
     }
 
     /* *********************************************

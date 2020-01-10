@@ -1,9 +1,10 @@
 package com.intermarche.moninter.ui.shared.views.product
 
 import android.content.Context
-import android.view.View
 import android.os.CountDownTimer
+import android.view.View
 import android.view.ViewGroup
+import androidx.lifecycle.Lifecycle
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.DiffUtil.DiffResult
 import androidx.recyclerview.widget.RecyclerView
@@ -20,7 +21,7 @@ import com.intermarche.moninter.utils.milliSecondsToTime
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.toCalendar
 import com.intermarche.moninter.utils.toJavaArrayList
-import kotlinx.android.synthetic.main.binded_product_list_item.view.*
+import kotlinx.android.synthetic.main.binded_flash_sale.view.*
 import org.threeten.bp.ZonedDateTime
 import java.util.Calendar
 import java.util.concurrent.TimeUnit
@@ -30,11 +31,11 @@ import java.util.concurrent.TimeUnit.MINUTES
 import java.util.concurrent.TimeUnit.SECONDS
 
 class ProductListAdapter(private val context: Context,
-                         onItemClickListener: OnItemClickListener,
+                         itemCallBacks: ItemCallBacks?,
                          private val isProductReplace: Boolean,
                          private val isUserConnected: Boolean) : RecyclerView.Adapter<ViewHolder>() {
 
-    private var itemClickListener: OnItemClickListener = onItemClickListener
+    private var itemCallBacks: ItemCallBacks? = itemCallBacks
 
     private enum class ViewType {
         EXPANDED, COLLAPSED, LUCKY_CART
@@ -42,6 +43,7 @@ class ProductListAdapter(private val context: Context,
 
     private var models: ArrayList<ProductCellLayout.Model> = ArrayList()
     private val viewsExpanded = mutableSetOf<String>()
+    private val countDownTimers = ArrayList<CountDownTimer>()
 
     //Banner position, unreachable by default.
     private var bannerPosition = 100000
@@ -50,7 +52,7 @@ class ProductListAdapter(private val context: Context,
 
     private var luckyCartBanner: Banner? = null
 
-    fun setLuckyCartBanner(banner: Banner, position: Int, repeatAfter: Int = Int.MAX_VALUE){
+    fun setLuckyCartBanner(banner: Banner, position: Int, repeatAfter: Int = Int.MAX_VALUE) {
         bannerPosition = position
         bannerRepeatAfterPosition = repeatAfter
         luckyCartBanner = banner
@@ -70,14 +72,19 @@ class ProductListAdapter(private val context: Context,
                         holder.countDownTimer = bindFlashSale(hide =
                                                               {
                                                                   flashSaleContainer.go()
+                                                                  flashSaleContainer.flash_sale_number.text = ""
+
                                                               },
                                                               onFinished = {
                                                                   models.removeAt(position)
                                                                   notifyDataSetChanged()
+                                                                  itemCallBacks?.onFlashSaleFinished(model.product.idProduit)
                                                               },
                                                               flashSale = it,
                                                               show = {
                                                                   flashSaleContainer.show(true)
+                                                                  flashSaleContainer.flash_sale_number.text = resources?.getString(R.string.flash_sale_stock, model.product.stock)
+                                                                          ?: ""
                                                               },
                                                               exprationDate = benefit.expirationDate,
                                                               update = { remainingTime, needDay ->
@@ -90,6 +97,9 @@ class ProductListAdapter(private val context: Context,
                                                                   }
 
                                                               })
+                                ?.apply {
+                                    countDownTimers.add(this)
+                                }
 
                     } ?: kotlin.run {
                         flashSaleContainer.go()
@@ -102,29 +112,29 @@ class ProductListAdapter(private val context: Context,
                     override fun onQuickViewClose(model: ProductCellLayout.Model) {
                         viewsExpanded.remove(model.product.idProduit)
                         notifyItemChanged(holder.adapterPosition)
-                        itemClickListener.onQuickViewClose(holder.adapterPosition)
+                        itemCallBacks?.onQuickViewClose(holder.adapterPosition)
                     }
 
                     override fun onQuickViewOpen(model: ProductCellLayout.Model) {
                         viewsExpanded.add(model.product.idProduit)
                         notifyItemChanged(holder.adapterPosition)
-                        itemClickListener.onQuickViewOpen(holder.adapterPosition, model.product)
+                        itemCallBacks?.onQuickViewOpen(holder.adapterPosition, model.product)
                     }
 
                     override fun onShoppingCartQuantityClick(view: ProductCellLayout, model: ProductCellLayout.Model) {
-                        itemClickListener.onShoppingCartQuantityClick(model)
+                        itemCallBacks?.onShoppingCartQuantityClick(model)
                     }
 
                     override fun onShoppingCartClick(view: ProductCellLayout, model: ProductCellLayout.Model) {
-                        itemClickListener.onShoppingCartClick(model)
+                        itemCallBacks?.onShoppingCartClick(model)
                     }
 
                     override fun onShowDetails(product: Product) {
-                        itemClickListener.onShowDetails(product, holder.view, position)
+                        itemCallBacks?.onShowDetails(product, holder.view, position)
                     }
 
                     override fun onAddToShoppingListClick(product: Product) {
-                        itemClickListener.onAddToShoppingListClick(product)
+                        itemCallBacks?.onAddToShoppingListClick(product)
                     }
                 })
             }
@@ -188,21 +198,28 @@ class ProductListAdapter(private val context: Context,
 
     fun clear() {
         updateData(listOf())
-
+        clearTimers()
     }
 
+    fun clearTimers (){
+        countDownTimers.forEach {
+            it.cancel()
+        }
+        countDownTimers.clear()
+    }
 
     /* ******************** */
-    /*  OnItemClickListener */
+    /*  ItemCallBacks */
     /* ******************** */
 
-    interface OnItemClickListener {
+    interface ItemCallBacks {
         fun onShoppingCartClick(model: ProductCellLayout.Model)
         fun onShoppingCartQuantityClick(model: ProductCellLayout.Model)
         fun onQuickViewOpen(position: Int, product: Product)
         fun onQuickViewClose(position: Int)
         fun onShowDetails(product: Product, view: ProductCellLayout, position: Int)
         fun onAddToShoppingListClick(product: Product)
+        fun onFlashSaleFinished(productId: String)
     }
 
 

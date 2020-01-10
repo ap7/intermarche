@@ -21,6 +21,7 @@
         validateWith="@{model.form.validator}"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+		android:importantForAutofill="yes"
         android:orientation="vertical">
 
         <com.intermarche.moninter.ui.shared.views.OptionalSpinner android:id="@+id/signup_pro_gender_autocomplete"
@@ -49,6 +50,7 @@
                 android:hint="@string/signup_identity_pro_field_lastname"
                 android:imeOptions="actionNext"
                 android:inputType="textPersonName"
+				android:autofillHints="lastName"
                 android:lineSpacingMultiplier="1.31"
                 android:maxLines="1"
                 android:text="@={model.form.lastName}" />
@@ -72,7 +74,30 @@
                 android:imeOptions="actionNext"
                 android:inputType="textPersonName"
                 android:lineSpacingMultiplier="1.31"
+				android:autofillHints="firstName"
                 android:text="@={model.form.firstName}"
+                android:maxLines="1" />
+        </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
+
+        <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout android:id="@+id/signup_pro_textinput_email"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/form_field_vertical_margin"
+            android:paddingStart="@dimen/form_horizontal_margin"
+            fieldValidator="@{model.form.emailValidator}"
+            android:paddingEnd="@dimen/form_horizontal_margin"
+            app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+            app:isRequired="true">
+
+            <com.google.android.material.textfield.TextInputEditText style="@style/AppTheme.TextAppearance.EditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/signup_pro_field_email"
+                android:imeOptions="actionNext"
+                android:inputType="textPersonName"
+                android:lineSpacingMultiplier="1.31"
+				android:autofillHints="emailAddress,email"
+                android:text="@={model.form.email}"
                 android:maxLines="1" />
         </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
@@ -91,6 +116,7 @@
                 android:hint="@string/signup_pro_field_company_name"
                 android:imeOptions="actionNext"
                 android:inputType="textPersonName"
+				android:autofillHints="companyName"
                 android:lineSpacingMultiplier="1.31"
                 android:maxLines="1" />
 
@@ -113,6 +139,7 @@
                 android:hint="@string/signup_pro_field_siren"
                 android:imeOptions="actionNext"
                 android:inputType="number"
+				android:autofillHints="siren"
                 android:lineSpacingMultiplier="1.31"
                 android:maxLines="1"
                 android:text="@={model.form.siren}" />
@@ -136,6 +163,7 @@
                 android:hint="@string/signup_pro_field_address"
                 android:imeOptions="actionNext"
                 android:inputType="textPostalAddress"
+				android:autofillHints="postalAddress"
                 android:lineSpacingMultiplier="1.31"
                 android:maxLines="1" />
 
@@ -155,6 +183,7 @@
                 android:hint="@string/signup_pro_field_sublocality"
                 android:imeOptions="actionNext"
                 android:inputType="textPostalAddress"
+				android:autofillHints="mailDrop"
                 android:lineSpacingMultiplier="1.31"
                 android:maxLines="1"
                 android:text="@={model.form.sublocality}" />
@@ -175,6 +204,7 @@
                 android:hint="@string/signup_pro_field_building"
                 android:imeOptions="actionNext"
                 android:inputType="textPostalAddress"
+				android:autofillHints="residence,building"
                 android:lineSpacingMultiplier="1.31"
                 android:maxLines="1"
                 android:text="@={model.form.building}" />
@@ -196,6 +226,7 @@
                 android:layout_height="wrap_content"
                 android:hint="@string/signup_pro_field_postcode"
                 android:imeOptions="actionNext"
+				android:autofillHints="postalCode"
                 android:inputType="number"
                 android:lineSpacingMultiplier="1.31"
                 android:maxLines="1"
@@ -218,6 +249,7 @@
                 android:layout_height="wrap_content"
                 android:hint="@string/signup_pro_field_locality"
                 android:imeOptions="actionNext"
+				android:autofillHints="cityName"
                 android:inputType="textPostalAddress"
                 android:lineSpacingMultiplier="1.31"
                 android:maxLines="1"
@@ -233,6 +265,7 @@
             selectedValue="@={model.form.country}"
             android:layout_marginTop="@dimen/form_field_vertical_margin"
             android:hint="@string/signup_pro_field_country"
+			android:autofillHints="countryName"
             android:paddingStart="@dimen/form_horizontal_margin"
             android:paddingEnd="@dimen/form_horizontal_margin"
             app:isRequired="true" />
@@ -253,6 +286,7 @@
                 android:hint="@string/signup_pro_field_phone"
                 android:imeOptions="actionNext"
                 android:inputType="phone"
+				android:autofillHints="phone,phoneNumber"
                 android:lineSpacingMultiplier="1.31"
                 android:maxLines="1"
                 android:text="@={model.form.phone}" />

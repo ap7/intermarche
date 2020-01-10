@@ -79,9 +79,9 @@ class UriToIntentMapper(private val activity: Activity,
     private val splashScreenIntent = activity.intentFor<SplashScreenActivity>()
 
     @SuppressLint("CheckResult")
-    fun dispatchIntent(intent: Intent) {
+    fun dispatchIntent(intent: Intent,adjustEnabled:Boolean=false) {
         val uri = intent.data?.let { it } ?: throw IllegalArgumentException("Uri cannot be null")
-        if (DidomiFeatureFlipping.adjustEnabled) {
+        if (adjustEnabled) {
             Adjust.appWillOpenUrl(uri, activity.applicationContext)
         }
         val scheme = uri.scheme

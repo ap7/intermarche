@@ -135,7 +135,8 @@ data class SimilarOffer(
         val prixBarre: Double?,
         val quantity: Int = 0,
         val stock: Int?,
-        @SerializedName("avantages") val benefits: List<Benefit>?
+        @SerializedName("avantages") val benefits: List<Benefit>?,
+        @SerializedName("ecoparticipationDeee") val ecoparticipationDeee: Double? = null
 ) : Parcelable
 
 @Parcelize

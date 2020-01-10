@@ -12,6 +12,8 @@ import com.intermarche.moninter.domain.product.details.GetProductDetailsInteract
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.tools.featureflipping.DidomiFeatureFlipping
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.MandatoryUpdateDialog
 import com.intermarche.moninter.ui.splash.view.SplashFidHelperActivity
 import com.intermarche.moninter.utils.injector
@@ -57,7 +59,7 @@ class LinkDispatcherActivity : SplashFidHelperActivity(R.layout.splash_screen_la
                                           favouriteListsRepository,
                                           userProfile)
         try {
-            uriMapper.dispatchIntent(intent)
+            uriMapper.dispatchIntent(intent,DidomiFeatureFlipping.adjustEnabled)
         } catch (e: IllegalArgumentException) {
             Timber.e(e, "Invalid deep links")
         } finally {

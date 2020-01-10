@@ -61,7 +61,7 @@ import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model
 import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.ui.shared.views.benefit.toUiBenefit
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
- import com.intermarche.moninter.ui.shared.views.product.STORE_MKP_CODE_PDV_DELIVERY_MODE
+import com.intermarche.moninter.ui.shared.views.product.STORE_MKP_CODE_PDV_DELIVERY_MODE
 import com.intermarche.moninter.ui.shared.views.product.chooseImportantPictoAsViewModel
 import com.intermarche.moninter.ui.shared.views.product.getLabel
 import com.intermarche.moninter.ui.shared.views.product.productHeterogeneousToCellModel
@@ -249,6 +249,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         price.set(decoratePriceMkp(price = similarOffer.amount
                 ?: 0.0, locale = Locale.getDefault(), resources = resources, hasDiscount = similarOffer.prixBarre != null))
         val similarOfferToAdd = product.marketPlace?.offers?.firstOrNull { it.offerId == currentOfferId }
+        ecoTaxPrice.set(similarOffer.ecoparticipationDeee)
         stateLabel = similarOffer.state
         currentPrixBarreMarketPlace = similarOffer.prixBarre
         benefit = similarOffer.benefits?.firstOrNull()
@@ -418,16 +419,16 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                         isLoading.set(true)
                     }
                 }.subscribe({
-                    handler.post {
-                        setDetails(it)
-                        isLoading.set(false)
-                    }
-                }, { error ->
-                    handler.post {
-                        Timber.w(error)
-                        isLoading.set(false)
-                    }
-                })
+                                handler.post {
+                                    setDetails(it)
+                                    isLoading.set(false)
+                                }
+                            }, { error ->
+                                handler.post {
+                                    Timber.w(error)
+                                    isLoading.set(false)
+                                }
+                            })
 
         if (productDetails != null) {
             setDetails(productDetails)
@@ -435,8 +436,8 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     }
 
     private fun setDetails(productDetails: ProductDetails) {
-        product.privateData=productDetails.product.privateData
-         productDetails.productHeterogeneous.map {
+        product.privateData = productDetails.product.privateData
+        productDetails.productHeterogeneous.map {
             FavouriteProductsItemViewModel(cellModel = productHeterogeneousToCellModel(it, locale = Locale.getDefault(), resources = resources),
                                            resources = resources,
                                            isEditable = false,
@@ -480,7 +481,16 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
             }
             nutritionFactsLegacy.set(productDetails.nutritionFacts?.let { ProductNutritionFactsViewModelLegacy(it) })
         } else {
-            productDetails.ecoparticipationDeee?.let { ecoTaxPrice.set(it) }
+            if (isMarketPlace) {
+                productDetails.product.marketPlace?.offers?.firstOrNull() {
+                    it.bestOffer
+                }?.ecoparticipationDeee
+            } else {
+                productDetails.ecoparticipationDeee
+
+            }?.let {
+                ecoTaxPrice.set(it)
+            }
             productDetailsInfoVisibility.set(productDetails.informations != null || productDetails.nutrition != null || productDetails.nutriscore != null)
             nutritionGroupLabel.set(productDetails.nutrition?.label)
             productNutriscore.set(ProductNutriscoreViewModel(productDetails.nutriscore, productDetails.nutrition))

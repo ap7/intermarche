@@ -15,8 +15,9 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
         const val VERSION_HEADER = "X-Red-Version"
         val CODES_NEEDING_REAUTH = arrayOf(401, 403)
         const val MAX_TIME_BLOCKING = 3000
-
     }
+
+    var shouldReturnResponse = false
 
     init {
         tokenProvider.onEndRefresh = {
@@ -36,7 +37,8 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
 
         // Invoke the chain with this token
         val firstResponse = chain.proceed(ongoingRequest)
-        if (firstResponse.code() !in CODES_NEEDING_REAUTH) {
+        if (firstResponse.code() !in CODES_NEEDING_REAUTH || shouldReturnResponse) {
+            shouldReturnResponse = false
             return firstResponse
         }
         if (!isRefreshing) {

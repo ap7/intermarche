@@ -378,6 +378,9 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         dialog = null
         searchViewManager.hideKeyboard()
         autocompleteViewModel.listener = null
+        if (isFinishing){
+            searchViewManager.productListViewManager.clearTimersFlashSale()
+        }
         super.onPause()
     }
 
@@ -386,10 +389,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         tagManager.sendCancelDisplayProductsBySearch()
     }
 
-    override fun onDestroy() {
-        super.onDestroy()
-        searchViewManager.productListViewManager.clearTimersFlashSale()
-    }
+
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)

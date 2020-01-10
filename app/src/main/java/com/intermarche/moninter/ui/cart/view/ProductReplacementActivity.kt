@@ -131,13 +131,12 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
         disposables.clear()
         dialog?.dismiss()
         dialog = null
+        if (isFinishing){
+            productListViewManager.clearTimersFlashSale()
+        }
         super.onPause()
     }
 
-    override fun onDestroy() {
-        super.onDestroy()
-        productListViewManager.clearTimersFlashSale()
-    }
 
     /* ***************** */
     /*    View Manager   */

@@ -716,7 +716,7 @@
     <string name="signup_pro_field_locality">Ville</string>
     <string name="signup_pro_field_phone">Numéro de téléphone</string>
     <string name="signup_pro_field_postcode">Code Postal</string>
-    <string name="signup_pro_field_siren">Siren</string>
+    <string name="signup_pro_field_siren">SIREN</string>
     <string name="signup_pro_field_sublocality">Lieu-dit ou boîte postale</string>
     <string name="signup_pro_optin_body">Accepter de recevoir les communications de la part d\’Intermarché et de ses filiales (Netto, Bricomarché, Roady, etc.)</string>
     <string name="signup_pro_optin_email">Par E-mail*\u00a0:</string>

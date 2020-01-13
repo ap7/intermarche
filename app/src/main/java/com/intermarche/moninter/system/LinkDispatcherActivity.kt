@@ -59,7 +59,7 @@ class LinkDispatcherActivity : SplashFidHelperActivity(R.layout.splash_screen_la
                                           favouriteListsRepository,
                                           userProfile)
         try {
-            uriMapper.dispatchIntent(intent,DidomiFeatureFlipping.adjustEnabled)
+            uriMapper.dispatchIntent(intent)
         } catch (e: IllegalArgumentException) {
             Timber.e(e, "Invalid deep links")
         } finally {

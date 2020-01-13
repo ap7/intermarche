@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.network.store
 
 import com.intermarche.moninter.data.cache.Cache
+import com.intermarche.moninter.data.network.ItmInterceptor
 import com.intermarche.moninter.data.network.UnauthorizedException
 import com.intermarche.moninter.data.network.account.management.AccountApi
 import com.intermarche.moninter.data.network.store.delivery.toCheckoutMethods
@@ -16,7 +17,8 @@ class NetworkStoreRepository(private val storeApi: StoreApi,
                              private val accountApi: AccountApi,
                              private val storeDetailsCache: Cache<Store>,
                              private val nextSlotsCache: Cache<List<NextTimeSlot>>,
-                             private val onlinePreferences: OnlinePreferences) : StoreRepository {
+                             private val onlinePreferences: OnlinePreferences,
+                             private val itmInterceptor: ItmInterceptor) : StoreRepository {
 
     override fun searchStores(query: StoreRepository.Query): Single<List<Store>> {
         return storeApi.search(query.zone.northEast.latitude,
@@ -42,15 +44,18 @@ class NetworkStoreRepository(private val storeApi: StoreApi,
                 .doOnSuccess { storeDetailsCache.put(id, it) }
     }
 
-    override fun checkPassword(storeId: String, accessCode: String): Single<Boolean> =
-            storeApi.checkPassword(storeId, accessCode)
-                    .toSingle { true }
-                    .onErrorResumeNext { throwable ->
-                        when (throwable) {
-                            is UnauthorizedException -> Single.just(false)
-                            else -> Single.error(throwable)
-                        }
+    override fun checkPassword(storeId: String, accessCode: String): Single<Boolean> {
+        //Don't relaunch service call when 401 error occurs
+        itmInterceptor.shouldReturnResponse = true
+        return storeApi.checkPassword(storeId, accessCode)
+                .toSingle { true }
+                .onErrorResumeNext { throwable ->
+                    when (throwable) {
+                        is UnauthorizedException -> Single.just(false)
+                        else -> Single.error(throwable)
                     }
+                }
+    }
 
     override fun getNextTimeSlot(storeId: String, forceLoad: Boolean): Single<List<NextTimeSlot>> {
         if (!forceLoad) {
@@ -93,7 +98,8 @@ class NetworkStoreRepository(private val storeApi: StoreApi,
         return onlinePreferences.getAuthProfile()?.let { authProfile ->
             accountApi.getUserFavoriteStores(authProfile.accountId)
                     .map { storesJson: List<StoreJson> -> storesJson.map { it.toStore() } }
-        } ?: Single.error(IllegalStateException("An account should be defined to get the favorite stores of the user"))
+        }
+                ?: Single.error(IllegalStateException("An account should be defined to get the favorite stores of the user"))
 
     }
 

@@ -3,7 +3,6 @@ package com.intermarche.moninter.system
 import android.os.Bundle
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository

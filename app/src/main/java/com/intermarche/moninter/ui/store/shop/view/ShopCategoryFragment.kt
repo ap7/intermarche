@@ -10,12 +10,16 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.product.toSelectedFilters
+import com.intermarche.moninter.data.advertisement.AdPartner
+import com.intermarche.moninter.data.advertisement.AdsFactory
+import com.intermarche.moninter.domain.advertisement.AdsEmplacements
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.shop.Shop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseFragment
+import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
@@ -42,6 +46,7 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
     companion object {
         private const val ARG_SHOP = "x-shop"
         private const val ARG_CATEGORY = "x-category"
+        private const val PROMOTIONS_ID = "1332"
 
         fun newInstance(shop: Shop, category: Shop.Category) = ShopCategoryFragment().apply {
             arguments = Bundle().apply {
@@ -87,6 +92,7 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
 
     override fun onDetach() {
         delegate = null
+        productListViewManager.clearTimersFlashSale()
         super.onDetach()
     }
 
@@ -106,7 +112,28 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
                                                         headerEnabled = true,
                                                         isUserConnected = viewModel.userSession.isSignedIn(),
                                                         tagContext = tagContext)
+
     }
+
+    private fun setupBanner() {
+
+        disposables += viewModel.loadLuckyCartBanner(parentShop.shopId)
+                .subscribe({ banner ->
+                    productListViewManager.setLuckyCartBanner(banner, 2, 30)
+                    activity?.let { context ->
+                        if (context is NavigableActivity) {
+                            context.addLuckyCartClick(banner)
+                        }
+                    }
+                }, {
+                    Timber.e(it)
+                })
+    }
+
+    private fun isPromotion(): Boolean {
+        return parentShop.shopId == PROMOTIONS_ID
+    }
+
 
     override fun onResume() {
         super.onResume()
@@ -127,6 +154,8 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
                                CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.productList()")
                            })
         viewModel.setCategory(parentShop, parentCategory.id)
+
+        if (isPromotion()) setupBanner()
     }
 
     override fun onPause() {
@@ -135,7 +164,6 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
         dialog = null
         super.onPause()
     }
-
 
     /* ***************** */
     /*    View Manager   */
@@ -173,6 +201,9 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
 
     override fun onQuickViewOpened(product: Product) {
         // TODO tag
+    }
+    override fun onFlashSaleFinished(productId: String) {
+        viewModel.removeFlashSaleFromShoppingCart(productId)
     }
 
     override fun onAddToShoppingListClick(product: Product) {

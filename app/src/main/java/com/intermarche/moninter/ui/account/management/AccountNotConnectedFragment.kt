@@ -96,6 +96,7 @@ class AccountNotConnectedFragment : BaseFragment(), SignInDialog.Callbacks {
     override fun onSignInSuccess() {
         callbacks?.onSigninSuccess()
         tagManager.sendSignInSuccess()
+        tagContext.getDataLayer()
     }
 
     override fun onSignInFailure() {

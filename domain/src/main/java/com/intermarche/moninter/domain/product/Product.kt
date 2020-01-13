@@ -2,6 +2,7 @@ package com.intermarche.moninter.domain.product
 
 import android.os.Parcelable
 import com.google.gson.annotations.SerializedName
+import com.intermarche.moninter.domain.product.details.FlashSale
 import kotlinx.android.parcel.IgnoredOnParcel
 import kotlinx.android.parcel.Parcelize
 
@@ -23,7 +24,7 @@ data class Product(
         val isSubstitutable: Boolean = true,
         val type: ProductType?,
         val imageUrl: String?,
-        val privateData: String?,
+        var privateData: String?,
         val benefits: List<Benefit> = emptyList(),
         val isCumbersome: Boolean = false,
         val shelveId: Int?,

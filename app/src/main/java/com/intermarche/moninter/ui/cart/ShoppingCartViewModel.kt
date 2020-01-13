@@ -31,7 +31,7 @@ import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmount
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.NoDeliveryOptionsException
 import com.intermarche.moninter.ui.checkout.MinModeOrderAmountException
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
-import com.intermarche.moninter.ui.shared.dialog.QuantityPickerViewModel
+import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.utils.FiveUple
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.PriceFormatter
@@ -226,7 +226,7 @@ interface ShouldLogoutListener {
     fun onShouldLogout()
 }
 
-abstract class BaseShoppingCartViewModel(override val shoppingCart: ShoppingCart, val locale: Locale, val userStoresManager: UserStoresManager, val deliveryMethodsRepository: DeliveryMethodsRepository, userSession: UserSession, tagContext: TagContext) : QuantityPickerViewModel(shoppingCart, userSession, tagContext) {
+abstract class BaseShoppingCartViewModel(override val shoppingCart: ShoppingCart, val locale: Locale, val userStoresManager: UserStoresManager, val deliveryMethodsRepository: DeliveryMethodsRepository, userSession: UserSession, tagContext: TagContext) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext) {
     fun observeDeliverySlots(): Single<DeliveryMethods> {
         return userStoresManager.getStoreOrError()
                 .flatMap { deliveryMethodsRepository.getDeliveryMethods(it.id) }
@@ -273,6 +273,4 @@ abstract class BaseShoppingCartViewModel(override val shoppingCart: ShoppingCart
 }
 
 
-enum class ShoppingCartType {
-    TWO_PANIER, INTERMARCHE, PARTENAIRES, EMPTY
-}
+

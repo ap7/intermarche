@@ -13,7 +13,7 @@ import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ui.shared.dialog.QuantityPickerViewModel
+import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import io.reactivex.Completable
 import io.reactivex.Observable
 
@@ -23,7 +23,7 @@ class OrderDetailViewModel(private val userProfile: UserProfile,
                            private val userStoresManager: UserStoresManager,
                            override val shoppingCart: ShoppingCart,
                            userSession: UserSession,
-                           tagContext: TagContext) : QuantityPickerViewModel(shoppingCart,
+                           tagContext: TagContext) : QuantityUpdateViewModel(shoppingCart,
                                                                              userSession = userSession,
                                                                              tagContext = tagContext) {
 

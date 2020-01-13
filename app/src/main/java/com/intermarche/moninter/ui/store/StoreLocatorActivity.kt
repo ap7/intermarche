@@ -71,7 +71,6 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.Observables
 import io.reactivex.subjects.BehaviorSubject
 import timber.log.Timber
-import java.text.FieldPosition
 import java.util.Locale
 import javax.inject.Inject
 import kotlin.properties.Delegates
@@ -382,7 +381,12 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
 
         compositeDisposable += viewModel.observeAutoCompletePlaceResult(withAddressFilter = false)
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe(searchLayoutManager::setPredictions)
+                .subscribe({
+                               searchLayoutManager.setPredictions(it)
+                           }, {
+                               Timber.e(it)
+                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeAutoCompletePlaceResult()")
+                           })
 
         compositeDisposable += viewModel.observeErrors().subscribe({ error ->
                                                                        Timber.e(error, "error happened during communication with server ")
@@ -503,6 +507,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
 
     fun onSuccess(store: Store) {
         Timber.i("Store updated")
+        reloadDataLayer()
         setResult(Activity.RESULT_OK, Intent().apply { putExtra(StoreLocatorActivity.EXTRA_STORE, store) })
         tagManager.sendStoreChosenFromLocator()
         finish()

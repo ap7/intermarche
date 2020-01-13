@@ -64,7 +64,8 @@
                     <include layout="@layout/binded_shopping_cart_no_ecommerce"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        bind:isVisible="@{model.isNotECommerce}"/>
+                        bind:isVisible="@{model.isNotECommerce}"
+                        bind:model="@{model.notECommerceViewModel}"/>
 
 
                     <TextView

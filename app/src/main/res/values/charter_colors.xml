@@ -2,6 +2,7 @@
 <resources>
 
     <color name="intermarche_red">#EF1033</color>
+    <color name="intermarche_red_picto_push">#E1251B</color>
     <color name="intermarche_black">#1D1D1B</color>
 
     <color name="grey_border">#D8D8D8</color>

@@ -39,7 +39,7 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity), Privat
     companion object {
         private const val EXTRA_STORE = "EXTRA_STORE"
         private const val EXTRA_STORE_TYPE = "EXTRA_STORE_TYPE"
-
+        const val SCREEN_NAME_CHOOSE_STORE = "StoreDetailActivity_choose"
         fun createIntent(source: Context, store: Store, storeType: StoreType): Intent {
             return source.intentFor<StoreDetailActivity>().apply {
                 putExtra(EXTRA_STORE_TYPE, storeType.value)
@@ -63,10 +63,9 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity), Privat
 
     private lateinit var store: Store
 
-
     /* *********************************************
-     * Lifecycle
-     * *********************************************/
+    * Lifecycle
+    * *********************************************/
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -84,6 +83,7 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity), Privat
         bindings.model = storeDetailViewModel
 
         manageMap()
+        if (storeDetailViewModel.canChoose.get()) screenName = SCREEN_NAME_CHOOSE_STORE
     }
 
     override fun onResume() {
@@ -137,6 +137,7 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity), Privat
     }
 
     override fun onStoreChosen(store: Store) {
+        reloadDataLayer()
         setResult(Activity.RESULT_OK, Intent().apply { putExtra(EXTRA_STORE, store) })
         finish()
     }
@@ -178,5 +179,6 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity), Privat
             }
         }
     }
+
 
 }

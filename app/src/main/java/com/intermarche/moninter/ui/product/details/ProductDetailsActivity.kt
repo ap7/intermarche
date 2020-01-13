@@ -11,6 +11,7 @@ import android.widget.LinearLayout.SHOW_DIVIDER_NONE
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.Toolbar
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.SHOPPING_LIST
 import com.intermarche.moninter.analytics.toBundle
 import com.intermarche.moninter.databinding.ProductDetailsActivityBinding
 import com.intermarche.moninter.domain.product.Product
@@ -88,7 +89,8 @@ class ProductDetailsActivity : BaseActivity(
                         view.quantityTextView into getString(R.string.shared_elt_picker_button),
                         view.shoppingCartView into getString(R.string.shared_elt_cart_button),
                         view.volumeTextView into getString(R.string.shared_elt_volume),
-                        view.importantPictoContainer into getString(R.string.shared_elt_important_picto),
+                        view.pictogramView into getString(R.string.shared_elt_important_picto),
+                        view.conditioningTextView into getString(R.string.shared_elt_conditioning),
                         toolbar into getString(R.string.shared_elt_toolbar)
                 ).filter { it.first.visibility == VISIBLE }
                         .toTypedArray()
@@ -144,10 +146,11 @@ class ProductDetailsActivity : BaseActivity(
             FROM_PROMOTION -> tagManager.sendProductDetailsFromProductsListInPromotion()
         }
 
-        toolbar?.setNavigationOnClickListener {
-            handleBack()
-        }
+    }
 
+    override fun handleBack(intent: Intent) {
+        supportFinishAfterTransition()
+        super.handleBack(intent)
     }
 
     override fun onResume() {
@@ -171,19 +174,9 @@ class ProductDetailsActivity : BaseActivity(
         return true
     }
 
-    override fun onBackPressed() {
-        handleBack()
-    }
-
-
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         if (item.itemId == android.R.id.home) {
-            if (isTaskRoot) {
-                goTo(HomeActivity.createIntent(this))
-                finish()
-            } else {
-                super.onBackPressed()
-            }
+            handleBack(HomeActivity.createIntent(this))
         }
         return true
     }
@@ -217,7 +210,6 @@ class ProductDetailsActivity : BaseActivity(
         }
     }
 
-
     override fun onShowStatePopup() {
 
         val alertDialogBuilder = AlertDialog.Builder(this)
@@ -243,7 +235,6 @@ class ProductDetailsActivity : BaseActivity(
     }
 
     /* ****************************************
-
      * Quantity picker callbacks
      * ****************************************/
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
@@ -252,7 +243,8 @@ class ProductDetailsActivity : BaseActivity(
         tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
     }
 
-    override fun onAddToShoppingListClick() {
+    override fun onAddToShoppingListClick(product: Product) {
+        tagManager.sendAddToCartECom(product, this, 1, 0, form = SHOPPING_LIST)
         ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = supportFragmentManager)
     }
 

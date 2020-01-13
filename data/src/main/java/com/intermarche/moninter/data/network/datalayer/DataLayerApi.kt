@@ -6,5 +6,5 @@ import retrofit2.http.Query
 
 interface DataLayerApi {
     @GET("data-layer/v1/principal")
-    fun getDataLayerUser(@Query("pdv") pdvId: String): Single<DataLayerJson>
+    fun getDataLayerUser(@Query("pdv") pdvId: String,@Query ("userId") userId:String?): Single<DataLayerJson>
 }

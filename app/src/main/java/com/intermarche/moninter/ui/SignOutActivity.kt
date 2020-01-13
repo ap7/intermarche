@@ -15,24 +15,27 @@ import com.intermarche.moninter.utils.injector
 import net.openid.appauth.browser.BrowserSelector
 import javax.inject.Inject
 
-class SignOutActivity : AppCompatActivity() {
-    @Inject   lateinit var signOutViewModelFactory: SignOutViewModelFactory
+class SignOutActivity : BaseActivity() {
+    @Inject lateinit var signOutViewModelFactory: SignOutViewModelFactory
     lateinit var signOutViewModel: SignOutViewModel
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        signOutViewModel=getViewModel { signOutViewModelFactory.supply()}
+        signOutViewModel = getViewModel { signOutViewModelFactory.supply() }
         CustomTabsLogoutHelper(this,
-                signOutViewModel.endSessionUrl,
-                {
-                    goTo(HomeActivity.createIntent(this,true))
-                    finish()
-                },
-                {
-                    goTo(HomeActivity.createIntent(this,true))
-                    finish()
-                },
-                BrowserSelector.select(this, signOutViewModel.authConfig.browserMatcher)?.packageName,
-                true)
+                               signOutViewModel.endSessionUrl,
+                               {
+                                   onUserSignOut()
+                               },
+                               {
+                                   onUserSignOut()
+                               },
+                               BrowserSelector.select(this, signOutViewModel.authConfig.browserMatcher)?.packageName,
+                               true)
+    }
+    private fun onUserSignOut(){
+        reloadDataLayer()
+        goTo(HomeActivity.createIntent(this, true))
+        finish()
     }
 }

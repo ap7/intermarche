@@ -4,7 +4,10 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Intent
 import android.net.Uri
+import com.adjust.sdk.Adjust
 import com.intermarche.moninter.BuildConfig
+import com.intermarche.moninter.data.analytics.trackers.DidomiFeatureFlipping
+import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
@@ -23,11 +26,15 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MARKET_PLACE
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.CallbackActivity
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
+import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
+import com.intermarche.moninter.ui.account.loyalty.voucher.VoucherDetailsActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountOrdersActivity
+import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
 import com.intermarche.moninter.ui.account.ordersListMarketPlace.AccountOrdersListWithMarketPlaceActivity
 import com.intermarche.moninter.ui.account.signup.StoreNotSelectedException
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
@@ -64,7 +71,9 @@ class UriToIntentMapper(private val activity: Activity,
                         private val getProductDetailsInteractor: GetProductDetailsInteractor,
                         private val syncer: ShoppingCartSyncer,
                         private val productCategoryRepository: ProductCategoryRepository,
-                        private val favouriteListsRepository: FavouriteListsRepository) {
+                        private val favouriteListsRepository: FavouriteListsRepository,
+                        private val userProfile: UserProfile,
+                        private val notificationsManager: MobileNotificationsManager) {
 
     companion object {
         private const val HTTP_SCHEME = "http"
@@ -76,7 +85,9 @@ class UriToIntentMapper(private val activity: Activity,
     @SuppressLint("CheckResult")
     fun dispatchIntent(intent: Intent) {
         val uri = intent.data?.let { it } ?: throw IllegalArgumentException("Uri cannot be null")
-
+        if (DidomiFeatureFlipping.adjustEnabled) {
+            Adjust.appWillOpenUrl(uri, activity.applicationContext)
+        }
         val scheme = uri.scheme
         val host = uri.host.toLowerCase()
 
@@ -114,7 +125,7 @@ class UriToIntentMapper(private val activity: Activity,
                 uri.encodedPath.startsWith(STORE_LOCATOR_PATH, ignoreCase = true) -> emitter.onSuccess(StoreLocatorActivity.createIntent(activity))
                 uri.encodedPath.startsWith(FEEDBACK_PATH, ignoreCase = true) -> emitter.onSuccess(FeedbackActivity.createIntent(activity))
                 uri.encodedPath.startsWith(CART_PATH, ignoreCase = true) -> emitter.onSuccess(ShoppingCartActivity.createIntent(activity))
-                uri.encodedPath.startsWith(LOYALTY_PATH, ignoreCase = true) -> emitter.onSuccess(LoyaltyActivity.createIntent(activity))
+                uri.encodedPath.startsWith(LOYALTY_PATH, ignoreCase = true) -> manageLoyalty(uri, emitter)
                 uri.encodedPath.startsWith(ACCOUNT_PATH, ignoreCase = true) -> emitter.onSuccess(AccountActivity.createIntent(activity))
                 uri.encodedPath.startsWith(STORE_DETAIL_PATH, ignoreCase = true) -> storeDetailIntent(emitter)
                 uri.encodedPath.startsWith(ORDER_HISTORY_PATH, ignoreCase = true) -> ordersIntent(emitter)
@@ -129,16 +140,47 @@ class UriToIntentMapper(private val activity: Activity,
                 uri.encodedPath.matches(ACCOUNT_VALIDATION_PATH.toRegex()) -> emitter.onSuccess(EmailActivationActivity.createIntentWithUri(activity, uri))
                 uri.encodedPath.matches(MKP_RECAP_PATH.toRegex()) -> manageRemainingItmCart(emitter)
                 uri.encodedPath.matches(RAYONS_PATH.toRegex()) -> manageNavigationToRayon(uri, emitter)
+                uri.encodedPath.matches(OPTIN_USER_PATH.toRegex()) -> manageUserOptin(uri, emitter)
                 else -> emitter.onSuccess(splashScreenIntent)
             }
         }
+    }
+
+    private fun manageUserOptin(uri: Uri, emitter: SingleEmitter<Intent>) {
+        if (userSession.isSignedIn()) {
+            uri.lastPathSegment?.let {
+                if (it == PUSH) {
+                    emitter.onSuccess(NotificationsActivity.createIntent(source = activity,
+                                                                         forceOptin = !notificationsManager.isNotificationOptin(),
+                                                                         showAppSettings = !notificationsManager.isSystemNotificationEnabled()))
+
+                } else {
+                    emitter.onSuccess(NotificationsActivity.createIntent(source = activity))
+                }
+            } ?: emitter.onSuccess(NotificationsActivity.createIntent(source = activity))
+        } else {
+            emitter.onError(Throwable("User not connected"))
+        }
+    }
+
+    private fun manageLoyalty(uri: Uri, emitter: SingleEmitter<Intent>) {
+        if (uri.lastPathSegment == MAT_PATH) {
+            if (userSession.isSignedIn() && userProfile.hasLoyaltyCard()) {
+                emitter.onSuccess(DownloadableVouchersActivity.createIntent(activity, false))
+            } else {
+                emitter.onSuccess(LoyaltyActivity.createIntent(activity))
+            }
+        } else {
+            emitter.onSuccess(LoyaltyActivity.createIntent(activity))
+        }
+
     }
 
     private fun manageFavouriteShoppingListDetailsPath(uri: Uri, emitter: SingleEmitter<Intent>) {
         if (userSession.isSignedIn()) {
             uri.lastPathSegment?.let {
                 it.toIntOrNull()?.let { listId ->
-                    favouriteListsRepository.getFavouriteShoppingList()
+                    favouriteListsRepository.getFavouriteShoppingLists(true)
                             .flatMapObservable { shoppingLists ->
                                 Observable.fromIterable(shoppingLists)
                             }

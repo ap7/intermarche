@@ -24,21 +24,23 @@ import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.goTo
+import io.didomi.sdk.Didomi
 import io.reactivex.Single
 import io.reactivex.disposables.Disposable
 import timber.log.Timber
 import java.util.concurrent.TimeUnit.SECONDS
 import javax.inject.Inject
 
-
 abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity() {
     @Inject lateinit var appVersionManager: AppVersionManager
     @Inject lateinit var tagManager: TagManager
     @Inject lateinit var tagContext: TagContext
+    var screenName: String = javaClass.simpleName
 
     companion object {
         private const val SPLASH_DELAY: Long = 3
         private const val REQUEST_SIGN_OUT = 3
+        var shouldShowDidomi: Boolean = false
     }
 
     var toolbar: Toolbar? = null
@@ -53,18 +55,21 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         super.onCreate(savedInstanceState)
         if (shouldLockOrientation()) requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         if (layoutId > 0) setContentView(layoutId)
-
+        if (shouldShowDidomi) {
+            Didomi.getInstance().setupUI(this)
+            shouldShowDidomi = false
+        }
     }
-
 
     override fun onResume() {
         super.onResume()
         if (LocalFeatureFlipping.isFeatureActivated(AT_DEBUGGER)) Debugger.create(this, ATInternet.getInstance().defaultTracker)
         sendScreenTag()
+        tagManager.setBatchDoNotDisturbMode(false)
     }
 
     open fun sendScreenTag() {
-        tagManager.tagScreenView(this, javaClass.simpleName)
+        tagManager.tagScreenView(this, screenName)
     }
 
     override fun onPause() {
@@ -76,6 +81,7 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         dialog?.dismiss()
         super.onDestroy()
     }
+
 
     override fun setContentView(layoutResID: Int) {
         super.setContentView(layoutResID)
@@ -180,13 +186,11 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         setCancelable(false)
     }.also { dialog = it }
 
-    fun handleBack(intent: Intent = HomeActivity.createIntent(this)) {
+    open fun handleBack(intent: Intent = HomeActivity.createIntent(this)) {
         if (isTaskRoot) {
             goTo(intent)
-            finish()
-        } else {
-            finish()
         }
+        super.onBackPressed()
     }
 
     fun showLogoutTab() {
@@ -194,6 +198,9 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
 
     }
 
+    fun reloadDataLayer() {
+        tagContext.getDataLayer()
+    }
 }
 
 

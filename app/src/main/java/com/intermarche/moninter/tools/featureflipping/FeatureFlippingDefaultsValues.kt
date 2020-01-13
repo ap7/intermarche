@@ -1,5 +1,6 @@
 package com.intermarche.moninter.tools.featureflipping
 
+
 object FeatureFlippingDefaultsValues {
     const val MARKET_PLACE_DEFAULT_VALUE = true
     const val HOME_V2_DEFAULT_VALUE = true
@@ -16,4 +17,6 @@ object FeatureFlippingDefaultsValues {
     const val DATA_DOME_DEFAULT_VALUE = true
     const val DATA_DOME_USER_AGENT_DEFAULT_VALUE = false
     const val GOOGLE_ANALYTICS_DEFAULT_VALUE = true
+    const val FLASH_SALE_DEFAULT_VALUE = false
+    const val LUCKY_CART_DEFAULT_VALUE = false
 }

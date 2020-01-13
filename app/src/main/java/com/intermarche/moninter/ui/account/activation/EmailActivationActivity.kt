@@ -129,6 +129,7 @@ class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity)
 
 
     override fun onSignInSuccess() {
+        reloadDataLayer()
         setResult(Activity.RESULT_OK)
         handleBack()
     }

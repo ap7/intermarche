@@ -1,5 +1,4 @@
-<resources xmlns:tools="http://schemas.android.com/tools"
-           tools:locale="fr">
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="fr">
 
     <!-- General -->
     <string name="app_name">Intermarché</string>
@@ -285,22 +284,23 @@
     <string name="favourite_activity_not_connected_description">Faites vos courses plus rapidement en retrouvant ici toutes vos listes déjà créées et les produits que vous achetez le plus souvent.</string>
     <string name="favourite_activity_create_account">Déjà enregistré\u00a0?</string>
     <string name="favourite_shopping_lists_title">Mes listes de courses</string>
-    <string name="favourite_shopping_lists_description">Simplifiez l\'organisation de vos courses avec les listes de courses ! Modifiez, créez ou supprimez une liste en un clic et ajoutez de nouveaux produits à une liste depuis nos rayons .​</string>
+    <string name="favourite_shopping_lists_description">Simplifiez l\'organisation de vos courses avec les listes de courses ! Modifiez, créez ou supprimez une liste en un clic et ajoutez de nouveaux produits à une liste depuis nos rayons.​</string>
     <string name="favourite_shopping_lists_product_number_plural">%d produits</string>
     <string name="favourite_shopping_lists_product_number">%d produit</string>
     <string name="favourite_shopping_empty_lists_title">C\'est bien vide ici !</string>
     <string name="favourite_shopping_empty_lists_description">Créez votre première liste de courses et simplifiez-vous l\'organisation des courses ?</string>
     <string name="favourite_shopping_list_details_add_all">Tout ajouter au panier</string>
-    <string name="favourite_shopping_list_details_total_products_number_plural"><![CDATA[<font face="Open Sans"><b>%d/</b>%d </br>produits disponibles</font>]]></string>
-    <string name="favourite_shopping_list_details_total_products_number"><![CDATA[<font face="Open Sans"><b>%d/</b>%d <br/>produit disponible</font>]]></string>
-    <string name="favourite_shopping_empty_list_details">Vous n\'avez pas enregistré de produits dans cette liste. Un peu de patience, vous pourrez en ajouter très bientôt.</string>
+    <string name="favourite_shopping_list_details_total_products_number_plural">%d Produits</string>
+    <string name="favourite_shopping_list_details_total_products_number">%d Produit</string>
+    <string name="favourite_shopping_empty_list_details">Ajoutez des produits à votre liste de courses depuis nos rayons.</string>
+    <string name="favourite_shopping_empty_list_details_button_text">Voir les rayons</string>
     <string name="add_all_items_popup_title">Tout ajouter au panier</string>
-    <string name="add_all_items_popup_value_plural">%d produits disponibles sur %d pour un total de %s€. </string>
-    <string name="add_all_items_popup_value">%d produit disponible sur %d pour un total de %s€. </string>
+    <string name="add_all_items_popup_value"> Tous les produits de votre liste vont être ajoutés à votre panier pour un total de %s. Certains de ces produits sont indisponibles mais pas d\'inquiétude, vous pourrez effectuer le remplacement directement dans votre panier.</string>
+    <string name="add_all_items_popup_value_only_unavailable_products">Tous les produits de votre liste vont être ajoutés à votre panier. Ces produits sont indisponibles mais pas d\'inquiétude, vous pourrez effectuer le remplacement directement dans votre panier.</string>
     <string name="add_all_items_popup_button_add">Tout ajouter</string>
     <string name="shopping_lists_popup_add_list">Créer une nouvelle liste</string>
     <string name="favourite_shopping_update_list_snackbar_message">Produit ajouté</string>
-    <string name="favourite_shopping_update_list_snackbar_action">Voir ma liste de courses</string>
+    <string name="favourite_shopping_update_list_snackbar_action">Voir ma liste</string>
     <string name="add_shopping_list_popup_title">Créer une liste de courses​</string>
     <string name="add_shopping_list_popup_hint">Ex : Mes courses de la semaine…​</string>
     <string name="add_shopping_list_popup_submit_button_name">Créer ma liste​​</string>
@@ -1033,6 +1033,7 @@
     <string name="account_empty_address_desc">Enregistrez votre première adresse\u00a0! Elle sera définie comme adresse de livraison par défaut.</string>
     <string name="account_empty_address_button">Compléter mon compte</string>
     <string name="account_empty_address_msg_dialog">Vous ne pourrez pas finaliser votre commande si votre compte n\'est pas complet. Êtes-vous sur de vouloir quitter cette page ?</string>
+    <string name="account_empty_address_reminder_msg_dialog">Prenez quelques secondes pour compléter votre compte. Et vous pourrez finaliser votre commande !</string>
 
     <string name="account_help_title">Aide et contact</string>
     <string name="account_help_need_help">Besoin d\'aide ou de conseils\u00a0?</string>
@@ -1484,7 +1485,7 @@
     <string name="bonjour_home_screen">Bonjour</string>
     <string name="bonsoir_home_screen">Bonsoir</string>
     <string name="label_search_product">Rechercher un produit...</string>
-    <string name="shop_animation_title">Les 50 ans d’Intermarché</string>
+    <string name="shop_animation_title">Animations commerciales</string>
     <string name="my_order_home_title">Ma commande</string>
     <string name="my_order_home_title_customisation">Ma commande en cours</string>
     <string name="promo_gallery_title">Toutes nos promotions</string>
@@ -1532,14 +1533,20 @@
     <string name="add_product_to_shopping_list_text">Ajouter ce produit à une liste</string>
     <string name="add_product_to_shopping_list_button">Ajouter</string>
 
+    <!--Flash sal -->
+    <string name="flash_chrono_withoutDay">VENTE FLASH %02dH %02dM %02dS</string>
+    <string name="flash_chrono_withDay">VENTE FLASH %02dJ %02dH %02dM %02dS</string>
+    <string name="flash_sale_stock">%d Exemplaires</string>
     <!--Feature flipping titles-->
     <string name="feature_fid_order_date">Fid en date de commande</string>
     <string name="usual_product_update">modifier produits habituels</string>
     <string name="feature_jackpot">Jackpot</string>
     <string name="feature_favourite_products_list">favourite products list</string>
-    <string name="alcohol_law_title">Interdiction de vente de boissons alcooliques aux mineurs de moins de 18 ans</string>
-    <string name="alcohol_law_text">La preuve de majorité de l\'acheteur est exigée au moment de la vente en ligne. CODE DE LA SANTÉ PUBLIQUE, ART.L.3342-1 et L.3353-3</string>
+    <string name="alcohol_law_title">Interdiction de vente de boissons alcoolisées aux mineurs de moins de 18 ans</string>
+    <string name="alcohol_law_text">La preuve de majorité de l\'acheteur est exigée au moment de la vente en ligne. CODE DE LA SANTÉ PUBLIQUE, ART.L.3342–1 et L.3353–3</string>
     <string name="feature_favourite_products_list_second_part">favourite products list (2)</string>
+    <string name="feature_lucky_cart">lucky cart</string>
+    <string name="feature_flash_sale">Vente flash</string>
     <string name="feature_data_dome">Datadome</string>
     <string name="feature_data_dome_user_agent">Datadome user agent</string>
 

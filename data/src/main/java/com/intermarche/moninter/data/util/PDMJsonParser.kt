@@ -22,7 +22,8 @@ data class TagAnalyticsResponseJson(@SerializedName("screens")
                                     @SerializedName("interactions")
                                     val events: List<EventTag>?,
                                     @SerializedName("ecoms")
-                                    val eComTag: List<EventTag>?) {
+                                    val eComTag: List<EventTag>?,
+                                    @SerializedName("purchases")val purchases:List<EventTag>?) {
 
     data class ScreenTAG(
             @SerializedName("name")

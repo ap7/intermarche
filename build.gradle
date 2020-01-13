@@ -60,7 +60,7 @@ ext {
     android_lifecycle_version = '2.0.0'
     appauth_version = "0.7.0"
     androidx_version = "1.0.0"
-    batch_version = "1.14.0"
+    batch_version = "1.14.4"
     crashlytics_version = "2.9.4"
     constraint_layout_version = "2.0.0-alpha2"
     dagger_version = "2.11"
@@ -104,6 +104,7 @@ ext {
     contentsquare_version = '2.2.1'
     lottie_version = '3.0.1'
     google_tag_manager_version='17.0.0'
+    didomi_version='1.9.0'
     data_dome_version='1.5.2'
 }
 

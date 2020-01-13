@@ -8,10 +8,15 @@ import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
 import com.google.android.material.tabs.TabLayout.Tab
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.advertisement.AdClickAction
+import com.intermarche.moninter.data.advertisement.Banner
+import com.intermarche.moninter.data.advertisement.OnAdClickListener
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFavouriteProductsListEnabled
+import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.findById
 import com.intermarche.moninter.utils.getColorCompat
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.inflate
 import com.intermarche.moninter.utils.tint
 import com.intermarche.moninter.utils.unsafeLazy
@@ -122,4 +127,17 @@ abstract class NavigableActivity(private val layoutId: Int,
     enum class Type(val index: Int) {
         STORE(0), SHELVES(1), FAVOURITES(2), LOYALTY(3), ACCOUNT(4)
     }
+
+    fun addLuckyCartClick(banner: Banner) {
+        banner.setOnAdClickListener(object : OnAdClickListener {
+            override fun onAdClicked(clickAction: AdClickAction) {
+                when (clickAction.type) {
+                    AdClickAction.TYPE_BOUTIQUES -> {
+                        goTo(ShopActivity.createIntent(this@NavigableActivity, clickAction.ref, clickAction.src))
+                    }
+                }
+            }
+        })
+    }
+
 }

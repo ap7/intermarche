@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.checkout
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
+import com.intermarche.moninter.analytics.OrderPurchaseTag
 import com.intermarche.moninter.analytics.OrderTag
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.core.currency
@@ -30,6 +31,7 @@ import com.intermarche.moninter.domain.coupon.StoreCoupons
 import com.intermarche.moninter.domain.discount.BenefitCode
 import com.intermarche.moninter.domain.discount.PaymentBenefit
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
+import com.intermarche.moninter.domain.product.getQuantity
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.shopAnimations.GetOrderRecapAnimationsInteractor
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
@@ -44,6 +46,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.delivery.Fee
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.DELIVERY
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.PREPARATION
+import com.intermarche.moninter.domain.store.delivery.Fee.Type.VOLUME
 import com.intermarche.moninter.domain.store.delivery.getFees
 import com.intermarche.moninter.domain.store.delivery.toSortedList
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -54,6 +57,7 @@ import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.cart.BaseShoppingCartViewModel
 import com.intermarche.moninter.ui.checkout.payment.PaymentDetailsViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
+import com.intermarche.moninter.utils.DateFormatter.formatSlotTag
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.toHtmlSpanned
@@ -120,7 +124,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
 
 
     var orderTag: OrderTag? = null
-
+    var orderPurchaseTag: OrderPurchaseTag? = null
     var pickedShippingAddress: UserAddress? = null
 
     var shippingInstructions: String? = null
@@ -177,8 +181,10 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                                         orderShipping = getShippingFees(),
                                         shoppingCartItems = it.cartItemsSnap,
                                         orderTotal = paymentDetailsViewModel?.totalPriceWithoutLoyalty,
-                                        orderCoupon =paymentDetailsViewModel?.couponDiscount
+                                        orderCoupon = paymentDetailsViewModel?.couponDiscount
                     )
+                    buildOrderPurchaseTag(it.orderId, false)
+
                     onlinePreferences.removeConsentAnimation()
                 }
                 .toCompletable()
@@ -199,11 +205,12 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                 .doOnSuccess {
                     orderPaymentRedirection = it
                     orderTag = OrderTag(
-                                        orderShipping = getShippingFees(),
-                                        shoppingCartItems = it.cartItemsSnap,
-                                        orderTotal = paymentDetailsViewModel?.totalPriceWithoutLoyalty,
-                                        orderCoupon =paymentDetailsViewModel?.couponDiscount
+                            orderShipping = getShippingFees(),
+                            shoppingCartItems = it.cartItemsSnap,
+                            orderTotal = paymentDetailsViewModel?.totalPriceWithoutLoyalty,
+                            orderCoupon = paymentDetailsViewModel?.couponDiscount
                     )
+                    buildOrderPurchaseTag(null, true)
                 }
                 .toCompletable()
     }
@@ -217,6 +224,27 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                     isMainAddress = it.isMainAddress,
                     addressInfo = it.addressInfo.copy(adviceForDeliveryMan = shippingInstructions))
         } ?: Completable.complete() //Should this error be handled at the form validation step
+    }
+
+    private fun buildOrderPurchaseTag(orderId: String?, isWithPayment: Boolean) {
+        orderPurchaseTag = OrderPurchaseTag(
+                orderId = orderId,
+                orderTotalValue = paymentDetailsViewModel?.totalPriceWithoutLoyalty,
+                orderCouponValue = paymentDetailsViewModel?.couponValue ?: 0.0,
+                orderVoucherCodeValue = paymentDetailsViewModel?.discountValue ?: 0.0,
+                orderPreparationFee = fees.firstOrNull { fee -> fee.type == PREPARATION }?.amount?.value,
+                orderDeliveryValue = fees.firstOrNull { fee -> fee.type == DELIVERY }?.amount?.value
+                        ?: 0.0,
+                orderDeliveryExtraCost = fees.filter { fee -> fee.type == DELIVERY || fee.type == VOLUME }.map { fee -> fee.amount.value }.sum(),
+                orderRefundValue = paymentDetailsViewModel?.cashbackValue,
+                orderPaymentOption = if (isWithPayment) "CB" else "borne",
+                orderSlotTime = form.pickedSlot?.startTime?.let {
+                    formatSlotTag(it)
+                },
+                orderServiceType = form.pickedDeliveryMethod?.accessMode?.value,
+                orderProductQuantity = shoppingCartSummary.itemCount,
+                orderItemQuantity = shoppingCart.getItems(ITM).map { item -> item.product }.sumBy { it.getQuantity(it.quantityIncrement) }
+        )
     }
 
 
@@ -262,7 +290,8 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
 
     fun orderSummary(onAnimationClick: (url: String) -> Unit, locale: Locale = Locale.getDefault()): Maybe<UiOrderSummary> = orderRecap?.let { recap ->
         Single.zip(storesManager.getStoreOrError(), orderAnimationsInteractor.execute(recap.orderId), BiFunction<Store, List<ShopAnimation>, UiOrderSummary> { store, animations ->
-
+            if (orderTag?.orderId == null) orderTag?.orderId = recap.orderId
+            if (orderPurchaseTag?.orderId == null) orderPurchaseTag?.orderId = recap.orderId
             UiOrderSummary(orderNumber = androidResources.getString(R.string.order_recap_number, recap.orderId),
                            totalPayableLabel = androidResources.getString(string.order_recap_total_commande, PriceFormatter.format(locale, currency, paymentDetailsViewModel?.totalPriceWithoutLoyalty
                                    ?: 0.0)),

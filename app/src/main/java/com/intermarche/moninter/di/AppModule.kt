@@ -13,6 +13,8 @@ import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.AndroidNetworkInfoSource
 import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
 import com.intermarche.moninter.data.IntermarcheUserProfile
+import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART
+import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.data.local.AndroidSharedPreferencesStorage
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
@@ -47,6 +49,7 @@ import com.intermarche.moninter.domain.account.UpdateOptInsUseCase
 import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteractor
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
+import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
@@ -91,6 +94,7 @@ import com.intermarche.moninter.system.ApplicationInfo
 import com.intermarche.moninter.system.MobileNotificationsManager
 import com.intermarche.moninter.tools.analytics.TagTasks
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.tools.log.RemoteLogger
@@ -323,8 +327,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideAccountViewModel(userSession: UserSession, storesManager: UserStoresManager, userProfile: UserProfile, itmConnectProvider: ItmConnectProvider, syncAccountInteractor: SyncAccountInteractor, appAuthConfiguration: AppAuthConfiguration, favouriteListsRepository: FavouriteListsRepository): AccountViewModel {
-        return AccountViewModel(userSession, userProfile, storesManager, itmConnectProvider, syncAccountInteractor, appAuthConfiguration = appAuthConfiguration, favouriteListsRepository = favouriteListsRepository)
+    fun provideAccountViewModel(userSession: UserSession, storesManager: UserStoresManager, userProfile: UserProfile, itmConnectProvider: ItmConnectProvider, syncAccountInteractor: SyncAccountInteractor, appAuthConfiguration: AppAuthConfiguration, favouriteListsRepository: FavouriteListsRepository, adsFactory: AdsFactory): AccountViewModel {
+        return AccountViewModel(userSession, userProfile, storesManager, itmConnectProvider, syncAccountInteractor, appAuthConfiguration = appAuthConfiguration, favouriteListsRepository = favouriteListsRepository, adsFactory = adsFactory)
     }
 
     @Provides
@@ -373,7 +377,7 @@ class AppModule(private val application: Application) {
     fun provideProductFamiliesViewModel(productCategoryRepository: ProductCategoryRepository,
                                         shoppingCart: ShoppingCart,
                                         storesManager: UserStoresManager,
-                                        userSession: UserSession, tagContext: TagContext): ProductFamiliesViewModel {
+                                        userSession: UserSession, tagContext: TagContext, adsFactory: AdsFactory): ProductFamiliesViewModel {
         return ProductFamiliesViewModel(productCategoryRepository, shoppingCart, storesManager, userSession = userSession, tagContext = tagContext)
     }
 
@@ -385,8 +389,9 @@ class AppModule(private val application: Application) {
                                           resources: AndroidResources,
                                           exceptionReporter: ExceptionReporter,
                                           userSession: UserSession,
-                                          tagContext: TagContext): ProductListViewModel {
-        return ProductListViewModel(productSearchRepository, shoppingCart, locale, storesManager, resources, exceptionReporter = exceptionReporter, userSession = userSession, tagContext = tagContext)
+                                          tagContext: TagContext,
+                                          adsFactory: AdsFactory): ProductListViewModel {
+        return ProductListViewModel(productSearchRepository, shoppingCart, locale, storesManager, resources, exceptionReporter = exceptionReporter, userSession = userSession, tagContext = tagContext, adsFactory = adsFactory)
     }
 
     @Singleton
@@ -585,8 +590,9 @@ class AppModule(private val application: Application) {
                                         resources: AndroidResources,
                                         exceptionReporter: ExceptionReporter,
                                         userSession: UserSession,
-                                        tagContext: TagContext): com.intermarche.moninter.ui.store.shop.ProductListViewModel {
-        return com.intermarche.moninter.ui.store.shop.ProductListViewModel(productsByCategoryUseCase, shoppingCart, locale, resources, exceptionReporter, userSession = userSession, tagContext = tagContext)
+                                        tagContext: TagContext,
+                                        adsFactory: AdsFactory): com.intermarche.moninter.ui.store.shop.ProductListViewModel {
+        return com.intermarche.moninter.ui.store.shop.ProductListViewModel(productsByCategoryUseCase, shoppingCart, locale, resources, exceptionReporter, userSession = userSession, tagContext = tagContext, adsFactory = adsFactory)
     }
 
     @Provides
@@ -724,7 +730,8 @@ class AppModule(private val application: Application) {
                              userSession: UserSession,
                              syncAccountInteractor: SyncAccountInteractor,
                              androidResources: AndroidResources,
-                             userLocalStoreRepo: UserLocalStoreRepository): HomeViewModel {
+                             userLocalStoreRepo: UserLocalStoreRepository,
+                             adsFactory: AdsFactory): HomeViewModel {
         return HomeViewModel(shoppingCart = shoppingCart,
                              userProfile = userProfile,
                              storesManager = storesManager,
@@ -738,7 +745,18 @@ class AppModule(private val application: Application) {
                              getUserVoucherInteractor = getUserVouchersInteractor,
                              syncAccountInteractor = syncAccountInteractor,
                              androidResources = androidResources,
-                             userLocalStoreRepository = userLocalStoreRepo)
+                             userLocalStoreRepository = userLocalStoreRepo,
+                             adsFactory = adsFactory)
+    }
+
+    @Provides
+    @Singleton
+    fun provideAdsFactory(luckyCartRepository: LuckyCartRepository): AdsFactory {
+        return AdsFactory().apply {
+            if (LocalFeatureFlipping.isLuckyCartEnabled()) {
+                addPartner(LUCKY_CART, luckyCartRepository)
+            }
+        }
     }
 
     @Provides
@@ -747,8 +765,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideSignOutViewModelFactory(itmConnectProvider: ItmConnectProvider, appAuthConfiguration: AppAuthConfiguration, syncAccountInteractor: SyncAccountInteractor, userSession: UserSession, favouriteListsRepository: FavouriteListsRepository): SignOutViewModelFactory {
-        return SignOutViewModelFactory(itmConnectProvider, syncAccountInteractor = syncAccountInteractor, authConfig = appAuthConfiguration, userSession = userSession, favouriteListsRepository = favouriteListsRepository)
+    fun provideSignOutViewModelFactory(itmConnectProvider: ItmConnectProvider, appAuthConfiguration: AppAuthConfiguration, syncAccountInteractor: SyncAccountInteractor, userSession: UserSession, favouriteListsRepository: FavouriteListsRepository, adsFactory: AdsFactory): SignOutViewModelFactory {
+        return SignOutViewModelFactory(itmConnectProvider, syncAccountInteractor = syncAccountInteractor, authConfig = appAuthConfiguration, userSession = userSession, favouriteListsRepository = favouriteListsRepository, adsFactory = adsFactory)
     }
 
     @Provides

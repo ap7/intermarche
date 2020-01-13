@@ -21,7 +21,6 @@ import com.intermarche.moninter.domain.account.isMinimal
 import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.CartType.MKP
-import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
@@ -271,6 +270,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                 .subscribe({ handleStoreStatus(it) }, {
                     Timber.e(it)
                 })
+        var sendBeginChekout = true
         disposables += viewModel.observeShoppingCart(cartType)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
@@ -286,15 +286,19 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                                    tagManager.sendEmptyCartViewTag()
                                else
                                    tagManager.sendCartViewTag()
-
+                               if (sendBeginChekout) {
+                                   tagManager.sendDisplayCartECom(this, shoppingCart.items.map { it.cartItem })
+                                   sendBeginChekout = false
+                               }
                                isEcommerceAvailable = eCommerceAvailable
-                               tagManager.sendDisplayCartECom(this, shoppingCart.items.map { it.cartItem })
 
                            },
                            {
                                Timber.e(it.toString())
+                               sendBeginChekout = true
+                           }, {
+                               sendBeginChekout = true
                            })
-
         viewModel.updateValorizationNeeds(true)
         if (!retryStepOne) {
             refreshData()
@@ -474,7 +478,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                         actionResId = R.string.shopping_cart_cancel_deletion_action,
                         duration = Snackbar.LENGTH_LONG) {
             viewModel.updateItemQuantity(product, oldQuantity, offerId = offerId)
-            tagManager.sendRemoveFromCartECom(product, this,oldQuantity)
+            tagManager.sendRemoveFromCartECom(product, this, oldQuantity)
         }
     }
 
@@ -577,7 +581,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     }
 
     private fun startAccountCompletionFlow() {
-        goTo(AccountCompletionActivity.createIntent(this), COMPLETE_FORM_REQUEST_CODE)
+        goTo(AccountCompletionActivity.createIntent(this, isFromCart = true), COMPLETE_FORM_REQUEST_CODE)
     }
 
     private fun handleError(throwable: Throwable) {

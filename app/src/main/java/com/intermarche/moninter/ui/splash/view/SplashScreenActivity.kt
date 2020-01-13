@@ -1,7 +1,10 @@
 package com.intermarche.moninter.ui.splash.view
 
+import android.content.Context
 import android.content.Intent
+import android.content.SharedPreferences
 import android.os.Bundle
+import com.batch.android.Batch
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.system.createIntent
@@ -24,7 +27,8 @@ class SplashScreenActivity : SplashFidHelperActivity(R.layout.splash_screen_layo
         }
 
     @Inject lateinit var viewModel: SplashViewModel
-
+    val batchAlreadyResetPrefKey = "batch_already_reset"
+    lateinit var batchSharedPefs: SharedPreferences
     private val disposables = CompositeDisposable()
 
     companion object {
@@ -47,10 +51,12 @@ class SplashScreenActivity : SplashFidHelperActivity(R.layout.splash_screen_layo
         splash_app_version_text.text = resources.getString(R.string.app_version, BuildConfig.HEADER_VERSION)
         disposables += checkApplicationStatus(appAvailableAction = ::openApplication)
         tagManager.sendAppLaunchTag()
+        batchSharedPefs = getSharedPreferences("batch_migration", Context.MODE_PRIVATE)
     }
 
     override fun onDestroy() {
         disposables.clear()
+        tagManager.setBatchDoNotDisturbMode(false)
         super.onDestroy()
     }
 
@@ -78,6 +84,7 @@ class SplashScreenActivity : SplashFidHelperActivity(R.layout.splash_screen_layo
         } else {
             redirectToApp()
         }
+        shouldShowDidomi = true
     }
 
     private fun redirectToApp() {
@@ -100,4 +107,17 @@ class SplashScreenActivity : SplashFidHelperActivity(R.layout.splash_screen_layo
     override fun onCancel() {
         finish()
     }
+
+    override fun onResume() {
+        super.onResume()
+
+        if (!batchSharedPefs.getBoolean(batchAlreadyResetPrefKey, false)) {
+            Batch.User.editor().clearAttributes().clearTags().save()
+            batchSharedPefs.edit().putBoolean(batchAlreadyResetPrefKey, true).apply()
+        }
+        tagManager.sendAppLaunchTag()
+        tagManager.setBatchDoNotDisturbMode(true)
+
+    }
+
 }

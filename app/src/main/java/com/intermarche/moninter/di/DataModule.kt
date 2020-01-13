@@ -21,6 +21,8 @@ import com.intermarche.moninter.analytics.trackers.google.FireBaseTagManager
 import com.intermarche.moninter.data.AppLifecycleRouter
 import com.intermarche.moninter.data.DataProductCategoryRepository
 import com.intermarche.moninter.data.ItmUserSession
+import com.intermarche.moninter.data.advertisement.LuckyCartRepositoryImpl
+import com.intermarche.moninter.data.advertisement.LuckyCartApi
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.cache.InMemoryCache
 import com.intermarche.moninter.data.cache.LRUPersistentCache
@@ -93,11 +95,13 @@ import com.intermarche.moninter.data.search.UserQueryDao
 import com.intermarche.moninter.data.util.buildGson
 import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.EmailActivationRepository
 import com.intermarche.moninter.domain.account.NewsletterService
 import com.intermarche.moninter.domain.account.SyncAccountService
+import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
@@ -404,8 +408,8 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideDataLayerRepository(dataLayerApi: DataLayerApi): DataLayerRepository {
-        return ImpDataLayerRepository(dataLayerApi)
+    fun provideDataLayerRepository(dataLayerApi: DataLayerApi, onlinePreferences: OnlinePreferences, userStoresManager: UserStoresManager): DataLayerRepository {
+        return ImpDataLayerRepository(dataLayerApi, onlinePreferences, userStoresManager)
     }
 
     @Provides
@@ -544,8 +548,8 @@ class DataModule {
      * ****************************************/
     @Singleton
     @Provides
-    fun provideTagContext(storesManager: UserStoresManager, onlinePreferences: OnlinePreferences, productCategoryRepository: ProductCategoryRepository, userSession: UserSession,shoppingCartRepository: ShoppingCartRepository,dataLayerRepository: DataLayerRepository) =
-            TagContext(storesManager, onlinePreferences, productCategoryRepository, userSession,shoppingCartRepository,dataLayerRepository = dataLayerRepository)
+    fun provideTagContext(productCategoryRepository: ProductCategoryRepository, shoppingCartRepository: ShoppingCartRepository, dataLayerRepository: DataLayerRepository) =
+            TagContext(productCategoryRepository, shoppingCartRepository, dataLayerRepository = dataLayerRepository)
 
     @Singleton
     @Provides
@@ -565,7 +569,7 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideBatchTagManager(tagSender: BatchTagSender, tagContext: TagContext) = BatchTagManager(tagSender, tagContext)
+    fun provideBatchTagManager(tagSender: BatchTagSender) = BatchTagManager(tagSender)
 
 
     @Provides
@@ -640,4 +644,7 @@ class DataModule {
     fun provideFireBaseAnalytics(application: Context): FirebaseAnalytics {
         return FirebaseAnalytics.getInstance(application)
     }
+    @Provides
+    @Singleton
+    fun provideLuckyCartRepository(adsApi: LuckyCartApi) : LuckyCartRepository = LuckyCartRepositoryImpl(adsApi)
 }

@@ -94,6 +94,14 @@
             android:id="@+id/feature_flash_sale"
             android:checkable="true"
             android:title="@string/feature_flash_sale"/>
+		<item
+			android:id="@+id/feature_data_dome"
+			android:checkable="true"
+			android:title="@string/feature_data_dome"/>
+		<item
+			android:id="@+id/feature_data_dome_user_agent"
+			android:checkable="true"
+			android:title="@string/feature_data_dome_user_agent"/>
 
     </group>
 </menu>

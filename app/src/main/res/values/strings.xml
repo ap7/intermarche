@@ -1547,6 +1547,7 @@
     <string name="feature_favourite_products_list_second_part">favourite products list (2)</string>
     <string name="feature_lucky_cart">lucky cart</string>
     <string name="feature_flash_sale">Vente flash</string>
-
+    <string name="feature_data_dome">Datadome</string>
+    <string name="feature_data_dome_user_agent">Datadome user agent</string>
 
 </resources>

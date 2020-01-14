@@ -19,6 +19,8 @@ def batch_dev_api_key = "5DD2C2471B6F675D2395EAAD38C4AB"
 def batch_live_api_key = "5D678497DF84D1C462285830939A8A"
 def google_places_api_key = "AIzaSyCOPGWZUbfUiPwM8YYSu5HFfn2afrGPpO8"
 def didomi_api_key="e2cf31bf-f047-457e-a30d-eb9c482e5e46"
+def data_dome_dev_api_key="5C5E695AF217BF61A9E2A7627D2BC3"
+def data_dome_prod_api_key="0571CF21385A163DDC74F0BEFBBAA0"
 /* ======== */
 
 def buildNumber = project.properties['build_number'] ?: "XX"
@@ -190,6 +192,7 @@ android {
             buildConfigField "String", "DEFAULT_ENVIRONMENT", "\"${getDefaultEnvironmentOr("PREPROD")}\""
             buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "false"
             buildConfigField "String", "BATCH_API_KEY", "\"${batch_dev_api_key}\""
+            buildConfigField "String", "DATA_DOME_API_KEY", "\"${data_dome_dev_api_key}\""
             buildConfigField "Boolean", "OKHTTP_LOGS_DEFAULT", "true"
             buildConfigField "Boolean", "ADJUST_PRODUCTION_ENABLED", "false"
 
@@ -239,6 +242,7 @@ android {
             buildConfigField "String", "AT_LOG", "\"logc410\""
             buildConfigField "String", "AT_SECURED_LOG", "\"logs1409\""
             buildConfigField "String", "BATCH_API_KEY", "\"${batch_live_api_key}\""
+            buildConfigField "String", "DATA_DOME_API_KEY", "\"${data_dome_prod_api_key}\""
             buildConfigField "String", "CRITIZR_KEY", "\"b0838318040e151e2bf189b12a86c7c5\""
 
             buildConfigField "String", "GOOGLE_PLACES_KEY", "\"${google_places_api_key}\""
@@ -351,6 +355,8 @@ dependencies {
     implementation "com.facebook.fresco:fresco:$fresco_version"
     implementation "io.didomi.sdk:android:$didomi_version"
     implementation "com.google.android.gms:play-services-tagmanager:$google_tag_manager_version"
+
+    implementation "co.datadome.sdk:sdk:$data_dome_version"
 
     storeV1Implementation(name: 'comintermarchemoninter-adjust-android-signaturev2-v0.3.13-s4', ext: 'aar')
     storeV2Implementation(name: 'frstimemcommerce-adjust-android-signaturev2-v0.3.13-s3', ext: 'aar')

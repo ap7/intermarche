@@ -13,6 +13,7 @@ import com.intermarche.moninter.tools.featureflipping.FeatureEnum.GOOGLE_ANALYTI
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.JACKPOT
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.PRODUCT_DETAILS_V3
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.USUAL_PRODUCTS_UPADTE
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.*
 
 object LocalFeatureFlipping : FeatureFlipping {
 
@@ -37,6 +38,8 @@ object LocalFeatureFlipping : FeatureFlipping {
     fun isFavouriteProductsListSecondPartEnabled() = isFeatureActivated(FAVOURITE_PRODUCTS_LIST_SECOND_PART)
     fun isGoogleAnalyticsEnabled()= isFeatureActivated(GOOGLE_ANALYTICS)
     fun isDidomiEnabled()= isFeatureActivated(DIDOMI)
+    fun isDataDomeEnabled()= isFeatureActivated(DATA_DOME)
+    fun isDataDomeForced()= isFeatureActivated(DATA_DOME_USER_AGENT)
 
 }
 

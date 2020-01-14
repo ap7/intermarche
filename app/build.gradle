@@ -206,7 +206,6 @@ android {
 
             buildConfigField "String", "GOOGLE_PLACES_KEY", "\"${google_places_api_key}\""
             manifestPlaceholders=[appIcon : "@mipmap/ic_launcher_debug"]
-            ext.betaDistributionReleaseNotes = getChangelog()
 
         }
 
@@ -420,16 +419,4 @@ def checkVersionNumber(prefix, versionNumber) {
         return "#" + prefix + versionNumber
         // return generateVersionName() + "#" + prefix + versionNumber
     }
-}
-def getChangelog() {
-    def changeLogSets = currentBuild.rawBuild.changeSets
-    def changelog = ""
-    for (int i = 0; i < changeLogSets.size(); i++) {
-        def entries = changeLogSets[i].items
-        for (int j = 0; j < entries.length; j++) {
-            def entry = entries[j]
-            changelog += entry.msg + "\n"
-        }
-    }
-    return changelog
 }

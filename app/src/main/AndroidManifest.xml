@@ -21,7 +21,6 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         tools:replace="android:label">
-        <meta-data android:name="com.contentsquare.android.clientmode" android:value="true"/>
         <activity
             android:name=".ui.home.v2.HomeCustomisationActivity"
             android:theme="@style/AppTheme.ColorAccent">

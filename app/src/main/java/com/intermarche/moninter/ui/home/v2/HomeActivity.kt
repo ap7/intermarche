@@ -80,7 +80,6 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.launchSignInFragment
 import com.intermarche.moninter.utils.show
-import io.didomi.sdk.Didomi
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.functions.BiFunction
@@ -143,7 +142,6 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        Didomi.getInstance().setupUI(this)
         setSupportActionBar(findViewById(R.id.home_toolbar))
         supportActionBar?.setDisplayShowTitleEnabled(false)
         swipeRefresh.setOnRefreshListener(::onRefreshAll)

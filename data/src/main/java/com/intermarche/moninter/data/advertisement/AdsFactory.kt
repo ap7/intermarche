@@ -22,7 +22,6 @@ class AdsFactory {
     companion object {
         val KEY_PDV_ID = "key-pdv-id"
         val KEY_PAGE = "key-page"
-        val KEY_RELOAD = "key-reload"
     }
 
     private val partnersMap = mutableMapOf<AdPartner, AdsAdapter>()
@@ -68,6 +67,13 @@ class AdsFactory {
             return Single.error(Exception("$adPartner is not enabled."))
         }
 
+    }
+
+    /**
+     * clears temporarily-saved data on selected partner's adapter
+     */
+    fun clear(adPartner: AdPartner){
+        partnersMap[adPartner]?.clear()
     }
 
 

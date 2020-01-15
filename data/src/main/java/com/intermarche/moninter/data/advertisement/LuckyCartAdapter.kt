@@ -16,35 +16,40 @@ class LuckyCartAdapter(val luckyCartRepository: LuckyCartRepository)
         params.getString(AdsFactory.KEY_PDV_ID, null)?.let { pdv ->
             params.getString(AdsFactory.KEY_PAGE, null)?.let { type ->
 
-                return fetchBanner(pdv, type, params.getBoolean(AdsFactory.KEY_RELOAD, false))
+                return fetchBanner(pdv, type)
             }
         }
         return Single.error(Exception("insufficient params"))
 
     }
 
-    private fun fetchBanner(pdvId: String, pageType: String, reload: Boolean): Single<Banner> {
-
-        if (!reload) {
-            luckyCartRepository.getSavedAd(pageType)?.let {
-                return Single.just(LuckyCartBanner(luckyCartRepository, pdvId, it))
-            }
-        } else {
-            luckyCartRepository.clear()
-        }
+    private fun fetchBanner(pdvId: String, pageType: String): Single<Banner> {
 
         return luckyCartRepository.getEmplacements(pdvId, true)
                 .flatMap { adsEmplacement ->
-                    when (pageType) {
-                        AdsEmplacements.PAGE_HOME -> fetchLuckyCartData(adsEmplacement.homepage, pageType)
-                        AdsEmplacements.PAGE_PROMOTIONS -> fetchLuckyCartData(adsEmplacement.promotions, pageType)
-                        else -> Single.error(Exception("unknown type"))
-                    }
+                    getAd(pageType, pdvId, adsEmplacement)
                 }
                 .flatMap {
-                    luckyCartRepository.saveAd(pageType, it)
                     Single.just(LuckyCartBanner(luckyCartRepository, pdvId, it))
                 }
+    }
+
+    private fun getAd(pageType: String, pdvId: String, adsEmplacement: AdsEmplacements): Single<LuckyCartAd> {
+        return when (pageType) {
+            AdsEmplacements.PAGE_HOME -> fetchLuckyCartData(adsEmplacement.homepage, pageType)
+            AdsEmplacements.PAGE_PROMOTIONS -> fetchLuckyCartData(adsEmplacement.promotions, pageType)
+            AdsEmplacements.PAGE_CATEGORIES -> {
+                adsEmplacement.categories?.let {
+                    for (bannerId in it) {
+                        if (bannerId.contains(pdvId)) {
+                            return fetchLuckyCartData(listOf(bannerId), pageType)
+                        }
+                    }
+                }
+                Single.error(Exception("no ads for category"))
+            }
+            else -> Single.error(Exception("unknown type"))
+        }
     }
 
     private fun fetchLuckyCartData(emplacement: List<String>?, pageType: String): Single<LuckyCartAd> {
@@ -56,5 +61,9 @@ class LuckyCartAdapter(val luckyCartRepository: LuckyCartRepository)
                 Single.error(Exception("No ads"))
             }
         } ?: Single.error(Exception("No ads"))
+    }
+
+    override fun clear() {
+        luckyCartRepository.clear()
     }
 }

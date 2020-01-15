@@ -13,7 +13,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.mapStateWithRetry
-import com.intermarche.moninter.ui.shared.dialog.QuantityPickerViewModel
+import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.jakewharton.rxrelay2.PublishRelay
@@ -27,7 +27,7 @@ class ShopViewModel(private val getShopUseCase: GetShopUseCase,
                     override val shoppingCart: ShoppingCart,
                     userSession: UserSession,
                     private val storesManager: UserStoresManager,
-                    tagContext: TagContext) : QuantityPickerViewModel(shoppingCart, userSession, tagContext) {
+                    tagContext: TagContext) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext) {
 
     private val retry = PublishRelay.create<Unit>()
     val isSearchAvailable = ObservableBoolean(false)

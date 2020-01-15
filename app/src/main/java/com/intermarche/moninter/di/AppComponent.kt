@@ -18,6 +18,7 @@ import com.intermarche.moninter.ui.account.loyalty.voucher.VouchersFiltersListFr
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
 import com.intermarche.moninter.ui.account.management.AccountConnectedFragment
+import com.intermarche.moninter.ui.account.management.AccountCredentialsSuccessActivity
 import com.intermarche.moninter.ui.account.management.AccountDeletionActivity
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.ui.account.management.AccountInfoActivity
@@ -181,7 +182,6 @@ interface AppComponent {
     fun inject(activity: OrdersListSavActivity)
     fun inject(activity: SearchBarCodeScannerActivity)
     fun inject(activity: LoyaltyBarCodeScannerActivity)
-
     fun inject(fragment: FilterStoreLocatorFragment)
     fun inject(fragment: PlaceholderMarketPlaceOrdersListFragment)
     fun inject(fragment: InterMarcheOrderListFragment)
@@ -190,4 +190,5 @@ interface AppComponent {
     fun inject(activity: HomeCustomisationActivity)
     fun inject(activity: SignOutActivity)
     fun inject(gaClickListener: GaClickListener)
+    fun inject(activity: AccountCredentialsSuccessActivity)
 }

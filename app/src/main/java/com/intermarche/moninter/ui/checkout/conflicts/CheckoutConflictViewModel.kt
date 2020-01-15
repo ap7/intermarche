@@ -20,7 +20,7 @@ import com.intermarche.moninter.ui.cart.toUiConflictCartItem
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
 import com.intermarche.moninter.ui.checkout.UiCartFooter
 import com.intermarche.moninter.ui.checkout.toUiShoppingCartSummary
-import com.intermarche.moninter.ui.shared.dialog.QuantityPickerViewModel
+import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.views.FooterCartView
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.isNullOrEmpty
@@ -36,7 +36,7 @@ class CheckoutConflictViewModel(shoppingCart: ShoppingCart,
                                 private val footerCartView: FooterCartView,
                                 userSession: UserSession,
                                 tagContext: TagContext
-) : QuantityPickerViewModel(shoppingCart, userSession, tagContext), LifecycleObserver {
+) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext), LifecycleObserver {
 
 
     val compositeDisposable: CompositeDisposable = CompositeDisposable()

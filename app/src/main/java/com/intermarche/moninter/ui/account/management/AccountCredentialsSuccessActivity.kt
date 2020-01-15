@@ -8,6 +8,7 @@ import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 
 
@@ -20,11 +21,10 @@ class AccountCredentialsSuccessActivity : BaseActivity(R.layout.account_credenti
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
+        injector.appComponent().inject(this)
         supportActionBar?.apply {
             setDisplayHomeAsUpEnabled(false)
         }
-
         val body = findViewById<TextView>(R.id.account_credentials_success_body)
         body.text = getString(R.string.account_credentials_success_body, intent.getStringExtra(EMAIL_EXTRA))
 

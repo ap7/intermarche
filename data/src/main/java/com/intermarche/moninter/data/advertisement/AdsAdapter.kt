@@ -9,4 +9,6 @@ abstract class AdsAdapter {
 
     abstract fun loadBanner(params: Bundle) : Single<Banner>
 
+    abstract fun clear()
+
 }

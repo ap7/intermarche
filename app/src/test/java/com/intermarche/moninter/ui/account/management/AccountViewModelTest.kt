@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.account.management
 
+import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
@@ -32,10 +33,11 @@ class AccountViewModelTest {
     private val store = Data().domain.store
     private val storeStatusNotPresent = UserShouldChoose
     private val storeStatusPresent = StorePresent(store)
+    private val adsFactory : AdsFactory = mock()
 
     @Before
     fun before() {
-        viewModel = AccountViewModel(userSession, userProfile, storesManager, itmConnectProvider, syncAccountInteractor, mock(), mock())
+        viewModel = AccountViewModel(userSession, userProfile, storesManager, itmConnectProvider, syncAccountInteractor, mock(), mock(), adsFactory)
     }
 
     @Test

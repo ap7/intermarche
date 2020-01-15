@@ -92,6 +92,7 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
 
     override fun onDetach() {
         delegate = null
+        productListViewManager.clearTimersFlashSale()
         super.onDetach()
     }
 
@@ -118,7 +119,7 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
 
         disposables += viewModel.loadLuckyCartBanner(parentShop.shopId)
                 .subscribe({ banner ->
-                    productListViewManager.setLuckyCartBanner(banner)
+                    productListViewManager.setLuckyCartBanner(banner, 2, 30)
                     activity?.let { context ->
                         if (context is NavigableActivity) {
                             context.addLuckyCartClick(banner)
@@ -200,6 +201,9 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
 
     override fun onQuickViewOpened(product: Product) {
         // TODO tag
+    }
+    override fun onFlashSaleFinished(productId: String) {
+        viewModel.removeFlashSaleFromShoppingCart(productId)
     }
 
     override fun onAddToShoppingListClick(product: Product) {

@@ -52,7 +52,7 @@ import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.BaseProd
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.FavoriteCheckListener
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.FavouriteProductsHeaderListener
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.FavouriteProductsListener
-import com.intermarche.moninter.ui.shared.dialog.QuantityPickerViewModel
+import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
@@ -91,7 +91,7 @@ class FavouriteProductsViewModel(
         private val productCategoryRepository: ProductCategoryRepository,
         private val locale: Locale = Locale.getDefault(),
         private val favouriteListsRepository: FavouriteListsRepository,
-        tagContext: TagContext) : QuantityPickerViewModel(shoppingCart = shoppingCart, userSession = userSession, tagContext = tagContext), LifecycleObserver {
+        tagContext: TagContext) : QuantityUpdateViewModel(shoppingCart = shoppingCart, userSession = userSession, tagContext = tagContext), LifecycleObserver {
 
     //================================================
     // Listener

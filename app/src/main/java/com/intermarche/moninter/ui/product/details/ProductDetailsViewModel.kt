@@ -142,13 +142,15 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val qualityPictogramItemViewModel = ObservableArrayList<QualityPictogramItemViewModel>()
     val visibilityPictos = ObservableField<Boolean>(false)
     val price = ObservableField<Spannable>()
-    private var currentPrixBarreMarketPlace: Double? = null
+    private var currentPrixBarreMarketPlace: Double? = product.marketPlace?.offers?.firstOrNull { it.bestOffer }?.prixBarre
 
 
-    fun getOriginPriceSpannable(): Spannable? {
-        return currentPrixBarreMarketPlace?.let {
-            PriceFormatter.format(Locale.getDefault(), currency, it, 2).toSpannable().withStrikethrough()
-        } ?: kotlin.run {
+    private fun getOriginPriceSpannable(): Spannable? {
+        return if (isMarketPlace) {
+            currentPrixBarreMarketPlace?.let {
+                PriceFormatter.format(Locale.getDefault(), currency, it, 2).toSpannable().withStrikethrough()
+            }
+        } else {
             with(product) {
                 if (hasUnitDiscount)
                     decoratePriceBeforeDiscount(Locale.getDefault(), currency, 1)
@@ -156,6 +158,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                     null
             }
         }
+
     }
 
     fun onAddToListCLickListener() {

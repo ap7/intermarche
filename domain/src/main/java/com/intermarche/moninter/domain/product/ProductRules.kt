@@ -9,15 +9,24 @@ import com.intermarche.moninter.domain.product.Product.ProductType.PUV
 import com.intermarche.moninter.domain.product.Product.ProductType.PVI
 
 val Product.isAvailable: Boolean
-    get() =if (isMarketPlace) marketPlace?.offerId!=null else {!stockFlag || stock > 0}
+    get() = if (isMarketPlace) marketPlace?.offerId != null else {
+        !stockFlag || stock > 0
+    }
 
 fun Product.computePrice(quantity: Int): Double = (computeRawPrice(quantity) - computeDiscount(quantity)).round()
-fun Product.computeInitialPrice(quantity: Int,inCart: Boolean=false): Double = if (benefit is BundleDiscount) 0.0 else computeRawPrice(quantity,inCart).round()
+fun Product.computeInitialPrice(quantity: Int, inCart: Boolean = false): Double = if (benefit is BundleDiscount) 0.0 else computeRawPrice(quantity, inCart).round()
 
-private fun Product.computeRawPrice(quantityIncrementCount: Int,inCart:Boolean=false): Double = if (quantityIncrementCount == 0) 0.0 else when (type) {
-    PUV, PUP, PPV, PU -> quantityIncrementCount * if (inCart){if (isMarketPlace) marketPlace?.offers?.firstOrNull{it.offerId==this.marketPlace?.offerId}?.prixBarre?:0.0 else initialPrice }else initialPrice
-    PVI -> (pricePerUnit?:0.0) * getQuantity(quantityIncrementCount).toDouble() / 1000.0 //For PVI only we use the price for 1 kg and compute quantity using first increment and pviIncrement
-    null -> quantityIncrementCount * if (inCart){if (isMarketPlace) marketPlace?.offers?.firstOrNull{it.offerId==this.marketPlace?.offerId}?.prixBarre?:0.0 else initialPrice }else initialPrice
+private fun Product.computeRawPrice(quantityIncrementCount: Int, inCart: Boolean = false): Double = if (quantityIncrementCount == 0) 0.0 else when (type) {
+    PUV, PUP, PPV, PU -> quantityIncrementCount * if (inCart) {
+        if (isMarketPlace) marketPlace?.offers?.firstOrNull { it.offerId == this.marketPlace?.offerId }?.prixBarre
+                ?: 0.0 else initialPrice
+    } else initialPrice
+    PVI -> (pricePerUnit
+            ?: 0.0) * getQuantity(quantityIncrementCount).toDouble() / 1000.0 //For PVI only we use the price for 1 kg and compute quantity using first increment and pviIncrement
+    null -> quantityIncrementCount * if (inCart) {
+        if (isMarketPlace) marketPlace?.offers?.firstOrNull { it.offerId == this.marketPlace?.offerId }?.prixBarre
+                ?: 0.0 else initialPrice
+    } else initialPrice
 }
 
 fun Product.computeDiscount(count: Int) = discount?.computeDiscount(count) ?: 0.0
@@ -26,18 +35,19 @@ fun Double.round() = Math.round(100.0 * this) / 100.0
 
 val Product.benefit: Benefit?
     get() {
-        return getBenefit(offerId = this.marketPlace?.offerId,product =this )
-     }
-fun getBenefit (offerId:String?,product: Product):Benefit?{
-    val benefits =if (product.isMarketPlace){
-        product.marketPlace?.benefits?:kotlin.run {
-            product.marketPlace?.offers?.firstOrNull{it.offerId==offerId}?.benefits
+        return getBenefit(offerId = this.marketPlace?.offerId, product = this)
+    }
+
+fun getBenefit(offerId: String?, product: Product): Benefit? {
+    val benefits = if (product.isMarketPlace) {
+        product.marketPlace?.benefits ?: run {
+            product.marketPlace?.offers?.firstOrNull { it.offerId == offerId }?.benefits
         }
-    }else product.benefits
+    } else product.benefits
     return benefits?.firstOrNull()
 }
 
-fun Item.getBenefit()=getBenefit(offerId=this.offerId,product = product)
+fun Item.getBenefit() = getBenefit(offerId = this.offerId, product = product)
 
 
 val Product.hasBenefit: Boolean
@@ -45,7 +55,12 @@ val Product.hasBenefit: Boolean
 
 val Product.discount: Discount?
     get() {
-        val benefits = marketPlace?.benefits?:benefits
+        val benefits = marketPlace?.let {
+            val offerId = it.offerId
+            it.benefits ?: kotlin.run {
+                it.offers?.firstOrNull { similarOffer -> similarOffer.offerId == offerId }?.benefits
+            }
+        } ?: benefits
         return benefits.firstOrNull { it.isDiscount } as Discount?
     }
 

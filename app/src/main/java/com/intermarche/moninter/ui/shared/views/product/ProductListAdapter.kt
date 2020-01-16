@@ -39,11 +39,9 @@ import java.util.concurrent.TimeUnit.MINUTES
 import java.util.concurrent.TimeUnit.SECONDS
 
 class ProductListAdapter(private val context: Context,
-                         itemCallBacks: ItemCallBacks?,
+                         private var itemCallBacks: ItemCallBacks?,
                          private val isProductReplace: Boolean,
                          private val isUserConnected: Boolean) : RecyclerView.Adapter<ViewHolder>() {
-
-    private var itemCallBacks: ItemCallBacks? = itemCallBacks
 
     private enum class ViewType {
         PRODUCT, LUCKY_CART, BUTTERFLY

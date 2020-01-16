@@ -1,11 +1,15 @@
 package com.intermarche.moninter.ui.product.families
 
+import androidx.lifecycle.Lifecycle.Event.ON_CREATE
+import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.OnLifecycleEvent
 import com.criteo.storetailsdk.view.models.StoButterfly
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
@@ -27,7 +31,7 @@ class ProductFamiliesViewModel(private val repository: ProductCategoryRepository
                                private val storesManager: UserStoresManager,
                                userSession: UserSession,
                                tagContext: TagContext,
-                               private val productSearchRepository: ProductSearchRepository) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext) {
+                               private val productSearchRepository: ProductSearchRepository) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext),LifecycleObserver {
     val butterFly = MutableLiveData<ButterFlyModel>()
     val compositeDisposable = CompositeDisposable()
 
@@ -38,9 +42,10 @@ class ProductFamiliesViewModel(private val repository: ProductCategoryRepository
 
     fun observeSearchAvailability() = observeSearchAvailability(storesManager)
 
-    init {
 
 
+    @OnLifecycleEvent(ON_CREATE)
+    fun observeShoppingCartChange() {
         compositeDisposable.add(shoppingCart.observeChanges(ITM)
                                         .distinctUntilChanged()
                                         .observeOn(AndroidSchedulers.mainThread())
@@ -63,7 +68,7 @@ class ProductFamiliesViewModel(private val repository: ProductCategoryRepository
     }
 
 
-    fun getShoppingCartItem(ean13: String, offerId: String?): ShoppingCart.Item? = if (offerId == null) shoppingCart[ean13] else shoppingCart[ean13, offerId]
+    fun getShoppingCartItem(ean13: String, offerId: String?): Item? = if (offerId == null) shoppingCart[ean13] else shoppingCart[ean13, offerId]
     fun setButterflyButtons(butterflyFormat: StoButterfly) {
         if (butterFly.value == null) {
             val newButtons = ArrayList<ButtonButterFlyModel>()
@@ -120,4 +125,4 @@ class ProductFamiliesViewModelFactory(private val repository: ProductCategoryRep
     }
 }
 
-data class ButtonButterFlyModel(val label: String, val product: Product?, val positon: Int, val itemShoppingCart: ShoppingCart.Item?, val isMandatory: Boolean)
+data class ButtonButterFlyModel(val label: String, val product: Product?, val positon: Int, val itemShoppingCart: Item?, val isMandatory: Boolean)

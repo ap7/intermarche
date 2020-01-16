@@ -20,6 +20,8 @@ interface ProductSearchApi {
     @POST("produits/v2/pdvs/{storeId}/products/byKeywordAndCategory")
     fun search(@Path("storeId") storeId: String,
                @Body body: ProductSearchRequestJson): Single<ProductsSearchResponseJson>
+    @GET("produits/v2/pdvs/{storeId}/products/byProperty")
+    fun getProductDetailsByIdNtf(@Path("storeId") storeId: String, @Query("nfProductid") listIds: IntArray): Single<ProductsSearchResponseJson>
 
     @DELETE("/produits/v2/consommateurs/{accountId}/produits-favoris")
     fun deleteUsualProducts(@Path("accountId") accountId: String,
@@ -61,4 +63,4 @@ interface ProductSearchApi {
     @GET("produits/v2/pdvs/{pdvId}/galeries?scope=BOUTIQUES")
     fun shopGalleries(@Path("pdvId") storeId: String): Single<ShopGaleriesJson>
 
-}
+ }

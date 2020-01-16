@@ -35,8 +35,8 @@ class CriteoSdkManager(val userStoresManager: UserStoresManager, val application
         const val CITY_KEY = "city"
         const val LAT_KEY = "lat"
         const val LON_KEY = "lon"
-        const val RETAIL_NAME_VALUE = "mobile"
-        const val STORETAIL_DRIVE_VALUE = "mobile"
+        const val RETAIL_NAME_VALUE = "intermarche_app_dev"
+        const val STORE_ID_KEY = "store_id"
     }
 
     init {
@@ -100,13 +100,14 @@ class CriteoSdkManager(val userStoresManager: UserStoresManager, val application
                     map[CITY_KEY] = it.address.townLabel ?: ""
                     map[LAT_KEY] = it.address.latLon.latitude.toString()
                     map[LON_KEY] = it.address.latLon.longitude.toString()
+                    map[STORE_ID_KEY] = it.id
                     return@map map
                 }
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
                                Timber.e("set store")
                                StoTracker.getInstance(applicationContext).initialize(RETAIL_NAME_VALUE,
-                                                                                     STORETAIL_DRIVE_VALUE,
+                                                                                     it[STORE_ID_KEY],
                                                                                      it[CITY_KEY],
                                                                                      it[LAT_KEY],
                                                                                      it[LON_KEY])

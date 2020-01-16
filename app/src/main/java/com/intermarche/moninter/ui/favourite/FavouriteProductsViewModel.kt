@@ -62,6 +62,7 @@ import com.intermarche.moninter.ui.shared.viewmodel.TutorialViewModel
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model.EmptyCart
 import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
+import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.combineWithShoppingCart
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
@@ -100,8 +101,8 @@ class FavouriteProductsViewModel(
     interface FavouriteProductsListener : BaseProductsListListener {
         fun onQuickViewOpen(product: Product)
         fun onQuickViewClose(productId: String)
-        fun onShoppingCartClick(model: ProductCellLayout.Model)
-        fun onShoppingCartQuantityClick(model: ProductCellLayout.Model)
+        fun onShoppingCartClick(model: CellProductModel)
+        fun onShoppingCartQuantityClick(model: CellProductModel)
         fun onSignInClick()
         fun onSignUpClick()
         fun onStartShoppingClick()
@@ -295,7 +296,7 @@ class FavouriteProductsViewModel(
                            })
     }
 
-    private fun fetchUsualProducts(noCache: Boolean = false): Observable<List<ProductCellLayout.Model>> {
+    private fun fetchUsualProducts(noCache: Boolean = false): Observable<List<CellProductModel>> {
         return storesManager
                 .getStoreSafe()
                 .subscribeOn(ItmSchedulers.io())
@@ -316,7 +317,7 @@ class FavouriteProductsViewModel(
                 .switchMap { it.combineWithShoppingCart(shoppingCart = shoppingCart, resources = resources, locale = locale) }
     }
 
-    private fun fetchListDetailsProducts(): Observable<List<ProductCellLayout.Model>> {
+    private fun fetchListDetailsProducts(): Observable<List<CellProductModel>> {
         return favouriteListsRepository.getFavouriteShoppingListDetails(listId.toString(), Query(pageSize = 200))
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
@@ -373,7 +374,7 @@ class FavouriteProductsViewModel(
 
     private fun observeStore() = storesManager.observeStoreStatus()
 
-    private fun updateContent(pair: Pair<List<ProductCellLayout.Model>, List<ProductCategory>>) {
+    private fun updateContent(pair: Pair<List<CellProductModel>, List<ProductCategory>>) {
         if (pair.first.isEmpty()) {
             displayEmptyState()
             headerListViewModel.set(null)
@@ -438,7 +439,7 @@ class FavouriteProductsViewModel(
 
     }
 
-    private fun computeItemList(productCellModels: List<ProductCellLayout.Model>, universes: List<ProductCategory>): MutableList<AutobindedViewModel> {
+    private fun computeItemList(productCellModels: List<CellProductModel>, universes: List<ProductCategory>): MutableList<AutobindedViewModel> {
 
         productCellModels.partition { cell -> universes.any { it.id == cell.product.universeId } }.run {
             val productsGrouped = first.groupBy { it.product.universeId }
@@ -479,7 +480,7 @@ class FavouriteProductsViewModel(
         }
     }
 
-    private fun List<ProductCellLayout.Model>.toUsualProductViewModel(): List<FavouriteProductsItemViewModel> {
+    private fun List<CellProductModel>.toUsualProductViewModel(): List<FavouriteProductsItemViewModel> {
         return this.map {
             FavouriteProductsItemViewModel(cellModel = it,
                                            expandedViews = viewsExpanded,
@@ -658,7 +659,7 @@ class UsualProductHeaderViewModel(nbrProducts: Int,
 }
 
 
-class FavouriteProductsItemViewModel(val cellModel: ProductCellLayout.Model,
+class FavouriteProductsItemViewModel(val cellModel: CellProductModel,
                                      val resources: AndroidResources,
                                      val listener: BaseProductsListListener?,
                                      val expandedViews: MutableSet<String>,

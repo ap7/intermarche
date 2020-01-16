@@ -10,9 +10,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.product.toSelectedFilters
-import com.intermarche.moninter.data.advertisement.AdPartner
-import com.intermarche.moninter.data.advertisement.AdsFactory
-import com.intermarche.moninter.domain.advertisement.AdsEmplacements
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.shop.Shop
@@ -25,6 +22,7 @@ import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.map
+import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
@@ -172,8 +170,7 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
         productListViewManager.setData(totalItemCount = productListResult.totalProductCount,
                                        filterCount = productListResult.filters.size,
                                        selectedFilters = productListResult.filters.toSelectedFilters(),
-                                       items = productListResult.products,
-                                       lastPageIndex = productListResult.lastPageIndex)
+                                       items = productListResult.products)
     }
 
     private fun onLoading() {
@@ -184,7 +181,7 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
         productListViewManager.onError(getString(error.toCommonErrorStringRes()))
     }
 
-    override fun onShoppingCartClick(model: ProductCellLayout.Model) {
+    override fun onShoppingCartClick(model: CellProductModel) {
         dialog = activity!!.addToShoppingCart(model.product, tagManager = tagManager, action = { quantity ->
             viewModel.updateItemQuantity(model.product, quantity)
         })
@@ -192,7 +189,7 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
         tagManager.sendAdjustAddToCartEvent()
     }
 
-    override fun onShoppingCartQuantityClick(model: ProductCellLayout.Model) {
+    override fun onShoppingCartQuantityClick(model: CellProductModel) {
         delegate!!.showQuantityPicker(model.product)
         tagManager.sendUsedQuantityPicker()
         tagManager.sendAddToCartFromShop(model.product)

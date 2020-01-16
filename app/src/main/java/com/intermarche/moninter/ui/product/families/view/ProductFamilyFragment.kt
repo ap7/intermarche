@@ -7,10 +7,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.AlertDialog
-import com.criteo.storetailsdk.extras.StoEventCommunicator
-import com.criteo.storetailsdk.extras.StoFormatsListener
-import com.criteo.storetailsdk.view.models.StoButterfly
-import com.criteo.storetailsdk.view.models.StoFormat
+import androidx.lifecycle.Observer
+import androidx.lifecycle.ViewModelProviders
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.product.toSelectedFilters
@@ -19,11 +17,13 @@ import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.ui.*
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.map
+import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
 import com.intermarche.moninter.ui.product.families.ProductListViewModel
+import com.intermarche.moninter.ui.shared.views.product.ButterFlyModel
+import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
@@ -37,9 +37,10 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.subjects.BehaviorSubject
 import timber.log.Timber
+import java.lang.Exception
 import javax.inject.Inject
 
-class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks, StoFormatsListener {
+class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
 
 
     companion object {
@@ -57,7 +58,6 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks, 
     }
 
     @Inject lateinit var viewModel: ProductListViewModel
-    @Inject lateinit var criteoSdkManager: CriteoSdkManager
     private val disposables = CompositeDisposable()
 
     private val filterData = BehaviorSubject.create<State<Pair<List<UiFilterGroup>, Int>>>()
@@ -68,6 +68,7 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks, 
 
     private lateinit var recyclerView: EmptyRecyclerView
     private lateinit var productListViewManager: ProductListViewManager
+    private lateinit var sharedViewModel: ProductFamiliesViewModel
     private var delegate: Delegate? = null
     private var dialog: AlertDialog? = null
 
@@ -86,12 +87,16 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks, 
             shelf = getParcelable(ARG_SHELF_CATEGORY)
             universe = getParcelable(ARG_UNIVERSE_CATEGORY)
         }
+        sharedViewModel = getActivity()?.run {
+            ViewModelProviders.of(this).get(ProductFamiliesViewModel::class.java)
+        }?:throw Exception("Invalid Activity")
     }
 
     override fun onAttach(context: Context?) {
         super.onAttach(context)
         activity.injector.appComponent().inject(this)
         delegate = activity as Delegate
+
     }
 
     override fun onDetach() {
@@ -112,11 +117,15 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks, 
                                                         this,
                                                         isUserConnected = viewModel.userSession.isSignedIn(),
                                                         tagContext = tagContext).apply { onLoading() }
+
+        sharedViewModel.butterFly.observe(this, Observer<ButterFlyModel> {
+            productListViewManager.addCriteoButterFly(it)
+        })
+
     }
 
     override fun onResume() {
         super.onResume()
-        StoEventCommunicator.addStoFormatsListener(this)
         disposables += viewModel.productList
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ state ->
@@ -128,8 +137,7 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks, 
                                        productListViewManager.setData(totalItemCount = productList.totalProductCount,
                                                                       filterCount = productList.filters.size,
                                                                       selectedFilters = selectedFilters,
-                                                                      items = productList.products,
-                                                                      lastPageIndex = productList.lastPageIndex)
+                                                                      items = productList.products)
                                    }
                                    state.error -> state.asError().throwable.let { error -> productListViewManager.onError(getString(error.toCommonErrorStringRes())) }
                                }
@@ -139,15 +147,15 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks, 
         viewModel.setCategory(family.id)
 
         disposables += viewModel.loadLuckyCartBanner(shelf.id.toString()).subscribe({ banner ->
-            productListViewManager.setLuckyCartBanner(banner, 5)
-            activity.let { context ->
-                if (context is NavigableActivity) {
-                    context.addLuckyCartClick(banner)
-                }
-            }
-        }, {
-            Timber.e(it)
-        })
+                                                                                        productListViewManager.setLuckyCartBanner(banner, 5)
+                                                                                        activity.let { context ->
+                                                                                            if (context is NavigableActivity) {
+                                                                                                context.addLuckyCartClick(banner)
+                                                                                            }
+                                                                                        }
+                                                                                    }, {
+                                                                                        Timber.e(it)
+                                                                                    })
     }
 
     override fun onPause() {
@@ -155,22 +163,14 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks, 
         dialog?.dismiss()
         dialog = null
         super.onPause()
-        StoEventCommunicator.removeStoFormatsListener(this)
     }
 
-    override fun onStoFormatsReceived(formats: MutableList<StoFormat>?, identifier: String?) {
-        Timber.e("onStoFormatsReceived ${formats.toString()}")
-    }
-
-    override fun onStoFailure(message: String?, identifier: String?) {
-        Timber.e(message.toString())
-    }
 
     /* ***************** */
     /*    View Manager   */
     /* ***************** */
 
-    override fun onShoppingCartClick(model: ProductCellLayout.Model) {
+    override fun onShoppingCartClick(model: CellProductModel) {
         dialog = requireActivity().addToShoppingCart(model.product, tagManager = tagManager, action = { quantity ->
             viewModel.updateItemQuantity(model.product, quantity, offerId = model.product.marketPlace?.offerId)
         })
@@ -182,7 +182,7 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks, 
         tagManager.sendAdjustAddToCartEvent()
     }
 
-    override fun onShoppingCartQuantityClick(model: ProductCellLayout.Model) {
+    override fun onShoppingCartQuantityClick(model: CellProductModel) {
         delegate!!.showQuantityPicker(model.product, model.offerId)
         tagManager.sendUsedQuantityPicker()
         tagManager.sendAddToCartFromUniverses(product = model.product,

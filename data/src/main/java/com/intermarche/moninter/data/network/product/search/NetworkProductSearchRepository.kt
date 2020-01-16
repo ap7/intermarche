@@ -1,6 +1,5 @@
 package com.intermarche.moninter.data.network.product.search
 
-import android.app.Activity
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.data.network.product.toProduct
@@ -13,10 +12,31 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.utils.Optional
 import io.reactivex.Completable
 import io.reactivex.Observable
+import io.reactivex.Scheduler
 import io.reactivex.Single
+import io.reactivex.schedulers.Schedulers
 
 
 class NetworkProductSearchRepository(private val productSearchApi: ProductSearchApi, private val cacheSearch: Cache<ProductsSearchResponseJson>, private val cacheUsualProducts: Cache<Array<ProductJson>>) : ProductSearchRepository {
+    override fun getProductsByIdsNtf(storeId: String, productsIds: List<String>): Single<List<Product>> {
+        val ids = productsIds.mapNotNull {
+            it.toIntOrNull()
+        }.toIntArray()
+        return if (ids.isEmpty()) {
+            Single.error(Throwable("empty array"))
+        } else {
+            productSearchApi.getProductDetailsByIdNtf(storeId = storeId, listIds = ids)
+                    .subscribeOn(Schedulers.io())
+                    .flatMapObservable {
+                        Observable.fromIterable(it.products)
+                    }.map {
+                        it.toProduct()
+                    }.toList()
+
+
+        }
+    }
+
 
     override fun searchProduct(storeId: String, query: Query, withCache: Boolean): Single<ProductList> {
         val keyBuilder = StringBuilder("")
@@ -90,7 +110,7 @@ class NetworkProductSearchRepository(private val productSearchApi: ProductSearch
 
 
     override fun deleteUsualProducts(accountId: String, products: List<String>): Completable {
-          return productSearchApi.deleteUsualProducts(accountId, products)
+        return productSearchApi.deleteUsualProducts(accountId, products)
     }
 
 

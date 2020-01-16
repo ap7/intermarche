@@ -16,6 +16,7 @@
         android:id="@+id/flash_sale_container"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:visibility="gone"
         android:background="@drawable/bg_flash_sale"
         android:padding="@dimen/value_8dp"
         app:layout_constraintEnd_toEndOf="parent"

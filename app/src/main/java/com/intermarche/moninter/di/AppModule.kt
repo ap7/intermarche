@@ -140,6 +140,7 @@ import com.intermarche.moninter.ui.onboarding.OnboardingViewModel
 import com.intermarche.moninter.ui.order.OrderDetailViewModel
 import com.intermarche.moninter.ui.product.details.ProductDetailsViewModelFactory
 import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
+import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModelFactory
 import com.intermarche.moninter.ui.product.families.ProductListViewModel
 import com.intermarche.moninter.ui.product.shelves.ProductShelvesViewModel
 import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel
@@ -163,6 +164,7 @@ import io.reactivex.subjects.PublishSubject
 import net.openid.appauth.AppAuthConfiguration
 import net.openid.appauth.AuthorizationService
 import java.util.Locale
+import javax.inject.Scope
 import javax.inject.Singleton
 
 @Module
@@ -377,11 +379,12 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideProductFamiliesViewModel(productCategoryRepository: ProductCategoryRepository,
-                                        shoppingCart: ShoppingCart,
-                                        storesManager: UserStoresManager,
-                                        userSession: UserSession, tagContext: TagContext, adsFactory: AdsFactory): ProductFamiliesViewModel {
-        return ProductFamiliesViewModel(productCategoryRepository, shoppingCart, storesManager, userSession = userSession, tagContext = tagContext)
+    fun provideProductFamiliesViewModelFactory(productCategoryRepository: ProductCategoryRepository,
+                                               shoppingCart: ShoppingCart,
+                                               storesManager: UserStoresManager,
+                                               userSession: UserSession, tagContext: TagContext,
+                                               productSearchRepository: ProductSearchRepository): ProductFamiliesViewModelFactory {
+        return ProductFamiliesViewModelFactory(productCategoryRepository, shoppingCart, storesManager, userSession = userSession, tagContext = tagContext, productSearchRepository = productSearchRepository)
     }
 
     @Provides
@@ -396,7 +399,6 @@ class AppModule(private val application: Application) {
                                           adsFactory: AdsFactory): ProductListViewModel {
         return ProductListViewModel(productSearchRepository, shoppingCart, locale, storesManager, resources, exceptionReporter = exceptionReporter, userSession = userSession, tagContext = tagContext, adsFactory = adsFactory)
     }
-
     @Singleton
     @Provides
     fun provideAuthStateManager(preferencesStorage: PreferencesStorage): AuthStateManager {

@@ -15,7 +15,6 @@
         style="@style/AppTheme.TextAppearence.ProductCell.Quantity"
         android:layout_width="44dp"
         android:layout_height="40dp"
-        android:visibility="gone"
         android:background="@drawable/cart_textview_shape"
         android:clickable="true"
         android:drawableEnd="@drawable/ic_up_down"
@@ -210,6 +209,7 @@
     <!-- Shopping Cart Button / Quantity -->
 
      <include layout="@layout/binded_flash_sale"
+         android:visibility="gone"
         android:id="@+id/flash_sale_container"/>
 
     <!-- UNAVAILABLE -->

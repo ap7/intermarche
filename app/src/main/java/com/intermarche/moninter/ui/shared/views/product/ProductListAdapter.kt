@@ -116,8 +116,9 @@ class ProductListAdapter(private val context: Context,
                                                                   },
                                                                   flashSale = it,
                                                                   show = {
-                                                                      flashSaleContainer.show(true) flashSaleContainer . flash_sale_number . text = resources ?. getString (R.string.flash_sale_stock, model.product.stock)
-                                                                      ?: ""
+                                                                      flashSaleContainer.show(true)
+                                                                      flashSaleContainer.flash_sale_number.text = resources?.getString(R.string.flash_sale_stock, model.product.stock)
+                                                                              ?: ""
                                                                   },
                                                                   exprationDate = benefit.expirationDate,
                                                                   update = { remainingTime, needDay ->
@@ -140,7 +141,7 @@ class ProductListAdapter(private val context: Context,
                     } ?: kotlin.run {
                         flashSaleContainer.go()
                     }
-                    setOnProductClickListener(addOnProductClickListener(itemClickListener, holder.view, position))
+                    setOnProductClickListener(addOnProductClickListener(itemCallBacks, holder.view, position))
                 }
             }
         } else if (holder is ButterFlyViewHolder) {
@@ -174,7 +175,7 @@ class ProductListAdapter(private val context: Context,
                         ?: ErrorViewHolder(context.inflate(R.layout.empty_item_layout, parent, false))
             }
             ViewType.BUTTERFLY.ordinal -> {
-                ButterFlyViewHolder(context.inflate(R.layout.butterfly_layout, parent, false), isUserConnected, itemClickListener)
+                ButterFlyViewHolder(context.inflate(R.layout.butterfly_layout, parent, false), isUserConnected, itemCallBacks)
             }
             ViewType.PRODUCT.ordinal -> {
                 ProductCellViewHolder(context.inflate(R.layout.product_list_item, parent, false) as ProductCellLayout)
@@ -246,7 +247,7 @@ class ProductListAdapter(private val context: Context,
         var countDownTimer: CountDownTimer? = null
     }
 
-    inner class ButterFlyViewHolder(val view: View, val isUserConnected: Boolean, val itemClickListener: OnItemClickListener) : ViewHolder(view) {
+    inner class ButterFlyViewHolder(val view: View, val isUserConnected: Boolean, private val itemClickListener: ItemCallBacks?) : ViewHolder(view) {
         private val productCellLayout: ProductCellLayout = view.product_list_item as ProductCellLayout
         private var currentButtonButterFly: ButtonButterFlyModel? = null
             set(value) {
@@ -332,22 +333,22 @@ class ProductListAdapter(private val context: Context,
     }
 
     companion object {
-        private fun addOnProductClickListener(itemClickListener: OnItemClickListener, productCellLayout: ProductCellLayout, position: Int): ProductClickListener {
+        private fun addOnProductClickListener(itemClickListener: ItemCallBacks?, productCellLayout: ProductCellLayout, position: Int): ProductClickListener {
             return object : ProductClickListener {
                 override fun onShoppingCartQuantityClick(view: ProductCellLayout, model: CellProductModel) {
-                    itemClickListener.onShoppingCartQuantityClick(model)
+                    itemClickListener?.onShoppingCartQuantityClick(model)
                 }
 
                 override fun onShoppingCartClick(view: ProductCellLayout, model: CellProductModel) {
-                    itemClickListener.onShoppingCartClick(model)
+                    itemClickListener?.onShoppingCartClick(model)
                 }
 
                 override fun onShowDetails(product: Product) {
-                    itemClickListener.onShowDetails(product, productCellLayout, position)
+                    itemClickListener?.onShowDetails(product, productCellLayout, position)
                 }
 
                 override fun onAddToShoppingListClick(product: Product) {
-                    itemClickListener.onAddToShoppingListClick(product)
+                    itemClickListener?.onAddToShoppingListClick(product)
                 }
             }
         }

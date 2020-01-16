@@ -13,7 +13,7 @@ import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ui.product.UiCategory
-import com.intermarche.moninter.ui.shared.dialog.QuantityPickerViewModel
+import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.shared.views.product.ButterFlyModel
@@ -27,7 +27,7 @@ class ProductFamiliesViewModel(private val repository: ProductCategoryRepository
                                private val storesManager: UserStoresManager,
                                userSession: UserSession,
                                tagContext: TagContext,
-                               private val productSearchRepository: ProductSearchRepository) : QuantityPickerViewModel(shoppingCart, userSession, tagContext) {
+                               private val productSearchRepository: ProductSearchRepository) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext) {
     val butterFly = MutableLiveData<ButterFlyModel>()
     val compositeDisposable = CompositeDisposable()
 

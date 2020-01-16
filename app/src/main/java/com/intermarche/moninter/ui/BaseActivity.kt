@@ -24,12 +24,12 @@ import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.goTo
+import io.didomi.sdk.Didomi
 import io.reactivex.Single
 import io.reactivex.disposables.Disposable
 import timber.log.Timber
 import java.util.concurrent.TimeUnit.SECONDS
 import javax.inject.Inject
-
 
 abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity() {
     @Inject lateinit var appVersionManager: AppVersionManager
@@ -40,6 +40,7 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
     companion object {
         private const val SPLASH_DELAY: Long = 3
         private const val REQUEST_SIGN_OUT = 3
+        var shouldShowDidomi: Boolean = false
     }
 
     var toolbar: Toolbar? = null
@@ -54,9 +55,11 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         super.onCreate(savedInstanceState)
         if (shouldLockOrientation()) requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         if (layoutId > 0) setContentView(layoutId)
-
+        if (shouldShowDidomi) {
+            Didomi.getInstance().setupUI(this)
+            shouldShowDidomi = false
+        }
     }
-
 
     override fun onResume() {
         super.onResume()
@@ -78,7 +81,6 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         dialog?.dismiss()
         super.onDestroy()
     }
-
 
 
     override fun setContentView(layoutResID: Int) {
@@ -144,10 +146,10 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
                                 when (appVersionInfo.status) {
                                     AppVersionInfos.Status.BLOCKED -> displayBlockedDialog(appVersionInfo.message!!)
                                     AppVersionInfos.Status.OPTIONAL_UPDATE -> displayOptionalUpdateDialog(appVersionInfo.message!!,
-                                            appVersionInfo.lastAppUrl,
-                                            appAvailableAction)
+                                                                                                          appVersionInfo.lastAppUrl,
+                                                                                                          appAvailableAction)
                                     AppVersionInfos.Status.MANDATORY_UPDATE -> displayMandatoryUpdateDialog(appVersionInfo.message!!,
-                                            appVersionInfo.lastAppUrl)
+                                                                                                            appVersionInfo.lastAppUrl)
                                     else -> appAvailableAction.invoke()
                                 }
                             },

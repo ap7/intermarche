@@ -2,6 +2,8 @@ package com.intermarche.moninter.di
 
 import android.app.Application
 import androidx.annotation.Nullable
+import co.datadome.sdk.DataDomeInterceptor
+import co.datadome.sdk.DataDomeSDK
 import com.google.gson.Gson
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.app.NeedReLoggingManager
@@ -41,13 +43,17 @@ import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.QA
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.OKHTTP_LOGS
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isDataDomeEnabled
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isDataDomeForced
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFeatureActivated
 import dagger.Module
 import dagger.Provides
 import net.openid.appauth.AuthorizationService
 import okhttp3.Cache
+import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import okhttp3.OkHttpClient.Builder
+import okhttp3.Response
 import okhttp3.logging.HttpLoggingInterceptor
 import okhttp3.logging.HttpLoggingInterceptor.Level.BODY
 import okhttp3.logging.HttpLoggingInterceptor.Level.NONE
@@ -57,11 +63,13 @@ import java.io.File
 import java.util.concurrent.TimeUnit.SECONDS
 import javax.inject.Singleton
 
+
 @Module
 class NetworkModule {
     companion object {
         const val CONNECTION_TIMEOUT = 7L
         const val READ_TIMEOUT = 7L
+        const val DATADOME_USER_AGENT = "BLOCKUA"
     }
 
     @Provides
@@ -84,8 +92,23 @@ class NetworkModule {
 
     @Provides
     @Singleton
-    fun provideOkHttpClient(cache: Cache, itmInterceptor: ItmInterceptor): OkHttpClient {
-        return Builder()
+    fun provideDataDomeSdkInstance(application: Application): DataDomeSDK.Builder {
+        return DataDomeSDK.with(application, BuildConfig.DATA_DOME_API_KEY, BuildConfig.VERSION_NAME).apply {
+            if (isDataDomeForced()) {
+                agent(DATADOME_USER_AGENT)
+            }
+        }
+    }
+
+    @Provides
+    @Singleton
+    fun provideDataDomeInterceptor(application: Application, dataDomeSdk: DataDomeSDK.Builder) = DataDomeInterceptor(application, dataDomeSdk)
+
+    @Provides
+    @Singleton
+    fun provideOkHttpClient(cache: Cache, itmInterceptor: ItmInterceptor, dataDomeInterceptor: DataDomeInterceptor): OkHttpClient {
+
+        val builder = Builder()
                 .connectTimeout(CONNECTION_TIMEOUT, SECONDS)
                 .readTimeout(READ_TIMEOUT, SECONDS)
                 .addInterceptor(HttpLoggingInterceptor().apply {
@@ -93,7 +116,24 @@ class NetworkModule {
                 })
                 .addInterceptor(itmInterceptor)
                 .cache(cache)
-                .build()
+
+        if (isDataDomeEnabled()) {
+            builder.addInterceptor(dataDomeInterceptor)
+            if (isDataDomeForced()) {
+                builder.addNetworkInterceptor(this@NetworkModule::addDatadomeHeader)
+            }
+        }
+
+        return builder.build()
+    }
+
+    private fun addDatadomeHeader(chain: Interceptor.Chain): Response {
+        return chain.proceed(
+                chain.request()
+                        .newBuilder()
+                        .header("User-Agent", DATADOME_USER_AGENT)
+                        .build()
+        )
     }
 
     @Provides

@@ -7,7 +7,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import io.reactivex.CompletableObserver
 
-open class QuantityPickerViewModel(open val shoppingCart: ShoppingCart, val userSession: UserSession, val tagContext: TagContext) : ViewModel() {
+open class QuantityUpdateViewModel(open val shoppingCart: ShoppingCart, val userSession: UserSession, val tagContext: TagContext) : ViewModel() {
     fun updateItemQuantity(product: Product, newQuantity: Int, oldQuantity: Int = 0, withSync: Boolean = true, observer: CompletableObserver? = null, offerId: String? = null) {
         tagContext.updateProductQuantity(newQuantity)
         if (observer == null) {
@@ -17,5 +17,10 @@ open class QuantityPickerViewModel(open val shoppingCart: ShoppingCart, val user
         }
     }
 
+    fun removeFlashSaleFromShoppingCart(productId: String) {
+        shoppingCart[productId]?.apply {
+            shoppingCart.addProductIntoCart(product = this.product, units = -this.quantityIncrementCount, withSync = true, offerId = null)
+        }
+    }
 
 }

@@ -101,6 +101,7 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
 
     override fun onDetach() {
         delegate = null
+        productListViewManager.clearTimersFlashSale()
         super.onDetach()
     }
 
@@ -190,6 +191,10 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
                                               shelfName = shelf.name,
                                               universeName = universe.name
         )
+    }
+
+    override fun onFlashSaleFinished(productId: String) {
+        viewModel.removeFlashSaleFromShoppingCart(productId)
     }
 
     override fun onQuickViewOpened(product: Product) {

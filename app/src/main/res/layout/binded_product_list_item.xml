@@ -343,40 +343,8 @@
             tools:visibility="visible" />
 
 
-        <androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/flash_sale_container"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/value_8dp"
-            android:background="@drawable/bg_flash_sale"
-            android:padding="@dimen/value_8dp"
-            android:visibility="gone"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
-
-            <TextView android:id="@+id/flash_sale_chronometer"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/intermarche_bold"
-                android:textColor="@color/white"
-                android:textSize="12sp"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toStartOf="@+id/flash_sell_number"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                tools:text="Vente flash 1j 7h 12m 14s" />
-
-            <TextView android:id="@+id/flash_sell_number"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/intermarche_bold"
-                android:textColor="@color/white"
-                android:textSize="12sp"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                tools:text="1000 exemplaires" />
-        </androidx.constraintlayout.widget.ConstraintLayout>
+        <include layout="@layout/binded_flash_sale"
+            android:id="@+id/flash_sale_container"/>
 
         <!-- UNAVAILABLE -->
 

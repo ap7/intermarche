@@ -90,6 +90,7 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
 
     override fun onDetach() {
         delegate = null
+        productListViewManager.clearTimersFlashSale()
         super.onDetach()
     }
 
@@ -197,6 +198,9 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
 
     override fun onQuickViewOpened(product: Product) {
         // TODO tag
+    }
+    override fun onFlashSaleFinished(productId: String) {
+        viewModel.removeFlashSaleFromShoppingCart(productId)
     }
 
     override fun onAddToShoppingListClick(product: Product) {

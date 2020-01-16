@@ -14,6 +14,7 @@ import com.intermarche.moninter.tools.featureflipping.FeatureEnum.JACKPOT
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.LUCKY_CART
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.PRODUCT_DETAILS_V3
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.USUAL_PRODUCTS_UPADTE
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.*
 
 object LocalFeatureFlipping : FeatureFlipping {
 
@@ -36,6 +37,8 @@ object LocalFeatureFlipping : FeatureFlipping {
     fun isUsualProductsUpdateEnabled() = isFeatureActivated(USUAL_PRODUCTS_UPADTE)
     fun isFavouriteProductsListEnabled() = isFeatureActivated(FAVOURITE_PRODUCTS_LIST)
     fun isFavouriteProductsListSecondPartEnabled() = isFeatureActivated(FAVOURITE_PRODUCTS_LIST_SECOND_PART)
+    fun isDataDomeEnabled()= isFeatureActivated(DATA_DOME)
+    fun isDataDomeForced()= isFeatureActivated(DATA_DOME_USER_AGENT)
     fun isGoogleAnalyticsEnabled()= isFeatureActivated(GOOGLE_ANALYTICS)
     fun isFlashSaleEnabled()= isFeatureActivated(FLASH_SALE)
     fun isLuckyCartEnabled() = isFeatureActivated(LUCKY_CART)

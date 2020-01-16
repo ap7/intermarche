@@ -380,6 +380,9 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         dialog = null
         searchViewManager.hideKeyboard()
         autocompleteViewModel.listener = null
+        if (isFinishing){
+            searchViewManager.productListViewManager.clearTimersFlashSale()
+        }
         super.onPause()
     }
 
@@ -387,6 +390,8 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         super.onStop()
         tagManager.sendCancelDisplayProductsBySearch()
     }
+
+
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
@@ -480,6 +485,9 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     /* ***************** */
     /*    View Manager   */
     /* ***************** */
+    override fun onFlashSaleFinished(productId: String) {
+        viewModel.removeFlashSaleFromShoppingCart(productId)
+    }
 
     override fun onShoppingCartClick(model: CellProductModel) {
         updateMarketPlacePriceLocal(model.product)

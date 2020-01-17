@@ -9,12 +9,17 @@ import timber.log.Timber
 
 class ItmConnectTokenProvider(val authStateManager: AuthStateManager, private val authorizationService: AuthorizationService, needReLoggingListener: (() -> Unit)) : TokenProvider(needReLoggingListener) {
     override fun refreshToken() {
+        needRefresh = false
         authStateManager.currentState.needsTokenRefresh = true
         refreshTokenIfNeeded()
     }
 
     override fun getAccessToken(): String? {
         return if (authStateManager.containsState()) {
+            if (authStateManager.currentState.needsTokenRefresh) {
+                needRefresh = true
+                return null
+            }
             authStateManager.currentState.accessToken
         } else {
             null

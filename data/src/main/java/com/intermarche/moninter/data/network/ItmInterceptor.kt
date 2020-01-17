@@ -32,7 +32,12 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
     override fun intercept(chain: Chain): Response {
         val baseRequest = chain.request()
         // Get a first token from token provider
-        val firstToken = tokenProvider.getAccessToken()
+        var firstToken = tokenProvider.getAccessToken()
+
+        if (tokenProvider.needRefresh) {
+            firstToken = blockRefresh()
+        }
+
         val ongoingRequest = addHeaders(baseRequest, firstToken)
 
         // Invoke the chain with this token
@@ -41,6 +46,12 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
             shouldReturnResponse = false
             return firstResponse
         }
+        val newToken = blockRefresh()
+        val newRequest = addHeaders(baseRequest, newToken)
+        return chain.proceed(newRequest)
+    }
+
+    private fun blockRefresh(): String? {
         if (!isRefreshing) {
             tokenProvider.refreshToken()
             isRefreshing = true
@@ -50,10 +61,7 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
         while (isRefreshing && diffTime < MAX_TIME_BLOCKING) {
             diffTime = System.currentTimeMillis() - startTime
         }
-
-        val newToken = tokenProvider.getAccessToken()
-        val newRequest = addHeaders(baseRequest, newToken)
-        return chain.proceed(newRequest)
+        return tokenProvider.getAccessToken()
     }
 
     private fun addHeaders(request: Request, accessToken: String?): Request =
@@ -70,6 +78,7 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
 
     abstract class TokenProvider(val needReLoggingListener: (() -> Unit)?) {
         val numberRetryFail = 3
+        var needRefresh: Boolean = false
         var onEndRefresh: (() -> Unit)? = null
         abstract fun refreshToken()
         abstract fun getAccessToken(): String?

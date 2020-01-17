@@ -46,9 +46,7 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
             shouldReturnResponse = false
             return firstResponse
         }
-        blockRefresh()
-
-        val newToken = tokenProvider.getAccessToken()
+        val newToken = blockRefresh()
         val newRequest = addHeaders(baseRequest, newToken)
         return chain.proceed(newRequest)
     }

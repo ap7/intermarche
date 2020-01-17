@@ -7,16 +7,12 @@ import android.widget.TextView
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
 import com.intermarche.moninter.R
-import com.intermarche.moninter.tools.featureflipping.FeatureEnum.HOME_V2
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.home.UiHomeProspectus
-import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.ui.widget.GATagConstraintLayout
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.expand
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.inflate
-import com.intermarche.moninter.utils.onDetached
 import com.intermarche.moninter.utils.removeOnClickListener
 import com.intermarche.moninter.utils.show
 
@@ -41,11 +37,11 @@ class ProspectusesViewManager(private val view: View,
             emptyTextView.show()
         } else {
 
-             // Fill views
+            // Fill views
             listView.removeAllViews()
             prospectusList.map { prospectus ->
                 ProspectusViewManager(
-                        view = listView.inflate(if (LocalFeatureFlipping.isFeatureActivated(HOME_V2)) R.layout.home_prospectus_list_item else R.layout.home_prospectus_list_item_legacy, false),
+                        view = listView.inflate(R.layout.home_prospectus_list_item, false),
                         uiHomeProspectus = prospectus,
                         onProspectusSelected = onProspectusSelected
                 )
@@ -53,7 +49,7 @@ class ProspectusesViewManager(private val view: View,
                 listView.addView(prospectusViewManager.view)
                 prospectusViewManager.initialize(index)
             }
-            if (LocalFeatureFlipping.isFeatureActivated(HOME_V2) && !firstAnimationPlayed) {
+            if (!firstAnimationPlayed) {
                 listViewContainer.expand()
                 firstAnimationPlayed = true
             } else {
@@ -103,27 +99,21 @@ private class ProspectusViewManager(val view: View,
                                     private val uiHomeProspectus: UiHomeProspectus,
                                     private val onProspectusSelected: (UiHomeProspectus, Int) -> Unit) {
 
-    private val thumbnailView by view.bindView<ImageView>(if (LocalFeatureFlipping.isFeatureActivated(HOME_V2)) R.id.home_prospectuses_item_thumbnail else R.id.home_prospectuses_item_thumbnail_legacy)
-    private val validityView by view.bindView<TextView>(if (LocalFeatureFlipping.isFeatureActivated(HOME_V2)) R.id.home_prospectuses_item_validity else R.id.home_prospectuses_item_validity_legacy)
-    private val nameView by view.bindView<TextView>(if (LocalFeatureFlipping.isFeatureActivated(HOME_V2)) R.id.home_prospectuses_item_name else R.id.home_prospectuses_item_name_legacy)
+    private val thumbnailView by view.bindView<ImageView>(R.id.home_prospectuses_item_thumbnail)
+    private val validityView by view.bindView<TextView>(R.id.home_prospectuses_item_validity)
+    private val nameView by view.bindView<TextView>(R.id.home_prospectuses_item_name)
 
     fun initialize(position: Int) {
-        if (LocalFeatureFlipping.isFeatureActivated(HOME_V2)) {
-            if (view is GATagConstraintLayout){
-                view.eventLabel=uiHomeProspectus.name
-            }
-            thumbnailView.post {
-                Glide.with(thumbnailView.context).load(uiHomeProspectus.thumbnailUrl).apply(RequestOptions().override(thumbnailView.width, thumbnailView.height)).into(thumbnailView)
-            }
-        } else {
-            thumbnailView.apply {
-                loadUrl(uiHomeProspectus.thumbnailUrl).let { cancel -> onDetached { cancel() } }
-            }
+        if (view is GATagConstraintLayout) {
+            view.eventLabel = uiHomeProspectus.name
+        }
+        thumbnailView.post {
+            Glide.with(thumbnailView.context).load(uiHomeProspectus.thumbnailUrl).apply(RequestOptions().override(thumbnailView.width, thumbnailView.height)).into(thumbnailView)
         }
         validityView.text = uiHomeProspectus.validity
         nameView.text = uiHomeProspectus.name
-        if (view is GATagConstraintLayout){
-            view.eventLabel=uiHomeProspectus.homeProspectus.name
+        if (view is GATagConstraintLayout) {
+            view.eventLabel = uiHomeProspectus.homeProspectus.name
         }
         view.setOnClickListener { onProspectusSelected(uiHomeProspectus, position) }
     }

@@ -1,19 +1,14 @@
 package com.intermarche.moninter.domain.product.category
 
-import android.graphics.Path.Op
 import com.intermarche.moninter.domain.store.NotECommerceStoreException
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.shop.Gallery
 import com.intermarche.moninter.domain.store.shop.HomeGalleries
-import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.user.StoreStatusException
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.store.user.toStoreOrException
-import com.intermarche.moninter.utils.Optional
-import com.intermarche.moninter.utils.TimeFormatter
 import io.reactivex.Observable
-import io.reactivex.ObservableSource
 import io.reactivex.Single
 import timber.log.Timber
 
@@ -21,7 +16,7 @@ class GetUniversesUseCase(private val categoryRepository: ProductCategoryReposit
                           private val shopRepository: ShopRepository,
                           private val storesManager: UserStoresManager) {
 
-    fun execute(forceLoad: Boolean = false): Observable<Triple<Gallery?, List<ProductCategory>, Boolean>> {
+    fun execute(forceLoad: Boolean = false, onSuccessHomeGalleries: ((HomeGalleries) -> Unit)? = null, onFailureHomeGalleries: ((Throwable) -> Unit)? = null): Observable<Triple<Gallery?, List<ProductCategory>, Boolean>> {
         var storeIdLocal = ""
         return storesManager.observeStoreStatus()
                 .map { storeStatus ->
@@ -33,7 +28,11 @@ class GetUniversesUseCase(private val categoryRepository: ProductCategoryReposit
                     shopRepository.getShopGalleries(storeId, forceLoad)
                             .onErrorReturn {
                                 Timber.e("getShopGalleries${it.toString()}")
+                                onFailureHomeGalleries?.invoke(it)
                                 return@onErrorReturn HomeGalleries(null, null)
+                            }
+                            .doOnSuccess {
+                                onSuccessHomeGalleries?.invoke(it)
                             }
                             .map {
                                 return@map storeId to it.promoGallery
@@ -42,6 +41,7 @@ class GetUniversesUseCase(private val categoryRepository: ProductCategoryReposit
                 }
                 .onErrorResumeNext { t: Throwable ->
                     if (t is NotECommerceStoreException || t is StoreStatusException) {
+                        onFailureHomeGalleries?.invoke(t)
                         return@onErrorResumeNext Observable.error<Pair<String, Gallery>>(t)
                     } else {
                         return@onErrorResumeNext Observable.just(Pair(storeIdLocal, null))

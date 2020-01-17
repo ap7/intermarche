@@ -32,7 +32,6 @@ import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.tools.featureflipping.FeatureEnum.HOME_V2
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.SEARCH_WITH_SCAN
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isCustomisationHomeEnabled
@@ -45,12 +44,10 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersVi
 import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.galleries.GalleriesActivity
-import com.intermarche.moninter.ui.home.HomeActivityLegacy
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.home.UiHomeProspectus
 import com.intermarche.moninter.ui.home.UiPendingOrder
 import com.intermarche.moninter.ui.home.view.HomeGalleryViewModel
-import com.intermarche.moninter.ui.home.view.HomeGalleryViewModelV2
 import com.intermarche.moninter.ui.home.view.HomeShopAnimationsListener
 import com.intermarche.moninter.ui.home.view.HomeStoreLayout
 import com.intermarche.moninter.ui.home.view.LoyaltyViewManager
@@ -99,15 +96,12 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     companion object {
         private const val REQUEST_CODE_LOCATOR = 3
         private const val SHOW_POP_UP_LOGOUT_EXTRA = "show_pop_up_extra"
-        fun createIntent(source: Context, showLogoutPopup: Boolean = false) = if (LocalFeatureFlipping.isFeatureActivated(HOME_V2)) source.intentFor<HomeActivity>().apply {
+        fun createIntent(source: Context, showLogoutPopup: Boolean = false) = source.intentFor<HomeActivity>().apply {
             if (showLogoutPopup) {
                 putExtra(SHOW_POP_UP_LOGOUT_EXTRA, showLogoutPopup)
             }
-        } else source.intentFor<HomeActivityLegacy>()
-
+        }
     }
-
-    private var homeGalleries: HomeGalleryViewModelV2? = null
 
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
     private val swipeRefresh by bindView<SwipeRefreshLayout>(R.id.swipe_refresh_home)
@@ -194,13 +188,12 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         homeCustomisationViewModel = getViewModel { homeCustomisationViewModelFactory.supply() }
         home_pending_order_title.text = getString(R.string.my_order_home_title)
 
-        homeGalleries = viewModel.homeGalleries as HomeGalleryViewModelV2
-        binding.homeGalleriesViewModel = homeGalleries?.apply {
+        binding.homeGalleriesViewModel = viewModel.homeGalleries.apply {
             listener = this@HomeActivity
             this@HomeActivity.lifecycle.addObserver(this)
         }
+        binding.productUniversesViewModel = productUniversesViewModel
         tagManager.setBatchDoNotDisturbMode(false)
-
     }
 
     override fun onNewIntent(intent: Intent?) {
@@ -351,16 +344,14 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                                exceptionReporter.reportException(error)
                            })
 
-        if (binding.productUniversesViewModel == null) {
-            binding.productUniversesViewModel = productUniversesViewModel
-        }
-        productUniversesViewModel.setHomeUniverse()
-
-        viewModel.retryGalleries { homeGalleries ->
-            homeGalleries.homeGallery?.shops?.let {
-                tagManager.sendGalleriesECom(this, homeShop = it, from = HOME)
+        productUniversesViewModel.setHomeUniverse(onSuccessHomeGalleries = {
+            viewModel.homeGalleries.onSuccess(it)
+            it.homeGallery?.shops?.let { homeShopsList ->
+                tagManager.sendGalleriesECom(this, homeShop = homeShopsList, from = HOME)
             }
-        }
+        }, onFailureHomeGalleries = {
+            viewModel.homeGalleries.onError(it)
+        })
 
         disposables += viewModel.observeHomeShopAnimations()
                 .subscribeOn(ItmSchedulers.io())
@@ -546,11 +537,11 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
             retryLoyalty()
             retryPendingOrders()
             retryShopAnimationsLoad()
-            retryGalleries { homeGalleries ->
+            retryGalleries(onSuccessListener = { homeGalleries ->
                 homeGalleries.homeGallery?.shops?.let {
                     tagManager.sendGalleriesECom(this@HomeActivity, homeShop = it, from = HOME)
                 }
-            }
+            })
             loadBanner()
         }
         swipeRefresh.isRefreshing = false

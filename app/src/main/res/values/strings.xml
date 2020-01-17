@@ -887,6 +887,10 @@
     <string name="shopping_cart_partenair_title_view">panier Partenaires</string>
     <string name="shopping_cart_partenair_access_mode_label">Mode de courses : \n%s</string>
 
+    <string name="dialog_products_limitation_title">Pas si vite !</string>
+    <string name="dialog_products_limitation_description">En ajoutant cet article, vous dépassez le nombre maximum autorisé de produits (244). Veuillez retirer un article de votre panier pour l\'ajouter.</string>
+    <string name="dialog_products_limitation_description_with_products_to_delete_number">Votre panier dépasse le nombre maximum autorisé de produits (244). Vous devez retirer %d produits de votre panier pour passer commande.</string>
+
     <plurals name="shopping_cart_item_count">
         <item quantity="one">%d produit</item>
         <item quantity="other">%d produits</item>

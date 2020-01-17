@@ -10,9 +10,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.product.toSelectedFilters
-import com.intermarche.moninter.data.advertisement.AdPartner
-import com.intermarche.moninter.data.advertisement.AdsFactory
-import com.intermarche.moninter.domain.advertisement.AdsEmplacements
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.shop.Shop
@@ -119,15 +116,15 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
 
         disposables += viewModel.loadLuckyCartBanner(parentShop.shopId)
                 .subscribe({ banner ->
-                    productListViewManager.setLuckyCartBanner(banner, 2, 30)
-                    activity?.let { context ->
-                        if (context is NavigableActivity) {
-                            context.addLuckyCartClick(banner)
-                        }
-                    }
-                }, {
-                    Timber.e(it)
-                })
+                               productListViewManager.setLuckyCartBanner(banner, 2, 30)
+                               activity?.let { context ->
+                                   if (context is NavigableActivity) {
+                                       context.addLuckyCartClick(banner)
+                                   }
+                               }
+                           }, {
+                               Timber.e(it)
+                           })
     }
 
     private fun isPromotion(): Boolean {
@@ -188,7 +185,7 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
     override fun onShoppingCartClick(model: ProductCellLayout.Model) {
         dialog = activity!!.addToShoppingCart(model.product, tagManager = tagManager, action = { quantity ->
             viewModel.updateItemQuantity(model.product, quantity)
-        })
+        }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(model.product)))
         tagManager.sendAddToCartFromShop(model.product)
         tagManager.sendAdjustAddToCartEvent()
     }
@@ -202,6 +199,7 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
     override fun onQuickViewOpened(product: Product) {
         // TODO tag
     }
+
     override fun onFlashSaleFinished(productId: String) {
         viewModel.removeFlashSaleFromShoppingCart(productId)
     }

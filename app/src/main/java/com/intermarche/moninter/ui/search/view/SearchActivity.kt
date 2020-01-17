@@ -378,7 +378,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         dialog = null
         searchViewManager.hideKeyboard()
         autocompleteViewModel.listener = null
-        if (isFinishing){
+        if (isFinishing) {
             searchViewManager.productListViewManager.clearTimersFlashSale()
         }
         super.onPause()
@@ -388,7 +388,6 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         super.onStop()
         tagManager.sendCancelDisplayProductsBySearch()
     }
-
 
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -480,6 +479,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
             product.pricePerUnit = marketPlacePrice
         }
     }
+
     /* ***************** */
     /*    View Manager   */
     /* ***************** */
@@ -491,7 +491,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         updateMarketPlacePriceLocal(model.product)
         dialog = addToShoppingCart(model.product, tagManager = tagManager, action = { quantity ->
             viewModel.updateItemQuantity(model.product, quantity, offerId = model.product.marketPlace?.offerId)
-        })
+        }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(model.product)))
         tagManager.sendAddToCartFromSearch(model.product)
         tagManager.sendAdjustAddToCartEvent()
 

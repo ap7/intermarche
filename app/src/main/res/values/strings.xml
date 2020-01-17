@@ -1549,5 +1549,6 @@
     <string name="feature_flash_sale">Vente flash</string>
     <string name="feature_data_dome">Datadome</string>
     <string name="feature_data_dome_user_agent">Datadome user agent</string>
+    <string name="criteo_sdk">Criteo</string>
 
 </resources>

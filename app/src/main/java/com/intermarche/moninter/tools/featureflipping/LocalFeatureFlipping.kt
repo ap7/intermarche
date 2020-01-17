@@ -37,12 +37,12 @@ object LocalFeatureFlipping : FeatureFlipping {
     fun isUsualProductsUpdateEnabled() = isFeatureActivated(USUAL_PRODUCTS_UPADTE)
     fun isFavouriteProductsListEnabled() = isFeatureActivated(FAVOURITE_PRODUCTS_LIST)
     fun isFavouriteProductsListSecondPartEnabled() = isFeatureActivated(FAVOURITE_PRODUCTS_LIST_SECOND_PART)
-    fun isDataDomeEnabled()= isFeatureActivated(DATA_DOME)
-    fun isDataDomeForced()= isFeatureActivated(DATA_DOME_USER_AGENT)
-    fun isGoogleAnalyticsEnabled()= isFeatureActivated(GOOGLE_ANALYTICS)
-    fun isFlashSaleEnabled()= isFeatureActivated(FLASH_SALE)
+    fun isDataDomeEnabled() = isFeatureActivated(DATA_DOME)
+    fun isDataDomeForced() = isFeatureActivated(DATA_DOME_USER_AGENT)
+    fun isGoogleAnalyticsEnabled() = isFeatureActivated(GOOGLE_ANALYTICS)
+    fun isFlashSaleEnabled() = isFeatureActivated(FLASH_SALE)
     fun isLuckyCartEnabled() = isFeatureActivated(LUCKY_CART)
-
+    fun isFeatureCriteoEnabled() = isFeatureActivated(CRITEO)
 }
 
 private const val FEATURE_FLIPPING_KEY = "FEATURE_FLIPPING"

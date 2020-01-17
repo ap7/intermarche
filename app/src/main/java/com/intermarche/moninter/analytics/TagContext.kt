@@ -30,16 +30,13 @@ import com.intermarche.moninter.domain.datalayer.DataLayerRepository
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
-import com.intermarche.moninter.domain.product.getQuantity
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.utils.toJavaArrayList
 import org.threeten.bp.format.DateTimeFormatter
-import retrofit2.http.Query
 import timber.log.Timber
 import java.util.ArrayList
 import java.util.Locale
@@ -180,8 +177,9 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
             screensVariables[key]
         }
     }
-    fun updateQuerySearch(query: String){
-        screensVariables[QUERY_SEARCH_KEY]=query
+
+    fun updateQuerySearch(query: String) {
+        screensVariables[QUERY_SEARCH_KEY] = query
     }
 
     //================================================
@@ -330,7 +328,7 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         const val CLASSIC = "classique"
         const val LIST_NAME_KEY = "list_name"
         const val BASKET_ID_KEY = "basket_id"
-        const val QUERY_SEARCH_KEY="QUERY_SEARCH"
+        const val QUERY_SEARCH_KEY = "QUERY_SEARCH"
     }
 }
 

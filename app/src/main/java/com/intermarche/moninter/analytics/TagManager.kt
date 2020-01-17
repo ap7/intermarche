@@ -49,6 +49,7 @@ import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.utils.toJavaArrayList
 import io.reactivex.Observable
 import org.json.JSONObject
@@ -102,13 +103,15 @@ class TagManager(private val tagLooper: TagLooper,
     }
 
     fun initCriteo() {
-        criteoSdkManager.enableSdk()
-        criteoSdkManager.setStore(
-                onInitCallBack = {
-                    isCriteoEnabled = true
-                }, onErrorCallable = {
-            isCriteoEnabled = false
-        })
+        if (LocalFeatureFlipping.isFeatureCriteoEnabled()) {
+            criteoSdkManager.enableSdk()
+            criteoSdkManager.setStore(
+                    onInitCallBack = {
+                        isCriteoEnabled = true
+                    }, onErrorCallable = {
+                isCriteoEnabled = false
+            })
+        }
     }
 
     fun trackScreenCriteo(stoPageType: StoPageType, availableProducts: Int = 0, univers: String? = null, shelf: String? = null, family: String? = null, product: Product? = null) {
@@ -1035,17 +1038,17 @@ class TagManager(private val tagLooper: TagLooper,
     }
 
 
-    fun sendRemoveFromCartECom(product: Product, context: Context, quantityToRemove: Int,appellant: String= "ecom_remove_from_cart") {
+    fun sendRemoveFromCartECom(product: Product, context: Context, quantityToRemove: Int, appellant: String = "ecom_remove_from_cart") {
         val bundleArray = ArrayList<Bundle>()
         bundleArray.add(product.toBundle(quantityToRemove))
         updatePageProperties(context)
-        tagEComEvent(context, extraBundle = bundleArray, appellant =appellant, singleElement = true)
+        tagEComEvent(context, extraBundle = bundleArray, appellant = appellant, singleElement = true)
     }
 
     fun sendClearCartECOM(context: Context, items: List<Item>) {
         items.forEach {
             updatePageProperties(context)
-            sendRemoveFromCartECom(product = it.product, context = context, quantityToRemove = it.quantityIncrementCount,appellant = "ecom_clear_cart")
+            sendRemoveFromCartECom(product = it.product, context = context, quantityToRemove = it.quantityIncrementCount, appellant = "ecom_clear_cart")
         }
 
     }

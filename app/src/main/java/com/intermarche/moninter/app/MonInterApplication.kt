@@ -151,7 +151,6 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
             when (it) {
                 Criteo -> {
                     checkVendorAndInit(it.idDidomi) {
-                        Timber.e("enable criteo")
                         appInitializer.tagManager.initCriteo()
                     }
                 }

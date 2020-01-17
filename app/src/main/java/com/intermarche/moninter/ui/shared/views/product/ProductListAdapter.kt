@@ -5,7 +5,6 @@ import android.os.CountDownTimer
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
-import androidx.lifecycle.Lifecycle
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.DiffUtil.DiffResult
 import androidx.recyclerview.widget.RecyclerView
@@ -19,7 +18,7 @@ import com.intermarche.moninter.domain.product.details.FlashSale
 import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.PLUSIEURS_JOURS
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFlashSaleEnabled
-import com.intermarche.moninter.ui.product.families.ButtonButterFlyModel
+import com.intermarche.moninter.ui.ButtonButterFlyModel
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout.ProductClickListener
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.inflate
@@ -68,11 +67,11 @@ class ProductListAdapter(private val context: Context,
         notifyDataSetChanged()
     }
 
-    fun setButterFly(butterFlyModel: ButterFlyModel) {
+    fun setButterFly(butterFlyModel: ButterFlyModel?) {
         this.butterFlyModel = butterFlyModel
         if (models.size >= 3) {
             if (models[2] is ButterFlyModel) {
-                models[2] = butterFlyModel
+                if (butterFlyModel == null) models.removeAt(2) else models[2] = butterFlyModel
                 notifyItemChanged(2)
             } else {
                 attachButterFly()
@@ -265,7 +264,7 @@ class ProductListAdapter(private val context: Context,
             butterFlyModel?.let { safeButterFlyModel ->
                 Glide.with(view.context).load(butterFlyModel.stoButterfly.getBackgroundImageURL(false)).into(view.banner)
                 Glide.with(view.context).load(butterFlyModel.stoButterfly.logoImageURL).into(view.logo_butterfly)
-                safeButterFlyModel.buttonsButterfly.forEachIndexed { index, buttonButterFly ->
+                safeButterFlyModel.buttonsButterfly.forEachIndexed { index, buttonButterFly: ButtonButterFlyModel ->
                     val currentButton: Button? = if (index > 3) null else buttonsViews[index]
                     if (buttonButterFly.product != null) {
                         currentButton?.show()

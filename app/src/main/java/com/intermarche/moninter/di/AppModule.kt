@@ -104,6 +104,7 @@ import com.intermarche.moninter.tools.log.RemoteLogger
 import com.intermarche.moninter.tools.userfeedback.ApptentiveService
 import com.intermarche.moninter.tools.userfeedback.LocalApptentiveService
 import com.intermarche.moninter.ui.BarCodeViewModeSearch
+import com.intermarche.moninter.ui.ButterflyViewModelFactory
 import com.intermarche.moninter.ui.account.activation.EmailActivationViewModel
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.voucher.UserVouchersViewModelFactory
@@ -139,8 +140,7 @@ import com.intermarche.moninter.ui.home.v2.HomeCustomisationViewModelFactory
 import com.intermarche.moninter.ui.onboarding.OnboardingViewModel
 import com.intermarche.moninter.ui.order.OrderDetailViewModel
 import com.intermarche.moninter.ui.product.details.ProductDetailsViewModelFactory
-import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
-import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModelFactory
+ import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
 import com.intermarche.moninter.ui.product.families.ProductListViewModel
 import com.intermarche.moninter.ui.product.shelves.ProductShelvesViewModel
 import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel
@@ -379,12 +379,17 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideProductFamiliesViewModelFactory(productCategoryRepository: ProductCategoryRepository,
-                                               shoppingCart: ShoppingCart,
-                                               storesManager: UserStoresManager,
-                                               userSession: UserSession, tagContext: TagContext,
-                                               productSearchRepository: ProductSearchRepository): ProductFamiliesViewModelFactory {
-        return ProductFamiliesViewModelFactory(productCategoryRepository, shoppingCart, storesManager, userSession = userSession, tagContext = tagContext, productSearchRepository = productSearchRepository)
+    fun provideProductFamiliesViewModel(productCategoryRepository: ProductCategoryRepository,
+                                        shoppingCart: ShoppingCart,
+                                        storesManager: UserStoresManager,
+                                        userSession: UserSession, tagContext: TagContext): ProductFamiliesViewModel {
+        return ProductFamiliesViewModel(productCategoryRepository, shoppingCart, storesManager, userSession = userSession, tagContext = tagContext)
+    }
+
+    @Provides
+    fun provideButterflyViewModelFactory(shoppingCart: ShoppingCart,
+                                         storesManager: UserStoresManager, productSearchRepository: ProductSearchRepository): ButterflyViewModelFactory {
+        return ButterflyViewModelFactory(shoppingCart, storesManager, productSearchRepository)
     }
 
     @Provides
@@ -399,6 +404,7 @@ class AppModule(private val application: Application) {
                                           adsFactory: AdsFactory): ProductListViewModel {
         return ProductListViewModel(productSearchRepository, shoppingCart, locale, storesManager, resources, exceptionReporter = exceptionReporter, userSession = userSession, tagContext = tagContext, adsFactory = adsFactory)
     }
+
     @Singleton
     @Provides
     fun provideAuthStateManager(preferencesStorage: PreferencesStorage): AuthStateManager {

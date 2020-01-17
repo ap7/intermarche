@@ -20,7 +20,6 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.*
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.map
-import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
 import com.intermarche.moninter.ui.product.families.ProductListViewModel
 import com.intermarche.moninter.ui.shared.views.product.ButterFlyModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
@@ -68,7 +67,7 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
 
     private lateinit var recyclerView: EmptyRecyclerView
     private lateinit var productListViewManager: ProductListViewManager
-    private lateinit var sharedViewModel: ProductFamiliesViewModel
+    private lateinit var sharedViewModel: ButterflyViewModel
     private var delegate: Delegate? = null
     private var dialog: AlertDialog? = null
 
@@ -88,8 +87,8 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
             universe = getParcelable(ARG_UNIVERSE_CATEGORY)
         }
         sharedViewModel = getActivity()?.run {
-            ViewModelProviders.of(this).get(ProductFamiliesViewModel::class.java)
-        }?:throw Exception("Invalid Activity")
+            ViewModelProviders.of(this).get(ButterflyViewModel::class.java)
+        } ?: throw Exception("Invalid Activity")
     }
 
     override fun onAttach(context: Context?) {
@@ -119,7 +118,7 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
                                                         isUserConnected = viewModel.userSession.isSignedIn(),
                                                         tagContext = tagContext).apply { onLoading() }
 
-        sharedViewModel.butterFly.observe(this, Observer<ButterFlyModel> {
+        sharedViewModel.butterFly.observe(this, Observer {
             productListViewManager.addCriteoButterFly(it)
         })
 

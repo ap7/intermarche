@@ -3,17 +3,13 @@ package com.intermarche.moninter.ui.product.families.view
 import android.app.Activity
 import android.os.Bundle
 import android.view.View
-import com.criteo.storetailsdk.extras.StoEventCommunicator
-import com.criteo.storetailsdk.extras.StoFormatsListener
-import com.criteo.storetailsdk.view.models.StoButterfly
-import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagError
-import com.intermarche.moninter.analytics.toBundle
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.ui.ButterflyViewModelFactory
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.account.management.SignOutViewModel
@@ -25,9 +21,7 @@ import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PRODUCT_FAMILY
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
-import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModelFactory
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
-import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
@@ -54,8 +48,7 @@ import javax.inject.Inject
 class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_activity, Type.SHELVES),
         QuantityPickerDialog.OnDialogInteractionListener,
         ProductFamilyFragment.Delegate,
-        ChooseBetweenShoppingListsDialogFragmentCallback,
-        StoFormatsListener {
+        ChooseBetweenShoppingListsDialogFragmentCallback {
 
     companion object {
         private val ARG_SHELF_CATEGORY = "x-shelf-category"
@@ -72,8 +65,8 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
         }
     }
 
+    @Inject lateinit var butterflyViewModelFactory: ButterflyViewModelFactory
     @Inject
-    lateinit var viewModelFactory: ProductFamiliesViewModelFactory
     lateinit var viewModel: ProductFamiliesViewModel
     @Inject
     lateinit var signOutViewModelFactory: SignOutViewModelFactory
@@ -110,8 +103,8 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        viewModel = getViewModel {
-            viewModelFactory.supply()
+        getViewModel {
+            butterflyViewModelFactory.supply()
         }
         shelf = intent.extras.getParcelable(ProductFamiliesActivity.ARG_SHELF_CATEGORY)
         universe = intent.extras.getParcelable(ProductFamiliesActivity.ARG_UNIVERSE_CATEGORY)
@@ -131,7 +124,6 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
 
     override fun onResume() {
         super.onResume()
-        StoEventCommunicator.addStoFormatsListener(this)
         disposables += viewModel.observeFamilies(shelf)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
@@ -168,7 +160,6 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
 
     override fun onPause() {
         disposables.clear()
-        StoEventCommunicator.removeStoFormatsListener(this)
         super.onPause()
     }
 
@@ -195,17 +186,7 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
 
     override fun onSupportNavigateUp() = handelBack().let { true }
 
-    override fun onStoFormatsReceived(formats: MutableList<StoFormat>?, identifier: String?) {
-        Timber.e("onStoFormatsReceived ${formats.toString()}")
-        formats?.filterIsInstance<StoButterfly>()?.firstOrNull()?.let {
-            viewModel.setButterflyButtons(it)
-        }
 
-    }
-
-    override fun onStoFailure(message: String?, identifier: String?) {
-        Timber.e(message.toString())
-    }
     /* ***************** */
     /*  Quantity Picker  */
     /* ***************** */

@@ -39,6 +39,7 @@ import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.utils.toJavaArrayList
 import org.threeten.bp.format.DateTimeFormatter
+import retrofit2.http.Query
 import timber.log.Timber
 import java.util.ArrayList
 import java.util.Locale
@@ -178,6 +179,9 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         } else {
             screensVariables[key]
         }
+    }
+    fun updateQuerySearch(query: String){
+        screensVariables[QUERY_SEARCH_KEY]=query
     }
 
     //================================================
@@ -326,6 +330,7 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         const val CLASSIC = "classique"
         const val LIST_NAME_KEY = "list_name"
         const val BASKET_ID_KEY = "basket_id"
+        const val QUERY_SEARCH_KEY="QUERY_SEARCH"
     }
 }
 

@@ -63,7 +63,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
         ProductListAdapter(recyclerView.context, this, isProductReplace, isUserConnected)
     }
 
-    fun addCriteoButterFly(butterFlyModel: ButterFlyModel) {
+    fun addCriteoButterFly(butterFlyModel: ButterFlyModel?) {
         productsAdapter.setButterFly(butterFlyModel)
     }
 

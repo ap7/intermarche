@@ -7,10 +7,12 @@ import android.os.Parcelable
 import android.view.View
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.SearchView.OnQueryTextListener
+import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.DefaultItemAnimator
 import com.criteo.storetailsdk.view.managing.StoPageType.StoSearchPage
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagError
 import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.core.product.toSelectedFilters
@@ -26,6 +28,8 @@ import com.intermarche.moninter.tools.featureflipping.FeatureEnum.SEARCH_WITH_SC
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
+import com.intermarche.moninter.ui.ButterflyViewModel
+import com.intermarche.moninter.ui.ButterflyViewModelFactory
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.account.management.SignOutViewModel
@@ -46,6 +50,7 @@ import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
 import com.intermarche.moninter.ui.search.SearchViewModel
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
+import com.intermarche.moninter.ui.shared.views.product.ButterFlyModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
@@ -124,6 +129,8 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     @Inject
     lateinit var signOutViewModelFactory: SignOutViewModelFactory
     lateinit var signOutViewModel: SignOutViewModel
+    @Inject lateinit var butterflyViewModelFactory: ButterflyViewModelFactory
+    lateinit var butterFlyViewModel: ButterflyViewModel
     lateinit var eventTechnicalName: String
     /* ***************** */
     /*     Life cycle    */
@@ -136,6 +143,12 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         signOutViewModel.setShouldLoggoutBehaviorSubscriber() {
             showLogoutTab()
         }
+        butterFlyViewModel = getViewModel {
+            butterflyViewModelFactory.supply(once = false)
+        }
+        butterFlyViewModel.butterFly.observe(this, Observer<ButterFlyModel?> {
+            searchViewManager.productListViewManager.addCriteoButterFly(it)
+        })
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         var initialQuery = ""
         if (intent.hasExtra(ARG_QUERY)) {
@@ -307,7 +320,6 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                                                                      selectedFilters = selectedFilters,
                                                                      items = productList.products)
                                            tagManager.sendFinishDisplayProductsBySearch()
-                                           tagManager.trackScreenCriteo(StoSearchPage)
 
                                        }
                                        state.error -> handleError(state.asError())
@@ -380,7 +392,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         dialog = null
         searchViewManager.hideKeyboard()
         autocompleteViewModel.listener = null
-        if (isFinishing){
+        if (isFinishing) {
             searchViewManager.productListViewManager.clearTimersFlashSale()
         }
         super.onPause()
@@ -390,7 +402,6 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         super.onStop()
         tagManager.sendCancelDisplayProductsBySearch()
     }
-
 
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -442,7 +453,9 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     private fun setResultsMode(currentTerms: String,
                                filters: List<Query.Filter> = emptyList(),
                                forceReload: Boolean = true) {
-
+        butterFlyViewModel.clearButterfly()
+        tagContext.updateQuerySearch(currentTerms)
+        tagManager.trackScreenCriteo(StoSearchPage)
         if (searchViewManager.shouldRunSearch(currentTerms, forceReload)) {
             searchViewManager.clearContent()
             viewModel.setSearchQuery(currentTerms, filters)
@@ -482,6 +495,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
             product.pricePerUnit = marketPlacePrice
         }
     }
+
     /* ***************** */
     /*    View Manager   */
     /* ***************** */

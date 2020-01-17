@@ -70,7 +70,7 @@ class CriteoSdkManager(val userStoresManager: UserStoresManager, val application
                 }
             }
             StoSearchPage -> {
-                tagContext.getScreenVariable(TagContext.SEARCH_KEYWORDS_KEY)?.let {
+                tagContext.getScreenVariable(TagContext.QUERY_SEARCH_KEY)?.let {
                     val searchResultNumber = tagContext.getScreenVariable(TagContext.SEARCH_RESULTS_NUMBER_KEY)
                     if (it is String && searchResultNumber is Int) {
                         val formattedKeyWord = StoTrackerUtils.getFormattedRetailSearch(it)

@@ -30,17 +30,15 @@ class ButterflyViewModelFactory(
         private val shoppingCart: ShoppingCart,
         private val storesManager: UserStoresManager,
         private val productSearchRepository: ProductSearchRepository) {
-    fun supply(once: Boolean = true): ButterflyViewModel {
-        return ButterflyViewModel(shoppingCart, storesManager, productSearchRepository, once)
+    fun supply(): ButterflyViewModel {
+        return ButterflyViewModel(shoppingCart, storesManager, productSearchRepository)
     }
 }
 
 
 class ButterflyViewModel(private val shoppingCart: ShoppingCart,
                          private val storesManager: UserStoresManager,
-                         private val productSearchRepository: ProductSearchRepository,
-                         private val once: Boolean
-) : ViewModel(), LifecycleObserver, StoFormatsListener {
+                         private val productSearchRepository: ProductSearchRepository) : ViewModel(), LifecycleObserver, StoFormatsListener {
     val butterFly = MutableLiveData<ButterFlyModel?>()
 
     val compositeDisposable = CompositeDisposable()
@@ -69,7 +67,8 @@ class ButterflyViewModel(private val shoppingCart: ShoppingCart,
 
 
     private fun setButterflyButtons(butterflyFormat: StoButterfly) {
-        val needUpdate = if (once) butterFly.value == null else true
+        val oldButterflyFormat = butterFly.value
+        val needUpdate = if (oldButterflyFormat == null) true else oldButterflyFormat.stoButterfly.uniqueID != butterflyFormat.uniqueID
         if (needUpdate) {
             val newButtons = ArrayList<ButtonButterFlyModel>()
             compositeDisposable.add(storesManager.getStoreOrError()
@@ -136,6 +135,6 @@ class ButterflyViewModel(private val shoppingCart: ShoppingCart,
     }
 
     fun clearButterfly() {
-        butterFly.value=null
+        butterFly.value = null
     }
 }

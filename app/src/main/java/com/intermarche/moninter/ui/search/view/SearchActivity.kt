@@ -144,7 +144,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
             showLogoutTab()
         }
         butterFlyViewModel = getViewModel {
-            butterflyViewModelFactory.supply(once = false)
+            butterflyViewModelFactory.supply()
         }
         butterFlyViewModel.butterFly.observe(this, Observer<ButterFlyModel?> {
             searchViewManager.productListViewManager.addCriteoButterFly(it)

@@ -12,7 +12,6 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.Toolbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.SHOPPING_LIST
-import com.intermarche.moninter.analytics.toBundle
 import com.intermarche.moninter.databinding.ProductDetailsActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.ProductDetails
@@ -187,7 +186,7 @@ class ProductDetailsActivity : BaseActivity(
     override fun onAddToCart(offerId: String?) {
         addToShoppingCart(product, tagManager = tagManager, action = {
             viewModel.updateItemQuantity(product, it, offerId = offerId)
-        })
+        }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(product)))
     }
 
     override fun onGotoShoppingCart() {

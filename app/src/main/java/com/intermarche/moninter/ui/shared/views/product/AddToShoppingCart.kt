@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.discount
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.views.benefit.toText
+import com.intermarche.moninter.ui.showAddProductLimitationDialog
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.PriceFormatter
 import java.util.Locale
@@ -18,14 +19,19 @@ import java.util.Locale
 
 fun Context.addToShoppingCart(product: Product,
                               action: (Int) -> Unit,
-                              tagManager: TagManager): AlertDialog? {
-    with(product.discount) {
-        return if (this is BundleDiscount) {
-            showBundleDiscountDialog(this, action, tagManager = tagManager, product = product)
-        } else {
-            action(1)
-            tagManager.sendAddToCartECom(product, this@addToShoppingCart, 1, 0)
-            null
+                              tagManager: TagManager,
+                              isLimitationExceeded: Boolean = false): AlertDialog? {
+    return if (isLimitationExceeded) {
+        showAddProductLimitationDialog(this)
+    } else {
+        with(product.discount) {
+            return if (this is BundleDiscount) {
+                showBundleDiscountDialog(this, action, tagManager = tagManager, product = product)
+            } else {
+                action(1)
+                tagManager.sendAddToCartECom(product, this@addToShoppingCart, 1, 0)
+                null
+            }
         }
     }
 }

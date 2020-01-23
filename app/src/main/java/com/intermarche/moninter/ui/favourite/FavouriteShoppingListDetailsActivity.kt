@@ -143,7 +143,7 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
         dialog = showAlertDialog {
             setTitle(R.string.add_all_items_popup_title)
             setMessage(if (availableProducts.isEmpty()) getString(R.string.add_all_items_popup_value_only_unavailable_products)
-                       else getString(R.string.add_all_items_popup_value, PriceFormatter.format(locale = Locale.getDefault(), currency = Currency.getInstance("EUR"), price = totalAmount)))
+                       else getString(if (availableProducts.size == viewModel.allShoppingListProducts.size) R.string.add_all_items_popup_value_only_available_products else R.string.add_all_items_popup_value, PriceFormatter.format(locale = Locale.getDefault(), currency = Currency.getInstance("EUR"), price = totalAmount)))
             setPositiveButton(R.string.add_all_items_popup_button_add) { dialog, _ ->
                 dialog.dismiss()
                 viewModel.allShoppingListProducts.map {

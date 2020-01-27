@@ -1150,6 +1150,7 @@ class TagManager(private val tagLooper: TagLooper,
         const val SCREEN_EVENT_ALREADY_ACTIVATED = "creation_compte_error_already_activated"
         const val SCREEN_EVENT_DRIVE_STEP = "screen_drive_timeslot"
         const val SCREEN_EVENT_LIVRAISON_STEP = "screen_livraison_timeslot"
+        const val SCREEN_EVENT_LIVRAISON_DOMICILE_STEP = "screen_livraison_domicile_timeslot"
         const val SCREEN_EVENT_CHECKOUT_DRIVE_STEP = "screen_payment_drive_timeslot"
         const val SCREEN_EVENT_CHECKOUT_LIVRAISON_STEP = "screen_payment_livraison_timeslot"
         const val SCREEN_EVENT_STEP_ONE = "onboarding_bienvenue"

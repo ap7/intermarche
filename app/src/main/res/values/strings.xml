@@ -296,6 +296,7 @@
     <string name="favourite_shopping_empty_list_details_button_text">Voir les rayons</string>
     <string name="add_all_items_popup_title">Tout ajouter au panier</string>
     <string name="add_all_items_popup_value"> Tous les produits de votre liste vont être ajoutés à votre panier pour un total de %s. Certains de ces produits sont indisponibles mais pas d\'inquiétude, vous pourrez effectuer le remplacement directement dans votre panier.</string>
+    <string name="add_all_items_popup_value_only_available_products"> Tous les produits de votre liste vont être ajoutés à votre panier pour un total de %s.</string>
     <string name="add_all_items_popup_value_only_unavailable_products">Tous les produits de votre liste vont être ajoutés à votre panier. Ces produits sont indisponibles mais pas d\'inquiétude, vous pourrez effectuer le remplacement directement dans votre panier.</string>
     <string name="add_all_items_popup_button_add">Tout ajouter</string>
     <string name="shopping_lists_popup_add_list">Créer une nouvelle liste</string>

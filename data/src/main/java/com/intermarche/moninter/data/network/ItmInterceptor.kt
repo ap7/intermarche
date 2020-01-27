@@ -35,7 +35,7 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
         var firstToken = tokenProvider.getAccessToken()
 
         if (tokenProvider.needRefresh) {
-            firstToken = blockRefresh()
+            firstToken = blockRefresh(false)
         }
 
         val ongoingRequest = addHeaders(baseRequest, firstToken)
@@ -46,15 +46,27 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
             shouldReturnResponse = false
             return firstResponse
         }
-        val newToken = blockRefresh()
-        val newRequest = addHeaders(baseRequest, newToken)
-        return chain.proceed(newRequest)
+        val newToken = blockRefreshAfterUnauthorizedError(firstToken = firstToken)
+        return newToken?.let {
+            val newRequest = addHeaders(baseRequest, newToken)
+            chain.proceed(newRequest)
+        } ?: firstResponse
     }
 
-    private fun blockRefresh(): String? {
+    @Synchronized
+    private fun blockRefreshAfterUnauthorizedError(firstToken: String?): String? {
+        val currentToken = tokenProvider.getAccessToken()
+        return if (currentToken != null && firstToken == currentToken) {
+            //refresh Token
+            blockRefresh(true)
+        } else currentToken
+    }
+
+    @Synchronized
+    private fun blockRefresh(forceRefresh: Boolean): String? {
         if (!isRefreshing) {
-            tokenProvider.refreshToken()
             isRefreshing = true
+            tokenProvider.refreshToken(forceRefresh = forceRefresh)
         }
         val startTime = System.currentTimeMillis()
         var diffTime = System.currentTimeMillis() - startTime
@@ -80,7 +92,7 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
         val numberRetryFail = 3
         var needRefresh: Boolean = false
         var onEndRefresh: (() -> Unit)? = null
-        abstract fun refreshToken()
+        abstract fun refreshToken(forceRefresh: Boolean)
         abstract fun getAccessToken(): String?
     }
 }

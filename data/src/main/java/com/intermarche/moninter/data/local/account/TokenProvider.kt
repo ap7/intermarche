@@ -8,9 +8,10 @@ import timber.log.Timber
 
 
 class ItmConnectTokenProvider(val authStateManager: AuthStateManager, private val authorizationService: AuthorizationService, needReLoggingListener: (() -> Unit)) : TokenProvider(needReLoggingListener) {
-    override fun refreshToken() {
-        needRefresh = false
-        authStateManager.currentState.needsTokenRefresh = true
+    override fun refreshToken(forceRefresh: Boolean) {
+        if (forceRefresh) {
+            authStateManager.currentState.needsTokenRefresh = true
+        }
         refreshTokenIfNeeded()
     }
 
@@ -39,7 +40,9 @@ class ItmConnectTokenProvider(val authStateManager: AuthStateManager, private va
             Timber.d("Need refresh token")
             try {
                 authStateManager.currentState.performActionWithFreshTokens(authorizationService) { accessToken, idToken, authException ->
+                    Timber.e("token test is refreshed $accessToken $authException")
                     Timber.e("refreshTokenIfNeeded Ended")
+                    needRefresh = false
                     onEndRefresh?.invoke()
                     if (authException != null) {
 

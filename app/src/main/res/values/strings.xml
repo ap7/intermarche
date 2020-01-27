@@ -296,6 +296,7 @@
     <string name="favourite_shopping_empty_list_details_button_text">Voir les rayons</string>
     <string name="add_all_items_popup_title">Tout ajouter au panier</string>
     <string name="add_all_items_popup_value"> Tous les produits de votre liste vont être ajoutés à votre panier pour un total de %s. Certains de ces produits sont indisponibles mais pas d\'inquiétude, vous pourrez effectuer le remplacement directement dans votre panier.</string>
+    <string name="add_all_items_popup_value_only_available_products"> Tous les produits de votre liste vont être ajoutés à votre panier pour un total de %s.</string>
     <string name="add_all_items_popup_value_only_unavailable_products">Tous les produits de votre liste vont être ajoutés à votre panier. Ces produits sont indisponibles mais pas d\'inquiétude, vous pourrez effectuer le remplacement directement dans votre panier.</string>
     <string name="add_all_items_popup_button_add">Tout ajouter</string>
     <string name="shopping_lists_popup_add_list">Créer une nouvelle liste</string>
@@ -886,6 +887,10 @@
     <string name="shopping_cart_intermarche_title_view">Panier Intermarché</string>
     <string name="shopping_cart_partenair_title_view">panier Partenaires</string>
     <string name="shopping_cart_partenair_access_mode_label">Mode de courses : \n%s</string>
+
+    <string name="dialog_products_limitation_title">Pas si vite !</string>
+    <string name="dialog_products_limitation_description">En ajoutant cet article, vous dépassez le nombre maximum autorisé de produits (244). Veuillez retirer un article de votre panier pour l\'ajouter.</string>
+    <string name="dialog_products_limitation_description_with_products_to_delete_number">Votre panier dépasse le nombre maximum autorisé de produits (244). Vous devez retirer %d produits de votre panier pour passer commande.</string>
 
     <plurals name="shopping_cart_item_count">
         <item quantity="one">%d produit</item>

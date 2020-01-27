@@ -8,6 +8,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
+import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.system.AndroidResources
@@ -51,6 +52,7 @@ class SubstitutionViewModelTest {
         given(productLocalPreferences.userHasClosedSubstitutionTutorial).willReturn(true)
         given(shoppingCart.observeItems(ITM)).willReturn(Observable.just(emptyList()))
 
+
     }
 
     @Test
@@ -87,7 +89,7 @@ class SubstitutionViewModelTest {
         viewModel.observeShoppingCart()
 
         //then
-        assertThat(viewModel.productsViewModel).hasSize(4)
+        assertThat(viewModel.productsViewModel).hasSize(5)
         assertThat(viewModel.productsViewModel[2]).isInstanceOf(SubstitutableProductViewModel::class.java)
         assertThat((viewModel.productsViewModel[2] as SubstitutableProductViewModel).isSubstitutable).isTrue()
         assertThat((viewModel.productsViewModel[2] as SubstitutableProductViewModel).description.toString()).isEqualTo("labeyrie - Saumon fumé BIO")
@@ -311,7 +313,7 @@ class SubstitutionViewModelTest {
         viewModel.observeShoppingCart()
 
         //then
-        assertThat((viewModel.productsViewModel[0] as SubstitutionHeaderViewModel).title).isEqualTo("Produits remplaçables (1)")
+        assertThat((viewModel.productsViewModel[0] as SubstitutionHeaderViewModel).title.get()).isEqualTo("Produits remplaçables (1)")
     }
 
     @Test
@@ -603,6 +605,6 @@ class SubstitutionViewModelTest {
     private fun givenCart(items: List<Item>) {
         given(shoppingCart.getItems()).willReturn(items)
         given(shoppingCart.observeItems(ITM)).willReturn(Observable.just(items))
-    }
+     }
 
 }

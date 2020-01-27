@@ -92,7 +92,7 @@ class SubstitutionViewModel(
         substitutableItems = pair.first.substitutables
         substitutableItems.substitutables.forEach { updatedSubstitutions[it.product.idProduit] = it.acceptsSubstitution }
 
-        productsViewModel.addAll(computeItemList(shoppingCart.filter { it.product.isAvailable }, pair.second))
+        productsViewModel.addAll(computeItemList(shoppingCart.getItems().filter { it.product.isAvailable }, pair.second))
     }
 
     private fun computeItemList(shoppingCart: Collection<Item>,

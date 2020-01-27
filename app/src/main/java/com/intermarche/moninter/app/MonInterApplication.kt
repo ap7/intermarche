@@ -41,7 +41,6 @@ import com.intermarche.moninter.tools.analytics.TagTasks
 import com.intermarche.moninter.tools.environmentswitch.DynatraceEnvConfig
 import com.intermarche.moninter.tools.featureflipping.FeatureFlipping
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
-import com.intermarche.moninter.tools.userfeedback.ApptentiveService
 import com.intermarche.moninter.utils.unsafeLazy
 import com.jakewharton.threetenabp.AndroidThreeTen
 import io.didomi.sdk.Didomi
@@ -231,8 +230,6 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
         @Inject
         @JvmField
         var dynatraceEnvConfig: DynatraceEnvConfig? = null
-        @Inject
-        lateinit var apptentiveService: ApptentiveService
         @Inject lateinit var refreshTokenService: RefreshTokenService
         @Inject lateinit var adsFactory: AdsFactory
         var isInitialized = false
@@ -246,17 +243,11 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
                 productCategoryRefreshStrategy.refreshProductCategories()
                 registerActivityLifecycleCallbacks(AppLifecycleTracker(tagManager))
                 initDynatrace()
-                initApptentive()
                 tagTasks.init()
                 cartSyncer.initialize()
                 refreshTokenService.refreshToken()
                 isInitialized = true
             }
-        }
-
-        @Suppress("ConstantConditionIf")
-        private fun initApptentive() {
-            apptentiveService.start(this@MonInterApplication)
         }
 
         @Suppress("ConstantConditionIf")

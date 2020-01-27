@@ -34,7 +34,6 @@ class SubstitutionActivity : BaseActivity(R.layout.substitution_activity) {
         bindings.model = viewModel
 
         showTitle(false)
-        tagManager.sendSubstitutionScreen()
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {

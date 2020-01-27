@@ -45,7 +45,6 @@ class ProspectusViewModel(val title: String,
             if (firstPageShown == value && lastPageShown == value) return
             lastPageShown = value
             firstPageShown = value
-            listener?.onSinglePageChanged()
         }
         get() = firstPageShown
 
@@ -77,7 +76,6 @@ class ProspectusViewModel(val title: String,
     interface Listener {
         fun onSinglePageChosen()
         fun onGridPageChosen()
-        fun onSinglePageChanged()
         fun onSortedListChosen()
         fun onShowBrandFilters()
         fun onShowUniverseFilters()

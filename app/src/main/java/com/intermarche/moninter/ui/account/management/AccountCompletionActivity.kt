@@ -45,12 +45,10 @@ class AccountCompletionActivity : BaseActivity(R.layout.full_form_activity) {
     }
 
     override fun onBackPressed() {
-        tagManager.sendAccountCompletionAborted()
         showAccountCompletionDialog()
     }
 
     override fun onSupportNavigateUp(): Boolean {
-        tagManager.sendAccountCompletionAborted()
         finish()
         return true
     }

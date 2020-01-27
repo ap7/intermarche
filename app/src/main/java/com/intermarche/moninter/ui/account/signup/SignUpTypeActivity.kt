@@ -45,13 +45,7 @@ class SignUpTypeActivity : SignUpFlowActivity(R.layout.signup_type_activity), On
         tabLayout.removeOnTabSelectedListener(this)
     }
 
-    override fun onBackPressed() {
-        tagManager.sendAccountCreationAborted()
-        super.onBackPressed()
-    }
-
     override fun onSupportNavigateUp(): Boolean {
-        tagManager.sendAccountCreationAborted()
         finish()
         return true
     }

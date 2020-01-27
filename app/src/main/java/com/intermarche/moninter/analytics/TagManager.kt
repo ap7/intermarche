@@ -12,7 +12,6 @@ import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.POP_DISCOU
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.SHOPPING_LIST
 import com.intermarche.moninter.analytics.data.favourites.UsualProductsStats
 import com.intermarche.moninter.analytics.trackers.adjust.AdjustTagManager
-import com.intermarche.moninter.analytics.trackers.apptentive.ApptentiveTagManager
 import com.intermarche.moninter.analytics.trackers.batch.BatchTagManager
 import com.intermarche.moninter.analytics.trackers.contentsquare.ContentSquareTagManager
 import com.intermarche.moninter.analytics.trackers.dynatrace.DynatraceErrorName
@@ -57,11 +56,9 @@ import java.util.Locale
 class TagManager(private val tagLooper: TagLooper,
                  private val batchTagManager: BatchTagManager,
                  private val dynatraceTagManager: DynatraceTagManager,
-                 private val apptentiveTagManager: ApptentiveTagManager,
                  private val adjustTagManager: AdjustTagManager,
                  private val contentSquareTagManager: ContentSquareTagManager,
                  private val isDynatraceEnabled: Boolean,
-                 private val isApptentiveEnabled: Boolean,
                  private val fireBaseTagManager: FireBaseTagManager,
                  private val tagContext: TagContext) : UpdateUserPropertiesListener {
 
@@ -78,11 +75,6 @@ class TagManager(private val tagLooper: TagLooper,
     private fun withDynatrace(closure: DynatraceTagManager.() -> Unit) {
         if (!isDynatraceEnabled) return
         tagLooper.sendTag { dynatraceTagManager.closure() }
-    }
-
-    private fun withApptentive(closure: ApptentiveTagManager.() -> Unit) {
-        if (!isApptentiveEnabled) return
-        tagLooper.sendTag { apptentiveTagManager.closure() }
     }
 
     private fun withAdjust(closure: AdjustTagManager.() -> Unit) {
@@ -108,12 +100,6 @@ class TagManager(private val tagLooper: TagLooper,
         }
     }
 
-    fun sendShowHome() {
-        withApptentive {
-            homeShown()
-        }
-    }
-
     fun sendAppGoesBackgroundTag() = {}
 
     fun sendAppGoesForegroundTag() = {}
@@ -121,10 +107,6 @@ class TagManager(private val tagLooper: TagLooper,
     fun sendAccountAuthenticationViewTag() = {}
 
     fun sendAuthenticationViewTag() = {}
-
-    fun sendAccountHomeViewTag() {
-        withApptentive { accountHomeShown() }
-    }
 
     fun sendAccountAuthenticationTouchTag() = {}
     fun sendAccountLogOutTouchTag() = {}
@@ -148,10 +130,6 @@ class TagManager(private val tagLooper: TagLooper,
     fun sendStep1ProAccountCreationViewTag() = {}
 
     fun sendStep2ProAccountCreationViewTag() = {}
-
-    fun sendAccountCreationAborted() = withApptentive { accountCreationAborted() }
-
-    fun sendAccountCompletionAborted() = withApptentive { accountCompletionAborted() }
 
     fun sendCartViewTag() = {}
 
@@ -225,10 +203,6 @@ class TagManager(private val tagLooper: TagLooper,
                        timeSlot.start.toLocalTime())
         }
 
-        withApptentive {
-            orderRecap(cashbackWasUsed, benefitCodeWasUsed, couponWasUsed, paymentMethod)
-        }
-
         withAdjust {
             orderRecap(totalPrice, orderId)
         }
@@ -248,7 +222,6 @@ class TagManager(private val tagLooper: TagLooper,
 
     fun sendShelfVisited(shelfName: String) {
         withBatch { shelfVisited(shelfName) }
-        withApptentive { shelfVisited() }
     }
 
     fun sendFamilyVisited(familyName: String) = withBatch { familyVisited(familyName) }
@@ -261,10 +234,6 @@ class TagManager(private val tagLooper: TagLooper,
     }
 
     fun sendQuickViewOpenedFromFavourites(product: Product) = withBatch { favouriteQuickViewVisited(product.label) }
-
-    fun sendFavouritesLeft(stats: UsualProductsStats) {
-        withApptentive { favouritesLeft(stats) }
-    }
 
     fun sendQuickViewOpenedFromFamily(product: Product, universe: String, shelf: String, family: String) {
         withBatch { quickViewVisited(product.label, product.brand) }
@@ -288,17 +257,11 @@ class TagManager(private val tagLooper: TagLooper,
         withBatch {
             addToCartFromUniverse(universeName, shelfName, familyName, product.label, product.brand)
         }
-        withApptentive {
-            productAddedToCart(product)
-        }
     }
 
     fun sendAddToCartFromSearch(product: Product) {
         withBatch {
             addToCartFromSearch(product.label, product.brand)
-        }
-        withApptentive {
-            productAddedToCart(product)
         }
     }
 
@@ -306,16 +269,10 @@ class TagManager(private val tagLooper: TagLooper,
         withBatch {
             addToCartFromShop(product.label, product.brand)
         }
-        withApptentive {
-            productAddedToCart(product)
-        }
     }
 
     fun sendUsedQuantityPicker() {
         withBatch {
-            usedQuantityPicker()
-        }
-        withApptentive {
             usedQuantityPicker()
         }
     }
@@ -374,31 +331,10 @@ class TagManager(private val tagLooper: TagLooper,
 
     fun sendShowProspectus(homeProspectus: HomeProspectus, position: Int) {
         withBatch { showProspectus(homeProspectus.name) }
-        withApptentive {
-            this.prospectusShown()
-        }
-    }
-
-    fun sendProspectusLeft() {
-        withApptentive {
-            prospectusWasLeft()
-        }
-    }
-
-    fun sendProspectusPageSwiped() {
-        withApptentive {
-            prospectusPageSwiped()
-        }
-    }
-
-
-    fun chooseProspectusDisplayType(homeProspectus: HomeProspectus, mode: String) {
-        withApptentive { prospectusModeChanged() }
     }
 
     fun sendSignupSuccessFromAccountCompletion() {
         withBatch { signupSuccessFromAccountCompletion() }
-        withApptentive { signupSuccess() }
         withAdjust { signUpSuccess() }
     }
 
@@ -406,7 +342,6 @@ class TagManager(private val tagLooper: TagLooper,
 
     fun sendAddToCartFromFavourites(product: Product) {
         withBatch { addToCartFromFavourites(product.label) }
-        withApptentive { productAddedToCart(product) }
     }
 
     fun sendFilterTypesUsage(usedTypes: Set<Filter>) {
@@ -420,14 +355,10 @@ class TagManager(private val tagLooper: TagLooper,
                 }
             }
         }
-        withApptentive {
-            filtersUsed(usedTypes)
-        }
     }
 
     fun sendFilterButtonPressed() {
         withBatch { filterProducts() }
-        withApptentive { filtersClosed() }
     }
 
     fun sendProductSearch() = withBatch { searchProduct() }
@@ -450,10 +381,7 @@ class TagManager(private val tagLooper: TagLooper,
 
     fun sendLoyaltyTermsConfirmed(isCreation: Boolean) {
         withBatch { loyaltyTermsConfirmed() }
-        withApptentive { loyaltyTermsConfirmed(isCreation) }
     }
-
-    fun sendLeaveLoyalty() = withApptentive { loyaltyVisited() }
 
     fun sendLoyaltyVouchersZonePressed() {
     }
@@ -527,9 +455,6 @@ class TagManager(private val tagLooper: TagLooper,
             cancelCheckoutPayment()
             abortCheckout()
         }
-        withApptentive {
-            checkoutAborted()
-        }
     }
 
     fun sendGoToPayment() {
@@ -576,9 +501,6 @@ class TagManager(private val tagLooper: TagLooper,
         withDynatrace {
             finishDisplayProductsBySearch()
         }
-        withApptentive {
-            searchResultShown()
-        }
     }
 
     fun sendErrorDisplayProductsBySearch(tagError: TagError) {
@@ -611,52 +533,6 @@ class TagManager(private val tagLooper: TagLooper,
         }
     }
 
-    fun sendStoreSelectorQuit() {
-        withApptentive {
-            storeSelectorWasLeft()
-        }
-    }
-
-    fun sendStoreChosenFromLocator() {
-        withApptentive {
-            storeWasChosenOnLocator()
-        }
-    }
-
-    fun sendSubstitutionScreen() {
-        withApptentive {
-            substitutionShown()
-        }
-    }
-
-    fun sendProductReplaced() {
-        withApptentive {
-            productReplaced()
-        }
-    }
-
-    fun sendClickOnCTAClearCart() {
-        withApptentive {
-            ctaClearCartClicked()
-        }
-    }
-
-    fun sendUsedQuantityPickerOnShoppingCart() {
-        withApptentive {
-            usedQuantityPickerOnShoppingCart()
-        }
-    }
-
-    fun sendSwipeDeleteProductOnShoppingCart() {
-        withApptentive {
-            this.swipedProductOnShoppingCart()
-        }
-    }
-
-    fun sendVouchersShown() {
-        withApptentive { vouchersVisited() }
-    }
-
     fun sendLoadedVouchersShown(hasLoadedVouchers: Boolean) {
     }
 
@@ -666,15 +542,7 @@ class TagManager(private val tagLooper: TagLooper,
     fun sendVoucherDetailsShown() {
     }
 
-    fun sendVouchersLeft() {
-        withApptentive { vouchersLeft() }
-    }
-
     fun sendAddOneVoucher() {
-    }
-
-    fun sendVouchersLoaded() {
-        withApptentive { vouchersLoaded() }
     }
 
     fun sendTooManyVouchersAdded() {
@@ -687,12 +555,6 @@ class TagManager(private val tagLooper: TagLooper,
 
     fun sendHasNotConfirmedPreloadedVouchersAndQuit() {
 
-    }
-
-    fun sendFeedbackVisited() {
-        withApptentive {
-            feedbackClicked()
-        }
     }
 
     fun sendDownloadInfo(adjustData: JSONObject) {

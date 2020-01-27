@@ -42,20 +42,6 @@ android {
         }
     }
 
-    flavorDimensions "features", "target"
-    productFlavors {
-        prod {
-            dimension "features"
-
-        }
-        storeV1 {
-            dimension "target"
-        }
-        storeV2 {
-            dimension "target"
-        }
-    }
-
     testOptions {
         unitTests {
             includeAndroidResources = true
@@ -125,10 +111,7 @@ dependencies {
      */
     testImplementation "org.threeten:threetenbp:$threetenbp_version"
 
-
-    storeV1Implementation(name: 'comintermarchemoninter-adjust-android-signaturev2-v0.3.13-s4', ext: 'aar')
-    storeV2Implementation(name: 'frstimemcommerce-adjust-android-signaturev2-v0.3.13-s3', ext: 'aar')
-
+    implementation(name: 'frstimemcommerce-adjust-android-signaturev2-v0.3.13-s3', ext: 'aar')
 
     implementation "com.github.bumptech.glide:glide:$glide_version"
 }

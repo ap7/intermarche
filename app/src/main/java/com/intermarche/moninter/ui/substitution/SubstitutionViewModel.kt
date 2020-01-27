@@ -27,6 +27,7 @@ import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.hasUnitDiscount
+import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
@@ -91,13 +92,13 @@ class SubstitutionViewModel(
         substitutableItems = pair.first.substitutables
         substitutableItems.substitutables.forEach { updatedSubstitutions[it.product.idProduit] = it.acceptsSubstitution }
 
-        productsViewModel.addAll(computeItemList(pair.first.substitutables, pair.second))
+        productsViewModel.addAll(computeItemList(shoppingCart.filter { it.product.isAvailable }, pair.second))
     }
 
     private fun computeItemList(shoppingCart: Collection<Item>,
                                 universes: List<ProductCategory>): MutableList<AutobindedViewModel> {
         val resultList = mutableListOf<AutobindedViewModel>()
-        val cartItems = shoppingCart
+        val cartItems = shoppingCart.filter { it.product.isAvailable }
         cartItems.partition { item -> universes.any { it.id == item.product.universeId } }.run {
             val productsGrouped = first.groupBy { it.product.universeId }
             val productsWithoutUniverses = second
@@ -153,16 +154,17 @@ class SubstitutionViewModel(
     private fun onCartItemClick(item: Item, acceptsSubstitution: Boolean) {
         updatedSubstitutions[item.product.idProduit] = acceptsSubstitution
         isSubstituteAll.set(updatedSubstitutions.all { it.value })
+        productsViewModel.filterIsInstance<SubstitutionHeaderViewModel>().firstOrNull()?.updateTitle(updatedSubstitutions.values.count { it })
     }
 
-    private fun List<Item>.toProductViewModel(): List<SubstituableProductViewModel> {
+    private fun List<Item>.toProductViewModel(): List<SubstitutableProductViewModel> {
         return this.map {
-            SubstituableProductViewModel(cartItem = it,
-                                         substituteAllFeed = isSubstituteAllLiveSubject,
-                                         locale = locale,
-                                         currency = currency,
-                                         resources = resources,
-                                         onCartItemClick = ::onCartItemClick)
+            SubstitutableProductViewModel(cartItem = it,
+                                          substituteAllFeed = isSubstituteAllLiveSubject,
+                                          locale = locale,
+                                          currency = currency,
+                                          resources = resources,
+                                          onCartItemClick = ::onCartItemClick)
         }
     }
 
@@ -202,30 +204,37 @@ class SubstitutionViewModel(
 }
 
 class SubstitutionHeaderViewModel(val isSubstituteAll: ObservableBoolean,
-                                  substitutableCount: Int,
-                                  resources: AndroidResources,
+                                  private val substitutableCount: Int,
+                                  private val resources: AndroidResources,
                                   private val onSubstituteAllClicked: (Boolean) -> Unit,
                                   override val layout: Int = R.layout.substitution_header_item,
                                   override val variable: Int = BR.model) : AutobindedViewModel {
-    val title: String = resources.getString(R.string.substitution_all_title, substitutableCount)
+
+    val title: ObservableField<String> = ObservableField()
+
+    init {
+        updateTitle(substitutableCount)
+    }
+
+    fun updateTitle(count: Int) = title.set(resources.getString(R.string.substitution_all_title, count))
+
 
     fun onSubstitutionClick(checkBox: View) = onSubstituteAllClicked((checkBox as AppCompatCheckBox).isChecked)
 }
 
-class SubstituableProductViewModel(private val cartItem: Item,
-                                   val onCartItemClick: (Item, Boolean) -> Unit,
-                                   val substituteAllFeed: PublishSubject<Boolean>,
-                                   locale: Locale,
-                                   currency: Currency,
-                                   resources: AndroidResources,
-                                   override val layout: Int = R.layout.substitution_list_item,
-                                   override val variable: Int = BR.model) : AutobindedViewModel {
+class SubstitutableProductViewModel(private val cartItem: Item,
+                                    val onCartItemClick: (Item, Boolean) -> Unit,
+                                    val substituteAllFeed: PublishSubject<Boolean>,
+                                    locale: Locale,
+                                    currency: Currency,
+                                    resources: AndroidResources,
+                                    override val layout: Int = R.layout.substitution_list_item,
+                                    override val variable: Int = BR.model) : AutobindedViewModel {
 
     init {
         substituteAllFeed.subscribe(
                 {
                     isChecked.set(it)
-
                 },
                 {
                     Timber.e(it)
@@ -240,7 +249,7 @@ class SubstituableProductViewModel(private val cartItem: Item,
     // Exposed data
     //================================================
 
-    val isSubstitutable = product.isSubstitutable
+    val isSubstitutable = if (product.benefits.isEmpty()) product.isSubstitutable else false
     val description: CharSequence = product.decorateLabel
     val price: CharSequence = product.decoratePrice(resources, locale)
     val priceOrigin: CharSequence? = if (product.hasUnitDiscount) product.decoratePriceBeforeDiscount(locale,

@@ -13,7 +13,7 @@ import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.show
 
-class ReadOnlyProductView(override val view: View) : ViewHolderDelegate<UiReadOnlyProduct> {
+class ReadOnlyProductView(override val view: View, val hideBenefit: Boolean = false) : ViewHolderDelegate<UiReadOnlyProduct> {
     private val descriptionView = view.findViewById<TextView>(R.id.order_product_description)
     private val conditioningView = view.findViewById<TextView>(R.id.order_product_conditioning)
     private val benefitView = view.findViewById<BenefitView>(R.id.order_product_benefit)
@@ -42,7 +42,7 @@ class ReadOnlyProductView(override val view: View) : ViewHolderDelegate<UiReadOn
             }
 
             benefitView.apply {
-                if (benefit == null) {
+                if (hideBenefit || benefit == null) {
                     hide()
                 } else {
                     bindBenefit(benefit)

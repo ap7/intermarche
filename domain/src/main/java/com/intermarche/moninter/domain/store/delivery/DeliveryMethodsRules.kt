@@ -17,6 +17,7 @@ import org.threeten.bp.format.DateTimeFormatter
 import java.util.Locale
 
 private var fullDateFormatter = DateTimeFormatter.ofPattern("EEEE dd MMMM yyyy")
+private var simpleDateFormatter = DateTimeFormatter.ofPattern("dd MMMM yyyy")
 private var timeFormatter = DateTimeFormatter.ofPattern("HH:mm")
 
 val DeliveryMethod.firstAvailableSlot: TimeSlot?
@@ -27,7 +28,7 @@ val DeliveryMethod.dayWithAvailableSlotsList
     get() = daysList.filter { it.timeSlots.any { it.status == AVAILABLE } }
 
 val DeliveryMethods.isSingleMode: Boolean
-    get () = deliveryMethods.size == 1
+    get() = deliveryMethods.size == 1
 
 fun DeliveryMethods.toSortedList() = mutableListOf<DeliveryMethod>().apply {
     deliveryMethods.apply {
@@ -66,6 +67,7 @@ fun Day.format(locale: Locale = Locale.getDefault()): String {
 fun ZonedDateTime.formatDay(locale: Locale = Locale.getDefault()): String = toLocalDate().formatDay(locale)
 
 fun LocalDate.formatDay(locale: Locale = Locale.getDefault()): String = format(fullDateFormatter.withLocale(locale))
+fun LocalDate.formatToSimpleDate(locale: Locale = Locale.getDefault()): String = format(simpleDateFormatter.withLocale(locale))
 
 fun DeliveryMethod.getFees(timeSlot: TimeSlot): List<Fee> = mutableListOf<Fee>().apply {
     if (timeSlot.fees > 0.0 || timeSlot.freeShipping) this += Fee(accessMode.toFeeType(), Amount(timeSlot.fees, timeSlot.freeShipping))

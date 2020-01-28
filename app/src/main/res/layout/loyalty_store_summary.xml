@@ -1,71 +1,62 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:tools="http://schemas.android.com/tools"
-        xmlns:app="http://schemas.android.com/apk/res-auto">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <data>
 
-        <variable
-            name="model"
-            type="com.intermarche.moninter.ui.account.loyalty.LoyaltyStoreSummaryViewModel"/>
+        <variable name="model"
+            type="com.intermarche.moninter.ui.account.loyalty.LoyaltyStoreSummaryViewModel" />
     </data>
 
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:background="@color/white"
+    <androidx.constraintlayout.widget.ConstraintLayout visible="@{model != null}"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="@color/white"
         android:padding="@dimen/value_16dp">
 
-        <ImageView
-            android:id="@+id/loyalty_store_img"
+        <ImageView android:id="@+id/loyalty_store_img"
             android:layout_width="0dp"
             android:layout_height="0dp"
-            app:layout_constraintDimensionRatio="1"
-            android:src="@drawable/img_select_shop"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
             android:importantForAccessibility="no"
-            />
+            android:src="@drawable/img_select_shop"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintDimensionRatio="1"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
-        <TextView
-            android:id="@+id/loyalty_store_title"
+        <TextView android:id="@+id/loyalty_store_title"
             style="@style/AppTheme.TextAppearance.Title.H4"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/value_8dp"
             android:gravity="start"
             android:text="@{model.name}"
-            tools:text="Express Intermarché Ennezat"
+            app:layout_constraintBottom_toTopOf="@+id/loyalty_store_address"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/loyalty_store_img"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintBottom_toTopOf="@+id/loyalty_store_address"
-            android:layout_marginStart="@dimen/value_8dp"
-            />
+            tools:text="Express Intermarché Ennezat" />
 
-        <TextView
-            android:id="@+id/loyalty_store_address"
+        <TextView android:id="@+id/loyalty_store_address"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="@{model.address}"
             android:layout_marginTop="@dimen/value_4dp"
-            tools:text="36 rue du chemin vert\n75009 Paris"
-            app:layout_constraintTop_toBottomOf="@+id/loyalty_store_title"
-            app:layout_constraintStart_toStartOf="@+id/loyalty_store_title"
+            android:text="@{model.address}"
             app:layout_constraintBottom_toTopOf="@+id/loyalty_store_cta"
             app:layout_constraintEnd_toEndOf="parent"
-            />
+            app:layout_constraintStart_toStartOf="@+id/loyalty_store_title"
+            app:layout_constraintTop_toBottomOf="@+id/loyalty_store_title"
+            tools:text="36 rue du chemin vert\n75009 Paris" />
 
-        <Button
-            android:id="@+id/loyalty_store_cta"
+        <Button android:id="@+id/loyalty_store_cta"
             style="@style/AppTheme.Button.Borderless.NoPadding"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:onClick="@{() -> model.onShowMoreDetails()}"
             android:text="@string/loyalty_store_show_details"
-            app:layout_constraintTop_toBottomOf="@+id/loyalty_store_address"
             app:layout_constraintStart_toStartOf="@+id/loyalty_store_title"
-            />
+            app:layout_constraintTop_toBottomOf="@+id/loyalty_store_address" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </layout>

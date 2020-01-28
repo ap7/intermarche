@@ -777,6 +777,8 @@
     <string name="store_locator_access_mode">MODE(S) D\'ACCÈS</string>
     <string name="store_locator_cell_choose_label">Choisir</string>
     <string name="store_locator_cell_chosen_label">Mon magasin</string>
+    <string name="store_locator_cell_closed_will_open_msg">Fermé, ouvre à %s</string>
+    <string name="store_locator_cell_closed_will_open_msg_with_font"><![CDATA[<font color="#EF1033"><b>Fermé</b></font>, ouvre à %s]]></string>
     <string name="store_locator_cell_closed_msg">Fermé</string>
     <string name="store_locator_cell_closed_msg_with_font"><![CDATA[<font color="#EF1033"><b>Fermé</b></font>]]></string>
     <string name="store_locator_cell_detail">%1$s • %2$s</string>

@@ -52,6 +52,7 @@ internal fun ProductJson.toProduct(): Product {
                    type = productType,
                    priceUnitLabel = unitSalesPriceType?.value,
                    imageUrl = imageUrls?.firstOrNull(),
+                   imageUrls = imageUrls,
                    benefits = benefits,
                    productOrigin = productOrigin,
                    privateData = privateData,

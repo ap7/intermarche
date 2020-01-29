@@ -43,6 +43,7 @@ private fun ProductEntity.asDomain() = Product(
         familyId = familyId,
         firstQuantityIncrement = firstQuantityIncrement,
         imageUrl = imageUrl,
+        imageUrls = emptyList(),
         initialPrice = initialPrice,
         isAvailableInStore = isAvailableInStore,
         isCumbersome = isCumbersome,

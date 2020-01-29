@@ -139,6 +139,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
      * ****************************************/
 
     val imageUrl = product.imageUrl
+    val imageUrls = product.imageUrls
     val brand = product.brand
     val description = product.label
     val conditioning = product.conditioning

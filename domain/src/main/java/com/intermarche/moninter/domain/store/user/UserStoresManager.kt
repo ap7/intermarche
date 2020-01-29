@@ -105,8 +105,7 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
                                {
                                    Timber.e(it.toString())
                                })
-            LoyaltyException(type = CANCELED, cardNumber = account.loyaltyCard?.cardNumber
-                    ?: "")
+            LoyaltyException(type = CANCELED)
         } else null
     }
 

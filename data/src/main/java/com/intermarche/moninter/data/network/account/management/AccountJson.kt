@@ -28,8 +28,8 @@ class AccountJson(@SerializedName("email") val email: String?,
                   @SerializedName("statutAdrOrda") private val addressValidationStatus: Int?,
                   @SerializedName("dateAdrOrda") private val addressValidationDate: String?,
                   @SerializedName("dateEmailOrda") private val emailValidationDate: String?,
-                  @SerializedName("fidOK") val fidOK: String?,
-                  @SerializedName("pdvFidOK") val pdvFidOK: String?) {
+                  @SerializedName("fidOK") val fidOK: String?=null,
+                  @SerializedName("pdvFidOK") val pdvFidOK: String?=null) {
 
 
     class OptinJson(@SerializedName("nom") val name: String,

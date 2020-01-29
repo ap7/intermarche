@@ -46,7 +46,7 @@ class UserStoresManagerTest {
     fun setUp() {
         ItmSchedulers.initForTests()
 
-        userStoreManager = UserStoresManager(userLocalStoreRepository, storeRepository, onlinePreferences, accountService)
+        userStoreManager = UserStoresManager(userLocalStoreRepository, storeRepository, onlinePreferences, mock(), accountService )
     }
 
 

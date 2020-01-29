@@ -19,8 +19,8 @@ data class Account(val isPro: Boolean,
                    val storeId: String?,
                    val isLoyaltyPending: Boolean,
                    val loyaltyCard: LoyaltyCard?,
-                   val loyaltyStatus: Boolean?,
-                   val storeLoyaltyStatus: Boolean?) {
+                   val loyaltyStatus: Boolean?=null,
+                   val storeLoyaltyStatus: Boolean?=null) {
 
     data class Optins(val email: Boolean?,
                       val sms: Boolean?,

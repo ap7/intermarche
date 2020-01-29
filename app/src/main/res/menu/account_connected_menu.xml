@@ -6,9 +6,4 @@
           android:orderInCategory="80"
           app:showAsAction="never"/>
 
-    <item android:id="@+id/account_menu_signout"
-          android:title="@string/account_menu_signout"
-          android:orderInCategory="90"
-          app:showAsAction="never"/>
-
 </menu>

@@ -55,7 +55,7 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
                     when {
                         response.isSuccessful -> response.body()!!.toLoyaltyState()
                         response.code() == HTTP_UNAVAILABLE -> throw ServiceUnavailableException()
-                        else -> throw response.parseError(gson).toException()
+                        else -> throw response.parseError(gson).toException(loyaltyNumber)
                     }
                 }.onErrorResumeNext {
                     cache.get(cacheKey)?.let {

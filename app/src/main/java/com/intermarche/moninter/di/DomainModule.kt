@@ -205,8 +205,8 @@ class DomainModule {
 
     @Provides
     @Singleton
-    fun provideStoresManager(userLocalStoreRepository: UserLocalStoreRepository, storeRepository: StoreRepository, onlinePreferences: OnlinePreferences, accountService: AccountService): UserStoresManager {
-        return UserStoresManager(userLocalStoreRepository, storeRepository, onlinePreferences, accountService)
+    fun provideStoresManager(userLocalStoreRepository: UserLocalStoreRepository, storeRepository: StoreRepository, onlinePreferences: OnlinePreferences, accountService: AccountService, loyaltyRepository: LoyaltyRepository): UserStoresManager {
+        return UserStoresManager(userLocalStoreRepository, storeRepository, onlinePreferences, loyaltyRepository, accountService)
     }
 
     @Provides

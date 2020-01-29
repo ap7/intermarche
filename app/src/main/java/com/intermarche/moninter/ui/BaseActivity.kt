@@ -36,6 +36,7 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
     @Inject lateinit var tagManager: TagManager
     @Inject lateinit var tagContext: TagContext
     var screenName: String = javaClass.simpleName
+    var dialogLoyaltyCanceled: AlertDialog? = null
 
     companion object {
         private const val SPLASH_DELAY: Long = 3

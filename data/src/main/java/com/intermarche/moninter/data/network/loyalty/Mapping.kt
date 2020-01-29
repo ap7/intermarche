@@ -51,10 +51,10 @@ internal fun LoyaltyResponseJson.getBalanceReset(): LoyaltyState.BalanceReset? {
     }
 }
 
-internal fun LoyaltyResponseJson.ErrorJson.toException() = when (code) {
-    1, 5, 9 -> LoyaltyException(LoyaltyException.Type.UNKNOWN_CARD)
-    3 -> LoyaltyException(LoyaltyException.Type.CANCELED)
-    4 -> LoyaltyException(LoyaltyException.Type.BAD_MATCHING)
+internal fun LoyaltyResponseJson.ErrorJson.toException(cardNumber: String) = when (code) {
+    1, 5, 9 -> LoyaltyException(LoyaltyException.Type.UNKNOWN_CARD,cardNumber)
+    3 -> LoyaltyException(LoyaltyException.Type.CANCELED,cardNumber)
+    4 -> LoyaltyException(LoyaltyException.Type.BAD_MATCHING,cardNumber)
     else -> Exception()
 }
 

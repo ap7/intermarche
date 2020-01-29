@@ -15,11 +15,10 @@ data class CheckoutRequestJson(@SerializedName("panier") val shoppingCart: Shopp
         fun buildShoppingCartJson(shoppingCart: ShoppingCartSynchronizeResponseJson.ShoppingCartJson): ShoppingCartJson {
             val events = emptyList<EventJson>()
             val products = ArrayList<ItemJson>()
-            shoppingCart.products.filter { it.product.catalog!=MKP}.forEach {
+            shoppingCart.products.filter { it.product.catalog != MKP }.forEach {
                 products.add(ItemJson(acceptsSubstitution = it.acceptsSubstitution, product = ProductJson(it.product.productId
                                                                                                                   ?: "", emptyList(), it.product.privateData), comment = it.comment
                         ?: "", quantity = it.quantity))
-
             }
             val cartSnapshot = LastSynchronizedShoppingCartJson(lastSynchronizedDate = shoppingCart.lastSynchronizedDate, products = products)
             return ShoppingCartJson(cartSnapshot, events)

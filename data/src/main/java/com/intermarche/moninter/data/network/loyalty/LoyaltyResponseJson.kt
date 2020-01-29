@@ -26,7 +26,7 @@ data class LoyaltyResponseJson(@SerializedName("num") val loyaltyNumber: String,
                                /**
                                 * Sentence that announces what's up with the current bonus
                                 */
-                                @SerializedName("wordingAvtSocle") val bonusSentence: String?
+                               @SerializedName("wordingAvtSocle") val bonusSentence: String?
 ) {
     data class ErrorJson(@SerializedName("code") val code: Int,
                          @SerializedName("msg") val message: String)

@@ -90,6 +90,9 @@ class LoyaltyDeleteViewModel @Inject constructor(private val loyaltyRepository: 
                 .andThen(Observable.fromCallable { LoyaltyDeleteState(false, true, false) })
                 .onErrorReturn { LoyaltyDeleteState(false, false, true) }
                 .startWith(LoyaltyDeleteState(true, false, false))
+                .doOnNext{
+
+                }
     }
 
     data class LoyaltyDeleteState(val loading: Boolean, val success: Boolean, val error: Boolean)

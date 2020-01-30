@@ -1,5 +1,7 @@
 package com.intermarche.moninter.ui.store
 
+import android.content.DialogInterface
+import android.content.DialogInterface.OnDismissListener
 import androidx.fragment.app.FragmentManager
 import androidx.appcompat.app.AppCompatActivity
 import android.view.View
@@ -15,6 +17,7 @@ import com.intermarche.moninter.domain.store.user.UserShouldChoose
 import com.intermarche.moninter.domain.store.user.UserShouldChooseBetween
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
+import com.intermarche.moninter.ui.createAlertDialog
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.status.ChooseBetweenStoresDialogFragment
 import com.intermarche.moninter.ui.store.status.GotoStoreLocatorDialogFragment
@@ -37,25 +40,7 @@ fun BaseActivity.handleStoreStatus(storeStatus: StoreStatus, snackbarLocation: V
     }
 }
 
-fun BaseActivity.showLoyaltyCardCanceled() {
-    if (!(dialogLoyaltyCanceled != null && dialogLoyaltyCanceled?.isShowing == true)) {
-        tagManager.sendAlertTag(TagManager.ALERT_CARD_CANCELED)
-        if (!isFinishing) {
-            this.showAlertDialog {
-                setTitle(getString(R.string.card_loyalty_canceled_title_dialog))
-                setMessage(getString(R.string.card_loyalty_canceled_message_dialog))
-                setPositiveButton(getString(R.string.card_loyalty_canceled_button_positive_dialog)) { _, _ ->
-                    startActivity(LoyaltyActivity.createIntent(this@showLoyaltyCardCanceled))
 
-                }
-                setNegativeButton(getString(R.string.card_loyalty_canceled_button_cancel)) { dialog, _ ->
-                    dialog.dismiss()
-                }
-                setCancelable(true)
-            }
-        }
-    }
-}
 
 
 private const val TAG_STORE_LOCATOR_DIALOG = "TAG_STORE_LOCATOR_DIALOG"
@@ -70,19 +55,12 @@ private fun showStoreLocatorDialog(supportFragmentManager: FragmentManager) {
 
 private fun showChooserDialog(supportFragmentManager: FragmentManager, storeStatus: UserShouldChooseBetween) {
     if (supportFragmentManager.findFragmentByTag(TAG_CHOOSER_DIALOG) == null) {
-        ChooseBetweenStoresDialogFragment.newInstance(storeStatus.stores)
+        ChooseBetweenStoresDialogFragment.newInstance(storeStatus.stores, shouldShowLoyaltyCanceled = storeStatus.loyaltyException?.type == CANCELED)
                 .apply {
-                    val loyaltyException = storeStatus.loyaltyException
-                    if (loyaltyException != null && loyaltyException.type == CANCELED) {
-                        dialog?.setOnDismissListener {
-                            val activityParent = activity
-                            if (activityParent is BaseActivity)
-                                activityParent.showLoyaltyCardCanceled()
-                        }
-                    }
-
                     show(supportFragmentManager, TAG_CHOOSER_DIALOG)
                 }
+
+
     }
 }
 

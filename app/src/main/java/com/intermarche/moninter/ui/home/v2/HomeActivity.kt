@@ -73,7 +73,6 @@ import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.DRIVE
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsActivity
 import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
-import com.intermarche.moninter.ui.store.showLoyaltyCardCanceled
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.empty
@@ -117,28 +116,33 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
     private val prospectusesViewManager by lazy {
         ProspectusesViewManager(findViewById<View>(id.home_prospectuses),
-                                ::showProspectus,
-                                { viewModel.retryProspectusesLoad() })
+                ::showProspectus,
+                { viewModel.retryProspectusesLoad() })
     }
 
     private val pendingOrderViewManager by lazy {
         PendingOrderViewManager(findViewById<View>(id.home_pending_order),
-                                { goTo(OrderDetailActivity.createIntent(this, it)) })
+                { goTo(OrderDetailActivity.createIntent(this, it)) })
     }
 
     private val loyaltyViewManager by lazy {
         LoyaltyViewManager(findViewById(id.home_loyalty),
-                           findViewById(id.home_no_loyalty),
-                           { goTo(LoyaltyActivity.createIntent(this@HomeActivity)) })
+                findViewById(id.home_no_loyalty),
+                { goTo(LoyaltyActivity.createIntent(this@HomeActivity)) })
     }
 
     private val disposables = CompositeDisposable()
     private val luckyCartDisposable = CompositeDisposable()
-    @Inject lateinit var viewModel: HomeViewModel
-    @Inject lateinit var productUniversesViewModel: ProductUniversesViewModel
-    @Inject lateinit var exceptionReporter: ExceptionReporter
-    @Inject lateinit var syncAccountInteractor: SyncAccountInteractor
-    @Inject lateinit var homeCustomisationViewModelFactory: HomeCustomisationViewModelFactory
+    @Inject
+    lateinit var viewModel: HomeViewModel
+    @Inject
+    lateinit var productUniversesViewModel: ProductUniversesViewModel
+    @Inject
+    lateinit var exceptionReporter: ExceptionReporter
+    @Inject
+    lateinit var syncAccountInteractor: SyncAccountInteractor
+    @Inject
+    lateinit var homeCustomisationViewModelFactory: HomeCustomisationViewModelFactory
     private lateinit var homeCustomisationViewModel: HomeCustomisationViewModel
     private val binding by bind<com.intermarche.moninter.databinding.HomeActivityBinding>(R.id.cl_root_content)
     var isSearchAvailabe = false
@@ -258,43 +262,43 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
-                               val welcomeMsg = viewModel.getWelcomeMsg(viewModel.userFirstName, this.applicationContext, Calendar.getInstance())
-                               binding.txtUserName.text = welcomeMsg
-                           },
-                           { Timber.e(it, "Account sync failed") })
+                    val welcomeMsg = viewModel.getWelcomeMsg(viewModel.userFirstName, this.applicationContext, Calendar.getInstance())
+                    binding.txtUserName.text = welcomeMsg
+                },
+                        { Timber.e(it, "Account sync failed") })
 
         disposables += viewModel.observeShoppingCart()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ shoppingCartInfos -> shoppingCartView.update(shoppingCartInfos) },
-                           { error -> Timber.w(error) })
+                        { error -> Timber.w(error) })
 
         disposables += viewModel.observeSearchAvailability()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
-                               stuff_container?.isSearchAvailable = it
-                               binding.searchAvailable = it
-                               isSearchAvailabe = it
-                               search_container.apply {
-                                   if (!it) {
-                                       hide()
-                                   } else {
-                                       show()
-                                   }
-                               }
-                           },
-                           { error -> Timber.w(error) })
+                    stuff_container?.isSearchAvailable = it
+                    binding.searchAvailable = it
+                    isSearchAvailabe = it
+                    search_container.apply {
+                        if (!it) {
+                            hide()
+                        } else {
+                            show()
+                        }
+                    }
+                },
+                        { error -> Timber.w(error) })
 
         disposables += viewModel.observeStore()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
-                               bindStore(it)
+                    bindStore(it)
 
-                           }, {
-                               Timber.e(it)
-                           })
+                }, {
+                    Timber.e(it)
+                })
 
 
 
@@ -338,16 +342,16 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ state ->
-                               when {
-                                   state.success -> prospectusesViewManager.bindProspectuses(state.asSuccess().data)
-                                   state.loading -> prospectusesViewManager.onLoading()
-                                   state.error -> prospectusesViewManager.onError()
-                               }
-                           },
-                           { error ->
-                               prospectusesViewManager.onError()
-                               exceptionReporter.reportException(error)
-                           })
+                    when {
+                        state.success -> prospectusesViewManager.bindProspectuses(state.asSuccess().data)
+                        state.loading -> prospectusesViewManager.onLoading()
+                        state.error -> prospectusesViewManager.onError()
+                    }
+                },
+                        { error ->
+                            prospectusesViewManager.onError()
+                            exceptionReporter.reportException(error)
+                        })
 
         productUniversesViewModel.setHomeUniverse(onSuccessHomeGalleries = {
             viewModel.homeGalleries.onSuccess(it)
@@ -362,18 +366,18 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ animations ->
-                               if (animations.isEmpty()) {
-                                   binding.shopAnimationsViewModel = null
-                                   shop_animations.go(true)
-                               } else {
-                                   binding.shopAnimationsViewModel = viewModel.shopAnimations(animations, this@HomeActivity)
-                                   shop_animations.show(true)
+                    if (animations.isEmpty()) {
+                        binding.shopAnimationsViewModel = null
+                        shop_animations.go(true)
+                    } else {
+                        binding.shopAnimationsViewModel = viewModel.shopAnimations(animations, this@HomeActivity)
+                        shop_animations.show(true)
 
-                               }
-                           }, {
-                               shop_animations.go(true)
+                    }
+                }, {
+                    shop_animations.go(true)
 
-                           })
+                })
 
 
         val pendingOrdersMaybe = viewModel.observePendingOrders()
@@ -394,19 +398,19 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                 }
 
         disposables += Observable.zip(pendingOrdersMaybe,
-                                      loyaltyMaybe,
-                                      BiFunction { uiPendingOrder: Optional<UiPendingOrder>, loyaltyState: LoyaltyState? ->
-                                          return@BiFunction Pair(uiPendingOrder, loyaltyState)
-                                      }
+                loyaltyMaybe,
+                BiFunction { uiPendingOrder: Optional<UiPendingOrder>, loyaltyState: LoyaltyState? ->
+                    return@BiFunction Pair(uiPendingOrder, loyaltyState)
+                }
         ).subscribe({
-                        val uiPendingOrder = it.first
-                        val loyaltyState = it.second
-                        if (uiPendingOrder.isPresent) pendingOrderViewManager.bindOrder(uiPendingOrder.get()) else pendingOrderViewManager.hide()
-                        loyaltyViewManager.bindLoyalty(viewModel.userFirstName, !uiPendingOrder.isPresent, loyaltyState)
-                    }, {
-                        Timber.e(it.toString())
-                        CrashlyticsExceptionReporter.reportNotFatalException(it, "${HomeActivity::class.java.simpleName}OnResume")
-                    })
+            val uiPendingOrder = it.first
+            val loyaltyState = it.second
+            if (uiPendingOrder.isPresent) pendingOrderViewManager.bindOrder(uiPendingOrder.get()) else pendingOrderViewManager.hide()
+            loyaltyViewManager.bindLoyalty(viewModel.userFirstName, !uiPendingOrder.isPresent, loyaltyState)
+        }, {
+            Timber.e(it.toString())
+            CrashlyticsExceptionReporter.reportNotFatalException(it, "${HomeActivity::class.java.simpleName}OnResume")
+        })
 
         val welcomeMsg = viewModel.getWelcomeMsg(viewModel.userFirstName, this.applicationContext, Calendar.getInstance())
         binding.txtUserName.text = welcomeMsg
@@ -417,14 +421,14 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         when (storeStatus) {
             is StorePresent -> {
                 homeStoreLayout.bindStore(storeStatus.store,
-                                          onChangeStoreClickListener = { goTo(StoreLocatorActivity.createIntent(this), REQUEST_CODE_LOCATOR) },
-                                          onStoreDetailsClickListener = {
-                                              tagManager.tagEvent(context = this, eventLabel = "${tagContext.screensVariables[TagContext.STORE_ID_ITM_KEY]}::${tagContext.screensVariables.get(TagContext.STORE_CITY_KEY)}", appellant = getString(string.interaction_home_show_shop_details))
-                                              goTo(StoreDetailActivity.createIntent(this, storeStatus.store, DRIVE))
-                                          },
-                                          onTimeSlotsClickListener = {
-                                              goTo(TimeSlotsActivity.createIntent(this))
-                                          })
+                        onChangeStoreClickListener = { goTo(StoreLocatorActivity.createIntent(this), REQUEST_CODE_LOCATOR) },
+                        onStoreDetailsClickListener = {
+                            tagManager.tagEvent(context = this, eventLabel = "${tagContext.screensVariables[TagContext.STORE_ID_ITM_KEY]}::${tagContext.screensVariables.get(TagContext.STORE_CITY_KEY)}", appellant = getString(string.interaction_home_show_shop_details))
+                            goTo(StoreDetailActivity.createIntent(this, storeStatus.store, DRIVE))
+                        },
+                        onTimeSlotsClickListener = {
+                            goTo(TimeSlotsActivity.createIntent(this))
+                        })
                 if (storeStatus.store.eCommerceIsAvailable()) {
                     manageNextTimeSlot()
                 } else {

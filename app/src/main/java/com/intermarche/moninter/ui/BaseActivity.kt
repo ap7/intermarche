@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui
 
 import android.app.Dialog
 import android.content.Context
+import android.content.DialogInterface
 import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.os.Bundle
@@ -20,6 +21,7 @@ import com.intermarche.moninter.system.AppVersionManager
 import com.intermarche.moninter.system.createIntent
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.AT_DEBUGGER
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.utils.requiredArguments
@@ -32,9 +34,12 @@ import java.util.concurrent.TimeUnit.SECONDS
 import javax.inject.Inject
 
 abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity() {
-    @Inject lateinit var appVersionManager: AppVersionManager
-    @Inject lateinit var tagManager: TagManager
-    @Inject lateinit var tagContext: TagContext
+    @Inject
+    lateinit var appVersionManager: AppVersionManager
+    @Inject
+    lateinit var tagManager: TagManager
+    @Inject
+    lateinit var tagContext: TagContext
     var screenName: String = javaClass.simpleName
     var dialogLoyaltyCanceled: AlertDialog? = null
 
@@ -59,6 +64,35 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         if (shouldShowDidomi) {
             Didomi.getInstance().setupUI(this)
             shouldShowDidomi = false
+        }
+        dialogLoyaltyCanceled = createDialogLoyaltyCanceled()
+    }
+
+    fun showLoyaltyCardCanceled() {
+
+        if (!isFinishing) {
+            tagManager.sendAlertTag(TagManager.ALERT_CARD_CANCELED)
+            if (dialogLoyaltyCanceled == null) dialogLoyaltyCanceled = createDialogLoyaltyCanceled()
+            dialogLoyaltyCanceled?.show()
+
+        }
+    }
+
+    private fun createDialogLoyaltyCanceled(): AlertDialog {
+        return createAlertDialog {
+            setTitle(getString(R.string.card_loyalty_canceled_title_dialog))
+            setMessage(getString(R.string.card_loyalty_canceled_message_dialog))
+            setPositiveButton(getString(R.string.card_loyalty_canceled_button_positive_dialog)) { _, _ ->
+                startActivity(LoyaltyActivity.createIntent(this@BaseActivity))
+
+            }
+            setNegativeButton(getString(R.string.card_loyalty_canceled_button_cancel)) { dialog, _ ->
+                dialog.dismiss()
+            }
+            setOnDismissListener(DialogInterface.OnDismissListener {
+                dialogLoyaltyCanceled = null
+            })
+
         }
     }
 
@@ -147,10 +181,10 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
                                 when (appVersionInfo.status) {
                                     AppVersionInfos.Status.BLOCKED -> displayBlockedDialog(appVersionInfo.message!!)
                                     AppVersionInfos.Status.OPTIONAL_UPDATE -> displayOptionalUpdateDialog(appVersionInfo.message!!,
-                                                                                                          appVersionInfo.lastAppUrl,
-                                                                                                          appAvailableAction)
+                                            appVersionInfo.lastAppUrl,
+                                            appAvailableAction)
                                     AppVersionInfos.Status.MANDATORY_UPDATE -> displayMandatoryUpdateDialog(appVersionInfo.message!!,
-                                                                                                            appVersionInfo.lastAppUrl)
+                                            appVersionInfo.lastAppUrl)
                                     else -> appAvailableAction.invoke()
                                 }
                             },

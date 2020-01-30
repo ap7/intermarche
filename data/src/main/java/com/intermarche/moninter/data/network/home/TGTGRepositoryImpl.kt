@@ -12,9 +12,10 @@ class TGTGRepositoryImpl(val assetManager: AssetManager, val tgtgFileName : Stri
 
     override fun getTGTGLinks(): Single<List<TGTGLink>> {
         return try {
-            val tgtgJson = getJsonFromFile(assetManager, tgtgFileName)
-            val tgtgLinks = GsonBuilder().create().fromJson(tgtgJson,Array<TGTGLink>::class.java).toList()
-            Single.just(tgtgLinks)
+            Single.fromCallable{
+                val tgtgJson = getJsonFromFile(assetManager, tgtgFileName)
+                GsonBuilder().create().fromJson(tgtgJson,Array<TGTGLink>::class.java).toList()
+            }
         } catch (exception: FileNotFoundException) {
             Single.error(exception)
         }

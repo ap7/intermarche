@@ -38,6 +38,7 @@ import com.intermarche.moninter.tools.featureflipping.FeatureEnum.SEARCH_WITH_SC
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isCustomisationHomeEnabled
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isLuckyCartEnabled
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isTooGoodToGoEnabled
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.NavigableActivity
@@ -447,17 +448,22 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     }
 
     private fun checkTgt(storeId: String?) {
-        storeId?.let { store ->
-            disposables += viewModel.observeTgt(store).subscribe({ tgtgLink ->
-                tgtgContainner.visibility = View.VISIBLE
-                tgtgButton.setOnClickListener { openUrl(BuildConfig.TOO_GOOD_TO_GO_BASE_URL + tgtgLink.tgtgLink) }
-                tgtgMoreInfo.setOnClickListener { openUrl(BuildConfig.INTERMARCHE_TGTG_LINK) }
+        if (isTooGoodToGoEnabled()) {
+            storeId?.let { store ->
+                disposables += viewModel.observeTgt(store).subscribe({ tgtgLink ->
+                    tgtgContainner.show()
+                    tgtgContainner.visibility = View.VISIBLE
+                    tgtgButton.setOnClickListener { openUrl(BuildConfig.TOO_GOOD_TO_GO_BASE_URL + tgtgLink.tgtgLink) }
+                    tgtgMoreInfo.setOnClickListener { openUrl(BuildConfig.INTERMARCHE_TGTG_LINK) }
 
-            }, { error ->
-                Timber.e(error)
-                tgtgContainner.visibility = View.GONE
-                tgtgButton.setOnClickListener(null)
-            })
+                }, { error ->
+                    Timber.e(error)
+                    tgtgContainner.go()
+                    tgtgButton.setOnClickListener(null)
+                })
+            }
+        } else {
+            tgtgContainner.go()
         }
     }
 

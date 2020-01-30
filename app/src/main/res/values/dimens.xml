@@ -86,7 +86,4 @@
     <dimen name="loyality_card_height">60dp</dimen>
     <dimen name="min_width_loyality_card">55dp</dimen>
 	<dimen name="animation_margin_horizontal">6dp</dimen>
-
-	<dimen name="value_10dp">10dp</dimen>
-	<dimen name="value_11dp">11dp</dimen>
 </resources>

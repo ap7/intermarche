@@ -20,8 +20,8 @@
 		<RelativeLayout
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
-			android:layout_marginTop="@dimen/value_11dp"
-			android:background="#E7F5F5"
+			android:layout_marginTop="@dimen/value_12dp"
+			android:background="@color/tgtg_red"
 			android:padding="@dimen/value_16dp">
 
 			<ImageView

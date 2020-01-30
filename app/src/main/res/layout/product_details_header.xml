@@ -23,7 +23,7 @@
 
         <include android:id="@+id/flash_sale_container"
             layout="@layout/binded_flash_sale"
-            bind:model="@{model}" />
+            bind:model="@{model.flashSaleViewModel}" />
 
         <ImageView android:id="@+id/product_details_image"
             imageUrl="@{model.imageUrl}"

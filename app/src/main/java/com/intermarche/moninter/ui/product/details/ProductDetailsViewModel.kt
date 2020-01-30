@@ -52,7 +52,6 @@ import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isPro
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.favourite.FavouriteProductsItemViewModel
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
-import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.FavouriteProductsListener
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerViewModel
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
@@ -475,7 +474,9 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
             similarOffers.addAll(it)
         }
         updateSimilarOfferViewModels()
-        productInfoSectionVisibility.set(productDetails.productInfo?.isNull() ?: false)
+        productInfoSectionVisibility.set(productDetails.productInfo?.let {
+            !it.isNull()
+        } ?: false)
         productNutritionSectionVisibility.set(productDetails.nutritionFacts != null)
 
         if (!isProductDetailsV3Enabled()) {
@@ -494,7 +495,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
             }?.let {
                 ecoTaxPrice.set(it)
             }
-            productDetailsInfoVisibility.set(productDetails.informations != null || productDetails.nutrition != null || productDetails.nutriscore != null)
+            productDetailsInfoVisibility.set(productInfoSectionVisibility.get() || productNutritionSectionVisibility.get() || productDetails.nutriscore != null)
             nutritionGroupLabel.set(productDetails.nutrition?.label)
             productNutriscore.set(ProductNutriscoreViewModel(productDetails.nutriscore, productDetails.nutrition))
             productInfo.set(productDetails.informations?.let { ProductInfoViewModel(it, productDetails.origin) })

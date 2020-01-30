@@ -97,16 +97,20 @@ class AlertDialogHelper(private val context: Context) {
 }
 
 private fun setButtonsFonts(dialog: AlertDialog) {
-    dialog.getButton(AlertDialog.BUTTON_POSITIVE).apply {
+    dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.apply {
+        isAllCaps=false
         typeface = FontProvider.getFont(context, OPENSANS, Typeface.BOLD)
     }
-    dialog.getButton(AlertDialog.BUTTON_NEGATIVE).apply {
+    dialog.getButton(AlertDialog.BUTTON_NEGATIVE)?.apply {
+        isAllCaps=false
         typeface = FontProvider.getFont(context, OPENSANS, Typeface.BOLD)
     }
 }
 
 fun Context.createAlertDialog(f: AlertDialogHelper.() -> AlertDialogHelper): AlertDialog {
-    return AlertDialogHelper(this).f().create()
+    return AlertDialogHelper(this).f().create().apply {
+        setButtonsFonts(this)
+    }
 }
 
 fun Context.showAlertDialog(f: AlertDialogHelper.() -> AlertDialogHelper): AlertDialog {

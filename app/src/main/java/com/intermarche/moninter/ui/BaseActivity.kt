@@ -6,6 +6,7 @@ import android.content.DialogInterface
 import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.os.Bundle
+import android.os.Handler
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.Toolbar
 import androidx.fragment.app.DialogFragment
@@ -68,14 +69,19 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         dialogLoyaltyCanceled = createDialogLoyaltyCanceled()
     }
 
-    fun showLoyaltyCardCanceled() {
-
-        if (!isFinishing) {
-            tagManager.sendAlertTag(TagManager.ALERT_CARD_CANCELED)
-            if (dialogLoyaltyCanceled == null) dialogLoyaltyCanceled = createDialogLoyaltyCanceled()
-            dialogLoyaltyCanceled?.show()
-
+    fun showLoyaltyCardCanceled(delayed: Boolean = false) {
+        if (delayed) {
         }
+
+        tagManager.sendAlertTag(TagManager.ALERT_CARD_CANCELED)
+        if (dialogLoyaltyCanceled == null) dialogLoyaltyCanceled = createDialogLoyaltyCanceled()
+        runOnUiThread {
+            if (!isFinishing) {
+                dialogLoyaltyCanceled?.show()
+            }
+        }
+
+
     }
 
     private fun createDialogLoyaltyCanceled(): AlertDialog {

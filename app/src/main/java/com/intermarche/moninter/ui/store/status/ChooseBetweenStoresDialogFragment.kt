@@ -85,6 +85,7 @@ class ChooseBetweenStoresDialogFragment : DialogFragment(), Listener {
             baseActivity.showLoyaltyCardCanceled()
         }
         dismiss()
+
     }
 
 }

@@ -63,6 +63,7 @@ import com.intermarche.moninter.data.network.discount.DiscountCodeApi
 import com.intermarche.moninter.data.network.discount.NetworkDiscountCodeRepository
 import com.intermarche.moninter.data.network.favourite.FavouriteListsApi
 import com.intermarche.moninter.data.network.favourite.NetworkFavouriteListsRepository
+import com.intermarche.moninter.data.network.home.TGTGRepositoryImpl
 import com.intermarche.moninter.data.network.loyalty.LoyaltyApi
 import com.intermarche.moninter.data.network.loyalty.NetworkLoyaltyRepository
 import com.intermarche.moninter.data.network.loyalty.voucher.CatalinaEncrypter
@@ -95,7 +96,6 @@ import com.intermarche.moninter.data.search.UserQueryDao
 import com.intermarche.moninter.data.util.buildGson
 import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.OnlinePreferences
-import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.EmailActivationRepository
@@ -111,6 +111,7 @@ import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.favourite.ShoppingListItem
 import com.intermarche.moninter.domain.feedback.FeedbackManager
+import com.intermarche.moninter.domain.home.TGTGRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVoucher
@@ -647,4 +648,8 @@ class DataModule {
     @Provides
     @Singleton
     fun provideLuckyCartRepository(adsApi: LuckyCartApi) : LuckyCartRepository = LuckyCartRepositoryImpl(adsApi)
+
+    @Provides
+    @Singleton
+    fun provideTgtRepository(context: Context): TGTGRepository = TGTGRepositoryImpl(context.assets, "tgtg.json")
 }

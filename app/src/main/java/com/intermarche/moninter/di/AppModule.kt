@@ -59,6 +59,7 @@ import com.intermarche.moninter.domain.coupon.GetUserCouponsInteractor
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.discount.GetUserDiscountCodesInteractor
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
+import com.intermarche.moninter.domain.home.TGTGRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
 import com.intermarche.moninter.domain.loyalty.voucher.SubmitUserVouchersInteractor
@@ -731,6 +732,7 @@ class AppModule(private val application: Application) {
                              syncAccountInteractor: SyncAccountInteractor,
                              androidResources: AndroidResources,
                              userLocalStoreRepo: UserLocalStoreRepository,
+                             TGTGRepository: TGTGRepository,
                              adsFactory: AdsFactory): HomeViewModel {
         return HomeViewModel(shoppingCart = shoppingCart,
                              userProfile = userProfile,
@@ -746,6 +748,7 @@ class AppModule(private val application: Application) {
                              syncAccountInteractor = syncAccountInteractor,
                              androidResources = androidResources,
                              userLocalStoreRepository = userLocalStoreRepo,
+                             TGTGRepository = TGTGRepository,
                              adsFactory = adsFactory)
     }
 

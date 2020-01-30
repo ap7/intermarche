@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.account.Account.LoyaltyCard
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.home.TGTGRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.INELIGIBLE
@@ -94,6 +95,7 @@ class HomeViewModelTest {
     @Mock private lateinit var context: Context
     @Mock private lateinit var currentTime: Calendar
     @Mock private lateinit var adsFactory: AdsFactory
+    @Mock private lateinit var TGTGRepository: TGTGRepository
 
     @Before
     fun before() {
@@ -104,6 +106,7 @@ class HomeViewModelTest {
         orderData = orderData()
         shoppingCart = mock()
         adsFactory = mock()
+        TGTGRepository = mock()
         given(getVouchersInteractor.getUserVouchers(any())).willReturn(Single.just(DownloadableVouchers(emptyList(), emptyList(), emptyList(), emptyList())))
         viewModel = HomeViewModel(shoppingCart = shoppingCart,
                                   userProfile = userProfile,
@@ -119,6 +122,7 @@ class HomeViewModelTest {
                                   syncAccountInteractor = syncInteractor,
                                   androidResources = AndroidResources(RuntimeEnvironment.application),
                                   userLocalStoreRepository = userLocalStoreRepository,
+                                  TGTGRepository = TGTGRepository,
                                   adsFactory = adsFactory)
     }
 

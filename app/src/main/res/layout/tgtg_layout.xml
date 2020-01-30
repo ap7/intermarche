@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto">
+
+	<data></data>
+
+	<LinearLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:orientation="vertical">
+
+		<TextView
+			android:id="@+id/home_shop_title"
+			style="@style/AppTheme.TextAppearance.Title.H3"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:gravity="center_vertical"
+			android:text="@string/too_good_to_go_title" />
+
+		<RelativeLayout
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="@dimen/value_11dp"
+			android:background="#E7F5F5"
+			android:padding="@dimen/value_16dp">
+
+			<ImageView
+				android:id="@+id/tgtg_icon"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_centerVertical="true"
+				android:layout_marginEnd="@dimen/value_16dp"
+				android:src="@drawable/ic_tgtg" />
+
+			<LinearLayout
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:layout_centerVertical="true"
+				android:layout_toEndOf="@id/tgtg_icon"
+				android:orientation="vertical">
+
+				<TextView
+					android:id="@+id/tgtg_more_info"
+					style="@style/AppTheme.TextAppearance.Title.H4.Regular.intermarche"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					app:html_spanned_text="@{@string/too_good_to_go_msg}" />
+
+
+				<Button
+					android:id="@+id/tgtg_button"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="@dimen/value_12dp"
+					android:text="@string/too_good_to_go_btn" />
+
+			</LinearLayout>
+
+
+		</RelativeLayout>
+
+	</LinearLayout>
+
+
+</layout>
+

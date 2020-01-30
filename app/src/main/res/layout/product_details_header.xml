@@ -28,6 +28,7 @@
             android:id="@+id/product_image_pager"
             android:layout_width="0dp"
             android:layout_height="@dimen/value_168dp"
+            android:transitionName="@string/shared_elt_product_image"
             app:layout_constraintBottom_toTopOf="@id/product_image_pager_indicator"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent" />

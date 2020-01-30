@@ -87,7 +87,7 @@ class ProductDetailsActivity : BaseActivity(
                 val transitions = listOf(
                         view.descriptionTextView into getString(R.string.shared_elt_description),
                         view.benefitView into getString(R.string.shared_elt_benefit),
-//                        view.imageView into getString(R.string.shared_elt_product_image),
+                        view.imageView into getString(R.string.shared_elt_product_image),
                         view.priceTextView into getString(R.string.shared_elt_price),
                         view.originPriceTextView into getString(R.string.shared_elt_origin_price),
                         view.volumePriceTextView into getString(R.string.shared_elt_volume_price),
@@ -155,7 +155,7 @@ class ProductDetailsActivity : BaseActivity(
         }
 
         pagerView.adapter = ProductDetailsFragmentPagerAdapter(viewModel.imageUrls, supportFragmentManager)
-        pagerIndicator.setViewPager(pagerView)
+        viewModel.imageUrls?.let { if (it.size > 1) pagerIndicator.setViewPager(pagerView) }
 
     }
 
@@ -281,9 +281,10 @@ enum class OpenedFrom {
 class ProductDetailsFragmentPagerAdapter(imageUrls: List<String>?, fragmentManager: FragmentManager) : FragmentPagerAdapter(fragmentManager) {
 
     val images = imageUrls?.let {
-        it.map { imageUrl -> ProductDetailsImageFragmentViewModel(imageUrl) }
-    }
-    override fun getItem(position: Int): Fragment = ProductDetailsImageFragment.newInstance(images!![position])
+        it.map { imageUrl -> ProductDetailsImageFragmentViewModel(imageUrl ) }
+    } ?: listOf(ProductDetailsImageFragmentViewModel(""))
 
-    override fun getCount() = images!!.size
+    override fun getItem(position: Int): Fragment = ProductDetailsImageFragment.newInstance(images[position])
+
+    override fun getCount() = images.size
 }

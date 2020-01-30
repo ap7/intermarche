@@ -8,7 +8,6 @@
         android:layout_width="0dp"
         android:layout_marginTop="@dimen/value_8dp"
         android:layout_height="@dimen/value_168dp"
-        android:transitionName="@string/shared_elt_product_image"
         tools:src="@drawable/ic_product_error" />
 
 </layout>

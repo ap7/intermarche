@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.BaseFragment
+import com.intermarche.moninter.ui.shared.views.ImageOption
 import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.injector
@@ -44,7 +45,7 @@ class ProductDetailsImageFragment : BaseFragment() {
         // Inflate the layout for this fragment
         val view = inflater.inflate(R.layout.product_details_header_images, container, false)
         viewModel?.let {
-            view.product_details_image.loadUrl(it.imageUrl)
+            view.product_details_image.loadUrl(it.imageUrl, ImageOption.placeholder(R.drawable.bg_product_placeholder), ImageOption.error(R.drawable.ic_product_error))
         }
 
         return view

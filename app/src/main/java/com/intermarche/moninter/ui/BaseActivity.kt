@@ -69,10 +69,7 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         dialogLoyaltyCanceled = createDialogLoyaltyCanceled()
     }
 
-    fun showLoyaltyCardCanceled(delayed: Boolean = false) {
-        if (delayed) {
-        }
-
+    fun showLoyaltyCardCanceled() {
         tagManager.sendAlertTag(TagManager.ALERT_CARD_CANCELED)
         if (dialogLoyaltyCanceled == null) dialogLoyaltyCanceled = createDialogLoyaltyCanceled()
         runOnUiThread {

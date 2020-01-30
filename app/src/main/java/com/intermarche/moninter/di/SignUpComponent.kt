@@ -1,6 +1,5 @@
 package com.intermarche.moninter.di
 
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyBarCodeScannerActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFormActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyStoreActivity
@@ -15,11 +14,9 @@ import com.intermarche.moninter.ui.account.signup.SignUpCredentialsBaseActivity
 import com.intermarche.moninter.ui.account.signup.SignUpTypeActivity
 import com.intermarche.moninter.ui.account.signup.SignUpTypePartMinimumFragment
 import com.intermarche.moninter.ui.account.signup.SignUpTypePartFragment
-import com.intermarche.moninter.ui.account.signup.SignUpTypeProBaseActivity
-import com.intermarche.moninter.ui.account.signup.SignUpTypeProBaseFragment
+import com.intermarche.moninter.ui.account.signup.SignUpTypeProFragment
 import com.intermarche.moninter.ui.checkout.signup.CheckoutSignUpTypeActivity
 import com.intermarche.moninter.ui.checkout.signup.CheckoutSignUpTypePartFragment
-import dagger.Component
 import dagger.Subcomponent
 
 @SignUpScope
@@ -28,9 +25,8 @@ interface SignUpComponent {
 
     fun inject(activity: SignUpCredentialsBaseActivity)
     fun inject(activity: SignUpTypeActivity)
-    fun inject(activity: SignUpTypeProBaseActivity)
 
-    fun inject(fragment: SignUpTypeProBaseFragment)
+    fun inject(fragment: SignUpTypeProFragment)
     fun inject(fragment: SignUpTypePartMinimumFragment)
     fun inject(fragment: SignUpTypePartFragment)
 

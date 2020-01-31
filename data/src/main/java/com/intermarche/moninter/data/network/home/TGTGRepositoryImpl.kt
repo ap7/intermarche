@@ -8,20 +8,18 @@ import io.reactivex.Single
 import java.io.FileNotFoundException
 import java.io.InputStream
 
-class TGTGRepositoryImpl(val assetManager: AssetManager, val tgtgFileName : String) : TGTGRepository {
+class TGTGRepositoryImpl(val assetManager: AssetManager, val tgtgFileName: String) : TGTGRepository {
 
-    override fun getTGTGLinks(): Single<List<TGTGLink>> {
-        return try {
-            Single.fromCallable{
-                val tgtgJson = getJsonFromFile(assetManager, tgtgFileName)
-                GsonBuilder().create().fromJson(tgtgJson,Array<TGTGLink>::class.java).toList()
-            }
-        } catch (exception: FileNotFoundException) {
-            Single.error(exception)
+    override fun getTGTGLinks(pdvId: String): Single<TGTGLink> {
+        return Single.fromCallable {
+            val tgtgJson = getJsonFromFile(assetManager, tgtgFileName)
+            GsonBuilder().create().fromJson(tgtgJson, Array<TGTGLink>::class.java)
+        }.map { tgtgList ->
+            tgtgList.find { it.itmId == pdvId } ?: error("No link found for $pdvId")
         }
     }
 
-    private fun getJsonFromFile(assetManager: AssetManager, tgtgFileName : String): String {
+    private fun getJsonFromFile(assetManager: AssetManager, tgtgFileName: String): String {
         val inputStream: InputStream = assetManager.open(tgtgFileName)
         return inputStream.bufferedReader().use { it.readText() }
     }

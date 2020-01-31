@@ -71,7 +71,7 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
                     private val syncAccountInteractor: SyncAccountInteractor,
                     private val androidResources: AndroidResources,
                     private val userLocalStoreRepository: UserLocalStoreRepository,
-                    private val TGTGRepository: TGTGRepository,
+                    private val tgtgRepository: TGTGRepository,
                     val adsFactory: AdsFactory) {
 
     private val prospectusesRetry = PublishSubject.create<Unit>()
@@ -233,11 +233,8 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
     }
 
     fun observeTgt(pdv: String): Single<TGTGLink> {
-        return TGTGRepository.getTGTGLinks()
+        return tgtgRepository.getTGTGLinks(pdv)
                 .subscribeOn(ItmSchedulers.io())
-                .map { tgtgList ->
-                    tgtgList.find { it.itmId == pdv } ?: error("No link found for $pdv")
-                }
                 .observeOn(ItmSchedulers.mainThread())
     }
 

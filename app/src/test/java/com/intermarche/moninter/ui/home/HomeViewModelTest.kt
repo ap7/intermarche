@@ -95,7 +95,7 @@ class HomeViewModelTest {
     @Mock private lateinit var context: Context
     @Mock private lateinit var currentTime: Calendar
     @Mock private lateinit var adsFactory: AdsFactory
-    @Mock private lateinit var TGTGRepository: TGTGRepository
+    @Mock private lateinit var tgtgRepository: TGTGRepository
 
     @Before
     fun before() {
@@ -106,7 +106,7 @@ class HomeViewModelTest {
         orderData = orderData()
         shoppingCart = mock()
         adsFactory = mock()
-        TGTGRepository = mock()
+        tgtgRepository = mock()
         given(getVouchersInteractor.getUserVouchers(any())).willReturn(Single.just(DownloadableVouchers(emptyList(), emptyList(), emptyList(), emptyList())))
         viewModel = HomeViewModel(shoppingCart = shoppingCart,
                                   userProfile = userProfile,
@@ -122,7 +122,7 @@ class HomeViewModelTest {
                                   syncAccountInteractor = syncInteractor,
                                   androidResources = AndroidResources(RuntimeEnvironment.application),
                                   userLocalStoreRepository = userLocalStoreRepository,
-                                  TGTGRepository = TGTGRepository,
+                                  tgtgRepository = tgtgRepository,
                                   adsFactory = adsFactory)
     }
 

@@ -452,14 +452,12 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
             storeId?.let { store ->
                 disposables += viewModel.observeTgt(store).subscribe({ tgtgLink ->
                     tgtgContainner.show()
-                    tgtgContainner.visibility = View.VISIBLE
                     tgtgButton.setOnClickListener { openUrl(BuildConfig.TOO_GOOD_TO_GO_BASE_URL + tgtgLink.tgtgLink) }
                     tgtgMoreInfo.setOnClickListener { openUrl(BuildConfig.INTERMARCHE_TGTG_LINK) }
 
                 }, { error ->
                     Timber.e(error)
                     tgtgContainner.go()
-                    tgtgButton.setOnClickListener(null)
                 })
             }
         } else {

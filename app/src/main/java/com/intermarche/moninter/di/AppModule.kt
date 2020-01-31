@@ -748,7 +748,7 @@ class AppModule(private val application: Application) {
                              syncAccountInteractor = syncAccountInteractor,
                              androidResources = androidResources,
                              userLocalStoreRepository = userLocalStoreRepo,
-                             TGTGRepository = TGTGRepository,
+                             tgtgRepository = TGTGRepository,
                              adsFactory = adsFactory)
     }
 

@@ -139,6 +139,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
      * ****************************************/
 
     val imageUrl = product.imageUrl
+    val imageUrls = product.imageUrls
     val brand = product.brand
     val description = product.label
     val conditioning = product.conditioning
@@ -152,12 +153,15 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val isFlashSale = ObservableBoolean(false)
     val flashSaleChronoText = ObservableField<String>()
     val flashSaleStockText = ObservableField<String>()
+    private var currentPrixBarreMarketPlace: Double? = product.marketPlace?.offers?.firstOrNull { it.bestOffer }?.prixBarre
 
 
-    fun getOriginPriceSpannable(): Spannable? {
-        return currentPrixBarreMarketPlace?.let {
-            PriceFormatter.format(Locale.getDefault(), currency, it, 2).toSpannable().withStrikethrough()
-        } ?: kotlin.run {
+    private fun getOriginPriceSpannable(): Spannable? {
+        return if (isMarketPlace) {
+            currentPrixBarreMarketPlace?.let {
+                PriceFormatter.format(Locale.getDefault(), currency, it, 2).toSpannable().withStrikethrough()
+            }
+        } else {
             with(product) {
                 if (hasUnitDiscount)
                     decoratePriceBeforeDiscount(Locale.getDefault(), currency, 1)
@@ -165,6 +169,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                     null
             }
         }
+
     }
 
     fun onAddToListCLickListener() {
@@ -258,6 +263,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         price.set(decoratePriceMkp(price = similarOffer.amount
                 ?: 0.0, locale = Locale.getDefault(), resources = resources, hasDiscount = similarOffer.prixBarre != null))
         val similarOfferToAdd = product.marketPlace?.offers?.firstOrNull { it.offerId == currentOfferId }
+        ecoTaxPrice.set(similarOffer.ecoparticipationDeee)
         stateLabel = similarOffer.state
         currentPrixBarreMarketPlace = similarOffer.prixBarre
         benefit = similarOffer.benefits?.firstOrNull()
@@ -305,10 +311,10 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         similarOffers.forEach { similarOffer ->
             if (similarOffer != null) {
                 similarOfferViewModels.add(SimilarOffersItemViewModel(androidResources = resources,
-                                                                      similarOffer = similarOffer,
-                                                                      onSimilarOfferClicked = {
-                                                                          onSimilarOfferClicked(it)
-                                                                      }))
+                        similarOffer = similarOffer,
+                        onSimilarOfferClicked = {
+                            onSimilarOfferClicked(it)
+                        }))
             }
         }
     }
@@ -316,7 +322,6 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
  * private dynamic vals
  * ****************************************/
 
-    private var currentPrixBarreMarketPlace: Double? = null
     private var countDownTimerFlashSale: CountDownTimer? = null
 
 /* ****************************************
@@ -410,18 +415,18 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         countDownTimerFlashSale = benefit?.getCountDownTimerFlashSale()
         compositeDisposable += shoppingCart.observeItems(if (isMarketPlace) MKP else ITM)
                 .subscribe({ cart ->
-                               val myProductInCart = cart.firstOrNull {
-                                   return@firstOrNull if (isMarketPlace) {
-                                       it.product.idProduit == this.product.idProduit && it.offerId == this.currentOfferId
-                                   } else {
-                                       it.product.idProduit == this.product.idProduit
-                                   }
-                               }
-                               updateQuantity(myProductInCart)
-                           }, {
-                               Timber.e(it)
-                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.shoppingCart.observeItems()")
-                           })
+                    val myProductInCart = cart.firstOrNull {
+                        return@firstOrNull if (isMarketPlace) {
+                            it.product.idProduit == this.product.idProduit && it.offerId == this.currentOfferId
+                        } else {
+                            it.product.idProduit == this.product.idProduit
+                        }
+                    }
+                    updateQuantity(myProductInCart)
+                }, {
+                    Timber.e(it)
+                    CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.shoppingCart.observeItems()")
+                })
 
         if (productDetails != null) {
             setDetails(productDetails, false)
@@ -446,45 +451,45 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                         isLoading.set(true)
                     }
                 }.subscribe({
-                                handler.post {
-                                    setDetails(it, forceBenefit)
-                                    isLoading.set(false)
-                                }
-                            }, { error ->
-                                handler.post {
-                                    Timber.w(error)
-                                    isLoading.set(false)
-                                }
-                            })
+                    handler.post {
+                        setDetails(it, forceBenefit)
+                        isLoading.set(false)
+                    }
+                }, { error ->
+                    handler.post {
+                        Timber.w(error)
+                        isLoading.set(false)
+                    }
+                })
     }
 
     private fun Benefit?.getCountDownTimerFlashSale(): CountDownTimer? {
         return this?.flashSale?.let {
             bindFlashSale(hide =
-                          {
-                              isFlashSale.set(false)
-                              flashSaleStockText.set("")
-                          },
-                          show = {
-                              isFlashSale.set(true)
-                              flashSaleStockText.set(resources.getString(R.string.flash_sale_stock, product.stock))
-                          },
-                          update = { remainingTime, needDay ->
-                              if (needDay) {
-                                  flashSaleChronoText.set(resources.getString(R.string.flash_chrono_withDay, remainingTime[DAYS] as Long, remainingTime[HOURS] as Long, remainingTime[MINUTES] as Long, remainingTime[SECONDS] as Long))
-                              } else {
-                                  flashSaleChronoText.set(resources.getString(R.string.flash_chrono_withoutDay, remainingTime[HOURS] as Long, remainingTime[MINUTES] as Long, remainingTime[SECONDS] as Long))
-                              }
-                          },
-                          exprationDate = expirationDate,
-                          flashSale = it,
-                          onFinished = {
-                              isFlashSale.set(false)
-                              countDownTimerFlashSale = null
-                              removeFlashSaleFromShoppingCart(productId = product.idProduit)
-                              loadDetails(forceBenefit = true)
+            {
+                isFlashSale.set(false)
+                flashSaleStockText.set("")
+            },
+                    show = {
+                        isFlashSale.set(true)
+                        flashSaleStockText.set(resources.getString(R.string.flash_sale_stock, product.stock))
+                    },
+                    update = { remainingTime, needDay ->
+                        if (needDay) {
+                            flashSaleChronoText.set(resources.getString(R.string.flash_chrono_withDay, remainingTime[DAYS] as Long, remainingTime[HOURS] as Long, remainingTime[MINUTES] as Long, remainingTime[SECONDS] as Long))
+                        } else {
+                            flashSaleChronoText.set(resources.getString(R.string.flash_chrono_withoutDay, remainingTime[HOURS] as Long, remainingTime[MINUTES] as Long, remainingTime[SECONDS] as Long))
+                        }
+                    },
+                    exprationDate = expirationDate,
+                    flashSale = it,
+                    onFinished = {
+                        isFlashSale.set(false)
+                        countDownTimerFlashSale = null
+                        removeFlashSaleFromShoppingCart(productId = product.idProduit)
+                        loadDetails(forceBenefit = true)
 
-                          })
+                    })
         }
     }
 
@@ -499,15 +504,15 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         }
         productDetails.productHeterogeneous.map {
             FavouriteProductsItemViewModel(cellModel = productHeterogeneousToCellModel(it, locale = Locale.getDefault(), resources = resources),
-                                           resources = resources,
-                                           isEditable = false,
-                                           isProductHeterogeneous = true,
-                                           expandedViews = mutableSetOf(),
-                                           listener = object : FavouriteProductsViewModel.BaseProductsListListener {
-                                               override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout) {
-                                                   listener?.onGoToProductHeterogeneous(product)
-                                               }
-                                           })
+                    resources = resources,
+                    isEditable = false,
+                    isProductHeterogeneous = true,
+                    expandedViews = mutableSetOf(),
+                    listener = object : FavouriteProductsViewModel.BaseProductsListListener {
+                        override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout) {
+                            listener?.onGoToProductHeterogeneous(product)
+                        }
+                    })
         }.map {
             it.isAddToListVisible = false
             productHeterogeneousViewModels.add(it)
@@ -532,7 +537,9 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
             similarOffers.addAll(it)
         }
         updateSimilarOfferViewModels()
-        productInfoSectionVisibility.set(productDetails.productInfo?.isNull() ?: false)
+        productInfoSectionVisibility.set(productDetails.productInfo?.let {
+            !it.isNull()
+        } ?: false)
         productNutritionSectionVisibility.set(productDetails.nutritionFacts != null)
 
         if (!isProductDetailsV3Enabled()) {
@@ -541,8 +548,17 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
             }
             nutritionFactsLegacy.set(productDetails.nutritionFacts?.let { ProductNutritionFactsViewModelLegacy(it) })
         } else {
-            productDetails.ecoparticipationDeee?.let { ecoTaxPrice.set(it) }
-            productDetailsInfoVisibility.set(productDetails.informations != null || productDetails.nutrition != null || productDetails.nutriscore != null)
+            if (isMarketPlace) {
+                productDetails.product.marketPlace?.offers?.firstOrNull() {
+                    it.bestOffer
+                }?.ecoparticipationDeee
+            } else {
+                productDetails.ecoparticipationDeee
+
+            }?.let {
+                ecoTaxPrice.set(it)
+            }
+            productDetailsInfoVisibility.set(productInfoSectionVisibility.get() || productNutritionSectionVisibility.get() || productDetails.nutriscore != null)
             nutritionGroupLabel.set(productDetails.nutrition?.label)
             productNutriscore.set(ProductNutriscoreViewModel(productDetails.nutriscore, productDetails.nutrition))
             productInfo.set(productDetails.informations?.let { ProductInfoViewModel(it, productDetails.origin) })

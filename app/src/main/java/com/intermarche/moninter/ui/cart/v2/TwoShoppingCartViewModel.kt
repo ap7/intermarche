@@ -17,7 +17,6 @@ import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
-import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.store.Store.ECommerceService
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -33,7 +32,6 @@ import com.intermarche.moninter.ui.cart.v2.STATE_CART.MKP_ONLY
 import com.intermarche.moninter.ui.cart.v2.STATE_CART.NOT_ECOMERCE
 import com.intermarche.moninter.ui.cart.v2.STATE_CART.PDV_ONLY
 import com.intermarche.moninter.ui.cart.v2.SYNC_STATE.ABORT
-import com.intermarche.moninter.ui.cart.v2.SYNC_STATE.ERROR
 import com.intermarche.moninter.ui.cart.v2.SYNC_STATE.OK
 import com.intermarche.moninter.ui.cart.v2.TwoShoppingCartViewModel.Companion.SCREEN_NAME_EMPTY_STATE
 import com.intermarche.moninter.ui.cart.v2.TwoShoppingCartViewModel.Companion.SCREEN_NAME_NO_E_COMMERCE
@@ -56,7 +54,6 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
 
     val isLoading = ObservableBoolean()
     val numberProductIntermarche = ObservableString("")
-    private var numberOfAvailableItmProducts: Int = 0
     val isNotECommerce = ObservableBoolean()
     val isEmptyCarts = ObservableBoolean()
     val visibilityMarketPlaceCartPlace = ObservableBoolean(false)
@@ -83,7 +80,7 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
         }
         val syncSingle: Single<SYNC_STATE> = if (withSync) {
             shoppingCart.syncBlocking()
-                    .toSingleDefault(SYNC_STATE.OK)
+                    .toSingleDefault(OK)
                     .onErrorResumeNext {
                         return@onErrorResumeNext Single.just(SYNC_STATE.ERROR)
                     }
@@ -123,7 +120,6 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                             if (detailsPaniersItmTotlalCart != null) interMarcheTotalCart = detailsPaniersItmTotlalCart
                             if (detailsPaniersNumberProductItm != null) numberProductItm = detailsPaniersNumberProductItm
                         }
-
                         UiTwoShopping(isEcommerce = eCommerceStatus, numberProductIntermarche = numberProductItm, numberProductMkp = numberProductMkp, eCommerceServices = eCommerceServices, discountItm = discountItm, discountMkp = discountMkp, interMarcheTotalCart = interMarcheTotalCart, mkpTotalCart = mkpTotalCart)
                     }
                 }
@@ -135,11 +131,10 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                         }
                         .observeOn(ItmSchedulers.mainThread())
                         .subscribe({ uiTwoShopping ->
-                                       Timber.e("uiTwoShopping ${uiTwoShopping.toString()}")
-                                       val stateCart = getStateCart(uiTwoShopping)
-                                       stateCart.screenName?.let {
-                                           listener?.updateScreenName(it)
-                                       }
+                                         val stateCart = getStateCart(uiTwoShopping)
+                                        stateCart.screenName?.let {
+                                            listener?.updateScreenName(it)
+                                        }
                                        when (stateCart) {
                                            NOT_ECOMERCE -> {
                                                emptyStateCartViewModel.set(null)
@@ -163,7 +158,7 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                                                eCommerceServiceLabel.set(getAccessModeLabel(uiTwoShopping.eCommerceServices))
                                                eCommerceServiceImageRes.set(getECommerceServiceImageRes(uiTwoShopping.eCommerceServices))
                                                priceCartInterMarche.set(decorateTotalCartPrice(uiTwoShopping.interMarcheTotalCart, locale))
-                                               numberProductIntermarche.set(androidResources.getPluralString(R.plurals.product_list_header_results_nbr, numberOfAvailableItmProducts, uiTwoShopping.numberProductIntermarche))
+                                               numberProductIntermarche.set(androidResources.getPluralString(R.plurals.product_list_header_results_nbr, uiTwoShopping.numberProductIntermarche, uiTwoShopping.numberProductIntermarche))
                                                if (uiTwoShopping.discountItm > 0) {
                                                    discountInterMarche.set(decorateDiscountTwoShoppingCart(uiTwoShopping.discountItm, locale, resources = androidResources))
                                                }
@@ -238,8 +233,7 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
         }
     }
 
-    fun getStateCart(uiTwoShopping: UiTwoShopping): STATE_CART {
-
+    private fun getStateCart(uiTwoShopping: UiTwoShopping): STATE_CART {
         val countMkp = uiTwoShopping.numberProductMkp
         val countItm = uiTwoShopping.numberProductIntermarche
         return if (!uiTwoShopping.isEcommerce) NOT_ECOMERCE else {

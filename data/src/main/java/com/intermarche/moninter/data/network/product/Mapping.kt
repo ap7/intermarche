@@ -52,6 +52,7 @@ internal fun ProductJson.toProduct(): Product {
                    type = productType,
                    priceUnitLabel = unitSalesPriceType?.value,
                    imageUrl = imageUrls?.firstOrNull(),
+                   imageUrls = imageUrls,
                    benefits = benefits,
                    productOrigin = productOrigin,
                    privateData = privateData,
@@ -104,7 +105,8 @@ fun SimilarOfferJson.toDomaine(): SimilarOffer {
             quantity = quantity,
             seller = seller,
             state = state,
-            stock = stock
+            stock = stock,
+            ecoparticipationDeee = ecoparticipationDeee
     )
 }
 

@@ -2,6 +2,7 @@ package com.intermarche.moninter.tools.featureflipping
 
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
+import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.DIDOMI_DEFAULT_VALUE
 import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.DATA_DOME_DEFAULT_VALUE
 import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.DATA_DOME_USER_AGENT_DEFAULT_VALUE
 import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.FAVOURITE_PRODUCTS_LIST_DEFAULT_VALUE
@@ -34,7 +35,8 @@ enum class FeatureEnum(val featureId: Int, val isActivatedByDefault: Boolean = f
     LUCKY_CART(R.id.feature_lucky_cart, isActivatedByDefault = LUCKY_CART_DEFAULT_VALUE),
     DATA_DOME(R.id.feature_data_dome, isActivatedByDefault = DATA_DOME_DEFAULT_VALUE),
     DATA_DOME_USER_AGENT(R.id.feature_data_dome_user_agent, isActivatedByDefault = DATA_DOME_USER_AGENT_DEFAULT_VALUE),
-    TOO_GOOD_TO_GO(R.id.feature_too_good_to_go, isActivatedByDefault = TOO_GOOD_TO_GO_DEFAULT_VALUE);
+    TOO_GOOD_TO_GO(R.id.feature_too_good_to_go, isActivatedByDefault = TOO_GOOD_TO_GO_DEFAULT_VALUE),
+    DIDOMI(R.id.feature_didomi,isActivatedByDefault = DIDOMI_DEFAULT_VALUE);
 
 
     companion object {

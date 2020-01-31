@@ -43,6 +43,7 @@ import com.intermarche.moninter.data.local.sqlite.Transaction
 import com.intermarche.moninter.data.local.sqlite.provideSQLiteMigrations
 import com.intermarche.moninter.data.local.sqlite.toRoomMigration
 import com.intermarche.moninter.data.local.store.user.SharedPrefUserLocalStoreRepository
+import com.intermarche.moninter.data.network.ItmInterceptor
 import com.intermarche.moninter.data.network.account.NetworkSyncAccountService
 import com.intermarche.moninter.data.network.account.activation.EmailActivationApi
 import com.intermarche.moninter.data.network.account.activation.EmailActivationRepositoryImp
@@ -328,8 +329,8 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideStoreLocatorRepository(api: StoreApi, accountApi: AccountApi, storeDetailsCache: Cache<Store>, nextTimeslotsCache: Cache<List<NextTimeSlot>>, onlinePreferences: OnlinePreferences): StoreRepository {
-        return NetworkStoreRepository(api, accountApi, storeDetailsCache, nextTimeslotsCache, onlinePreferences)
+    fun provideStoreLocatorRepository(api: StoreApi, accountApi: AccountApi, storeDetailsCache: Cache<Store>, nextTimeslotsCache: Cache<List<NextTimeSlot>>, onlinePreferences: OnlinePreferences, itmInterceptor: ItmInterceptor): StoreRepository {
+        return NetworkStoreRepository(api, accountApi, storeDetailsCache, nextTimeslotsCache, onlinePreferences, itmInterceptor)
     }
 
     @Provides

@@ -1,14 +1,154 @@
 package com.intermarche.moninter.ui.account.signup
 
+import android.content.Context
+import android.content.Intent
+import android.location.Address
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.AutoCompleteTextView
+import androidx.appcompat.app.AlertDialog
+import androidx.databinding.DataBindingUtil
+import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListener
+import com.intermarche.moninter.R
+import com.intermarche.moninter.databinding.SignupIdentityFormProFragmentBinding
+import com.intermarche.moninter.domain.account.Account.Country
+import com.intermarche.moninter.ui.BasePlacesFragment
+import com.intermarche.moninter.ui.OnAddressResolved
+import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
+import com.intermarche.moninter.ui.account.signup.SignUpViewModel.Listener
+import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import com.intermarche.moninter.utils.displaySnackbar
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
+import javax.inject.Inject
 
-class SignUpTypeProFragment : SignUpTypeProBaseFragment() {
+class SignUpTypeProFragment : BasePlacesFragment(), Listener, OnConnectionFailedListener, OnAddressResolved {
 
     companion object {
         fun newInstance() = SignUpTypeProFragment()
+        const val SHOW_PRO_ACTIVITY_EXTRA = 1249
+        const val SHOW_EMAIL_ACTIVATION_PRO = 1350
     }
 
-    override val onSuccessValidation = {
-        val activity = requireActivity()
-        startActivityForResult(SignUpTypeProActivity.createIntent(activity), SignUpTypeProBaseActivity.SHOW_PRO_ACTIVITY_EXTRA)
+    private fun onSuccessValidation() {
+        requireActivity().finish()
+        goTo(EmailActivationActivity.createFirstStepIntent(requireActivity(), viewModel.form.email!!), SHOW_EMAIL_ACTIVATION_PRO)
     }
+
+    private var alertDialog: AlertDialog? = null
+
+    private lateinit var binding: SignupIdentityFormProFragmentBinding
+
+    @Inject lateinit var viewModel: SignUpViewModel
+
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+        binding = DataBindingUtil.inflate(inflater, R.layout.signup_identity_form_pro_fragment, container, false)
+        binding.model = viewModel
+        tagManager.sendSecondViewCreateAccountParticular()
+        return binding.root
+    }
+
+    override fun onAttach(context: Context?) {
+        super.onAttach(context)
+        requireActivity().injector.signUpComponent().inject(this)
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+    }
+
+    override fun onAccountCreated() {
+        if (isAdded) {
+            tagManager.tagEvent(requireContext(), eventLabel = getString(R.string.event_label_succes), appellant = getString(R.string.interaction_account_creation_identity_create))
+        }
+        onSuccessValidation()
+    }
+
+    override fun onError(error: Throwable) {
+        if (isAdded) {
+            tagManager.tagEvent(requireContext(), eventLabel = getString(R.string.event_label_fail), appellant = getString(R.string.interaction_account_creation_identity_create))
+        }
+
+        when (error) {
+            is EmailAlreadyExistException -> {
+                alertDialog = activity?.showAlertDialog {
+                    setTitle(R.string.signup_email_error_dialog_already_exist_title)
+                    setMessage(R.string.signup_email_error_dialog_already_exist_message)
+                    setPositiveButton(R.string.signup_email_error_dialog_already_exist_action) { dialog, _ -> dialog.dismiss() }
+                    setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
+                }
+            }
+            is InactiveAccountException -> {
+                alertDialog = activity?.showAlertDialog {
+                    setTitle(R.string.signup_email_error_dialog_inactive_account_title)
+                    setMessage(R.string.signup_email_error_dialog_inactive_account_message)
+                    setPositiveButton(R.string.signup_email_error_dialog_inactive_account_action) { dialog, _ -> dialog.dismiss() }
+                    setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
+                }
+            }
+            else -> {
+                alertDialog = activity?.showAlertDialog {
+                    setTitle(R.string.signup_email_error_dialog_unkown_title)
+                    error.message?.let { setMessage(it) }
+                    setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
+                }
+            }
+        }
+    }
+
+    override fun onMissingMandatoryInfoError() {
+        alertDialog = activity?.showAlertDialog {
+            setTitle(R.string.signup_form_alert_title)
+            setMessage(R.string.signup_form_alert_body)
+            setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
+        }
+    }
+
+    override fun onCountryChanged(country: Country) {
+        addressSearchViewModel.countryFilterCode = country.code
+    }
+
+    override fun onAddressResolved(address: Address) {
+        viewModel.form.postCode = address.postalCode ?: ""
+        viewModel.form.city = address.locality ?: ""
+    }
+
+    override val onAddressResolvedListener: OnAddressResolved
+        get() = this
+
+    override fun getAutoCompleteAddress() = binding.root.findViewById<AutoCompleteTextView>(R.id.address_auto_complete)
+
+    override fun updateAddressFieldInViewModel(text: String) {
+        viewModel.form.address = text
+    }
+
+    override fun updateFromViewModelWithPrimaryAddress(secondAddress: String) {
+        super.updateFromViewModelWithPrimaryAddress(secondAddress)
+        viewModel.form.address = secondAddress
+        viewModel.form.addressValidator.validate(secondAddress, true)
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == SHOW_PRO_ACTIVITY_EXTRA)
+            requireActivity().finish()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        viewModel.listener = this
+    }
+
+    override fun onPause() {
+        super.onPause()
+        if (viewModel.listener === this) {
+            viewModel.listener = null
+        }
+        alertDialog?.dismiss()
+    }
+
 }

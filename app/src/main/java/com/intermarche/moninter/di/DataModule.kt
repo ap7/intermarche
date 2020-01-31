@@ -646,5 +646,5 @@ class DataModule {
     }
     @Provides
     @Singleton
-    fun provideLuckyCartRepository(adsApi: LuckyCartApi) : LuckyCartRepository = LuckyCartRepositoryImpl(adsApi)
+    fun provideLuckyCartRepository(adsApi: LuckyCartApi, onlinePreferences: OnlinePreferences) : LuckyCartRepository = LuckyCartRepositoryImpl(adsApi, onlinePreferences, BuildConfig.LUCKY_CART_FALLBACK_USER_ID)
 }

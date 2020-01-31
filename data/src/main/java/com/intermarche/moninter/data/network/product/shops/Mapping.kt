@@ -60,8 +60,8 @@ private fun ProductSearchFilterJson.toFilter() = Query.Filter(id = id,
 
 fun ShopGaleriesJson.toGalleries(): HomeGalleries {
 
-    return HomeGalleries(promoGallery = galleries.filter { it.id == PROMOTIONS.idName }.firstOrNull()?.toGallery(),
-                         homeGallery = galleries.filter { it.id == HOME.idName }.firstOrNull()?.toGallery())
+    return HomeGalleries(promoGallery = galleries.firstOrNull { it.id == PROMOTIONS.idName }?.toGallery(),
+                         homeGallery = galleries.firstOrNull { it.id == HOME.idName }?.toGallery())
 }
 
 fun ShopGalleryJson.toGallery() = Gallery(id = id,

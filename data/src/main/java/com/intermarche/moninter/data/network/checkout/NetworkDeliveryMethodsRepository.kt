@@ -23,6 +23,7 @@ import com.intermarche.moninter.domain.cart.SnapshotItem
 import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import io.reactivex.Single
+import org.threeten.bp.ZonedDateTime
 
 class NetworkDeliveryMethodsRepository(private val checkoutApi: CheckoutApi,
                                        private val shoppingCartRepository: ShoppingCartRepository) : DeliveryMethodsRepository {
@@ -39,7 +40,8 @@ class NetworkDeliveryMethodsRepository(private val checkoutApi: CheckoutApi,
 private fun ElementsForSync.toJson(storeId: String) = CheckoutRequestJson(
         shoppingCart = ShoppingCartJson(
                 cartSnapshot = this.snapshot?.toJson(),
-                events = this.events.map { it.toJson() }
+                events = this.events.map { it.toJson() },
+                dateClient = ZonedDateTime.now().toOffsetDateTime().toString()
         ),
         storeId = storeId
 )

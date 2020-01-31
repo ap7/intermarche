@@ -1,12 +1,15 @@
 package com.intermarche.moninter.ui.home
 
 import android.content.Context
-import androidx.databinding.ObservableArrayList
-import com.google.android.gms.tasks.OnSuccessListener
+import android.os.Bundle
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART
+import com.intermarche.moninter.data.advertisement.AdsFactory
+import com.intermarche.moninter.data.advertisement.Banner
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
+import com.intermarche.moninter.domain.advertisement.AdsEmplacements
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
@@ -34,19 +37,15 @@ import com.intermarche.moninter.domain.store.user.toStoreOrException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.replayWhen
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.tools.featureflipping.FeatureEnum.HOME_V2
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel
-import com.intermarche.moninter.ui.home.view.HomeGalleryViewModelLegacy
-import com.intermarche.moninter.ui.home.view.HomeGalleryViewModelV2
+import com.intermarche.moninter.ui.home.view.HomeGalleryViewModel
 import com.intermarche.moninter.ui.home.view.HomeShopAnimationsListener
 import com.intermarche.moninter.ui.home.view.HomeShopAnimationsViewModel
 import com.intermarche.moninter.ui.loading
 import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.toState
-import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.Optional
 import io.reactivex.Completable
 import io.reactivex.Observable
@@ -69,7 +68,8 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
                     private val userSession: UserSession,
                     private val syncAccountInteractor: SyncAccountInteractor,
                     private val androidResources: AndroidResources,
-                    private val userLocalStoreRepository: UserLocalStoreRepository) {
+                    private val userLocalStoreRepository: UserLocalStoreRepository,
+                    val adsFactory: AdsFactory) {
 
     private val prospectusesRetry = PublishSubject.create<Unit>()
     private val nextSlotsRetry = PublishSubject.create<Unit>()
@@ -82,11 +82,7 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
     }
 
     val homeGalleries by lazy {
-        if (LocalFeatureFlipping.isFeatureActivated(HOME_V2)) {
-            HomeGalleryViewModelV2(getHomeGalleriesInteractor)
-        } else {
-            HomeGalleryViewModelLegacy(getHomeGalleriesInteractor)
-        }
+        HomeGalleryViewModel(getHomeGalleriesInteractor)
     }
 
     fun shopAnimations(animations: List<ShopAnimation>, listener: HomeShopAnimationsListener) = HomeShopAnimationsViewModel(animations, listener)
@@ -121,24 +117,22 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
                                                    withProductDetails = true,
                                                    withStoreDetails = true,
                                                    resultCount = 999,
-                                                   storeId = userLocalStoreRepository.getLocalStore()?.id ?: "")
+                                                   storeId = userLocalStoreRepository.getLocalStore()?.id
+                                                           ?: "")
                         .subscribeOn(ItmSchedulers.io())
                         .flatMap { orderList ->
                             orderList.nearestPickupTimeOrder()?.let { order ->
                                 Single.create<Optional<UiPendingOrder>> {
                                     it.onSuccess(Optional(order.toUiPendingOrder(androidResources, userProfile.getAccount()?.firstName)))
                                 }
-                            } ?: Single.create<Optional<UiPendingOrder>> { it.onSuccess(Optional()) }
+                            }
+                                    ?: Single.create<Optional<UiPendingOrder>> { it.onSuccess(Optional()) }
                         }
             } else {
                 Single.create<Optional<UiPendingOrder>> { it.onSuccess(Optional()) }
             }
                     .toObservable()
         }
-    }
-
-    fun hideGalleries(hide: Boolean) {
-        homeGalleries.hideGalleries(hide)
     }
 
     fun observeStoreNextTimeSlot(): Observable<List<NextTimeSlot>> {
@@ -216,6 +210,23 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
     fun retryLoyalty(): Unit = loyaltyRetry.onNext(true)
     fun retryPendingOrders(): Unit = pendingOrdersRetry.onNext(Unit)
     fun retryShopAnimationsLoad(): Unit = shopAnimationRetry.onNext(Unit)
-    fun retryGalleries(onSuccessListener: ((HomeGalleries) -> Unit)?): Unit = homeGalleries.loadGalleries(onSuccessListener=onSuccessListener)
+    fun retryGalleries(onSuccessListener: ((HomeGalleries) -> Unit)?, forceLoad: Boolean = true): Unit = homeGalleries.loadGalleries(onSuccessListener = onSuccessListener, forceLoad = forceLoad)
+
+    var previousLuckyCartParams: Bundle? = null
+
+    fun loadLuckyCartBanner(pdvId: String? = null): Single<Banner> {
+        adsFactory.clear(LUCKY_CART)
+        return adsFactory.loadBanner(LUCKY_CART, Bundle().apply {
+            pdvId?.let {
+                putString(AdsFactory.KEY_PDV_ID, it)
+                putString(AdsFactory.KEY_PAGE, AdsEmplacements.PAGE_HOME)
+                previousLuckyCartParams = this
+            } ?: previousLuckyCartParams?.let {
+                putAll(it)
+            }
+        })
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+    }
 
 }

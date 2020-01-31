@@ -1,9 +1,8 @@
 package com.intermarche.moninter.data.network.product
 
-import com.intermarche.moninter.data.network.product.CatalogProduct.MKP
+import com.intermarche.moninter.data.network.product.details.toDomain
 import com.intermarche.moninter.domain.product.BenefitType
 import com.intermarche.moninter.domain.product.BundleDiscount
-import com.intermarche.moninter.domain.product.Delivery
 import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.product.Product
@@ -53,6 +52,7 @@ internal fun ProductJson.toProduct(): Product {
                    type = productType,
                    priceUnitLabel = unitSalesPriceType?.value,
                    imageUrl = imageUrls?.firstOrNull(),
+                   imageUrls = imageUrls,
                    benefits = benefits,
                    productOrigin = productOrigin,
                    privateData = privateData,
@@ -62,10 +62,11 @@ internal fun ProductJson.toProduct(): Product {
                    isCumbersome = isDrive24Compatible?.let { !isDrive24Compatible } ?: false,
                    pictograms = pictogram,
                    isAvailableInStore = isAvailableInStore,
-                   collector = toCollector(isCollectorPartners ?: false, collectorLabel, collectorPoint
-                           ?: 0, collectorIcon),
+                   collector = toCollector(isCollectorPartners
+                                                   ?: false, collectorLabel, collectorPoint
+                                                   ?: 0, collectorIcon),
                    offers = offers?.map { it.toDomaine() } ?: emptyList(),
-                   isMarketPlace = marketPlace!=null ,
+                   isMarketPlace = marketPlace != null,
                    marketPlace = marketPlace?.toDomaine())
 
 }
@@ -91,9 +92,10 @@ internal fun ProductJson.ProductTypeJson.toType() = when (code) {
     "PPV" -> PPV
     else -> throw IllegalArgumentException("Product type code not known $code")
 }
-fun SimilarOfferJson.toDomaine():SimilarOffer{
-  return  SimilarOffer(
-            bestOffer=bestOffer,
+
+fun SimilarOfferJson.toDomaine(): SimilarOffer {
+    return SimilarOffer(
+            bestOffer = bestOffer,
             benefits = benefits?.map { it.toBenefit() },
             price = price,
             amount = amount,
@@ -107,7 +109,8 @@ fun SimilarOfferJson.toDomaine():SimilarOffer{
             ecoparticipationDeee = ecoparticipationDeee
     )
 }
-fun ProductMarketPlaceJson.toDomaine():ProductMarketPlace{
+
+fun ProductMarketPlaceJson.toDomaine(): ProductMarketPlace {
     return ProductMarketPlace(
             delivery = delivery,
             state = state,
@@ -118,9 +121,11 @@ fun ProductMarketPlaceJson.toDomaine():ProductMarketPlace{
 
     )
 }
+
 internal fun ProductJson.PictogramJson.toPictogram() = Product.Pictogram(id = idPicto,
                                                                          idCategory = idCategory,
-                                                                         labelCategory = labelCategory ?: "",
+                                                                         labelCategory = labelCategory
+                                                                                 ?: "",
                                                                          imageUrl = imageUrl ?: "",
                                                                          idZone = idZone,
                                                                          tooltip = tooltip ?: "")
@@ -133,26 +138,29 @@ internal fun ProductJson.BenefitJson.toBenefit() = when (category) {
     else -> throw IllegalArgumentException("Benefit type not known $this")
 }
 
-private fun ProductJson.BenefitJson.toImmediateReduction( ) = ImmediateReduction(type = type.toBenefitType(),
-                                                                                                    value = value
-                                                                                                            ?: discount,
-                                                                                                    amount = discount,
-                                                                                                    maxAllowedCount = maxAllowedCount,
-                                                                                                    expirationDate = endDate?.toZonedDateTime())
+private fun ProductJson.BenefitJson.toImmediateReduction() = ImmediateReduction(type = type.toBenefitType(),
+                                                                                value = value
+                                                                                        ?: discount,
+                                                                                amount = discount,
+                                                                                maxAllowedCount = maxAllowedCount,
+                                                                                expirationDate = endDate?.toZonedDateTime(),
+                                                                                flashSale = flashSaleJson?.toDomain())
 
-private fun ProductJson.BenefitJson.toLoyaltyCardBenefit( ) = LoyaltyCardBenefit(type = type.toBenefitType(),
-                                                                                                    value = value
-                                                                                                            ?: discount,
-                                                                                                    amount = discount,
-                                                                                                    maxAllowedCount = maxAllowedCount,
-                                                                                                    expirationDate = endDate?.toZonedDateTime())
+private fun ProductJson.BenefitJson.toLoyaltyCardBenefit() = LoyaltyCardBenefit(type = type.toBenefitType(),
+                                                                                value = value
+                                                                                        ?: discount,
+                                                                                amount = discount,
+                                                                                maxAllowedCount = maxAllowedCount,
+                                                                                expirationDate = endDate?.toZonedDateTime(),
+                                                                                flashSale = flashSaleJson?.toDomain())
 
 private fun ProductJson.BenefitJson.toBundleDiscount() = BundleDiscount(type = type.toBundleDiscountType(),
-                                                                                            value = value ?: discount,
-                                                                                            amount = discount,
-                                                                                            bundleSize = bundleSize!!,
-                                                                                            maxAllowedCount = maxAllowedCount?.div(bundleSize),
-                                                                                            expirationDate = endDate?.toZonedDateTime())
+                                                                        value = value ?: discount,
+                                                                        amount = discount,
+                                                                        bundleSize = bundleSize!!,
+                                                                        maxAllowedCount = maxAllowedCount?.div(bundleSize),
+                                                                        expirationDate = endDate?.toZonedDateTime(),
+                                                                        flashSale = flashSaleJson?.toDomain())
 
 private fun ProductJson.BenefitJson.toProspectusBenefit() = ProspectusBenefit(maxAllowedCount = maxAllowedCount,
                                                                               expirationDate = endDate?.toZonedDateTime())

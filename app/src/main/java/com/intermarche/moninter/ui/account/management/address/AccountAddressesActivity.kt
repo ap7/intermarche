@@ -79,7 +79,7 @@ class AccountAddressesActivity : NavigableActivity(R.layout.account_addresses_ac
      * ViewModel Listeners
      * *********************************************/
     val listener = object : Listener {
-        override fun onCompleateProfil() {
+        override fun oncompleteProfile() {
             goTo(AccountCompletionActivity.createIntent(this@AccountAddressesActivity), COMPLETE_FORM_REQUEST_CODE)
         }
 

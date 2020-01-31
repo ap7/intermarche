@@ -9,7 +9,6 @@ import androidx.recyclerview.widget.ItemTouchHelper.DOWN
 import androidx.recyclerview.widget.ItemTouchHelper.UP
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.ViewHolder
-import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.ActivityHomeCustomisationBinding
 import com.intermarche.moninter.domain.home.KeyHomeItems.COMMANDES
@@ -19,13 +18,10 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
-import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.ui.home.HomeViewModel
-import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModelAdapter
 import com.intermarche.moninter.utils.activityContext
 import com.intermarche.moninter.utils.getViewModel
-import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.isNullOrEmpty
 import io.reactivex.disposables.CompositeDisposable
@@ -133,6 +129,6 @@ class HomeCustomisationActivity : BaseActivity(layoutId = R.layout.activity_home
                                              }, {
                                                  viewModel.updateIsDisabledNowItem(true, GALLERIES)
 
-                                             }, isForCheck = true)
+                                             }, isForCheck = true, forceLoad = true)
     }
 }

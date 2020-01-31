@@ -7,11 +7,8 @@ import com.intermarche.moninter.domain.store.shop.HomeGalleries
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
-import com.intermarche.moninter.tools.featureflipping.FeatureEnum.HOME_V2
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
-import com.intermarche.moninter.utils.mock
 import io.reactivex.Observable
 import org.junit.Before
 import org.junit.Test
@@ -25,7 +22,7 @@ class HomeGalleryViewModelTest {
 
     @Mock private lateinit var interactor: GetHomeGalleriesInteractor
     private val viewModel by lazy {
-        HomeGalleryViewModelLegacy(interactor = interactor)
+        HomeGalleryViewModel(interactor = interactor)
     }
 
     @Before
@@ -34,7 +31,7 @@ class HomeGalleryViewModelTest {
     }
 
     @Test
-    fun should_display_promotion_and_home_galleries_when_returned() {
+    fun should_display_home_galleries_when_returned() {
         //Given
         given(interactor.execute(any())).willReturn(Observable.just(galleries))
 
@@ -42,79 +39,12 @@ class HomeGalleryViewModelTest {
         viewModel.loadGalleries()
 
         //Then
-        assertThat(viewModel.promoImage).isEqualTo(galleries.promoGallery!!.imageUrl)
-        assertThat(viewModel.promoTitle).isEqualTo(galleries.promoGallery!!.title)
-        assertThat(viewModel.displayPromoGallery).isTrue()
-        assertThat(viewModel.displayHomeGallery).isTrue()
-        assertThat(viewModel.loading).isFalse()
-        assertThat(viewModel.error.get()).isFalse()
-    }
-
-    @Test
-    fun should_display_promotion_when_returned_and_home_null() {
-        //Given
-        val galleries = HomeGalleries(
-                promoGallery = toGallery(id = "PROMOTIONS"),
-                homeGallery = null)
-
-        given(interactor.execute(any())).willReturn(Observable.just(galleries))
-
-        //When
-        viewModel.loadGalleries()
-
-        //Then
-        assertThat(viewModel.promoImage).isEqualTo(galleries.promoGallery!!.imageUrl)
-        assertThat(viewModel.promoTitle).isEqualTo(galleries.promoGallery!!.title)
-        assertThat(viewModel.displayPromoGallery).isTrue()
-
-        assertThat(viewModel.displayHomeGallery).isFalse()
-
-        assertThat(viewModel.loading).isFalse()
-        assertThat(viewModel.error.get()).isFalse()
-    }
-
-    @Test
-    fun should_display_home_when_returned_and_promotions_null() {
-        //Given
-        val galleries = HomeGalleries(
-                promoGallery = null,
-                homeGallery = toGallery(id = "HOME", shops = emptyList()))
-
-        given(interactor.execute(any())).willReturn(Observable.just(galleries))
-
-        //When
-        viewModel.loadGalleries()
-
-        //Then
-        assertThat(viewModel.displayPromoGallery).isFalse()
-
-        assertThat(viewModel.displayHomeGallery).isTrue()
-
-        assertThat(viewModel.loading).isFalse()
-        assertThat(viewModel.error.get()).isFalse()
-    }
-
-
-    @Test
-    fun should_not_display_block_when_home_and_promotions_null() {
-        //Given
-        val galleries = HomeGalleries(
-                promoGallery = null,
-                homeGallery = null)
-
-        given(interactor.execute(any())).willReturn(Observable.just(galleries))
-
-        //When
-        viewModel.loadGalleries()
-
-        //Then
-        assertThat(viewModel.displayPromoGallery).isFalse()
-
-        assertThat(viewModel.displayHomeGallery).isFalse()
-
-
-        assertThat(viewModel.loading).isFalse()
-        assertThat(viewModel.error.get()).isTrue()
+        val galleriesList = viewModel.homeGalleryList.map {
+            (it as HomeGalleryItemViewModel)
+        }.toList()
+        assertThat(galleriesList[0].imageUrl).isEqualTo(galleries.homeGallery!!.shops.first().images.mainImageUrl)
+        assertThat(galleriesList[0].gallery.title).isEqualTo(galleries.homeGallery!!.shops.first().title)
+        assertThat(viewModel.displayHomeGallery.get()).isTrue()
     }
 
 

@@ -32,6 +32,7 @@ class LinkDispatcherActivity : SplashFidHelperActivity(R.layout.splash_screen_la
     @Inject lateinit var productCategoryRepository: ProductCategoryRepository
     @Inject lateinit var favouriteListsRepository: FavouriteListsRepository
     @Inject lateinit var syncer: ShoppingCartSyncer
+    @Inject lateinit var notificationsManager: MobileNotificationsManager
 
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(R.style.AppTheme)
@@ -54,7 +55,8 @@ class LinkDispatcherActivity : SplashFidHelperActivity(R.layout.splash_screen_la
                                           syncer,
                                           productCategoryRepository,
                                           favouriteListsRepository,
-                                          userProfile)
+                                          userProfile,
+                                          notificationsManager)
         try {
             uriMapper.dispatchIntent(intent)
         } catch (e: IllegalArgumentException) {

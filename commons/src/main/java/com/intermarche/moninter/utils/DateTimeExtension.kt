@@ -4,10 +4,17 @@ import org.threeten.bp.Instant
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalDateTime
 import org.threeten.bp.LocalTime
+import org.threeten.bp.Year
 import org.threeten.bp.ZoneId
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
+import java.util.Calendar
 import java.util.Date
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.TimeUnit.DAYS
+import java.util.concurrent.TimeUnit.HOURS
+import java.util.concurrent.TimeUnit.MINUTES
+import java.util.concurrent.TimeUnit.SECONDS
 
 fun LocalDate.toEpochMilli(): Long {
     return this.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
@@ -46,4 +53,25 @@ fun String.toLocalDate(formatter: DateTimeFormatter = DateTimeFormatter.ISO_LOCA
 
 private val uiFormatter = DateTimeFormatter.ofPattern("HH:mm")
 fun LocalTime.uiFormat(): String = this.format(uiFormatter)
+fun ZonedDateTime.toCalendar(): Calendar {
+    val calendar = Calendar.getInstance()
+    calendar.set(this.year, this.monthValue - 1, this.dayOfMonth,
+                 this.hour, this.minute, this.second)
+    return calendar
+}
 
+fun Long.milliSecondsToTime(daysNeeded: Boolean = false): Map<TimeUnit, Long> {
+    val mutableMap = mutableMapOf<TimeUnit, Long>()
+    var remainingDays: Long = 0
+    if (daysNeeded) {
+        remainingDays = TimeUnit.MILLISECONDS.toDays(this)
+        mutableMap[DAYS] = remainingDays
+    }
+    val remainingHour = TimeUnit.MILLISECONDS.toHours(this) - DAYS.toHours(remainingDays)
+    mutableMap[HOURS] = remainingHour
+    val remainingMinutes = TimeUnit.MILLISECONDS.toMinutes(this) - HOURS.toMinutes(remainingHour) - DAYS.toMinutes(remainingDays)
+    mutableMap[MINUTES] = remainingMinutes
+    val remainingSeconds = TimeUnit.MILLISECONDS.toSeconds(this) - HOURS.toSeconds(remainingHour) - MINUTES.toSeconds(remainingMinutes) - DAYS.toSeconds(remainingDays)
+    mutableMap[SECONDS] = remainingSeconds
+    return mutableMap
+}

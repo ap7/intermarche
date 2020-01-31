@@ -51,7 +51,7 @@ class ProductUniversesViewModelTest {
     fun should_observe_universes() {
         // Given
         val observable = PublishSubject.create<Triple<Gallery?, List<ProductCategory>, Boolean>>()
-        given(useCase.execute(any())).willReturn(observable)
+        given(useCase.execute(any(), any(), any())).willReturn(observable)
         given(storesManager.getStoreOrError()).willReturn(Single.just(storeData.domain.store.copy(eCommerceServices = listOf(mock()))))
         val observer = viewModel.observeCategories().test()
         // When

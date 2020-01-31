@@ -13,8 +13,10 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.data.advertisement.Banner
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFlashSaleEnabled
 import com.intermarche.moninter.ui.shared.views.product.filter.toColor
 import com.intermarche.moninter.ui.widget.FilterChip
 import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter
@@ -25,19 +27,20 @@ import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.removeOnClickListener
 import com.intermarche.moninter.utils.show
+import com.intermarche.moninter.utils.toCalendar
 import com.intermarche.moninter.utils.unsafeLazy
 
 class ProductListViewManager(private val recyclerView: RecyclerView,
                              private val emptyView: View,
                              headerView: View,
                              private val progressBar: ProgressBar,
-                             private val callbacks: Callbacks,
+                             private val callbacks: Callbacks?,
                              filterEnabled: Boolean = true,
                              sortOrderEnabled: Boolean = true,
                              private val headerEnabled: Boolean = true,
                              private val tagContext: TagContext,
                              private val isProductReplace: Boolean = false,
-                             private val isUserConnected: Boolean) : ProductListAdapter.OnItemClickListener, RefreshCallbacks {
+                             private val isUserConnected: Boolean) : ProductListAdapter.ItemCallBacks, RefreshCallbacks {
 
     companion object {
         private const val STATE_RECYCLER_VIEW = "ProductListViewManager-recycler.view"
@@ -46,9 +49,9 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
     val shouldResetRecyclerPosition = ObservableBoolean(false)
 
     private val headerViewManager by unsafeLazy {
-        val onFilterClick: (() -> Unit)? = if (filterEnabled) { -> callbacks.onFilterClick() } else null
-        val onSortClick: (() -> Unit)? = if (sortOrderEnabled) { -> callbacks.onSortClick() } else null
-        val onFilterDelete: ((filter: Query.Filter) -> Unit)? = if (filterEnabled) { filter -> callbacks.onFilterDelete(filter) } else null
+        val onFilterClick: (() -> Unit)? = if (filterEnabled) { -> callbacks?.onFilterClick() } else null
+        val onSortClick: (() -> Unit)? = if (sortOrderEnabled) { -> callbacks?.onSortClick() } else null
+        val onFilterDelete: ((filter: Query.Filter) -> Unit)? = if (filterEnabled) { filter -> callbacks?.onFilterDelete(filter) } else null
         HeaderViewManager(headerView, onFilterClick, onSortClick, onFilterDelete)
     }
 
@@ -73,13 +76,24 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
         pagingAdapter.maxItems = 0
     }
 
+
     fun setData(totalItemCount: Int,
                 filterCount: Int,
                 selectedFilters: List<Query.Filter>,
                 items: List<ProductCellLayout.Model>,
                 lastPageIndex: Int) {
         progressBar.hide()
-        productsAdapter.updateData(items, DiffUtil.calculateDiff(ProductListAdapter.DiffUtilCallback(productsAdapter.getItems(), items)))
+        val filteredItems = if (isFlashSaleEnabled()) items.toMutableList()
+                .filterNot {
+
+                    it.product.benefits.firstOrNull()?.let { benefit ->
+                        benefit.flashSale?.let { flashSale ->
+                            !flashSale.isValid(benefit.expirationDate?.toCalendar())
+                        } ?: false
+                    } ?: false
+
+                } else items
+        productsAdapter.updateData(filteredItems, DiffUtil.calculateDiff(ProductListAdapter.DiffUtilCallback(productsAdapter.getItems(), items)))
         if (shouldResetRecyclerPosition.get()) {
             recyclerView.scrollToPosition(0)
             shouldResetRecyclerPosition.set(false)
@@ -92,6 +106,14 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
             if (headerEnabled) headerViewManager.bind(totalItemCount, filterCount, selectedFilters)
             emptyView.go()
         }
+    }
+
+    fun setLuckyCartBanner(banner: Banner, position: Int, repeatAfter: Int) {
+        productsAdapter.setLuckyCartBanner(banner, position, repeatAfter)
+    }
+
+    fun setLuckyCartBanner(banner: Banner, position: Int) {
+        productsAdapter.setLuckyCartBanner(banner, position)
     }
 
     fun onLoading() {
@@ -113,6 +135,9 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
         recyclerView.layoutManager?.onRestoreInstanceState(savedInstanceState.getParcelable(STATE_RECYCLER_VIEW))
     }
 
+    fun clearTimersFlashSale() {
+        productsAdapter.clearTimers()
+    }
 
     /* ***************** */
     /*      Adapter      */
@@ -120,7 +145,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
 
     override fun onQuickViewOpen(position: Int, product: Product) {
         recyclerView.postDelayed({ recyclerView.scrollToPosition(position) }, 10)
-        callbacks.onQuickViewOpened(product)
+        callbacks?.onQuickViewOpened(product)
     }
 
     override fun onQuickViewClose(position: Int) {
@@ -128,28 +153,32 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
     }
 
     override fun onShoppingCartClick(model: ProductCellLayout.Model) {
-        callbacks.onShoppingCartClick(model)
+        callbacks?.onShoppingCartClick(model)
     }
 
     override fun onShoppingCartQuantityClick(model: ProductCellLayout.Model) {
-        callbacks.onShoppingCartQuantityClick(model)
+        callbacks?.onShoppingCartQuantityClick(model)
     }
 
     override fun onLoadNext(nextPosition: Int) {
-        callbacks.onNextPageRequested()
+        callbacks?.onNextPageRequested()
     }
 
     override fun onRetry(nextPosition: Int) {
-        callbacks.onRetryRequested()
+        callbacks?.onRetryRequested()
     }
 
     override fun onShowDetails(product: Product, view: ProductCellLayout, position: Int) {
         tagContext.updateProductProperties(product, position)
-        callbacks.onShowDetails(product, view)
+        callbacks?.onShowDetails(product, view)
     }
 
     override fun onAddToShoppingListClick(product: Product) {
-        callbacks.onAddToShoppingListClick(product)
+        callbacks?.onAddToShoppingListClick(product)
+    }
+
+    override fun onFlashSaleFinished(productId: String) {
+        callbacks?.onFlashSaleFinished(productId)
     }
 
     /* ***************** */
@@ -167,6 +196,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
         fun onShowDetails(product: Product, view: ProductCellLayout)
         fun onQuickViewOpened(product: Product)
         fun onAddToShoppingListClick(product: Product)
+        fun onFlashSaleFinished(productId: String)
     }
 
 

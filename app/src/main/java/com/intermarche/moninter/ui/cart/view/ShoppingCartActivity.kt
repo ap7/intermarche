@@ -21,7 +21,6 @@ import com.intermarche.moninter.domain.account.isMinimal
 import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.CartType.MKP
-import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
@@ -58,7 +57,9 @@ import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivi
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
+import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.views.FooterCartView
+import com.intermarche.moninter.ui.showAddProductLimitationDialog
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.handleStoreStatus
@@ -529,6 +530,11 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         if (cartType == MKP) {
             openCustomTab(uri = Uri.parse(urlEnvConfig.mkpStep1Cart))
         } else {
+            if (viewModel.isProductAdditionLimitExceededForProducts()) {
+                val numberOfProductsToDelete = viewModel.shoppingCart.getItems(ITM).size - QuantityUpdateViewModel.MAXIMUM_ITM_PRODUCTS_COUNT
+                showAddProductLimitationDialog(context = this, numberOfProductsToDelete = numberOfProductsToDelete)
+                return
+            }
             val observable = if (isRetry) {
                 viewModel.shoppingCart.retryStepOne()
             } else {
@@ -582,7 +588,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     }
 
     private fun startAccountCompletionFlow() {
-        goTo(AccountCompletionActivity.createIntent(this), COMPLETE_FORM_REQUEST_CODE)
+        goTo(AccountCompletionActivity.createIntent(this, isFromCart = true), COMPLETE_FORM_REQUEST_CODE)
     }
 
     private fun handleError(throwable: Throwable) {

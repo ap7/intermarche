@@ -16,24 +16,33 @@
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
 		android:paddingStart="@dimen/value_16dp"
-		android:paddingTop="@dimen/value_8dp"
-		android:paddingEnd="@dimen/value_16dp"
+ 		android:paddingEnd="@dimen/value_16dp"
 		android:paddingBottom="@dimen/value_8dp"
 		android:transitionGroup="false">
 
-		<ImageView
-			android:id="@+id/product_details_image"
-			imageUrl="@{model.imageUrl}"
-			onError="@{@drawable/ic_product_error}"
-			placeholder="@{@drawable/ic_product_detail_no_visual}"
-			android:layout_width="0dp"
-			android:layout_height="@dimen/value_168dp"
-			android:contentDescription="@{model.description}"
-			android:transitionName="@string/shared_elt_product_image"
-			app:layout_constraintEnd_toEndOf="parent"
-			app:layout_constraintStart_toStartOf="parent"
-			app:layout_constraintTop_toTopOf="parent"
-			tools:src="@drawable/ic_product_error" />
+        <include android:id="@+id/flash_sale_container"
+            layout="@layout/binded_flash_sale"
+            bind:model="@{model}" />
+
+        <androidx.viewpager.widget.ViewPager
+            android:id="@+id/product_image_pager"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/value_168dp"
+            android:transitionName="@string/shared_elt_product_image"
+            app:layout_constraintBottom_toTopOf="@id/product_image_pager_indicator"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <com.pixelcan.inkpageindicator.InkPageIndicator
+            android:id="@+id/product_image_pager_indicator"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/value_8dp"
+            app:ipi_currentPageIndicatorColor="@color/selected_page_indicator"
+            app:ipi_pageIndicatorColor="@color/page_indicator"
+            app:layout_constraintBottom_toBottomOf="@id/product_image_pager"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"/>
 
 		<!-- Brand Image-->
 		<ImageView
@@ -41,8 +50,8 @@
 			imageUrl="@{model.brandImageUrl}"
 			visible="@{model.brandImageVisibility}"
 			android:contentDescription="@string/product_details_brand_image_content_description"
-			app:layout_constraintStart_toStartOf="@+id/product_details_image"
-			app:layout_constraintTop_toTopOf="@+id/product_details_image" />
+			app:layout_constraintStart_toStartOf="@+id/product_image_pager"
+			app:layout_constraintTop_toTopOf="@+id/product_image_pager" />
 
 		<!-- Important Picto -->
 		<include
@@ -51,7 +60,7 @@
 			android:layout_width="wrap_content"
 			android:layout_height="wrap_content"
 			android:layout_marginBottom="@dimen/value_4dp"
-			app:layout_constraintBottom_toBottomOf="@+id/product_details_image"
+			app:layout_constraintBottom_toBottomOf="@+id/product_image_pager"
 			app:layout_constraintBottom_toTopOf="@+id/product_details_volume"
 			app:layout_constraintStart_toStartOf="parent"
 			bind:model="@{model.importantPictoViewModel}" />
@@ -65,7 +74,7 @@
 			android:background="@drawable/volume_textview_shape"
 			android:text="@{model.volume}"
 			android:transitionName="@string/shared_elt_volume"
-			app:layout_constraintBottom_toBottomOf="@+id/product_details_image"
+			app:layout_constraintBottom_toBottomOf="@+id/product_image_pager"
 			app:layout_constraintStart_toStartOf="parent"
 			tools:text="6x50cl" />
 
@@ -79,7 +88,7 @@
 			android:transitionName="@string/shared_elt_description"
 			app:layout_constraintEnd_toEndOf="parent"
 			app:layout_constraintStart_toStartOf="parent"
-			app:layout_constraintTop_toBottomOf="@+id/product_details_image"
+			app:layout_constraintTop_toBottomOf="@+id/product_image_pager"
 			tools:text="Pâturages" />
 
 		<TextView

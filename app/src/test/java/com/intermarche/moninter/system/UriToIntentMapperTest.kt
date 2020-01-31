@@ -96,7 +96,7 @@ internal class UriToIntentMapperTest {
         MockitoAnnotations.initMocks(this)
         LocalFeatureFlipping.init(application = RuntimeEnvironment.application)
         DidomiFeatureFlipping.adjustEnabled = false
-        intentMapper = UriToIntentMapper(activity, userStoreManager, shopRepository, prospectusRepository, userSession, getProductDetailsInteractor, syncer, productCateRepository, favouriteListsRepository, userProfile)
+        intentMapper = UriToIntentMapper(activity, userStoreManager, shopRepository, prospectusRepository, userSession, getProductDetailsInteractor, syncer, productCateRepository, favouriteListsRepository, userProfile, mock())
     }
 
     @Test

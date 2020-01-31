@@ -67,6 +67,7 @@
     <string name="account_menu_personal_data">Données personnelles</string>
     <string name="account_menu_signout">Déconnexion</string>
     <string name="account_menu_terms_of_service">Conditions d\'utilisation</string>
+    <string name="account_signout">Me déconnecter</string>
     <string name="account_signout_msg">Souhaitez-vous vous déconnecter de l\'application Intermarché\u00a0?</string>
     <string name="account_signout_title">Confirmer la déconnexion</string>
     <string name="account_signout_warning_dialog_confirm">@string/confirm</string>
@@ -327,15 +328,12 @@
     <string name="home_action_search">Rechercher</string>
     <string name="home_change_store">Changer de magasin</string>
     <string name="home_pick_store">Sélectionner un magasin</string>
-    <string name="home_pending_order_info_drive_legacy">Vous avez une commande à retirer le %s</string>
-    <string name="home_pending_order_info_livraison_legacy">Vous avez une commande en livraison le %s</string>
     <string name="home_pending_order_info_drive">À retirer le %s</string>
     <string name="home_pending_order_info_livraison">En livraison le %s</string>
     <string name="home_prospectus_empty">Il n\'y a pas de prospectus en ce moment dans votre magasin.</string>
     <string name="home_prospectus_error">Nous sommes désolés, les prospectus n\'ont pas pu être affichés.</string>
     <string name="home_prospectus_error_retry">@string/retry</string>
     <string name="home_prospectus_list_item_validity">Du %1$s au %2$s</string>
-    <string name="home_prospectus_title_legacy">Prospectus</string>
     <string name="home_prospectus_title">Les prospectus de votre magasin</string>
     <string name="home_univers_title">Nos rayons</string>
     <string name="home_store_selected_not_found">Aucun magasin n\'est sélectionné</string>
@@ -717,7 +715,7 @@
     <string name="signup_pro_field_locality">Ville</string>
     <string name="signup_pro_field_phone">Numéro de téléphone</string>
     <string name="signup_pro_field_postcode">Code Postal</string>
-    <string name="signup_pro_field_siren">Siren</string>
+    <string name="signup_pro_field_siren">SIREN</string>
     <string name="signup_pro_field_sublocality">Lieu-dit ou boîte postale</string>
     <string name="signup_pro_optin_body">Accepter de recevoir les communications de la part d\’Intermarché et de ses filiales (Netto, Bricomarché, Roady, etc.)</string>
     <string name="signup_pro_optin_email">Par E-mail*\u00a0:</string>
@@ -891,6 +889,10 @@
     <string name="shopping_cart_partenair_title_view">panier Partenaires</string>
     <string name="shopping_cart_partenair_access_mode_label">Mode de courses : \n%s</string>
 
+    <string name="dialog_products_limitation_title">Pas si vite !</string>
+    <string name="dialog_products_limitation_description">En ajoutant cet article, vous dépassez le nombre maximum autorisé de produits (244). Veuillez retirer un article de votre panier pour l\'ajouter.</string>
+    <string name="dialog_products_limitation_description_with_products_to_delete_number">Votre panier dépasse le nombre maximum autorisé de produits (244). Vous devez retirer %d produits de votre panier pour passer commande.</string>
+
     <plurals name="shopping_cart_item_count">
         <item quantity="one">%d produit</item>
         <item quantity="other">%d produits</item>
@@ -1034,6 +1036,7 @@
     <string name="account_empty_address_desc">Enregistrez votre première adresse\u00a0! Elle sera définie comme adresse de livraison par défaut.</string>
     <string name="account_empty_address_button">Compléter mon compte</string>
     <string name="account_empty_address_msg_dialog">Vous ne pourrez pas finaliser votre commande si votre compte n\'est pas complet. Êtes-vous sur de vouloir quitter cette page ?</string>
+    <string name="account_empty_address_reminder_msg_dialog">Prenez quelques secondes pour compléter votre compte. Et vous pourrez finaliser votre commande !</string>
 
     <string name="account_help_title">Aide et contact</string>
     <string name="account_help_need_help">Besoin d\'aide ou de conseils\u00a0?</string>
@@ -1489,7 +1492,6 @@
     <string name="my_order_home_title">Ma commande</string>
     <string name="my_order_home_title_customisation">Ma commande en cours</string>
     <string name="promo_gallery_title">Toutes nos promotions</string>
-    <string name="feature_home_v_2">Home v2</string>
 
     <!-- Home Content Description-->
     <string name="promo_univer_card_item_content_desc">promo_univer_card_item</string>
@@ -1533,6 +1535,10 @@
     <string name="add_product_to_shopping_list_text">Ajouter ce produit à une liste</string>
     <string name="add_product_to_shopping_list_button">Ajouter</string>
 
+    <!--Flash sal -->
+    <string name="flash_chrono_withoutDay">VENTE FLASH %02dH %02dM %02dS</string>
+    <string name="flash_chrono_withDay">VENTE FLASH %02dJ %02dH %02dM %02dS</string>
+    <string name="flash_sale_stock">%d Exemplaires</string>
     <!--Feature flipping titles-->
     <string name="feature_fid_order_date">Fid en date de commande</string>
     <string name="usual_product_update">modifier produits habituels</string>
@@ -1541,6 +1547,8 @@
     <string name="alcohol_law_title">Interdiction de vente de boissons alcooliques aux mineurs de moins de 18 ans</string>
     <string name="alcohol_law_text">La preuve de majorité de l\'acheteur est exigée au moment de la vente en ligne. CODE DE LA SANTÉ PUBLIQUE, ART.L.3342–1 et L.3353–3</string>
     <string name="feature_favourite_products_list_second_part">favourite products list (2)</string>
+    <string name="feature_lucky_cart">lucky cart</string>
+    <string name="feature_flash_sale">Vente flash</string>
     <string name="feature_data_dome">Datadome</string>
     <string name="feature_data_dome_user_agent">Datadome user agent</string>
 

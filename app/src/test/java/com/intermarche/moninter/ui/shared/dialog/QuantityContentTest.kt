@@ -7,6 +7,7 @@ import com.intermarche.moninter.domain.product.BenefitType
 import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.ProductType.PVI
+import com.intermarche.moninter.domain.product.details.FlashSale
 import com.intermarche.moninter.ui.product.Data
 import com.intermarche.moninter.ui.shared.dialog.QuantityContent.Item
 import kotlinx.android.parcel.Parcelize
@@ -90,7 +91,7 @@ class QuantityContentTest {
         val expected = QuantityContent.UpperLimitType.STOCK
         val product = product.copy(maxQuantityIncrementCount = 100,
                                    stock = 10,
-                                   benefits = listOf(TestBenefit(12)))
+                                   benefits = listOf(TestBenefit(12,null,null)))
         // When
         val upperLimitType = quantityContent.getUpperLimitType(product,offerId = null)
         // Then
@@ -103,7 +104,7 @@ class QuantityContentTest {
         val expected = QuantityContent.UpperLimitType.BENEFIT
         val product = product.copy(maxQuantityIncrementCount = 100,
                                    stock = 20,
-                                   benefits = listOf(TestBenefit(12)))
+                                   benefits = listOf(TestBenefit(12,null,null)))
         // When
         val upperLimitType = quantityContent.getUpperLimitType(product,offerId = null)
         // Then
@@ -139,4 +140,4 @@ class QuantityContentTest {
 }
 
 @Parcelize
-private class TestBenefit(override val maxAllowedProductCount: Int? = null) : Benefit
+private class TestBenefit(override val maxAllowedProductCount: Int? = null, override val flashSale: FlashSale?=null, override val expirationDate: ZonedDateTime?) : Benefit

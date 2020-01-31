@@ -7,6 +7,7 @@ import co.datadome.sdk.DataDomeSDK
 import com.google.gson.Gson
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.app.NeedReLoggingManager
+import com.intermarche.moninter.data.advertisement.LuckyCartApi
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.local.account.ItmConnectTokenProvider
 import com.intermarche.moninter.data.network.ItmInterceptor
@@ -355,5 +356,12 @@ class NetworkModule {
     fun provideDataLayerApi(okHttpClient: OkHttpClient, urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory): DataLayerApi {
         return buildRetrofit(okHttpClient, urlEnvConfig.dataLayerUrl, gsonConverterFactory)
                 .create(DataLayerApi::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideLuckyCartApi(okHttpClient: OkHttpClient, urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory): LuckyCartApi {
+        return buildRetrofit(okHttpClient, urlEnvConfig.luckyCartBaseUrl, gsonConverterFactory)
+                .create(LuckyCartApi::class.java)
     }
 }

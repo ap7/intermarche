@@ -7,7 +7,9 @@ import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsVal
 import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.DATA_DOME_USER_AGENT_DEFAULT_VALUE
 import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.FAVOURITE_PRODUCTS_LIST_DEFAULT_VALUE
 import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.FAVOURITE_PRODUCTS_LIST_SECOND_PART_DEFAULT_VALUE
+import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.FLASH_SALE_DEFAULT_VALUE
 import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.GOOGLE_ANALYTICS_DEFAULT_VALUE
+import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.LUCKY_CART_DEFAULT_VALUE
 
 /**
  * Enum which contains list of flippable features with their id in feature_flipping_menu
@@ -16,7 +18,6 @@ enum class FeatureEnum(val featureId: Int, val isActivatedByDefault: Boolean = f
     SYNC_CART(R.id.feature_cart),
     AT_DEBUGGER(R.id.feature_at_debugger),
     OKHTTP_LOGS(R.id.feature_okhttp_logs, isActivatedByDefault = BuildConfig.OKHTTP_LOGS_DEFAULT),
-    HOME_V2(R.id.feature_home_v_2, isActivatedByDefault = FeatureFlippingDefaultsValues.HOME_V2_DEFAULT_VALUE),
     MARKET_PLACE(R.id.feature_market_place, isActivatedByDefault = FeatureFlippingDefaultsValues.MARKET_PLACE_DEFAULT_VALUE),
     HISTORIC_SEARCH(R.id.feature_search_historic, isActivatedByDefault = FeatureFlippingDefaultsValues.SEARCH_HISTORIC_DEFAULT_VALUE),
     SEARCH_WITH_SCAN(R.id.feature_search_with_scan, isActivatedByDefault = FeatureFlippingDefaultsValues.SEARCH_WITH_SCAN_DEFAULT_VALUE),
@@ -28,8 +29,9 @@ enum class FeatureEnum(val featureId: Int, val isActivatedByDefault: Boolean = f
     JACKPOT(R.id.feature_jackpot, isActivatedByDefault = FeatureFlippingDefaultsValues.JACKPOT_DEFAULT_VALUE),
     FAVOURITE_PRODUCTS_LIST(R.id.feature_favourite_products_list, isActivatedByDefault = FAVOURITE_PRODUCTS_LIST_DEFAULT_VALUE),
     FAVOURITE_PRODUCTS_LIST_SECOND_PART(R.id.feature_favourite_products_list_second_part, isActivatedByDefault = FAVOURITE_PRODUCTS_LIST_SECOND_PART_DEFAULT_VALUE),
-    GOOGLE_ANALYTICS(R.id.feature_ga,isActivatedByDefault = GOOGLE_ANALYTICS_DEFAULT_VALUE),
-    DIDOMI(R.id.feature_didomi,isActivatedByDefault = DIDOMI_DEFAULT_VALUE),
+    GOOGLE_ANALYTICS(R.id.feature_ga, isActivatedByDefault = GOOGLE_ANALYTICS_DEFAULT_VALUE),
+    FLASH_SALE(R.id.feature_flash_sale, isActivatedByDefault = FLASH_SALE_DEFAULT_VALUE),
+    LUCKY_CART(R.id.feature_lucky_cart, isActivatedByDefault = LUCKY_CART_DEFAULT_VALUE),
     DATA_DOME(R.id.feature_data_dome, isActivatedByDefault = DATA_DOME_DEFAULT_VALUE),
     DATA_DOME_USER_AGENT(R.id.feature_data_dome_user_agent, isActivatedByDefault = DATA_DOME_USER_AGENT_DEFAULT_VALUE);
 

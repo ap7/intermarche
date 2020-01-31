@@ -83,6 +83,7 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
     }
 
 
+
     override fun setContentView(layoutResID: Int) {
         super.setContentView(layoutResID)
         initToolbar()

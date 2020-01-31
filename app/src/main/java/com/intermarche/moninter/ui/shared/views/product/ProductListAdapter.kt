@@ -69,10 +69,10 @@ class ProductListAdapter(private val context: Context,
 
     fun setButterFly(butterFlyModel: ButterFlyModel?) {
         this.butterFlyModel = butterFlyModel
-        if (models.size >= 3) {
-            if (models[2] is ButterFlyModel) {
-                if (butterFlyModel == null) models.removeAt(2) else models[2] = butterFlyModel
-                notifyItemChanged(2)
+        if (models.size >= (CRITEO_BANNER_POSITION+1)) {
+            if (models[CRITEO_BANNER_POSITION] is ButterFlyModel) {
+                if (butterFlyModel == null) models.removeAt(CRITEO_BANNER_POSITION) else models[CRITEO_BANNER_POSITION] = butterFlyModel
+                notifyItemChanged(CRITEO_BANNER_POSITION)
             } else {
                 attachButterFly()
             }
@@ -330,6 +330,7 @@ class ProductListAdapter(private val context: Context,
     }
 
     companion object {
+        const val CRITEO_BANNER_POSITION = 3
         private fun addOnProductClickListener(itemClickListener: ItemCallBacks?, productCellLayout: ProductCellLayout, position: Int): ProductClickListener {
             return object : ProductClickListener {
                 override fun onShoppingCartQuantityClick(view: ProductCellLayout, model: CellProductModel) {

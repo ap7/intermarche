@@ -4,10 +4,9 @@ import android.os.Bundle
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.intermarche.moninter.analytics.TagContext.Companion.USER_ID_KEY
 import com.intermarche.moninter.analytics.TagManager.EComTag
-import com.intermarche.moninter.data.analytics.trackers.DidomiFeatureFlipping
+import com.intermarche.moninter.tools.featureflipping.DidomiFeatureFlipping
 import com.intermarche.moninter.data.util.TagAnalyticsResponseJson.EventTag
 import com.intermarche.moninter.data.util.TagAnalyticsResponseJson.ScreenTAG
-import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 
 class FireBaseTagManager(private val fireBaseAnalytics: FirebaseAnalytics) {

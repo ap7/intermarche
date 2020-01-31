@@ -105,7 +105,8 @@ fun SimilarOfferJson.toDomaine(): SimilarOffer {
             quantity = quantity,
             seller = seller,
             state = state,
-            stock = stock
+            stock = stock,
+            ecoparticipationDeee = ecoparticipationDeee
     )
 }
 

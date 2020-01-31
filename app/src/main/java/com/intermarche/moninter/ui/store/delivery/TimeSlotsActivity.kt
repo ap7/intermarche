@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.os.Parcelable
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_DRIVE_STEP
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_LIVRAISON_DOMICILE_STEP
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_LIVRAISON_STEP
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -21,7 +22,7 @@ import javax.inject.Inject
 
 class TimeSlotsActivity : PagerViewBaseActivity(R.layout.time_slots_activity) {
     override var id: Int? = R.id.time_slots_viewpager
-    override var screenNamesList: List<String>? = listOf(SCREEN_EVENT_DRIVE_STEP, SCREEN_EVENT_LIVRAISON_STEP)
+    override var screenNamesList: List<String>? = listOf(SCREEN_EVENT_DRIVE_STEP, SCREEN_EVENT_LIVRAISON_STEP,SCREEN_EVENT_LIVRAISON_DOMICILE_STEP)
 
     companion object {
         private const val EXTRA_ACCESS_MODE_PARAM = "EXTRA_ACCESS_MODE_PARAM"

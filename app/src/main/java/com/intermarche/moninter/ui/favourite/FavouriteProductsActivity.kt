@@ -210,7 +210,7 @@ class FavouriteProductsActivity : NavigableActivity(R.layout.favourite_products_
             dialog = addToShoppingCart(model.product, tagManager = tagManager, action = { quantity ->
                 viewModel.updateItemQuantity(model.product, quantity)
 
-            })
+            }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(model.product)))
             tagManager.sendAddToCartFromFavourites(model.product)
             tagManager.sendAdjustAddToCartEvent()
         }

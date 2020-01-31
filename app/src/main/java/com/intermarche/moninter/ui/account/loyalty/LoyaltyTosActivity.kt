@@ -166,10 +166,10 @@ class ToSWebView(context: Context?, attrs: AttributeSet? = null) : WebView(conte
         scrollListener = listener
     }
 
-    override fun onScrollChanged(l: Int, t: Int, oldl: Int, oldt: Int) {
-        super.onScrollChanged(l, t, oldl, oldt)
-        val contentHeight = Math.round(computeVerticalScrollRange() * scaleY)
-        val cutoff = contentHeight - height - 10
-        if (scrollY >= cutoff) scrollListener?.onBottomReached()
+    override fun onOverScrolled(scrollX: Int, scrollY: Int, clampedX: Boolean, clampedY: Boolean) {
+        super.onOverScrolled(scrollX, scrollY, clampedX, clampedY)
+        if (clampedY && scrollY != 0) {
+            scrollListener?.onBottomReached()
+        }
     }
 }

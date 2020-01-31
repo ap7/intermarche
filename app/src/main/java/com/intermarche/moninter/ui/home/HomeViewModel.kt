@@ -37,12 +37,9 @@ import com.intermarche.moninter.domain.store.user.toStoreOrException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.replayWhen
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.tools.featureflipping.FeatureEnum.HOME_V2
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel
-import com.intermarche.moninter.ui.home.view.HomeGalleryViewModelLegacy
-import com.intermarche.moninter.ui.home.view.HomeGalleryViewModelV2
+import com.intermarche.moninter.ui.home.view.HomeGalleryViewModel
 import com.intermarche.moninter.ui.home.view.HomeShopAnimationsListener
 import com.intermarche.moninter.ui.home.view.HomeShopAnimationsViewModel
 import com.intermarche.moninter.ui.loading
@@ -85,11 +82,7 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
     }
 
     val homeGalleries by lazy {
-        if (LocalFeatureFlipping.isFeatureActivated(HOME_V2)) {
-            HomeGalleryViewModelV2(getHomeGalleriesInteractor)
-        } else {
-            HomeGalleryViewModelLegacy(getHomeGalleriesInteractor)
-        }
+        HomeGalleryViewModel(getHomeGalleriesInteractor)
     }
 
     fun shopAnimations(animations: List<ShopAnimation>, listener: HomeShopAnimationsListener) = HomeShopAnimationsViewModel(animations, listener)
@@ -217,7 +210,7 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
     fun retryLoyalty(): Unit = loyaltyRetry.onNext(true)
     fun retryPendingOrders(): Unit = pendingOrdersRetry.onNext(Unit)
     fun retryShopAnimationsLoad(): Unit = shopAnimationRetry.onNext(Unit)
-    fun retryGalleries(onSuccessListener: ((HomeGalleries) -> Unit)?): Unit = homeGalleries.loadGalleries(onSuccessListener = onSuccessListener)
+    fun retryGalleries(onSuccessListener: ((HomeGalleries) -> Unit)?, forceLoad: Boolean = true): Unit = homeGalleries.loadGalleries(onSuccessListener = onSuccessListener, forceLoad = forceLoad)
 
     var previousLuckyCartParams: Bundle? = null
 

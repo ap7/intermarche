@@ -14,6 +14,7 @@ import com.intermarche.moninter.ui.shared.views.form.Field.LastNameField
 import com.intermarche.moninter.ui.shared.views.form.Field.PhoneField
 import com.intermarche.moninter.ui.shared.views.form.Field.PhoneType.ANY
 import com.intermarche.moninter.ui.shared.views.form.Field.PostCodeField
+import com.intermarche.moninter.ui.shared.views.form.Field.SirenField
 import com.intermarche.moninter.ui.shared.views.form.Field.SmsOptinField
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.utils.bindable
@@ -38,6 +39,8 @@ class FullFormModel(defaultCountry: Country?,
 
     @get:Bindable
     var siren: String? by bindable(null, BR.siren)
+
+    val sirenValidator = SirenField
 
     @get:Bindable
     var storeId: String? by bindable(null, BR.storeId)

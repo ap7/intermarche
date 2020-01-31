@@ -291,5 +291,15 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
+        <View style="@style/separatorHorizontal"/>
+
+        <TextView android:id="@+id/account_signout_textview"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/account_signout"
+            android:background="@color/off_white"
+            android:textAlignment="center"
+            android:textAppearance="@style/AppTheme.TextAppearance.redBold"
+            android:padding="@dimen/value_16dp"/>
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

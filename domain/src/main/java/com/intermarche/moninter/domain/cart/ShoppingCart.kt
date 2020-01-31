@@ -12,6 +12,7 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronized
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.SimilarOffer
 import com.intermarche.moninter.domain.product.computePrice
+import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.utils.Optional
@@ -385,11 +386,11 @@ fun Collection<Item>.isEqualTo(other: Collection<Item>): Boolean {
 
 //FIXME
 val Collection<Item>.substitutables: List<Item>
-    get() = filter { it.product.isSubstitutable }
+    get() = filter { it.product.isSubstitutable && it.product.isAvailable}
 
 //FIXME
 val Collection<Item>.isSubstituteAll: Boolean
-    get() = substitutables.let { list -> if (list.isEmpty()) false else !list.any { !it.acceptsSubstitution } }
+    get() = substitutables.let { list -> if (list.isEmpty()) false else !list.filter { it.product.isAvailable }.any { !it.acceptsSubstitution } }
 
 enum class CartType {
     MKP, ITM, ALL

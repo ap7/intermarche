@@ -24,6 +24,7 @@ data class Product(
         val isSubstitutable: Boolean = true,
         val type: ProductType?,
         val imageUrl: String?,
+        val imageUrls: List<String>?,
         var privateData: String?,
         val benefits: List<Benefit> = emptyList(),
         val isCumbersome: Boolean = false,
@@ -136,7 +137,8 @@ data class SimilarOffer(
         val prixBarre: Double?,
         val quantity: Int = 0,
         val stock: Int?,
-        @SerializedName("avantages") val benefits: List<Benefit>?
+        @SerializedName("avantages") val benefits: List<Benefit>?,
+        @SerializedName("ecoparticipationDeee") val ecoparticipationDeee: Double? = null
 ) : Parcelable
 
 @Parcelize

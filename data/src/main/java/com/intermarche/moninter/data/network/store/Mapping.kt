@@ -23,7 +23,7 @@ internal fun StoreJson.toStore(): Store {
     val openingDays = this.calendar?.toOpeningDays().orEmpty()
     return Store(id = pos,
                  tradeNameLabel = tradeNameLabel.firstWord().toLowerCase().capitalize(),
-                 modelLabel = modelLabel.firstWord().toLowerCase().capitalize(),
+                 modelLabel = modelLabel?.firstWord()?.toLowerCase()?.capitalize()?:"",
                  address = this.extractAddress(),
                  contact = contacts?.toContact(),
                  services = eCommerce?.services?.map { it.toService() } ?: emptyList(),

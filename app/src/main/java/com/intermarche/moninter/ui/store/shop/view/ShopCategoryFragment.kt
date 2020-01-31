@@ -117,15 +117,15 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
 
         disposables += viewModel.loadLuckyCartBanner(parentShop.shopId)
                 .subscribe({ banner ->
-                    productListViewManager.setLuckyCartBanner(banner, 2, 30)
-                    activity?.let { context ->
-                        if (context is NavigableActivity) {
-                            context.addLuckyCartClick(banner)
-                        }
-                    }
-                }, {
-                    Timber.e(it)
-                })
+                               productListViewManager.setLuckyCartBanner(banner, 2, 30)
+                               activity?.let { context ->
+                                   if (context is NavigableActivity) {
+                                       context.addLuckyCartClick(banner)
+                                   }
+                               }
+                           }, {
+                               Timber.e(it)
+                           })
     }
 
     private fun isPromotion(): Boolean {
@@ -185,7 +185,7 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
     override fun onShoppingCartClick(model: CellProductModel) {
         dialog = activity!!.addToShoppingCart(model.product, tagManager = tagManager, action = { quantity ->
             viewModel.updateItemQuantity(model.product, quantity)
-        })
+        }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(model.product)))
         tagManager.sendAddToCartFromShop(model.product)
         tagManager.sendAdjustAddToCartEvent()
     }
@@ -199,6 +199,7 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
     override fun onQuickViewOpened(product: Product) {
         // TODO tag
     }
+
     override fun onFlashSaleFinished(productId: String) {
         viewModel.removeFlashSaleFromShoppingCart(productId)
     }

@@ -29,6 +29,7 @@ import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
+import com.intermarche.moninter.ui.showAddProductLimitationDialog
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.utils.PriceFormatter
@@ -120,7 +121,7 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
         dialog = addToShoppingCart(model.product, tagManager = tagManager, action = { quantity ->
             viewModel.updateItemQuantity(model.product, quantity)
 
-        })
+        }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(model.product)))
     }
 
     override fun onShoppingCartQuantityClick(model: CellProductModel) {
@@ -140,11 +141,15 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
 
     override fun onAddAllItems() {
         val availableProducts = viewModel.availableShoppingListProducts
+        if (viewModel.isProductAdditionLimitExceededForProducts(availableProducts)) {
+            showAddProductLimitationDialog(this)
+            return
+        }
         val totalAmount = availableProducts.map { it.price }.sum()
         dialog = showAlertDialog {
             setTitle(R.string.add_all_items_popup_title)
             setMessage(if (availableProducts.isEmpty()) getString(R.string.add_all_items_popup_value_only_unavailable_products)
-                       else getString(R.string.add_all_items_popup_value, PriceFormatter.format(locale = Locale.getDefault(), currency = Currency.getInstance("EUR"), price = totalAmount)))
+                       else getString(if (availableProducts.size == viewModel.allShoppingListProducts.size) R.string.add_all_items_popup_value_only_available_products else R.string.add_all_items_popup_value, PriceFormatter.format(locale = Locale.getDefault(), currency = Currency.getInstance("EUR"), price = totalAmount)))
             setPositiveButton(R.string.add_all_items_popup_button_add) { dialog, _ ->
                 dialog.dismiss()
                 viewModel.allShoppingListProducts.map {

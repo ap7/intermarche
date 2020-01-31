@@ -71,13 +71,13 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
         get() = syncedSnapshot.get()
 
     override val cartId: String
-        get() = dao.cartId?: kotlin.run {
+        get() = dao.cartId ?: kotlin.run {
             val anonymousCartId = getAnonymousCartId()
-                dao.cartId =anonymousCartId
+            dao.cartId = anonymousCartId
             return@run anonymousCartId
         }
 
-     fun getAnonymousCartId() :String{
+    fun getAnonymousCartId(): String {
         val currentDate = Calendar.getInstance().time
         val simpleDateFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSZZZZZ", Locale.FRANCE)
         return "Anonymous -${simpleDateFormat.format(currentDate)}"
@@ -116,8 +116,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                                                                                      acceptsSubstitution = false,
                                                                                                      isSynced = true,
                                                                                                      price = if (isUserConnected) {
-                                                                                                         it.amount
-                                                                                                                 ?: it.price * it.quantity
+                                                                                                         it.amount ?: it.price * it.quantity
                                                                                                      } else {
                                                                                                          it.price * it.quantity
                                                                                                      },
@@ -303,7 +302,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
             offer?.price?.let {
                 if (it != 0.0) {
                     price = it * globalQuantity
-                }else{
+                } else {
                     offer.amount?.let {
                         price = it * globalQuantity
                     } ?: 0.0
@@ -436,7 +435,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
             is FilledSynchronizedItems -> tuple(synchronizedItems.items.map { it.toSnapshotEvent(synchronizedItems.lastSynchronizedDateTime) },
                                                 synchronizedItems.lastSynchronizedDateTime,
                                                 synchronizedItems.acceptsSubstitution,
-                                                synchronizedItems.amount - cartMkp.values.sumByDouble { it.price },
+                                                synchronizedItems.amount,
                                                 synchronizedItems.detailPaniers
             )
         }
@@ -504,7 +503,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
      * Drop the basket (on disconnect). Clear the database.
      */
     override fun drop(cartType: CartType): Completable {
-        dao.cartId=getAnonymousCartId()
+        dao.cartId = getAnonymousCartId()
         return dao.clear()
                 .subscribeOn(ItmSchedulers.computation())
                 .doFinally {

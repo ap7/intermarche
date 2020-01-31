@@ -9,7 +9,7 @@
 
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.substitution.SubstituableProductViewModel"/>
+            type="com.intermarche.moninter.ui.substitution.SubstitutableProductViewModel"/>
 
     </data>
 
@@ -27,10 +27,11 @@
         <androidx.appcompat.widget.AppCompatCheckBox
             android:id="@+id/cart_item_substitution_check"
             visible="@{model.isSubstitutable}"
-            whenNotVisible='@{"invisible"}'
+            whenNotVisible='@{"gone"}'
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/value_8dp"
+            android:layout_marginEnd="@dimen/value_8dp"
             android:checked="@{model.isChecked}"
             android:clickable="false"
             android:focusable="false"
@@ -51,15 +52,14 @@
         <ImageView
             android:id="@+id/cart_item_image"
             imageUrl="@{model.imageUrl}"
-            onError="@{@drawable/ic_product_no_visual}"
+            onError="@{@drawable/ic_product_error}"
             placeholder="@{@drawable/bg_product_placeholder}"
             android:layout_width="@dimen/value_96dp"
             android:layout_height="@dimen/value_112dp"
             android:contentDescription="@null"
-            android:scaleType="center"
-            app:layout_constraintStart_toEndOf="@id/cart_item_substitution_check"
+             app:layout_constraintStart_toEndOf="@id/cart_item_substitution_check"
             app:layout_constraintTop_toTopOf="parent"
-            tools:src="@drawable/ic_product_no_visual"/>
+            tools:src="@drawable/ic_product_error"/>
 
         <TextView
             android:id="@+id/cart_item_volume"
@@ -177,6 +177,7 @@
             android:drawablePadding="@dimen/value_8dp"
             android:drawableStart="@drawable/ic_info"
             android:text="@string/substitution_not_substitutable"
+            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/cart_item_benefit"/>
 
     </androidx.constraintlayout.widget.ConstraintLayout>

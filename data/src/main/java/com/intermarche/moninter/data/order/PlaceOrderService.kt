@@ -16,6 +16,7 @@ import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.checkout.OrderRecap
 import io.reactivex.Completable
 import io.reactivex.Single
+import org.threeten.bp.ZonedDateTime
 
 class PlaceOrderService(private val shoppingCartRepository: ShoppingCartRepository,
                         private val checkoutApi: CheckoutApi,
@@ -28,7 +29,7 @@ class PlaceOrderService(private val shoppingCartRepository: ShoppingCartReposito
                         when (snapshot) {
                             null -> Single.error(IllegalStateException("Should not happen, snapshot should be filled"))
                             else -> checkoutApi
-                                    .placeOrder(order.toJson(snapshot.toJson()))
+                                    .placeOrder(order.toJson(snapshot.toJson(), ZonedDateTime.now().toOffsetDateTime().toString()))
                                     .map { orderResponse ->
                                         orderResponse.toOrderRecap(shoppingCartRepository.cartId, shoppingCartRepository.getAll(ITM).toList())
                                     }
@@ -44,7 +45,7 @@ class PlaceOrderService(private val shoppingCartRepository: ShoppingCartReposito
                     .flatMap { (snapshot) ->
                         when (snapshot) {
                             null -> Single.error(RuntimeException("Should not happen, snapshot should be filled"))
-                            else -> checkoutApi.placeOrder(order.toJson(snapshot.toJson())).map { orderResponse ->
+                            else -> checkoutApi.placeOrder(order.toJson(snapshot.toJson(), ZonedDateTime.now().toOffsetDateTime().toString())).map { orderResponse ->
                                 orderResponse.toOrderPaymentRedirection(shoppingCartRepository.cartId, shoppingCartRepository.getAll(ITM).toList())
                             }
                         }

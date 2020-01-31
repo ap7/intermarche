@@ -859,7 +859,7 @@
         <item name="android:layout_alignParentEnd">true</item>
     </style>
 
-    <style name="AppTheme.TextAppearance.addShoppingList">
+    <style name="AppTheme.TextAppearance.redBold">
         <item name="android:textColor">@color/intermarche_red</item>
         <item name="android:fontFamily">@font/opensans_bold</item>
     </style>

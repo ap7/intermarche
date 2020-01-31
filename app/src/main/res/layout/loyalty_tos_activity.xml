@@ -1,34 +1,29 @@
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical">
 
-    <include layout="@layout/toolbar"/>
+    <include layout="@layout/toolbar" />
 
-    <com.intermarche.moninter.ui.account.loyalty.ToSWebView
-        android:id="@+id/loyalty_tos_webview"
+    <com.intermarche.moninter.ui.account.loyalty.ToSWebView android:id="@+id/loyalty_tos_webview"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         app:layout_constraintBottom_toTopOf="@+id/loyalty_tos_accept_button"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/toolbar"/>
+        app:layout_constraintTop_toBottomOf="@+id/toolbar" />
 
-    <ProgressBar
-        android:id="@+id/loyalty_tos_loader"
+    <ProgressBar android:id="@+id/loyalty_tos_loader"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toTopOf="parent"/>
+        app:layout_constraintTop_toTopOf="parent" />
 
     <!-- Error -->
-    <LinearLayout
-        android:id="@+id/loyalty_tos_error_layout"
+    <LinearLayout android:id="@+id/loyalty_tos_error_layout"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         app:layout_constraintLeft_toLeftOf="parent"
@@ -39,43 +34,41 @@
         android:background="?selectableItemBackground">
 
         <ImageView android:id="@+id/loyalty_tos_webview_error_image"
-                   android:layout_width="@dimen/value_40dp"
-                   android:layout_height="@dimen/value_40dp"
-                   android:layout_marginTop="@dimen/value_80dp"
-                   android:contentDescription="@null"
-                   app:srcCompat="@drawable/ic_retry"/>
+            android:layout_width="@dimen/value_40dp"
+            android:layout_height="@dimen/value_40dp"
+            android:layout_marginTop="@dimen/value_80dp"
+            android:contentDescription="@null"
+            app:srcCompat="@drawable/ic_retry" />
 
         <TextView android:id="@+id/loyalty_tos_webview_error_text"
-                  android:layout_width="wrap_content"
-                  android:layout_height="wrap_content"
-                  android:layout_marginTop="@dimen/value_16dp"
-                  android:gravity="center_horizontal"
-                  android:text="@string/loyalty_tos_error"
-                  android:textColor="@color/text_strong_shade"/>
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/value_16dp"
+            android:gravity="center_horizontal"
+            android:text="@string/loyalty_tos_error"
+            android:textColor="@color/text_strong_shade" />
 
         <TextView android:id="@+id/loyalty_tos_webview_error_retry"
-                  style="@style/AppTheme.Button.Borderless"
-                  android:layout_width="wrap_content"
-                  android:layout_height="wrap_content"
-                  android:layout_marginTop="@dimen/value_16dp"
-                  android:background="@null"
-                  android:clickable="false"
-                  android:focusable="false"
-                  android:text="@string/loyalty_tos_error_retry"/>
+            style="@style/AppTheme.Button.Borderless"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/value_16dp"
+            android:background="@null"
+            android:clickable="false"
+            android:focusable="false"
+            android:text="@string/loyalty_tos_error_retry" />
     </LinearLayout>
 
-    <com.intermarche.moninter.ui.widget.LoadingButton
-        android:id="@+id/loyalty_tos_accept_button"
+    <com.intermarche.moninter.ui.widget.LoadingButton android:id="@+id/loyalty_tos_accept_button"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
         android:layout_marginBottom="@dimen/value_16dp"
-        android:layout_marginTop="@dimen/value_16dp"
         android:text="@string/loyalty_tos_accept_button"
-        android:visibility="gone"
+        android:visibility="invisible"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/loyalty_tos_webview"/>
+        app:layout_constraintTop_toBottomOf="@id/loyalty_tos_webview" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

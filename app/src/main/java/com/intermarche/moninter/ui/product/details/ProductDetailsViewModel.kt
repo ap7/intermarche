@@ -141,6 +141,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
      * ****************************************/
 
     val imageUrl = product.imageUrl
+    val imageUrls = product.imageUrls
     val brand = product.brand
     val description = product.label
     val conditioning = product.conditioning
@@ -152,12 +153,15 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val visibilityPictos = ObservableField<Boolean>(false)
     val price = ObservableField<Spannable>()
     val flashSaleViewModel = FlashSaleViewModel()
+    private var currentPrixBarreMarketPlace: Double? = product.marketPlace?.offers?.firstOrNull { it.bestOffer }?.prixBarre
 
 
     private fun getOriginPriceSpannable(): Spannable? {
-        return currentPrixBarreMarketPlace?.let {
-            PriceFormatter.format(Locale.getDefault(), currency, it, 2).toSpannable().withStrikethrough()
-        } ?: kotlin.run {
+        return if (isMarketPlace) {
+            currentPrixBarreMarketPlace?.let {
+                PriceFormatter.format(Locale.getDefault(), currency, it, 2).toSpannable().withStrikethrough()
+            }
+        } else {
             with(product) {
                 if (hasUnitDiscount)
                     decoratePriceBeforeDiscount(Locale.getDefault(), currency, 1)
@@ -165,6 +169,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                     null
             }
         }
+
     }
 
     fun onAddToListCLickListener() {
@@ -258,6 +263,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         price.set(decoratePriceMkp(price = similarOffer.amount
                 ?: 0.0, locale = Locale.getDefault(), resources = resources, hasDiscount = similarOffer.prixBarre != null))
         val similarOfferToAdd = product.marketPlace?.offers?.firstOrNull { it.offerId == currentOfferId }
+        ecoTaxPrice.set(similarOffer.ecoparticipationDeee)
         stateLabel = similarOffer.state
         currentPrixBarreMarketPlace = similarOffer.prixBarre
         benefit = similarOffer.benefits?.firstOrNull()
@@ -316,7 +322,6 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
  * private dynamic vals
  * ****************************************/
 
-    private var currentPrixBarreMarketPlace: Double? = null
     private var countDownTimerFlashSale: CountDownTimer? = null
 
 /* ****************************************
@@ -513,7 +518,9 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
             similarOffers.addAll(it)
         }
         updateSimilarOfferViewModels()
-        productInfoSectionVisibility.set(productDetails.productInfo?.isNull() ?: false)
+        productInfoSectionVisibility.set(productDetails.productInfo?.let {
+            !it.isNull()
+        } ?: false)
         productNutritionSectionVisibility.set(productDetails.nutritionFacts != null)
 
         if (!isProductDetailsV3Enabled()) {
@@ -522,8 +529,17 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
             }
             nutritionFactsLegacy.set(productDetails.nutritionFacts?.let { ProductNutritionFactsViewModelLegacy(it) })
         } else {
-            productDetails.ecoparticipationDeee?.let { ecoTaxPrice.set(it) }
-            productDetailsInfoVisibility.set(productDetails.informations != null || productDetails.nutrition != null || productDetails.nutriscore != null)
+            if (isMarketPlace) {
+                productDetails.product.marketPlace?.offers?.firstOrNull() {
+                    it.bestOffer
+                }?.ecoparticipationDeee
+            } else {
+                productDetails.ecoparticipationDeee
+
+            }?.let {
+                ecoTaxPrice.set(it)
+            }
+            productDetailsInfoVisibility.set(productInfoSectionVisibility.get() || productNutritionSectionVisibility.get() || productDetails.nutriscore != null)
             nutritionGroupLabel.set(productDetails.nutrition?.label)
             productNutriscore.set(ProductNutriscoreViewModel(productDetails.nutriscore, productDetails.nutrition))
             productInfo.set(productDetails.informations?.let { ProductInfoViewModel(it, productDetails.origin) })

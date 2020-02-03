@@ -50,8 +50,8 @@ class NetworkStoreRepositoryTest {
     fun before() {
         mockServer = MockServer().apply { start() }
         httpApiFactory = HttpApiFactory(mockServer.baseUrl)
-        networkStoreRepository = NetworkStoreRepository(httpApiFactory.createHttpAPi(), accountApi, detailsCache, nextSlotsCache, onlinePreferences)
-        repository = NetworkStoreRepository(storeApi = storeApi, accountApi = accountApi, storeDetailsCache = detailsCache, nextSlotsCache = nextSlotsCache, onlinePreferences = onlinePreferences)
+        networkStoreRepository = NetworkStoreRepository(httpApiFactory.createHttpAPi(), accountApi, detailsCache, nextSlotsCache, onlinePreferences, mock())
+        repository = NetworkStoreRepository(storeApi = storeApi, accountApi = accountApi, storeDetailsCache = detailsCache, nextSlotsCache = nextSlotsCache, onlinePreferences = onlinePreferences, itmInterceptor = mock())
     }
 
     @Test

@@ -18,4 +18,6 @@ object FeatureFlippingDefaultsValues {
     const val GOOGLE_ANALYTICS_DEFAULT_VALUE = true
     const val FLASH_SALE_DEFAULT_VALUE = false
     const val LUCKY_CART_DEFAULT_VALUE = false
+    const val DIDOMI_DEFAULT_VALUE = true
+
 }

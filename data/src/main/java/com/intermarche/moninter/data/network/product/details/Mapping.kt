@@ -43,7 +43,7 @@ fun ProductDetailsJson.toDomain() =
                         packaging = categories?.usefulInfo?.packaging
                 ),
                 nutritionFacts = categories?.nutritionFacts?.toDomain(),
-                productHeterogeneous = productsHeterogeneous.map { it.toProduct() }
+                productHeterogeneous = productsHeterogeneous?.map { it.toProduct() } ?: emptyList()
         )
 
 private fun ProductNutritionFactsJson.toDomain() = NutritionFacts(

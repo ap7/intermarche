@@ -12,6 +12,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.utils.mock
 import org.junit.Before
 import org.junit.Test
+import org.threeten.bp.ZonedDateTime
 import com.intermarche.moninter.data.network.product.Data as ProductData
 
 class MappingTest {
@@ -27,7 +28,8 @@ class MappingTest {
     fun should_map_order_placement_to_request() {
         //given
         val cartSnapshot = mock<LastSynchronizedShoppingCartJson>()
-        val shoppingCartJson = ShoppingCartJson(cartSnapshot, listOf())
+        val dateClient = ZonedDateTime.now().toOffsetDateTime().toString()
+        val shoppingCartJson = ShoppingCartJson(cartSnapshot = cartSnapshot, events = listOf(), dateClient = dateClient)
         val orderRequestExpected = OrderRequestJson(shoppingCartJson,
                                                     storeId = "storeId",
                                                     slotId = 1234,
@@ -38,14 +40,15 @@ class MappingTest {
                                                     orderTypeId = "COMMANDE")
         val orderPlacement = data.domain.orderPlacement
         //then
-        Truth.assertThat(orderPlacement.toJson(cartSnapshot)).isEqualTo(orderRequestExpected)
+        Truth.assertThat(orderPlacement.toJson(cartSnapshot, dateClient)).isEqualTo(orderRequestExpected)
     }
 
     @Test
     fun should_map_order_placement_coupons_to_request() {
         //given
         val cartSnapshot = mock<LastSynchronizedShoppingCartJson>()
-        val shoppingCartJson = ShoppingCartJson(cartSnapshot, listOf())
+        val dateClient = ZonedDateTime.now().toOffsetDateTime().toString()
+        val shoppingCartJson = ShoppingCartJson(cartSnapshot = cartSnapshot, events = listOf(), dateClient = dateClient)
         val orderRequestExpected = OrderRequestJson(shoppingCartJson,
                                                     storeId = "storeId",
                                                     slotId = 1234,
@@ -57,14 +60,15 @@ class MappingTest {
                                                     useCoupons = true)
         val orderPlacement = data.domain.orderPlacement.copy(useCoupons = true)
         //then
-        Truth.assertThat(orderPlacement.toJson(cartSnapshot)).isEqualTo(orderRequestExpected)
+        Truth.assertThat(orderPlacement.toJson(cartSnapshot, dateClient)).isEqualTo(orderRequestExpected)
     }
 
     @Test
     fun should_map_order_placement_with_null_values_to_request() {
         //given
         val cartSnapshot = mock<LastSynchronizedShoppingCartJson>()
-        val shoppingCartJson = ShoppingCartJson(cartSnapshot, listOf())
+        val dateClient = ZonedDateTime.now().toOffsetDateTime().toString()
+        val shoppingCartJson = ShoppingCartJson(cartSnapshot = cartSnapshot, events = listOf(), dateClient = dateClient)
         val orderRequestExpected = OrderRequestJson(shoppingCartJson,
                                                     storeId = "storeId",
                                                     slotId = 1234,
@@ -75,7 +79,7 @@ class MappingTest {
                                                     orderTypeId = "COMMANDE")
         val orderPlacement = data.domain.orderPlacement.copy(smsInfos = null)
         //then
-        Truth.assertThat(orderPlacement.toJson(cartSnapshot)).isEqualTo(orderRequestExpected)
+        Truth.assertThat(orderPlacement.toJson(cartSnapshot, dateClient)).isEqualTo(orderRequestExpected)
     }
 
     @Test

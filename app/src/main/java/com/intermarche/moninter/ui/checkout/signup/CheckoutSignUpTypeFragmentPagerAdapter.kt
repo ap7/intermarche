@@ -5,6 +5,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentPagerAdapter
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.account.signup.SignUpTypeProFragment
 
 class CheckoutSignUpTypeFragmentPagerAdapter(private val context: Context, fm: FragmentManager) : FragmentPagerAdapter(fm) {
 
@@ -12,7 +13,7 @@ class CheckoutSignUpTypeFragmentPagerAdapter(private val context: Context, fm: F
 
     override fun getItem(position: Int): Fragment {
         return when (forms[position]) {
-            R.string.signup_identity_form_pro_title -> CheckoutSignUpTypeProFragment.newInstance()
+            R.string.signup_identity_form_pro_title -> SignUpTypeProFragment.newInstance()
             R.string.signup_identity_form_part_title -> CheckoutSignUpTypePartFragment.newInstance()
             else -> throw IllegalStateException()
         }

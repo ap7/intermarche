@@ -2,7 +2,7 @@ package com.intermarche.moninter.analytics.trackers.adjust
 
 import com.adjust.sdk.Adjust
 import com.adjust.sdk.AdjustEvent
-import com.intermarche.moninter.data.analytics.trackers.DidomiFeatureFlipping
+import com.intermarche.moninter.tools.featureflipping.DidomiFeatureFlipping
 
 
 class AdjustTagManager(private val configuration: AdjustTagManagerConfig) {

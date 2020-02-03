@@ -18,7 +18,6 @@ import com.intermarche.moninter.domain.store.shop.Shop.ShopImg
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import org.threeten.bp.LocalDateTime
 import org.threeten.bp.ZonedDateTime
-import com.intermarche.moninter.data.network.product.Data as productData
 
 class Data {
 
@@ -45,9 +44,7 @@ class Data {
                 stock = 999999,
                 isSubstitutable = true,
                 privateData = "{\"nfProductId\":102778}",
-                imageUrls = listOf(
-                        "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/DDD979BD7DEE818CA05BAF8C3A4B76FD.jpg"
-                ),
+                imageUrls = listOf("http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/9725.png"),
                 benefits = listOf(ProductJson.BenefitJson("RI", "DEVISE",
                                                           null,
                                                           1.1000,
@@ -139,7 +136,7 @@ class Data {
                               stock = 999999,
                               type = Product.ProductType.PU,
                               priceUnitLabel = "€/Pièce",
-                              imageUrl = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/DDD979BD7DEE818CA05BAF8C3A4B76FD.jpg",
+                              imageUrl = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/9725.png",
                               privateData = "{\"nfProductId\":102778}",
                               benefits = listOf(ImmediateReduction(BenefitType.AMOUNT, 1.1, 1.1, 3, expirationDate)),
                               isCumbersome = false,
@@ -150,7 +147,8 @@ class Data {
                               offers = emptyList(),
                               pictograms = listOf(qualityPictogram, pictogram),
                               isAvailableInStore = true,
-                              collector = null)
+                              collector = null,
+                              imageUrls = listOf("http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/9725.png"))
 
 
         val benefits = HomeShop(shopId = "PROMOTIONS",

@@ -104,7 +104,8 @@ class Data {
                                 marketPlace = null,
                                 offers = emptyList(),
                                 isMarketPlace = false,
-                                collector = null)
+                                collector = null,
+                                imageUrls = listOf("http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg"))
 
 
         val pviProduct = Product(idProduit = "3571492480010",
@@ -129,7 +130,8 @@ class Data {
                                  familyId = 18,
                                  pictograms = listOf(qualityPictogram, pictogram),
                                  isAvailableInStore = true,
-                                 collector = null)
+                                 collector = null,
+                                 imageUrls = emptyList())
     }
 }
 

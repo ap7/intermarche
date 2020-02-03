@@ -298,11 +298,7 @@ class ProductListAdapter(private val context: Context,
 
         private fun Button.select(stoButterfly: StoButterfly, isSelected: Boolean) {
             this.setTextColor(if (isSelected) stoButterfly.buttonSelectedTextColor else stoButterfly.buttonTextColor)
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                this.foreground = (if (isSelected) ColorDrawable(stoButterfly.buttonSelectedColor) else ColorDrawable(stoButterfly.buttonColor))
-            } else {
-                this.setBackgroundColor( if (isSelected) stoButterfly.buttonSelectedColor else stoButterfly.buttonColor)
-            }
+            this.setBackgroundColor(if (isSelected) stoButterfly.buttonSelectedColor else stoButterfly.buttonColor)
         }
     }
 

@@ -51,7 +51,9 @@ internal fun AccountJson.toAccount(genders: List<Account.Gender>, countries: Lis
             isPro = corporationLocal != null,
             gender = genders.find { it.value == gender },
             isLoyaltyPending = isLoyaltyPending,
-            loyaltyCard = if (loyaltyCardNumber == null) null else Account.LoyaltyCard(cardNumber = loyaltyCardNumber, storeId = loyaltyStoreId))
+            loyaltyCard = if (loyaltyCardNumber == null) null else Account.LoyaltyCard(cardNumber = loyaltyCardNumber, storeId = loyaltyStoreId),
+            storeLoyaltyStatus =this.pdvFidOK?.toBoolean(),
+            loyaltyStatus = this.fidOK?.toBoolean())
 }
 
 internal fun AccountRequest.toJson() = AccountJson(
@@ -87,8 +89,9 @@ internal fun AccountRequest.toJson() = AccountJson(
                           groupement?.let { AccountJson.OptinJson(OPTIN_GROUPEMENT, it) },
                           phone?.let { AccountJson.OptinJson(OPTIN_PHONE, it) })
         },
-        corporation = corporation?.let { AccountJson.CorporationJson(companyName = it.companyName, siren = it.siren) }
-)
+        corporation = corporation?.let { AccountJson.CorporationJson(companyName = it.companyName, siren = it.siren) },
+        fidOK = null,
+        pdvFidOK = null)
 
 
 private val Floor.serverValue: String?

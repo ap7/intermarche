@@ -223,13 +223,18 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
 
 }
 
+fun LoyaltyException.toMessageRes():Int{
+    return when(type){
+        LoyaltyException.Type.BAD_MATCHING -> R.string.loyalty_form_error_dialog_verify_msg_bad_matching
+        LoyaltyException.Type.CANCELED -> R.string.loyalty_form_error_dialog_verify_msg_canceled
+        LoyaltyException.Type.UNKNOWN_CARD -> R.string.loyalty_form_error_dialog_verify_msg_wrong_car_number
+    }
+
+}
+
 internal fun Throwable.toMessage(context: Context): String {
     return context.getString(when (this) {
-                                 is LoyaltyException -> when (type) {
-                                     LoyaltyException.Type.BAD_MATCHING -> R.string.loyalty_form_error_dialog_verify_msg_bad_matching
-                                     LoyaltyException.Type.CANCELED -> R.string.loyalty_form_error_dialog_verify_msg_canceled
-                                     LoyaltyException.Type.UNKNOWN_CARD -> R.string.loyalty_form_error_dialog_verify_msg_wrong_car_number
-                                 }
+                                 is LoyaltyException -> this.toMessageRes()
                                  is ServiceUnavailableException -> R.string.loyalty_form_error_dialog_verify_msg_unavailable
                                  else -> R.string.loyalty_form_error_dialog_verify_msg
                              })

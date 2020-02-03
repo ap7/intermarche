@@ -21,6 +21,7 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.observeClicks
 import io.reactivex.Observable
 import io.reactivex.disposables.Disposable
+import timber.log.Timber
 import java.util.concurrent.TimeUnit.SECONDS
 import javax.inject.Inject
 
@@ -51,22 +52,24 @@ class LoyaltyDeleteActivity : BaseActivity(R.layout.loyalty_delete_activity) {
                 .startWith(LoyaltyDeleteState(false, false, false))
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .safeSubscribe { state ->
-                    when {
-                        state.loading -> button.startAnimation()
-                        state.success -> {
-                            tagManager.tagEvent(this,eventLabel = getString(R.string.event_label_succes),appellant = getString(R.string.interaction_loyalty_unlink_validate))
-                            button.revertAnimation()
-                            setResult(Activity.RESULT_OK)
-                            finish()
-                        }
-                        state.error -> {
-                            tagManager.tagEvent(this,eventLabel = getString(R.string.event_label_fail),appellant = getString(R.string.interaction_loyalty_unlink_validate))
-                            button.revertAnimation()
-                            displaySnackbar(R.string.error_ws, R.string.ok, Snackbar.LENGTH_INDEFINITE, SnackbarType.ERROR) { it.dismiss() }
-                        }
-                    }
-                }
+                .subscribe({ state ->
+                               when {
+                                   state.loading -> button.startAnimation()
+                                   state.success -> {
+                                       tagManager.tagEvent(this, eventLabel = getString(R.string.event_label_succes), appellant = getString(R.string.interaction_loyalty_unlink_validate))
+                                       button.revertAnimation()
+                                       setResult(Activity.RESULT_OK)
+                                       finish()
+                                   }
+                                   state.error -> {
+                                       tagManager.tagEvent(this, eventLabel = getString(R.string.event_label_fail), appellant = getString(R.string.interaction_loyalty_unlink_validate))
+                                       button.revertAnimation()
+                                       displaySnackbar(R.string.error_ws, R.string.ok, Snackbar.LENGTH_INDEFINITE, SnackbarType.ERROR) { it.dismiss() }
+                                   }
+                               }
+                           }, {
+                               Timber.e(it.toString())
+                           })
     }
 
     override fun onPause() {

@@ -6829,6 +6829,30 @@
       }
     },
     {
+      "technicalName": "interaction_alert",
+      "value": {
+        "name": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "alerte"
+          },
+          {
+            "key": "event_action",
+            "value": "%type_alerte%"
+          },
+          {
+            "key": "event_label",
+            "value": "%sous_type_alerte%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
       "technicalName": "interaction_first_product",
       "value": {
         "name": "firstadd",

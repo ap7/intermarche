@@ -1014,17 +1014,17 @@ class TagManager(private val tagLooper: TagLooper,
     }
 
 
-    fun sendRemoveFromCartECom(product: Product, context: Context, quantityToRemove: Int,appellant: String= "ecom_remove_from_cart") {
+    fun sendRemoveFromCartECom(product: Product, context: Context, quantityToRemove: Int, appellant: String = "ecom_remove_from_cart") {
         val bundleArray = ArrayList<Bundle>()
         bundleArray.add(product.toBundle(quantityToRemove))
         updatePageProperties(context)
-        tagEComEvent(context, extraBundle = bundleArray, appellant =appellant, singleElement = true)
+        tagEComEvent(context, extraBundle = bundleArray, appellant = appellant, singleElement = true)
     }
 
     fun sendClearCartECOM(context: Context, items: List<Item>) {
         items.forEach {
             updatePageProperties(context)
-            sendRemoveFromCartECom(product = it.product, context = context, quantityToRemove = it.quantityIncrementCount,appellant = "ecom_clear_cart")
+            sendRemoveFromCartECom(product = it.product, context = context, quantityToRemove = it.quantityIncrementCount, appellant = "ecom_clear_cart")
         }
 
     }
@@ -1067,6 +1067,7 @@ class TagManager(private val tagLooper: TagLooper,
     fun setBatchDoNotDisturbMode(isActivated: Boolean) {
         batchTagManager.setBatchDoNotDisturbMode(isActivated)
     }
+
     fun sendDisplayCartECom(context: Context, items: List<Item>) {
         tagEComEvent(context, appellant = "ecom_cart_display", extraBundle = items.map {
             it.product.toBundle(quantity = it.product.getQuantity(it.quantityIncrementCount))
@@ -1078,6 +1079,7 @@ class TagManager(private val tagLooper: TagLooper,
             it.product.toBundle(quantity = it.quantityIncrementCount)
         }.toJavaArrayList())
     }
+
 
     fun sendOrderPurchaseTag(orderPurchaseTag: OrderPurchaseTag) {
         val orderBundle = orderPurchaseTag.toBundlePurchase()
@@ -1099,6 +1101,13 @@ class TagManager(private val tagLooper: TagLooper,
             fireBaseTagManager.sendPurchaseTag(name = purchaseTag.value.name, orderBundle = orderBundle)
         }
     }
+
+    fun sendAlertTag(alertName:String){
+        val eventTag = getEventTag(INTERACTION_ALERT,alertName)
+        eventTag?.let {
+            fireBaseTagManager.sendEventTag(eventTag)
+        }
+     }
 
     fun sendOrderRecapECom(orderTag: OrderTag) {
         val orderBundle = orderTag.toBundle()
@@ -1141,6 +1150,7 @@ class TagManager(private val tagLooper: TagLooper,
         }
     }
 
+
     companion object PDMData {
         const val PDM_FILE_NAME = "tag.json"
         const val SCREEN_EVENT_PROFESSIONAL_STEP = "creation_compte_identifiants_professionnel"
@@ -1150,11 +1160,15 @@ class TagManager(private val tagLooper: TagLooper,
         const val SCREEN_EVENT_ALREADY_ACTIVATED = "creation_compte_error_already_activated"
         const val SCREEN_EVENT_DRIVE_STEP = "screen_drive_timeslot"
         const val SCREEN_EVENT_LIVRAISON_STEP = "screen_livraison_timeslot"
+        const val SCREEN_EVENT_LIVRAISON_DOMICILE_STEP = "screen_livraison_domicile_timeslot"
         const val SCREEN_EVENT_CHECKOUT_DRIVE_STEP = "screen_payment_drive_timeslot"
         const val SCREEN_EVENT_CHECKOUT_LIVRAISON_STEP = "screen_payment_livraison_timeslot"
+        const val SCREEN_EVENT_CHECKOUT_LIVRAISON_DOMICILE_STEP = "screen_payment_livraison_domicile_timeslot"
         const val SCREEN_EVENT_STEP_ONE = "onboarding_bienvenue"
         const val SCREEN_EVENT_STEP_TWO = "onboarding_prospectus"
         const val SCREEN_EVENT_STEP_THREE = "onboarding_fid"
+        const val ALERT_CARD_CANCELED="card_canceled"
+        const val INTERACTION_ALERT="interaction_alert"
         const val EVENT_LABEL_KEY = "event_label"
         const val EVENT_SCREEN_KEY = "event_screen"
         const val ECOM_BUNDLE_KEY = "ecommerceBundle"

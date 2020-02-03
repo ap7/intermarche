@@ -14,6 +14,10 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.LoyaltyCard
 import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.loyalty.LoyaltyException
+import com.intermarche.moninter.domain.loyalty.LoyaltyException.Type.BAD_MATCHING
+import com.intermarche.moninter.domain.loyalty.LoyaltyException.Type.CANCELED
+import com.intermarche.moninter.domain.loyalty.LoyaltyException.Type.UNKNOWN_CARD
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.BalanceReset
@@ -77,8 +81,8 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
     var loyaltyAdvantagesSectionVisibility = ObservableBoolean(true)
     val loyaltyWarningSectionVisibility = ObservableBoolean(true)
     val updateDate = ObservableField<String>()
-
     val updateTime = ObservableField<String>()
+
     val reset = ObservableField<ResetViewModel>()
 
     val storeSummary = ObservableField<LoyaltyStoreSummaryViewModel>()
@@ -112,7 +116,6 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
         fun onShowFullScreenCard()
         fun onDataChanged(hasData: Boolean)
         fun onGotoVouchers(showLoadedVouchers: Boolean, isPressOnZone: Boolean)
-        fun showErrorToastLogout()
     }
 
     /* *********************************************
@@ -260,6 +263,38 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
     private fun onError(throwable: Throwable) {
         Timber.e(throwable)
         isLoading.set(false)
+        if (throwable is LoyaltyException && throwable.type == CANCELED) {
+            userProfile.getAccount()?.let { account ->
+                userProfile.getAuthProfile()?.accountId?.let { accountId ->
+                    compositeDisposable.add(loyaltyRepository.deleteLoyaltyCard(accountId = accountId, oldCartNumber = account.loyaltyCard?.cardNumber, lastName = account.lastName, firstName = account.firstName)
+                                                    .subscribeOn(ItmSchedulers.io())
+                                                    .observeOn(ItmSchedulers.mainThread())
+                                                    .subscribe({
+
+                                                               }, {
+                                                                   Timber.e(it.toString())
+                                                                   CrashlyticsExceptionReporter.reportNotFatalException(it, "deleteLoyaltyCard")
+                                                               }))
+
+                }
+            }
+            emptyState.set(EmptyStateViewModel(titleRes = R.string.card_loyalty_canceled_title_dialog,
+                                               imageRes = R.drawable.img_loyalty, infoRes = R.string.card_loyalty_canceled_message_dialog,
+                                               actions = listOf(
+                                                       ActionViewModel(actionRes = R.string.card_loyalty_canceled_button_positive_dialog,
+                                                                       onClick = {
+                                                                           refresh()
+                                                                       },
+                                                                       isPrimary = true),
+                                                       ActionViewModel(actionRes = R.string.card_loyalty_canceled_button_cancel,
+                                                                       onClick = {
+                                                                           refreshData(true)
+                                                                       },
+                                                                       isPrimary = false)
+                                               )))
+            return
+        }
+
         loyaltyBalanceSectionVisibility.set(false)
         loyaltyAdvantagesSectionVisibility.set(false)
         loyaltyWarningSectionVisibility.set(false)

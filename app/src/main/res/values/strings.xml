@@ -1222,6 +1222,7 @@
     <string name="product_scan_not_found">Aucun produit ne correspond à votre recherche</string>
     <string name="product_details_nutriscore_less_than_one">&lt; 1</string>
     <string name="product_details_add_to_shopping_list">Ajouter à une liste de courses</string>
+    <string name="product_details_nutirscore_image_description">Le Nutri-Score vous informe sur la qualité nutritionnelle du produit. De A pour les produits les + favorables à E pour les produits – favorables sur le plan nutritionnel.</string>
     <!-- ecoParticipation-->
     <string name="product_details_eco_participation_amount_information">Dont %s€ d\'éco-part.(DEEE)</string>
     <string name="product_details_eco_participaiton_title">Eco participation</string>

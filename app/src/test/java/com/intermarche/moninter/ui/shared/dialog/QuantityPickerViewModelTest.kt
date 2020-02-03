@@ -32,7 +32,7 @@ class QuantityPickerViewModelTest {
         //When
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
         //Then
-        verify(shoppingCart).addProductIntoCart(eq(product), eq(expectedQuantity), eq(true), ArgumentMatchers.isNull(),ArgumentMatchers.isNull())
+        verify(shoppingCart).addProductIntoCart(eq(product), eq(expectedQuantity), eq(true), ArgumentMatchers.isNull(), ArgumentMatchers.isNull())
     }
 
     @Test
@@ -44,7 +44,7 @@ class QuantityPickerViewModelTest {
         //When
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
         //Then
-        verify(shoppingCart).addProductIntoCart(eq(product), eq(expectedQuantity), eq(true), ArgumentMatchers.isNull(),offerId = ArgumentMatchers.isNull())
+        verify(shoppingCart).addProductIntoCart(eq(product), eq(expectedQuantity), eq(true), ArgumentMatchers.isNull(), offerId = ArgumentMatchers.isNull())
 
     }
 
@@ -72,5 +72,6 @@ class QuantityPickerViewModelTest {
                                   familyId = 18,
                                   pictograms = emptyList(),
                                   isAvailableInStore = true,
-                                  collector = null)
+                                  collector = null,
+                                  imageUrls = emptyList())
 }

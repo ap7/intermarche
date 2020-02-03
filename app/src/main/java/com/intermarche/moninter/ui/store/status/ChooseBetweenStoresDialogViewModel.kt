@@ -5,6 +5,7 @@ import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableInt
 import com.intermarche.moninter.core.fullStoreName
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.Store

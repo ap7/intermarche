@@ -1,6 +1,9 @@
 package com.intermarche.moninter.ui.shared.views.product
 
 import android.content.Context
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
+import android.os.Build
 import android.os.CountDownTimer
 import android.view.View
 import android.view.ViewGroup
@@ -69,7 +72,7 @@ class ProductListAdapter(private val context: Context,
 
     fun setButterFly(butterFlyModel: ButterFlyModel?) {
         this.butterFlyModel = butterFlyModel
-        if (models.size >= (CRITEO_BANNER_POSITION+1)) {
+        if (models.size >= (CRITEO_BANNER_POSITION + 1)) {
             if (models[CRITEO_BANNER_POSITION] is ButterFlyModel) {
                 if (butterFlyModel == null) models.removeAt(CRITEO_BANNER_POSITION) else models[CRITEO_BANNER_POSITION] = butterFlyModel
                 notifyItemChanged(CRITEO_BANNER_POSITION)
@@ -81,8 +84,8 @@ class ProductListAdapter(private val context: Context,
 
     private fun attachButterFly() {
         butterFlyModel?.let {
-            if (models.size >= 3) {
-                models.add(2, it)
+            if (models.size >= (CRITEO_BANNER_POSITION+1)) {
+                models.add(CRITEO_BANNER_POSITION, it)
             }
             notifyDataSetChanged()
         }
@@ -102,32 +105,32 @@ class ProductListAdapter(private val context: Context,
                     model.product.benefits.firstOrNull()?.let { benefit ->
                         benefit.flashSale?.let {
                             holder.countDownTimer = bindFlashSale(hide =
-                                                                  {
-                                                                      flashSaleContainer.go()
-                                                                      flashSaleContainer.flash_sale_number.text = ""
-                                                                  },
-                                                                  onFinished = {
-                                                                      models.removeAt(position)
-                                                                      notifyDataSetChanged()
-                                                                      itemCallBacks?.onFlashSaleFinished(model.product.idProduit)
-                                                                  },
-                                                                  flashSale = it,
-                                                                  show = {
-                                                                      flashSaleContainer.show(true)
-                                                                      flashSaleContainer.flash_sale_number.text = resources?.getString(R.string.flash_sale_stock, model.product.stock)
-                                                                              ?: ""
-                                                                  },
-                                                                  exprationDate = benefit.expirationDate,
-                                                                  update = { remainingTime, needDay ->
-                                                                      if (needDay) {
-                                                                          flashSaleContainer.flash_sale_chronometer.text = resources?.getString(R.string.flash_chrono_withDay, remainingTime[DAYS], remainingTime[HOURS], remainingTime[MINUTES], remainingTime[SECONDS])
-                                                                                  ?: ""
-                                                                      } else {
-                                                                          flashSaleContainer.flash_sale_chronometer.text = resources?.getString(R.string.flash_chrono_withoutDay, remainingTime[HOURS], remainingTime[MINUTES], remainingTime[SECONDS])
-                                                                                  ?: ""
-                                                                      }
+                            {
+                                flashSaleContainer.go()
+                                flashSaleContainer.flash_sale_number.text = ""
+                            },
+                                    onFinished = {
+                                        models.removeAt(position)
+                                        notifyDataSetChanged()
+                                        itemCallBacks?.onFlashSaleFinished(model.product.idProduit)
+                                    },
+                                    flashSale = it,
+                                    show = {
+                                        flashSaleContainer.show(true)
+                                        flashSaleContainer.flash_sale_number.text = resources?.getString(R.string.flash_sale_stock, model.product.stock)
+                                                ?: ""
+                                    },
+                                    exprationDate = benefit.expirationDate,
+                                    update = { remainingTime, needDay ->
+                                        if (needDay) {
+                                            flashSaleContainer.flash_sale_chronometer.text = resources?.getString(R.string.flash_chrono_withDay, remainingTime[DAYS], remainingTime[HOURS], remainingTime[MINUTES], remainingTime[SECONDS])
+                                                    ?: ""
+                                        } else {
+                                            flashSaleContainer.flash_sale_chronometer.text = resources?.getString(R.string.flash_chrono_withoutDay, remainingTime[HOURS], remainingTime[MINUTES], remainingTime[SECONDS])
+                                                    ?: ""
+                                        }
 
-                                                                  })
+                                    })
                                     ?.apply {
                                         countDownTimers.add(this)
                                     }
@@ -295,7 +298,11 @@ class ProductListAdapter(private val context: Context,
 
         private fun Button.select(stoButterfly: StoButterfly, isSelected: Boolean) {
             this.setTextColor(if (isSelected) stoButterfly.buttonSelectedTextColor else stoButterfly.buttonTextColor)
-            this.setBackgroundColor(if (isSelected) stoButterfly.buttonSelectedColor else stoButterfly.buttonColor)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                this.foreground = (if (isSelected) ColorDrawable(stoButterfly.buttonSelectedColor) else ColorDrawable(stoButterfly.buttonColor))
+            } else {
+                this.setBackgroundColor( if (isSelected) stoButterfly.buttonSelectedColor else stoButterfly.buttonColor)
+            }
         }
     }
 

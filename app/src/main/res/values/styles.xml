@@ -867,7 +867,8 @@
     <style name="butterfly_button_style">
         <item name="android:layout_width">@dimen/value_120dp</item>
         <item name="android:layout_height">@dimen/value_32dp</item>
-        <item name="android:background">@color/white</item>
+        <item name="android:foreground">@color/white</item>
+		<item name="android:radius">3dp</item>
         <item name="android:ellipsize">end</item>
         <item name="android:maxLines">1</item>
         <item name="android:gravity">center</item>

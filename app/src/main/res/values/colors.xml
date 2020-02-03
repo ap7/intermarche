@@ -33,7 +33,7 @@
     <color name="ac_warrning_border">#FFFFFAE1</color>
     <!-- Benefits -->
     <color name="benefit_immediate_reduction">#e30613</color>
-    <color name="benefit_loyalty_card">#56a559</color>
+    <color name="benefit_loyalty_card">#1F9849</color>
     <color name="benefit_voucher">#1F9849</color>
     <color name="benefit_voucher_badge">#281F9849</color>
     <color name="benefit_voucher_transparent">#881F9849</color>

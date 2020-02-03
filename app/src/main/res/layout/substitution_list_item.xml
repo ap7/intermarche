@@ -7,7 +7,7 @@
     <data>
 
         <variable name="model"
-            type="com.intermarche.moninter.ui.substitution.SubstituableProductViewModel" />
+            type="com.intermarche.moninter.ui.substitution.SubstitutableProductViewModel" />
 
     </data>
 
@@ -50,15 +50,14 @@
             <!-- Image -->
             <ImageView android:id="@+id/cart_item_image"
                 imageUrl="@{model.imageUrl}"
-                onError="@{@drawable/ic_product_no_visual}"
+                onError="@{@drawable/ic_product_error}"
                 placeholder="@{@drawable/bg_product_placeholder}"
-                android:layout_width="95dp"
-                android:layout_height="113dp"
+                android:layout_width="@dimen/value_96dp"
+                android:layout_height="@dimen/value_112dp"
                 android:contentDescription="@null"
-                android:scaleType="center"
                 app:layout_constraintStart_toEndOf="@id/cart_item_substitution_check"
                 app:layout_constraintTop_toTopOf="parent"
-                tools:src="@drawable/ic_product_no_visual" />
+                tools:src="@drawable/ic_product_error" />
 
             <TextView android:id="@+id/cart_item_volume"
                 style="@style/AppTheme.TextAppearence.ProductCell.Volume"

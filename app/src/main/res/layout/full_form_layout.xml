@@ -15,6 +15,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:fillViewport="true"
+		android:importantForAutofill="yes"
         android:focusable="true"
         android:focusableInTouchMode="true"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
@@ -23,6 +24,7 @@
             validateWith="@{model.form.validator}"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+			android:importantForAutofill="yes"
             android:orientation="vertical"
             android:padding="@dimen/value_32dp">
 
@@ -52,6 +54,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/full_form_field_firstname"
+					android:autofillHints="firstName"
                     android:inputType="textPersonName"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"
@@ -73,6 +76,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/full_form_field_lastname"
+					android:autofillHints="lastName"
                     android:inputType="textPersonName"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"
@@ -94,6 +98,7 @@
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+					android:autofillHints="emailAddress,email"
                     android:hint="@string/full_form_prompt_email"
                     android:inputType="textEmailAddress"
                     android:text="@={model.form.email}"/>
@@ -107,6 +112,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/value_32dp"
+				android:autofillHints="birthDate"
                 app:hint="@string/full_form_field_birthdate"
                 app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                 app:isRequired="true"/>
@@ -124,6 +130,7 @@
                 <AutoCompleteTextView
                     android:id="@+id/address_auto_complete"
                     style="@style/AppTheme.TextAppearance.EditText"
+					android:autofillHints="postalAddress"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/full_form_field_address"/>
@@ -143,6 +150,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/full_form_field_locality"
+					android:autofillHints="mailDrop"
                     android:inputType="textPostalAddress"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"
@@ -163,6 +171,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/full_form_field_building"
+					android:autofillHints="residence,building"
                     android:inputType="textPostalAddress"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"
@@ -185,6 +194,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/full_form_field_postcode"
+					android:autofillHints="postalCode"
                     android:inputType="number"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"
@@ -207,6 +217,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/full_form_field_city"
+					android:autofillHints="cityName"
                     android:inputType="textPostalAddress"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"
@@ -243,6 +254,7 @@
                     android:layout_height="wrap_content"
                     android:hint="@string/full_form_field_phone"
                     android:inputType="phone"
+					android:autofillHints="phone,phoneNumber"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"
                     android:text="@={model.form.phone}"/>

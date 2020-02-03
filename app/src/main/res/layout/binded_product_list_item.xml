@@ -344,6 +344,7 @@
 
 
         <include layout="@layout/binded_flash_sale"
+			bind:model='@{model.flashSaleViewModel}'
             android:id="@+id/flash_sale_container"/>
 
         <!-- UNAVAILABLE -->

@@ -1,25 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:bind="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:bind="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <data>
 
-        <variable
-            name="model"
-            type="com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel"/>
+        <variable name="model"
+            type="com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel" />
     </data>
 
-    <LinearLayout
+    <LinearLayout visible="@{model.loyaltyAdvantagesSectionVisibility}"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/white"
         android:orientation="vertical"
         android:paddingBottom="@dimen/value_12dp">
 
-        <TextView
-            style="@style/AppTheme.TextAppearance.Title.H3"
+        <TextView style="@style/AppTheme.TextAppearance.Title.H3"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@color/intermarche_grey"
@@ -27,17 +25,14 @@
             android:padding="@dimen/value_16dp"
             android:text="@{model.getAdvantagesTitle(context)}"
             android:textColor="@color/white"
-            tools:text="Mes avantages de décembre"
-            />
+            tools:text="Mes avantages de décembre" />
 
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
+        <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@color/white"
             android:padding="@dimen/value_16dp">
 
-            <com.intermarche.moninter.ui.account.loyalty.OngoingVisitsView
-                android:id="@+id/loyalty_visits_representation"
+            <com.intermarche.moninter.ui.account.loyalty.OngoingVisitsView android:id="@+id/loyalty_visits_representation"
                 currentCadisCount="@{model.nbVisits}"
                 maxCadisCount="@{model.nbVisitsForBonus}"
                 android:layout_width="wrap_content"
@@ -50,28 +45,24 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintVertical_bias=".5"
-                app:spacing="@dimen/value_24dp"
-                />
+                app:spacing="@dimen/value_24dp" />
 
-            <TextView
-                android:id="@+id/loyalty_visits_body"
+            <TextView android:id="@+id/loyalty_visits_body"
                 style="@style/AppTheme.TextAppearance.Title.H4"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/value_16dp"
                 android:gravity="start|bottom"
-                app:layout_constraintVertical_chainStyle="packed"
                 android:text="@{model.loyaltyVisitsContents}"
+                app:layout_constraintBottom_toTopOf="@+id/loyalty_visits_show_more"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@+id/loyalty_visits_representation"
                 app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintBottom_toTopOf="@+id/loyalty_visits_show_more"
-                tools:text="Effectuez votre première visite."
-                />
+                app:layout_constraintVertical_chainStyle="packed"
+                tools:text="Effectuez votre première visite." />
 
 
-            <Button
-                android:id="@+id/loyalty_visits_show_more"
+            <Button android:id="@+id/loyalty_visits_show_more"
                 style="@style/AppTheme.Button.Borderless.NoPadding"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -80,17 +71,16 @@
                 android:text="@string/loyalty_visits_show_more"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="@+id/loyalty_visits_body"
-                app:layout_constraintTop_toBottomOf="@id/loyalty_visits_body"/>
+                app:layout_constraintTop_toBottomOf="@id/loyalty_visits_body" />
 
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <include
-            layout="@layout/loyalty_discounts"
-            bind:model="@{model}"
-            android:layout_height="100dp"
+        <include layout="@layout/loyalty_discounts"
             android:layout_width="match_parent"
-            android:layout_margin="@dimen/value_8dp"/>
+            android:layout_height="100dp"
+            android:layout_margin="@dimen/value_8dp"
+            bind:model="@{model}" />
 
     </LinearLayout>
 </layout>

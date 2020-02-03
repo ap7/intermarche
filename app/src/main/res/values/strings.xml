@@ -377,7 +377,7 @@
     <string name="loyalty_advantages_subtitle">Tout savoir pour mieux en profiter.</string>
     <string name="loyalty_advantages_title">Retrouver mes avantages</string>
     <string name="loyalty_balance_title">Mon solde fidélité</string>
-    <string name="loyalty_balance_timestamp">Mis à jour le %1$s à %2$s</string>
+    <string name="loyalty_balance_timestamp">Au %1$s à %2$s</string>
     <string name="loyalty_bonus_description">Mon bonus +%1$d%% de %2$s</string>
     <string name="loyalty_bonus_title_ok">%s de bonus</string>
     <string name="loyalty_bonus_title_nok">%s de bonus à saisir</string>
@@ -439,6 +439,7 @@
     <string name="loyalty_tos_error_retry">@string/retry</string>
     <string name="loyalty_visits_description_success">vous bénéficiez de +%d%% tous les jours en avantage carte sur les fruits, les légumes et les produits Bio de nos marques</string>
     <string name="loyalty_visits_title">Ce mois-ci, encore %1$d visites</string>
+    <string name="loyalty_rotate_phone_description"><![CDATA[<font face="Open Sans"><b>Astuce :</b> Pour afficher votre carte fidélité, basculez votre mobile ou cliquez sur l’image.</font>]]></string>
 
     <string name="menu_action_sopping_cart">Panier</string>
 
@@ -715,7 +716,7 @@
     <string name="signup_pro_field_locality">Ville</string>
     <string name="signup_pro_field_phone">Numéro de téléphone</string>
     <string name="signup_pro_field_postcode">Code Postal</string>
-    <string name="signup_pro_field_siren">Siren</string>
+    <string name="signup_pro_field_siren">SIREN</string>
     <string name="signup_pro_field_sublocality">Lieu-dit ou boîte postale</string>
     <string name="signup_pro_optin_body">Accepter de recevoir les communications de la part d\’Intermarché et de ses filiales (Netto, Bricomarché, Roady, etc.)</string>
     <string name="signup_pro_optin_email">Par E-mail*\u00a0:</string>
@@ -1222,6 +1223,7 @@
     <string name="product_scan_not_found">Aucun produit ne correspond à votre recherche</string>
     <string name="product_details_nutriscore_less_than_one">&lt; 1</string>
     <string name="product_details_add_to_shopping_list">Ajouter à une liste de courses</string>
+    <string name="product_details_nutirscore_image_description">Le Nutri-Score vous informe sur la qualité nutritionnelle du produit. De A pour les produits les + favorables à E pour les produits – favorables sur le plan nutritionnel.</string>
     <!-- ecoParticipation-->
     <string name="product_details_eco_participation_amount_information">Dont %s€ d\'éco-part.(DEEE)</string>
     <string name="product_details_eco_participaiton_title">Eco participation</string>
@@ -1544,12 +1546,16 @@
     <string name="usual_product_update">modifier produits habituels</string>
     <string name="feature_jackpot">Jackpot</string>
     <string name="feature_favourite_products_list">favourite products list</string>
-    <string name="alcohol_law_title">Interdiction de vente de boissons alcoolisées aux mineurs de moins de 18 ans</string>
+    <string name="alcohol_law_title">Interdiction de vente de boissons alcooliques aux mineurs de moins de 18 ans</string>
     <string name="alcohol_law_text">La preuve de majorité de l\'acheteur est exigée au moment de la vente en ligne. CODE DE LA SANTÉ PUBLIQUE, ART.L.3342–1 et L.3353–3</string>
     <string name="feature_favourite_products_list_second_part">favourite products list (2)</string>
     <string name="feature_lucky_cart">lucky cart</string>
     <string name="feature_flash_sale">Vente flash</string>
     <string name="feature_data_dome">Datadome</string>
     <string name="feature_data_dome_user_agent">Datadome user agent</string>
+    <string name="card_loyalty_canceled_title_dialog">Votre carte de fidélité est résiliée</string>
+    <string name="card_loyalty_canceled_message_dialog">Créez ou associez une nouvelle carte à votre compte pour continuer à profiter des avantages carte sur des centaines de produits. N\'hésitez pas à contacter notre Service Client pour en savoir plus.</string>
+    <string name="card_loyalty_canceled_button_positive_dialog">Créer ou associer une carte</string>
+    <string name="card_loyalty_canceled_button_cancel">Plus tard</string>
 
 </resources>

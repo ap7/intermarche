@@ -16,7 +16,6 @@ class ProductNutriscoreViewModel(val productNutriscore: ProductNutriscore?, nutr
     val firstSectionVisibility = productNutriscore?.id?.isNotEmpty() == true
     val secondSectionVisibility = productNutriscore?.details != null
     val nutriScoreFirstTabImage = productNutriscore?.toNutriScorePictoRes()
-    val nutriScoreFirstTabDescription = productNutriscore?.label
     val nutriScoreSecondTabValuesDescription = productNutriscore?.details?.label
     val nutriScoreSecondTabUnitRefText = productNutriscore?.details?.referenceUnit
     val nutriScoreSecondTabKcalValue = nutrition?.sections?.firstOrNull()?.groups?.firstOrNull()?.lastOrNull()?.value

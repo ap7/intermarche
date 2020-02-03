@@ -5,7 +5,7 @@ import com.google.gson.annotations.SerializedName
 data class StoreJson(
         @SerializedName("entityCode") val pos: String,
         @SerializedName("tradeNameLabel") val tradeNameLabel: String,
-        @SerializedName("modelLabel") val modelLabel: String,
+        @SerializedName("modelLabel") val modelLabel: String?,
         @SerializedName("contacts") val contacts: List<ContactJson>?,
         @SerializedName("distance") val distance: Int?,
         @SerializedName("addresses") val addresses: List<AddressJson>,

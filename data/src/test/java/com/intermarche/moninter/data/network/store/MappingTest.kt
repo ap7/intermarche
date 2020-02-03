@@ -166,7 +166,7 @@ class MappingTest {
         val storeApi = mock<StoreApi>()
         val accountApi = mock<AccountApi>()
         val onlinePreferences = mock<OnlinePreferences>()
-        val repository = NetworkStoreRepository(storeApi, accountApi, noCache(), noCache(), onlinePreferences)
+        val repository = NetworkStoreRepository(storeApi, accountApi, noCache(), noCache(), onlinePreferences, mock())
         val responseCheckout = DeliveryMethodsData().json.responseCheckout
         given(storeApi.storeTimeSlots(any())).willReturn(Single.just(responseCheckout))
 

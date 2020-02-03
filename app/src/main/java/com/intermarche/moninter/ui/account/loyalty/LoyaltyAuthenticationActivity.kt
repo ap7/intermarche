@@ -18,7 +18,7 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.launchSignInFragment
 
 
-class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.account_not_connected_fragment, Type.LOYALTY), SignInDialog.Callbacks {
+class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.loyalty_authentication_activity, Type.LOYALTY), SignInDialog.Callbacks {
 
     //================================================
     // Companion object

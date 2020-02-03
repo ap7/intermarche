@@ -10,6 +10,10 @@ import android.view.View.VISIBLE
 import android.widget.LinearLayout.SHOW_DIVIDER_NONE
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.Toolbar
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentManager
+import androidx.fragment.app.FragmentPagerAdapter
+import androidx.viewpager.widget.ViewPager
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.SHOPPING_LIST
 import com.intermarche.moninter.databinding.ProductDetailsActivityBinding
@@ -38,11 +42,13 @@ import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.utils.android.toHtmlSpanned
+import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.into
+import com.pixelcan.inkpageindicator.InkPageIndicator
 import kotlinx.android.synthetic.main.product_details_activity.*
 import kotlinx.android.synthetic.main.state_marketplace_dialog.view.*
 import timber.log.Timber
@@ -108,6 +114,9 @@ class ProductDetailsActivity : BaseActivity(
     private var dialog: AlertDialog? = null
     lateinit var product: Product
     var productDetails: ProductDetails? = null
+    private val pagerIndicator by bindView<InkPageIndicator>(R.id.product_image_pager_indicator)
+    private val pagerView by bindView<ViewPager>(R.id.product_image_pager)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         this.window.applyDefaultTransitions()
         super.onCreate(savedInstanceState)
@@ -144,6 +153,9 @@ class ProductDetailsActivity : BaseActivity(
             }
             FROM_PROMOTION -> tagManager.sendProductDetailsFromProductsListInPromotion()
         }
+
+        pagerView.adapter = ProductDetailsFragmentPagerAdapter(viewModel.imageUrls, supportFragmentManager)
+        viewModel.imageUrls?.let { if (it.size > 1) pagerIndicator.setViewPager(pagerView) }
 
     }
 
@@ -264,4 +276,15 @@ enum class OpenedFrom {
     FROM_SHOP,
     FROM_PROMOTION,
     FROM_FAVOURITE,
+}
+
+class ProductDetailsFragmentPagerAdapter(imageUrls: List<String>?, fragmentManager: FragmentManager) : FragmentPagerAdapter(fragmentManager) {
+
+    val images = imageUrls?.let {
+        it.map { imageUrl -> ProductDetailsImageFragmentViewModel(imageUrl ) }
+    } ?: listOf(ProductDetailsImageFragmentViewModel(""))
+
+    override fun getItem(position: Int): Fragment = ProductDetailsImageFragment.newInstance(images[position])
+
+    override fun getCount() = images.size
 }

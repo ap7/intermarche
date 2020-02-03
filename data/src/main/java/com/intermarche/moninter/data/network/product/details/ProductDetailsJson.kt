@@ -43,7 +43,7 @@ data class ProductDetailsJson(
         @SerializedName("origine") val productOrigin: String? = null,
         @SerializedName("idUnivers") val universeId: Int?,
         @SerializedName("dispoCataloguePdv") val isAvailableInStore: Boolean = true,
-        @SerializedName("produitsHeterogenes") val productsHeterogeneous: List<ProductJson> = emptyList(),
+        @SerializedName("produitsHeterogenes") val productsHeterogeneous: List<ProductJson>? = emptyList(),
         @SerializedName("marketplace") val marketPlace: ProductMarketPlaceJson?,
         @SerializedName("venteFlash") val FlashSaleJson: FlashSaleJson? = null)
 

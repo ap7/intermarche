@@ -69,6 +69,7 @@ class AccountConnectedFragment : BaseFragment() {
     private val preferencesView by bindView<View>(R.id.account_item_preferences)
     private val helpView by bindView<View>(R.id.account_item_help)
     private val discountView by bindView<View>(R.id.account_item_discount_codes)
+    private val signOutView by bindView<View>(R.id.account_signout_textview)
 
     private val disposable = CompositeDisposable()
 
@@ -161,7 +162,6 @@ class AccountConnectedFragment : BaseFragment() {
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
-            R.id.account_menu_signout -> showSignOutDialog()
             R.id.account_menu_delete -> context?.let { startActivityForResult(AccountDeletionActivity.createIntent(it), ACCOUNT_DELETION_REQUEST_CODE) }
         }
         return super.onOptionsItemSelected(item)
@@ -191,6 +191,7 @@ class AccountConnectedFragment : BaseFragment() {
         preferencesView.setOnClickListener { startActivity(PreferencesActivity.createIntent(it.context)) }
         discountView.setOnClickListener { startActivity(AccountDiscountsActivity.createIntent(it.context)) }
         helpView.setOnClickListener { startActivity(AccountHelpActivity.createIntent(it.context)) }
+        signOutView.setOnClickListener { showSignOutDialog() }
     }
 
     private fun initCustomTabsForLogout() {

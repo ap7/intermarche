@@ -3,7 +3,6 @@ package com.intermarche.moninter.data.network.product.category
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.NotModifiedException
 import com.intermarche.moninter.utils.any
-import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.once
@@ -34,7 +33,7 @@ class NetworkProductCategoryRepositoryTest {
         // Given
         val response = Response.success<ProductCategoryResponseJson>(ProductCategoryResponseJson(listOf()),
                                                                      Headers.Builder().add("etag", "").build())
-        given(api.categories(any(), any())).willReturn(Single.create<Response<ProductCategoryResponseJson>> { emitter -> emitter.onSuccess(response) })
+        given(api.categories(any(), any(), any())).willReturn(Single.create<Response<ProductCategoryResponseJson>> { emitter -> emitter.onSuccess(response) })
         // Then
         repository.getCategories("", "")
                 .test()
@@ -47,7 +46,7 @@ class NetworkProductCategoryRepositoryTest {
         //Given
         val response = Response.success<ProductCategoryResponseJson>(ProductCategoryResponseJson(listOf()),
                                                                      Headers.Builder().add("etag", "").build())
-        given(api.categories(any(), any())).willReturn(Single.create<Response<ProductCategoryResponseJson>> { emitter -> emitter.onSuccess(response) })
+        given(api.categories(any(), any(), any())).willReturn(Single.create<Response<ProductCategoryResponseJson>> { emitter -> emitter.onSuccess(response) })
         //When
         val test = repository.getCategories("abcd", "", forceLoad = true).test()
 
@@ -55,13 +54,13 @@ class NetworkProductCategoryRepositoryTest {
         test.assertNoErrors()
                 .assertComplete()
 
-        then(api).should(once()).categories(isNull(), any())
+        then(api).should(once()).categories(isNull(), any(), any())
     }
 
     @Test
     fun should_error_when_get_categories_fails() {
         // Given
-        given(api.categories(any(), any())).willReturn(Single.create<Response<ProductCategoryResponseJson>> { emitter -> emitter.onError(Exception()) })
+        given(api.categories(any(), any(), any())).willReturn(Single.create<Response<ProductCategoryResponseJson>> { emitter -> emitter.onError(Exception()) })
         // Then
         repository.getCategories("", "")
                 .test()
@@ -80,7 +79,7 @@ class NetworkProductCategoryRepositoryTest {
                                                                                             .url("http://ere/e")
                                                                                             .build())
                                                                            .build())
-        given(api.categories(any(), any())).willReturn(Single.create<Response<ProductCategoryResponseJson>> { emitter -> emitter.onSuccess(response) })
+        given(api.categories(any(), any(), any())).willReturn(Single.create<Response<ProductCategoryResponseJson>> { emitter -> emitter.onSuccess(response) })
         // Then
         repository.getCategories("", "")
                 .test()

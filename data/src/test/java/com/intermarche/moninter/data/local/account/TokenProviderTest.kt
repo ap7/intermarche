@@ -16,7 +16,6 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.BDDMockito
-import org.mockito.Mock
 import org.mockito.Mockito.never
 import org.mockito.junit.MockitoJUnitRunner
 
@@ -62,7 +61,7 @@ class TokenProviderTest {
     fun should_refresh_token() {
         given(currentState.needsTokenRefresh).willReturn(true)
 
-        tokenProvider.refreshToken()
+        tokenProvider.refreshToken(false)
 
         BDDMockito.verify(authStateManager.currentState, once()).performActionWithFreshTokens(any(), any())
     }
@@ -78,7 +77,7 @@ class TokenProviderTest {
     fun should_save_current_auth_state() {
         given(currentState.needsTokenRefresh).willReturn(true)
 
-        tokenProvider.refreshToken()
+        tokenProvider.refreshToken(false)
 
         BDDMockito.verify(authStateManager, once()).saveCurrent()
     }
@@ -90,7 +89,7 @@ class TokenProviderTest {
                 .willAnswer({ invocation -> (invocation.arguments[1] as AuthState.AuthStateAction).execute(null, null, mock(AuthorizationException::class.java)) })
         given(currentState.needsTokenRefresh).willReturn(true)
 
-        tokenProvider.refreshToken()
+        tokenProvider.refreshToken(false)
 
         BDDMockito.verify(authStateManager, never()).saveCurrent()
     }

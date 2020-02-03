@@ -115,7 +115,8 @@ class GenericViewModelAdapter(context: Context) : RecyclerView.Adapter<GenericVi
 
     private val inflater = LayoutInflater.from(context)
 
-    @LayoutRes var template: Int = 0
+    @LayoutRes
+    var template: Int = 0
 
     val viewModels: MutableList<Any> = ArrayList()
 
@@ -171,6 +172,9 @@ class AutobindedViewModelAdapter(context: Context) : RecyclerView.Adapter<Generi
     }
 
     fun replaceData(contentModels: List<AutobindedViewModel>) {
+        viewModels.forEach {
+            it.onCleared()
+        }
         viewModels.clear()
         viewModels.addAll(contentModels)
         notifyDataSetChanged()
@@ -196,4 +200,5 @@ class GenericAutobindedViewHolder(private val binding: ViewDataBinding) : ViewHo
 interface AutobindedViewModel {
     val layout: Int
     val variable: Int
+    fun onCleared () {}
 }

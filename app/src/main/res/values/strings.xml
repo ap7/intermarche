@@ -67,6 +67,7 @@
     <string name="account_menu_personal_data">Données personnelles</string>
     <string name="account_menu_signout">Déconnexion</string>
     <string name="account_menu_terms_of_service">Conditions d\'utilisation</string>
+    <string name="account_signout">Me déconnecter</string>
     <string name="account_signout_msg">Souhaitez-vous vous déconnecter de l\'application Intermarché\u00a0?</string>
     <string name="account_signout_title">Confirmer la déconnexion</string>
     <string name="account_signout_warning_dialog_confirm">@string/confirm</string>
@@ -714,7 +715,7 @@
     <string name="signup_pro_field_locality">Ville</string>
     <string name="signup_pro_field_phone">Numéro de téléphone</string>
     <string name="signup_pro_field_postcode">Code Postal</string>
-    <string name="signup_pro_field_siren">Siren</string>
+    <string name="signup_pro_field_siren">SIREN</string>
     <string name="signup_pro_field_sublocality">Lieu-dit ou boîte postale</string>
     <string name="signup_pro_optin_body">Accepter de recevoir les communications de la part d\’Intermarché et de ses filiales (Netto, Bricomarché, Roady, etc.)</string>
     <string name="signup_pro_optin_email">Par E-mail*\u00a0:</string>
@@ -1543,7 +1544,7 @@
     <string name="usual_product_update">modifier produits habituels</string>
     <string name="feature_jackpot">Jackpot</string>
     <string name="feature_favourite_products_list">favourite products list</string>
-    <string name="alcohol_law_title">Interdiction de vente de boissons alcoolisées aux mineurs de moins de 18 ans</string>
+    <string name="alcohol_law_title">Interdiction de vente de boissons alcooliques aux mineurs de moins de 18 ans</string>
     <string name="alcohol_law_text">La preuve de majorité de l\'acheteur est exigée au moment de la vente en ligne. CODE DE LA SANTÉ PUBLIQUE, ART.L.3342–1 et L.3353–3</string>
     <string name="feature_favourite_products_list_second_part">favourite products list (2)</string>
     <string name="feature_lucky_cart">lucky cart</string>

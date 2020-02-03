@@ -66,7 +66,6 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
             Didomi.getInstance().setupUI(this)
             shouldShowDidomi = false
         }
-        dialogLoyaltyCanceled = createDialogLoyaltyCanceled()
     }
 
     fun showLoyaltyCardCanceled() {
@@ -119,7 +118,6 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         dialog?.dismiss()
         super.onDestroy()
     }
-
 
 
     override fun setContentView(layoutResID: Int) {

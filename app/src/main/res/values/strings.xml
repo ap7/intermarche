@@ -377,7 +377,7 @@
     <string name="loyalty_advantages_subtitle">Tout savoir pour mieux en profiter.</string>
     <string name="loyalty_advantages_title">Retrouver mes avantages</string>
     <string name="loyalty_balance_title">Mon solde fidélité</string>
-    <string name="loyalty_balance_timestamp">Mis à jour le %1$s à %2$s</string>
+    <string name="loyalty_balance_timestamp">Au %1$s à %2$s</string>
     <string name="loyalty_bonus_description">Mon bonus +%1$d%% de %2$s</string>
     <string name="loyalty_bonus_title_ok">%s de bonus</string>
     <string name="loyalty_bonus_title_nok">%s de bonus à saisir</string>
@@ -439,6 +439,7 @@
     <string name="loyalty_tos_error_retry">@string/retry</string>
     <string name="loyalty_visits_description_success">vous bénéficiez de +%d%% tous les jours en avantage carte sur les fruits, les légumes et les produits Bio de nos marques</string>
     <string name="loyalty_visits_title">Ce mois-ci, encore %1$d visites</string>
+    <string name="loyalty_rotate_phone_description"><![CDATA[<font face="Open Sans"><b>Astuce :</b> Pour afficher votre carte fidélité, basculez votre mobile ou cliquez sur l’image.</font>]]></string>
 
     <string name="menu_action_sopping_cart">Panier</string>
 

@@ -25,6 +25,7 @@ import com.intermarche.moninter.domain.loyalty.currentAdvantagePercent
 import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
+import com.intermarche.moninter.domain.store.delivery.formatToSimpleDate
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
@@ -35,6 +36,7 @@ import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.TimeFormatter
+import com.intermarche.moninter.utils.android.toHtmlSpanned
 import io.reactivex.Maybe
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
@@ -66,13 +68,18 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
     val isLoading = ObservableBoolean(false)
     val hasData = ObservableBoolean(false)
     val emptyState = ObservableField<EmptyStateViewModel>()
+    val loyaltyInfoEmptyState = ObservableField<EmptyStateViewModel>()
     val loyaltyVisitsContents = ObservableField<String>()
     val loyaltyDiscountPercent = ObservableInt(0)
     val balance = ObservableField<String>()
     val nbVisits = ObservableInt(0)
     val nbVisitsForBonus = ObservableInt(0)
     val cardNumber = ObservableField<String>()
-
+    fun getRotateCardTextDescription(context: Context) = context.resources.getString(R.string.loyalty_rotate_phone_description).toHtmlSpanned()
+    var localAccount: Account? = null
+    var loyaltyBalanceSectionVisibility = ObservableBoolean(true)
+    var loyaltyAdvantagesSectionVisibility = ObservableBoolean(true)
+    val loyaltyWarningSectionVisibility = ObservableBoolean(true)
     val updateDate = ObservableField<String>()
     val updateTime = ObservableField<String>()
 
@@ -180,6 +187,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
      * *********************************************/
 
     private fun manageLoyalty(account: Account, loyaltyCard: LoyaltyCard, force: Boolean) {
+        localAccount = account
         loadVouchers(force)
         compositeDisposable += loyaltyRepository.getLoyaltyInfos(
                 loyaltyNumber = loyaltyCard.cardNumber,
@@ -206,14 +214,19 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
         balance.set(PriceFormatter.format(Locale.getDefault(), currency, info.balance / 100.0, true))
         nbVisits.set(info.visitsInProgress)
         nbVisitsForBonus.set(info.minVisitsForBonus)
-        updateDate.set(DateFormatter.format(info.dateTime))
+        updateDate.set(info.dateTime.toLocalDate().formatToSimpleDate())
         updateTime.set(TimeFormatter.format(info.dateTime))
         cardNumber.set(info.loyaltyNumber)
 
-        reset.set(info.balanceReset?.toUIReset())
+        info.balanceReset?.let {
+            reset.set(it.toUIReset())
+            loyaltyWarningSectionVisibility.set(true)
+        } ?: loyaltyWarningSectionVisibility.set(false)
+
 
         isLoading.set(false)
         emptyState.set(null)
+        loyaltyInfoEmptyState.set(null)
         hasData.set(true)
 
         asyncFetchStoreDetails(info.storeId)
@@ -282,11 +295,34 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
             return
         }
 
+        loyaltyBalanceSectionVisibility.set(false)
+        loyaltyAdvantagesSectionVisibility.set(false)
+        loyaltyWarningSectionVisibility.set(false)
+        localAccount?.loyaltyCard?.let {
+            showLocalAccountInfoIfPossible(it, throwable)
+        } ?: showGlobalEmptyState(throwable)
+    }
+
+    private fun showLocalAccountInfoIfPossible(it: LoyaltyCard, throwable: Throwable) {
+        cardNumber.set(it.cardNumber)
+        hasData.set(true)
+        emptyState.set(null)
+        loyaltyInfoEmptyState.set(EmptyStateViewModel(titleRes = throwable.toCommonErrorStringRes(), imageRes = R.drawable.img_warning_connect, actions = listOf(
+                ActionViewModel(actionRes = R.string.retry, onClick = ::refresh, isPrimary = false)
+        )))
+        it.storeId?.let { storeId ->
+            asyncFetchStoreDetails(storeId)
+        } ?: storeSummary.set(null)
+    }
+
+
+    private fun showGlobalEmptyState(throwable: Throwable) {
         hasData.set(false)
+        storeSummary.set(null)
+        loyaltyInfoEmptyState.set(null)
         emptyState.set(EmptyStateViewModel(titleRes = throwable.toCommonErrorStringRes(), imageRes = R.drawable.img_warning_connect, actions = listOf(
                 ActionViewModel(actionRes = R.string.retry, onClick = ::refresh, isPrimary = false)
         )))
-
     }
 
     /* *********************************************

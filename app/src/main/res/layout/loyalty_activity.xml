@@ -1,121 +1,186 @@
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:bind="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:bind="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <data>
 
-        <variable
-            name="model"
-            type="com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel"/>
+        <variable name="model"
+            type="com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel" />
     </data>
 
-    <androidx.coordinatorlayout.widget.CoordinatorLayout
-        android:id="@+id/loyalty_layout"
+    <androidx.coordinatorlayout.widget.CoordinatorLayout android:id="@+id/loyalty_layout"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@color/background_grey_darker">
+        android:layout_height="match_parent">
 
-        <com.google.android.material.appbar.AppBarLayout
-            android:layout_width="match_parent"
+        <com.google.android.material.appbar.AppBarLayout android:layout_width="match_parent"
             android:layout_height="wrap_content"
             bind:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-            <include layout="@layout/toolbar"/>
+            <include layout="@layout/toolbar" />
         </com.google.android.material.appbar.AppBarLayout>
 
-        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
-            onRefreshListener="@{() -> model.refreshData(true)}"
+        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout onRefreshListener="@{() -> model.refreshData(true)}"
             refreshing="@{model.isLoading}"
             visible="@{model.hasData}"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             bind:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-            <androidx.core.widget.NestedScrollView
-                visible="@{model.hasData}"
+            <androidx.core.widget.NestedScrollView visible="@{model.hasData}"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent">
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical">
+                <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
 
                     <!-- Balance + separator -->
 
-                    <include
-                        layout="@layout/loyalty_balance"
-                        bind:model="@{model}"/>
-
-                    <include
-                        layout="@layout/loyalty_raz_warning"
-                        bind:model="@{model}"/>
-
-                    <!-- Ongoing visits -->
-                    <Space
+                    <include android:id="@+id/loyalty_card"
+                        layout="@layout/loyalty_card_section_layout"
                         android:layout_width="match_parent"
-                        android:layout_height="@dimen/value_16dp"/>
+                        android:layout_height="0dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        bind:model="@{model}" />
 
-                    <include
-                        layout="@layout/loyalty_visits"
-                        bind:model="@{model}"
-                        tools:visibility="visible"/>
-
-                    <!-- Vouchers -->
-                    <ImageView
+                    <include android:id="@+id/loyalty_section_empty_state"
+                        layout="@layout/commons_empty_state"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/loyalty_card"
+                        bind:model="@{model.loyaltyInfoEmptyState}"
+                        tools:visibility="gone" />
+
+                    <include android:id="@+id/loyalty_balance_section"
+                        layout="@layout/loyalty_balance"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/loyalty_section_empty_state"
+                        bind:model="@{model}" />
+
+                    <include android:id="@+id/loyalty_warning_section"
+                        layout="@layout/loyalty_raz_warning"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/loyalty_balance_section"
+                        bind:model="@{model}" />
+
+                    <include android:id="@+id/loyalty_visits_section"
+                        layout="@layout/loyalty_visits"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/loyalty_warning_section"
+                        bind:model="@{model}"
+                        tools:visibility="visible" />
+
+                    <!-- Vouchers -->
+                    <ImageView android:id="@+id/vouchers_image"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
                         android:adjustViewBounds="true"
                         android:importantForAccessibility="no"
                         android:scaleType="centerCrop"
-                        android:src="@drawable/img_loyalty_friez_separator"/>
+                        android:src="@drawable/img_loyalty_friez_separator"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/loyalty_visits_section" />
 
-                    <include
+                    <include android:id="@+id/loyalty_downloadable_vouchers_section"
                         layout="@layout/loyalty_downloadable_vouchers"
-                        bind:model="@{model.downloadableVouchers}"/>
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/vouchers_image"
+                        bind:model="@{model.downloadableVouchers}" />
 
                     <!-- Store -->
-                    <View style="@style/separatorHorizontal"/>
-
-                    <Space
+                    <View android:id="@+id/first_separator"
+                        style="@style/separatorHorizontal"
                         android:layout_width="match_parent"
-                        android:layout_height="@dimen/value_16dp"/>
+                        android:layout_height="0dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/loyalty_downloadable_vouchers_section" />
 
-                    <View style="@style/separatorHorizontal"/>
+                    <View android:id="@+id/space"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/value_16dp"
+                        android:background="@color/background_grey_darker"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/first_separator" />
 
-                    <include
+                    <View android:id="@+id/second_separator"
+                        style="@style/separatorHorizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/space" />
+
+                    <include android:id="@+id/loyalty_store_summary_section"
                         layout="@layout/loyalty_store_summary"
-                        bind:model="@{model.storeSummary}"/>
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/second_separator"
+                        bind:model="@{model.storeSummary}" />
 
-                    <View style="@style/separatorHorizontal"/>
+                    <View android:id="@+id/third_separator"
+                        style="@style/separatorHorizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/loyalty_store_summary_section" />
 
-                    <include layout="@layout/loyalty_store_disclaimer"/>
+                    <include android:id="@+id/loyalty_store_disclaimer_section"
+                        layout="@layout/loyalty_store_disclaimer"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/third_separator" />
 
-                    <View style="@style/separatorHorizontal"/>
+                    <View style="@style/separatorHorizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/loyalty_store_disclaimer_section" />
 
-                </LinearLayout>
+                </androidx.constraintlayout.widget.ConstraintLayout>
             </androidx.core.widget.NestedScrollView>
         </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
-        <include
-            android:id="@+id/loyalty_empty_state"
+        <include android:id="@+id/loyalty_empty_state"
             layout="@layout/commons_empty_state"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:layout_gravity="center"
             android:layout_marginTop="@dimen/value_48dp"
             bind:model="@{model.emptyState}"
-            tools:visibility="gone"
-            />
+            tools:visibility="gone" />
 
-        <me.zhanghai.android.materialprogressbar.MaterialProgressBar
-            android:id="@+id/loyalty_loading_progress"
+        <me.zhanghai.android.materialprogressbar.MaterialProgressBar android:id="@+id/loyalty_loading_progress"
             style="@style/AppTheme.Progress.Horizontal"
             visible="@{model.isLoading}"
             android:indeterminate="true"
             bind:layout_anchor="@id/toolbar"
             bind:layout_anchorGravity="bottom"
-            tools:visibility="visible"/>
+            tools:visibility="visible" />
 
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 

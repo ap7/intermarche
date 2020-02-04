@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.product
 
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.product.Delivery
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ProductMarketPlace
 import com.intermarche.moninter.domain.product.Ratings
@@ -43,13 +42,14 @@ class Data {
                               familyId = 1,
                               shelveId = 35,
                               isAvailableInStore = true,
-                              collector = null)
+                              collector = null,
+                              imageUrls = emptyList())
         val offerId = "091313"
         val marketPlace = ProductMarketPlace(
                 delivery = null,
-                offerId =offerId,
+                offerId = offerId,
                 offers = emptyList(),
-                seller = Vendeur("Test", Ratings(3.5F,12),""),
+                seller = Vendeur("Test", Ratings(3.5F, 12), ""),
                 state = "Neuf",
                 benefits = emptyList()
         )

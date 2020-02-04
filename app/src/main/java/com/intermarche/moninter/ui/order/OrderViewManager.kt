@@ -48,7 +48,7 @@ class OrderViewManager(private val view: RecyclerView,
                 ) { view -> OrderDetailsRecapView(view, isEcommerceAvailable, onCancelOrderClicked, onAddReminderClicked, onDisplayInvoiceClicked, onRelaunchButtonClicked) },
                 Binder(R.id.type_read_only_product_item,
                        R.layout.product_list_item_read_only
-                ) { view -> ReadOnlyProductView(view) }
+                ) { view -> ReadOnlyProductView(view, true) }
         )).also { view.adapter = it }
     }
 

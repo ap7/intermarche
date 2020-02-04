@@ -39,7 +39,6 @@ import org.mockito.Mockito.verify
 import org.mockito.Mockito.verifyNoMoreInteractions
 import org.mockito.Mockito.verifyZeroInteractions
 import org.mockito.junit.MockitoJUnitRunner
-import org.mockito.quality.Strictness
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZoneId
 import org.threeten.bp.ZonedDateTime
@@ -93,7 +92,7 @@ class LoyaltyViewModelTest {
         viewModel.refresh()
 
         assertThat(viewModel.nbVisits.get()).isEqualTo(2)
-        assertThat(viewModel.updateDate.get()).isEqualTo("01/03/2017")
+        assertThat(viewModel.updateDate.get()).isEqualTo("01 mars 2017")
         assertThat(viewModel.updateTime.get()).isEqualTo("11:59")
         assertThat(viewModel.loyaltyDiscountPercent.get()).isEqualTo(loyaltyState.infos!!.currentAdvantagePercent)
         assertThat(viewModel.balance.get()).isEqualTo("50,10 €")

@@ -48,7 +48,7 @@
     </style>
 
     <style name="AppTheme.TextAppearence.ProductCell.Conditioning"
-           parent="AppTheme.TextAppearence.ProductCell.Description">
+        parent="AppTheme.TextAppearence.ProductCell.Description">
         <item name="android:textColor">@color/text_light</item>
         <item name="android:maxLines">1</item>
     </style>
@@ -76,7 +76,8 @@
         <item name="android:textColor">?colorAccent</item>
     </style>
 
-    <style name="AppTheme.TextAppearence.ProductCell.OriginPrice" parent="AppTheme.TextAppearence.ProductCell.Price">
+    <style name="AppTheme.TextAppearence.ProductCell.OriginPrice"
+        parent="AppTheme.TextAppearence.ProductCell.Price">
         <item name="android:textColor">@color/text_black</item>
         <item name="android:textSize">10sp</item>
     </style>
@@ -188,12 +189,12 @@
     </style>
 
     <style name="AppTheme.TextAppearence.Cart.Item.Description"
-           parent="AppTheme.TextAppearence.ProductCell.Description">
+        parent="AppTheme.TextAppearence.ProductCell.Description">
         <item name="android:textColor">@color/text_black</item>
     </style>
 
     <style name="AppTheme.TextAppearence.Cart.Item.Conditioning"
-           parent="AppTheme.TextAppearence.ProductCell.Conditioning"/>
+        parent="AppTheme.TextAppearence.ProductCell.Conditioning" />
 
     <style name="AppTheme.TextAppearance.Cart.Price" parent="AppTheme.TextAppearance.Title.H3">
         <item name="android:textSize">16sp</item>
@@ -231,7 +232,8 @@
         <item name="android:textSize">14sp</item>
     </style>
 
-    <style name="AppTheme.TextAppearance.productDetailsSectionsHeader" parent="AppTheme.TextAppearance.Title.H3.Bold">
+    <style name="AppTheme.TextAppearance.productDetailsSectionsHeader"
+        parent="AppTheme.TextAppearance.Title.H3.Bold">
         <item name="android:textColor">@color/black_header_title</item>
         <item name="android:background">@color/grey_header</item>
         <item name="android:padding">@dimen/value_16dp</item>
@@ -245,12 +247,11 @@
     </style>
 
     <style name="AppTheme.TextAppearance.productDetailsNutriscoreTextDesciptionStyle">
-        <item name="android:maxLines">2</item>
         <item name="android:fontFamily">@font/opensans_regular</item>
-        <item name="android:ellipsize">end</item>
     </style>
 
-    <style name="AppTheme.Progress.Horizontal" parent="Widget.MaterialProgressBar.ProgressBar.Horizontal">
+    <style name="AppTheme.Progress.Horizontal"
+        parent="Widget.MaterialProgressBar.ProgressBar.Horizontal">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">3dp</item>
         <item name="mpb_progressStyle">horizontal</item>
@@ -440,7 +441,7 @@
         <item name="android:layout_width">160dp</item>
     </style>
 
-    <style name="AppTheme.Cart.Benefit.Loyalty"/>
+    <style name="AppTheme.Cart.Benefit.Loyalty" />
 
     <style name="AppTheme.Cart.Benefit.Price" parent="">
         <item name="android:layout_width">wrap_content</item>
@@ -580,7 +581,8 @@
         <item name="android:textSize">12sp</item>
     </style>
 
-    <style name="AppTheme.FeedbackFloatingButton" parent="Apptentive.Style.Widget.FloatingActionButton">
+    <style name="AppTheme.FeedbackFloatingButton"
+        parent="Apptentive.Style.Widget.FloatingActionButton">
         <item name="backgroundTint">@color/feedback_button</item>
         <item name="android:src">@drawable/ic_feedback_fab</item>
         <item name="fabSize">normal</item>
@@ -859,7 +861,7 @@
         <item name="android:layout_alignParentEnd">true</item>
     </style>
 
-    <style name="AppTheme.TextAppearance.addShoppingList">
+    <style name="AppTheme.TextAppearance.redBold">
         <item name="android:textColor">@color/intermarche_red</item>
         <item name="android:fontFamily">@font/opensans_bold</item>
     </style>

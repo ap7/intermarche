@@ -1,12 +1,17 @@
 package com.intermarche.moninter.domain.store.user
 
+import android.annotation.SuppressLint
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.loyalty.LoyaltyException
+import com.intermarche.moninter.domain.loyalty.LoyaltyException.Type.CANCELED
+import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
+import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.empty
 import io.reactivex.Completable
@@ -15,10 +20,12 @@ import io.reactivex.Single
 import io.reactivex.rxkotlin.Observables
 import io.reactivex.rxkotlin.toSingle
 import io.reactivex.subjects.BehaviorSubject
+import timber.log.Timber
 
 class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepository,
                         private val storeRepository: StoreRepository,
                         private val onlinePreferences: OnlinePreferences,
+                        private val loyaltyRepository: LoyaltyRepository,
                         private val accountService: AccountService) {
 
     private val onNewLocalStorage = BehaviorSubject.createDefault(Unit)
@@ -61,18 +68,46 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
  * Internal implementation
  * ****************************************/
 
+    @SuppressLint("CheckResult")
     private fun getStoreStatus(account: Account?): Single<StoreStatus> {
         val accountStoreId = account?.storeId
         val localStore = userLocalStoreRepository.getLocalStore()
         return when {
             account == null -> manageNoAccount()
-            accountStoreId == null -> manageNoStoreAccount()
-            localStore != null && accountStoreId == localStore.id -> Single.just(StorePresent(localStore))
-            localStore == null -> manageGetAccountStore(accountStoreId)
-            else -> manageLocalStoreAndAccountStore(accountStoreId, localStore)
+            accountStoreId == null -> {
+                manageNoStoreAccount()
+            }
+            localStore != null && accountStoreId == localStore.id -> {
+
+                Single.just(StorePresent(localStore,
+                                         checkLoyaltyStatus(account)))
+            }
+            localStore == null -> manageGetAccountStore(accountStoreId,checkLoyaltyStatus(account))
+            else -> {
+                manageLocalStoreAndAccountStore(accountStoreId, localStore, checkLoyaltyStatus(account))
+            }
         }
     }
 
+
+    @SuppressLint("CheckResult")
+    private fun checkLoyaltyStatus(account: Account): LoyaltyException? {
+        return if (account.storeLoyaltyStatus == false || account.loyaltyStatus == false) {
+            loyaltyRepository.deleteLoyaltyCard(accountId = onlinePreferences.getAuthProfile()?.accountId
+                    ?: "", firstName = account.firstName
+                    ?: "", lastName = account.lastName, oldCartNumber = account.loyaltyCard?.cardNumber
+                    ?: "")
+                    .subscribeOn(ItmSchedulers.io())
+                    .observeOn(ItmSchedulers.mainThread())
+                    .subscribe({
+
+                               },
+                               {
+                                   Timber.e(it.toString())
+                               })
+            LoyaltyException(type = CANCELED)
+        } else null
+    }
 
     private fun manageNoAccount(): Single<StoreStatus> {
         val localStore = userLocalStoreRepository.getLocalStore()
@@ -80,10 +115,10 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
         else Single.just(UserShouldChoose)
     }
 
-    private fun manageGetAccountStore(storeId: String): Single<StoreStatus> {
+    private fun manageGetAccountStore(storeId: String,loyaltyException: LoyaltyException?): Single<StoreStatus> {
         return getStore(storeId).flatMap { store ->
             saveToLocalStorageIfNecessary(store = store)
-            Single.just(StorePresent(store))
+            Single.just(StorePresent(store,loyaltyException))
         }
     }
 
@@ -98,9 +133,9 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
     }
 
     // If 2 store different return userShouldChooseBetween
-    private fun manageLocalStoreAndAccountStore(accountStoreId: String, localStore: Store): Single<StoreStatus> {
+    private fun manageLocalStoreAndAccountStore(accountStoreId: String, localStore: Store, loyaltyException: LoyaltyException?): Single<StoreStatus> {
         return getStore(accountStoreId).flatMap { store: Store ->
-            Single.just(UserShouldChooseBetween(listOf(localStore, store)))
+            Single.just(UserShouldChooseBetween(listOf(localStore, store), loyaltyException))
         }
     }
 

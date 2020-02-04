@@ -5,6 +5,7 @@ import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.ServiceUnavailableException
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.Quadruplet
@@ -58,10 +59,13 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
                         else -> throw response.parseError(gson).toException()
                     }
                 }.onErrorResumeNext {
+                    if (it is LoyaltyException) {
+                        Single.error<LoyaltyState>(it)
+                    }else{
                     cache.get(cacheKey)?.let {
-                        Single.just(it)
-                    } ?: Single.error(it)
-                }
+                            Single.just(it)
+                        } ?: Single.error(it)
+                    }}
                 .doOnSuccess {
                     cache.put(cacheKey, it)
                 }

@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.store.status
 
 import android.content.Context
+import android.content.DialogInterface
 import android.os.Bundle
 import android.view.ContextThemeWrapper
 import android.view.LayoutInflater
@@ -23,7 +24,7 @@ class ChooseBetweenStoresDialogFragment : DialogFragment(), Listener {
     companion object {
         private const val ARG_STORES = "ARG_STORES"
 
-        fun newInstance(stores: List<Store>) = ChooseBetweenStoresDialogFragment().apply {
+        fun newInstance(stores: List<Store>, shouldShowLoyaltyCanceled: Boolean = false) = ChooseBetweenStoresDialogFragment().apply {
             arguments = Bundle().apply {
                 putParcelableArray(ARG_STORES, stores.toTypedArray())
             }
@@ -31,7 +32,8 @@ class ChooseBetweenStoresDialogFragment : DialogFragment(), Listener {
         }
     }
 
-    @Inject lateinit var factory: ChooseBetweenStoresDialogViewModelFactory
+    @Inject
+    lateinit var factory: ChooseBetweenStoresDialogViewModelFactory
     private lateinit var viewModel: ChooseBetweenStoresDialogViewModel
     private lateinit var binding: StoreStatusChooseBetweenBinding
 
@@ -72,16 +74,18 @@ class ChooseBetweenStoresDialogFragment : DialogFragment(), Listener {
         viewModel.listener = null
     }
 
-    /* ****************************************
-     * Handling viewModel callbacks
-     * ****************************************/
 
+    /* ****************************************
+         * Handling viewModel callbacks
+         * ****************************************/
     override fun onStoreChosen() {
         val baseActivity = activity
         if (baseActivity is BaseActivity) {
             baseActivity.reloadDataLayer()
+            baseActivity.showLoyaltyCardCanceled()
         }
         dismiss()
+
     }
 
 }

@@ -10,10 +10,10 @@ import android.view.Menu
 import android.view.MenuItem
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
-import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.tabs.TabLayout.Tab
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
+import com.intermarche.moninter.R.string
 import com.intermarche.moninter.databinding.LoyaltyActivityBinding
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.store.Store
@@ -23,6 +23,7 @@ import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.Listener
 import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
 import com.intermarche.moninter.ui.openCustomTab
+import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.StoreDetailActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.LOYALTY
 import com.intermarche.moninter.utils.getViewModel
@@ -79,7 +80,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         if (forkWhenNotAuthenticated()) return
 
         if (viewModel.shouldShowFullScreenCardOnCreate(isLandscape)) {
-            tagManager.tagEvent(this,eventLabel = getString(R.string.interaction_loyalty_show_card_paysage),appellant = getString(R.string.interaction_loyalty_show_card))
+            tagManager.tagEvent(this, eventLabel = getString(R.string.interaction_loyalty_show_card_paysage), appellant = getString(R.string.interaction_loyalty_show_card))
             showFullScreen()
         }
 
@@ -178,9 +179,8 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         goTo(DownloadableVouchersActivity.createIntent(this, showLoadedVouchers))
     }
 
-    override fun showErrorToastLogout() {
-        Toast.makeText(this, R.string.error_no_network, Snackbar.LENGTH_LONG).show()
-    }
+
+
 
     //================================================
     // BaseActivity

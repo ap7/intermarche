@@ -1,6 +1,6 @@
 package com.intermarche.moninter.domain.loyalty
 
-import com.intermarche.moninter.domain.utils.Now
+ import com.intermarche.moninter.domain.utils.Now
 import io.reactivex.Completable
 
 class VerifyLoyaltyCardUseCase(private val repository: LoyaltyRepository,

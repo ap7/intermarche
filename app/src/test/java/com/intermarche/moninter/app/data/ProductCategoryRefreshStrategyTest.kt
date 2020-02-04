@@ -5,6 +5,8 @@ import com.intermarche.moninter.data.network.NotModifiedException
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.Store.AccessMode.PICKUP
+import com.intermarche.moninter.domain.store.Store.ECommerceService
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -125,4 +127,4 @@ class ProductCategoryRefreshStrategyTest {
 
 
 private val storeAddress = Store.Address("", null, LatLon(1.0, 1.0), null, "", null)
-private val store = Store("storeId", "", "", null, storeAddress, emptyList(), emptyList(), emptyList(), null,geoIdentity = mock())
+private val store = Store("storeId", "", "", null, storeAddress, emptyList(), listOf(ECommerceService(PICKUP)), emptyList(), null, geoIdentity = mock())

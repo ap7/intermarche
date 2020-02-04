@@ -66,6 +66,7 @@ import com.intermarche.moninter.ui.onboarding.OnboardingActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingFragment
 import com.intermarche.moninter.ui.order.OrderDetailActivity
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
+import com.intermarche.moninter.ui.product.details.ProductDetailsImageFragment
 import com.intermarche.moninter.ui.product.families.view.ProductFamiliesActivity
 import com.intermarche.moninter.ui.product.families.view.ProductFamilyFragment
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
@@ -182,6 +183,7 @@ interface AppComponent {
     fun inject(activity: OrdersListSavActivity)
     fun inject(activity: SearchBarCodeScannerActivity)
     fun inject(activity: LoyaltyBarCodeScannerActivity)
+
     fun inject(fragment: FilterStoreLocatorFragment)
     fun inject(fragment: PlaceholderMarketPlaceOrdersListFragment)
     fun inject(fragment: InterMarcheOrderListFragment)
@@ -191,4 +193,5 @@ interface AppComponent {
     fun inject(activity: SignOutActivity)
     fun inject(gaClickListener: GaClickListener)
     fun inject(activity: AccountCredentialsSuccessActivity)
+    fun inject(fragment: ProductDetailsImageFragment)
 }

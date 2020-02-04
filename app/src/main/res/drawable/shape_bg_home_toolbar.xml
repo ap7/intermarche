@@ -5,7 +5,7 @@
     <item>
         <shape android:shape="rectangle">
             <gradient android:angle="90"
-                      android:centerColor="#33000000"
+                      android:centerColor="#33888888"
                       android:endColor="#B3000000"
                       android:startColor="#00FFFFFF"
                       android:type="linear"/>

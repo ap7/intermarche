@@ -5,6 +5,12 @@ import com.intermarche.moninter.data.network.NetworkUnavailableException
 import com.intermarche.moninter.data.network.ServiceNotFoundException
 import com.intermarche.moninter.data.network.ServiceUnavailableException
 import com.intermarche.moninter.data.network.UnauthorizedException
+import com.intermarche.moninter.domain.loyalty.LoyaltyException
+import com.intermarche.moninter.domain.loyalty.LoyaltyException.Type.BAD_MATCHING
+import com.intermarche.moninter.domain.loyalty.LoyaltyException.Type.CANCELED
+import com.intermarche.moninter.domain.loyalty.LoyaltyException.Type.UNKNOWN_CARD
+import com.intermarche.moninter.ui.account.loyalty.toMessage
+import com.intermarche.moninter.ui.account.loyalty.toMessageRes
 
 
 /**
@@ -16,7 +22,9 @@ fun Throwable.toCommonErrorStringRes(isWriteOperation: Boolean = false, specific
     is ServiceUnavailableException -> R.string.error_no_network
     is ServiceNotFoundException -> R.string.error_service_unavailable
     is UnauthorizedException -> R.string.error_not_authorized
-    else -> if (specificMessageRes != null) specificMessageRes else if (isWriteOperation) R.string.error_operation_failed else R.string.error_unexpected
+    is LoyaltyException -> this.toMessageRes()
+    else -> specificMessageRes
+            ?: if (isWriteOperation) R.string.error_operation_failed else R.string.error_unexpected
 }
 
 fun Throwable.toTitleErrorDialog(): Int {

@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.product.details
 
+import android.content.IntentSender
 import android.os.CountDownTimer
 import android.os.Handler
 import android.os.Looper
@@ -55,6 +56,7 @@ import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isPro
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.favourite.FavouriteProductsItemViewModel
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
+import com.intermarche.moninter.ui.product.FlashSaleViewModel
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
@@ -150,9 +152,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val qualityPictogramItemViewModel = ObservableArrayList<QualityPictogramItemViewModel>()
     val visibilityPictos = ObservableField<Boolean>(false)
     val price = ObservableField<Spannable>()
-    val isFlashSale = ObservableBoolean(false)
-    val flashSaleChronoText = ObservableField<String>()
-    val flashSaleStockText = ObservableField<String>()
+    val flashSaleViewModel = FlashSaleViewModel()
     private var currentPrixBarreMarketPlace: Double? = product.marketPlace?.offers?.firstOrNull { it.bestOffer }?.prixBarre
 
 
@@ -412,7 +412,9 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     init {
         bindBenefit(product)
         updateMarketPlaceDelivery(product.marketPlace?.delivery)
-        countDownTimerFlashSale = benefit?.getCountDownTimerFlashSale()
+        countDownTimerFlashSale = benefit?.getCountDownTimerFlashSale(flashSaleViewModel, product = product, resources = resources, onFinished = {
+            onFinishedFlashSaleCountDown()
+        })
         compositeDisposable += shoppingCart.observeItems(if (isMarketPlace) MKP else ITM)
                 .subscribe({ cart ->
                     val myProductInCart = cart.firstOrNull {
@@ -463,41 +465,20 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                 })
     }
 
-    private fun Benefit?.getCountDownTimerFlashSale(): CountDownTimer? {
-        return this?.flashSale?.let {
-            bindFlashSale(hide =
-            {
-                isFlashSale.set(false)
-                flashSaleStockText.set("")
-            },
-                    show = {
-                        isFlashSale.set(true)
-                        flashSaleStockText.set(resources.getString(R.string.flash_sale_stock, product.stock))
-                    },
-                    update = { remainingTime, needDay ->
-                        if (needDay) {
-                            flashSaleChronoText.set(resources.getString(R.string.flash_chrono_withDay, remainingTime[DAYS] as Long, remainingTime[HOURS] as Long, remainingTime[MINUTES] as Long, remainingTime[SECONDS] as Long))
-                        } else {
-                            flashSaleChronoText.set(resources.getString(R.string.flash_chrono_withoutDay, remainingTime[HOURS] as Long, remainingTime[MINUTES] as Long, remainingTime[SECONDS] as Long))
-                        }
-                    },
-                    exprationDate = expirationDate,
-                    flashSale = it,
-                    onFinished = {
-                        isFlashSale.set(false)
-                        countDownTimerFlashSale = null
-                        removeFlashSaleFromShoppingCart(productId = product.idProduit)
-                        loadDetails(forceBenefit = true)
-
-                    })
-        }
+    private fun onFinishedFlashSaleCountDown() {
+        countDownTimerFlashSale = null
+        removeFlashSaleFromShoppingCart(productId = product.idProduit)
+        loadDetails(forceBenefit = true)
     }
-
 
     private fun setDetails(productDetails: ProductDetails, forceBenefit: Boolean) {
         product.privateData = productDetails.product.privateData
         if (countDownTimerFlashSale == null) {
-            countDownTimerFlashSale = productDetails.product.benefits.firstOrNull()?.getCountDownTimerFlashSale()
+            countDownTimerFlashSale = productDetails.product.benefits.firstOrNull()?.getCountDownTimerFlashSale(flashSaleViewModel, resources = resources, product = productDetails.product, onFinished = {
+                countDownTimerFlashSale = benefit?.getCountDownTimerFlashSale(flashSaleViewModel, product = product, resources = resources, onFinished = {
+                    onFinishedFlashSaleCountDown()
+                })
+            })
         }
         if (forceBenefit) {
             bindBenefit(productDetails.product)
@@ -653,3 +634,31 @@ class SimilarOffersItemViewModel(private val androidResources: AndroidResources,
 
 
 class DeliveryModeSeparatorItemView(override val layout: Int = R.layout.delivery_methodes_separtor_layout, override val variable: Int = BR.model) : AutobindedViewModel
+
+fun Benefit?.getCountDownTimerFlashSale(flashSaleViewModel: FlashSaleViewModel, onFinished: () -> Unit, resources: AndroidResources, product: Product): CountDownTimer? {
+    return this?.flashSale?.let {
+        bindFlashSale(hide =
+        {
+            flashSaleViewModel.isFlashSale.set(false)
+            flashSaleViewModel.flashSaleStockText.set("")
+        },
+                show = {
+                    flashSaleViewModel.isFlashSale.set(true)
+                    flashSaleViewModel.flashSaleStockText.set(resources.getString(R.string.flash_sale_stock, product.stock))
+                },
+                update = { remainingTime, needDay ->
+                    if (needDay) {
+                        flashSaleViewModel.flashSaleChronoText.set(resources.getString(R.string.flash_chrono_withDay, remainingTime[DAYS] as Long, remainingTime[HOURS] as Long, remainingTime[MINUTES] as Long, remainingTime[SECONDS] as Long))
+                    } else {
+                        flashSaleViewModel.flashSaleChronoText.set(resources.getString(R.string.flash_chrono_withoutDay, remainingTime[HOURS] as Long, remainingTime[MINUTES] as Long, remainingTime[SECONDS] as Long))
+                    }
+                },
+                exprationDate = expirationDate,
+                flashSale = it,
+                onFinished = {
+                    flashSaleViewModel.isFlashSale.set(false)
+                    onFinished.invoke()
+
+                })
+    }
+}

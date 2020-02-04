@@ -1104,6 +1104,7 @@ class TagManager(private val tagLooper: TagLooper,
         }.toJavaArrayList())
     }
 
+
     fun sendOrderPurchaseTag(orderPurchaseTag: OrderPurchaseTag) {
         val orderBundle = orderPurchaseTag.toBundlePurchase()
         val purchaseTag = purchaseTagList.firstOrNull()
@@ -1124,6 +1125,13 @@ class TagManager(private val tagLooper: TagLooper,
             fireBaseTagManager.sendPurchaseTag(name = purchaseTag.value.name, orderBundle = orderBundle)
         }
     }
+
+    fun sendAlertTag(alertName:String){
+        val eventTag = getEventTag(INTERACTION_ALERT,alertName)
+        eventTag?.let {
+            fireBaseTagManager.sendEventTag(eventTag)
+        }
+     }
 
     fun sendOrderRecapECom(orderTag: OrderTag) {
         val orderBundle = orderTag.toBundle()
@@ -1166,6 +1174,7 @@ class TagManager(private val tagLooper: TagLooper,
         }
     }
 
+
     companion object PDMData {
         const val PDM_FILE_NAME = "tag.json"
         const val SCREEN_EVENT_PROFESSIONAL_STEP = "creation_compte_identifiants_professionnel"
@@ -1182,6 +1191,8 @@ class TagManager(private val tagLooper: TagLooper,
         const val SCREEN_EVENT_STEP_ONE = "onboarding_bienvenue"
         const val SCREEN_EVENT_STEP_TWO = "onboarding_prospectus"
         const val SCREEN_EVENT_STEP_THREE = "onboarding_fid"
+        const val ALERT_CARD_CANCELED="card_canceled"
+        const val INTERACTION_ALERT="interaction_alert"
         const val EVENT_LABEL_KEY = "event_label"
         const val EVENT_SCREEN_KEY = "event_screen"
         const val ECOM_BUNDLE_KEY = "ecommerceBundle"

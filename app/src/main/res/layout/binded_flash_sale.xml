@@ -5,7 +5,7 @@
     tools:showIn="@layout/product_details_activity">
     <data>
         <variable name="model"
-            type="com.intermarche.moninter.ui.product.details.ProductDetailsViewModel" />
+            type="com.intermarche.moninter.ui.product.FlashSaleViewModel" />
     </data>
 
 

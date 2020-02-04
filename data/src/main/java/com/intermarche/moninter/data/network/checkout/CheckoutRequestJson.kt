@@ -19,7 +19,6 @@ data class CheckoutRequestJson(@SerializedName("panier") val shoppingCart: Shopp
                 products.add(ItemJson(acceptsSubstitution = it.acceptsSubstitution, product = ProductJson(it.product.productId
                                                                                                                   ?: "", emptyList(), it.product.privateData), comment = it.comment
                         ?: "", quantity = it.quantity))
-
             }
             val cartSnapshot = LastSynchronizedShoppingCartJson(lastSynchronizedDate = shoppingCart.lastSynchronizedDate, products = products)
             return ShoppingCartJson(cartSnapshot = cartSnapshot, events = events, dateClient = ZonedDateTime.now().toOffsetDateTime().toString())

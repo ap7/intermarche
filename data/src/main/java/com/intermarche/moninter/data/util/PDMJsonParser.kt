@@ -27,7 +27,7 @@ data class TagAnalyticsResponseJson(@SerializedName("screens")
 
     data class ScreenTAG(
             @SerializedName("name")
-            val name: String,
+            val name: String?,
             @SerializedName("technicalName")
             val technicalName: String,
             @SerializedName("value")

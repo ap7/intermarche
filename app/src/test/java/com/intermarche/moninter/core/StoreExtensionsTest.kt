@@ -345,9 +345,10 @@ class StoreExtensionsTest {
 
     @Test
     fun computeStateTest(){
-        val store = data.domain.store.apply {
+
+        val store = data.domain.store.copy (
             openingDays = listOf(OpeningDay(TUESDAY, listOf(TimeSlot(_8_00, _12_45), TimeSlot(_14_00, _20_00))))
-        }
+        )
 
         //Tuesday, January 28, 2020 1:00:00 AM GMT+01:00
         Truth.assertThat(store.computeState(1580169600000))

@@ -14,7 +14,7 @@ data class Store(
         val address: Address,
         val services: List<Service>,
         val eCommerceServices: List<ECommerceService>,
-        var openingDays: List<OpeningDay>,
+        val openingDays: List<OpeningDay>,
         val distance: Int?,
         val isPrivate: Boolean = false,
         val isEcommerceOnly: Boolean = false,

@@ -649,10 +649,7 @@ class DataModule {
     fun provideFireBaseAnalytics(application: Context): FirebaseAnalytics {
         return FirebaseAnalytics.getInstance(application)
     }
-    @Provides
-    @Singleton
-    fun provideLuckyCartRepository(adsApi: LuckyCartApi) : LuckyCartRepository = LuckyCartRepositoryImpl(adsApi)
-
+    
     @Provides
     @Singleton
     fun provideAssetsManager(context: Context): AssetManager = context.assets
@@ -660,4 +657,8 @@ class DataModule {
     @Provides
     @Singleton
     fun provideTgtRepository(assetsManager: AssetManager): TGTGRepository = TGTGRepositoryImpl(assetsManager)
+
+    @Provides
+    @Singleton
+    fun provideLuckyCartRepository(adsApi: LuckyCartApi, onlinePreferences: OnlinePreferences) : LuckyCartRepository = LuckyCartRepositoryImpl(adsApi, onlinePreferences)
 }

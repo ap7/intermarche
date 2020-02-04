@@ -644,7 +644,8 @@ class DataModule {
     fun provideFireBaseAnalytics(application: Context): FirebaseAnalytics {
         return FirebaseAnalytics.getInstance(application)
     }
+    
     @Provides
     @Singleton
-    fun provideLuckyCartRepository(adsApi: LuckyCartApi, onlinePreferences: OnlinePreferences) : LuckyCartRepository = LuckyCartRepositoryImpl(adsApi, onlinePreferences, BuildConfig.LUCKY_CART_FALLBACK_USER_ID)
+    fun provideLuckyCartRepository(adsApi: LuckyCartApi, onlinePreferences: OnlinePreferences) : LuckyCartRepository = LuckyCartRepositoryImpl(adsApi, onlinePreferences)
 }

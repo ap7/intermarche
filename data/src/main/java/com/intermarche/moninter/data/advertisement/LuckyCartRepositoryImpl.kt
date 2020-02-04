@@ -6,7 +6,11 @@ import com.intermarche.moninter.domain.advertisement.LuckyCartAd
 import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
 import io.reactivex.Single
 
-class LuckyCartRepositoryImpl(val luckyCartApi: LuckyCartApi, val onlinePreferences: OnlinePreferences, val fallbackUserId: String) : LuckyCartRepository {
+class LuckyCartRepositoryImpl(val luckyCartApi: LuckyCartApi, val onlinePreferences: OnlinePreferences) : LuckyCartRepository {
+
+    companion object {
+        private const val FALLBACK_USER_ID = "unknown"
+    }
 
     private var adsEmplacements: AdsEmplacements? = null
 
@@ -33,6 +37,6 @@ class LuckyCartRepositoryImpl(val luckyCartApi: LuckyCartApi, val onlinePreferen
     }
 
     private fun getUserId(): String = onlinePreferences.getAuthProfile()?.accountId
-            ?: fallbackUserId
+            ?: FALLBACK_USER_ID
 
 }

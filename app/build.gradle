@@ -94,8 +94,6 @@ android {
 
         buildConfigField "String", "HEADER_VERSION", "\"${generateVersion()}\""
 
-        buildConfigField "String", "LUCKY_CART_FALLBACK_USER_ID", "\"unknown\""
-
         ext.betaDistributionGroupAliases = "RED"
 
         manifestPlaceholders = [appAuthRedirectScheme: "com.intermarche.moninter",

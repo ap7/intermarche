@@ -5,11 +5,11 @@ import android.os.Bundle
 import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagError
-import com.intermarche.moninter.analytics.toBundle
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.ui.ButterflyViewModelFactory
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.account.management.SignOutViewModel
@@ -22,7 +22,6 @@ import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PRODUCT_FAMIL
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
-import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
@@ -56,7 +55,7 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
         private val ARG_UNIVERSE_CATEGORY = "x-universe-category"
         private val ARG_FAMILY_ID = "x-family-id"
 
-        fun createIntent(source: Activity, category: ProductCategory, universe: ProductCategory,familyId: Int?=null) = source.intentFor<ProductFamiliesActivity>().apply {
+        fun createIntent(source: Activity, category: ProductCategory, universe: ProductCategory, familyId: Int? = null) = source.intentFor<ProductFamiliesActivity>().apply {
             putExtra(ARG_SHELF_CATEGORY, category)
             putExtra(ARG_UNIVERSE_CATEGORY, universe)
             familyId?.let {
@@ -66,6 +65,7 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
         }
     }
 
+    @Inject lateinit var butterflyViewModelFactory: ButterflyViewModelFactory
     @Inject
     lateinit var viewModel: ProductFamiliesViewModel
     @Inject
@@ -103,6 +103,9 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
+        getViewModel {
+            butterflyViewModelFactory.supply()
+        }
         shelf = intent.extras.getParcelable(ProductFamiliesActivity.ARG_SHELF_CATEGORY)
         universe = intent.extras.getParcelable(ProductFamiliesActivity.ARG_UNIVERSE_CATEGORY)
         if (intent.hasExtra(ARG_FAMILY_ID)) {
@@ -176,6 +179,11 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
         }
     }
 
+    override fun onDestroy() {
+        tagContext.updatePageSubSubCategory("")
+        super.onDestroy()
+    }
+
     override fun onSupportNavigateUp() = handelBack().let { true }
 
 
@@ -213,7 +221,7 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
     override fun onShowDetails(product: Product, view: ProductCellLayout) {
         val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view, toolbar!!)
         this.window.applyDefaultTransitions()
-        tagManager.sendProductClickECom(this, product, viewModel.getShoppingCartItem(product.idProduit,product.marketPlace?.offerId)?.quantityIncrementCount
+        tagManager.sendProductClickECom(this, product, viewModel.getShoppingCartItem(product.idProduit, product.marketPlace?.offerId)?.quantityIncrementCount
                 ?: 0)
         startActivity(ProductDetailsActivity.createIntent(this, product, FROM_PRODUCT_FAMILY), activityOptions.toBundle())
     }
@@ -221,5 +229,6 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
     override fun onAddToListSuccess(shoppingListItem: ListItemViewModel) {
         displayConfirmationSnackBar(this, shoppingListItem)
     }
+
 
 }

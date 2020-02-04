@@ -22,6 +22,7 @@ import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.map
+import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
@@ -170,8 +171,7 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
         productListViewManager.setData(totalItemCount = productListResult.totalProductCount,
                                        filterCount = productListResult.filters.size,
                                        selectedFilters = productListResult.filters.toSelectedFilters(),
-                                       items = productListResult.products,
-                                       lastPageIndex = productListResult.lastPageIndex)
+                                       items = productListResult.products)
     }
 
     private fun onLoading() {
@@ -182,7 +182,7 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
         productListViewManager.onError(getString(error.toCommonErrorStringRes()))
     }
 
-    override fun onShoppingCartClick(model: ProductCellLayout.Model) {
+    override fun onShoppingCartClick(model: CellProductModel) {
         dialog = activity!!.addToShoppingCart(model.product, tagManager = tagManager, action = { quantity ->
             viewModel.updateItemQuantity(model.product, quantity)
         }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(model.product)))
@@ -190,7 +190,7 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
         tagManager.sendAdjustAddToCartEvent()
     }
 
-    override fun onShoppingCartQuantityClick(model: ProductCellLayout.Model) {
+    override fun onShoppingCartQuantityClick(model: CellProductModel) {
         delegate!!.showQuantityPicker(model.product)
         tagManager.sendUsedQuantityPicker()
         tagManager.sendAddToCartFromShop(model.product)

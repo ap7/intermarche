@@ -5,6 +5,7 @@ import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.ProductType.PVI
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
 import com.intermarche.moninter.utils.mock
@@ -27,7 +28,7 @@ class FavouriteProductsItemViewModelTest {
 
     @Mock private lateinit var listener: FavouriteProductsViewModel.FavouriteProductsListener
     private val product = ProductData().domain.product
-    private val productCellModel: ProductCellLayout.Model = product.toCellModel(locale = Locale.FRANCE,
+    private val productCellModel: CellProductModel = product.toCellModel(locale = Locale.FRANCE,
                                                                                 resources = AndroidResources(RuntimeEnvironment.application))
     private lateinit var viewModel: FavouriteProductsItemViewModel
     private lateinit var resources: AndroidResources
@@ -211,7 +212,7 @@ class FavouriteProductsItemViewModelTest {
         val qualityPictogram = Product.Pictogram(10946, 6, "Qualité", "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/13525.png", 1, "100% Lait Français")
         val notQualityPictogram = Product.Pictogram(11377, 26, "Capacité", "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png", 1, "")
         val productWithPictoQuality = product.copy(pictograms = listOf(qualityPictogram, notQualityPictogram))
-        val productCellModelWithQuality: ProductCellLayout.Model = productWithPictoQuality.toCellModel(locale = Locale.FRANCE,
+        val productCellModelWithQuality: CellProductModel = productWithPictoQuality.toCellModel(locale = Locale.FRANCE,
                                                                                                        resources = AndroidResources(RuntimeEnvironment.application))
 
         viewModel = FavouriteProductsItemViewModel(cellModel = productCellModelWithQuality,
@@ -239,7 +240,7 @@ class FavouriteProductsItemViewModelTest {
 
         val notQualityPictogram = Product.Pictogram(11377, 26, "Capacité", "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png", 1, "")
         val productWithPictoQuality = product.copy(pictograms = listOf(qualityPictogram, notQualityPictogram, qualityPictogram2))
-        val productCellModelWithQuality: ProductCellLayout.Model = productWithPictoQuality.toCellModel(locale = Locale.FRANCE,
+        val productCellModelWithQuality: CellProductModel = productWithPictoQuality.toCellModel(locale = Locale.FRANCE,
                                                                                                        resources = AndroidResources(RuntimeEnvironment.application))
 
         viewModel = FavouriteProductsItemViewModel(cellModel = productCellModelWithQuality,
@@ -267,7 +268,7 @@ class FavouriteProductsItemViewModelTest {
 
         val notQualityPictogram = Product.Pictogram(11377, 26, "Capacité", "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png", 1, "")
         val productWithPictoQuality = product.copy(pictograms = listOf(qualityPictogram, notQualityPictogram, qualityPictogram2, qualityPictogram3))
-        val productCellModelWithQuality: ProductCellLayout.Model = productWithPictoQuality.toCellModel(locale = Locale.FRANCE,
+        val productCellModelWithQuality: CellProductModel = productWithPictoQuality.toCellModel(locale = Locale.FRANCE,
                                                                                                        resources = AndroidResources(RuntimeEnvironment.application))
 
         viewModel = FavouriteProductsItemViewModel(cellModel = productCellModelWithQuality,
@@ -294,7 +295,7 @@ class FavouriteProductsItemViewModelTest {
 
         val notQualityPictogram = Product.Pictogram(11377, 26, "Capacité", "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png", 1, "")
         val productWithPictoQuality = product.copy(pictograms = listOf(qualityPictogram, notQualityPictogram, qualityPictogram2, qualityPictogram3))
-        val productCellModelWithQuality: ProductCellLayout.Model = productWithPictoQuality.toCellModel(locale = Locale.FRANCE,
+        val productCellModelWithQuality: CellProductModel = productWithPictoQuality.toCellModel(locale = Locale.FRANCE,
                                                                                                        resources = AndroidResources(RuntimeEnvironment.application))
 
         viewModel = FavouriteProductsItemViewModel(cellModel = productCellModelWithQuality,

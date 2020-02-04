@@ -147,10 +147,14 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
     fun getItems(cartType: CartType = ITM): Collection<Item> = filterItems(includeNoStock = true, cartType = cartType)
 
     fun observeItems(cartType: CartType): Observable<Collection<Item>> =
+            observeChanges(cartType)
+                    .startWith(getItems(cartType))
+
+
+    fun observeChanges(cartType: CartType): Observable<Collection<Item>> =
             shoppingCartRepository
                     .changes
                     .map { getItems(cartType = cartType) }
-                    .startWith(getItems(cartType))
                     .distinctUntilChanged()
                     .subscribeOn(ItmSchedulers.computation())
 

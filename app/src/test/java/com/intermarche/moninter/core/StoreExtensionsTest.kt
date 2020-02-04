@@ -343,6 +343,32 @@ class StoreExtensionsTest {
         Truth.assertThat(styleSpan.size).isEqualTo(0)
     }
 
+    @Test
+    fun computeStateTest(){
+
+        val store = data.domain.store.copy (
+            openingDays = listOf(OpeningDay(TUESDAY, listOf(TimeSlot(_8_00, _12_45), TimeSlot(_14_00, _20_00))))
+        )
+
+        //Tuesday, January 28, 2020 1:00:00 AM GMT+01:00
+        Truth.assertThat(store.computeState(1580169600000))
+                .isEqualTo(Pair(StoreState.WILL_OPEN, TimeSlot(_8_00, _12_45)))
+
+        //Tuesday, January 28, 2020 7:00:00 AM GMT+01:00
+        Truth.assertThat(store.computeState(1580191200000))
+                .isEqualTo(Pair(StoreState.WILL_OPEN, TimeSlot(_8_00, _12_45)))
+
+        //Tuesday, January 28, 2020 1:00:00 PM GMT+01:00
+        Truth.assertThat(store.computeState(1580212800000))
+                .isEqualTo(Pair(StoreState.WILL_OPEN, TimeSlot(_14_00, _20_00)))
+
+        //Tuesday, January 28, 2020 9:00:00 PM GMT+01:00
+        Truth.assertThat(store.computeState(1580241600000))
+                .isEqualTo(Pair(StoreState.CLOSED, TimeSlot(LocalTime.MIDNIGHT, LocalTime.MIDNIGHT)))
+
+
+    }
+
     private val _9_00 = LocalTime.of(9, 0)
     private val _8_00 = LocalTime.of(8, 0)
     private val _12_45 = LocalTime.of(12, 45)

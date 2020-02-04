@@ -776,6 +776,8 @@
     <string name="store_locator_access_mode">MODE(S) D\'ACCÈS</string>
     <string name="store_locator_cell_choose_label">Choisir</string>
     <string name="store_locator_cell_chosen_label">Mon magasin</string>
+    <string name="store_locator_cell_closed_will_open_msg">Fermé, ouvre à %s</string>
+    <string name="store_locator_cell_closed_will_open_msg_with_font"><![CDATA[<font color="#EF1033"><b>Fermé</b></font>, ouvre à %s]]></string>
     <string name="store_locator_cell_closed_msg">Fermé</string>
     <string name="store_locator_cell_closed_msg_with_font"><![CDATA[<font color="#EF1033"><b>Fermé</b></font>]]></string>
     <string name="store_locator_cell_detail">%1$s • %2$s</string>
@@ -1560,6 +1562,7 @@
 	<string name="too_good_to_go_btn">Découvrir</string>
 	<string name="too_good_to_go_title">Intermarché s\'engage</string>
 
+    <string name="criteo_sdk">Criteo</string>
     <string name="card_loyalty_canceled_title_dialog">Votre carte de fidélité est résiliée</string>
     <string name="card_loyalty_canceled_message_dialog">Créez ou associez une nouvelle carte à votre compte pour continuer à profiter des avantages carte sur des centaines de produits. N\'hésitez pas à contacter notre Service Client pour en savoir plus.</string>
     <string name="card_loyalty_canceled_button_positive_dialog">Créer ou associer une carte</string>

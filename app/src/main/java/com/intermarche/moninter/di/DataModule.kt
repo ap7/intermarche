@@ -2,6 +2,7 @@ package com.intermarche.moninter.di
 
 import android.app.Application
 import android.content.Context
+import android.content.res.AssetManager
 import androidx.room.Room
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.gson.Gson
@@ -143,6 +144,7 @@ import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
+import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.tools.userfeedback.LocalApptentiveService
@@ -600,13 +602,14 @@ class DataModule {
 
     @Singleton
     @Provides
-    fun provideTagManager(tagLooper: TagLooper, batchTagManager: BatchTagManager, apptentiveTagManager: ApptentiveTagManager, dynatraceTagManager: DynatraceTagManager, adjustTagManager: AdjustTagManager, contentSquareTagManager: ContentSquareTagManager, fireBaseTagManager: FireBaseTagManager, tagContext: TagContext): TagManager {
+    fun provideTagManager(tagLooper: TagLooper, batchTagManager: BatchTagManager, apptentiveTagManager: ApptentiveTagManager, dynatraceTagManager: DynatraceTagManager, adjustTagManager: AdjustTagManager, contentSquareTagManager: ContentSquareTagManager, fireBaseTagManager: FireBaseTagManager, tagContext: TagContext, criteoSdkManager: CriteoSdkManager): TagManager {
         return TagManager(
                 tagLooper = tagLooper,
                 batchTagManager = batchTagManager,
                 dynatraceTagManager = dynatraceTagManager,
                 apptentiveTagManager = apptentiveTagManager,
                 adjustTagManager = adjustTagManager,
+                criteoSdkManager = criteoSdkManager,
                 isDynatraceEnabled = BuildConfig.DYNATRACE_ENABLED,
                 isApptentiveEnabled = USE_APPTENTIVE,
                 contentSquareTagManager = contentSquareTagManager,
@@ -652,5 +655,9 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideTgtRepository(context: Context): TGTGRepository = TGTGRepositoryImpl(context.assets, "tgtg.json")
+    fun provideAssetsManager(context: Context): AssetManager = context.assets
+
+    @Provides
+    @Singleton
+    fun provideTgtRepository(assetsManager: AssetManager): TGTGRepository = TGTGRepositoryImpl(assetsManager)
 }

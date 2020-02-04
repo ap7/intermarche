@@ -14,6 +14,7 @@ import com.intermarche.moninter.utils.TimeFormatter
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.toEpochMilli
 import org.threeten.bp.Instant
+import org.threeten.bp.LocalTime
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 
@@ -60,26 +61,54 @@ val Store.decorateStoreNameWithBold: Spannable
     get() = SpannableStringBuilder(fullStoreName)
             .apply { setSpan(StyleSpan(Typeface.BOLD), 0, modelLabel.length, Spannable.SPAN_INCLUSIVE_EXCLUSIVE) }
 
+private fun Store.openTimeSlot(currentTime: ZonedDateTime): TimeSlot? {
 
-fun Store.openTill(now: Long): ZonedDateTime? {
-    val nowDate = ZonedDateTime.ofInstant(Instant.ofEpochMilli(now), ZONE_ID_PARIS)
-    val dayOfWeek = nowDate.dayOfWeek
+    //check if it's an opening day.
+    val openingDay = openingDays.firstOrNull { it.day == currentTime.dayOfWeek } ?: return null
+    //check latest closing time.
+    return openingDay.slots.find { it.from.isBefore(currentTime.toLocalTime()) && it.to.isAfter(currentTime.toLocalTime()) }
+}
 
-    val openingDay = openingDays.firstOrNull { it.day == dayOfWeek } ?: return null
-    val latestSlot = openingDay.slots.maxBy { it.to.toSecondOfDay() } ?: return null
-    return nowDate
-            .withHour(latestSlot.to.hour)
-            .withMinute(latestSlot.to.minute)
+private fun Store.nextOpenTimeSlot(currentTime: ZonedDateTime): TimeSlot? {
+
+    //check if it's an opening day.
+    val openingDay = openingDays.firstOrNull { it.day == currentTime.dayOfWeek } ?: return null
+
+    return openingDay.slots.filter { it.from.isAfter(currentTime.toLocalTime()) }.minBy { it.from.toSecondOfDay() }
+
+}
+
+fun timeSlotCloseDate(timeSlot: TimeSlot) : ZonedDateTime{
+    return ZonedDateTime.now().withHour(timeSlot.to.hour).withMinute(timeSlot.to.minute)
+}
+
+fun timeSlotOpenDate(timeSlot: TimeSlot) : ZonedDateTime{
+    return ZonedDateTime.now().withHour(timeSlot.from.hour).withMinute(timeSlot.from.minute)
 }
 
 fun Store.computeOpenTillMessage(context: Context, now: Long, withFont: Boolean = false): String? {
-    return openTill(now)?.let { openTill ->
-        if (now < openTill.toEpochMilli()) {
-            context.getString(if (withFont) R.string.store_locator_cell_open_till_msg_with_font else R.string.store_locator_cell_open_till_msg, TimeFormatter.format(openTill))
-        } else {
-            context.getString(if (withFont) R.string.store_locator_cell_closed_msg_with_font else R.string.store_locator_cell_closed_msg)
-        }
+
+    val state = computeState(now)
+
+    return when (state.first) {
+        StoreState.OPEN -> context.getString(if (withFont) R.string.store_locator_cell_open_till_msg_with_font else R.string.store_locator_cell_open_till_msg, TimeFormatter.format(timeSlotCloseDate(state.second)))
+        StoreState.WILL_OPEN -> context.getString(if (withFont) R.string.store_locator_cell_closed_will_open_msg_with_font else R.string.store_locator_cell_closed_will_open_msg, TimeFormatter.format(timeSlotOpenDate(state.second)))
+        StoreState.CLOSED -> context.getString(if (withFont) R.string.store_locator_cell_closed_msg_with_font else R.string.store_locator_cell_closed_msg)
     }
+}
+
+fun Store.computeState(now: Long): Pair<StoreState, TimeSlot> {
+    val currentTime = ZonedDateTime.ofInstant(Instant.ofEpochMilli(now), ZONE_ID_PARIS)
+    openTimeSlot(currentTime)?.let {
+        return Pair(StoreState.OPEN, it)
+    } ?: nextOpenTimeSlot(currentTime)?.let {
+        return Pair(StoreState.WILL_OPEN, it)
+    }
+    ?: return Pair(StoreState.CLOSED, TimeSlot(LocalTime.MIDNIGHT, LocalTime.MIDNIGHT))
+}
+
+enum class StoreState{
+    OPEN, WILL_OPEN, CLOSED
 }
 
 fun Store.AccessMode.toLabel(androidResources: AndroidResources): String = when (this) {

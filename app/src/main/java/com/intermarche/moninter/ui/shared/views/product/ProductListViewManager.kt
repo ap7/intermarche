@@ -63,6 +63,10 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
         ProductListAdapter(recyclerView.context, this, isProductReplace, isUserConnected)
     }
 
+    fun addCriteoButterFly(butterFlyModel: ButterFlyModel?) {
+        productsAdapter.setButterFly(butterFlyModel)
+    }
+
     init {
         recyclerView.apply {
             layoutManager = LinearLayoutManager(context, RecyclerView.VERTICAL, false)
@@ -80,12 +84,10 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
     fun setData(totalItemCount: Int,
                 filterCount: Int,
                 selectedFilters: List<Query.Filter>,
-                items: List<ProductCellLayout.Model>,
-                lastPageIndex: Int) {
+                items: List<CellProductModel>) {
         progressBar.hide()
         val filteredItems = if (isFlashSaleEnabled()) items.toMutableList()
                 .filterNot {
-
                     it.product.benefits.firstOrNull()?.let { benefit ->
                         benefit.flashSale?.let { flashSale ->
                             !flashSale.isValid(benefit.expirationDate?.toCalendar())
@@ -93,7 +95,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
                     } ?: false
 
                 } else items
-        productsAdapter.updateData(filteredItems, DiffUtil.calculateDiff(ProductListAdapter.DiffUtilCallback(productsAdapter.getItems(), items)))
+        productsAdapter.updateData(filteredItems, DiffUtil.calculateDiff(ProductListAdapter.DiffUtilCallback(productsAdapter.getItems().filterIsInstance(CellProductModel::class.java), items)))
         if (shouldResetRecyclerPosition.get()) {
             recyclerView.scrollToPosition(0)
             shouldResetRecyclerPosition.set(false)
@@ -152,11 +154,11 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
         recyclerView.postDelayed({ recyclerView.scrollToPosition(position) }, 10)
     }
 
-    override fun onShoppingCartClick(model: ProductCellLayout.Model) {
+    override fun onShoppingCartClick(model: CellProductModel) {
         callbacks?.onShoppingCartClick(model)
     }
 
-    override fun onShoppingCartQuantityClick(model: ProductCellLayout.Model) {
+    override fun onShoppingCartQuantityClick(model: CellProductModel) {
         callbacks?.onShoppingCartQuantityClick(model)
     }
 
@@ -186,8 +188,8 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
     /* ***************** */
 
     interface Callbacks {
-        fun onShoppingCartClick(model: ProductCellLayout.Model)
-        fun onShoppingCartQuantityClick(model: ProductCellLayout.Model)
+        fun onShoppingCartClick(model: CellProductModel)
+        fun onShoppingCartQuantityClick(model: CellProductModel)
         fun onSortClick()
         fun onFilterClick()
         fun onFilterDelete(filter: Query.Filter)

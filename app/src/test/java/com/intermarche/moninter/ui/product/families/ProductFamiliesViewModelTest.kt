@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.product.families
 
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.domain.LocalPreferences
+import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.category.ProductCategory
@@ -19,6 +20,7 @@ import io.reactivex.subjects.PublishSubject
 import org.junit.Before
 import org.junit.Test
 import org.mockito.ArgumentMatchers
+import org.mockito.BDDMockito
 import org.mockito.Mockito.verify
 import java.util.Locale
 import com.intermarche.moninter.ui.product.Data as productData
@@ -46,7 +48,8 @@ class ProductFamiliesViewModelTest {
         shoppingCart = mock()
         localPreferences = mock()
         storesManager = mock()
-        viewModel = ProductFamiliesViewModel(repository, shoppingCart, storesManager, userSession = mock(),tagContext = mock())
+        viewModel = ProductFamiliesViewModel(repository, shoppingCart, storesManager, userSession = mock(),tagContext = mock(),productSearchRepository = mock())
+
     }
 
     @Test

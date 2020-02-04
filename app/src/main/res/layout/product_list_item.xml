@@ -209,6 +209,7 @@
     <!-- Shopping Cart Button / Quantity -->
 
      <include layout="@layout/binded_flash_sale"
+         android:visibility="gone"
         android:id="@+id/flash_sale_container"/>
 
     <!-- UNAVAILABLE -->

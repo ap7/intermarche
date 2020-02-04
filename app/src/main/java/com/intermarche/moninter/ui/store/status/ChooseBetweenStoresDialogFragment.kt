@@ -23,10 +23,13 @@ class ChooseBetweenStoresDialogFragment : DialogFragment(), Listener {
 
     companion object {
         private const val ARG_STORES = "ARG_STORES"
+        private const val SHOW_LOYALTY_CANNCELED = "show_loyalty_cannceled"
 
         fun newInstance(stores: List<Store>, shouldShowLoyaltyCanceled: Boolean = false) = ChooseBetweenStoresDialogFragment().apply {
             arguments = Bundle().apply {
                 putParcelableArray(ARG_STORES, stores.toTypedArray())
+                putBoolean(SHOW_LOYALTY_CANNCELED, shouldShowLoyaltyCanceled)
+
             }
             isCancelable = false
         }
@@ -36,6 +39,7 @@ class ChooseBetweenStoresDialogFragment : DialogFragment(), Listener {
     lateinit var factory: ChooseBetweenStoresDialogViewModelFactory
     private lateinit var viewModel: ChooseBetweenStoresDialogViewModel
     private lateinit var binding: StoreStatusChooseBetweenBinding
+    var shouldShowLoyaltyCanceled: Boolean = false
 
     /* ****************************************
      * Lifecycle
@@ -55,6 +59,7 @@ class ChooseBetweenStoresDialogFragment : DialogFragment(), Listener {
         requiredArguments {
             val stores: Array<Store> = getParcelableArray(ARG_STORES) as Array<Store>
             viewModel = getViewModel { factory.supply(stores) }
+            shouldShowLoyaltyCanceled = getBoolean(SHOW_LOYALTY_CANNCELED, false)
         }
 
     }
@@ -82,7 +87,9 @@ class ChooseBetweenStoresDialogFragment : DialogFragment(), Listener {
         val baseActivity = activity
         if (baseActivity is BaseActivity) {
             baseActivity.reloadDataLayer()
-            baseActivity.showLoyaltyCardCanceled()
+            if (shouldShowLoyaltyCanceled) {
+                baseActivity.showLoyaltyCardCanceled()
+            }
         }
         dismiss()
 

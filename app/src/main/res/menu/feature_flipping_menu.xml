@@ -32,6 +32,7 @@
             android:title="@string/env_prod" />
     </group>
     <group android:id="@+id/features_flipping_group">
+
         <item android:id="@+id/feature_market_place"
             android:checkable="true"
             android:title="@string/marketplace" />
@@ -84,5 +85,9 @@
 			android:checkable="true"
 			android:title="@string/feature_too_good_to_go"/>
 
-    </group>
+		<item
+			android:id="@+id/feature_criteo_sdk"
+			android:checkable="true"
+			android:title="@string/criteo_sdk" />
+	</group>
 </menu>

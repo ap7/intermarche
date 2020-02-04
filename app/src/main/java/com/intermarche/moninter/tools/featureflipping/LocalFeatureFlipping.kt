@@ -45,6 +45,7 @@ object LocalFeatureFlipping : FeatureFlipping {
     fun isDidomiEnabled() = isFeatureActivated(DIDOMI)
     fun isDataDomeEnabled() = isFeatureActivated(DATA_DOME)
     fun isDataDomeForced() = isFeatureActivated(DATA_DOME_USER_AGENT)
+    fun isFeatureCriteoEnabled() = isFeatureActivated(CRITEO)
 
 }
 

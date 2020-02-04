@@ -8,7 +8,9 @@ import io.reactivex.Single
 import java.io.FileNotFoundException
 import java.io.InputStream
 
-class TGTGRepositoryImpl(val assetManager: AssetManager, val tgtgFileName: String) : TGTGRepository {
+class TGTGRepositoryImpl(val assetManager: AssetManager) : TGTGRepository {
+
+    private val tgtgFileName = "tgtg.json"
 
     override fun getTGTGLinks(pdvId: String): Single<TGTGLink> {
         return Single.fromCallable {

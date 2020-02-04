@@ -1,8 +1,10 @@
 package com.intermarche.moninter.ui.product.families
 
+
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -11,12 +13,16 @@ import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import io.reactivex.Observable
+import io.reactivex.disposables.CompositeDisposable
 
 class ProductFamiliesViewModel(private val repository: ProductCategoryRepository,
                                override val shoppingCart: ShoppingCart,
                                private val storesManager: UserStoresManager,
                                userSession: UserSession,
                                tagContext: TagContext) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext) {
+
+
+    val compositeDisposable = CompositeDisposable()
 
     fun observeFamilies(parent: ProductCategory): Observable<List<UiCategory>> = repository.observeCategories(parent)
             .map { categories -> categories.map { UiCategory(it) } }
@@ -25,6 +31,14 @@ class ProductFamiliesViewModel(private val repository: ProductCategoryRepository
 
     fun observeSearchAvailability() = observeSearchAvailability(storesManager)
 
-    fun getShoppingCartItem(ean13: String, offerId: String?): ShoppingCart.Item? = if (offerId == null) shoppingCart[ean13] else shoppingCart[ean13, offerId]
 
+    fun getShoppingCartItem(ean13: String, offerId: String?): Item? = if (offerId == null) shoppingCart[ean13] else shoppingCart[ean13, offerId]
+
+
+    override fun onCleared() {
+        super.onCleared()
+        compositeDisposable.clear()
+    }
 }
+
+

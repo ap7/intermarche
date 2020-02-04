@@ -69,7 +69,6 @@ class TagManager(private val tagLooper: TagLooper,
                  private val fireBaseTagManager: FireBaseTagManager,
                  private val tagContext: TagContext) : UpdateUserPropertiesListener {
 
-    var isCriteoEnabled = false
 
     init {
         tagContext.updateUserPropertiesListener = this
@@ -102,20 +101,9 @@ class TagManager(private val tagLooper: TagLooper,
         tagLooper.sendTag { fireBaseTagManager.closure() }
     }
 
-    fun initCriteo() {
-        if (LocalFeatureFlipping.isFeatureCriteoEnabled()) {
-            criteoSdkManager.enableSdk()
-            criteoSdkManager.setStore(
-                    onInitCallBack = {
-                        isCriteoEnabled = true
-                    }, onErrorCallable = {
-                isCriteoEnabled = false
-            })
-        }
-    }
 
     fun trackScreenCriteo(stoPageType: StoPageType, availableProducts: Int = 0, univers: String? = null, shelf: String? = null, family: String? = null, product: Product? = null) {
-        if (isCriteoEnabled) {
+        if (criteoSdkManager.isCriteoEnabled) {
             criteoSdkManager.trackScreen(stoPageType, availableProducts, univers, shelf, family, product)
         }
     }

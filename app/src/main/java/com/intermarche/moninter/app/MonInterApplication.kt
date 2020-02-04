@@ -38,6 +38,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.utils.RefreshTokenService
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.analytics.TagTasks
+import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.tools.environmentswitch.DynatraceEnvConfig
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.userfeedback.ApptentiveService
@@ -154,7 +155,7 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
             when (it) {
                 Criteo -> {
                     checkVendorAndInit(it.idDidomi) {
-                        appInitializer.tagManager.initCriteo()
+                        appInitializer.criteoSdkManager.initCriteo()
                     }
                 }
                 Lucky_cart -> {
@@ -237,6 +238,7 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
         lateinit var apptentiveService: ApptentiveService
         @Inject lateinit var refreshTokenService: RefreshTokenService
         @Inject lateinit var adsFactory: AdsFactory
+        @Inject lateinit var criteoSdkManager: CriteoSdkManager
         var isInitialized = false
         var adjustInitialized = false
 

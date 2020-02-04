@@ -9,7 +9,7 @@
 	<ImageView
 		android:id="@+id/banner"
 		android:layout_width="0dp"
-		android:layout_height="127dp"
+		android:layout_height="@dimen/height_criteo_butterfly"
 		android:layout_marginStart="@dimen/value_8dp"
 		android:layout_marginTop="@dimen/value_8dp"
 		android:layout_marginEnd="@dimen/value_8dp"

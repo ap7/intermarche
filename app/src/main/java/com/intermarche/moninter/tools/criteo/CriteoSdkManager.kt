@@ -25,6 +25,7 @@ import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import io.reactivex.Observable
 import io.reactivex.android.schedulers.AndroidSchedulers
 import timber.log.Timber
@@ -38,19 +39,30 @@ class CriteoSdkManager(val userStoresManager: UserStoresManager, val application
         const val RETAIL_NAME_VALUE = "intermarche_app_dev"
         const val STORE_ID_KEY = "store_id"
     }
+    val stoTracker = StoTracker.getInstance(applicationContext)
 
     init {
-        StoTracker.getInstance(applicationContext).enableGDPR(true)
+        stoTracker.enableGDPR(true)
     }
+
+    var isCriteoEnabled = false
+
+    fun initCriteo() {
+        if (LocalFeatureFlipping.isFeatureCriteoEnabled()) {
+            enableSdk()
+            setStore()
+        }
+    }
+
 
     @SuppressLint("CheckResult")
     fun enableSdk() {
-        StoTracker.getInstance(applicationContext).enableGDPR(false)
+        stoTracker.enableGDPR(false)
         StoAppCommunicator.registerRetriever(stoRetrieverInterface)
     }
 
     fun getTracker(): StoTracker {
-        return StoTracker.getInstance(applicationContext)
+        return stoTracker
     }
 
     fun trackScreen(stoPageType: StoPageType, availableProducts: Int, univers: String?, shelf: String?, family: String?, product: Product?) {
@@ -91,7 +103,7 @@ class CriteoSdkManager(val userStoresManager: UserStoresManager, val application
         }
     }
 
-    fun setStore(onInitCallBack: () -> Unit, onErrorCallable: () -> Unit) {
+    fun setStore() {
         userStoresManager.getStoreOrError()
                 .subscribeOn(ItmSchedulers.io())
                 .map {
@@ -106,23 +118,23 @@ class CriteoSdkManager(val userStoresManager: UserStoresManager, val application
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
                                Timber.e("set store")
-                               StoTracker.getInstance(applicationContext).initialize(RETAIL_NAME_VALUE,
+                               stoTracker.initialize(RETAIL_NAME_VALUE,
                                                                                      it[STORE_ID_KEY],
                                                                                      it[CITY_KEY],
                                                                                      it[LAT_KEY],
                                                                                      it[LON_KEY])
                                if (BuildConfig.DEBUG) {
-                                   StoTracker.getInstance(applicationContext).enableLogs()
+                                   stoTracker.enableLogs()
                                } else {
-                                   StoTracker.getInstance(applicationContext).disableLogs()
+                                   stoTracker.disableLogs()
                                }
-                               StoTracker.getInstance(applicationContext).setApplicationVersion(BuildConfig.HEADER_VERSION)
-                               onInitCallBack.invoke()
+                               stoTracker.setApplicationVersion(BuildConfig.HEADER_VERSION)
+                               isCriteoEnabled=true
 
                            },
                            {
                                Timber.e(it.toString())
-                               onErrorCallable.invoke()
+                               isCriteoEnabled=false
                            })
 
     }

@@ -19,12 +19,12 @@ pipeline {
             stages {
                 stage('Unit Tests') {
                     steps {
-                        sh './gradlew clean testAutoUnitTest --stacktrace'
+                        sh './gradlew clean testDebugUnitTest --stacktrace'
                     }
                 }
                 stage('Lint') {
                     steps {
-                        sh './gradlew lintAuto --stacktrace'
+                        sh './gradlew lintDebug --stacktrace'
                     }
                 }
                 stage('Detekt') {
@@ -40,7 +40,7 @@ pipeline {
                         }
                     }
                     steps {
-                        sh './gradlew assembleAuto -P build_number=$BUILD_NUMBER crashlyticsUploadDistributionAuto --info --stacktrace'
+                        sh './gradlew assembleAuto -P build_number=$BUILD_NUMBER --info --stacktrace'
                         script {
                             UPLOAD_COMMAND = "appDistributionUploadAuto crashlyticsUploadDistributionAuto"
                         }
@@ -54,7 +54,7 @@ pipeline {
                         }
                     }
                     steps {
-                        sh './gradlew assembleRc -P rc_number=$BUILD_NUMBER crashlyticsUploadDistributionRc --info --stacktrace'
+                        sh './gradlew assembleRc -P rc_number=$BUILD_NUMBER --info --stacktrace'
                         script {
                             UPLOAD_COMMAND = "appDistributionUploadRc crashlyticsUploadDistributionRc"
                         }
@@ -68,7 +68,7 @@ pipeline {
                         }
                     }
                     steps {
-                        sh "./gradlew assembleSprint -P sprint_number=${params.subversion} crashlyticsUploadDistributionSprint --info --stacktrace"
+                        sh "./gradlew assembleSprint -P sprint_number=${params.subversion} --info --stacktrace"
                         script {
                             UPLOAD_COMMAND = "appDistributionUploadSprint crashlyticsUploadDistributionSprint"
                         }

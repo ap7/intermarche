@@ -7,7 +7,7 @@ import kotlinx.android.parcel.Parcelize
 
 @Parcelize
 data class ProductsSearchResponseJson(@SerializedName("searchResultsMetaData") val metadata: MetadataJson,
-                                      @SerializedName("produits") val products: List<ProductJson>,
+                                      @SerializedName("produits", alternate = ["results"]) val products: List<ProductJson>,
                                       @SerializedName("filtres") val filters: List<ProductSearchFilterJson>) : Parcelable {
     @Parcelize
     data class MetadataJson(@SerializedName("resultNbre") val totalProductCount: Int,

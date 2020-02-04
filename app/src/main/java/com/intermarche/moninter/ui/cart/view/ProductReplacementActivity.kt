@@ -21,6 +21,7 @@ import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.product.families.ProductListViewModel
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
+import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.shared.views.product.filter.FilterDrawerManager
@@ -112,8 +113,7 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
                                        productListViewManager.setData(totalItemCount = productList.totalProductCount,
                                                                       filterCount = productList.filters.size,
                                                                       selectedFilters = selectedFilters,
-                                                                      items = productList.products,
-                                                                      lastPageIndex = productList.lastPageIndex)
+                                                                      items = productList.products)
                                    }
                                    state.error -> state.asError().throwable.let { error -> productListViewManager.onError(getString(error.toCommonErrorStringRes())) }
                                }
@@ -142,14 +142,14 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
     /*    View Manager   */
     /* ***************** */
 
-    override fun onShoppingCartClick(model: ProductCellLayout.Model) {
+    override fun onShoppingCartClick(model: CellProductModel) {
         QuantityPickerDialog.show(this, model.product, model.quantity, true, offerId = null)
         tagManager.sendAdjustAddToCartEvent()
         tagManager.sendAddToCartECom(model.product, this, 1, 0)
 
     }
 
-    override fun onShoppingCartQuantityClick(model: ProductCellLayout.Model) {
+    override fun onShoppingCartQuantityClick(model: CellProductModel) {
         QuantityPickerDialog.show(this, model.product, model.quantity, true, offerId = null)
         tagManager.sendUsedQuantityPicker()
     }

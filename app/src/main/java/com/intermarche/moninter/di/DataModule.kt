@@ -137,6 +137,7 @@ import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
+import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.jakewharton.disklrucache.DiskLruCache
@@ -586,12 +587,13 @@ class DataModule {
 
     @Singleton
     @Provides
-    fun provideTagManager(tagLooper: TagLooper, batchTagManager: BatchTagManager, dynatraceTagManager: DynatraceTagManager, adjustTagManager: AdjustTagManager, contentSquareTagManager: ContentSquareTagManager, fireBaseTagManager: FireBaseTagManager, tagContext: TagContext): TagManager {
+    fun provideTagManager(tagLooper: TagLooper, batchTagManager: BatchTagManager, dynatraceTagManager: DynatraceTagManager, adjustTagManager: AdjustTagManager, contentSquareTagManager: ContentSquareTagManager, fireBaseTagManager: FireBaseTagManager, tagContext: TagContext, criteoSdkManager: CriteoSdkManager): TagManager {
         return TagManager(
                 tagLooper = tagLooper,
                 batchTagManager = batchTagManager,
                 dynatraceTagManager = dynatraceTagManager,
                 adjustTagManager = adjustTagManager,
+                criteoSdkManager = criteoSdkManager,
                 isDynatraceEnabled = BuildConfig.DYNATRACE_ENABLED,
                 contentSquareTagManager = contentSquareTagManager,
                 fireBaseTagManager = fireBaseTagManager,
@@ -619,7 +621,8 @@ class DataModule {
     fun provideFireBaseAnalytics(application: Context): FirebaseAnalytics {
         return FirebaseAnalytics.getInstance(application)
     }
+    
     @Provides
     @Singleton
-    fun provideLuckyCartRepository(adsApi: LuckyCartApi) : LuckyCartRepository = LuckyCartRepositoryImpl(adsApi)
+    fun provideLuckyCartRepository(adsApi: LuckyCartApi, onlinePreferences: OnlinePreferences) : LuckyCartRepository = LuckyCartRepositoryImpl(adsApi, onlinePreferences)
 }

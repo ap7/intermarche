@@ -5,7 +5,7 @@ import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.tools.log.ExceptionReporter
-import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
+import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilter
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.shared.views.product.filter.toUiModel
@@ -41,7 +41,7 @@ private fun UiFilterGroup.computeGroupWithSelection(selectedFilters: List<Filter
 
 fun List<UiFilterGroup>.toSelectedFilters() = flatMap { it.filters }.filter { it.isSelected }.map { it.filter }.sortedByDescending { it.lastUpdateTimeStamp }
 
-data class ProductListResult(val products: List<ProductCellLayout.Model>, val filters: List<UiFilterGroup>, val totalProductCount: Int, val lastPageIndex: Int)
+data class ProductListResult(val products: List<CellProductModel>, val filters: List<UiFilterGroup>, val totalProductCount: Int, val lastPageIndex: Int)
 
 fun ProductList.addPage(newPage: ProductList,
                         exceptionReporter: ExceptionReporter?): ProductList {

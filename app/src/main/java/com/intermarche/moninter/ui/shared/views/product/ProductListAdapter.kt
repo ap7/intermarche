@@ -1,20 +1,28 @@
 package com.intermarche.moninter.ui.shared.views.product
 
 import android.content.Context
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
+import android.os.Build
 import android.os.CountDownTimer
 import android.view.View
 import android.view.ViewGroup
-import androidx.lifecycle.Lifecycle
+import android.widget.Button
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.DiffUtil.DiffResult
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.ViewHolder
+import com.bumptech.glide.Glide
+import com.criteo.storetailsdk.view.models.StoButterfly
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.advertisement.Banner
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.FlashSale
 import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.PLUSIEURS_JOURS
+import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFlashSaleEnabled
+import com.intermarche.moninter.ui.ButtonButterFlyModel
+import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout.ProductClickListener
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.inflate
 import com.intermarche.moninter.utils.milliSecondsToTime
@@ -22,8 +30,10 @@ import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.toCalendar
 import com.intermarche.moninter.utils.toJavaArrayList
 import kotlinx.android.synthetic.main.binded_flash_sale.view.*
+import kotlinx.android.synthetic.main.butterfly_layout.view.*
 import org.threeten.bp.ZonedDateTime
 import java.util.Calendar
+import java.util.Locale
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.TimeUnit.DAYS
 import java.util.concurrent.TimeUnit.HOURS
@@ -31,18 +41,15 @@ import java.util.concurrent.TimeUnit.MINUTES
 import java.util.concurrent.TimeUnit.SECONDS
 
 class ProductListAdapter(private val context: Context,
-                         itemCallBacks: ItemCallBacks?,
+                         private var itemCallBacks: ItemCallBacks?,
                          private val isProductReplace: Boolean,
                          private val isUserConnected: Boolean) : RecyclerView.Adapter<ViewHolder>() {
 
-    private var itemCallBacks: ItemCallBacks? = itemCallBacks
-
     private enum class ViewType {
-        EXPANDED, COLLAPSED, LUCKY_CART
+        PRODUCT, LUCKY_CART, BUTTERFLY
     }
 
-    private var models: ArrayList<ProductCellLayout.Model> = ArrayList()
-    private val viewsExpanded = mutableSetOf<String>()
+    private var models: ArrayList<ItemListModels> = ArrayList()
     private val countDownTimers = ArrayList<CountDownTimer>()
 
     //Banner position, unreachable by default.
@@ -52,6 +59,10 @@ class ProductListAdapter(private val context: Context,
 
     private var luckyCartBanner: Banner? = null
 
+    private var butterFlyModel: ButterFlyModel? = null
+    private var currentPostionButterFlyModel = -1
+
+
     fun setLuckyCartBanner(banner: Banner, position: Int, repeatAfter: Int = Int.MAX_VALUE) {
         bannerPosition = position
         bannerRepeatAfterPosition = repeatAfter
@@ -59,89 +70,88 @@ class ProductListAdapter(private val context: Context,
         notifyDataSetChanged()
     }
 
+    fun setButterFly(butterFlyModel: ButterFlyModel?) {
+        this.butterFlyModel = butterFlyModel
+        if (models.size >= (CRITEO_BANNER_POSITION + 1)) {
+            if (models[CRITEO_BANNER_POSITION] is ButterFlyModel) {
+                if (butterFlyModel == null) models.removeAt(CRITEO_BANNER_POSITION) else models[CRITEO_BANNER_POSITION] = butterFlyModel
+                notifyItemChanged(CRITEO_BANNER_POSITION)
+            } else {
+                attachButterFly()
+            }
+        }
+    }
+
+    private fun attachButterFly() {
+        butterFlyModel?.let {
+            if (models.size >= (CRITEO_BANNER_POSITION+1)) {
+                models.add(CRITEO_BANNER_POSITION, it)
+            }
+            notifyDataSetChanged()
+        }
+
+    }
+
+
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         if (holder is ProductCellViewHolder) {
             val model = getItem(position)
-            holder.view.apply {
-                bind(getItem(position), holder.isExpanded, isProductReplace, isUserConnected = isUserConnected)
-                if (holder.countDownTimer != null) {
-                    holder.countDownTimer?.cancel()
-                }
-                model.product.benefits.firstOrNull()?.let { benefit ->
-                    benefit.flashSale?.let {
-                        holder.countDownTimer = bindFlashSale(hide =
-                                                              {
-                                                                  flashSaleContainer.go()
-                                                                  flashSaleContainer.flash_sale_number.text = ""
+            if (model is CellProductModel) {
+                holder.view.apply {
+                    bind(model, isProductReplace, isUserConnected = isUserConnected)
+                    if (holder.countDownTimer != null) {
+                        holder.countDownTimer?.cancel()
+                    }
+                    model.product.benefits.firstOrNull()?.let { benefit ->
+                        benefit.flashSale?.let {
+                            holder.countDownTimer = bindFlashSale(hide =
+                            {
+                                flashSaleContainer.go()
+                                flashSaleContainer.flash_sale_number.text = ""
+                            },
+                                    onFinished = {
+                                        models.removeAt(position)
+                                        notifyDataSetChanged()
+                                        itemCallBacks?.onFlashSaleFinished(model.product.idProduit)
+                                    },
+                                    flashSale = it,
+                                    show = {
+                                        flashSaleContainer.show(true)
+                                        flashSaleContainer.flash_sale_number.text = resources?.getString(R.string.flash_sale_stock, model.product.stock)
+                                                ?: ""
+                                    },
+                                    exprationDate = benefit.expirationDate,
+                                    update = { remainingTime, needDay ->
+                                        if (needDay) {
+                                            flashSaleContainer.flash_sale_chronometer.text = resources?.getString(R.string.flash_chrono_withDay, remainingTime[DAYS], remainingTime[HOURS], remainingTime[MINUTES], remainingTime[SECONDS])
+                                                    ?: ""
+                                        } else {
+                                            flashSaleContainer.flash_sale_chronometer.text = resources?.getString(R.string.flash_chrono_withoutDay, remainingTime[HOURS], remainingTime[MINUTES], remainingTime[SECONDS])
+                                                    ?: ""
+                                        }
 
-                                                              },
-                                                              onFinished = {
-                                                                  models.removeAt(position)
-                                                                  notifyDataSetChanged()
-                                                                  itemCallBacks?.onFlashSaleFinished(model.product.idProduit)
-                                                              },
-                                                              flashSale = it,
-                                                              show = {
-                                                                  flashSaleContainer.show(true)
-                                                                  flashSaleContainer.flash_sale_number.text = resources?.getString(R.string.flash_sale_stock, model.product.stock)
-                                                                          ?: ""
-                                                              },
-                                                              exprationDate = benefit.expirationDate,
-                                                              update = { remainingTime, needDay ->
-                                                                  if (needDay) {
-                                                                      flashSaleContainer.flash_sale_chronometer.text = resources?.getString(R.string.flash_chrono_withDay, remainingTime[DAYS], remainingTime[HOURS], remainingTime[MINUTES], remainingTime[SECONDS])
-                                                                              ?: ""
-                                                                  } else {
-                                                                      flashSaleContainer.flash_sale_chronometer.text = resources?.getString(R.string.flash_chrono_withoutDay, remainingTime[HOURS], remainingTime[MINUTES], remainingTime[SECONDS])
-                                                                              ?: ""
-                                                                  }
+                                    })
+                                    ?.apply {
+                                        countDownTimers.add(this)
+                                    }
 
-                                                              })
-                                ?.apply {
-                                    countDownTimers.add(this)
-                                }
-
+                        } ?: kotlin.run {
+                            flashSaleContainer.go()
+                        }
                     } ?: kotlin.run {
                         flashSaleContainer.go()
                     }
-                } ?: kotlin.run {
-                    flashSaleContainer.go()
+                    setOnProductClickListener(addOnProductClickListener(itemCallBacks, holder.view, position))
                 }
-                setOnProductClickListener(object : ProductCellLayout.ProductClickListener {
-
-                    override fun onQuickViewClose(model: ProductCellLayout.Model) {
-                        viewsExpanded.remove(model.product.idProduit)
-                        notifyItemChanged(holder.adapterPosition)
-                        itemCallBacks?.onQuickViewClose(holder.adapterPosition)
-                    }
-
-                    override fun onQuickViewOpen(model: ProductCellLayout.Model) {
-                        viewsExpanded.add(model.product.idProduit)
-                        notifyItemChanged(holder.adapterPosition)
-                        itemCallBacks?.onQuickViewOpen(holder.adapterPosition, model.product)
-                    }
-
-                    override fun onShoppingCartQuantityClick(view: ProductCellLayout, model: ProductCellLayout.Model) {
-                        itemCallBacks?.onShoppingCartQuantityClick(model)
-                    }
-
-                    override fun onShoppingCartClick(view: ProductCellLayout, model: ProductCellLayout.Model) {
-                        itemCallBacks?.onShoppingCartClick(model)
-                    }
-
-                    override fun onShowDetails(product: Product) {
-                        itemCallBacks?.onShowDetails(product, holder.view, position)
-                    }
-
-                    override fun onAddToShoppingListClick(product: Product) {
-                        itemCallBacks?.onAddToShoppingListClick(product)
-                    }
-                })
             }
+        } else if (holder is ButterFlyViewHolder) {
+
+            holder.bind(butterFlyModel)
         } else {
             holder.setIsRecyclable(false)
         }
     }
+
 
     fun getItems() = models.toList()
 
@@ -158,15 +168,21 @@ class ProductListAdapter(private val context: Context,
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
 
-        if (viewType == ViewType.LUCKY_CART.ordinal) {
-            luckyCartBanner?.let {
-                return LuckyCartViewHolder(it.getView(context))
-            }
 
+        return when (viewType) {
+            ViewType.LUCKY_CART.ordinal -> {
+                return luckyCartBanner?.getView(context)?.let { LuckyCartViewHolder(it) }
+                        ?: ErrorViewHolder(context.inflate(R.layout.empty_item_layout, parent, false))
+            }
+            ViewType.BUTTERFLY.ordinal -> {
+                ButterFlyViewHolder(context.inflate(R.layout.butterfly_layout, parent, false), isUserConnected, itemCallBacks)
+            }
+            ViewType.PRODUCT.ordinal -> {
+                ProductCellViewHolder(context.inflate(R.layout.product_list_item, parent, false) as ProductCellLayout)
+            }
+            else -> ErrorViewHolder(context.inflate(R.layout.empty_item_layout, parent, false))
         }
 
-        return ProductCellViewHolder(context.inflate(R.layout.product_list_item, parent) as ProductCellLayout,
-                                     viewType == ViewType.EXPANDED.ordinal)
 
     }
 
@@ -175,13 +191,12 @@ class ProductListAdapter(private val context: Context,
         // for example 62 % 30 = 2 <- that's the position
         return if (luckyCartBanner != null && position % bannerRepeatAfterPosition == bannerPosition) {
             ViewType.LUCKY_CART.ordinal
-        } else if (viewsExpanded.contains(getItem(position).product.idProduit))
-            ViewType.EXPANDED.ordinal
-        else
-            ViewType.COLLAPSED.ordinal
+        } else {
+            return if (models[position] is CellProductModel) ViewType.PRODUCT.ordinal else ViewType.BUTTERFLY.ordinal
+        }
     }
 
-    private fun getItem(position: Int): ProductCellLayout.Model {
+    private fun getItem(position: Int): ItemListModels {
         return if (position > bannerPosition && luckyCartBanner != null) {
             val positionLc = position - 1 - (position - bannerPosition) / bannerRepeatAfterPosition
             models[positionLc]
@@ -191,8 +206,9 @@ class ProductListAdapter(private val context: Context,
 
     }
 
-    fun updateData(models: List<ProductCellLayout.Model>, diff: DiffResult? = null) {
+    fun updateData(models: List<CellProductModel>, diff: DiffResult? = null) {
         this.models = models.toJavaArrayList()
+        attachButterFly()
         diff?.dispatchUpdatesTo(this) ?: notifyDataSetChanged()
     }
 
@@ -201,7 +217,7 @@ class ProductListAdapter(private val context: Context,
         clearTimers()
     }
 
-    fun clearTimers (){
+    fun clearTimers() {
         countDownTimers.forEach {
             it.cancel()
         }
@@ -213,8 +229,8 @@ class ProductListAdapter(private val context: Context,
     /* ******************** */
 
     interface ItemCallBacks {
-        fun onShoppingCartClick(model: ProductCellLayout.Model)
-        fun onShoppingCartQuantityClick(model: ProductCellLayout.Model)
+        fun onShoppingCartClick(model: CellProductModel)
+        fun onShoppingCartQuantityClick(model: CellProductModel)
         fun onQuickViewOpen(position: Int, product: Product)
         fun onQuickViewClose(position: Int)
         fun onShowDetails(product: Product, view: ProductCellLayout, position: Int)
@@ -227,9 +243,67 @@ class ProductListAdapter(private val context: Context,
     /*     ViewHolder    */
     /* ***************** */
 
-    class ProductCellViewHolder(val view: ProductCellLayout, var isExpanded: Boolean) : ViewHolder(view) {
+    class ProductCellViewHolder(val view: ProductCellLayout) : ViewHolder(view) {
         var countDownTimer: CountDownTimer? = null
     }
+
+    inner class ButterFlyViewHolder(val view: View, val isUserConnected: Boolean, private val itemClickListener: ItemCallBacks?) : ViewHolder(view) {
+        private val productCellLayout: ProductCellLayout = view.product_list_item as ProductCellLayout
+        private var currentButtonButterFly: ButtonButterFlyModel? = null
+            set(value) {
+                value?.product?.toCellModel(value.itemShoppingCart, Locale.FRANCE, AndroidResources(view.context))?.let { cellModel ->
+                    productCellLayout.show()
+                    productCellLayout.bind(model = cellModel, isProductReplace = false, isUserConnected = isUserConnected)
+                    productCellLayout.setOnProductClickListener(addOnProductClickListener(itemClickListener, productCellLayout, position = this.adapterPosition))
+                } ?: kotlin.run {
+                    productCellLayout.go()
+                }
+                field = value
+            }
+
+
+        fun bind(butterFlyModel: ButterFlyModel?) {
+            val buttonsViews: Map<Int, Button> = mapOf(0 to view.button_top_start, 1 to view.button_top_end, 2 to view.button_bottom_start, 3 to view.button_bottom_end)
+            butterFlyModel?.let { safeButterFlyModel ->
+                Glide.with(view.context).load(butterFlyModel.stoButterfly.getBackgroundImageURL(false)).into(view.banner)
+                Glide.with(view.context).load(butterFlyModel.stoButterfly.logoImageURL).into(view.logo_butterfly)
+                safeButterFlyModel.buttonsButterfly.forEachIndexed { index, buttonButterFly: ButtonButterFlyModel ->
+                    val currentButton: Button? = if (index > 3) null else buttonsViews[index]
+                    if (buttonButterFly.product != null) {
+                        currentButton?.show()
+                    }
+
+                    currentButton?.text = buttonButterFly.label
+                    if (currentPostionButterFlyModel == -1) {
+                        currentButtonButterFly = buttonButterFly
+                        currentPostionButterFlyModel = 0
+                    } else if (index == currentPostionButterFlyModel) {
+                        currentButtonButterFly = buttonButterFly
+                    }
+                    currentButton?.select(stoButterfly = safeButterFlyModel.stoButterfly, isSelected = index == currentPostionButterFlyModel)
+                    currentButton?.setOnClickListener { _ ->
+                        currentPostionButterFlyModel = index
+                        currentButtonButterFly = buttonButterFly
+                        buttonsViews.forEach {
+                            if (it.value.visibility == View.VISIBLE) {
+                                it.value.select(safeButterFlyModel.stoButterfly, it.key == currentPostionButterFlyModel)
+                            }
+                        }
+                    }
+                }
+                view.logo_butterfly
+            } ?: view.go()
+
+        }
+
+        private fun Button.select(stoButterfly: StoButterfly, isSelected: Boolean) {
+            this.setTextColor(if (isSelected) stoButterfly.buttonSelectedTextColor else stoButterfly.buttonTextColor)
+            this.setBackgroundColor(if (isSelected) stoButterfly.buttonSelectedColor else stoButterfly.buttonColor)
+        }
+    }
+
+    class ErrorViewHolder(val view: View) : ViewHolder(view)
+
 
     class LuckyCartViewHolder(val view: View) : ViewHolder(view)
 
@@ -238,8 +312,8 @@ class ProductListAdapter(private val context: Context,
     /*      DiffUtil      */
     /* ***************** */
 
-    class DiffUtilCallback(private val oldItems: List<ProductCellLayout.Model>,
-                           private val newItems: List<ProductCellLayout.Model>) : DiffUtil.Callback() {
+    class DiffUtilCallback(private val oldItems: List<CellProductModel>,
+                           private val newItems: List<CellProductModel>) : DiffUtil.Callback() {
 
         override fun areItemsTheSame(oldItemPosition: Int, newItemPosition: Int): Boolean {
             return oldItems[oldItemPosition].product.idProduit == newItems[newItemPosition].product.idProduit
@@ -259,6 +333,27 @@ class ProductListAdapter(private val context: Context,
     }
 
     companion object {
+        const val CRITEO_BANNER_POSITION = 3
+        private fun addOnProductClickListener(itemClickListener: ItemCallBacks?, productCellLayout: ProductCellLayout, position: Int): ProductClickListener {
+            return object : ProductClickListener {
+                override fun onShoppingCartQuantityClick(view: ProductCellLayout, model: CellProductModel) {
+                    itemClickListener?.onShoppingCartQuantityClick(model)
+                }
+
+                override fun onShoppingCartClick(view: ProductCellLayout, model: CellProductModel) {
+                    itemClickListener?.onShoppingCartClick(model)
+                }
+
+                override fun onShowDetails(product: Product) {
+                    itemClickListener?.onShowDetails(product, productCellLayout, position)
+                }
+
+                override fun onAddToShoppingListClick(product: Product) {
+                    itemClickListener?.onAddToShoppingListClick(product)
+                }
+            }
+        }
+
         fun bindFlashSale(hide: () -> Unit, show: () -> Unit, update: (Map<TimeUnit, Long>, needDay: Boolean) -> Unit, onFinished: () -> Unit, exprationDate: ZonedDateTime?, flashSale: FlashSale): CountDownTimer? {
             if (!isFlashSaleEnabled()) {
                 hide.invoke()

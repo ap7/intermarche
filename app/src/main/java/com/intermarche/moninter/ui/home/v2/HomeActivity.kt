@@ -7,6 +7,10 @@ import android.os.Bundle
 import android.view.View
 import android.widget.FrameLayout
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+import com.criteo.storetailsdk.extras.StoEventCommunicator
+import com.criteo.storetailsdk.extras.StoFormatsListener
+import com.criteo.storetailsdk.view.managing.StoPageType.StoHomePage
+import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.id
 import com.intermarche.moninter.R.string
@@ -94,7 +98,17 @@ import java.util.Calendar
 import javax.inject.Inject
 
 
-class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true), Listener, HomeShopAnimationsListener, HomeGalleryViewModel.Listener {
+class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true), Listener, HomeShopAnimationsListener, HomeGalleryViewModel.Listener, StoFormatsListener {
+    override fun onStoFormatsReceived(formats: MutableList<StoFormat>?, identifier: String?) {
+        formats?.forEach {
+            Timber.e(it.toString())
+
+        }
+    }
+
+    override fun onStoFailure(message: String?, identifier: String?) {
+        Timber.e(message.toString())
+    }
 
 
     companion object {
@@ -253,6 +267,8 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
     override fun onResume() {
         super.onResume()
+        StoEventCommunicator.addStoFormatsListener(this)
+        tagManager.trackScreenCriteo(StoHomePage)
         disposables += viewModel.requestAccountSync()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
@@ -481,6 +497,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
     override fun onPause() {
         super.onPause()
+        StoEventCommunicator.removeStoFormatsListener(this)
         disposables.clear()
         luckyCartDisposable.clear()
     }

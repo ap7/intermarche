@@ -15,7 +15,7 @@ import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
-import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
+import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.shared.views.product.filter.FilterDrawerManager
 import com.intermarche.moninter.ui.shared.views.product.filter.SearchFilterViewManager
@@ -127,18 +127,16 @@ class SearchViewManager(rootView: View,
     fun setData(totalItemCount: Int,
                 filterCount: Int,
                 selectedFilters: List<Query.Filter>,
-                items: List<ProductCellLayout.Model>,
-                lastPageIndex: Int) {
+                items: List<CellProductModel>) {
         productListViewManager.setData(totalItemCount = totalItemCount,
                                        filterCount = filterCount,
                                        selectedFilters = selectedFilters,
-                                       items = items,
-                                       lastPageIndex = lastPageIndex)
+                                       items = items)
     }
 
     fun showEmptyStateScan(barCodeText: String) {
         updateResultMode(barCodeText)
-        setData(0, 0, emptyList(), emptyList(), 0)
+        setData(0, 0, emptyList(), emptyList())
     }
 
     fun onLoading() = productListViewManager.onLoading()

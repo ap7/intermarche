@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.shared.views.product
 import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
-import android.os.CountDownTimer
 import android.util.AttributeSet
 import android.view.View
 import android.widget.Button
@@ -12,16 +11,15 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.constraintlayout.widget.ConstraintLayout
+import com.criteo.storetailsdk.view.models.StoButterfly
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.toVolumeLabel
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.CHAQUE_JOUR
-import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.PLUSIEURS_HEURES
-import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.PLUSIEURS_JOURS
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MARKET_PLACE
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFavouriteProductsListSecondPartEnabled
+import com.intermarche.moninter.ui.ButtonButterFlyModel
 import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
 import com.intermarche.moninter.ui.shared.views.ImageOption
 import com.intermarche.moninter.ui.shared.views.benefit.BenefitView
@@ -34,11 +32,7 @@ import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.show
-import java.util.Calendar
 import kotlin.properties.Delegates
-import kotlinx.android.synthetic.main.binded_product_list_item.view.*
-import timber.log.Timber
-import java.util.concurrent.TimeUnit
 
 
 class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : ConstraintLayout(context, attrs) {
@@ -73,7 +67,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     var hasImportantPicto: Boolean = false
 
     var quantity: Int by Delegates.observable(0) { _, old, new ->
-        (tag as Model).apply {
+        (tag as CellProductModel).apply {
             quantityTextView.text = quantityLabel
         }
         when {
@@ -89,7 +83,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     }
 
 
-    fun bind(model: Model, isExpanded: Boolean, isProductReplace: Boolean, isUserConnected: Boolean) {
+    fun bind(model: CellProductModel, isProductReplace: Boolean, isUserConnected: Boolean) {
 
         shoppingCartView.setImageResource(if (isProductReplace) R.drawable.ic_substitution else R.drawable.ic_cart_add)
         model.apply {
@@ -191,7 +185,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
      *
      * @return hasImportantPicto : Whether product has a collector or not
      */
-    private fun setImportantPicto(model: ProductCellLayout.Model): Boolean {
+    private fun setImportantPicto(model: CellProductModel): Boolean {
         if (model.importantPictoViewModel == null) {
             importantPictoContainer.go()
             return false
@@ -240,10 +234,10 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
         }
     }
 
-    private fun transitionName(model: Model, resId: Int) = "${this.resources.getString(resId)}_${model.product.idProduit}"
+    private fun transitionName(model: CellProductModel, resId: Int) = "${this.resources.getString(resId)}_${model.product.idProduit}"
 
 
-    private fun setProductAvailable(model: Model, isAvailable: Boolean) {
+    private fun setProductAvailable(model: CellProductModel, isAvailable: Boolean) {
         if (isAvailable) {
             unavailableProductTextView.visibility = View.GONE
             priceTextView.visibility = View.VISIBLE
@@ -276,53 +270,46 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     }
 
 
-    private fun setPictoView(imageView: ImageView, pictogram: Product.Pictogram) {
-        imageView.apply {
-            contentDescription = pictogram.tooltip
-            loadUrl(pictogram.imageUrl)
-        }
-    }
-
     fun setOnProductClickListener(l: ProductClickListener) {
         listener = l
     }
 
     interface ProductClickListener {
-        fun onQuickViewOpen(model: Model)
-        fun onQuickViewClose(model: Model)
-        fun onShoppingCartClick(view: ProductCellLayout, model: Model)
-        fun onShoppingCartQuantityClick(view: ProductCellLayout, model: Model)
+        fun onShoppingCartClick(view: ProductCellLayout, model: CellProductModel)
+        fun onShoppingCartQuantityClick(view: ProductCellLayout, model: CellProductModel)
         fun onShowDetails(product: Product)
         fun onAddToShoppingListClick(product: Product)
-    }
-
-    data class Model(val product: Product,
-                     val quantity: Int,
-                     val quantityLabel: String,
-                     val description: CharSequence,
-                     val price: CharSequence,
-                     val priceOrigin: CharSequence?,
-                     val pricePerUnit: CharSequence?,
-                     val benefit: UiBenefit?,
-                     val benefitDescription: String?,
-                     val importantPictoViewModel: ImportantPictoViewModel?,
-                     val pictogramsToQuickView: List<Product.Pictogram>,
-                     val productOrigin: String?,
-                     val marketPlaceSeller: String?,
-                     val offerId: String? = null,
-                     val marketPlaceDelivery: String?) {
-
-        override fun equals(other: Any?): Boolean {
-            if (other == null || other !is Model) return false
-            return other.product == product && other.quantity == quantity
-        }
-
-        override fun hashCode(): Int {
-            return product.hashCode() + quantity.hashCode()
-        }
-
     }
 
 
 }
 
+sealed class ItemListModels
+data class ButterFlyModel(val stoButterfly: StoButterfly, val buttonsButterfly: List<ButtonButterFlyModel>) : ItemListModels()
+
+data class CellProductModel(val product: Product,
+                            val quantity: Int,
+                            val quantityLabel: String,
+                            val description: CharSequence,
+                            val price: CharSequence,
+                            val priceOrigin: CharSequence?,
+                            val pricePerUnit: CharSequence?,
+                            val benefit: UiBenefit?,
+                            val benefitDescription: String?,
+                            val importantPictoViewModel: ImportantPictoViewModel?,
+                            val pictogramsToQuickView: List<Product.Pictogram>,
+                            val productOrigin: String?,
+                            val marketPlaceSeller: String?,
+                            val offerId: String? = null,
+                            val marketPlaceDelivery: String?) : ItemListModels() {
+
+    override fun equals(other: Any?): Boolean {
+        if (other == null || other !is CellProductModel) return false
+        return other.product == product && other.quantity == quantity
+    }
+
+    override fun hashCode(): Int {
+        return product.hashCode() + quantity.hashCode()
+    }
+
+}

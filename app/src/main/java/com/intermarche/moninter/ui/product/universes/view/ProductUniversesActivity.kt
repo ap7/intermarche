@@ -4,6 +4,7 @@ import android.app.Activity
 import android.os.Bundle
 import android.view.View
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+import com.criteo.storetailsdk.view.managing.StoPageType.StoCategoryPage
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.NotECommerceStoreException
@@ -62,6 +63,7 @@ class ProductUniversesActivity : NavigableActivity(R.layout.product_universes_ac
         viewManager = ProductUniversesViewManager(view = rootView,
                                                   onCategoryClick = { uiCategory ->
                                                       tagContext.updatePageCategory(uiCategory.category)
+                                                      tagManager.trackScreenCriteo(StoCategoryPage, univers = uiCategory.category.name)
                                                       goTo(ProductShelvesActivity.createIntent(this, uiCategory.category))
                                                   },
                                                   onPromotionsClick = { uiShop ->
@@ -125,6 +127,7 @@ class ProductUniversesActivity : NavigableActivity(R.layout.product_universes_ac
         viewModel.reloadUniverses()
         swipeRefresh.isRefreshing = false
     }
+
     override fun onBackPressed() {
         if (isTaskRoot) {
             goTo(HomeActivity.createIntent(this))

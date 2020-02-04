@@ -29,6 +29,7 @@ import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
+import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.splash.view.SignInDialog
@@ -200,7 +201,7 @@ class FavouriteProductsActivity : NavigableActivity(R.layout.favourite_products_
         override fun onQuickViewClose(productId: String) {
         }
 
-        override fun onShoppingCartClick(model: ProductCellLayout.Model) {
+        override fun onShoppingCartClick(model: CellProductModel) {
             dialog = addToShoppingCart(model.product, tagManager = tagManager, action = { quantity ->
                 viewModel.updateItemQuantity(model.product, quantity)
 
@@ -209,7 +210,7 @@ class FavouriteProductsActivity : NavigableActivity(R.layout.favourite_products_
             tagManager.sendAdjustAddToCartEvent()
         }
 
-        override fun onShoppingCartQuantityClick(model: ProductCellLayout.Model) {
+        override fun onShoppingCartQuantityClick(model: CellProductModel) {
             showQuantityPicker(model.product)
             tagManager.sendAddToCartFromFavourites(model.product)
         }

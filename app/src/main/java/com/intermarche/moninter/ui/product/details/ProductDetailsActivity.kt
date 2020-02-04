@@ -10,6 +10,8 @@ import android.view.View.VISIBLE
 import android.widget.LinearLayout.SHOW_DIVIDER_NONE
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.Toolbar
+import com.criteo.storetailsdk.view.managing.StoPageType.StoProductPage
+import com.criteo.storetailsdk.view.managing.StoPageType.StoSearchPage
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentPagerAdapter
@@ -166,6 +168,7 @@ class ProductDetailsActivity : BaseActivity(
 
     override fun onResume() {
         super.onResume()
+        tagManager.trackScreenCriteo(StoProductPage, product = product)
         viewModel.listener = this
         tagManager.sendProductDetailECom(this, product, viewModel.currentQuantity.get().toString().toIntOrNull()
                 ?: 0)

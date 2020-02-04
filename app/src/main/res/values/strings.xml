@@ -1553,6 +1553,7 @@
     <string name="feature_flash_sale">Vente flash</string>
     <string name="feature_data_dome">Datadome</string>
     <string name="feature_data_dome_user_agent">Datadome user agent</string>
+    <string name="criteo_sdk">Criteo</string>
     <string name="card_loyalty_canceled_title_dialog">Votre carte de fidélité est résiliée</string>
     <string name="card_loyalty_canceled_message_dialog">Créez ou associez une nouvelle carte à votre compte pour continuer à profiter des avantages carte sur des centaines de produits. N\'hésitez pas à contacter notre Service Client pour en savoir plus.</string>
     <string name="card_loyalty_canceled_button_positive_dialog">Créer ou associer une carte</string>

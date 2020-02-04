@@ -7,6 +7,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.AlertDialog
+import androidx.lifecycle.Observer
+import androidx.lifecycle.ViewModelProviders
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.product.toSelectedFilters
@@ -15,14 +17,11 @@ import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ui.BaseFragment
-import com.intermarche.moninter.ui.NavigableActivity
-import com.intermarche.moninter.ui.State
-import com.intermarche.moninter.ui.asError
-import com.intermarche.moninter.ui.asSuccess
+import com.intermarche.moninter.ui.*
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
-import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.product.families.ProductListViewModel
+import com.intermarche.moninter.ui.shared.views.product.ButterFlyModel
+import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
@@ -36,9 +35,11 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.subjects.BehaviorSubject
 import timber.log.Timber
+import java.lang.Exception
 import javax.inject.Inject
 
 class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
+
 
     companion object {
         private const val ARG_FAMILY_CATEGORY = "x-family-category"
@@ -65,6 +66,7 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
 
     private lateinit var recyclerView: EmptyRecyclerView
     private lateinit var productListViewManager: ProductListViewManager
+    private lateinit var sharedViewModel: ButterflyViewModel
     private var delegate: Delegate? = null
     private var dialog: AlertDialog? = null
 
@@ -83,12 +85,16 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
             shelf = getParcelable(ARG_SHELF_CATEGORY)
             universe = getParcelable(ARG_UNIVERSE_CATEGORY)
         }
+        sharedViewModel = getActivity()?.run {
+            ViewModelProviders.of(this).get(ButterflyViewModel::class.java)
+        } ?: throw Exception("Invalid Activity")
     }
 
     override fun onAttach(context: Context?) {
         super.onAttach(context)
         activity.injector.appComponent().inject(this)
         delegate = activity as Delegate
+
     }
 
     override fun onDetach() {
@@ -111,6 +117,10 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
                                                         isUserConnected = viewModel.userSession.isSignedIn(),
                                                         tagContext = tagContext).apply { onLoading() }
 
+        sharedViewModel.butterFly.observe(this, Observer {
+            productListViewManager.addCriteoButterFly(it)
+        })
+
     }
 
     override fun onResume() {
@@ -126,8 +136,7 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
                                        productListViewManager.setData(totalItemCount = productList.totalProductCount,
                                                                       filterCount = productList.filters.size,
                                                                       selectedFilters = selectedFilters,
-                                                                      items = productList.products,
-                                                                      lastPageIndex = productList.lastPageIndex)
+                                                                      items = productList.products)
                                    }
                                    state.error -> state.asError().throwable.let { error -> productListViewManager.onError(getString(error.toCommonErrorStringRes())) }
                                }
@@ -160,7 +169,7 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
     /*    View Manager   */
     /* ***************** */
 
-    override fun onShoppingCartClick(model: ProductCellLayout.Model) {
+    override fun onShoppingCartClick(model: CellProductModel) {
         dialog = requireActivity().addToShoppingCart(model.product, tagManager = tagManager, action = { quantity ->
             viewModel.updateItemQuantity(model.product, quantity, offerId = model.product.marketPlace?.offerId)
         }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(model.product)))
@@ -172,7 +181,7 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
         tagManager.sendAdjustAddToCartEvent()
     }
 
-    override fun onShoppingCartQuantityClick(model: ProductCellLayout.Model) {
+    override fun onShoppingCartQuantityClick(model: CellProductModel) {
         delegate!!.showQuantityPicker(model.product, model.offerId)
         tagManager.sendUsedQuantityPicker()
         tagManager.sendAddToCartFromUniverses(product = model.product,
@@ -223,6 +232,7 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
     override fun onAddToShoppingListClick(product: Product) {
         ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = fragmentManager)
     }
+
 
     /* ***************** */
     /*      Filters      */

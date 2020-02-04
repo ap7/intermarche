@@ -21,7 +21,6 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.Pictogram.CategoryType.FIFTY_YEARS
 import com.intermarche.moninter.domain.product.ProspectusBenefit
 import com.intermarche.moninter.domain.product.benefit
-import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.hasUnitDiscount
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.viewmodel.CollectorViewModel
@@ -36,7 +35,7 @@ import timber.log.Timber
 import java.util.Locale
 
 const val STORE_MKP_CODE_PDV_DELIVERY_MODE = "RETPDV"
-fun List<Product>.combineWithShoppingCart(shoppingCart: ShoppingCart, locale: Locale, resources: AndroidResources): Observable<List<ProductCellLayout.Model>> {
+fun List<Product>.combineWithShoppingCart(shoppingCart: ShoppingCart, locale: Locale, resources: AndroidResources): Observable<List<CellProductModel>> {
     val shoppingCartObservable = shoppingCart.observeItems(ALL)
             .doOnNext { Timber.i("New ShoppingCart ") }
             .map {
@@ -104,40 +103,40 @@ fun Benefit.toDescription(locale: Locale, resources: AndroidResources): String =
 }
 
 //TODO test
-fun Product.toCellModel(item: ShoppingCart.Item? = null, locale: Locale, resources: AndroidResources): ProductCellLayout.Model {
-    return ProductCellLayout.Model(this,
-                                   quantity = item?.quantityIncrementCount ?: 0,
-                                   quantityLabel = item?.getQuantityLabel(locale) ?: "",
-                                   description = decorateLabel,
-                                   price = decoratePrice(resources, locale),
-                                   priceOrigin = if (hasUnitDiscount) decoratePriceBeforeDiscount(locale, currency, 1) else null,
-                                   pricePerUnit = toPricePerUnitLabel(locale),
-                                   benefit = benefit?.toUiBenefit(resources, locale, currency),
-                                   benefitDescription = benefit?.toDescription(locale, resources),
-                                   pictogramsToQuickView = pictosToQuickView(),
-                                   importantPictoViewModel = chooseImportantPictoAsViewModel(),
-                                   productOrigin = productOrigin,
-                                   marketPlaceSeller = marketPlace?.seller?.name,
-                                   offerId = marketPlace?.offerId,
-                                   marketPlaceDelivery = getDeliveryLabel(resources))
+fun Product.toCellModel(item: ShoppingCart.Item? = null, locale: Locale, resources: AndroidResources): CellProductModel {
+    return CellProductModel(this,
+                            quantity = item?.quantityIncrementCount ?: 0,
+                            quantityLabel = item?.getQuantityLabel(locale) ?: "",
+                            description = decorateLabel,
+                            price = decoratePrice(resources, locale),
+                            priceOrigin = if (hasUnitDiscount) decoratePriceBeforeDiscount(locale, currency, 1) else null,
+                            pricePerUnit = toPricePerUnitLabel(locale),
+                            benefit = benefit?.toUiBenefit(resources, locale, currency),
+                            benefitDescription = benefit?.toDescription(locale, resources),
+                            pictogramsToQuickView = pictosToQuickView(),
+                            importantPictoViewModel = chooseImportantPictoAsViewModel(),
+                            productOrigin = productOrigin,
+                            marketPlaceSeller = marketPlace?.seller?.name,
+                            offerId = marketPlace?.offerId,
+                            marketPlaceDelivery = getDeliveryLabel(resources))
 }
 
-fun productHeterogeneousToCellModel(product: Product, locale: Locale, resources: AndroidResources): ProductCellLayout.Model {
-    return ProductCellLayout.Model(product,
-                                   quantity = 1,
-                                   quantityLabel = quantityLabel(product, locale = locale, quantityIncrementCount = 1),
-                                   price = product.decoratePrice(resources, locale),
-                                   priceOrigin = if (product.hasUnitDiscount) product.decoratePriceBeforeDiscount(locale, currency, 1) else null,
-                                   pricePerUnit = product.toPricePerUnitLabel(locale),
-                                   benefit = product.benefit?.toUiBenefit(resources, locale, currency),
-                                   benefitDescription = product.benefit?.toDescription(locale, resources),
-                                   pictogramsToQuickView = product.pictosToQuickView(),
-                                   importantPictoViewModel = product.chooseImportantPictoAsViewModel(),
-                                   productOrigin = product.productOrigin,
-                                   marketPlaceSeller = null,
-                                   offerId = null,
-                                   marketPlaceDelivery = null,
-                                   description = product.decorateLabel)
+fun productHeterogeneousToCellModel(product: Product, locale: Locale, resources: AndroidResources): CellProductModel {
+    return CellProductModel(product,
+                            quantity = 1,
+                            quantityLabel = quantityLabel(product, locale = locale, quantityIncrementCount = 1),
+                            price = product.decoratePrice(resources, locale),
+                            priceOrigin = if (product.hasUnitDiscount) product.decoratePriceBeforeDiscount(locale, currency, 1) else null,
+                            pricePerUnit = product.toPricePerUnitLabel(locale),
+                            benefit = product.benefit?.toUiBenefit(resources, locale, currency),
+                            benefitDescription = product.benefit?.toDescription(locale, resources),
+                            pictogramsToQuickView = product.pictosToQuickView(),
+                            importantPictoViewModel = product.chooseImportantPictoAsViewModel(),
+                            productOrigin = product.productOrigin,
+                            marketPlaceSeller = null,
+                            offerId = null,
+                            marketPlaceDelivery = null,
+                            description = product.decorateLabel)
 }
 
 fun Delivery.getLabel(resources: AndroidResources): String? {

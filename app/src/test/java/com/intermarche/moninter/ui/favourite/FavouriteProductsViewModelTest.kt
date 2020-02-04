@@ -28,6 +28,7 @@ import com.intermarche.moninter.ui.shared.viewmodel.ProductHeaderViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.TutorialViewModel
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model.FilledCart
+import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
 import com.intermarche.moninter.utils.Optional
@@ -79,7 +80,7 @@ class FavouriteProductsViewModelTest {
     private val store = StoreData().domain.store
 
     private val storeStatusPresent = StorePresent(store)
-    private val productCellModel: ProductCellLayout.Model = product.toCellModel(locale = Locale.FRANCE, resources = resources)
+    private val productCellModel: CellProductModel = product.toCellModel(locale = Locale.FRANCE, resources = resources)
 
     @Before
     fun before() {

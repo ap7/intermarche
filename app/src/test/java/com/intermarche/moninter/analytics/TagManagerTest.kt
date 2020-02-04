@@ -17,7 +17,7 @@ class TagManagerTest {
     @Before
     fun setUp() {
         tagLooper = mock()
-        tagManager = com.intermarche.moninter.analytics.TagManager(tagLooper, mock(), mock(), mock(), mock(), mock(), isDynatraceEnabled = false, isApptentiveEnabled = false,fireBaseTagManager = mock(),tagContext = mock())
+        tagManager = com.intermarche.moninter.analytics.TagManager(tagLooper, mock(), mock(), mock(), mock(), mock(), isDynatraceEnabled = false, isApptentiveEnabled = false,fireBaseTagManager = mock(),tagContext = mock(),contentSquareTagManager = mock())
     }
 
     @Test

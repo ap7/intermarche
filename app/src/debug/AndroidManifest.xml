@@ -5,7 +5,7 @@
 
     <application>
         <meta-data android:name="com.contentsquare.android.clientmode" android:value="true"/>
-        // This value will be FALSE as default.
+<!--        // This value will be FALSE as default.-->
     </application>
 
 </manifest>

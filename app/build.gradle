@@ -129,10 +129,6 @@ android {
 
         ext.betaDistributionGroupAliases = "RED"
 
-        manifestPlaceholders = [appAuthRedirectScheme: "com.intermarche.moninter",
-                                appScheme            : "${app_scheme}",
-                                hostName             : "${app_host}"]
-
         multiDexEnabled true
 
         firebaseAppDistribution {

@@ -147,8 +147,12 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
     fun getItems(cartType: CartType = ITM): Collection<Item> = filterItems(includeNoStock = true, cartType = cartType)
 
     fun observeItems(cartType: CartType): Observable<Collection<Item>> =
-            observeChanges(cartType)
+            shoppingCartRepository
+                    .changes
+                    .map { getItems(cartType = cartType) }
                     .startWith(getItems(cartType))
+                    .distinctUntilChanged()
+                    .subscribeOn(ItmSchedulers.computation())
 
 
     fun observeChanges(cartType: CartType): Observable<Collection<Item>> =
@@ -386,7 +390,7 @@ fun Collection<Item>.isEqualTo(other: Collection<Item>): Boolean {
 
 //FIXME
 val Collection<Item>.substitutables: List<Item>
-    get() = filter { it.product.isSubstitutable && it.product.isAvailable}
+    get() = filter { it.product.isSubstitutable && it.product.isAvailable }
 
 //FIXME
 val Collection<Item>.isSubstituteAll: Boolean

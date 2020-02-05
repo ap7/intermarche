@@ -2,6 +2,7 @@ package com.intermarche.moninter.di
 
 import android.app.Application
 import android.content.Context
+import android.content.res.AssetManager
 import androidx.room.Room
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.gson.Gson
@@ -61,6 +62,7 @@ import com.intermarche.moninter.data.network.discount.DiscountCodeApi
 import com.intermarche.moninter.data.network.discount.NetworkDiscountCodeRepository
 import com.intermarche.moninter.data.network.favourite.FavouriteListsApi
 import com.intermarche.moninter.data.network.favourite.NetworkFavouriteListsRepository
+import com.intermarche.moninter.data.network.home.TGTGRepositoryImpl
 import com.intermarche.moninter.data.network.loyalty.LoyaltyApi
 import com.intermarche.moninter.data.network.loyalty.NetworkLoyaltyRepository
 import com.intermarche.moninter.data.network.loyalty.voucher.CatalinaEncrypter
@@ -107,6 +109,7 @@ import com.intermarche.moninter.domain.datalayer.DataLayerRepository
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.favourite.ShoppingListItem
+import com.intermarche.moninter.domain.home.TGTGRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVoucher
@@ -622,6 +625,14 @@ class DataModule {
         return FirebaseAnalytics.getInstance(application)
     }
     
+    @Provides
+    @Singleton
+    fun provideAssetsManager(context: Context): AssetManager = context.assets
+
+    @Provides
+    @Singleton
+    fun provideTgtRepository(assetsManager: AssetManager): TGTGRepository = TGTGRepositoryImpl(assetsManager)
+
     @Provides
     @Singleton
     fun provideLuckyCartRepository(adsApi: LuckyCartApi, onlinePreferences: OnlinePreferences) : LuckyCartRepository = LuckyCartRepositoryImpl(adsApi, onlinePreferences)

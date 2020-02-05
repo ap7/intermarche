@@ -4,6 +4,7 @@ import android.graphics.drawable.Drawable
 import android.view.View
 import android.view.View.OnLayoutChangeListener
 import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
 import androidx.core.content.res.ResourcesCompat
@@ -11,6 +12,7 @@ import androidx.databinding.BindingAdapter
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.target.SimpleTarget
 import com.bumptech.glide.request.transition.Transition
+import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.deepEnable
 import timber.log.Timber
 
@@ -103,4 +105,9 @@ private class BackgroundTarget(private val view: View) : SimpleTarget<Drawable>(
     override fun onResourceReady(resource: Drawable?, transition: Transition<in Drawable>?) {
         view.background = resource
     }
+}
+
+@BindingAdapter("html_spanned_text")
+fun setHtmlSpannedText(textView: TextView, htmlSpannedText : String){
+    textView.text = htmlSpannedText.toHtmlSpanned()
 }

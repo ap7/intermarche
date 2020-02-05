@@ -3,10 +3,12 @@ package com.intermarche.moninter.ui.home.v2
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.widget.FrameLayout
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+import com.intermarche.moninter.BuildConfig
 import com.criteo.storetailsdk.extras.StoEventCommunicator
 import com.criteo.storetailsdk.extras.StoFormatsListener
 import com.criteo.storetailsdk.view.managing.StoPageType.StoHomePage
@@ -43,6 +45,7 @@ import com.intermarche.moninter.tools.featureflipping.FeatureEnum.SEARCH_WITH_SC
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isCustomisationHomeEnabled
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isLuckyCartEnabled
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isTooGoodToGoEnabled
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.NavigableActivity
@@ -127,6 +130,12 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     private val homeStoreLayout by bindView<HomeStoreLayout>(R.id.home_store_layout)
 
     private val luckyCartBanner by bindView<FrameLayout>(R.id.luckyCartBanner)
+
+    private val tgtgContainner by bindView<View>(R.id.home_tgtg)
+    private val tgtgButton by bindView<View>(R.id.tgtg_button)
+    private val tgtgMoreInfo by bindView<View>(R.id.tgtg_more_info)
+
+    private var pdvId: String? = null
 
     private val prospectusesViewManager by lazy {
         ProspectusesViewManager(findViewById<View>(id.home_prospectuses),
@@ -431,6 +440,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         handleStoreStatus(storeStatus)
         when (storeStatus) {
             is StorePresent -> {
+                pdvId = storeStatus.store.id
                 homeStoreLayout.bindStore(storeStatus.store,
                         onChangeStoreClickListener = { goTo(StoreLocatorActivity.createIntent(this), REQUEST_CODE_LOCATOR) },
                         onStoreDetailsClickListener = {
@@ -446,8 +456,33 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                     homeStoreLayout.hideNextTimeSlot()
                 }
                 loadBanner(storeStatus)
-            }
 
+                checkTgt(storeStatus.store.id)
+            }
+        }
+    }
+
+    private fun openUrl(url: String){
+        startActivity(Intent(Intent.ACTION_VIEW).apply {
+            data = Uri.parse(url)
+        })
+    }
+
+    private fun checkTgt(storeId: String?) {
+        if (isTooGoodToGoEnabled()) {
+            storeId?.let { store ->
+                disposables += viewModel.observeTgt(store).subscribe({ tgtgLink ->
+                    tgtgContainner.show()
+                    tgtgButton.setOnClickListener { openUrl(BuildConfig.TOO_GOOD_TO_GO_BASE_URL + tgtgLink.tgtgLink) }
+                    tgtgMoreInfo.setOnClickListener { openUrl(BuildConfig.INTERMARCHE_TGTG_LINK) }
+
+                }, { error ->
+                    Timber.e(error)
+                    tgtgContainner.go()
+                })
+            }
+        } else {
+            tgtgContainner.go()
         }
     }
 
@@ -566,6 +601,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                 }
             })
             loadBanner()
+            checkTgt(pdvId)
         }
         swipeRefresh.isRefreshing = false
     }

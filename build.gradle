@@ -6,6 +6,7 @@ buildscript {
 
     ext.kotlin_version = '1.2.71'
     ext.dynatrace_version = "7.1.9.2321"
+    ext.detekt_version = "1.0.1"
 
     repositories {
         google()
@@ -22,8 +23,18 @@ buildscript {
         // in the individual module build.gradle files
         classpath 'com.google.gms:google-services:4.0.1'
         classpath "com.dynatrace.tools:android:$dynatrace_version"
+        classpath "io.gitlab.arturbosch.detekt:detekt-gradle-plugin:$detekt_version"
     }
 
+}
+
+apply plugin: "io.gitlab.arturbosch.detekt"
+
+detekt {
+    toolVersion = "$detekt_version"
+    input = files("app/src/main/java", "domain/src/main/java", "data/src/main/java", "common/src/main/java")
+    filters = ".*/resources/.*,.*/build/.*"
+    config = files("detekt.yml")
 }
 
 ext {

@@ -13,14 +13,12 @@ import com.intermarche.moninter.domain.product.computePrice
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
-import com.intermarche.moninter.utils.check
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.now
 import com.intermarche.moninter.utils.once
 import com.intermarche.moninter.utils.toJavaArrayList
-import com.intermarche.moninter.utils.withPredicates
 import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
 import io.reactivex.subjects.PublishSubject
@@ -311,7 +309,7 @@ class ShoppingCartTest {
         given(cartRepository.changes).willReturn(changes)
 
         // When
-        val test = localShoppingCart.observeItems(ITM).test()
+        val test = localShoppingCart.observeChanges(ITM).test()
         changes.onNext(Unit)
 
         // Then

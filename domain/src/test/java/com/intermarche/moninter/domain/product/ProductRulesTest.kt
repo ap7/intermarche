@@ -38,6 +38,7 @@ class ProductRulesTest {
         val product = mock<Product>()
         given(product.stock).willAnswer { 2 }
         given(product.stockFlag).willAnswer { true }
+        given(product.isAvailableInStore).willAnswer { true }
         // When
         val isAvailable = product.isAvailable
         // Then
@@ -141,7 +142,8 @@ class ProductRulesTest {
                                 maxAllowedCount = null,
                                 expirationDate = ZonedDateTime.now().plusDays(1)
                         )
-                )
+                ),
+                imageUrls = emptyList()
         )
 
         // When

@@ -43,7 +43,8 @@ class Data {
                             familyId = 18,
                             pictograms = listOf(qualityPictogram, notQualityPictogram),
                             isAvailableInStore = true,
-                            collector = null)
+                            collector = null,
+                            imageUrls = emptyList())
 
     val pviProduct = Product(idProduit = "3571492480010",
                              brand = null,
@@ -68,5 +69,6 @@ class Data {
                              familyId = 18,
                              isAvailableInStore = true,
                              pictograms = listOf(qualityPictogram, notQualityPictogram),
-                             collector = null)
+                             collector = null,
+                             imageUrls = emptyList())
 }

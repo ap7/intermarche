@@ -61,7 +61,7 @@ class LoyaltyBenefitExpirationViewModelTest {
         viewModel = viewModelFactory.supplyLoyaltyBenefitExpirationViewModel(getShoppingCartItems(1), 1.0, timeSlot, onDialogClickListener)
 
         // then
-        assertThat(viewModel.warningMessage.toString()).isEqualTo("Les avantages carte d\\'un produit (soit 1 €) expireront avant votre créneau du Lundi 01/01 (17h-19h)")
+        assertThat(viewModel.warningMessage.toString()).isEqualTo("Les avantages carte d\'un produit (soit 1 €) expireront avant votre créneau du Lundi 01/01 (17h-19h)")
     }
 
     @Test

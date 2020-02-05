@@ -4,6 +4,8 @@ apply plugin: 'kotlin-kapt'
 apply plugin: 'kotlin-android-extensions'
 apply from: "$rootDir/gradle/jacoco.gradle"
 
+def app_scheme = "monintermarche"
+def app_host = "intermarche.com"
 
 kapt {
     correctErrorTypes = true
@@ -33,6 +35,10 @@ android {
                 arguments = ["room.schemaLocation": "$projectDir/src/test/resources/schemas".toString()]
             }
         }
+
+        manifestPlaceholders = [appAuthRedirectScheme: "com.intermarche.moninter",
+                                appScheme            : "${app_scheme}",
+                                hostName             : "${app_host}"]
     }
 
     buildTypes {

@@ -73,7 +73,7 @@ ext {
     google_places_version = "2.0.0"
     plexus_utils_version = "1.5.15"
     retrofit_version = "2.3.0"
-    robolectric_version = "4.0-beta-1"
+    robolectric_version = "4.3.1"
     room_version = "2.1.0-alpha01"
     rxandroid_version = "2.0.1"
     rxjava_version = "2.1.0"

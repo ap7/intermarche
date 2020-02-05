@@ -4,26 +4,31 @@
 buildscript {
     apply from: 'gradle/itm-nexus.gradle' // Load user (or CI) config for nexus
 
-    ext.kotlin_version = '1.2.71'
-    ext.dynatrace_version = "7.1.9.2321"
+    ext.kotlin_version = '1.3.61'
+    ext.dynatrace_version = "7.2.4.1262"
     ext.detekt_version = "1.0.1"
+    ext.groovy_version = "2.4.15"
+    ext.gradle_version = "3.4.2"
+    ext.google_services_version = "4.3.2"
+    ext.groovy_version = "2.4.15"
+    ext.fabric_version = "1.31.1"
 
     repositories {
         google()
         jcenter()
         maven { url 'https://maven.fabric.io/public' }
         maven { url "https://oss.sonatype.org/content/repositories/snapshots/" }
+        maven { url "https://plugins.gradle.org/m2/" }
     }
 
     dependencies {
-        classpath 'com.android.tools.build:gradle:3.2.1'
+        classpath "com.android.tools.build:gradle:$gradle_version"
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
-        classpath 'io.fabric.tools:gradle:1.31.1'
-        // NOTE: Do not place your application dependencies here; they belong
-        // in the individual module build.gradle files
-        classpath 'com.google.gms:google-services:4.0.1'
+        classpath "io.fabric.tools:gradle:$fabric_version"
+        classpath "com.google.gms:google-services:$google_services_version"
         classpath "com.dynatrace.tools:android:$dynatrace_version"
         classpath "io.gitlab.arturbosch.detekt:detekt-gradle-plugin:$detekt_version"
+        classpath "org.codehaus.groovy:groovy-all:$groovy_version"
     }
 
 }
@@ -88,6 +93,7 @@ ext {
     google_tag_manager_version='17.0.0'
     didomi_version='1.9.0'
     data_dome_version='1.5.2'
+    detekt_version = "1.0.1"
 }
 
 allprojects {
@@ -95,13 +101,6 @@ allprojects {
         google()
         jcenter()
         maven { url 'https://maven.fabric.io/public' }
-        maven {
-            credentials {
-                username nexusUsername // Set it inside local.properties -> itm.nexus.username
-                password nexusPassword // Set it inside local.properties -> itm.nexus.password
-            }
-            url 'https://registry-red.mousquetaires.com/repository/red-releases'
-        }
         maven {
             url "https://dl.bintray.com/atinternet/maven/"
         }

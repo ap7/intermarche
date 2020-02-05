@@ -309,7 +309,7 @@ class ShoppingCartTest {
         given(cartRepository.changes).willReturn(changes)
 
         // When
-        val test = localShoppingCart.observeChanges(ITM).test()
+        val test = localShoppingCart.observeItems(ITM).test()
         changes.onNext(Unit)
 
         // Then

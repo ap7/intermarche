@@ -49,7 +49,6 @@ class ProductFamiliesViewModelTest {
         localPreferences = mock()
         storesManager = mock()
         viewModel = ProductFamiliesViewModel(repository, shoppingCart, storesManager, userSession = mock(),tagContext = mock())
-
     }
 
     @Test

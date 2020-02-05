@@ -11,6 +11,8 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.advertisement.AdsEmplacements
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.home.TGTGLink
+import com.intermarche.moninter.domain.home.TGTGRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.INELIGIBLE
@@ -69,6 +71,7 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
                     private val syncAccountInteractor: SyncAccountInteractor,
                     private val androidResources: AndroidResources,
                     private val userLocalStoreRepository: UserLocalStoreRepository,
+                    private val tgtgRepository: TGTGRepository,
                     val adsFactory: AdsFactory) {
 
     private val prospectusesRetry = PublishSubject.create<Unit>()
@@ -225,6 +228,12 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
                 putAll(it)
             }
         })
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+    }
+
+    fun observeTgt(pdv: String): Single<TGTGLink> {
+        return tgtgRepository.getTGTGLinks(pdv)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
     }

@@ -41,6 +41,7 @@ object LocalFeatureFlipping : FeatureFlipping {
     fun isGoogleAnalyticsEnabled() = isFeatureActivated(GOOGLE_ANALYTICS)
     fun isFlashSaleEnabled() = isFeatureActivated(FLASH_SALE)
     fun isLuckyCartEnabled() = isFeatureActivated(LUCKY_CART)
+    fun isTooGoodToGoEnabled() = isFeatureActivated(TOO_GOOD_TO_GO)
     fun isDidomiEnabled() = isFeatureActivated(DIDOMI)
     fun isDataDomeEnabled() = isFeatureActivated(DATA_DOME)
     fun isDataDomeForced() = isFeatureActivated(DATA_DOME_USER_AGENT)

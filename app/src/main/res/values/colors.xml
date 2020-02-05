@@ -92,4 +92,7 @@
     <color name="gray_animation">#f0f0f0</color>
     <!--flashsale-->
     <color name="flash_sale_background">#ff8b2a</color>
+
+	<!--too good to go -->
+    <color name="tgtg_red">#E7F5F5</color>
 </resources>

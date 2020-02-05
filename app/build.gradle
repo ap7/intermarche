@@ -94,6 +94,10 @@ android {
 
         buildConfigField "String", "HEADER_VERSION", "\"${generateVersion()}\""
 
+        buildConfigField "String", "TOO_GOOD_TO_GO_BASE_URL", "\"https://share.toogoodtogo.com/store/\""
+
+        buildConfigField "String", "INTERMARCHE_TGTG_LINK", "\"https://www.intermarche.com/enseigne/magazine/zero-gaspillage-alimentaire\""
+
         ext.betaDistributionGroupAliases = "RED"
 
         manifestPlaceholders = [appAuthRedirectScheme: "com.intermarche.moninter",

@@ -2,18 +2,21 @@ package com.intermarche.moninter.ui.account.management
 
 import android.annotation.SuppressLint
 import androidx.lifecycle.ViewModel
+import com.dynatrace.android.agent.Dynatrace
 import com.intermarche.moninter.app.NeedReLoggingManager
 import com.intermarche.moninter.data.advertisement.AdPartner
 import com.intermarche.moninter.data.advertisement.AdsFactory
+import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import io.reactivex.Completable
 import net.openid.appauth.AppAuthConfiguration
 import timber.log.Timber
 
-open class SignOutViewModel(private val itmConnectProvider: ItmConnectProvider, private val userSession: UserSession, private val syncAccountInteractor: SyncAccountInteractor, val authConfig: AppAuthConfiguration, var favouriteListsRepository: FavouriteListsRepository, private val adsFactory: AdsFactory) : ViewModel() {
+open class SignOutViewModel(private val itmConnectProvider: ItmConnectProvider, private val userSession: UserSession, private val syncAccountInteractor: SyncAccountInteractor, val authConfig: AppAuthConfiguration, var favouriteListsRepository: FavouriteListsRepository, private val adsFactory: AdsFactory, val onlinePreferences: OnlinePreferences) : ViewModel() {
     val endSessionUrl
         get() = itmConnectProvider.authStateManager.getEndSessionUrl()
 
@@ -41,10 +44,11 @@ open class SignOutViewModel(private val itmConnectProvider: ItmConnectProvider, 
     fun setShouldLoggoutBehaviorSubscriber(showLogoutTabListener: () -> Unit) {
         NeedReLoggingManager.needReLoggingBehaviorSubject
                 .subscribe({
-                               if (it && userSession.isSignedIn()) {
+                               if (it.first && userSession.isSignedIn()) {
                                    signOut(showLogoutTabListener)
-                                   NeedReLoggingManager.needReLoggingBehaviorSubject.onNext(false)
-
+                                   val rcId = onlinePreferences.getAuthProfile()?.accountId
+                                   CrashlyticsExceptionReporter.reportNotFatalException(Throwable(), "Session expirée rcId : $rcId traceId : ${it.second} dynatrace session info : ${Dynatrace.getRequestTag()}")
+                                   NeedReLoggingManager.needReLoggingBehaviorSubject.onNext(Pair(false, null))
                                }
                            }, {
                                Timber.e(it)
@@ -53,7 +57,7 @@ open class SignOutViewModel(private val itmConnectProvider: ItmConnectProvider, 
 
 }
 
-class SignOutViewModelFactory(private val itmConnectProvider: ItmConnectProvider, private val userSession: UserSession, private val syncAccountInteractor: SyncAccountInteractor, private val authConfig: AppAuthConfiguration, var favouriteListsRepository: FavouriteListsRepository, val adsFactory: AdsFactory) {
-    fun supply(): SignOutViewModel = SignOutViewModel(itmConnectProvider, userSession, syncAccountInteractor, authConfig = authConfig, favouriteListsRepository = favouriteListsRepository, adsFactory = adsFactory)
+class SignOutViewModelFactory(private val itmConnectProvider: ItmConnectProvider, private val userSession: UserSession, private val syncAccountInteractor: SyncAccountInteractor, private val authConfig: AppAuthConfiguration, var favouriteListsRepository: FavouriteListsRepository, val adsFactory: AdsFactory, val onlinePreferences: OnlinePreferences) {
+    fun supply(): SignOutViewModel = SignOutViewModel(itmConnectProvider, userSession, syncAccountInteractor, authConfig = authConfig, favouriteListsRepository = favouriteListsRepository, adsFactory = adsFactory, onlinePreferences = onlinePreferences)
 }
 

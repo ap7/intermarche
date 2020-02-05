@@ -169,7 +169,6 @@ class FeedbackActivity : AppCompatActivity() {
         injector.appComponent().inject(this)
 
         initWebView()
-        tagManager.sendFeedbackVisited()
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

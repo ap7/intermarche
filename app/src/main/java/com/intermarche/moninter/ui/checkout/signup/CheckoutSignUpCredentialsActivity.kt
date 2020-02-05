@@ -16,10 +16,4 @@ class CheckoutSignUpCredentialsActivity : SignUpCredentialsBaseActivity() {
         goTo(CheckoutSignUpTypeActivity.createIntent(this))
         finish()
     }
-
-
-    override fun onBackPressed() {
-        tagManager.sendAccountCreationAborted()
-        super.onBackPressed()
-    }
 }

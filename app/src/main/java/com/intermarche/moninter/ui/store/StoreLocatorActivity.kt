@@ -445,7 +445,6 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         when {
             drawerLayoutFilter.isDrawerOpen(GravityCompat.END) -> drawerLayoutFilter.closeDrawer(GravityCompat.END)
             storeListLayoutManager.state == STATE_COLLAPSED -> {
-                tagManager.sendStoreSelectorQuit()
                 super.onBackPressed()
             }
             else -> storeListLayoutManager.state = STATE_COLLAPSED
@@ -453,7 +452,6 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
     }
 
     override fun onSupportNavigateUp(): Boolean {
-        tagManager.sendStoreSelectorQuit()
         finish()
         return true
     }
@@ -509,7 +507,6 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         Timber.i("Store updated")
         reloadDataLayer()
         setResult(Activity.RESULT_OK, Intent().apply { putExtra(StoreLocatorActivity.EXTRA_STORE, store) })
-        tagManager.sendStoreChosenFromLocator()
         finish()
     }
 

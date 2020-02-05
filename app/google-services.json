@@ -21,7 +21,19 @@
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyDvOsAia8eqwgUTylEcZKDBUFYYXm7R4dE"
+          "current_key": "AIzaSyADkwSCgaCFEU0-IxT1aNA_Hcs8r3dwBOg"
+        },
+        {
+          "current_key": "AIzaSyCwhmGbwB6fwvnpMjlLZ5bj169cMy-LK8g"
+        },
+        {
+          "current_key": "AIzaSyA5VdXjUysI6zjS8v_xUtNj70csZKULWws"
+        },
+        {
+          "current_key": "AIzaSyAx1PQzzxMIHOwgzVFbOGCJBO4DSIq3AcU"
+        },
+        {
+          "current_key": "AIzaSyAnwCMZeZicii8bgqXXuIHDB7KlUyNBdfk"
         }
       ],
       "services": {
@@ -30,6 +42,13 @@
             {
               "client_id": "551131903209-i3g4jrb10kcp7tj7avguuddrju7elm2q.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "551131903209-oih3d5n0v4au87hp48dlj9p580rkpgkk.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mousquetaires.intermarche"
+              }
             }
           ]
         }
@@ -50,7 +69,19 @@
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyDvOsAia8eqwgUTylEcZKDBUFYYXm7R4dE"
+          "current_key": "AIzaSyADkwSCgaCFEU0-IxT1aNA_Hcs8r3dwBOg"
+        },
+        {
+          "current_key": "AIzaSyCwhmGbwB6fwvnpMjlLZ5bj169cMy-LK8g"
+        },
+        {
+          "current_key": "AIzaSyA5VdXjUysI6zjS8v_xUtNj70csZKULWws"
+        },
+        {
+          "current_key": "AIzaSyAx1PQzzxMIHOwgzVFbOGCJBO4DSIq3AcU"
+        },
+        {
+          "current_key": "AIzaSyAnwCMZeZicii8bgqXXuIHDB7KlUyNBdfk"
         }
       ],
       "services": {
@@ -59,6 +90,13 @@
             {
               "client_id": "551131903209-i3g4jrb10kcp7tj7avguuddrju7elm2q.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "551131903209-oih3d5n0v4au87hp48dlj9p580rkpgkk.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mousquetaires.intermarche"
+              }
             }
           ]
         }
@@ -79,7 +117,19 @@
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyDvOsAia8eqwgUTylEcZKDBUFYYXm7R4dE"
+          "current_key": "AIzaSyADkwSCgaCFEU0-IxT1aNA_Hcs8r3dwBOg"
+        },
+        {
+          "current_key": "AIzaSyCwhmGbwB6fwvnpMjlLZ5bj169cMy-LK8g"
+        },
+        {
+          "current_key": "AIzaSyA5VdXjUysI6zjS8v_xUtNj70csZKULWws"
+        },
+        {
+          "current_key": "AIzaSyAx1PQzzxMIHOwgzVFbOGCJBO4DSIq3AcU"
+        },
+        {
+          "current_key": "AIzaSyAnwCMZeZicii8bgqXXuIHDB7KlUyNBdfk"
         }
       ],
       "services": {
@@ -88,6 +138,13 @@
             {
               "client_id": "551131903209-i3g4jrb10kcp7tj7avguuddrju7elm2q.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "551131903209-oih3d5n0v4au87hp48dlj9p580rkpgkk.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mousquetaires.intermarche"
+              }
             }
           ]
         }
@@ -124,7 +181,19 @@
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyDvOsAia8eqwgUTylEcZKDBUFYYXm7R4dE"
+          "current_key": "AIzaSyADkwSCgaCFEU0-IxT1aNA_Hcs8r3dwBOg"
+        },
+        {
+          "current_key": "AIzaSyCwhmGbwB6fwvnpMjlLZ5bj169cMy-LK8g"
+        },
+        {
+          "current_key": "AIzaSyA5VdXjUysI6zjS8v_xUtNj70csZKULWws"
+        },
+        {
+          "current_key": "AIzaSyAx1PQzzxMIHOwgzVFbOGCJBO4DSIq3AcU"
+        },
+        {
+          "current_key": "AIzaSyAnwCMZeZicii8bgqXXuIHDB7KlUyNBdfk"
         }
       ],
       "services": {
@@ -133,6 +202,13 @@
             {
               "client_id": "551131903209-i3g4jrb10kcp7tj7avguuddrju7elm2q.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "551131903209-oih3d5n0v4au87hp48dlj9p580rkpgkk.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mousquetaires.intermarche"
+              }
             }
           ]
         }
@@ -153,7 +229,19 @@
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyDvOsAia8eqwgUTylEcZKDBUFYYXm7R4dE"
+          "current_key": "AIzaSyADkwSCgaCFEU0-IxT1aNA_Hcs8r3dwBOg"
+        },
+        {
+          "current_key": "AIzaSyCwhmGbwB6fwvnpMjlLZ5bj169cMy-LK8g"
+        },
+        {
+          "current_key": "AIzaSyA5VdXjUysI6zjS8v_xUtNj70csZKULWws"
+        },
+        {
+          "current_key": "AIzaSyAx1PQzzxMIHOwgzVFbOGCJBO4DSIq3AcU"
+        },
+        {
+          "current_key": "AIzaSyAnwCMZeZicii8bgqXXuIHDB7KlUyNBdfk"
         }
       ],
       "services": {
@@ -162,51 +250,13 @@
             {
               "client_id": "551131903209-i3g4jrb10kcp7tj7avguuddrju7elm2q.apps.googleusercontent.com",
               "client_type": 3
-            }
-          ]
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:551131903209:android:0e6ebeb244ce562e",
-        "android_client_info": {
-          "package_name": "fr.stime.mcommerce.inc"
-        }
-      },
-      "oauth_client": [
-        {
-          "client_id": "551131903209-sbpko6l4167i129gf1t8arq07fhnpt0s.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "fr.stime.mcommerce.inc",
-            "certificate_hash": "4a404acce3443e34bb0b82f39b0f6f08dbd24d7b"
-          }
-        },
-        {
-          "client_id": "551131903209-5u6qlbr7afhf495rs90qiqglkv5381r7.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "fr.stime.mcommerce.inc",
-            "certificate_hash": "ef6b5a2d4c9f55ca5b6862065edc98431d282ab2"
-          }
-        },
-        {
-          "client_id": "551131903209-o1fbh20k33ecc25k5qdcfhg8onij4hd8.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
-      "api_key": [
-        {
-          "current_key": "AIzaSyDvOsAia8eqwgUTylEcZKDBUFYYXm7R4dE"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": [
+            },
             {
-              "client_id": "551131903209-i3g4jrb10kcp7tj7avguuddrju7elm2q.apps.googleusercontent.com",
-              "client_type": 3
+              "client_id": "551131903209-oih3d5n0v4au87hp48dlj9p580rkpgkk.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mousquetaires.intermarche"
+              }
             }
           ]
         }
@@ -243,7 +293,19 @@
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyDvOsAia8eqwgUTylEcZKDBUFYYXm7R4dE"
+          "current_key": "AIzaSyADkwSCgaCFEU0-IxT1aNA_Hcs8r3dwBOg"
+        },
+        {
+          "current_key": "AIzaSyCwhmGbwB6fwvnpMjlLZ5bj169cMy-LK8g"
+        },
+        {
+          "current_key": "AIzaSyA5VdXjUysI6zjS8v_xUtNj70csZKULWws"
+        },
+        {
+          "current_key": "AIzaSyAx1PQzzxMIHOwgzVFbOGCJBO4DSIq3AcU"
+        },
+        {
+          "current_key": "AIzaSyAnwCMZeZicii8bgqXXuIHDB7KlUyNBdfk"
         }
       ],
       "services": {
@@ -252,6 +314,13 @@
             {
               "client_id": "551131903209-i3g4jrb10kcp7tj7avguuddrju7elm2q.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "551131903209-oih3d5n0v4au87hp48dlj9p580rkpgkk.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mousquetaires.intermarche"
+              }
             }
           ]
         }
@@ -288,81 +357,19 @@
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyDvOsAia8eqwgUTylEcZKDBUFYYXm7R4dE"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "551131903209-i3g4jrb10kcp7tj7avguuddrju7elm2q.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:551131903209:android:3a581173ee27be50",
-        "android_client_info": {
-          "package_name": "fr.stime.mcommerce.rcu"
-        }
-      },
-      "oauth_client": [
-        {
-          "client_id": "551131903209-k1mat6kam02860kgfjljif68blnjaq14.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "fr.stime.mcommerce.rcu",
-            "certificate_hash": "ef6b5a2d4c9f55ca5b6862065edc98431d282ab2"
-          }
+          "current_key": "AIzaSyADkwSCgaCFEU0-IxT1aNA_Hcs8r3dwBOg"
         },
         {
-          "client_id": "551131903209-o1fbh20k33ecc25k5qdcfhg8onij4hd8.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
-      "api_key": [
-        {
-          "current_key": "AIzaSyDvOsAia8eqwgUTylEcZKDBUFYYXm7R4dE"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "551131903209-i3g4jrb10kcp7tj7avguuddrju7elm2q.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:551131903209:android:48e33648e0594469",
-        "android_client_info": {
-          "package_name": "fr.stime.mcommerce.rcupp"
-        }
-      },
-      "oauth_client": [
-        {
-          "client_id": "551131903209-aq23pbuut0pmhoo74nfkpr22vor1cgec.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "fr.stime.mcommerce.rcupp",
-            "certificate_hash": "ef6b5a2d4c9f55ca5b6862065edc98431d282ab2"
-          }
+          "current_key": "AIzaSyCwhmGbwB6fwvnpMjlLZ5bj169cMy-LK8g"
         },
         {
-          "client_id": "551131903209-o1fbh20k33ecc25k5qdcfhg8onij4hd8.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
-      "api_key": [
+          "current_key": "AIzaSyA5VdXjUysI6zjS8v_xUtNj70csZKULWws"
+        },
         {
-          "current_key": "AIzaSyDvOsAia8eqwgUTylEcZKDBUFYYXm7R4dE"
+          "current_key": "AIzaSyAx1PQzzxMIHOwgzVFbOGCJBO4DSIq3AcU"
+        },
+        {
+          "current_key": "AIzaSyAnwCMZeZicii8bgqXXuIHDB7KlUyNBdfk"
         }
       ],
       "services": {
@@ -371,6 +378,13 @@
             {
               "client_id": "551131903209-i3g4jrb10kcp7tj7avguuddrju7elm2q.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "551131903209-oih3d5n0v4au87hp48dlj9p580rkpgkk.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mousquetaires.intermarche"
+              }
             }
           ]
         }
@@ -407,7 +421,19 @@
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyDvOsAia8eqwgUTylEcZKDBUFYYXm7R4dE"
+          "current_key": "AIzaSyADkwSCgaCFEU0-IxT1aNA_Hcs8r3dwBOg"
+        },
+        {
+          "current_key": "AIzaSyCwhmGbwB6fwvnpMjlLZ5bj169cMy-LK8g"
+        },
+        {
+          "current_key": "AIzaSyA5VdXjUysI6zjS8v_xUtNj70csZKULWws"
+        },
+        {
+          "current_key": "AIzaSyAx1PQzzxMIHOwgzVFbOGCJBO4DSIq3AcU"
+        },
+        {
+          "current_key": "AIzaSyAnwCMZeZicii8bgqXXuIHDB7KlUyNBdfk"
         }
       ],
       "services": {
@@ -416,6 +442,13 @@
             {
               "client_id": "551131903209-i3g4jrb10kcp7tj7avguuddrju7elm2q.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "551131903209-oih3d5n0v4au87hp48dlj9p580rkpgkk.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mousquetaires.intermarche"
+              }
             }
           ]
         }
@@ -452,7 +485,19 @@
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyDvOsAia8eqwgUTylEcZKDBUFYYXm7R4dE"
+          "current_key": "AIzaSyADkwSCgaCFEU0-IxT1aNA_Hcs8r3dwBOg"
+        },
+        {
+          "current_key": "AIzaSyCwhmGbwB6fwvnpMjlLZ5bj169cMy-LK8g"
+        },
+        {
+          "current_key": "AIzaSyA5VdXjUysI6zjS8v_xUtNj70csZKULWws"
+        },
+        {
+          "current_key": "AIzaSyAx1PQzzxMIHOwgzVFbOGCJBO4DSIq3AcU"
+        },
+        {
+          "current_key": "AIzaSyAnwCMZeZicii8bgqXXuIHDB7KlUyNBdfk"
         }
       ],
       "services": {
@@ -461,6 +506,13 @@
             {
               "client_id": "551131903209-i3g4jrb10kcp7tj7avguuddrju7elm2q.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "551131903209-oih3d5n0v4au87hp48dlj9p580rkpgkk.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mousquetaires.intermarche"
+              }
             }
           ]
         }
@@ -497,7 +549,19 @@
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyDvOsAia8eqwgUTylEcZKDBUFYYXm7R4dE"
+          "current_key": "AIzaSyADkwSCgaCFEU0-IxT1aNA_Hcs8r3dwBOg"
+        },
+        {
+          "current_key": "AIzaSyCwhmGbwB6fwvnpMjlLZ5bj169cMy-LK8g"
+        },
+        {
+          "current_key": "AIzaSyA5VdXjUysI6zjS8v_xUtNj70csZKULWws"
+        },
+        {
+          "current_key": "AIzaSyAx1PQzzxMIHOwgzVFbOGCJBO4DSIq3AcU"
+        },
+        {
+          "current_key": "AIzaSyAnwCMZeZicii8bgqXXuIHDB7KlUyNBdfk"
         }
       ],
       "services": {
@@ -506,6 +570,13 @@
             {
               "client_id": "551131903209-i3g4jrb10kcp7tj7avguuddrju7elm2q.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "551131903209-oih3d5n0v4au87hp48dlj9p580rkpgkk.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mousquetaires.intermarche"
+              }
             }
           ]
         }
@@ -542,7 +613,19 @@
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyDvOsAia8eqwgUTylEcZKDBUFYYXm7R4dE"
+          "current_key": "AIzaSyADkwSCgaCFEU0-IxT1aNA_Hcs8r3dwBOg"
+        },
+        {
+          "current_key": "AIzaSyCwhmGbwB6fwvnpMjlLZ5bj169cMy-LK8g"
+        },
+        {
+          "current_key": "AIzaSyA5VdXjUysI6zjS8v_xUtNj70csZKULWws"
+        },
+        {
+          "current_key": "AIzaSyAx1PQzzxMIHOwgzVFbOGCJBO4DSIq3AcU"
+        },
+        {
+          "current_key": "AIzaSyAnwCMZeZicii8bgqXXuIHDB7KlUyNBdfk"
         }
       ],
       "services": {
@@ -551,6 +634,13 @@
             {
               "client_id": "551131903209-i3g4jrb10kcp7tj7avguuddrju7elm2q.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "551131903209-oih3d5n0v4au87hp48dlj9p580rkpgkk.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mousquetaires.intermarche"
+              }
             }
           ]
         }
@@ -587,7 +677,19 @@
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyDvOsAia8eqwgUTylEcZKDBUFYYXm7R4dE"
+          "current_key": "AIzaSyADkwSCgaCFEU0-IxT1aNA_Hcs8r3dwBOg"
+        },
+        {
+          "current_key": "AIzaSyCwhmGbwB6fwvnpMjlLZ5bj169cMy-LK8g"
+        },
+        {
+          "current_key": "AIzaSyA5VdXjUysI6zjS8v_xUtNj70csZKULWws"
+        },
+        {
+          "current_key": "AIzaSyAx1PQzzxMIHOwgzVFbOGCJBO4DSIq3AcU"
+        },
+        {
+          "current_key": "AIzaSyAnwCMZeZicii8bgqXXuIHDB7KlUyNBdfk"
         }
       ],
       "services": {
@@ -596,6 +698,13 @@
             {
               "client_id": "551131903209-i3g4jrb10kcp7tj7avguuddrju7elm2q.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "551131903209-oih3d5n0v4au87hp48dlj9p580rkpgkk.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mousquetaires.intermarche"
+              }
             }
           ]
         }
@@ -632,7 +741,19 @@
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyDvOsAia8eqwgUTylEcZKDBUFYYXm7R4dE"
+          "current_key": "AIzaSyADkwSCgaCFEU0-IxT1aNA_Hcs8r3dwBOg"
+        },
+        {
+          "current_key": "AIzaSyCwhmGbwB6fwvnpMjlLZ5bj169cMy-LK8g"
+        },
+        {
+          "current_key": "AIzaSyA5VdXjUysI6zjS8v_xUtNj70csZKULWws"
+        },
+        {
+          "current_key": "AIzaSyAx1PQzzxMIHOwgzVFbOGCJBO4DSIq3AcU"
+        },
+        {
+          "current_key": "AIzaSyAnwCMZeZicii8bgqXXuIHDB7KlUyNBdfk"
         }
       ],
       "services": {
@@ -641,6 +762,13 @@
             {
               "client_id": "551131903209-i3g4jrb10kcp7tj7avguuddrju7elm2q.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "551131903209-oih3d5n0v4au87hp48dlj9p580rkpgkk.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mousquetaires.intermarche"
+              }
             }
           ]
         }
@@ -677,7 +805,19 @@
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyDvOsAia8eqwgUTylEcZKDBUFYYXm7R4dE"
+          "current_key": "AIzaSyADkwSCgaCFEU0-IxT1aNA_Hcs8r3dwBOg"
+        },
+        {
+          "current_key": "AIzaSyCwhmGbwB6fwvnpMjlLZ5bj169cMy-LK8g"
+        },
+        {
+          "current_key": "AIzaSyA5VdXjUysI6zjS8v_xUtNj70csZKULWws"
+        },
+        {
+          "current_key": "AIzaSyAx1PQzzxMIHOwgzVFbOGCJBO4DSIq3AcU"
+        },
+        {
+          "current_key": "AIzaSyAnwCMZeZicii8bgqXXuIHDB7KlUyNBdfk"
         }
       ],
       "services": {
@@ -686,6 +826,13 @@
             {
               "client_id": "551131903209-i3g4jrb10kcp7tj7avguuddrju7elm2q.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "551131903209-oih3d5n0v4au87hp48dlj9p580rkpgkk.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mousquetaires.intermarche"
+              }
             }
           ]
         }
@@ -722,7 +869,19 @@
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyDvOsAia8eqwgUTylEcZKDBUFYYXm7R4dE"
+          "current_key": "AIzaSyADkwSCgaCFEU0-IxT1aNA_Hcs8r3dwBOg"
+        },
+        {
+          "current_key": "AIzaSyCwhmGbwB6fwvnpMjlLZ5bj169cMy-LK8g"
+        },
+        {
+          "current_key": "AIzaSyA5VdXjUysI6zjS8v_xUtNj70csZKULWws"
+        },
+        {
+          "current_key": "AIzaSyAx1PQzzxMIHOwgzVFbOGCJBO4DSIq3AcU"
+        },
+        {
+          "current_key": "AIzaSyAnwCMZeZicii8bgqXXuIHDB7KlUyNBdfk"
         }
       ],
       "services": {
@@ -731,6 +890,13 @@
             {
               "client_id": "551131903209-i3g4jrb10kcp7tj7avguuddrju7elm2q.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "551131903209-oih3d5n0v4au87hp48dlj9p580rkpgkk.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mousquetaires.intermarche"
+              }
             }
           ]
         }
@@ -767,7 +933,19 @@
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyDvOsAia8eqwgUTylEcZKDBUFYYXm7R4dE"
+          "current_key": "AIzaSyADkwSCgaCFEU0-IxT1aNA_Hcs8r3dwBOg"
+        },
+        {
+          "current_key": "AIzaSyCwhmGbwB6fwvnpMjlLZ5bj169cMy-LK8g"
+        },
+        {
+          "current_key": "AIzaSyA5VdXjUysI6zjS8v_xUtNj70csZKULWws"
+        },
+        {
+          "current_key": "AIzaSyAx1PQzzxMIHOwgzVFbOGCJBO4DSIq3AcU"
+        },
+        {
+          "current_key": "AIzaSyAnwCMZeZicii8bgqXXuIHDB7KlUyNBdfk"
         }
       ],
       "services": {
@@ -776,6 +954,13 @@
             {
               "client_id": "551131903209-i3g4jrb10kcp7tj7avguuddrju7elm2q.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "551131903209-oih3d5n0v4au87hp48dlj9p580rkpgkk.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mousquetaires.intermarche"
+              }
             }
           ]
         }
@@ -804,7 +989,19 @@
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyDvOsAia8eqwgUTylEcZKDBUFYYXm7R4dE"
+          "current_key": "AIzaSyADkwSCgaCFEU0-IxT1aNA_Hcs8r3dwBOg"
+        },
+        {
+          "current_key": "AIzaSyCwhmGbwB6fwvnpMjlLZ5bj169cMy-LK8g"
+        },
+        {
+          "current_key": "AIzaSyA5VdXjUysI6zjS8v_xUtNj70csZKULWws"
+        },
+        {
+          "current_key": "AIzaSyAx1PQzzxMIHOwgzVFbOGCJBO4DSIq3AcU"
+        },
+        {
+          "current_key": "AIzaSyAnwCMZeZicii8bgqXXuIHDB7KlUyNBdfk"
         }
       ],
       "services": {
@@ -813,6 +1010,13 @@
             {
               "client_id": "551131903209-i3g4jrb10kcp7tj7avguuddrju7elm2q.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "551131903209-oih3d5n0v4au87hp48dlj9p580rkpgkk.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mousquetaires.intermarche"
+              }
             }
           ]
         }
@@ -841,7 +1045,19 @@
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyDvOsAia8eqwgUTylEcZKDBUFYYXm7R4dE"
+          "current_key": "AIzaSyADkwSCgaCFEU0-IxT1aNA_Hcs8r3dwBOg"
+        },
+        {
+          "current_key": "AIzaSyCwhmGbwB6fwvnpMjlLZ5bj169cMy-LK8g"
+        },
+        {
+          "current_key": "AIzaSyA5VdXjUysI6zjS8v_xUtNj70csZKULWws"
+        },
+        {
+          "current_key": "AIzaSyAx1PQzzxMIHOwgzVFbOGCJBO4DSIq3AcU"
+        },
+        {
+          "current_key": "AIzaSyAnwCMZeZicii8bgqXXuIHDB7KlUyNBdfk"
         }
       ],
       "services": {
@@ -850,6 +1066,13 @@
             {
               "client_id": "551131903209-i3g4jrb10kcp7tj7avguuddrju7elm2q.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "551131903209-oih3d5n0v4au87hp48dlj9p580rkpgkk.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mousquetaires.intermarche"
+              }
             }
           ]
         }
@@ -886,7 +1109,19 @@
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyDvOsAia8eqwgUTylEcZKDBUFYYXm7R4dE"
+          "current_key": "AIzaSyADkwSCgaCFEU0-IxT1aNA_Hcs8r3dwBOg"
+        },
+        {
+          "current_key": "AIzaSyCwhmGbwB6fwvnpMjlLZ5bj169cMy-LK8g"
+        },
+        {
+          "current_key": "AIzaSyA5VdXjUysI6zjS8v_xUtNj70csZKULWws"
+        },
+        {
+          "current_key": "AIzaSyAx1PQzzxMIHOwgzVFbOGCJBO4DSIq3AcU"
+        },
+        {
+          "current_key": "AIzaSyAnwCMZeZicii8bgqXXuIHDB7KlUyNBdfk"
         }
       ],
       "services": {
@@ -895,6 +1130,13 @@
             {
               "client_id": "551131903209-i3g4jrb10kcp7tj7avguuddrju7elm2q.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "551131903209-oih3d5n0v4au87hp48dlj9p580rkpgkk.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mousquetaires.intermarche"
+              }
             }
           ]
         }
@@ -923,7 +1165,19 @@
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyDvOsAia8eqwgUTylEcZKDBUFYYXm7R4dE"
+          "current_key": "AIzaSyADkwSCgaCFEU0-IxT1aNA_Hcs8r3dwBOg"
+        },
+        {
+          "current_key": "AIzaSyCwhmGbwB6fwvnpMjlLZ5bj169cMy-LK8g"
+        },
+        {
+          "current_key": "AIzaSyA5VdXjUysI6zjS8v_xUtNj70csZKULWws"
+        },
+        {
+          "current_key": "AIzaSyAx1PQzzxMIHOwgzVFbOGCJBO4DSIq3AcU"
+        },
+        {
+          "current_key": "AIzaSyAnwCMZeZicii8bgqXXuIHDB7KlUyNBdfk"
         }
       ],
       "services": {
@@ -932,6 +1186,13 @@
             {
               "client_id": "551131903209-i3g4jrb10kcp7tj7avguuddrju7elm2q.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "551131903209-oih3d5n0v4au87hp48dlj9p580rkpgkk.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mousquetaires.intermarche"
+              }
             }
           ]
         }
@@ -960,7 +1221,19 @@
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyDvOsAia8eqwgUTylEcZKDBUFYYXm7R4dE"
+          "current_key": "AIzaSyADkwSCgaCFEU0-IxT1aNA_Hcs8r3dwBOg"
+        },
+        {
+          "current_key": "AIzaSyCwhmGbwB6fwvnpMjlLZ5bj169cMy-LK8g"
+        },
+        {
+          "current_key": "AIzaSyA5VdXjUysI6zjS8v_xUtNj70csZKULWws"
+        },
+        {
+          "current_key": "AIzaSyAx1PQzzxMIHOwgzVFbOGCJBO4DSIq3AcU"
+        },
+        {
+          "current_key": "AIzaSyAnwCMZeZicii8bgqXXuIHDB7KlUyNBdfk"
         }
       ],
       "services": {
@@ -969,6 +1242,13 @@
             {
               "client_id": "551131903209-i3g4jrb10kcp7tj7avguuddrju7elm2q.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "551131903209-oih3d5n0v4au87hp48dlj9p580rkpgkk.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mousquetaires.intermarche"
+              }
             }
           ]
         }
@@ -1005,7 +1285,19 @@
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyDvOsAia8eqwgUTylEcZKDBUFYYXm7R4dE"
+          "current_key": "AIzaSyADkwSCgaCFEU0-IxT1aNA_Hcs8r3dwBOg"
+        },
+        {
+          "current_key": "AIzaSyCwhmGbwB6fwvnpMjlLZ5bj169cMy-LK8g"
+        },
+        {
+          "current_key": "AIzaSyA5VdXjUysI6zjS8v_xUtNj70csZKULWws"
+        },
+        {
+          "current_key": "AIzaSyAx1PQzzxMIHOwgzVFbOGCJBO4DSIq3AcU"
+        },
+        {
+          "current_key": "AIzaSyAnwCMZeZicii8bgqXXuIHDB7KlUyNBdfk"
         }
       ],
       "services": {
@@ -1014,199 +1306,13 @@
             {
               "client_id": "551131903209-i3g4jrb10kcp7tj7avguuddrju7elm2q.apps.googleusercontent.com",
               "client_type": 3
-            }
-          ]
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:551131903209:android:61109511e5a1b7ba",
-        "android_client_info": {
-          "package_name": "fr.stime.mcommerce.tst"
-        }
-      },
-      "oauth_client": [
-        {
-          "client_id": "551131903209-hvvgcp6g1a8opb34os9gs59c75lgr8qn.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "fr.stime.mcommerce.tst",
-            "certificate_hash": "ef6b5a2d4c9f55ca5b6862065edc98431d282ab2"
-          }
-        },
-        {
-          "client_id": "551131903209-63darj80qlq281kt0fgfv464jjne55e1.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "fr.stime.mcommerce.tst",
-            "certificate_hash": "4a404acce3443e34bb0b82f39b0f6f08dbd24d7b"
-          }
-        },
-        {
-          "client_id": "551131903209-o1fbh20k33ecc25k5qdcfhg8onij4hd8.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
-      "api_key": [
-        {
-          "current_key": "AIzaSyDvOsAia8eqwgUTylEcZKDBUFYYXm7R4dE"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": [
+            },
             {
-              "client_id": "551131903209-i3g4jrb10kcp7tj7avguuddrju7elm2q.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:551131903209:android:e4b83e2a19d89905",
-        "android_client_info": {
-          "package_name": "fr.stime.mcommerce.tst2"
-        }
-      },
-      "oauth_client": [
-        {
-          "client_id": "551131903209-apakiqcs33r7nqrejijsg0hv00d1g5a1.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "fr.stime.mcommerce.tst2",
-            "certificate_hash": "ef6b5a2d4c9f55ca5b6862065edc98431d282ab2"
-          }
-        },
-        {
-          "client_id": "551131903209-0kkr83o52dp17fcvtvne2prbj4ktepvl.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "fr.stime.mcommerce.tst2",
-            "certificate_hash": "4a404acce3443e34bb0b82f39b0f6f08dbd24d7b"
-          }
-        },
-        {
-          "client_id": "551131903209-o1fbh20k33ecc25k5qdcfhg8onij4hd8.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
-      "api_key": [
-        {
-          "current_key": "AIzaSyDvOsAia8eqwgUTylEcZKDBUFYYXm7R4dE"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "551131903209-i3g4jrb10kcp7tj7avguuddrju7elm2q.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:551131903209:android:4ca3186a710326be",
-        "android_client_info": {
-          "package_name": "fr.stime.mcommerce.uat"
-        }
-      },
-      "oauth_client": [
-        {
-          "client_id": "551131903209-dd5n3680a13htuml7n6d6nfc7hi07mih.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "fr.stime.mcommerce.uat",
-            "certificate_hash": "ef6b5a2d4c9f55ca5b6862065edc98431d282ab2"
-          }
-        },
-        {
-          "client_id": "551131903209-u834htkqcguvehuedfvf0rd6uoh65qfc.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "fr.stime.mcommerce.uat",
-            "certificate_hash": "4a404acce3443e34bb0b82f39b0f6f08dbd24d7b"
-          }
-        },
-        {
-          "client_id": "551131903209-o1fbh20k33ecc25k5qdcfhg8onij4hd8.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
-      "api_key": [
-        {
-          "current_key": "AIzaSyDvOsAia8eqwgUTylEcZKDBUFYYXm7R4dE"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "551131903209-i3g4jrb10kcp7tj7avguuddrju7elm2q.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:551131903209:android:69f46035ae552a3e",
-        "android_client_info": {
-          "package_name": "fr.stime.mcommerce.uatpp"
-        }
-      },
-      "oauth_client": [
-        {
-          "client_id": "551131903209-o1fbh20k33ecc25k5qdcfhg8onij4hd8.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
-      "api_key": [
-        {
-          "current_key": "AIzaSyDvOsAia8eqwgUTylEcZKDBUFYYXm7R4dE"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "551131903209-i3g4jrb10kcp7tj7avguuddrju7elm2q.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:551131903209:android:6fa76b5a06fa29f4",
-        "android_client_info": {
-          "package_name": "fr.stime.tablet.mcommerce"
-        }
-      },
-      "oauth_client": [
-        {
-          "client_id": "551131903209-o1fbh20k33ecc25k5qdcfhg8onij4hd8.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
-      "api_key": [
-        {
-          "current_key": "AIzaSyDvOsAia8eqwgUTylEcZKDBUFYYXm7R4dE"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "551131903209-i3g4jrb10kcp7tj7avguuddrju7elm2q.apps.googleusercontent.com",
-              "client_type": 3
+              "client_id": "551131903209-oih3d5n0v4au87hp48dlj9p580rkpgkk.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mousquetaires.intermarche"
+              }
             }
           ]
         }

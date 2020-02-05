@@ -17,43 +17,14 @@ buildscript {
     dependencies {
         classpath 'com.android.tools.build:gradle:3.2.1'
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
-        classpath 'io.fabric.tools:gradle:1.25.4'
+        classpath 'io.fabric.tools:gradle:1.31.1'
         // NOTE: Do not place your application dependencies here; they belong
         // in the individual module build.gradle files
         classpath 'com.google.gms:google-services:4.0.1'
-        classpath 'com.octo.nicolasmouchel:appaloosa-deploy:1.5'
         classpath "com.dynatrace.tools:android:$dynatrace_version"
     }
 
 }
-
-
-ext.set("forceVersions", {
-    resolutionStrategy {
-        /* failOnVersionConflict()
-         force "com.android.support:support-v4:$appcompat_version"
-         force "com.android.support:appcompat-v7:$appcompat_version"
-         force "com.android.support:support-annotations:$appcompat_version"
-         force "com.android.support:support-core-utils:$appcompat_version"
-         force "com.android.support:support-compat:$appcompat_version"
-         force "com.android.support:customtabs:$appcompat_version"
-         force "com.google.guava:guava:$guava_version"
-         force "io.reactivex.rxjava2:rxjava:$rxjava_version"
-         force "junit:junit:$junit_version"
-         force "org.codehaus.plexus:plexus-utils:$plexus_utils_version"
-         force "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
-         force "com.google.auto:auto-common:0.6"
-         force "com.squareup:javapoet:1.8.0"
-         force "org.threeten:threetenbp:$threetenbp_version"
-         force "org.bouncycastle:bcprov-jdk15on:1.52" //Conflict with Robolectric
-         force "android.arch.lifecycle:runtime:$android_lifecycle_version"
-         force "android.arch.core:runtime:$android_lifecycle_version"
-         force "com.google.firebase:firebase-core:15.0.2" // I had to put 15.0.+ for play-services, or parameter each one individually 15.0.0 or 15.0.2
-         force "com.google.firebase:firebase-messaging:15.0.2" // Same as above
-         force "org.apache.httpcomponents:httpcore:4.2.5"
-         force "com.google.code.gson:gson:2.8.0"*/
-    }
-})
 
 ext {
     android_maps_utils_version = "0.5"
@@ -139,18 +110,4 @@ task clean(type: Delete) {
 
 task jenkinsTest(type: GradleBuild) {
     tasks = [':app:testProdCrashlyticsDebugUnitTest', 'testDebugUnitTest']
-}
-
-// Appaloosa tasks
-
-task deployLatestAppaloosa(type: GradleBuild) {
-    tasks = [':app:assembleAppaloosaPublic', ':app:appaloosaDeployLatest']
-}
-
-task deployBetaAppaloosa(type: GradleBuild) {
-    tasks = [':app:assembleBetaAppaloosaPublic', ':app:appaloosaDeployBeta']
-}
-
-task deployBetaInternalAppaloosa(type: GradleBuild) {
-    tasks = [':app:assembleBetaAppaloosaInternal', ':app:appaloosaDeployBetai']
 }

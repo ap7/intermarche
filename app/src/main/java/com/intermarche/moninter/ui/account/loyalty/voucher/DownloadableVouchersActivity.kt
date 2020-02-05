@@ -78,8 +78,6 @@ class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity), U
         if (intent.getBooleanExtra(EXTRA_SHOW_LOADED_VOUCHERS, false)) {
             gotoLoaded()
         }
-
-        tagManager.sendVouchersShown()
     }
 
     private val availableVouchersFragment by unsafeLazy {
@@ -105,11 +103,6 @@ class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity), U
         super.onStop()
         compositeDisposable.clear()
         viewModel.listener = null
-    }
-
-    override fun onDestroy() {
-        super.onDestroy()
-        tagManager.sendVouchersLeft()
     }
 
     /* *********************************************
@@ -228,7 +221,6 @@ class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity), U
 
     override fun onLoadSuccess() {
         gotoLoaded()
-        tagManager.sendVouchersLoaded()
     }
 
     override fun onLoadError(throwable: Throwable) {

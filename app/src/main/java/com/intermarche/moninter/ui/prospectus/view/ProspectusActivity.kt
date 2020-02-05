@@ -73,11 +73,6 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener 
         viewModel.listener = null
     }
 
-    override fun onStop() {
-        super.onStop()
-        tagManager.sendProspectusLeft()
-    }
-
     /* *********************************************
      * Filters
      * *********************************************/
@@ -91,17 +86,12 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener 
     // Listener
     //================================================
 
-    override fun onSinglePageChanged() {
-        tagManager.sendProspectusPageSwiped()
-    }
-
     override fun onSinglePageChosen() {
         if (supportFragmentManager.findFragmentByTag(TAG_PROSPECTUS_PAGES) == null) {
             prospectus_drawer_filter_layout.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
             supportFragmentManager.beginTransaction()
                     .replace(R.id.fragment_placeholder, prospectusPagesFragment, TAG_PROSPECTUS_PAGES)
                     .commit()
-            tagManager.chooseProspectusDisplayType(homeProspectus, Mode.SINGLE.name)
         }
     }
 
@@ -111,7 +101,6 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener 
             supportFragmentManager.beginTransaction()
                     .replace(R.id.fragment_placeholder, prospectusGridFragment, TAG_PROSPECTUS_GRID)
                     .commit()
-            tagManager.chooseProspectusDisplayType(homeProspectus, Mode.GRID.name)
         }
     }
 

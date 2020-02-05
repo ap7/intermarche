@@ -2,9 +2,9 @@ apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
 apply plugin: 'kotlin-android-extensions'
 apply plugin: 'kotlin-kapt'
-apply plugin: 'io.fabric'
-//apply plugin: 'appaloosa-deploy'
 apply plugin: 'com.google.gms.google-services'
+apply plugin: 'io.fabric'
+apply plugin: 'com.google.firebase.appdistribution'
 
 apply from: "$rootDir/gradle/jacoco.gradle"
 
@@ -29,9 +29,20 @@ def buildNumber = project.properties['build_number'] ?: "XX"
 def sprintNumber = project.properties['sprint_number'] ?: "XX"
 def releaseCandidate = project.properties['rc_number'] ?: 1
 
-def app_scheme_V1 = "monintermarchev1"
-def app_scheme_V2 = "monintermarche"
+def app_scheme = "monintermarche"
 def app_host = "intermarche.com"
+
+buildscript {
+    ext.firebase_appdistribution_version = "1.0.0"
+
+    repositories {
+        google()
+    }
+    dependencies {
+        classpath "com.google.firebase:firebase-appdistribution-gradle:$firebase_appdistribution_version"
+    }
+}
+
 
 kapt {
     correctErrorTypes = true
@@ -53,7 +64,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.intermarche.moninter"
+        applicationId "fr.stime.mcommerce"
         minSdkVersion 21
         targetSdkVersion 28
         multiDexEnabled true
@@ -62,11 +73,10 @@ android {
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
 
-
         buildConfigField "String", "PLATFORM_ID", "\"red_app_android\""
         buildConfigField "String", "PLATFORM_TAB_ID", "\"red_app_tablet_android\""
         buildConfigField "boolean", "DYNATRACE_ENABLED", "${dynatraceEnabled()}"
-        buildConfigField "String", "APP_SCHEME", "\"${app_scheme_V1}\""
+        buildConfigField "String", "APP_SCHEME", "\"${app_scheme}\""
         buildConfigField "String", "APP_HOST", "\"${app_host}\""
 
         buildConfigField "String", "PAYMENT_SUCCESS_PATH", "\"/paiement/actionmobile/ok\""
@@ -88,9 +98,28 @@ android {
 
         buildConfigField "String", "CRITIZR_KEY", "\"b0838318040e151e2bf189b12a86c7c5\""
 
-        buildConfigField "String","Didomi_KEY", "\"${didomi_api_key}\""
+        buildConfigField "String", "Didomi_KEY", "\"${didomi_api_key}\""
 
-        buildConfigField "String", "ADJUST_TOKEN", "\"zfmu3g7ap7gg\""
+        buildConfigField "String", "ADJUST_TOKEN", "\"c9b3thpi11xc\""
+
+        buildConfigField "long", "ADJUST_ID", "4"
+        buildConfigField "long", "ADJUST_INFO_1", "1424649648"
+        buildConfigField "long", "ADJUST_INFO_2", "1959160578"
+        buildConfigField "long", "ADJUST_INFO_3", "454965508"
+        buildConfigField "long", "ADJUST_INFO_4", "929331269"
+
+
+        manifestPlaceholders = [appAuthRedirectScheme: "com.intermarche.moninter",
+                                appScheme            : "${app_scheme}",
+                                hostName             : "${app_host}"]
+
+        buildConfigField "String", "ADJUST_ORDER_RECAP_EVENT", "\"op9k3a\""
+        buildConfigField "String", "ADJUST_REVENUE_EVENT", "\"n8xs0u\""
+        buildConfigField "String", "ADJUST_SIGN_UP_EVENT", "\"dyb474\""
+        buildConfigField "String", "ADJUST_SIGN_IN_EVENT", "\"rrifgb\""
+        buildConfigField "String", "ADJUST_ADD_TO_CART_EVENT", "\"coad3r\""
+        buildConfigField "String", "APP_SCHEME", "\"${app_scheme}\""
+
 
         buildConfigField "String", "HEADER_VERSION", "\"${generateVersion()}\""
 
@@ -101,10 +130,15 @@ android {
         ext.betaDistributionGroupAliases = "RED"
 
         manifestPlaceholders = [appAuthRedirectScheme: "com.intermarche.moninter",
-                                appScheme            : "${app_scheme_V1}",
+                                appScheme            : "${app_scheme}",
                                 hostName             : "${app_host}"]
 
         multiDexEnabled true
+
+        firebaseAppDistribution {
+            serviceCredentialsFile = "$projectDir/api-project-551131903209-0c1258721643.json"
+            groups = "stime"
+        }
     }
 
     signingConfigs {
@@ -121,70 +155,6 @@ android {
             keyAlias System.getenv("RED_KEY_ALIAS")
             keyPassword System.getenv("RED_KEY_PASSWORD")
         }
-    }
-
-    flavorDimensions "features", "target"
-    productFlavors {
-
-        prod {
-            dimension "features"
-
-            /** Help center (in account screen) -> phone number + email address */
-            // buildConfigField "boolean", "SHOW_HELP_CENTER", "true"
-
-            /** No Apptentive configuration in java classes */
-        }
-
-        storeV1 {
-            dimension "target"
-            applicationId "com.intermarche.moninter"
-            buildConfigField "String", "ADJUST_TOKEN", "\"zfmu3g7ap7gg\""
-
-            buildConfigField "long", "ADJUST_ID", "2"
-            buildConfigField "long", "ADJUST_INFO_1", "2039976000"
-            buildConfigField "long", "ADJUST_INFO_2", "1029375303"
-            buildConfigField "long", "ADJUST_INFO_3", "636017650"
-            buildConfigField "long", "ADJUST_INFO_4", "2059854561"
-
-            buildConfigField "String", "APP_SCHEME", "\"${app_scheme_V1}\""
-            manifestPlaceholders = [appAuthRedirectScheme: "com.intermarche.moninter",
-                                    appScheme            : "${app_scheme_V1}",
-                                    hostName             : "${app_host}",
-                                    appIcon              : "@mipmap/ic_launcher_v_1"]
-
-            buildConfigField "String", "ADJUST_ORDER_RECAP_EVENT", "\"bj8gxy\""
-            buildConfigField "String", "ADJUST_REVENUE_EVENT", "\"dicgac\""
-            buildConfigField "String", "ADJUST_SIGN_UP_EVENT", "\"esf1ij\""
-            buildConfigField "String", "ADJUST_SIGN_IN_EVENT", "\"75cbjq\""
-            buildConfigField "String", "ADJUST_ADD_TO_CART_EVENT", "\"mqtddc\""
-        }
-
-        storeV2 {
-            dimension "target"
-            applicationId "fr.stime.mcommerce"
-            buildConfigField "String", "ADJUST_TOKEN", "\"c9b3thpi11xc\""
-
-            buildConfigField "long", "ADJUST_ID", "4"
-            buildConfigField "long", "ADJUST_INFO_1", "1424649648"
-            buildConfigField "long", "ADJUST_INFO_2", "1959160578"
-            buildConfigField "long", "ADJUST_INFO_3", "454965508"
-            buildConfigField "long", "ADJUST_INFO_4", "929331269"
-
-
-            manifestPlaceholders = [appAuthRedirectScheme: "com.intermarche.moninter",
-                                    appScheme            : "${app_scheme_V2}",
-                                    hostName             : "${app_host}"]
-
-            buildConfigField "String", "ADJUST_ORDER_RECAP_EVENT", "\"op9k3a\""
-            buildConfigField "String", "ADJUST_REVENUE_EVENT", "\"n8xs0u\""
-            buildConfigField "String", "ADJUST_SIGN_UP_EVENT", "\"dyb474\""
-            buildConfigField "String", "ADJUST_SIGN_IN_EVENT", "\"rrifgb\""
-            buildConfigField "String", "ADJUST_ADD_TO_CART_EVENT", "\"coad3r\""
-            buildConfigField "String", "APP_SCHEME", "\"${app_scheme_V2}\""
-
-
-        }
-
     }
 
     buildTypes {
@@ -211,27 +181,27 @@ android {
             buildConfigField "String", "AT_SECURED_LOG", "\"logs1187\""
 
             buildConfigField "String", "GOOGLE_PLACES_KEY", "\"${google_places_api_key}\""
-            manifestPlaceholders=[appIcon : "@mipmap/ic_launcher_debug"]
+            manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug"]
 
             buildConfigField "String", "LUCKY_CART_SITE_KEY", "\"${lucky_cart_dev_site_key}\""
         }
 
         auto {
             initWith(buildTypes.debug)
-            versionNameSuffix = checkVersionNumber("", buildNumber);
-            manifestPlaceholders=[appIcon : "@mipmap/ic_launcher_debug"]
+            versionNameSuffix = checkVersionNumber("", buildNumber)
+            manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug"]
 
         }
         sprint {
             initWith(buildTypes.debug)
-            versionNameSuffix = checkVersionNumber("SP", sprintNumber);
-            manifestPlaceholders=[appIcon : "@mipmap/ic_launcher_debug"]
+            versionNameSuffix = checkVersionNumber("SP", sprintNumber)
+            manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug"]
         }
 
         rc {
             initWith(buildTypes.debug)
-            versionNameSuffix = checkVersionNumber("RC", releaseCandidate);
-            manifestPlaceholders=[appIcon : "@mipmap/ic_launcher_debug"]
+            versionNameSuffix = checkVersionNumber("RC", releaseCandidate)
+            manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug"]
         }
 
 
@@ -253,12 +223,10 @@ android {
             buildConfigField "String", "CRITIZR_KEY", "\"b0838318040e151e2bf189b12a86c7c5\""
 
             buildConfigField "String", "GOOGLE_PLACES_KEY", "\"${google_places_api_key}\""
-            manifestPlaceholders=[appIcon : "@mipmap/ic_launcher"]
+            manifestPlaceholders = [appIcon: "@mipmap/ic_launcher"]
 
             buildConfigField "String", "LUCKY_CART_SITE_KEY", "\"${lucky_cart_live_site_key}\""
         }
-
-
     }
 
     lintOptions {
@@ -293,9 +261,6 @@ android {
         defaultCacheImplementation = "none"
     }
 }
-
-configurations.all rootProject.ext.get("forceVersions")
-
 
 dependencies {
     implementation(project(':domain'))
@@ -366,8 +331,7 @@ dependencies {
 
     implementation "co.datadome.sdk:sdk:$data_dome_version"
 
-    storeV1Implementation(name: 'comintermarchemoninter-adjust-android-signaturev2-v0.3.13-s4', ext: 'aar')
-    storeV2Implementation(name: 'frstimemcommerce-adjust-android-signaturev2-v0.3.13-s3', ext: 'aar')
+    implementation(name: 'frstimemcommerce-adjust-android-signaturev2-v0.3.13-s3', ext: 'aar')
     implementation files('libs/Criteo-StoretailSDK-2.0.0-release.aar')
 
 }

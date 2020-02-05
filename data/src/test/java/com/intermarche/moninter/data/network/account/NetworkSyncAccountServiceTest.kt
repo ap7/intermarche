@@ -9,7 +9,6 @@ import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
-import com.intermarche.moninter.domain.feedback.FeedbackManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.utils.any
@@ -42,7 +41,6 @@ class NetworkSyncAccountServiceTest {
     @Mock lateinit var authStateManager: AuthStateManager
     @Mock lateinit var currentState: AuthState
     @Mock lateinit var cartSyncer: ShoppingCartSyncer
-    @Mock lateinit var feedbackManager: FeedbackManager
 
     private val gson = Gson()
 
@@ -82,8 +80,7 @@ class NetworkSyncAccountServiceTest {
                                                       onlinePreferences = onlinePreferences,
                                                       gson = gson,
                                                       authStateManager = authStateManager,
-                                                      cartSyncer = cartSyncer,
-                                                      feedbackManager = feedbackManager)
+                                                      cartSyncer = cartSyncer)
     }
 
     @Test
@@ -193,8 +190,6 @@ class NetworkSyncAccountServiceTest {
                 .assertError(throwable)
 
         Mockito.verify(onlinePreferences, once()).removeAccount()
-        verify(feedbackManager).logout()
-
     }
 
     @Test
@@ -210,7 +205,6 @@ class NetworkSyncAccountServiceTest {
                 .assertError(throwable)
 
         Mockito.verify(onlinePreferences, never()).removeAccount()
-        verify(feedbackManager, never()).logout()
     }
 
     @Test
@@ -314,22 +308,6 @@ class NetworkSyncAccountServiceTest {
 
         // Then
         verify(accountService, times(5)).fetchAccount(any())
-    }
-
-    @Test
-    fun should_login_to_feedbackManager_when_login_success() {
-        // given
-        given(authStateManager.currentState).willReturn(currentState)
-        given(currentState.accessToken).willReturn(ACCESS_TOKEN)
-        given(accountService.fetchAccount(EXPECTED_TOKEN_ID)).willReturn(Single.create { emitter -> emitter.onSuccess(account) })
-        given(storeApi.storeDetails(any())).willReturn(Single.create { emitter -> emitter.onSuccess(storeJson) })
-
-        // when
-        itmConnectService.syncUserInfo().test()
-                .assertComplete()
-
-        // then
-        verify(feedbackManager).login(eq(EXPECTED_TOKEN_ID))
     }
 }
 

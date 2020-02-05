@@ -391,7 +391,6 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 /* ********************* */
 
     private fun showClearCartConfirmDialog(cartType: CartType) {
-        tagManager.sendClickOnCTAClearCart()
         dialog = showAlertDialog {
             setIcon(R.drawable.img_delete)
             setTitle(R.string.shopping_cart_dialog_empty_title)
@@ -448,7 +447,6 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     private fun showQuantityPicker(item: Item) = QuantityPickerDialog.show(this, item.product, item.quantityIncrementCount, offerId = item.offerId)
 
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
-        tagManager.sendUsedQuantityPickerOnShoppingCart()
         tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
         tagManager.sendAddToCartECom(product, this, newQuantity, oldQuantity)
         if (newQuantity == 0) {
@@ -490,7 +488,6 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
  * *********************************************/
 
     private fun onDeleteProduct(shoppingCartItem: Item) {
-        tagManager.sendSwipeDeleteProductOnShoppingCart()
         cancellableRemoveFromShoppingCart(shoppingCartItem.product, shoppingCartItem.quantityIncrementCount, shoppingCartItem.offerId)
     }
 

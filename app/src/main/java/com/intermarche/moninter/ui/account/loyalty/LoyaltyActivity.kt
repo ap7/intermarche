@@ -131,19 +131,6 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
     }
 
     /* *********************************************
-     * Special tags
-     * *********************************************/
-    override fun onTabSelected(tab: Tab) {
-        super.onTabSelected(tab)
-        tagManager.sendLeaveLoyalty()
-    }
-
-    override fun finish() {
-        super.finish()
-        tagManager.sendLeaveLoyalty()
-    }
-
-    /* *********************************************
      * Options menu
      * *********************************************/
 

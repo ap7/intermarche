@@ -129,8 +129,6 @@ class AccountConnectedFragment : BaseFragment() {
     override fun onResume() {
         super.onResume()
 
-        tagManager.sendAccountHomeViewTag()
-
         disposable += viewModel.observeAccount()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())

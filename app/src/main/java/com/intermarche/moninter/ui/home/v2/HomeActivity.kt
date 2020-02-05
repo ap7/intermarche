@@ -274,11 +274,6 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         }
     }
 
-    override fun onStart() {
-        super.onStart()
-        tagManager.sendShowHome()
-    }
-
     override fun onResume() {
         super.onResume()
         StoEventCommunicator.addStoFormatsListener(this)

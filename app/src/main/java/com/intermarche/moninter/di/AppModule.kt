@@ -102,8 +102,6 @@ import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.tools.log.RemoteLogger
-import com.intermarche.moninter.tools.userfeedback.ApptentiveService
-import com.intermarche.moninter.tools.userfeedback.LocalApptentiveService
 import com.intermarche.moninter.ui.BarCodeViewModeSearch
 import com.intermarche.moninter.ui.ButterflyViewModelFactory
 import com.intermarche.moninter.ui.account.activation.EmailActivationViewModel
@@ -677,12 +675,6 @@ class AppModule(private val application: Application) {
     @Singleton
     fun provideProspectusViewModelFactory(prospectusRepository: ProspectusRepository, interactor: ProspectusProductsInteractor): ProspectusViewModelFactory {
         return ProspectusViewModelFactory(prospectusRepository, interactor)
-    }
-
-    @Provides
-    @Singleton
-    fun provideApptentiveService(): ApptentiveService {
-        return LocalApptentiveService()
     }
 
     @Provides

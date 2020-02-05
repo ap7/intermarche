@@ -172,7 +172,6 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
             setResult(Activity.RESULT_OK, intent.apply {
                 putExtra(ARG_NEW_PRODUCT, product)
             })
-            tagManager.sendProductReplaced()
             tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
             finish()
         }

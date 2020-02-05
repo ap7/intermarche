@@ -129,11 +129,6 @@ class FavouriteProductsActivity : NavigableActivity(R.layout.favourite_products_
         tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
     }
 
-    override fun onTabSelected(tab: Tab) {
-        super.onTabSelected(tab)
-        tagManager.sendFavouritesLeft(viewModel.stats)
-    }
-
     //================================================
     // SignInFragment Callbacks
     //================================================

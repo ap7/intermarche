@@ -48,7 +48,8 @@ class GetProductDetailsInteractorTest {
                                   shelveId = 12,
                                   familyId = 13,
                                   isAvailableInStore = true,
-                                  collector = null)
+                                  collector = null,
+                                  imageUrls = emptyList())
 
     @Before
     fun setUp() {

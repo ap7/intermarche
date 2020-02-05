@@ -7,7 +7,7 @@ pipeline {
         string(defaultValue: "", description: 'The number of the sub version (Integer) => S1, S2, RC1, RC2, ...', name: 'subversion')
     }
     stages {
-        stage('Build') {
+        stage('Init') {
             agent {
                 docker {
                     image 'registry-red.mousquetaires.com/red/app-android-moninter-builder'

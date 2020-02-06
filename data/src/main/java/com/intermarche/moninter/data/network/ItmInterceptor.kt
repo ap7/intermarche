@@ -13,6 +13,7 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
     companion object {
         const val PLATFORM_HEADER = "X-Red-Device"
         const val VERSION_HEADER = "X-Red-Version"
+        const val TRACE_ID = "X-Red-TraceId"
         val CODES_NEEDING_REAUTH = arrayOf(401, 403)
         const val MAX_TIME_BLOCKING = 3000
     }
@@ -46,7 +47,8 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
             shouldReturnResponse = false
             return firstResponse
         }
-        val newToken = blockRefreshAfterUnauthorizedError(firstToken = firstToken)
+        val traceId = firstResponse.header(TRACE_ID)
+        val newToken = blockRefreshAfterUnauthorizedError(firstToken = firstToken, traceId = traceId)
         return newToken?.let {
             val newRequest = addHeaders(baseRequest, newToken)
             chain.proceed(newRequest)
@@ -54,19 +56,19 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
     }
 
     @Synchronized
-    private fun blockRefreshAfterUnauthorizedError(firstToken: String?): String? {
+    private fun blockRefreshAfterUnauthorizedError(firstToken: String?, traceId: String? = null): String? {
         val currentToken = tokenProvider.getAccessToken()
         return if (currentToken != null && firstToken == currentToken) {
             //refresh Token
-            blockRefresh(true)
+            blockRefresh(true, traceId)
         } else currentToken
     }
 
     @Synchronized
-    private fun blockRefresh(forceRefresh: Boolean): String? {
+    private fun blockRefresh(forceRefresh: Boolean, traceId: String? = null): String? {
         if (!isRefreshing) {
             isRefreshing = true
-            tokenProvider.refreshToken(forceRefresh = forceRefresh)
+            tokenProvider.refreshToken(forceRefresh = forceRefresh, traceId = traceId)
         }
         val startTime = System.currentTimeMillis()
         var diffTime = System.currentTimeMillis() - startTime
@@ -88,11 +90,11 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
 
     data class Config(val platformId: String, val appVersion: String)
 
-    abstract class TokenProvider(val needReLoggingListener: (() -> Unit)?) {
+    abstract class TokenProvider(val needReLoggingListener: ((String?) -> Unit)?) {
         val numberRetryFail = 3
         var needRefresh: Boolean = false
         var onEndRefresh: (() -> Unit)? = null
-        abstract fun refreshToken(forceRefresh: Boolean)
+        abstract fun refreshToken(forceRefresh: Boolean, traceId: String? = null)
         abstract fun getAccessToken(): String?
     }
 }

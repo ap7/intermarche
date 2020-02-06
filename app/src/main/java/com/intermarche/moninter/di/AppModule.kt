@@ -139,7 +139,7 @@ import com.intermarche.moninter.ui.home.v2.HomeCustomisationViewModelFactory
 import com.intermarche.moninter.ui.onboarding.OnboardingViewModel
 import com.intermarche.moninter.ui.order.OrderDetailViewModel
 import com.intermarche.moninter.ui.product.details.ProductDetailsViewModelFactory
- import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
+import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
 import com.intermarche.moninter.ui.product.families.ProductListViewModel
 import com.intermarche.moninter.ui.product.shelves.ProductShelvesViewModel
 import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel
@@ -163,7 +163,6 @@ import io.reactivex.subjects.PublishSubject
 import net.openid.appauth.AppAuthConfiguration
 import net.openid.appauth.AuthorizationService
 import java.util.Locale
-import javax.inject.Scope
 import javax.inject.Singleton
 
 @Module
@@ -331,8 +330,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideAccountViewModel(userSession: UserSession, storesManager: UserStoresManager, userProfile: UserProfile, itmConnectProvider: ItmConnectProvider, syncAccountInteractor: SyncAccountInteractor, appAuthConfiguration: AppAuthConfiguration, favouriteListsRepository: FavouriteListsRepository, adsFactory: AdsFactory): AccountViewModel {
-        return AccountViewModel(userSession, userProfile, storesManager, itmConnectProvider, syncAccountInteractor, appAuthConfiguration = appAuthConfiguration, favouriteListsRepository = favouriteListsRepository, adsFactory = adsFactory)
+    fun provideAccountViewModel(userSession: UserSession, storesManager: UserStoresManager, userProfile: UserProfile, itmConnectProvider: ItmConnectProvider, syncAccountInteractor: SyncAccountInteractor, appAuthConfiguration: AppAuthConfiguration, favouriteListsRepository: FavouriteListsRepository, adsFactory: AdsFactory, onlinePreferences: OnlinePreferences): AccountViewModel {
+        return AccountViewModel(userSession, userProfile, storesManager, itmConnectProvider, syncAccountInteractor, appAuthConfiguration = appAuthConfiguration, favouriteListsRepository = favouriteListsRepository, adsFactory = adsFactory, onlinePreferences = onlinePreferences)
     }
 
     @Provides
@@ -777,8 +776,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideSignOutViewModelFactory(itmConnectProvider: ItmConnectProvider, appAuthConfiguration: AppAuthConfiguration, syncAccountInteractor: SyncAccountInteractor, userSession: UserSession, favouriteListsRepository: FavouriteListsRepository, adsFactory: AdsFactory): SignOutViewModelFactory {
-        return SignOutViewModelFactory(itmConnectProvider, syncAccountInteractor = syncAccountInteractor, authConfig = appAuthConfiguration, userSession = userSession, favouriteListsRepository = favouriteListsRepository, adsFactory = adsFactory)
+    fun provideSignOutViewModelFactory(itmConnectProvider: ItmConnectProvider, appAuthConfiguration: AppAuthConfiguration, syncAccountInteractor: SyncAccountInteractor, userSession: UserSession, favouriteListsRepository: FavouriteListsRepository, adsFactory: AdsFactory, onlinePreferences: OnlinePreferences): SignOutViewModelFactory {
+        return SignOutViewModelFactory(itmConnectProvider, syncAccountInteractor = syncAccountInteractor, authConfig = appAuthConfiguration, userSession = userSession, favouriteListsRepository = favouriteListsRepository, adsFactory = adsFactory, onlinePreferences = onlinePreferences)
     }
 
     @Provides

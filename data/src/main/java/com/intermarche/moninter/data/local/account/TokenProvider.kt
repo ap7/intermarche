@@ -7,12 +7,12 @@ import net.openid.appauth.AuthorizationService
 import timber.log.Timber
 
 
-class ItmConnectTokenProvider(val authStateManager: AuthStateManager, private val authorizationService: AuthorizationService, needReLoggingListener: (() -> Unit)) : TokenProvider(needReLoggingListener) {
-    override fun refreshToken(forceRefresh: Boolean) {
+class ItmConnectTokenProvider(val authStateManager: AuthStateManager, private val authorizationService: AuthorizationService, needReLoggingListener: ((String?) -> Unit)) : TokenProvider(needReLoggingListener) {
+    override fun refreshToken(forceRefresh: Boolean, traceId: String?) {
         if (forceRefresh) {
             authStateManager.currentState.needsTokenRefresh = true
         }
-        refreshTokenIfNeeded()
+        refreshTokenIfNeeded(traceId)
     }
 
     override fun getAccessToken(): String? {
@@ -35,7 +35,7 @@ class ItmConnectTokenProvider(val authStateManager: AuthStateManager, private va
     }
 
 
-    private fun refreshTokenIfNeeded() {
+    private fun refreshTokenIfNeeded(traceId: String?) {
         if (authStateManager.currentState.needsTokenRefresh) {
             Timber.d("Need refresh token")
             try {
@@ -50,7 +50,7 @@ class ItmConnectTokenProvider(val authStateManager: AuthStateManager, private va
                         if (!(authException.type == NETWORK_ERROR_TYPE && authException.code == NETWORK_ERROR_CODE)) {
                             numberOfFail += 1
                             if (numberOfFail >= numberRetryFail) {
-                                needReLoggingListener?.invoke()
+                                needReLoggingListener?.invoke(traceId)
                                 return@performActionWithFreshTokens
                             }
                         }

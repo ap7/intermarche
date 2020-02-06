@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.search.view
 
 import android.app.Activity
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.os.Parcelable
 import android.view.View
@@ -15,6 +16,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagError
 import com.intermarche.moninter.core.product.ProductListResult
+import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.product.toSelectedFilters
 import com.intermarche.moninter.databinding.SearchActivityBinding
 import com.intermarche.moninter.domain.product.Product
@@ -79,7 +81,7 @@ import javax.inject.Inject
 
 
 class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
-                                         useNavigableCoordinatorLayout = false),
+        useNavigableCoordinatorLayout = false),
         ProductListViewManager.Callbacks, OnDialogInteractionListener, Listener, ChooseBetweenShoppingListsDialogFragmentCallback {
 
     companion object {
@@ -208,6 +210,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         navigationDrawerContentView.addView(R.layout.search_sort)
         searchViewManager.setSortOrderDrawer(SortOrderDrawerManager(drawerLayout, navigationDrawerContentView).apply {
             onSortChangedListener = {
+                searchViewManager.productListViewManager.currentSort = it
                 searchViewManager.productListViewManager.shouldResetRecyclerPosition.set(true)
                 viewModel.setSort(it)
             }
@@ -501,6 +504,14 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     /* ***************** */
     override fun onFlashSaleFinished(productId: String) {
         viewModel.removeFlashSaleFromShoppingCart(productId)
+    }
+
+    override fun openRedirectCriteoButterfly(urlRedirect: String?) {
+        urlRedirect?.let {
+            startActivity(Intent(Intent.ACTION_VIEW).apply {
+                data = Uri.parse(it)
+            })
+        }
     }
 
     override fun onShoppingCartClick(model: CellProductModel) {

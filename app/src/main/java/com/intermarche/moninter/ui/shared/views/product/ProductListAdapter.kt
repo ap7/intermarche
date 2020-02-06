@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.shared.views.product
 import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
+import android.graphics.drawable.GradientDrawable
 import android.os.Build
 import android.os.CountDownTimer
 import android.view.View
@@ -13,7 +14,9 @@ import androidx.recyclerview.widget.DiffUtil.DiffResult
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.ViewHolder
 import com.bumptech.glide.Glide
+import com.criteo.storetailsdk.view.StoFormatOptionType
 import com.criteo.storetailsdk.view.models.StoButterfly
+import com.dynatrace.android.agent.Dynatrace
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.advertisement.Banner
 import com.intermarche.moninter.domain.product.Product
@@ -23,12 +26,7 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFlashSaleEnabled
 import com.intermarche.moninter.ui.ButtonButterFlyModel
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout.ProductClickListener
-import com.intermarche.moninter.utils.go
-import com.intermarche.moninter.utils.inflate
-import com.intermarche.moninter.utils.milliSecondsToTime
-import com.intermarche.moninter.utils.show
-import com.intermarche.moninter.utils.toCalendar
-import com.intermarche.moninter.utils.toJavaArrayList
+import com.intermarche.moninter.utils.*
 import kotlinx.android.synthetic.main.binded_flash_sale.view.*
 import kotlinx.android.synthetic.main.butterfly_layout.view.*
 import org.threeten.bp.ZonedDateTime
@@ -39,6 +37,7 @@ import java.util.concurrent.TimeUnit.DAYS
 import java.util.concurrent.TimeUnit.HOURS
 import java.util.concurrent.TimeUnit.MINUTES
 import java.util.concurrent.TimeUnit.SECONDS
+import kotlin.collections.toList
 
 class ProductListAdapter(private val context: Context,
                          private var itemCallBacks: ItemCallBacks?,
@@ -84,7 +83,7 @@ class ProductListAdapter(private val context: Context,
 
     private fun attachButterFly() {
         butterFlyModel?.let {
-            if (models.size >= (CRITEO_BANNER_POSITION+1)) {
+            if (models.size >= (CRITEO_BANNER_POSITION + 1)) {
                 models.add(CRITEO_BANNER_POSITION, it)
             }
             notifyDataSetChanged()
@@ -206,9 +205,11 @@ class ProductListAdapter(private val context: Context,
 
     }
 
-    fun updateData(models: List<CellProductModel>, diff: DiffResult? = null) {
+    fun updateData(models: List<CellProductModel>, diff: DiffResult? = null, attachButterFly: Boolean = true) {
         this.models = models.toJavaArrayList()
-        attachButterFly()
+        if (attachButterFly) {
+            attachButterFly()
+        }
         diff?.dispatchUpdatesTo(this) ?: notifyDataSetChanged()
     }
 
@@ -236,6 +237,7 @@ class ProductListAdapter(private val context: Context,
         fun onShowDetails(product: Product, view: ProductCellLayout, position: Int)
         fun onAddToShoppingListClick(product: Product)
         fun onFlashSaleFinished(productId: String)
+        fun openRedirectButterFly(urlRedirect: String?)
     }
 
 
@@ -265,8 +267,21 @@ class ProductListAdapter(private val context: Context,
         fun bind(butterFlyModel: ButterFlyModel?) {
             val buttonsViews: Map<Int, Button> = mapOf(0 to view.button_top_start, 1 to view.button_top_end, 2 to view.button_bottom_start, 3 to view.button_bottom_end)
             butterFlyModel?.let { safeButterFlyModel ->
+                val backgroundBorder = GradientDrawable().apply {
+                    shape = GradientDrawable.RECTANGLE
+                    setStroke(view.context?.convertDpToPixel(2)
+                            ?: 2, safeButterFlyModel.stoButterfly.borderColor)
+                    setColor(Color.WHITE)
+                }
+                view.background = backgroundBorder
                 Glide.with(view.context).load(butterFlyModel.stoButterfly.getBackgroundImageURL(false)).into(view.banner)
                 Glide.with(view.context).load(butterFlyModel.stoButterfly.logoImageURL).into(view.logo_butterfly)
+                view.logo_butterfly.setOnClickListener {
+                    val stoOptionMap = butterFlyModel.stoButterfly.option to butterFlyModel.stoButterfly.optionValue
+                    if (stoOptionMap.first == StoFormatOptionType.REDIRECTION && stoOptionMap.second != null) {
+                        itemClickListener?.openRedirectButterFly(stoOptionMap.second)
+                    }
+                }
                 safeButterFlyModel.buttonsButterfly.forEachIndexed { index, buttonButterFly: ButtonButterFlyModel ->
                     val currentButton: Button? = if (index > 3) null else buttonsViews[index]
                     if (buttonButterFly.product != null) {

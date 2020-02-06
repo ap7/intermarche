@@ -90,13 +90,13 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
         replacedProduct = intent.getParcelableExtra(ARG_REPLACED_PRODUCT)
 
         productListViewManager = ProductListViewManager(recyclerView,
-                findViewById(R.id.product_list_emptyview),
-                findViewById(R.id.product_list_header),
-                findViewById(R.id.product_list_progressbar),
-                this,
-                isProductReplace = true,
-                isUserConnected = viewModel.userSession.isSignedIn(),
-                tagContext = tagContext).apply { onLoading() }
+                                                        findViewById(R.id.product_list_emptyview),
+                                                        findViewById(R.id.product_list_header),
+                                                        findViewById(R.id.product_list_progressbar),
+                                                        this,
+                                                        isProductReplace = true,
+                                                        isUserConnected = viewModel.userSession.isSignedIn(),
+                                                        tagContext = tagContext).apply { onLoading() }
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
@@ -107,22 +107,22 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
         disposables += viewModel.productList
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ state ->
-                    filterData.onNext(state.map { products -> Pair(products.filters, products.totalProductCount) })
-                    when {
-                        state.success -> state.asSuccess().data.let { productList ->
-                            val selectedFilters = productList.filters.toSelectedFilters()
-                            tagSelectedFilters(selectedFilters)
-                            productListViewManager.setData(totalItemCount = productList.totalProductCount,
-                                    filterCount = productList.filters.size,
-                                    selectedFilters = selectedFilters,
-                                    items = productList.products)
-                        }
-                        state.error -> state.asError().throwable.let { error -> productListViewManager.onError(getString(error.toCommonErrorStringRes())) }
-                    }
-                }, {
-                    Timber.e(it)
-                    CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.viewModel.productList()")
-                })
+                               filterData.onNext(state.map { products -> Pair(products.filters, products.totalProductCount) })
+                               when {
+                                   state.success -> state.asSuccess().data.let { productList ->
+                                       val selectedFilters = productList.filters.toSelectedFilters()
+                                       tagSelectedFilters(selectedFilters)
+                                       productListViewManager.setData(totalItemCount = productList.totalProductCount,
+                                                                      filterCount = productList.filters.size,
+                                                                      selectedFilters = selectedFilters,
+                                                                      items = productList.products)
+                                   }
+                                   state.error -> state.asError().throwable.let { error -> productListViewManager.onError(getString(error.toCommonErrorStringRes())) }
+                               }
+                           }, {
+                               Timber.e(it)
+                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.viewModel.productList()")
+                           })
         replacedProduct.familyId?.let {
             viewModel.setCategory(it)
 
@@ -133,7 +133,7 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
         disposables.clear()
         dialog?.dismiss()
         dialog = null
-        if (isFinishing) {
+        if (isFinishing){
             productListViewManager.clearTimersFlashSale()
         }
         super.onPause()

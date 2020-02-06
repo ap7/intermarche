@@ -139,10 +139,10 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        signOutViewModel = getViewModel { signOutViewModelFactory.supply() }
-        signOutViewModel.setShouldLoggoutBehaviorSubscriber() {
+        signOutViewModel = getViewModel { signOutViewModelFactory.supply {
             showLogoutTab()
-        }
+        } }
+
         butterFlyViewModel = getViewModel {
             butterflyViewModelFactory.supply()
         }

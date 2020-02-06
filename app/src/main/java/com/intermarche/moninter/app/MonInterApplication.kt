@@ -35,7 +35,6 @@ import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.tools.featureflipping.DidomiFeatureFlipping
 import com.intermarche.moninter.di.DaggerComponentInjector
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
-import com.intermarche.moninter.domain.utils.RefreshTokenService
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.analytics.TagTasks
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
@@ -233,8 +232,7 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
         @Inject
         @JvmField
         var dynatraceEnvConfig: DynatraceEnvConfig? = null
-        @Inject lateinit var refreshTokenService: RefreshTokenService
-        @Inject lateinit var adsFactory: AdsFactory
+         @Inject lateinit var adsFactory: AdsFactory
         @Inject lateinit var criteoSdkManager: CriteoSdkManager
         var isInitialized = false
         var adjustInitialized = false
@@ -250,7 +248,6 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
                 initDynatrace()
                 tagTasks.init()
                 cartSyncer.initialize()
-                refreshTokenService.refreshToken()
                 isInitialized = true
             }
         }

@@ -8,6 +8,10 @@ import timber.log.Timber
 
 
 class ItmConnectTokenProvider(val authStateManager: AuthStateManager, private val authorizationService: AuthorizationService, needReLoggingListener: ((String?) -> Unit)) : TokenProvider(needReLoggingListener) {
+    override fun isNeedToken(): Boolean {
+        return authStateManager.containsState()
+    }
+
     override fun refreshToken(forceRefresh: Boolean, traceId: String?) {
         if (forceRefresh) {
             authStateManager.currentState.needsTokenRefresh = true
@@ -16,15 +20,11 @@ class ItmConnectTokenProvider(val authStateManager: AuthStateManager, private va
     }
 
     override fun getAccessToken(): String? {
-        return if (authStateManager.containsState()) {
-            if (authStateManager.currentState.needsTokenRefresh) {
-                needRefresh = true
-                return null
-            }
-            authStateManager.currentState.accessToken
-        } else {
-            null
+        if (authStateManager.currentState.needsTokenRefresh) {
+            needRefresh = true
         }
+        return authStateManager.currentState.accessToken
+
     }
 
     var numberOfFail = 0
@@ -34,8 +34,18 @@ class ItmConnectTokenProvider(val authStateManager: AuthStateManager, private va
         const val NETWORK_ERROR_CODE = 3
     }
 
+    private fun signOut(traceId: String?) {
+        authStateManager.currentState.needsTokenRefresh = false
+        authStateManager.removeAuthState()
+        needReLoggingListener?.invoke(traceId)
+        numberOfFail = 0
+    }
 
+    @Synchronized
     private fun refreshTokenIfNeeded(traceId: String?) {
+        if (numberOfFail >= numberRetryFail) {
+            signOut(traceId)
+        }
         if (authStateManager.currentState.needsTokenRefresh) {
             Timber.d("Need refresh token")
             try {
@@ -45,13 +55,15 @@ class ItmConnectTokenProvider(val authStateManager: AuthStateManager, private va
                     needRefresh = false
                     onEndRefresh?.invoke()
                     if (authException != null) {
-
-                        Timber.e(authException, "Error when refreshing token")
                         if (!(authException.type == NETWORK_ERROR_TYPE && authException.code == NETWORK_ERROR_CODE)) {
                             numberOfFail += 1
+                            Timber.e("numberOfFail $numberOfFail")
+                            Timber.e("error Refresh Token $authException")
                             if (numberOfFail >= numberRetryFail) {
-                                needReLoggingListener?.invoke(traceId)
+                                signOut(traceId)
                                 return@performActionWithFreshTokens
+                            } else {
+                                refreshTokenIfNeeded(traceId)
                             }
                         }
                         return@performActionWithFreshTokens

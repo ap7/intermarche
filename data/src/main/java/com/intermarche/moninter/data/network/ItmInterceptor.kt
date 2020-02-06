@@ -1,9 +1,7 @@
 package com.intermarche.moninter.data.network
 
-import okhttp3.Interceptor
+import okhttp3.*
 import okhttp3.Interceptor.Chain
-import okhttp3.Request
-import okhttp3.Response
 import timber.log.Timber
 
 
@@ -33,10 +31,25 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
     override fun intercept(chain: Chain): Response {
         val baseRequest = chain.request()
         // Get a first token from token provider
+        if (!tokenProvider.isNeedToken()) {
+            return chain.proceed(addHeaders(baseRequest, null))
+        }
+
         var firstToken = tokenProvider.getAccessToken()
 
         if (tokenProvider.needRefresh) {
-            firstToken = blockRefresh(false)
+            firstToken = blockRefresh(true)
+            if (firstToken == null) {
+                Timber.e("Fake Response")
+                return Response.Builder()
+                        .addHeader("content-type", "text")
+                        .body(ResponseBody.create(MediaType.parse("text"), "test"))
+                        .message("")
+                        .code(500)
+                        .protocol(Protocol.HTTP_1_0)
+                        .request(chain.request())
+                        .build()
+            }
         }
 
         val ongoingRequest = addHeaders(baseRequest, firstToken)
@@ -91,11 +104,12 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
     data class Config(val platformId: String, val appVersion: String)
 
     abstract class TokenProvider(val needReLoggingListener: ((String?) -> Unit)?) {
-        val numberRetryFail = 3
+        val numberRetryFail = 2
         var needRefresh: Boolean = false
         var onEndRefresh: (() -> Unit)? = null
         abstract fun refreshToken(forceRefresh: Boolean, traceId: String? = null)
         abstract fun getAccessToken(): String?
+        abstract fun isNeedToken(): Boolean
     }
 }
 

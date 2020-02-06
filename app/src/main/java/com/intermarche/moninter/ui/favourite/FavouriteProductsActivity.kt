@@ -78,10 +78,9 @@ class FavouriteProductsActivity : NavigableActivity(R.layout.favourite_products_
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         viewModel = getViewModel { vmFactory.supply() }
-        signOutViewModel = getViewModel { signOutViewModelFactory.supply() }
-        signOutViewModel.setShouldLoggoutBehaviorSubscriber() {
+        signOutViewModel = getViewModel { signOutViewModelFactory.supply {
             showLogoutTab()
-        }
+        } }
         bindings.model = viewModel
     }
 
@@ -156,13 +155,7 @@ class FavouriteProductsActivity : NavigableActivity(R.layout.favourite_products_
 
         override fun onDeleteProductsError() {
             displaySnackbar(R.string.ws_error_delete_usual_product,
-                            R.string.retry, Snackbar.LENGTH_LONG, SnackbarType.ERROR) { viewModel.headerListViewModel.get()?.onRemoveClicked() }
-        }
-
-        override fun needReLogging() {
-            signOutViewModel.signOut { ->
-                showLogoutTab()
-            }
+                    R.string.retry, Snackbar.LENGTH_LONG, SnackbarType.ERROR) { viewModel.headerListViewModel.get()?.onRemoveClicked() }
         }
 
         override fun sendScreenStatus(status: ScreenStatus) {

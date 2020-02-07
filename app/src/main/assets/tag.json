@@ -1,104 +1,6 @@
 {
   "screens": [
     {
-      "name": "creation_compte",
-      "technicalName": "SignUpCredentialsActivity",
-      "value": {
-        "type": "screen",
-        "name": "screen",
-        "params": [
-          {
-            "key": "basket_id",
-            "value": "%basket_id%"
-          },
-          {
-            "key": "user_session_id",
-            "value": "%session_id%"
-          },
-          {
-            "key": "store_id_itm",
-            "value": "%store_id_itm%"
-          },
-          {
-            "key": "store_id_ntf",
-            "value": "%store_id_ntf%"
-          },
-          {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
-            "key": "store_name",
-            "value": "%store_name%"
-          },
-          {
-            "key": "store_vocation",
-            "value": "%store_vocation%"
-          },
-          {
-            "key": "store_itm_region",
-            "value": "%store_itm_region%"
-          },
-          {
-            "key": "store_postalcode",
-            "value": "%store_postalcode%"
-          },
-          {
-            "key": "store_city",
-            "value": "%store_city%"
-          },
-          {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
-            "key": "store_ecommerce_status",
-            "value": "%store_ecommerce_status%"
-          },
-          {
-            "key": "store_order_services",
-            "value": "%store_order_services%"
-          },
-          {
-            "key": "store_next_slots",
-            "value": "%store_next_slots%"
-          },
-          {
-            "key": "store_minimum_order_values",
-            "value": "%store_minimum_order_values%"
-          },
-          {
-            "key": "store_online_payment_services",
-            "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
-          },
-          {
-            "key": "store_critizr_global_score",
-            "value": "%store_critizr_global_score%"
-          },
-          {
-            "key": "store_critizr_ecommerce_score",
-            "value": "%store_critizr_ecommerce_score%"
-          },
-          {
-            "key": "page_name",
-            "value": "creation_compte"
-          },
-          {
-            "key": "page_type",
-            "value": "creation compte"
-          }
-        ]
-      }
-    },
-    {
       "name": "onboarding_bienvenue",
       "technicalName": "onboarding_bienvenue",
       "value": {
@@ -189,10 +91,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -213,14 +111,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -239,10 +129,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -286,10 +172,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -310,14 +192,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -336,10 +210,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -383,10 +253,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -411,10 +277,6 @@
             "value": "%store_area%"
           },
           {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -433,10 +295,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -480,10 +338,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -504,14 +358,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -530,10 +376,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -577,10 +419,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -601,14 +439,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -627,10 +457,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -674,10 +500,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -698,14 +520,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -724,10 +538,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -771,10 +581,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -795,14 +601,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -821,10 +619,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -868,10 +662,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -892,14 +682,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -918,10 +700,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -965,10 +743,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -989,14 +763,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -1015,10 +781,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -1062,10 +824,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -1086,14 +844,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -1112,10 +862,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -1159,10 +905,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -1183,14 +925,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -1209,10 +943,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -1256,10 +986,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -1280,14 +1006,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -1306,10 +1024,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -1357,10 +1071,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -1381,14 +1091,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -1407,10 +1109,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -1454,10 +1152,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -1478,14 +1172,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -1504,10 +1190,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -1555,10 +1237,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -1579,14 +1257,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -1605,10 +1275,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -1656,10 +1322,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -1680,14 +1342,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -1706,10 +1360,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -1757,10 +1407,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -1781,14 +1427,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -1807,10 +1445,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -1854,10 +1488,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -1878,14 +1508,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -1904,10 +1526,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -1963,10 +1581,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -1987,14 +1601,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -2013,10 +1619,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -2076,10 +1678,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -2100,14 +1698,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -2126,10 +1716,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -2177,10 +1763,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -2201,14 +1783,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -2227,10 +1801,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -2274,10 +1844,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -2298,14 +1864,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -2324,10 +1882,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -2371,10 +1925,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -2395,14 +1945,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -2421,10 +1963,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -2468,10 +2006,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -2492,14 +2026,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -2518,10 +2044,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -2565,10 +2087,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -2589,14 +2107,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -2615,10 +2125,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -2662,10 +2168,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -2686,14 +2188,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -2712,10 +2206,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -2759,10 +2249,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -2783,14 +2269,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -2809,10 +2287,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -2856,10 +2330,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -2880,14 +2350,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -2906,10 +2368,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -2953,10 +2411,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -2977,14 +2431,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -3003,10 +2449,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -3050,10 +2492,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -3074,14 +2512,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -3100,10 +2530,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -3147,10 +2573,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -3171,14 +2593,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -3197,10 +2611,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -3244,10 +2654,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -3268,14 +2674,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -3294,10 +2692,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -3341,10 +2735,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -3365,14 +2755,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -3391,10 +2773,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -3438,10 +2816,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -3462,14 +2836,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -3488,10 +2854,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -3535,10 +2897,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -3559,14 +2917,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -3585,10 +2935,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -3632,10 +2978,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -3656,14 +2998,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -3682,10 +3016,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -3729,10 +3059,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -3753,14 +3079,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -3779,10 +3097,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -3826,10 +3140,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -3850,14 +3160,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -3876,10 +3178,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -3923,10 +3221,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -3947,14 +3241,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -3973,10 +3259,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -4020,10 +3302,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -4044,14 +3322,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -4070,10 +3340,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -4117,10 +3383,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -4141,14 +3403,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -4167,10 +3421,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -4214,10 +3464,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -4238,14 +3484,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -4264,10 +3502,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -4311,10 +3545,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -4335,14 +3565,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -4361,10 +3583,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -4408,10 +3626,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -4432,14 +3646,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -4458,10 +3664,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -4505,10 +3707,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -4529,14 +3727,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -4555,10 +3745,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -4602,10 +3788,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -4626,14 +3808,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -4652,10 +3826,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -4699,10 +3869,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -4723,14 +3889,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -4749,10 +3907,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -4796,10 +3950,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -4820,14 +3970,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -4846,10 +3988,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -4893,10 +4031,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -4917,14 +4051,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -4943,10 +4069,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -4990,10 +4112,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -5014,14 +4132,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -5040,10 +4150,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -5087,10 +4193,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -5111,14 +4213,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -5137,10 +4231,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -5184,10 +4274,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -5208,14 +4294,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -5234,10 +4312,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -5281,10 +4355,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -5305,14 +4375,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -5331,10 +4393,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -5378,10 +4436,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -5402,14 +4456,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -5428,10 +4474,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -5475,10 +4517,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -5503,10 +4541,6 @@
             "value": "%store_area%"
           },
           {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -5525,10 +4559,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -5572,10 +4602,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -5600,10 +4626,6 @@
             "value": "%store_area%"
           },
           {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -5622,10 +4644,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -5669,10 +4687,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -5693,14 +4707,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -5719,10 +4725,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -5766,10 +4768,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -5790,14 +4788,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -5816,10 +4806,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -5863,10 +4849,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -5887,14 +4869,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -5913,10 +4887,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -5960,10 +4930,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -5984,14 +4950,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -6010,10 +4968,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -6057,10 +5011,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -6081,14 +5031,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -6107,10 +5049,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -6154,10 +5092,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -6178,14 +5112,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -6204,10 +5130,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -6251,10 +5173,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -6275,14 +5193,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -6301,10 +5211,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -6348,10 +5254,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -6372,14 +5274,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -6398,10 +5292,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -6445,10 +5335,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -6469,14 +5355,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -6495,10 +5373,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -6542,10 +5416,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -6566,14 +5436,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -6592,10 +5454,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -6639,10 +5497,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -6663,14 +5517,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -6689,10 +5535,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -6736,10 +5578,6 @@
             "value": "%store_id_ntf%"
           },
           {
-            "key": "store_id_ntf_tech",
-            "value": "%store_id_ntf_tech%"
-          },
-          {
             "key": "store_name",
             "value": "%store_name%"
           },
@@ -6760,14 +5598,6 @@
             "value": "%store_city%"
           },
           {
-            "key": "store_area",
-            "value": "%store_area%"
-          },
-          {
-            "key": "store_area_segmentation",
-            "value": "%store_area_segmentation%"
-          },
-          {
             "key": "store_ecommerce_status",
             "value": "%store_ecommerce_status%"
           },
@@ -6786,10 +5616,6 @@
           {
             "key": "store_online_payment_services",
             "value": "%store_online_payment_services%"
-          },
-          {
-            "key": "store_performance_score",
-            "value": "%store_performance_score%"
           },
           {
             "key": "store_critizr_global_score",
@@ -6813,22 +5639,6 @@
   ],
   "interactions": [
     {
-      "technicalName": "interaction_app_entry",
-      "value": {
-        "name": "entry",
-        "params": [
-          {
-            "key": "event_category",
-            "value": "%timestamp_entry%"
-          },
-          {
-            "key": "event_screen",
-            "value": "%page_name%"
-          }
-        ]
-      }
-    },
-    {
       "technicalName": "interaction_alert",
       "value": {
         "name": "interaction",
@@ -6844,6 +5654,22 @@
           {
             "key": "event_label",
             "value": "%sous_type_alerte%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_app_entry",
+      "value": {
+        "name": "entry",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "%timestamp_entry%"
           },
           {
             "key": "event_screen",

@@ -49,6 +49,8 @@ import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel.Listener
 import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
+import com.intermarche.moninter.ui.account.management.SignOutViewModel
+import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.galleries.GalleriesActivity
 import com.intermarche.moninter.ui.home.HomeViewModel
@@ -347,24 +349,24 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                 .subscribe({
                                bindStore(it)
 
-                           }, {
-                               Timber.e(it)
-                           })
+                }, {
+                    Timber.e(it)
+                })
 
         disposables += viewModel.observeProspectuses()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ state ->
-                               when {
-                                   state.success -> prospectusesViewManager.bindProspectuses(state.asSuccess().data)
-                                   state.loading -> prospectusesViewManager.onLoading()
-                                   state.error -> prospectusesViewManager.onError()
-                               }
-                           },
-                           { error ->
-                               prospectusesViewManager.onError()
-                               exceptionReporter.reportException(error)
-                           })
+                    when {
+                        state.success -> prospectusesViewManager.bindProspectuses(state.asSuccess().data)
+                        state.loading -> prospectusesViewManager.onLoading()
+                        state.error -> prospectusesViewManager.onError()
+                    }
+                },
+                        { error ->
+                            prospectusesViewManager.onError()
+                            exceptionReporter.reportException(error)
+                        })
 
         productUniversesViewModel.setHomeUniverse(onSuccessHomeGalleries = {
             viewModel.homeGalleries.onSuccess(it)
@@ -379,18 +381,18 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ animations ->
-                               if (animations.isEmpty()) {
-                                   binding.shopAnimationsViewModel = null
-                                   shop_animations.go(true)
-                               } else {
-                                   binding.shopAnimationsViewModel = viewModel.shopAnimations(animations, this@HomeActivity)
-                                   shop_animations.show(true)
+                    if (animations.isEmpty()) {
+                        binding.shopAnimationsViewModel = null
+                        shop_animations.go(true)
+                    } else {
+                        binding.shopAnimationsViewModel = viewModel.shopAnimations(animations, this@HomeActivity)
+                        shop_animations.show(true)
 
-                               }
-                           }, {
-                               shop_animations.go(true)
+                    }
+                }, {
+                    shop_animations.go(true)
 
-                           })
+                })
 
 
         val pendingOrdersMaybe = viewModel.observePendingOrders()

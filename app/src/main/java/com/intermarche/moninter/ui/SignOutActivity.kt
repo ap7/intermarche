@@ -21,7 +21,7 @@ class SignOutActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        signOutViewModel = getViewModel { signOutViewModelFactory.supply() }
+        signOutViewModel = getViewModel { signOutViewModelFactory.supply(null) }
         CustomTabsLogoutHelper(this,
                                signOutViewModel.endSessionUrl,
                                {

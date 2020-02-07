@@ -133,9 +133,9 @@ class ProductDetailsActivity : BaseActivity(
         val openedFrom: OpenedFrom? = intent.getSerializableExtra(OPENED_FROM) as OpenedFrom?
 
         viewModel = getViewModel { productDetailsViewModelFactory.supply(product, productDetails, tagManager, tagContext) }
-        signOutViewModel = getViewModel { signOutViewModelFactory.supply() }
-        signOutViewModel.setShouldLoggoutBehaviorSubscriber() { ->
+        signOutViewModel = getViewModel { signOutViewModelFactory.supply { ->
             showLogoutTab()
+        }
         }
         if (isProductDetailsV3Enabled()) {
             bindingsV3.model = viewModel

@@ -35,7 +35,6 @@ import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.tools.featureflipping.DidomiFeatureFlipping
 import com.intermarche.moninter.di.DaggerComponentInjector
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
-import com.intermarche.moninter.domain.utils.RefreshTokenService
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.analytics.TagTasks
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
@@ -89,10 +88,10 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
     override fun onCreate() {
         super.onCreate()
         Fabric.with(this,
-                Crashlytics.Builder().core(
-                        CrashlyticsCore.Builder()
-                                .build()
-                ).build())
+                    Crashlytics.Builder().core(
+                            CrashlyticsCore.Builder()
+                                    .build()
+                    ).build())
         initBatch()
 
         Places.initialize(this, BuildConfig.GOOGLE_PLACES_KEY)
@@ -114,11 +113,11 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
         if (LocalFeatureFlipping.isDidomiEnabled()) {
             try {
                 Didomi.getInstance().initialize(this,
-                        BuildConfig.Didomi_KEY,
-                        null,
-                        null,
-                        null,
-                        false)
+                                                BuildConfig.Didomi_KEY,
+                                                null,
+                                                null,
+                                                null,
+                                                false)
                 Didomi.getInstance().onReady {
                     loadVendors()
 
@@ -242,12 +241,8 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
         @Inject
         @JvmField
         var dynatraceEnvConfig: DynatraceEnvConfig? = null
-        @Inject
-        lateinit var refreshTokenService: RefreshTokenService
-        @Inject
-        lateinit var adsFactory: AdsFactory
-        @Inject
-        lateinit var criteoSdkManager: CriteoSdkManager
+        @Inject lateinit var adsFactory: AdsFactory
+        @Inject lateinit var criteoSdkManager: CriteoSdkManager
         var isInitialized = false
         var adjustInitialized = false
 
@@ -262,7 +257,6 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
                 initDynatrace()
                 tagTasks.init()
                 cartSyncer.initialize()
-                refreshTokenService.refreshToken()
                 isInitialized = true
             }
         }
@@ -273,20 +267,20 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
 
             dynatraceEnvConfig?.let {
                 Dynatrace.startup(this@MonInterApplication,
-                        DynatraceConfigurationBuilder(it.dynatraceAppId, it.dynatraceEnvId, it.dynatraceCluster, true)
-                                .withCommunicationProblemListener(object : CommunicationProblemListener {
-                                    override fun onFailure(p0: Int, p1: String?, p2: String?) {
-                                        Timber.e("Dynatrace failure : $p0::$p1::$p2")
-                                    }
+                                  DynatraceConfigurationBuilder(it.dynatraceAppId, it.dynatraceEnvId, it.dynatraceCluster, true)
+                                          .withCommunicationProblemListener(object : CommunicationProblemListener {
+                                              override fun onFailure(p0: Int, p1: String?, p2: String?) {
+                                                  Timber.e("Dynatrace failure : $p0::$p1::$p2")
+                                              }
 
-                                    override fun onError(p0: Throwable?) {
-                                        Timber.e(p0, "Dynatrace failure")
-                                    }
-                                })
-                                .withCrashReporting(true)
-                                .loadDefaultProperties(this@MonInterApplication)
-                                .withDebugLogging(BuildConfig.DEBUG)
-                                .buildConfiguration())
+                                              override fun onError(p0: Throwable?) {
+                                                  Timber.e(p0, "Dynatrace failure")
+                                              }
+                                          })
+                                          .withCrashReporting(true)
+                                          .loadDefaultProperties(this@MonInterApplication)
+                                          .withDebugLogging(BuildConfig.DEBUG)
+                                          .buildConfiguration())
                 Timber.d("Dynatrace Started EnvId : ${it.dynatraceEnvId} ")
             }
         }

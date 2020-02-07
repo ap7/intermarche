@@ -54,7 +54,7 @@ class TokenProviderTest {
     fun should_return_no_token() {
         given(authStateManager.containsState()).willReturn(false)
 
-        assertFalse(tokenProvider.isNeedToken())
+        assertFalse(tokenProvider.isUserConnected())
     }
 
     @Test

@@ -191,7 +191,7 @@ class ProductListAdapter(private val context: Context,
         return if (luckyCartBanner != null && position % bannerRepeatAfterPosition == bannerPosition) {
             ViewType.LUCKY_CART.ordinal
         } else {
-            return if (models[position] is CellProductModel) ViewType.PRODUCT.ordinal else ViewType.BUTTERFLY.ordinal
+            return if (getItem(position) is CellProductModel) ViewType.PRODUCT.ordinal else ViewType.BUTTERFLY.ordinal
         }
     }
 

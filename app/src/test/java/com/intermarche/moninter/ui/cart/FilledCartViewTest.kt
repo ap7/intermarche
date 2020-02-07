@@ -123,12 +123,12 @@ class FilledCartViewTest {
     @Test
     fun should_process_substitution() {
         // Given
-        val substitution = UiSubstitution(true, 2)
+        val substitution = UiSubstitution(true, 2, true)
         val expectedItems = listOf(substitution)
         val cart = UiCart(price = "1.0",
                           itemCount = "12",
                           items = emptyList(),
-                          uiSubstitution = UiSubstitution(true, 2))
+                          uiSubstitution = UiSubstitution(true, 2, true))
         // When
         val processedItems = processList(cart, emptyList(), context, null, null, ITM)
         // Then

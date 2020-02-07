@@ -14,7 +14,6 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Collector
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.substitutables
-import com.intermarche.moninter.domain.product.Product.ProductType
 import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.getBenefit
 import com.intermarche.moninter.domain.product.isAvailable
@@ -32,7 +31,6 @@ import com.intermarche.moninter.utils.PriceFormatter
 import kotlinx.android.parcel.Parcelize
 import java.util.Currency
 import java.util.Locale
-import com.intermarche.moninter.core.currency as defaultCurrency
 
 
 data class UiCart(val price: String,
@@ -93,10 +91,10 @@ class UiConflictCartItem(val cartItem: Item,
                          var quantity: String,
                          val productPrice: String?,
                          val totalPrice: Spannable,
-                          val volume: String?,
+                         val volume: String?,
                          val productOrigin: String?,
                          val benefit: UiBenefit?,
-                          val isAvailable: Boolean, typeConflict: ConflictItemType, isHeaderView: Boolean) : UiConflictCartHeaderItem(typeConflict, isHeaderView) {
+                         val isAvailable: Boolean, typeConflict: ConflictItemType, isHeaderView: Boolean) : UiConflictCartHeaderItem(typeConflict, isHeaderView) {
     override val viewType = R.id.type_shopping_cart_item
 }
 
@@ -143,8 +141,8 @@ fun BenefitItemView.collectorImageVisibility() = this.collectorPictoUrl?.let {
     }
 } ?: false
 
-data class UiSubstitution(val isAccepted: Boolean, val substitutableCount: Int) : MixedDelegate.Item {
-    val isAvailable = substitutableCount > 0
+data class UiSubstitution(val hasASubstitutableItem: Boolean, val numberOfChosenItems: Int, val containsAvailableItems: Boolean = false) : MixedDelegate.Item {
+    val isAvailable = numberOfChosenItems > 0
     override val viewType = R.id.type_shopping_cart_substitution
 }
 
@@ -158,9 +156,12 @@ fun Collection<Item>.toUiCart(locale: Locale,
                               resources: AndroidResources,
                               totalPrice: Double,
                               isUserSignedIn: Boolean): UiCart {
-    val hasASubstitutableItem = this.substitutables.any { it.acceptsSubstitution }
+    val hasASubstitutableItem = this.substitutables.count() > 0
+    val numberOfChosenItems = this.substitutables.count { it.acceptsSubstitution }
+    val containsAvailableItems = this.any { it.product.isAvailable }
     val uiSubstitution = if (isUserSignedIn) UiSubstitution(hasASubstitutableItem,
-                                                            substitutables.count { it.product.isSubstitutable && it.product.isAvailable }
+                                                            numberOfChosenItems,
+                                                            containsAvailableItems
     ) else null
     val sizeUnavailableItems = this.filter {
         !it.product.isAvailable
@@ -194,23 +195,26 @@ fun Item.toUiCartItem(locale: Locale,
                                                                                totalInitialPrice = decoratePriceBeforeDiscount(locale, currency),
                                                                                volume = product.toVolumeLabel(locale),
                                                                                productOrigin = product.productOrigin,
-                                                                               benefit = getBenefit()?.toUiBenefit(resources,locale,currency),
+                                                                               benefit = getBenefit()?.toUiBenefit(resources, locale, currency),
                                                                                isAvailable = isAvailable, //don't have Stock
                                                                                importantPicto = product.chooseImportantPictoAsViewModel(),
-                                                                               marketPlaceSeller =if(product.isMarketPlace){ product.marketPlace?.offers?.firstOrNull { it.offerId== offerId}?.seller?.name?:kotlin.run {
-                                                                                   product.marketPlace?.seller?.name
-                                                                               }}else null,
-                                                                               marketPlaceDelivery =product.getDeliveryLabel(resources,offerId)
+                                                                               marketPlaceSeller = if (product.isMarketPlace) {
+                                                                                   product.marketPlace?.offers?.firstOrNull { it.offerId == offerId }?.seller?.name
+                                                                                           ?: kotlin.run {
+                                                                                               product.marketPlace?.seller?.name
+                                                                                           }
+                                                                               } else null,
+                                                                               marketPlaceDelivery = product.getDeliveryLabel(resources, offerId)
 )
 
 
 fun ShoppingCart.Item.decoratePrice(resources: AndroidResources, locale: Locale, currency: Currency): Spannable {
-    product.marketPlace?.offerId=offerId
+    product.marketPlace?.offerId = offerId
     return decoratePrice(price, locale, currency, resources, product)
 }
 
 fun ShoppingCart.Item.decoratePriceBeforeDiscount(locale: Locale, currency: Currency): Spannable? {
-    return product.decoratePriceBeforeDiscount(locale, currency, quantityIncrementCount,true)
+    return product.decoratePriceBeforeDiscount(locale, currency, quantityIncrementCount, true)
 }
 
 fun Item.toUiConflictCartItem(type: ConflictItemType,
@@ -224,13 +228,13 @@ fun Item.toUiConflictCartItem(type: ConflictItemType,
                                                                                                conditioning = product.conditioning,
                                                                                                imageUrl = product.imageUrl,
                                                                                                quantity = getQuantityLabel(locale),
-                                                                                                productPrice = product.toPricePerUnitLabel(locale),
+                                                                                               productPrice = product.toPricePerUnitLabel(locale),
                                                                                                totalPrice = decoratePrice(resources, locale, currency),
-                                                                                                volume = product.toVolumeLabel(locale),
+                                                                                               volume = product.toVolumeLabel(locale),
                                                                                                productOrigin = product.productOrigin,
                                                                                                benefit = product.benefit?.toUiBenefit(resources, locale, currency),
                                                                                                isAvailable = isAvailable, //don't have Stock
-                                                                                                typeConflict = type,
+                                                                                               typeConflict = type,
                                                                                                isHeaderView = isHeader
 )
 

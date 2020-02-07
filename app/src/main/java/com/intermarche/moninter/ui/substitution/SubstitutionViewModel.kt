@@ -68,7 +68,7 @@ class SubstitutionViewModel(
 
     private val isSubstituteAll = ObservableBoolean()
     private val isSubstituteAllLiveSubject = PublishSubject.create<Boolean>()
-    private val updatedSubstitutions: HashMap<String, Boolean> = HashMap<String, Boolean>()
+    private val updatedSubstitutions: HashMap<String, Boolean> = HashMap()
 
 
     fun observeShoppingCart() {
@@ -108,7 +108,7 @@ class SubstitutionViewModel(
                                                  onDismissListener = ::dismissTutorial))
             }
             resultList.add(SubstitutionHeaderViewModel(isSubstituteAll = isSubstituteAll,
-                                                       substitutableCount = cartItems.substitutables.size,
+                                                       substitutableCount = shoppingCart.substitutables.filter { it.acceptsSubstitution }.size,
                                                        resources = resources,
                                                        onSubstituteAllClicked = ::updateSubstitutionAll)
             )
@@ -141,7 +141,7 @@ class SubstitutionViewModel(
     private fun updateSubstitutionAll(acceptsSubstitution: Boolean) {
         substitutableItems.forEach {
             if (updatedSubstitutions[it.product.idProduit] == null) {
-                updatedSubstitutions.put(it.product.idProduit, acceptsSubstitution)
+                updatedSubstitutions[it.product.idProduit] = acceptsSubstitution
 
             } else {
                 updatedSubstitutions[it.product.idProduit] = acceptsSubstitution
@@ -149,6 +149,7 @@ class SubstitutionViewModel(
         }
         isSubstituteAllLiveSubject.onNext(acceptsSubstitution)
         isSubstituteAll.set(acceptsSubstitution)
+        productsViewModel.filterIsInstance<SubstitutionHeaderViewModel>().firstOrNull()?.updateTitle(updatedSubstitutions.values.count { it })
     }
 
     private fun onCartItemClick(item: Item, acceptsSubstitution: Boolean) {

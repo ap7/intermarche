@@ -47,7 +47,7 @@ class ItmInterceptorTest {
         appVersion = "v1"
         platformId = "platformId"
         itmInterceptor = ItmInterceptor(tokenProvider, Config(platformId, appVersion))
-
+        given(tokenProvider.isNeedToken()).willAnswer{true}
         okHttpClient = OkHttpClient()
                 .newBuilder()
                 .addInterceptor(itmInterceptor)
@@ -79,7 +79,6 @@ class ItmInterceptorTest {
 
     @Test
     fun should_add_header_authorization_to_request() {
-
         given(tokenProvider.getAccessToken()).willAnswer { "fakeAccessToken" }
         val mockAuthProfile = AuthProfile("fakeAccessToken", "fakeAccountId")
 
@@ -97,30 +96,7 @@ class ItmInterceptorTest {
         val request = mockServer.takeRequest()
         assertNull(request.getHeader("Authorization"))
     }
-
-    @Test
-    fun should_retry_with_new_token_when_API_call_received_401() {
-        // Given
-        val tokenProvider: TokenProvider = mock()
-        val config = ItmInterceptor.Config("platformId", "appVersion")
-        val interceptor = ItmInterceptor(tokenProvider, config)
-        val chain: Chain = mock()
-        val request = Request.Builder().url("http://any.com").build()
-        val response401 = Response.Builder().code(401).request(request).protocol(HTTP_2).message("").build()
-        val response200 = Response.Builder().code(200).request(request).protocol(HTTP_2).message("").build()
-
-        given(tokenProvider.getAccessToken()).willReturn("token1")
-        given(tokenProvider.getAccessToken()).willReturn("token2")
-        given(chain.request()).willReturn(request)
-        `when`(chain.proceed(any())).thenReturn(response401).thenReturn(response200)
-
-        // When
-        val finalResponse = interceptor.intercept(chain)
-
-        // Then
-        assertThat(finalResponse).isEqualTo(response200)
-        verify(chain, twice()).proceed(any())
-    }
+    
 
 }
 

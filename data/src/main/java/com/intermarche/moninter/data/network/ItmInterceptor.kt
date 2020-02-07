@@ -38,7 +38,7 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
         var firstToken = tokenProvider.getAccessToken()
 
         if (tokenProvider.needRefresh) {
-            firstToken = blockRefresh(true)
+            firstToken = blockRefresh(false)
             if (firstToken == null) {
                 Timber.e("Fake Response")
                 return Response.Builder()

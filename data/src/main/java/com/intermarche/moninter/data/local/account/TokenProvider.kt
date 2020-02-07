@@ -45,6 +45,7 @@ class ItmConnectTokenProvider(val authStateManager: AuthStateManager, private va
     private fun refreshTokenIfNeeded(traceId: String?) {
         if (numberOfFail >= numberRetryFail) {
             signOut(traceId)
+            return
         }
         if (authStateManager.currentState.needsTokenRefresh) {
             Timber.d("Need refresh token")

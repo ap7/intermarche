@@ -30,7 +30,6 @@ class AccountViewModel(val userSession: UserSession,
     val isConnected: Boolean
         get() = userSession.isSignedIn()
 
-    private val compositeDisposable = CompositeDisposable()
 
     fun onResume() {
         compositeDisposable += syncAccountInteractor.doSync()

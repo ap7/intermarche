@@ -113,7 +113,6 @@ class FavouriteProductsViewModel(
         fun onStoreStatus(storeStatus: StoreStatus)
         fun onSearch()
         fun sendScreenStatus(status: ScreenStatus)
-        fun needReLogging()
         fun onDeleteProductsError()
         fun onAddToFavouriteListClick(product: Product)
     }
@@ -505,10 +504,6 @@ class FavouriteProductsViewModel(
             is NotECommerceStoreException -> {
                 visibilityPullToRefresh.set(false)
                 displayNoECommerceState()
-            }
-            is NeedReLoggingException -> {
-                displayNotSignedInState(false)
-                listener?.needReLogging()
             }
             is StoreStatusException -> {
                 displayNoECommerceState()

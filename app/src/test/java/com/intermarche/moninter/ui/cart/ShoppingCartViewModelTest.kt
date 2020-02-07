@@ -387,7 +387,7 @@ class ShoppingCartViewModelTest {
         val expectedUiCart = UiCart(price = "22,29 €",
                                     itemCount = "3 produits",
                                     items = listOf(uiCart1, uiCart2, uiCart3),
-                                    uiSubstitution = UiSubstitution(isAccepted = true, substitutableCount = 2))
+                                    uiSubstitution = UiSubstitution(hasASubstitutableItem = true, numberOfChosenItems = 2))
 
         // When
         viewModel.observeShoppingCart().test()
@@ -473,7 +473,7 @@ class ShoppingCartViewModelTest {
         val uiCart = UiCart(price = "22,29 €",
                             itemCount = "3 produits",
                             items = listOf(),
-                            uiSubstitution = UiSubstitution(isAccepted = true, substitutableCount = 1))
+                            uiSubstitution = UiSubstitution(hasASubstitutableItem = true, numberOfChosenItems = 1, containsAvailableItems = true))
 
         val expected = Triple<UiCart, List<ProductCategory>, Boolean>(uiCart, listOf(), true)
 
@@ -508,7 +508,7 @@ class ShoppingCartViewModelTest {
         val uiCart = UiCart(price = "22,29 €",
                             itemCount = "3 produits",
                             items = listOf(),
-                            uiSubstitution = UiSubstitution(isAccepted = false, substitutableCount = 0))
+                            uiSubstitution = UiSubstitution(hasASubstitutableItem = false, numberOfChosenItems = 0, containsAvailableItems = true))
 
         val expected = Triple<UiCart, List<ProductCategory>, Boolean>(uiCart, listOf(), true)
 

@@ -124,9 +124,11 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
                 }
             } catch (e: Exception) {
                 Timber.e("Error while initializing the Didomi SDK ${e.message}")
+                enableVendorsInCaseDidomiOff()
+                registerActivityLifecycleCallbacks(this)
             }
         } else {
-            appInitializer.initAdjust()
+            enableVendorsInCaseDidomiOff()
         }
         registerActivityLifecycleCallbacks(this)
     }
@@ -146,6 +148,13 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
     override fun onTerminate() {
         appInitializer.tearDown()
         super.onTerminate()
+    }
+
+    fun enableVendorsInCaseDidomiOff() {
+        appInitializer.criteoSdkManager.initCriteo()
+        appInitializer.initAdjust()
+        appInitializer.adsFactory.optInPartner(LUCKY_CART, true)
+
     }
 
     private fun loadVendors() {
@@ -232,7 +241,7 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
         @Inject
         @JvmField
         var dynatraceEnvConfig: DynatraceEnvConfig? = null
-         @Inject lateinit var adsFactory: AdsFactory
+        @Inject lateinit var adsFactory: AdsFactory
         @Inject lateinit var criteoSdkManager: CriteoSdkManager
         var isInitialized = false
         var adjustInitialized = false

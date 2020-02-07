@@ -1,6 +1,8 @@
 package com.intermarche.moninter.ui.store.shop.view
 
 import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -204,6 +206,14 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
         viewModel.removeFlashSaleFromShoppingCart(productId)
     }
 
+    override fun openRedirectCriteoButterfly(urlRedirect: String?) {
+        urlRedirect?.let {
+            startActivity(Intent(Intent.ACTION_VIEW).apply {
+                data = Uri.parse(it)
+            })
+        }
+    }
+
     override fun onAddToShoppingListClick(product: Product) {
         ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = fragmentManager)
     }
@@ -246,6 +256,7 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
     /* ***************** */
 
     fun applySort(sort: Sort) {
+        productListViewManager.currentSort=sort
         productListViewManager.shouldResetRecyclerPosition.set(true)
         viewModel.setSort(sort)
     }

@@ -2,6 +2,8 @@ package com.intermarche.moninter.ui.product.families.view
 
 import android.app.Activity
 import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -204,6 +206,14 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
         )
     }
 
+    override fun openRedirectCriteoButterfly(urlRedirect: String?) {
+        urlRedirect?.let {
+            activity.startActivity(Intent(Intent.ACTION_VIEW).apply {
+                data = Uri.parse(it)
+            })
+        }
+    }
+
     override fun onSortClick() {
         delegate!!.showSort()
     }
@@ -253,6 +263,7 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
      * *********************************************/
 
     fun applySort(sort: Sort) {
+        productListViewManager.currentSort=sort
         productListViewManager.onLoading()
         productListViewManager.shouldResetRecyclerPosition.set(true)
         viewModel.setSort(sort)

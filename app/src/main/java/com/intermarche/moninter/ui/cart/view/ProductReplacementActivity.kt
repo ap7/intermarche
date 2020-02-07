@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.cart.view
 
 import android.app.Activity
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import androidx.appcompat.app.AlertDialog
 import androidx.recyclerview.widget.RecyclerView
@@ -52,7 +53,8 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
         }
     }
 
-    @Inject lateinit var viewModel: ProductListViewModel
+    @Inject
+    lateinit var viewModel: ProductListViewModel
 
     private val disposables = CompositeDisposable()
 
@@ -164,6 +166,14 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
         viewModel.removeFlashSaleFromShoppingCart(productId)
     }
 
+    override fun openRedirectCriteoButterfly(urlRedirect: String?) {
+        urlRedirect?.let {
+            startActivity(Intent(Intent.ACTION_VIEW).apply {
+                data = Uri.parse(it)
+            })
+        }
+    }
+
     /* *********************************************
          * Quantity picker callbacks
          * *********************************************/
@@ -229,6 +239,7 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
      * *********************************************/
 
     private fun applySort(sort: Sort) {
+        productListViewManager.currentSort=sort
         productListViewManager.onLoading()
         productListViewManager.shouldResetRecyclerPosition.set(true)
         viewModel.setSort(sort)

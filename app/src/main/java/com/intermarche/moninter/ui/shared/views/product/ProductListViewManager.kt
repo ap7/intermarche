@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.data.advertisement.Banner
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
@@ -47,6 +48,8 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
     }
 
     val shouldResetRecyclerPosition = ObservableBoolean(false)
+    var currentSort: Sort = Sort.DEFAULT
+
 
     private val headerViewManager by unsafeLazy {
         val onFilterClick: (() -> Unit)? = if (filterEnabled) { -> callbacks?.onFilterClick() } else null
@@ -64,7 +67,9 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
     }
 
     fun addCriteoButterFly(butterFlyModel: ButterFlyModel?) {
-        productsAdapter.setButterFly(butterFlyModel)
+        if (currentSort == Sort.DEFAULT) {
+            productsAdapter.setButterFly(butterFlyModel)
+        }
     }
 
     init {
@@ -95,7 +100,8 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
                     } ?: false
 
                 } else items
-        productsAdapter.updateData(filteredItems, DiffUtil.calculateDiff(ProductListAdapter.DiffUtilCallback(productsAdapter.getItems().filterIsInstance(CellProductModel::class.java), items)))
+        val attachCriteo = selectedFilters.isEmpty() && currentSort == Sort.DEFAULT
+        productsAdapter.updateData(filteredItems, if (attachCriteo) DiffUtil.calculateDiff(ProductListAdapter.DiffUtilCallback(productsAdapter.getItems().filterIsInstance(CellProductModel::class.java), items)) else null, attachCriteo)
         if (shouldResetRecyclerPosition.get()) {
             recyclerView.scrollToPosition(0)
             shouldResetRecyclerPosition.set(false)
@@ -183,6 +189,10 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
         callbacks?.onFlashSaleFinished(productId)
     }
 
+    override fun openRedirectButterFly(urlRedirect: String?) {
+        callbacks?.openRedirectCriteoButterfly(urlRedirect)
+    }
+
     /* ***************** */
     /*     Callbacks     */
     /* ***************** */
@@ -199,6 +209,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
         fun onQuickViewOpened(product: Product)
         fun onAddToShoppingListClick(product: Product)
         fun onFlashSaleFinished(productId: String)
+        fun openRedirectCriteoButterfly(urlRedirect: String?)
     }
 
 

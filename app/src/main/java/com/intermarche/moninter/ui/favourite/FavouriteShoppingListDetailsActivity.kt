@@ -29,7 +29,6 @@ import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
-import com.intermarche.moninter.ui.showAddProductLimitationDialog
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.utils.PriceFormatter
@@ -133,10 +132,6 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
 
     override fun onAddAllItems() {
         val availableProducts = viewModel.availableShoppingListProducts
-        if (viewModel.isProductAdditionLimitExceededForProducts(availableProducts)) {
-            showAddProductLimitationDialog(this)
-            return
-        }
         val totalAmount = availableProducts.map { it.price }.sum()
         dialog = showAlertDialog {
             setTitle(R.string.add_all_items_popup_title)

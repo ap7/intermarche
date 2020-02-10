@@ -34,6 +34,7 @@ import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
 import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.openRedirectCriteo
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
@@ -207,11 +208,7 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
     }
 
     override fun openRedirectCriteoButterfly(urlRedirect: String?) {
-        urlRedirect?.let {
-            startActivity(Intent(Intent.ACTION_VIEW).apply {
-                data = Uri.parse(it)
-            })
-        }
+        activity?.openRedirectCriteo(urlRedirect)
     }
 
     override fun onAddToShoppingListClick(product: Product) {
